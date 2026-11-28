@@ -52,7 +52,7 @@ export default defineConfig({
       // and serve the PWA cached HTML instead of the static landing).
       filename: 'sw.js',
       injectRegister: false,
-      includeAssets: ['favicon.svg', 'icon-192.png', 'icon-512.png', 'icon-maskable.png', 'studio/home.webp', 'studio/s0.webp', 'studio/s1.webp', 'studio/s2.webp', 'studio/s3.webp', 'studio/s4.webp', 'studio/s5.webp', 'studio/s6.webp'],
+      includeAssets: ['favicon.svg', 'icon-192.png', 'icon-512.png', 'icon-maskable.png', 'studio/home.webp', 'studio/s0.webp', 'studio/s1.webp', 'studio/s2.webp', 'studio/s3.webp', 'studio/s4.webp', 'studio/s5.webp', 'studio/s6.webp', 'guide/song.webp', 'guide/mood.webp', 'guide/play.webp', 'guide/look.webp', 'guide/photo.webp', 'guide/mfi.webp', 'studio/c0.webp', 'studio/c1.webp', 'studio/c2.webp', 'studio/c3.webp', 'studio/c4.webp', 'studio/c5.webp', 'studio/c6.webp', 'studio/c7.webp', 'studio/c8.webp', 'studio/c9.webp', 'studio/c10.webp', 'studio/cm.webp', 'studio/p0.webp', 'studio/p1.webp', 'studio/p2.webp', 'studio/p3.webp', 'studio/p4.webp', 'studio/p5.webp', 'studio/p6.webp', 'studio/p7.webp', 'studio/p8.webp', 'studio/p9.webp', 'studio/p10.webp'],
       manifest: {
         name: 'Paintiano',
         short_name: 'Paintiano',
