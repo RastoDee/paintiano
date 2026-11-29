@@ -108,6 +108,10 @@
     #pf-boot .s{color:#f0c040}   /* the head's own gold, under the gradient: the gradient fades off it on the way up — the word's light never dips */
     #pf-boot .g{background:linear-gradient(95deg,#ffd96e,#f6e7b8 50%,#f0c040);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
     #pf-boot.in .w{opacity:1;transform:none}
+    /* the line under the wordmark (29 Nov 2026): it stands with the word while it waits, as on the app's launch picture, and goes as the word lifts off */
+    #pf-boot .t{position:absolute;left:0;right:0;top:50%;margin-top:calc(min(56px,15vw) * .72);text-align:center;font-family:'Outfit',system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:400;font-size:min(11px,2.9vw);letter-spacing:.42em;text-indent:.42em;white-space:nowrap;color:rgba(242,238,232,.6);opacity:0;transition:opacity .35s ease}
+    #pf-boot.in .t{opacity:1}
+    #pf-boot.go .t{opacity:0;transition:opacity .16s ease}
     #pf-boot.go{pointer-events:none}
     #pf-boot.clr::before{opacity:0}
     #pf-boot.landed .w{visibility:hidden}   /* landed: the head's own word shows in the same frame as this one goes (the two drawn over each other read bold) */
@@ -118,7 +122,7 @@
   </style>
 </head>
 <body>
-    <div id="pf-boot" aria-hidden="true"><div class="w s">Paintiano</div><div class="w g">Paintiano</div></div>
+    <div id="pf-boot" aria-hidden="true"><div class="w s">Paintiano</div><div class="w g">Paintiano</div><div class="t">PAINTINGS, PLAYED</div></div>
   <script>
   (function(){
     var el=document.getElementById('pf-boot'), ws=el.querySelectorAll('.w'), root=document.documentElement, cbs=[], HOLD=800, FLY=620, shown=0, clr=0, tw=null, done=false, ready=false, going=false, skip=false;
