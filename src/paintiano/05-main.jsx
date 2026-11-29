@@ -4894,8 +4894,13 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   const effectivePairs = (proStatus === 'free') ? FREE_PAIRS : STYLE_PAIRS;
   // For Free: tapping a pair must NEVER select the b side. styleIsLocked tells
   // the gate to open the paywall instead of swapping styles.
+  // the guest (Free, 29 Nov 2026): a locked painter who came WITH a painting — the opening screen's or For You's — and was not picked by a tap.
+  // He paints, so his card must not say "locked": it reads unlocked while he stays the painter, and locks again once another one
+  // paints. It is not the taste ("Try one" stays). Set by the effect under the style state.
+  const [guestKey, setGuestKey] = useState(null);
   const styleIsLocked = useCallback((key) => {
     if (proStatus !== 'free') return false;
+    if(key && key===guestKey) return false;
     // Mosaic family (Mosaic / Notes) is a core FREE feature — never
     // locked. It isn't part of the artist style-pairs so it's absent from
     // FREE_UNLOCKED_KEYS; special-case it here so it renders unlocked.
@@ -4905,7 +4910,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     // Artist of the day: fully unlocked for Free today (see artistOfDay).
     if(key && key===artistOfDay) return false;
     return !FREE_UNLOCKED_KEYS.has(key);
-  }, [proStatus, FREE_UNLOCKED_KEYS, tastePreviewKey, artistOfDay]);
+  }, [proStatus, FREE_UNLOCKED_KEYS, tastePreviewKey, artistOfDay, guestKey]);
   // Composer mirror of styleIsLocked — Free plays Chopin + Satie + Gershwin; the other
   // four render locked and open the paywall. Never filters setupComposers
   // itself (the saved set survives an upgrade untouched), only gates use.
@@ -5217,6 +5222,11 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   // Clicking the active artist a second time deselects, returning to mosaic.
   // Only affects music-mode rendering; image-mode ignores this.
   const [style, setStyle] = useState(null);
+  useEffect(()=>{   // the guest: see guestKey
+    if(proStatus!=='free'){ if(guestKey) setGuestKey(null); return; }
+    const lk = !!style && !['mosaicFamily','mosaicNotes','mosaic','notes'].includes(style) && style!==tastePreviewKey && style!==artistOfDay && !FREE_UNLOCKED_KEYS.has(style);
+    if(lk){ if(guestKey!==style) setGuestKey(style); } else if(guestKey) setGuestKey(null);
+  },[style, proStatus, tastePreviewKey, artistOfDay, guestKey]);
   // Mirror `style` into a ref so callbacks reading the current style at trigger
   // time (e.g. _mfiRecentAdd, _aiComposeRecentAdd) get the freshest value
   // without becoming dependent on `style` (and re-creating on every switch).
