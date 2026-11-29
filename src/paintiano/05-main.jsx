@@ -3824,16 +3824,19 @@ const STUDIO_HOME_CSS = `
 @media (prefers-reduced-motion: reduce){.pf-st-home .pf-sh-card,.pf-st-home .pf-sh-card .pf-sh-art,.pf-st-home .pf-sh-card .pf-sh-art.pf-sh-in,.pf-st-home .pf-sh-card .pf-sh-art.pf-sh-inl,.pf-st-home .pf-sh-card .pf-sh-art.pf-sh-inr,.pf-st-home .pf-sh-card .pf-sh-art.pf-sh-back{animation:none!important}}
 `;
 const STUDIO_COMP_MONO = {chopin:['Ch','#5a3f8a'],satie:['Sa','#3f7a8a'],gershwin:['Ge','#8a6a3f'],glass:['Gl','#3f8a5e'],vine:['Vi','#8a3f5e'],yiruma:['Yi','#6a8a3f'],bach:['Ba','#8a7a3f'],beethoven:['Be','#3f5a8a'],debussy:['De','#3f8a8a'],rachmaninov:['Ra','#8a3f3f'],einaudi:['Ei','#7a3f8a'],hisaishi:['Hi','#3f8a7a'],mozart:['Mo','#8a5e3f'],schubert:['Sch','#5e8a3f'],tchaikovsky:['Tch','#3f3f8a']};
-// a composer's card: the opening he makes of the open picture — every note a bar (left = the start, higher = a higher note), in the open palette's colours
+// a composer's card: the opening he makes of the open picture, as a disc — every note an arc (one turn = the opening, from the top clockwise; a higher note lies further from the centre), in the open palette's colours
 function _cmpFaceNotes(ev){ if(!ev||!ev.length) return null; let ns=[], T=9000;
   for(const lim of [9000,14000,20000]){ T=lim; ns=[]; for(const e of ev){ if(e.startMs>lim) continue; for(const n of (e.n||[])) ns.push([e.startMs|0, n.durMs|0, n.m|0, n.v|0, n.bass?1:0]); if(ns.length>220) break; } if(ns.length>=14) break; }
   return ns.length ? {T, ns} : null; }
 function _cmpFaceDraw(d, gc, tint){ if(!d || typeof document==='undefined') return null;
-  try{ const W=208, H=280, c=document.createElement('canvas'); c.width=W; c.height=H; const g=c.getContext('2d'); const {T,ns}=d;
-    const bg=g.createLinearGradient(0,0,W,H); bg.addColorStop(0,tint); bg.addColorStop(1,'#15111f'); g.fillStyle=bg; g.fillRect(0,0,W,H); g.fillStyle='rgba(0,0,0,.38)'; g.fillRect(0,0,W,H);
-    let lo=127, hi=0; for(const n of ns){ if(n[2]<lo) lo=n[2]; if(n[2]>hi) hi=n[2]; } const sp=Math.max(12,hi-lo), X=(t)=>12+t/T*(W-24), Y=(m)=>H*0.11+(1-(m-lo)/sp)*H*0.56;
-    for(const n of ns){ const w=Math.max(7,Math.min(46,n[1]/T*(W-24)*0.9)), x=X(n[0]), y=Y(n[2])-3; let col='#e8e2d6'; try{ const q=gc(n[2], n[3]); if(q && q.length>=3){ let r=q[0], gg=q[1], bb=q[2]; const lum=r*.3+gg*.59+bb*.11; if(lum<120){ const u=0.5*(1-lum/120); r+=(255-r)*u; gg+=(255-gg)*u; bb+=(255-bb)*u; } col='rgb('+Math.round(r)+','+Math.round(gg)+','+Math.round(bb)+')'; } }catch(_){}   // dark notes lifted: the card is dark
-      g.globalAlpha=n[4] ? .7 : Math.min(1,.72+n[3]/200); g.fillStyle=col; g.beginPath(); if(g.roundRect) g.roundRect(x,y,Math.min(w,W-10-x),6,3); else g.rect(x,y,Math.min(w,W-10-x),6); g.fill(); }
+  try{ const W=208, H=280, c=document.createElement('canvas'); c.width=W; c.height=H; const g=c.getContext('2d'); const {T,ns}=d; const cx=W/2, cy=H*0.40, R0=20, R1=84;
+    const tr=parseInt(tint.slice(1,3),16), tg=parseInt(tint.slice(3,5),16), tb=parseInt(tint.slice(5,7),16), up=(u)=>'rgb('+Math.round(tr+(255-tr)*u)+','+Math.round(tg+(255-tg)*u)+','+Math.round(tb+(255-tb)*u)+')';
+    const bg=g.createRadialGradient(cx,cy,10,cx,cy,W*0.95); bg.addColorStop(0,up(.10)); bg.addColorStop(.6,tint); bg.addColorStop(1,'#120e1c'); g.fillStyle=bg; g.fillRect(0,0,W,H); g.fillStyle='rgba(0,0,0,.4)'; g.fillRect(0,0,W,H);
+    let lo=127, hi=0; for(const n of ns){ if(n[2]<lo) lo=n[2]; if(n[2]>hi) hi=n[2]; } const sp=Math.max(12,hi-lo); g.lineCap='round'; g.lineWidth=5.5;
+    for(const n of ns){ let col='rgb(232,226,214)'; try{ const q=gc(n[2], n[3]); if(q && q.length>=3){ let r=q[0], gg=q[1], bb=q[2]; const lum=r*.3+gg*.59+bb*.11; if(lum<130){ const u=0.55*(1-lum/130); r+=(255-r)*u; gg+=(255-gg)*u; bb+=(255-bb)*u; } col='rgb('+Math.round(r)+','+Math.round(gg)+','+Math.round(bb)+')'; } }catch(_){}   // dark notes lifted: the card is dark
+      const a0=-Math.PI/2+n[0]/T*Math.PI*2, a1=a0+Math.max(.09,Math.min(1.2,n[1]/T*Math.PI*2*0.9)), r=R0+(n[2]-lo)/sp*(R1-R0);
+      g.globalAlpha=n[4] ? .85 : 1; g.strokeStyle=col; g.shadowColor=col; g.shadowBlur=12; g.beginPath(); g.arc(cx,cy,r,a0,a1); g.stroke(); }   // the glow by shadow (canvas filter is not there on iOS)
+    g.shadowBlur=0; g.globalAlpha=.9; g.fillStyle='#f3ead2'; g.beginPath(); g.arc(cx,cy,5,0,6.3); g.fill();
     return c.toDataURL('image/png'); }catch(_){ return null; } }
 function _jamPaint(ctx, CW, CH, N, BW, BH, grid, chords, lim, gc, keys, seed, mode, ph, noGround, pxScale){
   _setArtistSeed(seed); _resetCtxState(ctx);
