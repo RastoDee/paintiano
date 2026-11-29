@@ -18514,6 +18514,11 @@ function composeImageTchaikovsky(px,nc,nr,table,colorMode){
 //   A+E  either, by a coin tossed on the picture's address (picture · composers · direction · form).
 // Every event is tagged `_who` (the composer key it came from).
 const COMPOSER_ENGINES={glass:composeImageGlass,satie:composeImageSatie,chopin:composeImageChopin,vine:composeImageVine,gershwin:composeImageGershwin,yiruma:composeImageYiruma,bach:composeImageBach,beethoven:composeImageBeethoven,debussy:composeImageDebussy,rachmaninov:composeImageRachmaninov,einaudi:composeImageEinaudi,hisaishi:composeImageHisaishi,mozart:composeImageMozart,schubert:composeImageSchubert,tchaikovsky:composeImageTchaikovsky};
+// one composer's notes of a picture, for his card (the Studio's panel): what is playing stays as it is
+function composerPreview(k,px,nc,nr,table,colorMode,bands){ const f=COMPOSER_ENGINES[k]; if(!f||!px) return [];
+  const sv=_jamNoteInfo, sb=_imgForcedBands, sc=_jamCtx;
+  try{ _imgForcedBands=(bands|0)>0?(bands|0):0; _jamCtx=null; return f(px,nc,nr,table,colorMode)||[]; }catch(_){ return []; }
+  finally{ _jamNoteInfo=sv; _imgForcedBands=sb; _jamCtx=sc; } }
 
 // ═══════════════════════════════════════════════════════════════════════════
 // THE SECOND FORMS (Nov 2026) — every composer has two: his first (above) and one more of his own
