@@ -2861,27 +2861,29 @@ const STUDIO_SKIN_CSS = `
 .pf-app-root .pf-strip-grid.pf-tray .pf-inspired-row .pf-sig[aria-pressed="true"]{background:linear-gradient(135deg,#f0d78a,#c9a24a)!important;color:#121018!important}
 .pf-app-root .pf-strip-grid.pf-tray .pf-inspired-row .pf-tray-tg:has(.pf-sig[aria-pressed="true"]) button.cur:not(.pf-sig){background:transparent!important;color:rgba(242,238,232,.62)!important}
 .pf-app-root .pf-strip-grid.pf-tray .pf-inspired-row>.pf-sig{order:0;height:30px!important;border:1px solid rgba(240,215,138,.45)!important}
-@media (max-height:620px){.pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist{height:112px}}
+@media (max-height:620px){.pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist{height:calc(var(--pw) * 1.2)}}
 @media (max-width:350px){.pf-app-root .pf-strip-grid.pf-tray.pf-tray:has(.pf-pnl-head) .pf-color-tabs{gap:5px!important}.pf-app-root .pf-strip-grid.pf-tray.pf-tray:has(.pf-pnl-head) .pf-color-tabs .pf-tab{width:34px!important}.pf-app-root .pf-strip-grid.pf-tray.pf-tray:has(.pf-pnl-head) .pf-color-tabs .pf-sk-ring{width:32px;height:32px}.pf-app-root .pf-strip-grid.pf-tray.pf-tray:has(.pf-pnl-head) .pf-color-tabs .pf-tab.pf-tab-on>span:last-child{max-width:calc(100% - 196px)!important;font-size:13px!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 @media (max-width:350px){.pf-app-root .pf-strip-grid.pf-tray .pf-inspired-row .pf-who-l{font-size:13px}.pf-app-root .pf-strip-grid.pf-tray .pf-inspired-row .pf-sig,.pf-app-root .pf-strip-grid.pf-tray .pf-inspired-row .pf-tray-tg button{padding:0 9px!important;font-size:12px!important}}
 /* painters (and composers) as cards: the painting fills the card, the name stands on it; gold frame = chosen */
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-colors-inner{order:2}
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid{gap:10px!important;padding:8px 14px 12px!important;scroll-padding:0 14px;scroll-snap-type:x proximity}
-.pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid>*{flex:0 0 104px!important;width:104px!important;scroll-snap-align:start}
-.pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist{position:relative!important;isolation:isolate;display:flex!important;flex-direction:row!important;align-items:flex-end!important;justify-content:flex-start!important;height:140px;padding:0 8px 12px 13px!important;border-radius:26px!important;overflow:hidden;border:1px solid rgba(255,255,255,.12)!important;background:#1b1728!important;box-shadow:none!important;font-size:11px!important;font-weight:700!important;letter-spacing:.03em!important;color:#fff!important;text-align:left;white-space:normal!important;line-height:1.15!important}
-.pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist .pf-sk-face{position:absolute;inset:0;z-index:-2;width:100%!important;height:100%!important;border-radius:25px!important;border:0!important;box-shadow:none!important;transform:none!important}
-.pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist::after{content:'';position:absolute;inset:42% 0 0 0;z-index:-1;border-radius:0 0 25px 25px;background:linear-gradient(transparent,rgba(0,0,0,.82));pointer-events:none}
-.pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist-on{border:2.5px solid #e9c25a!important;box-shadow:0 0 18px rgba(233,194,90,.32)!important}
-.pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist-on .pf-sk-face{border-radius:23.5px!important}
-.pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist-on::after{border-radius:0 0 23.5px 23.5px}
+.pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid{--pw:min(84px,calc((100vw - 58px) / 4))}
+@media (max-width:350px){.pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid:not(:has(.pf-artist-ai)){--pw:76px}.pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid:not(:has(.pf-artist-ai)) .pf-artist{padding:0 3px 8px 6px!important}}   /* a narrow phone: the painters' names need the width — three and a half cards, the row scrolls */
+.pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid>*{flex:0 0 var(--pw)!important;width:var(--pw)!important;scroll-snap-align:start}
+.pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist{position:relative!important;isolation:isolate;display:flex!important;flex-direction:row!important;align-items:flex-end!important;justify-content:flex-start!important;height:calc(var(--pw) * 1.34);padding:0 5px 10px 10px!important;border-radius:22px!important;clip-path:inset(0 round 22px);overflow:hidden;border:1px solid rgba(255,255,255,.12)!important;background:#1b1728!important;box-shadow:none!important;font-size:10px!important;font-weight:700!important;letter-spacing:.02em!important;color:#fff!important;text-align:left;white-space:normal!important;line-height:1.15!important}
+.pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist .pf-sk-face{position:absolute;inset:0;z-index:-2;width:100%!important;height:100%!important;border-radius:21px!important;border:0!important;box-shadow:none!important;transform:none!important}
+.pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist::after{content:'';position:absolute;inset:42% 0 0 0;z-index:-1;border-radius:0 0 21px 21px;background:linear-gradient(transparent,rgba(0,0,0,.82));pointer-events:none}
+.pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist-on{border:3px solid #e9c25a!important;box-shadow:none!important}
+.pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist-on .pf-sk-face{border-radius:19px!important}
+.pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist-on::after{border-radius:0 0 19px 19px}
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist>span:not(.pf-sk-face){top:7px!important;left:8px!important;right:auto!important;transform:none!important;font-size:10.5px!important;line-height:1.3!important}
-.pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-sk-glyph{font-size:34px}
+.pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-sk-glyph{font-size:28px}
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist-ai .pf-sk-glyph{background:linear-gradient(150deg,#5b3fb0,#1d1830)!important;color:#e9dcff!important}
-.pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist[data-long]{font-size:10px!important;letter-spacing:0!important}
+.pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist[data-long]{font-size:9px!important;letter-spacing:0!important}
 /* who plays a picture (Scan, ✦ AI, the composers): round discs with the name under them — the painters keep their canvas cards (29 Nov 2026) */
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid:has(.pf-artist-ai){--d:min(84px,calc((100vw - 58px) / 4))}
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid:has(.pf-artist-ai)>*{flex:0 0 var(--d)!important;width:var(--d)!important}
-.pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid:has(.pf-artist-ai) .pf-artist{height:calc(var(--d) + 24px);padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:visible;align-items:flex-end!important;justify-content:center!important;text-align:center;white-space:nowrap!important;font-size:10.5px!important}
+.pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid:has(.pf-artist-ai) .pf-artist{clip-path:none;height:calc(var(--d) + 24px);padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:visible;align-items:flex-end!important;justify-content:center!important;text-align:center;white-space:nowrap!important;font-size:10.5px!important}
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid:has(.pf-artist-ai) .pf-artist .pf-sk-face{inset:0 auto auto 0;width:var(--d)!important;height:var(--d)!important;border-radius:50%!important;border:1px solid rgba(255,255,255,.14)!important;box-sizing:border-box}
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid:has(.pf-artist-ai) .pf-artist::after{display:none}
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid:has(.pf-artist-ai) .pf-artist-on{border:0!important;box-shadow:none!important}
@@ -21869,7 +21871,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
               };
               return (<Fragment key={k}>{k===_tryAt && _tryMkEl('art')}
                 <button key={k} data-k={k} data-lk={locked ? 1 : 0}
-                  className={(isOn && !_out ? 'pf-artist pf-artist-on' : 'pf-artist')+(_out ? ' pf-artist-out' : '')}
+                  className={(isOn && !_out ? 'pf-artist pf-artist-on' : 'pf-artist')+(_out ? ' pf-artist-out' : '')} data-long={String(k||'').length>9 ? 1 : undefined}
                   onClick={onClick}
                   onPointerDown={_holdable ? (e)=>{ const H=fuHoldRef.current; if(H.tm) clearTimeout(H.tm); H.fired=false; H.x=e.clientX; H.y=e.clientY; H.tm=setTimeout(()=>{ H.tm=null; H.fired=true; _fuBanToggle(k, label); }, 520); } : undefined}
                   onPointerMove={_holdable ? (e)=>{ const H=fuHoldRef.current; if(H.tm && Math.abs(e.clientX-H.x)+Math.abs(e.clientY-H.y)>12){ clearTimeout(H.tm); H.tm=null; } } : undefined}
