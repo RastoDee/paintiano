@@ -32959,6 +32959,13 @@ const STUDIO_SKIN_CSS = `
 .pf-app-root .pf-strip-grid.pf-tray .pf-inspired-row .pf-sig{position:static!important;transform:none!important}
 .pf-tray-ctl{display:flex;align-items:center;gap:8px;margin-left:auto}
 .pf-app-root .pf-strip-grid.pf-tray .pf-inspired-row .pf-sig{order:-1;position:static!important;transform:none!important}
+/* the row's three buttons are one family (29 Nov 2026): 30 px high, the same type and shape; on = filled — Solo and Fusion white, ✦ Signature gold (it was a 15 px capital-letter chip beside 27 px switches with a tick) */
+.pf-app-root .pf-strip-grid.pf-tray .pf-inspired-row .pf-sig,.pf-app-root .pf-strip-grid.pf-tray .pf-inspired-row .pf-tray-tg button{box-sizing:border-box!important;height:30px!important;padding:0 13px!important;border-radius:15px!important;font-size:calc(min(var(--pf-read-scale,1),1.15) * 12.5px)!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important;line-height:1!important;display:inline-flex!important;align-items:center!important;gap:5px!important;white-space:nowrap}
+.pf-app-root .pf-strip-grid.pf-tray .pf-inspired-row .pf-tray-tg button{border:1px solid rgba(255,255,255,.16);color:rgba(242,238,232,.7)}
+.pf-app-root .pf-strip-grid.pf-tray .pf-inspired-row .pf-tray-tg button.cur{background:#f2eee8;border-color:#f2eee8;color:#121018}
+.pf-app-root .pf-strip-grid.pf-tray .pf-inspired-row .pf-tray-tg .pf-tg-ck{display:none}
+.pf-app-root .pf-strip-grid.pf-tray .pf-inspired-row .pf-sig{border-color:rgba(240,215,138,.45)!important;color:#f0d78a!important}
+.pf-app-root .pf-strip-grid.pf-tray .pf-inspired-row .pf-sig[aria-pressed="true"]{background:linear-gradient(135deg,#f0d78a,#c9a24a)!important;border-color:transparent!important;color:#121018!important}
 .pf-st-tray .pf-st-bar{opacity:0!important;pointer-events:none!important;transition:opacity .2s}
 .pf-ai-pill{order:-1;position:relative;flex-shrink:0;border:1px solid rgba(169,127,245,.75);background:linear-gradient(135deg,rgba(120,70,200,.32),rgba(60,30,110,.28));color:#e4d2ff;font-family:inherit;font-size:calc(min(var(--pf-read-scale,1),1.2) * 10px);font-weight:700;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;border-radius:12px;padding:4px 10px;cursor:pointer;box-shadow:0 0 14px rgba(160,110,255,.35);-webkit-tap-highlight-color:transparent}
 .pf-ai-pill.on{background:linear-gradient(135deg,#c9a2ff,#7a3ff0);color:#fff;border-color:rgba(220,200,255,.95)}
@@ -36020,7 +36027,13 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     if(pins.length){
       const room=STAGE_MAX-pins.length;
       const gpool=SHUFFLE_POOL.filter(k=>!pins.includes(k) && (setupArtists.includes(k)||isDailyArtist(k)) && !styleIsLocked(k) && !_fuOut(k));
-      if(room<=0 || !gpool.length){ _fuRollAll(_jamStage()); _fuRollPal(); return; }   // no room for guests: the crossing's variants and palette roll
+      if(room<=0 || !gpool.length){   // no room for guests: the crossing's variants and palette roll
+        // …of the PINNED, seated first when they are not the ones on screen: Fusion back on after a Solo with four gold remembered found the solo's
+        // painter on screen (white, alone) and rolled only its variants — four gold in the tray, none of them in the painting (29 Nov 2026)
+        const st=_jamStage().filter(Boolean);
+        if(!pins.every(k=>st.includes(k)) || (room<=0 && st.some(k=>!pins.includes(k)))){ const ps=pins.slice(0,STAGE_MAX); setNotesMode(false); setStyle(ps[0]); setPainterStage(ps.slice(1)); _fuRollAll(ps); }
+        else _fuRollAll(st);
+        _fuRollPal(); return; }
       const curGuests=painterStage.filter(k=>!pins.includes(k)).join('+');
       let guests=[];
       for(let tries=0; tries<4; tries++){
@@ -37302,7 +37315,11 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     if(crOnRef.current && crPinsRef.current.length){
       const pins=crPinsRef.current.slice(), room=STAGE_MAX-pins.length;
       const gpool=pool.filter(k=>!pins.includes(k));
-      if(room<=0 || !gpool.length) return false;                       // four pinned: nothing to draw
+      if(room<=0 || !gpool.length){                                    // four pinned: nothing to draw —
+        // but the pinned are seated when they are not the ones playing (as for the painters: the Jam back on after a Solo with four gold remembered)
+        const st=[imgComposerRef.current,...composerStageRef.current].filter(Boolean);
+        if(room<=0 && (!pins.every(k=>st.includes(k)) || st.some(k=>!pins.includes(k)))){ const ps=pins.slice(0,STAGE_MAX); setComposerStage(ps.slice(1)); if(ps[0]!==imgComposerRef.current){ _lastComposerRef.current=ps[0]; imgComposerRef.current=ps[0]; setImgComposer(ps[0]); } return true; }
+        return false; }
       const curG=[imgComposerRef.current,...composerStageRef.current].filter(k=>k && !pins.includes(k)).join('+');
       let g=[];
       for(let tries=0; tries<4; tries++){
