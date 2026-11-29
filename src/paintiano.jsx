@@ -51416,12 +51416,12 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                   const isFree = proStatus==='free';
                   const _inSet = setupPalettes.includes(m);
                   const _ghost = false;
-                  const _stPicture = viewMode==='image' && !moodFromImg;   // a picture's palette is its own reading: always as chosen
+                  // a picture's palette is gold / white as a piece's (29 Nov 2026; it was always drawn gold while ↑ still went by the hidden state): the gold one tapped again turns white — ↑ brings a new palette, so other notes of the picture
                   const _palHold = ()=>{ const H=palHoldRef.current; H.fired=true; _stBuzz(12);
                     if(isCustomTab && !isFree){ if(mode!=='custom'){ kontraAutoRef.current=false; setMode('custom'); } setCustomArmed(false); setShowColorPalette(false); _palGoldSet(true); setStPalView(null); setStPalEdit(true); return; }   // hold ✎ Custom: edit it right here
                     setStPalEdit(false); setStPalView(m); };   // hold any other: its notes' colours
                   return (
-                  <button key={m} disabled={dis&&!cockpitEdit} className={mode===m&&!cockpitEdit?'pf-tab pf-tab-on'+((studioFs && !palGold && !_stPicture)?' pf-tab-w':''):'pf-tab'}
+                  <button key={m} disabled={dis&&!cockpitEdit} className={mode===m&&!cockpitEdit?'pf-tab pf-tab-on'+((studioFs && !palGold)?' pf-tab-w':''):'pf-tab'}
                     onPointerDown={(studioFs && !cockpitEdit && !dis) ? ()=>{ const H=palHoldRef.current; H.fired=false; clearTimeout(H.tm); H.tm=setTimeout(()=>{ H.tm=null; _palHold(); }, 480); } : undefined}
                     onPointerUp={()=>{ const H=palHoldRef.current; if(H.tm){ clearTimeout(H.tm); H.tm=null; } }} onPointerLeave={()=>{ const H=palHoldRef.current; if(H.tm){ clearTimeout(H.tm); H.tm=null; } }} onPointerCancel={()=>{ const H=palHoldRef.current; if(H.tm){ clearTimeout(H.tm); H.tm=null; } }}
                     onContextMenu={studioFs ? (e)=>e.preventDefault() : undefined} onClick={()=>{
@@ -51430,7 +51430,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                     if(studioFs){   // the Studio: a tap chooses (gold, ↑ keeps it); the chosen one tapped again turns white (↑ brings new colours); a hold views / edits
                       if(palHoldRef.current.fired){ palHoldRef.current.fired=false; return; }
                       if(stPalView) setStPalView(null);
-                      if(mode===m){ if(!_stPicture) _palGoldSet(!palGoldRef.current); return; }
+                      if(mode===m){ _palGoldSet(!palGoldRef.current); return; }
                       _stepNote('pal'); _palGoldSet(true); setStPalEdit(false); setCustomArmed(false); setShowColorPalette(false);
                       if(canvasRef.current){canvasRef.current.style.opacity='0';}
                       kontraAutoRef.current=false;
