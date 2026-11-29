@@ -3085,7 +3085,7 @@ function drawPollockOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, pha
       ctx.quadraticCurveTo(points[i].x, points[i].y, mid.x, mid.y);
     }
     ctx.lineTo(points[points.length-1].x, points[points.length-1].y);
-    ctx.stroke();
+    _polLineBody(ctx, points, lineWidth * _pollWidthMul, colBase, lineAlpha, Math.min(CW,CH));   // the line as paint with body (29 Nov 2026) — the path, widths and colours are as they were
 
     // === BEADS -- small dots along the line ===
     // Count scales with line style: thick/wide get more beads
@@ -3098,10 +3098,9 @@ function drawPollockOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, pha
       const drift = lineWidth * (0.3 + rnd()*1.5);
       const angle = rnd()*Math.PI*2;
       const beadRadius = lineWidth * (0.35 + rnd()*0.75);
-      ctx.fillStyle = colBase + (0.85 + rnd()*0.10).toFixed(2) + ')';
-      ctx.beginPath();
-      ctx.arc(pt.x + Math.cos(angle)*drift, pt.y + Math.sin(angle)*drift, beadRadius, 0, Math.PI*2);
-      ctx.fill();
+      const _ba = 0.85 + rnd()*0.10;
+      if(beadRadius < Math.min(CW,CH)*0.0035){ ctx.fillStyle = colBase + _ba.toFixed(2) + ')'; ctx.beginPath(); ctx.arc(pt.x + Math.cos(angle)*drift, pt.y + Math.sin(angle)*drift, beadRadius, 0, Math.PI*2); ctx.fill(); }
+      else _polBlobBody(ctx, pt.x + Math.cos(angle)*drift, pt.y + Math.sin(angle)*drift, beadRadius, colBase, _ba, Math.min(CW,CH), false);
     }
 
     // === DENSE SPECKLE CLOUD -- many tiny micro-specks around the line ===
@@ -3138,10 +3137,7 @@ function drawPollockOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, pha
       const t = 0.2 + rnd()*0.6;
       const pt = sampleAt(points, t);
       const blobRadius = lineWidth * (1.8 + rnd()*2.5);
-      ctx.fillStyle = colBase + '0.92)';
-      ctx.beginPath();
-      ctx.arc(pt.x, pt.y, blobRadius, 0, Math.PI*2);
-      ctx.fill();
+      _polBlobBody(ctx, pt.x, pt.y, blobRadius, colBase, 0.92, Math.min(CW,CH), true);
     }
   }
 }
@@ -3185,6 +3181,49 @@ function _polDrawSkein(ctx,sk,col,alpha,soft){
   for(const [x,y,r] of pools){ ctx.beginPath(); ctx.arc(x,y,r,0,6.2832); ctx.fill(); }
   for(const [x,y,r] of spat){ ctx.beginPath(); ctx.arc(x,y,r,0,6.2832); ctx.fill(); }
 }
+// The thrown line as PAINT (29 Nov 2026): enamel with body, as his Shimmering Substance has it — the line a ribbon with a torn
+// edge, a shadow under it, the paint, streaks of lighter and darker paint drawn along it unmixed, a ridge of gloss on one edge
+// and a dark one on the other; the pools uneven blobs with their own shadow and gloss; the beads of spatter stand on the canvas.
+function _polDrawSkeinBody(ctx,sk,col,alpha,D){
+  const {pts,pools,spat}=sk; const n=pts.length; if(n<2) return;
+  let h=((pts[0][0]*13.7+pts[0][1]*7.3+n*3.1)|0)>>>0; const rn=()=>{ h=(Math.imul(h^(h>>>15),0x2c1b3c6d)+0x9e3779b9)>>>0; return ((h^(h>>>13))>>>0)/4294967296; };
+  const lum=col[0]*0.3+col[1]*0.59+col[2]*0.11, dark=lum<70, light=lum>205;
+  const hi=_polMix(col,[255,252,244],dark?0.42:0.5), lo=_polMix(col,[20,14,10],light?0.28:0.42), sh=_polMix(col,[40,28,18],0.7);
+  const NX=new Array(n), NY=new Array(n), Lx=new Array(n), Ly=new Array(n), Rx=new Array(n), Ry=new Array(n); let wsum=0, jl=0, jr=0;
+  for(let i=0;i<n;i++){ const a=pts[Math.max(0,i-1)], b=pts[Math.min(n-1,i+1)]; let dx=b[0]-a[0], dy=b[1]-a[1]; const l=Math.hypot(dx,dy)||1; dx/=l; dy/=l; NX[i]=-dy; NY[i]=dx;
+    jl+=(rn()-0.5)*0.22; jl*=0.72; jr+=(rn()-0.5)*0.22; jr*=0.72; const w=pts[i][2]; wsum+=w; const end=Math.min(1,(i+0.5)/2.5,(n-i-0.5)/2.5), hw=w*0.5*(0.35+0.65*end);
+    Lx[i]=pts[i][0]+NX[i]*hw*(1+jl); Ly[i]=pts[i][1]+NY[i]*hw*(1+jl); Rx[i]=pts[i][0]-NX[i]*hw*(1+jr); Ry[i]=pts[i][1]-NY[i]*hw*(1+jr); }
+  const wA=wsum/n, thin=wA<D*0.0045;
+  const band=(ox,oy)=>{ ctx.beginPath(); ctx.moveTo(Lx[0]+ox,Ly[0]+oy); for(let i=1;i<n;i++) ctx.lineTo(Lx[i]+ox,Ly[i]+oy); for(let i=n-1;i>=0;i--) ctx.lineTo(Rx[i]+ox,Ry[i]+oy); ctx.closePath(); };
+  const along=(f,i0,i1)=>{ ctx.beginPath(); for(let i=i0;i<=i1;i++){ const x=pts[i][0]+NX[i]*pts[i][2]*f, y=pts[i][1]+NY[i]*pts[i][2]*f; i===i0?ctx.moveTo(x,y):ctx.lineTo(x,y); } ctx.stroke(); };
+  ctx.lineCap='round'; ctx.lineJoin='round';
+  band(wA*0.1+D*0.0012,wA*0.16+D*0.0018); ctx.fillStyle=_polCss(sh,alpha*0.3); ctx.fill();
+  band(0,0); ctx.fillStyle=_polCss(col,alpha); ctx.fill();
+  ctx.strokeStyle=_polCss(col,alpha); ctx.lineWidth=Math.max(0.5,wA*0.5); along(0,0,n-1);   // the core, so a thread never breaks where the ribbon twists
+  if(!thin){
+    const ns=2+Math.floor(rn()*2); for(let k=0;k<ns;k++){ const f=-0.3+0.6*rn(), i0=Math.floor(rn()*n*0.6), i1=Math.min(n-1,i0+6+Math.floor(rn()*n*0.5)); ctx.strokeStyle=_polCss(k%2?lo:hi,alpha*(dark?0.3:0.38)); ctx.lineWidth=Math.max(0.5,wA*(0.07+0.07*rn())); along(f,i0,i1); }   // paint streaked along the line, unmixed
+    ctx.strokeStyle=_polCss(lo,alpha*(light?0.3:0.4)); ctx.lineWidth=Math.max(0.5,wA*0.1); along(-0.4,0,n-1);   // the dark edge
+    ctx.strokeStyle=_polCss(hi,alpha*(dark?0.5:0.7)); ctx.lineWidth=Math.max(0.6,wA*0.12); { let i=0; while(i<n-1){ const j=Math.min(n-1,i+5+Math.floor(rn()*16)); along(0.33,i,j); i=j+1+Math.floor(rn()*3); } }   // the ridge of gloss, broken where the paint ran thin
+  }
+  for(const [x,y,r] of pools) _polBlobBody(ctx,x,y,r,col,alpha,D,true);
+  for(const [x,y,r] of spat){ if(r<D*0.0022){ ctx.fillStyle=_polCss(col,alpha); ctx.beginPath(); ctx.arc(x,y,r,0,6.2832); ctx.fill(); } else _polBlobBody(ctx,x,y,r,col,alpha,D,false); }
+}
+// a pool or a fat drop of enamel: an uneven blob, its shadow under it, a dark lower edge and a gloss on the upper one
+function _polBlobBody(ctx,x,y,r,col,alpha,D,gloss){ if(typeof col==='string'){ const m=col.match(/(\d+)\D+(\d+)\D+(\d+)/); col=m?[+m[1],+m[2],+m[3]]:[20,18,20]; }
+  let h=((x*12.9+y*78.2+r*37.7)|0)>>>0; const rn=()=>{ h=(Math.imul(h^(h>>>15),0x2c1b3c6d)+0x9e3779b9)>>>0; return ((h^(h>>>13))>>>0)/4294967296; };
+  const lum=col[0]*0.3+col[1]*0.59+col[2]*0.11, dark=lum<70, hi=_polMix(col,[255,252,244],dark?0.42:0.5), lo=_polMix(col,[20,14,10],lum>205?0.28:0.42), sh=_polMix(col,[40,28,18],0.7);
+  const m=11, P=[]; for(let s=0;s<m;s++){ const a=s/m*6.2832, rr=r*(0.84+0.32*rn()); P.push([x+Math.cos(a)*rr,y+Math.sin(a)*rr]); }
+  const path=(ox,oy)=>{ ctx.beginPath(); for(let s=0;s<=m;s++){ const p=P[s%m], q=P[(s+1)%m], mx=(p[0]+q[0])/2+ox, my=(p[1]+q[1])/2+oy; s?ctx.quadraticCurveTo(p[0]+ox,p[1]+oy,mx,my):ctx.moveTo(mx,my); } ctx.closePath(); };
+  path(r*0.1+D*0.001,r*0.16+D*0.0015); ctx.fillStyle=_polCss(sh,alpha*0.3); ctx.fill(); path(0,0); ctx.fillStyle=_polCss(col,alpha); ctx.fill();
+  if(gloss && r>D*0.004){ ctx.lineCap='round';   // the gloss: no two alike — where it sits, how long and how strong it is differ from pool to pool, and one in four has none
+    const a0=0.3+0.9*rn(), l0=1.0+1.4*rn(); ctx.strokeStyle=_polCss(lo,alpha*(0.16+0.16*rn())); ctx.lineWidth=Math.max(0.5,r*(0.08+0.08*rn())); ctx.beginPath(); ctx.arc(x,y,r*(0.66+0.1*rn()),a0,a0+l0); ctx.stroke();
+    if(rn()<0.75){ const a1=3.3+0.9*rn(), l1=0.35+0.9*rn(), rr=r*(0.45+0.25*rn()); ctx.strokeStyle=_polCss(hi,alpha*(dark?0.22:0.3)*(0.6+0.8*rn())); ctx.lineWidth=Math.max(0.6,r*(0.07+0.07*rn())); ctx.beginPath(); ctx.ellipse(x,y,rr,rr*(0.8+0.3*rn()),rn()*0.6-0.3,a1,a1+l1); ctx.stroke(); } } }
+// one poured line of even width (the Classic drip, White Light) given the same body: P its points {x,y}, smoothed as the engines stroke them
+function _polLineBody(ctx,P,w,col,alpha,D){ if(typeof col==='string'){ const m=col.match(/(\d+)\D+(\d+)\D+(\d+)/); col=m?[+m[1],+m[2],+m[3]]:[20,18,20]; }
+  const n=P.length; if(n<2) return; const pts=[]; let ax=P[0].x, ay=P[0].y; let h=((ax*3.3+ay*5.1+n)|0)>>>0; const rn=()=>{ h=(Math.imul(h^(h>>>15),0x2c1b3c6d)+0x9e3779b9)>>>0; return ((h^(h>>>13))>>>0)/4294967296; };
+  let wj=0; const put=(x,y)=>{ wj+=(rn()-0.5)*0.16; wj*=0.8; pts.push([x,y,w*(1+wj)]); }; put(ax,ay);
+  for(let i=1;i<n-1;i++){ const cx=P[i].x, cy=P[i].y, bx=(P[i].x+P[i+1].x)/2, by=(P[i].y+P[i+1].y)/2; for(let k=1;k<=5;k++){ const t=k/5, u=1-t; put(u*u*ax+2*u*t*cx+t*t*bx, u*u*ay+2*u*t*cy+t*t*by); } ax=bx; ay=by; }
+  put(P[n-1].x,P[n-1].y); _polDrawSkeinBody(ctx,{pts,pools:[],spat:[]},col,alpha,D); }
 function _polSetup(chords,gc,mode){
   const cn=chords.length, isBW=mode==='bw';
   const ch=computeSongCharacter(chords); const energy=ch?ch.energy:0.5, density=ch?ch.density:0.4, tempo=ch?ch.tempo:0.5, register=ch?ch.register:0.5;
@@ -3243,7 +3282,7 @@ function _pol2Build(ctx,CW,CH,chords,lim,gc,ss,mode,spec){
   const list=spec(S,D,CW,CH);
   list.sort((a,b)=> (Math.floor(a.t*16)-Math.floor(b.t*16)) || (a.layer-b.layer) || (a.t-b.t));
   const n=Math.max(1,Math.ceil(list.length*reveal));
-  for(let i=0;i<n;i++){ const s=list[i]; if(s.f){ s.f(ctx); continue; } const rnd=_polR(s.id*7+90001,ss); rnd(); const sk=_pol2Skein(rnd,s.x,s.y,s.ang,s.len,D,Object.assign({CW,CH},s.o||{})); if(s.relief) _pol2Relief(ctx,sk,s.col,s.alpha,D); else _polDrawSkein(ctx,sk,s.col,s.alpha,s.soft); }
+  for(let i=0;i<n;i++){ const s=list[i]; if(s.f){ s.f(ctx); continue; } const rnd=_polR(s.id*7+90001,ss); rnd(); const sk=_pol2Skein(rnd,s.x,s.y,s.ang,s.len,D,Object.assign({CW,CH},s.o||{})); if(s.relief) _pol2Relief(ctx,sk,s.col,s.alpha,D); else if(s.soft) _polDrawSkein(ctx,sk,s.col,s.alpha,s.soft); else _polDrawSkeinBody(ctx,sk,s.col,s.alpha,D); }
   return S;
 }
 // poured enamel with body: the shadow under it, the paint, the gloss along its ridge
@@ -3671,7 +3710,7 @@ function pollockPhaseWhiteLight(ctx,CW,CH,chords,lim,gc,sessionSeed,mode){
       ctx.quadraticCurveTo(pts[k].x, pts[k].y, m.x, m.y);
     }
     ctx.lineTo(pts[pts.length-1].x, pts[pts.length-1].y);
-    ctx.stroke();
+    _polLineBody(ctx, pts, lineW, col, alpha, Math.min(CW,CH));   // the line as paint with body (29 Nov 2026)
 
     // Beads + occasional satellite splatter.
     const colStr = `rgba(${col[0]|0},${col[1]|0},${col[2]|0},${alpha.toFixed(2)})`;
@@ -3679,10 +3718,9 @@ function pollockPhaseWhiteLight(ctx,CW,CH,chords,lim,gc,sessionSeed,mode){
     for(let b=0;b<beads;b++){
       const idx = Math.floor(rnd()*pts.length);
       const p = pts[idx];
-      ctx.fillStyle = colStr;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, lineW*0.55 + rnd()*lineW*0.6, 0, Math.PI*2);
-      ctx.fill();
+      const _br = lineW*0.55 + rnd()*lineW*0.6;
+      if(_br < Math.min(CW,CH)*0.0035){ ctx.fillStyle = colStr; ctx.beginPath(); ctx.arc(p.x, p.y, _br, 0, Math.PI*2); ctx.fill(); }
+      else _polBlobBody(ctx, p.x, p.y, _br, col, alpha, Math.min(CW,CH), true);
     }
     if(rnd()<0.5){
       for(let b=0;b<3+Math.floor(rnd()*5);b++){
