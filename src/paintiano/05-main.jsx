@@ -1317,7 +1317,7 @@ const _gRows = (m)=> String(m||'').split(/\s*◆\s*/).map(x=>x.trim()).filter(Bo
 // ── The Guide's "More" as pictures (19 Nov 2026): every fact one row, every row a picture. The pictures:
 //   crop:<shot>#<rect>[/<n>:<i>] or crop:<shot>@x,y,w,h — the app's own screen in this language (public/guide/shots/<lang>/,
 //     rects from its m.json; /n:i = the i-th of n equal parts), ~round ~gray ~ban ~gold ~tall; several joined with +
-//   ring:gold,white,plain,gray,12 · chip:<words> · badge:<words> · try:<line>|<line> · icon:<glyph> · n:<number> · dots:<#hex,…>
+//   ring:gold,white,plain,gray,12 · chip:<words> · badge:<words> · try:<line>|<line> · icon:<glyph> · tx:<chip icon> · n:<number> · dots:<#hex,…>
 //   clock · sheet · scan · gi:<gesture> (in a row) · g:<gesture> (a tile; tiles in a row make a grid)
 //   keys (text "key=what | …") · flow:<shot|@picture>,… (a strip of paintings; text "label | …")
 //   hero:<shot>:<y0>-<y1>:<rect>=<pin>,… — the screen itself with numbered pins, across the sheet
@@ -1362,6 +1362,7 @@ const GvPic = ({v, lang, M})=>{ const parts=String(v||'').split('+'), bw=84/part
     if(k==='n') return (<span key={i} style={{minWidth:30,height:30,padding:'0 6px',borderRadius:15,background:_GV_GOLD,color:'#1a1205',fontWeight:800,fontSize:15,display:'flex',alignItems:'center',justifyContent:'center'}}>{a}</span>);
     if(k==='dots') return (<span key={i} style={{display:'flex',flexWrap:'wrap',gap:5,width:62,justifyContent:'center'}}>{a.split(',').map((x,j)=>(<span key={j} style={{width:14,height:14,borderRadius:'50%',background:x}}/>))}</span>);
     if(k==='gi') return (<GvGes key={i} k={a}/>);
+    if(k==='tx') return (<span key={i} style={{width:44,height:44,borderRadius:'50%',background:'linear-gradient(135deg,#f0d78a,#c9a84c)',color:'#fff8e6',display:'flex',alignItems:'center',justifyContent:'center'}}><TxIcon n={a} s={21}/></span>);   // a Studio chip as it looks in the panel (Show)
     if(k==='bin') return (<span key={i} style={{display:'flex',color:'#f0d78a'}}>{_icBin(28)}</span>);   // Clear's button
     if(k==='clock') return (<svg key={i} width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="none" stroke="#e2c477" strokeWidth="2"/><path d="M20 11v9l6 4" stroke="#e2c477" strokeWidth="2" fill="none" strokeLinecap="round"/></svg>);
     if(k==='sheet') return (<svg key={i} width="64" height="50" viewBox="0 0 64 50" aria-hidden="true"><rect x="6" y="20" width="52" height="28" rx="8" fill="rgba(242,238,232,.12)"/><rect x="26" y="24" width="12" height="2.5" rx="1" fill="rgba(242,238,232,.5)"/>{_gvArr(32,4,32,17,'a')}</svg>);
