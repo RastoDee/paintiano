@@ -3486,7 +3486,8 @@ const STUDIO_SHEET_CSS = `
 .pf-app-root .pf-st-sheet .pf-sv-chk{border-bottom:0!important;padding:6px 2px!important;margin-bottom:0!important;color:rgba(242,238,232,.82)!important}
 .pf-app-root .pf-st-mood>div{position:relative}
 .pf-app-root .pf-st-sheet.pf-st-mood>div>div:first-of-type{display:block!important;margin:2px 52px 14px 4px!important}
-.pf-sm-x{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);right:max(14px,env(safe-area-inset-right,0px));width:36px;height:36px;border-radius:50%;border:1px solid rgba(242,238,232,.18);background:rgba(255,255,255,.05);color:#f2eee8;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+/* the mood sheet's Cancel (29 Nov 2026): the word, as on every other sheet — it was a ✕ in a ring. It stays in the top corner: the keyboard is under this sheet */
+.pf-sm-x{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);right:max(16px,env(safe-area-inset-right,0px));height:36px;border:0;background:transparent;color:rgba(242,238,232,.62);font-family:inherit;font-size:calc(var(--pf-read-scale,1) * 14px);font-weight:600;letter-spacing:0;display:flex;align-items:center;justify-content:center;padding:0 2px;cursor:pointer}
 .pf-app-root .pf-st-mood input{height:54px!important;border-radius:27px!important;padding:0 60px 0 20px!important;background:rgba(255,255,255,.06)!important;border:1px solid rgba(242,238,232,.16)!important;font-size:16px!important;transition:border-color .2s, box-shadow .2s}
 .pf-app-root .pf-st-mood input:focus{border-color:rgba(190,140,255,.65)!important;box-shadow:0 0 0 4px rgba(150,100,255,.14)}
 .pf-sm-send{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:0;padding:0;display:flex;align-items:center;justify-content:center;color:#fff;background:linear-gradient(135deg,#b48bff,#7a3ff0);cursor:pointer;transition:opacity .2s}
@@ -23884,7 +23885,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         <div onClick={()=>setShowMoodMenu(false)} className={"pf-recent-overlay pf-mood-overlay pf-picker-mood"+(studioOn?' pf-st-sheet pf-st-top pf-st-mood':'')} style={{position:'fixed',inset:0,background:'rgba(8,6,14,0.92)',zIndex:100000,display:'flex',alignItems:'flex-start',justifyContent:'center',padding:'4vh 16px',backdropFilter:'blur(8px)',WebkitBackdropFilter:'blur(8px)',overflowY:'auto'}}>
           <div onClick={e=>e.stopPropagation()} role="dialog" aria-modal="true" aria-label="select mood" className="pf-recent-dialog pf-mood-dialog" style={{maxWidth:340,width:'100%',background:'rgba(20,18,30,0.92)',border:'1px solid rgba(255,255,255,.06)',borderRadius:24,padding:'22px 18px 16px',display:'flex',flexDirection:'column',maxHeight:'92vh',backdropFilter:'blur(20px)',WebkitBackdropFilter:'blur(20px)'}}>
             <div style={{textAlign:'center',marginBottom:14,letterSpacing:0,color:PF.cream,fontSize:(.78*effScale)+'rem',fontWeight:500,flexShrink:0}}>{_sent(_stripIcon(studioOn ? t('moodHowFeel') : t('selectMood')))}</div>
-            {studioOn && (<button type="button" className="pf-sm-x" onClick={()=>{ setShowMoodMenu(false); _pkBack(); }} aria-label={_sent(t('cancel'))}><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>)}
+            {studioOn && (<button type="button" className="pf-sm-x" onClick={()=>{ setShowMoodMenu(false); _pkBack(); }} >{_sent(t('cancel'))}</button>)}
             {(()=>{
               const moodLocked = aiLockedMode('mood');
               // For Free + moodLocked the input stays fully editable (so the
