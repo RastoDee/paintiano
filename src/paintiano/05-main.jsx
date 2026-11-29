@@ -2879,14 +2879,17 @@ const STUDIO_SKIN_CSS = `
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist-ai .pf-sk-glyph{background:linear-gradient(150deg,#5b3fb0,#1d1830)!important;color:#e9dcff!important}
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist[data-long]{font-size:10px!important;letter-spacing:0!important}
 /* who plays a picture (Scan, ✦ AI, the composers): round discs with the name under them — the painters keep their canvas cards (29 Nov 2026) */
-.pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid:has(.pf-artist-ai) .pf-artist{--d:104px;height:calc(var(--d) + 24px);padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:visible;align-items:flex-end!important;justify-content:center!important;text-align:center;white-space:nowrap!important;font-size:10.5px!important}
+.pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid:has(.pf-artist-ai){--d:min(84px,calc((100vw - 58px) / 4))}
+.pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid:has(.pf-artist-ai)>*{flex:0 0 var(--d)!important;width:var(--d)!important}
+.pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid:has(.pf-artist-ai) .pf-artist{height:calc(var(--d) + 24px);padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:visible;align-items:flex-end!important;justify-content:center!important;text-align:center;white-space:nowrap!important;font-size:10.5px!important}
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid:has(.pf-artist-ai) .pf-artist .pf-sk-face{inset:0 auto auto 0;width:var(--d)!important;height:var(--d)!important;border-radius:50%!important;border:1px solid rgba(255,255,255,.14)!important;box-sizing:border-box}
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid:has(.pf-artist-ai) .pf-artist::after{display:none}
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid:has(.pf-artist-ai) .pf-artist-on{border:0!important;box-shadow:none!important}
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid:has(.pf-artist-ai) .pf-artist-on .pf-sk-face{border:2.5px solid #e9c25a!important;border-radius:50%!important;box-shadow:0 0 18px rgba(233,194,90,.36)!important}
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid:has(.pf-artist-ai) .pf-artist .pf-sk-face.pf-sk-hit{border:2px solid rgba(242,238,232,.85)!important}
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid:has(.pf-artist-ai) .pf-artist>span:not(.pf-sk-face){top:2px!important;left:4px!important}
-@media (max-height:620px){.pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid:has(.pf-artist-ai) .pf-artist{--d:88px}}
+@media (max-height:620px){.pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid:has(.pf-artist-ai){--d:min(76px,calc((100vw - 58px) / 4))}}
+@media (max-width:350px){.pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid:has(.pf-artist-ai) .pf-artist{font-size:9.5px!important}.pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid:has(.pf-artist-ai) .pf-artist[data-long]{font-size:8.2px!important}}
 /* palettes: one row — the open one's name on the left, the five wheels on the right */
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-color-tabs{position:relative;justify-content:flex-end!important;align-items:center!important;gap:8px!important;min-height:44px}
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-color-tabs .pf-tab{position:static!important;flex:0 0 auto!important;width:40px!important}
