@@ -2876,6 +2876,7 @@ const STUDIO_SKIN_CSS = `
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist-on::after{border-radius:0 0 23.5px 23.5px}
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist>span:not(.pf-sk-face){top:7px!important;left:8px!important;right:auto!important;transform:none!important;font-size:10.5px!important;line-height:1.3!important}
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-sk-glyph{font-size:34px}
+.pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist-ai .pf-sk-glyph{background:linear-gradient(150deg,#5b3fb0,#1d1830)!important;color:#e9dcff!important}
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist[data-long]{font-size:10px!important;letter-spacing:0!important}
 /* palettes: one row — the open one's name on the left, the five wheels on the right */
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-color-tabs{position:relative;justify-content:flex-end!important;align-items:center!important;gap:8px!important;min-height:44px}
@@ -21569,14 +21570,16 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                 {/* ✦ SIGNATURE — the picture's own piece (computeImageSignature); lit while it plays */}
                 {imgSig && !(studioFs && _rollable && (ensembleActive || proStatus==='free')) && _isigBtn('left')}
                 {/* the Studio: AI compose sits up here, next to ✦ — not lost at the far end of the row */}
-                {studioFs && (<button type="button" className={'pf-ai-pill'+(_aiOn?' on':'')} disabled={busy||working} aria-pressed={_aiOn} title={aiLocked?(t('aiLockedHint')||'AI is part of Paintiano Pro AI'):(t('imgCompositionHint')!=='imgCompositionHint'?t('imgCompositionHint'):'AI writes a piece from this image')}
-                  onClick={()=>{ if(busy||working) return; if(aiLockedMode('compose')){ setPaywallReason('ai_trial'); return; } if(imgPlayMode!=='compose'){ stopAll(); imgComposeRef.current=false; setAtmoOn(false); setMelodyOn(false); setImgPlayMode('compose'); } }}>
-                  ✦ AI{aiLockedMode('compose') && (<span className="pf-seg-lk" aria-hidden="true">🔒</span>)}</button>)}
               </div>
               <div className="pf-art-grid" style={{display:'grid',gridTemplateColumns:`repeat(${_cols},1fr)`,gap:6,rowGap:8,alignItems:'center'}}>
                 <button key="scan" disabled={working} onClick={_toScan} title={t('imgScanHint')!=='imgScanHint'?t('imgScanHint'):'read the picture as a score'}
                   className={_scanSel?'pf-artist pf-artist-on':'pf-artist'}
                   style={{..._chipBase,cursor:working?'default':'pointer',opacity:working?.5:(_aiOn?.4:1),...chipStyle(_scanSel)}}>{studioFs && _skinGlyph(_dirGlyph(imgDir))}{!studioFs && (_dirGlyph(imgDir)+' ')}{t('imgScan')!=='imgScan'?t('imgScan'):'scan'}</button>
+                {/* the Studio: ✦ AI is one of the answers to "Who plays" — a card next to Scan (29 Nov 2026; it was a pill beside the heading) */}
+                {studioFs && (<button key="ai" type="button" disabled={busy||working} aria-pressed={_aiOn} title={aiLocked?(t('aiLockedHint')||'AI is part of Paintiano Pro AI'):(t('imgCompositionHint')!=='imgCompositionHint'?t('imgCompositionHint'):'AI writes a piece from this image')}
+                  onClick={()=>{ if(busy||working) return; if(aiLockedMode('compose')){ setPaywallReason('ai_trial'); return; } if(imgPlayMode!=='compose'){ stopAll(); imgComposeRef.current=false; setAtmoOn(false); setMelodyOn(false); setImgPlayMode('compose'); } }}
+                  className={_aiOn?'pf-artist pf-artist-on pf-artist-ai':'pf-artist pf-artist-ai'}
+                  style={{..._chipBase,cursor:(busy||working)?'default':'pointer',opacity:(busy||working)?.5:1,...chipStyle(_aiOn)}}>{_skinGlyph('✦')}AI{aiLockedMode('compose') && (<span aria-hidden="true" style={{position:'absolute',top:0,right:'calc(50% - 30px)',width:20,height:20,borderRadius:'50%',background:'rgba(7,6,12,.82)',border:'1px solid rgba(242,238,232,.18)',display:'flex',alignItems:'center',justifyContent:'center',fontSize:11,lineHeight:1,zIndex:2}}>🔒</span>)}</button>)}
                 {_cs.map(c=>{
                   const _crAll = crOn && composerDice;                 // Jam session + 🔀: chips pin / unpin
                   const _cIx = (crOn && (composerStage.length || _crAll)) ? [imgComposer,...composerStage].indexOf(c.k) : -1;
