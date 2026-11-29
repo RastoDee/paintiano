@@ -32993,6 +32993,15 @@ const STUDIO_SKIN_CSS = `
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-sk-glyph{font-size:34px}
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist-ai .pf-sk-glyph{background:linear-gradient(150deg,#5b3fb0,#1d1830)!important;color:#e9dcff!important}
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist[data-long]{font-size:10px!important;letter-spacing:0!important}
+/* who plays a picture (Scan, ✦ AI, the composers): round discs with the name under them — the painters keep their canvas cards (29 Nov 2026) */
+.pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid:has(.pf-artist-ai) .pf-artist{--d:104px;height:calc(var(--d) + 24px);padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:visible;align-items:flex-end!important;justify-content:center!important;text-align:center;white-space:nowrap!important;font-size:10.5px!important}
+.pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid:has(.pf-artist-ai) .pf-artist .pf-sk-face{inset:0 auto auto 0;width:var(--d)!important;height:var(--d)!important;border-radius:50%!important;border:1px solid rgba(255,255,255,.14)!important;box-sizing:border-box}
+.pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid:has(.pf-artist-ai) .pf-artist::after{display:none}
+.pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid:has(.pf-artist-ai) .pf-artist-on{border:0!important;box-shadow:none!important}
+.pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid:has(.pf-artist-ai) .pf-artist-on .pf-sk-face{border:2.5px solid #e9c25a!important;border-radius:50%!important;box-shadow:0 0 18px rgba(233,194,90,.36)!important}
+.pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid:has(.pf-artist-ai) .pf-artist .pf-sk-face.pf-sk-hit{border:2px solid rgba(242,238,232,.85)!important}
+.pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid:has(.pf-artist-ai) .pf-artist>span:not(.pf-sk-face){top:2px!important;left:4px!important}
+@media (max-height:620px){.pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid:has(.pf-artist-ai) .pf-artist{--d:88px}}
 /* palettes: one row — the open one's name on the left, the five wheels on the right */
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-color-tabs{position:relative;justify-content:flex-end!important;align-items:center!important;gap:8px!important;min-height:44px}
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-color-tabs .pf-tab{position:static!important;flex:0 0 auto!important;width:40px!important}
@@ -33944,9 +33953,9 @@ function _cmpFaceNotes(ev){ if(!ev||!ev.length) return null; let ns=[], T=9000;
   for(const lim of [9000,14000,20000]){ T=lim; ns=[]; for(const e of ev){ if(e.startMs>lim) continue; for(const n of (e.n||[])) ns.push([e.startMs|0, n.durMs|0, n.m|0, n.v|0, n.bass?1:0]); if(ns.length>220) break; } if(ns.length>=14) break; }
   return ns.length ? {T, ns} : null; }
 function _cmpFaceDraw(d, gc, tint){ if(!d || typeof document==='undefined') return null;
-  try{ const W=208, H=280, c=document.createElement('canvas'); c.width=W; c.height=H; const g=c.getContext('2d'); const {T,ns}=d; const cx=W/2, cy=H*0.40, R0=20, R1=84;
+  try{ const W=208, H=208, c=document.createElement('canvas'); c.width=W; c.height=H; const g=c.getContext('2d'); const {T,ns}=d; const cx=W/2, cy=H/2, R0=20, R1=88;
     const tr=parseInt(tint.slice(1,3),16), tg=parseInt(tint.slice(3,5),16), tb=parseInt(tint.slice(5,7),16), up=(u)=>'rgb('+Math.round(tr+(255-tr)*u)+','+Math.round(tg+(255-tg)*u)+','+Math.round(tb+(255-tb)*u)+')';
-    const bg=g.createRadialGradient(cx,cy,10,cx,cy,W*0.95); bg.addColorStop(0,up(.10)); bg.addColorStop(.6,tint); bg.addColorStop(1,'#120e1c'); g.fillStyle=bg; g.fillRect(0,0,W,H); g.fillStyle='rgba(0,0,0,.4)'; g.fillRect(0,0,W,H);
+    const bg=g.createRadialGradient(cx,cy,10,cx,cy,W*0.72); bg.addColorStop(0,up(.10)); bg.addColorStop(.6,tint); bg.addColorStop(1,'#120e1c'); g.fillStyle=bg; g.fillRect(0,0,W,H); g.fillStyle='rgba(0,0,0,.4)'; g.fillRect(0,0,W,H);
     let lo=127, hi=0; for(const n of ns){ if(n[2]<lo) lo=n[2]; if(n[2]>hi) hi=n[2]; } const sp=Math.max(12,hi-lo); g.lineCap='round'; g.lineWidth=5.5;
     for(const n of ns){ let col='rgb(232,226,214)'; try{ const q=gc(n[2], n[3]); if(q && q.length>=3){ let r=q[0], gg=q[1], bb=q[2]; const lum=r*.3+gg*.59+bb*.11; if(lum<130){ const u=0.55*(1-lum/130); r+=(255-r)*u; gg+=(255-gg)*u; bb+=(255-bb)*u; } col='rgb('+Math.round(r)+','+Math.round(gg)+','+Math.round(bb)+')'; } }catch(_){}   // dark notes lifted: the card is dark
       const a0=-Math.PI/2+n[0]/T*Math.PI*2, a1=a0+Math.max(.09,Math.min(1.2,n[1]/T*Math.PI*2*0.9)), r=R0+(n[2]-lo)/sp*(R1-R0);
