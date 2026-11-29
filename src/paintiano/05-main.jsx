@@ -2897,6 +2897,7 @@ const STUDIO_SKIN_CSS = `
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-color-tabs .pf-tab{position:static!important;flex:0 0 auto!important;width:40px!important}
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-color-tabs .pf-tab>span:last-child{display:none!important}
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-color-tabs .pf-tab.pf-tab-on>span:last-child{display:block!important;position:absolute;left:2px;top:50%;transform:translateY(-50%);max-width:calc(100% - 250px);font-size:calc(min(var(--pf-read-scale,1),1.15) * 14px);font-weight:700;letter-spacing:0;text-transform:capitalize;color:#f2eee8;text-align:left}
+.pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-color-tabs .pf-tab.pf-tab-on:not(.pf-tab-w)>span:last-child{color:#e9c25a}   /* a gold ring (your choice): its name is gold too — the ring alone is hard to see among the colours (29 Nov 2026) */
 .pf-st-tray .pf-st-bar{opacity:0!important;pointer-events:none!important;transition:opacity .2s}
 .pf-ai-pill{order:-1;position:relative;flex-shrink:0;border:1px solid rgba(169,127,245,.75);background:linear-gradient(135deg,rgba(120,70,200,.32),rgba(60,30,110,.28));color:#e4d2ff;font-family:inherit;font-size:calc(min(var(--pf-read-scale,1),1.2) * 10px);font-weight:700;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;border-radius:12px;padding:4px 10px;cursor:pointer;box-shadow:0 0 14px rgba(160,110,255,.35);-webkit-tap-highlight-color:transparent}
 .pf-ai-pill.on{background:linear-gradient(135deg,#c9a2ff,#7a3ff0);color:#fff;border-color:rgba(220,200,255,.95)}
@@ -21300,12 +21301,12 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                   const isFree = proStatus==='free';
                   const _inSet = setupPalettes.includes(m);
                   const _ghost = false;
-                  const _stPicture = viewMode==='image' && !moodFromImg;   // a picture's palette is its own reading: always as chosen
+                  // a picture's palette is gold / white as a piece's (29 Nov 2026; it was always drawn gold while ↑ still went by the hidden state): the gold one tapped again turns white — ↑ brings a new palette, so other notes of the picture
                   const _palHold = ()=>{ const H=palHoldRef.current; H.fired=true; _stBuzz(12);
                     if(isCustomTab && !isFree){ if(mode!=='custom'){ kontraAutoRef.current=false; setMode('custom'); } setCustomArmed(false); setShowColorPalette(false); _palGoldSet(true); setStPalView(null); setStPalEdit(true); return; }   // hold ✎ Custom: edit it right here
                     setStPalEdit(false); setStPalView(m); };   // hold any other: its notes' colours
                   return (
-                  <button key={m} disabled={dis&&!cockpitEdit} className={mode===m&&!cockpitEdit?'pf-tab pf-tab-on'+((studioFs && !palGold && !_stPicture)?' pf-tab-w':''):'pf-tab'}
+                  <button key={m} disabled={dis&&!cockpitEdit} className={mode===m&&!cockpitEdit?'pf-tab pf-tab-on'+((studioFs && !palGold)?' pf-tab-w':''):'pf-tab'}
                     onPointerDown={(studioFs && !cockpitEdit && !dis) ? ()=>{ const H=palHoldRef.current; H.fired=false; clearTimeout(H.tm); H.tm=setTimeout(()=>{ H.tm=null; _palHold(); }, 480); } : undefined}
                     onPointerUp={()=>{ const H=palHoldRef.current; if(H.tm){ clearTimeout(H.tm); H.tm=null; } }} onPointerLeave={()=>{ const H=palHoldRef.current; if(H.tm){ clearTimeout(H.tm); H.tm=null; } }} onPointerCancel={()=>{ const H=palHoldRef.current; if(H.tm){ clearTimeout(H.tm); H.tm=null; } }}
                     onContextMenu={studioFs ? (e)=>e.preventDefault() : undefined} onClick={()=>{
@@ -21314,7 +21315,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                     if(studioFs){   // the Studio: a tap chooses (gold, ↑ keeps it); the chosen one tapped again turns white (↑ brings new colours); a hold views / edits
                       if(palHoldRef.current.fired){ palHoldRef.current.fired=false; return; }
                       if(stPalView) setStPalView(null);
-                      if(mode===m){ if(!_stPicture) _palGoldSet(!palGoldRef.current); return; }
+                      if(mode===m){ _palGoldSet(!palGoldRef.current); return; }
                       _stepNote('pal'); _palGoldSet(true); setStPalEdit(false); setCustomArmed(false); setShowColorPalette(false);
                       if(canvasRef.current){canvasRef.current.style.opacity='0';}
                       kontraAutoRef.current=false;
