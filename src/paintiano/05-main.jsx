@@ -3277,8 +3277,10 @@ body:has(.pf-pnl-more[aria-expanded="false"]) .pf-pnl-ibs,body:has(.pf-pnl-more[
 .pf-st-tabs2.st{position:fixed;left:50%;top:calc(env(safe-area-inset-top, 0px) + 14px);transform:translateX(-50%);z-index:10001}
 @media (prefers-reduced-motion:reduce){.pf-st-tabs2 button.lit{animation:none}.pf-st-tabs2 button.lit.g::after{animation:none}}
 .pf-st-thumb{position:fixed;right:max(12px, env(safe-area-inset-right, 0px));top:calc(env(safe-area-inset-top, 0px) + 12px);z-index:10001;width:40px;height:40px;padding:0;border-radius:10px;border:1px solid rgba(220,150,255,.6);cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.5);-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:none}
-.pf-st-paused{position:fixed;left:50%;top:50%;z-index:10001;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(10,8,18,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.22);pointer-events:none;animation:pfStPausedIn .18s ease-out}
-.pf-st-paused svg{margin-left:4px}
+/* the paused ▶: a soft white mark with no dark disc, and it fades by itself — the painting stays clean (29 Nov 2026) */
+.pf-st-paused{position:fixed;left:50%;top:50%;z-index:10001;width:56px;height:56px;margin:-28px 0 0 -28px;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;filter:drop-shadow(0 1px 6px rgba(0,0,0,.45));animation:pfStPausedSoft 2.1s ease-out both}
+.pf-st-paused svg{width:40px;height:40px;margin-left:5px}
+@keyframes pfStPausedSoft{0%{opacity:0;transform:scale(.85)}9%{opacity:.78;transform:scale(1)}71%{opacity:.78;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
 .pf-st-play{position:fixed;z-index:10008;width:76px;height:76px;margin:-38px 0 0 -38px;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(10,8,18,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.3);cursor:pointer;animation:pfStPausedIn .18s ease-out;box-shadow:0 4px 24px rgba(0,0,0,.4)}
 .pf-st-play svg{margin-left:4px}
 .pf-st-play:active{transform:scale(.94)}
@@ -3672,8 +3674,9 @@ const STUDIO_HOME_CSS = `
 @media (prefers-reduced-motion: reduce){.pf-sh-poster.go{animation-duration:1.2s}}
 .pf-sh-open{position:absolute;right:12px;top:12px;z-index:6;width:38px;height:38px;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(10,8,18,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.24);color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s}
 .pf-sh-open:active{transform:scale(.9)}
-.pf-sh-paused{position:absolute;left:50%;top:45%;z-index:5;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(10,8,18,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.22);pointer-events:none;animation:pfShPausedIn .18s ease-out}
-.pf-sh-paused svg{margin-left:4px}
+/* For You's paused ▶: the same soft mark as the Studio's (pfStPausedSoft) — no dark disc, fades by itself (29 Nov 2026) */
+.pf-sh-paused{position:absolute;left:50%;top:45%;z-index:5;width:56px;height:56px;margin:-28px 0 0 -28px;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;filter:drop-shadow(0 1px 6px rgba(0,0,0,.45));animation:pfStPausedSoft 2.1s ease-out both}
+.pf-sh-paused svg{width:40px;height:40px;margin-left:5px}
 .pf-sh-mutefl{position:absolute;left:50%;top:50%;z-index:7;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(10,8,18,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.22);color:#fff;pointer-events:none;animation:pfShMuteFl 1s ease-out both}
 @keyframes pfShMuteFl{0%{opacity:0;transform:scale(.72)}16%{opacity:1;transform:scale(1.07)}28%{transform:scale(1)}72%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.96)}}
 /* full screen: only the painting — but the look's name still comes for a moment, as without it (.pf-sh-flash: inspired by …, a Fusion, ✦) */
@@ -3814,7 +3817,7 @@ const STUDIO_HOME_CSS = `
 @keyframes pfFsPress{0%{transform:scale(1)}35%{transform:scale(.985)}100%{transform:scale(1)}}
 .pf-st-home .pf-sh-chip{top:calc(env(safe-area-inset-top,0px) + 64px);left:max(14px,env(safe-area-inset-left,0px))}
 .pf-st-home .pf-sh-mute{top:calc(env(safe-area-inset-top,0px) + 64px);bottom:auto;right:max(14px,env(safe-area-inset-right,0px))}
-.pf-st-home .pf-sh-paused{top:50%;width:76px;height:76px;margin:-38px 0 0 -38px}
+.pf-st-home .pf-sh-paused{top:50%}
 .pf-st-home .pf-sh-tap{top:50%}
 .pf-st-home .pf-sh-prog{bottom:env(safe-area-inset-bottom,0px);z-index:7}
 .pf-st-home .pf-sh-heart{top:50%}
