@@ -3119,7 +3119,7 @@ const STUDIO_FX_CSS = `
 /* the Studio's hints speak here too (28 Nov 2026; before: white bubbles over ♥ and over the title, a dark pill for ↑): ♥ lights gold with "keep it", the title's ring glows with "put your own song in" */
 .pf-st-fav.hint{border-color:rgba(240,215,138,.85);color:#f6dc8c;animation:pfStChgGlow 2s ease-in-out infinite}
 .pf-st-say{position:absolute;left:50%;bottom:calc(100% + 12px);transform:translateX(-50%);display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-size:calc(var(--pf-read-scale,1) * 12px);font-weight:700;letter-spacing:.03em;color:#ffe9a6;text-shadow:0 1px 8px rgba(0,0,0,.85);pointer-events:none;animation:pfStTipIn .45s ease both}   /* the Studio without words: the same gold words over the small ✦ */
-.pf-st-say.cap{display:block;width:max-content;max-width:calc(100vw - 28px);white-space:normal;text-align:center;text-wrap:balance;line-height:1.3;animation:pfStCapSay 5.6s ease both}
+.pf-st-say.cap{bottom:calc(100% + 5px);display:block;width:max-content;max-width:calc(100vw - 28px);white-space:normal;text-align:center;text-wrap:balance;line-height:1.3;animation:pfStCapSay 5.6s ease both}   /* 5px over the title, not 12 (29 Nov 2026): on a tall painting the line stood against the painting's lower edge */
 @keyframes pfStCapSay{0%{opacity:0}8%{opacity:1}90%{opacity:1}100%{opacity:0}}
 .pf-shr-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 10px;margin:4px 2px 8px}
 .pf-shr-h>b{font-weight:700;letter-spacing:-.01em;line-height:1.2;color:#fff}
