@@ -1,3 +1,5 @@
-Novidades na 1.3.1
-• Um novo vídeo de um minuto no Guia mostra como funciona o Paintiano.
-• Corrigido: a escolha do idioma volta a aparecer corretamente e a primeira pintura é pintada no seu tamanho real.
+Novidades da versão 1.4
+• O painel do Estúdio tem um novo visual: os pintores são cartões e os compositores são discos que mostram as suas primeiras notas.
+• A partilha, o microfone e o estado de espírito estão mais claros.
+• Aproxima dois dedos numa pintura para veres o seu Mosaico.
+• Novas pinturas inspiradas em Klee, Pollock e Sam Francis.

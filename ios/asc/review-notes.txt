@@ -1,11 +1,9 @@
 Paintiano turns music into a painting: each piece of music produces its own picture. Painting needs no account or sign-in.
 
-To see every feature at once: Paintiano opens step by step for newcomers, so on a fresh install some parts (Battle among them) appear a little later. To show everything right away: tap "Paintiano" at the top > Guide > "Show me everything now".
+To see every feature at once: Paintiano opens step by step for newcomers, so on a fresh install some parts appear a little later. To show everything right away: tap "Paintiano" at the top > Guide > "Show me everything now".
 
-Battle (the third tab at the top: For You, Studio, Battle - shown after "Show me everything now"):
-Battle is a monthly game for paintings made in Paintiano. Two paintings are shown and a double tap votes for one. Voting needs no account. Only sending your own painting to compete needs a Battle account: a nickname and a password, made inside Battle (no e-mail, no third-party sign-in).
-Until the first round opens on December 1, 2026, visitors without an account see a countdown screen. To see the game now, sign in with the demo account from the sign-in fields: Battle tab > the circle at the top right > Sign in.
-Content from other people in Battle is only paintings made in Paintiano and nicknames (no chat, no free text, no photos):
+Battle: Battle is a monthly game for paintings made in Paintiano (two paintings are shown and a double tap votes for one). It is part of the app but is switched off for now: its first round opens on March 1, 2027, and until then the Battle tab is not shown in the app. Battle was reviewed in versions 1.1 to 1.3. If you would like to see it, tell us and we will switch it on for the review; the demo account from the sign-in fields still works.
+When Battle is on: voting needs no account; only sending your own painting to compete needs a Battle account (a nickname and a password, made inside Battle - no e-mail, no third-party sign-in). Content from other people is only paintings made in Paintiano and nicknames (no chat, no free text, no photos):
 - The rules are shown when an account is made; offensive nicknames are refused.
 - Report: hold a painting > Report / block > Report painting or Report nickname. Reports are looked at within 24 hours; the content can be removed and the account closed.
 - Block: hold a painting > Report / block > Block the author. Their paintings are no longer shown to you.
