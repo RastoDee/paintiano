@@ -47734,6 +47734,11 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   // eslint-disable-next-line react-hooks/exhaustive-deps
   },[studioFs, studioLive, studioHome]);
   const [stChg, setStChg] = useState(null);   // ✦ Change: null | 'music' | 'image' | 'paint' (the tab that is open)
+  // one level back (29 Nov 2026): a picker or the mood sheet opened from the panel remembers the tab it came from — its Cancel / ✕ opens
+  // the panel on that tab again, not the bare painting. Opened from elsewhere (For You's circle), Cancel closes as before.
+  const pkBackRef = useRef(null);
+  const _pkBack = ()=>{ const b=pkBackRef.current; pkBackRef.current=null; if(b && studioOn) setStChg(b); };
+  useEffect(()=>{ if(!pickMode && !showMoodMenu) pkBackRef.current=null; },[pickMode, showMoodMenu]);   // picked something, or closed another way: nothing to go back to
   useEffect(()=>{ if(!stChg) setPnlMore(false); }, [stChg]);   // ⋯ closes with the panel
   // the paused ▶ waits until the painting is back in its place after the panel closes: it was measured at once, while the painting was still
   // small under the panel, and stayed up there — the ▶ jumped between two places (29 Nov 2026). Half a second later it is measured again, at the centre
@@ -52326,7 +52331,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                   <button type="button" className="pf-pk-pl" onClick={()=>{ setPickMode(null); _mineOpen(_img ? 'image' : 'music'); }}><i className="pf-pk-ic h" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></i><span><b>{_img ? _stT('miT') : ts('mymusicTitle',({EN:'My Music',SK:'Moja hudba',DE:'Meine Musik',FR:'Ma musique',ES:'Mi música',PT:'Minha música',zh:'我的音乐',zhTW:'我的音樂',ja:'マイミュージック'})[lang]||'My Music')}</b><small>{_stT('pkMine')}</small></span></button>
                 </div>)}
                 {_mfi && mfiRecent.length>0 && (<div className="pf-pk-rec"><div>{_sent(t('recentAiGenerated')||'Recently AI generated')}</div>{mfiRecent.map((entry)=>(<button key={entry.id} type="button" onClick={()=>{ _mfiRecall(entry); setPickMode(null); }}>{entry.title}</button>))}</div>)}
-                <button type="button" className="pf-pk-x" onClick={()=>setPickMode(null)}>{_sent(t('cancel'))}</button>
+                <button type="button" className="pf-pk-x" onClick={()=>{ setPickMode(null); _pkBack(); }}>{_sent(t('cancel'))}</button>
               </div>); })() : pickMode==='mic' ? (
             <div style={{display:'flex',flexDirection:'column',gap:10}}>
               <button onClick={()=>{
@@ -52788,7 +52793,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
             const _dr = {music:hasMusicDraft, image:hasImageDraft, mfi:hasMfiDraft, mood:hasMoodDraft, compose:hasComposeDraft, mic:hasMicDraft};
             const _back = {music:'.pf-midi', image:'.pf-image', mfi:'[data-pf="mfi"]', mood:'.pf-moodtile', compose:'.pf-compose', mic:'.pf-mic'};
             // a source with a painting waiting (a dot) goes back to it; otherwise it picks something new
-            const _src = (k, go)=>()=>{ setStChg(null); if(_dr[k] && k!==_cur){ _stViaHome(_back[k]); return; } go(); };
+            const _src = (k, go)=>()=>{ pkBackRef.current = (k==='music' || k==='image' || k==='mood' || k==='mfi') ? stChg : null; setStChg(null); if(_dr[k] && k!==_cur){ pkBackRef.current=null; _stViaHome(_back[k]); return; } go(); };
             const IC = {
               music:_sv(<><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></>),
               image:_sv(<><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></>),
@@ -54032,7 +54037,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         <div onClick={()=>setShowMoodMenu(false)} className={"pf-recent-overlay pf-mood-overlay pf-picker-mood"+(studioOn?' pf-st-sheet pf-st-top pf-st-mood':'')} style={{position:'fixed',inset:0,background:'rgba(8,6,14,0.92)',zIndex:100000,display:'flex',alignItems:'flex-start',justifyContent:'center',padding:'4vh 16px',backdropFilter:'blur(8px)',WebkitBackdropFilter:'blur(8px)',overflowY:'auto'}}>
           <div onClick={e=>e.stopPropagation()} role="dialog" aria-modal="true" aria-label="select mood" className="pf-recent-dialog pf-mood-dialog" style={{maxWidth:340,width:'100%',background:'rgba(20,18,30,0.92)',border:'1px solid rgba(255,255,255,.06)',borderRadius:24,padding:'22px 18px 16px',display:'flex',flexDirection:'column',maxHeight:'92vh',backdropFilter:'blur(20px)',WebkitBackdropFilter:'blur(20px)'}}>
             <div style={{textAlign:'center',marginBottom:14,letterSpacing:0,color:PF.cream,fontSize:(.78*effScale)+'rem',fontWeight:500,flexShrink:0}}>{_sent(_stripIcon(studioOn ? t('moodHowFeel') : t('selectMood')))}</div>
-            {studioOn && (<button type="button" className="pf-sm-x" onClick={()=>setShowMoodMenu(false)} aria-label={_sent(t('cancel'))}><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>)}
+            {studioOn && (<button type="button" className="pf-sm-x" onClick={()=>{ setShowMoodMenu(false); _pkBack(); }} aria-label={_sent(t('cancel'))}><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>)}
             {(()=>{
               const moodLocked = aiLockedMode('mood');
               // For Free + moodLocked the input stays fully editable (so the
