@@ -36027,7 +36027,13 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     if(pins.length){
       const room=STAGE_MAX-pins.length;
       const gpool=SHUFFLE_POOL.filter(k=>!pins.includes(k) && (setupArtists.includes(k)||isDailyArtist(k)) && !styleIsLocked(k) && !_fuOut(k));
-      if(room<=0 || !gpool.length){ _fuRollAll(_jamStage()); _fuRollPal(); return; }   // no room for guests: the crossing's variants and palette roll
+      if(room<=0 || !gpool.length){   // no room for guests: the crossing's variants and palette roll
+        // …of the PINNED, seated first when they are not the ones on screen: Fusion back on after a Solo with four gold remembered found the solo's
+        // painter on screen (white, alone) and rolled only its variants — four gold in the tray, none of them in the painting (29 Nov 2026)
+        const st=_jamStage().filter(Boolean);
+        if(!pins.every(k=>st.includes(k)) || (room<=0 && st.some(k=>!pins.includes(k)))){ const ps=pins.slice(0,STAGE_MAX); setNotesMode(false); setStyle(ps[0]); setPainterStage(ps.slice(1)); _fuRollAll(ps); }
+        else _fuRollAll(st);
+        _fuRollPal(); return; }
       const curGuests=painterStage.filter(k=>!pins.includes(k)).join('+');
       let guests=[];
       for(let tries=0; tries<4; tries++){
@@ -37309,7 +37315,11 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     if(crOnRef.current && crPinsRef.current.length){
       const pins=crPinsRef.current.slice(), room=STAGE_MAX-pins.length;
       const gpool=pool.filter(k=>!pins.includes(k));
-      if(room<=0 || !gpool.length) return false;                       // four pinned: nothing to draw
+      if(room<=0 || !gpool.length){                                    // four pinned: nothing to draw —
+        // but the pinned are seated when they are not the ones playing (as for the painters: the Jam back on after a Solo with four gold remembered)
+        const st=[imgComposerRef.current,...composerStageRef.current].filter(Boolean);
+        if(room<=0 && (!pins.every(k=>st.includes(k)) || st.some(k=>!pins.includes(k)))){ const ps=pins.slice(0,STAGE_MAX); setComposerStage(ps.slice(1)); if(ps[0]!==imgComposerRef.current){ _lastComposerRef.current=ps[0]; imgComposerRef.current=ps[0]; setImgComposer(ps[0]); } return true; }
+        return false; }
       const curG=[imgComposerRef.current,...composerStageRef.current].filter(k=>k && !pins.includes(k)).join('+');
       let g=[];
       for(let tries=0; tries<4; tries++){
