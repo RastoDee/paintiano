@@ -2874,6 +2874,7 @@ const STUDIO_SKIN_CSS = `
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist .pf-sk-face{position:absolute;inset:0;z-index:-2;width:100%!important;height:100%!important;border-radius:21px!important;border:0!important;box-shadow:none!important;transform:none!important}
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist::after{content:'';position:absolute;inset:42% 0 0 0;z-index:-1;border-radius:0 0 21px 21px;background:linear-gradient(transparent,rgba(0,0,0,.82));pointer-events:none}
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist-on{border:3px solid #e9c25a!important;box-shadow:none!important}
+.pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist:not(.pf-artist-on):has(.pf-sk-hit){border:2px solid rgba(242,238,232,.85)!important}   /* a drawn (white) painter: a white frame, as the white ring of a disc */
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist-on .pf-sk-face{border-radius:19px!important}
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist-on::after{border-radius:0 0 19px 19px}
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist>span:not(.pf-sk-face){top:7px!important;left:8px!important;right:auto!important;transform:none!important;font-size:10.5px!important;line-height:1.3!important}
@@ -2887,6 +2888,7 @@ const STUDIO_SKIN_CSS = `
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid:has(.pf-artist-ai) .pf-artist .pf-sk-face{inset:0 auto auto 0;width:var(--d)!important;height:var(--d)!important;border-radius:50%!important;border:1px solid rgba(255,255,255,.14)!important;box-sizing:border-box}
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid:has(.pf-artist-ai) .pf-artist::after{display:none}
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid:has(.pf-artist-ai) .pf-artist-on{border:0!important;box-shadow:none!important}
+.pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid:has(.pf-artist-ai) .pf-artist:not(.pf-artist-on):has(.pf-sk-hit){border:0!important}
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid:has(.pf-artist-ai) .pf-artist-on .pf-sk-face{border:2.5px solid #e9c25a!important;border-radius:50%!important;box-shadow:0 0 18px rgba(233,194,90,.36)!important}
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid:has(.pf-artist-ai) .pf-artist .pf-sk-face.pf-sk-hit{border:2px solid rgba(242,238,232,.85)!important}
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid:has(.pf-artist-ai) .pf-artist>span:not(.pf-sk-face){top:2px!important;left:4px!important}
