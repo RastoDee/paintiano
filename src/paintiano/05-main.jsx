@@ -2876,6 +2876,7 @@ const STUDIO_SKIN_CSS = `
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist-on::after{border-radius:0 0 23.5px 23.5px}
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist>span:not(.pf-sk-face){top:7px!important;left:8px!important;right:auto!important;transform:none!important;font-size:10.5px!important;line-height:1.3!important}
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-sk-glyph{font-size:34px}
+.pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist[data-long]{font-size:10px!important;letter-spacing:0!important}
 /* palettes: one row — the open one's name on the left, the five wheels on the right */
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-color-tabs{position:relative;justify-content:flex-end!important;align-items:center!important;gap:8px!important;min-height:44px}
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-color-tabs .pf-tab{position:static!important;flex:0 0 auto!important;width:40px!important}
@@ -3822,6 +3823,17 @@ const STUDIO_HOME_CSS = `
 @media (prefers-reduced-motion: reduce){.pf-st-home .pf-sh-card,.pf-st-home .pf-sh-card .pf-sh-art,.pf-st-home .pf-sh-card .pf-sh-art.pf-sh-in,.pf-st-home .pf-sh-card .pf-sh-art.pf-sh-inl,.pf-st-home .pf-sh-card .pf-sh-art.pf-sh-inr,.pf-st-home .pf-sh-card .pf-sh-art.pf-sh-back{animation:none!important}}
 `;
 const STUDIO_COMP_MONO = {chopin:['Ch','#5a3f8a'],satie:['Sa','#3f7a8a'],gershwin:['Ge','#8a6a3f'],glass:['Gl','#3f8a5e'],vine:['Vi','#8a3f5e'],yiruma:['Yi','#6a8a3f'],bach:['Ba','#8a7a3f'],beethoven:['Be','#3f5a8a'],debussy:['De','#3f8a8a'],rachmaninov:['Ra','#8a3f3f'],einaudi:['Ei','#7a3f8a'],hisaishi:['Hi','#3f8a7a'],mozart:['Mo','#8a5e3f'],schubert:['Sch','#5e8a3f'],tchaikovsky:['Tch','#3f3f8a']};
+// a composer's card: the opening he makes of the open picture — every note a bar (left = the start, higher = a higher note), in the open palette's colours
+function _cmpFaceNotes(ev){ if(!ev||!ev.length) return null; let ns=[], T=9000;
+  for(const lim of [9000,14000,20000]){ T=lim; ns=[]; for(const e of ev){ if(e.startMs>lim) continue; for(const n of (e.n||[])) ns.push([e.startMs|0, n.durMs|0, n.m|0, n.v|0, n.bass?1:0]); if(ns.length>220) break; } if(ns.length>=14) break; }
+  return ns.length ? {T, ns} : null; }
+function _cmpFaceDraw(d, gc, tint){ if(!d || typeof document==='undefined') return null;
+  try{ const W=208, H=280, c=document.createElement('canvas'); c.width=W; c.height=H; const g=c.getContext('2d'); const {T,ns}=d;
+    const bg=g.createLinearGradient(0,0,W,H); bg.addColorStop(0,tint); bg.addColorStop(1,'#15111f'); g.fillStyle=bg; g.fillRect(0,0,W,H); g.fillStyle='rgba(0,0,0,.38)'; g.fillRect(0,0,W,H);
+    let lo=127, hi=0; for(const n of ns){ if(n[2]<lo) lo=n[2]; if(n[2]>hi) hi=n[2]; } const sp=Math.max(12,hi-lo), X=(t)=>12+t/T*(W-24), Y=(m)=>H*0.11+(1-(m-lo)/sp)*H*0.56;
+    for(const n of ns){ const w=Math.max(7,Math.min(46,n[1]/T*(W-24)*0.9)), x=X(n[0]), y=Y(n[2])-3; let col='#e8e2d6'; try{ const q=gc(n[2], n[3]); if(q && q.length>=3){ let r=q[0], gg=q[1], bb=q[2]; const lum=r*.3+gg*.59+bb*.11; if(lum<120){ const u=0.5*(1-lum/120); r+=(255-r)*u; gg+=(255-gg)*u; bb+=(255-bb)*u; } col='rgb('+Math.round(r)+','+Math.round(gg)+','+Math.round(bb)+')'; } }catch(_){}   // dark notes lifted: the card is dark
+      g.globalAlpha=n[4] ? .7 : Math.min(1,.72+n[3]/200); g.fillStyle=col; g.beginPath(); if(g.roundRect) g.roundRect(x,y,Math.min(w,W-10-x),6,3); else g.rect(x,y,Math.min(w,W-10-x),6); g.fill(); }
+    return c.toDataURL('image/png'); }catch(_){ return null; } }
 function _jamPaint(ctx, CW, CH, N, BW, BH, grid, chords, lim, gc, keys, seed, mode, ph, noGround, pxScale){
   _setArtistSeed(seed); _resetCtxState(ctx);
   drawFusionOverlay(ctx, CW, CH, chords, lim, gc, seed, mode, ph, keys, !!noGround);
@@ -12849,6 +12861,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
             : COF;                                     // harmony & bw both read via COF
           try{ _setImgForcedBands((_mosRows|0)||0); }catch(_){}
           const _crKeys0 = [imgComposerRef.current, ...composerStageRef.current].filter(Boolean);
+          try{ cmpKickRef.current && cmpKickRef.current(px,nc,nr,hueTable,startMode,(_mosRows|0)||0); }catch(_){}   // the composers' cards
           const _sf0 = (_crKeys0.length===1 && _soloForm()===1 && _soloHas(_crKeys0[0])) ? COMPOSER_FORMS2[_crKeys0[0]] : null;
           const evts=_composerTimeline((_crKeys0.length>=2)
             ? composeImageCallResponse(px,nc,nr,hueTable,startMode,_crKeys0)
@@ -13001,6 +13014,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       : COF;
     const _atmoBias=(atmoOn&&atmoMood)?{v:atmoMood.v,e:atmoMood.e}:null;
     try{ _setImgForcedBands((pixelRef.current&&pixelRef.current.mosaicBands)||0); }catch(_){}
+    try{ cmpKickRef.current && cmpKickRef.current(px,nc,nr,hueTable,mode,(pixelRef.current&&pixelRef.current.mosaicBands)||0); }catch(_){}   // the composers' cards
     const _crKeys = [imgComposerRef.current, ...composerStageRef.current].filter(Boolean);
     const _sf1 = (_crKeys.length===1 && _soloForm()===1 && _soloHas(_crKeys[0])) ? COMPOSER_FORMS2[_crKeys[0]] : null;
     const _evtsLit = (_crKeys.length>=2)
@@ -16790,6 +16804,14 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   // STUDIO SKIN — each painter's face in the look sheet is THIS song painted by them (_favPaint: the same steps as the
   // canvas), a small picture made one at a time in the background while the sheet is open, kept for the song and palette.
   const [skinThumbs, setSkinThumbs] = useState({});
+  // the composers' cards: each composer's opening of the open picture (his notes; drawn in the open palette's colours)
+  const [cmpNotes, setCmpNotes] = useState({}); const cmpJobRef = useRef(0); const cmpKickRef = useRef(null);
+  cmpKickRef.current = (px,nc,nr,table,cm,bands)=>{ const job=++cmpJobRef.current; if(!studioFs || !px) return; const ks=Object.keys(COMPOSER_ENGINES), out={}; let i=0;
+    const step=()=>{ if(job!==cmpJobRef.current) return; if(i>=ks.length){ setCmpNotes(out); return; } const k=ks[i++];
+      try{ const d=_cmpFaceNotes(composerPreview(k,px,nc,nr,table,cm,bands)); if(d) out[k]=d; }catch(_){}
+      setTimeout(step, 30); };
+    setTimeout(step, 700); };
+  const cmpFaces = useMemo(()=>{ const o={}; for(const k in cmpNotes){ const u=_cmpFaceDraw(cmpNotes[k], gc, (STUDIO_COMP_MONO[k]||[])[1]||'#3a3350'); if(u) o[k]=u; } return o; },[cmpNotes, gc]);
   const skinThumbRef = useRef({ key:'', done:{} });
   // with no piece on (Settings from an empty screen) the faces paint a small built-in phrase — each painter still shows its hand
   const _skinDemo = useMemo(()=> Array.from({length:48},(_,i)=>({ idx:i, startMs:i*320, durQ:1+((i*3)%4)*0.5, recorded:false,
@@ -16901,8 +16923,9 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       style={u ? {backgroundImage:'url('+u+')'} : {background:'linear-gradient(145deg,hsl('+(h%360)+',34%,30%),hsl('+((h+50)%360)+',30%,13%))'}}/>);
   };
   const _skinGlyph = (g)=> <span className="pf-sk-face pf-sk-glyph" aria-hidden="true">{g}</span>;
-  const _skinMono = (k, hit)=>{
+  const _skinMono = (k, hit, roll)=>{
     const d = STUDIO_COMP_MONO[k] || [String(k||'?').slice(0,2), '#3a3350'];
+    if(roll) return (<span className={'pf-sk-face pf-sk-mono pf-sk-roll'+(hit?' pf-sk-hit':'')} aria-hidden="true" style={{background:'url('+roll+') center/cover'}}/>);
     return (<span className={'pf-sk-face pf-sk-mono'+(hit?' pf-sk-hit':'')} aria-hidden="true" style={{background:'linear-gradient(145deg,'+d[1]+',#1d1830)'}}>{d[0]}</span>);
   };
   // one tap = pause / play, two taps within 300 ms = ♥
@@ -21575,8 +21598,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                           _stepNote('comp'); setComposerDice(false); _lastComposerRef.current=c.k; imgComposerRef.current=c.k; setImgComposer(c.k); return; }
                         if(!_aiOn && imgComposer===c.k && !composerStage.length){ _toScan(); return; }   // the chosen one tapped again → back to SCAN (an artist → Mosaic)
                         _lastComposerRef.current=c.k; imgComposerRef.current=c.k; setImgComposer(c.k); }}
-                      className={sel?'pf-artist pf-artist-on':'pf-artist'}
-                      data-fu={(studioFs && crOn && (sel || _cIx>=0)) ? 1 : undefined} style={{..._chipBase,order:(studioFs && crOn && (sel || _cIx>=0)) ? -100+Math.max(_cIx,0) : undefined,cursor:locked?'default':'pointer',opacity:locked?.5:(_aiOn?.4:1),...(sel?{background:PF.card2,border:'1px solid '+(_cPinned?'rgba(240,192,64,.8)':'rgba(201,168,76,.4)'),color:'rgba(220,180,90,.98)',boxShadow:_cPinned?'0 0 10px rgba(240,192,64,.18)':'none'}:chipStyle(false)),...((_cGuest || _cWhite)?{border:'1px solid rgba(242,238,232,.7)',boxShadow:'0 0 0 1px rgba(242,238,232,.25)'}:{})}}>{studioFs && _skinMono(c.k, _cGuest || _cWhite)}{c.n}{composerIsLocked(c.k) && (<span aria-hidden="true" style={{position:'absolute',top:0,right:'calc(50% - 30px)',width:20,height:20,borderRadius:'50%',background:'rgba(7,6,12,.82)',border:'1px solid rgba(242,238,232,.18)',display:'flex',alignItems:'center',justifyContent:'center',fontSize:11,lineHeight:1,zIndex:2}}>🔒</span>)}{isDailyComposer(c.k) && (<span onClick={openDailyInfo} role="button" title={ts('dailyTitle','Artist of the day')} style={{position:'absolute',top:-7,left:'50%',transform:'translateX(-50%)',fontSize:(.36*effScale)+'rem',fontWeight:700,letterSpacing:'.12em',padding:'1px 6px',borderRadius:9,background:'linear-gradient(180deg,#f0d78a,#c9a84c)',color:'#1a1408',whiteSpace:'nowrap',lineHeight:1.3,cursor:'pointer'}}>✦ {ts('dailyBadge','today')}</span>)}{_inSigC && !isDailyComposer(c.k) && (<span title={_sigT('label')} aria-hidden="true" style={{position:'absolute',top:-7,left:'50%',transform:'translateX(-50%)',fontSize:(.36*effScale)+'rem',fontWeight:700,padding:'1px 7px',borderRadius:9,background:'linear-gradient(180deg,#f0d78a,#c9a84c)',color:'#1a1408',whiteSpace:'nowrap',lineHeight:1.3,pointerEvents:'none'}}>✦</span>)}{_stageBadge(_cIx, ['1','2','3','4','5'], _crAll ? (_cPinned ? 'pin' : 'guest') : undefined)}{proStatus==='free' && tasteCKey===c.k && !isDailyComposer(c.k) && (<span onClick={openTasteInfo('comp')} role="button" title={_stT('tasteT')} style={{position:'absolute',top:-7,left:'50%',transform:'translateX(-50%)',fontSize:(.36*effScale)+'rem',fontWeight:700,letterSpacing:'.12em',padding:'1px 6px',borderRadius:9,background:'linear-gradient(180deg,#f0d78a,#c9a84c)',color:'#1a1408',whiteSpace:'nowrap',lineHeight:1.3,cursor:'pointer',textTransform:'uppercase',zIndex:3}}>🔓 {_stT('tasteBadge')}</span>)}</button></Fragment>
+                      className={sel?'pf-artist pf-artist-on':'pf-artist'} data-long={String(c.n||'').length>10 ? 1 : undefined}
+                      data-fu={(studioFs && crOn && (sel || _cIx>=0)) ? 1 : undefined} style={{..._chipBase,order:(studioFs && crOn && (sel || _cIx>=0)) ? -100+Math.max(_cIx,0) : undefined,cursor:locked?'default':'pointer',opacity:locked?.5:(_aiOn?.4:1),...(sel?{background:PF.card2,border:'1px solid '+(_cPinned?'rgba(240,192,64,.8)':'rgba(201,168,76,.4)'),color:'rgba(220,180,90,.98)',boxShadow:_cPinned?'0 0 10px rgba(240,192,64,.18)':'none'}:chipStyle(false)),...((_cGuest || _cWhite)?{border:'1px solid rgba(242,238,232,.7)',boxShadow:'0 0 0 1px rgba(242,238,232,.25)'}:{})}}>{studioFs && _skinMono(c.k, _cGuest || _cWhite, cmpFaces[c.k])}{c.n}{composerIsLocked(c.k) && (<span aria-hidden="true" style={{position:'absolute',top:0,right:'calc(50% - 30px)',width:20,height:20,borderRadius:'50%',background:'rgba(7,6,12,.82)',border:'1px solid rgba(242,238,232,.18)',display:'flex',alignItems:'center',justifyContent:'center',fontSize:11,lineHeight:1,zIndex:2}}>🔒</span>)}{isDailyComposer(c.k) && (<span onClick={openDailyInfo} role="button" title={ts('dailyTitle','Artist of the day')} style={{position:'absolute',top:-7,left:'50%',transform:'translateX(-50%)',fontSize:(.36*effScale)+'rem',fontWeight:700,letterSpacing:'.12em',padding:'1px 6px',borderRadius:9,background:'linear-gradient(180deg,#f0d78a,#c9a84c)',color:'#1a1408',whiteSpace:'nowrap',lineHeight:1.3,cursor:'pointer'}}>✦ {ts('dailyBadge','today')}</span>)}{_inSigC && !isDailyComposer(c.k) && (<span title={_sigT('label')} aria-hidden="true" style={{position:'absolute',top:-7,left:'50%',transform:'translateX(-50%)',fontSize:(.36*effScale)+'rem',fontWeight:700,padding:'1px 7px',borderRadius:9,background:'linear-gradient(180deg,#f0d78a,#c9a84c)',color:'#1a1408',whiteSpace:'nowrap',lineHeight:1.3,pointerEvents:'none'}}>✦</span>)}{_stageBadge(_cIx, ['1','2','3','4','5'], _crAll ? (_cPinned ? 'pin' : 'guest') : undefined)}{proStatus==='free' && tasteCKey===c.k && !isDailyComposer(c.k) && (<span onClick={openTasteInfo('comp')} role="button" title={_stT('tasteT')} style={{position:'absolute',top:-7,left:'50%',transform:'translateX(-50%)',fontSize:(.36*effScale)+'rem',fontWeight:700,letterSpacing:'.12em',padding:'1px 6px',borderRadius:9,background:'linear-gradient(180deg,#f0d78a,#c9a84c)',color:'#1a1408',whiteSpace:'nowrap',lineHeight:1.3,cursor:'pointer',textTransform:'uppercase',zIndex:3}}>🔓 {_stT('tasteBadge')}</span>)}</button></Fragment>
                   );
                 })}
               </div>
