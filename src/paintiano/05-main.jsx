@@ -6110,7 +6110,9 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         diceBagRef.current = combos;
       }
       // the bag holds every painter in every variant, so one painter can come twice in a row: ↑ then takes the next one of another painter
-      let _bi=0; if(other===true){ const _cur=(((shuffleArtistIndex|0)%poolLen)+poolLen)%poolLen; _bi=diceBagRef.current.findIndex(c=>(c.a|0)!==_cur); if(_bi<0) _bi=0; }
+      const _cur=(((shuffleArtistIndex|0)%poolLen)+poolLen)%poolLen;
+      let _bi=0; if(other===true){ _bi=diceBagRef.current.findIndex(c=>(c.a|0)!==_cur); if(_bi<0) _bi=0; }
+      else { _bi=diceBagRef.current.findIndex(c=>!((c.a|0)===_cur && (c.v|0)===(shufVariant|0))); if(_bi<0) _bi=0; }   // never the very painting on screen (30 Nov 2026: a first ↑ drew it again and nothing changed)
       const next = diceBagRef.current.splice(_bi,1)[0] || {a:0,v:0};
       if(notesMode) setNotesMode(false);   // a drawn Mosaic is the Mosaic (Notes is its own stop, or ←)
       // shuffleStyle reads ((basePick + shuffleArtistIndex) % poolLen). Set the
