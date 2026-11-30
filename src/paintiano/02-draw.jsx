@@ -19767,7 +19767,7 @@ const _FU_SYN_TRAIT={pop:{outline:1,ticks:.3,pack:1},hokusai:{outline:.7,taper:1
 //    guitar; Kandinsky paints with his halo
 //  · Collage: translucent veils never pile into mud; the Mural lends its black
 //    figures and pours, not bands; Alma Thomas lays her dabs in columns
-const _FU_RV_NOW=5;   // 5: the Synthesis is the first hand again (see RULES 5, above drawFusionOverlay); the Collage as composed under rules 4, Genesis as under rules 3
+const _FU_RV_NOW=6;   // 6: the Collage is cut from the members' own paintings (see RULES 6, above drawFusionOverlay); 5: the Synthesis is the first hand again (RULES 5); Genesis as under rules 3
 // the genes a variant lends a crossing under rules 3, where they differ (slot → overrides)
 const ARTIST_VARIANTS_R3={
   pollock:{0:{mark:{arc:.45,drip:.35,splat:.2}}},   // the Mural: black figures curling, poured colour — its bands read as stripes beside a partner
@@ -21759,11 +21759,180 @@ function _fuSynth5(ctx, CW, CH, chords, lim, gc, ss, mode, F0, noGround){
   for(const l of K.lay) ctx.drawImage(l.can,0,0,CW,CH);
   line(K.pos); _setCurE(0.5);
 }
+// ═══ RULES 6 (30 Nov 2026) — THE COLLAGE: CUT FROM THEIR OWN PAINTINGS ═══════
+// A Collage is what the word says: paper cut out and laid down. Every member paints
+// the whole piece his own way — his real painting, the one his solo shows — and the
+// Collage is cut from those paintings: a few large cut-outs and smaller ones (sized
+// down the golden ratio, the largest on a golden point of the canvas), laid over the
+// FIRST member's painting. That one is the ground, and it is painted on live as the
+// piece plays; the cut-outs are laid on it one by one, the large ones first, each on
+// the strongest chord of its stretch. Every cut-out throws the shadow of a sheet of
+// paper on what lies under it. A cut is taken where a painting has the most going on
+// and the least bare ground; a window of bare ground only is not cut at all.
+//   _fu6Plan     the layout — geometry only, no pixels
+//   _fu6Own      a member's own painting of the piece (his real engine)
+//   _fu6Look     reads that painting once: where it is busy, where it is bare
+//   _fu6Cut      the windows of his painting his cut-outs are taken from
+//   _fu6Boom     Lichtenstein's explosion, when he is one of them (see _fu6Plan)
+//   _fuCollage6  paints: the ground live; a member's sheet when his first cut-out is
+//                due (a painting takes its time, so they come one by one); the cut-outs
+//   (the 'bands' of one guest are thin strips right across the canvas, all lying the same way)
+// The plan and the cuts are kept apart from the pixels (_FU6_PLANS): the poster and the
+// vector export of a Collage seen on screen are cut exactly where the screen's was. In the
+// vector export the ground is vectors and the cut-outs are laid in as sharp sheets (a painting
+// cut through an outline cannot be told in vectors: the painters clip their own shapes).
+const _FU6_TIERS=[1,2,3,4], _FU6_BORN=[0.02,0.09,0.16,0.26,0.36,0.46,0.56,0.66,0.76,0.86], _FU6_R0=0.37, _FU6_BARE=0.75, _FU6_BAND=0.35, _FU6_FLAT=[1.6,3.2];
+const _FU6_PLANS=new Map(), _FU6_KEEP=[];
+function _fu6Can(w,h){ const c=(typeof document!=='undefined') ? document.createElement('canvas') : new OffscreenCanvas(1,1); c.width=Math.max(1,w|0); c.height=Math.max(1,h|0); return c; }
+// how many pixels a member's sheet may have (a phone's browser holds far less canvas than a desktop's)
+function _fu6Budget(){ try{ const ua=(typeof navigator!=='undefined' && navigator.userAgent)||''; if(/iPad|iPhone|iPod|Android/.test(ua) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1)) return 9e6; }catch(_){} return 24e6; }
+function _fu6Plan(chords, CW, CH, ss, nm, keys){
+  const R=_fgRng((ss|0)^0x6c0a11a6), S=Math.min(CW,CH), PHI=1.618034, n=chords.length;
+  const G=[[.382,.382],[.618,.382],[.618,.618],[.382,.618]], h0=(R()*4)|0;
+  // every member cuts his own way: sheets (golden rectangles), discs, many-cornered scraps — and one of the guests may cut bands across the whole canvas
+  const fam=['rect','disc','poly']; for(let i=2;i>0;i--){ const j=(R()*(i+1))|0, t=fam[i]; fam[i]=fam[j]; fam[j]=t; }
+  const kinds=[]; for(let i=0;i<nm;i++) kinds.push(fam[i%3]);
+  const bandM=(()=>{ const a=R(), b=R(); return (nm>=2 && a<0.7) ? 1+((b*(nm-1))|0) : -1; })(), bandH=(R(), CW<=CH);   // one guest may also cut thin bands right across the canvas — across its SHORT side (a band down the long side is a bar), so all lie the same way and none cross
+  const oth=[]; for(let i=1;i<nm;i++) oth.push(i); if(!oth.length) oth.push(0);
+  const P=[]; let k=0;
+  for(let t=0;t<_FU6_TIERS.length;t++){ const r=_FU6_R0*S/Math.pow(PHI,0.85*t);
+    for(let j=0;j<_FU6_TIERS[t];j++){
+      // the large cut-outs are the guests' (the first member is the ground under them); in the small ones he comes back
+      const m=t<2 ? oth[k%oth.length] : (nm>1 ? (k+1)%nm : 0); k++;
+      let x, y;
+      if(t===0){ x=G[h0][0]*CW; y=G[h0][1]*CH; }
+      else if(t===1){ const u=R(), g=G[(h0+(j===0 ? 2 : (u<.5 ? 1 : 3)))%4]; x=(0.5+(g[0]-0.5)*1.55)*CW; y=(0.5+(g[1]-0.5)*1.55)*CH; }
+      else { let best=null; const up=P.filter(q=>q.t<t && (m!==0 || q.m!==0));   // on the rim of a larger one, where there is room — the first member's own scraps ON a guest's cut-out (on his own painting they would say nothing)
+        for(let c=0;c<14;c++){ const par=up[(R()*up.length)|0], a=R()*6.2832, u=R(), dd=par.r*(m===0 && nm>1 ? 0.15+u*0.55 : 0.75+u*0.5), cx=par.x+Math.cos(a)*dd, cy=par.y+Math.sin(a)*dd;
+          if(!(cx>-0.05*CW && cx<1.05*CW && cy>-0.05*CH && cy<1.05*CH)) continue;
+          let sc=1.1; for(const q of P){ if(q.t>=t-1){ const d=Math.hypot(cx-q.x,cy-q.y)/(q.r+r); if(d<sc) sc=d; } }
+          sc-=0.25*Math.hypot(cx/CW-0.5, cy/CH-0.5);
+          if(!best || sc>best[0]) best=[sc,cx,cy]; }
+        if(best){ x=best[1]; y=best[2]; } else { x=R()*CW; y=R()*CH; } }
+      const kind=(m===bandM && t>=3) ? 'strip' : kinds[m], u1=R(), u2=R(), u3=R(), u4=R(); let w, h, rot=0, pts=null;   // bands are thin: the smallest cut-outs only
+      if(kind==='rect'){ if(u1<.5){ w=r*1.9; h=r*1.9/PHI; } else { w=r*1.9/PHI; h=r*1.9; } rot=(u2-.5)*0.28; }
+      else if(kind==='strip'){ if(bandH){ w=CW; h=r*0.62; x=CW/2; } else { w=r*0.62; h=CH; y=CH/2; } rot=(u2-.5)*0.07; }
+      else { w=h=r*1.75; if(kind==='poly'){ const kk=5+((u1*3)|0), a0=u3*6.2832, Rp=_fgRng(((ss|0)^0x51ed270b)+k*7919); pts=[]; for(let q=0;q<kk;q++){ const a=a0+q/kk*6.2832, f=0.82+Rp()*0.18; pts.push([Math.cos(a)*w/2*f, Math.sin(a)*h/2*f]); } rot=(u2-.5)*0.28; } }
+      w=Math.max(12,Math.min(w,CW)); h=Math.max(12,Math.min(h,CH));
+      P.push({t,r,x,y,m,kind,w,h,rot,pts,born:0,sx:0,sy:0,sw:w,sh:h,skip:false}); } }
+  // each is born on the strongest chord of its stretch, the large ones first
+  const loud=(c)=>{ if(!c) return 0; const ns=c.n||c.notes||[]; let v=0; for(const q of ns) v+=(q && q.v!==undefined ? q.v : 80); return v; };
+  P.forEach((p,i)=>{ const f=_FU6_BORN[i%_FU6_BORN.length], a=Math.min(n-1,Math.floor(n*f)), b=Math.min(n-1,Math.floor(n*(f+0.06))); let bi=a, bv=-1; for(let q=a;q<=b;q++){ const v=loud(chords[q]); if(v>bv){ bv=v; bi=q; } } p.born=bi; });
+  // Lichtenstein among them: his explosion is laid in as well — a form of his own that none of his paintings holds as a whole any
+  // more, kept in the fusions on purpose. It bursts on the loudest chord of the piece's middle, on the rim of the largest cut-out.
+  let boom=null;
+  if((keys||[]).indexOf('lichtenstein')>=0){ const a=Math.floor(n*0.3), b=Math.max(a,Math.min(n-1,Math.floor(n*0.7))); let bi=a, bv=-1; for(let q=a;q<=b;q++){ const v=loud(chords[q]); if(v>bv){ bv=v; bi=q; } }
+    const h=P[0], sz=0.105*S; let best=null;
+    for(let c=0;c<14;c++){ const a2=R()*6.2832, dd=h.r*(0.8+R()*0.35), cx=h.x+Math.cos(a2)*dd, cy=h.y+Math.sin(a2)*dd; if(!(cx>sz*1.2 && cx<CW-sz*1.2 && cy>sz*1.2 && cy<CH-sz*1.2)) continue;
+      let sc=1.1; for(const q of P){ if(q.t>=1){ const d=Math.hypot(cx-q.x,cy-q.y)/(q.r+sz); if(d<sc) sc=d; } } if(!best || sc>best[0]) best=[sc,cx,cy]; }
+    const ns=(chords[bi] && (chords[bi].n||chords[bi].notes))||[], m0=(ns[0] && ns[0].m!==undefined) ? ns[0].m : 60, m1=(ns.length>1 && ns[1].m!==undefined) ? ns[1].m : m0+7;
+    boom={x:best ? best[1] : h.x, y:best ? best[2] : h.y, s:sz, born:bi, pc:((Math.round(m0)%12)+12)%12, pc2:((Math.round(m1)%12)+12)%12, rot:(R()-.5)*0.4}; }
+  return {P, cut:new Array(nm).fill(false), boom};
+}
+// a member's own painting of the piece up to chord lim, on g (in the canvas's own units). bare: no ground under it (the transparent export)
+function _fu6Own(g, k, CW, CH, chords, lim, gc, seed, mode, ph, bare){
+  if(!bare){ g.fillStyle = k==='pollock' ? '#f2ede0' : '#04040a'; g.fillRect(0,0,CW,CH); }
+  const sS=_artistSeed, sE=_curE, sN=_noBg;
+  g.save();
+  try{ _setArtistSeed(seed); _setCurE(0.5); _noBg=!!bare; _resetCtxState(g);
+    if(k==='mosaic' || k==='notes'){   // the Mosaic among them: the piece in its cells, row by row
+      const n=chords.length, cols=Math.max(2,Math.round(Math.sqrt(Math.max(1,n)*CW/CH))), rows=Math.max(1,Math.ceil(n/cols)), BW=CW/cols, BH=CH/rows;
+      for(let i=0;i<Math.min(n,lim|0);i++){ const c=chords[i]; if(!c || !c.n || !c.n.length) continue; _setCurE(typeof c._E==='number' ? c._E : 0.5); drawBlock(g,(i%cols)*BW,Math.floor(i/cols)*BH,c.n,gc,BW,BH,k==='notes' ? 'notes' : null); } }
+    else _fuRealOverlay(k, g, CW, CH, chords, lim|0, gc, seed, mode, ph|0);
+  } finally { _setArtistSeed(sS); _setCurE(sE); _noBg=sN; g.restore(); _resetCtxState(g); }
+}
+// where a painting is busy (E: edges and colour) and where it is its own bare ground (B), as running sums over a small copy of it
+function _fu6Look(src, CW, CH){
+  const f=120/Math.max(CW,CH), aw=Math.max(16,Math.round(CW*f)), ah=Math.max(16,Math.round(CH*f));
+  const c=_fu6Can(aw,ah), g=c.getContext('2d',{willReadFrequently:true}); g.drawImage(src,0,0,aw,ah); const d=g.getImageData(0,0,aw,ah).data;
+  const N=aw*ah, lum=new Float32Array(N), cnt=new Map();
+  for(let i=0,p=0;i<N;i++,p+=4){ lum[i]=(d[p]+d[p+1]+d[p+2])/3; const q=((d[p]/24)|0)*400+((d[p+1]/24)|0)*20+((d[p+2]/24)|0); cnt.set(q,(cnt.get(q)||0)+1); }
+  let md=0, mc=-1; for(const [q,v] of cnt) if(v>mc){ mc=v; md=q; }
+  let gr=0, gg=0, gb=0, gn=0; for(let i=0,p=0;i<N;i++,p+=4){ if(((d[p]/24)|0)*400+((d[p+1]/24)|0)*20+((d[p+2]/24)|0)===md){ gr+=d[p]; gg+=d[p+1]; gb+=d[p+2]; gn++; } } gr/=gn||1; gg/=gn||1; gb/=gn||1;
+  const W1=aw+1, E=new Float64Array(W1*(ah+1)), B=new Float64Array(W1*(ah+1)), D=new Float64Array(W1*(ah+1));
+  for(let y=0;y<ah;y++){ let re=0, rb=0, rd=0; for(let x=0;x<aw;x++){ const i=y*aw+x, p=i*4;
+      const gx=lum[y*aw+Math.min(aw-1,x+1)]-lum[y*aw+Math.max(0,x-1)], gy=lum[Math.min(ah-1,y+1)*aw+x]-lum[Math.max(0,y-1)*aw+x];
+      const ed=Math.hypot(gx,gy)/2; rd+=ed; re+=ed+0.35*(Math.max(d[p],d[p+1],d[p+2])-Math.min(d[p],d[p+1],d[p+2]));
+      rb+=(Math.abs(d[p]-gr)+Math.abs(d[p+1]-gg)+Math.abs(d[p+2]-gb)<54) ? 1 : 0;
+      E[(y+1)*W1+x+1]=E[y*W1+x+1]+re; B[(y+1)*W1+x+1]=B[y*W1+x+1]+rb; D[(y+1)*W1+x+1]=D[y*W1+x+1]+rd; } }
+  c.width=1; c.height=1;
+  return {aw,ah,f,E,B,D,W1};
+}
+function _fu6Cut(plan, m, A, CW, CH){
+  const used=[], box=(I,x,y,w,h)=>I[(y+h)*A.W1+x+w]-I[y*A.W1+x+w]-I[(y+h)*A.W1+x]+I[y*A.W1+x];
+  const find=(bw,bh)=>{ const w=Math.max(1,Math.min(A.aw,Math.round(bw*A.f))), h=Math.max(1,Math.min(A.ah,Math.round(bh*A.f))); let best=null;
+    for(let y=0;y<=A.ah-h;y+=2) for(let x=0;x<=A.aw-w;x+=2){ const bare=box(A.B,x,y,w,h)/(w*h); let s=box(A.E,x,y,w,h)/(w*h)*(1-0.85*bare);
+      for(const u of used){ const ox=Math.max(0,Math.min(x+w,u[0]+u[2])-Math.max(x,u[0])), oy=Math.max(0,Math.min(y+h,u[1]+u[3])-Math.max(y,u[1])); s-=0.9*s*(ox*oy)/(w*h); }   // not the same place twice
+      if(!best || s>best[0]) best=[s,x,y,bare,w,h]; }
+    return best; };
+  for(const p of plan.P){ if(p.m!==m) continue;
+    let bw=Math.min(CW,p.w), bh=Math.min(CH,p.h), best=find(bw,bh);
+    if(p.kind==='strip' && best[3]>_FU6_BAND){   // a band of mostly bare ground is a bar across the picture: he cuts a sheet there instead
+      p.kind='rect'; if(p.w>=p.h){ p.w=Math.min(CW,p.r*1.9); p.h=Math.min(CH,p.r*1.9/1.618034); } else { p.w=Math.min(CW,p.r*1.9/1.618034); p.h=Math.min(CH,p.r*1.9); } p.rot*=4;
+      bw=p.w; bh=p.h; best=find(bw,bh); }
+    used.push([best[1],best[2],best[4],best[5]]);
+    p.sw=bw; p.sh=bh; p.sx=Math.max(0,Math.min(CW-bw,best[1]/A.f)); p.sy=Math.max(0,Math.min(CH-bh,best[2]/A.f));
+    p.skip=(best[3]>_FU6_BARE && p.t>=1) || (p.t>=2 && box(A.D,best[1],best[2],best[4],best[5])/(best[4]*best[5])<(m===0 ? _FU6_FLAT[1] : _FU6_FLAT[0])); }   // nothing but his bare ground left to cut — or a small scrap of one flat colour, which says nothing (least of all the first member's, laid on his own painting)
+  plan.cut[m]=true;
+}
+// a cut-out's outline around its middle; a band reaches over both edges of the canvas
+function _fu6Dim(p){ return p.kind==='strip' ? [p.w*1.08, p.h*1.08] : [p.w, p.h]; }
+function _fu6Path(g, p, dw, dh){ g.beginPath();
+  if(p.kind==='disc') g.arc(0,0,dw/2,0,6.2832);
+  else if(p.kind==='poly'){ for(let i=0;i<p.pts.length;i++){ const t=p.pts[i]; if(i) g.lineTo(t[0],t[1]); else g.moveTo(t[0],t[1]); } g.closePath(); }
+  else g.rect(-dw/2,-dh/2,dw,dh); }
+// the cut-out on its own small sheet, the paper's shadow under it (src: its painter's whole painting at scale q)
+function _fu6Patch(src, p, q){
+  const [dw,dh]=_fu6Dim(p), sh=5+p.r*0.03, ox=4+p.r*0.02, oy=6+p.r*0.03, pad=Math.ceil(sh*2+oy+2);
+  const c=_fu6Can(Math.ceil((dw+2*pad)*q), Math.ceil((dh+2*pad)*q)), g=c.getContext('2d'); g.setTransform(q,0,0,q,0,0); g.translate(pad+dw/2, pad+dh/2);
+  g.save(); g.shadowColor='rgba(8,6,12,.5)'; g.shadowBlur=sh*q; g.shadowOffsetX=ox*q; g.shadowOffsetY=oy*q; g.fillStyle='#0a080e'; _fu6Path(g,p,dw,dh); g.fill(); g.restore();
+  g.save(); _fu6Path(g,p,dw,dh); g.clip(); g.drawImage(src, p.sx*q, p.sy*q, p.sw*q, p.sh*q, -dw/2, -dh/2, dw, dh); g.restore();
+  return {can:c, dw, dh, pad};
+}
+// Lichtenstein's explosion on its own small sheet, the paper's shadow under it (painted as the fusions always painted it: his form, his dot screen, his colours)
+function _fu6Boom(b, chords, gc, mode, F, ss, CW, CH, q){
+  const A=_kd2Analyze(chords,gc,mode); if(!A || !A.cn) return null;
+  const D=Math.min(CW,CH), P0=_fgColour('lichtenstein',A,mode==='bw'), PAL=Object.assign({},P0,{ground:_fuPig3(P0.ground), c:(c,u)=>_fuPig3(P0.c(c,u))});
+  const W=2*(Math.ceil(b.s*2.1)+16), t=_fu6Can(Math.ceil(W*q),Math.ceil(W*q)), g=t.getContext('2d'); g.setTransform(q,0,0,q,0,0);
+  _fgItem(g, {PAL, hand:_FG_HAND.raster||_FG_HAND.flat, hand2:null, A, D, form:{lcboom:1}, Fm:Object.assign({},F,{edge:0,alpha:1,layers:1,fs:'A',tr:null,_S:D})}, {s:b.s, pc:b.pc, pc2:b.pc2, k:977, x:W/2, y:W/2, rot:b.rot, flip:false}, ss, q);
+  const c=_fu6Can(t.width,t.height), x=c.getContext('2d'); x.shadowColor='rgba(8,6,12,.5)'; x.shadowBlur=(5+b.s*0.05)*q; x.shadowOffsetX=(4+b.s*0.03)*q; x.shadowOffsetY=(6+b.s*0.05)*q; x.drawImage(t,0,0);
+  t.width=1; t.height=1; return {can:c, W};
+}
+function _fuCollage6(ctx,CW,CH,chords,lim,gc,ss,mode,F,noGround,seed){
+  const n=chords.length; if(!n) return;
+  const keys=F.keys, phs=F.phs, L=Math.max(0,Math.min(n,lim|0));
+  const tr=(ctx.getTransform ? ctx.getTransform() : null), sc=ctx.__vector ? 6 : Math.max(1, tr ? Math.max(Math.hypot(tr.a,tr.b), Math.hypot(tr.c,tr.d)) : 1);   // the vector export: the ground in vectors, the cut-outs laid in as sharp sheets
+  let pk=''; { const e0=_curE; try{ _setCurE(0.5); for(let q=60;q<72;q++) pk+=String(gc(q,100))+';'; }catch(_){} _setCurE(e0); }   // the palette's twelve colours: another palette or tone is another painting
+  let cs=0; for(let i=0;i<n;i+=Math.max(1,(n/24)|0)){ const c=chords[i], ns=(c && (c.n||c.notes))||[]; cs=(cs*31+(ns.length ? (ns[0].m|0) : 7)+ns.length*131)>>>0; }   // the piece itself (the export paints from its own copy of the chords)
+  const key0=['C6',keys.join(','),phs.join(','),seed|0,ss|0,CW,CH,mode,n,cs,(_variantCap==null ? '' : _variantCap),pk].join('|');
+  let plan=_FU6_PLANS.get(key0);
+  if(!plan){ plan=_fu6Plan(chords,CW,CH,ss,keys.length,keys); if(_FU6_PLANS.size>12) _FU6_PLANS.clear(); _FU6_PLANS.set(key0,plan); }
+  // the ground: the first member's painting, painted on as the piece plays
+  _fu6Own(ctx, keys[0], CW, CH, chords, L, gc, seed, mode, phs[0], !!noGround);
+  const sheet=(m,q)=>{ const src=_fu6Can(Math.ceil(CW*q), Math.ceil(CH*q)), g=src.getContext('2d'); g.setTransform(q,0,0,q,0,0); _fu6Own(g, keys[m], CW, CH, chords, n, gc, seed, mode, phs[m], false); if(!plan.cut[m]) _fu6Cut(plan, m, _fu6Look(src,CW,CH), CW, CH); return src; };
+  // the cut-outs at this canvas's own sharpness
+  const q=Math.max(1, Math.min(sc, Math.sqrt(_fu6Budget()/(CW*CH)))), key=key0+'|'+q.toFixed(3);
+  let K=_FU6_KEEP.find(o=>o.key===key);
+  if(!K){ K={key, pat:new Array(plan.P.length).fill(null), got:new Array(keys.length).fill(false), boom:null}; _FU6_KEEP.unshift(K);
+    while(_FU6_KEEP.length>2){ const old=_FU6_KEEP.pop(); for(const t of old.pat) if(t){ t.can.width=1; t.can.height=1; } if(old.boom && old.boom.can){ old.boom.can.width=1; old.boom.can.height=1; } } }
+  // a member's sheet: his whole painting, painted once, cut, and let go. A painting takes its time (Klimt's, on a long piece,
+  // a second and more), so the sheets are made AHEAD, one member a frame from the first frame on — at the start of the piece,
+  // not in the middle of the music; whoever's cut-out is already due (a still picture, the export) is made at once.
+  { let ahead=true;
+    for(const p of plan.P){ const m=p.m; if(K.got[m]) continue; const due=p.born<L; if(!due && !ahead) continue;
+      const src=sheet(m,q); plan.P.forEach((pp,i)=>{ if(pp.m===m && !pp.skip) K.pat[i]=_fu6Patch(src, pp, q); }); src.width=1; src.height=1; K.got[m]=true; if(!due) ahead=false; } }
+  for(let i=0;i<plan.P.length;i++){ const p=plan.P[i], t=K.pat[i]; if(!t || p.skip || !(p.born<L)) continue;
+    ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot); ctx.drawImage(t.can, -t.dw/2-t.pad, -t.dh/2-t.pad, t.dw+2*t.pad, t.dh+2*t.pad); ctx.restore(); }
+  if(plan.boom){ const b=plan.boom; if(!K.boom){ try{ K.boom=_fu6Boom(b, chords, gc, mode, F, ss, CW, CH, q) || {}; }catch(_){ K.boom={}; } }
+    if(K.boom.can && b.born<L) ctx.drawImage(K.boom.can, b.x-K.boom.W/2, b.y-K.boom.W/2, K.boom.W, K.boom.W); }
+  _setCurE(0.5);
+}
 function drawFusionOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex, keys, noGround){
   const F = fuseDNA(keys, phaseIndex); if(!F || !chords || !chords.length) return;
   const _E = F.fs==='E';   // one painter (see FUSION STYLE · A / E)
   const ss = (sessionSeed|0) ^ ((phaseIndex|0)*7919);
   if(F.fs==='G'){ _fgPaint(ctx,CW,CH,chords,lim,gc,ss,mode,F,phaseIndex|0,!!noGround); return; }   // Genesis: a new painter of the parents' best genes (see GENESIS)
+  if(!_E && (F.rv|0)>=6){ _fuCollage6(ctx,CW,CH,chords,lim,gc,ss,mode,F,!!noGround,sessionSeed); return; }   // rules 6: the Collage cut from their own paintings (see RULES 6)
   if(!_E && (F.rv|0)>=4){ _fuCollage4(ctx,CW,CH,chords,lim,gc,ss,mode,F,!!noGround); return; }   // rules 4: the Collage composed (see RULES 4)
   if(_E && (F.rv|0)>=5){ _fuSynth5(ctx,CW,CH,chords,lim,gc,ss,mode,F,!!noGround); return; }   // rules 5: the Synthesis is the first hand again (see RULES 5)
   const S = Math.min(CW,CH), n = chords.length; F._S = S;
