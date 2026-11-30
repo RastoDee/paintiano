@@ -5226,7 +5226,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   useEffect(()=>{   // the guest: see guestKey
     if(proStatus!=='free'){ if(guestKey) setGuestKey(null); return; }
     const lk = !!style && !['mosaicFamily','mosaicNotes','mosaic','notes'].includes(style) && style!==tastePreviewKey && style!==artistOfDay && !FREE_UNLOCKED_KEYS.has(style);
-    if(lk){ if(guestKey!==style) setGuestKey(style); } else if(guestKey) setGuestKey(null);
+    if(lk && guestKey!==style) setGuestKey(style);   // he stays until the app is closed, as the painter being tried (30 Nov 2026); another locked arrival takes his place
   },[style, proStatus, tastePreviewKey, artistOfDay, guestKey]);
   // Mirror `style` into a ref so callbacks reading the current style at trigger
   // time (e.g. _mfiRecentAdd, _aiComposeRecentAdd) get the freshest value
@@ -5387,7 +5387,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   // accidentally landing on a locked artist (which would just paint a Pro-only
   // style without a clear way to dismiss it).
   const SHUFFLE_POOL = (proStatus === 'free')
-    ? SHUFFLE_POOL_ALL.filter(k => FREE_UNLOCKED_KEYS.has(k) || k===artistOfDay || k===tastePreviewKey)   // … and the painter being tried
+    ? SHUFFLE_POOL_ALL.filter(k => FREE_UNLOCKED_KEYS.has(k) || k===artistOfDay || k===tastePreviewKey || k===guestKey)   // … and the painter being tried
     : SHUFFLE_POOL_ALL;
   const shuffleStyle = useMemo(() => {
     if(style || !randomMode) return null;       // only active in mosaic + random
@@ -5410,7 +5410,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     // pollockSessionSeed → same song gives the same order every time
     // (deterministic), but Mosaic / Notes can land anywhere in the
     // sequence (not bunched at the end).
-    const filteredArtists = SHUFFLE_POOL.filter(k => setupArtists.includes(k) || (proStatus==='free' && (k===artistOfDay || k===tastePreviewKey)));
+    const filteredArtists = SHUFFLE_POOL.filter(k => setupArtists.includes(k) || (proStatus==='free' && (k===artistOfDay || k===tastePreviewKey || k===guestKey)));
     const base = familyOn ? [...filteredArtists, ...MOSAIC_FAMILY] : filteredArtists;
     if(base.length === 0) return null;          // user disabled everything — guard
     let s = ((shuffleSeed >>> 0) ^ 0x9E3779B1) >>> 0;
@@ -5846,7 +5846,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   const _shuffleIndexFor = (key)=>{
     if(!key) return -1;
     const MOSAIC_FAMILY=['mosaic','notes']; const familyOn=setupArtists.includes('mosaicFamily');
-    const filteredArtists = SHUFFLE_POOL.filter(k => setupArtists.includes(k) || (proStatus==='free' && (k===artistOfDay || k===tastePreviewKey)));
+    const filteredArtists = SHUFFLE_POOL.filter(k => setupArtists.includes(k) || (proStatus==='free' && (k===artistOfDay || k===tastePreviewKey || k===guestKey)));
     const base = familyOn ? [...filteredArtists, ...MOSAIC_FAMILY] : filteredArtists;
     if(!base.length) return -1;
     let s2 = ((shuffleSeed >>> 0) ^ 0x9E3779B1) >>> 0; if(s2===0) s2=1;
@@ -5997,7 +5997,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     if(jamFixedRef.current && pins.length){ setNotesMode(false); setStyle(pins[0]); setPainterStage(pins.slice(1)); _fuRollAll(pins); _fuRollPal(); return; }   // a fixed cast: the same painters, new variants and palette — no guests
     if(pins.length){
       const room=STAGE_MAX-pins.length;
-      const gpool=SHUFFLE_POOL.filter(k=>!pins.includes(k) && (setupArtists.includes(k)||isDailyArtist(k)||(proStatus==='free' && k===tastePreviewKey)) && !styleIsLocked(k) && !_fuOut(k));
+      const gpool=SHUFFLE_POOL.filter(k=>!pins.includes(k) && (setupArtists.includes(k)||isDailyArtist(k)||(proStatus==='free' && (k===tastePreviewKey || k===guestKey))) && !styleIsLocked(k) && !_fuOut(k));
       if(room<=0 || !gpool.length){   // no room for guests: the crossing's variants and palette roll
         // …of the PINNED, seated first when they are not the ones on screen: Fusion back on after a Solo with four gold remembered found the solo's
         // painter on screen (white, alone) and rolled only its variants — four gold in the tray, none of them in the painting (29 Nov 2026)
@@ -6019,7 +6019,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       try{ window.posthog && window.posthog.capture('ensemble_all_roll',{n:pins.length+guests.length, pinned:pins.length}); }catch(_){}
       return;
     }
-    const pool=SHUFFLE_POOL.filter(k=>(setupArtists.includes(k)||isDailyArtist(k)||(proStatus==='free' && k===tastePreviewKey)) && !styleIsLocked(k) && !_fuOut(k));
+    const pool=SHUFFLE_POOL.filter(k=>(setupArtists.includes(k)||isDailyArtist(k)||(proStatus==='free' && (k===tastePreviewKey || k===guestKey))) && !styleIsLocked(k) && !_fuOut(k));
     if(pool.length<2) return;
     const a=pool.slice(); for(let i=a.length-1;i>0;i--){ const j=(Math.random()*(i+1))|0; const x=a[i]; a[i]=a[j]; a[j]=x; }
     if(a[0]===style && a.length>2){ const x=a[0]; a[0]=a[1]; a[1]=x; }
@@ -6099,7 +6099,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       // ── FULL SHUFFLE ── bag = every (artistIndex × variant) combination.
       // Pool size mirrors shuffleStyle: selected artists (+ mosaic family if on).
       const familyOn = setupArtists.includes('mosaicFamily');
-      const filteredArtists = SHUFFLE_POOL.filter(k => setupArtists.includes(k) || (proStatus==='free' && (k===artistOfDay || k===tastePreviewKey)));
+      const filteredArtists = SHUFFLE_POOL.filter(k => setupArtists.includes(k) || (proStatus==='free' && (k===artistOfDay || k===tastePreviewKey || k===guestKey)));
       const poolLen = (filteredArtists.length + (familyOn?2:0)) || 1;
       const key = 'full|'+poolLen+'|'+N+'|'+(familyOn?1:0)+'|'+(pollockSessionSeed>>>0);
       if(diceBagKeyRef.current!==key || diceBagRef.current.length===0){
@@ -13981,7 +13981,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     // set (Surprise is the main Lite discovery path — no Setup needed), and
     // it is doubled in the bag so it turns up within the first few taps.
     if(proStatus==='free' && artistOfDay && !_allowedArtists.includes(artistOfDay)){ _allowedArtists.push(artistOfDay, artistOfDay); }
-    if(proStatus==='free' && tastePreviewKey && !_allowedArtists.includes(tastePreviewKey)) _allowedArtists.push(tastePreviewKey);   // the painter being tried is in the draw too (29 Nov 2026)
+    if(proStatus==='free' && tastePreviewKey && !_allowedArtists.includes(tastePreviewKey)) _allowedArtists.push(tastePreviewKey);
+    if(proStatus==='free' && guestKey && !_allowedArtists.includes(guestKey)) _allowedArtists.push(guestKey);   // and the guest (30 Nov 2026)   // the painter being tried is in the draw too (29 Nov 2026)
     const artists = _allowedArtists.length ? _allowedArtists : ['pollock'];
     const _familyAllowed = setupArtists.includes('mosaicFamily');
     // Free = 2 variants, except the artist of the day (full range, like Pro).
@@ -14075,7 +14076,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     _liteJamStyleRef.current = _jamExtra.length ? nk : null;
     setPainterStage(_jamExtra);
     if(_jamExtra.length) _fuRollAll([nk].concat(_jamExtra), {[nk]: nv|0});   // the drawn variant stays, the others roll their own
-  },[proStatus, FREE_UNLOCKED_KEYS, style, phaseIndex, notesMode, setupPalettes, mode, setupArtists, artistOfDay, tastePreviewKey]);
+  },[proStatus, FREE_UNLOCKED_KEYS, style, phaseIndex, notesMode, setupPalettes, mode, setupArtists, artistOfDay, tastePreviewKey, guestKey]);
 
   // BASIC mode: auto-load and play the Liszt sample once, when Basic is active
   // and the canvas is empty (e.g. after the intro splash, or on entering Basic
@@ -17361,7 +17362,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   const _stToastShow = (msg)=>{ if(stToastTmRef.current) clearTimeout(stToastTmRef.current); setStToast(msg); stToastTmRef.current=setTimeout(()=>{ stToastTmRef.current=null; setStToast(null); }, 2400); };
   // out of your fusions / back in: at least two painters always stay in; out of the fusion on screen at once (a new draw)
   const _fuBanToggle = (k, name)=>{ if(!k || k==='mosaic' || k==='notes') return; const cur=fuBanRef.current, on=!cur.includes(k);
-    if(on){ const left=SHUFFLE_POOL.filter(x=>(setupArtists.includes(x)||isDailyArtist(x)||(proStatus==='free' && x===tastePreviewKey)) && !styleIsLocked(x) && !cur.includes(x) && x!==k); if(left.length<2){ _stBuzz([12,60,12]); try{ _stToastShow(_stT('fuMin')); }catch(_){} return; } }
+    if(on){ const left=SHUFFLE_POOL.filter(x=>(setupArtists.includes(x)||isDailyArtist(x)||(proStatus==='free' && (x===tastePreviewKey || x===guestKey))) && !styleIsLocked(x) && !cur.includes(x) && x!==k); if(left.length<2){ _stBuzz([12,60,12]); try{ _stToastShow(_stT('fuMin')); }catch(_){} return; } }
     const next = on ? cur.concat(k) : cur.filter(x=>x!==k); fuBanRef.current=next; setFuBan(next); _stBuzz(on ? 18 : 8);
     try{ _stToastShow(_stT(on ? 'fuOut' : 'fuIn').replace('{p}', name||k)); }catch(_){}
     if(on){ fuGoldMemRef.current=(fuGoldMemRef.current||[]).filter(x=>x!==k);
@@ -17932,7 +17933,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         else if(stTakenRef.current){   // a surprise kept with ↓: its painter(s) were never chosen (white) — ↑ goes on as in the surprises: someone else from your set
           stTakenRef.current=false; setStTaken(false);
           if(sigActiveRef.current){ sigPrevRef.current=null; _sigOff(); }
-          const _cur = style || shuffleStyle, _pool = SHUFFLE_POOL.filter(k=>(setupArtists.includes(k) || (proStatus==='free' && (k===artistOfDay || k===tastePreviewKey))) && k!==_cur && !painterStage.includes(k));
+          const _cur = style || shuffleStyle, _pool = SHUFFLE_POOL.filter(k=>(setupArtists.includes(k) || (proStatus==='free' && (k===artistOfDay || k===tastePreviewKey || k===guestKey))) && k!==_cur && !painterStage.includes(k));
           const _k = _pool.length ? _pool[(Math.random()*_pool.length)|0] : null;
           if(_k){ const _N = (proStatus==='free' && _k!==artistOfDay && _k!==tastePreviewKey) ? 2 : ((typeof ARTIST_VARIANT_N!=='undefined' && ARTIST_VARIANT_N[_k]>1) ? ARTIST_VARIANT_N[_k] : 6), _ix=_shuffleIndexFor(_k);
             randomModeRef.current=true; setRandomMode(true); setMosaicShuffleLock(false); setNotesMode(false); setPainterStage([]); _setFuRoll(null);
@@ -17943,7 +17944,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
           const _sk=(songSigRef.current.keys||[]).filter(_okP), _q=(_sk.length>1 ? _sk : []).filter(k=>_shuffleIndexFor(k)>=0);   // only the ones you have (Free: the unlocked)
           sigPrevRef.current=null; _sigOff();
           let _k=_q.shift();
-          if(!_k){ const _pool=SHUFFLE_POOL.filter(k=>(setupArtists.includes(k) || (proStatus==='free' && (k===artistOfDay || k===tastePreviewKey))) && !_sk.includes(k)); _k = _pool.length ? _pool[(Math.random()*_pool.length)|0] : null; }
+          if(!_k){ const _pool=SHUFFLE_POOL.filter(k=>(setupArtists.includes(k) || (proStatus==='free' && (k===artistOfDay || k===tastePreviewKey || k===guestKey))) && !_sk.includes(k)); _k = _pool.length ? _pool[(Math.random()*_pool.length)|0] : null; }
           if(_k && _stWhite(_k)){ sigTourRef.current={key:_stHistKey(), q:_q, last:_k}; rolled = true; }
         }
         else if(jamOn && !jamAll && _jamStage().length){   // a Fusion: its gold painters stay, ↑ adds random (white) guests — as before
@@ -18999,6 +19000,11 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     const _fo = fyOpenRef.current; fyOpenRef.current=null;
     const _keepOpen = !!(_fo && _fo.open) && c.kind!=='img' && painterStage.length>0 && _mem.length>=2 && ensembleActive;   // you went to For You from a wide-open fusion: the fusion you bring back is open too
     const _fuLock = c.kind!=='img' && painterStage.length>0 && _mem.length>=2 && ensembleActive && !_keepOpen;
+    // FREE ARRIVES WHITE (30 Nov 2026): with a few open painters and two variants each, a gold arrival left ↑ with palettes only — nothing to
+    // discover. One painter (one composer) taken by a Free user comes white, as after his own tap on the gold face: ↑ brings the other open painters
+    const _frW = proStatus==='free' && c.kind!=='img' && !painterStage.length && _mem.length===1 && !!style && !sigActiveRef.current;
+    if(_frW){ soloWhiteTapRef.current=true; if(!randomMode) _shuffleOn(); if(mosaicShuffleLock) setMosaicShuffleLock(false);
+      const _ix=_shuffleIndexFor(style); if(_ix>=0) setShuffleArtistIndex(_ix); setShufVariant(phaseIndex|0); setStructureSeedLock(null); setStyle(null); }
     if(c.kind!=='img'){ _palGoldSet(false); if(!_mem.length){ stTakenRef.current=true; setStTaken(true); } else if(stTakenRef.current){ stTakenRef.current=false; setStTaken(false); } }
     else {   // a picture: its composer gold, a Jam locked 📌 (all gold) — or open, as you left it — the palette white
       _palGoldSet(false);
@@ -19006,6 +19012,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       const _cOpen = !!(_fo && _fo.copen) || _cm.length<2;
       if(composerStage.length>0 && ensembleActive && _cOpen){ crPinsRef.current=[]; setCrPins([]); if(crFixedRef.current){ crFixedRef.current=false; setCrFixed(false); } if(!crOn){ crOnRef.current=true; setCrOn(true); } if(!composerDice) setComposerDice(true); }
       else if(composerStage.length>0 && ensembleActive){ crPinsRef.current=_cm; setCrPins(_cm); crFixedRef.current=true; setCrFixed(true); if(!crOn){ crOnRef.current=true; setCrOn(true); } if(!composerDice) setComposerDice(true); }
+      else if(proStatus==='free' && imgComposerRef.current && !imgSigActive){ soloWhiteCTapRef.current=true; if(!composerDice) setComposerDice(true); }   // Free: one composer comes white (see _frW)
       else if(imgComposerRef.current && composerDice) setComposerDice(false); }   // one composer: gold, it holds
     // the switch tells what is on the canvas: one painter (one composer) = Solo, a crossing = Fusion
     if(_keepOpen){ jamPinsRef.current=[]; setJamPins([]); if(jamFixedRef.current){ jamFixedRef.current=false; setJamFixed(false); } if(!jamOn || !jamAll) jamAllKeepRef.current=true; if(!jamOn) setJamOn(true); if(!jamAll) setJamAll(true); if(mosaicShuffleLock) setMosaicShuffleLock(false); }
