@@ -22947,7 +22947,7 @@ const _FU_NULL=(()=>{ let P; const f=function(){ return P; }; P=new Proxy(f,{ ge
 // the technique of its own painter.
 // ═══════════════════════════════════════════════════════════════════════════
 const _FG={
-  gold:{form:{klcurl:.5,klpanel:.25,klround:.25}, hand:'mosaic', comp:'columns', col:'gold'},   // the robe (klrobe) is out of the deal since 30 Nov 2026
+  gold:{form:{klcurl:.5,klpanel:.25,klround:.25}, hand:'mosaic', comp:'columns', col:'gold'},   // the robe (klrobe) is out of the deal since 30 Nov 2026 — under rules 4 and later; rules 1–3 keep it (_FG_OLD3)
   monet:{form:null, hand:'touches', comp:'water', col:'monet'},
   matisse:{form:{mtbird:.3,mtcoral:.3,mtleaf:.2,mtalgae:.2}, hand:'paper', comp:'air', col:'matisse'},
   hokusai:{form:{crest:.6,fuji:.4}, hand:'woodblock', comp:'wave', col:'hokusai'},
@@ -22978,7 +22978,10 @@ const _FG_LINE=/^(goldspiral|wavyline|chain|phiarc|rays|rflissa|rfsand)$/;
 // the fish garden's fish (cutout is Matisse's seaweed); Kandinsky paints with the halo of his Several Circles
 const _FG3={ picasso:{form:{pcfacet:.5,diamond:.3,pcpaper:.2}}, klee:{form:{rect:.3,arch:.25,tri:.2,petal:.25}}, kandinsky:{hand:'halo'} };
 const _FG7={ bauhaus:{form:{tri:.25,disc:.15,target:.25,rect:.15,arch:.2}} };   // rules 7: the Bauhaus's target among its plain forms (a form with a drawing of its own; bare circles, squares and triangles were a scatter of flat shapes)
-const _fgGene=(k,v3,v7)=>{ const g=_FG[k]||_FG.raffel, a=(v3 && _FG3[k]) ? Object.assign({}, g, _FG3[k]) : g; return (v7 && _FG7[k]) ? Object.assign({}, a, _FG7[k]) : a; };
+// rules 1–3 (what version 1.4 and the ones before it saved and shared): Klimt's form gene is the curl and the robe, as it was then — a Genesis
+// kept under those rules paints as it did (30 Nov 2026: his ornaments had replaced the robe for every rules number, old paintings too)
+const _FG_OLD3={ gold:{form:{klcurl:.55,klrobe:.45}} };
+const _fgGene=(k,v3,v7,o3)=>{ const g0=_FG[k]||_FG.raffel, g=(o3 && _FG_OLD3[k]) ? Object.assign({}, g0, _FG_OLD3[k]) : g0, a=(v3 && _FG3[k]) ? Object.assign({}, g, _FG3[k]) : g; return (v7 && _FG7[k]) ? Object.assign({}, a, _FG7[k]) : a; };
 // forms of the gene engine's own, where the mark vocabulary has none: Klimt's Tree of Life curl and his two ornaments (panel, roundel)
 const _FG_FORM={
   klcurl:(g,s,cA,cB,R)=>{ const T=2.3*6.2832, N=90, L=[], Rr=[]; for(let i=0;i<=N;i++){ const u=i/N, th=u*T, r=s*(0.08+0.92*Math.pow(u,1.15)), w=s*(0.05+0.13*u), x=Math.cos(th)*r, y=Math.sin(th)*r, nx=Math.cos(th), ny=Math.sin(th); L.push([x+nx*w/2,y+ny*w/2]); Rr.push([x-nx*w/2,y-ny*w/2]); }
@@ -23350,7 +23353,7 @@ function _fgPaint(ctx,CW,CH,chords,lim,gc,ss,mode,F,ph,noGround){
   let K=_FG_KEEP.find(q=>q.key===key && q.chords===chords);
   if(!K){
     const keys=F.keys, D=Math.min(CW,CH), bw=mode==='bw', A=_kd2Analyze(chords,gc,mode); if(!A.cn) return;
-    const v3=(F.rv|0)>=3, v7=(F.rv|0)>=7, deal=_fgDeal(keys,ph,v3), gene=(i)=>_fgGene(keys[i],v3,v7), hof=(n)=>_FG_HAND[(v7 && _FG_HAND[n+'7']) ? n+'7' : n];   // rules 7: the tuned hands (see GENESIS · RULES 7)
+    const v3=(F.rv|0)>=3, v7=(F.rv|0)>=7, deal=_fgDeal(keys,ph,v3), gene=(i)=>_fgGene(keys[i],v3,v7,(F.rv|0)<4), hof=(n)=>_FG_HAND[(v7 && _FG_HAND[n+'7']) ? n+'7' : n];   // rules 7: the tuned hands (see GENESIS · RULES 7)
     let form=deal.form>=0 ? gene(deal.form).form : null, hand2=null; const hand=hof(gene(deal.hand).hand)||_FG_HAND.flat, comp=gene(deal.comp).comp, PAL=((P0)=> (v7 && !bw) ? _fgPal7(P0) : v3 ? Object.assign({}, P0, {ground:_fuPig3(P0.ground), c:(c,q)=>_fuPig3(P0.c(c,q))}) : P0)(_fgColour(gene(deal.col).col,A,bw,v7));   // rules 3: pigment, not screen light · rules 7: the palette's two rules (_fgPal7)
     if(deal.x2>=0){ const g2=gene(deal.x2); if(form && g2.form){ const f={}; for(const [k,w] of Object.entries(form)) f[k]=(f[k]||0)+w/2; for(const [k,w] of Object.entries(g2.form)) f[k]=(f[k]||0)+w/2; form=f; } else hand2=hof(g2.hand)||null; }
     const L=_fgLayout(comp,A,CW,CH,D,_fgRng((ss|0)^0x5f3759df),v3,v3 ? _fgFill(form, Object.assign({},F,{edge:0,alpha:1,layers:1,fs:'A',tr:null,_S:D}), v7) : 0, v7), items=L.items.slice().sort((a,b)=>(a.t-b.t)||(a.k-b.k));
