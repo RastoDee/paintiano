@@ -22947,7 +22947,7 @@ const _FU_NULL=(()=>{ let P; const f=function(){ return P; }; P=new Proxy(f,{ ge
 // the technique of its own painter.
 // ═══════════════════════════════════════════════════════════════════════════
 const _FG={
-  gold:{form:{klcurl:.55,klrobe:.45}, hand:'mosaic', comp:'columns', col:'gold'},
+  gold:{form:{klcurl:.5,klpanel:.25,klround:.25}, hand:'mosaic', comp:'columns', col:'gold'},   // the robe (klrobe) is out of the deal since 30 Nov 2026
   monet:{form:null, hand:'touches', comp:'water', col:'monet'},
   matisse:{form:{mtbird:.3,mtcoral:.3,mtleaf:.2,mtalgae:.2}, hand:'paper', comp:'air', col:'matisse'},
   hokusai:{form:{crest:.6,fuji:.4}, hand:'woodblock', comp:'wave', col:'hokusai'},
@@ -22978,11 +22978,20 @@ const _FG_LINE=/^(goldspiral|wavyline|chain|phiarc|rays|rflissa|rfsand)$/;
 // the fish garden's fish (cutout is Matisse's seaweed); Kandinsky paints with the halo of his Several Circles
 const _FG3={ picasso:{form:{pcfacet:.5,diamond:.3,pcpaper:.2}}, klee:{form:{rect:.3,arch:.25,tri:.2,petal:.25}}, kandinsky:{hand:'halo'} };
 const _fgGene=(k,v3)=>{ const g=_FG[k]||_FG.raffel; return (v3 && _FG3[k]) ? Object.assign({}, g, _FG3[k]) : g; };
-// forms of the gene engine's own, where the mark vocabulary has none: Klimt's Tree of Life curl and the robe of The Kiss
+// forms of the gene engine's own, where the mark vocabulary has none: Klimt's Tree of Life curl and his two ornaments (panel, roundel)
 const _FG_FORM={
   klcurl:(g,s,cA,cB,R)=>{ const T=2.3*6.2832, N=90, L=[], Rr=[]; for(let i=0;i<=N;i++){ const u=i/N, th=u*T, r=s*(0.08+0.92*Math.pow(u,1.15)), w=s*(0.05+0.13*u), x=Math.cos(th)*r, y=Math.sin(th)*r, nx=Math.cos(th), ny=Math.sin(th); L.push([x+nx*w/2,y+ny*w/2]); Rr.push([x-nx*w/2,y-ny*w/2]); }
     g.fillStyle=cA; g.beginPath(); L.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])); for(let i=Rr.length-1;i>=0;i--) g.lineTo(Rr[i][0],Rr[i][1]); g.closePath(); g.fill();
     g.beginPath(); g.arc(0,0,s*0.1,0,6.2832); g.fill(); g.fillStyle=cB; for(let i=6;i<N;i+=7){ const u=i/N, th=u*T, r=s*(0.08+0.92*Math.pow(u,1.15)); g.beginPath(); g.arc(Math.cos(th)*r,Math.sin(th)*r,s*(0.02+0.035*u),0,6.2832); g.fill(); } },
+  // (30 Nov 2026) in place of the robe — alone on a canvas the robe read as an object, not as Klimt: his two ornaments instead, as he sets
+  // them in the gowns — the panel of upright rectangles (the man's cloak in The Kiss) and the roundel of rings (the woman's dress)
+  klpanel:(g,s,cA,cB,R)=>{ const w=s*(0.95+0.25*R()), h=s*(1.5+0.4*R()), nc=3+Math.floor(R()*2), nr=5+Math.floor(R()*3), cw=w/nc, rh=h/nr, mask=(cA===cB);   // as a silhouette (the hand paints into it) the panel is its rectangles alone
+    if(!mask){ g.fillStyle=cA; g.fillRect(-w/2,-h/2,w,h); }
+    for(let r=0;r<nr;r++) for(let c=0;c<nc;c++){ const u=R(); if(u<(mask?0.18:0.3)) continue; const x=-w/2+c*cw+cw*0.16, y=-h/2+r*rh+rh*0.12, ww=cw*(mask?0.5+0.22*R():0.4+0.28*R()), hh=rh*(0.62+0.2*R()); g.fillStyle=mask?cA:(u<0.55?'rgba(24,18,14,.9)':cB); g.fillRect(x+(cw*0.68-ww)*R(),y,ww,hh); if(!mask && u>0.9){ g.fillStyle='rgba(250,244,226,.9)'; g.fillRect(x+ww*0.3,y+hh*0.3,ww*0.4,hh*0.4); } } },
+  klround:(g,s,cA,cB,R)=>{ const r0=s*(0.78+0.12*R()), n=2+Math.floor(R()*2), mask=(cA===cB);   // as a silhouette the roundel is its rings and beads, not a full disc
+    if(!mask){ g.fillStyle=cA; g.beginPath(); g.arc(0,0,r0,0,6.2832); g.fill(); }
+    g.strokeStyle=mask?cA:cB; for(let k=0;k<(mask?n+1:n);k++){ const rr=mask ? r0*(0.92-k*(0.7/(n+1))) : r0*(0.82-k*(0.62/n)); g.lineWidth=r0*(mask?0.13:0.07+0.04*R()); g.beginPath(); g.arc(0,0,rr,0,6.2832); g.stroke(); }
+    g.fillStyle=mask?cA:cB; g.beginPath(); g.arc(0,0,r0*(mask?0.13:0.1),0,6.2832); g.fill(); const m=7+Math.floor(R()*4); if(!mask) for(let k=0;k<m;k++){ const a=k/m*6.2832+R()*0.2; g.beginPath(); g.arc(Math.cos(a)*r0*0.5,Math.sin(a)*r0*0.5,r0*0.055,0,6.2832); g.fill(); } },   /* no dark centre: with one the roundel read as an eye */
   klrobe:(g,s,cA,cB,R)=>{ const w=s*0.62, h=s*1.5; g.fillStyle=cA; g.beginPath(); g.moveTo(-w*0.55,-h*0.62); g.quadraticCurveTo(0,-h*1.05,w*0.55,-h*0.62); g.bezierCurveTo(w*1.05,-h*0.1,w*0.9,h*0.5,w*0.75,h);
     for(let k=0;k<=6;k++){ const x=w*0.75-k/6*w*1.5; g.quadraticCurveTo(x+w*0.12,h*(k%2?1.08:0.94),x,h); } g.bezierCurveTo(-w*0.9,h*0.5,-w*1.05,-h*0.1,-w*0.55,-h*0.62); g.closePath(); g.fill();
     const sq=R()<0.5; g.fillStyle=cB; for(let k=0;k<14;k++){ const x=(R()-0.5)*w*1.2, y=-h*0.45+R()*h*1.3, q=s*(0.06+0.06*R()); if(sq) g.fillRect(x-q/2,y-q,q,q*2); else { g.beginPath(); g.arc(x,y,q*0.7,0,6.2832); g.fill(); } } }
