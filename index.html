@@ -255,7 +255,7 @@ footer .fl{display:flex;flex-wrap:wrap;gap:16px} footer .legal{flex-basis:100%;f
     <div class="ph" id="ph">
       <div class="card">
         <video id="hv" src="/landing/open-loop.mp4" poster="/landing/open-loop.webp" autoplay muted loop playsinline preload="auto" aria-label="Paintiano"></video>
-        <video id="hl" class="lv" muted playsinline preload="none" poster="/landing/cl-kusama-0.webp"></video>
+        <video id="hl" class="lv" muted playsinline preload="none" poster="/landing/cl-hokusai-0.webp"></video>
       </div>
       <button class="hear" id="hear" type="button"><i aria-hidden="true">▶︎</i><span data-i18n="hear_paint">Hear it paint</span></button>
       <p class="now" id="hnow">Clair de lune — Debussy</p>
@@ -287,7 +287,7 @@ footer .fl{display:flex;flex-wrap:wrap;gap:16px} footer .legal{flex-basis:100%;f
     <div class="one">
       <div class="pl" id="pl">
         <div class="card" id="plCard" role="button" tabindex="0" aria-label="Play">
-          <img id="plImg" src="/landing/cl-pop-0.webp" alt="">
+          <img id="plImg" src="/landing/cl-kusama-0.webp" alt="">
           <video id="plV" muted playsinline preload="none"></video><video id="plV2" muted playsinline preload="none"></video>
           <span class="big" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span>
         </div>
@@ -405,8 +405,8 @@ footer .fl{display:flex;flex-wrap:wrap;gap:16px} footer .legal{flex-basis:100%;f
   function pl(x){ try{ var q=x.play(); if(q&&q.catch) q.catch(function(){}); return q; }catch(_){ return null; } }
   // the painters' names as the app writes them (the same in every language); "inspired by" comes from the language (fy_by)
   var NAMES={kusama:'Kusama',mondrian:'Mondrian',hokusai:'Katsushika Hokusai',pop:'Keith Haring',wave:'Bridget Riley',gold:'Gustav Klimt',matisse:'Matisse',delaunay:'Robert Delaunay',picasso:'Picasso',pollock:'Pollock',miro:'Miró',kandinsky:'Kandinsky',monet:'Claude Monet',spiral:'Hilma af Klint',rothko:'Rothko',bulge:'Vasarely',arcs:'Stella',bloom:'Sam Francis',mitchell:'Joan Mitchell',klee:'Paul Klee',thomas:'Alma Thomas',bauhaus:'Bauhaus',lichtenstein:'Roy Lichtenstein',raffel:'RafFel'};
-  var ORDER=['pop','kusama','wave','hokusai','gold','delaunay','pollock','kandinsky','mondrian','matisse','picasso','miro','monet','spiral','rothko','bulge','arcs','bloom','mitchell','klee','thomas','bauhaus','lichtenstein','raffel'];
-  var VID={pop:1,kusama:1,wave:1,hokusai:1,gold:1,delaunay:1,pollock:1,kandinsky:1,mondrian:1,matisse:1,miro:1,monet:1};   // these paint on the page, all in step with one sound (Clair de lune, its first minute)
+  var ORDER=['kusama','hokusai','wave','matisse','miro','delaunay','pop','picasso','kandinsky','monet','pollock','mondrian','gold','bulge','mitchell','spiral','thomas','raffel','bloom','lichtenstein','klee','arcs','bauhaus','rothko'];   // the most striking first: on a phone the first three show without a swipe
+  var VID={kusama:1,hokusai:1,wave:1,matisse:1,miro:1,delaunay:1,pop:1,picasso:1,kandinsky:1,monet:1,pollock:1,mondrian:1};   // these paint on the page, all in step with one sound (Clair de lune, a minute from its flowing middle)
   var PIECE='Clair de lune — Debussy';
   var by=function(k){ var f=(window.__pfLand && window.__pfLand.by) || 'inspired by {a}'; return f.replace('{a}', NAMES[k]||k); };
 
@@ -429,13 +429,13 @@ footer .fl{display:flex;flex-wrap:wrap;gap:16px} footer .legal{flex-basis:100%;f
   function cue(v,k,then){ var src='/landing/cl-'+k+'.mp4', go=function(){ try{ v.currentTime=Math.min(AU.currentTime+0.12, (v.duration||999)-0.2); }catch(_){} var ok=function(){ v.removeEventListener('seeked',ok); pl(v); then&&then(); }; v.addEventListener('seeked',ok); };
     v.muted=true; v.playsInline=true; if(v.getAttribute('src')!==src){ v.setAttribute('src',src); v.load(); v.addEventListener('loadedmetadata',go,{once:true}); } else if(v.readyState>=1) go(); else v.addEventListener('loadedmetadata',go,{once:true}); }
 
-  /* HERO: the app's opening plays muted; "Hear it paint" — Kusama paints Clair de lune with its sound, then back to the opening */
+  /* HERO: the app's opening plays muted; "Hear it paint" — Hokusai paints Clair de lune with its sound, then back to the opening */
   var ph=document.getElementById('ph'), hl=document.getElementById('hl'), hear=document.getElementById('hear'), hnow=document.getElementById('hnow'), hv=document.getElementById('hv');
   function heroStop(){ ph.classList.remove('on'); try{ AU.pause(); hl.pause(); AU.currentTime=0; }catch(_){} if(follow===hl) follow=null; hear.querySelector('i').textContent='▶︎'; if(stopCur===heroStop) stopCur=null; if(!rm) pl(hv); }
   hear.addEventListener('click',function(){
     if(ph.classList.contains('on')){ heroStop(); return; }
-    claim(heroStop); try{ AU.currentTime=0; }catch(_){} pl(AU); keep(hl); cue(hl,'kusama',function(){ ph.classList.add('on'); try{ hv.pause(); }catch(_){} });
-    hear.querySelector('i').textContent='❚❚'; hnow.textContent=PIECE+' · '+by('kusama');
+    claim(heroStop); try{ AU.currentTime=0; }catch(_){} pl(AU); keep(hl); cue(hl,'hokusai',function(){ ph.classList.add('on'); try{ hv.pause(); }catch(_){} });
+    hear.querySelector('i').textContent='❚❚'; hnow.textContent=PIECE+' · '+by('hokusai');
     track('landing_hear',{what:'hero'});
   });
   AU.addEventListener('ended',function(){ if(stopCur) { var s=stopCur; stopCur=null; s(); } });
@@ -443,7 +443,7 @@ footer .fl{display:flex;flex-wrap:wrap;gap:16px} footer .legal{flex-basis:100%;f
 
   /* FOR YOU: a painting slides up every 2.8 s, as the swipe in the app (while the card is in view) */
   var deck=document.getElementById('deck'), dn=document.getElementById('dn'), hand=document.getElementById('hand');
-  var FY=['kusama','hokusai','pop','wave','gold','matisse','mondrian','delaunay','monet','picasso'], fi=0, cur=null, tick=null;
+  var FY=['kusama','hokusai','matisse','wave','miro','gold','delaunay','monet','pop','mondrian'], fi=0, cur=null, tick=null;
   function card(k){ var c=document.createElement('div'); c.className='c dn'; c.innerHTML='<img src="/landing/cl-'+k+'.webp" alt="">'; deck.insertBefore(c, deck.querySelector('.bar')); return c; }
   cur=card(FY[0]); cur.classList.remove('dn'); dn.textContent=by(FY[0]);
   function step(){ if(!rm){ hand.classList.remove('go'); void hand.offsetWidth; hand.classList.add('go'); }
@@ -452,7 +452,7 @@ footer .fl{display:flex;flex-wrap:wrap;gap:16px} footer .legal{flex-basis:100%;f
 
   /* ONE SONG, 24 PAINTERS: the strip; a tap puts that painter in the player. Playing, those with ▶︎ paint on at the same second (two
      films cross-fade); the others show their finished painting while the music goes on */
-  var strip=document.getElementById('strip'), plW=document.getElementById('pl'), plC=document.getElementById('plCard'), plI=document.getElementById('plImg'), plB=document.getElementById('plBar'), plBy=document.getElementById('plBy'), sel='pop';
+  var strip=document.getElementById('strip'), plW=document.getElementById('pl'), plC=document.getElementById('plCard'), plI=document.getElementById('plImg'), plB=document.getElementById('plBar'), plBy=document.getElementById('plBy'), sel='kusama';
   var plV=[document.getElementById('plV'), document.getElementById('plV2')], front=0, swapN=0;
   ORDER.forEach(function(k){ var b=document.createElement('button'); b.type='button'; b.setAttribute('data-k',k); b.innerHTML='<img loading="lazy" src="/landing/cl-'+k+'.webp" alt=""><span>'+(NAMES[k]||k)+'</span>'+(VID[k]?'<em aria-hidden="true">▶︎</em>':''); b.setAttribute('aria-label',(NAMES[k]||k)); b.addEventListener('click',function(){ choose(k); }); strip.appendChild(b); });
   function playing(){ return plW.classList.contains('on'); }
@@ -469,7 +469,7 @@ footer .fl{display:flex;flex-wrap:wrap;gap:16px} footer .legal{flex-basis:100%;f
   plC.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); plC.click(); } });
   AU.addEventListener('timeupdate',function(){ if(playing() && AU.duration) plB.style.width=Math.min(100,AU.currentTime/AU.duration*100)+'%'; });
   AU.addEventListener('ended',function(){ plB.style.width='100%'; });
-  sel='pop'; plBy.textContent=by('pop'); [].forEach.call(strip.children,function(b){ b.classList.toggle('cur', b.getAttribute('data-k')==='pop'); });
+  sel='kusama'; plBy.textContent=by('kusama'); [].forEach.call(strip.children,function(b){ b.classList.toggle('cur', b.getAttribute('data-k')==='kusama'); });
 
   /* PICTURES PLAY MUSIC: The Starry Night, one composer at a time */
   var eq=document.getElementById('eq'), au=null, on=null;
@@ -480,7 +480,7 @@ footer .fl{display:flex;flex-wrap:wrap;gap:16px} footer .legal{flex-basis:100%;f
     au.onended=cStop; track('landing_hear',{what:'composer',composer:b.getAttribute('data-c')}); }); });
 
   /* a new language: the names under the paintings say "inspired by" in it */
-  window.__pfLandLang=function(){ dn.textContent=by(FY[fi]); plBy.textContent=by(sel); if(ph.classList.contains('on')) hnow.textContent=PIECE+' · '+by('kusama'); };
+  window.__pfLandLang=function(){ dn.textContent=by(FY[fi]); plBy.textContent=by(sel); if(ph.classList.contains('on')) hnow.textContent=PIECE+' · '+by('hokusai'); };
 
   /* analytics: CTA clicks + one view per section; every link into /play carries the visit id */
   document.addEventListener('click',function(e){
