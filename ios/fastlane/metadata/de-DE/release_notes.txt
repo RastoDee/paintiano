@@ -1,5 +1,5 @@
 Neu in 1.4.1
 • Fusionen sind reicher: Collage, Synthese und Genese malen vollere, farbigere Bilder.
-• ✦ Signatur: Jedes eingebaute Stück hat ein neues Signaturbild.
+• Signatur: Jedes eingebaute Stück hat ein neues Signaturbild.
 • Punkte über dem Titel zeigen die Varianten eines Malers; Pro-Varianten sind markiert.
 • Im Studio nach oben wischen: Ein anderer Maler malt.

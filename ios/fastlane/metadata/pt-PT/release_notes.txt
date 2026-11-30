@@ -1,5 +1,5 @@
 Novidades da versão 1.4.1
 • As fusões estão mais ricas: Colagem, Síntese e Gênese pintam quadros mais cheios e com mais cor.
-• ✦ Assinatura: cada peça incluída tem uma nova pintura-assinatura.
+• Assinatura: cada peça incluída tem uma nova pintura-assinatura.
 • Os pontos por cima do título mostram as variantes de um pintor; as de Pro estão marcadas.
 • No Estúdio, desliza para cima para outro pintor.

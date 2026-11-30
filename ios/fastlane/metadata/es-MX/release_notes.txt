@@ -1,5 +1,5 @@
 Novedades de la versión 1.4.1
 • Las fusiones son más ricas: Collage, Síntesis y Génesis pintan cuadros más llenos y con más color.
-• ✦ Firma: cada pieza incluida tiene una nueva pintura-firma.
+• Firma: cada pieza incluida tiene una nueva pintura-firma.
 • Los puntos sobre el título muestran las variantes de un pintor; las de Pro están marcadas.
 • En el Estudio, desliza hacia arriba para otro pintor.

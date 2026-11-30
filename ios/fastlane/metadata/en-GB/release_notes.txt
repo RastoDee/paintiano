@@ -1,5 +1,5 @@
 New in 1.4.1
 • Fusions are richer: Collage, Synthesis and Genesis paint fuller, more colourful pictures.
-• ✦ Signature: every built-in piece has a new signature painting.
+• Signature: every built-in piece has a new signature painting.
 • Dots above the title show a painter's variants; Pro variants are marked.
 • In the Studio, swipe up for another painter.
