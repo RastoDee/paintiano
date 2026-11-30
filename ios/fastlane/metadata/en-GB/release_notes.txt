@@ -1,5 +1,5 @@
-New in 1.4
-• The Studio panel has a new look: painters are cards, composers are discs that show their first notes.
-• Sharing, the microphone and the mood sheet are clearer.
-• Pinch a painting with two fingers to see its Mosaic.
-• New paintings inspired by Klee, Pollock and Sam Francis.
+New in 1.4.1
+• Fusions are richer: Collage, Synthesis and Genesis paint fuller, more colourful pictures.
+• ✦ Signature: every built-in piece has a new signature painting.
+• Dots above the title show a painter's variants; Pro variants are marked.
+• In the Studio, swipe up for another painter.

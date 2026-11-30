@@ -1,5 +1,5 @@
-Novedades de la versión 1.4
-• El panel del Estudio tiene un nuevo aspecto: los pintores son tarjetas y los compositores, discos que muestran sus primeras notas.
-• Compartir, el micrófono y el estado de ánimo son más claros.
-• Pellizca una pintura con dos dedos para ver su Mosaico.
-• Nuevas pinturas inspiradas en Klee, Pollock y Sam Francis.
+Novedades de la versión 1.4.1
+• Las fusiones son más ricas: Collage, Síntesis y Génesis pintan cuadros más llenos y con más color.
+• ✦ Firma: cada pieza incluida tiene una nueva pintura-firma.
+• Los puntos sobre el título muestran las variantes de un pintor; las de Pro están marcadas.
+• En el Estudio, desliza hacia arriba para otro pintor.

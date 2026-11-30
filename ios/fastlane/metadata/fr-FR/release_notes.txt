@@ -1,5 +1,5 @@
-Nouveautés de la version 1.4
-• Le panneau du Studio a un nouveau visage : les peintres sont des cartes, les compositeurs des disques qui montrent leurs premières notes.
-• Le partage, le micro et l’humeur sont plus clairs.
-• Pince une peinture avec deux doigts pour voir sa Mosaïque.
-• De nouvelles peintures inspirées de Klee, Pollock et Sam Francis.
+Nouveautés de la version 1.4.1
+• Les fusions sont plus riches : Collage, Synthèse et Genèse peignent des tableaux plus pleins et plus colorés.
+• ✦ Signature : chaque morceau intégré a une nouvelle peinture-signature.
+• Des points au-dessus du titre montrent les variantes d’un peintre ; celles de Pro sont marquées.
+• Dans le Studio, glisse vers le haut pour un autre peintre.

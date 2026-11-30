@@ -1,5 +1,5 @@
-Neu in 1.4
-• Das Studio-Panel sieht neu aus: Maler sind Karten, Komponisten sind Scheiben, die ihre ersten Noten zeigen.
-• Teilen, Mikrofon und Stimmung sind übersichtlicher.
-• Ziehe zwei Finger auf einem Bild zusammen und du siehst sein Mosaik.
-• Neue Bilder, inspiriert von Klee, Pollock und Sam Francis.
+Neu in 1.4.1
+• Fusionen sind reicher: Collage, Synthese und Genese malen vollere, farbigere Bilder.
+• ✦ Signatur: Jedes eingebaute Stück hat ein neues Signaturbild.
+• Punkte über dem Titel zeigen die Varianten eines Malers; Pro-Varianten sind markiert.
+• Im Studio nach oben wischen: Ein anderer Maler malt.
