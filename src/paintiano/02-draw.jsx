@@ -20623,7 +20623,8 @@ const _FG_LINE=/^(goldspiral|wavyline|chain|phiarc|rays|rflissa|rfsand)$/;
 // Lichtenstein keeps his mirror and his explosion (a strong gene of his own, from his comic panels); Klee's his own Castle-and-Sun forms and
 // the fish garden's fish (cutout is Matisse's seaweed); Kandinsky paints with the halo of his Several Circles
 const _FG3={ picasso:{form:{pcfacet:.5,diamond:.3,pcpaper:.2}}, klee:{form:{rect:.3,arch:.25,tri:.2,petal:.25}}, kandinsky:{hand:'halo'} };
-const _fgGene=(k,v3)=>{ const g=_FG[k]||_FG.raffel; return (v3 && _FG3[k]) ? Object.assign({}, g, _FG3[k]) : g; };
+const _FG7={ bauhaus:{form:{tri:.25,disc:.15,target:.25,rect:.15,arch:.2}} };   // rules 7: the Bauhaus's target among its plain forms (a form with a drawing of its own; bare circles, squares and triangles were a scatter of flat shapes)
+const _fgGene=(k,v3,v7)=>{ const g=_FG[k]||_FG.raffel, a=(v3 && _FG3[k]) ? Object.assign({}, g, _FG3[k]) : g; return (v7 && _FG7[k]) ? Object.assign({}, a, _FG7[k]) : a; };
 // forms of the gene engine's own, where the mark vocabulary has none: Klimt's Tree of Life curl and his two ornaments (panel, roundel)
 const _FG_FORM={
   klcurl:(g,s,cA,cB,R)=>{ const T=2.3*6.2832, N=90, L=[], Rr=[]; for(let i=0;i<=N;i++){ const u=i/N, th=u*T, r=s*(0.08+0.92*Math.pow(u,1.15)), w=s*(0.05+0.13*u), x=Math.cos(th)*r, y=Math.sin(th)*r, nx=Math.cos(th), ny=Math.sin(th); L.push([x+nx*w/2,y+ny*w/2]); Rr.push([x-nx*w/2,y-ny*w/2]); }
@@ -20829,7 +20830,7 @@ const _FG_HAND={
       for(let k=0;k<n;k++){ const a=R()*6.2832, r0=s*(0.62+re*R()), x0=it.x+Math.cos(a)*r0, y0=it.y+Math.sin(a)*r0, b=a+Math.PI+(R()-0.5)*1.4, r1=s*(0.62+re*R()), x1=it.x+Math.cos(b)*r1, y1=it.y+Math.sin(b)*r1, cx=it.x+(R()-0.5)*s*1.5, cy=it.y+(R()-0.5)*s*1.5, pts=[];
         for(let i=0;i<=14;i++){ const u=i/14, x=(1-u)*(1-u)*x0+2*u*(1-u)*cx+u*u*x1, y=(1-u)*(1-u)*y0+2*u*(1-u)*cy+u*u*y1; pts.push([x,y,0.7+0.6*R()]); }
         _pkRibbon(ctx,pts,s*(0.06+0.11*R()),L[k%L.length],0.92); } },
-    after:(ctx,it,s,P,R)=>{ for(let k=0;k<2;k++){ const a=R()*6.2832, pts=[]; for(let i=0;i<=10;i++){ const u=i/10, r=s*(0.6+1.1*u); pts.push([it.x+Math.cos(a+u*1.2)*r, it.y+Math.sin(a+u*1.2)*r, 1]); } _pkRibbon(ctx,pts,s*0.045,[24,20,20],0.9); } }},
+    after:(ctx,it,s,P,R,c,D)=>{ if(D && s<D*0.06) return; for(let k=0;k<2;k++){ const a=R()*6.2832, pts=[]; for(let i=0;i<=10;i++){ const u=i/10, r=s*(0.6+1.1*u); pts.push([it.x+Math.cos(a+u*1.2)*r, it.y+Math.sin(a+u*1.2)*r, 1]); } _pkRibbon(ctx,pts,s*0.045,[24,20,20],0.9); } }},
   bands:{tex:(t,W,h,s,c,c2,P)=>{ const L=[c,P.light,c2,P.light]; let k=0; t.globalAlpha=0.92; for(let r=s*1.9;r>s*0.1;r-=s*0.16){ t.fillStyle=_fgCss(L[k++%4]); t.beginPath(); t.arc(h,h,r,0,6.2832); t.fill(); } t.globalAlpha=1; }}
 };
 
@@ -20889,7 +20890,7 @@ function _fgLayout(comp, A, CW, CH, D, R, v3, ff, v7){
       const C=v7 ? 5 : 8;
       if(v7) under.push((ctx,P)=>{   // rules 7: her bands themselves — each laid in pale dabs of the colour its passage of the piece has, the ground between them (the forms stood in rows on bare paper)
         const r=_fgRng(6262), bw=CW/C, dw=bw*0.17, dh=dw*1.7, lt=(P.ground[0]+P.ground[1]+P.ground[2])>=300;
-        for(let c=0;c<C;c++){ const its=items.filter(i=>i.main && Math.floor(clamp(i.u,0,0.9999)*C)===c), col=_fgMix(P.ground, P.c(A.pcCol(its.length ? its[its.length>>1].pc : A.tonic,60),0.6), lt ? 0.34 : 0.2);
+        for(let c=0;c<C;c++){ const its=items.filter(i=>i.main && Math.floor(clamp(i.u,0,0.9999)*C)===c), col=_fgMix(P.ground, P.c(A.pcCol(its.length ? its[its.length>>1].pc : A.tonic,60),0.6), lt ? 0.24 : 0.2);
           for(let x=bw*c+bw*0.1; x<bw*(c+1)-bw*0.12; x+=dw*1.32){ const o=r()*dh*0.5; for(let y=o-dh*0.4; y<CH; y+=dh*1.2){ const a=r(), b=r(), e=r(); if(a<0.1) continue; ctx.fillStyle=_fgCss(_fgMix(col, (b<0.5 || !lt) ? P.ground : P.light, 0.3*e)); ctx.fillRect(x+(a-0.5)*dw*0.12, y, dw*(0.84+0.14*b), dh*(0.84+0.2*e)); } } } });
       items.forEach(it=>{ const f=clamp(it.u,0,0.9999)*C, col=Math.floor(f); it.x=CW*((col+0.5)/C)+(R()-0.5)*CW*0.02; it.y=CH*(0.05+0.9*(f-col)); it.s=Math.min(CW/C*0.5, size(it,0.07)); it.rot=(R()-0.5)*0.15; }); break; }
     case 'concentric': {   // Stella: concentric bands round the middle, the forms ranged on them, the high voice inside
@@ -20981,12 +20982,12 @@ function _fgLayout(comp, A, CW, CH, D, R, v3, ff, v7){
 const _FG_KEEP=[];
 // rules 3: how much of its circle a form really covers (a Miró star far less than a disc), measured once by drawing it — the composition's measure needs it
 const _FG_FF={};
-function _fgFill(form, Fm){ const kinds=form ? Object.entries(form) : [['blob',1]]; let t=0, w=0;
-  for(const [kind,wt] of kinds){ let f=_FG_FF[kind];
+function _fgFill(form, Fm, own){ const kinds=form ? Object.entries(form) : [['blob',1]]; let t=0, w=0; const FF=own ? {} : _FG_FF;   // rules 7 (own): measured for this painting itself — the measure kept from an earlier painting (other parents, another canvas) made the same Genesis a little larger or smaller from one session to the next
+  for(const [kind,wt] of kinds){ let f=FF[kind];
     if(f==null){ f=0.55; try{ const N=128, s=30, [C,g]=_fgCan('FF',N); g.setTransform(1,0,0,1,0,0); g.clearRect(0,0,N,N); g.translate(N/2,N/2); g.fillStyle='#000'; g.strokeStyle='#000'; const R=_fgRng(97);
         if(_FG_FORM[kind]) _FG_FORM[kind](g,s,'#000','#000',R); else _fuMark(g,kind,s,'#000',Fm,R,0,'#000'); g.setTransform(1,0,0,1,0,0); g.globalAlpha=1; g.globalCompositeOperation='source-over';
         const d=g.getImageData(0,0,N,N).data; let n=0; for(let i=3;i<d.length;i+=4) if(d[i]>40) n++; f=Math.max(0.08, Math.min(1.2, n/(Math.PI*s*s))); }catch(_){ }
-      _FG_FF[kind]=f; }
+      FF[kind]=f; }
     t+=f*(/^pc/.test(kind) ? 3.61 : 1)*wt; w+=wt; }
   return w ? t/w : 0.55; }
 function _fgPaint(ctx,CW,CH,chords,lim,gc,ss,mode,F,ph,noGround){
@@ -20995,10 +20996,10 @@ function _fgPaint(ctx,CW,CH,chords,lim,gc,ss,mode,F,ph,noGround){
   let K=_FG_KEEP.find(q=>q.key===key && q.chords===chords);
   if(!K){
     const keys=F.keys, D=Math.min(CW,CH), bw=mode==='bw', A=_kd2Analyze(chords,gc,mode); if(!A.cn) return;
-    const v3=(F.rv|0)>=3, v7=(F.rv|0)>=7, deal=_fgDeal(keys,ph,v3), gene=(i)=>_fgGene(keys[i],v3), hof=(n)=>_FG_HAND[(v7 && _FG_HAND[n+'7']) ? n+'7' : n];   // rules 7: the tuned hands (see GENESIS · RULES 7)
+    const v3=(F.rv|0)>=3, v7=(F.rv|0)>=7, deal=_fgDeal(keys,ph,v3), gene=(i)=>_fgGene(keys[i],v3,v7), hof=(n)=>_FG_HAND[(v7 && _FG_HAND[n+'7']) ? n+'7' : n];   // rules 7: the tuned hands (see GENESIS · RULES 7)
     let form=deal.form>=0 ? gene(deal.form).form : null, hand2=null; const hand=hof(gene(deal.hand).hand)||_FG_HAND.flat, comp=gene(deal.comp).comp, PAL=((P0)=> (v7 && !bw) ? _fgPal7(P0) : v3 ? Object.assign({}, P0, {ground:_fuPig3(P0.ground), c:(c,q)=>_fuPig3(P0.c(c,q))}) : P0)(_fgColour(gene(deal.col).col,A,bw,v7));   // rules 3: pigment, not screen light · rules 7: the palette's two rules (_fgPal7)
     if(deal.x2>=0){ const g2=gene(deal.x2); if(form && g2.form){ const f={}; for(const [k,w] of Object.entries(form)) f[k]=(f[k]||0)+w/2; for(const [k,w] of Object.entries(g2.form)) f[k]=(f[k]||0)+w/2; form=f; } else hand2=hof(g2.hand)||null; }
-    const L=_fgLayout(comp,A,CW,CH,D,_fgRng((ss|0)^0x5f3759df),v3,v3 ? _fgFill(form, Object.assign({},F,{edge:0,alpha:1,layers:1,fs:'A',tr:null,_S:D})) : 0, v7), items=L.items.slice().sort((a,b)=>(a.t-b.t)||(a.k-b.k));
+    const L=_fgLayout(comp,A,CW,CH,D,_fgRng((ss|0)^0x5f3759df),v3,v3 ? _fgFill(form, Object.assign({},F,{edge:0,alpha:1,layers:1,fs:'A',tr:null,_S:D}), v7) : 0, v7), items=L.items.slice().sort((a,b)=>(a.t-b.t)||(a.k-b.k));
     const big=CW*sx*CH*sy>4.2e6;   // a poster: drawn straight, not kept
     K={key, chords, A, D, form, hand, hand2, PAL, L, items, v7, Fm:Object.assign({},F,{edge:0,alpha:1,layers:1,fs:'A',tr:null,_S:D}), n:0, can:null, cx:null, big, deal:{form:keys[deal.form]||'-',hand:keys[deal.hand],comp:keys[deal.comp],col:keys[deal.col],x2:deal.x2>=0 ? keys[deal.x2] : null}};
     if(!big){ _FG_KEEP.unshift(K); if(_FG_KEEP.length>3) _FG_KEEP.pop(); }
@@ -21030,7 +21031,7 @@ function _fgItem(ctx,K,it,ss,k){
   ctx.restore();
   if(hand.over && !(line || /^kl/.test(kind))){ ctx.save(); hand.over(ctx,it,s,c,c2,PAL,r,D); ctx.restore(); }   // rules 7: a hand that paints over the form, past its edge (Pollock)
   if(hand.ring){ const [rc,rd,ra]=hand.ring(s,PAL,c); ctx.drawImage(_fgRing(M,Wp,rc,rd*k,ra),x0,y0,W,W); }
-  if(hand.after){ ctx.save(); hand.after(ctx,it,s,PAL,r,c); ctx.restore(); }
+  if(hand.after){ ctx.save(); hand.after(ctx,it,s,PAL,r,c,D); ctx.restore(); }
   if(it.refl){ ctx.save(); ctx.globalAlpha=0.24; ctx.translate(it.x,it.y+s*1.7); ctx.scale(1,-0.55); ctx.drawImage(T,-half,-half,W,W); ctx.restore(); }
 }
 
@@ -21169,7 +21170,7 @@ const _fu0Rnd = () => { _FU0_RS[0] = (_FU0_RS[0]*1664525+1013904223)>>>0; return
 function _fu0Seed(bx,by,BW,BH){ _FU0_RS[0] = ((bx*73)^(by*113)^(BW*271)^(BH*947))>>>0; return _fu0Rnd; }
 // each mark's reach around its centre, in r — half its width, half its height (99: across the whole canvas) — and the paint it lays down, in r² (measured from _fu0Mark itself)
 const _FU0_BOX={arc:[1.05,1.04,0.43],arch:[1,0.7,1.59],arrow:[0.4,1.03,0.48],asterisk:[1.03,0.9,0.46],bar:[0.3,2.5,3],beam:[3.03,0.67,0.68],benday:[1.07,1.07,3.53],blob:[0.96,0.9,2.22],brush:[1.67,0.81,3.55],chain:[1.1,0.73,0.35],checker:[0.77,0.77,2.35],cloud:[1.27,1.2,3.27],crest:[1.67,1.17,0.8],cross:[1,1.2,1.1],cube:[0.87,1,2.64],cutout:[0.6,1,0.39],dab:[1.47,0.68,2.53],diamond:[0.6,1,1.24],disc:[1,1,3.19],dot:[1,1,3.19],dotcluster:[0.98,1.01,0.83],dotline:[1.03,0.33,0.07],drip:[6.2,2.07,6.81],eye:[1,0.6,1.93],facet:[0.87,1,2],fan:[0.98,0.99,0.8],field:[2.2,0.55,4.88],figure:[0.83,1,1.78],goldspiral:[0.98,1.02,1.2],gridline:[0.5,0.5,5.33],gridrect:[1.07,1.18,5.04],hatch:[3.93,2.03,2.42],heart:[0.9,0.93,1.95],kring:[1.63,1.07,1.73],leaf:[0.47,1,1.23],neon:[1.6,0.77,0.41],nest:[1,1,4],nestpoly:[0.97,1,2.45],orphic:[1,1,3.19],panel:[1.1,0.8,3.52],petal:[0.87,0.33,0.55],phiarc:[1.01,0.99,0.19],pixels:[1.03,1.03,3.48],poly:[0.87,1,2],protractor:[1.08,1.09,0.82],radiant:[1.07,1.07,0.6],rain:[1.06,1.03,0.63],rays:[1.01,1,0.72],rect:[1,1.13,4.53],ring:[1.1,1.1,1.27],scallop:[1.73,0.63,0.7],speech:[1.07,0.9,2.62],sphere:[1,1,3.19],splat:[1.88,1.78,3],star:[0.97,0.93,1.39],starburst:[1,1,1.04],stem:[0.13,1.13,0.18],step:[1.07,1.07,0.54],stripes:[99,1.37,66.67],target:[1,1,3.19],tile:[1,1,4],tri:[0.93,0.95,1.35],tvbox:[0.9,0.6,1.03],vdrip:[0.3,1.47,0.75],vstripes:[1.37,99,66.67],wavyline:[99,0.73,12.55],zigzag:[2.03,0.57,0.7]};
-const _FU0_HOLE=0.2, _FU0_LA=0.72, _FU0_PILE=[1.0,1.8], _FU0_SMALL=[0.17,0.2,0.7,2.4], _FU0_THIN=[0.9,0.82], _FU0_THICK=[1.5,10,0.6,0.35,0.55];   // the four nets (see _fuSynth5)
+const _FU0_HOLE=0.2, _FU0_LA=0.72, _FU0_PILE=[1.0,1.8], _FU0_SMALL=[0.17,0.2,0.7,2.4], _FU0_THIN=[0.9,0.82], _FU0_THICK=[1.5,10,0.6,0.35,0.55], _FU0_VEIL=[0.3,0.35,4,0.85,0.94];   // the four nets (see _fuSynth5)
 // a canvas that takes every stroke and keeps none: the plan reads the marks without painting them
 const _FU0_NOCTX=(()=>{ const f=()=>{}, o={}; for(const m of ['arc','beginPath','bezierCurveTo','clip','closePath','ellipse','fill','fillRect','lineTo','moveTo','quadraticCurveTo','rect','restore','rotate','save','stroke','strokeRect','translate']) o[m]=f; return o; })();
 const _FU5_KEEP=[];
@@ -21791,7 +21792,19 @@ function _fuSynth5(ctx, CW, CH, chords, lim, gc, ss, mode, F0, noGround){
         if(F.edge>0.15 && _rd.ink*la0<_FU0_THICK[0]){ const pmax=F.density*K.bigCap*K.crowd, m0=K.more; F._lf=_FU0_THICK[2];
           for(const m of [1.4,2,2.8]){ if(pmax*m0*m>1.2) break; K.more=m0*m; _rd=_fu0Read(K,K.more,K.grow); if(_rd.ink*Math.max(la0,F._lf)>=_FU0_THICK[0]) break; } }
         const th=_rd.ink*Math.max(la0, F._lf||0);
-        if(th>_FU0_THICK[1]){ K.more*=_FU0_THICK[1]/th; _rd=_fu0Read(K,K.more,K.grow); } }
+        if(th>_FU0_THICK[1]){ K.more*=_FU0_THICK[1]/th; _rd=_fu0Read(K,K.more,K.grow); }
+        // (e) GREAT VEILS ARE WHOLE (30 Nov 2026). A soft hand of great fields (Rothko in the cross: Mitchell × Rothko, Rothko × Kusama) laid them
+        //     half-transparent, canvas over canvas, until every field had run into its neighbours — bands of one grey-violet. Such a hand
+        //     (edge from _FU0_VEIL[0], its largest marks from _FU0_VEIL[1] of the canvas, more than _FU0_VEIL[2] canvases' worth of paint)
+        //     lays each field at _FU0_VEIL[3] of its colour at least: a field keeps its colour over the ones under it. The canvas stays
+        //     covered as it was — never a bare stretch of the black ground (a first try laid fewer fields and left black bands: rejected).
+        if(F.edge>=_FU0_VEIL[0] && F.size[1]>=_FU0_VEIL[1]){
+          if(_rd.ink>_FU0_VEIL[2]){ F._lf=Math.max(F._lf||0,_FU0_VEIL[3]); F._veil=1; }
+          // …and such a hand leaves no band of the ground bare (Rothko × RafFel on the Gymnopédie: a fifth of the canvas black under the fields): while less than
+          // _FU0_VEIL[4] of the canvas lies within reach of its fields, more of the chords paint, then the fields grow
+          if(_rd.reach<_FU0_VEIL[4]){ const pmax=F.density*K.bigCap*K.crowd, m0=K.more, g0=K.grow;
+            for(const m of [1.5,2.2,3.3,5]){ if(pmax*m0*m>1.2) break; K.more=m0*m; _rd=_fu0Read(K,K.more,g0); if(_rd.reach>=_FU0_VEIL[4]) break; }
+            if(_rd.reach<_FU0_VEIL[4]) for(const q of [1.2,1.45,1.7,2,2.4]){ K.grow=g0*q; _rd=_fu0Read(K,K.more,K.grow); if(_rd.reach>=_FU0_VEIL[4]) break; } } } }
       F._la=(F.edge>0.15) ? 1 : 1-(1-_laMin)*Math.max(0,Math.min(1,(_rd.ink-_FU0_PILE[0])/(_FU0_PILE[1]-_FU0_PILE[0])));
     }catch(_){ K.more=1; K.grow=1; F._la=1; }
     _setCurE(0.5);
@@ -21849,7 +21862,7 @@ function _fuSynth5(ctx, CW, CH, chords, lim, gc, ss, mode, F0, noGround){
 // vector export of a Collage seen on screen are cut exactly where the screen's was. In the
 // vector export the ground is vectors and the cut-outs are laid in as sharp sheets (a painting
 // cut through an outline cannot be told in vectors: the painters clip their own shapes).
-const _FU6_TIERS=[1,2,3,4], _FU6_BORN=[0.02,0.09,0.16,0.26,0.36,0.46,0.56,0.66,0.76,0.86], _FU6_R0=0.37, _FU6_BARE=0.75, _FU6_BAND=0.35, _FU6_FLAT=[1.6,3.2];
+const _FU6_TIERS=[1,2,3,4], _FU6_BORN=[0.02,0.09,0.16,0.26,0.36,0.46,0.56,0.66,0.76,0.86], _FU6_R0=0.37, _FU6_BARE=0.75, _FU6_BAND=0.35, _FU6_FLAT=[1.6,6], _FU6_WIDE=[6,2.5,1.8,2.8,4];
 const _FU6_PLANS=new Map(), _FU6_KEEP=[];
 function _fu6Can(w,h){ const c=(typeof document!=='undefined') ? document.createElement('canvas') : new OffscreenCanvas(1,1); c.width=Math.max(1,w|0); c.height=Math.max(1,h|0); return c; }
 // how many pixels a member's sheet may have (a phone's browser holds far less canvas than a desktop's)
@@ -21938,6 +21951,14 @@ function _fu6Cut(plan, m, A, CW, CH){
     if(p.kind==='strip' && best[3]>_FU6_BAND){   // a band of mostly bare ground is a bar across the picture: he cuts a sheet there instead
       p.kind='rect'; if(p.w>=p.h){ p.w=Math.min(CW,p.r*1.9); p.h=Math.min(CH,p.r*1.9/1.618034); } else { p.w=Math.min(CW,p.r*1.9/1.618034); p.h=Math.min(CH,p.r*1.9); } p.rot*=4;
       bw=p.w; bh=p.h; best=find(bw,bh); }
+    // (30 Nov 2026) A window of one flat colour — a painter of great fields (Rothko): the cut-out was a blank scrap of pink or brown. The scissors take a
+    // larger piece of his painting there (up to _FU6_WIDE[2..] times the cut-out) and it is laid smaller: his fields and the light between them. Where even
+    // that is all of one colour (under _FU6_WIDE[1]), the cut-out is the largest piece — his whole painting small, its soft edge and its margin in it.
+    // And the first member's scraps (laid on the guests' cut-outs) are held to the same measure: a flat one says nothing there (_FU6_FLAT[1], was 3.2).
+    if(p.kind!=='strip'){ const det=(q)=>box(A.D,q[1],q[2],q[4],q[5])/(q[4]*q[5]); let d0=det(best), last=null;
+      if(d0<_FU6_WIDE[0]){ for(const k of _FU6_WIDE.slice(2)){ const q=Math.min(k, CW/p.w, CH/p.h); if(q<=1.05) break; const b2=find(p.w*q,p.h*q), d2=det(b2); last=[b2,q];
+          if(d2>d0*1.25){ best=b2; bw=p.w*q; bh=p.h*q; d0=d2; } if(d0>=_FU6_WIDE[0]) break; }
+        if(d0<_FU6_WIDE[1] && last){ best=last[0]; bw=p.w*last[1]; bh=p.h*last[1]; } } }
     used.push([best[1],best[2],best[4],best[5]]);
     p.sw=bw; p.sh=bh; p.sx=Math.max(0,Math.min(CW-bw,best[1]/A.f)); p.sy=Math.max(0,Math.min(CH-bh,best[2]/A.f));
     p.skip=(best[3]>_FU6_BARE && p.t>=1) || (p.t>=2 && box(A.D,best[1],best[2],best[4],best[5])/(best[4]*best[5])<(m===0 ? _FU6_FLAT[1] : _FU6_FLAT[0])); }   // nothing but his bare ground left to cut — or a small scrap of one flat colour, which says nothing (least of all the first member's, laid on his own painting)

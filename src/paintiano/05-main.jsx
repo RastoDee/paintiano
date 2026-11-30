@@ -68,7 +68,9 @@ function computeMusicDNA(events){
 // measured on the same seven axes and matched (SIG4_* below); before, the music cast 2–5 painters by roles and a hash of
 // the notes picked the variant. The features are z-scored against fixed reference stats (SIG_REF: 97 library moods + ~540
 // real pieces). SIG_V is the signature version — bump it when the rules change so older posters stay honest.
-const SIG_V = 4;
+// v5 (30 Nov 2026): a Signature is painted by the fusion engines of today (SIG_RV: the Collage cut from the painters' own paintings, the Synthesis of the
+// first hand, the Genesis tuned) — until then every Signature was pinned to the shape rules of October (1), so none of that work ever reached one.
+const SIG_V = 5, SIG_RV = 7;
 const SIG_REF={dens:[1.160,0.517],tempo:[-5.658,0.578],reg:[63.701,4.632],spread:[29.514,10.962],regul:[-0.491,0.281],tens:[0.095,0.160],major:[0.245,0.366],chrom:[0.085,0.087],poly:[2.227,0.820],legato:[0.231,0.408],leaps:[6.203,3.430]};
 const SIG_PALETTES={kontra:[0.069,{tens:0.811,major:-0.487,chrom:0.324}],spectral:[-0.384,{spread:0.848,leaps:0.424,dens:0.318}],harmony:[0.354,{regul:0.808,legato:0.505,poly:0.303}],phi:[-0.038,{dens:-0.615,tempo:-0.492,leaps:-0.492,major:0.369}]};
 const SIG_MAJ=[6.35,2.23,3.48,2.33,4.38,4.09,2.52,5.19,2.39,3.66,2.29,2.88];
@@ -82,18 +84,36 @@ const SIG_BLACKLIST=new Set([
 const _sigClash=(a,b)=> SIG_BLACKLIST.has([a,b].sort().join('|'));
 // The built-in pieces are the shop window — the first painting a new user ever
 // sees. Their Signatures are hung by hand (still the same for everyone); every
-// other piece keeps the computed one. Roles: the part a painter plays in that very painting (one role per member).
-// fs pins the Fusion style (A take turns · E new painter), so the shop window looks the same on every tier.
-// what the draw module needs to paint a Signature the same for everyone: its members, the pinned variants and style of a hung one;
-// sig:true makes an unpinned one take the coin of its address instead of the tier's fusion style (Free would otherwise always take turns)
+// other piece keeps the computed one. All eleven since 30 Nov 2026: each chosen by Rasto from five candidates painted
+// by the engines of today (today's cast on them, and the piece's closest painters as a Collage, a Synthesis and a Genesis).
+// fs pins the Fusion style, rv the shape rules, sd the seed it was chosen with: a hung Signature is ONE painting — the
+// very one that was picked — and the piece's own seed (a hash of its notes) would throw the same cast another way.
+// what the draw module needs to paint a Signature the same for everyone: its members, the pinned variants, style, rules and seed of a hung one;
+// sig:true makes an unpinned one take the coin of its address instead of the tier's fusion style (Free would otherwise always take turns).
+// A Signature kept from before v5 (a session restored) keeps the rules it was made under (1).
 function _sigPin(sg){
   if(!sg || !sg.keys || !sg.keys.length) return null;
-  return { keys:sg.keys.slice(), ...(sg.phs?{phs:sg.phs.slice()}:{}), ...(sg.fs?{fs:sg.fs}:{}), sig:true, rv:1 };   // rv: the shape rules it was hung with (02-draw _fuRules)
+  return { keys:sg.keys.slice(), ...(sg.phs?{phs:sg.phs.slice()}:{}), ...(sg.fs?{fs:sg.fs}:{}), sig:true, rv:((sg.v|0)>=5 ? ((sg.rv|0)||SIG_RV) : 1), ...(sg.sd!=null ? {sd:sg.sd>>>0} : {}) };   // rv: the shape rules it is painted under (02-draw _fuRules)
+}
+// the seed a fusion is painted with: the piece's own — unless its address pins one (sd: a hung Signature, its ♥ and its link). A rolled or kept
+// address (__PAINT_FU_PHS) comes first, as in _fuRules: a crossing rolled on from a Signature is another painting and takes the piece's seed again.
+function _fuSeedOf(keys, seed){
+  const G=(typeof globalThis!=='undefined') ? globalThis : {}, j=(keys||[]).map(k=>k||'mosaic').join();
+  for(const p of [G.__PAINT_FU_PHS, G.__PAINT_SIG_PHS]){ if(p && p.keys && p.keys.join()===j) return (p.sd!=null) ? (p.sd>>>0) : seed; }
+  return seed;
 }
 const SIG_CURATED = {
-  [SAMPLE_MIDI_NAME]:   {keys:['gold','spiral'],   roles:['ornament','light'], ph:3, phs:[3,1], mode:'harmony', fs:'A'},   // Liebestraum: Klimt's gold and Hilma af Klint's spirals on a warm rust ground — the warm one of the three (Rasto's pick, Oct 2026; replaced Sam Francis × Monet)
-  [SAMPLE_MIDI_NAME_2]: {keys:['bauhaus','wave','bulge'], roles:['structure','gesture','ornament'], ph:2, phs:[2,0,3], mode:'harmony', fs:'E'},   // Bumble-Bee: Bauhaus's bars and targets as the rhythm, Riley's stripes as the running line, Vasarely's squares and dots as the swarm (Rasto's pick, Oct 2026)
-  [SAMPLE_MIDI_NAME_3]: {keys:['delaunay','kandinsky'], roles:['structure','gesture'], ph:0, phs:[0,0], mode:'spectral', fs:'A'},   // the third piece (the Mountain King since Nov 2026): Delaunay's discs on cream, Kandinsky's rings and lines — Spectral (Rasto's pick, Oct 2026, kept for the slot)
+  [SAMPLE_MIDI_NAME]:                {keys:['gold','spiral'], ph:3, phs:[3,1], mode:'harmony', fs:'A', rv:7, sd:0},   // Liebestraum: Klimt × af Klint, a Collage — the two he hung in Oct 2026, cut from their own paintings now
+  [SAMPLE_MIDI_NAME_2]:              {keys:['kandinsky','pollock','pop'], ph:1, phs:[1,0,1], mode:'kontra', fs:'E', rv:7, sd:0},   // Bumble-Bee: Kandinsky × Pollock × Haring, a Synthesis (was Bauhaus × Riley × Vasarely)
+  [SAMPLE_MIDI_NAME_3]:              {keys:['pollock','picasso','kandinsky'], ph:0, phs:[0,3,0], mode:'spectral', fs:'A', rv:7, sd:0},   // the Mountain King: Pollock × Picasso × Kandinsky, a Collage (was Delaunay × Kandinsky)
+  [SAMPLE_MIDI_NAME_CLAIRDELUNE]:    {keys:['bloom','matisse','delaunay'], ph:0, phs:[0,1,0], mode:'spectral', fs:'A', rv:7, sd:0},   // Clair de lune: Sam Francis × Matisse × Delaunay, a Collage (the computed one, hung)
+  [SAMPLE_MIDI_NAME_GYMNOPEDIE]:     {keys:['rothko','raffel'], ph:0, phs:[0,0], mode:'phi', fs:'G', rv:7, sd:0},   // Gymnopédie: Rothko × RafFel, a Genesis
+  [SAMPLE_MIDI_NAME_FURELISE]:       {keys:['kandinsky','pop','kusama'], ph:1, phs:[1,1,4], mode:'kontra', fs:'G', rv:7, sd:0},   // Für Elise: Kandinsky × Haring × Kusama, a Genesis
+  [SAMPLE_MIDI_NAME_ENTERTAINER]:    {keys:['pop','pollock','bauhaus','kandinsky'], ph:3, phs:[3,6,7,2], mode:'harmony', fs:'A', rv:7, sd:0},   // The Entertainer: Haring × Pollock × Bauhaus × Kandinsky, a Collage (the computed one, hung)
+  [SAMPLE_MIDI_NAME_TOCCATA]:        {keys:['arcs','kandinsky','mitchell'], ph:7, phs:[7,4,1], mode:'kontra', fs:'A', rv:7, sd:0},   // Toccata: Stella × Kandinsky × Mitchell, a Collage (the computed one, hung)
+  [SAMPLE_MIDI_NAME_FANTAISIE]:      {keys:['kandinsky','pop','pollock'], ph:4, phs:[4,1,3], mode:'spectral', fs:'E', rv:7, sd:0},   // Fantaisie-Impromptu: Kandinsky × Haring × Pollock, a Synthesis
+  [SAMPLE_MIDI_NAME_PROMENADE]:      {keys:['bulge','spiral','hokusai','mondrian'], ph:2, phs:[2,0,0,1], mode:'phi', fs:'A', rv:7, sd:0},   // Promenade: Vasarely × af Klint × Hokusai × Mondrian, a Collage (the computed one, hung)
+  [SAMPLE_MIDI_NAME_FIFTH]:          {keys:['pollock','kandinsky','picasso'], ph:0, phs:[0,1,0], mode:'spectral', fs:'G', rv:7, sd:0},   // the Fifth: Pollock × Kandinsky × Picasso, a Genesis
 };
 
 // Image composers write a bar layer by layer — the whole left-hand figure, then
@@ -906,7 +926,7 @@ function _favHash(arr){
 // The painting's identity: same key = the same painting, so ♥ shows it is saved.
 function _favAddrKey(o){
   return [o.pk, o.style||'', (o.keys||[]).map(k=>k||'mosaic').join('+'), o.phase|0, o.seed>>>0, o.mode, o.tone,
-          o.mode==='custom' ? JSON.stringify(o.pal||null) : '', o.fa ? o.fa.phs.join(',') : '', o.cap||0].concat(o.ks ? ['k'+(o.ks|0)] : []).concat(o.fa && (o.fa.fs==='E' || o.fa.fs==='G') ? [o.fa.fs] : []).concat(o.fa && (o.fa.rv|0)>=2 ? ['r'+(o.fa.rv|0)] : []).join('|');   // … and a painting under the new shape rules is another painting too   // an E fusion is another painting (an A one keeps the old key)
+          o.mode==='custom' ? JSON.stringify(o.pal||null) : '', o.fa ? o.fa.phs.join(',') : '', o.cap||0].concat(o.ks ? ['k'+(o.ks|0)] : []).concat(o.fa && (o.fa.fs==='E' || o.fa.fs==='G') ? [o.fa.fs] : []).concat(o.fa && (o.fa.rv|0)>=2 ? ['r'+(o.fa.rv|0)] : []).concat(o.fa && o.fa.sd!=null ? ['s'+(o.fa.sd>>>0)] : []).join('|');   // … and a painting under the new shape rules is another painting too   // an E fusion is another painting (an A one keeps the old key)
 }
 const _FAV_OVERLAY = ['raffel','lichtenstein','klee','delaunay','pollock','kandinsky','picasso','kusama','miro','rothko','matisse','mondrian','bauhaus','bulge','arcs','bloom','spiral','gold','pop','wave','mitchell','monet','hokusai','thomas'];
 const _FAV_FULL = ['raffel','lichtenstein','klee','delaunay','mondrian','bauhaus','rothko','matisse','kusama','bulge','arcs','bloom','spiral','gold','pop','wave','mitchell','monet','hokusai','thomas'];
@@ -930,7 +950,7 @@ function _favPaint(cv, fav, piece, S, liveTone, lay){
   let ok = true;
   try{
     G.__PAINT_KEY_D = _kd;
-    G.__PAINT_FU_PHS = fav.fa ? { keys:fav.fa.keys.slice(), phs:fav.fa.phs.slice(), fs:_fsNorm(fav.fa.fs), rv:(fav.fa.rv|0)||1 } : null;   // a Favorite keeps the fusion style it was painted in
+    G.__PAINT_FU_PHS = fav.fa ? { keys:fav.fa.keys.slice(), phs:fav.fa.phs.slice(), fs:_fsNorm(fav.fa.fs), rv:(fav.fa.rv|0)||1, ...(fav.fa.sd!=null ? {sd:fav.fa.sd>>>0} : {}) } : null;   // a Favorite keeps the fusion style it was painted in
     G.__PAINT_SIG_PHS = null;
     G.__PAINT_MUSIC_DNA = fav.dna || null;
     _setSongEnergy(fav.se); _setMixOn(fav.tone==='real'); _setArtistSeed(fav.seed>>>0); _setVariantCap(fav.cap); _setNoBg(false);
@@ -3886,6 +3906,7 @@ function _cmpFaceDraw(d, gc, tint){ if(!d || typeof document==='undefined') retu
     g.shadowBlur=0; g.globalAlpha=.9; g.fillStyle='#f3ead2'; g.beginPath(); g.arc(cx,cy,5,0,6.3); g.fill();
     return c.toDataURL('image/png'); }catch(_){ return null; } }
 function _jamPaint(ctx, CW, CH, N, BW, BH, grid, chords, lim, gc, keys, seed, mode, ph, noGround, pxScale){
+  seed=_fuSeedOf(keys, seed);   // a hung Signature keeps the seed it was chosen with
   _setArtistSeed(seed); _resetCtxState(ctx);
   drawFusionOverlay(ctx, CW, CH, chords, lim, gc, seed, mode, ph, keys, !!noGround);
 }
@@ -5671,11 +5692,11 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   const _fusionAddr = (st, ph)=>{
     const ks=(st||[]).map(k=>k||'mosaic').filter(k=>typeof ARTIST_DNA!=='undefined' && ARTIST_DNA[k]);
     if(ks.length<2) return null;
-    const fr=fuRollRef.current; if(fr && fr.keys.join()===ks.join()) return { keys:ks, phs:fr.phs.slice(), fs:_fuStyleOf(ks, fr.phs), rv:_fuRules(ks, fr.phs) };
+    const fr=fuRollRef.current; if(fr && fr.keys.join()===ks.join()) return { keys:ks, phs:fr.phs.slice(), fs:_fuStyleOf(ks, fr.phs), rv:_fuRules(ks, fr.phs), ...(fr.sd!=null ? {sd:fr.sd>>>0} : {}) };
     const ov=(typeof globalThis!=='undefined') ? globalThis.__PAINT_SIG_PHS : null;
     const on=!!(ov && ov.keys && ov.phs && ov.keys.join()===ks.join());
     const phs=ks.map((k,i)=> (on && ov.phs[i]!=null) ? (ov.phs[i]|0) : _fuVariantOf(k,i,ph|0));
-    return { keys:ks, phs, fs:_fuStyleOf(ks, phs), rv:_fuRules(ks, phs) };
+    return { keys:ks, phs, fs:_fuStyleOf(ks, phs), rv:_fuRules(ks, phs), ...((on && ov.sd!=null) ? {sd:ov.sd>>>0} : {}) };   // sd: a hung Signature's seed goes with its address
   };
   // The Fusion style of what is on stage right now: 'A' (take turns) | 'E' (one new painter / composer) | null (no fusion / jam).
   // Painters: the address fuseDNA paints (a Favorite or a poster keeps its own). Composers: the style the last jam was written in
@@ -6398,7 +6419,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       const _fa=_fusionAddr((style!==null ? [style] : []).concat(painterStageRef.current||[]), vNow);
       if(_fa && ALL_ARTIST_KEYS.includes(_fa.keys[0]) && _fa.keys[0]!=='mosaicFamily'){
         _artQ=_fa.keys[0];
-        _withQ='&with='+_fa.keys.slice(1).map((k,i)=>k+'.'+_fa.phs[i+1]).join(',')+((_fa.fs==='E' || _fa.fs==='G') ? '&fs='+_fa.fs : '')+((_fa.rv|0)>=2 ? '&r='+(_fa.rv|0) : '');
+        _withQ='&with='+_fa.keys.slice(1).map((k,i)=>k+'.'+_fa.phs[i+1]).join(',')+((_fa.fs==='E' || _fa.fs==='G') ? '&fs='+_fa.fs : '')+((_fa.rv|0)>=2 ? '&r='+(_fa.rv|0) : '')+(_fa.sd!=null ? '&sd='+(_fa.sd>>>0) : '');
       }
       return 'https://paintiano.app/play?piece='+pieceKey+'&artist='+_artQ+'&v='+vNow+_withQ+(mode!=='custom' ? '&p='+mode : '')+'&t='+tone;
     }catch(_){ return null; }
@@ -6425,7 +6446,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       if(_fa){
         if(!ALL_ARTIST_KEYS.includes(_fa.keys[0]) || _fa.keys[0]==='mosaicFamily'){ alert('Poster maker: fuzia musi zacinat konkretnym umelcom (nie Mosaic) - zmen poradie.'); return; }
         _artQ=_fa.keys[0];
-        _withQ='&with='+_fa.keys.slice(1).map((k,i)=>k+'.'+_fa.phs[i+1]).join(',')+((_fa.fs==='E' || _fa.fs==='G') ? '&fs='+_fa.fs : '')+((_fa.rv|0)>=2 ? '&r='+(_fa.rv|0) : '');
+        _withQ='&with='+_fa.keys.slice(1).map((k,i)=>k+'.'+_fa.phs[i+1]).join(',')+((_fa.fs==='E' || _fa.fs==='G') ? '&fs='+_fa.fs : '')+((_fa.rv|0)>=2 ? '&r='+(_fa.rv|0) : '')+(_fa.sd!=null ? '&sd='+(_fa.sd>>>0) : '');
       }
       const url='https://paintiano.app/play?piece='+pieceKey+'&artist='+_artQ+'&v='+vNow+_withQ+'&p='+mode+'&t='+tone;
       // fonts first (Cormorant is already imported by the app shell)
@@ -6732,7 +6753,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   const _qrDropStage = ()=>{ if(!qrStageRef.current) return; qrStageRef.current=null;
     try{ const sg=songSigRef.current; globalThis.__PAINT_SIG_PHS=_sigPin(sg); }catch(_){} };
   const _qrPhs = ()=> (qrArtistRef.current && qrStageRef.current)
-    ? { keys:[qrArtistRef.current].concat(qrStageRef.current.keys), phs:[qrVariantRef.current|0].concat(qrStageRef.current.vs), fs:qrStageRef.current.fs||'A', rv:qrStageRef.current.rv||1 } : null;
+    ? { keys:[qrArtistRef.current].concat(qrStageRef.current.keys), phs:[qrVariantRef.current|0].concat(qrStageRef.current.vs), fs:qrStageRef.current.fs||'A', rv:qrStageRef.current.rv||1, ...(qrStageRef.current.sd!=null ? {sd:qrStageRef.current.sd>>>0} : {}) } : null;
   const litePieceRef = useRef(0);
   const qrModeRef = useRef(null);
   const qrToneRef = useRef(null);
@@ -6769,7 +6790,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         const _ws=_qw.split(',').slice(0,4).map(x=>{ const a=String(x).split('.'); return {k:a[0], n:parseInt(a[1],10)}; })
           .filter(o=> o.k && ((typeof ALL_ARTIST_KEYS!=='undefined' && ALL_ARTIST_KEYS.includes(o.k) && o.k!=='mosaicFamily') || o.k==='mosaic')
                       && typeof ARTIST_DNA!=='undefined' && ARTIST_DNA[o.k] && Number.isInteger(o.n) && o.n>=0 && o.n<_vN(o.k));
-        if(_ws.length) qrStageRef.current={ keys:_ws.map(o=>o.k), vs:_ws.map(o=>o.n), fs:_fsNorm(_u.get('fs')), rv:Math.max(1, Math.min(7, parseInt(_u.get('r'),10)||1)) };   // &fs=E — the poster's fusion style; &r=2 — its shape rules
+        if(_ws.length) qrStageRef.current={ keys:_ws.map(o=>o.k), vs:_ws.map(o=>o.n), fs:_fsNorm(_u.get('fs')), rv:Math.max(1, Math.min(7, parseInt(_u.get('r'),10)||1)), ...((q)=>(Number.isFinite(q) && q>=0) ? {sd:q>>>0} : {})(parseInt(_u.get('sd'),10)) };   // &sd= — the seed of a hung Signature   // &fs=E — the poster's fusion style; &r=2 — its shape rules
       }
       // ?p= palette and ?t= tone — the rest of the painting's address. Without
       // them a poster made in e.g. spectral/pastel would repaint in the scanner's
@@ -8460,7 +8481,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         if(keep) return;
         keep={ fu:G.__PAINT_FU_PHS, sig:G.__PAINT_SIG_PHS, dna:G.__PAINT_MUSIC_DNA, se:_getSongEnergy(), kd:G.__PAINT_KEY_D };
         G.__PAINT_KEY_D = _kd;
-        G.__PAINT_FU_PHS = fv.fa ? { keys:fv.fa.keys.slice(), phs:fv.fa.phs.slice(), fs:_fsNorm(fv.fa.fs), rv:(fv.fa.rv|0)||1 } : null;
+        G.__PAINT_FU_PHS = fv.fa ? { keys:fv.fa.keys.slice(), phs:fv.fa.phs.slice(), fs:_fsNorm(fv.fa.fs), rv:(fv.fa.rv|0)||1, ...(fv.fa.sd!=null ? {sd:fv.fa.sd>>>0} : {}) } : null;
         G.__PAINT_SIG_PHS = null; G.__PAINT_MUSIC_DNA = fv.dna || null;
         _setSongEnergy(fv.se); _setMixOn(fv.tone==='real');
       },
@@ -16575,7 +16596,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     else if(f.style==='notes'){ setStyle(null); setPainterStage([]); setNotesMode(true); setJamOn(false); }
     else { setNotesMode(false); setStyle(f.style && f.style!=='mosaic' ? f.style : null); setPainterStage([]); setJamOn(false); }
     setPhaseIndex(f.phase|0);
-    if(keys && f.fa && Array.isArray(f.fa.keys) && Array.isArray(f.fa.phs)) _setFuRoll({ keys:f.fa.keys.slice(), phs:f.fa.phs.slice(), fs:_fsNorm(f.fa.fs), rv:(f.fa.rv|0)||1 });   // the fusion exactly as kept: each painter's variant, its style and rules
+    if(keys && f.fa && Array.isArray(f.fa.keys) && Array.isArray(f.fa.phs)) _setFuRoll({ keys:f.fa.keys.slice(), phs:f.fa.phs.slice(), fs:_fsNorm(f.fa.fs), rv:(f.fa.rv|0)||1, ...(f.fa.sd!=null ? {sd:f.fa.sd>>>0} : {}) });   // the fusion exactly as kept: each painter's variant, its style and rules
     if(f.mode) setMode(f.mode);
     if(f.mode==='custom' && f.pal && proStatus!=='free'){ try{ setCustomPalette(f.pal.slice()); }catch(_){} }
     if(f.pk){ const k=f.ks|0; setKsMap(m=> ((m[f.pk]|0)===k) ? m : {...m, [f.pk]:k}); }   // its ✦ Variation's key (or the piece's own)
