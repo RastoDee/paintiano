@@ -21730,6 +21730,8 @@ function _fuSynth5(ctx, CW, CH, chords, lim, gc, ss, mode, F0, noGround){
     if(!K.big){ _FU5_KEEP.unshift(K); if(_FU5_KEEP.length>3){ const old=_FU5_KEEP.pop(); if(old.lay) for(const l of old.lay){ l.can.width=1; l.can.height=1; } } }   // a sheet let go gives its memory back at once
   }
   K.gc=gc;
+  // the sheets of one large picture at a time: another large Synthesis kept from before gives its sheets back (its plan stays; it is painted anew if it returns)
+  if(!K.big) for(const q of _FU5_KEEP){ if(q!==K && q.lay && q.lay.length*q.lay[0].can.width*q.lay[0].can.height>1.2e6){ for(const l of q.lay){ l.can.width=1; l.can.height=1; } q.lay=null; } }
   const Fm=K.F, n=chords.length, L=Math.max(0, Math.min(n, lim|0));
   // connecting line — inherited from the line-drawers (orthogonal if the hand
   // is steady, curved if it shakes)
