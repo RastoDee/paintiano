@@ -23293,7 +23293,7 @@ function _fgPaint(ctx,CW,CH,chords,lim,gc,ss,mode,F,ph,noGround){
   try{ globalThis.__FG={deal:K.deal}; }catch(_){}
   const cn=K.A.cn, reveal=Math.max(1,Math.min(cn,lim|0))/cn; let want=0; while(want<K.items.length && K.items[want].t<=reveal+1e-9) want++;
   const start=(g)=>{ if(!noGround){ g.fillStyle=_fgCss(K.PAL.ground); g.fillRect(0,0,CW,CH); } g.save(); for(const u of K.L.under) u(g,K.PAL); g.restore(); };
-  if(K.big){ start(ctx); for(let i=0;i<want;i++) _fgItem(ctx,K,K.items[i],ss,sx); _setCurE(0.5); return; }
+  if(K.big || ctx.__vector){ start(ctx); for(let i=0;i<want;i++) _fgItem(ctx,K,K.items[i],ss,sx); _setCurE(0.5); return; }   // a poster — or the vector export, which has no sheet to lay (it used to stop here: drawImage is not the vector canvas's)
   if(!K.can || want<K.n){ if(!K.can){ K.can=(typeof document!=='undefined') ? document.createElement('canvas') : new OffscreenCanvas(1,1); } K.can.width=Math.ceil(CW*sx); K.can.height=Math.ceil(CH*sy); K.cx=K.can.getContext('2d'); K.cx.setTransform(sx,0,0,sy,0,0); start(K.cx); K.n=0; }
   for(let i=K.n;i<want;i++) _fgItem(K.cx,K,K.items[i],ss,sx); K.n=want;
   ctx.drawImage(K.can,0,0,CW,CH); _setCurE(0.5);
@@ -23430,7 +23430,7 @@ function _fuCollage4(ctx,CW,CH,chords,lim,gc,ss,mode,F,noGround){
   const L=Math.max(0,Math.min(chords.length, lim|0)); let want=0; while(want<K.forms.length && K.forms[want].i<L) want++;
   const start=(g)=>{ if(!noGround){ g.fillStyle=_fgCss(K.P[0].PAL.ground); g.fillRect(0,0,CW,CH); } };
   const item=(g,f)=>{ const p=K.P[f.p]; _fgItem(g,{PAL:p.PAL,hand:p.hand,hand2:null,A:K.A,D:K.D,form:p.form,Fm:K.Fm},f.it,ss,sx); };
-  if(K.big){ start(ctx); for(let q=0;q<want;q++) item(ctx,K.forms[q]); _setCurE(0.5); return; }
+  if(K.big || ctx.__vector){ start(ctx); for(let q=0;q<want;q++) item(ctx,K.forms[q]); _setCurE(0.5); return; }   // a poster, or the vector export
   if(!K.can || want<K.n){ if(!K.can) K.can=(typeof document!=='undefined') ? document.createElement('canvas') : new OffscreenCanvas(1,1);
     K.can.width=Math.ceil(CW*sx); K.can.height=Math.ceil(CH*sy); K.cx=K.can.getContext('2d'); K.cx.setTransform(sx,0,0,sy,0,0); start(K.cx); K.n=0; }
   for(let q=K.n;q<want;q++) item(K.cx,K.forms[q]); K.n=want;
@@ -24098,8 +24098,9 @@ function _fuSynth5(ctx, CW, CH, chords, lim, gc, ss, mode, F0, noGround){
       prev=[x,y]; }
     ctx.stroke(); ctx.restore(); };
   const can=()=>(typeof document!=='undefined') ? document.createElement('canvas') : (typeof OffscreenCanvas!=='undefined' ? new OffscreenCanvas(1,1) : null);
-  if(!K.big && !K.lay){ K.lay=[]; for(let q=0;q<Fm.layers;q++){ const cv=can(); if(!cv){ K.lay=null; K.big=true; break; } K.lay.push({can:cv, cx:null}); } K.done=-1; }
-  if(K.big){   // straight onto the canvas: the layers one after another, as the hand first painted
+  const straight=K.big || !!ctx.__vector;   // a poster, or the vector export (every mark its own shape): drawn straight, no sheets
+  if(!straight && !K.lay){ K.lay=[]; for(let q=0;q<Fm.layers;q++){ const cv=can(); if(!cv){ K.lay=null; K.big=true; break; } K.lay.push({can:cv, cx:null}); } K.done=-1; }
+  if(straight || !K.lay){   // straight onto the canvas: the layers one after another, as the hand first painted
     if(!noGround){ ctx.fillStyle=Fm.ground; ctx.fillRect(0,0,CW,CH); }
     const pos=[]; for(let layer=0; layer<Fm.layers; layer++) _fu0Layer(ctx, K, layer, 0, L, K.more, K.grow, pos, null);
     line(pos); _setCurE(0.5); return; }
@@ -33482,6 +33483,18 @@ function createSvgCtx(width, height){
       const sizeM = f.match(/([\d.]+)px/), fam = f.replace(/^.*px\s*/,'')||'sans-serif';
       const size = sizeM?sizeM[1]:'10';
       out.push(`<text x="${x}" y="${y}" font-size="${size}" font-family="${esc(fam)}"${fillAttrs()}${commonAttrs()}>${esc(text)}</text>`);
+    },
+    // ── this is the vector canvas: the fusions paint straight on it (no kept sheets) ──
+    __vector:true,
+    // ── a raster sheet laid into the vector picture (a Collage's cut-outs): embedded as it is, placed by the current matrix ──
+    drawImage(img, ...a){
+      try{
+        let sx=0, sy=0, sw=img.width, sh=img.height, dx, dy, dw, dh;
+        if(a.length>=8){ [sx,sy,sw,sh,dx,dy,dw,dh]=a; } else if(a.length>=4){ [dx,dy,dw,dh]=a; } else { [dx,dy]=a; dw=sw; dh=sh; }
+        let src=img;
+        if(sx || sy || sw!==img.width || sh!==img.height){ const c=document.createElement('canvas'); c.width=Math.max(1,Math.round(sw)); c.height=Math.max(1,Math.round(sh)); c.getContext('2d').drawImage(img,sx,sy,sw,sh,0,0,c.width,c.height); src=c; }
+        out.push(`<image x="${dx}" y="${dy}" width="${dw}" height="${dh}" preserveAspectRatio="none" href="${src.toDataURL('image/png')}"${commonAttrs()}/>`);
+      }catch(_){}
     },
     // ── clip (used by Klimt etc.) ──
     clip(){

@@ -2569,6 +2569,18 @@ function createSvgCtx(width, height){
       const size = sizeM?sizeM[1]:'10';
       out.push(`<text x="${x}" y="${y}" font-size="${size}" font-family="${esc(fam)}"${fillAttrs()}${commonAttrs()}>${esc(text)}</text>`);
     },
+    // ── this is the vector canvas: the fusions paint straight on it (no kept sheets) ──
+    __vector:true,
+    // ── a raster sheet laid into the vector picture (a Collage's cut-outs): embedded as it is, placed by the current matrix ──
+    drawImage(img, ...a){
+      try{
+        let sx=0, sy=0, sw=img.width, sh=img.height, dx, dy, dw, dh;
+        if(a.length>=8){ [sx,sy,sw,sh,dx,dy,dw,dh]=a; } else if(a.length>=4){ [dx,dy,dw,dh]=a; } else { [dx,dy]=a; dw=sw; dh=sh; }
+        let src=img;
+        if(sx || sy || sw!==img.width || sh!==img.height){ const c=document.createElement('canvas'); c.width=Math.max(1,Math.round(sw)); c.height=Math.max(1,Math.round(sh)); c.getContext('2d').drawImage(img,sx,sy,sw,sh,0,0,c.width,c.height); src=c; }
+        out.push(`<image x="${dx}" y="${dy}" width="${dw}" height="${dh}" preserveAspectRatio="none" href="${src.toDataURL('image/png')}"${commonAttrs()}/>`);
+      }catch(_){}
+    },
     // ── clip (used by Klimt etc.) ──
     clip(){
       const id='c'+(++clipId);
