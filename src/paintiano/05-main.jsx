@@ -2691,11 +2691,13 @@ function PfMarquee({ children, k }){
 // into two to five lines in the title's narrow column. Here the names stay whole as long as they can: what does not fit gives way in
 // this order — the palette's name, the word after ✦ (Signature → ✦), the badge, "inspired by" (the name alone stays: short) — and only
 // then the names end in …
-function PfCapLine({ k, cls, pal, pre, mark, names, short, sig }){
+// the line gives way in steps: the palette, ✦ Signature to its mark, (✦ Artist of the day there: the composer's form — 30 Nov 2026, the day's mark
+// must stay as on the painters' line), ✦ Artist of the day, and last "inspired by"
+function PfCapLine({ k, cls, pal, pre, mark, names, short, sig, tail }){
   const box=useRef(null), nm=useRef(null), wR=useRef(0); const [lv,setLv]=useState(0); const [tk,setTk]=useState(0);
   useLayoutEffect(()=>{ setLv(0); },[k]);
   // (measured to the fraction of a pixel: scrollWidth is a whole number, so names 0.4 px too wide showed their … with everything else still there)
-  useLayoutEffect(()=>{ const n=nm.current; if(!n || lv>=4) return; let over=n.scrollWidth>n.clientWidth;
+  useLayoutEffect(()=>{ const n=nm.current; if(!n || lv>=5) return; let over=n.scrollWidth>n.clientWidth;
     if(!over){ try{ const r=document.createRange(); r.selectNodeContents(n); over = r.getBoundingClientRect().width > n.getBoundingClientRect().width+0.05; }catch(_){} }
     if(over) setLv(lv+1); },[k, lv, tk]);
   useEffect(()=>{ const b=box.current; if(!b) return; let ro=null, off=false; wR.current=b.clientWidth; const again=()=>{ if(off) return; setLv(0); setTk(x=>x+1); };
@@ -2704,10 +2706,10 @@ function PfCapLine({ k, cls, pal, pre, mark, names, short, sig }){
     try{ if(document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', again); }catch(_){}   // … and with a weight that comes later
     return ()=>{ off=true; try{ if(ro) ro.disconnect(); }catch(_){} try{ if(document.fonts && document.fonts.removeEventListener) document.fonts.removeEventListener('loadingdone', again); }catch(_){} }; },[]);
   return (<div ref={box} className={'pf-st-meta-l pf-st-cap'+(cls||'')}>
-    {pre && lv<3 && (<span className="b">{pre}{' · '}</span>)}
+    {pre && lv<4 && (<span className="b">{pre}{' · '}</span>)}
     {pal && lv<1 && (<span className="p">{pal}{' · '}</span>)}
     {mark}
-    <span ref={nm} className="n">{(lv>=4 && short) ? short : names}</span>
+    <span ref={nm} className="n">{(lv>=5 && short) ? short : (<>{names}{tail && !(pre && lv===3) ? tail : null}</>)}</span>
     {sig && (<span className="s">{' · '}{lv>=2 ? sig.split(' ')[0] : sig}</span>)}
   </div>);
 }
@@ -6150,13 +6152,9 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     const N = (proStatus==='free' && k!==artistOfDay && !(tastePreviewKeyRef.current && k===tastePreviewKeyRef.current)) ? 2 : ((typeof ARTIST_VARIANT_N!=='undefined' && ARTIST_VARIANT_N[k]>1) ? ARTIST_VARIANT_N[k] : 6);
     if(N<2) return false;
     const cur = (style ? phaseIndex : shufVariant)|0;
-    const B = variantBagRef.current, key = k+'|'+N+'|'+(pollockSessionSeed>>>0);
-    if(B.key!==key || !B.bag.length){
-      const arr = Array.from({length:N},(_,i)=>i).filter(i=>i!==cur);
-      for(let i=arr.length-1;i>0;i--){ const j=(Math.random()*(i+1))|0; const t=arr[i]; arr[i]=arr[j]; arr[j]=t; }
-      B.key=key; B.bag=arr;
-    }
-    const next = B.bag.shift()|0;
+    // IN ORDER (30 Nov 2026, his word: "no chance needed there"): ← goes 1, 2, 3 … N and round again — never a random jump. Free: his two,
+    // then the third ← shows what Pro has (_varTease), then 1, 2 again
+    const next = ((cur % N) + 1) % N;
     if(style) setPhaseIndex(next); else setShufVariant(next);
     return true;
   };
@@ -17334,7 +17332,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     return (<><span className="z" aria-hidden="true">{A}</span><span className="w"><span className="a">{chev && (<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={chev==='down' ? 'M6 9l6 6 6-6' : 'M6 15l6-6 6 6'}/></svg>)}<span>{A}</span></span>{m && (<span className="b">{m[2]}</span>)}</span></>); };
   const _capLineSt = (xc)=>{
     const img = loadedSource==='image' && !moodFromImg, up=(x)=>x ? String(x)[0].toUpperCase()+String(x).slice(1) : '';
-    const pal=_stepAt(2) ? up(t(mode)) : ''; let palN=pal, pre='', mark=null, names='', short='', sig='', ai=false;
+    const pal=_stepAt(2) ? up(t(mode)) : ''; let palN=pal, pre='', mark=null, names='', short='', sig='', ai=false, tail='';
     const by=(x)=>String(t('inspiredBy')||'{artist}').replace('{artist}', x);
     if(!img){
       const es=effectiveStyle;
@@ -17352,11 +17350,11 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         if(proStatus==='free' && tasteCKey && tasteCKey===imgComposer && !isDailyComposer(imgComposer)) pre='🔓 '+_stT('tasteBadge');
         else if(isDailyComposer(imgComposer) && _stepAt(2)) pre='✦ '+ts('dailyTitle','Artist of the day');
         if(composerStage.length){ mark=_fsMarkSt('comp'); names=_stageNames('comp'); }
-        else { const nm=COMPOSER_INSPIRED[imgComposer]||imgComposer, fm=(_soloHas(imgComposer) && _stepAt(2)) ? ' · '+_formName(imgComposer, _soloForm()) : ''; short=nm+fm; names=by(nm)+fm; }
+        else { const nm0=COMPOSER_INSPIRED[imgComposer]||imgComposer, nm = pre ? _pfShort(nm0) : nm0, fm=(_soloHas(imgComposer) && _stepAt(2)) ? ' · '+_formName(imgComposer, _soloForm()) : ''; short=nm+fm; names=by(nm); tail=fm; }   // with ✦ Artist of the day (or the try) before it his last name only — Ludwig van Beethoven did not leave room for it (30 Nov 2026)
       } else names=up(t('dir_'+imgDir));
       if(imgSig && imgSigActive && imgPlayMode==='scan' && _stepAt(3)) sig='✦ '+_sigT('label');
     }
-    return (<PfCapLine k={[pal, pre, names, sig, mark ? _fusionStyleOf(img ? 'comp' : 'art') : '', (img && mode==='bw' && bwAccent) ? bwAccent.hue : ''].join('|')} cls={(ai ? ' ai' : '')+(xc||'')} pal={palN} pre={pre} mark={mark} names={names} short={short} sig={sig}/>);
+    return (<PfCapLine k={[pal, pre, names, tail, sig, mark ? _fusionStyleOf(img ? 'comp' : 'art') : '', (img && mode==='bw' && bwAccent) ? bwAccent.hue : ''].join('|')} cls={(ai ? ' ai' : '')+(xc||'')} pal={palN} pre={pre} mark={mark} names={names} short={short} sig={sig} tail={tail}/>);
   };
   // a built-in picture: its kept Atmosphere / Melody (SAMPLE_IMG_BAKE) — no AI call, no trial, no lock
   const _sampleImgT = ()=>{ const n=String(imgNameRef.current||''); const it=(typeof SAMPLE_IMAGES!=='undefined' ? SAMPLE_IMAGES : []).find(x=>x && (x.t+'.jpg')===n); return it ? it.t : null; };
