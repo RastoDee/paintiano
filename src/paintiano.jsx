@@ -22121,7 +22121,7 @@ const _FU_SYN_TRAIT={pop:{outline:1,ticks:.3,pack:1},hokusai:{outline:.7,taper:1
 //    guitar; Kandinsky paints with his halo
 //  · Collage: translucent veils never pile into mud; the Mural lends its black
 //    figures and pours, not bands; Alma Thomas lays her dabs in columns
-const _FU_RV_NOW=4;   // 4: the Collage composed (see RULES 4, above drawFusionOverlay); Synthesis and Genesis paint as under rules 3
+const _FU_RV_NOW=5;   // 5: the Synthesis is the first hand again (see RULES 5, above drawFusionOverlay); the Collage as composed under rules 4, Genesis as under rules 3
 // the genes a variant lends a crossing under rules 3, where they differ (slot → overrides)
 const ARTIST_VARIANTS_R3={
   pollock:{0:{mark:{arc:.45,drip:.35,splat:.2}}},   // the Mural: black figures curling, poured colour — its bands read as stripes beside a partner
@@ -23436,12 +23436,687 @@ function _fuCollage4(ctx,CW,CH,chords,lim,gc,ss,mode,F,noGround){
   for(let q=K.n;q<want;q++) item(K.cx,K.forms[q]); K.n=want;
   ctx.drawImage(K.can,0,0,CW,CH); _setCurE(0.5);
 }
+// ═══ RULES 5 (30 Nov 2026) — THE SYNTHESIS: THE FIRST HAND ═══════════════════
+// The fusion as it was first painted (8–19 Oct 2026), restored for the Synthesis:
+// every painter is reduced to a dozen genes, the genes are crossed with equal
+// weights into ONE hand, and that one hand paints the whole song — the same
+// soft edge and opacity for every mark, big marks over the whole canvas, no
+// budgets, a thin line through it. The ground is black and the colours are the
+// SONG's own, taken through one blended tone (pastel · dark · gold · primary ·
+// mono) — never a painter's palette. Everything here is that engine's own: its
+// gene table and variant genes (_FU0_DNA, _FU0_VAR), its marks as they were
+// drawn then (_fu0Mark), its layout grammar (_fu0Place) and its seeding
+// (_fu0Seed: neighbouring chords draw alike, so marks fall into bands and
+// runs — part of the look). Nothing of it is shared with the later rules, so
+// they cannot drift apart again. With the nets off it paints the pictures of
+// that engine pixel for pixel (checked against commit 75c6c8a9).
+const _FU0_RS = new Uint32Array(1);
+const _fu0Rnd = () => { _FU0_RS[0] = (_FU0_RS[0]*1664525+1013904223)>>>0; return _FU0_RS[0]/0x100000000; };
+function _fu0Seed(bx,by,BW,BH){ _FU0_RS[0] = ((bx*73)^(by*113)^(BW*271)^(BH*947))>>>0; return _fu0Rnd; }
+// each mark's reach around its centre, in r — half its width, half its height (99: across the whole canvas) — and the paint it lays down, in r² (measured from _fu0Mark itself)
+const _FU0_BOX={arc:[1.05,1.04,0.43],arch:[1,0.7,1.59],arrow:[0.4,1.03,0.48],asterisk:[1.03,0.9,0.46],bar:[0.3,2.5,3],beam:[3.03,0.67,0.68],benday:[1.07,1.07,3.53],blob:[0.96,0.9,2.22],brush:[1.67,0.81,3.55],chain:[1.1,0.73,0.35],checker:[0.77,0.77,2.35],cloud:[1.27,1.2,3.27],crest:[1.67,1.17,0.8],cross:[1,1.2,1.1],cube:[0.87,1,2.64],cutout:[0.6,1,0.39],dab:[1.47,0.68,2.53],diamond:[0.6,1,1.24],disc:[1,1,3.19],dot:[1,1,3.19],dotcluster:[0.98,1.01,0.83],dotline:[1.03,0.33,0.07],drip:[6.2,2.07,6.81],eye:[1,0.6,1.93],facet:[0.87,1,2],fan:[0.98,0.99,0.8],field:[2.2,0.55,4.88],figure:[0.83,1,1.78],goldspiral:[0.98,1.02,1.2],gridline:[0.5,0.5,5.33],gridrect:[1.07,1.18,5.04],hatch:[3.93,2.03,2.42],heart:[0.9,0.93,1.95],kring:[1.63,1.07,1.73],leaf:[0.47,1,1.23],neon:[1.6,0.77,0.41],nest:[1,1,4],nestpoly:[0.97,1,2.45],orphic:[1,1,3.19],panel:[1.1,0.8,3.52],petal:[0.87,0.33,0.55],phiarc:[1.01,0.99,0.19],pixels:[1.03,1.03,3.48],poly:[0.87,1,2],protractor:[1.08,1.09,0.82],radiant:[1.07,1.07,0.6],rain:[1.06,1.03,0.63],rays:[1.01,1,0.72],rect:[1,1.13,4.53],ring:[1.1,1.1,1.27],scallop:[1.73,0.63,0.7],speech:[1.07,0.9,2.62],sphere:[1,1,3.19],splat:[1.88,1.78,3],star:[0.97,0.93,1.39],starburst:[1,1,1.04],stem:[0.13,1.13,0.18],step:[1.07,1.07,0.54],stripes:[99,1.37,66.67],target:[1,1,3.19],tile:[1,1,4],tri:[0.93,0.95,1.35],tvbox:[0.9,0.6,1.03],vdrip:[0.3,1.47,0.75],vstripes:[1.37,99,66.67],wavyline:[99,0.73,12.55],zigzag:[2.03,0.57,0.7]};
+const _FU0_HOLE=0.2, _FU0_LA=0.72, _FU0_PILE=[1.0,1.8], _FU0_SMALL=[0.17,0.2,0.7,2.4], _FU0_THIN=[0.9,0.82], _FU0_THICK=[1.5,10,0.6,0.35,0.55];   // the four nets (see _fuSynth5)
+// a canvas that takes every stroke and keeps none: the plan reads the marks without painting them
+const _FU0_NOCTX=(()=>{ const f=()=>{}, o={}; for(const m of ['arc','beginPath','bezierCurveTo','clip','closePath','ellipse','fill','fillRect','lineTo','moveTo','quadraticCurveTo','rect','restore','rotate','save','stroke','strokeRect','translate']) o[m]=f; return o; })();
+const _FU5_KEEP=[];
+const _FU0_DNA = {
+  mosaic:       {ground:'#04040a',mark:{rect:1},                          size:[.03,.08],edge:0,  alpha:1,  layout:{grid:1},                 outline:0, tone:'pure',    wobble:0,  lines:0, layers:1,density:1,  halftone:0},
+  raffel:       {ground:'#06060c',mark:{phiarc:.8,ring:.2},               size:[.15,.4], edge:.2, alpha:.9, layout:{radial:.6,scatter:.4},   outline:0, tone:'pure',    wobble:.1, lines:.2,layers:1,density:.15,halftone:0},
+  picasso:      {ground:'#0a0a0e',mark:{neon:.7,ring:.3},                 size:[.06,.22],edge:.5, alpha:.95,layout:{flow:.6,scatter:.4},     outline:0, tone:'pure',    wobble:.6, lines:.3,layers:1,density:.2, halftone:0},
+  matisse:      {ground:'#7a6a2a',mark:{cutout:.6,panel:.4},              size:[.05,.18],edge:0,  alpha:1,  layout:{grid:.8,scatter:.2},     outline:0, tone:'pure',    wobble:.5, lines:0, layers:1,density:.6, halftone:0},
+  pollock:      {ground:'#f2ede0',mark:{drip:.7,splat:.3},                size:[.004,.03],edge:.1,alpha:.9, layout:{flow:.8,scatter:.2},     outline:0, tone:'pure',    wobble:.9, lines:.6,layers:3,density:1,  halftone:0},
+  bloom:        {ground:'#f6f3ec',mark:{cloud:.6,dot:.4},                 size:[.05,.18],edge:.9, alpha:.6, layout:{scatter:.7,field:.3},    outline:0, tone:'pastel',  wobble:.6, lines:.2,layers:3,density:.5, halftone:0},
+  kusama:       {ground:'#e9e2cf',mark:{panel:.5,dotcluster:.5},          size:[.03,.09],edge:0,  alpha:1,  layout:{grid:1},                 outline:0, tone:'pure',    wobble:.2, lines:.2,layers:1,density:1,  halftone:0},
+  miro:         {ground:'#f5f2e8',mark:{star:.35,dot:.25,cross:.2,target:.2},size:[.02,.08],edge:0,alpha:1, layout:{scatter:1},              outline:0, tone:'primary', wobble:.4, lines:.15,layers:1,density:.25,halftone:0},
+  mondrian:     {ground:'#f3efe6',mark:{gridrect:1},                      size:[.08,.35],edge:0,  alpha:1,  layout:{grid:1},                 outline:1, tone:'primary', wobble:0,  lines:1, layers:1,density:.5, halftone:0},
+  bauhaus:      {ground:'#e8e1d2',mark:{field:.4,disc:.3,target:.3},      size:[.12,.4], edge:0,  alpha:1,  layout:{grid:.7,radial:.3},      outline:0, tone:'primary', wobble:0,  lines:.2,layers:1,density:.3, halftone:0},
+  kandinsky:    {ground:'#0b0b10',mark:{kring:.4,beam:.3,disc:.3},        size:[.02,.16],edge:.1, alpha:.9, layout:{scatter:.7,radial:.3},   outline:0, tone:'pure',    wobble:.3, lines:.7,layers:2,density:.6, halftone:0},
+  gold:         {ground:'#b8963c',mark:{tile:.4,goldspiral:.3,target:.3}, size:[.03,.08],edge:0,  alpha:.95,layout:{grid:1},                 outline:.2,tone:'gold',    wobble:0,  lines:0, layers:1,density:.8, halftone:0},
+  rothko:       {ground:'#2a1216',mark:{field:1},                         size:[.3,.6],  edge:.9, alpha:.75,layout:{stack:1},                outline:0, tone:'dark',    wobble:.3, lines:0, layers:2,density:.5, halftone:0},
+  bulge:        {ground:'#101018',mark:{cube:1},                          size:[.02,.05],edge:0,  alpha:1,  layout:{grid:1},                 outline:0, tone:'pure',    wobble:0,  lines:0, layers:1,density:1,  halftone:0},
+  wave:         {ground:'#1a1a2a',mark:{stripes:1},                       size:[.01,.03],edge:0,  alpha:1,  layout:{stack:1},                outline:0, tone:'pastel',  wobble:.2, lines:0, layers:1,density:.8, halftone:0},
+  spiral:       {ground:'#b8963a',mark:{target:.6,petal:.4},              size:[.06,.25],edge:.1, alpha:.8, layout:{radial:.6,scatter:.4},   outline:0, tone:'pastel',  wobble:.1, lines:0, layers:2,density:.4, halftone:0},
+  arcs:         {ground:'#eeeec0',mark:{nest:1},                          size:[.1,.4],  edge:0,  alpha:1,  layout:{radial:.5,grid:.5},      outline:0, tone:'pure',    wobble:0,  lines:0, layers:1,density:.3, halftone:0},
+  pop:          {ground:'#ffd23f',mark:{heart:.5,radiant:.3,figure:.2},   size:[.05,.15],edge:0,  alpha:1,  layout:{grid:.7,scatter:.3},     outline:1, tone:'primary', wobble:.2, lines:0, layers:1,density:.6, halftone:0},
+  mitchell:     {ground:'#f3f0e8',mark:{brush:1},                         size:[.04,.14],edge:.2, alpha:.85,layout:{scatter:1},              outline:0, tone:'pure',    wobble:.9, lines:.4,layers:2,density:.35,halftone:0},
+  monet:        {ground:'#cfd6c8',mark:{field:.5,dab:.5},                 size:[.01,.1], edge:.7, alpha:.55,layout:{stack:.6,field:.4},      outline:0, tone:'pastel',  wobble:.5, lines:0, layers:3,density:.9, halftone:0},
+  hokusai:      {ground:'#e6e0d0',mark:{crest:.5,ring:.5},                size:[.03,.16],edge:0,  alpha:.95,layout:{stack:.6,flow:.4},      outline:.6,tone:'pure',    wobble:.3, lines:.3,layers:1,density:.25,halftone:0},
+  lichtenstein: {ground:'#fffdf5',mark:{benday:.7,blob:.3},               size:[.05,.2], edge:0,  alpha:1,  layout:{scatter:.6,grid:.4},     outline:1, tone:'primary', wobble:.1, lines:0, layers:1,density:.4, halftone:1},
+  klee:         {ground:'#d9cfb6',mark:{tile:1},                          size:[.04,.1], edge:.35,alpha:.9, layout:{grid:1},                 outline:0, tone:'pastel',  wobble:.1, lines:.2,layers:1,density:1,  halftone:0},
+  delaunay:     {ground:'#f0e9da',mark:{orphic:1},                        size:[.06,.3], edge:0,  alpha:.9, layout:{scatter:.6,radial:.4},   outline:0, tone:'pure',    wobble:.1, lines:0, layers:2,density:.35,halftone:0},
+  thomas:       {ground:'#f5f1e6',mark:{dab:1},                           size:[.012,.03],edge:0, alpha:1,  layout:{radial:.5,grid:.5},      outline:0, tone:'pure',    wobble:.15,lines:0, layers:1,density:.9, halftone:0},
+  oneM:         {ground:'#ffffff',mark:{panel:.6,pixels:.4},              size:[.02,.07],edge:0,  alpha:1,  layout:{grid:1},                 outline:.3,tone:'pure',    wobble:0,  lines:0, layers:1,density:1,  halftone:0},
+};
+_FU0_DNA.notes = _FU0_DNA.mosaic;
+// Per-variant genes — one entry per variant of the real engine (same order as
+// the engine's own phase picker, so Vary/Next in Jam walks the parents' true
+// variants). Each entry overrides the artist's base genes.
+const _FU0_VAR = {
+  raffel: [
+    {mark:{phiarc:1},size:[.2,.45],layout:{radial:1},density:.12},
+    {mark:{chain:.7,beam:.3},size:[.05,.15],layout:{scatter:1},density:.2,lines:.6},
+    {mark:{rays:1},size:[.2,.5],layout:{radial:1},density:.15},
+    {mark:{stem:1},size:[.08,.25],layout:{grid:1},density:.5,lines:0},
+    {mark:{rays:.6,phiarc:.4},size:[.2,.5],layout:{radial:1},density:.15},
+    {ground:'#101018',mark:{cloud:1},size:[.15,.4],edge:.9,alpha:.8,density:.3,tone:'pure'},
+    {mark:{rays:.5,chain:.5},size:[.1,.4],layout:{radial:.6,scatter:.4},density:.2,lines:.4},
+  ],
+  picasso: [
+    {mark:{neon:.7,ring:.3},size:[.06,.22],edge:.5,layout:{flow:.6,scatter:.4},density:.2},
+    {ground:'#1b2a6b',mark:{beam:1},size:[.1,.3],edge:.3,alpha:.8,layout:{scatter:1},density:.3,lines:.6},
+    {ground:'#2a2a3a',mark:{hatch:.7,facet:.3},size:[.06,.2],edge:0,alpha:1,layout:{grid:.7,scatter:.3},outline:.9,density:.8},
+    {ground:'#6b5a3a',mark:{poly:.6,tri:.4},size:[.05,.18],edge:0,alpha:.6,layout:{scatter:1},outline:.3,density:.7},
+    {ground:'#8a8a3a',mark:{poly:.5,arch:.3,disc:.2},size:[.08,.3],edge:0,alpha:.85,layout:{grid:.6,scatter:.4},outline:.6,density:.4},
+    {ground:'#9a9a8a',mark:{poly:1},size:[.08,.3],edge:0,alpha:.5,layout:{scatter:1},outline:.2,density:.5},
+  ],
+  matisse: [
+    {ground:'#7a6a2a',mark:{cutout:.6,panel:.4},size:[.05,.18],layout:{grid:.8,scatter:.2},density:.6},
+    {ground:'#3fbf9a',mark:{starburst:.5,cutout:.5},size:[.15,.4],layout:{scatter:1},density:.12},
+    {ground:'#d08a4a',mark:{poly:.6,panel:.4},size:[.04,.15],alpha:.8,layout:{grid:.6,field:.4},density:.9},
+    {ground:'#3a3ad0',mark:{cutout:1},size:[.1,.3],layout:{scatter:1},density:.15,tone:'dark'},
+    {ground:'#8a7a9a',mark:{stem:.6,panel:.4},size:[.08,.3],layout:{grid:1},density:.4},
+    {ground:'#e8e2cc',mark:{leaf:1},size:[.08,.3],layout:{radial:1},density:.25},
+    {ground:'#6a8a3a',mark:{panel:.5,cutout:.5},size:[.04,.12],layout:{grid:1},density:1},
+    {ground:'#e8e2cc',mark:{panel:.6,cutout:.4},size:[.1,.35],layout:{scatter:1},density:.15},
+  ],
+  pollock: [
+    {mark:{drip:.7,splat:.3},size:[.004,.03],layout:{flow:.8,scatter:.2},density:1,layers:3},
+    {ground:'#d9c9a8',mark:{wavyline:1},size:[.01,.03],layout:{stack:1},density:.6,layers:1,lines:0},
+    {ground:'#9a9aa0',mark:{drip:.6,splat:.4},size:[.006,.04],alpha:.7,layout:{flow:1},density:1,layers:4},
+    {ground:'#e8dcc0',mark:{cloud:.4,splat:.3,dot:.3},size:[.01,.08],edge:.8,alpha:.5,layout:{scatter:1},density:.4,layers:2},
+    {ground:'#2a2420',mark:{drip:1},size:[.004,.03],layout:{flow:1},density:1,layers:4,tone:'pastel'},
+    {ground:'#e8e0cc',mark:{bar:.7,splat:.3},size:[.01,.05],layout:{grid:1},density:.5,layers:1},
+    {mark:{drip:.5,splat:.3,blob:.2},size:[.006,.05],layout:{flow:.7,scatter:.3},density:1,layers:3},
+  ],
+  bloom: [
+    {mark:{cloud:.6,dot:.4},size:[.05,.18],edge:.9,alpha:.6,layout:{scatter:.7,field:.3},density:.5},
+    {ground:'#f8f8f4',mark:{fan:1},size:[.3,.5],edge:0,alpha:.9,layout:{radial:1},density:.08},
+    {ground:'#f8f8f4',mark:{poly:.6,cloud:.4},size:[.05,.2],edge:.2,alpha:.55,layout:{scatter:1},density:.4},
+    {ground:'#f8f8f4',mark:{ring:.6,disc:.4},size:[.04,.14],edge:.3,alpha:.6,layout:{scatter:1},density:.5},
+    {ground:'#f8f8f4',mark:{dot:1},size:[.004,.01],edge:0,alpha:.8,layout:{scatter:1},density:.3},
+    {ground:'#f8f8f4',mark:{vdrip:1},size:[.03,.08],edge:.3,alpha:.85,layout:{grid:1},density:.3},
+    {mark:{cloud:.7,vdrip:.3},size:[.05,.2],edge:.8,alpha:.6,layout:{scatter:1},density:.5},
+    {mark:{cloud:.6,dot:.4},size:[.05,.18],edge:.9,alpha:.6,layout:{field:1},density:.6},
+  ],
+  kusama: [
+    {ground:'#e9e2cf',mark:{panel:.5,dotcluster:.5},size:[.03,.09],layout:{grid:1},density:1},
+    {ground:'#f4f4ee',mark:{dot:1},size:[.004,.02],layout:{scatter:1},density:1,tone:'pure'},
+    {ground:'#5a4a2a',mark:{scallop:1},size:[.03,.06],layout:{grid:1},density:1},
+    {ground:'#1a1410',mark:{sphere:1},size:[.08,.25],layout:{scatter:1},density:.3},
+    {ground:'#111111',mark:{target:.6,dotcluster:.4},size:[.1,.3],layout:{scatter:1},density:.25},
+    {ground:'#d85a1a',mark:{chain:1},size:[.03,.08],layout:{scatter:1},density:.4,lines:.8},
+  ],
+  miro: [
+    {ground:'#1b1812',mark:{tri:.3,blob:.3,target:.2,dot:.2},size:[.02,.07],layout:{scatter:1},density:.2,outline:.2},
+    {ground:'#d8f4ee',mark:{cross:.5,rays:.3,dot:.2},size:[.02,.06],layout:{scatter:1},density:.08},
+    {ground:'#1f3a8a',mark:{dot:.6,star:.2,wavyline:.2},size:[.03,.08],layout:{scatter:1},density:.15,tone:'primary'},
+    {ground:'#f5f2e8',mark:{poly:.4,cross:.2,dot:.2,arch:.2},size:[.03,.1],layout:{scatter:1},density:.2,lines:.4,outline:.5},
+    {ground:'#9a8a6a',mark:{tri:.3,disc:.3,dot:.2,arc:.2},size:[.01,.04],layout:{scatter:1},density:.9,tone:'primary'},
+    {ground:'#f8f6ee',mark:{cross:.4,star:.3,dot:.3},size:[.02,.06],layout:{scatter:1},density:.12},
+  ],
+  mondrian: [
+    {mark:{gridrect:1},size:[.08,.35],layout:{grid:1},density:.5},
+    {ground:'#f3efe6',mark:{gridrect:1},size:[.1,.4],layout:{grid:1},density:.3},
+    {ground:'#f8f8f4',mark:{rect:1},size:[.015,.03],layout:{scatter:1},density:.9,outline:0,lines:0},
+    {ground:'#f8f8f4',mark:{gridline:1},size:[.1,.3],layout:{grid:1},density:.2,outline:0,lines:0},
+    {ground:'#f8f8f4',mark:{gridline:.7,rect:.3},size:[.02,.05],layout:{grid:1},density:1,outline:0,lines:0,tone:'gold'},
+    {ground:'#0a0a0a',mark:{gridrect:1},size:[.05,.15],layout:{diagonal:1},density:.4,tone:'mono'},
+    {ground:'#7a7a62',mark:{beam:1},size:[.05,.2],layout:{radial:1},density:.3,outline:0,lines:0,tone:'dark'},
+    {ground:'#f8f8f4',mark:{cross:1},size:[.01,.02],layout:{scatter:1},density:.9,outline:0,lines:0},
+  ],
+  bauhaus: [
+    {mark:{field:.4,disc:.3,target:.3},size:[.12,.4],layout:{grid:.7,radial:.3},density:.3},
+    {mark:{panel:1},size:[.15,.4],layout:{stack:1},density:.4},
+    {mark:{panel:.5,target:.3,bar:.2},size:[.1,.35],layout:{grid:1},density:.4},
+    {mark:{disc:.5,beam:.3,panel:.2},size:[.1,.35],alpha:.7,layout:{scatter:1},density:.4},
+    {mark:{arch:.6,panel:.4},size:[.15,.45],layout:{stack:1},density:.3},
+    {mark:{disc:.5,panel:.5},size:[.1,.3],layout:{grid:1},density:.5},
+    {mark:{gridline:.5,disc:.3,panel:.2},size:[.1,.3],layout:{grid:1},density:.4},
+    {mark:{field:.4,disc:.3,target:.3},size:[.12,.4],layout:{grid:1},density:.3},
+  ],
+  kandinsky: [
+    {mark:{kring:.4,beam:.3,disc:.3},size:[.02,.16],layout:{scatter:.7,radial:.3},density:.6},
+    {mark:{target:.5,dot:.3,beam:.2},size:[.02,.14],layout:{scatter:1},density:.6},
+    {mark:{disc:1},size:[.08,.25],edge:.4,alpha:.7,layout:{scatter:1},density:.3},
+    {ground:'#f4f2ec',mark:{tri:.6,beam:.4},size:[.04,.12],layout:{scatter:1},density:.25},
+    {ground:'#5a6a8a',mark:{bar:.5,panel:.5},size:[.05,.2],layout:{scatter:1},density:.15},
+    {ground:'#d8c8e8',mark:{tri:.4,disc:.4,kring:.2},size:[.08,.3],alpha:.8,layout:{scatter:1},density:.3,outline:.5},
+    {ground:'#f4f2ec',mark:{disc:.5,beam:.3,target:.2},size:[.03,.2],layout:{radial:1},density:.4,lines:.6},
+    {ground:'#2a2428',mark:{ring:.4,tri:.3,beam:.3},size:[.04,.14],layout:{scatter:1},density:.3,tone:'pastel'},
+  ],
+  gold: [
+    {mark:{tile:.4,goldspiral:.3,target:.3},size:[.03,.08],layout:{grid:1},density:.8},
+    {mark:{goldspiral:.5,ring:.5},size:[.06,.2],layout:{scatter:1},density:.4,lines:.5},
+    {mark:{tri:.5,rect:.5},size:[.005,.02],layout:{flow:1},density:1},
+    {ground:'#5a1a1a',mark:{disc:.5,arc:.5},size:[.03,.1],alpha:.9,layout:{radial:1},density:.4,tone:'gold'},
+    {ground:'#5a5a3a',mark:{dot:1},size:[.005,.02],layout:{scatter:1},density:1,tone:'pure'},
+    {ground:'#1a1a1a',mark:{zigzag:1},size:[.1,.3],layout:{stack:1},density:.4,tone:'pastel'},
+    {mark:{eye:.6,diamond:.4},size:[.04,.1],layout:{grid:1},density:.9},
+    {mark:{diamond:.5,tri:.3,dot:.2},size:[.02,.06],layout:{grid:1},density:1},
+  ],
+  rothko: [
+    {mark:{field:1},size:[.3,.6],edge:.9,alpha:.75,layout:{stack:1},density:.5},
+    {ground:'#e8e4d8',mark:{field:1},size:[.3,.6],edge:.5,alpha:.7,layout:{stack:1},density:.4,tone:'pastel'},
+    {mark:{field:1},size:[.3,.6],edge:.9,alpha:.8,layout:{stack:1},density:.5},
+    {ground:'#d8d4c0',mark:{field:1},size:[.25,.5],edge:.6,alpha:.75,layout:{stack:1},density:.4},
+    {ground:'#b8963c',mark:{field:1},size:[.3,.6],edge:.3,alpha:.8,layout:{stack:1},density:.3,tone:'gold'},
+    {ground:'#4a1a1a',mark:{nest:1},size:[.2,.45],edge:.4,alpha:.7,layout:{grid:1},density:.3,tone:'dark'},
+    {ground:'#1a1418',mark:{field:1},size:[.3,.6],edge:.7,alpha:.5,layout:{stack:1},density:.4,tone:'dark'},
+    {ground:'#c84a1a',mark:{field:1},size:[.3,.6],edge:.2,alpha:.9,layout:{stack:1},density:.4},
+  ],
+  bulge: [
+    {mark:{cube:1},size:[.02,.05],layout:{grid:1},density:1},
+    {ground:'#3a3a2a',mark:{vstripes:1},size:[.02,.05],layout:{stack:1},density:.8},
+    {mark:{checker:1},size:[.02,.05],layout:{grid:1},density:1},
+    {mark:{tri:1},size:[.02,.05],layout:{grid:1},density:1},
+    {mark:{cube:1},size:[.015,.04],layout:{grid:1},density:1},
+    {ground:'#1a1030',mark:{dot:1},size:[.01,.03],layout:{grid:1},density:1},
+  ],
+  wave: [
+    {mark:{stripes:1},size:[.01,.03],layout:{stack:1},density:.8},
+    {ground:'#2a2a3a',mark:{vstripes:1},size:[.01,.03],layout:{grid:1},density:1},
+    {ground:'#1a1a2a',mark:{arc:1},size:[.2,.5],layout:{radial:1},density:.5,tone:'pure'},
+    {ground:'#2a4a3a',mark:{wavyline:1},size:[.02,.05],layout:{stack:1},density:.7},
+    {ground:'#f4f4ec',mark:{wavyline:1},size:[.01,.03],layout:{stack:1},density:.8,tone:'mono'},
+    {ground:'#f4f4ec',mark:{tri:1},size:[.05,.12],layout:{grid:1},density:1},
+    {ground:'#1a1a2a',mark:{stripes:1},size:[.004,.01],layout:{stack:1},density:1},
+    {ground:'#1a1a2a',mark:{arc:.6,wavyline:.4},size:[.1,.4],layout:{radial:1},density:.5},
+  ],
+  spiral: [
+    {mark:{target:.6,petal:.4},size:[.06,.25],layout:{radial:.6,scatter:.4},density:.4},
+    {mark:{rays:1},size:[.3,.6],layout:{radial:1},density:.08,tone:'pure'},
+    {ground:'#e8e2cc',mark:{asterisk:.5,goldspiral:.3,cloud:.2},size:[.05,.15],edge:.3,alpha:.7,layout:{scatter:1},density:.3},
+    {ground:'#f0e84a',mark:{ring:.6,dot:.4},size:[.05,.2],layout:{scatter:1},density:.15},
+    {ground:'#1a1418',mark:{fan:1},size:[.3,.6],layout:{radial:1},density:.08},
+    {ground:'#e8e2cc',mark:{stem:1},size:[.1,.3],layout:{grid:1},density:.3},
+    {mark:{target:.6,petal:.4},size:[.06,.25],layout:{radial:1},density:.4},
+    {mark:{rays:.7,target:.3},size:[.2,.5],layout:{radial:1},density:.1},
+  ],
+  arcs: [
+    {mark:{nest:1},size:[.1,.4],layout:{radial:.5,grid:.5},density:.3},
+    {mark:{protractor:1},size:[.15,.45],layout:{radial:1},density:.2},
+    {mark:{nest:1},size:[.2,.5],layout:{grid:1},density:.2},
+    {mark:{step:1},size:[.05,.2],layout:{scatter:1},density:.4,lines:0},
+    {mark:{nestpoly:1},size:[.1,.3],alpha:.8,layout:{scatter:1},density:.3},
+    {ground:'#141420',mark:{ring:.6,arc:.4},size:[.08,.25],layout:{scatter:1},density:.5},
+    {mark:{nest:1},size:[.1,.4],layout:{grid:1},density:.3},
+    {mark:{protractor:.6,nest:.4},size:[.15,.45],layout:{radial:1},density:.2},
+  ],
+  pop: [
+    {mark:{heart:.6,radiant:.4},size:[.05,.15],layout:{grid:1},density:.6},
+    {ground:'#f4f44a',mark:{figure:.7,disc:.3},size:[.15,.35],layout:{scatter:1},density:.12},
+    {ground:'#1a1a2a',mark:{figure:.45,radiant:.35,tvbox:.2},size:[.04,.1],layout:{scatter:1},density:.3},
+    {ground:'#e8d82a',mark:{radiant:1},size:[.05,.12],layout:{scatter:1},density:.08},
+    {ground:'#6ad83a',mark:{speech:1},size:[.05,.1],layout:{grid:1},density:.8},
+    {ground:'#e8e4b8',mark:{figure:1},size:[.03,.08],layout:{scatter:1},density:.4},
+    {ground:'#f4f4ec',mark:{star:.4,heart:.3,radiant:.3},size:[.04,.12],layout:{scatter:1},density:.4},
+    {mark:{heart:.6,radiant:.4},size:[.05,.15],layout:{grid:1},density:.6},
+  ],
+  mitchell: [
+    {mark:{brush:1},size:[.04,.14],layout:{scatter:1},density:.35},
+    {mark:{brush:1},size:[.05,.2],layout:{radial:1},density:.5},
+    {mark:{brush:1},size:[.02,.06],layout:{scatter:1},density:.5},
+    {mark:{brush:1},size:[.03,.1],layout:{radial:1},density:.5,tone:'dark'},
+    {ground:'#e88a7a',mark:{brush:1},size:[.03,.1],layout:{radial:1},density:.4,tone:'gold'},
+    {mark:{brush:1},size:[.02,.06],layout:{scatter:1},density:.2},
+    {mark:{brush:1},size:[.04,.14],layout:{scatter:1},density:.35},
+    {mark:{brush:1},size:[.05,.2],layout:{radial:1},density:.5},
+  ],
+  monet: [
+    {mark:{field:.5,dab:.5},size:[.01,.1],edge:.7,alpha:.55,layout:{stack:.6,field:.4},density:.9},
+    {ground:'#1a1a2a',mark:{bar:.7,dab:.3},size:[.01,.05],edge:.2,alpha:.8,layout:{grid:1},density:.9},
+    {ground:'#2a1a3a',mark:{bar:1},size:[.005,.02],edge:.1,alpha:.9,layout:{grid:1},density:1},
+    {ground:'#f0d8a8',mark:{field:1},size:[.3,.6],edge:.5,alpha:.5,layout:{stack:1},density:.6,tone:'pastel'},
+    {ground:'#f0d84a',mark:{dot:.7,disc:.3},size:[.01,.03],edge:.1,alpha:.8,layout:{field:1},density:1},
+    {ground:'#c8e8d8',mark:{field:1},size:[.3,.6],edge:.6,alpha:.4,layout:{stack:1},density:.6,tone:'pastel'},
+    {mark:{field:.5,dab:.5},size:[.01,.1],edge:.7,alpha:.55,layout:{stack:1},density:.9},
+    {ground:'#1a1a2a',mark:{bar:.7,dab:.3},size:[.01,.05],edge:.2,alpha:.8,layout:{grid:1},density:.9},
+  ],
+  hokusai: [
+    {mark:{ring:.7,crest:.3},size:[.02,.06],layout:{stack:1},density:.3},
+    {mark:{crest:.6,arc:.4},size:[.03,.12],layout:{flow:1},density:.15},
+    {mark:{cloud:1},size:[.03,.1],edge:.1,alpha:.8,layout:{radial:1},density:.4,tone:'pastel'},
+    {ground:'#5a4a6a',mark:{rain:1},size:[.05,.2],layout:{scatter:1},density:.5},
+    {ground:'#c8c0a8',mark:{rain:.7,tri:.3},size:[.05,.2],layout:{scatter:1},density:.6},
+    {ground:'#e8e0d0',mark:{beam:1},size:[.1,.3],layout:{grid:1},density:.5,tone:'dark'},
+    {mark:{ring:.7,crest:.3},size:[.02,.06],layout:{stack:1},density:.3},
+    {mark:{crest:.6,arc:.4},size:[.03,.12],layout:{flow:1},density:.15},
+  ],
+  lichtenstein: [
+    {mark:{benday:.7,blob:.3},size:[.05,.2],layout:{scatter:.6,grid:.4},density:.4},
+    {ground:'#e8e8f4',mark:{radiant:.6,benday:.4},size:[.1,.3],layout:{scatter:1},density:.1},
+    {ground:'#e8e8f4',mark:{wavyline:1},size:[.05,.12],layout:{stack:1},density:.5,outline:1},
+    {ground:'#f4e8e8',mark:{stripes:1},size:[.03,.08],layout:{stack:1},density:.4,outline:1},
+    {ground:'#111111',mark:{benday:1},size:[.1,.3],layout:{scatter:1},density:.15},
+    {ground:'#f8f8f4',mark:{panel:.5,target:.5},size:[.05,.1],layout:{grid:1},density:1},
+    {mark:{benday:.7,blob:.3},size:[.05,.2],layout:{scatter:1},density:.4},
+    {ground:'#e8e8f4',mark:{radiant:.6,benday:.4},size:[.1,.3],layout:{scatter:1},density:.1},
+  ],
+  klee: [
+    {mark:{tile:1},size:[.04,.1],layout:{grid:1},density:1},
+    {ground:'#e8e0d0',mark:{rect:1},size:[.04,.12],alpha:.6,layout:{scatter:1},density:.6,edge:0},
+    {ground:'#5a5a2a',mark:{disc:.4,rect:.3,tri:.3},size:[.02,.05],layout:{grid:1},density:1,edge:0},
+    {ground:'#141420',mark:{dotline:.7,dot:.3},size:[.05,.2],layout:{flow:1},density:.3,edge:0,tone:'pastel'},
+    {ground:'#c8b84a',mark:{field:.7,arrow:.3},size:[.2,.5],layout:{stack:1},density:.4,edge:0},
+    {ground:'#2a2a2a',mark:{tile:1},size:[.01,.03],layout:{grid:1},density:1,edge:0},
+    {mark:{tile:1},size:[.04,.1],layout:{grid:1},density:1},
+    {ground:'#e8e0d0',mark:{rect:1},size:[.04,.12],alpha:.6,layout:{scatter:1},density:.6,edge:0},
+  ],
+  delaunay: [
+    {mark:{orphic:1},size:[.06,.3],layout:{scatter:.6,radial:.4},density:.35},
+    {mark:{arch:.6,orphic:.4},size:[.15,.45],layout:{radial:1},density:.2},
+    {ground:'#141420',mark:{arch:.5,disc:.5},size:[.15,.4],alpha:.85,layout:{radial:1},density:.25},
+    {mark:{tri:.6,fan:.4},size:[.1,.3],alpha:.8,layout:{radial:1},density:.3},
+    {mark:{fan:1},size:[.3,.6],layout:{radial:1},density:.08},
+    {ground:'#141420',mark:{rays:.5,fan:.5},size:[.3,.6],layout:{radial:1},density:.08},
+    {mark:{orphic:1},size:[.06,.3],layout:{scatter:1},density:.35},
+    {mark:{arch:.6,orphic:.4},size:[.15,.45],layout:{radial:1},density:.2},
+  ],
+  oneM: [
+    {mark:{panel:.6,pixels:.4},size:[.02,.07],layout:{grid:1},density:1},
+    {mark:{panel:.5,star:.2,disc:.3},size:[.02,.08],layout:{grid:.8,scatter:.2},density:1},
+    {mark:{panel:.7,pixels:.3},size:[.03,.1],layout:{grid:1},density:1},
+    {mark:{panel:.6,tri:.2,ring:.2},size:[.02,.07],layout:{grid:.8,scatter:.2},density:1},
+    {mark:{panel:.6,pixels:.4},size:[.02,.07],layout:{grid:1},density:1},
+    {mark:{panel:.5,star:.2,disc:.3},size:[.02,.08],layout:{grid:.8,scatter:.2},density:1},
+  ],
+  thomas: [
+    {mark:{dab:1},size:[.015,.04],layout:{grid:.7,stack:.3},density:1},
+    {mark:{dab:1},size:[.012,.03],layout:{radial:1},density:.9},
+    {mark:{dab:1},size:[.014,.034],layout:{grid:1},density:.9},
+    {mark:{dab:1},size:[.012,.03],layout:{grid:.7,scatter:.3},density:.9},
+    {mark:{dab:1},size:[.012,.032],layout:{grid:.6,stack:.4},density:.9},
+    {mark:{dab:.85,disc:.15},size:[.012,.03],layout:{radial:.7,scatter:.3},density:.85},
+    {mark:{dab:1},size:[.012,.032],layout:{grid:.7,field:.3},density:.9},
+  ],
+};
+const _FU0_VN = {raffel:7,picasso:6,matisse:8,pollock:7,bloom:7,kusama:6,miro:6,mondrian:8,bauhaus:7,kandinsky:8,gold:8,rothko:8,bulge:6,wave:8,spiral:6,arcs:6,pop:7,mitchell:6,monet:6,hokusai:6,lichtenstein:6,klee:6,delaunay:6,thomas:7,oneM:1,mosaic:1,notes:1};
+function _fu0DnaOf(k, ph){ const b=_FU0_DNA[k]; const V=_FU0_VAR[k]; if(!b||!V||!V.length) return b; const n=Math.min(V.length, _FU0_VN[k]||V.length); const v=V[((ph|0)%n+n)%n]; return Object.assign({}, b, v); }
+const _FU0_PRIM = [[227,36,43],[29,78,216],[242,199,0],[17,17,17],[250,250,250]];
+function _fu0Hex(h){ return [parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]; }
+function _fu0Fuse(keys, phs0){
+  const pr=(keys||[]).map((k,i)=>[k||'mosaic', (phs0 && phs0[i])|0]).filter(p=>_FU0_DNA[p[0]]);
+  const ks=pr.map(p=>p[0]), phs=pr.map(p=>p[1]);
+  if(!ks.length) return null;
+  const ws=ks.map((k,i)=>[_fu0DnaOf(k,phs[i]), 1/ks.length]);
+  const T=ws.reduce((s,[,w])=>s+w,0);
+  const num=(g)=>ws.reduce((s,[d,w])=>s+d[g]*w,0)/T;
+  const dict=(g)=>{ const o={}; ws.forEach(([d,w])=>{ for(const k in d[g]) o[k]=(o[k]||0)+d[g][k]*w; }); const t=Object.values(o).reduce((a,b)=>a+b,0)||1; for(const k in o) o[k]/=t; return o; };
+  let gr=[0,0,0]; ws.forEach(([d,w])=>{ const c=_fu0Hex(d.ground); gr[0]+=c[0]*w; gr[1]+=c[1]*w; gr[2]+=c[2]*w; });
+  { const l=_fu0Hex(ws[0][0].ground); gr=[ (l[0]*.8+gr[0]/T*.2)*T, (l[1]*.8+gr[1]/T*.2)*T, (l[2]*.8+gr[2]/T*.2)*T ]; }
+  const tones={}; ws.forEach(([d,w])=>{ tones[d.tone]=(tones[d.tone]||0)+w/T; });
+  return _fu0Music({
+    keys:ks, phs, ground:`rgb(${gr[0]/T|0},${gr[1]/T|0},${gr[2]/T|0})`, groundLum:(gr[0]*.299+gr[1]*.587+gr[2]*.114)/T,
+    mark:dict('mark'), layout:dict('layout'),
+    size:[ws.reduce((s,[d,w])=>s+d.size[0]*w,0)/T, ws.reduce((s,[d,w])=>s+d.size[1]*w,0)/T],
+    edge:num('edge'), alpha:num('alpha'), outline:num('outline'), wobble:num('wobble'), lines:num('lines'),
+    layers:Math.max(1,Math.round(num('layers'))), density:num('density'), halftone:num('halftone'), tones, tilt:0,
+  });
+}
+// ── The SONG shapes the fused hand (Music DNA, the same grammar the solo
+// engines read from globalThis.__PAINT_MUSIC_DNA; all 0..1):
+//   density·tempo  → how many marks       register      → how big they are
+//   registerSpread → how varied in size   tension       → contour, hand-shake
+//   regularity     → grid/stack vs flow/scatter          energy → opacity, layers
+//   contour        → the field tilts up or down along the time axis
+function _fu0Music(F){
+  const D=(typeof globalThis!=='undefined') ? globalThis.__PAINT_MUSIC_DNA : null;
+  if(!D || typeof D.density!=='number') return F;
+  const c01=(x)=>Math.max(0,Math.min(1,x));
+  F.density = c01(F.density * (0.7+0.6*D.density) * (0.85+0.3*D.tempoClass));
+  const sc = 1.25-0.5*D.registerCenter;
+  F.size = [F.size[0]*sc, F.size[1]*sc*(1+0.4*D.registerSpread)];
+  F.outline = c01(F.outline + 0.3*(D.tension-0.5));
+  F.wobble  = c01(F.wobble  + 0.4*(0.5-D.regularity));
+  F.alpha   = c01(F.alpha   * (0.8+0.3*D.energy));
+  if(D.energy>0.7 && F.layers<4) F.layers+=1;
+  const L=F.layout, reg=D.regularity;
+  L.grid=(L.grid||0)+0.3*reg; L.stack=(L.stack||0)+0.15*reg;
+  L.flow=(L.flow||0)+0.3*(1-reg); L.scatter=(L.scatter||0)+0.15*(1-reg);
+  const t=Object.values(L).reduce((a,b)=>a+b,0)||1; for(const k in L) L[k]/=t;
+  F.tilt = (D.contour-0.5)*0.5;                                   // rising song → the field climbs to the right
+  return F;
+}
+function _fu0Pick(d,x){ for(const k in d){ x-=d[k]; if(x<=0) return k; } for(const k in d) return k; return 'dot'; }
+// One palette treatment, blended from the parents' — not one per mark.
+function _fu0Tone(rgb, F, r1){
+  let [r,g,b]=rgb; let R=0,G=0,B=0;
+  for(const t in F.tones){ const w=F.tones[t]; let x=r,y=g,z=b;
+    if(t==='pastel'){ x=r+(255-r)*.45; y=g+(255-g)*.45; z=b+(255-b)*.45; }
+    else if(t==='dark'){ x=r*.62; y=g*.62; z=b*.62; }
+    else if(t==='gold'){ x=r*.6+212*.4; y=g*.6+175*.4; z=b*.6+55*.4; }
+    else if(t==='mono'){ const l=r*.299+g*.587+b*.114; const k=l>128?250:17; x=y=z=k; }
+    else if(t==='primary'){ // snap to the nearest flat primary
+      let best=_FU0_PRIM[0], bd=1e9; for(const p of _FU0_PRIM){ const d=(p[0]-r)**2+(p[1]-g)**2+(p[2]-b)**2; if(d<bd){bd=d;best=p;} }
+      x=best[0]; y=best[1]; z=best[2]; }
+    R+=x*w; G+=y*w; B+=z*w; }
+  return `rgb(${R|0},${G|0},${B|0})`;
+}
+// Layout grammar: ONE blended rule for every mark (x by time, y by pitch,
+// pulled toward the parents' habits: grid · field · scatter · flow · radial ·
+// stack · spiral · diagonal), then the fused hand-shake.
+// Layout grammar: ONE blended rule for every mark. grid = the mosaic's own
+// reading order, cell by cell over the WHOLE canvas (time runs row by row);
+// field = that grid, jittered; scatter = random; flow = a river across;
+// radial = around the phi point; stack = bands by pitch; spiral; diagonal.
+// Then the fused hand-shake.
+function _fu0Place(u, pitch, F, CW, CH, r1, r2, i, n){
+  const L=F.layout, w=[L.grid||0,L.field||0,L.scatter||0,L.flow||0,L.radial||0,L.stack||0,L.spiral||0,L.diagonal||0];
+  const T=w.reduce((a,b)=>a+b,0)||1;
+  const ang=u*Math.PI*2*2.2, rad=0.08+0.42*u;
+  const cols=Math.max(2,Math.round(Math.sqrt(Math.max(1,n)*CW/CH))), rows=Math.max(1,Math.ceil(Math.max(1,n)/cols));
+  const gx=((i%cols)+0.5)/cols, gy=(Math.floor(i/cols)+0.5)/rows;
+  const px=[gx, gx, r1, u, 0.618+Math.cos(ang)*0.33*(1-pitch*.5), 0.5+(r1-.5)*.9, 0.5+Math.cos(ang)*rad, u];
+  const py=[gy, gy+(r2-.5)*.12, r2, 0.5+Math.sin(u*9.4+pitch*3)*0.34, 0.382+Math.sin(ang)*0.33*(1-pitch*.5), 1-pitch, 0.5+Math.sin(ang)*rad, 0.5+(u-0.5)*0.8+(pitch-0.5)*0.5];
+  // each mark follows ONE inherited grammar (weighted pick) — averaging the
+  // grammars would pull everything into a blur at the centre
+  let pk=((r1*7919+r2*104729)%1+1)%1*T, k=0; for(;k<7;k++){ pk-=w[k]; if(pk<=0) break; }
+  let x=px[k], y=py[k];
+  const wob=F.wobble*0.07; x+=(r1-.5)*wob; y+=(r2-.5)*wob;
+  if(F.tilt) y-=(u-0.5)*F.tilt;
+  x=Math.max(.04,Math.min(.96,x)); y=Math.max(.05,Math.min(.95,y));
+  return [x*CW, y*CH];
+}
+function _fu0Mark(ctx, kind, r, col, F, R, ang, col2){
+  col2 = col2 || col;
+  const soft = F.edge>0.15;
+  const passes = soft ? 3 : 1;
+  for(let p=passes-1;p>=0;p--){
+    const rr = soft ? r*(1+p*F.edge*0.45) : r;
+    const la = Math.max(F._lf||0, Math.min(F.alpha/Math.sqrt(F.layers), F._la||1));            // many passes → each one lighter
+    ctx.globalAlpha = soft ? la*(p===0?0.7:0.22/(p)) : la;
+    ctx.save(); ctx.rotate(ang); ctx.fillStyle=col; ctx.strokeStyle=col; ctx.lineCap='round'; ctx.lineJoin='round';
+    ctx.beginPath();
+    switch(kind){
+      case 'dot': case 'disc': ctx.arc(0,0,rr,0,6.2832); ctx.fill(); break;
+      case 'ring': ctx.lineWidth=Math.max(1,rr*.18); ctx.arc(0,0,rr,0,6.2832); ctx.stroke(); break;
+      case 'arc': { ctx.lineWidth=Math.max(1,rr*.14); const a0=R()*6.28; ctx.arc(0,0,rr,a0,a0+1.6+R()*1.6); ctx.stroke(); break; }
+      case 'rect': { const h=rr*(0.55+R()*0.9); ctx.rect(-rr,-h,2*rr,2*h); ctx.fill(); break; }
+      case 'tvbox': { // Haring: a small hollow box drawn in one thick line
+        ctx.strokeStyle=col; ctx.lineWidth=Math.max(1.5,rr*.16); ctx.lineJoin='round'; ctx.rect(-rr*.8,-rr*.5,rr*1.6,rr*1.0); ctx.stroke(); break; }
+      case 'field': { const h=rr*(0.35+R()*.3); ctx.rect(-rr*2.2,-h,rr*4.4,2*h); ctx.fill(); break; }
+      case 'tri': { const a=R()*6.28; for(let j=0;j<3;j++){ const t=a+j*2.094; j?ctx.lineTo(Math.cos(t)*rr,Math.sin(t)*rr):ctx.moveTo(Math.cos(t)*rr,Math.sin(t)*rr);} ctx.closePath(); ctx.fill(); break; }
+      case 'blob': { const k=6+(R()*4|0); for(let j=0;j<=k;j++){ const a=j/k*6.2832, q=rr*(0.7+R()*0.6*(0.3+F.wobble)); const px=Math.cos(a)*q, py=Math.sin(a)*q; j?ctx.lineTo(px,py):ctx.moveTo(px,py);} ctx.closePath(); ctx.fill(); break; }
+      case 'petal': { ctx.moveTo(0,0); ctx.bezierCurveTo(rr*1.2,-rr*1.1,rr*1.2,rr*1.1,0,rr*.1); ctx.bezierCurveTo(-rr*.3,rr*.6,-rr*.3,-rr*.6,0,0); ctx.fill(); break; }
+      case 'star': { for(let j=0;j<10;j++){ const a=j/10*6.2832, q=j%2?rr*.45:rr; j?ctx.lineTo(Math.cos(a)*q,Math.sin(a)*q):ctx.moveTo(Math.cos(a)*q,Math.sin(a)*q);} ctx.closePath(); ctx.fill(); break; }
+      case 'dab': ctx.lineWidth=Math.max(1,rr*.9); ctx.moveTo(-rr,0); ctx.lineTo(rr,(R()-.5)*rr); ctx.stroke(); break;
+      case 'stripe': ctx.lineWidth=Math.max(1,rr*.5); ctx.moveTo(-rr*6,0); ctx.lineTo(rr*6,0); ctx.stroke(); break;
+      case 'wave': { ctx.lineWidth=Math.max(1,rr*.22); ctx.moveTo(-rr*2.5,0); for(let j=1;j<=4;j++){ ctx.quadraticCurveTo(-rr*2.5+rr*1.25*j-rr*.6, (j%2?-1:1)*rr*.9, -rr*2.5+rr*1.25*j, 0);} ctx.stroke(); break; }
+      case 'spiral': { ctx.lineWidth=Math.max(1,rr*.1); for(let j=0;j<=40;j++){ const t=j/40*6.2832*2.5, q=rr*j/40; j?ctx.lineTo(Math.cos(t)*q,Math.sin(t)*q):ctx.moveTo(0,0);} ctx.stroke(); break; }
+      case 'drip': { ctx.lineWidth=Math.max(1,rr*.35); let px=-rr*6,py=0; ctx.moveTo(px,py); for(let j=0;j<5;j++){ px+=rr*2.4; py+=(R()-.5)*rr*4*(0.3+F.wobble); ctx.quadraticCurveTo(px-rr,py+(R()-.5)*rr*3,px,py);} ctx.stroke(); for(let j=0;j<3;j++){ ctx.beginPath(); ctx.arc((R()-.5)*rr*8,(R()-.5)*rr*3,rr*(.2+R()*.5),0,6.2832); ctx.fill(); } break; }
+      case 'splat': { for(let j=0;j<7;j++){ ctx.beginPath(); const a=R()*6.2832,d=R()*rr*2.2; ctx.arc(Math.cos(a)*d,Math.sin(a)*d,rr*(.1+R()*.5),0,6.2832); ctx.fill(); } break; }
+      // ── signature motifs — each artist's own, so the parent stays recognisable ──
+      case 'orphic': { // Delaunay: concentric disc, quartered, two colours alternating
+        const rings=3+(R()*2|0); for(let q=rings;q>=1;q--){ const rq=rr*q/rings; for(let sgm=0;sgm<4;sgm++){ ctx.beginPath(); ctx.moveTo(0,0); ctx.arc(0,0,rq,sgm*1.5708,(sgm+1)*1.5708); ctx.closePath(); ctx.fillStyle=((q+sgm)%2)?col:col2; ctx.fill(); } } break; }
+      case 'facet': { // Picasso: angular shard with a hard contour
+        const k=4+(R()*3|0); const a0=R()*6.28; for(let j=0;j<k;j++){ const a=a0+j/k*6.2832, q=rr*(0.55+R()*0.6); j?ctx.lineTo(Math.cos(a)*q,Math.sin(a)*q):ctx.moveTo(Math.cos(a)*q,Math.sin(a)*q);} ctx.closePath(); ctx.fill(); ctx.strokeStyle='#111'; ctx.lineWidth=Math.max(1.2,rr*.08); ctx.stroke(); break; }
+      case 'cutout': { // Matisse: a scissors leaf
+        ctx.moveTo(0,-rr); for(let j=0;j<5;j++){ const t=(j+1)/5; ctx.quadraticCurveTo(rr*(0.9-0.3*j)*(j%2?1:-1)*1.3, -rr+t*2*rr-rr*.3, 0, -rr+t*2*rr); } ctx.closePath(); ctx.fill(); break; }
+      case 'cloud': { for(let j=0;j<6;j++){ ctx.beginPath(); const a=R()*6.2832,d=R()*rr; ctx.arc(Math.cos(a)*d,Math.sin(a)*d,rr*(.35+R()*.4),0,6.2832); ctx.fill(); } break; }
+      case 'dotcluster': { // Kusama: a loose drift of polka dots — uneven sizes, no grid
+        const k=4+Math.floor(R()*5), pts=[];
+        for(let j=0;j<k*3 && pts.length<k;j++){ const a=R()*6.2832, d=Math.sqrt(R())*rr, q=rr*(0.1+R()*0.22); const x=Math.cos(a)*d, y=Math.sin(a)*d;
+          if(pts.some(p=>Math.hypot(p[0]-x,p[1]-y)<(p[2]+q)*1.15)) continue; pts.push([x,y,q]); }
+        for(const p of pts){ ctx.beginPath(); ctx.arc(p[0],p[1],p[2],0,6.2832); ctx.fill(); } break; }
+      case 'miroblob': { // Miró: a smooth amoeba with a black contour (no eyes, no birds)
+        const k=6, pts=[]; for(let j=0;j<k;j++){ const a=j/k*6.2832, q=rr*(0.6+R()*0.6); pts.push([Math.cos(a)*q,Math.sin(a)*q]); }
+        ctx.moveTo((pts[k-1][0]+pts[0][0])/2,(pts[k-1][1]+pts[0][1])/2);
+        for(let j=0;j<k;j++){ const p0=pts[j], p1=pts[(j+1)%k]; ctx.quadraticCurveTo(p0[0],p0[1],(p0[0]+p1[0])/2,(p0[1]+p1[1])/2); }
+        ctx.closePath(); ctx.fill(); ctx.strokeStyle='#111'; ctx.lineWidth=Math.max(1.5,rr*.09); ctx.stroke(); break; }
+      case 'gridrect': { // Mondrian / Klimt: flat rectangle in a black frame
+        const h=rr*(0.6+R()*0.8); ctx.rect(-rr,-h,2*rr,2*h); ctx.fill(); ctx.strokeStyle='#141414'; ctx.lineWidth=Math.max(1.5,rr*.12); ctx.stroke(); break; }
+      case 'kring': { // Kandinsky: ring, inner disc, a line through
+        ctx.lineWidth=Math.max(1.2,rr*.12); ctx.arc(0,0,rr,0,6.2832); ctx.stroke(); ctx.beginPath(); ctx.fillStyle=col2; ctx.arc(0,0,rr*.45,0,6.2832); ctx.fill(); ctx.beginPath(); ctx.strokeStyle='#111'; ctx.lineWidth=Math.max(1,rr*.05); ctx.moveTo(-rr*1.6,rr*.3); ctx.lineTo(rr*1.6,-rr*.5); ctx.stroke(); break; }
+      case 'goldspiral': { ctx.lineWidth=Math.max(1,rr*.12); for(let j=0;j<=36;j++){ const t=j/36*6.2832*2.2, q=rr*j/36; j?ctx.lineTo(Math.cos(t)*q,Math.sin(t)*q):ctx.moveTo(0,0);} ctx.stroke(); for(let j=0;j<5;j++){ ctx.beginPath(); ctx.fillStyle=col2; ctx.arc((R()-.5)*rr*2,(R()-.5)*rr*2,rr*.12,0,6.2832); ctx.fill(); } break; }
+      case 'bulge': { // Vasarely: a small grid of discs swelling toward the centre
+        for(let yy=-2;yy<=2;yy++) for(let xx=-2;xx<=2;xx++){ const d=Math.sqrt(xx*xx+yy*yy)/2.9; const q=rr*.22*(1.3-d); ctx.beginPath(); ctx.fillStyle=((xx+yy)%2)?col:col2; ctx.arc(xx*rr*.45,yy*rr*.45,Math.max(.5,q),0,6.2832); ctx.fill(); } break; }
+      case 'stripes': { // Riley: a bundle of parallel bands
+        ctx.lineWidth=Math.max(1,rr*.28); for(let j=-2;j<=2;j++){ ctx.beginPath(); ctx.strokeStyle=(j%2)?col:col2; ctx.moveTo(-rr*80,j*rr*.6); ctx.lineTo(rr*80,j*rr*.6); ctx.stroke(); } break; }
+      case 'target': { // af Klint: concentric rings in two colours
+        for(let q=4;q>=1;q--){ ctx.beginPath(); ctx.fillStyle=(q%2)?col:col2; ctx.arc(0,0,rr*q/4,0,6.2832); ctx.fill(); } break; }
+      case 'protractor': { // Stella: nested quarter-arcs
+        ctx.lineWidth=Math.max(1.5,rr*.16); const a0=(R()*4|0)*1.5708; for(let q=1;q<=4;q++){ ctx.beginPath(); ctx.strokeStyle=(q%2)?col:col2; ctx.arc(0,0,rr*q/4,a0,a0+1.5708); ctx.stroke(); } break; }
+      case 'figure': { // Haring: outlined dancing figure
+        ctx.lineCap='round';
+        ctx.beginPath(); ctx.arc(0,-rr*.7,rr*.22,0,6.2832); ctx.fillStyle=col; ctx.fill(); ctx.strokeStyle='#111'; ctx.lineWidth=Math.max(1,rr*.08); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(0,-rr*.45); ctx.lineTo(0,rr*.2); ctx.moveTo(-rr*.6,-rr*.5); ctx.lineTo(0,-rr*.25); ctx.lineTo(rr*.6,-rr*.6); ctx.moveTo(-rr*.5,rr*.8); ctx.lineTo(0,rr*.2); ctx.lineTo(rr*.5,rr*.8); ctx.strokeStyle='#111'; ctx.lineWidth=Math.max(4,rr*.42); ctx.stroke(); ctx.strokeStyle=col; ctx.lineWidth=Math.max(2,rr*.26); ctx.stroke(); break; }
+      case 'radiant': { // Haring: radiating strokes
+        ctx.lineWidth=Math.max(1.5,rr*.1); for(let j=0;j<8;j++){ const a=j/8*6.2832; ctx.beginPath(); ctx.moveTo(Math.cos(a)*rr*.5,Math.sin(a)*rr*.5); ctx.lineTo(Math.cos(a)*rr,Math.sin(a)*rr); ctx.stroke(); } break; }
+      case 'brush': { // Mitchell: a bundle of loaded strokes
+        ctx.lineCap='round'; for(let j=0;j<4;j++){ ctx.beginPath(); ctx.lineWidth=Math.max(1,rr*(0.25+R()*0.35)); ctx.strokeStyle=(j%2)?col:col2; const y0=(R()-.5)*rr; ctx.moveTo(-rr*1.4,y0); ctx.quadraticCurveTo((R()-.5)*rr,y0+(R()-.5)*rr*1.5,rr*1.4,y0+(R()-.5)*rr); ctx.stroke(); } break; }
+      case 'crest': { // Hokusai: the wave with claws
+        ctx.lineWidth=Math.max(1.5,rr*.14); ctx.beginPath(); ctx.moveTo(-rr*1.6,rr*.4); ctx.quadraticCurveTo(-rr*.4,-rr*1.2,rr*.9,-rr*.6); ctx.quadraticCurveTo(rr*.3,-rr*.5,rr*.1,-rr*.1); ctx.stroke();
+        for(let j=0;j<4;j++){ ctx.beginPath(); const x0=-rr*.6+j*rr*.45; ctx.moveTo(x0,-rr*.3-j*rr*.12); ctx.quadraticCurveTo(x0+rr*.2,-rr*.6-j*rr*.1,x0+rr*.1,-rr*.9-j*rr*.08); ctx.lineWidth=Math.max(1,rr*.06); ctx.stroke(); } break; }
+      case 'benday': { // Lichtenstein: flat disc with a dot screen and a black contour
+        ctx.arc(0,0,rr,0,6.2832); ctx.fill(); ctx.save(); ctx.clip(); ctx.fillStyle=F.groundLum>128?'rgba(255,255,255,.6)':'rgba(0,0,0,.35)'; const st=Math.max(3,rr*.24); for(let yy=-rr;yy<rr;yy+=st) for(let xx=-rr;xx<rr;xx+=st){ ctx.beginPath(); ctx.arc(xx,yy,st*.3,0,6.2832); ctx.fill(); } ctx.restore(); ctx.beginPath(); ctx.arc(0,0,rr,0,6.2832); ctx.strokeStyle='#111'; ctx.lineWidth=Math.max(1.5,rr*.1); ctx.stroke(); break; }
+      case 'tile': { // Klee: a square with a smaller square inside, two colours
+        ctx.rect(-rr,-rr,2*rr,2*rr); ctx.fill(); ctx.beginPath(); ctx.fillStyle=col2; ctx.rect(-rr*.55,-rr*.55,rr*1.1,rr*1.1); ctx.fill(); break; }
+      case 'phi': { // RafFel: golden rectangle with its square and quarter-arc
+        const w=rr*1.618, h=rr; ctx.rect(-w/2,-h/2,w,h); ctx.fill(); ctx.strokeStyle='rgba(212,175,55,.9)'; ctx.lineWidth=Math.max(1,rr*.05); ctx.strokeRect(-w/2,-h/2,w,h); ctx.beginPath(); ctx.moveTo(-w/2+h,-h/2); ctx.lineTo(-w/2+h,h/2); ctx.stroke(); ctx.beginPath(); ctx.arc(-w/2+h,h/2,h,Math.PI,1.5*Math.PI); ctx.stroke(); break; }
+      case 'phiarc': { // RafFel: a thin golden-ratio arc, two colours along it
+        ctx.lineWidth=Math.max(1.2,rr*.045); const a0=R()*6.28; ctx.strokeStyle=col; ctx.arc(0,0,rr,a0,a0+1.9); ctx.stroke(); ctx.beginPath(); ctx.strokeStyle=col2; ctx.arc(0,0,rr*0.618,a0+0.3,a0+1.6); ctx.stroke(); break; }
+      case 'neon': { // Picasso (neon line): one continuous glowing contour
+        ctx.lineWidth=Math.max(1.5,rr*.06); ctx.strokeStyle=col; let px=-rr*1.4,py=0; ctx.moveTo(px,py); for(let j=0;j<4;j++){ const nx=px+rr*0.7, ny=(R()-.5)*rr*1.6; ctx.quadraticCurveTo(px+rr*.35,(R()-.5)*rr*1.8,nx,ny); px=nx; py=ny; } ctx.stroke(); ctx.beginPath(); ctx.strokeStyle=col2; ctx.arc(px,py,rr*.18,0,6.2832); ctx.stroke(); break; }
+      case 'panel': { // Matisse / Kusama / $1M$: a flat colour panel, edge to edge of its cell
+        ctx.rect(-rr*1.1,-rr*.8,rr*2.2,rr*1.6); ctx.fill(); break; }
+      case 'cross': { // Miró: a black plus
+        ctx.strokeStyle='#111'; ctx.lineWidth=Math.max(2,rr*.22); ctx.lineCap='butt'; ctx.moveTo(-rr,0); ctx.lineTo(rr,0); ctx.moveTo(0,-rr*1.2); ctx.lineTo(0,rr*1.2); ctx.stroke(); break; }
+      case 'beam': { // Kandinsky: a long straight beam of colour
+        ctx.lineWidth=Math.max(1.5,rr*.08); ctx.moveTo(-rr*3,rr*.6); ctx.lineTo(rr*3,-rr*.6); ctx.stroke(); break; }
+      case 'cube': { // Vasarely: an isometric cube, three faces
+        const h=rr*.5; ctx.moveTo(0,-rr); ctx.lineTo(rr*.87,-h); ctx.lineTo(0,0); ctx.lineTo(-rr*.87,-h); ctx.closePath(); ctx.fillStyle=col; ctx.fill();
+        ctx.beginPath(); ctx.moveTo(-rr*.87,-h); ctx.lineTo(0,0); ctx.lineTo(0,rr); ctx.lineTo(-rr*.87,h); ctx.closePath(); ctx.fillStyle=col2; ctx.fill();
+        ctx.beginPath(); ctx.moveTo(rr*.87,-h); ctx.lineTo(0,0); ctx.lineTo(0,rr); ctx.lineTo(rr*.87,h); ctx.closePath(); ctx.fillStyle='rgba(0,0,0,.35)'; ctx.fill(); ctx.fillStyle=col2; ctx.globalAlpha*=.55; ctx.fill(); break; }
+      case 'nest': { // Stella: nested concentric squares, colours alternating
+        for(let q=5;q>=1;q--){ ctx.beginPath(); const e=rr*q/5; ctx.rect(-e,-e,2*e,2*e); ctx.fillStyle=(q%2)?col:col2; ctx.fill(); } break; }
+      case 'heart': { // Haring: a heart with a black contour
+        ctx.moveTo(0,rr*.9); ctx.bezierCurveTo(-rr*1.3,rr*.1,-rr*.9,-rr*.9,0,-rr*.35); ctx.bezierCurveTo(rr*.9,-rr*.9,rr*1.3,rr*.1,0,rr*.9); ctx.closePath(); ctx.fill(); ctx.strokeStyle='#111'; ctx.lineWidth=Math.max(1.5,rr*.1); ctx.stroke(); break; }
+      case 'rays': { ctx.lineWidth=Math.max(1,rr*.02); for(let j=0;j<18;j++){ const a=R()*6.2832; ctx.beginPath(); ctx.strokeStyle=(j%2)?col:col2; ctx.moveTo(0,0); ctx.lineTo(Math.cos(a)*rr,Math.sin(a)*rr); ctx.stroke(); } break; }
+      case 'stem': { ctx.lineWidth=Math.max(1,rr*.05); ctx.moveTo(0,rr); ctx.lineTo(0,-rr); ctx.stroke(); ctx.beginPath(); ctx.fillStyle=col2; ctx.arc(0,-rr,rr*.12,0,6.2832); ctx.fill(); break; }
+      case 'chain': { ctx.lineWidth=Math.max(1,rr*.06); let px=-rr,py=0; ctx.moveTo(px,py); for(let j=0;j<4;j++){ px+=rr*.5; py+=(R()-.5)*rr*.8; ctx.lineTo(px,py); } ctx.stroke(); px=-rr; py=0; for(let j=0;j<5;j++){ ctx.beginPath(); ctx.fillStyle=(j%2)?col:col2; ctx.arc(px,py,rr*.1,0,6.2832); ctx.fill(); px+=rr*.5; py+=(R()-.5)*rr*.8; } break; }
+      case 'hatch': { const k=5; const a0=R()*6.28; for(let j=0;j<k;j++){ const a=a0+j/k*6.2832, q=rr*(0.7+R()*0.4); j?ctx.lineTo(Math.cos(a)*q,Math.sin(a)*q):ctx.moveTo(Math.cos(a)*q,Math.sin(a)*q);} ctx.closePath(); ctx.fill(); ctx.save(); ctx.clip(); ctx.strokeStyle='rgba(0,0,0,.45)'; ctx.lineWidth=1; const st=Math.max(3,rr*.14); for(let d=-rr*2;d<rr*2;d+=st){ ctx.beginPath(); ctx.moveTo(d,-rr*2); ctx.lineTo(d+rr*2,rr*2); ctx.stroke(); } ctx.restore(); ctx.strokeStyle='#111'; ctx.lineWidth=Math.max(1.2,rr*.07); ctx.stroke(); break; }
+      case 'poly': { const k=4+(R()*3|0); const a0=R()*6.28; for(let j=0;j<k;j++){ const a=a0+j/k*6.2832, q=rr*(0.6+R()*0.6); j?ctx.lineTo(Math.cos(a)*q,Math.sin(a)*q):ctx.moveTo(Math.cos(a)*q,Math.sin(a)*q);} ctx.closePath(); ctx.fill(); break; }
+      case 'arch': { ctx.arc(0,rr*.3,rr,Math.PI,0); ctx.closePath(); ctx.fill(); ctx.beginPath(); ctx.fillStyle=col2; ctx.arc(0,rr*.3,rr*.55,Math.PI,0); ctx.closePath(); ctx.fill(); break; }
+      case 'starburst': { for(let j=0;j<8;j++){ const a=j/8*6.2832, q=j%2?rr*.35:rr; j?ctx.lineTo(Math.cos(a)*q,Math.sin(a)*q):ctx.moveTo(Math.cos(a)*q,Math.sin(a)*q);} ctx.closePath(); ctx.fill(); break; }
+      case 'leaf': { ctx.moveTo(0,rr); ctx.quadraticCurveTo(rr*.9,0,0,-rr); ctx.quadraticCurveTo(-rr*.9,0,0,rr); ctx.fill(); ctx.beginPath(); ctx.strokeStyle=col2; ctx.lineWidth=Math.max(1,rr*.05); ctx.moveTo(0,rr*.9); ctx.lineTo(0,-rr*.9); ctx.stroke(); break; }
+      case 'wavyline': { ctx.lineWidth=Math.max(1,rr*.25); ctx.moveTo(-rr*40,0); for(let j=1;j<=32;j++){ ctx.quadraticCurveTo(-rr*40+rr*2.5*j-rr*1.25,(j%2?-1:1)*rr*1.2,-rr*40+rr*2.5*j,0);} ctx.stroke(); break; }
+      case 'bar': { ctx.rect(-rr*.3,-rr*2.5,rr*.6,rr*5); ctx.fill(); break; }
+      case 'fan': { const a0=(R()*4|0)*1.5708; for(let q=6;q>=1;q--){ for(let sgm=0;sgm<6;sgm++){ ctx.beginPath(); ctx.moveTo(0,0); ctx.arc(0,0,rr*q/6,a0+sgm*0.2618,a0+(sgm+1)*0.2618); ctx.closePath(); ctx.fillStyle=((q+sgm)%2)?col:col2; ctx.fill(); } } break; }
+      case 'vdrip': { ctx.lineWidth=Math.max(1,rr*.18); ctx.lineCap='round'; ctx.moveTo(0,-rr); for(let j=1;j<=4;j++){ ctx.quadraticCurveTo((R()-.5)*rr*.5,-rr+j*rr*.6-rr*.3,0,-rr+j*rr*.6);} ctx.stroke(); ctx.beginPath(); ctx.arc(0,-rr,rr*.3,0,6.2832); ctx.fill(); break; }
+      case 'scallop': { ctx.lineWidth=Math.max(1,rr*.12); for(let j=-1;j<=1;j++){ ctx.beginPath(); ctx.strokeStyle=(j%2)?col:col2; ctx.arc(j*rr*1.1,0,rr*.55,Math.PI,0); ctx.stroke(); } break; }
+      case 'sphere': { ctx.arc(0,0,rr,0,6.2832); ctx.fill(); ctx.beginPath(); ctx.fillStyle='rgba(255,255,255,.35)'; ctx.arc(-rr*.3,-rr*.3,rr*.45,0,6.2832); ctx.fill(); ctx.fillStyle='rgba(0,0,0,.6)'; for(let j=0;j<10;j++){ ctx.beginPath(); const a=R()*6.2832,d=R()*rr*.9; ctx.arc(Math.cos(a)*d,Math.sin(a)*d,rr*.07,0,6.2832); ctx.fill(); } break; }
+      case 'gridline': { ctx.lineWidth=Math.max(1.5,rr*.06); ctx.moveTo(-rr*80,0); ctx.lineTo(rr*80,0); ctx.stroke(); ctx.beginPath(); ctx.strokeStyle=col2; ctx.moveTo(0,-rr*80); ctx.lineTo(0,rr*80); ctx.stroke(); break; }
+      case 'vstripes': { ctx.lineWidth=Math.max(1,rr*.28); for(let j=-2;j<=2;j++){ ctx.beginPath(); ctx.strokeStyle=(j%2)?col:col2; ctx.moveTo(j*rr*.6,-rr*80); ctx.lineTo(j*rr*.6,rr*80); ctx.stroke(); } break; }
+      case 'checker': { const st=rr*.5; for(let yy=-1;yy<=1;yy++) for(let xx=-1;xx<=1;xx++){ ctx.fillStyle=((xx+yy)%2)?col:col2; ctx.fillRect(xx*st-st/2,yy*st-st/2,st,st); } break; }
+      case 'zigzag': { ctx.lineWidth=Math.max(1.5,rr*.08); ctx.moveTo(-rr*2,0); for(let j=1;j<=6;j++){ ctx.lineTo(-rr*2+j*rr*.66,(j%2?-1:1)*rr*.5);} ctx.stroke(); break; }
+      case 'eye': { ctx.ellipse(0,0,rr,rr*.6,0,0,6.2832); ctx.fill(); ctx.beginPath(); ctx.fillStyle=col2; ctx.arc(0,0,rr*.4,0,6.2832); ctx.fill(); ctx.beginPath(); ctx.fillStyle='#111'; ctx.arc(0,0,rr*.18,0,6.2832); ctx.fill(); break; }
+      case 'diamond': { ctx.moveTo(0,-rr); ctx.lineTo(rr*.6,0); ctx.lineTo(0,rr); ctx.lineTo(-rr*.6,0); ctx.closePath(); ctx.fill(); break; }
+      case 'asterisk': { ctx.lineWidth=Math.max(1,rr*.06); for(let j=0;j<3;j++){ const a=j*1.0472; ctx.beginPath(); ctx.moveTo(Math.cos(a)*rr,Math.sin(a)*rr); ctx.lineTo(-Math.cos(a)*rr,-Math.sin(a)*rr); ctx.stroke(); } break; }
+      case 'step': { ctx.lineWidth=Math.max(1.5,rr*.1); let px=-rr,py=rr; ctx.moveTo(px,py); for(let j=0;j<4;j++){ px+=rr*.5; ctx.lineTo(px,py); py-=rr*.5; ctx.lineTo(px,py);} ctx.stroke(); break; }
+      case 'nestpoly': { const k=5; for(let q=4;q>=1;q--){ ctx.beginPath(); for(let j=0;j<k;j++){ const a=j/k*6.2832-1.5708, e=rr*q/4; j?ctx.lineTo(Math.cos(a)*e,Math.sin(a)*e):ctx.moveTo(Math.cos(a)*e,Math.sin(a)*e);} ctx.closePath(); ctx.fillStyle=(q%2)?col:col2; ctx.fill(); } break; }
+      case 'speech': { ctx.rect(-rr,-rr*.55,rr*2,rr*1.1); ctx.fill(); ctx.beginPath(); ctx.moveTo(-rr*.5,rr*.55); ctx.lineTo(-rr*.3,rr*.95); ctx.lineTo(-rr*.1,rr*.55); ctx.closePath(); ctx.fill(); ctx.strokeStyle='#111'; ctx.lineWidth=Math.max(1.5,rr*.1); ctx.strokeRect(-rr,-rr*.55,rr*2,rr*1.1); break; }
+      case 'rain': { ctx.lineWidth=Math.max(1,rr*.03); for(let j=0;j<6;j++){ ctx.beginPath(); const x0=(R()-.5)*rr*2; ctx.moveTo(x0,-rr); ctx.lineTo(x0-rr*.4,rr); ctx.stroke(); } break; }
+      case 'dotline': { for(let j=0;j<=10;j++){ ctx.beginPath(); ctx.arc(-rr+j*rr*.2, Math.sin(j*.6)*rr*.3, rr*.04, 0, 6.2832); ctx.fill(); } break; }
+      case 'arrow': { ctx.lineWidth=Math.max(2,rr*.14); ctx.moveTo(0,rr); ctx.lineTo(0,-rr*.4); ctx.stroke(); ctx.beginPath(); ctx.moveTo(-rr*.4,-rr*.3); ctx.lineTo(0,-rr); ctx.lineTo(rr*.4,-rr*.3); ctx.closePath(); ctx.fill(); break; }
+      case 'pixels': { // $1M$: a patch of tiny squares
+        const st=Math.max(2,rr*.3); for(let yy=-rr;yy<rr;yy+=st) for(let xx=-rr;xx<rr;xx+=st){ ctx.fillStyle=(((xx+yy)/st)|0)%2?col:col2; ctx.fillRect(xx,yy,st*.85,st*.85); } break; }
+      default: ctx.arc(0,0,rr,0,6.2832); ctx.fill();
+    }
+    if(p===0 && F.halftone>0.3 && rr>8 && R()<F.halftone){ // Ben-Day screen inherited from Lichtenstein
+      ctx.save(); ctx.clip(); ctx.fillStyle=F.groundLum>128?'rgba(255,255,255,.55)':'rgba(0,0,0,.35)';
+      const st=Math.max(3,rr*.22); for(let yy=-rr*2;yy<rr*2;yy+=st) for(let xx=-rr*2;xx<rr*2;xx+=st){ ctx.beginPath(); ctx.arc(xx,yy,st*.28,0,6.2832); ctx.fill(); } ctx.restore();
+    }
+    if(p===0 && F.outline>0 && R()<F.outline && kind!=='drip' && kind!=='splat' && kind!=='dab' && kind!=='stripe'){ ctx.globalAlpha=1; ctx.strokeStyle=F.groundLum>128?'#141414':'#f4efe4'; ctx.lineWidth=Math.max(1.2,rr*.09); ctx.stroke(); }
+    ctx.restore();
+  }
+  ctx.globalAlpha=1;
+}
+// one layer of the hand over the chords i0…i1. Every chord has its own stream of chance, so its marks
+// never move as the piece grows — and a layer can be painted on, chord by chord, as the music plays.
+// rec: the marks are only told (centre, size, kind), for the plan below.
+function _fu0Layer(g, K, layer, i0, i1, more, grow, pos, rec){
+  const F=K.F, chords=K.chords, n=chords.length, S=K.S, CW=K.CW, CH=K.CH, gc=K.gc, ss=K.ss, stride=K.stride;
+  const lf=(layer+1)/F.layers;                  // first layers big & quiet, last layer crisp
+  for(let i=Math.ceil(i0/stride)*stride; i<i1; i+=stride){
+    const c=chords[i], ns=(c&&(c.n||c.notes))||[]; if(!ns.length) continue;
+    const R=_fu0Seed(i*31+layer*977, ss, 7, 11);
+    // big-mark idioms (Rothko fields…) say less: fewer, larger marks, one per chord (bigCap);
+    // breathing room: fewer marks the more painters share the canvas (crowd)
+    if(R() > F.density*(0.45+lf*0.55)*K.bigCap*K.crowd*more) continue;
+    const E=(c&&typeof c._E==='number')?c._E:0.5;
+    _setCurE(E);
+    let mt=0; for(const q of ns) mt+=(q.m!==undefined?q.m:(typeof q==='number'?q:60));
+    const pitch=Math.max(0,Math.min(1,(mt/ns.length-K.pLo)/K.pSpan));
+    const [x,y]=_fu0Place(i/Math.max(1,n-1), pitch, F, CW, CH, R(), R(), i, n);
+    if(layer===0) pos[i]=[x,y];
+    const k=F.size[1]>0.2 ? 1 : Math.min(ns.length, F.keys.length>=3 ? 2 : 3);
+    for(let j=0;j<k;j++){
+      const note=ns[j]; const m=note.m!==undefined?note.m:(typeof note==='number'?note:60), v=note.v!==undefined?note.v:80;
+      // this chord's painter — a fair round-robin, so a duo really is 50/50;
+      // the painter keeps its own vocabulary and size, the hand stays fused
+      const PD=_fu0DnaOf(F.keys[(i+layer)%F.keys.length], F.phs[(i+layer)%F.keys.length]);
+      let kind=_fu0Pick(PD.mark,R());
+      // Kusama's flat patchwork panels read as plain squares next to another
+      // hand — in a crossing they become a loose drift of polka dots.
+      const _kus = F.keys[(i+layer)%F.keys.length]==='kusama';
+      if(_kus && kind==='panel') kind='dotcluster';
+      const sz0=(F.size[0]+PD.size[0])/2, sz1=(F.size[1]+PD.size[1])/2;
+      const base=S*(sz0+(sz1-sz0)*(0.2+E*0.8))*(1.5-lf*0.7)*(j===0?1:0.6)*grow;
+      const r=Math.max(_kus&&kind==='dotcluster' ? S*0.03 : 1.2, base*(0.8+R()*0.4));
+      const [cr,cg,cb]=gc(m,v);
+      const col=_fu0Tone([cr,cg,cb],F,R());   // the song's own colour, through the one blended tone
+      const n2=ns[(j+1)%ns.length]; const [c2r,c2g,c2b]=gc(n2.m!==undefined?n2.m:60, n2.v!==undefined?n2.v:80);
+      const col2=_fu0Tone([c2r,c2g,c2b],F,R());
+      const mx=x+(j?(R()-.5)*r*2.2:0), my=y+(j?(R()-.5)*r*2.2:0);
+      if(rec) rec.push(mx,my,r,kind);
+      g.save(); g.translate(mx, my);
+      _fu0Mark(g, kind, r, col, F, R, (/^(field|stripe|stripes|figure|cross|cube|panel|nest|wavyline|bar|gridline|vstripes|checker|stem|arch|step|speech|arrow|scallop|rain|vdrip)$/.test(kind))?0:(R()-.5)*F.wobble*1.2, col2);
+      g.restore();
+    }
+  }
+}
+// what the WHOLE piece will lay down, read before a stroke is painted: the marks are told on a canvas that keeps
+// nothing and counted on a coarse grid — arithmetic only, the same on every device.
+//   hole: the largest stretch of canvas no mark reaches (0…1 of the canvas)
+//   reach: how much of the canvas lies within reach of some mark (0…1)
+//   ink:  the paint of all the marks together, in canvases' worth (1 = enough to cover it once, did none lie on another)
+function _fu0Read(K, more, grow){
+  const rec=[], n=K.chords.length, CW=K.CW, CH=K.CH;
+  for(let layer=0; layer<K.F.layers; layer++) _fu0Layer(_FU0_NOCTX, K, layer, 0, n, more, grow, [], rec);
+  const GW=28, GH=Math.max(8, Math.min(64, Math.round(28*CH/CW))), cw=CW/GW, ch=CH/GH, cell=new Uint8Array(GW*GH);
+  let ink=0;
+  for(let q=0;q<rec.length;q+=4){ const x=rec[q], y=rec[q+1], r=rec[q+2], b=_FU0_BOX[rec[q+3]]||_FU0_BOX.dot;
+    ink+=Math.min(b[2]*r*r, CW*CH);
+    const hw=Math.max(r*b[0], cw*0.5), hh=Math.max(r*b[1], ch*0.5);
+    const a0=Math.max(0,Math.floor((x-hw)/cw)), a1=Math.min(GW-1,Math.floor((x+hw)/cw)), b0=Math.max(0,Math.floor((y-hh)/ch)), b1=Math.min(GH-1,Math.floor((y+hh)/ch));
+    for(let gy=b0;gy<=b1;gy++) for(let gx=a0;gx<=a1;gx++){ const dx=((gx+.5)*cw-x)/hw, dy=((gy+.5)*ch-y)/hh; if(dx*dx+dy*dy<=1) cell[gy*GW+gx]=1; } }
+  let reach=0; for(let q=0;q<cell.length;q++) reach+=cell[q];
+  let hole=0; const st=[];
+  for(let q=0;q<cell.length;q++){ if(cell[q]) continue; let c=0; cell[q]=2; st.push(q);
+    while(st.length){ const p=st.pop(), px=p%GW, py=(p-px)/GW; c++;
+      if(px>0 && !cell[p-1]){ cell[p-1]=2; st.push(p-1); } if(px<GW-1 && !cell[p+1]){ cell[p+1]=2; st.push(p+1); }
+      if(py>0 && !cell[p-GW]){ cell[p-GW]=2; st.push(p-GW); } if(py<GH-1 && !cell[p+GW]){ cell[p+GW]=2; st.push(p+GW); } }
+    if(c>hole) hole=c; }
+  return {hole:hole/cell.length, reach:reach/cell.length, ink:ink/(CW*CH)};
+}
+// The fused painter. chords/lim as every other overlay; gc = the song's palette.
+// noGround: skip the ground fill (transparent export).
+function _fuSynth5(ctx, CW, CH, chords, lim, gc, ss, mode, F0, noGround){
+  if(!chords || !chords.length) return;
+  const F = _fu0Fuse(F0.keys, F0.phs); if(!F) return;
+  const tr=(ctx.getTransform ? ctx.getTransform() : null), sx=Math.min(3,Math.max(1,tr ? Math.hypot(tr.a,tr.b) : 1)), sy=Math.min(3,Math.max(1,tr ? Math.hypot(tr.c,tr.d) : 1));
+  let pk=''; { const e0=_curE; try{ _setCurE(0.5); for(let q=60;q<72;q++) pk+=String(gc(q,100))+';'; }catch(_){} _setCurE(e0); }   // the palette's twelve colours: another palette or tone is another painting
+  const key=['S5',F.keys.join(','),F.phs.join(','),ss|0,CW,CH,mode,chords.length,sx.toFixed(3),sy.toFixed(3),pk,JSON.stringify([F.density,F.size,F.edge,F.alpha,F.outline,F.wobble,F.lines,F.layers,F.tilt,F.layout])].join('|');
+  let K=_FU5_KEEP.find(q=>q.key===key && q.chords===chords);
+  if(!K){
+    const S=Math.min(CW,CH), n=chords.length;
+    // the ground: black — the song's colours shine on it; Pollock first: his raw canvas
+    { const g0 = F.keys[0]==='pollock' ? [255,238,238] : [0,0,0]; F.ground=`rgb(${g0[0]},${g0[1]},${g0[2]})`; F.groundLum=g0[0]*.299+g0[1]*.587+g0[2]*.114; }
+    const allP=[]; for(let i=0;i<n;i++){ const c=chords[i], ns=(c&&(c.n||c.notes))||[]; if(ns.length){ let t=0; for(const q of ns) t+=(q.m!==undefined?q.m:(typeof q==='number'?q:60)); allP.push(t/ns.length); } } allP.sort((a,b)=>a-b);
+    const pLo=allP.length?allP[Math.floor(allP.length*.05)]:40, pHi=allP.length?allP[Math.floor(allP.length*.95)]:80;
+    K={key, chords, F, S, CW, CH, gc, ss, pLo, pSpan:Math.max(8,pHi-pLo),
+       stride:Math.max(1, Math.ceil(n/600)),   // long pieces: paint every k-th chord so a 3000-chord MIDI stays ~600 marks/layer
+       bigCap:F.size[1]>0.2 ? Math.max(0.3, 0.2/F.size[1]) : 1, crowd:0.6/Math.sqrt(F.keys.length),
+       more:1, grow:1, pos:[], lay:null, done:0, big:CW*sx*CH*sy>4.2e6};   // a poster: drawn straight, not kept
+    // ── Four nets under the first hand (it had none). Where it painted well, they change nothing.
+    // (a) THE CANVAS IS NEVER LEFT BARE. A slow, short piece crossed with painters of a few big marks
+    //     (Rothko × af Klint on the Gymnopédie), or painters of small ones (Miró × Sam Francis), left
+    //     a great hole of black. The plan reads what the whole piece will lay down (_fu0Read): while
+    //     the largest hole is wider than _FU0_HOLE of the canvas, more of the chords paint (more — the
+    //     ones that painted before still do, in the same place), and once every chord paints, the marks
+    //     grow (grow). Planned once, from the whole piece, so nothing moves while it is being painted.
+    // (b) A HARD HAND STAYS TRANSLUCENT WHERE IT PILES UP. Flat painters only (Klee × Kandinsky × Thomas)
+    //     crossed into an opaque hand: with more than a canvas' worth of paint every mark hid the ones
+    //     under it. From _FU0_PILE[0] canvases' worth of ink on, the hand thins towards _FU0_LA (reached
+    //     at _FU0_PILE[1]), so the layers show through each other as they do with a soft hand in the
+    //     cross. A hard hand that draws lines (Mondrian × Pollock × Vasarely's grid) stays as it was.
+    // (c) A SMALL HARD HAND IS ENLARGED. Painters of small flat marks only (Kusama × Vasarely × Klimt ×
+    //     Hokusai; Klee × Thomas × Kandinsky) crossed into a hand of small opaque bits: confetti, a pile
+    //     with nothing for the eye to hold on to. Where such a hand piles up (or leaves the canvas bare),
+    //     it paints larger — its biggest marks reach _FU0_SMALL[1] of the canvas — and less often, so
+    //     the marks overlap and (b) lets them show through each other. A small hand that DRAWS (lines,
+    //     a grid: little ink, no hole) is left as it was.
+    const _hole=_FU0_HOLE, _laMin=_FU0_LA;
+    let _rd=null;
+    try{ _rd=_fu0Read(K,1,1);
+      if(_FU0_SMALL[0]>0 && !(F.edge>0.15) && F.size[1]<_FU0_SMALL[0] && (_rd.ink>=_FU0_SMALL[2] || _rd.hole>_hole)){
+        K.grow=Math.min(_FU0_SMALL[3], _FU0_SMALL[1]/F.size[1]); K.more=1/K.grow; _rd=_fu0Read(K,K.more,K.grow); }
+      if(_rd.hole>_hole){ const pmax=F.density*K.bigCap*K.crowd, m0=K.more, g0=K.grow;
+        for(const m of [1.5,2.2,3.3,5,7.5,11,17,26,40]){ K.more=m0*m; _rd=_fu0Read(K,K.more,g0); if(_rd.hole<=_hole || pmax*K.more>=1) break; }
+        if(_rd.hole>_hole) for(const q of [1.2,1.45,1.7,2]){ K.grow=g0*q; _rd=_fu0Read(K,K.more,K.grow); if(_rd.hole<=_hole) break; } }
+      // …nor thin: small signs strewn over the black (little ink, and half the canvas out of their reach) — more of the chords paint
+      if(_rd.ink<_FU0_THIN[0] && _rd.reach<_FU0_THIN[1]){ const pmax=F.density*K.bigCap*K.crowd, m0=K.more;
+        for(const m of [1.4,2,2.8,4,5.6,8]){ K.more=m0*m; _rd=_fu0Read(K,K.more,K.grow); if(_rd.ink>=_FU0_THIN[0] || _rd.reach>=_FU0_THIN[1] || pmax*K.more>=1) break; } }
+      // (d) A WASH KEEPS ITS FORMS, A VEIL ITS LIGHT. The thickness of the paint is its ink times its opacity.
+      //     A soft hand of huge marks over a long piece (Picasso × Monet on the Fifth) laid veil on veil until
+      //     every colour had run into one: over _FU0_THICK[1], fewer chords paint. And a soft hand with only
+      //     a few veils to lay (Monet × Picasso × Rothko on the Gymnopédie) left them too faint to glow on the
+      //     black: under _FU0_THICK[0], more chords paint and no veil is thinner than _FU0_THICK[2].
+      { const la0=F.alpha/Math.sqrt(F.layers);
+        if(F.edge>0.15 && la0<_FU0_THICK[3]) F._lf=_FU0_THICK[4];   // three or four layers of a faint hand: every veil all but invisible, the picture a pale wash
+        if(F.edge>0.15 && _rd.ink*la0<_FU0_THICK[0]){ const pmax=F.density*K.bigCap*K.crowd, m0=K.more; F._lf=_FU0_THICK[2];
+          for(const m of [1.4,2,2.8]){ if(pmax*m0*m>1.2) break; K.more=m0*m; _rd=_fu0Read(K,K.more,K.grow); if(_rd.ink*Math.max(la0,F._lf)>=_FU0_THICK[0]) break; } }
+        const th=_rd.ink*Math.max(la0, F._lf||0);
+        if(th>_FU0_THICK[1]){ K.more*=_FU0_THICK[1]/th; _rd=_fu0Read(K,K.more,K.grow); } }
+      F._la=(F.edge>0.15) ? 1 : 1-(1-_laMin)*Math.max(0,Math.min(1,(_rd.ink-_FU0_PILE[0])/(_FU0_PILE[1]-_FU0_PILE[0])));
+    }catch(_){ K.more=1; K.grow=1; F._la=1; }
+    _setCurE(0.5);
+    if(!K.big){ _FU5_KEEP.unshift(K); if(_FU5_KEEP.length>3){ const old=_FU5_KEEP.pop(); if(old.lay) for(const l of old.lay){ l.can.width=1; l.can.height=1; } } }   // a sheet let go gives its memory back at once
+  }
+  K.gc=gc;
+  const Fm=K.F, n=chords.length, L=Math.max(0, Math.min(n, lim|0));
+  // connecting line — inherited from the line-drawers (orthogonal if the hand
+  // is steady, curved if it shakes)
+  const line=(pos)=>{ if(!(Fm.lines>0.25)) return;
+    const R=_fu0Seed(5,ss,3,3), S=K.S;
+    ctx.save(); ctx.globalAlpha=Math.min(1,Fm.lines*.9); ctx.strokeStyle=Fm.groundLum>128?'rgba(20,18,24,.85)':'rgba(244,239,228,.7)'; ctx.lineWidth=Math.max(1,S*0.0045*Fm.lines); ctx.lineCap='round'; ctx.beginPath();
+    let prev=null;
+    for(let i=0;i<L;i+=K.stride){ if(!pos[i]) continue; if(R()>Fm.lines*0.6){ continue; } const [x,y]=pos[i];
+      if(prev){ ctx.moveTo(prev[0],prev[1]); if(Fm.wobble>0.4) ctx.quadraticCurveTo((prev[0]+x)/2+(R()-.5)*S*.22,(prev[1]+y)/2+(R()-.5)*S*.22,x,y); else { ctx.lineTo(x,prev[1]); ctx.lineTo(x,y); } }
+      prev=[x,y]; }
+    ctx.stroke(); ctx.restore(); };
+  const can=()=>(typeof document!=='undefined') ? document.createElement('canvas') : (typeof OffscreenCanvas!=='undefined' ? new OffscreenCanvas(1,1) : null);
+  if(!K.big && !K.lay){ K.lay=[]; for(let q=0;q<Fm.layers;q++){ const cv=can(); if(!cv){ K.lay=null; K.big=true; break; } K.lay.push({can:cv, cx:null}); } K.done=-1; }
+  if(K.big){   // straight onto the canvas: the layers one after another, as the hand first painted
+    if(!noGround){ ctx.fillStyle=Fm.ground; ctx.fillRect(0,0,CW,CH); }
+    const pos=[]; for(let layer=0; layer<Fm.layers; layer++) _fu0Layer(ctx, K, layer, 0, L, K.more, K.grow, pos, null);
+    line(pos); _setCurE(0.5); return; }
+  // kept: every layer on its own sheet, painted on as the piece grows; the sheets laid over the ground in their order
+  if(K.done<0 || L<K.done){ const w=Math.ceil(CW*sx), h=Math.ceil(CH*sy);
+    for(const l of K.lay){ l.can.width=w; l.can.height=h; l.cx=l.can.getContext('2d'); l.cx.setTransform(sx,0,0,sy,0,0); }
+    K.done=0; K.pos=[]; }
+  if(L>K.done){ for(let layer=0; layer<Fm.layers; layer++) _fu0Layer(K.lay[layer].cx, K, layer, K.done, L, K.more, K.grow, K.pos, null); K.done=L; }
+  if(!noGround){ ctx.fillStyle=Fm.ground; ctx.fillRect(0,0,CW,CH); }
+  for(const l of K.lay) ctx.drawImage(l.can,0,0,CW,CH);
+  line(K.pos); _setCurE(0.5);
+}
 function drawFusionOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex, keys, noGround){
   const F = fuseDNA(keys, phaseIndex); if(!F || !chords || !chords.length) return;
   const _E = F.fs==='E';   // one painter (see FUSION STYLE · A / E)
   const ss = (sessionSeed|0) ^ ((phaseIndex|0)*7919);
   if(F.fs==='G'){ _fgPaint(ctx,CW,CH,chords,lim,gc,ss,mode,F,phaseIndex|0,!!noGround); return; }   // Genesis: a new painter of the parents' best genes (see GENESIS)
   if(!_E && (F.rv|0)>=4){ _fuCollage4(ctx,CW,CH,chords,lim,gc,ss,mode,F,!!noGround); return; }   // rules 4: the Collage composed (see RULES 4)
+  if(_E && (F.rv|0)>=5){ _fuSynth5(ctx,CW,CH,chords,lim,gc,ss,mode,F,!!noGround); return; }   // rules 5: the Synthesis is the first hand again (see RULES 5)
   const S = Math.min(CW,CH), n = chords.length; F._S = S;
   // samples of every parent's real engine for this song / seed / variant
   const SM = F.keys.map((k,i)=>_fuSample(k, chords, gc, sessionSeed, mode, F.phs[i]));
@@ -32971,15 +33646,15 @@ function FsGlyph({ v, w=28, h=20, fo=.6, mr=0, shadow=false, title }){
     : (<svg width={w} height={h} viewBox="0 0 28 20" {...a11y} style={sty}>{title && <title>{title}</title>}<rect x="1.5" y="4" width="5" height="12" rx="1.6" fill="#dcb45a"/><rect x="8.5" y="4" width="5" height="12" rx="1.6" fill="#a97ff5"/><rect x="15.5" y="4" width="5" height="12" rx="1.6" fill="#dcb45a"/><rect x="22" y="4" width="5" height="12" rx="1.6" fill="#a97ff5"/></svg>);
 }
 const ENSEMBLE_I18N = {
-  EN:{title:'Ensemble',fusion:'Fusion',sub:'Several painters in one fusion, several composers in one jam.',painters:'Painters',composers:'Composers',fsTurns:'Collage',fsNewP:'Synthesis',fsNewC:'Synthesis',howTo:'How it works',fsNote:'Favorites keep the style they were painted in.',fsDrawn:'The style is drawn for every fusion and jam',fsNew:'Synthesis',fsGen:'Genesis',fsTurnsSub:'each their own way',fsNewSub:'one shared work',fsGenSub:'a new artist from their genes',fsStyle:'Fusion & jam style',fsPickN:'pick one or more',fsTip:'For painters and composers alike. More than one on: the style is drawn for every fusion and jam. Tap the mark before the names to switch it.',fsTap:'The mark stands before the names. Tap it and the fusion or jam switches to the other style.',fsOnly:'Every fusion and jam takes the chosen style',fsPick:'Tap a style to turn it on or off; with both on, it is drawn.',hr:{mel:'Melody',melD:'his theme leads',har:'Harmony',harD:'his chords and key',acc:'Accompaniment',accD:'his accompaniment under the melody',pul:'Tempo',pulD:'his tempo',hand:'Brushwork',handD:'the shapes are painted his way',bg:'Ground',bgD:'his background colour',lay:'Composition',layD:'his layout of the picture',shp:'Shapes',shpD:'adds his shapes',opn:'Opens',opnD:'sets the tempo and the key',colP:'each paints own shapes, their own way',colC:'they take turns, each with own phrases',handDN:'the way it is painted',bgDN:'the background colour',layDN:'the layout of the picture',shpDN:'own shapes added',handDF:'the shapes are painted her way',bgDF:'her background colour',layDF:'her layout of the picture',shpDF:'adds her shapes'},cr:'Jam session',desc:'Several painters crossed into one new style (Fusion), composers trading phrases (Jam session). Tap the title ✦ → Look: switch Solo to Fusion and tap painters, up to four — with a picture, Composer → Jam. The gold ones stay and ↑ brings 1–3 guests; tap Fusion or Jam again and the cast is pinned (📌): the gold ones alone.',pinHint:'Pinned painters stay. {next} adds 1–3 others. Tap a painter to pin or unpin.',pinNone:'Nothing pinned: {next} draws a whole new crossing. Tap a painter to pin it.',pinFull:'Four pinned: {next} changes only their variants and the palette. Tap a painter to unpin.',cPinHint:'Pinned composers stay. {next} adds 1–3 others. Tap a composer to pin or unpin.',cPinNone:'Nothing pinned: {next} seats a whole new ensemble. Tap a composer to pin it.',cPinFull:'Four pinned: unpin one so {next} can bring in others.'},
-  SK:{title:'Ensemble',fusion:'Fúzia',sub:'Viac maliarov v jednej fúzii, viac skladateľov v jednom jame.',painters:'Maliari',composers:'Skladatelia',fsTurns:'Koláž',fsNewP:'Syntéza',fsNewC:'Syntéza',howTo:'Ako to funguje',fsNote:'Obľúbené si nechajú štýl, v ktorom vznikli.',fsDrawn:'Štýl sa losuje pri každej fúzii a jame',fsNew:'Syntéza',fsGen:'Genéza',fsTurnsSub:'každý po svojom',fsNewSub:'spoločné dielo',fsGenSub:'nový umelec z génov',fsStyle:'Štýl fúzie a jamu',fsPickN:'vyber jeden alebo viac',fsTip:'Platí pre maliarov aj skladateľov. Viac zapnutých: štýl sa losuje pri každej fúzii a jame. Ťukni na značku pred menami a prepneš ho.',fsTap:'Značka stojí pred menami. Ťukni na ňu a fúzia či jam sa prepne na druhý štýl.',fsOnly:'Každá fúzia a jam dostane zvolený štýl',fsPick:'Ťukom na štýl ho zapneš alebo vypneš; keď sú zapnuté oba, losuje sa.',hr:{mel:'Melódia',melD:'vedie jeho téma',har:'Harmónia',harD:'jeho akordy a tónina',acc:'Sprievod',accD:'jeho sprievod pod melódiou',pul:'Tempo',pulD:'jeho tempo',hand:'Rukopis',handD:'jeho spôsob maľby',bg:'Podklad',bgD:'jeho farba pozadia',lay:'Kompozícia',layD:'jeho rozloženie obrazu',shp:'Tvary',shpD:'pridáva svoje tvary',opn:'Otvára',opnD:'udáva tempo a tóninu',colP:'každý maľuje vlastné tvary po svojom',colC:'striedajú sa, každý hrá vlastné frázy',handDN:'spôsob maľby',bgDN:'farba pozadia',layDN:'rozloženie obrazu',shpDN:'pridané vlastné tvary',handDF:'jej spôsob maľby',bgDF:'jej farba pozadia',layDF:'jej rozloženie obrazu',shpDF:'pridáva svoje tvary'},cr:'Jam session',desc:'Viac maliarov skrížených do jedného nového štýlu (Fúzia), skladatelia, ktorí si striedajú frázy (Jam session). Ťuk na názov ✦ → Vzhľad: prepni Sólo na Fúziu a ťukaj na maliarov, najviac štyroch — pri obrázku Skladateľ → Jam. Zlatí ostávajú a ↑ pridá 1–3 hostí; ťukni na Fúziu či Jam ešte raz a zostava sa pripne (📌): len zlatí.',pinHint:'Pripnutí maliari ostávajú, „{next}“ k nim pridá 1–3 hostí. Ťuk na maliara ho pripne alebo odopne.',pinNone:'Nič nie je pripnuté: „{next}“ vyžrebuje celú novú zostavu. Ťuk na maliara ho pripne.',pinFull:'Štyria pripnutí: „{next}“ zmení len ich varianty a paletu. Ťuk na maliara ho odopne.',cPinHint:'Pripnutí skladatelia ostávajú, „{next}“ k nim pridá 1–3 hostí. Ťuk na skladateľa ho pripne alebo odopne.',cPinNone:'Nič nie je pripnuté: „{next}“ posadí celý nový súbor. Ťuk na skladateľa ho pripne.',cPinFull:'Štyria pripnutí: odopni jedného, aby „{next}“ mohol priviesť ďalších.'},
-  DE:{title:'Ensemble',fusion:'Fusion',sub:'Mehrere Maler in einer Fusion, mehrere Komponisten in einer Jam Session.',painters:'Maler',composers:'Komponisten',fsTurns:'Collage',fsNewP:'Synthese',fsNewC:'Synthese',howTo:'So funktioniert es',fsNote:'Favoriten behalten den Stil, in dem sie entstanden sind.',fsDrawn:'Der Stil wird für jede Fusion und Jam Session gelost',fsNew:'Synthese',fsGen:'Genese',fsTurnsSub:'jeder auf seine Art',fsNewSub:'ein gemeinsames Werk',fsGenSub:'ein neuer Künstler aus ihren Genen',fsStyle:'Stil für Fusion & Jam',fsPickN:'einen oder mehrere wählen',fsTip:'Gilt für Maler und Komponisten. Mehrere an: Der Stil wird für jede Fusion und Jam Session gelost. Tippe auf das Zeichen vor den Namen, um ihn zu wechseln.',fsTap:'Das Zeichen steht vor den Namen. Tippst du darauf, wechselt die Fusion oder Jam Session in den anderen Stil.',fsOnly:'Jede Fusion und Jam Session bekommt den gewählten Stil',fsPick:'Tippe auf einen Stil, um ihn ein- oder auszuschalten; sind beide an, wird gelost.',hr:{mel:'Melodie',melD:'sein Thema führt',har:'Harmonie',harD:'seine Akkorde und Tonart',acc:'Begleitung',accD:'seine Begleitung unter der Melodie',pul:'Tempo',pulD:'sein Tempo',hand:'Handschrift',handD:'die Formen sind auf seine Art gemalt',bg:'Grund',bgD:'seine Hintergrundfarbe',lay:'Komposition',layD:'sein Bildaufbau',shp:'Formen',shpD:'bringt seine Formen ein',opn:'Eröffnet',opnD:'gibt Tempo und Tonart vor',colP:'jeder malt eigene Formen auf eigene Art',colC:'sie wechseln sich ab, jeder mit eigenen Phrasen',handDN:'die Art zu malen',bgDN:'die Hintergrundfarbe',layDN:'der Bildaufbau',shpDN:'eigene Formen dazu',handDF:'die Formen sind auf ihre Art gemalt',bgDF:'ihre Hintergrundfarbe',layDF:'ihr Bildaufbau',shpDF:'bringt ihre Formen ein'},cr:'Jam session',desc:'Mehrere Maler zu einem neuen Stil gekreuzt (Fusion), Komponisten, die sich Phrasen zuspielen (Jam session). Titel ✦ antippen → Look: Solo auf Fusion umschalten und Maler antippen, höchstens vier — bei einem Bild Komponist → Jam. Die goldenen bleiben, ↑ bringt 1–3 Gäste; tippe Fusion oder Jam nochmal an und die Besetzung wird angeheftet (📌): nur die goldenen.',pinHint:'Angeheftete Maler bleiben, „{next}“ fügt 1–3 weitere hinzu. Tippen heftet einen Maler an oder löst ihn.',pinNone:'Nichts angeheftet: „{next}“ zieht eine ganz neue Kreuzung. Tippen heftet einen Maler an.',pinFull:'Vier angeheftet: „{next}“ ändert nur ihre Varianten und die Palette. Tippen löst einen Maler.',cPinHint:'Angeheftete Komponisten bleiben, „{next}“ fügt 1–3 weitere hinzu. Tippen heftet einen Komponisten an oder löst ihn.',cPinNone:'Nichts angeheftet: „{next}“ setzt ein ganz neues Ensemble. Tippen heftet einen Komponisten an.',cPinFull:'Vier angeheftet: löse einen, damit „{next}“ andere dazuholen kann.'},
-  FR:{title:'Ensemble',fusion:'Fusion',sub:'Plusieurs peintres dans une fusion, plusieurs compositeurs dans un jam.',painters:'Peintres',composers:'Compositeurs',fsTurns:'Collage',fsNewP:'Synthèse',fsNewC:'Synthèse',howTo:'Comment ça marche',fsNote:'Les favoris gardent le style dans lequel ils ont été peints.',fsDrawn:'Le style est tiré au sort pour chaque fusion et chaque jam',fsNew:'Synthèse',fsGen:'Genèse',fsTurnsSub:'chacun à sa façon',fsNewSub:'une œuvre commune',fsGenSub:'un nouvel artiste né de leurs gènes',fsStyle:'Style de fusion et de jam',fsPickN:'un ou plusieurs',fsTip:'Pour les peintres comme pour les compositeurs. Plusieurs activés : le style est tiré au sort à chaque fusion et chaque jam. Touche le signe devant les noms pour le changer.',fsTap:'La marque est placée devant les noms. Touche-la et la fusion ou le jam passe à l’autre style.',fsOnly:'Chaque fusion et chaque jam prend le style choisi',fsPick:'Touche un style pour l’activer ou le désactiver ; les deux actifs, il est tiré au sort.',hr:{mel:'Mélodie',melD:'son thème mène',har:'Harmonie',harD:'ses accords et sa tonalité',acc:'Accompagnement',accD:'son accompagnement sous la mélodie',pul:'Tempo',pulD:'son tempo',hand:'Touche',handD:'les formes sont peintes à sa manière',bg:'Fond',bgD:'sa couleur de fond',lay:'Composition',layD:'sa mise en page du tableau',shp:'Formes',shpD:'ajoute ses formes',opn:'Ouvre',opnD:'donne le tempo et la tonalité',colP:'chacun peint ses formes à sa manière',colC:'ils se relaient, chacun avec ses phrases',handDN:'la manière de peindre',bgDN:'la couleur du fond',layDN:'la mise en page du tableau',shpDN:'des formes en plus',handDF:'les formes sont peintes à sa manière',bgDF:'sa couleur de fond',layDF:'sa mise en page du tableau',shpDF:'ajoute ses formes'},cr:'Jam session',desc:'Plusieurs peintres croisés en un nouveau style (Fusion), des compositeurs qui s’échangent des phrases (Jam session). Touche le titre ✦ → Style : passe de Solo à Fusion et touche des peintres, quatre au plus — avec une image, Compositeur → Jam. Les dorés restent et ↑ ajoute 1 à 3 invités ; touche Fusion ou Jam à nouveau et la distribution est épinglée (📌) : les dorés seuls.',pinHint:'Les peintres épinglés restent, « {next} » en ajoute 1 à 3 autres. Touche un peintre pour l’épingler ou le libérer.',pinNone:'Rien d’épinglé : « {next} » tire un croisement entièrement nouveau. Touche un peintre pour l’épingler.',pinFull:'Quatre épinglés : « {next} » ne change que leurs variantes et la palette. Touche un peintre pour le libérer.',cPinHint:'Les compositeurs épinglés restent, « {next} » en ajoute 1 à 3 autres. Touche un compositeur pour l’épingler ou le libérer.',cPinNone:'Rien d’épinglé : « {next} » installe un ensemble entièrement nouveau. Touche un compositeur pour l’épingler.',cPinFull:'Quatre épinglés : libères-en un pour que « {next} » puisse en faire venir d’autres.'},
-  ES:{title:'Ensemble',fusion:'Fusión',sub:'Varios pintores en una fusión, varios compositores en un jam.',painters:'Pintores',composers:'Compositores',fsTurns:'Collage',fsNewP:'Síntesis',fsNewC:'Síntesis',howTo:'Cómo funciona',fsNote:'Los Favoritos conservan el estilo en que se pintaron.',fsDrawn:'El estilo se sortea en cada fusión y cada jam',fsNew:'Síntesis',fsGen:'Génesis',fsTurnsSub:'cada uno a su manera',fsNewSub:'una obra común',fsGenSub:'un artista nuevo de sus genes',fsStyle:'Estilo de fusión y jam',fsPickN:'elige uno o varios',fsTip:'Vale para pintores y compositores. Con varios activos, el estilo se sortea en cada fusión y cada jam. Toca la marca delante de los nombres para cambiarlo.',fsTap:'La marca va delante de los nombres. Tócala y la fusión o el jam pasa al otro estilo.',fsOnly:'Cada fusión y cada jam toma el estilo elegido',fsPick:'Toca un estilo para activarlo o desactivarlo; con los dos activos, se sortea.',hr:{mel:'Melodía',melD:'su tema lleva la voz',har:'Armonía',harD:'sus acordes y su tonalidad',acc:'Acompañamiento',accD:'su acompañamiento bajo la melodía',pul:'Tempo',pulD:'su tempo',hand:'Pincelada',handD:'las formas se pintan a su manera',bg:'Fondo',bgD:'su color de fondo',lay:'Composición',layD:'su distribución del cuadro',shp:'Formas',shpD:'añade sus formas',opn:'Abre',opnD:'marca el tempo y la tonalidad',colP:'cada uno pinta sus formas a su manera',colC:'se turnan, cada uno con sus frases',handDN:'la manera de pintar',bgDN:'el color del fondo',layDN:'la distribución del cuadro',shpDN:'formas propias añadidas',handDF:'las formas se pintan a su manera',bgDF:'su color de fondo',layDF:'su distribución del cuadro',shpDF:'añade sus formas'},cr:'Jam session',desc:'Varios pintores cruzados en un estilo nuevo (Fusión), compositores que se intercambian frases (Jam session). Toca el título ✦ → Aspecto: pasa de Solo a Fusión y toca pintores, hasta cuatro — con una imagen, Compositor → Jam. Los dorados se quedan y ↑ añade 1–3 invitados; toca Fusión o Jam otra vez y el elenco queda fijado (📌): solo los dorados.',pinHint:'Los pintores fijados se quedan; «{next}» añade de 1 a 3 más. Toca un pintor para fijarlo o soltarlo.',pinNone:'Nada fijado: «{next}» sortea un cruce totalmente nuevo. Toca un pintor para fijarlo.',pinFull:'Cuatro fijados: «{next}» solo cambia sus variantes y la paleta. Toca un pintor para soltarlo.',cPinHint:'Los compositores fijados se quedan; «{next}» añade de 1 a 3 más. Toca un compositor para fijarlo o soltarlo.',cPinNone:'Nada fijado: «{next}» sienta un ensemble totalmente nuevo. Toca un compositor para fijarlo.',cPinFull:'Cuatro fijados: suelta uno para que «{next}» pueda traer a otros.'},
-  PT:{title:'Ensemble',fusion:'Fusão',sub:'Vários pintores numa fusão, vários compositores num jam.',painters:'Pintores',composers:'Compositores',fsTurns:'Colagem',fsNewP:'Síntese',fsNewC:'Síntese',howTo:'Como funciona',fsNote:'Os Favoritos mantêm o estilo em que foram pintados.',fsDrawn:'O estilo é sorteado em cada fusão e cada jam',fsNew:'Síntese',fsGen:'Gênese',fsTurnsSub:'cada um à sua maneira',fsNewSub:'uma obra em comum',fsGenSub:'um artista novo dos seus genes',fsStyle:'Estilo de fusão e jam',fsPickN:'escolhe um ou vários',fsTip:'Vale para pintores e compositores. Com vários ativos, o estilo é sorteado em cada fusão e cada jam. Toca na marca antes dos nomes para o trocar.',fsTap:'A marca fica antes dos nomes. Toca nela e a fusão ou o jam passa para o outro estilo.',fsOnly:'Cada fusão e cada jam fica com o estilo escolhido',fsPick:'Toca num estilo para o ligar ou desligar; com os dois ligados, é sorteado.',hr:{mel:'Melodia',melD:'o tema dele conduz',har:'Harmonia',harD:'os acordes e a tonalidade dele',acc:'Acompanhamento',accD:'o acompanhamento dele sob a melodia',pul:'Tempo',pulD:'o tempo dele',hand:'Pincelada',handD:'as formas são pintadas à maneira dele',bg:'Fundo',bgD:'a cor de fundo dele',lay:'Composição',layD:'a disposição dele no quadro',shp:'Formas',shpD:'junta as formas dele',opn:'Abre',opnD:'marca o tempo e a tonalidade',colP:'cada um pinta as suas formas à sua maneira',colC:'revezam-se, cada um com as suas frases',handDN:'a maneira de pintar',bgDN:'a cor do fundo',layDN:'a disposição do quadro',shpDN:'formas próprias a mais',handDF:'as formas são pintadas à maneira dela',bgDF:'a cor de fundo dela',layDF:'a disposição dela no quadro',shpDF:'junta as formas dela'},cr:'Jam session',desc:'Vários pintores cruzados num estilo novo (Fusão), compositores a trocar frases (Jam session). Toca no título ✦ → Visual: muda de Solo para Fusão e toca nos pintores, até quatro — com uma imagem, Compositor → Jam. Os dourados ficam e ↑ junta 1–3 convidados; toca de novo em Fusão ou Jam e o elenco fica fixado (📌): só os dourados.',pinHint:'Os pintores fixados ficam; «{next}» junta mais 1 a 3. Toca num pintor para o fixar ou soltar.',pinNone:'Nada fixado: «{next}» sorteia um cruzamento totalmente novo. Toca num pintor para o fixar.',pinFull:'Quatro fixados: «{next}» só muda as variantes deles e a paleta. Toca num pintor para o soltar.',cPinHint:'Os compositores fixados ficam; «{next}» junta mais 1 a 3. Toca num compositor para o fixar ou soltar.',cPinNone:'Nada fixado: «{next}» senta um ensemble totalmente novo. Toca num compositor para o fixar.',cPinFull:'Quatro fixados: solta um para que «{next}» possa trazer outros.'},
-  zh:{title:'合奏',fusion:'融合',sub:'多位画家融合为一，多位作曲家同台 Jam。',painters:'画家',composers:'作曲家',fsTurns:'拼贴',fsNewP:'合成',fsNewC:'合成',howTo:'运作方式',fsNote:'收藏会保留作画时的风格。',fsDrawn:'每次融合和 Jam 都会抽取风格',fsNew:'合成',fsGen:'创生',fsTurnsSub:'各展所长',fsNewSub:'一件共同的作品',fsGenSub:'由基因诞生的新艺术家',fsStyle:'融合与 Jam 风格',fsPickN:'选择一个或多个',fsTip:'画家和作曲家都适用。开启多个时，每次融合和 Jam 都会抽取风格。点按名字前的标记即可切换。',fsTap:'标记位于名字前面。点按它，这次融合或 Jam 就会切换到另一种风格。',fsOnly:'每次融合和 Jam 都用所选风格',fsPick:'点按风格可开启或关闭；两种都开启时随机抽取。',hr:{mel:'旋律',melD:'由他的主题领奏',har:'和声',harD:'他的和弦与调性',acc:'伴奏',accD:'他的伴奏衬在旋律下',pul:'速度',pulD:'他的速度',hand:'笔触',handD:'形状按他的画法来画',bg:'底色',bgD:'他的背景色',lay:'构图',layD:'他的画面布局',shp:'形状',shpD:'加入他的形状',opn:'开场',opnD:'定下速度与调性',colP:'各自用自己的画法画自己的形状',colC:'轮流演奏，各用自己的乐句',handDN:'作画的方式',bgDN:'背景的颜色',layDN:'画面的布局',shpDN:'加入自己的形状',handDF:'形状按她的画法来画',bgDF:'她的背景色',layDF:'她的画面布局',shpDF:'加入她的形状'},cr:'Jam session',desc:'多位画家杂交成一种新风格（融合），作曲家轮流接句（Jam session）。点标题 ✦ → 外观：把单人切换为融合，再点选画家，最多四位——图片时为 作曲家 → Jam。金色的留下，↑ 加入 1–3 位客串；再点一次融合或 Jam，阵容就会固定（📌）：只有金色的。',pinHint:'已固定的画家保留，「{next}」再加入 1–3 位。点按画家即可固定或取消固定。',pinNone:'没有固定的画家：「{next}」会抽出全新的杂交。点按画家即可固定。',pinFull:'已固定四位：「{next}」只更换他们的变体和调色板。点按画家即可取消固定。',cPinHint:'已固定的作曲家保留，「{next}」再加入 1–3 位。点按作曲家即可固定或取消固定。',cPinNone:'没有固定的作曲家：「{next}」会安排一个全新的合奏。点按作曲家即可固定。',cPinFull:'已固定四位：取消固定一位，「{next}」才能请来其他人。'},
-  zhTW:{title:'合奏',fusion:'融合',sub:'多位畫家融合為一，多位作曲家同台 Jam。',painters:'畫家',composers:'作曲家',fsTurns:'拼貼',fsNewP:'合成',fsNewC:'合成',howTo:'運作方式',fsNote:'收藏會保留作畫時的風格。',fsDrawn:'每次融合和 Jam 都會抽取風格',fsNew:'合成',fsGen:'創生',fsTurnsSub:'各展所長',fsNewSub:'一件共同的作品',fsGenSub:'由基因誕生的新藝術家',fsStyle:'融合與 Jam 風格',fsPickN:'選擇一個或多個',fsTip:'畫家和作曲家都適用。開啟多個時，每次融合和 Jam 都會抽取風格。點按名字前的標記即可切換。',fsTap:'標記位於名字前面。點按它，這次融合或 Jam 就會切換到另一種風格。',fsOnly:'每次融合和 Jam 都用所選風格',fsPick:'點按風格可開啟或關閉；兩種都開啟時隨機抽取。',hr:{mel:'旋律',melD:'由他的主題領奏',har:'和聲',harD:'他的和弦與調性',acc:'伴奏',accD:'他的伴奏襯在旋律下',pul:'速度',pulD:'他的速度',hand:'筆觸',handD:'形狀按他的畫法來畫',bg:'底色',bgD:'他的背景色',lay:'構圖',layD:'他的畫面佈局',shp:'形狀',shpD:'加入他的形狀',opn:'開場',opnD:'定下速度與調性',colP:'各自用自己的畫法畫自己的形狀',colC:'輪流演奏，各用自己的樂句',handDN:'作畫的方式',bgDN:'背景的顏色',layDN:'畫面的佈局',shpDN:'加入自己的形狀',handDF:'形狀按她的畫法來畫',bgDF:'她的背景色',layDF:'她的畫面佈局',shpDF:'加入她的形狀'},cr:'Jam session',desc:'多位畫家雜交成一種新風格（融合），作曲家輪流接句（Jam session）。點標題 ✦ → 外觀：把單人切換為融合，再點選畫家，最多四位——圖片時為 作曲家 → Jam。金色的留下，↑ 加入 1–3 位客串；再點一次融合或 Jam，陣容就會固定（📌）：只有金色的。',pinHint:'已固定的畫家保留，「{next}」再加入 1–3 位。點按畫家即可固定或取消固定。',pinNone:'沒有固定的畫家：「{next}」會抽出全新的雜交。點按畫家即可固定。',pinFull:'已固定四位：「{next}」只更換他們的變體和調色盤。點按畫家即可取消固定。',cPinHint:'已固定的作曲家保留，「{next}」再加入 1–3 位。點按作曲家即可固定或取消固定。',cPinNone:'沒有固定的作曲家：「{next}」會安排一個全新的合奏。點按作曲家即可固定。',cPinFull:'已固定四位：取消固定一位，「{next}」才能請來其他人。'},
-  ja:{title:'アンサンブル',fusion:'フュージョン',sub:'複数の画家をひとつのフュージョンに、複数の作曲家をひとつのジャムに。',painters:'画家',composers:'作曲家',fsTurns:'コラージュ',fsNewP:'合成',fsNewC:'合成',howTo:'仕組み',fsNote:'お気に入りは描かれたときの様式のまま残る。',fsDrawn:'フュージョンとジャムの様式は毎回抽選される',fsNew:'合成',fsGen:'創生',fsTurnsSub:'それぞれのやり方で',fsNewSub:'ひとつの共同作品',fsGenSub:'遺伝子から生まれた新しい作家',fsStyle:'フュージョンとジャムの様式',fsPickN:'一つ以上選ぶ',fsTip:'画家にも作曲家にも。複数オンなら、フュージョンとジャムごとに様式が抽選されます。名前の前のマークをタップで切り替え。',fsTap:'マークは名前の前にある。タップすると、そのフュージョンやジャムがもう一方の様式に切り替わる。',fsOnly:'フュージョンとジャムはすべて選んだ様式になる',fsPick:'様式をタップしてオン・オフ。両方オンなら抽選。',hr:{mel:'メロディ',melD:'彼のテーマが主役',har:'ハーモニー',harD:'彼の和音と調',acc:'伴奏',accD:'メロディの下に彼の伴奏',pul:'テンポ',pulD:'彼のテンポ',hand:'筆づかい',handD:'形は彼の描き方で描く',bg:'地色',bgD:'彼の背景色',lay:'構図',layD:'彼の画面構成',shp:'かたち',shpD:'彼のかたちを加える',opn:'始める',opnD:'テンポと調を決める',colP:'それぞれが自分の形を自分流で描く',colC:'交代で、それぞれ自分のフレーズを',handDN:'描き方',bgDN:'背景の色',layDN:'画面の構成',shpDN:'自分のかたちを加える',handDF:'形は彼女の描き方で描く',bgDF:'彼女の背景色',layDF:'彼女の画面構成',shpDF:'彼女のかたちを加える'},cr:'Jam session',desc:'複数の画家を掛け合わせてひとつの新しいスタイルに（フュージョン）、作曲家がフレーズを掛け合う（Jam session）。タイトル ✦ をタップ → 見た目：ソロをフュージョンに切り替えて画家をタップ、最大 4 人——画像なら 作曲家 → Jam。金色は残り、↑ で 1〜3 人のゲスト。もう一度フュージョンか Jam をタップするとメンバーがピン留め（📌）：金色だけ。',pinHint:'ピン留めした画家は残り、「{next}」でさらに 1〜3 人が加わる。画家をタップでピン留め／解除。',pinNone:'ピン留めなし：「{next}」でまったく新しい掛け合わせを抽選。画家をタップでピン留め。',pinFull:'4 人ピン留め：「{next}」は全員のバリエーションとパレットだけを変える。画家をタップで解除。',cPinHint:'ピン留めした作曲家は残り、「{next}」でさらに 1〜3 人が加わる。作曲家をタップでピン留め／解除。',cPinNone:'ピン留めなし：「{next}」でまったく新しいアンサンブルを抽選。作曲家をタップでピン留め。',cPinFull:'4 人ピン留め：1 人を解除すると「{next}」が他の作曲家を呼べる。'},
+  EN:{title:'Ensemble',fusion:'Fusion',sub:'Several painters in one fusion, several composers in one jam.',painters:'Painters',composers:'Composers',fsTurns:'Collage',fsNewP:'Synthesis',fsNewC:'Synthesis',howTo:'How it works',fsNote:'Favorites keep the style they were painted in.',fsDrawn:'The style is drawn for every fusion and jam',fsNew:'Synthesis',fsGen:'Genesis',fsTurnsSub:'each their own way',fsNewSub:'one shared work',fsGenSub:'a new artist from their genes',fsStyle:'Fusion & jam style',fsPickN:'pick one or more',fsTip:'For painters and composers alike. More than one on: the style is drawn for every fusion and jam. Tap the mark before the names to switch it.',fsTap:'The mark stands before the names. Tap it and the fusion or jam switches to the other style.',fsOnly:'Every fusion and jam takes the chosen style',fsPick:'Tap a style to turn it on or off; with both on, it is drawn.',hr:{mel:'Melody',melD:'his theme leads',har:'Harmony',harD:'his chords and key',acc:'Accompaniment',accD:'his accompaniment under the melody',pul:'Tempo',pulD:'his tempo',hand:'Brushwork',handD:'the shapes are painted his way',bg:'Ground',bgD:'his background colour',lay:'Composition',layD:'his layout of the picture',shp:'Shapes',shpD:'adds his shapes',opn:'Opens',opnD:'sets the tempo and the key',colP:'each paints own shapes, their own way',colC:'they take turns, each with own phrases',synP:'everyone\'s shapes in one shared hand, in the song\'s own colours',handDN:'the way it is painted',bgDN:'the background colour',layDN:'the layout of the picture',shpDN:'own shapes added',handDF:'the shapes are painted her way',bgDF:'her background colour',layDF:'her layout of the picture',shpDF:'adds her shapes'},cr:'Jam session',desc:'Several painters crossed into one new style (Fusion), composers trading phrases (Jam session). Tap the title ✦ → Look: switch Solo to Fusion and tap painters, up to four — with a picture, Composer → Jam. The gold ones stay and ↑ brings 1–3 guests; tap Fusion or Jam again and the cast is pinned (📌): the gold ones alone.',pinHint:'Pinned painters stay. {next} adds 1–3 others. Tap a painter to pin or unpin.',pinNone:'Nothing pinned: {next} draws a whole new crossing. Tap a painter to pin it.',pinFull:'Four pinned: {next} changes only their variants and the palette. Tap a painter to unpin.',cPinHint:'Pinned composers stay. {next} adds 1–3 others. Tap a composer to pin or unpin.',cPinNone:'Nothing pinned: {next} seats a whole new ensemble. Tap a composer to pin it.',cPinFull:'Four pinned: unpin one so {next} can bring in others.'},
+  SK:{title:'Ensemble',fusion:'Fúzia',sub:'Viac maliarov v jednej fúzii, viac skladateľov v jednom jame.',painters:'Maliari',composers:'Skladatelia',fsTurns:'Koláž',fsNewP:'Syntéza',fsNewC:'Syntéza',howTo:'Ako to funguje',fsNote:'Obľúbené si nechajú štýl, v ktorom vznikli.',fsDrawn:'Štýl sa losuje pri každej fúzii a jame',fsNew:'Syntéza',fsGen:'Genéza',fsTurnsSub:'každý po svojom',fsNewSub:'spoločné dielo',fsGenSub:'nový umelec z génov',fsStyle:'Štýl fúzie a jamu',fsPickN:'vyber jeden alebo viac',fsTip:'Platí pre maliarov aj skladateľov. Viac zapnutých: štýl sa losuje pri každej fúzii a jame. Ťukni na značku pred menami a prepneš ho.',fsTap:'Značka stojí pred menami. Ťukni na ňu a fúzia či jam sa prepne na druhý štýl.',fsOnly:'Každá fúzia a jam dostane zvolený štýl',fsPick:'Ťukom na štýl ho zapneš alebo vypneš; keď sú zapnuté oba, losuje sa.',hr:{mel:'Melódia',melD:'vedie jeho téma',har:'Harmónia',harD:'jeho akordy a tónina',acc:'Sprievod',accD:'jeho sprievod pod melódiou',pul:'Tempo',pulD:'jeho tempo',hand:'Rukopis',handD:'jeho spôsob maľby',bg:'Podklad',bgD:'jeho farba pozadia',lay:'Kompozícia',layD:'jeho rozloženie obrazu',shp:'Tvary',shpD:'pridáva svoje tvary',opn:'Otvára',opnD:'udáva tempo a tóninu',colP:'každý maľuje vlastné tvary po svojom',colC:'striedajú sa, každý hrá vlastné frázy',synP:'tvary všetkých jednou spoločnou rukou, vo farbách skladby',handDN:'spôsob maľby',bgDN:'farba pozadia',layDN:'rozloženie obrazu',shpDN:'pridané vlastné tvary',handDF:'jej spôsob maľby',bgDF:'jej farba pozadia',layDF:'jej rozloženie obrazu',shpDF:'pridáva svoje tvary'},cr:'Jam session',desc:'Viac maliarov skrížených do jedného nového štýlu (Fúzia), skladatelia, ktorí si striedajú frázy (Jam session). Ťuk na názov ✦ → Vzhľad: prepni Sólo na Fúziu a ťukaj na maliarov, najviac štyroch — pri obrázku Skladateľ → Jam. Zlatí ostávajú a ↑ pridá 1–3 hostí; ťukni na Fúziu či Jam ešte raz a zostava sa pripne (📌): len zlatí.',pinHint:'Pripnutí maliari ostávajú, „{next}“ k nim pridá 1–3 hostí. Ťuk na maliara ho pripne alebo odopne.',pinNone:'Nič nie je pripnuté: „{next}“ vyžrebuje celú novú zostavu. Ťuk na maliara ho pripne.',pinFull:'Štyria pripnutí: „{next}“ zmení len ich varianty a paletu. Ťuk na maliara ho odopne.',cPinHint:'Pripnutí skladatelia ostávajú, „{next}“ k nim pridá 1–3 hostí. Ťuk na skladateľa ho pripne alebo odopne.',cPinNone:'Nič nie je pripnuté: „{next}“ posadí celý nový súbor. Ťuk na skladateľa ho pripne.',cPinFull:'Štyria pripnutí: odopni jedného, aby „{next}“ mohol priviesť ďalších.'},
+  DE:{title:'Ensemble',fusion:'Fusion',sub:'Mehrere Maler in einer Fusion, mehrere Komponisten in einer Jam Session.',painters:'Maler',composers:'Komponisten',fsTurns:'Collage',fsNewP:'Synthese',fsNewC:'Synthese',howTo:'So funktioniert es',fsNote:'Favoriten behalten den Stil, in dem sie entstanden sind.',fsDrawn:'Der Stil wird für jede Fusion und Jam Session gelost',fsNew:'Synthese',fsGen:'Genese',fsTurnsSub:'jeder auf seine Art',fsNewSub:'ein gemeinsames Werk',fsGenSub:'ein neuer Künstler aus ihren Genen',fsStyle:'Stil für Fusion & Jam',fsPickN:'einen oder mehrere wählen',fsTip:'Gilt für Maler und Komponisten. Mehrere an: Der Stil wird für jede Fusion und Jam Session gelost. Tippe auf das Zeichen vor den Namen, um ihn zu wechseln.',fsTap:'Das Zeichen steht vor den Namen. Tippst du darauf, wechselt die Fusion oder Jam Session in den anderen Stil.',fsOnly:'Jede Fusion und Jam Session bekommt den gewählten Stil',fsPick:'Tippe auf einen Stil, um ihn ein- oder auszuschalten; sind beide an, wird gelost.',hr:{mel:'Melodie',melD:'sein Thema führt',har:'Harmonie',harD:'seine Akkorde und Tonart',acc:'Begleitung',accD:'seine Begleitung unter der Melodie',pul:'Tempo',pulD:'sein Tempo',hand:'Handschrift',handD:'die Formen sind auf seine Art gemalt',bg:'Grund',bgD:'seine Hintergrundfarbe',lay:'Komposition',layD:'sein Bildaufbau',shp:'Formen',shpD:'bringt seine Formen ein',opn:'Eröffnet',opnD:'gibt Tempo und Tonart vor',colP:'jeder malt eigene Formen auf eigene Art',colC:'sie wechseln sich ab, jeder mit eigenen Phrasen',synP:'die Formen aller in einer gemeinsamen Hand, in den Farben des Stücks',handDN:'die Art zu malen',bgDN:'die Hintergrundfarbe',layDN:'der Bildaufbau',shpDN:'eigene Formen dazu',handDF:'die Formen sind auf ihre Art gemalt',bgDF:'ihre Hintergrundfarbe',layDF:'ihr Bildaufbau',shpDF:'bringt ihre Formen ein'},cr:'Jam session',desc:'Mehrere Maler zu einem neuen Stil gekreuzt (Fusion), Komponisten, die sich Phrasen zuspielen (Jam session). Titel ✦ antippen → Look: Solo auf Fusion umschalten und Maler antippen, höchstens vier — bei einem Bild Komponist → Jam. Die goldenen bleiben, ↑ bringt 1–3 Gäste; tippe Fusion oder Jam nochmal an und die Besetzung wird angeheftet (📌): nur die goldenen.',pinHint:'Angeheftete Maler bleiben, „{next}“ fügt 1–3 weitere hinzu. Tippen heftet einen Maler an oder löst ihn.',pinNone:'Nichts angeheftet: „{next}“ zieht eine ganz neue Kreuzung. Tippen heftet einen Maler an.',pinFull:'Vier angeheftet: „{next}“ ändert nur ihre Varianten und die Palette. Tippen löst einen Maler.',cPinHint:'Angeheftete Komponisten bleiben, „{next}“ fügt 1–3 weitere hinzu. Tippen heftet einen Komponisten an oder löst ihn.',cPinNone:'Nichts angeheftet: „{next}“ setzt ein ganz neues Ensemble. Tippen heftet einen Komponisten an.',cPinFull:'Vier angeheftet: löse einen, damit „{next}“ andere dazuholen kann.'},
+  FR:{title:'Ensemble',fusion:'Fusion',sub:'Plusieurs peintres dans une fusion, plusieurs compositeurs dans un jam.',painters:'Peintres',composers:'Compositeurs',fsTurns:'Collage',fsNewP:'Synthèse',fsNewC:'Synthèse',howTo:'Comment ça marche',fsNote:'Les favoris gardent le style dans lequel ils ont été peints.',fsDrawn:'Le style est tiré au sort pour chaque fusion et chaque jam',fsNew:'Synthèse',fsGen:'Genèse',fsTurnsSub:'chacun à sa façon',fsNewSub:'une œuvre commune',fsGenSub:'un nouvel artiste né de leurs gènes',fsStyle:'Style de fusion et de jam',fsPickN:'un ou plusieurs',fsTip:'Pour les peintres comme pour les compositeurs. Plusieurs activés : le style est tiré au sort à chaque fusion et chaque jam. Touche le signe devant les noms pour le changer.',fsTap:'La marque est placée devant les noms. Touche-la et la fusion ou le jam passe à l’autre style.',fsOnly:'Chaque fusion et chaque jam prend le style choisi',fsPick:'Touche un style pour l’activer ou le désactiver ; les deux actifs, il est tiré au sort.',hr:{mel:'Mélodie',melD:'son thème mène',har:'Harmonie',harD:'ses accords et sa tonalité',acc:'Accompagnement',accD:'son accompagnement sous la mélodie',pul:'Tempo',pulD:'son tempo',hand:'Touche',handD:'les formes sont peintes à sa manière',bg:'Fond',bgD:'sa couleur de fond',lay:'Composition',layD:'sa mise en page du tableau',shp:'Formes',shpD:'ajoute ses formes',opn:'Ouvre',opnD:'donne le tempo et la tonalité',colP:'chacun peint ses formes à sa manière',colC:'ils se relaient, chacun avec ses phrases',synP:'les formes de tous d’une seule main, aux couleurs du morceau',handDN:'la manière de peindre',bgDN:'la couleur du fond',layDN:'la mise en page du tableau',shpDN:'des formes en plus',handDF:'les formes sont peintes à sa manière',bgDF:'sa couleur de fond',layDF:'sa mise en page du tableau',shpDF:'ajoute ses formes'},cr:'Jam session',desc:'Plusieurs peintres croisés en un nouveau style (Fusion), des compositeurs qui s’échangent des phrases (Jam session). Touche le titre ✦ → Style : passe de Solo à Fusion et touche des peintres, quatre au plus — avec une image, Compositeur → Jam. Les dorés restent et ↑ ajoute 1 à 3 invités ; touche Fusion ou Jam à nouveau et la distribution est épinglée (📌) : les dorés seuls.',pinHint:'Les peintres épinglés restent, « {next} » en ajoute 1 à 3 autres. Touche un peintre pour l’épingler ou le libérer.',pinNone:'Rien d’épinglé : « {next} » tire un croisement entièrement nouveau. Touche un peintre pour l’épingler.',pinFull:'Quatre épinglés : « {next} » ne change que leurs variantes et la palette. Touche un peintre pour le libérer.',cPinHint:'Les compositeurs épinglés restent, « {next} » en ajoute 1 à 3 autres. Touche un compositeur pour l’épingler ou le libérer.',cPinNone:'Rien d’épinglé : « {next} » installe un ensemble entièrement nouveau. Touche un compositeur pour l’épingler.',cPinFull:'Quatre épinglés : libères-en un pour que « {next} » puisse en faire venir d’autres.'},
+  ES:{title:'Ensemble',fusion:'Fusión',sub:'Varios pintores en una fusión, varios compositores en un jam.',painters:'Pintores',composers:'Compositores',fsTurns:'Collage',fsNewP:'Síntesis',fsNewC:'Síntesis',howTo:'Cómo funciona',fsNote:'Los Favoritos conservan el estilo en que se pintaron.',fsDrawn:'El estilo se sortea en cada fusión y cada jam',fsNew:'Síntesis',fsGen:'Génesis',fsTurnsSub:'cada uno a su manera',fsNewSub:'una obra común',fsGenSub:'un artista nuevo de sus genes',fsStyle:'Estilo de fusión y jam',fsPickN:'elige uno o varios',fsTip:'Vale para pintores y compositores. Con varios activos, el estilo se sortea en cada fusión y cada jam. Toca la marca delante de los nombres para cambiarlo.',fsTap:'La marca va delante de los nombres. Tócala y la fusión o el jam pasa al otro estilo.',fsOnly:'Cada fusión y cada jam toma el estilo elegido',fsPick:'Toca un estilo para activarlo o desactivarlo; con los dos activos, se sortea.',hr:{mel:'Melodía',melD:'su tema lleva la voz',har:'Armonía',harD:'sus acordes y su tonalidad',acc:'Acompañamiento',accD:'su acompañamiento bajo la melodía',pul:'Tempo',pulD:'su tempo',hand:'Pincelada',handD:'las formas se pintan a su manera',bg:'Fondo',bgD:'su color de fondo',lay:'Composición',layD:'su distribución del cuadro',shp:'Formas',shpD:'añade sus formas',opn:'Abre',opnD:'marca el tempo y la tonalidad',colP:'cada uno pinta sus formas a su manera',colC:'se turnan, cada uno con sus frases',synP:'las formas de todos con una sola mano, en los colores de la pieza',handDN:'la manera de pintar',bgDN:'el color del fondo',layDN:'la distribución del cuadro',shpDN:'formas propias añadidas',handDF:'las formas se pintan a su manera',bgDF:'su color de fondo',layDF:'su distribución del cuadro',shpDF:'añade sus formas'},cr:'Jam session',desc:'Varios pintores cruzados en un estilo nuevo (Fusión), compositores que se intercambian frases (Jam session). Toca el título ✦ → Aspecto: pasa de Solo a Fusión y toca pintores, hasta cuatro — con una imagen, Compositor → Jam. Los dorados se quedan y ↑ añade 1–3 invitados; toca Fusión o Jam otra vez y el elenco queda fijado (📌): solo los dorados.',pinHint:'Los pintores fijados se quedan; «{next}» añade de 1 a 3 más. Toca un pintor para fijarlo o soltarlo.',pinNone:'Nada fijado: «{next}» sortea un cruce totalmente nuevo. Toca un pintor para fijarlo.',pinFull:'Cuatro fijados: «{next}» solo cambia sus variantes y la paleta. Toca un pintor para soltarlo.',cPinHint:'Los compositores fijados se quedan; «{next}» añade de 1 a 3 más. Toca un compositor para fijarlo o soltarlo.',cPinNone:'Nada fijado: «{next}» sienta un ensemble totalmente nuevo. Toca un compositor para fijarlo.',cPinFull:'Cuatro fijados: suelta uno para que «{next}» pueda traer a otros.'},
+  PT:{title:'Ensemble',fusion:'Fusão',sub:'Vários pintores numa fusão, vários compositores num jam.',painters:'Pintores',composers:'Compositores',fsTurns:'Colagem',fsNewP:'Síntese',fsNewC:'Síntese',howTo:'Como funciona',fsNote:'Os Favoritos mantêm o estilo em que foram pintados.',fsDrawn:'O estilo é sorteado em cada fusão e cada jam',fsNew:'Síntese',fsGen:'Gênese',fsTurnsSub:'cada um à sua maneira',fsNewSub:'uma obra em comum',fsGenSub:'um artista novo dos seus genes',fsStyle:'Estilo de fusão e jam',fsPickN:'escolhe um ou vários',fsTip:'Vale para pintores e compositores. Com vários ativos, o estilo é sorteado em cada fusão e cada jam. Toca na marca antes dos nomes para o trocar.',fsTap:'A marca fica antes dos nomes. Toca nela e a fusão ou o jam passa para o outro estilo.',fsOnly:'Cada fusão e cada jam fica com o estilo escolhido',fsPick:'Toca num estilo para o ligar ou desligar; com os dois ligados, é sorteado.',hr:{mel:'Melodia',melD:'o tema dele conduz',har:'Harmonia',harD:'os acordes e a tonalidade dele',acc:'Acompanhamento',accD:'o acompanhamento dele sob a melodia',pul:'Tempo',pulD:'o tempo dele',hand:'Pincelada',handD:'as formas são pintadas à maneira dele',bg:'Fundo',bgD:'a cor de fundo dele',lay:'Composição',layD:'a disposição dele no quadro',shp:'Formas',shpD:'junta as formas dele',opn:'Abre',opnD:'marca o tempo e a tonalidade',colP:'cada um pinta as suas formas à sua maneira',colC:'revezam-se, cada um com as suas frases',synP:'as formas de todos numa só mão, nas cores da peça',handDN:'a maneira de pintar',bgDN:'a cor do fundo',layDN:'a disposição do quadro',shpDN:'formas próprias a mais',handDF:'as formas são pintadas à maneira dela',bgDF:'a cor de fundo dela',layDF:'a disposição dela no quadro',shpDF:'junta as formas dela'},cr:'Jam session',desc:'Vários pintores cruzados num estilo novo (Fusão), compositores a trocar frases (Jam session). Toca no título ✦ → Visual: muda de Solo para Fusão e toca nos pintores, até quatro — com uma imagem, Compositor → Jam. Os dourados ficam e ↑ junta 1–3 convidados; toca de novo em Fusão ou Jam e o elenco fica fixado (📌): só os dourados.',pinHint:'Os pintores fixados ficam; «{next}» junta mais 1 a 3. Toca num pintor para o fixar ou soltar.',pinNone:'Nada fixado: «{next}» sorteia um cruzamento totalmente novo. Toca num pintor para o fixar.',pinFull:'Quatro fixados: «{next}» só muda as variantes deles e a paleta. Toca num pintor para o soltar.',cPinHint:'Os compositores fixados ficam; «{next}» junta mais 1 a 3. Toca num compositor para o fixar ou soltar.',cPinNone:'Nada fixado: «{next}» senta um ensemble totalmente novo. Toca num compositor para o fixar.',cPinFull:'Quatro fixados: solta um para que «{next}» possa trazer outros.'},
+  zh:{title:'合奏',fusion:'融合',sub:'多位画家融合为一，多位作曲家同台 Jam。',painters:'画家',composers:'作曲家',fsTurns:'拼贴',fsNewP:'合成',fsNewC:'合成',howTo:'运作方式',fsNote:'收藏会保留作画时的风格。',fsDrawn:'每次融合和 Jam 都会抽取风格',fsNew:'合成',fsGen:'创生',fsTurnsSub:'各展所长',fsNewSub:'一件共同的作品',fsGenSub:'由基因诞生的新艺术家',fsStyle:'融合与 Jam 风格',fsPickN:'选择一个或多个',fsTip:'画家和作曲家都适用。开启多个时，每次融合和 Jam 都会抽取风格。点按名字前的标记即可切换。',fsTap:'标记位于名字前面。点按它，这次融合或 Jam 就会切换到另一种风格。',fsOnly:'每次融合和 Jam 都用所选风格',fsPick:'点按风格可开启或关闭；两种都开启时随机抽取。',hr:{mel:'旋律',melD:'由他的主题领奏',har:'和声',harD:'他的和弦与调性',acc:'伴奏',accD:'他的伴奏衬在旋律下',pul:'速度',pulD:'他的速度',hand:'笔触',handD:'形状按他的画法来画',bg:'底色',bgD:'他的背景色',lay:'构图',layD:'他的画面布局',shp:'形状',shpD:'加入他的形状',opn:'开场',opnD:'定下速度与调性',colP:'各自用自己的画法画自己的形状',colC:'轮流演奏，各用自己的乐句',synP:'所有人的形状出自同一只手，用乐曲自己的颜色',handDN:'作画的方式',bgDN:'背景的颜色',layDN:'画面的布局',shpDN:'加入自己的形状',handDF:'形状按她的画法来画',bgDF:'她的背景色',layDF:'她的画面布局',shpDF:'加入她的形状'},cr:'Jam session',desc:'多位画家杂交成一种新风格（融合），作曲家轮流接句（Jam session）。点标题 ✦ → 外观：把单人切换为融合，再点选画家，最多四位——图片时为 作曲家 → Jam。金色的留下，↑ 加入 1–3 位客串；再点一次融合或 Jam，阵容就会固定（📌）：只有金色的。',pinHint:'已固定的画家保留，「{next}」再加入 1–3 位。点按画家即可固定或取消固定。',pinNone:'没有固定的画家：「{next}」会抽出全新的杂交。点按画家即可固定。',pinFull:'已固定四位：「{next}」只更换他们的变体和调色板。点按画家即可取消固定。',cPinHint:'已固定的作曲家保留，「{next}」再加入 1–3 位。点按作曲家即可固定或取消固定。',cPinNone:'没有固定的作曲家：「{next}」会安排一个全新的合奏。点按作曲家即可固定。',cPinFull:'已固定四位：取消固定一位，「{next}」才能请来其他人。'},
+  zhTW:{title:'合奏',fusion:'融合',sub:'多位畫家融合為一，多位作曲家同台 Jam。',painters:'畫家',composers:'作曲家',fsTurns:'拼貼',fsNewP:'合成',fsNewC:'合成',howTo:'運作方式',fsNote:'收藏會保留作畫時的風格。',fsDrawn:'每次融合和 Jam 都會抽取風格',fsNew:'合成',fsGen:'創生',fsTurnsSub:'各展所長',fsNewSub:'一件共同的作品',fsGenSub:'由基因誕生的新藝術家',fsStyle:'融合與 Jam 風格',fsPickN:'選擇一個或多個',fsTip:'畫家和作曲家都適用。開啟多個時，每次融合和 Jam 都會抽取風格。點按名字前的標記即可切換。',fsTap:'標記位於名字前面。點按它，這次融合或 Jam 就會切換到另一種風格。',fsOnly:'每次融合和 Jam 都用所選風格',fsPick:'點按風格可開啟或關閉；兩種都開啟時隨機抽取。',hr:{mel:'旋律',melD:'由他的主題領奏',har:'和聲',harD:'他的和弦與調性',acc:'伴奏',accD:'他的伴奏襯在旋律下',pul:'速度',pulD:'他的速度',hand:'筆觸',handD:'形狀按他的畫法來畫',bg:'底色',bgD:'他的背景色',lay:'構圖',layD:'他的畫面佈局',shp:'形狀',shpD:'加入他的形狀',opn:'開場',opnD:'定下速度與調性',colP:'各自用自己的畫法畫自己的形狀',colC:'輪流演奏，各用自己的樂句',synP:'所有人的形狀出自同一隻手，用樂曲自己的顏色',handDN:'作畫的方式',bgDN:'背景的顏色',layDN:'畫面的佈局',shpDN:'加入自己的形狀',handDF:'形狀按她的畫法來畫',bgDF:'她的背景色',layDF:'她的畫面佈局',shpDF:'加入她的形狀'},cr:'Jam session',desc:'多位畫家雜交成一種新風格（融合），作曲家輪流接句（Jam session）。點標題 ✦ → 外觀：把單人切換為融合，再點選畫家，最多四位——圖片時為 作曲家 → Jam。金色的留下，↑ 加入 1–3 位客串；再點一次融合或 Jam，陣容就會固定（📌）：只有金色的。',pinHint:'已固定的畫家保留，「{next}」再加入 1–3 位。點按畫家即可固定或取消固定。',pinNone:'沒有固定的畫家：「{next}」會抽出全新的雜交。點按畫家即可固定。',pinFull:'已固定四位：「{next}」只更換他們的變體和調色盤。點按畫家即可取消固定。',cPinHint:'已固定的作曲家保留，「{next}」再加入 1–3 位。點按作曲家即可固定或取消固定。',cPinNone:'沒有固定的作曲家：「{next}」會安排一個全新的合奏。點按作曲家即可固定。',cPinFull:'已固定四位：取消固定一位，「{next}」才能請來其他人。'},
+  ja:{title:'アンサンブル',fusion:'フュージョン',sub:'複数の画家をひとつのフュージョンに、複数の作曲家をひとつのジャムに。',painters:'画家',composers:'作曲家',fsTurns:'コラージュ',fsNewP:'合成',fsNewC:'合成',howTo:'仕組み',fsNote:'お気に入りは描かれたときの様式のまま残る。',fsDrawn:'フュージョンとジャムの様式は毎回抽選される',fsNew:'合成',fsGen:'創生',fsTurnsSub:'それぞれのやり方で',fsNewSub:'ひとつの共同作品',fsGenSub:'遺伝子から生まれた新しい作家',fsStyle:'フュージョンとジャムの様式',fsPickN:'一つ以上選ぶ',fsTip:'画家にも作曲家にも。複数オンなら、フュージョンとジャムごとに様式が抽選されます。名前の前のマークをタップで切り替え。',fsTap:'マークは名前の前にある。タップすると、そのフュージョンやジャムがもう一方の様式に切り替わる。',fsOnly:'フュージョンとジャムはすべて選んだ様式になる',fsPick:'様式をタップしてオン・オフ。両方オンなら抽選。',hr:{mel:'メロディ',melD:'彼のテーマが主役',har:'ハーモニー',harD:'彼の和音と調',acc:'伴奏',accD:'メロディの下に彼の伴奏',pul:'テンポ',pulD:'彼のテンポ',hand:'筆づかい',handD:'形は彼の描き方で描く',bg:'地色',bgD:'彼の背景色',lay:'構図',layD:'彼の画面構成',shp:'かたち',shpD:'彼のかたちを加える',opn:'始める',opnD:'テンポと調を決める',colP:'それぞれが自分の形を自分流で描く',colC:'交代で、それぞれ自分のフレーズを',synP:'全員のかたちをひとつの手で、曲そのものの色で',handDN:'描き方',bgDN:'背景の色',layDN:'画面の構成',shpDN:'自分のかたちを加える',handDF:'形は彼女の描き方で描く',bgDF:'彼女の背景色',layDF:'彼女の画面構成',shpDF:'彼女のかたちを加える'},cr:'Jam session',desc:'複数の画家を掛け合わせてひとつの新しいスタイルに（フュージョン）、作曲家がフレーズを掛け合う（Jam session）。タイトル ✦ をタップ → 見た目：ソロをフュージョンに切り替えて画家をタップ、最大 4 人——画像なら 作曲家 → Jam。金色は残り、↑ で 1〜3 人のゲスト。もう一度フュージョンか Jam をタップするとメンバーがピン留め（📌）：金色だけ。',pinHint:'ピン留めした画家は残り、「{next}」でさらに 1〜3 人が加わる。画家をタップでピン留め／解除。',pinNone:'ピン留めなし：「{next}」でまったく新しい掛け合わせを抽選。画家をタップでピン留め。',pinFull:'4 人ピン留め：「{next}」は全員のバリエーションとパレットだけを変える。画家をタップで解除。',cPinHint:'ピン留めした作曲家は残り、「{next}」でさらに 1〜3 人が加わる。作曲家をタップでピン留め／解除。',cPinNone:'ピン留めなし：「{next}」でまったく新しいアンサンブルを抽選。作曲家をタップでピン留め。',cPinFull:'4 人ピン留め：1 人を解除すると「{next}」が他の作曲家を呼べる。'},
 };
 // Studio (Setup → View): the words of the full-screen studio and its Setup card.
 const STUDIO_I18N = {
@@ -36994,7 +37669,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         const _ws=_qw.split(',').slice(0,4).map(x=>{ const a=String(x).split('.'); return {k:a[0], n:parseInt(a[1],10)}; })
           .filter(o=> o.k && ((typeof ALL_ARTIST_KEYS!=='undefined' && ALL_ARTIST_KEYS.includes(o.k) && o.k!=='mosaicFamily') || o.k==='mosaic')
                       && typeof ARTIST_DNA!=='undefined' && ARTIST_DNA[o.k] && Number.isInteger(o.n) && o.n>=0 && o.n<_vN(o.k));
-        if(_ws.length) qrStageRef.current={ keys:_ws.map(o=>o.k), vs:_ws.map(o=>o.n), fs:_fsNorm(_u.get('fs')), rv:Math.max(1, Math.min(4, parseInt(_u.get('r'),10)||1)) };   // &fs=E — the poster's fusion style; &r=2 — its shape rules
+        if(_ws.length) qrStageRef.current={ keys:_ws.map(o=>o.k), vs:_ws.map(o=>o.n), fs:_fsNorm(_u.get('fs')), rv:Math.max(1, Math.min(5, parseInt(_u.get('r'),10)||1)) };   // &fs=E — the poster's fusion style; &r=2 — its shape rules
       }
       // ?p= palette and ?t= tone — the rest of the painting's address. Without
       // them a poster made in e.g. spectral/pastel would repaint in the scanner's
@@ -53335,18 +54010,19 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         // Press and hold on a fusion / jam: the same flash, told in full — under every name what he gives, under the style what it means,
         // and (✦ only) why this one. The automatic flash after a change stays the short one.
         const _hold=!!_ensF && /^(hold|out)-/.test(String(_swipeFlashKey));
-        const _H=_ensT('hr')||{}; let _rows=[], _st=null;
+        const _H=_ensT('hr')||{}; let _rows=[], _st=null, _s5=false;
         if(_hold){
           try{
             if(_isImgFlash){ const ks=[imgComposer,...composerStage].filter(Boolean), J=globalThis.__COMP_JAM_STYLE, ok=!!(J && J.sig===ks.join()), R=ok ? J.roles : null; _st=ok ? _fsNorm(J.style) : _fsV;
               _rows=ks.map(k=>{ const r=[]; if(R && _st!=='A'){ if(R.melody===k || R.melody2===k || (R.hands && R.hands.includes(k))) r.push('mel'); if(R.harmony===k) r.push('har'); if(R.touch===k || R.ground===k) r.push('acc'); if(R.pulse===k) r.push('pul'); } return {n:_COMP_SHORT[k]||k, r}; });
               if(_st==='A' && ok){ const op=((J.v|0)%ks.length+ks.length)%ks.length; _rows.forEach((o,i)=>{ o.r=(i===op ? ['opn'] : []); }); } }   // a Collage: they trade phrases; the one who opens sets the tempo and the key (the variant turns who)
-            else { const fa=_fusionAddr(_jamStage(), paintPhase|0); if(fa){ _st=_fsNorm(fa.fs); const R=(_st!=='A' && typeof _fuRolesOf==='function') ? _fuRolesOf(fa.phs, fa.keys, fa.rv) : null;
-              _rows=fa.keys.map((k,i)=>{ const r=[]; if(R){ if(R.hand===i) r.push('hand'); if(R.ground===i) r.push('bg'); if(R.layout===i) r.push('lay'); if(!r.length) r.push('shp'); } else if(i===0) r.push('bg'); return {n:_painterLabel(k), r, g:_ART_GENDER[k]||''}; }); } }
+            else { const fa=_fusionAddr(_jamStage(), paintPhase|0); if(fa){ _st=_fsNorm(fa.fs); _s5=(_st==='E' && (fa.rv|0)>=5);   // the Synthesis of rules 5: nobody lends the hand or the ground alone — all of them are crossed into one, told once (as a Collage is)
+              const R=(_st!=='A' && !_s5 && typeof _fuRolesOf==='function') ? _fuRolesOf(fa.phs, fa.keys, fa.rv) : null;
+              _rows=fa.keys.map((k,i)=>{ const r=[]; if(R){ if(R.hand===i) r.push('hand'); if(R.ground===i) r.push('bg'); if(R.layout===i) r.push('lay'); if(!r.length) r.push('shp'); } else if(i===0 && !_s5) r.push('bg'); return {n:_painterLabel(k), r, g:_ART_GENDER[k]||''}; }); } }
           }catch(_){}
           if(_rows.length!==_ensF.length) _rows=_ensF.map(n=>({n, r:[]}));
         }
-        const _hSub=!_hold ? '' : _st==='E' ? _ensT('fsNewSub') : _st==='G' ? _ensT('fsGenSub') : _st ? ((_isImgFlash ? _H.colC : _H.colP) || _ensT('fsTurnsSub')) : '';   // a Collage: what every one of them does is told once, here — only the one who also gives the ground / opens has a line of his own
+        const _hSub=!_hold ? '' : _st==='E' ? ((_s5 && !_isImgFlash && _H.synP) || _ensT('fsNewSub')) : _st==='G' ? _ensT('fsGenSub') : _st ? ((_isImgFlash ? _H.colC : _H.colP) || _ensT('fsTurnsSub')) : '';   // a Collage: what every one of them does is told once, here — only the one who also gives the ground / opens has a line of his own
         const _hNote={fontFamily:"'Cormorant Garamond',Georgia,serif",fontStyle:'italic',textTransform:'none',letterSpacing:'.02em',fontWeight:600,color:'#fffaf0',whiteSpace:'normal'};
         const _fName={fontFamily:"'Cormorant Garamond',Georgia,serif",fontStyle:'italic',fontWeight:600,textTransform:'none',letterSpacing:'.01em'};   // the names: the app's serif italic, as written — not spaced capitals   // the small explaining lines of a hold: the flash's own serif, not capitals
         return (
