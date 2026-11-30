@@ -36314,13 +36314,9 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     const N = (proStatus==='free' && k!==artistOfDay && !(tastePreviewKeyRef.current && k===tastePreviewKeyRef.current)) ? 2 : ((typeof ARTIST_VARIANT_N!=='undefined' && ARTIST_VARIANT_N[k]>1) ? ARTIST_VARIANT_N[k] : 6);
     if(N<2) return false;
     const cur = (style ? phaseIndex : shufVariant)|0;
-    const B = variantBagRef.current, key = k+'|'+N+'|'+(pollockSessionSeed>>>0);
-    if(B.key!==key || !B.bag.length){
-      const arr = Array.from({length:N},(_,i)=>i).filter(i=>i!==cur);
-      for(let i=arr.length-1;i>0;i--){ const j=(Math.random()*(i+1))|0; const t=arr[i]; arr[i]=arr[j]; arr[j]=t; }
-      B.key=key; B.bag=arr;
-    }
-    const next = B.bag.shift()|0;
+    // IN ORDER (30 Nov 2026, his word: "no chance needed there"): ← goes 1, 2, 3 … N and round again — never a random jump. Free: his two,
+    // then the third ← shows what Pro has (_varTease), then 1, 2 again
+    const next = ((cur % N) + 1) % N;
     if(style) setPhaseIndex(next); else setShufVariant(next);
     return true;
   };
