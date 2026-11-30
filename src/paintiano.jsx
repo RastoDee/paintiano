@@ -22121,7 +22121,7 @@ const _FU_SYN_TRAIT={pop:{outline:1,ticks:.3,pack:1},hokusai:{outline:.7,taper:1
 //    guitar; Kandinsky paints with his halo
 //  · Collage: translucent veils never pile into mud; the Mural lends its black
 //    figures and pours, not bands; Alma Thomas lays her dabs in columns
-const _FU_RV_NOW=3;
+const _FU_RV_NOW=4;   // 4: the Collage composed (see RULES 4, above drawFusionOverlay); Synthesis and Genesis paint as under rules 3
 // the genes a variant lends a crossing under rules 3, where they differ (slot → overrides)
 const ARTIST_VARIANTS_R3={
   pollock:{0:{mark:{arc:.45,drip:.35,splat:.2}}},   // the Mural: black figures curling, poured colour — its bands read as stripes beside a partner
@@ -23362,11 +23362,86 @@ function _fuKline3(ctx, CW, CH, S, F, ss, fr){
     if(j<4){ ctx.lineWidth=w; ctx.beginPath(); ctx.moveTo(x-Math.cos(a)*L/2,y-Math.sin(a)*L/2); ctx.lineTo(x+Math.cos(a)*L/2,y+Math.sin(a)*L/2); ctx.stroke(); }
     else { ctx.beginPath(); ctx.arc(x,y,q,0,6.2832); ctx.fill(); } }
   ctx.restore(); }
+// ── RULES 4 (30 Nov 2026) · the COLLAGE composed ─────────────────────────────
+// Under rules 3 a Collage laid a mark for every chord, each by one inherited layout grammar: hundreds of small marks spread evenly, no
+// form the eye could rest on. Under rules 4 it is composed:
+//  · few forms: 1, 2, 3, 5, 8, 13 of them (32 at most), each tier smaller by the golden ratio
+//  · hung on the canvas: the largest on a golden point, the next two on the points across; every smaller form sits on the rim of a
+//    larger one, turned by the golden angle to where it has room, rather toward the middle than into a corner
+//  · the music: each form is the strongest chord of its stretch of the piece (as many equal stretches as there are forms), and the
+//    strongest of the early stretches are the large forms — the composition stands first, the detail follows; a form's two colours
+//    are that chord's notes
+//  · every form is ONE painter's own: his form, laid by his hand, in his colour — the genes of GENESIS (_FG), here never mixed; the
+//    painters take turns, a form beside one of another's. The ground is the first painter's (his colour gene's ground)
+// A fresh Collage paints by these rules; a Favorite, a poster and a Signature keep the rules they were made with (_fuRules).
+const _FU4_KEEP=[];
+const _FU4_GENE={wave:{form:{rect:.6,disc:.4}}, mosaic:{form:{rect:1},hand:'flat',col:'mosaic'}, notes:{form:{rect:1},hand:'flat',col:'mosaic'}};   // Riley's line alone is no form: a piece of her canvas, cut square or round; the Mosaic lays its tiles
+const _FU4_GRID=/^(mondrian|bulge|klee|arcs|rothko|wave|bauhaus|lichtenstein|mosaic|notes)$/;   // these never tilt a form
+const _FU4_TIER=[1,2,3,5,8,13], _FU4_WIN=[0.12,0.3,0.5,0.75,1,1];
+function _fu4Layout(chords, CW, CH, S, ss, K){
+  const n=chords.length, PHI=1.618034, GA=2.399963;
+  const nsOf=(i)=>{ const c=chords[i]; return (c&&(c.n||c.notes))||[]; };
+  const nT = n<24 ? 4 : n<60 ? 5 : 6; let N=0; for(let t=0;t<nT;t++) N+=_FU4_TIER[t]; N=Math.min(N,n);
+  // the strongest chord of each of N equal stretches of the piece, in time order
+  const picks=[];
+  for(let s=0;s<N;s++){ const a=Math.floor(s*n/N), b=Math.max(a+1,Math.floor((s+1)*n/N)); let bi=-1, bs=-1;
+    for(let i=a;i<b;i++){ const ns=nsOf(i); if(!ns.length) continue; const c=chords[i]; const e=(typeof c._E==='number')?c._E:0.5; let v=0; for(const x of ns) v+=(x.v!==undefined?x.v:80); const sc=e*1.2+Math.min(6,ns.length)*0.1+(v/ns.length)/127*0.5; if(sc>bs){ bs=sc; bi=i; } }
+    if(bi>=0) picks.push([bi,bs]); }
+  // the tiers: the strongest of the piece's early stretches are the large forms
+  const M=picks.length, used=new Array(M).fill(false), tiers=[];
+  for(let t=0;t<nT;t++){ const want=_FU4_TIER[t], last=(t===nT-1); let win=Math.max(want+1, Math.ceil(M*_FU4_WIN[t]));
+    let cand=[]; for(let q=0;q<M && (last || q<win);q++) if(!used[q]) cand.push(q);
+    if(cand.length<want){ cand=[]; for(let q=0;q<M;q++) if(!used[q]) cand.push(q); }
+    cand.sort((a,b)=>picks[b][1]-picks[a][1] || a-b); const take=last ? cand : cand.slice(0,want); take.forEach(q=>{ used[q]=true; }); tiers.push(take); if(!cand.length) break; }
+  const Rg=_seedRnd(4041, ss, 3, 7); const h0=(Rg()*4)|0, hp=(Rg()*K)|0, a0=Rg()*6.2832;
+  const R0=S*0.25, C=[[.382,.382],[.618,.382],[.618,.618],[.382,.618]];
+  const forms=[]; let prev=[];
+  for(let t=0;t<tiers.length;t++){ const cur=[];
+    for(let j=0;j<tiers[t].length;j++){ const i=picks[tiers[t][j]][0]; const r=R0/Math.pow(PHI,0.75*t)*(0.9+0.2*Rg());
+      let x,y,p,par=null;
+      if(t===0){ x=C[h0][0]*CW; y=C[h0][1]*CH; p=hp; }
+      else if(t===1){ const c=C[(h0+(j?1:2))%4], k=j?2.15:1.9; x=(0.5+(c[0]-0.5)*k)*CW; y=(0.5+(c[1]-0.5)*k)*CH; p=(hp+1+j)%K; }
+      else { par=prev[j%prev.length]; p=K>1 ? (par.p+1+(j%(K-1)))%K : 0;
+        let bx=par.x, by=par.y, bsc=-1e9;   // of the next turns of the golden angle, the one that leaves the form the most room
+        for(let tr=0;tr<9;tr++){ const a=a0+par.sa+(par.kids+tr)*GA; const d=par.r*0.92+r*0.5; const qx=par.x+Math.cos(a)*d, qy=par.y+Math.sin(a)*d;
+          let sc=Math.min(qx-r*1.05, CW-r*1.05-qx, qy-r*1.05, CH-r*1.05-qy); sc = sc>0 ? 0 : sc*3;   // whole on the canvas, with air to its edge
+          let near=1e9; for(const f of forms){ if(f===par) continue; const dd=Math.hypot(f.x-qx,f.y-qy)-f.r-r*0.55; if(dd<near) near=dd; }
+          sc+=Math.max(-S*0.2, Math.min(S*0.03, near)) - Math.hypot(qx-CW/2,qy-CH/2)*0.12 - tr*S*0.003;   // clear of the others, and rather toward the middle than into a corner
+          if(sc>bsc){ bsc=sc; bx=qx; by=qy; } }
+        par.kids++; x=Math.max(r*0.5,Math.min(CW-r*0.5,bx)); y=Math.max(r*0.5,Math.min(CH-r*0.5,by)); }
+      const ns=nsOf(i), m0=ns[0]&&ns[0].m!==undefined?ns[0].m:60, m1=ns.length>1&&ns[1].m!==undefined?ns[1].m:m0+7;
+      const f={i,t,x,y,r,p,kids:0,sa:Rg()*6.2832, rq:Rg()}; f.it={s:r, pc:((Math.round(m0)%12)+12)%12, pc2:((Math.round(m1)%12)+12)%12, k:forms.length, x, y, rot:0, flip:Rg()<0.5};
+      forms.push(f); cur.push(f); }
+    prev=cur; }
+  return forms.sort((a,b)=>(a.i-b.i)||(a.it.k-b.it.k));   // painted as the piece plays them
+}
+function _fuCollage4(ctx,CW,CH,chords,lim,gc,ss,mode,F,noGround){
+  const tr=(ctx.getTransform ? ctx.getTransform() : null), sx=Math.min(3,Math.max(1,tr ? Math.hypot(tr.a,tr.b) : 1)), sy=Math.min(3,Math.max(1,tr ? Math.hypot(tr.c,tr.d) : 1));
+  let pk=''; { const e0=_curE; try{ _setCurE(0.5); for(let q=60;q<72;q++) pk+=String(gc(q,100))+';'; }catch(_){} _setCurE(e0); }   // the palette's twelve colours: another palette or tone is another painting
+  const key=['C4',F.keys.join(','),ss|0,CW,CH,mode,chords.length,sx.toFixed(3),sy.toFixed(3),noGround?1:0,pk].join('|');
+  let K=_FU4_KEEP.find(q=>q.key===key && q.chords===chords);
+  if(!K){ const keys=F.keys, D=Math.min(CW,CH), bw=mode==='bw', A=_kd2Analyze(chords,gc,mode); if(!A.cn) return;
+    const P=keys.map(k=>{ const g=Object.assign({}, _fgGene(k,true), _FU4_GENE[k]||null), P0=_fgColour(g.col,A,bw); return {form:g.form, hand:_FG_HAND[g.hand]||_FG_HAND.flat, grid:_FU4_GRID.test(k), PAL:Object.assign({},P0,{ground:_fuPig3(P0.ground), c:(c,q)=>_fuPig3(P0.c(c,q))})}; });
+    const forms=_fu4Layout(chords, CW, CH, D, ss, keys.length), mon=keys.indexOf('monet');
+    for(const f of forms){ f.it.rot=P[f.p].grid ? 0 : (f.rq-0.5)*0.7; if(mon>=0 && f.p!==mon && f.t<=2) f.it.refl=1; }   // Monet among them: the water takes the larger forms in (their reflection under them)
+    const big=CW*sx*CH*sy>4.2e6;   // a poster: drawn straight, not kept
+    K={key,chords,A,D,P,Fm:Object.assign({},F,{edge:0,alpha:1,layers:1,fs:'A',tr:null,_S:D}),forms,n:0,can:null,cx:null,big};
+    if(!big){ _FU4_KEEP.unshift(K); if(_FU4_KEEP.length>3) _FU4_KEEP.pop(); } }
+  const L=Math.max(0,Math.min(chords.length, lim|0)); let want=0; while(want<K.forms.length && K.forms[want].i<L) want++;
+  const start=(g)=>{ if(!noGround){ g.fillStyle=_fgCss(K.P[0].PAL.ground); g.fillRect(0,0,CW,CH); } };
+  const item=(g,f)=>{ const p=K.P[f.p]; _fgItem(g,{PAL:p.PAL,hand:p.hand,hand2:null,A:K.A,D:K.D,form:p.form,Fm:K.Fm},f.it,ss,sx); };
+  if(K.big){ start(ctx); for(let q=0;q<want;q++) item(ctx,K.forms[q]); _setCurE(0.5); return; }
+  if(!K.can || want<K.n){ if(!K.can) K.can=(typeof document!=='undefined') ? document.createElement('canvas') : new OffscreenCanvas(1,1);
+    K.can.width=Math.ceil(CW*sx); K.can.height=Math.ceil(CH*sy); K.cx=K.can.getContext('2d'); K.cx.setTransform(sx,0,0,sy,0,0); start(K.cx); K.n=0; }
+  for(let q=K.n;q<want;q++) item(K.cx,K.forms[q]); K.n=want;
+  ctx.drawImage(K.can,0,0,CW,CH); _setCurE(0.5);
+}
 function drawFusionOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex, keys, noGround){
   const F = fuseDNA(keys, phaseIndex); if(!F || !chords || !chords.length) return;
   const _E = F.fs==='E';   // one painter (see FUSION STYLE · A / E)
   const ss = (sessionSeed|0) ^ ((phaseIndex|0)*7919);
   if(F.fs==='G'){ _fgPaint(ctx,CW,CH,chords,lim,gc,ss,mode,F,phaseIndex|0,!!noGround); return; }   // Genesis: a new painter of the parents' best genes (see GENESIS)
+  if(!_E && (F.rv|0)>=4){ _fuCollage4(ctx,CW,CH,chords,lim,gc,ss,mode,F,!!noGround); return; }   // rules 4: the Collage composed (see RULES 4)
   const S = Math.min(CW,CH), n = chords.length; F._S = S;
   // samples of every parent's real engine for this song / seed / variant
   const SM = F.keys.map((k,i)=>_fuSample(k, chords, gc, sessionSeed, mode, F.phs[i]));
@@ -36919,7 +36994,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         const _ws=_qw.split(',').slice(0,4).map(x=>{ const a=String(x).split('.'); return {k:a[0], n:parseInt(a[1],10)}; })
           .filter(o=> o.k && ((typeof ALL_ARTIST_KEYS!=='undefined' && ALL_ARTIST_KEYS.includes(o.k) && o.k!=='mosaicFamily') || o.k==='mosaic')
                       && typeof ARTIST_DNA!=='undefined' && ARTIST_DNA[o.k] && Number.isInteger(o.n) && o.n>=0 && o.n<_vN(o.k));
-        if(_ws.length) qrStageRef.current={ keys:_ws.map(o=>o.k), vs:_ws.map(o=>o.n), fs:_fsNorm(_u.get('fs')), rv:Math.max(1, Math.min(3, parseInt(_u.get('r'),10)||1)) };   // &fs=E — the poster's fusion style; &r=2 — its shape rules
+        if(_ws.length) qrStageRef.current={ keys:_ws.map(o=>o.k), vs:_ws.map(o=>o.n), fs:_fsNorm(_u.get('fs')), rv:Math.max(1, Math.min(4, parseInt(_u.get('r'),10)||1)) };   // &fs=E — the poster's fusion style; &r=2 — its shape rules
       }
       // ?p= palette and ?t= tone — the rest of the painting's address. Without
       // them a poster made in e.g. spectral/pastel would repaint in the scanner's
