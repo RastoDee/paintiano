@@ -388,9 +388,11 @@ function _sig4Rank(m, z){
 // same song, the same seed, for everyone) decides who of them DOES: the hands are drawn from that pool, the closer ones a little
 // more often, never two that clash — so two songs of one kind still get their own painters, colours and variants (a pure
 // closest-fit gave most pop songs the same few hands). How many hands: the music's richness (2 for a plain piece … 4 for a rich,
-// changing one). The style from the music: stretches far apart → Collage, dense + tense → Genesis, one even whole → Synthesis.
+// changing one). The style from the music: stretches far apart → Collage, dense + tense → Genesis, fast and even → Synthesis,
+// and everything else a Genesis too (30 Nov 2026): on a calm, sparse piece (Gymnopédie 3, a Gnossienne, Chopin's e-minor Prelude) the Synthesis
+// left its black ground bare or ran into one haze — tried on twenty other pieces, the Genesis of the same cast was the better picture every time.
 const SIG4_POOL = 18, SIG4_DEC = 0.05, SIG4_NVAR = 3, SIG4_LEAD = 12;   // the pool (all but the six that fit least) · how much more often a closer painter is drawn · the variants each brings · the lead (whose hand the painting shows most) from the closest twelve
-const SIG4_GCT = 0.7, SIG4_AC = 0.3;                    // the style: dense + tense over this → Genesis; stretches this far apart → Collage
+const SIG4_GCT = 0.7, SIG4_AC = 0.3, SIG4_EMIN = 0.6;   // the style: dense + tense over this → Genesis; stretches this far apart → Collage; a Synthesis only from this much energy on
 // painters whose marks take over any canvas they share (halftone dots, Haring's figures, Kusama's dots): as a guest hand, drawn half as often
 const SIG4_LOUD = {lichtenstein:0.5, pop:0.5, kusama:0.5};
 function _sig4Rng(seed){ let h=seed>>>0; h^=h>>>16; h=Math.imul(h,0x85ebca6b)>>>0; h^=h>>>13; h=Math.imul(h,0xc2b2ae35)>>>0; h^=h>>>16; return ()=>{ h=(h+0x6D2B79F5)>>>0; let t=h; t=Math.imul(t^(t>>>15),t|1); t^=t+Math.imul(t^(t>>>7),t|61); return ((t^(t>>>14))>>>0)/4294967296; }; }
@@ -444,7 +446,7 @@ function computeSongSignature(events, opts){
     const t0=+ev[0].startMs||0, t1=+ev[ev.length-1].startMs||0, win=[];
     if(ev.length>=60 && t1-t0>30000){ for(let i=0;i<10;i++){ const a=t0+(t1-t0)*i/10, b=t0+(t1-t0)*(i+1)/10; const part=ev.filter(c=>(+c.startMs||0)>=a && ((+c.startMs||0)<b || i===9)); if(part.length>=8){ const F=_sig4Feat(part); const wm=_sig4Axes(F.z); if(_audio) for(const q of ['O','F','T','C','W']) wm[q]*=0.5; win.push(wm); } } }
     let contrast=0; if(win.length>=6){ const Es=win.map(w=>w.E).sort((x,y)=>x-y), q=(p)=>Es[Math.round((Es.length-1)*p)]; contrast=q(.85)-q(.15); }
-    const fs0 = (win.length>=6 && contrast>SIG4_AC) ? 'A' : (m.C+m.T>SIG4_GCT) ? 'G' : 'E';
+    const fs0 = (win.length>=6 && contrast>SIG4_AC) ? 'A' : (m.C+m.T>SIG4_GCT) ? 'G' : (m.E>=SIG4_EMIN ? 'E' : 'G');
     const nH = Math.max(2, Math.min(4, 2 + (m.C>0.25 ? 1 : 0) + ((contrast>0.3 || m.T>0.35) ? 1 : 0)));
     const lead=rank[0]; let keys=[lead.k], phs=[lead.v], fs=null, why='solo';
     const FU=_sig4Fusion(m, rank, W.seed, nH);
