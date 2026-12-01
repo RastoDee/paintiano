@@ -2,6 +2,7 @@
 #   • every push to the `android` branch: a debug APK (installable by hand, no secrets) as an artifact
 #   • a commit marked [aab]: the signed release bundle for Google Play (.aab) as an artifact
 #   • a commit marked [play-check] / [play-listing]: Google Play Console through its API (android/play/play.py); [play-upload] with [aab]: the bundle goes to internal testing
+#   • [play-prod]: build 342 prepared in production, not sent to review; [play-send]: prepared changes sent to Google's review (only on the owner's word)
 #   • a commit marked [emu]: the APK is also started in an emulator and screenshots of it are kept as an artifact
 name: Android
 
@@ -16,7 +17,7 @@ concurrency:
 
 jobs:
   play:
-    if: ${{ contains(github.event.head_commit.message, '[play-check]') || contains(github.event.head_commit.message, '[play-listing]') || contains(github.event.head_commit.message, '[play-diag]') || contains(github.event.head_commit.message, '[play-closed]') }}
+    if: ${{ contains(github.event.head_commit.message, '[play-check]') || contains(github.event.head_commit.message, '[play-listing]') || contains(github.event.head_commit.message, '[play-diag]') || contains(github.event.head_commit.message, '[play-closed]') || contains(github.event.head_commit.message, '[play-prod]') || contains(github.event.head_commit.message, '[play-send]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -30,9 +31,11 @@ jobs:
           if echo "$MSG" | grep -q "\[play-listing\]"; then python3 android/play/play.py listing; fi
           if echo "$MSG" | grep -q "\[play-diag\]"; then python3 android/play/play.py diag; exit 0; fi
           if echo "$MSG" | grep -q "\[play-closed\]"; then python3 android/play/play.py closed 9; fi
+          if echo "$MSG" | grep -q "\[play-prod\]"; then python3 android/play/play.py prod 342; fi
+          if echo "$MSG" | grep -q "\[play-send\]"; then python3 android/play/play.py send; fi
           python3 android/play/play.py check
   build:
-    if: ${{ !contains(github.event.head_commit.message, '[play-check]') && !contains(github.event.head_commit.message, '[play-listing]') && !contains(github.event.head_commit.message, '[play-diag]') && !contains(github.event.head_commit.message, '[play-closed]') }}
+    if: ${{ !contains(github.event.head_commit.message, '[play-check]') && !contains(github.event.head_commit.message, '[play-listing]') && !contains(github.event.head_commit.message, '[play-diag]') && !contains(github.event.head_commit.message, '[play-closed]') && !contains(github.event.head_commit.message, '[play-prod]') && !contains(github.event.head_commit.message, '[play-send]') }}
     runs-on: ubuntu-latest
     permissions: { contents: write }
     timeout-minutes: 45

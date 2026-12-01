@@ -3,6 +3,8 @@
   play.py check     what Google has for the app: the tracks, the listings, the products
   play.py listing   the texts, the screenshots, the feature graphic and the icon from android/play → the store listing (all languages)
   play.py upload F  a release bundle (.aab) → the internal testing track
+  play.py prod VC   that bundle → production, prepared but not sent to review
+  play.py send      everything prepared → Google's review
 Every change goes through one "edit", committed at the end; a failure leaves the console as it was."""
 import os, sys, json, time, glob, urllib.request, urllib.error
 import jwt   # pyjwt + cryptography
@@ -113,6 +115,26 @@ def closed(vc):
             s, j = call('POST', API + '/edits', {}); must(s, j, 'edit'); eid = j['id']
     sys.exit(2)
 
+def prod(vc):
+    # the bundle already in the library → the production track, prepared but NOT sent to Google's review (changesNotSentForReview);
+    # sending is a separate step ("send") that is taken only on the owner's word
+    step('edit'); s, j = call('POST', API + '/edits', {}); must(s, j, 'edit'); eid = j['id']
+    step('countries of production'); s, j = call('GET', f'{API}/edits/{eid}/countryAvailability/production'); print(s, json.dumps(j)[:400])
+    step('production release'); s, j = call('PUT', f'{API}/edits/{eid}/tracks/production', {'track': 'production', 'releases': [{'name': f'{VER} ({vc})', 'versionCodes': [str(vc)], 'status': 'completed'}]})
+    print('production', s, '' if s == 200 else json.dumps(j)[:500])
+    if s != 200: call('DELETE', f'{API}/edits/{eid}'); sys.exit(2)
+    step('validate'); s, j = call('POST', f'{API}/edits/{eid}:validate'); print('validate', s, '' if s == 200 else json.dumps(j)[:600])
+    step('commit, not sent for review'); s, j = call('POST', f'{API}/edits/{eid}:commit?changesNotSentForReview=true'); print('commit', s, '' if s == 200 else json.dumps(j)[:600])
+    if s == 200: print('PREPARED: production has', vc, '- not sent to review'); return
+    call('DELETE', f'{API}/edits/{eid}'); print('NOT PREPARED (nothing was sent)'); sys.exit(2)
+
+def send():
+    # all changes prepared earlier go to Google's review (an empty edit committed without changesNotSentForReview)
+    step('edit'); s, j = call('POST', API + '/edits', {}); must(s, j, 'edit'); eid = j['id']
+    step('commit, sent for review'); s, j = call('POST', f'{API}/edits/{eid}:commit'); print('commit', s, '' if s == 200 else json.dumps(j)[:600])
+    if s == 200: print('SENT for review'); return
+    call('DELETE', f'{API}/edits/{eid}'); sys.exit(2)
+
 if __name__ == '__main__':
     m = sys.argv[1] if len(sys.argv) > 1 else 'check'
     if m == 'check': check()
@@ -120,4 +142,6 @@ if __name__ == '__main__':
     elif m == 'upload': upload(sys.argv[2])
     elif m == 'diag': diag()
     elif m == 'closed': closed(sys.argv[2])
+    elif m == 'prod': prod(sys.argv[2])
+    elif m == 'send': send()
     else: print(__doc__); sys.exit(1)
