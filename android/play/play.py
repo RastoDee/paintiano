@@ -11,6 +11,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PKG = os.environ.get('GOOGLE_PLAY_PACKAGE', 'app.paintiano')
 API = 'https://androidpublisher.googleapis.com/androidpublisher/v3/applications/' + PKG
 UP = 'https://androidpublisher.googleapis.com/upload/androidpublisher/v3/applications/' + PKG
+def _ver():
+    # the version name the testers see is the one the app is built with (android/app/build.gradle), so a release is never named after another version
+    import re
+    try: return re.search(r'versionName\s+"([^"]+)"', open(os.path.join(HERE, '..', 'app', 'build.gradle')).read()).group(1)
+    except Exception: return '1.0'
+VER = _ver()
 
 def token():
     sa = json.loads(os.environ['GOOGLE_PLAY_SA_JSON']); now = int(time.time())
@@ -69,7 +75,7 @@ def upload(path):
     for status in ([os.environ['PF_RELEASE_STATUS']] if os.environ.get('PF_RELEASE_STATUS') else ['completed', 'draft']):
         step('edit'); s, j = call('POST', API + '/edits', {}); must(s, j, 'edit'); eid = j['id']
         step('bundle'); s, j = call('POST', f'{UP}/edits/{eid}/bundles?uploadType=media', raw=data, ctype='application/octet-stream'); must(s, j, 'bundle'); vc = j['versionCode']; print('versionCode', vc)
-        step('internal track, ' + status); s, j = call('PUT', f'{API}/edits/{eid}/tracks/internal', {'track': 'internal', 'releases': [{'name': f"1.0 ({vc})", 'versionCodes': [str(vc)], 'status': status}]})
+        step('internal track, ' + status); s, j = call('PUT', f'{API}/edits/{eid}/tracks/internal', {'track': 'internal', 'releases': [{'name': f"{VER} ({vc})", 'versionCodes': [str(vc)], 'status': status}]})
         print('track', s, '' if s == 200 else json.dumps(j)[:300])
         if s != 200: continue
         step('commit'); s, j = call('POST', f'{API}/edits/{eid}:commit'); print('commit', s, '' if s == 200 else json.dumps(j)[:300])
@@ -99,7 +105,7 @@ def closed(vc):
     step('edit'); s, j = call('POST', API + '/edits', {}); must(s, j, 'edit'); eid = j['id']
     notes = [{'language': 'en-US', 'text': 'First test build'}]
     for status in ('completed', 'draft'):
-        s, j = call('PUT', f'{API}/edits/{eid}/tracks/alpha', {'track': 'alpha', 'releases': [{'name': f'1.0 ({vc})', 'versionCodes': [str(vc)], 'status': status, 'releaseNotes': notes}]})
+        s, j = call('PUT', f'{API}/edits/{eid}/tracks/alpha', {'track': 'alpha', 'releases': [{'name': f'{VER} ({vc})', 'versionCodes': [str(vc)], 'status': status, 'releaseNotes': notes}]})
         print('alpha', status, s, '' if s == 200 else json.dumps(j)[:300])
         if s == 200:
             s2, j2 = call('POST', f'{API}/edits/{eid}:commit'); print('commit', s2, '' if s2 == 200 else json.dumps(j2)[:300])
