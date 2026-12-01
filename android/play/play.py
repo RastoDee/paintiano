@@ -166,6 +166,17 @@ def release(vc):
     if s == 200: print('SENT: production has', vc, 'and is with Google for review'); return
     call('DELETE', f'{API}/edits/{eid}'); sys.exit(2)
 
+def shots():
+    # the phone screenshots alone (android/play/screenshots/<lang>/*.jpg) → the store listing of every language; texts, banner and icon stay as they are
+    step('edit'); s, j = call('POST', API + '/edits', {}); must(s, j, 'edit'); eid = j['id']
+    for lang in sorted(os.listdir(os.path.join(HERE, 'screenshots'))):
+        files = sorted(glob.glob(os.path.join(HERE, 'screenshots', lang, '*.jpg')))
+        call('DELETE', f'{API}/edits/{eid}/listings/{lang}/phoneScreenshots')
+        for f in files:
+            s, j = call('POST', f'{UP}/edits/{eid}/listings/{lang}/phoneScreenshots?uploadType=media', raw=open(f, 'rb').read(), ctype='image/jpeg'); must(s, j, f'screenshot {lang} {os.path.basename(f)}')
+        print('screenshots', lang, len(files))
+    step('commit'); s, j = call('POST', f'{API}/edits/{eid}:commit'); must(s, j, 'commit'); print('committed: new screenshots sent to Google')
+
 if __name__ == '__main__':
     m = sys.argv[1] if len(sys.argv) > 1 else 'check'
     if m == 'check': check()
@@ -177,4 +188,5 @@ if __name__ == '__main__':
     elif m == 'send': send()
     elif m == 'probe': probe(sys.argv[2])
     elif m == 'release': release(sys.argv[2])
+    elif m == 'shots': shots()
     else: print(__doc__); sys.exit(1)
