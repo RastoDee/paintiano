@@ -26,9 +26,15 @@ for bg in (j.get('data', []) if st == 200 else []):
     st2, t = call('GET', '/v1/betaGroups/%s/betaTesters?limit=50' % bg['id'])
     for x in (t.get('data', []) if st2 == 200 else []): ids.add(x['id'])
 print('TESTERS_FOUND', len(ids))
-if g and ids:
-    st, j = call('POST', '/v1/betaGroups/%s/relationships/betaTesters' % g['id'], {'data': [{'type': 'betaTesters', 'id': i} for i in ids]})
-    print('TESTERS_ADDED' if st in (200, 204) else 'TESTERS_FAILED %s %s' % (st, errs(j)))
+if g:
+    st, u = call('GET', '/v1/users?limit=50')
+    users = u.get('data', []) if st == 200 else []
+    print('USERS', len(users), st)
+    for x in users:
+        at = x['attributes']
+        st, j = call('POST', '/v1/betaTesters', {'data': {'type': 'betaTesters', 'attributes': {'email': at['username'], 'firstName': at.get('firstName') or 'Tester', 'lastName': at.get('lastName') or '-'},
+                     'relationships': {'betaGroups': {'data': [{'type': 'betaGroups', 'id': g['id']}]}}}})
+        print('TESTER', 'ADDED' if st == 201 else 'FAILED %s %s' % (st, errs(j)[:160]))
 if g:
     st, t = call('GET', '/v1/betaGroups/%s/betaTesters?limit=50' % g['id'])
     print('GROUP_TESTERS', len(t.get('data', [])) if st == 200 else st)
