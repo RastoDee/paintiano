@@ -4806,6 +4806,9 @@ function PaintianoApp() {
   const [stMenuSeen, setStMenuSeen] = useState(()=>{ try{ return localStorage.getItem('paintiano_st_menu_seen')==='1'; }catch(_){ return true; } });
   useEffect(()=>{ if(!navMenuOpen || stMenuSeen) return; setStMenuSeen(true); try{ localStorage.setItem('paintiano_st_menu_seen','1'); }catch(_){} }, [navMenuOpen, stMenuSeen]);
   const t = useCallback((key) => I18N[lang]?.[key] ?? I18N.EN[key] ?? key, [lang]);
+  // "inspired by {artist}" on the exports (Story, video, Web, Print, the poster, a ♥ saved): in the app's language, as the Studio's line says it —
+  // it was English on every export beside the translated palette and ✦ word (Dec 2026). The ref keeps it current inside older callbacks.
+  const _inspBy = (n)=>{ const d=I18N[langRef.current]||I18N.EN; const s=(d && d.inspiredBy) || I18N.EN.inspiredBy || 'inspired by {artist}'; return String(s).replace('{artist}', n); };
   // Bulletproof fallback wrapper: t() returns the key string itself when no
   // translation exists in either the active language or EN, which means
   // `t('foo')||'bar'` keeps `'foo'` (truthy) instead of falling through to
@@ -6482,9 +6485,9 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         cx.fillText(_stageNames('art'), W/2, NY, W-2*M);
       } else if(artKey && STYLE_INSPIRED[artKey]){
         cx.font='italic 600 92px "Cormorant Garamond", serif';
-        cx.fillText('inspired by '+STYLE_INSPIRED[artKey], W/2, NY, W-2*M);
+        cx.fillText(_inspBy(STYLE_INSPIRED[artKey]), W/2, NY, W-2*M);
       }
-      if(_sig){ cx.font='600 40px Outfit, sans-serif'; cx.fillStyle='rgba(226,196,119,.95)'; cx.fillText('\u2726  S I G N A T U R E', W/2, NY-118); cx.fillStyle=GOLD; }
+      if(_sig){ cx.font='600 40px Outfit, sans-serif'; cx.fillStyle='rgba(226,196,119,.95)'; cx.fillText('\u2726  '+String((SIG_I18N[langRef.current]||SIG_I18N.EN).label).toUpperCase().split('').join(' '), W/2, NY-118); cx.fillStyle=GOLD; }
       // the footer row
       const rowTop=AY+AH+110, QS=250;
       cx.textAlign='left'; cx.fillStyle=GOLD;
@@ -8469,7 +8472,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     const _kd=_keyD(pc.chords);   // in C, coloured in its key (see _keyD)
     const lead = fv.keys ? fv.keys[0] : (fv.style||null);
     const key = fv.style || 'mosaic', bare = (key==='mosaic' || key==='notes' || key==='raffel');
-    const insp0 = fv.keys ? fv.keys.map(_painterLabel).join(' × ') : (bare ? STYLE_INSPIRED[key] : ('inspired by '+STYLE_INSPIRED[key]));
+    const insp0 = fv.keys ? fv.keys.map(_painterLabel).join(' × ') : (bare ? STYLE_INSPIRED[key] : _inspBy(STYLE_INSPIRED[key]));
     return {
       pcRealW: _pcWeights(pc.chords), gcReal: _gcMake(fv.mode, fv.tone, fv.pal, fv.ks),   // the colours strip: the real notes
       chords: _keyNorm(pc.chords, _kd), grid: lay.g, effectiveStyle: lead, shuffleStyle: null, pollockSessionSeed: fv.seed>>>0,
@@ -15685,7 +15688,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     try{
       if(imgPlayModeRef.current==='compose') return (t('imgCompose')!=='imgCompose' ? t('imgCompose') : 'AI compose');
       if(!imgComposer) return '';
-      const l0 = composerStage.length ? _stageNames('comp') : `inspired by ${COMPOSER_INSPIRED[imgComposer]||imgComposer}`;
+      const l0 = composerStage.length ? _stageNames('comp') : _inspBy(COMPOSER_INSPIRED[imgComposer]||imgComposer);
       return imgSigActiveRef.current ? ('\u2726 '+_sigT('label')+' \u00b7 '+l0) : l0;
     }catch(_){ return ''; }
   };
@@ -15992,7 +15995,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
           const _tt=String((compositionName||'').trim() || (info && info.title) || '').trim();
           const _sp=_tt.split(/\s+[\u2014\u2013-]\s+/); const _title=_sp[0]||''; const _comp=_sp.length>1 ? _sp.slice(1).join(' \u2013 ') : '';
           const _insp=(X.insp!==undefined) ? X.insp : (viewMode==='image') ? _imgInspLabel() : (()=>{ const k=effectiveStyle || (shuffleStyle && shuffleStyle!=='mosaic' ? shuffleStyle : 'mosaic'); const bare=(k==='mosaic'||k==='notes'||k==='raffel');
-            const l0=(painterStage.length && !favView) ? _stageNames('art') : (STYLE_INSPIRED[k] ? (bare ? STYLE_INSPIRED[k] : `inspired by ${STYLE_INSPIRED[k]}`) : '');
+            const l0=(painterStage.length && !favView) ? _stageNames('art') : (STYLE_INSPIRED[k] ? (bare ? STYLE_INSPIRED[k] : _inspBy(STYLE_INSPIRED[k])) : '');
             return (l0 && sigActiveRef.current) ? ('\u2726 '+_sigT('label')+' \u00b7 '+l0) : l0; })();
           try{ await document.fonts.load('italic 600 64px "Cormorant Garamond"'); await document.fonts.load('500 32px "Outfit"'); }catch(_){}
           const _palNm=_PAL_KEYS.test(mode||'') ? _palCap(t(mode)) : '';
@@ -16087,7 +16090,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         const _inspLabel0 = (_inspKey && painterStage.length)
           ? _stageNames('art')
           : _inspKey
-          ? (_inspBare ? STYLE_INSPIRED[_inspKey] : `inspired by ${STYLE_INSPIRED[_inspKey]}`)
+          ? (_inspBare ? STYLE_INSPIRED[_inspKey] : _inspBy(STYLE_INSPIRED[_inspKey]))
           : null;
         const _inspLabel = (X.insp!==undefined) ? X.insp : imageModeStory ? (_imgInspLabel() || null) : ((_inspLabel0 && sigActiveRef.current) ? ('✦ '+_sigT('label')+' · '+_inspLabel0) : _inspLabel0);
         const INSPIRED_BAR_H = _inspLabel ? 90 : 0;
