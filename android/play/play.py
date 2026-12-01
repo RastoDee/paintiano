@@ -135,6 +135,17 @@ def send():
     if s == 200: print('SENT for review'); return
     call('DELETE', f'{API}/edits/{eid}'); sys.exit(2)
 
+def probe(vc):
+    # read-only: may the service account release to production? (every edit is deleted, nothing is committed)
+    step('A: empty edit, validate'); s, j = call('POST', API + '/edits', {}); must(s, j, 'edit'); eid = j['id']
+    s, j = call('POST', f'{API}/edits/{eid}:validate'); print('A validate', s, '' if s == 200 else json.dumps(j)[:300]); call('DELETE', f'{API}/edits/{eid}')
+    step('B: internal release, validate'); s, j = call('POST', API + '/edits', {}); must(s, j, 'edit'); eid = j['id']
+    s, j = call('PUT', f'{API}/edits/{eid}/tracks/internal', {'track': 'internal', 'releases': [{'name': f'{VER} ({vc})', 'versionCodes': [str(vc)], 'status': 'completed'}]}); print('B put', s)
+    s, j = call('POST', f'{API}/edits/{eid}:validate'); print('B validate', s, '' if s == 200 else json.dumps(j)[:300]); call('DELETE', f'{API}/edits/{eid}')
+    step('C: production release, validate'); s, j = call('POST', API + '/edits', {}); must(s, j, 'edit'); eid = j['id']
+    s, j = call('PUT', f'{API}/edits/{eid}/tracks/production', {'track': 'production', 'releases': [{'name': f'{VER} ({vc})', 'versionCodes': [str(vc)], 'status': 'completed'}]}); print('C put', s)
+    s, j = call('POST', f'{API}/edits/{eid}:validate'); print('C validate', s, '' if s == 200 else json.dumps(j)[:300]); call('DELETE', f'{API}/edits/{eid}')
+
 if __name__ == '__main__':
     m = sys.argv[1] if len(sys.argv) > 1 else 'check'
     if m == 'check': check()
@@ -144,4 +155,5 @@ if __name__ == '__main__':
     elif m == 'closed': closed(sys.argv[2])
     elif m == 'prod': prod(sys.argv[2])
     elif m == 'send': send()
+    elif m == 'probe': probe(sys.argv[2])
     else: print(__doc__); sys.exit(1)
