@@ -54,6 +54,12 @@ def check():
     call('DELETE', f'{API}/edits/{eid}')
     step('one-time products'); s, j = call('GET', f'{API}/oneTimeProducts'); print(s, [(p.get('productId'), [o.get('state') for o in p.get('purchaseOptions', [])]) for p in j.get('oneTimeProducts', [])] if s == 200 else json.dumps(j)[:300])
     step('voided purchases'); s, j = call('GET', f'{API}/purchases/voidedpurchases?type=0'); print(s, json.dumps(j)[:200])
+    step('public store page')
+    try:
+        with urllib.request.urlopen(urllib.request.Request(f'https://play.google.com/store/apps/details?id={PKG}&hl=en', headers={'User-Agent': 'Mozilla/5.0'}), timeout=60) as r: code = r.status
+    except urllib.error.HTTPError as e: code = e.code
+    except Exception as e: code = 'error ' + str(e)[:80]
+    print('PUBLIC PAGE', code, '(200 = Paintiano is public in Google Play, 404 = not yet)')
 
 def listing():
     step('edit'); s, j = call('POST', API + '/edits', {}); must(s, j, 'edit'); eid = j['id']
