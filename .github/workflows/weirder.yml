@@ -21,8 +21,10 @@ jobs:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          MSG: ${{ github.event.head_commit.message }}
         run: |
           pip install --quiet pyjwt cryptography
+          if echo "$MSG" | grep -q "\[testers\]"; then python3 weirder/asc_testers.py; fi
           python3 weirder/asc_bundle.py
 
   testflight:
