@@ -6703,7 +6703,9 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   const _sent = (s) => {
     if (!s || typeof s !== 'string') return s;
     const lower = s.toLocaleLowerCase(lang === 'sk' ? 'sk' : lang === 'zh' || lang === 'zhTW' ? 'zh' : 'en');
-    return lower.charAt(0).toLocaleUpperCase(lang === 'sk' ? 'sk' : lang === 'zh' || lang === 'zhTW' ? 'zh' : 'en') + lower.slice(1);
+    // the first letter, not the first character: Spanish opens a question with ¿ (and ¡) — "¿cómo te sientes?" stayed lower case (Dec 2026)
+    const i = Math.max(0, lower.search(/\p{L}/u));
+    return lower.slice(0, i) + lower.charAt(i).toLocaleUpperCase(lang === 'sk' ? 'sk' : lang === 'zh' || lang === 'zhTW' ? 'zh' : 'en') + lower.slice(i + 1);
   };
   // Strip leading icon glyphs/emoji from i18n strings before rendering as
   // picker/mood titles. Several translations have icons baked in (e.g.
