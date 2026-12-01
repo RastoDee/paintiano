@@ -5,6 +5,7 @@
   play.py upload F  a release bundle (.aab) → the internal testing track
   play.py prod VC   that bundle → production, prepared but not sent to review
   play.py send      everything prepared → Google's review
+  play.py release VC  that bundle → production and Google's review at once (only on the owner's word)
 Every change goes through one "edit", committed at the end; a failure leaves the console as it was."""
 import os, sys, json, time, glob, urllib.request, urllib.error
 import jwt   # pyjwt + cryptography
@@ -146,6 +147,19 @@ def probe(vc):
     s, j = call('PUT', f'{API}/edits/{eid}/tracks/production', {'track': 'production', 'releases': [{'name': f'{VER} ({vc})', 'versionCodes': [str(vc)], 'status': 'completed'}]}); print('C put', s)
     s, j = call('POST', f'{API}/edits/{eid}:validate'); print('C validate', s, '' if s == 200 else json.dumps(j)[:300]); call('DELETE', f'{API}/edits/{eid}')
 
+def release(vc):
+    # the bundle already in the library → production, rolled out to everyone once Google approves it;
+    # this app's changes go to Google's review at once on commit, so this runs only on the owner's word
+    step('edit'); s, j = call('POST', API + '/edits', {}); must(s, j, 'edit'); eid = j['id']
+    step('production release'); s, j = call('PUT', f'{API}/edits/{eid}/tracks/production', {'track': 'production', 'releases': [{'name': f'{VER} ({vc})', 'versionCodes': [str(vc)], 'status': 'completed'}]})
+    print('production', s, '' if s == 200 else json.dumps(j)[:500])
+    if s != 200: call('DELETE', f'{API}/edits/{eid}'); sys.exit(2)
+    step('validate'); s, j = call('POST', f'{API}/edits/{eid}:validate'); print('validate', s, '' if s == 200 else json.dumps(j)[:600])
+    if s != 200: call('DELETE', f'{API}/edits/{eid}'); sys.exit(2)
+    step('commit, sent for review'); s, j = call('POST', f'{API}/edits/{eid}:commit'); print('commit', s, '' if s == 200 else json.dumps(j)[:600])
+    if s == 200: print('SENT: production has', vc, 'and is with Google for review'); return
+    call('DELETE', f'{API}/edits/{eid}'); sys.exit(2)
+
 if __name__ == '__main__':
     m = sys.argv[1] if len(sys.argv) > 1 else 'check'
     if m == 'check': check()
@@ -156,4 +170,5 @@ if __name__ == '__main__':
     elif m == 'prod': prod(sys.argv[2])
     elif m == 'send': send()
     elif m == 'probe': probe(sys.argv[2])
+    elif m == 'release': release(sys.argv[2])
     else: print(__doc__); sys.exit(1)
