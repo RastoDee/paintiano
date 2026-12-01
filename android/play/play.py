@@ -64,10 +64,17 @@ def listing():
     step('commit'); s, j = call('POST', f'{API}/edits/{eid}:commit'); must(s, j, 'commit'); print('committed')
 
 def upload(path):
-    step('edit'); s, j = call('POST', API + '/edits', {}); must(s, j, 'edit'); eid = j['id']
-    step('bundle'); s, j = call('POST', f'{UP}/edits/{eid}/bundles?uploadType=media', raw=open(path, 'rb').read(), ctype='application/octet-stream'); must(s, j, 'bundle'); vc = j['versionCode']; print('versionCode', vc)
-    step('internal track'); s, j = call('PUT', f'{API}/edits/{eid}/tracks/internal', {'track': 'internal', 'releases': [{'name': f"1.0 ({vc})", 'versionCodes': [str(vc)], 'status': os.environ.get('PF_RELEASE_STATUS', 'draft')}]}); must(s, j, 'track')
-    step('commit'); s, j = call('POST', f'{API}/edits/{eid}:commit'); must(s, j, 'commit'); print('committed: internal testing has', vc)
+    # the bundle → a release on the internal testing track; rolled out to the testers at once ('completed'), as a draft only if Google refuses that
+    data = open(path, 'rb').read()
+    for status in ([os.environ['PF_RELEASE_STATUS']] if os.environ.get('PF_RELEASE_STATUS') else ['completed', 'draft']):
+        step('edit'); s, j = call('POST', API + '/edits', {}); must(s, j, 'edit'); eid = j['id']
+        step('bundle'); s, j = call('POST', f'{UP}/edits/{eid}/bundles?uploadType=media', raw=data, ctype='application/octet-stream'); must(s, j, 'bundle'); vc = j['versionCode']; print('versionCode', vc)
+        step('internal track, ' + status); s, j = call('PUT', f'{API}/edits/{eid}/tracks/internal', {'track': 'internal', 'releases': [{'name': f"1.0 ({vc})", 'versionCodes': [str(vc)], 'status': status}]})
+        print('track', s, '' if s == 200 else json.dumps(j)[:300])
+        if s != 200: continue
+        step('commit'); s, j = call('POST', f'{API}/edits/{eid}:commit'); print('commit', s, '' if s == 200 else json.dumps(j)[:300])
+        if s == 200: print('committed: internal testing has', vc, 'as', status); return
+    sys.exit(2)
 
 def diag():
     def try_commit(eid, label):
