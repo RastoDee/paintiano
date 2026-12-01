@@ -31278,6 +31278,8 @@ function _fuSeedOf(keys, seed){
   for(const p of [G.__PAINT_FU_PHS, G.__PAINT_SIG_PHS]){ if(p && p.keys && p.keys.join()===j) return (p.sd!=null) ? (p.sd>>>0) : seed; }
   return seed;
 }
+// A Signature hung anew here needs its cover made anew: the music sheet shows public/studio/p<i>.webp, a picture of this very painting (the test
+// preview paints the eleven, 264×352 from them). check-paintiano.js refuses a build whose covers were made for other Signatures (sig-covers.json).
 const SIG_CURATED = {
   [SAMPLE_MIDI_NAME]:                {keys:['gold','spiral'], ph:3, phs:[3,1], mode:'harmony', fs:'A', rv:7, sd:0},   // Liebestraum: Klimt × af Klint, a Collage — the two he hung in Oct 2026, cut from their own paintings now
   [SAMPLE_MIDI_NAME_2]:              {keys:['kandinsky','pollock','pop'], ph:1, phs:[1,0,1], mode:'kontra', fs:'G', rv:7, sd:0},   // Bumble-Bee: Kandinsky × Pollock × Haring, a Genesis (1 Dec 2026: his change — it was their Synthesis for a night; before that Bauhaus × Riley × Vasarely)

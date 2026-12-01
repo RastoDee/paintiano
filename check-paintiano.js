@@ -167,6 +167,25 @@ function mixIssues() {
 
 // ── run ───────────────────────────────────────────────────────────────────
 let failed = 0;
+// The music sheet's covers (public/studio/p<i>.webp) are pictures of the built-in pieces' ✦ Signatures: each is made for one hung Signature.
+// 1 Dec 2026: the eleven Signatures were hung anew and the covers stayed the old paintings. sig-covers.json holds the Signature each cover was made
+// for; after re-making the covers (the test preview paints them, see the note at SIG_CURATED) run:  node check-paintiano.js --covers-made
+function sigPins() {
+  const s = read('05-main.jsx'); const a = s.indexOf('const SIG_CURATED = {'); const b = s.indexOf('\n};', a);
+  if (a < 0 || b < 0) return null;
+  return s.slice(a, b).split('\n').map((l) => (l.match(/^\s*\[(SAMPLE_MIDI_NAME\w*)\]:\s*(\{.*?\}),/) || []).slice(1)).filter((m) => m.length === 2).map((m) => m[0] + ' ' + m[1].replace(/\s+/g, ''));
+}
+function coverIssues() {
+  const pins = sigPins(); const out = [];
+  if (!pins || pins.length !== 11) return ['SIG_CURATED was not found as eleven lines'];
+  let made = null; try { made = JSON.parse(fs.readFileSync('sig-covers.json', 'utf8')); } catch (e) { return ['sig-covers.json is missing or unreadable']; }
+  pins.forEach((p, i) => {
+    if (!fs.existsSync(path.join('public', 'studio', 'p' + i + '.webp'))) out.push(`public/studio/p${i}.webp is missing`);
+    else if (made[i] !== p) out.push(`public/studio/p${i}.webp was made for another Signature than the one hung now (${p.split(' ')[0]}) — re-make it, then: node check-paintiano.js --covers-made`);
+  });
+  return out;
+}
+if (process.argv.includes('--covers-made')) { fs.writeFileSync('sig-covers.json', JSON.stringify(sigPins(), null, 1) + '\n'); console.log('sig-covers.json written'); process.exit(0); }
 const has = (src, p) => (p instanceof RegExp ? p.test(src) : src.includes(p));
 for (const g of GUARDS) {
   const src = read(g.file);
@@ -188,6 +207,9 @@ else console.log('✓ rosters         painters and composers agree everywhere (0
 const mix = mixIssues();
 if (mix.length) { failed++; console.error('✖ colour'); mix.forEach((x) => console.error('     ' + x)); }
 else console.log('✓ colour          a mixed stretch keeps its colour in every palette (Rothko, Bauhaus)');
+const covers = coverIssues();
+if (covers.length) { failed++; console.error('✖ covers'); covers.forEach((x) => console.error('     ' + x)); }
+else console.log("✓ covers          the music sheet's covers were made for the Signatures hung now");
 const shape = shapeIssues();
 if (shape.length) { failed++; shape.forEach((x) => console.error('✖ shape           ' + x)); }
 else console.log('✓ shape           bracket balance and line endings as known');
