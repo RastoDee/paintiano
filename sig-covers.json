@@ -1,0 +1,13 @@
+[
+ "SAMPLE_MIDI_NAME {keys:['gold','spiral'],ph:3,phs:[3,1],mode:'harmony',fs:'A',rv:7,sd:0}",
+ "SAMPLE_MIDI_NAME_2 {keys:['kandinsky','pollock','pop'],ph:1,phs:[1,0,1],mode:'kontra',fs:'G',rv:7,sd:0}",
+ "SAMPLE_MIDI_NAME_3 {keys:['pollock','picasso','kandinsky'],ph:0,phs:[0,3,0],mode:'spectral',fs:'A',rv:7,sd:0}",
+ "SAMPLE_MIDI_NAME_CLAIRDELUNE {keys:['bloom','matisse','delaunay'],ph:0,phs:[0,1,0],mode:'spectral',fs:'A',rv:7,sd:0}",
+ "SAMPLE_MIDI_NAME_GYMNOPEDIE {keys:['rothko','raffel'],ph:0,phs:[0,0],mode:'phi',fs:'G',rv:7,sd:0}",
+ "SAMPLE_MIDI_NAME_FURELISE {keys:['kandinsky','pop','kusama'],ph:1,phs:[1,1,4],mode:'kontra',fs:'G',rv:7,sd:0}",
+ "SAMPLE_MIDI_NAME_ENTERTAINER {keys:['pop','pollock','bauhaus','kandinsky'],ph:3,phs:[3,6,7,2],mode:'harmony',fs:'A',rv:7,sd:0}",
+ "SAMPLE_MIDI_NAME_TOCCATA {keys:['arcs','kandinsky','mitchell'],ph:7,phs:[7,4,1],mode:'kontra',fs:'A',rv:7,sd:0}",
+ "SAMPLE_MIDI_NAME_FANTAISIE {keys:['kandinsky','pop','pollock'],ph:4,phs:[4,1,3],mode:'spectral',fs:'E',rv:7,sd:0}",
+ "SAMPLE_MIDI_NAME_PROMENADE {keys:['bulge','spiral','hokusai','mondrian'],ph:2,phs:[2,0,0,1],mode:'phi',fs:'A',rv:7,sd:0}",
+ "SAMPLE_MIDI_NAME_FIFTH {keys:['pollock','kandinsky','picasso'],ph:0,phs:[0,1,0],mode:'spectral',fs:'G',rv:7,sd:0}"
+]
