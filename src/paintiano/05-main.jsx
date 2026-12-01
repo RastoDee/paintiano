@@ -104,7 +104,7 @@ function _fuSeedOf(keys, seed){
 }
 const SIG_CURATED = {
   [SAMPLE_MIDI_NAME]:                {keys:['gold','spiral'], ph:3, phs:[3,1], mode:'harmony', fs:'A', rv:7, sd:0},   // Liebestraum: Klimt × af Klint, a Collage — the two he hung in Oct 2026, cut from their own paintings now
-  [SAMPLE_MIDI_NAME_2]:              {keys:['kandinsky','pollock','pop'], ph:1, phs:[1,0,1], mode:'kontra', fs:'E', rv:7, sd:0},   // Bumble-Bee: Kandinsky × Pollock × Haring, a Synthesis (was Bauhaus × Riley × Vasarely)
+  [SAMPLE_MIDI_NAME_2]:              {keys:['kandinsky','pollock','pop'], ph:1, phs:[1,0,1], mode:'kontra', fs:'G', rv:7, sd:0},   // Bumble-Bee: Kandinsky × Pollock × Haring, a Genesis (1 Dec 2026: his change — it was their Synthesis for a night; before that Bauhaus × Riley × Vasarely)
   [SAMPLE_MIDI_NAME_3]:              {keys:['pollock','picasso','kandinsky'], ph:0, phs:[0,3,0], mode:'spectral', fs:'A', rv:7, sd:0},   // the Mountain King: Pollock × Picasso × Kandinsky, a Collage (was Delaunay × Kandinsky)
   [SAMPLE_MIDI_NAME_CLAIRDELUNE]:    {keys:['bloom','matisse','delaunay'], ph:0, phs:[0,1,0], mode:'spectral', fs:'A', rv:7, sd:0},   // Clair de lune: Sam Francis × Matisse × Delaunay, a Collage (the computed one, hung)
   [SAMPLE_MIDI_NAME_GYMNOPEDIE]:     {keys:['rothko','raffel'], ph:0, phs:[0,0], mode:'phi', fs:'G', rv:7, sd:0},   // Gymnopédie: Rothko × RafFel, a Genesis
