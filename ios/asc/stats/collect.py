@@ -192,4 +192,6 @@ pub = serialization.load_pem_public_key(open(os.path.join(HERE, 'pub.pem'), 'rb'
 key = AESGCM.generate_key(256); nonce = os.urandom(12); ct = AESGCM(key).encrypt(nonce, json.dumps(OUT, separators=(',', ':')).encode(), None)
 ek = pub.encrypt(key, padding.OAEP(mgf=padding.MGF1(hashes.SHA256()), algorithm=hashes.SHA256(), label=None))
 blob = base64.b64encode(json.dumps({'k': base64.b64encode(ek).decode(), 'n': base64.b64encode(nonce).decode(), 'c': base64.b64encode(ct).decode()}).encode()).decode()
-print('\nPFSTATS-BEGIN'); [print(blob[i:i + 4000]) for i in range(0, len(blob), 4000)]; print('PFSTATS-END')
+# In groups of three: the log masks secrets and run inputs (4+ characters), and a chance match inside the blob would break it.
+spaced = ' '.join(blob[i:i + 3] for i in range(0, len(blob), 3))
+print('\nPFSTATS-BEGIN'); [print(spaced[i:i + 3200]) for i in range(0, len(spaced), 3200)]; print('PFSTATS-END')
