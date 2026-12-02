@@ -1,5 +1,3 @@
-Novedades de la versión 1.4.1
-• Las fusiones son más ricas: Collage, Síntesis y Génesis pintan cuadros más llenos y con más color.
-• Firma: cada pieza incluida tiene una nueva pintura-firma.
-• Los puntos sobre el título muestran las variantes de un pintor; las de Pro están marcadas.
-• En el Estudio, desliza hacia arriba para otro pintor.
+Novedades de la versión 1.4.2
+• Comparte en tu idioma: «inspirado en …» y la ✦ Firma en Stories, videos, pósters e imágenes para web o impresión aparecen ahora en el idioma de la app.
+• Pequeñas correcciones de texto.

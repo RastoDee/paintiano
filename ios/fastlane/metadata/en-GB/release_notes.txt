@@ -1,5 +1,3 @@
-New in 1.4.1
-• Fusions are richer: Collage, Synthesis and Genesis paint fuller, more colourful pictures.
-• Signature: every built-in piece has a new signature painting.
-• Dots above the title show a painter's variants; Pro variants are marked.
-• In the Studio, swipe up for another painter.
+New in 1.4.2
+• Sharing speaks your language: “inspired by …” and the ✦ Signature line on Stories, videos, posters and web or print images now follow the app's language.
+• Small text fixes.

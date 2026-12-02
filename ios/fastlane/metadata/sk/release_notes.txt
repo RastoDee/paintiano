@@ -1,5 +1,3 @@
-Novinky vo verzii 1.4.1
-• Fúzie sú bohatšie: Koláž, Syntéza a Genéza maľujú plnšie a farebnejšie obrazy.
-• Signatúra: každá vstavaná skladba má nový signatúrny obraz.
-• Bodky nad názvom ukazujú varianty maliara; varianty z Pro sú označené.
-• V Štúdiu potiahni hore a príde ďalší maliar.
+Novinky vo verzii 1.4.2
+• Zdieľanie v tvojom jazyku: „inšpirované …“ a ✦ Signatúra na Story, videu, plagáte a obrázku na web či tlač sú teraz v jazyku appky.
+• Drobné opravy textov.

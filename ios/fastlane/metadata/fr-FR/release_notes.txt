@@ -1,5 +1,3 @@
-Nouveautés de la version 1.4.1
-• Les fusions sont plus riches : Collage, Synthèse et Genèse peignent des tableaux plus pleins et plus colorés.
-• Signature : chaque morceau intégré a une nouvelle peinture-signature.
-• Des points au-dessus du titre montrent les variantes d’un peintre ; celles de Pro sont marquées.
-• Dans le Studio, glisse vers le haut pour un autre peintre.
+Nouveautés de la version 1.4.2
+• Le partage parle ta langue : « inspiré par … » et la ✦ Signature sur les Stories, vidéos, affiches et images pour le web ou l'impression suivent désormais la langue de l'app.
+• Petites corrections de texte.
