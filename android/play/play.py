@@ -167,7 +167,7 @@ def release(vc):
     call('DELETE', f'{API}/edits/{eid}'); sys.exit(2)
 
 def shots():
-    # the phone screenshots alone (android/play/screenshots/<lang>/*.jpg) → the store listing of every language; texts, banner and icon stay as they are
+    # the phone screenshots (android/play/screenshots/<lang>/*.jpg) and the banner (android/play/banner/<lang>.png, if there) → the store listing of every language; texts and icon stay as they are
     step('edit'); s, j = call('POST', API + '/edits', {}); must(s, j, 'edit'); eid = j['id']
     for lang in sorted(os.listdir(os.path.join(HERE, 'screenshots'))):
         files = sorted(glob.glob(os.path.join(HERE, 'screenshots', lang, '*.jpg')))
@@ -175,6 +175,11 @@ def shots():
         for f in files:
             s, j = call('POST', f'{UP}/edits/{eid}/listings/{lang}/phoneScreenshots?uploadType=media', raw=open(f, 'rb').read(), ctype='image/jpeg'); must(s, j, f'screenshot {lang} {os.path.basename(f)}')
         print('screenshots', lang, len(files))
+        fg = os.path.join(HERE, 'banner', lang + '.png')                    # the feature graphic (1024×500), when one is kept for this language
+        if os.path.exists(fg):
+            call('DELETE', f'{API}/edits/{eid}/listings/{lang}/featureGraphic')
+            s, j = call('POST', f'{UP}/edits/{eid}/listings/{lang}/featureGraphic?uploadType=media', raw=open(fg, 'rb').read(), ctype='image/png'); must(s, j, f'banner {lang}')
+            print('banner', lang)
     step('commit'); s, j = call('POST', f'{API}/edits/{eid}:commit'); must(s, j, 'commit'); print('committed: new screenshots sent to Google')
 
 if __name__ == '__main__':
