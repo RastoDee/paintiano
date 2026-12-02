@@ -34,7 +34,7 @@ jobs:
           if echo "$MSG" | grep -q "\[play-prod\]"; then python3 android/play/play.py prod 342; fi
           if echo "$MSG" | grep -q "\[play-send\]"; then python3 android/play/play.py send; fi
           if echo "$MSG" | grep -q "\[play-probe\]"; then python3 android/play/play.py probe 342; exit 0; fi
-          if echo "$MSG" | grep -q "\[play-release\]"; then python3 android/play/play.py release 342; fi
+          if echo "$MSG" | grep -q "\[play-release\]"; then VC=$(echo "$MSG" | grep -o "\[vc:[0-9]*\]" | tr -dc 0-9); [ -n "$VC" ] || { echo "no [vc:N] in the commit message"; exit 1; }; python3 android/play/play.py release "$VC"; fi
           if echo "$MSG" | grep -q "\[play-shots\]"; then python3 android/play/play.py shots; fi
           python3 android/play/play.py check
   build:
