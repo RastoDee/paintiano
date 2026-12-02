@@ -1,3 +1,3 @@
 Nouveautés de la version 1.4.2
-• Le partage parle ta langue : « inspiré par … » et la ✦ Signature sur les Stories, vidéos, affiches et images pour le web ou l'impression suivent désormais la langue de l'app.
+• Le partage parle ta langue : « inspiré par … » et la Signature sur les Stories, vidéos, affiches et images pour le web ou l'impression suivent désormais la langue de l'app.
 • Petites corrections de texte.
