@@ -7,6 +7,13 @@ import os, sys, io, csv, json, gzip, base64, time, datetime, urllib.request, url
 from collections import defaultdict
 HERE = os.path.dirname(os.path.abspath(__file__))
 exec(compile(open(os.path.join(HERE, '..', 'asc.py'), encoding='utf-8').read().split("\nNOTES = {")[0], 'asc_head', 'exec'))
+# This run's inputs come from the event file, not from env, so the log never shows them.
+try: _INPUTS = (json.load(open(os.environ['GITHUB_EVENT_PATH'])) or {}).get('inputs') or {}
+except Exception: _INPUTS = {}
+for _k, _env in (('play_bucket', 'PLAY_BUCKET'), ('asc_vendor', 'ASC_VENDOR')):
+    _v = str(_INPUTS.get(_k) or '').strip()
+    if _v: os.environ[_env] = _v
+    if os.environ.get(_env): print('::add-mask::' + os.environ[_env])
 OUT = {'generated': datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ'), 'app_store': {}, 'google_play': {}}
 
 def fetch(url, headers=None):
@@ -101,6 +108,41 @@ def app_store():
     A['territories'] = dict(sorted(terr.items(), key=lambda kv: -kv[1])[:40]); A['impression_sources'] = dict(src); A['download_sources'] = dict(dsrc)
     print('App Store days', len(days), 'engagement instances', len(rows['engagement']), 'download instances', len(rows['downloads']), 'purchase instances', len(rows['purchases']))
 
+# ── App Store: Sales and Trends (daily units: first downloads, redownloads, updates, in-app purchases) ──
+def asc_gz(path):
+    req = urllib.request.Request(BASE + path, headers={'Authorization': 'Bearer ' + token(), 'Accept': 'application/a-gzip'})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r: return r.status, r.read()
+    except urllib.error.HTTPError as e: return e.code, e.read()
+
+def app_store_sales():
+    A = OUT['app_store']; vendor = os.environ.get('ASC_VENDOR', '').strip()
+    if not vendor: print('App Store sales: no vendor number given yet'); A['sales_error'] = 'no vendor'; return
+    step('App Store: sales reports')
+    daily = defaultdict(lambda: defaultdict(int)); terr = defaultdict(int); kinds = set(); found = 0; errors = defaultdict(int)
+    today = datetime.datetime.utcnow().date()
+    for back in range(1, 96):
+        day = (today - datetime.timedelta(days=back)).isoformat()
+        q = urllib.parse.urlencode({'filter[frequency]': 'DAILY', 'filter[reportDate]': day, 'filter[reportSubType]': 'SUMMARY',
+                                    'filter[reportType]': 'SALES', 'filter[vendorNumber]': vendor, 'filter[version]': '1_1'})
+        s, raw = asc_gz('/v1/salesReports?' + q)
+        if s == 404: continue                      # no sales that day, or not ready yet
+        if s != 200:
+            errors[s] += 1
+            if s in (401, 403): break
+            continue
+        found += 1
+        for x in table(raw):
+            t = (x.get('Product Type Identifier') or '').strip(); u = num(x.get('Units')); kinds.add(t)
+            if t in ('1', '1F', '1T'): daily[day]['downloads'] += u; terr[(day, (x.get('Country Code') or '?').strip())] += u
+            elif t in ('3', '3F', '3T'): daily[day]['redownloads'] += u
+            elif t in ('7', '7F', '7T'): daily[day]['updates'] += u
+            elif t.startswith('IA'): daily[day]['iap'] += u
+    A['sales_daily'] = [{'date': d, **v} for d, v in sorted(daily.items())]
+    A['sales_territory_daily'] = [{'date': d, 'territory': c, 'downloads': n} for (d, c), n in sorted(terr.items()) if n]
+    if errors: A['sales_error'] = 'http ' + ','.join(str(k) for k in sorted(errors))
+    print('App Store sales: days with a report', found, 'errors', sorted(errors), 'product types', sorted(kinds))
+
 # ── Google Play: the monthly CSV reports in the developer's Cloud Storage bucket ──
 def google_play():
     G = OUT['google_play']; bucket = os.environ.get('PLAY_BUCKET', '').strip().replace('gs://', '').strip('/').split('/')[0]
@@ -135,9 +177,12 @@ def google_play():
     G['country_daily'] = [{'date': d, 'country': c, 'installs': n} for (d, c), n in sorted(cday.items()) if n]
     print('Google Play days', len(G['daily']))
 
-for part in (app_store, google_play):
+for part in (app_store, app_store_sales, google_play):
     try: part()
-    except Exception as e: print(part.__name__, 'failed', type(e).__name__, str(e)[:160]); OUT[part.__name__]['error'] = type(e).__name__
+    except Exception as e:
+        print(part.__name__, 'failed', type(e).__name__, str(e)[:160])
+        if part is app_store_sales: OUT['app_store']['sales_error'] = type(e).__name__
+        else: OUT[part.__name__]['error'] = type(e).__name__
 
 # ── encrypted out ──
 from cryptography.hazmat.primitives import serialization, hashes

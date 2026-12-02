@@ -1,6 +1,7 @@
 # The owner's private dashboard: Paintiano's App Store and Google Play numbers, collected and printed ENCRYPTED
 # (only the dashboard's private key opens them). Started by Claude once a day, or by hand ("Run workflow" on the ios branch).
 # Changes nothing in the stores, except asking App Store Connect once to prepare its analytics reports.
+# The run's inputs (reports bucket, vendor number) are read by collect.py from the event file, so they never show in the log.
 name: Store stats
 
 on:
@@ -8,6 +9,10 @@ on:
     inputs:
       play_bucket:
         description: 'Google Play reports bucket (pubsite_prod_rev_…), optional'
+        required: false
+        default: ''
+      asc_vendor:
+        description: 'App Store Connect vendor number (Sales and Trends), optional'
         required: false
         default: ''
   push:
@@ -30,7 +35,6 @@ jobs:
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
           GOOGLE_PLAY_SA_JSON: ${{ secrets.GOOGLE_PLAY_SA_JSON }}
-          PLAY_BUCKET: ${{ inputs.play_bucket }}
         run: |
           pip install --quiet pyjwt cryptography google-auth requests
           if [ -z "$PLAY_BUCKET" ] && [ -f ios/asc/stats/bucket.txt ]; then export PLAY_BUCKET=$(cat ios/asc/stats/bucket.txt); fi
