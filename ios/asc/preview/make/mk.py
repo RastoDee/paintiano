@@ -71,15 +71,16 @@ def _split(name):
     """the chrome → (the same without the words that name the painter, those words alone); the shade under them stays in the first"""
     A = np.asarray(chrome(name)).astype(np.float32) / 255.0; y0, y1 = TAGS; band = A[y0:y1]; s = band[:, 12:13, :]                  # the shade: what stands at the left edge of each row
     a, a_s = band[..., 3], s[..., 3]; a_t = np.clip((a - a_s) / np.maximum(1e-3, 1 - a_s), 0, 1)
+    xs = np.zeros(W, bool); xs[TAGX[0]:TAGX[1]] = True; a_t[:, ~xs] = 0                              # only between the heart and the share button
     rgb_t = (band[..., :3] * a[..., None] - s[..., :3] * (a_s * (1 - a_t))[..., None]) / np.maximum(a_t, 1e-3)[..., None]
     a_t[a_t < 0.03] = 0; tags = np.dstack([np.clip(rgb_t, 0, 1), a_t])
-    plain = A.copy(); plain[y0:y1] = np.repeat(s, W, axis=1)
+    plain = A.copy(); plain[y0:y1, TAGX[0]:TAGX[1]] = np.repeat(s, TAGX[1] - TAGX[0], axis=1)
     return Image.fromarray((plain * 255).astype(np.uint8), 'RGBA'), Image.fromarray((tags * 255).astype(np.uint8), 'RGBA')
 @functools.lru_cache(maxsize=8)
 def _split_c(name): return _split(name)
 def chrome_plain(name='hokusai'): return _split_c(name)[0]
 def chrome_tags(name): return _split_c(name)[1]
-TAGS = (1699, 1757)
+TAGS = (1822, 1864); TAGX = (140, 746)                  # today's Studio: the painter's line under the title, between the heart and the share button
 
 def with_alpha(im, k):
     if k >= 0.999: return im

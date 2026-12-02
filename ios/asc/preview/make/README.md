@@ -6,9 +6,12 @@ Everything on screen comes from the app itself (a local build of `dev`, opened i
 1. `tl.js` — a painting chord by chord: the Studio paused, the progress line held and moved, the paint canvas saved at each chord
    (the canvas is rendered at 3× for this, see `lib.js`). Clair de lune as Hokusai, Klimt, Monet, Mondrian, Kandinsky.
 2. `fin.js` — the finished painting of the other painters (the quick swipes and the wall at the end).
-3. `ui_all.js` — the Studio's own chrome in each language, taken once over black and once over white, so that it can be laid over
-   any painting with its real transparency; and the screen of The Kiss playing as music.
-4. `kiss.js` — The Kiss played as music, the whole pass in real time (the scanning light), time-lapsed in the video.
+3. `ui_all.js` — the Studio's own chrome in each language (♥, the title with the painter's line under it, Share), taken once over black
+   and once over white, so that it can be laid over any painting with its real transparency; and the screen of The Kiss playing as music.
+   The Kiss is reached the way it is in the app today: the title → Image → a source row → the Klimt cover.
+4. `kiss.js` — The Kiss played as music, the whole pass in real time (its glints), time-lapsed in the video.
+
+Remade in December 2026 for version 1.4.2: the November videos still showed the old big "✦ Change" button, which the app no longer has.
 5. `aud.js` — Clair de lune recorded from the app's own audio output.
 6. `layers.js` + `texts.js` — the headlines as transparent layers, in the type of the App Store screenshots.
 7. `pace.py` — how much each chord changes the picture (used to choose an even pace).
