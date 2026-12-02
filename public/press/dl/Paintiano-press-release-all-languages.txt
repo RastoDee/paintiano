@@ -2,7 +2,7 @@
 
 Paintiano turns any song into a painting, now on iPhone and Android
 
-Slovak physicist and artist RafFel built an app in which every note has its own colour. Play a song and watch it paint itself in the spirit of 24 painters, or let a photo play back as music.
+Slovak physicist and conceptual artist RafFel built an app in which every note has its own colour. Play a song and watch it paint itself in the spirit of 24 painters, or let a photo play back as music.
 
 Bratislava, December 2026. Paintiano, an app that translates music into painting, is now available on the App Store and Google Play, and in any web browser at paintiano.app. Play a song and its painting appears chord by chord. The translation follows fixed rules, so the same song always paints the same picture: every song has a painting of its own.
 
