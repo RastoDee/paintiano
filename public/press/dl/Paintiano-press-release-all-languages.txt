@@ -1,0 +1,260 @@
+======== English ========
+
+Paintiano turns any song into a painting, now on iPhone and Android
+
+Slovak physicist and artist RafFel built an app in which every note has its own colour. Play a song and watch it paint itself in the spirit of 24 painters, or let a photo play back as music.
+
+Bratislava, December 2026. Paintiano, an app that translates music into painting, is now available on the App Store and Google Play, and in any web browser at paintiano.app. Play a song and its painting appears chord by chord. The translation follows fixed rules, so the same song always paints the same picture: every song has a painting of its own.
+
+The rules come from physics and music theory. Sound and light are both waves: concert A raised forty octaves would no longer be heard but seen, as red-orange. In Paintiano each of the twelve notes has its own colour. Pitch sets the hue, the octave sets the lightness and the force of the touch sets the saturation. The notes sit on the colour wheel in the order of the circle of fifths, so chords that sound related also look related. The canvas and its basic cell follow the golden ratio, φ = 1.618.
+
+Music can come from anywhere: the built-in classics, a MIDI or audio file, a video, sheet music, a tune played on the on-screen keys or sung into the microphone. The same notes can be painted in the spirit of 24 painters, from Hokusai, Monet and Kandinsky to Mondrian, Pollock and Keith Haring, and up to four of them can share one canvas. The rule also runs backwards: upload a photo or a painting, and one of 15 composers plays it as music. Paintings can be shared as 9:16 videos for TikTok, Reels and Stories, or saved as print-ready posters.
+
+Paintiano is made by RafFel, the artist name of Rastislav Ďurica: a physicist by training, an entrepreneur by trade and an artist by compulsion. Born in Slovakia, he spent ten years in Germany and now works in Bratislava. He co-authored Labyrint, an exhibition where physics met art. The idea that music has colour is centuries old: Newton matched seven colours to seven notes, and Scriabin wrote a part for a keyboard of light. RafFel tells that story, from Pythagoras to the piano in your pocket, in Paintiano — The Book of Golden Music, published in nine languages.
+
+“Every song already has its painting. Paintiano doesn’t make it up, it reads it from the notes,” says RafFel. “Newton and Scriabin could only imagine that. As a physicist I wanted rules anyone can check: the same song gives the same painting, for everyone, every time.”
+
+Paintiano is free to start, with no sign-up: 9 painters and 3 composers, plus one more of each every day. Pro, a one-time purchase of €9.99 with no subscription, opens all 24 painters and 15 composers, print-ready exports without a watermark and the full book. Pro AI (€19.99, one-time) adds a 12-month AI pass that composes new music from a mood typed in words; it never renews by itself. Each store shows its local price. The app speaks English, Slovak, German, French, Spanish, Portuguese, Japanese and Simplified and Traditional Chinese.
+
+Next comes Paintiano Battle: from 1 March 2027, players send in paintings made in the app and everyone votes on them in head-to-head pairs, one round a month.
+
+Paintiano paints in the spirit of each artist’s style. It does not copy their works and is not made with or endorsed by the artists or their estates.
+
+About Paintiano
+Paintiano translates music into painting and painting into music by fixed rules built on the circle of fifths and the golden ratio. Free on iPhone, Android and the web, in nine languages. Made in Bratislava, Slovakia. paintiano.app
+
+Media contact
+RafFel (Rastislav Ďurica) · hello@paintiano.app · images and video: paintiano.app/press
+
+
+======== Slovenčina ========
+
+Paintiano premení každú pieseň na obraz, teraz aj na iPhone a Androide
+
+Slovenský fyzik a konceptuálny umelec RafFel vytvoril aplikáciu, v ktorej má každý tón svoju farbu. Zahráte pieseň a pozeráte, ako sa sama namaľuje v duchu 24 maliarov. Alebo necháte fotku zaznieť ako hudbu.
+
+Bratislava, december 2026. Paintiano, aplikácia, ktorá prekladá hudbu do maľby, je teraz v App Store, na Google Play a v každom prehliadači na paintiano.app. Zahráte pieseň a jej obraz vzniká akord po akorde. Preklad sa riadi pevnými pravidlami, preto tá istá pieseň namaľuje vždy ten istý obraz: každá pieseň má svoj vlastný.
+
+Pravidlá pochádzajú z fyziky a hudobnej teórie. Zvuk aj svetlo sú vlnenie: komorné A posunuté o štyridsať oktáv vyššie by sme už nepočuli, ale videli, ako červenooranžovú. V Paintiane má každý z dvanástich tónov svoju farbu. Výška tónu určuje odtieň, oktáva svetlosť a sila úderu sýtosť. Tóny ležia na farebnom kruhu v poradí kvintového kruhu, takže akordy, ktoré znejú príbuzne, aj príbuzne vyzerajú. Plátno a jeho základná bunka vychádzajú zo zlatého rezu, φ = 1,618.
+
+Hudba môže prísť odkiaľkoľvek: zo vstavaných klasík, zo súboru MIDI alebo audio, z videa, z nôt, z melódie zahranej na klávesoch na obrazovke alebo zaspievanej do mikrofónu. Tie isté tóny vie Paintiano namaľovať v duchu 24 maliarov, od Hokusaia, Moneta a Kandinského po Mondriana, Pollocka a Keitha Haringa, a až štyria sa môžu podeliť o jedno plátno. Pravidlo platí aj naopak: nahráte fotku alebo obraz a jeden z 15 skladateľov ho zahrá ako hudbu. Obrazy sa dajú zdieľať ako videá 9:16 na TikTok, Reels a Stories alebo uložiť ako plagáty na tlač.
+
+Za Paintianom stojí RafFel, umelecké meno Rastislava Ďuricu: vzdelaním fyzik, povolaním entrepreneur, umelec z nutkania. Narodil sa na Slovensku, desať rokov žil v Nemecku a dnes tvorí v Bratislave. Je spoluautorom výstavy Labyrint, kde sa stretla fyzika s umením. Myšlienka, že hudba má farbu, je stará stáročia: Newton priradil siedmim tónom sedem farieb a Skriabin napísal part pre svetelnú klaviatúru. RafFel tento príbeh, od Pytagora po klavír vo vrecku, rozpráva v knihe Paintiano — Kniha o zlatej hudbe, ktorá vyšla v deviatich jazykoch.
+
+„Každá pieseň už svoj obraz má. Paintiano si ho nevymýšľa, číta ho z tónov,“ hovorí RafFel. „Newton a Skriabin si to mohli len predstavovať. Ako fyzik som chcel pravidlá, ktoré si môže overiť každý: tá istá pieseň dá ten istý obraz, každému a zakaždým.“
+
+Paintiano je zadarmo a bez registrácie: 9 maliarov a 3 skladatelia, k tomu každý deň jeden ďalší maliar aj skladateľ. Pro za jednorazových 9,99 € bez predplatného otvorí všetkých 24 maliarov a 15 skladateľov, exporty na tlač bez vodoznaku a celú knihu. Pro AI (19,99 €, jednorazovo) pridá na 12 mesiacov AI, ktorá skladá novú hudbu podľa nálady opísanej slovami; nikdy sa sama neobnoví. Aplikácia hovorí po anglicky, slovensky, nemecky, francúzsky, španielsky, portugalsky, japonsky a zjednodušenou aj tradičnou čínštinou.
+
+Ďalej príde Paintiano Battle: od 1. marca 2027 hráči posielajú obrazy namaľované v aplikácii a všetci o nich hlasujú v dueloch, jedno kolo za mesiac.
+
+Paintiano maľuje v duchu štýlu jednotlivých umelcov. Nekopíruje ich diela a nevzniká s umelcami ani ich dedičmi, ani s ich súhlasom.
+
+O Paintiane
+Paintiano prekladá hudbu do maľby a maľbu do hudby podľa pevných pravidiel postavených na kvintovom kruhu a zlatom reze. Zadarmo na iPhone, Androide a webe, v deviatich jazykoch. Vzniklo v Bratislave. paintiano.app
+
+Kontakt pre médiá
+RafFel (Rastislav Ďurica) · hello@paintiano.app · obrázky a video: paintiano.app/press
+
+
+======== Deutsch ========
+
+Paintiano macht aus jedem Song ein Gemälde, jetzt auch auf iPhone und Android
+
+Der slowakische Physiker und Konzeptkünstler RafFel hat eine App gebaut, in der jeder Ton seine eigene Farbe hat. Ein Song malt sich beim Spielen selbst, im Geist von 24 Malern. Umgekehrt klingt ein Foto als Musik.
+
+Bratislava, Dezember 2026. Paintiano, eine App, die Musik in Malerei übersetzt, ist ab sofort im App Store und bei Google Play erhältlich und läuft in jedem Browser unter paintiano.app. Während ein Song spielt, entsteht sein Bild Akkord für Akkord. Die Übersetzung folgt festen Regeln, deshalb malt derselbe Song immer dasselbe Bild: Jeder Song hat sein eigenes Gemälde.
+
+Die Regeln stammen aus Physik und Musiktheorie. Schall und Licht sind beide Wellen: Der Kammerton A, um vierzig Oktaven erhöht, wäre nicht mehr zu hören, sondern zu sehen, als Rotorange. In Paintiano hat jeder der zwölf Töne seine Farbe. Die Tonhöhe bestimmt den Farbton, die Oktave die Helligkeit und der Anschlag die Sättigung. Die Töne liegen auf dem Farbkreis in der Reihenfolge des Quintenzirkels, sodass verwandt klingende Akkorde auch verwandt aussehen. Leinwand und Grundzelle folgen dem Goldenen Schnitt, φ = 1,618.
+
+Die Musik kann von überall kommen: aus den eingebauten Klassikern, einer MIDI- oder Audiodatei, einem Video, aus Noten, aus einer Melodie auf der Bildschirmtastatur oder ins Mikrofon gesungen. Dieselben Töne malt Paintiano im Geist von 24 Malern, von Hokusai, Monet und Kandinsky bis Mondrian, Pollock und Keith Haring, und bis zu vier teilen sich eine Leinwand. Die Regel gilt auch rückwärts: Ein Foto oder Gemälde hochladen, und einer von 15 Komponisten spielt es als Musik. Die Bilder lassen sich als 9:16-Videos für TikTok, Reels und Stories teilen oder als druckfertige Poster speichern.
+
+Hinter Paintiano steht RafFel, der Künstlername von Rastislav Ďurica: Physiker von der Ausbildung, Unternehmer von Beruf, Künstler aus Zwang. Geboren in der Slowakei, lebte er zehn Jahre in Deutschland und arbeitet heute in Bratislava. Er ist Mitautor von Labyrint, einer Ausstellung, in der Physik auf Kunst traf. Die Idee, dass Musik eine Farbe hat, ist Jahrhunderte alt: Newton ordnete sieben Tönen sieben Farben zu, Skrjabin schrieb eine Stimme für ein Lichtklavier. RafFel erzählt diese Geschichte, von Pythagoras bis zum Klavier in der Hosentasche, in Paintiano — Das Buch der goldenen Musik, erschienen in neun Sprachen.
+
+„Jeder Song hat sein Gemälde schon. Paintiano erfindet es nicht, es liest es aus den Tönen“, sagt RafFel. „Newton und Skrjabin konnten sich das nur vorstellen. Als Physiker wollte ich Regeln, die jeder nachprüfen kann: Derselbe Song ergibt dasselbe Bild, für alle und jedes Mal.“
+
+Paintiano ist kostenlos und ohne Anmeldung nutzbar: 9 Maler und 3 Komponisten, dazu jeden Tag ein weiterer von beiden. Pro, ein einmaliger Kauf für 9,99 € ohne Abo, öffnet alle 24 Maler und 15 Komponisten, druckfertige Exporte ohne Wasserzeichen und das ganze Buch. Pro AI (19,99 €, einmalig) bringt zusätzlich einen KI-Pass für 12 Monate, der aus einer in Worten beschriebenen Stimmung neue Musik komponiert; er verlängert sich nie von selbst. Die App spricht Englisch, Slowakisch, Deutsch, Französisch, Spanisch, Portugiesisch, Japanisch sowie vereinfachtes und traditionelles Chinesisch.
+
+Als Nächstes kommt Paintiano Battle: Ab 1. März 2027 reichen Spielerinnen und Spieler in der App gemalte Bilder ein, und alle stimmen paarweise darüber ab, eine Runde pro Monat.
+
+Paintiano malt im Geist des Stils der jeweiligen Künstler. Es kopiert keine Werke und entsteht weder mit den Künstlern oder ihren Nachlässen noch mit deren Billigung.
+
+Über Paintiano
+Paintiano übersetzt Musik in Malerei und Malerei in Musik, nach festen Regeln auf Grundlage von Quintenzirkel und Goldenem Schnitt. Kostenlos auf iPhone, Android und im Web, in neun Sprachen. Entwickelt in Bratislava, Slowakei. paintiano.app
+
+Pressekontakt
+RafFel (Rastislav Ďurica) · hello@paintiano.app · Bilder und Video: paintiano.app/press
+
+
+======== Français ========
+
+Paintiano transforme n’importe quelle chanson en tableau, désormais sur iPhone et Android
+
+Le physicien et artiste conceptuel slovaque RafFel a créé une app où chaque note a sa propre couleur. On joue une chanson et on la regarde se peindre dans l’esprit de 24 peintres. Ou on laisse une photo se jouer en musique.
+
+Bratislava, décembre 2026. Paintiano, une app qui traduit la musique en peinture, est disponible sur l’App Store, sur Google Play et dans tout navigateur sur paintiano.app. Pendant qu’une chanson joue, son tableau apparaît accord après accord. La traduction suit des règles fixes : la même chanson peint toujours le même tableau. Chaque chanson a le sien.
+
+Les règles viennent de la physique et de la théorie musicale. Le son et la lumière sont des ondes : le la du diapason, monté de quarante octaves, ne s’entendrait plus, il se verrait, en rouge orangé. Dans Paintiano, chacune des douze notes a sa couleur. La hauteur fixe la teinte, l’octave la luminosité et la force du toucher la saturation. Les notes sont placées sur le cercle chromatique dans l’ordre du cycle des quintes : des accords qui sonnent proches se ressemblent aussi à l’œil. La toile et sa cellule de base suivent le nombre d’or, φ = 1,618.
+
+La musique peut venir de partout : des classiques intégrés, d’un fichier MIDI ou audio, d’une vidéo, d’une partition, d’une mélodie jouée sur le clavier à l’écran ou chantée dans le micro. Les mêmes notes peuvent être peintes dans l’esprit de 24 peintres, d’Hokusai, Monet et Kandinsky à Mondrian, Pollock et Keith Haring, et jusqu’à quatre d’entre eux peuvent partager une toile. La règle marche aussi à l’envers : on importe une photo ou un tableau, et l’un des 15 compositeurs le joue en musique. Les tableaux se partagent en vidéos 9:16 pour TikTok, Reels et Stories, ou s’enregistrent en affiches prêtes à imprimer.
+
+Paintiano est l’œuvre de RafFel, nom d’artiste de Rastislav Ďurica : physicien de formation, entrepreneur de métier, artiste par nécessité. Né en Slovaquie, il a vécu dix ans en Allemagne et travaille aujourd’hui à Bratislava. Il est co-auteur de Labyrint, une exposition où la physique a rencontré l’art. L’idée que la musique a une couleur est vieille de plusieurs siècles : Newton a associé sept couleurs à sept notes, et Scriabine a écrit une partie pour un clavier de lumière. RafFel raconte cette histoire, de Pythagore au piano dans la poche, dans Paintiano — Le Livre de la musique dorée, publié en neuf langues.
+
+« Chaque chanson a déjà son tableau. Paintiano ne l’invente pas, il le lit dans les notes », explique RafFel. « Newton et Scriabine ne pouvaient que l’imaginer. En physicien, je voulais des règles que chacun peut vérifier : la même chanson donne le même tableau, pour tout le monde, à chaque fois. »
+
+Paintiano est gratuit pour commencer, sans inscription : 9 peintres et 3 compositeurs, plus un de chaque en plus chaque jour. Pro, un achat unique de 9,99 € sans abonnement, ouvre les 24 peintres et les 15 compositeurs, les exports prêts à imprimer sans filigrane et le livre complet. Pro AI (19,99 €, achat unique) ajoute un pass IA de 12 mois qui compose de la nouvelle musique à partir d’une humeur décrite en mots ; il ne se renouvelle jamais tout seul. L’app parle anglais, slovaque, allemand, français, espagnol, portugais, japonais et chinois simplifié et traditionnel.
+
+Prochaine étape : Paintiano Battle. À partir du 1er mars 2027, les joueurs envoient des tableaux créés dans l’app et tout le monde vote en duels, une manche par mois.
+
+Paintiano peint dans l’esprit du style de chaque artiste. Il ne copie pas leurs œuvres et n’est ni réalisé avec les artistes ou leurs ayants droit, ni approuvé par eux.
+
+À propos de Paintiano
+Paintiano traduit la musique en peinture et la peinture en musique selon des règles fixes fondées sur le cycle des quintes et le nombre d’or. Gratuit sur iPhone, Android et le web, en neuf langues. Créé à Bratislava, en Slovaquie. paintiano.app
+
+Contact presse
+RafFel (Rastislav Ďurica) · hello@paintiano.app · images et vidéo : paintiano.app/press
+
+
+======== Español ========
+
+Paintiano convierte cualquier canción en un cuadro, ahora en iPhone y Android
+
+El físico y artista conceptual eslovaco RafFel ha creado una app en la que cada nota tiene su propio color. Suena una canción y se pinta sola en el espíritu de 24 pintores. O una foto se convierte en música.
+
+Bratislava, diciembre de 2026. Paintiano, una app que traduce la música en pintura, ya está disponible en el App Store, en Google Play y en cualquier navegador en paintiano.app. Mientras suena una canción, su cuadro aparece acorde a acorde. La traducción sigue reglas fijas, así que la misma canción pinta siempre el mismo cuadro: cada canción tiene el suyo.
+
+Las reglas vienen de la física y de la teoría musical. El sonido y la luz son ondas: el la de afinación, subido cuarenta octavas, ya no se oiría, se vería, como rojo anaranjado. En Paintiano, cada una de las doce notas tiene su color. La altura marca el tono, la octava la luminosidad y la fuerza de la pulsación la saturación. Las notas se colocan en el círculo cromático en el orden del círculo de quintas, de modo que los acordes que suenan parecidos también se ven parecidos. El lienzo y su celda básica siguen la proporción áurea, φ = 1,618.
+
+La música puede venir de cualquier sitio: de los clásicos incluidos, de un archivo MIDI o de audio, de un vídeo, de una partitura, de una melodía tocada en el teclado de la pantalla o cantada al micrófono. Las mismas notas se pueden pintar en el espíritu de 24 pintores, de Hokusai, Monet y Kandinsky a Mondrian, Pollock y Keith Haring, y hasta cuatro pueden compartir un lienzo. La regla también funciona al revés: se sube una foto o un cuadro y uno de 15 compositores lo toca como música. Los cuadros se comparten como vídeos 9:16 para TikTok, Reels y Stories o se guardan como pósters listos para imprimir.
+
+Detrás de Paintiano está RafFel, nombre artístico de Rastislav Ďurica: físico de formación, emprendedor de oficio, artista por necesidad. Nacido en Eslovaquia, vivió diez años en Alemania y hoy trabaja en Bratislava. Es coautor de Labyrint, una exposición donde la física se encontró con el arte. La idea de que la música tiene color tiene siglos: Newton asignó siete colores a siete notas y Scriabin escribió una parte para un teclado de luz. RafFel cuenta esa historia, de Pitágoras al piano en el bolsillo, en Paintiano — El Libro de la música dorada, publicado en nueve idiomas.
+
+«Cada canción ya tiene su cuadro. Paintiano no lo inventa, lo lee en las notas», dice RafFel. «Newton y Scriabin solo podían imaginarlo. Como físico, quería reglas que cualquiera pueda comprobar: la misma canción da el mismo cuadro, para todos y siempre.»
+
+Paintiano es gratis para empezar y sin registro: 9 pintores y 3 compositores, y cada día uno más de cada. Pro, un pago único de 9,99 € sin suscripción, abre los 24 pintores y los 15 compositores, exportaciones listas para imprimir sin marca de agua y el libro completo. Pro AI (19,99 €, pago único) añade un pase de IA de 12 meses que compone música nueva a partir de un estado de ánimo descrito con palabras; nunca se renueva solo. Cada tienda muestra su precio local. La app habla inglés, eslovaco, alemán, francés, español, portugués, japonés y chino simplificado y tradicional.
+
+Lo siguiente es Paintiano Battle: desde el 1 de marzo de 2027, los jugadores envían cuadros hechos en la app y todos votan en duelos, una ronda al mes.
+
+Paintiano pinta en el espíritu del estilo de cada artista. No copia sus obras y no está hecho con los artistas ni sus herederos, ni cuenta con su aprobación.
+
+Sobre Paintiano
+Paintiano traduce la música en pintura y la pintura en música con reglas fijas basadas en el círculo de quintas y la proporción áurea. Gratis en iPhone, Android y la web, en nueve idiomas. Hecho en Bratislava, Eslovaquia. paintiano.app
+
+Contacto de prensa
+RafFel (Rastislav Ďurica) · hello@paintiano.app · imágenes y vídeo: paintiano.app/press
+
+
+======== Português ========
+
+O Paintiano transforma qualquer música num quadro, agora no iPhone e no Android
+
+O físico e artista conceptual eslovaco RafFel criou uma app em que cada nota tem a sua cor. Toca-se uma música e ela pinta-se sozinha no espírito de 24 pintores. Ou uma fotografia passa a soar como música.
+
+Bratislava, dezembro de 2026. O Paintiano, uma app que traduz música em pintura, está disponível na App Store, no Google Play e em qualquer navegador em paintiano.app. Enquanto uma música toca, o seu quadro surge acorde a acorde. A tradução segue regras fixas, por isso a mesma música pinta sempre o mesmo quadro: cada música tem o seu.
+
+As regras vêm da física e da teoria musical. O som e a luz são ondas: o lá de afinação, subido quarenta oitavas, já não se ouviria, ver-se-ia, como vermelho-alaranjado. No Paintiano, cada uma das doze notas tem a sua cor. A altura define a tonalidade, a oitava a luminosidade e a força do toque a saturação. As notas estão no círculo cromático pela ordem do ciclo de quintas, por isso acordes que soam próximos também parecem próximos. A tela e a sua célula base seguem a proporção áurea, φ = 1,618.
+
+A música pode vir de qualquer lado: dos clássicos incluídos, de um ficheiro MIDI ou áudio, de um vídeo, de uma partitura, de uma melodia tocada no teclado do ecrã ou cantada para o microfone. As mesmas notas podem ser pintadas no espírito de 24 pintores, de Hokusai, Monet e Kandinsky a Mondrian, Pollock e Keith Haring, e até quatro podem partilhar uma tela. A regra também funciona ao contrário: carrega-se uma fotografia ou um quadro e um de 15 compositores toca-o como música. Os quadros partilham-se como vídeos 9:16 para TikTok, Reels e Stories ou guardam-se como posters prontos a imprimir.
+
+Por trás do Paintiano está RafFel, nome artístico de Rastislav Ďurica: físico de formação, empreendedor de profissão, artista por necessidade. Nascido na Eslováquia, viveu dez anos na Alemanha e trabalha hoje em Bratislava. É coautor de Labyrint, uma exposição onde a física encontrou a arte. A ideia de que a música tem cor tem séculos: Newton associou sete cores a sete notas e Scriabin escreveu uma parte para um teclado de luz. RafFel conta essa história, de Pitágoras ao piano no bolso, em Paintiano — O Livro da Música Dourada, publicado em nove línguas.
+
+«Cada música já tem o seu quadro. O Paintiano não o inventa, lê-o nas notas», diz RafFel. «Newton e Scriabin só o podiam imaginar. Como físico, quis regras que qualquer pessoa possa verificar: a mesma música dá o mesmo quadro, para todos e sempre.»
+
+O Paintiano é grátis para começar e sem registo: 9 pintores e 3 compositores, e todos os dias mais um de cada. O Pro, um pagamento único de 9,99 € sem subscrição, abre os 24 pintores e os 15 compositores, exportações prontas a imprimir sem marca de água e o livro completo. O Pro AI (19,99 €, pagamento único) junta um passe de IA de 12 meses que compõe música nova a partir de um estado de espírito descrito por palavras; nunca se renova sozinho. Cada loja mostra o seu preço local. A app fala inglês, eslovaco, alemão, francês, espanhol, português, japonês e chinês simplificado e tradicional.
+
+A seguir vem o Paintiano Battle: a partir de 1 de março de 2027, os jogadores enviam quadros feitos na app e todos votam em duelos, uma ronda por mês.
+
+O Paintiano pinta no espírito do estilo de cada artista. Não copia as suas obras e não é feito com os artistas nem com os seus herdeiros, nem aprovado por eles.
+
+Sobre o Paintiano
+O Paintiano traduz música em pintura e pintura em música segundo regras fixas assentes no ciclo de quintas e na proporção áurea. Grátis no iPhone, no Android e na web, em nove línguas. Feito em Bratislava, Eslováquia. paintiano.app
+
+Contacto de imprensa
+RafFel (Rastislav Ďurica) · hello@paintiano.app · imagens e vídeo: paintiano.app/press
+
+
+======== 简体中文 ========
+
+Paintiano 把任何一首歌变成一幅画，现已登陆 iPhone 和 Android
+
+斯洛伐克物理学家、观念艺术家 RafFel 做了一款应用：每个音都有自己的颜色。播放一首歌，它会以 24 位画家的风格自己画出来；反过来，一张照片也能被演奏成音乐。
+
+布拉迪斯拉发，2026年12月。 把音乐翻译成绘画的应用 Paintiano 现已上架 App Store 和 Google Play，也可在任何浏览器中通过 paintiano.app 使用。歌曲播放时，画面随着一个个和弦出现。翻译遵循固定规则，所以同一首歌永远画出同一幅画：每首歌都有属于自己的画。
+
+这些规则来自物理学和乐理。声音和光都是波：标准音 A 升高四十个八度后，就不再能被听到，而会被看见，呈红橙色。在 Paintiano 里，十二个音各有颜色：音高决定色相，八度决定明度，触键力度决定饱和度。音按五度圈的顺序排列在色环上，所以听起来相近的和弦，看起来也相近。画布及其基本单元遵循黄金比例 φ = 1.618。
+
+音乐可以来自任何地方：内置的古典曲目、MIDI 或音频文件、视频、乐谱、在屏幕琴键上弹出的旋律，或对着麦克风唱出的歌。同样的音符可以用 24 位画家的风格来画，从葛饰北斋、莫奈、康定斯基到蒙德里安、波洛克和凯斯·哈林，最多四位画家可以共用一张画布。规则也可以反过来：上传一张照片或一幅画，15 位作曲家中的一位会把它演奏成音乐。画作可以分享为适用于 TikTok、Reels 和 Stories 的 9:16 视频，或保存为可打印的海报。
+
+Paintiano 的作者是 RafFel，即 Rastislav Ďurica 的艺名：物理学出身，创业为业，艺术是情不自禁。他生于斯洛伐克，在德国生活了十年，如今在布拉迪斯拉发工作。他是物理与艺术相遇的展览《Labyrint》的联合作者。音乐有颜色的想法已有几百年历史：牛顿把七种颜色对应到七个音，斯克里亚宾为一台光之键盘写过声部。RafFel 在以九种语言出版的《Paintiano — 黄金音乐之书》中，讲述了从毕达哥拉斯到你口袋里的钢琴的这段故事。
+
+“每首歌本来就有自己的画。Paintiano 不是发明它，而是从音符里把它读出来，”RafFel 说，“牛顿和斯克里亚宾只能想象。作为物理学家，我想要人人都能验证的规则：同一首歌，给每个人、每一次，都是同一幅画。”
+
+Paintiano 免费开始，无需注册：9 位画家和 3 位作曲家，每天再各多一位。Pro 为 €9.99 一次买断、无订阅，解锁全部 24 位画家和 15 位作曲家、无水印的可打印导出以及整本书。Pro AI（€19.99，一次买断）另含 12 个月的 AI 通行证，可根据用文字描述的心情创作新音乐，且不会自动续费。各商店以当地价格显示。应用支持英语、斯洛伐克语、德语、法语、西班牙语、葡萄牙语、日语以及简体和繁体中文。
+
+接下来是 Paintiano Battle：从 2027 年 3 月 1 日起，玩家提交在应用里画出的作品，大家两两对决投票，每月一轮。
+
+Paintiano 以各位艺术家的风格为灵感作画，并不复制他们的作品，也不是与艺术家或其遗产管理方合作制作或经其认可的。
+
+关于 Paintiano
+Paintiano 依据五度圈和黄金比例的固定规则，把音乐翻译成绘画，也把绘画翻译成音乐。在 iPhone、Android 和网页上免费使用，支持九种语言。诞生于斯洛伐克布拉迪斯拉发。paintiano.app
+
+媒体联系
+RafFel（Rastislav Ďurica）· hello@paintiano.app · 图片和视频：paintiano.app/press
+
+
+======== 繁體中文 ========
+
+Paintiano 把任何一首歌變成一幅畫，現已登上 iPhone 與 Android
+
+斯洛伐克物理學家、觀念藝術家 RafFel 做了一款 App：每個音都有自己的顏色。播放一首歌，它會以 24 位畫家的風格自己畫出來；反過來，一張照片也能被演奏成音樂。
+
+布拉提斯拉瓦，2026年12月。 把音樂翻譯成繪畫的 App「Paintiano」現已上架 App Store 與 Google Play，也能在任何瀏覽器透過 paintiano.app 使用。歌曲播放時，畫面隨著一個個和弦出現。翻譯遵循固定規則，所以同一首歌永遠畫出同一幅畫：每首歌都有屬於自己的畫。
+
+這些規則來自物理學與樂理。聲音和光都是波：標準音 A 升高四十個八度後，就不再能被聽見，而會被看見，呈現紅橙色。在 Paintiano 裡，十二個音各有顏色：音高決定色相，八度決定明度，觸鍵力度決定彩度。音依五度圈的順序排列在色環上，所以聽起來相近的和弦，看起來也相近。畫布與其基本單元遵循黃金比例 φ = 1.618。
+
+音樂可以來自任何地方：內建的古典曲目、MIDI 或音訊檔、影片、樂譜、在螢幕琴鍵上彈出的旋律，或對著麥克風唱出的歌。同樣的音符可以用 24 位畫家的風格來畫，從葛飾北齋、莫內、康丁斯基到蒙德里安、波洛克和凱斯・哈林，最多四位畫家可以共用一張畫布。規則也能反過來：上傳一張照片或一幅畫，15 位作曲家中的一位會把它演奏成音樂。畫作可以分享為適用於 TikTok、Reels 和 Stories 的 9:16 影片，或儲存為可列印的海報。
+
+Paintiano 的作者是 RafFel，也就是 Rastislav Ďurica 的藝名：物理學出身，創業為業，藝術是情不自禁。他生於斯洛伐克，在德國生活了十年，如今在布拉提斯拉瓦工作。他是物理與藝術相遇的展覽《Labyrint》的共同作者。音樂有顏色的想法已有數百年歷史：牛頓把七種顏色對應到七個音，斯克里亞賓為一台光之鍵盤寫過聲部。RafFel 在以九種語言出版的《Paintiano — 黃金音樂之書》中，講述了從畢達哥拉斯到你口袋裡的鋼琴的這段故事。
+
+「每首歌本來就有自己的畫。Paintiano 不是發明它，而是從音符裡把它讀出來，」RafFel 說，「牛頓和斯克里亞賓只能想像。身為物理學家，我想要人人都能驗證的規則：同一首歌，給每個人、每一次，都是同一幅畫。」
+
+Paintiano 免費開始，免註冊：9 位畫家和 3 位作曲家，每天再各多一位。Pro 為 €9.99 一次買斷、無訂閱，解鎖全部 24 位畫家和 15 位作曲家、無浮水印的可列印匯出以及整本書。Pro AI（€19.99，一次買斷）另含 12 個月的 AI 通行證，可依照用文字描述的心情創作新音樂，且不會自動續訂。各商店以當地價格顯示。App 支援英語、斯洛伐克語、德語、法語、西班牙語、葡萄牙語、日語以及簡體和繁體中文。
+
+接下來是 Paintiano Battle：從 2027 年 3 月 1 日起，玩家提交在 App 裡畫出的作品，大家兩兩對決投票，每月一輪。
+
+Paintiano 以各位藝術家的風格為靈感作畫，並不複製他們的作品，也不是與藝術家或其遺產管理方合作製作或經其認可的。
+
+關於 Paintiano
+Paintiano 依據五度圈與黃金比例的固定規則，把音樂翻譯成繪畫，也把繪畫翻譯成音樂。在 iPhone、Android 與網頁上免費使用，支援九種語言。誕生於斯洛伐克布拉提斯拉瓦。paintiano.app
+
+媒體聯絡
+RafFel（Rastislav Ďurica）· hello@paintiano.app · 圖片與影片：paintiano.app/press
+
+
+======== 日本語 ========
+
+Paintiano、どんな曲も一枚の絵に。iPhoneとAndroidに登場
+
+スロバキアの物理学者でコンセプチュアル・アーティストのRafFelが、すべての音に固有の色があるアプリを作りました。曲を流すと、24人の画家のスタイルで絵が自ら描かれていきます。逆に、写真を音楽として奏でることもできます。
+
+ブラチスラヴァ、2026年12月 音楽を絵に翻訳するアプリ「Paintiano」が、App StoreとGoogle Play、そしてブラウザ（paintiano.app）で使えるようになりました。曲が流れると、和音ごとに絵が現れます。翻訳は決まったルールに従うため、同じ曲はいつも同じ絵になります。どの曲にも、その曲だけの絵があるのです。
+
+ルールは物理学と音楽理論から来ています。音も光も波です。基準音のラを40オクターブ上げると、もう耳には聞こえず、赤みがかったオレンジ色として目に見えるはずです。Paintianoでは12の音それぞれに色があります。音の高さが色相を、オクターブが明るさを、打鍵の強さが彩度を決めます。音は五度圏の順に色相環に並ぶので、響きの近い和音は見た目も近くなります。キャンバスとその基本セルは黄金比 φ = 1.618 に基づいています。
+
+音楽はどこからでも入力できます。内蔵のクラシック曲、MIDIや音声ファイル、動画、楽譜、画面の鍵盤で弾いたメロディ、マイクに向かって歌った歌。同じ音を、葛飾北斎、モネ、カンディンスキーからモンドリアン、ポロック、キース・ヘリングまで、24人の画家のスタイルで描けます。1枚のキャンバスを最大4人で共有することもできます。ルールは逆向きにも働きます。写真や絵を読み込むと、15人の作曲家のひとりがそれを音楽として奏でます。できた絵はTikTok・リール・ストーリーズ用の9:16動画として共有したり、印刷用ポスターとして保存したりできます。
+
+Paintianoを作ったのは、Rastislav Ďuricaのアーティスト名であるRafFel。物理学を学び、起業家を仕事にし、衝動から芸術を作る人物です。スロバキアに生まれ、ドイツで10年を過ごし、現在はブラチスラヴァで活動しています。物理と芸術が出会った展覧会「Labyrint」の共同作者でもあります。音楽に色があるという考えは何世紀も前からありました。ニュートンは7つの音に7つの色を対応させ、スクリャービンは光の鍵盤のためのパートを書きました。RafFelはピタゴラスからポケットの中のピアノまでの物語を、9言語で刊行された『Paintiano — 黄金の音楽の書』で語っています。
+
+「どの曲にも、もう絵はあるんです。Paintianoはそれを作り出すのではなく、音から読み取るだけ」とRafFelは言います。「ニュートンやスクリャービンには想像することしかできませんでした。物理学者として、誰もが確かめられるルールが欲しかった。同じ曲なら、誰がいつ弾いても同じ絵になります。」
+
+Paintianoは登録不要で、無料で始められます。画家9人と作曲家3人に加え、毎日それぞれ1人ずつ増えていきます。Pro（€9.99、サブスクなしの買い切り）では、24人の画家と15人の作曲家すべて、透かしなしの印刷用書き出し、本の全文が使えます。Pro AI（€19.99、買い切り）には、言葉で書いた気分から新しい音楽を作曲する12か月のAIパスが付きます。自動更新はありません。価格は各ストアの現地価格で表示されます。アプリは英語、スロバキア語、ドイツ語、フランス語、スペイン語、ポルトガル語、日本語、中国語（簡体字・繁体字）に対応しています。
+
+次は「Paintiano Battle」。2027年3月1日から、アプリで描いた絵を投稿し、みんなが一対一の対決で投票します。1か月に1ラウンドです。
+
+Paintianoは各アーティストのスタイルに着想を得て描きます。作品を複製するものではなく、アーティスト本人や権利継承者と制作したものでも、その承認を受けたものでもありません。
+
+Paintianoについて
+Paintianoは、五度圏と黄金比に基づく決まったルールで、音楽を絵に、絵を音楽に翻訳します。iPhone・Android・ウェブで無料、9言語対応。スロバキア・ブラチスラヴァ発。paintiano.app
+
+プレス窓口
+RafFel（Rastislav Ďurica）· hello@paintiano.app · 画像と動画：paintiano.app/press
+

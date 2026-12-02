@@ -13,7 +13,8 @@
     { "source": "/", "has": [{ "type": "query", "key": "paid" }], "destination": "/play.html" },
     { "source": "/play", "destination": "/play.html" },
     { "source": "/play/:path*", "destination": "/play.html" },
-    { "source": "/concept", "destination": "/concept.html" }
+    { "source": "/concept", "destination": "/concept.html" },
+    { "source": "/press", "destination": "/press/index.html" }
   ],
   "headers": [
     {
