@@ -39,12 +39,13 @@ def app_store():
             print('asked for', kind, s, '' if s in (200, 201) else errs(k))
             if s in (200, 201): reqs.append(k['data'])
     print('requests', [r['attributes'].get('accessType') for r in reqs])
-    WANT = {'App Store Discovery and Engagement Standard': 'engagement', 'App Downloads Standard': 'downloads'}
-    rows = {'engagement': {}, 'downloads': {}}               # per (instance date) the rows, the newest request wins per day
+    WANT = {'App Store Discovery and Engagement Standard': 'engagement', 'App Downloads Standard': 'downloads', 'App Store Purchases Standard': 'purchases'}
+    rows = {'engagement': {}, 'downloads': {}, 'purchases': {}}               # per (instance date) the rows, the newest request wins per day
     for r in reqs:
         for cat in ('APP_STORE_ENGAGEMENT', 'COMMERCE'):
             s, j = call('GET', f"/v1/analyticsReportRequests/{r['id']}/reports?filter[category]={cat}&limit=50")
             if s != 200: print('reports', cat, s, errs(j)); continue
+            print('report names', cat, sorted(x['attributes'].get('name') for x in j.get('data', [])))
             for rep in j.get('data', []):
                 key = WANT.get(rep['attributes'].get('name'))
                 if not key: continue
@@ -60,6 +61,7 @@ def app_store():
                         except Exception as e: print('segment', key, d, type(e).__name__)
                     rows[key][d] = got
     eng = defaultdict(lambda: defaultdict(int)); src = defaultdict(int); dl = defaultdict(lambda: defaultdict(int)); terr = defaultdict(int); dsrc = defaultdict(int)
+    terr_day = defaultdict(int); pur = defaultdict(lambda: defaultdict(float)); prod = defaultdict(int)
     seen = set()
     for d, rs in rows['engagement'].items():
         for x in rs:
@@ -77,14 +79,27 @@ def app_store():
             k = tuple(x.get(f) for f in ('Date', 'Download Type', 'App Version', 'Device', 'Platform Version', 'Source Type', 'Source Info', 'Campaign', 'Page Type', 'Page Title', 'Pre-Order', 'Territory'))
             if k in seen: continue
             seen.add(k)
-            if 'first' in t: dl[day]['first_time'] += c; terr[x.get('Territory') or '?'] += c; dsrc[x.get('Source Type') or '?'] += c
+            if 'first' in t: dl[day]['first_time'] += c; terr[x.get('Territory') or '?'] += c; dsrc[x.get('Source Type') or '?'] += c; terr_day[(day, x.get('Territory') or '?')] += c
             elif 'redownload' in t: dl[day]['redownloads'] += c
             elif 'update' in t: dl[day]['updates'] += c
             else: dl[day]['other'] += c
-    days = sorted(set(eng) | set(dl))
-    A['daily'] = [{'date': d, **eng.get(d, {}), **{('downloads_' + k): v for k, v in dl.get(d, {}).items()}} for d in days]
+    seen = set(); NUMS = ('Purchases', 'Proceeds in USD', 'Sales in USD', 'Paying Users', 'Counts')
+    for d, rs in rows['purchases'].items():
+        if rs: print('purchases columns', sorted(rs[0].keys()))
+        for x in rs:
+            day = x.get('Date') or d; k = tuple(v for f, v in sorted(x.items()) if f not in NUMS)
+            if k in seen: continue
+            seen.add(k); n = num(x.get('Purchases') or x.get('Counts'))
+            try: usd = float(str(x.get('Proceeds in USD') or 0).replace(',', '') or 0)
+            except ValueError: usd = 0.0
+            pur[day]['purchases'] += n; pur[day]['proceeds_usd'] += usd; prod[x.get('Content Name') or x.get('Content Apple Identifier') or '?'] += n
+    days = sorted(set(eng) | set(dl) | set(pur))
+    A['daily'] = [{'date': d, **eng.get(d, {}), **{('downloads_' + k): v for k, v in dl.get(d, {}).items()},
+                   **({'purchases': int(pur[d]['purchases']), 'proceeds_usd': round(pur[d]['proceeds_usd'], 2)} if d in pur else {})} for d in days]
+    A['territory_daily'] = [{'date': d, 'territory': t, 'downloads': c} for (d, t), c in sorted(terr_day.items()) if c]
+    A['purchase_products'] = dict(prod)
     A['territories'] = dict(sorted(terr.items(), key=lambda kv: -kv[1])[:40]); A['impression_sources'] = dict(src); A['download_sources'] = dict(dsrc)
-    print('App Store days', len(days), 'engagement instances', len(rows['engagement']), 'download instances', len(rows['downloads']))
+    print('App Store days', len(days), 'engagement instances', len(rows['engagement']), 'download instances', len(rows['downloads']), 'purchase instances', len(rows['purchases']))
 
 # ── Google Play: the monthly CSV reports in the developer's Cloud Storage bucket ──
 def google_play():
@@ -111,10 +126,13 @@ def google_play():
     for n in perf:
         for x in get(n):
             d = x.get('Date'); daily[d].update({'listing_visitors': num(x.get('Store listing visitors')), 'listing_acquisitions': num(x.get('Store listing acquisitions'))})
-    terr = defaultdict(int)
+    terr = defaultdict(int); cday = defaultdict(int)
     for n in ctry:
-        for x in get(n): terr[x.get('Country') or '?'] += num(x.get('Daily User Installs') or x.get('Daily Device Installs'))
+        for x in get(n):
+            c = num(x.get('Daily User Installs') or x.get('Daily Device Installs')); terr[x.get('Country') or '?'] += c
+            if x.get('Date'): cday[(x.get('Date'), x.get('Country') or '?')] += c
     G['daily'] = [{'date': d, **v} for d, v in sorted(daily.items()) if d]; G['territories'] = dict(sorted(terr.items(), key=lambda kv: -kv[1])[:40])
+    G['country_daily'] = [{'date': d, 'country': c, 'installs': n} for (d, c), n in sorted(cday.items()) if n]
     print('Google Play days', len(G['daily']))
 
 for part in (app_store, google_play):
