@@ -1116,6 +1116,10 @@ function extractAiJson(raw){
 // always free — _imgMoodCacheGet returns this whenever the hash matches. The
 // hash is the _imgMoodHash of the downsampled sample image.
 const SAMPLE_IMGMOOD = { hash: 0, result: {"title":"A Glance in Pearl Light","tempo":63,"key":"G major","notes":[["G2",2,0,50],["D3",2,2,46],["D4",1.5,1,40],["G4",1.5,3,38],["B4",1,0,58],["D5",1,1,54],["G5",1.5,2,54],["F#5",0.5,3.5,54],["E2",2,4,50],["B2",2,6,46],["G4",1.5,5,40],["B4",1.5,7,38],["E5",1,4,58],["G5",1,5,54],["B4",2,6,54],["C3",2,8,50],["G3",2,10,46],["E4",1.5,9,40],["G4",1.5,11,38],["C5",1,8,58],["E5",1,9,54],["G5",1,10,54],["A5",1,11,54],["D3",2,12,50],["A3",2,14,46],["F#4",1.5,13,40],["A4",1.5,15,38],["F#5",1.5,12,58],["E5",0.5,13.5,54],["D5",2,14.0,54],["G2",2,16,50],["D3",2,18,46],["D4",1.5,17,40],["G4",1.5,19,38],["G5",1,16,58],["B5",1,17,54],["A5",1,18,54],["G5",1,19,54],["C3",2,20,50],["G3",2,22,46],["E4",1.5,21,40],["G4",1.5,23,38],["E5",1,20,58],["G5",0.5,21,54],["A5",0.5,21.5,54],["G5",2,22.0,54],["D3",2,24,50],["C4",2,26,46],["C4",1.5,25,40],["F#4",1.5,27,38],["F#5",1,24,58],["A5",1,25,54],["C5",1,26,54],["B4",1,27,54],["G2",2,28,50],["D3",2,30,46],["B3",1.5,29,40],["D4",1.5,31,38],["G4",4,28,58],["B4",4,28,44],["D5",4,28,42]]} };
+// The soft and the hard layer stay out on Apple's browsers (every iPhone and iPad browser, Safari on a Mac, the iOS app): there
+// their notes popped — Carl Vine's accents, the hardest strikes, popped on every one (3 Dec 2026). The same piece with the middle
+// layer only was clean on the iPhone; Chrome and Android play all three layers without a sound of it.
+const PF_APPLE_AUDIO = (() => { try { return /Apple/.test(navigator.vendor || ''); } catch(_) { return false; } })();
 const S_BASE = "/salamander/";   // the piano (Salamander, 30 notes in 3 strengths of touch, 4 MB) ships with the app and sits in the service worker's precache: it plays offline and does not depend on a CDN
 const S_URLS = {"A0":"A0.mp3","C1":"C1.mp3","D#1":"Ds1.mp3","F#1":"Fs1.mp3","A1":"A1.mp3","C2":"C2.mp3","D#2":"Ds2.mp3","F#2":"Fs2.mp3","A2":"A2.mp3","C3":"C3.mp3","D#3":"Ds3.mp3","F#3":"Fs3.mp3","A3":"A3.mp3","C4":"C4.mp3","D#4":"Ds4.mp3","F#4":"Fs4.mp3","A4":"A4.mp3","C5":"C5.mp3","D#5":"Ds5.mp3","F#5":"Fs5.mp3","A5":"A5.mp3","C6":"C6.mp3","D#6":"Ds6.mp3","F#6":"Fs6.mp3","A6":"A6.mp3","C7":"C7.mp3","D#7":"Ds7.mp3","F#7":"Fs7.mp3","A7":"A7.mp3","C8":"C8.mp3"};
 // The piano has three layers of touch — the same 30 notes recorded struck softly (X-p.mp3), normally (X.mp3) and hard (X-f.mp3).
@@ -1137,8 +1141,10 @@ function pfPiano(opts){
   P.mid = mk(S_URLS, () => {
     if (P.dead) return;
     if (!opts.all && opts.onload) opts.onload();
+    if (PF_APPLE_AUDIO) { one(); one(); } else {
     try { P.soft = mk(_sLayerUrls('-p'), () => { P.okS = true; one(); }, one); } catch(_) { one(); }
     try { P.loud = mk(_sLayerUrls('-f'), () => { P.okL = true; one(); }, one); } catch(_) { one(); }
+    }
   }, () => { if (!P.dead && opts.onerror) opts.onerror(); });
   const each = (fn) => { [P.mid, P.soft, P.loud].forEach(x => { if (x) { try { fn(x); } catch(_) {} } }); };
   const api = {
@@ -31924,7 +31930,6 @@ function _micSessionPlayback(){ try{ if(typeof navigator!=='undefined' && naviga
 // browsers). A silent looping <audio>, started in the tap, puts the page in the 'playback' session so the piano is heard; it pauses when the app is hidden.
 let _pfKeepEl = null;
 function _pfIsIOS(){ try{ const ua=navigator.userAgent||''; return /iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && (navigator.maxTouchPoints||0)>1); }catch(_){ return false; } }
-const _PF_IOS = _pfIsIOS();
 function _pfSilentWav(){ const n=8000, b=new ArrayBuffer(44+n), v=new DataView(b), w=(o,t)=>{ for(let i=0;i<t.length;i++) v.setUint8(o+i, t.charCodeAt(i)); };
   w(0,'RIFF'); v.setUint32(4,36+n,true); w(8,'WAVE'); w(12,'fmt '); v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true); v.setUint32(24,8000,true); v.setUint32(28,8000,true); v.setUint16(32,1,true); v.setUint16(34,8,true); w(36,'data'); v.setUint32(40,n,true);
   for(let i=0;i<n;i++) v.setUint8(44+i,128); return URL.createObjectURL(new Blob([b], {type:'audio/wav'})); }
@@ -39982,11 +39987,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       // iOS — the symptom users see as "sound randomly disappears." Cheap to
       // call and a no-op when already running.
       try{const _ac=Tone.getContext().rawContext;if(_ac&&_ac.state==='suspended')_ac.resume().catch(()=>{});}catch(_){}
-      // iPhone: a note given less time ahead than the phone's sound buffer starts late and clicks. Carl Vine's accents strike 3–5 notes
-      // at once and the last of them had 18 ms of the 30 ms look-ahead left — on the iPhone each accent popped (3 Dec 2026). While a
-      // piece plays, an iPhone schedules its notes at least 80 ms ahead; a key you press yourself (nothing playing) still sounds at once.
-      const _tN=Tone.now()+((_PF_IOS && playingRef.current) ? Math.max(0, 0.08-((Tone.getContext().lookAhead)||0)) : 0);
-      if(samplerOk.current&&samplerRef.current){samplerRef.current.triggerAttackRelease(Tone.Frequency(midi,'midi').toNote(),dur+tailS,(at!=null) ? Math.max(at, _tN) : _tN,gain);return;}
+      if(samplerOk.current&&samplerRef.current){samplerRef.current.triggerAttackRelease(Tone.Frequency(midi,'midi').toNote(),dur+tailS,(at!=null) ? Math.max(at, Tone.now()) : Tone.now(),gain);return;}
       const ac=Tone.getContext().rawContext;if(!ac)return;
       if(ac.state==='suspended')ac.resume().catch(()=>{});
       const freq=440*Math.pow(2,(midi-69)/12),now=(at!=null) ? Math.max(ac.currentTime+.005, at) : ac.currentTime,fade=Math.min(dur+tailS+.35,3.0),amp=gain*.18*(mutedRef.current?0:1),master=ac.createGain();
