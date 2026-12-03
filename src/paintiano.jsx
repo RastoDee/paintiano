@@ -53850,7 +53850,9 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         const _vr = stVidRec || recording;   // a video or the picture's sound is being recorded: the rails rest
         const _varyOk = !!(currentMood && varySource && (moodContext || moodFromImg) && chords.length>0 && (playing||holdPaused) && !working && !recording && !varyBwOff);
         const _showVary = !!(currentMood && varySource && (moodContext || moodFromImg) && !varyBwOff);
-        const _ttl = _img ? (((compositionName||'').trim()) || (info && info.title) || '') : (()=>{ const x=((info && info.title) || ((compositionName||'').trim()) || ''); return (moodContext || moodFromImg) ? _moodTitleLoc(x, t('moodNames')) : x; })();
+        // a picture named only by its camera's code (IMG_6488, a GUID …) has no title of its own: it is "Your picture", as in For You — without a title
+        // the Studio showed only ✦ and hid the line under it too (the composers, ✦ Signature) (3 Dec 2026)
+        const _ttl = _img ? (((compositionName||'').trim()) || (info && info.title) || (originalImgUrl ? _stT('chImg') : '')) : (()=>{ const x=((info && info.title) || ((compositionName||'').trim()) || ''); return (moodContext || moodFromImg) ? _moodTitleLoc(x, t('moodNames')) : x; })();
         const _loopOk = !!(currentMood && (moodFromImg || (!loadedSource && viewMode!=='image' && !composeMode && !micActive)));
         const _morphOk = !_live && !loadedSource && !composeMode && !micActive && moodContext && !moodFromImg && !!currentMood;
         const _showOk = !_live && !_img && playing && chords.length>0;   // any painting that plays (Show draws from your set — see showLetGoRef)
