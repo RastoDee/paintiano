@@ -53850,9 +53850,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         const _vr = stVidRec || recording;   // a video or the picture's sound is being recorded: the rails rest
         const _varyOk = !!(currentMood && varySource && (moodContext || moodFromImg) && chords.length>0 && (playing||holdPaused) && !working && !recording && !varyBwOff);
         const _showVary = !!(currentMood && varySource && (moodContext || moodFromImg) && !varyBwOff);
-        // a picture named only by its camera's code (IMG_6488, a GUID …) has no title of its own: it is "Your picture", as in For You — without a title
-        // the Studio showed only ✦ and hid the line under it too (the composers, ✦ Signature) (3 Dec 2026)
-        const _ttl = _img ? (((compositionName||'').trim()) || (info && info.title) || (originalImgUrl ? _stT('chImg') : '')) : (()=>{ const x=((info && info.title) || ((compositionName||'').trim()) || ''); return (moodContext || moodFromImg) ? _moodTitleLoc(x, t('moodNames')) : x; })();
+        const _ttl = _img ? (((compositionName||'').trim()) || (info && info.title) || '') : (()=>{ const x=((info && info.title) || ((compositionName||'').trim()) || ''); return (moodContext || moodFromImg) ? _moodTitleLoc(x, t('moodNames')) : x; })();
         const _loopOk = !!(currentMood && (moodFromImg || (!loadedSource && viewMode!=='image' && !composeMode && !micActive)));
         const _morphOk = !_live && !loadedSource && !composeMode && !micActive && moodContext && !moodFromImg && !!currentMood;
         const _showOk = !_live && !_img && playing && chords.length>0;   // any painting that plays (Show draws from your set — see showLetGoRef)
@@ -53874,7 +53872,10 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         const _capSep = /^(zh|zhTW|ja)$/.test(lang) ? '——' : ' — ';
         const _stCapSay = (feedAt<0 && !stChg && !stShare && !pickMode) ? ((sigIntroShow && sigActive && viewMode!=='image') ? '✦ '+_sigT('label')+_capSep+_stT('sgSay') : (isigIntroShow && imgSigActive) ? '✦ '+_sigT('label')+_capSep+_stT('isSay') : (fuIntroShow && painterStage.length>0 && !sigActive) ? _ensT('fusion')+_capSep+_stT('fuSay') : '') : '';
         const _stSay = stTip==='up' ? _stT(viewMode==='image' ? 'tipUpImg' : 'tipUp') : stTip==='chg' ? _stT('tipChg') : stTip==='fav' ? _stT('tipFav') : ''; if(_stSay) fyHintWasRef.current=true;   // the Studio's hint, spoken in the line under the title (♥ and the title's ring light with it)
-        const _stMeta = (!_live && (_ttl || _stEmpty || _mfiBusy)) || (_live && !composeMode && !micActive && chords.length>0 && !(micSong && micSong.phase==='reading'));
+        // a picture named only by its camera's code (IMG_6488, a GUID …) has no title of its own: as in For You, only the line shows —
+        // without a title the Studio showed only ✦ and hid the line too (the palette, the composers, ✦ Signature) (3 Dec 2026)
+        const _imgNoTtl = _img && !_ttl && !!originalImgUrl && chords.length>0;
+        const _stMeta = (!_live && (_ttl || _stEmpty || _mfiBusy || _imgNoTtl)) || (_live && !composeMode && !micActive && chords.length>0 && !(micSong && micSong.phase==='reading'));
         const _stTt = _live ? (_stT('micTake')+(micTakeAt ? ' '+(d=>String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'))(new Date(micTakeAt)) : '')) : (_ttl ? _ttl.charAt(0).toUpperCase()+_ttl.slice(1) : '');
         const _stOpenP = ()=>{ _tipDone('chg'); _stShow(null); setStChg((stTip==='chg' || _zc3 || !_stHasArt) ? 'music' : 'paint'); };
         return (<>
@@ -53897,7 +53898,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                   <span className="pf-st-vd-row" aria-hidden="true">{Array.from({length:varDots.n}, (_, i)=>(<i key={i} className={(i===varDots.cur?'on':'')+(i>=varDots.open?' pro':'')}/>))}</span>
                 </span>)}
                 {_stEmpty ? (<div className="pf-st-meta-e pf-st-ttl"><PfMarquee k="e">{_stT('chEmpty')}</PfMarquee><i aria-hidden="true">✦</i></div>) : _mfiBusy ? (<div className="pf-st-meta-t"><span style={{color:'#dcb4ff'}}>✦</span> {_stT('mfiRead')}</div>) : (<>
-                  <div className="pf-st-meta-t pf-st-ttl"><PfMarquee k={_stTt}>{_stTt}</PfMarquee><i aria-hidden="true">✦</i></div>
+                  {_stTt ? (<div className="pf-st-meta-t pf-st-ttl"><PfMarquee k={_stTt}>{_stTt}</PfMarquee><i aria-hidden="true">✦</i></div>) : null}
                   {stTake>0 ? (<div className="pf-st-meta-l pf-st-cap take" role="status"><span className="n">{({EN:'Yours — in the Studio',SK:'Tvoja — v Štúdiu',DE:'Deins — im Studio',FR:'À toi — dans le Studio',ES:'Tuya — en el Estudio',PT:'Tua — no Estúdio',zh:'归你了 — 在工作室',zhTW:'歸你了 — 在工作室',ja:'あなたの絵 — スタジオへ'})[lang]||'Yours — in the Studio'}</span></div>) : _stSay ? (<div key={'h'+stTip} className="pf-st-meta-l pf-fy-hint" role="status">{_hintIn(_stSay, stTip==='up' ? 'up' : null)}</div>) : (fdMeta && fdMeta.cap) ? fdMeta.cap : _capLineSt((stTake<0 || fyHintWasRef.current) ? ' back' : '')}   {/* just taken from For You: the words stand here for 1.6 s (no ✦ before them: ✦ is the Signature's) */}
                 </>)}
               </div>) : (<span className="pf-st-tipw pf-st-starw">{_stCapSay && !(stTip==='chg' || stTip==='up') && (<span key={_stCapSay} className="pf-st-say cap" role="status">{_stCapSay}</span>)}{(stTip==='chg' || stTip==='up') && (<span className="pf-st-say" role="status">{stTip==='up' && (<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>)}{_stSay}</span>)}<button type="button" className={'pf-st-star'+(_ttGlow?' glow':'')+(metaHide?' q':'')} onClick={_go(_stOpenP)} aria-label={_stT('chT')}>✦</button></span>)}   {/* the Studio without words (quiet), or Compose / Mic before a note: a small ✦ */}
