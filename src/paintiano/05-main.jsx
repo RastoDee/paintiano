@@ -8781,7 +8781,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     wrap.scrollLeft = Math.max(0, target);
   },[composeMode]);
 
-  const playNote = useCallback((midi,vel=88,durMs=500,tailScale=1,at=null)=>{
+  const playNote = useCallback((midi,vel=88,durMs=500,tailScale=1,at=null,live=false)=>{   // live: a key or a cell you tap yourself
     { const _k=keyShiftRef.current|0; if(_k) midi=Math.max(21,Math.min(108,midi+_k)); }   // a ✦ Variation sounds in its key
     // Spawn a visualizer ripple (skip in image mode — too busy with the photo)
     if (visualizerRef.current && viewModeRef.current !== 'image') {
@@ -8816,7 +8816,13 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       // iOS — the symptom users see as "sound randomly disappears." Cheap to
       // call and a no-op when already running.
       try{const _ac=Tone.getContext().rawContext;if(_ac&&_ac.state==='suspended')_ac.resume().catch(()=>{});}catch(_){}
-      if(samplerOk.current&&samplerRef.current){samplerRef.current.triggerAttackRelease(Tone.Frequency(midi,'midi').toNote(),dur+tailS,(at!=null) ? Math.max(at, Tone.now()) : Tone.now(),gain);return;}
+      // Apple's browsers: a note of a piece is scheduled at least 120 ms ahead (30 ms elsewhere). On the iPhone a note given
+      // less time started late — it came in already inside its sound, with a jump: the owner's recording of Carl Vine's Toccata on a
+      // camera photo (3 Dec 2026) has the very first note leap from silence straight into the waveform, and every note of the first
+      // ~20 s did the same while the piano was still loading its soft and hard samples in the background (the busiest time). For You
+      // has played 150 ms ahead since October for the same crackle. A key or a cell you tap yourself (live) still sounds at once.
+      const _tN=Tone.now()+((PF_APPLE_AUDIO && !live) ? Math.max(0, 0.12-((Tone.getContext().lookAhead)||0)) : 0);
+      if(samplerOk.current&&samplerRef.current){samplerRef.current.triggerAttackRelease(Tone.Frequency(midi,'midi').toNote(),dur+tailS,(at!=null) ? Math.max(at, _tN) : _tN,gain);return;}
       const ac=Tone.getContext().rawContext;if(!ac)return;
       if(ac.state==='suspended')ac.resume().catch(()=>{});
       const freq=440*Math.pow(2,(midi-69)/12),now=(at!=null) ? Math.max(ac.currentTime+.005, at) : ac.currentTime,fade=Math.min(dur+tailS+.35,3.0),amp=gain*.18*(mutedRef.current?0:1),master=ac.createGain();
@@ -9111,7 +9117,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         const isOverlay = style==='raffel'||style==='lichtenstein'||style==='klee'||style==='delaunay'||style==='pollock'||style==='picasso'||style==='kusama'||style==='miro'||style==='kandinsky'||style==='rothko'||style==='matisse'||style==='mondrian'||style==='bauhaus'||style==='bulge'||style==='arcs'||style==='bloom'||style==='spiral'||style==='gold'||style==='pop'||style==='wave'||style==='mitchell'||style==='monet'||style==='hokusai'||style==='thomas';
         if (viewModeRef.current === 'image') {
           const pix = pixelRef.current;
-          if (d > 0 && chords.length && grid && pix && pix.nc && !PF_FX0) {   // ?fx=0: a sound test (see PF_FX0)
+          if (d > 0 && chords.length && grid && pix && pix.nc) {
             const nowT = performance.now();
             if (d !== phMemo.d) { phMemo.d = d; phMemo.t = nowT; }
             try {
@@ -9801,7 +9807,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     // canvas is where the note lands.
     setStripOpen(false);
     const vel = event && typeof event === 'object' ? velocityFromEvent(event) : 88;
-    unlockAudio();playNote(midi,vel,2500);
+    unlockAudio();playNote(midi,vel,2500,1,null,true);
     pressInfo.current[midi]={pressTime:performance.now(),vel};
     if(!pendingRef.current.includes(midi)){pendingRef.current=[...pendingRef.current,midi];setPending([...pendingRef.current]);}
     clearTimeout(kbTimer.current);kbTimer.current=setTimeout(commit,KB_WIN);
@@ -14707,7 +14713,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       if(c && c.n && c.n.length){
         try{
           for(const note of c.n){
-            if(typeof note.m === 'number') playNote(note.m, note.v||88, note.durMs||400);
+            if(typeof note.m === 'number') playNote(note.m, note.v||88, note.durMs||400, 1, null, true);
           }
           // Light-up keys to match the audible chord.
           setActive(p=>{ const s=new Set(p); for(const n of c.n){ if(typeof n.m==='number') s.add(n.m); } return s; });
@@ -23369,7 +23375,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
           // underlying notes, which was distracting in canvas / fullscreen mode.
           const _artistStyleNow = effectiveStyle && effectiveStyle!=='notes';
           if(_artistStyleNow) return;
-          const midis=hit.n.map(({m,v,durMs})=>{playNote(m,v,durMs||300);return{m,dur:durMs||300};});
+          const midis=hit.n.map(({m,v,durMs})=>{playNote(m,v,durMs||300,1,null,true);return{m,dur:durMs||300};});
           setActive(p=>{const s=new Set(p);for(const x of midis)s.add(x.m);return s;});
           const byDur={};
           for(const{m,dur}of midis){const t=Math.min(dur,800);(byDur[t]||(byDur[t]=[])).push(m);}
@@ -23496,7 +23502,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         <audio ref={audioElRef} style={{display:'none'}} preload="auto"/>
         <canvas ref={canvasRef} width={CW*_ssF} height={CH*_ssF} role="img" aria-label={chords.length?`music painting, ${chords.length} ${chords.length===1?'chord':'chords'}`:'music painting'} style={{display:'block',position:'relative',zIndex:1,opacity:(viewMode==='image'&&originalImgUrl)?((playing||anim||holdPaused)?0.70:0):1,mixBlendMode:viewMode==='image'&&originalImgUrl?'screen':'normal',transition:'opacity 0.25s ease',...((composeMode||micPainting||(atLiveMax && micActive))?{width:'auto',height:'auto',aspectRatio:CW+' / '+CH,maxWidth:atLiveMax ? `min(calc(100vw - 32px), ${CW}px)` : `min(100%, ${CW}px)`,maxHeight:atLiveMax ? (atLiveMax-2)+'px' : 'calc(100dvh - 210px)'}:(viewMode==='image'&&originalImgUrl)?{width:'100%',height:'auto',maxWidth:`min(100%, 560px)`,aspectRatio:(moodFromImg&&mfiImgAspect)?mfiImgAspect:undefined}:(basicMode&&!isDesktop)?{width:'auto',height:'auto',aspectRatio:CW+' / '+CH,maxWidth:`min(100%, ${CW}px)`,maxHeight:'calc(100dvh - 250px)',marginLeft:'auto',marginRight:'auto'}:{width:'100%',height:'auto',maxWidth:`min(100%, ${CW}px)`}),...(immersive?{width:'100%',height:'auto',maxWidth:'none',maxHeight:'none',aspectRatio:undefined,borderRadius:0,outline:'none',boxShadow:'none'}:{}),...(_stEmpty?{opacity:0}:{})}}/>
         <canvas ref={visualizerRef} width={CW} height={CH} aria-hidden="true" style={{position:'absolute',top:0,left:0,width:'100%',height:'100%',pointerEvents:'none',zIndex:2,mixBlendMode:'screen'}}/>
-        <canvas ref={highlightCanvasRef} width={CW} height={CH} aria-hidden="true" style={{position:'absolute',top:0,left:0,width:'100%',height:'100%',pointerEvents:'none',zIndex:3,mixBlendMode:'screen',...(PF_FX0 ? {display:'none'} : {})}}/>
+        <canvas ref={highlightCanvasRef} width={CW} height={CH} aria-hidden="true" style={{position:'absolute',top:0,left:0,width:'100%',height:'100%',pointerEvents:'none',zIndex:3,mixBlendMode:'screen'}}/>
         {_stPosterOn && stPoster ? <img alt="" aria-hidden="true" data-k="stPoster" src={stPoster.img} draggable={false} style={{position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'cover',zIndex:4,pointerEvents:'none',borderRadius:'inherit'}}/> : null}   {/* a link's finished painting before play: it lies in the canvas's own box, so the Studio's tabs, buttons and ▶ stay over it and nothing jumps */}
         {/* Lite's opening Mosaic: every note that sounds has its own colour — the line, and the twelve colours in fifths with the notes sounding now lit */}
         {mosaicIntroShow && _miKind && (()=>{
