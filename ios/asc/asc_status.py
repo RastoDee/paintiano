@@ -17,3 +17,15 @@ if want:
     a = want['attributes']; s, b = call('GET', f"/v1/appStoreVersions/{want['id']}/build"); bld = (b.get('data') or {}).get('attributes', {}).get('version')
     print(f"STATUS {VER} {a.get('appStoreState')} build={bld} release={a.get('releaseType')}")
 else: print('STATUS', VER, 'NOT_FOUND')
+# the newest builds of both apps (Paintiano and Paintiano Beta): processing, TestFlight state — read only
+for bid in (BUNDLE, 'app.paintiano.beta'):
+    s, j = call('GET', '/v1/apps?filter[bundleId]=' + bid); ap = [d for d in j.get('data', []) if d['attributes'].get('bundleId') == bid]
+    if not ap: print('BUILDS', bid, 'no app'); continue
+    s, j = call('GET', f"/v1/builds?filter[app]={ap[0]['id']}&sort=-uploadedDate&limit=3&include=preReleaseVersion,buildBetaDetail")
+    inc = {(x['type'], x['id']): x['attributes'] for x in j.get('included', [])}
+    for d in j.get('data', []):
+        a = d['attributes']; r = d.get('relationships', {})
+        pv = inc.get(('preReleaseVersions', ((r.get('preReleaseVersion') or {}).get('data') or {}).get('id')), {})
+        bd = inc.get(('buildBetaDetails', ((r.get('buildBetaDetail') or {}).get('data') or {}).get('id')), {})
+        print('BUILDS', bid, pv.get('version'), '(' + str(a.get('version')) + ')', a.get('processingState'), '| uploaded', (a.get('uploadedDate') or '')[:16], '| expired', a.get('expired'),
+              '| internal', bd.get('internalBuildState'), '| external', bd.get('externalBuildState'), '| encryption', a.get('usesNonExemptEncryption'))
