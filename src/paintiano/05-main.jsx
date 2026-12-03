@@ -8798,7 +8798,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       // sustained-plane tremolo needs each re-attack to be a distinct attack, not
       // a 1.5 s bloom that smears every re-strike into one held cloud. The floor
       // and cap scale together so e.g. tailScale 0.12 → ~180 ms..360 ms tail.
-      const _ts=Math.max(0.05,Math.min(1,tailScale));
+      const _ts=Math.max(0.05,Math.min(PF_SND==='dry' ? 0.15 : 1,tailScale));   // ?snd=dry: a sound test (see PF_SND)
       const tailS=Math.min(Math.max(dur*0.4,1.5*_ts),3.0*_ts);
       // Defensive context resume. Even when the sampler is loaded, scheduling
       // a triggerAttackRelease into a suspended context produces silence on
@@ -9336,7 +9336,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     try{ setPiano('loading'); }catch(_){}
     try{
       const _old = Tone.getContext();
-      Tone.setContext(new Tone.Context({ latencyHint:'interactive' }));
+      Tone.setContext(new Tone.Context({ latencyHint: PF_SND==='pb' ? 'playback' : 'interactive' }));
       try{ _old.dispose(); }catch(_){}
     }catch(_){}
     try{ await Tone.start(); }catch(_){}
