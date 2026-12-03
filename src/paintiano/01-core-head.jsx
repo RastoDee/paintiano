@@ -1121,6 +1121,8 @@ const SAMPLE_IMGMOOD = { hash: 0, result: {"title":"A Glance in Pearl Light","te
 // dry: short tails (far fewer voices sounding at once); quiet: the whole sound 6 dB lower (headroom). Nothing changes without it.
 const PF_SND = (() => { try { return (new URLSearchParams(location.search).get('snd') || '').toLowerCase(); } catch(_) { return ''; } })();
 try { if (PF_SND === 'pb') Tone.setContext(new Tone.Context({ latencyHint: 'playback' })); } catch(_) {}
+// a test link opens on its own address (a new device to the browser): it starts as an experienced user, not in the beginner's steps
+try { if (PF_SND && localStorage.getItem('paintiano_step') == null) { localStorage.setItem('paintiano_step', '3'); localStorage.setItem('paintiano_onboarded', '1'); localStorage.setItem('paintiano_tour_seen', '1'); localStorage.setItem('paintiano_swiped_up', '1'); } } catch(_) {}
 const S_BASE = "/salamander/";   // the piano (Salamander, 30 notes in 3 strengths of touch, 4 MB) ships with the app and sits in the service worker's precache: it plays offline and does not depend on a CDN
 const S_URLS = {"A0":"A0.mp3","C1":"C1.mp3","D#1":"Ds1.mp3","F#1":"Fs1.mp3","A1":"A1.mp3","C2":"C2.mp3","D#2":"Ds2.mp3","F#2":"Fs2.mp3","A2":"A2.mp3","C3":"C3.mp3","D#3":"Ds3.mp3","F#3":"Fs3.mp3","A3":"A3.mp3","C4":"C4.mp3","D#4":"Ds4.mp3","F#4":"Fs4.mp3","A4":"A4.mp3","C5":"C5.mp3","D#5":"Ds5.mp3","F#5":"Fs5.mp3","A5":"A5.mp3","C6":"C6.mp3","D#6":"Ds6.mp3","F#6":"Fs6.mp3","A6":"A6.mp3","C7":"C7.mp3","D#7":"Ds7.mp3","F#7":"Fs7.mp3","A7":"A7.mp3","C8":"C8.mp3"};
 // The piano has three layers of touch — the same 30 notes recorded struck softly (X-p.mp3), normally (X.mp3) and hard (X-f.mp3).
