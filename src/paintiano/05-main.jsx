@@ -748,7 +748,6 @@ function _micSessionPlayback(){ try{ if(typeof navigator!=='undefined' && naviga
 // browsers). A silent looping <audio>, started in the tap, puts the page in the 'playback' session so the piano is heard; it pauses when the app is hidden.
 let _pfKeepEl = null;
 function _pfIsIOS(){ try{ const ua=navigator.userAgent||''; return /iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && (navigator.maxTouchPoints||0)>1); }catch(_){ return false; } }
-const _PF_IOS = _pfIsIOS();
 function _pfSilentWav(){ const n=8000, b=new ArrayBuffer(44+n), v=new DataView(b), w=(o,t)=>{ for(let i=0;i<t.length;i++) v.setUint8(o+i, t.charCodeAt(i)); };
   w(0,'RIFF'); v.setUint32(4,36+n,true); w(8,'WAVE'); w(12,'fmt '); v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true); v.setUint32(24,8000,true); v.setUint32(28,8000,true); v.setUint16(32,1,true); v.setUint16(34,8,true); w(36,'data'); v.setUint32(40,n,true);
   for(let i=0;i<n;i++) v.setUint8(44+i,128); return URL.createObjectURL(new Blob([b], {type:'audio/wav'})); }
@@ -8806,11 +8805,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       // iOS — the symptom users see as "sound randomly disappears." Cheap to
       // call and a no-op when already running.
       try{const _ac=Tone.getContext().rawContext;if(_ac&&_ac.state==='suspended')_ac.resume().catch(()=>{});}catch(_){}
-      // iPhone: a note given less time ahead than the phone's sound buffer starts late and clicks. Carl Vine's accents strike 3–5 notes
-      // at once and the last of them had 18 ms of the 30 ms look-ahead left — on the iPhone each accent popped (3 Dec 2026). While a
-      // piece plays, an iPhone schedules its notes at least 80 ms ahead; a key you press yourself (nothing playing) still sounds at once.
-      const _tN=Tone.now()+((_PF_IOS && playingRef.current) ? Math.max(0, 0.08-((Tone.getContext().lookAhead)||0)) : 0);
-      if(samplerOk.current&&samplerRef.current){samplerRef.current.triggerAttackRelease(Tone.Frequency(midi,'midi').toNote(),dur+tailS,(at!=null) ? Math.max(at, _tN) : _tN,gain);return;}
+      if(samplerOk.current&&samplerRef.current){samplerRef.current.triggerAttackRelease(Tone.Frequency(midi,'midi').toNote(),dur+tailS,(at!=null) ? Math.max(at, Tone.now()) : Tone.now(),gain);return;}
       const ac=Tone.getContext().rawContext;if(!ac)return;
       if(ac.state==='suspended')ac.resume().catch(()=>{});
       const freq=440*Math.pow(2,(midi-69)/12),now=(at!=null) ? Math.max(ac.currentTime+.005, at) : ac.currentTime,fade=Math.min(dur+tailS+.35,3.0),amp=gain*.18*(mutedRef.current?0:1),master=ac.createGain();

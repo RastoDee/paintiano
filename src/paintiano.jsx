@@ -1140,19 +1140,38 @@ function pfPiano(opts){
     try { P.soft = mk(_sLayerUrls('-p'), () => { P.okS = true; one(); }, one); } catch(_) { one(); }
     try { P.loud = mk(_sLayerUrls('-f'), () => { P.okL = true; one(); }, one); } catch(_) { one(); }
   }, () => { if (!P.dead && opts.onerror) opts.onerror(); });
+  const own = new Set();   // the notes struck through triggerAttackRelease, each with its own release (see there)
   const each = (fn) => { [P.mid, P.soft, P.loud].forEach(x => { if (x) { try { fn(x); } catch(_) {} } }); };
   const api = {
     get loaded(){ return !!(P.mid && P.mid.loaded); },
     toDestination(){ return api; },
+    // Each note keeps its own release. Tone's Sampler, struck again on a pitch, re-schedules the fade of EVERY voice of that pitch
+    // still sounding (it cancels their envelopes and sets them anew) — Carl Vine strikes the same bass and melody pitches on every
+    // accent, so the voices already playing had their envelopes edited on each accent, and on the iPhone each accent popped (3 Dec
+    // 2026; Chrome took it quietly). A note is now struck alone and released at its own time; the voices are kept here so that
+    // releaseAll (stop, pause) and a key let go (triggerRelease) still reach them.
     triggerAttackRelease(note, dur, time, gain){
       const v = (gain == null ? 1 : gain) * 127;
       const whole = !(typeof dur === 'number' && dur <= S_LAYER_MAX_S);
       const L = whole ? P.mid : (v >= 2 && v < S_SOFT_BELOW && P.okS) ? P.soft : (v >= S_LOUD_FROM && P.okL) ? P.loud : P.mid;
-      return L.triggerAttackRelease(note, dur, time, gain);
+      let t;
+      try { t = (time == null) ? L.now() : L.toSeconds(time); } catch(_) { return L.triggerAttackRelease(note, dur, time, gain); }
+      L.triggerAttack(note, t, gain);
+      try {
+        const m = Tone.Frequency(note).toMidi(), arr = L._activeSources && L._activeSources.get(m), src = (arr && arr.length) ? arr[arr.length - 1] : null;
+        if (src) {
+          arr.pop(); src.__m = m; own.add(src);
+          const was = src.onended; src.onended = (x) => { own.delete(src); try { if (was) was(x); } catch(_) {} };
+          src.stop(t + L.toSeconds(dur));
+          return api;
+        }
+      } catch(_) {}
+      L.triggerRelease(note, t + L.toSeconds(dur));   // (not found: as before)
+      return api;
     },
-    triggerRelease(note, time){ each(x => x.triggerRelease(note, time)); },
-    releaseAll(time){ each(x => x.releaseAll(time)); },
-    dispose(){ P.dead = true; each(x => x.dispose()); },
+    triggerRelease(note, time){ each(x => x.triggerRelease(note, time)); let m = null; try { m = Tone.Frequency(note).toMidi(); } catch(_) {} own.forEach(s => { if (s.__m === m) { own.delete(s); try { s.stop(time); } catch(_) {} } }); },
+    releaseAll(time){ each(x => x.releaseAll(time)); const all = [...own]; own.clear(); all.forEach(s => { try { s.stop(time); } catch(_) {} }); },
+    dispose(){ P.dead = true; each(x => x.dispose()); own.forEach(s => { try { s.dispose(); } catch(_) {} }); own.clear(); },
   };
   return api;
 }
@@ -31924,7 +31943,6 @@ function _micSessionPlayback(){ try{ if(typeof navigator!=='undefined' && naviga
 // browsers). A silent looping <audio>, started in the tap, puts the page in the 'playback' session so the piano is heard; it pauses when the app is hidden.
 let _pfKeepEl = null;
 function _pfIsIOS(){ try{ const ua=navigator.userAgent||''; return /iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && (navigator.maxTouchPoints||0)>1); }catch(_){ return false; } }
-const _PF_IOS = _pfIsIOS();
 function _pfSilentWav(){ const n=8000, b=new ArrayBuffer(44+n), v=new DataView(b), w=(o,t)=>{ for(let i=0;i<t.length;i++) v.setUint8(o+i, t.charCodeAt(i)); };
   w(0,'RIFF'); v.setUint32(4,36+n,true); w(8,'WAVE'); w(12,'fmt '); v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true); v.setUint32(24,8000,true); v.setUint32(28,8000,true); v.setUint16(32,1,true); v.setUint16(34,8,true); w(36,'data'); v.setUint32(40,n,true);
   for(let i=0;i<n;i++) v.setUint8(44+i,128); return URL.createObjectURL(new Blob([b], {type:'audio/wav'})); }
@@ -39982,11 +40000,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       // iOS — the symptom users see as "sound randomly disappears." Cheap to
       // call and a no-op when already running.
       try{const _ac=Tone.getContext().rawContext;if(_ac&&_ac.state==='suspended')_ac.resume().catch(()=>{});}catch(_){}
-      // iPhone: a note given less time ahead than the phone's sound buffer starts late and clicks. Carl Vine's accents strike 3–5 notes
-      // at once and the last of them had 18 ms of the 30 ms look-ahead left — on the iPhone each accent popped (3 Dec 2026). While a
-      // piece plays, an iPhone schedules its notes at least 80 ms ahead; a key you press yourself (nothing playing) still sounds at once.
-      const _tN=Tone.now()+((_PF_IOS && playingRef.current) ? Math.max(0, 0.08-((Tone.getContext().lookAhead)||0)) : 0);
-      if(samplerOk.current&&samplerRef.current){samplerRef.current.triggerAttackRelease(Tone.Frequency(midi,'midi').toNote(),dur+tailS,(at!=null) ? Math.max(at, _tN) : _tN,gain);return;}
+      if(samplerOk.current&&samplerRef.current){samplerRef.current.triggerAttackRelease(Tone.Frequency(midi,'midi').toNote(),dur+tailS,(at!=null) ? Math.max(at, Tone.now()) : Tone.now(),gain);return;}
       const ac=Tone.getContext().rawContext;if(!ac)return;
       if(ac.state==='suspended')ac.resume().catch(()=>{});
       const freq=440*Math.pow(2,(midi-69)/12),now=(at!=null) ? Math.max(ac.currentTime+.005, at) : ac.currentTime,fade=Math.min(dur+tailS+.35,3.0),amp=gain*.18*(mutedRef.current?0:1),master=ac.createGain();
