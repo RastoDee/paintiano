@@ -6294,7 +6294,11 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     const H=varHistRef.current; if((H.key!==_varKey() && !H.keep) || !H.st.length) return false;
     const v=H.st.pop(); (H.fw || (H.fw=[])).push(v.look ? {..._variantSnap(), look:_stLookNow()} : _variantSnap()); if(H.fw.length>30) H.fw.shift();
     if(v.look){ H.keep=true; _variantLook(v.look); } else _variantPut(v); return true; };
-  const _variantNext = (pal)=>{ const ok=_variantNextRaw(pal); if(ok) _stepNote('var'); return ok; };   // ← that gave a variant: a Tvor move (the steps' readiness)
+  // ← that gave a variant: a Tvor move (the steps' readiness) — and so is a ← that met a variant in Pro (Free): the Studio showed it
+  // (the dots, "… is in Pro"), the gesture is learnt. Free has one form of each composer, so on a picture the Tvor step could never
+  // be done and a beginner stayed in it for good (3 Dec 2026)
+  const varTeaseAtRef = useRef(0);
+  const _variantNext = (pal)=>{ varTeaseAtRef.current=0; const ok=_variantNextRaw(pal); if(ok || varTeaseAtRef.current) _stepNote('var'); return ok; };
   // Keep the interval's reference to _diceRoll fresh (it's redefined each render).
   useEffect(()=>{ showDiceRef.current=_diceRoll; });
   useEffect(()=>{ const q=afterCommitRef.current; if(!q.length) return; afterCommitRef.current=[]; q.forEach(f=>{ try{ f(); }catch(_){} }); });
@@ -19162,8 +19166,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     const n = (typeof ARTIST_VARIANT_N!=='undefined' && ARTIST_VARIANT_N[k]>1) ? ARTIST_VARIANT_N[k] : 0, open = _vdOpen(k, n); if(!n || open>=n) return false;
     const R = varTeaseRef.current; if(R.k!==k){ R.k=k; R.n=0; }
     if(R.n < open-1){ R.n++; return false; }   // the open ones first
-    R.n = -1; setVarDots({k, n, open, cur:open, lock:true, t:Date.now()}); _stBuzz([8,40,8]); return true; };
-  const _varTeaseC = (k)=>{ if(!_vdStudio) return; setVarDots({k:'c:'+k, n:2, open:1, cur:1, lock:true, t:Date.now()}); _stBuzz([8,40,8]); };
+    R.n = -1; varTeaseAtRef.current=Date.now(); setVarDots({k, n, open, cur:open, lock:true, t:Date.now()}); _stBuzz([8,40,8]); return true; };
+  const _varTeaseC = (k)=>{ if(!_vdStudio) return; varTeaseAtRef.current=Date.now(); setVarDots({k:'c:'+k, n:2, open:1, cur:1, lock:true, t:Date.now()}); _stBuzz([8,40,8]); };
   const _soloWhiteC = studioFs && !studioHome && feedAt<0 && viewMode==='image' && !moodFromImg && !crOn && !!imgComposer && composerDice && !imgSigActive && !working && imgPlayMode!=='compose';
   useEffect(()=>{ if(_soloWhiteC && !soloWhiteCTapRef.current) setComposerDice(false); },[_soloWhiteC]);
   // your white holds until you choose again: a painter picked (gold), a Fusion, a ✦ — and For You: what comes from there comes gold
