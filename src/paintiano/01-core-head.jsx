@@ -1146,19 +1146,38 @@ function pfPiano(opts){
     try { P.loud = mk(_sLayerUrls('-f'), () => { P.okL = true; one(); }, one); } catch(_) { one(); }
     }
   }, () => { if (!P.dead && opts.onerror) opts.onerror(); });
+  const own = new Set();   // the notes struck through triggerAttackRelease, each with its own release (see there)
   const each = (fn) => { [P.mid, P.soft, P.loud].forEach(x => { if (x) { try { fn(x); } catch(_) {} } }); };
   const api = {
     get loaded(){ return !!(P.mid && P.mid.loaded); },
     toDestination(){ return api; },
+    // Each note keeps its own release. Tone's Sampler, struck again on a pitch, re-schedules the fade of EVERY voice of that pitch
+    // still sounding (it cancels their envelopes and sets them anew) — Carl Vine strikes the same bass and melody pitches on every
+    // accent. On the iPhone the accents popped; what played clean there (3 Dec 2026) was this together with the middle layer only
+    // (PF_APPLE_AUDIO) — each alone still popped. A note is struck alone and released at its own time; the voices are kept here so
+    // that releaseAll (stop, pause) and a key let go (triggerRelease) still reach them.
     triggerAttackRelease(note, dur, time, gain){
       const v = (gain == null ? 1 : gain) * 127;
       const whole = !(typeof dur === 'number' && dur <= S_LAYER_MAX_S);
       const L = whole ? P.mid : (v >= 2 && v < S_SOFT_BELOW && P.okS) ? P.soft : (v >= S_LOUD_FROM && P.okL) ? P.loud : P.mid;
-      return L.triggerAttackRelease(note, dur, time, gain);
+      let t;
+      try { t = (time == null) ? L.now() : L.toSeconds(time); } catch(_) { return L.triggerAttackRelease(note, dur, time, gain); }
+      L.triggerAttack(note, t, gain);
+      try {
+        const m = Tone.Frequency(note).toMidi(), arr = L._activeSources && L._activeSources.get(m), src = (arr && arr.length) ? arr[arr.length - 1] : null;
+        if (src) {
+          arr.pop(); src.__m = m; own.add(src);
+          const was = src.onended; src.onended = (x) => { own.delete(src); try { if (was) was(x); } catch(_) {} };
+          src.stop(t + L.toSeconds(dur));
+          return api;
+        }
+      } catch(_) {}
+      L.triggerRelease(note, t + L.toSeconds(dur));   // (not found: as before)
+      return api;
     },
-    triggerRelease(note, time){ each(x => x.triggerRelease(note, time)); },
-    releaseAll(time){ each(x => x.releaseAll(time)); },
-    dispose(){ P.dead = true; each(x => x.dispose()); },
+    triggerRelease(note, time){ each(x => x.triggerRelease(note, time)); let m = null; try { m = Tone.Frequency(note).toMidi(); } catch(_) {} own.forEach(s => { if (s.__m === m) { own.delete(s); try { s.stop(time); } catch(_) {} } }); },
+    releaseAll(time){ each(x => x.releaseAll(time)); const all = [...own]; own.clear(); all.forEach(s => { try { s.stop(time); } catch(_) {} }); },
+    dispose(){ P.dead = true; each(x => x.dispose()); own.forEach(s => { try { s.dispose(); } catch(_) {} }); own.clear(); },
   };
   return api;
 }
