@@ -456,9 +456,23 @@ pS.addEventListener('click',function(){ if(solo==='scream'){ stopScream(); resum
   if(q&&q.catch) q.catch(function(){ stopScream(); resume(); }); });
 aS.addEventListener('ended',function(){ if(solo!=='scream') return; track('landing_hear_end',{what:'scream'}); stopScream(); resume(); });
 
-/* the sound for the keys and the wheel: a soft piano-like voice */
-var ac=null, master=null;
-function ctx(){ try{ if(!ac){ var C=window.AudioContext||window.webkitAudioContext; if(!C) return null; ac=new C(); master=ac.createGain(); master.gain.value=.8; master.connect(ac.destination); } if(ac.state==='suspended') ac.resume(); return ac; }catch(_){ return null; } }
+/* the sound for the keys and the wheel: the app's own piano (Salamander, the middle layer of touch, the notes around the keyboard;
+   the others are the nearest recorded note, retuned). It loads when the keys or the wheel come near; until it is there a soft synth stands in. */
+var ac=null, master=null, PIANO='/salamander/';
+var PNOTES=[['Fs2',42],['A2',45],['C3',48],['Ds3',51],['Fs3',54],['A3',57],['C4',60],['Ds4',63],['Fs4',66],['A4',69],['C5',72],['Ds5',75]], PRAW=null, PDEC=null, PBUF=null;
+function ctx(){ try{ if(!ac){ var C=window.AudioContext||window.webkitAudioContext; if(!C) return null; ac=new C(); var comp=ac.createDynamicsCompressor(); comp.threshold.value=-12; comp.ratio.value=4; comp.connect(ac.destination); master=ac.createGain(); master.gain.value=1.15; master.connect(comp); pdecode(); } if(ac.state==='suspended') ac.resume(); return ac; }catch(_){ return null; } }
+function pfetch(){ if(!PRAW) PRAW=Promise.all(PNOTES.map(function(n){ return fetch(PIANO+n[0]+'.mp3').then(function(r){ if(!r.ok) throw 0; return r.arrayBuffer(); }); })).catch(function(){ return null; }); return PRAW; }
+function pdecode(){ if(!PDEC) PDEC=pfetch().then(function(raws){ if(!raws || !ac) return null;
+    return Promise.all(raws.map(function(a){ return new Promise(function(res){ try{ ac.decodeAudioData(a.slice(0),function(b){ res(b); },function(){ res(null); }); }catch(_){ res(null); } }); }))
+      .then(function(bs){ var o=[]; bs.forEach(function(b,i){ if(b) o.push({m:PNOTES[i][1],b:b}); }); PBUF=o.length?o:null; return PBUF; }); }); return PDEC; }
+function ready(ms){ if(PBUF || !ac) return Promise.resolve(); return Promise.race([pdecode(),new Promise(function(r){ setTimeout(r,ms); })]); }
+function voice(m,t0,dur,vel,dest){ if(!PBUF){ tone(hz(m),t0,dur,vel,dest); return; }
+  var s=PBUF[0]; PBUF.forEach(function(x){ if(Math.abs(x.m-m)<Math.abs(s.m-m)) s=x; });
+  var src=ac.createBufferSource(), g=ac.createGain(), v=Math.max(.2,Math.min(1,vel/127));   // the files carry their level: the gain is velocity/127, as in the app
+  src.buffer=s.b; src.playbackRate.value=Math.pow(2,(m-s.m)/12);
+  g.gain.setValueAtTime(0,t0); g.gain.linearRampToValueAtTime(v,t0+.003); g.gain.setTargetAtTime(0,t0+dur,.25);   // the damper falls when the key is let go
+  src.connect(g); g.connect(dest); src.start(t0); src.stop(t0+dur+1.8); }
+if('IntersectionObserver' in window){ var pio=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ pfetch(); pio.disconnect(); } }); },{rootMargin:'900px 0px'}); ['s5','end'].forEach(function(id){ pio.observe($(id)); }); }
 function hz(m){ return 440*Math.pow(2,(m-69)/12); }
 function tone(f,t0,dur,vel,dest){
   var o=ac.createOscillator(), o2=ac.createOscillator(), g=ac.createGain(), g2=ac.createGain(), lp=ac.createBiquadFilter();
@@ -471,7 +485,7 @@ function tone(f,t0,dur,vel,dest){
   o.start(t0); o2.start(t0); o.stop(end); o2.stop(end); }
 
 /* screen 5: the keys — every note has its colour (the spectral palette: hue 30° a semitone from C), tap them or play the Ode */
-var kb=$('kb'), pK=$('pKeys'), KEYEL={}, kGain=null, kT0=0, kRaf=0, tapped=false;
+var kb=$('kb'), pK=$('pKeys'), KEYEL={}, kGain=null, kT0=0, kRaf=0, kGo=0, tapped=false;
 (function(){ var LO=43, HI=67, blk=function(m){ return [1,3,6,8,10].indexOf(m%12)>=0; }, W=[], m, h='';
   for(m=LO;m<=HI;m++) if(!blk(m)) W.push(m);
   var bw=100/W.length*.62;
@@ -482,7 +496,7 @@ var kb=$('kb'), pK=$('pKeys'), KEYEL={}, kGain=null, kT0=0, kRaf=0, tapped=false
 })();
 function lightK(m,v){ var el=KEYEL[m]; if(!el || el._lit===v) return; el._lit=v; el.classList.toggle('lit',v); }
 kb.addEventListener('pointerdown',function(e){ var b=e.target.closest && e.target.closest('[data-m]'); if(!b) return; e.preventDefault(); var c=ctx(); if(!c) return;
-  var m=+b.getAttribute('data-m'); tone(hz(m),c.currentTime+.005,.5,88,master); lightK(m,true); setTimeout(function(){ if(solo!=='keys') lightK(m,false); },320);
+  var m=+b.getAttribute('data-m'); voice(m,c.currentTime+.005,.5,88,master); lightK(m,true); setTimeout(function(){ if(solo!=='keys') lightK(m,false); },320);
   if(!tapped){ tapped=true; track('landing_key_tap'); } });
 function kLoop(){ if(solo!=='keys') return; var t=ac.currentTime-kT0;
   if(t>=KEYS.end+.6){ track('landing_hear_end',{what:'keys'}); stopKeys(); resume(); return; }
@@ -495,11 +509,12 @@ function stopKeys(){ if(solo!=='keys') return; solo=null; cancelAnimationFrame(k
   vk.pause(); pK.setAttribute('aria-pressed','false'); for(var m in KEYEL) lightK(+m,false); }
 pK.addEventListener('click',function(){ if(solo==='keys'){ stopKeys(); resume(); return; }
   var c=ctx(); if(!c) return;
-  begin(); solo='keys';
-  kGain=c.createGain(); kGain.gain.value=1; kGain.connect(master); kT0=c.currentTime+.15;
-  KEYS.notes.forEach(function(n){ tone(hz(n[0]),kT0+n[1],n[2],n[3],kGain); });
-  vk.preload='auto'; seek(vk,0); vp(vk);
-  pK.setAttribute('aria-pressed','true'); kLoop(); track('landing_hear',{what:'keys'}); });
+  begin(); solo='keys'; pK.setAttribute('aria-pressed','true'); vk.preload='auto'; seek(vk,0); track('landing_hear',{what:'keys'});
+  var go=++kGo;
+  ready(1500).then(function(){ if(solo!=='keys' || go!==kGo) return;   // the piano first (it is usually there already), then the Ode
+    kGain=ac.createGain(); kGain.gain.value=1; kGain.connect(master); kT0=ac.currentTime+.12;
+    KEYS.notes.forEach(function(n){ voice(n[0],kT0+n[1],n[2],n[3],kGain); });
+    vp(vk); kLoop(); }); });
 
 /* screen 6: the mood types itself while the screen is in view */
 var ty=$('typed'), typed=false;
@@ -548,7 +563,7 @@ hubt=sel('text',{x:C0,y:C0+8,'text-anchor':'middle','class':'hubt'}); hubt.textC
 hubs=sel('text',{x:C0,y:C0+30,'text-anchor':'middle','class':'hubs'}); hubs.textContent=wtxt.tap; Wh.appendChild(hubs);
 function wheelLang(){ wtxt.tap=T('wheel_tap')||wtxt.tap; wtxt.hue=T('wheel_hue')||wtxt.hue; if(T('wheel_aria')) Wh.setAttribute('aria-label',T('wheel_aria')); if(!touched) hubs.textContent=wtxt.tap; }
 function wplay(pcs,label){
-  var c=ctx(); if(c){ var t0=c.currentTime+.02; pcs.forEach(function(pc,k){ var m=60+pc; if(k>0&&pc<pcs[0]) m+=12; tone(hz(m),t0+k*.03,1.6,80,master); }); }
+  var c=ctx(); if(c) ready(900).then(function(){ var t0=ac.currentTime+.02; pcs.forEach(function(pc,k){ var m=60+pc; if(k>0&&pc<pcs[0]) m+=12; voice(m,t0+k*.03,1.6,80,master); }); });
   touched=true; Wh.classList.add('dim'); for(var k in segs) segs[k].g.classList.remove('lit');
   pcs.forEach(function(pc){ segs[pc].g.classList.add('lit'); });
   var cs=pcs.map(function(pc){ return wcol(segs[pc].i); });
