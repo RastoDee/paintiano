@@ -12,10 +12,10 @@ When Battle is on: voting needs no account; only sending your own painting to co
 
 In-app purchases (StoreKit):
 - Paintiano Pro (non-consumable): unlocks all painter styles, composers, custom palette and watermark-free export.
-- AI pass 12 months (non-renewing subscription): AI composition from a mood or a photo for 12 months. It does not renew.
-To see the purchase screen: tap "Paintiano" at the top > Paintiano Pro. (Tapping a locked painter also opens it - except the first one, which is a free try.) "Restore purchases" is at the bottom of that screen.
+- AI pass 12 months (non-renewing subscription): AI composition from a mood or a photo for 12 months. It does not renew. It is offered to Pro owners.
+To see the purchase screen: tap "Paintiano" at the top > Paintiano Pro. (Tapping a locked painter also opens it - except the first one, which is a free try.) Right after Pro is bought, the same screen offers the AI pass; a Pro owner also finds it at "Paintiano" at the top > Paintiano AI Pass. "Restore purchases" is at the top of that screen.
 
-The book (tap "Paintiano" at the top > Book): a summary of The Book of Golden Music is free for everyone. The whole book can be read in the app by owners of Paintiano Pro or Pro AI - it is part of those in-app purchases. The book is not sold separately in the app and there is no code field for it.
+The book (tap "Paintiano" at the top > Book): a summary of The Book of Golden Music is free for everyone. The whole book can be read in the app by owners of Paintiano Pro - it is part of that in-app purchase. The book is not sold separately in the app and there is no code field for it.
 
 Refunds: the Refunds page (menu "Paintiano" at the top > Refunds) has a button that opens Apple's refund request sheet.
 
