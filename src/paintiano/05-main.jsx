@@ -6294,7 +6294,11 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     const H=varHistRef.current; if((H.key!==_varKey() && !H.keep) || !H.st.length) return false;
     const v=H.st.pop(); (H.fw || (H.fw=[])).push(v.look ? {..._variantSnap(), look:_stLookNow()} : _variantSnap()); if(H.fw.length>30) H.fw.shift();
     if(v.look){ H.keep=true; _variantLook(v.look); } else _variantPut(v); return true; };
-  const _variantNext = (pal)=>{ const ok=_variantNextRaw(pal); if(ok) _stepNote('var'); return ok; };   // ← that gave a variant: a Tvor move (the steps' readiness)
+  // ← that gave a variant: a Tvor move (the steps' readiness) — and so is a ← that met a variant in Pro (Free): the Studio showed it
+  // (the dots, "… is in Pro"), the gesture is learnt. Free has one form of each composer, so on a picture the Tvor step could never
+  // be done and a beginner stayed in it for good (3 Dec 2026)
+  const varTeaseAtRef = useRef(0);
+  const _variantNext = (pal)=>{ varTeaseAtRef.current=0; const ok=_variantNextRaw(pal); if(ok || varTeaseAtRef.current) _stepNote('var'); return ok; };
   // Keep the interval's reference to _diceRoll fresh (it's redefined each render).
   useEffect(()=>{ showDiceRef.current=_diceRoll; });
   useEffect(()=>{ const q=afterCommitRef.current; if(!q.length) return; afterCommitRef.current=[]; q.forEach(f=>{ try{ f(); }catch(_){} }); });
@@ -17402,7 +17406,9 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         if(painterStage.length){ mark=_fsMarkSt('art'); names=_stageNames('art'); }
         else { short=STYLE_INSPIRED[es]; names = es==='raffel' ? short : by(short); }   // RafFel is the author's own style
       } else names=up(es==='notes' ? t('notesStyle') : t('mosaicStyle'));
-      if(songSig && sigActive && _stepAt(3) && !composeMode && !micActive && !moodContext && viewMode!=='image') sig='✦ '+_sigT('label');
+      // ✦ Signature whenever it plays, at every step (4 Dec 2026: it says more than the palette's name — "Č/b · Carl Vine × Einaudi"
+      // left it out on Tvor while the picture played its ✦); the palette gives way first, as before
+      if(songSig && sigActive && !composeMode && !micActive && !moodContext && viewMode!=='image') sig='✦ '+_sigT('label');
     } else {
       if(pal && mode==='bw' && bwAccent) palN=(<>{pal}{' · '}<i className="pf-st-cap-dot" style={{background:`hsl(${bwAccent.hue},85%,55%)`}}/>{' '}{({EN:'accent',SK:'akcent',DE:'Akzent',FR:'accent',ES:'acento',PT:'acento',zh:'强调色',zhTW:'強調色',ja:'アクセント'})[lang]||'accent'}</>);
       if(imgPlayMode==='compose'){ ai=true; names=up(t('imgCompose')!=='imgCompose' ? t('imgCompose') : 'AI compose'); }
@@ -17412,7 +17418,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         if(composerStage.length){ mark=_fsMarkSt('comp'); names=_stageNames('comp'); }
         else { const nm0=COMPOSER_INSPIRED[imgComposer]||imgComposer, nm = pre ? _pfShort(nm0) : nm0, fm=(_soloHas(imgComposer) && _stepAt(2)) ? ' · '+_formName(imgComposer, _soloForm()) : ''; short=nm+fm; names=by(nm); tail=fm; }   // with ✦ Artist of the day (or the try) before it his last name only — Ludwig van Beethoven did not leave room for it (30 Nov 2026)
       } else names=up(t('dir_'+imgDir));
-      if(imgSig && imgSigActive && imgPlayMode==='scan' && _stepAt(3)) sig='✦ '+_sigT('label');
+      if(imgSig && imgSigActive && imgPlayMode==='scan') sig='✦ '+_sigT('label');
     }
     return (<PfCapLine k={[pal, pre, names, tail, sig, mark ? _fusionStyleOf(img ? 'comp' : 'art') : '', (img && mode==='bw' && bwAccent) ? bwAccent.hue : ''].join('|')} cls={(ai ? ' ai' : '')+(xc||'')} pal={palN} pre={pre} mark={mark} names={names} short={short} sig={sig} tail={tail}/>);
   };
@@ -19176,8 +19182,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     const n = (typeof ARTIST_VARIANT_N!=='undefined' && ARTIST_VARIANT_N[k]>1) ? ARTIST_VARIANT_N[k] : 0, open = _vdOpen(k, n); if(!n || open>=n) return false;
     const R = varTeaseRef.current; if(R.k!==k){ R.k=k; R.n=0; }
     if(R.n < open-1){ R.n++; return false; }   // the open ones first
-    R.n = -1; setVarDots({k, n, open, cur:open, lock:true, t:Date.now()}); _stBuzz([8,40,8]); return true; };
-  const _varTeaseC = (k)=>{ if(!_vdStudio) return; setVarDots({k:'c:'+k, n:2, open:1, cur:1, lock:true, t:Date.now()}); _stBuzz([8,40,8]); };
+    R.n = -1; varTeaseAtRef.current=Date.now(); setVarDots({k, n, open, cur:open, lock:true, t:Date.now()}); _stBuzz([8,40,8]); return true; };
+  const _varTeaseC = (k)=>{ if(!_vdStudio) return; varTeaseAtRef.current=Date.now(); setVarDots({k:'c:'+k, n:2, open:1, cur:1, lock:true, t:Date.now()}); _stBuzz([8,40,8]); };
   const _soloWhiteC = studioFs && !studioHome && feedAt<0 && viewMode==='image' && !moodFromImg && !crOn && !!imgComposer && composerDice && !imgSigActive && !working && imgPlayMode!=='compose';
   useEffect(()=>{ if(_soloWhiteC && !soloWhiteCTapRef.current) setComposerDice(false); },[_soloWhiteC]);
   // your white holds until you choose again: a painter picked (gold), a Fusion, a ✦ — and For You: what comes from there comes gold
@@ -19435,8 +19441,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         if(!ks.length && shuffleStyle && shuffleStyle!=='mosaic' && shuffleStyle!=='notes') ks=[shuffleStyle];
         who = ks.length ? ks.map(k=>STYLE_INSPIRED[k]||k).join(' × ') : up(t(effectiveStyle==='notes' ? 'notesStyle' : 'mosaicStyle'));   // Notes is named as Notes (it said Mosaic)
       }
-      const parts=[pfStepRef.current>=2 ? up(t(mode)) : '', who];   // the steps: the palette from Tvor on, ✦ from Experimentuj
-      if(pfStepRef.current>=3 && (im ? imgSigActive : sigActive)) parts.push('✦ '+_sigT('label'));
+      const parts=[pfStepRef.current>=2 ? up(t(mode)) : '', who];   // the steps: the palette from Tvor on; ✦ Signature whenever it plays (as on the screen)
+      if(im ? imgSigActive : sigActive) parts.push('✦ '+_sigT('label'));
       return parts.filter(Boolean).join('  ·  ');
     }catch(_){ return ''; }
   };
