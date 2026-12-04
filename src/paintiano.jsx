@@ -48602,7 +48602,9 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         if(painterStage.length){ mark=_fsMarkSt('art'); names=_stageNames('art'); }
         else { short=STYLE_INSPIRED[es]; names = es==='raffel' ? short : by(short); }   // RafFel is the author's own style
       } else names=up(es==='notes' ? t('notesStyle') : t('mosaicStyle'));
-      if(songSig && sigActive && _stepAt(3) && !composeMode && !micActive && !moodContext && viewMode!=='image') sig='✦ '+_sigT('label');
+      // ✦ Signature whenever it plays, at every step (4 Dec 2026: it says more than the palette's name — "Č/b · Carl Vine × Einaudi"
+      // left it out on Tvor while the picture played its ✦); the palette gives way first, as before
+      if(songSig && sigActive && !composeMode && !micActive && !moodContext && viewMode!=='image') sig='✦ '+_sigT('label');
     } else {
       if(pal && mode==='bw' && bwAccent) palN=(<>{pal}{' · '}<i className="pf-st-cap-dot" style={{background:`hsl(${bwAccent.hue},85%,55%)`}}/>{' '}{({EN:'accent',SK:'akcent',DE:'Akzent',FR:'accent',ES:'acento',PT:'acento',zh:'强调色',zhTW:'強調色',ja:'アクセント'})[lang]||'accent'}</>);
       if(imgPlayMode==='compose'){ ai=true; names=up(t('imgCompose')!=='imgCompose' ? t('imgCompose') : 'AI compose'); }
@@ -48612,7 +48614,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         if(composerStage.length){ mark=_fsMarkSt('comp'); names=_stageNames('comp'); }
         else { const nm0=COMPOSER_INSPIRED[imgComposer]||imgComposer, nm = pre ? _pfShort(nm0) : nm0, fm=(_soloHas(imgComposer) && _stepAt(2)) ? ' · '+_formName(imgComposer, _soloForm()) : ''; short=nm+fm; names=by(nm); tail=fm; }   // with ✦ Artist of the day (or the try) before it his last name only — Ludwig van Beethoven did not leave room for it (30 Nov 2026)
       } else names=up(t('dir_'+imgDir));
-      if(imgSig && imgSigActive && imgPlayMode==='scan' && _stepAt(3)) sig='✦ '+_sigT('label');
+      if(imgSig && imgSigActive && imgPlayMode==='scan') sig='✦ '+_sigT('label');
     }
     return (<PfCapLine k={[pal, pre, names, tail, sig, mark ? _fusionStyleOf(img ? 'comp' : 'art') : '', (img && mode==='bw' && bwAccent) ? bwAccent.hue : ''].join('|')} cls={(ai ? ' ai' : '')+(xc||'')} pal={palN} pre={pre} mark={mark} names={names} short={short} sig={sig} tail={tail}/>);
   };
@@ -50635,8 +50637,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         if(!ks.length && shuffleStyle && shuffleStyle!=='mosaic' && shuffleStyle!=='notes') ks=[shuffleStyle];
         who = ks.length ? ks.map(k=>STYLE_INSPIRED[k]||k).join(' × ') : up(t(effectiveStyle==='notes' ? 'notesStyle' : 'mosaicStyle'));   // Notes is named as Notes (it said Mosaic)
       }
-      const parts=[pfStepRef.current>=2 ? up(t(mode)) : '', who];   // the steps: the palette from Tvor on, ✦ from Experimentuj
-      if(pfStepRef.current>=3 && (im ? imgSigActive : sigActive)) parts.push('✦ '+_sigT('label'));
+      const parts=[pfStepRef.current>=2 ? up(t(mode)) : '', who];   // the steps: the palette from Tvor on; ✦ Signature whenever it plays (as on the screen)
+      if(im ? imgSigActive : sigActive) parts.push('✦ '+_sigT('label'));
       return parts.filter(Boolean).join('  ·  ');
     }catch(_){ return ''; }
   };
