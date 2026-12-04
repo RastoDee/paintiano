@@ -35709,6 +35709,9 @@ function PaintianoApp() {
   const audioElRef   = useRef(null); // real audio playback in audio mode
   const audioSourceRef = useRef(null); // Web Audio source node for audio mode
   const samplerRef   = useRef(null);
+  const synthBusRef  = useRef(null);   // the fallback tone's notes, all through one gain: they fade out together the moment the piano takes over
+  const pianoWaitRef = useRef(false);   // a Play is waiting (up to 2 s) for the piano
+  const pianoStRef   = useRef('loading');   // the piano's state for the memoised Play ('error': no waiting for it)
   const samplerOk    = useRef(false);
   // True once we've attached the AudioContext 'statechange' listener so we
   // don't register multiple handlers across repeated unlockAudio calls. The
@@ -36701,6 +36704,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   const _holdEnd = ()=>{ _holdCancel(); if(_stPeekRef.current) _stPeekRef.current(false); if(!_holdingRef.current) return; _holdingRef.current=false; _holdReleasedRef.current=true; if(_swipeFlashTimerRef.current) clearTimeout(_swipeFlashTimerRef.current); _setSwipeFlashKey('out-'+Date.now()); _swipeFlashTimerRef.current=setTimeout(()=>{ _swipeFlashTimerRef.current=null; _setSwipeFlashKey(null); },200);   /* the finger is up: the information goes at once (it used to stay three more seconds) */ try{ _metaPokeRef.current && _metaPokeRef.current(); }catch(_){} };
   const [stamp,     setStamp]     = useState(0);
   const [piano,     setPiano]     = useState('loading');
+  useEffect(()=>{ pianoStRef.current=piano; },[piano]);
   const [songQ,     setSongQ]     = useState('');
   const [composeSource, setComposeSource] = useState(null); // 'ai' | 'offline' | 'crafted' — how the current mood piece was made
   // Mirror composeSource into a ref for callbacks (startPlay reads it without
@@ -40500,11 +40504,16 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       // iOS — the symptom users see as "sound randomly disappears." Cheap to
       // call and a no-op when already running.
       try{const _ac=Tone.getContext().rawContext;if(_ac&&_ac.state==='suspended')_ac.resume().catch(()=>{});}catch(_){}
-      if(samplerOk.current&&samplerRef.current){samplerRef.current.triggerAttackRelease(Tone.Frequency(midi,'midi').toNote(),dur+tailS,(at!=null) ? Math.max(at, Tone.now()) : Tone.now(),gain);return;}
+      if(samplerOk.current&&samplerRef.current){
+        // the piano has just taken over from the fallback tone: the tone's notes still ringing fade out at once (0.15 s), so they
+        // never sound under the piano (they would ring up to 3 s, doubling the first notes)
+        const _sb=synthBusRef.current; if(_sb){ synthBusRef.current=null; try{ const _t=_sb.context.currentTime; _sb.gain.cancelScheduledValues(_t); _sb.gain.setValueAtTime(_sb.gain.value,_t); _sb.gain.linearRampToValueAtTime(0,_t+.15); setTimeout(()=>{ try{ _sb.disconnect(); }catch(_){} },500); }catch(_){} }
+        samplerRef.current.triggerAttackRelease(Tone.Frequency(midi,'midi').toNote(),dur+tailS,(at!=null) ? Math.max(at, Tone.now()) : Tone.now(),gain);return;}
       const ac=Tone.getContext().rawContext;if(!ac)return;
       if(ac.state==='suspended')ac.resume().catch(()=>{});
       const freq=440*Math.pow(2,(midi-69)/12),now=(at!=null) ? Math.max(ac.currentTime+.005, at) : ac.currentTime,fade=Math.min(dur+tailS+.35,3.0),amp=gain*.18*(mutedRef.current?0:1),master=ac.createGain();
-      master.gain.setValueAtTime(amp,now);master.gain.exponentialRampToValueAtTime(.0001,now+fade);master.connect(ac.destination);
+      let _sb=synthBusRef.current; if(!_sb || _sb.context!==ac){ _sb=ac.createGain(); _sb.gain.value=1; _sb.connect(ac.destination); synthBusRef.current=_sb; }
+      master.gain.setValueAtTime(amp,now);master.gain.exponentialRampToValueAtTime(.0001,now+fade);master.connect(_sb);
       if(recStreamDestRef.current){try{master.connect(recStreamDestRef.current);}catch(_){}}
       [[1,1],[2,.5],[3,.25],[4,.1]].forEach(([h,w])=>{const osc=ac.createOscillator(),g=ac.createGain();osc.type='sine';osc.frequency.value=freq*h;g.gain.value=w;osc.connect(g);g.connect(master);osc.start(now);osc.stop(now+fade+.05);osc.onended=()=>{try{osc.disconnect();g.disconnect();}catch(_){}};});
       setTimeout(()=>{try{master.disconnect();}catch(_){}},(fade+.15)*1000);
@@ -45042,6 +45051,14 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     // the context catches up. The 500ms safety cap in unlockAudio means this
     // can never deadlock Play even if the context never resumes.
     await unlockAudio();
+    // The piano first: a piece waits for it, up to 2 s (only as long as it takes: usually it is here already, or in a moment), so it
+    // does not open on the plain fallback tone. On a really slow connection it starts on that tone after the 2 s, and the piano takes over the moment it is here (the tone's notes fade out, see playNote).
+    // A second tap while it waits does nothing (no second playback).
+    if(!samplerOk.current && pianoStRef.current!=='error'){
+      if(pianoWaitRef.current) return;
+      pianoWaitRef.current=true;
+      try{ const _w0=Date.now(); while(!samplerOk.current && Date.now()-_w0<2000) await new Promise(r=>setTimeout(r,40)); }finally{ pianoWaitRef.current=false; }
+    }
     // Silent sampler warm-up: an idle Tone.Sampler on iOS exhibits ~30ms
     // cold-start latency on the first triggerAttackRelease — the sample buffer
     // gets touched and the gain envelope spun up before the note actually
