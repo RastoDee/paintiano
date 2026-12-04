@@ -1,6 +1,6 @@
 [
  "SAMPLE_MIDI_NAME {keys:['gold','spiral'],ph:3,phs:[3,1],mode:'harmony',fs:'A',rv:7,sd:0}",
- "SAMPLE_MIDI_NAME_2 {keys:['kandinsky','pollock','pop'],ph:1,phs:[1,0,1],mode:'kontra',fs:'G',rv:7,sd:0}",
+ "SAMPLE_MIDI_NAME_2 {keys:['hokusai','mitchell'],ph:0,phs:[0,0],mode:'kontra',fs:'G',rv:7,sd:0}",
  "SAMPLE_MIDI_NAME_3 {keys:['pollock','picasso','kandinsky'],ph:0,phs:[0,3,0],mode:'spectral',fs:'A',rv:7,sd:0}",
  "SAMPLE_MIDI_NAME_CLAIRDELUNE {keys:['bloom','matisse','delaunay'],ph:0,phs:[0,1,0],mode:'spectral',fs:'A',rv:7,sd:0}",
  "SAMPLE_MIDI_NAME_GYMNOPEDIE {keys:['rothko','raffel'],ph:0,phs:[0,0],mode:'phi',fs:'G',rv:7,sd:0}",
