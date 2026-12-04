@@ -121,6 +121,18 @@ h1 em,h2 em{display:block;font:italic 600 1.06em/1 var(--serif);color:var(--gold
 .row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .tg{min-height:48px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink);font:600 15px var(--sans);cursor:pointer;padding:6px 8px}
 .tg[aria-pressed=true]{border-color:var(--gold);background:rgba(233,196,106,.09);color:var(--gold)}
+/* the wall's controls: one row, two sliding switches — the ratio songs : fusions, and room / close-up; a gold thumb slides to the chosen side.
+   On the picture itself: a swipe sideways changes the trio, a tap goes close (or back to the room). */
+.wallctl{display:grid;grid-template-columns:1.25fr 1fr;gap:10px}
+.seg{position:relative;display:grid;grid-template-columns:1fr 1fr;height:56px;padding:4px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04)}
+.seg::before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:linear-gradient(180deg,#f6dc8f,#cfa13a);box-shadow:0 6px 22px rgba(233,196,106,.32);transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+.seg[data-on="2"]::before{transform:translateX(100%)}
+.seg button{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:1px;border:0;background:none;color:var(--ink3);font:800 22px/1 var(--sans);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .25s}
+.seg button i{font-style:normal;font-weight:500;opacity:.75;transform:translateY(-1px)}
+.seg button svg{width:24px;height:24px}
+.seg button[aria-pressed=true]{color:#1a1305}
+#s8 .art{touch-action:pan-y;cursor:pointer;user-select:none;-webkit-user-select:none}
+#s8 .art img{-webkit-user-drag:none}
 .play{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink);font:600 15px var(--sans);cursor:pointer;padding:6px 14px;text-align:left}
 .play .ic{width:34px;height:34px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;flex:none}
 .play .ic svg{width:14px;height:14px;fill:#1a1305}
@@ -348,10 +360,12 @@ h1 em,h2 em{display:block;font:italic 600 1.06em/1 var(--serif);color:var(--gold
 
 <section class="scr" id="s8">
   <div class="head"><h2 data-i18n-html="n_s8_h"></h2><p class="sub" data-i18n="n_s8_sub"></p></div>
-  <div class="art land"><img id="i6" src="/landing/trio-1-room.webp" alt="" loading="lazy" width="1536" height="1024">
+  <div class="art land"><img id="i6" src="/landing/trio-1-room.webp" alt="" loading="lazy" width="1536" height="1024" draggable="false">
     <div class="cap"><b id="c6a"></b><span id="c6b"></span></div></div>
-  <div class="ctl"><div class="row2" id="trio"><button class="tg" type="button" data-t="1" aria-pressed="true" data-i18n="n_t1"></button><button class="tg" type="button" data-t="2" aria-pressed="false" data-i18n="n_t2"></button></div>
-    <div class="row2" id="view" style="margin-top:8px"><button class="tg" type="button" data-v="room" aria-pressed="true" data-i18n="room_v1"></button><button class="tg" type="button" data-v="near" aria-pressed="false" data-i18n="room_v2"></button></div></div>
+  <div class="ctl"><div class="wallctl">
+    <div class="seg" id="trio" data-on="1"><button type="button" data-t="1" aria-pressed="true" id="t31">3<i>:</i>1</button><button type="button" data-t="2" aria-pressed="false" id="t13">1<i>:</i>3</button></div>
+    <div class="seg" id="view" data-on="1"><button type="button" data-v="room" aria-pressed="true" id="vRoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3"/><path d="M3 12a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3z"/><path d="M5 17v2M19 17v2"/></svg></button><button type="button" data-v="near" aria-pressed="false" id="vNear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button></div>
+  </div></div>
 </section>
 
 <section class="scr" id="s9">
@@ -595,8 +609,16 @@ function wall(){ i6.src = vw==='room' ? '/landing/trio-'+tr+'-room.webp' : '/lan
   i6.parentNode.style.aspectRatio = vw==='room' ? '3/2' : '1374/1145';
   var a = tr==='1' ? T('keep_row1') : T('keep_row2'), b = tr==='1' ? 'Gymnopédie · No Batidao · Für Elise — Hokusai × Pollock' : 'No Batidao — '+T('fs_A')+' · '+T('fs_E')+' · '+T('fs_G');
   $('c6a').textContent=a; $('c6b').textContent=b; i6.alt=a+' — '+b; }
-function grp(id,key,fn){ $(id).addEventListener('click',function(e){ var b=e.target.closest && e.target.closest('.tg'); if(!b) return;
-  each('#'+id+' .tg',function(x){ x.setAttribute('aria-pressed',x===b?'true':'false'); }); fn(b.getAttribute(key)); wall(); track('landing_wall',{t:tr,v:vw}); }); }
+function grp(id,key,fn){ $(id).addEventListener('click',function(e){ var b=e.target.closest && e.target.closest('button'); if(!b) return;
+  var bs=[].slice.call($(id).querySelectorAll('button')); bs.forEach(function(x){ x.setAttribute('aria-pressed',x===b?'true':'false'); }); $(id).setAttribute('data-on',String(bs.indexOf(b)+1));
+  fn(b.getAttribute(key)); wall(); track('landing_wall',{t:tr,v:vw}); }); }
+// on the picture: swipe sideways = the other trio, tap = close-up / room
+(function(){ var art=document.querySelector('#s8 .art'), x0=0, y0=0, t0=0, on=false;
+  art.addEventListener('pointerdown',function(e){ on=true; x0=e.clientX; y0=e.clientY; t0=Date.now(); });
+  art.addEventListener('pointerup',function(e){ if(!on) return; on=false; var dx=e.clientX-x0, dy=e.clientY-y0;
+    if(Math.abs(dx)>40 && Math.abs(dx)>Math.abs(dy)*1.4) $(dx<0?'t13':'t31').click();
+    else if(Math.abs(dx)<8 && Math.abs(dy)<8 && Date.now()-t0<400) $(vw==='room'?'vNear':'vRoom').click(); });
+  art.addEventListener('pointercancel',function(){ on=false; }); })();
 grp('trio','data-t',function(v){ tr=v; }); grp('view','data-v',function(v){ vw=v; });
 
 function captions(){
@@ -606,6 +628,7 @@ function captions(){
   $('c2').textContent=T('n_insp').replace('{p}',name);
   $('c3').textContent=T('n_fusion')+' · Hokusai × Pollock · '+T('fs_G'); $('fuG').textContent=T('fs_G');
   $('c4').textContent=sig+' · Beethoven × Schubert'; $('i4').alt=T('n_scream_t');
+  $('t31').setAttribute('aria-label',T('n_t1')); $('t13').setAttribute('aria-label',T('n_t2')); $('vRoom').setAttribute('aria-label',T('room_v1')); $('vNear').setAttribute('aria-label',T('room_v2'));   // the buttons say only 3 : 1 and 1 : 3 (songs : fusions); the caption under the picture says it in words
   $('c5').textContent=T('n_insp').replace('{p}','Alma Thomas'); $('c5t').textContent=T(kMine?'n_keys_mine':'n_keys_t');
   $('more').setAttribute('aria-label',T('n_more')); $('more').title=T('n_more');
   var q=QUO[LG]||QUO.en; $('moodQ').textContent=q[0]+T('n_ai_mood')+q[1]; if(typed){ clearInterval(tyT); ty.textContent=T('n_ai_mood'); }
