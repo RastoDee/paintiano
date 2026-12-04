@@ -1,5 +1,5 @@
 Novidades da versão 1.4.3
 • Piano mais suave no iPhone e no iPad: sem estalidos em acordes rápidos e acentos.
 • Uma página Pro nova e mais clara: o Pro paga-se uma vez e inclui o livro completo; o AI Pass é um complemento do Pro.
-• No Estúdio, a ✦ Assinatura aparece agora na linha por baixo da pintura sempre que toca.
+• No Estúdio, a Assinatura aparece agora na linha por baixo da pintura sempre que toca.
 • As imagens tocadas como música ficam na sua tonalidade, e os textos do Guia e do Conceito foram atualizados.

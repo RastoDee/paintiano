@@ -1,5 +1,5 @@
 Novinky vo verzii 1.4.3
 • Plynulejší klavír na iPhone a iPade: žiadne praskanie pri rýchlych akordoch a akcentoch.
 • Nová, prehľadnejšia stránka Pro: Pro zaplatíš raz a je v ňom celá kniha; AI Pass je doplnok k Pro.
-• ✦ Signatúra sa v Štúdiu ukáže v riadku pod maľbou vždy, keď hrá.
+• Signatúra sa v Štúdiu ukáže v riadku pod maľbou vždy, keď hrá.
 • Obrázky zahrané ako hudba ostávajú v tónine a texty v Príručke a Koncepte sú aktualizované.

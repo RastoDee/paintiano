@@ -1,5 +1,5 @@
 Neu in 1.4.3
 • Ruhigeres Klavier auf iPhone und iPad: kein Knacken mehr bei schnellen Akkorden und Akzenten.
 • Eine neue, übersichtlichere Pro-Seite: Pro zahlst du einmal, das ganze Buch ist dabei; der AI Pass ist ein Zusatz zu Pro.
-• Die ✦ Signatur erscheint im Studio jetzt in der Zeile unter dem Bild, sobald sie spielt.
+• Die Signatur erscheint im Studio jetzt in der Zeile unter dem Bild, sobald sie spielt.
 • Bilder, die als Musik gespielt werden, bleiben in ihrer Tonart; Anleitung und Konzept sind aktualisiert.
