@@ -460,9 +460,9 @@ try{ if(new URLSearchParams(location.search).get('paid')==='1') track('purchase_
 /* ── the music and the paintings ── */
 var SONGS=[{tag:'bb',mp3:B+'bumblebee.mp3',t:'Flight of the Bumble-Bee — Rimsky-Korsakov',sig:'Klimt × Pollock'},
            {tag:'cl',mp3:B+'clairdelune.mp3',t:'Clair de lune — Debussy',sig:'Sam Francis × Matisse × Delaunay'}];
-var P=[['klimt4','Gustav Klimt'],['kusama4','Yayoi Kusama'],['pollock1','Jackson Pollock'],['kandinsky3','Wassily Kandinsky'],['delaunay1','Robert Delaunay'],['miro3','Joan Miró'],['haring7','Keith Haring']];
+var P=[['miro3','Joan Miró'],['kusama4','Yayoi Kusama'],['pollock1','Jackson Pollock'],['kandinsky3','Wassily Kandinsky'],['delaunay1','Robert Delaunay'],['klimt4','Gustav Klimt'],['haring7','Keith Haring']];   // Miró first: the first screen above is already Klimt's gold (4 Dec 2026)
 var au=$('au'), aS=$('aS'), v1=$('v1'), v3=$('v3'), v7=$('v7'), vk=$('vk'), snd=$('snd'), a2=$('a2');
-var si=0, cur='klimt4', on=false, solo=null, wasOn=false;   // solo: 'scream' or 'keys' while that plays on its own and the song waits
+var si=0, cur='miro3', on=false, solo=null, wasOn=false;   // solo: 'scream' or 'keys' while that plays on its own and the song waits
 var V2={};
 P.forEach(function(p,i){ var v=document.createElement('video'); v.className='pv'; v.muted=true; v.playsInline=true; v.setAttribute('playsinline',''); v.setAttribute('aria-hidden','true'); v.preload='none'; v.style.opacity=i?'0':'1'; a2.insertBefore(v,a2.firstChild); V2[p[0]]=v; });
 function artOf(v){ return v===v1?$('a1'):v===v3?$('a3'):v===v7?$('a7'):a2; }
@@ -784,10 +784,12 @@ function member(){
   document.documentElement.classList.toggle('pf-member',st!=='new'); }
 
 /* languages */
-var KEYLANG='pf_lang';
+var KEYLANG='pf_lang', LCHOSEN=false;   // LCHOSEN: the language was chosen (here, by a link, or in the app), not just the phone's — then it goes along into the app
+var APPLANG={EN:'en',SK:'sk',DE:'de',FR:'fr',ES:'es',PT:'pt',ja:'ja',zh:'zh',zhTW:'zhTW'};   // the app's codes (paintiano_lang) → the landing's
 function pick(){
-  try{ var q=new URLSearchParams(location.search).get('lang'); if(q&&I18N[q]){ try{ localStorage.setItem(KEYLANG,q); }catch(_){} return q; } }catch(_){}   // ?lang=sk — the hreflang links land here
-  try{ var s=localStorage.getItem(KEYLANG); if(s&&I18N[s]) return s; }catch(_){}
+  try{ var q=new URLSearchParams(location.search).get('lang'); if(q&&I18N[q]){ try{ localStorage.setItem(KEYLANG,q); }catch(_){} LCHOSEN=true; return q; } }catch(_){}   // ?lang=sk — the hreflang links land here
+  try{ var s=localStorage.getItem(KEYLANG); if(s&&I18N[s]){ LCHOSEN=true; return s; } }catch(_){}
+  try{ var a=APPLANG[localStorage.getItem('paintiano_lang')]; if(a&&I18N[a]){ LCHOSEN=true; return a; } }catch(_){}   // the language set in the app, for a visitor who never chose one here
   var n=(navigator.language||'en').toLowerCase();
   if(n.indexOf('zh')===0) return (n.indexOf('tw')>-1||n.indexOf('hk')>-1||n.indexOf('hant')>-1)?'zhTW':'zh';
   var map={en:'en',sk:'sk',de:'de',fr:'fr',es:'es',pt:'pt',ja:'ja'}; return map[n.slice(0,2)]||'en'; }
@@ -801,14 +803,15 @@ function apply(lang){ LG=lang; D=I18N[lang]||I18N.en;
   wheelLang(); ui(); captions(); member(); }
 (function(){ var s=$('langsel'); LANGS.forEach(function(l){ var o=document.createElement('option'); o.value=l[0]; o.textContent=l[1]; s.appendChild(o); });
   var l=pick(); s.value=l; apply(l);
-  s.addEventListener('change',function(){ try{ localStorage.setItem(KEYLANG,s.value); }catch(_){} apply(s.value); track('landing_lang',{lang:s.value}); }); })();
+  s.addEventListener('change',function(){ try{ localStorage.setItem(KEYLANG,s.value); }catch(_){} LCHOSEN=true; apply(s.value); track('landing_lang',{lang:s.value}); }); })();
 window.__pfState=function(s){ ST_OVERRIDE=s||null; member(); };   // for a look at each visitor state
 
-/* analytics: button clicks, one view per screen; every link into /play carries the visit id (?pv=) so the landing and the app count as one visit */
+/* analytics: button clicks, one view per screen; every link into /play carries the visit id (?pv=) so the landing and the app count as one visit,
+   and the chosen language (?lang=), so the app and its paywall open in the language of the landing */
 document.addEventListener('click',function(e){ var a=e.target.closest && e.target.closest('a[href]'); if(!a) return; var h=a.getAttribute('href')||'';
   if(a.closest('.cta')||a.classList.contains('tb')) track('landing_cta_click',{label:(a.textContent||'').trim(),href:h});
   if(a.classList.contains('store')) track('landing_store',{store:a.id==='stIos'?'ios':'android'});
-  if(/^\/play/.test(h) && window.PF_V && !/[?&]pv=/.test(h)) a.setAttribute('href',h+(h.indexOf('?')<0?'?':'&')+'pv='+window.PF_V); },true);
+  if(/^\/play/.test(h)){ try{ var u=new URL(h,location.href); if(window.PF_V && !u.searchParams.get('pv')) u.searchParams.set('pv',window.PF_V); if(LCHOSEN) u.searchParams.set('lang',LG); a.setAttribute('href',u.pathname+u.search+u.hash); }catch(_){} } },true);
 try{ var seenS={}, sio=new IntersectionObserver(function(es){ es.forEach(function(en){ if(!en.isIntersecting) return; var id=en.target.id; if(!id||seenS[id]) return; seenS[id]=1; track('landing_section_view',{section:id}); }); },{threshold:.35});
   ['s1','s2','s3','s4','s5','s6','s6p','s7','s8','s9','end'].forEach(function(id){ sio.observe($(id)); }); }catch(_){}
 
