@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Get Paintiano</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Play a song or drop a photo. Paintiano paints it, note by note. On the App Store and Google Play, or right in your browser.">
+<meta property="og:title" content="Paintiano — every song has its own painting">
+<meta property="og:description" content="Play a song or drop a photo. Paintiano paints it, note by note.">
+<meta property="og:image" content="https://paintiano.app/ph_card1_hero.png">
+<meta name="theme-color" content="#06060c">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<!--
+  /c/<code> — the app link for bios and posts (Instagram, TikTok, the book…), after AceCue's (4 Dec 2026).
+  iPhone → App Store, Android → Google Play, a computer → the web app and a QR code of this same address.
+  On a phone it tries the store once as soon as it opens; inside Instagram, TikTok or Facebook that can be blocked,
+  so the box under the buttons says how to open the page in the real browser, and the store link can be copied.
+  <code> says where the visitor came from: PostHog (get_page, get_tap), Google Play's referrer (utm_source), the App Store
+  campaign (ct) once PT below is set, and /play?src=c-<code> for the ones who play right here.
+-->
+<script>
+  !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+  // one random id per visit (nothing stored on the device): the link to /play carries it as ?pv=, as from the landing
+  window.PF_V=(function(){ try{ var a=new Uint8Array(12); crypto.getRandomValues(a); return Array.prototype.map.call(a,function(x){ return (x%36).toString(36); }).join(''); }catch(_){ return (Math.random().toString(36)+Math.random().toString(36)).replace(/[^a-z0-9]/g,'').slice(0,12); } })();
+  posthog.init('phc_opy7KxSYp4vXsGGJBaGo4zzeCUn6hcmdWGUTxxEr2jXD',{api_host:'https://eu.i.posthog.com',persistence:'memory',autocapture:false,capture_pageview:true,person_profiles:'identified_only',bootstrap:{distinctID:window.PF_V}});
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#06060c;--ink:#f2eee8;--ink2:rgba(242,238,232,.70);--ink3:rgba(242,238,232,.45);--gold:#d6b25c;--line:rgba(201,168,76,.32);
+  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;--sans:'Outfit','Helvetica Neue',Arial,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;min-height:100dvh;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body:before{content:"";position:fixed;left:50%;top:150px;width:460px;height:460px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(214,178,92,.15),transparent);pointer-events:none}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+.w{position:relative;max-width:440px;margin:0 auto;padding:max(10px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(22px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+.brand{display:inline-flex;align-items:center;gap:10px;padding-top:4px}
+.brand img{width:34px;height:34px;border-radius:9px}
+.brand b{font:600 25px/1 var(--serif);color:var(--gold);letter-spacing:.01em}
+.hero{position:relative;margin:10px auto 0;width:158px;max-width:100%;aspect-ratio:720/986;border-radius:20px;overflow:hidden;background:#140f1c;box-shadow:0 0 0 1px var(--line),0 18px 50px rgba(0,0,0,.6),0 0 60px rgba(214,178,92,.12)}
+.hero video,.hero img{width:100%;height:100%;object-fit:cover;display:block}
+.cap{position:absolute;left:8px;right:8px;bottom:8px;padding:6px 9px;border-radius:12px;background:rgba(6,6,12,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font:500 11px/1.3 var(--sans);color:var(--ink2);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cap b{color:var(--ink);font-weight:600}
+.k{margin:13px 0 0;text-align:center;font:600 11px/1.3 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+h1{margin:8px 0 0;text-align:center;font:600 29px/1.06 var(--serif);text-wrap:balance}
+h1 em{font-style:italic;color:#f0d78a}
+.l{margin:8px auto 0;max-width:340px;text-align:center;font:400 15px/1.45 var(--sans);color:var(--ink2);text-wrap:pretty}
+.go{margin:14px 0 0;width:100%;min-height:56px;padding:0 16px;border:0;border-radius:18px;background:linear-gradient(180deg,#f0d78a,#d8b65a);color:#1d160a;font:700 18px/1.2 var(--sans);display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 8px 28px rgba(214,178,92,.28);text-align:center}
+.go svg{width:21px;height:21px;flex:none}
+.alt{margin:9px 0 0;width:100%;min-height:46px;padding:8px 14px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.02);color:var(--ink);font:500 15px/1.25 var(--sans);display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;text-align:center}
+.alt small{color:var(--ink3);font-size:12.5px;font-weight:400}
+.box{margin:12px 0 0;padding:13px 15px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.box b{display:block;font:600 16px/1.2 var(--sans)}
+.box p{margin:6px 0 0;font:400 13.5px/1.45 var(--sans);color:var(--ink2)}
+.box p strong{color:var(--ink);font-weight:600}
+.cp{margin:11px 0 0;width:100%;min-height:42px;padding:6px 12px;border-radius:13px;border:1px solid rgba(242,238,232,.14);background:#0d0d14;color:var(--ink);font:500 14px/1.25 var(--sans)}
+.lnk{margin:8px 0 0;width:100%;padding:9px 10px;border-radius:10px;border:1px solid rgba(242,238,232,.14);background:#0d0d14;color:var(--ink2);font:400 12.5px/1.3 ui-monospace,Menlo,monospace;-webkit-user-select:all;user-select:all;word-break:break-all}
+.qr{margin:14px 0 0;display:flex;gap:16px;align-items:center;padding:14px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.qr .q{flex:none;width:118px;height:118px;border-radius:12px;background:#f2eee8;padding:6px}
+.qr .q svg{width:100%;height:100%;display:block}
+.qr b{display:block;font:600 16px/1.2 var(--sans)}
+.qr p{margin:6px 0 0;font:400 13.5px/1.45 var(--sans);color:var(--ink2)}
+.qr .st{margin-top:8px;display:flex;gap:12px;flex-wrap:wrap;font:500 13px/1.2 var(--sans);color:var(--gold)}
+.ft{margin:18px 0 0;text-align:center;font:400 12px/1.4 var(--sans);color:var(--ink3)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main class="w">
+  <a class="brand" href="/"><img src="/icon-192.png" alt=""><b>Paintiano</b></a>
+  <div class="hero">
+    <video id="hv" autoplay muted loop playsinline preload="auto" poster="/landing/hero-loop-poster.webp" aria-label="In the Hall of the Mountain King — Grieg"><source src="/landing/hero-loop.mp4" type="video/mp4"><source src="/landing/hero-loop.webm" type="video/webm"></video>
+    <div class="cap">♪ <b>Grieg</b> · Peer Gynt</div>
+  </div>
+  <p class="k" id="k">Music, made visible</p>
+  <h1 id="h">Every song has its own painting.<br><em>What’s yours?</em></h1>
+  <p class="l" id="l">Play a song or drop a photo. Paintiano paints it, note by note.</p>
+  <a class="go" id="go" href="https://apps.apple.com/app/id6832993159"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg><span id="goT">Open the App Store</span></a>
+  <a class="alt" id="alt" href="/play"><span id="altT">or play right here</span> <small id="altS">· free, no install</small> →</a>
+  <div class="qr" id="qr" hidden><div class="q" id="qrc" aria-hidden="true"></div><div><b id="qrH">On your phone? Scan it</b><p id="qrP">Opens the App Store or Google Play on your phone.</p><div class="st"><a id="stA" href="https://apps.apple.com/app/id6832993159">App Store</a><a id="stG" href="https://play.google.com/store/apps/details?id=app.paintiano">Google Play</a></div></div></div>
+  <div class="box" id="box" hidden><b id="boxH">Didn't open?</b>
+    <p id="boxP"></p>
+    <button class="cp" id="cp" type="button">Or copy the App Store link</button>
+    <div class="lnk" id="lnk" hidden></div></div>
+  <p class="ft">© 2026 Paintiano · RafFel</p>
+</main>
+<script>
+(function(){
+  // App Store Connect's provider token for campaign links (App Analytics → Acquisition → Campaigns → Generate a campaign link: pt=…).
+  // (Rasto's account, 4 Dec 2026.) The code goes as ct, the campaign: App Analytics → Acquisition → Campaigns shows it after 24 h and 5 downloads.
+  var PT='129059773';
+  var IOS_ID='6832993159', PKG='app.paintiano';
+  var T={
+    en:{t:'Get Paintiano',l:'Play a song or drop a photo. Paintiano paints it, note by note.',ios:'Open the App Store',play:'Open Google Play',web:'Play on the web',alt:'or play right here',altS:'· free, no install',boxH:'Didn’t open?',boxP:'{app} blocks store links in its own browser. Tap <strong>⋯</strong> at the top right, choose <strong>{ext}</strong>, then tap the button again.',ext:'Open in external browser',extB:'Open in browser',gen:'This app',cpI:'Or copy the App Store link',cpG:'Or copy the Google Play link',cpd:'Copied ✓',qrH:'On your phone? Scan it',qrP:'Opens the App Store or Google Play on your phone.'},
+    sk:{t:'Stiahni si Paintiano',l:'Pusti pieseň alebo nahraj fotku. Paintiano ju namaľuje tón po tóne.',ios:'Otvoriť App Store',play:'Otvoriť Google Play',web:'Hraj na webe',alt:'alebo hraj hneď tu',altS:'· zadarmo, bez inštalácie',boxH:'Neotvorilo sa?',boxP:'{app} vo svojom prehliadači blokuje odkazy do obchodu. Ťukni na <strong>⋯</strong> vpravo hore, vyber <strong>{ext}</strong> a ťukni na tlačidlo znova.',ext:'Otvoriť v externom prehliadači',extB:'Otvoriť v prehliadači',gen:'Táto aplikácia',cpI:'Alebo skopíruj odkaz do App Store',cpG:'Alebo skopíruj odkaz do Google Play',cpd:'Skopírované ✓',qrH:'Na mobile? Naskenuj',qrP:'Na mobile otvorí App Store alebo Google Play.'},
+    de:{t:'Hol dir Paintiano',l:'Spiel ein Lied ab oder lade ein Foto hoch. Paintiano malt es Ton für Ton.',ios:'App Store öffnen',play:'Google Play öffnen',web:'Im Browser spielen',alt:'oder spiel gleich hier',altS:'· gratis, ohne Installation',boxH:'Hat sich nichts geöffnet?',boxP:'{app} blockiert in seinem eigenen Browser Links zum Store. Tippe oben rechts auf <strong>⋯</strong>, wähle <strong>{ext}</strong> und tippe dann noch einmal auf den Button.',ext:'In externem Browser öffnen',extB:'Im Browser öffnen',gen:'Diese App',cpI:'Oder kopiere den App-Store-Link',cpG:'Oder kopiere den Google-Play-Link',cpd:'Kopiert ✓',qrH:'Am Handy? Scannen',qrP:'Öffnet auf dem Handy den App Store oder Google Play.'},
+    fr:{t:'Télécharge Paintiano',l:'Lance une chanson ou ajoute une photo. Paintiano la peint, note après note.',ios:'Ouvrir l’App Store',play:'Ouvrir Google Play',web:'Jouer sur le web',alt:'ou joue ici, tout de suite',altS:'· gratuit, sans installation',boxH:'Rien ne s’ouvre ?',boxP:'{app} bloque les liens vers le store dans son propre navigateur. Touche <strong>⋯</strong> en haut à droite, choisis <strong>{ext}</strong>, puis touche à nouveau le bouton.',ext:'Ouvrir dans un navigateur externe',extB:'Ouvrir dans le navigateur',gen:'Cette appli',cpI:'Ou copie le lien de l’App Store',cpG:'Ou copie le lien Google Play',cpd:'Copié ✓',qrH:'Sur ton téléphone ? Scanne',qrP:'Ouvre l’App Store ou Google Play sur ton téléphone.'},
+    es:{t:'Descarga Paintiano',l:'Pon una canción o sube una foto. Paintiano la pinta nota a nota.',ios:'Abrir el App Store',play:'Abrir Google Play',web:'Jugar en la web',alt:'o juega aquí mismo',altS:'· gratis, sin instalar',boxH:'¿No se abrió?',boxP:'{app} bloquea los enlaces a la tienda en su propio navegador. Toca <strong>⋯</strong> arriba a la derecha, elige <strong>{ext}</strong> y vuelve a tocar el botón.',ext:'Abrir en un navegador externo',extB:'Abrir en el navegador',gen:'Esta app',cpI:'O copia el enlace del App Store',cpG:'O copia el enlace de Google Play',cpd:'Copiado ✓',qrH:'¿En el móvil? Escanéalo',qrP:'Abre el App Store o Google Play en tu móvil.'},
+    pt:{t:'Descarrega o Paintiano',l:'Põe uma música ou carrega uma foto. O Paintiano pinta-a, nota a nota.',ios:'Abrir a App Store',play:'Abrir o Google Play',web:'Jogar na web',alt:'ou joga já aqui',altS:'· grátis, sem instalar',boxH:'Não abriu?',boxP:'{app} bloqueia links para a loja no seu próprio browser. Toca em <strong>⋯</strong> no canto superior direito, escolhe <strong>{ext}</strong> e toca de novo no botão.',ext:'Abrir no browser externo',extB:'Abrir no browser',gen:'Esta app',cpI:'Ou copia o link da App Store',cpG:'Ou copia o link do Google Play',cpd:'Copiado ✓',qrH:'No telemóvel? Lê o código',qrP:'Abre a App Store ou o Google Play no telemóvel.'},
+    zh:{t:'下载 Paintiano',l:'播放一首歌或上传一张照片，Paintiano 会一个音一个音地把它画出来。',ios:'打开 App Store',play:'打开 Google Play',web:'在网页上玩',alt:'或者直接在这里玩',altS:'· 免费，无需安装',boxH:'没有打开？',boxP:'{app} 的内置浏览器会拦截应用商店链接。点右上角的 <strong>⋯</strong>，选择「<strong>{ext}</strong>」，然后再点一次按钮。',ext:'在外部浏览器中打开',extB:'在浏览器中打开',gen:'这个应用',cpI:'或者复制 App Store 链接',cpG:'或者复制 Google Play 链接',cpd:'已复制 ✓',qrH:'用手机扫一扫',qrP:'在手机上打开 App Store 或 Google Play。'},
+    zhTW:{t:'下載 Paintiano',l:'播放一首歌或上傳一張照片，Paintiano 會一個音一個音地把它畫出來。',ios:'打開 App Store',play:'打開 Google Play',web:'在網頁上玩',alt:'或者直接在這裡玩',altS:'· 免費，無需安裝',boxH:'沒有打開？',boxP:'{app} 的內建瀏覽器會攔截商店連結。點右上角的 <strong>⋯</strong>，選擇「<strong>{ext}</strong>」，然後再點一次按鈕。',ext:'在外部瀏覽器中開啟',extB:'在瀏覽器中開啟',gen:'這個應用',cpI:'或者複製 App Store 連結',cpG:'或者複製 Google Play 連結',cpd:'已複製 ✓',qrH:'用手機掃一掃',qrP:'在手機上打開 App Store 或 Google Play。'},
+    ja:{t:'Paintiano を入手',l:'曲を流すか写真を選ぶだけ。Paintiano が一音ずつ描いていく。',ios:'App Store を開く',play:'Google Play を開く',web:'ウェブで遊ぶ',alt:'またはここですぐ遊ぶ',altS:'· 無料・インストール不要',boxH:'開かなかった？',boxP:'{app} のアプリ内ブラウザはストアへのリンクをブロックします。右上の <strong>⋯</strong> をタップして「<strong>{ext}</strong>」を選び、もう一度ボタンをタップしてください。',ext:'外部ブラウザで開く',extB:'ブラウザで開く',gen:'このアプリ',cpI:'または App Store のリンクをコピー',cpG:'または Google Play のリンクをコピー',cpd:'コピーしました ✓',qrH:'スマホでスキャン',qrP:'スマホで App Store か Google Play が開きます。'}
+  };
+  // the landing's own headline, word for word (index.html, hero_kicker and hero_h1)
+  var H={en:['Music, made visible','Every song has its own painting.<br><em>What’s yours?</em>'],sk:['Hudba, ktorú vidno','Každá pieseň má svoj obraz.<br><em>Aký má tá tvoja?</em>'],de:['Musik, sichtbar gemacht','Jedes Lied hat sein eigenes Bild.<br><em>Welches hat deins?</em>'],fr:['La musique, rendue visible','Chaque chanson a sa propre peinture.<br><em>Quelle est la tienne ?</em>'],es:['La música, hecha visible','Cada canción tiene su propia pintura.<br><em>¿Cuál es la tuya?</em>'],pt:['A música, tornada visível','Cada música tem a sua própria pintura.<br><em>Qual é a tua?</em>'],zh:['让音乐被看见','每首歌都有自己的画。<br><em>你的歌是哪一幅？</em>'],zhTW:['讓音樂被看見','每首歌都有自己的畫。<br><em>你的歌是哪一幅？</em>'],ja:['音楽を、目に見えるかたちに','どの曲にも、その曲だけの絵がある。<br><em>あなたの曲は？</em>']};
+  var HL={en:'en',sk:'sk',de:'de',fr:'fr',es:'es',pt:'pt',zh:'zh',zhTW:'zh-TW',ja:'ja'};
+  function pick(){
+    try{ var q=new URLSearchParams(location.search).get('lang'); if(q && T[q]) return q; }catch(_){}
+    try{ var s=localStorage.getItem('pf_lang'); if(s && T[s]) return s; }catch(_){}   // the language chosen on the landing
+    var n=(navigator.language||'en').toLowerCase();
+    if(n.indexOf('zh')===0) return (n.indexOf('tw')>-1||n.indexOf('hk')>-1||n.indexOf('hant')>-1) ? 'zhTW' : 'zh';
+    return {en:'en',sk:'sk',cs:'sk',de:'de',fr:'fr',es:'es',pt:'pt',ja:'ja'}[n.slice(0,2)] || 'en';
+  }
+  var L=pick(), S=T[L];
+  var code=((location.pathname.split('/')[2]||'')+'').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,32) || 'link';
+  var ua=navigator.userAgent||'';
+  var ios=/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && (navigator.maxTouchPoints||0)>1);
+  var android=/Android/i.test(ua);
+  // the in-app browsers that keep store links from opening
+  var app = /Instagram/.test(ua) ? 'Instagram' : /FBAN|FBAV|FB_IAB|FBIOS/.test(ua) ? 'Facebook' : /musical_ly|BytedanceWebview|TikTok|trill_/i.test(ua) ? 'TikTok'
+          : /Snapchat/i.test(ua) ? 'Snapchat' : /LinkedInApp/i.test(ua) ? 'LinkedIn' : /Twitter/i.test(ua) ? 'X' : /Threads/i.test(ua) ? 'Threads' : '';
+  var os = ios ? 'ios' : android ? 'android' : 'desktop';
+  var $=function(id){ return document.getElementById(id); };
+  var esc=function(x){ return String(x).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+
+  document.documentElement.lang=HL[L]||'en'; document.title=S.t;
+  $('k').textContent=H[L][0]; $('h').innerHTML=H[L][1]; $('l').textContent=S.l;
+  $('altT').textContent=S.alt; $('altS').textContent=S.altS;
+  $('qrH').textContent=S.qrH; $('qrP').textContent=S.qrP; $('boxH').textContent=S.boxH;
+
+  // the stores, with the code
+  var iosHttps='https://apps.apple.com/app/id'+IOS_ID+(PT ? '?pt='+encodeURIComponent(PT)+'&ct='+encodeURIComponent(code)+'&mt=8' : '');
+  var iosApp=iosHttps.replace('https://','itms-apps://');
+  var ref=encodeURIComponent('utm_source='+code+'&utm_medium=link&utm_campaign=c');
+  var playHttps='https://play.google.com/store/apps/details?id='+PKG+'&referrer='+ref;
+  var playIntent='intent://details?id='+PKG+'&referrer='+ref+'#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url='+encodeURIComponent(playHttps)+';end';
+  var store = ios ? iosApp : android ? playIntent : null, storeHttps = ios ? iosHttps : playHttps;
+  $('stA').href=iosHttps; $('stG').href=playHttps;
+  $('alt').href='/play?src=c-'+encodeURIComponent(code)+'&pv='+encodeURIComponent(window.PF_V||'');
+
+  var ev=function(name, p){ try{ var o={code:code, os:os, inapp:app||null, lang:L}; for(var k in p) o[k]=p[k]; window.posthog && posthog.capture(name, o); }catch(_){} };
+  ev('get_page', {});
+
+  if(os==='desktop'){
+    // a computer: the web app first, and this same address as a QR code for the phone
+    $('goT').textContent=S.web; $('go').href=$('alt').href; $('alt').hidden=true; $('qr').hidden=false;
+    try{ $('go').querySelector('svg').innerHTML='<path d="M8 5.5v13l10.5-6.5z" fill="currentColor" stroke="none"/>'; }catch(_){}   // ▶ for the web app (the arrow down is for a store)
+    $('go').addEventListener('click', function(){ ev('get_tap', {to:'web'}); });
+    var s=document.createElement('script'); s.src='/landing/qrcode.min.js';
+    s.onload=function(){ try{ var q=qrcode(0,'M'); q.addData('https://paintiano.app/c/'+code); q.make(); $('qrc').innerHTML=q.createSvgTag({cellSize:4, margin:0, scalable:true}); var sv=$('qrc').querySelector('svg'); if(sv){ sv.removeAttribute('width'); sv.removeAttribute('height'); } }catch(_){ $('qr').querySelector('.q').hidden=true; } };
+    document.head.appendChild(s);
+    return;
+  }
+
+  $('goT').textContent = ios ? S.ios : S.play;
+  $('go').href=store;
+  $('cp').textContent = ios ? S.cpI : S.cpG;
+  if(app){
+    $('box').hidden=false;
+    $('boxP').innerHTML=S.boxP.replace('{app}', esc(app)).replace('{ext}', esc(app==='TikTok' ? S.extB : S.ext));
+  }
+  $('go').addEventListener('click', function(){ ev('get_tap', {to:'store'}); });
+  $('alt').addEventListener('click', function(){ ev('get_tap', {to:'web'}); });
+  $('cp').addEventListener('click', function(){
+    ev('get_tap', {to:'copy'});
+    var done=function(){ $('cp').textContent=S.cpd; };
+    var show=function(){ $('lnk').textContent=storeHttps; $('lnk').hidden=false; };   // the clipboard refused: the link to select by hand
+    try{ if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(storeHttps).then(done, show); return; } }catch(_){}
+    try{ var ta=document.createElement('textarea'); ta.value=storeHttps; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); var ok=document.execCommand('copy'); document.body.removeChild(ta); ok ? done() : show(); }catch(_){ show(); }
+  });
+  // on a phone the store is tried once as soon as the page opens (Instagram asks "Open?"); coming back to the page does not try again
+  var k='pf_c_auto_'+code, tried=false; try{ tried=sessionStorage.getItem(k)==='1'; sessionStorage.setItem(k,'1'); }catch(_){}
+  if(!tried) setTimeout(function(){ ev('get_tap', {to:'auto'}); try{ location.href=store; }catch(_){} }, 700);
+})();
+</script>
+</body>
+</html>
