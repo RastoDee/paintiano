@@ -1535,7 +1535,7 @@ function PwSheet({ restoreLabel, L, sit, ctx, pwPaint, pwSong, pwAi, onAiPlay, p
   if (sit === 'main' || sit === 'ai') cta = { b: T('ctaPro'), s: T('ctaProS', { p: pxPro }), go: onBuyPro, sub: sit === 'ai' ? T('subAi') : T(store === 'google' ? 'subG' : store ? 'subA' : 'subW') };
   else if (sit === 'pass' || sit === 'done') cta = { b: T('ctaPass'), s: T('ctaPassS', { p: pxPass }), go: onBuyPass, sub: T(store === 'google' ? 'subG' : store ? 'subA' : 'subW') };
   else if (sit === 'renew') { const run = !!(aiUntil && aiUntil > Date.now() && !aiExpired); cta = { b: T('ctaRen'), s: T('ctaRenS', { p: pxPass, d: day((run ? aiUntil : Date.now()) + 365 * 864e5) }), go: onBuyPass, sub: T(store === 'google' ? 'subG' : store ? 'subA' : 'subW') }; }
-  const topLink = store ? (onRestore ? <button type="button" className="pw-rl" onClick={onRestore}>{restoreLabel || 'Restore purchases'}</button> : null) : null;   // the key link is only at the very end (pw-foot), not on top (4 Dec 2026)
+  const topLink = store ? (onRestore ? <button type="button" className="pw-rl" onClick={onRestore}>{restoreLabel || 'Restore purchases'}</button> : null) : (onKey && (sit === 'main' || sit === 'ai') ? <button type="button" className="pw-rl" onClick={onKey}>{T('haveKey')}</button> : null);
 
   return (
     <div className="pw-ov" onClick={(e) => { if (e.target === e.currentTarget) onClose && onClose(); }}>
