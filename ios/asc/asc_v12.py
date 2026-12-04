@@ -11,6 +11,15 @@ step('version ' + VER)
 s, j = call('GET', f'/v1/apps/{app}/appStoreVersions?filter[platform]=IOS&limit=10'); vs = j.get('data', []) if s == 200 else []
 for w in vs: print('  ', w['attributes'].get('versionString'), w['attributes'].get('appStoreState'))
 v = next((w for w in vs if w['attributes'].get('versionString') == VER), None)
+REN = os.environ.get('PF_RENAME_FROM')   # a version taken back out of review before release (e.g. 1.4.3) is renamed to this one instead of making a second
+if not v and REN:
+    o = next((w for w in vs if w['attributes'].get('versionString') == REN), None)
+    if o and o['attributes'].get('appStoreState') in ('PREPARE_FOR_SUBMISSION', 'DEVELOPER_REJECTED', 'REJECTED', 'METADATA_REJECTED', 'INVALID_BINARY'):
+        s, j = call('PATCH', '/v1/appStoreVersions/' + o['id'], {'data': {'type': 'appStoreVersions', 'id': o['id'], 'attributes': {'versionString': VER}}})
+        print('rename', REN, '->', VER, s, '' if s == 200 else errs(j))
+        if s != 200: sys.exit(1)
+        v = j['data']
+    elif o: print('version', REN, 'is', o['attributes'].get('appStoreState'), '- not open for a rename; nothing was changed'); sys.exit(2)
 if not v:
     s, j = call('POST', '/v1/appStoreVersions', {'data': {'type': 'appStoreVersions', 'attributes': {'platform': 'IOS', 'versionString': VER, 'releaseType': 'MANUAL'}, 'relationships': {'app': {'data': {'type': 'apps', 'id': app}}}}})
     print('create', s, '' if s in (200, 201) else errs(j))

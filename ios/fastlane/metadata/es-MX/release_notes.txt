@@ -1,4 +1,6 @@
-Novedades de la versión 1.4.3
+Novedades de la versión 1.4.4
+• La música empieza ahora con el sonido real del piano: ya no hay primeras notas sintéticas mientras carga el piano.
+• El vuelo del moscardón tiene una nueva Firma, en oro y negro.
 • Piano más fluido en iPhone y iPad: sin chasquidos en acordes rápidos y acentos.
 • Una página Pro nueva y más clara: Pro se paga una vez e incluye el libro completo; el AI Pass es un complemento para Pro.
 • En el Estudio, la Firma aparece ahora en la línea bajo la pintura siempre que suena.

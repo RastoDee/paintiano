@@ -1,4 +1,6 @@
-Neu in 1.4.3
+Neu in 1.4.4
+• Die Musik beginnt jetzt mit dem echten Klavierklang: keine synthetischen ersten Töne mehr, während das Klavier lädt.
+• Der Hummelflug hat eine neue Signatur, in Gold und Schwarz.
 • Ruhigeres Klavier auf iPhone und iPad: kein Knacken mehr bei schnellen Akkorden und Akzenten.
 • Eine neue, übersichtlichere Pro-Seite: Pro zahlst du einmal, das ganze Buch ist dabei; der AI Pass ist ein Zusatz zu Pro.
 • Die Signatur erscheint im Studio jetzt in der Zeile unter dem Bild, sobald sie spielt.

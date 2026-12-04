@@ -1,4 +1,6 @@
-New in 1.4.3
+New in 1.4.4
+• Music now starts on the real piano sound: no more synthetic first notes while the piano loads.
+• Flight of the Bumble-Bee has a new Signature painting, in gold and black.
 • Smoother piano on iPhone and iPad: no more crackles on fast chords and accents.
 • A new, clearer Pro page: Pro is paid once and includes the full book; the AI Pass is an add-on for Pro.
 • The Signature now shows in the Studio's line under the painting whenever it plays.

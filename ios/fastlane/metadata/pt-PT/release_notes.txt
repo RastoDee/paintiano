@@ -1,4 +1,6 @@
-Novidades da versão 1.4.3
+Novidades da versão 1.4.4
+• A música começa agora com o som real do piano: acabaram as primeiras notas sintéticas enquanto o piano carrega.
+• O Voo do Besouro tem uma nova Assinatura, em dourado e preto.
 • Piano mais suave no iPhone e no iPad: sem estalidos em acordes rápidos e acentos.
 • Uma página Pro nova e mais clara: o Pro paga-se uma vez e inclui o livro completo; o AI Pass é um complemento do Pro.
 • No Estúdio, a Assinatura aparece agora na linha por baixo da pintura sempre que toca.

@@ -1,4 +1,6 @@
-Novinky vo verzii 1.4.3
+Novinky vo verzii 1.4.4
+• Hudba začína rovno zvukom klavíra: už žiadne syntetické prvé tóny, kým sa klavír načíta.
+• Let čmeliaka má novú Signatúru, v zlatej a čiernej.
 • Plynulejší klavír na iPhone a iPade: žiadne praskanie pri rýchlych akordoch a akcentoch.
 • Nová, prehľadnejšia stránka Pro: Pro zaplatíš raz a je v ňom celá kniha; AI Pass je doplnok k Pro.
 • Signatúra sa v Štúdiu ukáže v riadku pod maľbou vždy, keď hrá.
