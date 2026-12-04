@@ -14,7 +14,7 @@ Paintiano is made by Rastislav Ďurica, who signs it RafFel: a physics graduate,
 
 “Every song already has its painting. Paintiano doesn’t make it up, it reads it from the notes,” says RafFel. “Newton and Scriabin could only imagine that. I studied physics, so I wanted rules anyone can check: the same song gives the same painting, for everyone, every time.”
 
-Paintiano is free to start, with no sign-up: 9 painters and 3 composers, plus one more of each every day. Pro, a one-time purchase of €9.99 with no subscription, opens all 24 painters and 15 composers, print-ready exports without a watermark and the full book. Pro AI (€19.99, one-time) adds a 12-month AI pass that composes new music from a mood typed in words; it never renews by itself. Each store shows its local price. The app speaks English, Slovak, German, French, Spanish, Portuguese, Japanese and Simplified and Traditional Chinese.
+Paintiano is free to start, with no sign-up: 9 painters and 3 composers, plus one more of each every day. Pro, a one-time purchase of €9.99 with no subscription, opens all 24 painters and 15 composers, print-ready exports without a watermark and the full book. Pro users can add the AI Pass (€9.99 for 12 months, one-time), which composes new music from a mood typed in words; it never renews by itself. Each store shows its local price. The app speaks English, Slovak, German, French, Spanish, Portuguese, Japanese and Simplified and Traditional Chinese.
 
 Next comes Paintiano Battle: from 1 March 2027, players send in paintings made in the app and everyone votes on them in head-to-head pairs, one round a month.
 
@@ -43,7 +43,7 @@ Za Paintianom stojí Rastislav Ďurica, ktorý sa podpisuje RafFel: absolvent fy
 
 „Každá pieseň už svoj obraz má. Paintiano si ho nevymýšľa, číta ho z tónov,“ hovorí RafFel. „Newton a Skriabin si to mohli len predstavovať. Vyštudoval som fyziku, a tak som chcel pravidlá, ktoré si môže overiť každý: tá istá pieseň dá ten istý obraz, každému a zakaždým.“
 
-Paintiano je zadarmo a bez registrácie: 9 maliarov a 3 skladatelia, k tomu každý deň jeden ďalší maliar aj skladateľ. Pro za jednorazových 9,99 € bez predplatného otvorí všetkých 24 maliarov a 15 skladateľov, exporty na tlač bez vodoznaku a celú knihu. Pro AI (19,99 €, jednorazovo) pridá na 12 mesiacov AI, ktorá skladá novú hudbu podľa nálady opísanej slovami; nikdy sa sama neobnoví. Aplikácia hovorí po anglicky, slovensky, nemecky, francúzsky, španielsky, portugalsky, japonsky a zjednodušenou aj tradičnou čínštinou.
+Paintiano je zadarmo a bez registrácie: 9 maliarov a 3 skladatelia, k tomu každý deň jeden ďalší maliar aj skladateľ. Pro za jednorazových 9,99 € bez predplatného otvorí všetkých 24 maliarov a 15 skladateľov, exporty na tlač bez vodoznaku a celú knihu. K Pro si možno pridať AI Pass (9,99 € na 12 mesiacov, jednorazovo) — AI, ktorá skladá novú hudbu podľa nálady opísanej slovami; nikdy sa sám neobnoví. Aplikácia hovorí po anglicky, slovensky, nemecky, francúzsky, španielsky, portugalsky, japonsky a zjednodušenou aj tradičnou čínštinou.
 
 Ďalej príde Paintiano Battle: od 1. marca 2027 hráči posielajú obrazy namaľované v aplikácii a všetci o nich hlasujú v dueloch, jedno kolo za mesiac.
 
@@ -72,7 +72,7 @@ Hinter Paintiano steht Rastislav Ďurica, der als RafFel zeichnet: Absolvent der
 
 „Jeder Song hat sein Gemälde schon. Paintiano erfindet es nicht, es liest es aus den Tönen“, sagt RafFel. „Newton und Skrjabin konnten sich das nur vorstellen. Ich habe Physik studiert, also wollte ich Regeln, die jeder nachprüfen kann: Derselbe Song ergibt dasselbe Bild, für alle und jedes Mal.“
 
-Paintiano ist kostenlos und ohne Anmeldung nutzbar: 9 Maler und 3 Komponisten, dazu jeden Tag ein weiterer von beiden. Pro, ein einmaliger Kauf für 9,99 € ohne Abo, öffnet alle 24 Maler und 15 Komponisten, druckfertige Exporte ohne Wasserzeichen und das ganze Buch. Pro AI (19,99 €, einmalig) bringt zusätzlich einen KI-Pass für 12 Monate, der aus einer in Worten beschriebenen Stimmung neue Musik komponiert; er verlängert sich nie von selbst. Die App spricht Englisch, Slowakisch, Deutsch, Französisch, Spanisch, Portugiesisch, Japanisch sowie vereinfachtes und traditionelles Chinesisch.
+Paintiano ist kostenlos und ohne Anmeldung nutzbar: 9 Maler und 3 Komponisten, dazu jeden Tag ein weiterer von beiden. Pro, ein einmaliger Kauf für 9,99 € ohne Abo, öffnet alle 24 Maler und 15 Komponisten, druckfertige Exporte ohne Wasserzeichen und das ganze Buch. Zu Pro lässt sich der AI Pass hinzufügen (9,99 € für 12 Monate, einmalig), der aus einer in Worten beschriebenen Stimmung neue Musik komponiert; er verlängert sich nie von selbst. Die App spricht Englisch, Slowakisch, Deutsch, Französisch, Spanisch, Portugiesisch, Japanisch sowie vereinfachtes und traditionelles Chinesisch.
 
 Als Nächstes kommt Paintiano Battle: Ab 1. März 2027 reichen Spielerinnen und Spieler in der App gemalte Bilder ein, und alle stimmen paarweise darüber ab, eine Runde pro Monat.
 
@@ -101,7 +101,7 @@ Paintiano est l’œuvre de Rastislav Ďurica, qui signe RafFel : diplômé en p
 
 « Chaque chanson a déjà son tableau. Paintiano ne l’invente pas, il le lit dans les notes », explique RafFel. « Newton et Scriabine ne pouvaient que l’imaginer. J’ai étudié la physique, alors je voulais des règles que chacun peut vérifier : la même chanson donne le même tableau, pour tout le monde, à chaque fois. »
 
-Paintiano est gratuit pour commencer, sans inscription : 9 peintres et 3 compositeurs, plus un de chaque en plus chaque jour. Pro, un achat unique de 9,99 € sans abonnement, ouvre les 24 peintres et les 15 compositeurs, les exports prêts à imprimer sans filigrane et le livre complet. Pro AI (19,99 €, achat unique) ajoute un pass IA de 12 mois qui compose de la nouvelle musique à partir d’une humeur décrite en mots ; il ne se renouvelle jamais tout seul. L’app parle anglais, slovaque, allemand, français, espagnol, portugais, japonais et chinois simplifié et traditionnel.
+Paintiano est gratuit pour commencer, sans inscription : 9 peintres et 3 compositeurs, plus un de chaque en plus chaque jour. Pro, un achat unique de 9,99 € sans abonnement, ouvre les 24 peintres et les 15 compositeurs, les exports prêts à imprimer sans filigrane et le livre complet. Avec Pro, on peut ajouter l’AI Pass (9,99 € pour 12 mois, achat unique), qui compose de la nouvelle musique à partir d’une humeur décrite en mots ; il ne se renouvelle jamais tout seul. L’app parle anglais, slovaque, allemand, français, espagnol, portugais, japonais et chinois simplifié et traditionnel.
 
 Prochaine étape : Paintiano Battle. À partir du 1er mars 2027, les joueurs envoient des tableaux créés dans l’app et tout le monde vote en duels, une manche par mois.
 
@@ -130,7 +130,7 @@ Detrás de Paintiano está Rastislav Ďurica, que firma como RafFel: licenciado 
 
 «Cada canción ya tiene su cuadro. Paintiano no lo inventa, lo lee en las notas», dice RafFel. «Newton y Scriabin solo podían imaginarlo. Estudié Física, así que quería reglas que cualquiera pueda comprobar: la misma canción da el mismo cuadro, para todos y siempre.»
 
-Paintiano es gratis para empezar y sin registro: 9 pintores y 3 compositores, y cada día uno más de cada. Pro, un pago único de 9,99 € sin suscripción, abre los 24 pintores y los 15 compositores, exportaciones listas para imprimir sin marca de agua y el libro completo. Pro AI (19,99 €, pago único) añade un pase de IA de 12 meses que compone música nueva a partir de un estado de ánimo descrito con palabras; nunca se renueva solo. Cada tienda muestra su precio local. La app habla inglés, eslovaco, alemán, francés, español, portugués, japonés y chino simplificado y tradicional.
+Paintiano es gratis para empezar y sin registro: 9 pintores y 3 compositores, y cada día uno más de cada. Pro, un pago único de 9,99 € sin suscripción, abre los 24 pintores y los 15 compositores, exportaciones listas para imprimir sin marca de agua y el libro completo. Con Pro se puede añadir el AI Pass (9,99 € por 12 meses, pago único), que compone música nueva a partir de un estado de ánimo descrito con palabras; nunca se renueva solo. Cada tienda muestra su precio local. La app habla inglés, eslovaco, alemán, francés, español, portugués, japonés y chino simplificado y tradicional.
 
 Lo siguiente es Paintiano Battle: desde el 1 de marzo de 2027, los jugadores envían cuadros hechos en la app y todos votan en duelos, una ronda al mes.
 
@@ -159,7 +159,7 @@ Por trás do Paintiano está Rastislav Ďurica, que assina RafFel: licenciado em
 
 «Cada música já tem o seu quadro. O Paintiano não o inventa, lê-o nas notas», diz RafFel. «Newton e Scriabin só o podiam imaginar. Estudei Física, por isso quis regras que qualquer pessoa possa verificar: a mesma música dá o mesmo quadro, para todos e sempre.»
 
-O Paintiano é grátis para começar e sem registo: 9 pintores e 3 compositores, e todos os dias mais um de cada. O Pro, um pagamento único de 9,99 € sem subscrição, abre os 24 pintores e os 15 compositores, exportações prontas a imprimir sem marca de água e o livro completo. O Pro AI (19,99 €, pagamento único) junta um passe de IA de 12 meses que compõe música nova a partir de um estado de espírito descrito por palavras; nunca se renova sozinho. Cada loja mostra o seu preço local. A app fala inglês, eslovaco, alemão, francês, espanhol, português, japonês e chinês simplificado e tradicional.
+O Paintiano é grátis para começar e sem registo: 9 pintores e 3 compositores, e todos os dias mais um de cada. O Pro, um pagamento único de 9,99 € sem subscrição, abre os 24 pintores e os 15 compositores, exportações prontas a imprimir sem marca de água e o livro completo. Ao Pro pode juntar-se o AI Pass (9,99 € por 12 meses, pagamento único), que compõe música nova a partir de um estado de espírito descrito por palavras; nunca se renova sozinho. Cada loja mostra o seu preço local. A app fala inglês, eslovaco, alemão, francês, espanhol, português, japonês e chinês simplificado e tradicional.
 
 A seguir vem o Paintiano Battle: a partir de 1 de março de 2027, os jogadores enviam quadros feitos na app e todos votam em duelos, uma ronda por mês.
 
@@ -188,7 +188,7 @@ Paintiano 的作者是 Rastislav Ďurica，署名 RafFel：物理学出身，创
 
 “每首歌本来就有自己的画。Paintiano 不是发明它，而是从音符里把它读出来，”RafFel 说，“牛顿和斯克里亚宾只能想象。我学过物理，所以想要人人都能验证的规则：同一首歌，给每个人、每一次，都是同一幅画。”
 
-Paintiano 免费开始，无需注册：9 位画家和 3 位作曲家，每天再各多一位。Pro 为 €9.99 一次买断、无订阅，解锁全部 24 位画家和 15 位作曲家、无水印的可打印导出以及整本书。Pro AI（€19.99，一次买断）另含 12 个月的 AI 通行证，可根据用文字描述的心情创作新音乐，且不会自动续费。各商店以当地价格显示。应用支持英语、斯洛伐克语、德语、法语、西班牙语、葡萄牙语、日语以及简体和繁体中文。
+Paintiano 免费开始，无需注册：9 位画家和 3 位作曲家，每天再各多一位。Pro 为 €9.99 一次买断、无订阅，解锁全部 24 位画家和 15 位作曲家、无水印的可打印导出以及整本书。Pro 用户还可加购 AI Pass（€9.99，12 个月，一次买断），可根据用文字描述的心情创作新音乐，且不会自动续费。各商店以当地价格显示。应用支持英语、斯洛伐克语、德语、法语、西班牙语、葡萄牙语、日语以及简体和繁体中文。
 
 接下来是 Paintiano Battle：从 2027 年 3 月 1 日起，玩家提交在应用里画出的作品，大家两两对决投票，每月一轮。
 
@@ -217,7 +217,7 @@ Paintiano 的作者是 Rastislav Ďurica，署名 RafFel：物理學出身，創
 
 「每首歌本來就有自己的畫。Paintiano 不是發明它，而是從音符裡把它讀出來，」RafFel 說，「牛頓和斯克里亞賓只能想像。我學過物理，所以想要人人都能驗證的規則：同一首歌，給每個人、每一次，都是同一幅畫。」
 
-Paintiano 免費開始，免註冊：9 位畫家和 3 位作曲家，每天再各多一位。Pro 為 €9.99 一次買斷、無訂閱，解鎖全部 24 位畫家和 15 位作曲家、無浮水印的可列印匯出以及整本書。Pro AI（€19.99，一次買斷）另含 12 個月的 AI 通行證，可依照用文字描述的心情創作新音樂，且不會自動續訂。各商店以當地價格顯示。App 支援英語、斯洛伐克語、德語、法語、西班牙語、葡萄牙語、日語以及簡體和繁體中文。
+Paintiano 免費開始，免註冊：9 位畫家和 3 位作曲家，每天再各多一位。Pro 為 €9.99 一次買斷、無訂閱，解鎖全部 24 位畫家和 15 位作曲家、無浮水印的可列印匯出以及整本書。Pro 用戶還可加購 AI Pass（€9.99，12 個月，一次買斷），可依照用文字描述的心情創作新音樂，且不會自動續訂。各商店以當地價格顯示。App 支援英語、斯洛伐克語、德語、法語、西班牙語、葡萄牙語、日語以及簡體和繁體中文。
 
 接下來是 Paintiano Battle：從 2027 年 3 月 1 日起，玩家提交在 App 裡畫出的作品，大家兩兩對決投票，每月一輪。
 
@@ -246,7 +246,7 @@ Paintianoを作ったのは、RafFelの名で活動するRastislav Ďurica。物
 
 「どの曲にも、もう絵はあるんです。Paintianoはそれを作り出すのではなく、音から読み取るだけ」とRafFelは言います。「ニュートンやスクリャービンには想像することしかできませんでした。物理学を学んだ者として、誰もが確かめられるルールが欲しかった。同じ曲なら、誰がいつ弾いても同じ絵になります。」
 
-Paintianoは登録不要で、無料で始められます。画家9人と作曲家3人に加え、毎日それぞれ1人ずつ増えていきます。Pro（€9.99、サブスクなしの買い切り）では、24人の画家と15人の作曲家すべて、透かしなしの印刷用書き出し、本の全文が使えます。Pro AI（€19.99、買い切り）には、言葉で書いた気分から新しい音楽を作曲する12か月のAIパスが付きます。自動更新はありません。価格は各ストアの現地価格で表示されます。アプリは英語、スロバキア語、ドイツ語、フランス語、スペイン語、ポルトガル語、日本語、中国語（簡体字・繁体字）に対応しています。
+Paintianoは登録不要で、無料で始められます。画家9人と作曲家3人に加え、毎日それぞれ1人ずつ増えていきます。Pro（€9.99、サブスクなしの買い切り）では、24人の画家と15人の作曲家すべて、透かしなしの印刷用書き出し、本の全文が使えます。Pro をお持ちなら、言葉で書いた気分から新しい音楽を作曲する AI Pass（€9.99、12か月、買い切り）を追加できます。自動更新はありません。価格は各ストアの現地価格で表示されます。アプリは英語、スロバキア語、ドイツ語、フランス語、スペイン語、ポルトガル語、日本語、中国語（簡体字・繁体字）に対応しています。
 
 次は「Paintiano Battle」。2027年3月1日から、アプリで描いた絵を投稿し、みんなが一対一の対決で投票します。1か月に1ラウンドです。
 
