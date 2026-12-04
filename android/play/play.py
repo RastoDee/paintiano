@@ -191,6 +191,8 @@ def shots():
 # Every euro country gets 9,99 €; the countries with their own price on the web get that one; all other regions keep Google's.
 WEB_PRICES = {'CZ': ('CZK', 249, 0), 'PL': ('PLN', 42, 990000000), 'HU': ('HUF', 3990, 0), 'GB': ('GBP', 8, 990000000),
               'US': ('USD', 9, 990000000), 'BR': ('BRL', 34, 900000000), 'IN': ('INR', 449, 0)}
+# Europe's euro countries only; the African countries Google prices in euro (7,99 €) keep Google's price.
+EURO_EU = set('AT BE BG CY DE EE ES FI FR GR HR IE IT LT LU LV MT NL PT SI SK MC SM VA AD ME XK'.split())
 def prices(go=False):
     for pid in ('app.paintiano.pro', 'app.paintiano.aipass12m'):
         step('prices ' + pid + (' (apply)' if go else ' (dry run)'))
@@ -200,7 +202,7 @@ def prices(go=False):
             for c in o.get('regionalPricingAndAvailabilityConfigs', []):
                 rc, pr = c.get('regionCode'), c.get('price') or {}
                 cur = pr.get('currencyCode')
-                want = WEB_PRICES.get(rc) or (('EUR', 9, 990000000) if cur == 'EUR' else None)
+                want = WEB_PRICES.get(rc) or (('EUR', 9, 990000000) if cur == 'EUR' and rc in EURO_EU else None)
                 if not want: continue
                 if want[0] != cur: print('SKIP', rc, 'is priced in', cur, 'not', want[0]); continue
                 old = (int(pr.get('units', 0) or 0), int(pr.get('nanos', 0) or 0))
