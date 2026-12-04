@@ -139,12 +139,17 @@ function pfBookBuy(){
   if(PF_STORE || typeof window==='undefined') return;
   const go=(Paddle)=>{ try{ window.posthog && window.posthog.capture('checkout_opened', { tier:'book' }); }catch(_){}
     Paddle.Environment.set(PRO_CFG.paddleEnv); Paddle.Initialize({ token: PRO_CFG.paddleClientToken });
-    Paddle.Checkout.open({ items:[{ priceId:PRO_CFG.paddlePriceIdBook, quantity:1 }], settings:{ displayMode:'overlay', theme:'dark', locale:(navigator.language||'en').slice(0,2), successUrl:window.location.origin+'/play?book=1'+_pfVisitParam() } }); };
+    Paddle.Checkout.open({ items:[{ priceId:PRO_CFG.paddlePriceIdBook, quantity:1 }], settings:{ displayMode:'overlay', theme:'dark', locale:_pfPayLocale(), successUrl:window.location.origin+'/play?book=1'+_pfVisitParam() } }); };
   if(window.Paddle) return go(window.Paddle);
   let s=document.querySelector('script[data-paintiano-paddle]');
   if(!s){ s=document.createElement('script'); s.src='https://cdn.paddle.com/paddle/v2/paddle.js'; s.async=true; s.setAttribute('data-paintiano-paddle','1'); document.head.appendChild(s); }
   s.addEventListener('load', ()=>{ if(window.Paddle) go(window.Paddle); });
   s.addEventListener('error', ()=>{ try{ window.location.href='mailto:hello@paintiano.app?subject=Paintiano book - checkout issue'; }catch(_){} });
+}
+// the language of the Paddle checkout = the app's language (kept in paintiano_lang), else the phone's; the same two-letter codes as before
+function _pfPayLocale() {
+  try { const l = localStorage.getItem('paintiano_lang'); if (l) return String(l).slice(0, 2).toLowerCase(); } catch (_) {}
+  return (typeof navigator !== 'undefined' && navigator.language) ? navigator.language.slice(0, 2) : 'en';
 }
 function _pfVisitParam() {
   try {
@@ -637,7 +642,7 @@ function useProStatus() {
         settings: {
           displayMode: 'overlay',
           theme: 'dark',
-          locale: (typeof navigator !== 'undefined' && navigator.language) ? navigator.language.slice(0, 2) : 'en',
+          locale: _pfPayLocale(),   // the checkout speaks the app's language, not the phone's
           // ?pv= keeps the same anonymous visit across the return page (funnel; nothing stored)
           successUrl: typeof window !== 'undefined'
             ? window.location.origin + (isUpgrade ? '/play?upgraded=1' : '/?paid=1') + _pfVisitParam()
