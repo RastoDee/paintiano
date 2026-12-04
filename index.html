@@ -142,8 +142,11 @@ h1 em,h2 em{display:block;font:italic 600 1.06em/1 var(--serif);color:var(--gold
 /* the keys' own canvas: an empty Alma Thomas ground that each tapped note paints a tile on, ring after ring */
 .kart{background:#f5f0e7}
 .art canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.khint{position:absolute;left:0;right:0;top:42%;margin:0;padding:0 28px;text-align:center;color:#7a6f5e;font:500 17px/1.35 var(--sans);pointer-events:none;transition:opacity .5s}
-.khint.gone{opacity:0}
+.art canvas{transition:opacity .35s ease}
+/* before the first key: the Ode's finished painting under a light veil, with the invitation on it */
+.kveil{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(245,240,231,.58);pointer-events:none;transition:opacity .4s ease}
+.kveil p{margin:0;padding:0 28px;text-align:center;color:#3f372c;font:600 18px/1.35 var(--sans);text-shadow:0 1px 12px rgba(245,240,231,.9)}
+.kveil.gone{opacity:0}
 .kart .cap{background:linear-gradient(180deg,rgba(7,7,13,0),rgba(7,7,13,.62))}
 
 /* AI */
@@ -307,8 +310,8 @@ h1 em,h2 em{display:block;font:italic 600 1.06em/1 var(--serif);color:var(--gold
 
 <section class="scr" id="s5">
   <div class="head"><h2 data-i18n-html="n_s5_h"></h2><p class="sub" data-i18n="n_s5_sub"></p></div>
-  <div class="art kart" id="a5"><canvas id="kc" aria-hidden="true"></canvas><video id="vk" class="pv" muted playsinline preload="none" aria-hidden="true" src="/landing/n/keys.mp4" style="opacity:0"></video>
-    <p class="khint" id="khint" data-i18n="n_keys_hint"></p>
+  <div class="art kart" id="a5"><video id="vk" class="pv" muted playsinline preload="none" aria-hidden="true" poster="/landing/n/keys.webp" src="/landing/n/keys.mp4"></video><canvas id="kc" aria-hidden="true" style="opacity:0"></canvas>
+    <div class="kveil" id="kveil"><p data-i18n="n_keys_hint"></p></div>
     <div class="cap"><b id="c5t"></b><span id="c5"></span></div></div>
   <div class="ctl"><div class="kb" id="kb" aria-hidden="true"></div>
     <button class="play" id="pKeys" type="button" aria-pressed="false"><span class="ic"><svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><svg class="ps" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></span><span><span data-i18n="n_keys_play"></span><small data-i18n="n_keys_small"></small></span></button>
@@ -531,7 +534,7 @@ var kb=$('kb'), pK=$('pKeys'), KEYEL={}, kGain=null, kT0=0, kRaf=0, kGo=0, tappe
 function lightK(m,v){ var el=KEYEL[m]; if(!el || el._lit===v) return; el._lit=v; el.classList.toggle('lit',v); }
 /* what the keys paint: Alma Thomas's rings of tiles, one tile per note in the note's colour (the spectral hue, darker low, lighter high),
    placed ring after ring from the middle out — the same motif the Ode then paints in the app's own hand */
-var kc=$('kc'), kx=kc.getContext('2d'), KT=[], kSlot=0, kMine=true;
+var kc=$('kc'), kx=kc.getContext('2d'), KT=[], kSlot=0, kMine=false;
 function kSlotPos(i){ var k=0, st=0, n=0, r=0; for(;;){ r=.075+.082*k; n=Math.max(6,Math.floor(2*Math.PI*r/.077)); if(i<st+n) break; st+=n; k++; if(k>11){ k=0; st=i; } } return {r:r, a:(i-st)/n*2*Math.PI+k*.41}; }
 function kTile(t){ var W=kc.width, H=kc.height, u=W, cx=W/2+t.r*u*Math.cos(t.a), cy=H/2+t.r*u*Math.sin(t.a), w=.07*u*t.s, h=.056*u*t.s2;
   kx.save(); kx.translate(cx,cy); kx.rotate(t.a+Math.PI/2+t.tw); kx.fillStyle=t.c; kx.beginPath();
@@ -542,7 +545,7 @@ function kPaint(m){ var p=kSlotPos(kSlot++), oct=Math.floor(m/12)-1, R=Math.rand
   var t={r:p.r, a:p.a, s:.88+R()*.24, s2:.85+R()*.3, tw:(R()-.5)*.16, j:[0,0,0,0,0,0,0,0].map(function(){ return (R()-.5)*.1; }),
     c:'hsl('+Math.round((m%12)*30+(R()-.5)*10)+','+Math.round(60+R()*14)+'%,'+Math.max(26,Math.min(64,30+(oct-2)*11+R()*6))+'%)'};
   KT.push(t); if(KT.length>420) KT.shift(); kTile(t); }
-function kOwn(){ if(!kMine){ kMine=true; vk.style.opacity='0'; $('c5t').textContent=T('n_keys_mine'); } $('khint').classList.add('gone'); }
+function kOwn(){ $('kveil').classList.add('gone'); if(!kMine){ kMine=true; kc.style.opacity='1'; $('c5t').textContent=T('n_keys_mine'); } }   // the first key: the canvas goes white and starts painting
 kSize(); window.addEventListener('resize',kSize); if('ResizeObserver' in window) new ResizeObserver(kSize).observe(kc);
 kb.addEventListener('pointerdown',function(e){ var b=e.target.closest && e.target.closest('[data-m]'); if(!b) return; e.preventDefault(); var c=ctx(); if(!c) return;
   var m=+b.getAttribute('data-m'); voice(m,c.currentTime+.005,.5,88,master); lightK(m,true); setTimeout(function(){ if(solo!=='keys') lightK(m,false); },320);
@@ -564,7 +567,7 @@ pK.addEventListener('click',function(){ if(solo==='keys'){ stopKeys(); resume();
   ready(1500).then(function(){ if(solo!=='keys' || go!==kGo) return;   // the piano first (it is usually there already), then the Ode
     kGain=ac.createGain(); kGain.gain.value=1; kGain.connect(master); kT0=ac.currentTime+.12;
     KEYS.notes.forEach(function(n){ voice(n[0],kT0+n[1],n[2],n[3],kGain); });
-    kMine=false; $('khint').classList.add('gone'); $('c5t').textContent=T('n_keys_t'); vk.style.opacity='1';   // the Ode paints itself from an empty canvas
+    kMine=false; $('kveil').classList.add('gone'); $('c5t').textContent=T('n_keys_t'); kc.style.opacity='0';   // the Ode paints itself from an empty canvas
     vp(vk); kLoop(); }); });
 
 /* screen 6 (Pro only: the AI Pass is sold to Pro users): the mood types itself while the screen is in view; ↑ or the button plays what the AI composed
