@@ -53,6 +53,11 @@ def check():
     for l in j.get('listings', []): print(l['language'], '|', l.get('title'), '|', len(l.get('fullDescription', '')))
     call('DELETE', f'{API}/edits/{eid}')
     step('one-time products'); s, j = call('GET', f'{API}/oneTimeProducts'); print(s, [(p.get('productId'), [o.get('state') for o in p.get('purchaseOptions', [])]) for p in j.get('oneTimeProducts', [])] if s == 200 else json.dumps(j)[:300])
+    if s == 200:   # what each product costs (a few regions)
+        for p in j.get('oneTimeProducts', []):
+            for o in p.get('purchaseOptions', []):
+                rp = {c.get('regionCode'): c.get('price', {}) for c in o.get('regionalPricingAndAvailabilityConfigs', [])}
+                print('PRICES', p.get('productId'), o.get('purchaseOptionId'), ' '.join(f"{r}={v.get('units','0')}.{str(v.get('nanos',0)).rjust(9,'0')[:2]} {v.get('currencyCode','')}" for r, v in rp.items() if r in ('SK','CZ','DE','AT','US','GB','PL','HU','BR','IN','JP')), '| regions:', len(rp))
     step('voided purchases'); s, j = call('GET', f'{API}/purchases/voidedpurchases?type=0'); print(s, json.dumps(j)[:200])
     step('public store page')
     try:
