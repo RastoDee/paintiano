@@ -57,7 +57,7 @@
   --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;--sans:'Outfit',system-ui,-apple-system,'Segoe UI',Roboto,'Hiragino Sans','PingFang SC','Microsoft YaHei',sans-serif}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html{scroll-snap-type:y proximity;background:var(--bg);-webkit-text-size-adjust:100%}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);margin:0;overflow-x:clip}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
 a{color:inherit}
@@ -82,7 +82,9 @@ button{font-family:inherit}
 @keyframes nudge{0%,100%{box-shadow:0 0 0 0 rgba(233,196,106,0)}50%{box-shadow:0 0 0 6px rgba(233,196,106,.18)}}
 
 /* one screen */
-.scr{scroll-snap-align:start;min-height:100svh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding-top:calc(env(safe-area-inset-top,0px) + 58px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 86px)}
+/* one continuous strip (owner, 4 Dec 2026): no snapping to screens, no black space — each painting as tall as itself, the next part straight after */
+.scr{display:grid;grid-template-rows:auto auto auto;padding-top:34px}
+#s1{padding-top:calc(env(safe-area-inset-top,0px) + 58px)}
 .head{padding:4px max(16px,env(safe-area-inset-right,0px)) 14px max(16px,env(safe-area-inset-left,0px))}
 h1,h2{margin:0;font:800 clamp(30px,8.4vw,54px)/1.02 var(--sans);letter-spacing:-.02em;text-wrap:balance}
 h1 em,h2 em{display:block;font:italic 600 1.06em/1 var(--serif);color:var(--gold);letter-spacing:0}
@@ -91,10 +93,12 @@ h1 em,h2 em{display:block;font:italic 600 1.06em/1 var(--serif);color:var(--gold
 .welcome b{color:var(--gold);font-weight:600}
 .pf-member .welcome{display:block;visibility:hidden}
 .welcome.show{display:block;visibility:visible}
-.art{position:relative;overflow:hidden;background:#110f18;min-height:340px}
+.art{position:relative;overflow:hidden;background:#110f18;width:100%;aspect-ratio:.62;max-height:80svh}
+#s4 .art{aspect-ratio:1101/1412}
+.art.share{aspect-ratio:5/6}
 .art img,.art video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .art .pv{transition:opacity .45s ease}
-.art.land{background:#0d0b12}
+.art.land{background:#0d0b12;aspect-ratio:3/2;max-height:none}
 .art.land img{object-fit:contain}
 .cap{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:44px 16px 12px;text-align:center;background:linear-gradient(180deg,rgba(7,7,13,0),rgba(7,7,13,.8));font-size:14px;line-height:1.35;pointer-events:none}
 .cap b{font-weight:600}
@@ -150,7 +154,7 @@ h1 em,h2 em{display:block;font:italic 600 1.06em/1 var(--serif);color:var(--gold
 
 /* share */
 .art.share{background:radial-gradient(ellipse 70% 60% at 50% 50%,#251d36,#0d0b12 72%)}
-.phone{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);height:80%;aspect-ratio:9/16;border-radius:30px;border:7px solid #1f1b29;box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08);overflow:hidden;background:#000}
+.phone{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:90%;aspect-ratio:9/16;border-radius:30px;border:7px solid #1f1b29;box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08);overflow:hidden;background:#000}
 .phone video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .pfoot{position:absolute;left:0;right:0;bottom:0;padding:26px 8px 9px;font-size:10.5px;line-height:1.2;text-align:center;color:rgba(255,255,255,.88);background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.55))}
 .shr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -161,14 +165,7 @@ h1 em,h2 em{display:block;font:italic 600 1.06em/1 var(--serif);color:var(--gold
 
 /* pricing */
 #s9{grid-template-rows:auto auto auto auto;align-content:start}
-/* the wall and the prices read as one: no snapping there (a short scroll never pulls back up), the prices follow straight on */
-#s8,#s9{scroll-snap-align:none}
-#s9{min-height:0;padding-top:8px}
-@media(max-width:899px){
-  /* on a phone the wall is as tall as its picture (no black bands above and below it) and the prices start right under its buttons */
-  #s8{min-height:0;grid-template-rows:auto auto auto;padding-bottom:28px}
-  #s8 .art.land{min-height:0;aspect-ratio:3/2}
-}
+
 .tiers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
 .tiers.n1{grid-template-columns:minmax(0,420px)}
 .tier{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;padding:16px;background:var(--panel)}
@@ -239,12 +236,15 @@ h1 em,h2 em{display:block;font:italic 600 1.06em/1 var(--serif);color:var(--gold
 @media(min-width:860px){.concept{grid-template-columns:1fr 1fr;gap:64px}}
 @media(max-width:859px){.concept .wheelbox{order:2}}
 @media(min-width:900px){
-  .scr{grid-template-columns:minmax(0,520px) auto;justify-content:center;grid-template-rows:1fr auto 1fr;column-gap:80px;padding-left:max(6vw,16px);padding-right:max(6vw,16px);padding-bottom:96px}
+  .scr{grid-template-columns:minmax(0,520px) auto;justify-content:center;grid-template-rows:1fr auto 1fr;column-gap:80px;padding-left:max(6vw,16px);padding-right:max(6vw,16px);padding-top:56px}
+  #s1{padding-top:calc(env(safe-area-inset-top,0px) + 76px)}
   .head{grid-column:1;grid-row:1;align-self:end;padding:0 0 18px}
   .ctl{grid-column:1;grid-row:2;padding:0;max-width:440px}
-  .art{grid-column:2;grid-row:1/4;height:calc(100svh - 170px);aspect-ratio:.62;border-radius:22px;align-self:center}
+  .art{grid-column:2;grid-row:1/4;height:calc(100svh - 170px);width:auto;max-height:none;aspect-ratio:.62;border-radius:22px;align-self:center}
+  #s4 .art{aspect-ratio:1101/1412}
+  .art.share{aspect-ratio:.62}
   .art.land{aspect-ratio:1.4;height:auto;width:min(46vw,720px)}
-  #s9{grid-template-columns:minmax(0,760px);grid-template-rows:auto auto auto auto;align-content:center;padding-top:80px}
+  #s9{grid-template-columns:minmax(0,760px);grid-template-rows:auto auto auto auto;align-content:center}
   #s9>*{grid-column:1!important;grid-row:auto!important;padding-left:0;padding-right:0}
   h1,h2{font-size:clamp(44px,4.6vw,64px)}
   .sub{font-size:18px}
