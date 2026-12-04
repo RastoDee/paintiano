@@ -19949,6 +19949,11 @@ function _scaleKit(scAbs){
   const dPc=(d)=>scAbs[((d%scAbs.length)+scAbs.length)%scAbs.length];
   return {snap,stepSc,inScale,dPc};
 }
+// a pitch kept inside [lo, hi]: untouched when it fits; when the edge has to cut it, the edge steps inward to the nearest
+// tone of the scale — a bare Math.min/max put a fixed C, D, F or G there whatever the key (a false note)
+function _clampK(m,lo,hi,kit){ if(m>=lo && m<=hi) return m; const d=m<lo?1:-1; let y=m<lo?lo:hi; for(let g=0;g<11;g++){ const pc=((y%12)+12)%12; if(kit.inScale(pc)===pc) break; y+=d; } return y; }
+// the same for the fusions, whose key is a table of twelve yes/no
+function _clampKey(m,lo,hi,inKey){ if(m>=lo && m<=hi) return m; const d=m<lo?1:-1; let y=m<lo?lo:hi; for(let g=0;g<11 && !inKey[((y%12)+12)%12];g++) y+=d; return y; }
 const _srcOfSec=(sec,pc)=>sec.src[pc]||{cg:sec.cells[0].cg,band:sec.cells[0].band,_lum:sec.lum,_chroma:sec.chr};
 const _ev=(evts,idxRef,ns,startMs,sc,sec,domPc)=>{ evts.push({n:ns,startMs:Math.max(0,Math.round(startMs)),idx:idxRef.i++,cg:sc.cg,band:sc.band,colStep:4,_chroma:sc._chroma||sec.chr,_flat:0,_domPc:domPc,_lum:sc._lum||sec.lum}); };
 // ═══════════════════════════════════════════════════════════════════════════
@@ -20097,7 +20102,10 @@ function composeImageSatie(px,nc,nr,table,colorMode){
       _ev(evts,ix,[{m:36+root,v:Math.round(50*env),durMs:Math.round(beat*2.7),bass:true}],t,sc,sec,root);
       const third=inScale((root+(major?4:3))%12);
       if(phS!=='naked'){
-        const chTones=[{m:48+root,vv:42},{m:48+third+(third<root?12:0),vv:38},{m:48+((root+seventh)%12)+(((root+seventh)%12)<root?12:0),vv:36}];
+        // the seventh is the scale's own (the 7th degree up from this bar's root) — a fixed +11/+10 put a note outside the key
+        // under most roots (e.g. D# over E in A major); only I and IV happened to come out right
+        const _sd=scAbs.indexOf(root); const sev7=_sd>=0 ? scAbs[(_sd+6)%7] : inScale((root+seventh)%12);
+        const chTones=[{m:48+root,vv:42},{m:48+third+(third<root?12:0),vv:38},{m:48+sev7+(sev7<root?12:0),vv:36}];
         if(phS==='rolled'){ for(let q=0;q<chTones.length;q++) _ev(evts,ix,[{m:chTones[q].m,v:Math.round(chTones[q].vv*env),durMs:Math.round(beat*1.7)}],t+beat+q*Math.round(beat*0.34),sc,sec,root); }
         else _ev(evts,ix,chTones.map(o=>({m:o.m,v:Math.round(o.vv*env),durMs:Math.round(beat*1.9)})),t+beat,sc,sec,root);
       }
@@ -20105,15 +20113,17 @@ function composeImageSatie(px,nc,nr,table,colorMode){
       const restP=0.12+(1-D.texture)*0.45;                      // a still picture breathes more
       if(melSkip>0){ melSkip--; }
       else if(!cadence && jr()>restP && !last){
-        let mm=_cMel(D,kit,u,55,84,prevMel); if(phS==='rolled') mm=Math.min(89,mm+12);
+        let mm=_cMel(D,kit,u,55,84,prevMel); if(phS==='rolled' && mm+12<=89) mm+=12;   // an octave up only when it fits — clamping to 89 played an F whatever the key
         const melPc=((mm%12)+12)%12; const msc=_srcOfSec(sec,melPc);
         const vB=(58+Math.min(18,sec.chr*0.5))*env;
         const P=(m2,vv,startB,durB2)=>_ev(evts,ix,[{m:m2,v:Math.round(vv),durMs:Math.round(beat*durB2*0.96),mel:true}],t+Math.round(startB*beat),msc,sec,melPc);
+        // the neighbour a step away in the scale; at the edge of the range the step goes the other way (clamping to 55/84 played a G or a C whatever the key)
+        const nbIn=(m0,dir)=>{ let n0=kit.stepSc(m0,dir); if(n0<55||n0>84) n0=kit.stepSc(m0,-dir); return Math.max(55,Math.min(84,n0)); };
         let gi; do{ gi=Math.floor(jr()*4); }while(gi===lastGest); lastGest=gi;
         if(_dnaAccent(D,u)>0.55) gi=1;                            // an edge → the "da-taaa"
         if(gi===0){ P(mm,vB,0,2.9); prevMel=mm; }
-        else if(gi===1){ const nb=Math.max(55,Math.min(84,kit.stepSc(mm,jr()<0.5?-1:1))); P(nb,vB*0.86,0,0.95); P(mm,vB,1,1.9); prevMel=mm; }
-        else if(gi===2){ const nb=Math.max(55,Math.min(84,kit.stepSc(mm,jr()<0.5?-1:1))); P(mm,vB*0.95,0,0.95); P(nb,vB*0.85,1,0.95); prevMel=nb; }
+        else if(gi===1){ const nb=nbIn(mm,jr()<0.5?-1:1); P(nb,vB*0.86,0,0.95); P(mm,vB,1,1.9); prevMel=mm; }
+        else if(gi===2){ const nb=nbIn(mm,jr()<0.5?-1:1); P(mm,vB*0.95,0,0.95); P(nb,vB*0.85,1,0.95); prevMel=nb; }
         else { P(mm,vB*0.96,(jr()<0.5?1:2),4.6); prevMel=mm; melSkip=1; }
       }
       t+=barMs;
@@ -20166,11 +20176,11 @@ function composeImageChopin(px,nc,nr,table,colorMode){
       }
       const cadence=(barNo%8===7);
       const restP=0.04+(1-D.texture)*0.2;
-      if(cadence){ const c5=Math.max(60,Math.min(88,64+fifth)); const c1=Math.max(58,Math.min(86,(64+root)>c5?(64+root-12):(64+root)));
+      if(cadence){ const c5=_clampK(64+fifth,60,88,kit); const c1=_clampK((64+root)>c5?(64+root-12):(64+root),58,86,kit);
         _ev(evts,ix,[{m:c5,v:Math.round(56*env),durMs:Math.round(eighth*2.6),mel:true}],t+Math.round((rb()-0.5)*80),sc,sec,fifth);
         _ev(evts,ix,[{m:c1,v:Math.round(60*env),durMs:Math.round(eighth*4.6),mel:true}],t+3*eighth,sc,sec,root); prevMel=c1; }
       if(!cadence && jr()>restP){
-        let mm=_cMel(D,kit,u,58,88,prevMel); if(nearClim) mm=Math.min(93,mm+12);
+        let mm=_cMel(D,kit,u,58,88,prevMel); if(nearClim && mm+12<=93) mm+=12;
         const melPc=((mm%12)+12)%12; const msc=_srcOfSec(sec,melPc);
         const rubato=Math.round((rb()-0.5)*(phC==='recit'?220:120));
         const vMel=Math.round((66+Math.min(20,sec.chr*0.6))*env*(nearClim?1.12:1));
@@ -20178,10 +20188,10 @@ function composeImageChopin(px,nc,nr,table,colorMode){
         let gi; do{ gi=Math.floor(jr()*4); }while(gi===lastGestC); lastGestC=gi;
         const acc=_dnaAccent(D,u);
         if(gi===0){ if(acc>0.3) PE(Math.min(94,kit.stepSc(mm,1)),Math.max(30,vMel-22),-0.3,0.28); PE(mm,vMel,0,5.2); prevMel=mm; }   // the grace-note sigh on an edge
-        else if(gi===1){ PE(mm,vMel,0,1.9); const st=Math.max(56,Math.min(90,kit.stepSc(mm,jr()<0.5?-1:1))); PE(st,vMel-8,2,0.95);
-          let ct=st,cbd=99; for(const pc of [root,third,fifth]){ for(let o=4;o<=6;o++){ const c2=12*o+pc; const dd=Math.abs(c2-st); if(dd>0&&dd<cbd){cbd=dd;ct=c2;} } } ct=Math.max(56,Math.min(90,ct)); PE(ct,vMel-4,3,1.9); prevMel=ct; }
-        else if(gi===2){ const d1=Math.max(55,kit.stepSc(mm,-1)), d2=Math.max(54,kit.stepSc(mm,-2)); PE(mm,vMel,0,1.8); PE(d1,vMel-6,2,1.8); PE(d2,vMel-10,4,1.8); prevMel=d2; }
-        else { for(let q=4;q>=1;q--) PE(Math.max(55,kit.stepSc(mm,-q)),Math.max(28,vMel-16),(4-q)*1,0.9); PE(mm,vMel,4,3.4); prevMel=mm; }
+        else if(gi===1){ PE(mm,vMel,0,1.9); const st=_clampK(kit.stepSc(mm,jr()<0.5?-1:1),56,90,kit); PE(st,vMel-8,2,0.95);
+          let ct=st,cbd=99; for(const pc of [root,third,fifth]){ for(let o=4;o<=6;o++){ const c2=12*o+pc; const dd=Math.abs(c2-st); if(dd>0&&dd<cbd){cbd=dd;ct=c2;} } } ct=_clampK(ct,56,90,kit); PE(ct,vMel-4,3,1.9); prevMel=ct; }
+        else if(gi===2){ const d1=_clampK(kit.stepSc(mm,-1),55,127,kit), d2=_clampK(kit.stepSc(mm,-2),54,127,kit); PE(mm,vMel,0,1.8); PE(d1,vMel-6,2,1.8); PE(d2,vMel-10,4,1.8); prevMel=d2; }
+        else { for(let q=4;q>=1;q--) PE(_clampK(kit.stepSc(mm,-q),55,127,kit),Math.max(28,vMel-16),(4-q)*1,0.9); PE(mm,vMel,4,3.4); prevMel=mm; }
       }
       t+=barMs; if(last && b2>=bars[si]-2) t+=Math.round(barMs*0.12);
     }
@@ -20227,16 +20237,16 @@ function composeImageVine(px,nc,nr,table,colorMode){
       const u0=_cU(D,barNo/totBars), u1=_cU(D,(barNo+1)/totBars); const acc=[];
       for(let k=0;k<8;k++){ const uu=u0+(u1-u0)*(k+0.5)/8; if(_dnaAccent(D,uu)>0.5) acc.push(k); }
       const accs = acc.length>=2 ? acc.slice(0,4) : ((barNo%4===3)?[0,2,5]:[0,3,6]);
-      const isCoda=fPos>=clim && last; const lift=isCoda?Math.min(12,b2*2):0;
+      const isCoda=fPos>=clim && last; const lift=isCoda?Math.min(7,b2):0;   // the coda climbs in steps of the scale (it climbed in whole tones, out of the key and against the bass)
       const scS=_srcOfSec(sec,root);
       if(phV!=='build'){ for(const hb of [0,4]){ const bR=snap(36+root); _ev(evts,ix,[{m:bR,v:Math.round(46*swell),durMs:Math.round(six*4.4),bass:true},{m:stepSc(bR,4),v:Math.round(38*swell),durMs:Math.round(six*4.4),bass:true}],t+hb*six,scS,sec,root); } }
       for(let k=0;k<8;k++){ const isAcc=accs.indexOf(k)>=0;
         if(phV!=='motor' && !isAcc && !(phV==='build'&&k%2===0&&barNo>=2)) continue;
-        const tone=tones[(k*2+((barNo>>1)&1))%4]+(isCoda?lift:0);
+        const tone=isCoda ? stepSc(tones[(k*2+((barNo>>1)&1))%4],lift) : tones[(k*2+((barNo>>1)&1))%4];
         const v=Math.round((44+Math.min(22,sec.chr*0.6))*(isAcc?1.35:1)*swell*(phV==='build'?0.8:1)*(0.85+0.3*_dnaLight(D,u)));
         const ns=[{m:tone,v:Math.min(112,v),durMs:Math.round(six*(phV==='half'?2.6:1.5)),mel:true}]; if(isAcc && phV!=='build') ns.push({m:tone+12,v:Math.max(26,v-18),durMs:Math.round(six*1.5),mel:true});
         const pcT=((tone%12)+12)%12; _ev(evts,ix,ns,t+k*six,_srcOfSec(sec,pcT),sec,pcT);
-        if(isAcc){ const bm=snap(36+root)+(isCoda?Math.min(7,lift):0); _ev(evts,ix,[{m:bm,v:Math.min(110,Math.round(80*swell*(phV==='build'?0.9:1))),durMs:Math.round(six*(phV==='half'?2.2:1.1)),bass:true}],t+k*six,scS,sec,root); } }
+        if(isAcc){ const bm=isCoda ? stepSc(snap(36+root),Math.min(4,lift)) : snap(36+root); _ev(evts,ix,[{m:bm,v:Math.min(110,Math.round(80*swell*(phV==='build'?0.9:1))),durMs:Math.round(six*(phV==='half'?2.2:1.1)),bass:true}],t+k*six,scS,sec,root); } }
       t+=barMs;
     }
   }
@@ -20375,21 +20385,21 @@ function composeImageBach(px,nc,nr,table,colorMode){
       const third=inScale((root+(minor?3:4))%12), fifth=inScale((root+7)%12);
       const sc=_srcOfSec(sec,root); const vBase=(60+Math.min(18,sec.chr*0.5))*terr;
       if(ph==='expo'||ph==='answer'){ const up=ph==='expo'; const tr=up?0:-7;
-        for(let k=0;k<16;k++){ let mm=stepSc(subj[k%8]+tr,(k>=8?1:0)); mm=up?Math.min(96,mm):Math.max(36,mm-12); const pcm=((mm%12)+12)%12;
+        for(let k=0;k<16;k++){ let mm=stepSc(subj[k%8]+tr,(k>=8?1:0)); mm=up?_clampK(mm,0,96,kit):_clampK(mm-12,36,127,kit); const pcm=((mm%12)+12)%12;
           _ev(evts,ix,[{m:snap(mm),v:Math.round(vBase*(k%4===0?1.08:0.92)),durMs:Math.round(six*0.9),bass:!up,mel:up}],t+k*six,_srcOfSec(sec,pcm),sec,pcm);
           if(!up && k%4===0) _ev(evts,ix,[{m:snap(72+[root,third,fifth][(k>>2)%3]),v:Math.round(vBase*0.8),durMs:Math.round(six*3.6)}],t+k*six,sc,sec,root); }
       } else if(ph==='pedal'){
         for(let k=0;k<8;k++) _ev(evts,ix,[{m:snap(36+dom),v:Math.round((58+(k%2?0:8))*terr),durMs:Math.round(six*1.8),bass:true}],t+k*2*six,_srcOfSec(sec,dom),sec,dom);
         const fig=[0,2,1,3,2,4,3,5,4,6,5,7,6,7,7,8].map(st=>stepSc(snap(67+dom),st));
-        for(let k=0;k<16;k++){ const pcm=((fig[k]%12)+12)%12; _ev(evts,ix,[{m:Math.min(96,fig[k]),v:Math.round(vBase*(k%4===0?1.06:0.9)),durMs:Math.round(six*0.9),mel:true}],t+k*six,_srcOfSec(sec,pcm),sec,pcm); }
+        for(let k=0;k<16;k++){ const pcm=((fig[k]%12)+12)%12; _ev(evts,ix,[{m:_clampK(fig[k],0,96,kit),v:Math.round(vBase*(k%4===0?1.06:0.9)),durMs:Math.round(six*0.9),mel:true}],t+k*six,_srcOfSec(sec,pcm),sec,pcm); }
       } else {
         const r0=snap(60+root); let t3=r0+1; while(((t3%12)+12)%12!==third) t3++; let t5=t3+1; while(((t5%12)+12)%12!==fifth) t5++;
         const lift=(f>0.75&&!last)?12:0;
         const pk=(_cMel(D,kit,u,67,84,null)||r0+12)+lift, pk2=(_cMel(D,kit,_cU(D,(barNo+0.5)/totBars),67,84,null)||r0+12)+lift;   // the figure's peaks are the picture's line
         const fig=[r0,t3,t5,pk,t5,t3,r0,t3, r0,t3,t5,pk2,t5,t3,r0,t3].map(m=>m+lift);
         // the subject's head returns on beat 3 where the picture has an edge
-        if(_dnaAccent(D,u)>0.4){ for(let k=0;k<4;k++) fig[8+k]=Math.min(96,snap(subj[k]+lift)); }
-        for(let k=0;k<16;k++){ const pcm=((fig[k]%12)+12)%12; _ev(evts,ix,[{m:Math.min(96,fig[k]),v:Math.round(vBase*(k%4===0?1.06:0.9)+(rb()-0.5)*4),durMs:Math.round(six*0.9),mel:true}],t+k*six,_srcOfSec(sec,pcm),sec,pcm); }
+        if(_dnaAccent(D,u)>0.4){ for(let k=0;k<4;k++) fig[8+k]=_clampK(snap(subj[k]+lift),0,96,kit); }
+        for(let k=0;k<16;k++){ const pcm=((fig[k]%12)+12)%12; _ev(evts,ix,[{m:_clampK(fig[k],0,96,kit),v:Math.round(vBase*(k%4===0?1.06:0.9)+(rb()-0.5)*4),durMs:Math.round(six*0.9),mel:true}],t+k*six,_srcOfSec(sec,pcm),sec,pcm); }
         const walk=[root,fifth,third,fifth,root,inScale((root+2)%12),third,fifth];
         for(let k=0;k<8;k++){ const bm=snap(36+walk[k]); _ev(evts,ix,[{m:bm,v:Math.round((52+(k%2?0:6))*terr),durMs:Math.round(six*1.7),bass:true}],t+k*2*six,_srcOfSec(sec,walk[k]),sec,walk[k]); }
       }
@@ -20644,7 +20654,7 @@ function composeImageHisaishi(px,nc,nr,table,colorMode){
     let mm;
     if(phraseStart || prevMel==null){ mm=snap(Math.min(91,stepSc(_cMel(D,kit,u,64,80,prevMel),5))); }   // the sixth leap, from the line
     else mm=_cMel(D,kit,u,64,91,prevMel);
-    if(ph==='chorus') mm=Math.min(93,stepSc(mm,1));
+    if(ph==='chorus') mm=_clampK(stepSc(mm,1),0,93,kit);
     mm=snap(Math.max(64,Math.min(93,mm)));
     const vM=Math.round((56+Math.min(16,sec.chr*0.5))*env*(ph==='chorus'?1.08:1)); const oct=ph==='chorus';
     const push=(m,off,d,vv)=>{ const pcm=((m%12)+12)%12; const ns=[{m,v:Math.round(vv),durMs:Math.round(q*d),mel:true}]; if(oct) ns.push({m:m-12,v:Math.round(vv*0.78),durMs:Math.round(q*d),mel:true}); _ev(evts,ix,ns,t0+off*q,_srcOfSec(sec,pcm),sec,pcm); };
@@ -21266,7 +21276,7 @@ function composeImageHisaishiSummer(px,nc,nr,table,colorMode){
     if(bar<2) continue;
     const vM=Math.round((62+Math.min(14,sec.chr*0.4))*env); const cell=rhy[(bar+Math.floor(rh()*2))%rhy.length]; let m=pent.snap(_cMel(D,kit,u,69,88,prev));
     cell.forEach((bp,k)=>{ if(k>0 && !(k===1 && rh()<0.35)) m=pent.stepSc(m,(k===cell.length-1 && bar%4===3)?-1:(rh()<0.5?1:-1));   // now and then the note again (his repeated notes)
-      m=Math.max(67,Math.min(91,m)); const dur=(k===cell.length-1)?(4-bp)*0.9:Math.max(0.4,((cell[k+1]||4)-bp)*0.85);
+      m=_clampK(m,67,91,kit); const dur=(k===cell.length-1)?(4-bp)*0.9:Math.max(0.4,((cell[k+1]||4)-bp)*0.85);
       const ns=[{m,v:Math.round(vM*(k===0?1:0.88)),durMs:Math.round(beat*dur),mel:true}]; if(isC) ns.push({m:m-12,v:Math.round(vM*0.78),durMs:Math.round(beat*dur),mel:true});
       _ev(evts,ix,ns,t0+Math.round(bp*beat),_srcOfSec(sec,_fmPc(m)),sec,_fmPc(m)); });
     prev=m;
@@ -21300,7 +21310,7 @@ function composeImageMozartRondo(px,nc,nr,table,colorMode){
         for(let k=0;k<4;k++){ ch.forEach((m,q)=>_ev(evts,ix,[{m,v:Math.round((k%2?44:52)*env),durMs:Math.round(e8*0.55),bass:q===0}],t+k*e8+q*14,sc,sec,root)); }
       } else { const B=_fmIn(r,40); [B,_fmIn(th,B+1),_fmIn(fi,B+1),_fmIn(th,B+1)].forEach((m,k)=>N(m,(k===0?48:36)*env,k*2,1.8)); }
       // the right hand
-      let m=_cMel(D,K,u,69,86,prev); if(S==='A' && b>0 && b<4 && prev!=null) m=Math.min(86,K.stepSc(prev,1));   // each bar of the refrain a step higher
+      let m=_cMel(D,K,u,69,86,prev); if(S==='A' && b>0 && b<4 && prev!=null) m=_clampK(K.stepSc(prev,1),0,86,K);   // each bar of the refrain a step higher
       if(S==='A'){ if(b===7||b===3){ N(_fmIn(r,69),vM,0,3.6,1); N(_fmIn(th,72),vM*0.8,4,3.6,0); prev=_fmIn(r,69); }
         else { const lo=K.stepSc(m,-1), lo2=lo-1>=0?lo-1:lo; [m,lo,lo2===lo?lo:lo2,lo].forEach((x,k)=>N(x,vM*(k===0?1:0.84),k,1,1)); N(K.stepSc(lo,2),vM*1.02,4,2,1); N(K.stepSc(lo,2),vM*0.9,6,2,1); prev=m; } }   // the turn: note · below · a half step lower · below — and the spring up a third
       else if(S==='B'){ [m,K.stepSc(m,-1),K.stepSc(m,-2),K.stepSc(m,-1)].forEach((x,k)=>N(x,vM*0.9,k*2,1.8,1)); prev=m; }
@@ -21371,7 +21381,7 @@ function composeImageTchaikovskyTrepak(px,nc,nr,table,colorMode){
       const N=(m,vv,e,d,two)=>{ const ns=[{m,v:Math.round(vv),durMs:Math.round(e8*d*0.85),mel:true}]; if(two) ns.push({m:_fmNear(_fmPc(stepSc(m,-2)),m-4),v:Math.round(vv*0.8),durMs:Math.round(e8*d*0.85),mel:true}); if(S==='Z') ns.push({m:m-12,v:Math.round(vv*0.85),durMs:Math.round(e8*d*0.85),mel:true}); _ev(evts,ix,ns,t+Math.round(e*e8),_srcOfSec(sec,_fmPc(m)),sec,_fmPc(m)); };
       if(b%4===3){ const c=_fmNear(_fmPc(r),prev||74); N(c,vM*1.05,0,0.8,S==='B'); N(c,vM*1.12,2,0.9,S==='B'); prev=c; }   // the cadence: two stamps
       else { const cell=cells[(b+pi)%cells.length]; let m=_cMel(D,kit,u,S==='B'?76:67,S==='B'?91:86,prev);
-        cell.forEach((e,k)=>{ if(k>0) m=stepSc(m,_dnaAccent(D,u)>0.45&&k===2?3:(rt()<0.55?-1:1)); const d=(cell[k+1]!=null?cell[k+1]:4)-e; N(Math.max(64,Math.min(92,m)),vM*(e===2?1.1:0.9),e,Math.min(d,1.2),S==='B'); }); prev=m; }
+        cell.forEach((e,k)=>{ if(k>0) m=stepSc(m,_dnaAccent(D,u)>0.45&&k===2?3:(rt()<0.55?-1:1)); const d=(cell[k+1]!=null?cell[k+1]:4)-e; N(_clampK(m,64,92,kit),vM*(e===2?1.1:0.9),e,Math.min(d,1.2),S==='B'); }); prev=m; }
       t+=barMs; }
   }
   const T=secs[secs.length-1]; _ev(evts,ix,[{m:_fmIn(dPc(4),31),v:70,durMs:Math.round(e8*1.6),bass:true},{m:_fmIn(dPc(4),43),v:66,durMs:Math.round(e8*1.6)},{m:_fmIn((dPc(4)+4)%12,59),v:62,durMs:Math.round(e8*1.6)},{m:_fmIn(dPc(4),67),v:66,durMs:Math.round(e8*1.6),mel:true}],t,_srcOfSec(T,dPc(4)),T,dPc(4));
@@ -21414,10 +21424,10 @@ function composeImageChopinValse(px,nc,nr,table,colorMode){
       for(const q of [1,2]) _ev(evts,ix,ch.map(m=>({m,v:Math.round((q===1?41:36)*env),durMs:Math.round(beat*0.48)})),t+q*beat,sc,sec,root);
       // the right hand
       const vMel=Math.round((64+Math.min(18,sec.chr*0.5))*env); const nearC=Math.abs(fPos-clim)<0.05;
-      const P=(m,vv,offB,durB)=>{ m=Math.max(60,Math.min(93,m)); const pc=((m%12)+12)%12; const ns=[{m,v:Math.round(vv),durMs:Math.round(beat*durB*0.94),mel:true}];
-        if(nearC) ns.push({m:Math.min(98,m+12),v:Math.round(vv*0.78),durMs:Math.round(beat*durB*0.94),mel:true});
+      const P=(m,vv,offB,durB)=>{ m=_clampK(m,60,93,kit); const pc=((m%12)+12)%12; const ns=[{m,v:Math.round(vv),durMs:Math.round(beat*durB*0.94),mel:true}];
+        if(nearC) ns.push({m:(m+12<=98?m+12:m-12),v:Math.round(vv*0.78),durMs:Math.round(beat*durB*0.94),mel:true});
         _ev(evts,ix,ns,t+Math.round(offB*beat)+Math.round((rb()-0.5)*36),_srcOfSec(sec,pc),sec,pc); };
-      let mm=_cMel(D,kit,u,64,86,prevMel); if(nearC) mm=Math.min(90,mm+5);
+      let mm=_cMel(D,kit,u,64,86,prevMel); if(nearC) mm=_clampK(kit.stepSc(mm,3),0,90,kit);   // a fourth up in the scale (+5 semitones left the key from its 4th degree)
       if(brill){ const up=(barNo%2===0); let x=up?kit.stepSc(mm,-2):kit.stepSc(mm,2);
         for(let q=0;q<6;q++){ P(x,vMel*(q%2===0?0.95:0.8),q*0.5,0.5); x=kit.stepSc(x,up?1:-1); } prevMel=x; }
       else if(inPh===0){ const app=kit.stepSc(mm,1); P(app,vMel*1.05,0,1); P(mm,vMel*0.88,1,2); prevMel=mm; }
@@ -21477,7 +21487,7 @@ function composeImageSatieGnossienne(px,nc,nr,table,colorMode){
         if(q%2===0) _ev(evts,ix,[{m:_fmIn(root,36),v:Math.round(44*env),durMs:Math.round(beat*0.95),bass:true}],tb,sc,sec,root);
         else _ev(evts,ix,[root,third,fifth].map(pc=>({m:_fmIn(pc,53),v:Math.round(34*env),durMs:Math.round(beat*0.9)})),tb,sc,sec,root); }
       const vM=(52+Math.min(14,sec.chr*0.4))*env*(rep===1&&!up?0.9:1);
-      const P=(m,vv,offB,durB)=>{ m=Math.max(58,Math.min(96,m+up)); const pc=((m%12)+12)%12; _ev(evts,ix,[{m,v:Math.round(vv),durMs:Math.round(beat*durB*0.97),mel:true}],t+Math.round(offB*beat)+Math.round((rb()-0.5)*30),_srcOfSec(sec,pc),sec,pc); };
+      const P=(m,vv,offB,durB)=>{ m=_clampK(m+up,58,96,kit); const pc=((m%12)+12)%12; _ev(evts,ix,[{m,v:Math.round(vv),durMs:Math.round(beat*durB*0.97),mel:true}],t+Math.round(offB*beat)+Math.round((rb()-0.5)*30),_srcOfSec(sec,pc),sec,pc); };
       for(const G of gest){
         if(G.k==='turn'){ const g3=[kit.stepSc(G.m,1),G.m,kit.stepSc(G.m,-1)]; g3.forEach((m,k)=>P(m,vM*0.7,G.b+k/6,1/6)); P(G.m,vM,G.b+0.5,G.len-0.5); }
         else if(G.k==='fall'){ let x=G.m; for(let k=0;k<4;k++){ P(x,vM*(k===0?1:0.85),G.b+k*0.5,k===3?1.5:0.5); x=kit.stepSc(x,-1); } }
@@ -21531,9 +21541,9 @@ function composeImageBachPrelude(px,nc,nr,table,colorMode){
     for(let b2=0;b2<bars[si];b2++,barNo++){ if(barNo>=body) break;
       const f=barNo/Math.max(1,totBars-1), u=_cU(D,f); const terr=_dnaLight(D,u)>D.lightness ? 1 : 0.8;
       let root=roots[Math.min(totBars-1,barNo)]; if(barNo===0) root=tonic; if(barNo%8===6) root=dom; if(barNo%8===7) root=tonic;
-      let pcs=tri(root); if(root===dom || barNo%4===2) pcs=pcs.concat([(root+10)%12]);
+      let pcs=tri(root); if(root===dom || barNo%4===2){ const dg=scAbs.indexOf(root); pcs=pcs.concat([dg<0?(root+10)%12:dPc(dg+6)]); }   // the scale's own seventh — a fixed +10 left the key on IV (and on I in major)
       const inv=(barNo%2===1 && root!==tonic) ? pcs[1] : pcs[0];   // every other bar the third in the bass — the line walks
-      const bm=_fmNear(inv,V[0]); BAR(Math.max(36,Math.min(52,bm)),pcs,sec,root,u,terr); } }
+      const bm=_fmNear(inv,V[0]); BAR(_clampK(bm,36,52,kit),pcs,sec,root,u,terr); } }
   const T=secs[secs.length-1];
   for(const pcs of pedV) BAR(_fmIn(dom,36),pcs,T,dom,0.9,1);
   for(const pcs of pedI) BAR(_fmIn(tonic,36),pcs,T,tonic,0.95,0.9);
@@ -21626,7 +21636,7 @@ function _jamBred(P,h,v){
     for(const e of H.mel){ const s=e.startMs||0; if(s<hs||s>=hs+len) continue; const at=a+(s-hs); const rel=(at-a)/qE; const onBeat=Math.abs(rel-Math.round(rel))<0.14;
       const ns=e.n.map(o=>{ let m=o.m; if(!inKey[((m%12)+12)%12]) m=near(m,inKey,3);
         if(onBeat || (o.durMs||0)>=0.8*qE){ const c=chordAt(at); if(c) m=near(m,c,4); }
-        return Object.assign({},o,{m:Math.max(52,Math.min(101,m)),v:Math.max(24,Math.min(120,Math.round((o.v||60)*vs))),durMs:Math.max(60,Math.min(o.durMs||0,Math.round(end-at+150)))}); });
+        return Object.assign({},o,{m:_clampKey(m,52,101,inKey),v:Math.max(24,Math.min(120,Math.round((o.v||60)*vs))),durMs:Math.max(60,Math.min(o.durMs||0,Math.round(end-at+150)))}); });
       out.push(Object.assign({},e,{n:ns,startMs:Math.round(at)})); }
     a+=L;
   }
@@ -21700,10 +21710,10 @@ function _jamGenesis(P,h,v){
   const at={}; const put=(ms,o,who)=>{ const k=Math.round(ms); const g=(at[k]=at[k]||{who,ns:[]}); if(o.mel) g.who=who; g.ns.push(o); };   // a moment with a tune note is the tune's
   for(let b=0;b<NB;b++){ const fig=figs[Math.floor(b/4)%figs.length], L=loud(b);
     if(b===NB-1){ const c=chords[b*2], vx=voice(fig,c);   // the last bar: the home chord, every member of the touch at once, held
-      vx.forEach((m0,i)=>{ let m=m0; while(m>79 && i>0 && m-12>vx[0]) m-=12; put(b*bar,{m:Math.max(28,Math.min(88,m)), v:Math.max(20,Math.min(100,Math.round(60*L))), durMs:Math.round(bar*1.8), bass:i===0}, PT.k); }); break; }
+      vx.forEach((m0,i)=>{ let m=m0; while(m>79 && i>0 && m-12>vx[0]) m-=12; put(b*bar,{m:_clampKey(m,28,88,inKey), v:Math.max(20,Math.min(100,Math.round(60*L))), durMs:Math.round(bar*1.8), bass:i===0}, PT.k); }); break; }
     for(let half=0;half<2;half++){ const c=chords[b*2+half], vx=voice(fig,c);
       for(const o of fig.notes){ const uq=o.u; if(uq>=qpb || (uq<qpb/2)!==(half===0)) continue; const ms=b*bar+uq*qC;
-        let m=vx[Math.max(0,Math.min(vx.length-1,o.i))]; while(m>79 && o.i>0 && m-12>vx[0]) m-=12; m=Math.max(28,Math.min(88,m));   // the touch stays under the tune
+        let m=vx[Math.max(0,Math.min(vx.length-1,o.i))]; while(m>79 && o.i>0 && m-12>vx[0]) m-=12; m=_clampKey(m,28,88,inKey);   // the touch stays under the tune
         put(ms,{m, v:Math.max(20,Math.min(110,Math.round(o.v*L))), durMs:Math.round(Math.min(o.d*qC, bar-uq*qC+qC*0.5)), bass:o.i===0}, PT.k); } } }
   // MELODY: the parent's line (with five, two parents' lines in turn), phrase by phrase at the same point of the picture, brought to the pulse and laid on the new chords
   const melOf=(p)=>{ const qM=qOf(p), w=_jamFold(qM,qC)/qM, L=[]; for(const e of p.ev){ const ns=e.n.filter(o=>o.mel===true); if(ns.length) L.push({s:(e.startMs||0)*w, n:ns.map(o=>Object.assign({},o,{durMs:Math.max(60,Math.round((o.durMs||0)*w))}))}); } return {k:p.k, L, last:L.length ? L[L.length-1].s : 0}; };
@@ -21715,7 +21725,7 @@ function _jamGenesis(P,h,v){
       let s0=Math.round(((a/total)*mLast)/(4*bar))*4*bar; s0=Math.max(0,Math.min(s0,Math.max(0,mLast-len)));
       for(const e of MM.L){ if(e.s<s0||e.s>=s0+len) continue; const t=a+(e.s-s0), rel=t/qC, onBeat=Math.abs(rel-Math.round(rel))<0.14, c=chordAt(t), cs=new Array(12).fill(false); for(const p of c.pcs) cs[p]=true;
         for(const o of e.n){ let m=o.m; if(!inKey[((m%12)+12)%12]) m=near(m,inKey,3); if(onBeat || (o.durMs||0)>=0.8*qC) m=near(m,cs,4);
-          put(t,Object.assign({},o,{m:Math.max(55,Math.min(101,m)), v:Math.max(26,Math.min(118,Math.round((o.v||60)*vs*loud(Math.floor(t/bar))))), durMs:Math.max(60,Math.min(o.durMs,Math.round(total-t))), mel:true}), MM.k); } } } }
+          put(t,Object.assign({},o,{m:_clampKey(m,55,101,inKey), v:Math.max(26,Math.min(118,Math.round((o.v||60)*vs*loud(Math.floor(t/bar))))), durMs:Math.max(60,Math.min(o.durMs,Math.round(total-t))), mel:true}), MM.k); } } } }
   const out=[]; for(const k of Object.keys(at).map(Number).sort((a,b)=>a-b)){ const g=at[k]; out.push(Object.assign({n:g.ns, startMs:k, idx:0, _who:g.who}, meta(k))); }
   if(!out.length) return null;
   const res=_jamOrder(out); res._roles={melody:PM.k, melody2:PM2 ? PM2.k : null, harmony:PH.k, touch:PT.k, pulse:PF.k, q:Math.round(qC)};
