@@ -5829,9 +5829,12 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   const palGoldRef = useRef(palGold);
   const _palGoldSet = (v)=>{ v=!!v; palGoldRef.current=v; setPalGold(v); try{ localStorage.setItem('paintiano_pal_gold', v?'1':'0'); }catch(_){} };
   const stUpPalRef = useRef(0);   // a Studio ↑ rolls the palette itself (once, and only a white one): the Fusion's own roll stands down
+  // the palettes Look offers: a picture the app read as black and white has Č/B and Vlastná, everything else the Setup's colour palettes.
+  // ← → draw from these and come back to these only (4 Dec 2026: on a B/W photo ← drew Spektrum and Harmónia, which Look did not have)
+  const _lookPals = ()=> (viewModeRef.current==='image' && appModeRef.current==='bw') ? ['bw','custom'].filter(p => p==='bw' || setupPalettes.includes(p)) : ALL_PALETTE_KEYS.filter(p => setupPalettes.includes(p));
   const _fuRollPal = (force)=>{
     if(!force && (palGoldRef.current || Date.now()-stUpPalRef.current<900)) return false;   // a gold palette stays
-    const pool = ALL_PALETTE_KEYS.filter(p => setupPalettes.includes(p));
+    const pool = _lookPals();
     if(pool.length<2) return false;
     let bag = fuPalBagRef.current.filter(p => pool.includes(p));
     if(!bag.length){ bag = pool.slice(); for(let i=bag.length-1;i>0;i--){ const j=(Math.random()*(i+1))|0; const x=bag[i]; bag[i]=bag[j]; bag[j]=x; } }
@@ -6224,7 +6227,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     return (k && F && F.k===k && !_cFormCap(k)) ? (F.v|0) : 0; };
   const _soloHas = (k)=> !!(k && typeof COMPOSER_FORMS2!=='undefined' && COMPOSER_FORMS2[k]);
   const _formName = (k, v)=>{ const d=COMPOSER_FORM_NAMES[lang]||COMPOSER_FORM_NAMES.EN; const a=(d && d[k]) || COMPOSER_FORM_NAMES.EN[k]; return a ? a[v?1:0] : ''; };
-  const _palTo = (to, pal)=>{ if(to.md){ if(to.md!==mode && !palGoldRef.current && setupPalettes.includes(to.md)){ kontraAutoRef.current=false; setShowColorPalette(false); setCustomArmed(false); setMode(to.md); } }   // the palette it had (a gold palette stays)
+  const _palTo = (to, pal)=>{ if(to.md){ if(to.md!==mode && !palGoldRef.current && _lookPals().includes(to.md)){ kontraAutoRef.current=false; setShowColorPalette(false); setCustomArmed(false); setMode(to.md); } }   // the palette it had (a gold palette stays)
     else if(pal && !palGoldRef.current) _fuRollPal(true); };
   const _soloFormStep = (d, pal)=>{
     const k=imgComposerRef.current; if(!_soloHas(k) || imgPlayModeRef.current==='compose') return false;
