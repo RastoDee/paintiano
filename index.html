@@ -163,7 +163,12 @@ h1 em,h2 em{display:block;font:italic 600 1.06em/1 var(--serif);color:var(--gold
 #s9{grid-template-rows:auto auto auto auto;align-content:start}
 /* the wall and the prices read as one: no snapping there (a short scroll never pulls back up), the prices follow straight on */
 #s8,#s9{scroll-snap-align:none}
-#s9{min-height:0;padding-top:20px}
+#s9{min-height:0;padding-top:8px}
+@media(max-width:899px){
+  /* on a phone the wall is as tall as its picture (no black bands above and below it) and the prices start right under its buttons */
+  #s8{min-height:0;grid-template-rows:auto auto auto;padding-bottom:28px}
+  #s8 .art.land{min-height:0;aspect-ratio:3/2}
+}
 .tiers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
 .tiers.n1{grid-template-columns:minmax(0,420px)}
 .tier{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;padding:16px;background:var(--panel)}
@@ -239,7 +244,7 @@ h1 em,h2 em{display:block;font:italic 600 1.06em/1 var(--serif);color:var(--gold
   .ctl{grid-column:1;grid-row:2;padding:0;max-width:440px}
   .art{grid-column:2;grid-row:1/4;height:calc(100svh - 170px);aspect-ratio:.62;border-radius:22px;align-self:center}
   .art.land{aspect-ratio:1.4;height:auto;width:min(46vw,720px)}
-  #s9{grid-template-columns:minmax(0,760px);grid-template-rows:auto auto auto auto;align-content:center}
+  #s9{grid-template-columns:minmax(0,760px);grid-template-rows:auto auto auto auto;align-content:center;padding-top:80px}
   #s9>*{grid-column:1!important;grid-row:auto!important;padding-left:0;padding-right:0}
   h1,h2{font-size:clamp(44px,4.6vw,64px)}
   .sub{font-size:18px}
@@ -560,6 +565,7 @@ if('IntersectionObserver' in window) new IntersectionObserver(function(es){ es.f
 /* screen 8: the wall — two trios, the room or a close-up */
 var tr='1', vw='room', i6=$('i6');
 function wall(){ i6.src = vw==='room' ? '/landing/trio-'+tr+'-room.webp' : '/landing/trio-'+tr+'2-near.webp';
+  i6.parentNode.style.aspectRatio = vw==='room' ? '3/2' : '1374/1145';
   var a = tr==='1' ? T('keep_row1') : T('keep_row2'), b = tr==='1' ? 'Gymnopédie · No Batidao · Für Elise — Hokusai × Pollock' : 'No Batidao — '+T('fs_A')+' · '+T('fs_E')+' · '+T('fs_G');
   $('c6a').textContent=a; $('c6b').textContent=b; i6.alt=a+' — '+b; }
 function grp(id,key,fn){ $(id).addEventListener('click',function(e){ var b=e.target.closest && e.target.closest('.tg'); if(!b) return;
