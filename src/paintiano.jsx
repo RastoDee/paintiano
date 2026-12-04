@@ -45053,11 +45053,12 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     await unlockAudio();
     // The piano first: a piece waits for it, up to 2 s (only as long as it takes: usually it is here already, or in a moment), so it
     // does not open on the plain fallback tone. On a really slow connection it starts on that tone after the 2 s, and the piano takes over the moment it is here (the tone's notes fade out, see playNote).
-    // A second tap while it waits does nothing (no second playback).
+    // A second tap while it waits stops it, as a tap on Pause would (nothing starts), and so does anything that stops playback.
     if(!samplerOk.current && pianoStRef.current!=='error'){
-      if(pianoWaitRef.current) return;
-      pianoWaitRef.current=true;
-      try{ const _w0=Date.now(); while(!samplerOk.current && Date.now()-_w0<2000) await new Promise(r=>setTimeout(r,40)); }finally{ pianoWaitRef.current=false; }
+      if(pianoWaitRef.current){ pianoWaitRef.current='stop'; return; }
+      pianoWaitRef.current=true; const _g=genRef.current; let _stop=false;
+      try{ const _w0=Date.now(); while(!samplerOk.current && Date.now()-_w0<2000 && pianoWaitRef.current===true && genRef.current===_g) await new Promise(r=>setTimeout(r,40)); _stop = pianoWaitRef.current!==true || genRef.current!==_g; }finally{ pianoWaitRef.current=false; }
+      if(_stop) return;
     }
     // Silent sampler warm-up: an idle Tone.Sampler on iOS exhibits ~30ms
     // cold-start latency on the first triggerAttackRelease — the sample buffer
