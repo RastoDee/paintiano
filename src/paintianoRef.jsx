@@ -25424,7 +25424,7 @@ const I18N = {
     tierRowPalette:'Custom palette',
     tierRowDpi:'A3 export',
     tierRowMine:'My Music · My Images',
-    tierRowWmark:'Watermark',
+    tierRowWmark:'Watermark',tierRowBook:'The Book of Golden Music',tierBookSum:'summary',
     tierRowAi:'AI features',
     tier3Credits:'1 try per mode',
     tierAiCreditsNote:'One free try per AI mode: text mood · Mood-from-image · AI Compose · Atmosphere + Melody share two.',
@@ -25595,7 +25595,7 @@ const I18N = {
     tierRowPalette:'Eigene Palette',
     tierRowDpi:'A3-Export',
     tierRowMine:'Meine Musik · Meine Bilder',
-    tierRowWmark:'Wasserzeichen',
+    tierRowWmark:'Wasserzeichen',tierRowBook:'Das Buch der goldenen Musik',tierBookSum:'Zusammenfassung',
     tierRowAi:'KI-Funktionen',
     tier3Credits:'1 Versuch je Modus',
     tierAiCreditsNote:'1 Gratisversuch je KI-Modus: Text-Stimmung · Stimmung aus Bild · KI komponieren · Atmosphäre + Melodie teilen sich zwei.',
@@ -25766,7 +25766,7 @@ const I18N = {
     tierRowPalette:'Palette perso.',
     tierRowDpi:'Export A3',
     tierRowMine:'Ma musique · Mes images',
-    tierRowWmark:'Filigrane',
+    tierRowWmark:'Filigrane',tierRowBook:'Le Livre de la musique dorée',tierBookSum:'résumé',
     tierRowAi:'Fonctions IA',
     tier3Credits:'1 essai par mode',
     tierAiCreditsNote:'1 essai gratuit par mode IA : ambiance texte · ambiance image · composer IA · Atmosphère + Mélodie en partagent deux.',
@@ -25937,7 +25937,7 @@ const I18N = {
     tierRowPalette:'Paleta person.',
     tierRowDpi:'Export A3',
     tierRowMine:'Mi música · Mis imágenes',
-    tierRowWmark:'Marca de agua',
+    tierRowWmark:'Marca de agua',tierRowBook:'El libro de la música dorada',tierBookSum:'resumen',
     tierRowAi:'Funciones IA',
     tier3Credits:'1 prueba por modo',
     tierAiCreditsNote:'1 prueba gratis por modo IA: estado de texto · estado imagen · componer IA · Atmósfera + Melodía comparten dos.',
@@ -26107,7 +26107,7 @@ const I18N = {
     tierRowPalette:'Vlastná paleta',
     tierRowDpi:'A3 export',
     tierRowMine:'Moja hudba · Moje obrazy',
-    tierRowWmark:'Vodoznak',
+    tierRowWmark:'Vodoznak',tierRowBook:'Kniha o zlatej hudbe',tierBookSum:'zhrnutie',
     tierRowAi:'AI funkcie',
     tier3Credits:'1 skúška na mód',
     tierAiCreditsNote:'1 skúška zadarmo na každý AI mód: textová nálada · Nálada z obrazu · AI skladba · Atmosféra + Melódia zdieľajú 2.',
@@ -26277,7 +26277,7 @@ const I18N = {
     tierRowPalette:'自定义调色板',
     tierRowDpi:'A3 导出',
     tierRowMine:'我的音乐 · 我的图片',
-    tierRowWmark:'水印',
+    tierRowWmark:'水印',tierRowBook:'金色音乐之书',tierBookSum:'摘要',
     tierRowAi:'AI 功能',
     tier3Credits:'每种模式 1 次',
     tierAiCreditsNote:'每个 AI 模式 1 次免费试用：文字情绪 · 从图像取情绪 · AI 作曲 · 氛围 + 旋律 共享 2 次。',
@@ -26441,7 +26441,7 @@ const I18N = {
     tierRowPalette:'自訂調色盤',
     tierRowDpi:'A3 匯出',
     tierRowMine:'我的音樂 · 我的圖片',
-    tierRowWmark:'浮水印',
+    tierRowWmark:'浮水印',tierRowBook:'金色音樂之書',tierBookSum:'摘要',
     tierRowAi:'AI 功能',
     tier3Credits:'每種模式 1 次',
     tierAiCreditsNote:'每個 AI 模式 1 次免費試用：文字情緒 · 從圖像取情緒 · AI 作曲 · 氛圍 + 旋律 共享 2 次。',
@@ -26616,7 +26616,7 @@ const I18N = {
     tierRowPalette:'Paleta person.',
     tierRowDpi:'Export A3',
     tierRowMine:'Minha música · Minhas imagens',
-    tierRowWmark:'Marca d\'água',
+    tierRowWmark:'Marca d\'água',tierRowBook:'O Livro da Música Dourada',tierBookSum:'resumo',
     tierRowAi:'Recursos de IA',
     tier3Credits:'1 tentativa por modo',
     tierAiCreditsNote:'1 tentativa grátis por modo IA: estado de texto · humor da imagem · compor IA · Atmosfera + Melodia partilham duas.',
@@ -26786,7 +26786,7 @@ const I18N = {
     tierRowPalette:'Custom パレット',
     tierRowDpi:'A3 エクスポート',
     tierRowMine:'マイミュージック · マイ画像',
-    tierRowWmark:'ウォーターマーク',
+    tierRowWmark:'ウォーターマーク',tierRowBook:'黄金の音楽の書',tierBookSum:'要約',
     tierRowAi:'AI 機能',
     tier3Credits:'モードごとに 1 回',
     tierAiCreditsNote:'AI モードごとに 1 回の無料お試し:テキスト気分 · 画像からムード · AI 作曲 · 雰囲気 + メロディは 2 回を共有。',
@@ -30009,7 +30009,7 @@ function pfPxLoad() {
       try {
         const P = window.Paddle; if (!P || !P.PricePreview) return reject(new Error('no paddle'));
         P.Environment.set(PRO_CFG.paddleEnv); P.Initialize({ token: PRO_CFG.paddleClientToken });
-        const ids = { pro: PRO_CFG.paddlePriceIdPro, pro_ai: PRO_CFG.paddlePriceIdProAI, up: PRO_CFG.paddlePriceIdUpgrade };
+        const ids = { pro: PRO_CFG.paddlePriceIdPro, pro_ai: PRO_CFG.paddlePriceIdProAI, up: PRO_CFG.paddlePriceIdUpgrade, book: PRO_CFG.paddlePriceIdBook };
         const items = Object.keys(ids).filter(k => ids[k]).map(k => ({ priceId: ids[k], quantity: 1 }));
         P.PricePreview({ items }).then(r => {
           const m = {};
@@ -30534,9 +30534,9 @@ function ProBadge({ t, readScale = 1, size = 'md', tier = 'pro' }) {
 // {t} title · {m} the millions · {p} a price · {n} a number · {a} {b} names · {d} a date · {x} names
 const PW_TX = {
 EN:{kSong:'Your song · {t}',kImg:'Your picture · {t}',h1a:'One song.',h1b:'{m} paintings.',
-rowFree:'9 painters, 2 versions each',rowPro:'24 painters, 7–8 versions each',rowFu:'2–4 painters together on one painting',
+rowFree:'9 painters, 2 versions each',rowPro:'24 painters, 7–8 versions each',rowFu:'2–4 painters together on one painting',rowBook:'The Book of Golden Music, 9 languages',rowBookN:'14 chapters',bookIn:'+ The Book of Golden Music included',bookInS:'14 chapters · 9 languages',bookAlone:'on its own',
 chFu:'Fusion',chFuS:'2–4 painters on 1 painting',chJam:'Jam',chJamS:'2–4 composers play your photo',chA3S:'on your wall, no watermark',more:'See everything you get ↓',
-fuH:'Fusion — 2 to 4 painters on one painting',fuS:'Pick painters and they paint your song together.',fuStyles:'The same two in the 3 ways of fusing:',
+fuH:'Fusion — 2 to 4 painters on one painting',fuS:'Pick painters and they paint your song together.',fuStyles:'One song in the 3 ways of fusing:',
 stA:'Collage',stAs:'each their own way',stE:'Synthesis',stEs:'one shared work',stG:'Genesis',stGs:'a new artist from their genes',
 bigN:'different paintings from one song: 2–4 of the 24 painters, each one’s version and 3 ways of fusing',
 jamH:'Jam — 2 to 4 composers at once',jamS:'Paintiano works the other way too: it turns a photo into music. In a Jam 2 to 4 composers play it together. Pro adds 12 composers to the 3 you have.',photo:'your photo',haveC:'{x} — you have these',
@@ -30560,9 +30560,9 @@ ctaRen:'AI Pass for another year',ctaRenS:'{p} · until {d}',later:'Not now',
 doneK:'✓ Done',doneH1:'Pro is yours.',doneH2:'For good.',doneLead:'All 24 painters, fusions, Jam and 15 composers are unlocked.',offH:'Add the AI Pass too?',offS:'Write a mood or give a photo, AI composes music and your painters paint it. 30 pieces & melodies a day, for 12 months. Nothing renews by itself.',laterPaint:'Not now — let’s paint',
 passOkH:'The AI Pass is on',passOkS:'Up to 30 AI pieces & melodies a day, for 12 months.'},
 SK:{kSong:'Tvoja pieseň · {t}',kImg:'Tvoj obrázok · {t}',h1a:'Jedna pieseň.',h1b:'{m} obrazov.',
-rowFree:'9 maliarov, každý 2 podoby',rowPro:'24 maliarov, každý 7–8 podôb',rowFu:'2–4 maliari spolu na jednom obraze',
+rowFree:'9 maliarov, každý 2 podoby',rowPro:'24 maliarov, každý 7–8 podôb',rowFu:'2–4 maliari spolu na jednom obraze',rowBook:'Kniha o zlatej hudbe, 9 jazykov',rowBookN:'14 kapitol',bookIn:'+ Kniha o zlatej hudbe v cene',bookInS:'14 kapitol · 9 jazykov',bookAlone:'samostatne',
 chFu:'Fúzia',chFuS:'2–4 maliari na 1 obraze',chJam:'Jam',chJamS:'2–4 skladatelia hrajú tvoju fotku',chA3S:'na stenu, bez watermarku',more:'Pozri, čo všetko dostaneš ↓',
-fuH:'Fúzia — 2 až 4 maliari na jednom obraze',fuS:'Vyber maliarov a namaľujú tvoju pieseň spolu.',fuStyles:'Tí istí dvaja v 3 spôsoboch fúzie:',
+fuH:'Fúzia — 2 až 4 maliari na jednom obraze',fuS:'Vyber maliarov a namaľujú tvoju pieseň spolu.',fuStyles:'Jedna pieseň v 3 spôsoboch fúzie:',
 stA:'Koláž',stAs:'každý po svojom',stE:'Syntéza',stEs:'spoločné dielo',stG:'Genéza',stGs:'nový umelec z génov',
 bigN:'rôznych obrazov z jednej piesne: 2–4 z 24 maliarov, podoba každého a 3 spôsoby spojenia',
 jamH:'Jam — 2 až 4 skladatelia naraz',jamS:'Paintiano vie aj opačne: z fotky urobí hudbu. V Jame ju zahrajú 2 až 4 skladatelia naraz. V Pro máš 12 skladateľov navyše k trom, ktorých máš.',photo:'tvoja fotka',haveC:'{x} máš',
@@ -30586,9 +30586,9 @@ ctaRen:'AI Pass na ďalší rok',ctaRenS:'{p} · do {d}',later:'Teraz nie',
 doneK:'✓ Hotovo',doneH1:'Pro je tvoje.',doneH2:'Navždy.',doneLead:'Všetkých 24 maliarov, fúzie, Jam a 15 skladateľov máš odomknutých.',offH:'Pridať aj AI Pass?',offS:'Napíšeš náladu alebo dáš fotku, AI zloží hudbu a tvoji maliari ju namaľujú. 30 skladieb a melódií denne, 12 mesiacov. Nič sa samo neobnoví.',laterPaint:'Teraz nie — ideme maľovať',
 passOkH:'AI Pass je zapnutý',passOkS:'Až 30 AI skladieb a melódií denne, 12 mesiacov.'},
 DE:{kSong:'Dein Song · {t}',kImg:'Dein Bild · {t}',h1a:'Ein Song.',h1b:'{m} Bilder.',
-rowFree:'9 Maler, je 2 Fassungen',rowPro:'24 Maler, je 7–8 Fassungen',rowFu:'2–4 Maler zusammen auf einem Bild',
+rowFree:'9 Maler, je 2 Fassungen',rowPro:'24 Maler, je 7–8 Fassungen',rowFu:'2–4 Maler zusammen auf einem Bild',rowBook:'Das Buch der goldenen Musik, 9 Sprachen',rowBookN:'14 Kapitel',bookIn:'+ Das Buch der goldenen Musik inklusive',bookInS:'14 Kapitel · 9 Sprachen',bookAlone:'einzeln',
 chFu:'Fusion',chFuS:'2–4 Maler auf 1 Bild',chJam:'Jam',chJamS:'2–4 Komponisten spielen dein Foto',chA3S:'für die Wand, ohne Wasserzeichen',more:'Sieh dir an, was du bekommst ↓',
-fuH:'Fusion — 2 bis 4 Maler auf einem Bild',fuS:'Wähle Maler, und sie malen deinen Song gemeinsam.',fuStyles:'Dieselben zwei auf die 3 Arten der Fusion:',
+fuH:'Fusion — 2 bis 4 Maler auf einem Bild',fuS:'Wähle Maler, und sie malen deinen Song gemeinsam.',fuStyles:'Ein Song auf die 3 Arten der Fusion:',
 stA:'Collage',stAs:'jeder auf seine Art',stE:'Synthese',stEs:'ein gemeinsames Werk',stG:'Genese',stGs:'ein neuer Künstler aus ihren Genen',
 bigN:'verschiedene Bilder aus einem Song: 2–4 der 24 Maler, die Fassung jedes einzelnen und 3 Arten der Fusion',
 jamH:'Jam — 2 bis 4 Komponisten zugleich',jamS:'Paintiano geht auch umgekehrt: Aus einem Foto wird Musik. In einer Jam spielen es 2 bis 4 Komponisten zusammen. Pro bringt 12 Komponisten zu deinen 3 dazu.',photo:'dein Foto',haveC:'{x} hast du schon',
@@ -30612,9 +30612,9 @@ ctaRen:'AI Pass für ein weiteres Jahr',ctaRenS:'{p} · bis {d}',later:'Jetzt ni
 doneK:'✓ Fertig',doneH1:'Pro gehört dir.',doneH2:'Für immer.',doneLead:'Alle 24 Maler, Fusionen, Jam und 15 Komponisten sind freigeschaltet.',offH:'Auch den AI Pass dazu?',offS:'Schreib eine Stimmung oder gib ein Foto, die KI komponiert Musik, und deine Maler malen sie. 30 Stücke & Melodien am Tag, 12 Monate. Nichts verlängert sich von selbst.',laterPaint:'Jetzt nicht — lass uns malen',
 passOkH:'Der AI Pass ist aktiv',passOkS:'Bis zu 30 KI-Stücke & Melodien am Tag, 12 Monate lang.'},
 FR:{kSong:'Ta chanson · {t}',kImg:'Ton image · {t}',h1a:'Une chanson.',h1b:'{m} millions de tableaux.',
-rowFree:'9 peintres, 2 versions chacun',rowPro:'24 peintres, 7–8 versions chacun',rowFu:'2–4 peintres ensemble sur un seul tableau',
+rowFree:'9 peintres, 2 versions chacun',rowPro:'24 peintres, 7–8 versions chacun',rowFu:'2–4 peintres ensemble sur un seul tableau',rowBook:'Le Livre de la musique dorée, 9 langues',rowBookN:'14 chapitres',bookIn:'+ Le Livre de la musique dorée inclus',bookInS:'14 chapitres · 9 langues',bookAlone:'à l’unité',
 chFu:'Fusion',chFuS:'2–4 peintres sur 1 tableau',chJam:'Jam',chJamS:'2–4 compositeurs jouent ta photo',chA3S:'pour ton mur, sans filigrane',more:'Vois tout ce que tu obtiens ↓',
-fuH:'Fusion — 2 à 4 peintres sur un tableau',fuS:'Choisis des peintres, et ils peignent ta chanson ensemble.',fuStyles:'Les deux mêmes, de 3 façons de fusionner :',
+fuH:'Fusion — 2 à 4 peintres sur un tableau',fuS:'Choisis des peintres, et ils peignent ta chanson ensemble.',fuStyles:'Une chanson, de 3 façons de fusionner :',
 stA:'Collage',stAs:'chacun à sa façon',stE:'Synthèse',stEs:'une œuvre commune',stG:'Genèse',stGs:'un nouvel artiste né de leurs gènes',
 bigN:'tableaux différents d’une seule chanson : 2–4 des 24 peintres, la version de chacun et 3 façons de fusionner',
 jamH:'Jam — 2 à 4 compositeurs à la fois',jamS:'Paintiano marche aussi dans l’autre sens : une photo devient musique. Dans une Jam, 2 à 4 compositeurs la jouent ensemble. Pro ajoute 12 compositeurs aux 3 que tu as.',photo:'ta photo',haveC:'{x} : tu les as déjà',
@@ -30638,9 +30638,9 @@ ctaRen:'AI Pass pour une année de plus',ctaRenS:'{p} · jusqu’au {d}',later:'
 doneK:'✓ C’est fait',doneH1:'Pro est à toi.',doneH2:'Pour toujours.',doneLead:'Les 24 peintres, les fusions, la Jam et les 15 compositeurs sont débloqués.',offH:'Ajouter aussi l’AI Pass ?',offS:'Écris une ambiance ou donne une photo, l’IA compose la musique et tes peintres la peignent. 30 morceaux & mélodies par jour, pendant 12 mois. Rien ne se renouvelle tout seul.',laterPaint:'Pas maintenant — on peint',
 passOkH:'L’AI Pass est actif',passOkS:'Jusqu’à 30 morceaux & mélodies IA par jour, pendant 12 mois.'},
 ES:{kSong:'Tu canción · {t}',kImg:'Tu imagen · {t}',h1a:'Una canción.',h1b:'{m} millones de cuadros.',
-rowFree:'9 pintores, 2 versiones cada uno',rowPro:'24 pintores, 7–8 versiones cada uno',rowFu:'2–4 pintores juntos en un solo cuadro',
+rowFree:'9 pintores, 2 versiones cada uno',rowPro:'24 pintores, 7–8 versiones cada uno',rowFu:'2–4 pintores juntos en un solo cuadro',rowBook:'El libro de la música dorada, 9 idiomas',rowBookN:'14 capítulos',bookIn:'+ El libro de la música dorada incluido',bookInS:'14 capítulos · 9 idiomas',bookAlone:'por separado',
 chFu:'Fusión',chFuS:'2–4 pintores en 1 cuadro',chJam:'Jam',chJamS:'2–4 compositores tocan tu foto',chA3S:'para tu pared, sin marca de agua',more:'Mira todo lo que obtienes ↓',
-fuH:'Fusión — de 2 a 4 pintores en un cuadro',fuS:'Elige pintores y pintan tu canción juntos.',fuStyles:'Los mismos dos en las 3 formas de fusión:',
+fuH:'Fusión — de 2 a 4 pintores en un cuadro',fuS:'Elige pintores y pintan tu canción juntos.',fuStyles:'Una canción en las 3 formas de fusión:',
 stA:'Collage',stAs:'cada uno a su manera',stE:'Síntesis',stEs:'una obra común',stG:'Génesis',stGs:'un artista nuevo de sus genes',
 bigN:'cuadros distintos de una sola canción: 2–4 de los 24 pintores, la versión de cada uno y 3 formas de fusión',
 jamH:'Jam — de 2 a 4 compositores a la vez',jamS:'Paintiano también funciona al revés: convierte una foto en música. En una Jam la tocan juntos de 2 a 4 compositores. Pro suma 12 compositores a los 3 que tienes.',photo:'tu foto',haveC:'{x}: ya los tienes',
@@ -30664,9 +30664,9 @@ ctaRen:'AI Pass por otro año',ctaRenS:'{p} · hasta el {d}',later:'Ahora no',
 doneK:'✓ Listo',doneH1:'Pro es tuyo.',doneH2:'Para siempre.',doneLead:'Los 24 pintores, las fusiones, la Jam y los 15 compositores están desbloqueados.',offH:'¿Añadir también el AI Pass?',offS:'Escribe un estado de ánimo o da una foto, la IA compone música y tus pintores la pintan. 30 piezas y melodías al día, 12 meses. Nada se renueva solo.',laterPaint:'Ahora no — a pintar',
 passOkH:'El AI Pass está activo',passOkS:'Hasta 30 piezas y melodías IA al día, durante 12 meses.'},
 PT:{kSong:'Sua música · {t}',kImg:'Sua imagem · {t}',h1a:'Uma música.',h1b:'{m} milhões de pinturas.',
-rowFree:'9 pintores, 2 versões cada',rowPro:'24 pintores, 7–8 versões cada',rowFu:'2–4 pintores juntos numa só pintura',
+rowFree:'9 pintores, 2 versões cada',rowPro:'24 pintores, 7–8 versões cada',rowFu:'2–4 pintores juntos numa só pintura',rowBook:'O Livro da Música Dourada, 9 idiomas',rowBookN:'14 capítulos',bookIn:'+ O Livro da Música Dourada incluído',bookInS:'14 capítulos · 9 idiomas',bookAlone:'em separado',
 chFu:'Fusão',chFuS:'2–4 pintores em 1 pintura',chJam:'Jam',chJamS:'2–4 compositores tocam sua foto',chA3S:'para a parede, sem marca d’água',more:'Veja tudo o que você ganha ↓',
-fuH:'Fusão — de 2 a 4 pintores numa pintura',fuS:'Escolha pintores e eles pintam sua música juntos.',fuStyles:'Os mesmos dois nos 3 jeitos de fundir:',
+fuH:'Fusão — de 2 a 4 pintores numa pintura',fuS:'Escolha pintores e eles pintam sua música juntos.',fuStyles:'Uma música nos 3 jeitos de fundir:',
 stA:'Colagem',stAs:'cada um à sua maneira',stE:'Síntese',stEs:'uma obra em comum',stG:'Gênese',stGs:'um artista novo dos seus genes',
 bigN:'pinturas diferentes de uma só música: 2–4 dos 24 pintores, a versão de cada um e 3 jeitos de fundir',
 jamH:'Jam — de 2 a 4 compositores de uma vez',jamS:'O Paintiano também funciona ao contrário: transforma uma foto em música. Numa Jam, de 2 a 4 compositores a tocam juntos. O Pro soma 12 compositores aos 3 que você tem.',photo:'sua foto',haveC:'{x}: você já tem',
@@ -30690,9 +30690,9 @@ ctaRen:'AI Pass por mais um ano',ctaRenS:'{p} · até {d}',later:'Agora não',
 doneK:'✓ Pronto',doneH1:'O Pro é seu.',doneH2:'Para sempre.',doneLead:'Os 24 pintores, as fusões, a Jam e os 15 compositores estão desbloqueados.',offH:'Adicionar também o AI Pass?',offS:'Escreva um clima ou dê uma foto, a IA compõe a música e seus pintores a pintam. 30 peças e melodias por dia, 12 meses. Nada se renova sozinho.',laterPaint:'Agora não — vamos pintar',
 passOkH:'O AI Pass está ativo',passOkS:'Até 30 peças e melodias de IA por dia, durante 12 meses.'},
 ja:{kSong:'あなたの曲 · {t}',kImg:'あなたの画像 · {t}',h1a:'ひとつの曲。',h1b:'{m}枚の絵。',
-rowFree:'画家9人、それぞれ2つの表現',rowPro:'画家24人、それぞれ7〜8の表現',rowFu:'2〜4人の画家が1枚の絵をいっしょに',
+rowFree:'画家9人、それぞれ2つの表現',rowPro:'画家24人、それぞれ7〜8の表現',rowFu:'2〜4人の画家が1枚の絵をいっしょに',rowBook:'黄金の音楽の書・9言語',rowBookN:'全14章',bookIn:'+ 黄金の音楽の書つき',bookInS:'全14章・9言語',bookAlone:'単品',
 chFu:'フュージョン',chFuS:'2〜4人の画家で1枚の絵',chJam:'ジャム',chJamS:'2〜4人の作曲家があなたの写真を演奏',chA3S:'壁に飾れる、透かしなし',more:'手に入るものをすべて見る ↓',
-fuH:'フュージョン — 1枚の絵に2〜4人の画家',fuS:'画家を選ぶと、あなたの曲をいっしょに描きます。',fuStyles:'同じ2人を3つの融合のしかたで：',
+fuH:'フュージョン — 1枚の絵に2〜4人の画家',fuS:'画家を選ぶと、あなたの曲をいっしょに描きます。',fuStyles:'1曲を3つの融合のしかたで：',
 stA:'コラージュ',stAs:'それぞれのやり方で',stE:'合成',stEs:'ひとつの共同作品',stG:'創生',stGs:'遺伝子から生まれた新しい作家',
 bigN:'通りの異なる絵がひとつの曲から：24人から2〜4人、それぞれの表現、3つの融合のしかた',
 jamH:'ジャム — 2〜4人の作曲家がいっしょに',jamS:'Paintianoは逆もできます。写真を音楽にします。ジャムでは2〜4人の作曲家がいっしょに演奏します。Proなら、今の3人に12人の作曲家が加わります。',photo:'あなたの写真',haveC:'{x}はもう使えます',
@@ -30716,9 +30716,9 @@ ctaRen:'AI Passをもう1年',ctaRenS:'{p} · {d}まで',later:'今はしない'
 doneK:'✓ 完了',doneH1:'Proはあなたのもの。',doneH2:'ずっと。',doneLead:'24人の画家、フュージョン、ジャム、15人の作曲家がすべて使えます。',offH:'AI Passも追加しますか？',offS:'ムードを書くか写真を渡すと、AIが音楽を作り、あなたの画家たちがそれを描きます。1日30曲とメロディー、12か月。自動更新はありません。',laterPaint:'今はしない — 描こう',
 passOkH:'AI Passが有効になりました',passOkS:'1日最大30曲とメロディーのAI作曲、12か月。'},
 zh:{kSong:'你的歌 · {t}',kImg:'你的图片 · {t}',h1a:'一首歌。',h1b:'{m}幅画。',
-rowFree:'9 位画家，每位 2 种画法',rowPro:'24 位画家，每位 7–8 种画法',rowFu:'2–4 位画家合画一幅',
+rowFree:'9 位画家，每位 2 种画法',rowPro:'24 位画家，每位 7–8 种画法',rowFu:'2–4 位画家合画一幅',rowBook:'《金色音乐之书》，9 种语言',rowBookN:'14 章',bookIn:'+ 含《金色音乐之书》',bookInS:'14 章 · 9 种语言',bookAlone:'单独购买',
 chFu:'融合',chFuS:'2–4 位画家画 1 幅画',chJam:'Jam',chJamS:'2–4 位作曲家演奏你的照片',chA3S:'挂上墙，无水印',more:'看看你能得到的一切 ↓',
-fuH:'融合 — 一幅画 2 到 4 位画家',fuS:'选好画家，他们一起画你的歌。',fuStyles:'同样两位，3 种融合方式：',
+fuH:'融合 — 一幅画 2 到 4 位画家',fuS:'选好画家，他们一起画你的歌。',fuStyles:'同一首歌，3 种融合方式：',
 stA:'拼贴',stAs:'各展所长',stE:'合成',stEs:'一件共同的作品',stG:'创生',stGs:'由基因诞生的新艺术家',
 bigN:'种不同的画，来自一首歌：24 位画家中选 2–4 位，每位的画法，再加 3 种融合方式',
 jamH:'Jam — 2 到 4 位作曲家同时演奏',jamS:'Paintiano 也能反过来：把照片变成音乐。在 Jam 里，2 到 4 位作曲家一起演奏它。Pro 在你已有的 3 位之外再加 12 位作曲家。',photo:'你的照片',haveC:'{x}：你已经有了',
@@ -30742,9 +30742,9 @@ ctaRen:'AI Pass 再续一年',ctaRenS:'{p} · 到 {d}',later:'以后再说',
 doneK:'✓ 完成',doneH1:'Pro 是你的了。',doneH2:'永远。',doneLead:'全部 24 位画家、融合、Jam 和 15 位作曲家都已解锁。',offH:'也加上 AI Pass 吗？',offS:'写下一种心情或给一张照片，AI 作曲，你的画家们把它画出来。每天 30 首曲子和旋律，12 个月。不会自动续费。',laterPaint:'以后再说 — 去画画',
 passOkH:'AI Pass 已开启',passOkS:'每天最多 30 首 AI 曲子和旋律，为期 12 个月。'},
 zhTW:{kSong:'你的歌 · {t}',kImg:'你的圖片 · {t}',h1a:'一首歌。',h1b:'{m}幅畫。',
-rowFree:'9 位畫家，每位 2 種畫法',rowPro:'24 位畫家，每位 7–8 種畫法',rowFu:'2–4 位畫家合畫一幅',
+rowFree:'9 位畫家，每位 2 種畫法',rowPro:'24 位畫家，每位 7–8 種畫法',rowFu:'2–4 位畫家合畫一幅',rowBook:'《金色音樂之書》，9 種語言',rowBookN:'14 章',bookIn:'+ 含《金色音樂之書》',bookInS:'14 章 · 9 種語言',bookAlone:'單獨購買',
 chFu:'融合',chFuS:'2–4 位畫家畫 1 幅畫',chJam:'Jam',chJamS:'2–4 位作曲家演奏你的照片',chA3S:'掛上牆，無浮水印',more:'看看你能得到的一切 ↓',
-fuH:'融合 — 一幅畫 2 到 4 位畫家',fuS:'選好畫家，他們一起畫你的歌。',fuStyles:'同樣兩位，3 種融合方式：',
+fuH:'融合 — 一幅畫 2 到 4 位畫家',fuS:'選好畫家，他們一起畫你的歌。',fuStyles:'同一首歌，3 種融合方式：',
 stA:'拼貼',stAs:'各展所長',stE:'合成',stEs:'一件共同的作品',stG:'創生',stGs:'由基因誕生的新藝術家',
 bigN:'種不同的畫，來自一首歌：24 位畫家中選 2–4 位，每位的畫法，再加 3 種融合方式',
 jamH:'Jam — 2 到 4 位作曲家同時演奏',jamS:'Paintiano 也能反過來：把照片變成音樂。在 Jam 裡，2 到 4 位作曲家一起演奏它。Pro 在你已有的 3 位之外再加 12 位作曲家。',photo:'你的照片',haveC:'{x}：你已經有了',
@@ -30820,6 +30820,7 @@ function pwMilShort(L, n) {
 function pwFmt(L, n) { try { return new Intl.NumberFormat(PW_LOCALE[L] || 'en').format(n); } catch (_) { return String(n); } }
 // the price before the store / Paddle has told it: written the way the language writes euros
 function pwEur(L) { return (L === 'EN' || L === 'ja' || L === 'zh' || L === 'zhTW') ? '€9.99' : '9,99 €'; }
+function pwEurBook(L) { return (L === 'EN' || L === 'ja' || L === 'zh' || L === 'zhTW') ? '€4.99' : '4,99 €'; }   // the book on its own (web): its local price when Paddle gives one
 
 function PwIm({ u, cls, style }) { return (<div className={'pw-im' + (cls ? ' ' + cls : '')} style={style}>{u ? <img src={u} alt="" /> : null}</div>); }
 
@@ -30936,6 +30937,13 @@ const PW_CSS = `
 .pw-amt{margin-top:10px;font:600 58px/1 'Cormorant Garamond','Palatino Linotype',Georgia,serif;color:#f2eee8}
 .pw-once{margin-top:6px;font-size:15px;font-weight:600;color:#f0d78a}
 .pw-why{margin:10px auto 0;max-width:300px;font-size:13.5px;line-height:1.45;color:rgba(242,238,232,.72)}
+.pw-book{display:flex;align-items:center;gap:12px;margin:14px 0 2px;padding:11px 12px;border-radius:14px;border:1px solid rgba(201,168,76,.35);background:rgba(201,168,76,.07);text-align:left}
+.pw-book i{flex-shrink:0;width:36px;height:36px;border-radius:10px;background:rgba(201,168,76,.12);display:inline-flex;align-items:center;justify-content:center}
+.pw-book span{flex:1;display:flex;flex-direction:column;gap:2px;line-height:1.3}
+.pw-book b{font-size:15px;font-weight:600;color:#f0d78a}
+.pw-book small{font-size:12.5px;color:rgba(242,238,232,.62)}
+.pw-book em{flex-shrink:0;display:flex;flex-direction:column;align-items:flex-end;font-style:normal;line-height:1.25;font-size:13px;color:rgba(242,238,232,.7)}
+.pw-book em small{font-size:11.5px;color:rgba(242,238,232,.5)}
 .pw-tr{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px;text-align:left}
 .pw-tr div{padding:10px 11px;border-radius:13px;background:rgba(255,255,255,.04);font-size:11.5px;line-height:1.35;color:rgba(242,238,232,.46)}
 .pw-tr b{display:block;font-size:13px;line-height:1.2;color:#f2eee8;margin-bottom:2px}
@@ -30985,7 +30993,7 @@ const PW_CSS = `
 .pw-offer{padding:16px 14px;border-radius:18px;border:1px solid rgba(214,178,92,.45);background:radial-gradient(120% 90% at 50% 0%,rgba(214,178,92,.12),rgba(214,178,92,.02) 60%),#0b0b12}
 `;
 
-function PwSheet({ restoreLabel, L, sit, ctx, pwPaint, pwSong, pwAi, onAiPlay, pxPro, pxPass, store, busy, msg, onBuyPro, onBuyPass, onClose, onKey, onCompare, onRestore, aiUntil, aiExpired }) {
+function PwSheet({ restoreLabel, L, sit, ctx, pwPaint, pwSong, pwAi, onAiPlay, pxPro, pxPass, pxBook, store, busy, msg, onBuyPro, onBuyPass, onClose, onKey, onCompare, onRestore, aiUntil, aiExpired }) {
   const tx = PW_TX[L] || PW_TX.EN;
   const T = (k, o) => { let v = tx[k]; if (v == null) v = PW_TX.EN[k] || ''; if (o) for (const x in o) v = v.split('{' + x + '}').join(o[x]); return v; };
   const N = pwCounts();
@@ -31016,24 +31024,10 @@ function PwSheet({ restoreLabel, L, sit, ctx, pwPaint, pwSong, pwAi, onAiPlay, p
   }, [sk]);
   const tileSpec = (k) => ({ st: k, w: 204, h: 272, pal: 'spectral' });
   const fuSpec = (f, w, h) => Object.assign({ st: PW_FU[f].keys[0], fa: { keys: PW_FU[f].keys, phs: PW_FU[f].phs, fs: PW_FU[f].fs, rv: PW_FU[f].rv }, pal: PW_FU[f].pal }, { w, h });
-  // the big fusion, framed on a wall
-  const roomKey = sk + '|room';
-  const roomBusy = useRef(false);
-  const fuBig = img('fu:big', fuSpec('hp', 380, 615));
-  let room = PW_IMG.has(roomKey) ? (PW_IMG.get(roomKey) || null) : null;
-  if (!PW_IMG.has(roomKey) && fuBig && !roomBusy.current) {
-    roomBusy.current = true;
-    const bg = new Image(), art = new Image(); let n = 0;
-    const go = () => { if (++n < 2) return;
-      try { const c = document.createElement('canvas'); c.width = 860; c.height = 700; const x = c.getContext('2d');
-        x.drawImage(bg, 0, 0, 860, 700);
-        const X0 = 268, Y0 = 77, X1 = 592, Y1 = 492; x.fillStyle = '#eeeae2'; x.fillRect(X0, Y0, X1 - X0, Y1 - Y0);
-        const ah = Y1 - Y0 - 40, aw = Math.round(ah * art.width / art.height); x.drawImage(art, X0 + Math.round(((X1 - X0) - aw) / 2), Y0 + 20, aw, ah);
-        const g = x.createLinearGradient(0, Y0, 0, Y0 + 14); g.addColorStop(0, 'rgba(0,0,0,.28)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(X0, Y0, X1 - X0, 14);
-        PW_IMG.set(roomKey, c.toDataURL('image/jpeg', 0.85)); } catch (_) { PW_IMG.set(roomKey, ''); }
-      setTick((v) => v + 1); };
-    bg.onload = go; art.onload = go; bg.onerror = () => { PW_IMG.set(roomKey, ''); }; bg.src = '/paywall/room.webp'; art.src = fuBig;
-  }
+  // The agreed fusion (Hokusai × Pollock, Genesis, Kontra — his favourite from "No Batidao", 4 Dec 2026) is a fixed picture,
+  // the same everywhere it appears (fusion section, the fusion top, the wall, the 'Pro is yours' strip), as in the approved mockup.
+  const fuBig = '/paywall/fu-hp.webp';
+  const room = '/paywall/room-hp.webp';
   const lock = (<span className="lk"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#f0d78a" strokeWidth="3" strokeLinecap="round"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg></span>);
   const bars = (c, seed, n = 16) => { let x = seed; const out = []; for (let i = 0; i < n; i++) { x = (x * 9301 + 49297) % 233280; out.push(<i key={i} style={{ height: (30 + Math.round(x / 233280 * 70)) + '%', background: c }} />); } return <div className="pw-bars">{out}</div>; };
   const modes = (
@@ -31079,7 +31073,7 @@ function PwSheet({ restoreLabel, L, sit, ctx, pwPaint, pwSong, pwAi, onAiPlay, p
   } else if (sit === 'main') {
     hero = (<>
       <div className="pw-wall"><div className="rot">{PW_WALL.map((r, i) => (<div className="pw-row" key={i}>{r.map((k) => {
-        if (k.slice(0, 2) === 'F:') { const f = k.slice(2), F = PW_FU[f]; return (<div className="pw-t fu" key={k}><PwIm u={img('ft:' + f, fuSpec(f, 248, 272))}   style={{ width: '100%', height: '100%' }} /><span className="fb">{(tx.chFu || 'Fusion').toUpperCase()}</span><b>{F.keys.map((x) => PW_NAME[x]).join(' × ')}</b></div>); }
+        if (k.slice(0, 2) === 'F:') { const f = k.slice(2), F = PW_FU[f]; return (<div className="pw-t fu" key={k}><PwIm u={f === 'hp' ? fuBig : img('ft:' + f, fuSpec(f, 248, 272))}   style={{ width: '100%', height: '100%' }} /><span className="fb">{(tx.chFu || 'Fusion').toUpperCase()}</span><b>{F.keys.map((x) => PW_NAME[x]).join(' × ')}</b></div>); }
         const own = PW_FREE.includes(k);
         return (<div className={'pw-t' + (own ? ' own' : '')} key={k}><PwIm u={img('p:' + k, tileSpec(k))}   style={{ width: '100%', height: '100%' }} />{own ? null : lock}<b>{PW_NAME[k]}</b></div>); })}</div>))}</div></div>
       <div className="pw-hd" style={{ marginTop: -66 }}>
@@ -31089,6 +31083,7 @@ function PwSheet({ restoreLabel, L, sit, ctx, pwPaint, pwSong, pwAi, onAiPlay, p
           <div><span>Free</span><span>{T('rowFree')}</span><b>{N.free}</b></div>
           <div className="p"><span>Pro</span><span>{T('rowPro')}</span><b>{N.solo}</b></div>
           <div className="p bg"><span>Pro</span><span>{T('rowFu')}</span><b>{pwMilShort(L, N.fu)}</b></div>
+          <div className="p"><span>Pro</span><span>{T('rowBook')}</span><b>{T('rowBookN')}</b></div>
         </div>
         <div className="pw-chips"><div className="pw-chip"><b>{T('chFu')}</b>{T('chFuS')}</div><div className="pw-chip"><b>{T('chJam')}</b>{T('chJamS')}</div><div className="pw-chip"><b>A3</b>{T('chA3S')}</div></div>
         <button type="button" className="pw-more" onClick={toSec}>{T('more')}</button>
@@ -31145,9 +31140,10 @@ function PwSheet({ restoreLabel, L, sit, ctx, pwPaint, pwSong, pwAi, onAiPlay, p
       <p className="pw-sp">{T('fuS')}</p>
       <div className="pw-fu"><div className="pr"><div><PwIm u={img("p:hokusai", tileSpec('hokusai'))}   />Hokusai</div><div className="pl">+</div><div><PwIm u={img("p:pollock", tileSpec('pollock'))}   />Pollock</div></div>
         <div className="res">{fuBig ? <img src={fuBig} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} /> : null}</div></div>
+      {/* one song in the 3 ways of fusing: No Batidao as he picked them (4 Dec 2026) — Collage Riley × Pollock × Stella × Matisse, Synthesis Hokusai × Monet, Genesis the big picture above */}
       <p className="pw-sp" style={{ marginTop: 16 }}>{T('fuStyles')}</p>
       <div className="pw-st3">{[['A', 'stA', 'stAs'], ['E', 'stE', 'stEs'], ['G', 'stG', 'stGs']].map(([f, a, b]) => (
-        <div key={f}><PwIm u={img('fs:' + f, { st: 'hokusai', fa: { keys: ['hokusai', 'pollock'], phs: [1, 0], fs: f, rv: 7 }, pal: 'kontra', w: 240, h: 320 })}   />{T(a)}<small>{T(b)}</small></div>))}</div>
+        <div key={f}><PwIm u={'/paywall/fs-' + f + '.webp'} />{T(a)}<small>{T(b)}</small></div>))}</div>
       <div className="pw-bign"><b>{pwFmt(L, N.fu)}</b><span>{T('bigN')}</span></div></div>
     <div className="pw-sec"><div className="pw-sh2"><h2>{T('jamH')}</h2></div>
       <p className="pw-sp">{T('jamS')}</p>
@@ -31169,6 +31165,8 @@ function PwSheet({ restoreLabel, L, sit, ctx, pwPaint, pwSong, pwAi, onAiPlay, p
       <div className="pw-pal">{['#e8473c', '#f07a3a', '#f2b33d', '#e7d84a', '#8fcf4f', '#3fae6a', '#3cb2b0', '#3d8fd6', '#4a5fd0', '#7c4fd0', '#b54bc4', '#d9467e'].map((c) => <i key={c} style={{ background: c }} />)}</div></div>
     <div className="pw-price"><div className="pw-k">{T('all')}</div><div className="pw-amt">{pxPro}</div><div className="pw-once">{T('once')}</div>
       <p className="pw-why">{T('why')}</p>
+      <div className="pw-book"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c9a84c" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14zM20 17v4H6.5A2.5 2.5 0 0 1 4 18.5" /></svg></i>
+        <span><b>{T('bookIn')}</b><small>{T('bookInS')}</small></span>{!store && pxBook ? <em><small>{T('bookAlone')}</small>{pxBook}</em> : null}</div>
       <div className="pw-tr"><div><b>{T('t1')}</b>{T('t1s')}</div>
         {store ? <div><b>{T(store === 'google' ? 't2g' : 't2a')}</b>{T('t2s')}</div> : <div><b>{T('t2w')}</b>{T('t2ws')}</div>}
         <div><b>{T('t3')}</b>{T('t3s')}</div><div><b>{T('t4')}</b>{T('t4s')}</div></div></div>
@@ -31333,7 +31331,7 @@ function ProPaywall({ t, reason, proStatus, onClose, onActivated, openCheckout, 
     const sit = view === 'proDone' ? 'done' : (renew || (proStatus === 'pro' && aiExpired)) ? 'renew' : upgradeOnly ? 'pass' : reason === 'ai_trial' ? 'ai' : 'main';
     const m = PF_PX.map || {};
     return (<PwSheet L={PW_TX[lang] ? lang : 'EN'} sit={sit} ctx={ctx} pwPaint={pwPaint} pwSong={pwSong} pwAi={pwAi} onAiPlay={onAiPlay}
-      pxPro={m.pro || pwEur(lang)} pxPass={m.up || pwEur(lang)} store={PF_AND ? 'google' : PF_IOS ? 'apple' : null}
+      pxPro={m.pro || pwEur(lang)} pxPass={m.up || pwEur(lang)} pxBook={m.book || pwEurBook(lang)} store={PF_AND ? 'google' : PF_IOS ? 'apple' : null}
       busy={buyBusy} msg={PF_STORE ? buyMsg : ''} onBuyPro={buyPro} onBuyPass={buyPass} onClose={onClose}
       onKey={() => setView('key')} onCompare={() => setView('about')} onRestore={PF_STORE ? restore : null} restoreLabel={tr('iosRestore', 'Restore purchases')}
       aiUntil={aiUntil} aiExpired={aiExpired} />);
@@ -31450,6 +31448,7 @@ function ProPaywall({ t, reason, proStatus, onClose, onActivated, openCheckout, 
                 [tr('tierRowMine', 'My Music · My Images'), '1 + 1', '5 + 5', '5 + 5', null],
                 [tr('tierRowDpi', 'A3 export'),    no,      yes,      yes,   null],
                 [tr('tierRowWmark', 'Watermark'),       yes,     no,       no,    null],
+                [tr('tierRowBook', 'The Book of Golden Music'), tr('tierBookSum', 'summary'), yes, yes, null],
                 [tr('tierRowAi', 'AI features'),        credits3, credits3, inf,  '✦'],
                 [tr('proValueLife', 'Lifetime access'), no,      yes,      yes,   null],
               ];
