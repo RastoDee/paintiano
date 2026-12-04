@@ -79,7 +79,8 @@ button{font-family:inherit}
 .lang:focus-within{border-color:var(--gold)}
 .snd{display:flex;align-items:center;gap:8px;height:40px;padding:0 14px 0 10px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font:500 14px var(--sans);cursor:pointer;white-space:nowrap}
 .snd svg{width:20px;height:20px;flex:none}
-.snd[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.snd[aria-pressed=true]{border-color:rgba(233,196,106,.45)}   /* sound on: a soft gold frame, the icon gold, the words as they are */
+.snd[aria-pressed=true] svg{color:var(--gold)}
 .snd[data-st=play]{animation:nudge 2.6s ease-in-out 1.2s 2}
 @keyframes nudge{0%,100%{box-shadow:0 0 0 0 rgba(233,196,106,0)}50%{box-shadow:0 0 0 6px rgba(233,196,106,.18)}}
 
