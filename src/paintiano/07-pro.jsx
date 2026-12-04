@@ -1377,24 +1377,10 @@ function PwSheet({ restoreLabel, L, sit, ctx, pwPaint, pwSong, pwAi, onAiPlay, p
   }, [sk]);
   const tileSpec = (k) => ({ st: k, w: 204, h: 272, pal: 'spectral' });
   const fuSpec = (f, w, h) => Object.assign({ st: PW_FU[f].keys[0], fa: { keys: PW_FU[f].keys, phs: PW_FU[f].phs, fs: PW_FU[f].fs, rv: PW_FU[f].rv }, pal: PW_FU[f].pal }, { w, h });
-  // the big fusion, framed on a wall
-  const roomKey = sk + '|room';
-  const roomBusy = useRef(false);
-  const fuBig = img('fu:big', fuSpec('hp', 380, 615));
-  let room = PW_IMG.has(roomKey) ? (PW_IMG.get(roomKey) || null) : null;
-  if (!PW_IMG.has(roomKey) && fuBig && !roomBusy.current) {
-    roomBusy.current = true;
-    const bg = new Image(), art = new Image(); let n = 0;
-    const go = () => { if (++n < 2) return;
-      try { const c = document.createElement('canvas'); c.width = 860; c.height = 700; const x = c.getContext('2d');
-        x.drawImage(bg, 0, 0, 860, 700);
-        const X0 = 268, Y0 = 77, X1 = 592, Y1 = 492; x.fillStyle = '#eeeae2'; x.fillRect(X0, Y0, X1 - X0, Y1 - Y0);
-        const ah = Y1 - Y0 - 40, aw = Math.round(ah * art.width / art.height); x.drawImage(art, X0 + Math.round(((X1 - X0) - aw) / 2), Y0 + 20, aw, ah);
-        const g = x.createLinearGradient(0, Y0, 0, Y0 + 14); g.addColorStop(0, 'rgba(0,0,0,.28)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(X0, Y0, X1 - X0, 14);
-        PW_IMG.set(roomKey, c.toDataURL('image/jpeg', 0.85)); } catch (_) { PW_IMG.set(roomKey, ''); }
-      setTick((v) => v + 1); };
-    bg.onload = go; art.onload = go; bg.onerror = () => { PW_IMG.set(roomKey, ''); }; bg.src = '/paywall/room.webp'; art.src = fuBig;
-  }
+  // The agreed fusion (Hokusai × Pollock, Genesis, Kontra — his favourite from "No Batidao", 4 Dec 2026) is a fixed picture,
+  // the same everywhere it appears (fusion section, the fusion top, the wall, the 'Pro is yours' strip), as in the approved mockup.
+  const fuBig = '/paywall/fu-hp.webp';
+  const room = '/paywall/room-hp.webp';
   const lock = (<span className="lk"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#f0d78a" strokeWidth="3" strokeLinecap="round"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg></span>);
   const bars = (c, seed, n = 16) => { let x = seed; const out = []; for (let i = 0; i < n; i++) { x = (x * 9301 + 49297) % 233280; out.push(<i key={i} style={{ height: (30 + Math.round(x / 233280 * 70)) + '%', background: c }} />); } return <div className="pw-bars">{out}</div>; };
   const modes = (
@@ -1440,7 +1426,7 @@ function PwSheet({ restoreLabel, L, sit, ctx, pwPaint, pwSong, pwAi, onAiPlay, p
   } else if (sit === 'main') {
     hero = (<>
       <div className="pw-wall"><div className="rot">{PW_WALL.map((r, i) => (<div className="pw-row" key={i}>{r.map((k) => {
-        if (k.slice(0, 2) === 'F:') { const f = k.slice(2), F = PW_FU[f]; return (<div className="pw-t fu" key={k}><PwIm u={img('ft:' + f, fuSpec(f, 248, 272))}   style={{ width: '100%', height: '100%' }} /><span className="fb">{(tx.chFu || 'Fusion').toUpperCase()}</span><b>{F.keys.map((x) => PW_NAME[x]).join(' × ')}</b></div>); }
+        if (k.slice(0, 2) === 'F:') { const f = k.slice(2), F = PW_FU[f]; return (<div className="pw-t fu" key={k}><PwIm u={f === 'hp' ? fuBig : img('ft:' + f, fuSpec(f, 248, 272))}   style={{ width: '100%', height: '100%' }} /><span className="fb">{(tx.chFu || 'Fusion').toUpperCase()}</span><b>{F.keys.map((x) => PW_NAME[x]).join(' × ')}</b></div>); }
         const own = PW_FREE.includes(k);
         return (<div className={'pw-t' + (own ? ' own' : '')} key={k}><PwIm u={img('p:' + k, tileSpec(k))}   style={{ width: '100%', height: '100%' }} />{own ? null : lock}<b>{PW_NAME[k]}</b></div>); })}</div>))}</div></div>
       <div className="pw-hd" style={{ marginTop: -66 }}>
