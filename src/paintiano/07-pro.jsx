@@ -72,7 +72,7 @@ const PRO_CFG = {
   // Display prices (informational; real price + VAT come from Paddle checkout).
   // No early-bird window any more (Oct 2026): these are the prices, plain.
   displayPricePro:   '€9.99',
-  displayPriceProAI: '€19.99',
+  displayPriceProAI: '€9.99 + €9.99',   // Pro + the AI Pass (Dec 2026: Pro AI is no longer sold as one)
   // The book on its own (web only; the store apps sell Pro alone). The buyer gets a book code by e-mail (api/_lib/book.js).
   paddlePriceIdBook: 'pri_01m86ytn6fpae4hzgtdc9vyp3n',
   displayPriceBook: '€4.99',
@@ -154,7 +154,7 @@ function _pfVisitParam() {
 }
 
 // ─── AI fair use (Nov 2026) ─────────────────────────────────────────────────
-// /api/compose counts AI on the server: a Pro AI key gets 30 pieces & melodies
+// /api/compose counts AI on the server: a key with the AI Pass gets 30 pieces & melodies
 // a day, everyone else a small allowance per network. Every AI call in the app
 // goes through pfAiFetch, which sends the licence key to OUR endpoint only
 // (never to a third party) and turns the server's 429 "pf_daily_limit" into
@@ -882,9 +882,683 @@ function ProBadge({ t, readScale = 1, size = 'md', tier = 'pro' }) {
   );
 }
 
+// ─── The paywall's own words (Dec 2026), in the 9 languages ───────────────────
+// Written for someone who opens it for the first time: what a Fusion, a Jam or an AI mode does is said, not named.
+// {t} title · {m} the millions · {p} a price · {n} a number · {a} {b} names · {d} a date · {x} names
+const PW_TX = {
+EN:{kSong:'Your song · {t}',kImg:'Your picture · {t}',h1a:'One song.',h1b:'{m} paintings.',
+rowFree:'9 painters, 2 versions each',rowPro:'24 painters, 7–8 versions each',rowFu:'2–4 painters together on one painting',
+chFu:'Fusion',chFuS:'2–4 painters on 1 painting',chJam:'Jam',chJamS:'2–4 composers play your photo',chA3S:'on your wall, no watermark',more:'See everything you get ↓',
+fuH:'Fusion — 2 to 4 painters on one painting',fuS:'Pick painters and they paint your song together.',fuStyles:'The same two in the 3 ways of fusing:',
+stA:'Collage',stAs:'each their own way',stE:'Synthesis',stEs:'one shared work',stG:'Genesis',stGs:'a new artist from their genes',
+bigN:'different paintings from one song: 2–4 of the 24 painters, each one’s version and 3 ways of fusing',
+jamH:'Jam — 2 to 4 composers at once',jamS:'Paintiano works the other way too: it turns a photo into music. In a Jam 2 to 4 composers play it together. Pro adds 12 composers to the 3 you have.',photo:'your photo',haveC:'{x} — you have these',
+wallH:'Your song on the wall',wallS:'A3 export without a watermark — ready to print.',
+pntH:'painters',pntS:'For example these — each paints your song their own way.',varH:'versions of each',varS:'Swipe sideways and {a} paints it again — differently.',dotsFree:'Free {n} + painter of the day (a different one each day)',
+palH:'Your own palette',palS:'Each of the 12 notes has its colour. In Pro you set them your way.',
+all:'All of this',once:'Once. And it’s yours for good.',why:'For every song and every photo you ever open. No monthly payments, nothing renews by itself.',
+t1:'No subscription',t1s:'you pay once',t2a:'Paid via the App Store',t2g:'Paid via Google Play',t2s:'restore it on a new device',t2w:'14 days to get your money back',t2ws:'with one tap in the app',t3:'2 to 4 together',t3s:'painters on a painting, composers on a photo',t4:'Independent project',t4s:'made by one person',
+addH:'Later you can add the AI Pass',addS:'An add-on to Pro: write a mood or give a photo, AI composes music and it paints itself. {p} for 12 months, nothing renews by itself.',
+write:'you write',aiComp:'↓ AI composes music',aiPaint:'↓ and it paints itself',demoQ:'morning coffee on the balcony',
+m1:'Mood in words',m1s:'write a few words, AI composes music and it paints itself',m2:'Mood from a photo',m2s:'AI writes a piece from your photo’s mood',m3:'Atmosphere',m3s:'AI senses the photo’s atmosphere and adds it to the music playing from your photo',m4:'Melody',m4s:'AI adds a melody to the music playing from your photo',
+haveKey:'I have a key',cmp:'Compare Free and Pro',ctaPro:'Unlock Pro',ctaProS:'{p} · once, for good',subA:'No subscription · paid via the App Store',subG:'No subscription · paid via Google Play',subW:'No subscription · 14 days to get your money back',
+pK:'{n} versions · one song',pH1:'This is how {a} paints it.',pH2:'And {n} more are waiting.',pLead:'Pro has all 24 painters. And they can paint together too — 2 to 4 on one painting.',cap:'{a} · your song',
+fK:'Fusion · 2 to 4 painters at once',fH1:'{a} and {b}.',fH2:'Together on your song.',fLead:'Pick 2 to 4 painters and one of 3 ways they fuse. From one song, over {m} paintings.',
+aiK:'Your free try with AI',aiWrote:'you wrote',aiFromImg:'from your photo',aiMade:'AI composed the music',aiH1:'AI composed this from your words.',aiH1i:'AI composed this from your photo.',aiH1n:'Music from your words and photos.',aiH2:'Want more?',
+forGood:'for good',m12:'12 months',s1s:'24 painters, 15 composers',s2s:'30 AI pieces a day',aiLead:'The AI Pass is an add-on to Pro. Right after you buy Pro, you add it with one tap.',subAi:'Then we offer you the AI Pass · nothing renews by itself',
+haveK:'✓ You have Pro',passH1:'Add the AI Pass.',passH2:'Music from your words.',f1:'30 pieces & melodies a day',f1s:', 500 over 12 months',f2:'After 12 months the AI Pass ends,',f2s:' nothing renews by itself',f3:'Pro stays yours for good',ctaPass:'Add the AI Pass',ctaPassS:'{p} · for 12 months',
+renK:'Your AI Pass · until {d}',renSoon:'Your AI Pass ends in {n} days.',renRun:'Your AI Pass runs until {d}.',renEnd:'Your AI Pass has ended.',renH2:'Pro stays yours.',
+rf1:'Another year: ',rf1b:'30 pieces & melodies a day',rf1s:', 500 in all',rf2:'The new year is added ',rf2b:'at the end',rf2s:' — until {d}, you lose nothing',rf2e:'The new year starts the day you pay — until {d}',rf3:'You pay once, ',rf3b:'nothing renews by itself',rf4:'If you don’t renew, the AI Pass ends — painters, fusions, Jam and everything in Pro stay',
+ctaRen:'AI Pass for another year',ctaRenS:'{p} · until {d}',later:'Not now',
+doneK:'✓ Done',doneH1:'Pro is yours.',doneH2:'For good.',doneLead:'All 24 painters, fusions, Jam and 15 composers are unlocked.',offH:'Add the AI Pass too?',offS:'Write a mood or give a photo, AI composes music and your painters paint it. 30 pieces & melodies a day, for 12 months. Nothing renews by itself.',laterPaint:'Not now — let’s paint',
+passOkH:'The AI Pass is on',passOkS:'Up to 30 AI pieces & melodies a day, for 12 months.'},
+SK:{kSong:'Tvoja pieseň · {t}',kImg:'Tvoj obrázok · {t}',h1a:'Jedna pieseň.',h1b:'{m} obrazov.',
+rowFree:'9 maliarov, každý 2 podoby',rowPro:'24 maliarov, každý 7–8 podôb',rowFu:'2–4 maliari spolu na jednom obraze',
+chFu:'Fúzia',chFuS:'2–4 maliari na 1 obraze',chJam:'Jam',chJamS:'2–4 skladatelia hrajú tvoju fotku',chA3S:'na stenu, bez watermarku',more:'Pozri, čo všetko dostaneš ↓',
+fuH:'Fúzia — 2 až 4 maliari na jednom obraze',fuS:'Vyber maliarov a namaľujú tvoju pieseň spolu.',fuStyles:'Tí istí dvaja v 3 spôsoboch fúzie:',
+stA:'Koláž',stAs:'každý po svojom',stE:'Syntéza',stEs:'spoločné dielo',stG:'Genéza',stGs:'nový umelec z génov',
+bigN:'rôznych obrazov z jednej piesne: 2–4 z 24 maliarov, podoba každého a 3 spôsoby spojenia',
+jamH:'Jam — 2 až 4 skladatelia naraz',jamS:'Paintiano vie aj opačne: z fotky urobí hudbu. V Jame ju zahrajú 2 až 4 skladatelia naraz. V Pro máš 12 skladateľov navyše k trom, ktorých máš.',photo:'tvoja fotka',haveC:'{x} máš',
+wallH:'Tvoja pieseň na stene',wallS:'Export A3 bez watermarku — pripravený na tlač.',
+pntH:'maliarov',pntS:'Napríklad títo — každý maľuje tvoju pieseň po svojom.',varH:'podôb každého',varS:'Potiahni do boku a {a} ju namaľuje znova — inak.',dotsFree:'Free {n} + maliar dňa (každý deň iný)',
+palH:'Vlastná paleta',palS:'Každý z 12 tónov má svoju farbu. V Pro si ich nastavíš po svojom.',
+all:'Všetko toto',once:'Raz. A je to tvoje navždy.',why:'Na každú pieseň a každú fotku, ktorú kedy otvoríš. Žiadne mesačné platby, nič sa samo neobnoví.',
+t1:'Bez predplatného',t1s:'zaplatíš raz',t2a:'Platba cez App Store',t2g:'Platba cez Google Play',t2s:'obnovíš ju na novom zariadení',t2w:'14 dní na vrátenie',t2ws:'jedným ťuknutím v appke',t3:'Spolu 2 až 4',t3s:'maliari na obraze, skladatelia na fotke',t4:'Nezávislý projekt',t4s:'robí ho jeden človek',
+addH:'Neskôr si môžeš pridať AI Pass',addS:'Doplnok k Pro: napíšeš náladu alebo dáš fotku, AI zloží hudbu a tá sa namaľuje. {p} na 12 mesiacov, nič sa samo neobnoví.',
+write:'napíšeš',aiComp:'↓ AI zloží hudbu',aiPaint:'↓ a tá sa namaľuje',demoQ:'ranná káva na balkóne',
+m1:'Nálada slovami',m1s:'napíšeš pár slov, AI zloží hudbu a tá sa namaľuje',m2:'Nálada z fotky',m2s:'AI napíše skladbu podľa nálady tvojej fotky',m3:'Atmosféra',m3s:'AI vycíti atmosféru fotky a pridá ju do hudby, ktorá hrá z tvojej fotky',m4:'Melódia',m4s:'AI pridá melódiu k hudbe, ktorá hrá z tvojej fotky',
+haveKey:'Mám kľúč',cmp:'Porovnať Free a Pro',ctaPro:'Odomknúť Pro',ctaProS:'{p} · raz a navždy',subA:'Bez predplatného · platba cez App Store',subG:'Bez predplatného · platba cez Google Play',subW:'Bez predplatného · 14 dní na vrátenie peňazí',
+pK:'{n} podôb · jedna pieseň',pH1:'Takto ju maľuje {a}.',pH2:'A ďalších {n} čaká.',pLead:'V Pro máš všetkých 24 maliarov. A môžu maľovať aj spolu — 2 až 4 na jednom obraze.',cap:'{a} · tvoja pieseň',
+fK:'Fúzia · 2 až 4 maliari naraz',fH1:'{a} a {b}.',fH2:'Spolu na tvojej piesni.',fLead:'Vyber 2 až 4 maliarov a jeden z 3 spôsobov, ako sa spoja. Z jednej piesne vyše {m} obrazov.',
+aiK:'Tvoj bezplatný pokus s AI',aiWrote:'napísal si',aiFromImg:'z tvojej fotky',aiMade:'AI zložila hudbu',aiH1:'Toto zložila AI z tvojich slov.',aiH1i:'Toto zložila AI z tvojej fotky.',aiH1n:'Hudba z tvojich slov aj fotiek.',aiH2:'Chceš ďalšie?',
+forGood:'navždy',m12:'12 mesiacov',s1s:'24 maliarov, 15 skladateľov',s2s:'30 AI skladieb denne',aiLead:'AI Pass je doplnok k Pro. Hneď po kúpe Pro si ho pridáš jedným ťuknutím.',subAi:'Potom hneď ponúkneme AI Pass · nič sa samo neobnoví',
+haveK:'✓ Pro už máš',passH1:'Pridaj AI Pass.',passH2:'Hudba z tvojich slov.',f1:'30 skladieb a melódií denne',f1s:', spolu 500 za 12 mesiacov',f2:'Po 12 mesiacoch AI Pass skončí,',f2s:' nič sa samo neobnoví',f3:'Pro ostáva tvoje navždy',ctaPass:'Pridať AI Pass',ctaPassS:'{p} · na 12 mesiacov',
+renK:'Tvoj AI Pass · do {d}',renSoon:'AI Pass ti končí o {n} dní.',renRun:'Tvoj AI Pass beží do {d}.',renEnd:'Tvoj AI Pass skončil.',renH2:'Pro ostáva tvoje.',
+rf1:'Ďalší rok AI Passu: ',rf1b:'30 skladieb a melódií denne',rf1s:', spolu 500',rf2:'Nový rok sa pridá ',rf2b:'na koniec',rf2s:' — do {d}, nič nestratíš',rf2e:'Nový rok začne dňom platby — do {d}',rf3:'Platíš raz, ',rf3b:'nič sa samo neobnoví',rf4:'Ak nepredĺžiš, AI Pass skončí — maliari, fúzie, Jam a všetko z Pro ostávajú',
+ctaRen:'AI Pass na ďalší rok',ctaRenS:'{p} · do {d}',later:'Teraz nie',
+doneK:'✓ Hotovo',doneH1:'Pro je tvoje.',doneH2:'Navždy.',doneLead:'Všetkých 24 maliarov, fúzie, Jam a 15 skladateľov máš odomknutých.',offH:'Pridať aj AI Pass?',offS:'Napíšeš náladu alebo dáš fotku, AI zloží hudbu a tvoji maliari ju namaľujú. 30 skladieb a melódií denne, 12 mesiacov. Nič sa samo neobnoví.',laterPaint:'Teraz nie — ideme maľovať',
+passOkH:'AI Pass je zapnutý',passOkS:'Až 30 AI skladieb a melódií denne, 12 mesiacov.'},
+DE:{kSong:'Dein Song · {t}',kImg:'Dein Bild · {t}',h1a:'Ein Song.',h1b:'{m} Bilder.',
+rowFree:'9 Maler, je 2 Fassungen',rowPro:'24 Maler, je 7–8 Fassungen',rowFu:'2–4 Maler zusammen auf einem Bild',
+chFu:'Fusion',chFuS:'2–4 Maler auf 1 Bild',chJam:'Jam',chJamS:'2–4 Komponisten spielen dein Foto',chA3S:'für die Wand, ohne Wasserzeichen',more:'Sieh dir an, was du bekommst ↓',
+fuH:'Fusion — 2 bis 4 Maler auf einem Bild',fuS:'Wähle Maler, und sie malen deinen Song gemeinsam.',fuStyles:'Dieselben zwei auf die 3 Arten der Fusion:',
+stA:'Collage',stAs:'jeder auf seine Art',stE:'Synthese',stEs:'ein gemeinsames Werk',stG:'Genese',stGs:'ein neuer Künstler aus ihren Genen',
+bigN:'verschiedene Bilder aus einem Song: 2–4 der 24 Maler, die Fassung jedes einzelnen und 3 Arten der Fusion',
+jamH:'Jam — 2 bis 4 Komponisten zugleich',jamS:'Paintiano geht auch umgekehrt: Aus einem Foto wird Musik. In einer Jam spielen es 2 bis 4 Komponisten zusammen. Pro bringt 12 Komponisten zu deinen 3 dazu.',photo:'dein Foto',haveC:'{x} hast du schon',
+wallH:'Dein Song an der Wand',wallS:'A3-Export ohne Wasserzeichen — bereit zum Drucken.',
+pntH:'Maler',pntS:'Zum Beispiel diese — jeder malt deinen Song auf seine Art.',varH:'Fassungen von jedem',varS:'Wisch zur Seite, und {a} malt ihn neu — anders.',dotsFree:'Free {n} + Maler des Tages (jeden Tag ein anderer)',
+palH:'Eigene Palette',palS:'Jeder der 12 Töne hat seine Farbe. In Pro stellst du sie selbst ein.',
+all:'Das alles',once:'Einmal. Und es gehört dir für immer.',why:'Für jeden Song und jedes Foto, das du je öffnest. Keine Monatszahlungen, nichts verlängert sich von selbst.',
+t1:'Kein Abo',t1s:'du zahlst einmal',t2a:'Bezahlt über den App Store',t2g:'Bezahlt über Google Play',t2s:'auf einem neuen Gerät wiederherstellbar',t2w:'14 Tage Geld zurück',t2ws:'mit einem Tippen in der App',t3:'2 bis 4 zusammen',t3s:'Maler auf einem Bild, Komponisten auf einem Foto',t4:'Unabhängiges Projekt',t4s:'von einem einzigen Menschen gemacht',
+addH:'Später kannst du den AI Pass dazunehmen',addS:'Eine Ergänzung zu Pro: Schreib eine Stimmung oder gib ein Foto, die KI komponiert Musik, und sie malt sich selbst. {p} für 12 Monate, nichts verlängert sich von selbst.',
+write:'du schreibst',aiComp:'↓ die KI komponiert Musik',aiPaint:'↓ und sie malt sich selbst',demoQ:'Morgenkaffee auf dem Balkon',
+m1:'Stimmung in Worten',m1s:'schreib ein paar Worte, die KI komponiert Musik, und sie malt sich selbst',m2:'Stimmung aus einem Foto',m2s:'die KI schreibt ein Stück zur Stimmung deines Fotos',m3:'Atmosphäre',m3s:'die KI spürt die Atmosphäre des Fotos und fügt sie der Musik deines Fotos hinzu',m4:'Melodie',m4s:'die KI fügt der Musik deines Fotos eine Melodie hinzu',
+haveKey:'Ich habe einen Schlüssel',cmp:'Free und Pro vergleichen',ctaPro:'Pro freischalten',ctaProS:'{p} · einmal, für immer',subA:'Kein Abo · bezahlt über den App Store',subG:'Kein Abo · bezahlt über Google Play',subW:'Kein Abo · 14 Tage Geld zurück',
+pK:'{n} Fassungen · ein Song',pH1:'So malt ihn {a}.',pH2:'Und {n} weitere warten.',pLead:'In Pro hast du alle 24 Maler. Und sie können auch zusammen malen — 2 bis 4 auf einem Bild.',cap:'{a} · dein Song',
+fK:'Fusion · 2 bis 4 Maler zugleich',fH1:'{a} und {b}.',fH2:'Zusammen auf deinem Song.',fLead:'Wähle 2 bis 4 Maler und eine von 3 Arten, wie sie verschmelzen. Aus einem Song über {m} Bilder.',
+aiK:'Dein kostenloser KI-Versuch',aiWrote:'du hast geschrieben',aiFromImg:'aus deinem Foto',aiMade:'Die KI hat die Musik komponiert',aiH1:'Das hat die KI aus deinen Worten komponiert.',aiH1i:'Das hat die KI aus deinem Foto komponiert.',aiH1n:'Musik aus deinen Worten und Fotos.',aiH2:'Willst du mehr?',
+forGood:'für immer',m12:'12 Monate',s1s:'24 Maler, 15 Komponisten',s2s:'30 KI-Stücke am Tag',aiLead:'Der AI Pass ist eine Ergänzung zu Pro. Gleich nach dem Kauf von Pro fügst du ihn mit einem Tippen hinzu.',subAi:'Danach bieten wir dir den AI Pass an · nichts verlängert sich von selbst',
+haveK:'✓ Du hast Pro',passH1:'Nimm den AI Pass dazu.',passH2:'Musik aus deinen Worten.',f1:'30 Stücke & Melodien am Tag',f1s:', 500 in 12 Monaten',f2:'Nach 12 Monaten endet der AI Pass,',f2s:' nichts verlängert sich von selbst',f3:'Pro bleibt für immer deins',ctaPass:'AI Pass hinzufügen',ctaPassS:'{p} · für 12 Monate',
+renK:'Dein AI Pass · bis {d}',renSoon:'Dein AI Pass endet in {n} Tagen.',renRun:'Dein AI Pass läuft bis {d}.',renEnd:'Dein AI Pass ist abgelaufen.',renH2:'Pro bleibt deins.',
+rf1:'Ein weiteres Jahr: ',rf1b:'30 Stücke & Melodien am Tag',rf1s:', 500 insgesamt',rf2:'Das neue Jahr wird ',rf2b:'hinten angehängt',rf2s:' — bis {d}, du verlierst nichts',rf2e:'Das neue Jahr beginnt am Tag der Zahlung — bis {d}',rf3:'Du zahlst einmal, ',rf3b:'nichts verlängert sich von selbst',rf4:'Ohne Verlängerung endet der AI Pass — Maler, Fusionen, Jam und alles aus Pro bleiben',
+ctaRen:'AI Pass für ein weiteres Jahr',ctaRenS:'{p} · bis {d}',later:'Jetzt nicht',
+doneK:'✓ Fertig',doneH1:'Pro gehört dir.',doneH2:'Für immer.',doneLead:'Alle 24 Maler, Fusionen, Jam und 15 Komponisten sind freigeschaltet.',offH:'Auch den AI Pass dazu?',offS:'Schreib eine Stimmung oder gib ein Foto, die KI komponiert Musik, und deine Maler malen sie. 30 Stücke & Melodien am Tag, 12 Monate. Nichts verlängert sich von selbst.',laterPaint:'Jetzt nicht — lass uns malen',
+passOkH:'Der AI Pass ist aktiv',passOkS:'Bis zu 30 KI-Stücke & Melodien am Tag, 12 Monate lang.'},
+FR:{kSong:'Ta chanson · {t}',kImg:'Ton image · {t}',h1a:'Une chanson.',h1b:'{m} millions de tableaux.',
+rowFree:'9 peintres, 2 versions chacun',rowPro:'24 peintres, 7–8 versions chacun',rowFu:'2–4 peintres ensemble sur un seul tableau',
+chFu:'Fusion',chFuS:'2–4 peintres sur 1 tableau',chJam:'Jam',chJamS:'2–4 compositeurs jouent ta photo',chA3S:'pour ton mur, sans filigrane',more:'Vois tout ce que tu obtiens ↓',
+fuH:'Fusion — 2 à 4 peintres sur un tableau',fuS:'Choisis des peintres, et ils peignent ta chanson ensemble.',fuStyles:'Les deux mêmes, de 3 façons de fusionner :',
+stA:'Collage',stAs:'chacun à sa façon',stE:'Synthèse',stEs:'une œuvre commune',stG:'Genèse',stGs:'un nouvel artiste né de leurs gènes',
+bigN:'tableaux différents d’une seule chanson : 2–4 des 24 peintres, la version de chacun et 3 façons de fusionner',
+jamH:'Jam — 2 à 4 compositeurs à la fois',jamS:'Paintiano marche aussi dans l’autre sens : une photo devient musique. Dans une Jam, 2 à 4 compositeurs la jouent ensemble. Pro ajoute 12 compositeurs aux 3 que tu as.',photo:'ta photo',haveC:'{x} : tu les as déjà',
+wallH:'Ta chanson au mur',wallS:'Export A3 sans filigrane — prêt à imprimer.',
+pntH:'peintres',pntS:'Par exemple ceux-ci — chacun peint ta chanson à sa façon.',varH:'versions de chacun',varS:'Glisse sur le côté et {a} la repeint — autrement.',dotsFree:'Free {n} + peintre du jour (un autre chaque jour)',
+palH:'Ta propre palette',palS:'Chacune des 12 notes a sa couleur. Dans Pro, tu les règles à ta façon.',
+all:'Tout ceci',once:'Une fois. Et c’est à toi pour toujours.',why:'Pour chaque chanson et chaque photo que tu ouvriras. Pas de paiement mensuel, rien ne se renouvelle tout seul.',
+t1:'Sans abonnement',t1s:'tu paies une fois',t2a:'Payé via l’App Store',t2g:'Payé via Google Play',t2s:'à restaurer sur un nouvel appareil',t2w:'14 jours pour être remboursé',t2ws:'d’une touche dans l’app',t3:'2 à 4 ensemble',t3s:'peintres sur un tableau, compositeurs sur une photo',t4:'Projet indépendant',t4s:'fait par une seule personne',
+addH:'Plus tard, tu peux ajouter l’AI Pass',addS:'Un complément à Pro : écris une ambiance ou donne une photo, l’IA compose la musique et elle se peint. {p} pour 12 mois, rien ne se renouvelle tout seul.',
+write:'tu écris',aiComp:'↓ l’IA compose la musique',aiPaint:'↓ et elle se peint',demoQ:'café du matin sur le balcon',
+m1:'Ambiance en mots',m1s:'écris quelques mots, l’IA compose la musique et elle se peint',m2:'Ambiance d’une photo',m2s:'l’IA écrit un morceau selon l’ambiance de ta photo',m3:'Atmosphère',m3s:'l’IA sent l’atmosphère de la photo et l’ajoute à la musique qui joue de ta photo',m4:'Mélodie',m4s:'l’IA ajoute une mélodie à la musique qui joue de ta photo',
+haveKey:'J’ai une clé',cmp:'Comparer Free et Pro',ctaPro:'Débloquer Pro',ctaProS:'{p} · une fois, pour toujours',subA:'Sans abonnement · payé via l’App Store',subG:'Sans abonnement · payé via Google Play',subW:'Sans abonnement · 14 jours pour être remboursé',
+pK:'{n} versions · une chanson',pH1:'Voici comment {a} la peint.',pH2:'Et {n} autres attendent.',pLead:'Pro a les 24 peintres. Et ils peuvent aussi peindre ensemble — 2 à 4 sur un tableau.',cap:'{a} · ta chanson',
+fK:'Fusion · 2 à 4 peintres à la fois',fH1:'{a} et {b}.',fH2:'Ensemble sur ta chanson.',fLead:'Choisis 2 à 4 peintres et l’une des 3 façons de les fondre. D’une chanson, plus de {m} millions de tableaux.',
+aiK:'Ton essai gratuit avec l’IA',aiWrote:'tu as écrit',aiFromImg:'de ta photo',aiMade:'L’IA a composé la musique',aiH1:'L’IA a composé ceci à partir de tes mots.',aiH1i:'L’IA a composé ceci à partir de ta photo.',aiH1n:'De la musique à partir de tes mots et de tes photos.',aiH2:'Tu en veux encore ?',
+forGood:'pour toujours',m12:'12 mois',s1s:'24 peintres, 15 compositeurs',s2s:'30 morceaux IA par jour',aiLead:'L’AI Pass est un complément à Pro. Juste après l’achat de Pro, tu l’ajoutes d’une touche.',subAi:'Ensuite, on te propose l’AI Pass · rien ne se renouvelle tout seul',
+haveK:'✓ Tu as Pro',passH1:'Ajoute l’AI Pass.',passH2:'De la musique à partir de tes mots.',f1:'30 morceaux & mélodies par jour',f1s:', 500 sur 12 mois',f2:'Après 12 mois, l’AI Pass s’arrête,',f2s:' rien ne se renouvelle tout seul',f3:'Pro reste à toi pour toujours',ctaPass:'Ajouter l’AI Pass',ctaPassS:'{p} · pour 12 mois',
+renK:'Ton AI Pass · jusqu’au {d}',renSoon:'Ton AI Pass se termine dans {n} jours.',renRun:'Ton AI Pass court jusqu’au {d}.',renEnd:'Ton AI Pass est terminé.',renH2:'Pro reste à toi.',
+rf1:'Une année de plus : ',rf1b:'30 morceaux & mélodies par jour',rf1s:', 500 en tout',rf2:'La nouvelle année s’ajoute ',rf2b:'à la fin',rf2s:' — jusqu’au {d}, tu ne perds rien',rf2e:'La nouvelle année commence le jour du paiement — jusqu’au {d}',rf3:'Tu paies une fois, ',rf3b:'rien ne se renouvelle tout seul',rf4:'Sans renouvellement, l’AI Pass s’arrête — peintres, fusions, Jam et tout Pro restent',
+ctaRen:'AI Pass pour une année de plus',ctaRenS:'{p} · jusqu’au {d}',later:'Pas maintenant',
+doneK:'✓ C’est fait',doneH1:'Pro est à toi.',doneH2:'Pour toujours.',doneLead:'Les 24 peintres, les fusions, la Jam et les 15 compositeurs sont débloqués.',offH:'Ajouter aussi l’AI Pass ?',offS:'Écris une ambiance ou donne une photo, l’IA compose la musique et tes peintres la peignent. 30 morceaux & mélodies par jour, pendant 12 mois. Rien ne se renouvelle tout seul.',laterPaint:'Pas maintenant — on peint',
+passOkH:'L’AI Pass est actif',passOkS:'Jusqu’à 30 morceaux & mélodies IA par jour, pendant 12 mois.'},
+ES:{kSong:'Tu canción · {t}',kImg:'Tu imagen · {t}',h1a:'Una canción.',h1b:'{m} millones de cuadros.',
+rowFree:'9 pintores, 2 versiones cada uno',rowPro:'24 pintores, 7–8 versiones cada uno',rowFu:'2–4 pintores juntos en un solo cuadro',
+chFu:'Fusión',chFuS:'2–4 pintores en 1 cuadro',chJam:'Jam',chJamS:'2–4 compositores tocan tu foto',chA3S:'para tu pared, sin marca de agua',more:'Mira todo lo que obtienes ↓',
+fuH:'Fusión — de 2 a 4 pintores en un cuadro',fuS:'Elige pintores y pintan tu canción juntos.',fuStyles:'Los mismos dos en las 3 formas de fusión:',
+stA:'Collage',stAs:'cada uno a su manera',stE:'Síntesis',stEs:'una obra común',stG:'Génesis',stGs:'un artista nuevo de sus genes',
+bigN:'cuadros distintos de una sola canción: 2–4 de los 24 pintores, la versión de cada uno y 3 formas de fusión',
+jamH:'Jam — de 2 a 4 compositores a la vez',jamS:'Paintiano también funciona al revés: convierte una foto en música. En una Jam la tocan juntos de 2 a 4 compositores. Pro suma 12 compositores a los 3 que tienes.',photo:'tu foto',haveC:'{x}: ya los tienes',
+wallH:'Tu canción en la pared',wallS:'Exportación A3 sin marca de agua — lista para imprimir.',
+pntH:'pintores',pntS:'Por ejemplo estos — cada uno pinta tu canción a su manera.',varH:'versiones de cada uno',varS:'Desliza de lado y {a} la vuelve a pintar — distinta.',dotsFree:'Free {n} + pintor del día (cada día otro)',
+palH:'Tu propia paleta',palS:'Cada una de las 12 notas tiene su color. En Pro los eliges a tu manera.',
+all:'Todo esto',once:'Una vez. Y es tuyo para siempre.',why:'Para cada canción y cada foto que abras. Sin pagos mensuales, nada se renueva solo.',
+t1:'Sin suscripción',t1s:'pagas una vez',t2a:'Pago con el App Store',t2g:'Pago con Google Play',t2s:'lo recuperas en un dispositivo nuevo',t2w:'14 días para devolverte el dinero',t2ws:'con un toque en la app',t3:'De 2 a 4 juntos',t3s:'pintores en un cuadro, compositores en una foto',t4:'Proyecto independiente',t4s:'lo hace una sola persona',
+addH:'Más adelante puedes añadir el AI Pass',addS:'Un complemento de Pro: escribe un estado de ánimo o da una foto, la IA compone música y se pinta sola. {p} por 12 meses, nada se renueva solo.',
+write:'escribes',aiComp:'↓ la IA compone música',aiPaint:'↓ y se pinta sola',demoQ:'café de la mañana en el balcón',
+m1:'Estado de ánimo en palabras',m1s:'escribe unas palabras, la IA compone música y se pinta sola',m2:'Estado de ánimo de una foto',m2s:'la IA escribe una pieza según el ánimo de tu foto',m3:'Atmósfera',m3s:'la IA percibe la atmósfera de la foto y la añade a la música que suena desde tu foto',m4:'Melodía',m4s:'la IA añade una melodía a la música que suena desde tu foto',
+haveKey:'Tengo una clave',cmp:'Comparar Free y Pro',ctaPro:'Desbloquear Pro',ctaProS:'{p} · una vez, para siempre',subA:'Sin suscripción · pago con el App Store',subG:'Sin suscripción · pago con Google Play',subW:'Sin suscripción · 14 días para devolverte el dinero',
+pK:'{n} versiones · una canción',pH1:'Así la pinta {a}.',pH2:'Y {n} más esperan.',pLead:'En Pro tienes los 24 pintores. Y también pueden pintar juntos — de 2 a 4 en un cuadro.',cap:'{a} · tu canción',
+fK:'Fusión · de 2 a 4 pintores a la vez',fH1:'{a} y {b}.',fH2:'Juntos en tu canción.',fLead:'Elige de 2 a 4 pintores y una de 3 formas de fundirse. De una canción, más de {m} millones de cuadros.',
+aiK:'Tu prueba gratis con IA',aiWrote:'escribiste',aiFromImg:'de tu foto',aiMade:'La IA compuso la música',aiH1:'La IA compuso esto con tus palabras.',aiH1i:'La IA compuso esto con tu foto.',aiH1n:'Música de tus palabras y tus fotos.',aiH2:'¿Quieres más?',
+forGood:'para siempre',m12:'12 meses',s1s:'24 pintores, 15 compositores',s2s:'30 piezas IA al día',aiLead:'El AI Pass es un complemento de Pro. Justo después de comprar Pro, lo añades con un toque.',subAi:'Después te ofrecemos el AI Pass · nada se renueva solo',
+haveK:'✓ Ya tienes Pro',passH1:'Añade el AI Pass.',passH2:'Música de tus palabras.',f1:'30 piezas y melodías al día',f1s:', 500 en 12 meses',f2:'Tras 12 meses el AI Pass termina,',f2s:' nada se renueva solo',f3:'Pro sigue siendo tuyo para siempre',ctaPass:'Añadir el AI Pass',ctaPassS:'{p} · por 12 meses',
+renK:'Tu AI Pass · hasta el {d}',renSoon:'Tu AI Pass termina en {n} días.',renRun:'Tu AI Pass dura hasta el {d}.',renEnd:'Tu AI Pass ha terminado.',renH2:'Pro sigue siendo tuyo.',
+rf1:'Otro año: ',rf1b:'30 piezas y melodías al día',rf1s:', 500 en total',rf2:'El año nuevo se suma ',rf2b:'al final',rf2s:' — hasta el {d}, no pierdes nada',rf2e:'El año nuevo empieza el día del pago — hasta el {d}',rf3:'Pagas una vez, ',rf3b:'nada se renueva solo',rf4:'Si no renuevas, el AI Pass termina — pintores, fusiones, Jam y todo Pro se quedan',
+ctaRen:'AI Pass por otro año',ctaRenS:'{p} · hasta el {d}',later:'Ahora no',
+doneK:'✓ Listo',doneH1:'Pro es tuyo.',doneH2:'Para siempre.',doneLead:'Los 24 pintores, las fusiones, la Jam y los 15 compositores están desbloqueados.',offH:'¿Añadir también el AI Pass?',offS:'Escribe un estado de ánimo o da una foto, la IA compone música y tus pintores la pintan. 30 piezas y melodías al día, 12 meses. Nada se renueva solo.',laterPaint:'Ahora no — a pintar',
+passOkH:'El AI Pass está activo',passOkS:'Hasta 30 piezas y melodías IA al día, durante 12 meses.'},
+PT:{kSong:'Sua música · {t}',kImg:'Sua imagem · {t}',h1a:'Uma música.',h1b:'{m} milhões de pinturas.',
+rowFree:'9 pintores, 2 versões cada',rowPro:'24 pintores, 7–8 versões cada',rowFu:'2–4 pintores juntos numa só pintura',
+chFu:'Fusão',chFuS:'2–4 pintores em 1 pintura',chJam:'Jam',chJamS:'2–4 compositores tocam sua foto',chA3S:'para a parede, sem marca d’água',more:'Veja tudo o que você ganha ↓',
+fuH:'Fusão — de 2 a 4 pintores numa pintura',fuS:'Escolha pintores e eles pintam sua música juntos.',fuStyles:'Os mesmos dois nos 3 jeitos de fundir:',
+stA:'Colagem',stAs:'cada um à sua maneira',stE:'Síntese',stEs:'uma obra em comum',stG:'Gênese',stGs:'um artista novo dos seus genes',
+bigN:'pinturas diferentes de uma só música: 2–4 dos 24 pintores, a versão de cada um e 3 jeitos de fundir',
+jamH:'Jam — de 2 a 4 compositores de uma vez',jamS:'O Paintiano também funciona ao contrário: transforma uma foto em música. Numa Jam, de 2 a 4 compositores a tocam juntos. O Pro soma 12 compositores aos 3 que você tem.',photo:'sua foto',haveC:'{x}: você já tem',
+wallH:'Sua música na parede',wallS:'Exportação A3 sem marca d’água — pronta para imprimir.',
+pntH:'pintores',pntS:'Por exemplo estes — cada um pinta sua música do seu jeito.',varH:'versões de cada um',varS:'Deslize para o lado e {a} a pinta de novo — diferente.',dotsFree:'Free {n} + pintor do dia (um diferente a cada dia)',
+palH:'Paleta própria',palS:'Cada uma das 12 notas tem sua cor. No Pro você as define do seu jeito.',
+all:'Tudo isso',once:'Uma vez. E é seu para sempre.',why:'Para cada música e cada foto que você abrir. Sem mensalidade, nada se renova sozinho.',
+t1:'Sem assinatura',t1s:'você paga uma vez',t2a:'Pago pela App Store',t2g:'Pago pelo Google Play',t2s:'restaure num aparelho novo',t2w:'14 dias para ter o dinheiro de volta',t2ws:'com um toque no app',t3:'De 2 a 4 juntos',t3s:'pintores numa pintura, compositores numa foto',t4:'Projeto independente',t4s:'feito por uma só pessoa',
+addH:'Depois você pode adicionar o AI Pass',addS:'Um complemento do Pro: escreva um clima ou dê uma foto, a IA compõe a música e ela se pinta sozinha. {p} por 12 meses, nada se renova sozinho.',
+write:'você escreve',aiComp:'↓ a IA compõe a música',aiPaint:'↓ e ela se pinta sozinha',demoQ:'café da manhã na varanda',
+m1:'Clima em palavras',m1s:'escreva algumas palavras, a IA compõe a música e ela se pinta sozinha',m2:'Clima de uma foto',m2s:'a IA escreve uma peça a partir do clima da sua foto',m3:'Atmosfera',m3s:'a IA sente a atmosfera da foto e a acrescenta à música que toca da sua foto',m4:'Melodia',m4s:'a IA acrescenta uma melodia à música que toca da sua foto',
+haveKey:'Tenho uma chave',cmp:'Comparar Free e Pro',ctaPro:'Desbloquear o Pro',ctaProS:'{p} · uma vez, para sempre',subA:'Sem assinatura · pago pela App Store',subG:'Sem assinatura · pago pelo Google Play',subW:'Sem assinatura · 14 dias para ter o dinheiro de volta',
+pK:'{n} versões · uma música',pH1:'É assim que {a} a pinta.',pH2:'E mais {n} esperam.',pLead:'No Pro você tem os 24 pintores. E eles também pintam juntos — de 2 a 4 numa pintura.',cap:'{a} · sua música',
+fK:'Fusão · de 2 a 4 pintores de uma vez',fH1:'{a} e {b}.',fH2:'Juntos na sua música.',fLead:'Escolha de 2 a 4 pintores e um de 3 jeitos de se fundirem. De uma música, mais de {m} milhões de pinturas.',
+aiK:'Seu teste grátis com IA',aiWrote:'você escreveu',aiFromImg:'da sua foto',aiMade:'A IA compôs a música',aiH1:'A IA compôs isto com as suas palavras.',aiH1i:'A IA compôs isto com a sua foto.',aiH1n:'Música das suas palavras e fotos.',aiH2:'Quer mais?',
+forGood:'para sempre',m12:'12 meses',s1s:'24 pintores, 15 compositores',s2s:'30 peças de IA por dia',aiLead:'O AI Pass é um complemento do Pro. Logo depois de comprar o Pro, você o adiciona com um toque.',subAi:'Depois oferecemos o AI Pass · nada se renova sozinho',
+haveK:'✓ Você já tem o Pro',passH1:'Adicione o AI Pass.',passH2:'Música das suas palavras.',f1:'30 peças e melodias por dia',f1s:', 500 em 12 meses',f2:'Depois de 12 meses o AI Pass termina,',f2s:' nada se renova sozinho',f3:'O Pro continua seu para sempre',ctaPass:'Adicionar o AI Pass',ctaPassS:'{p} · por 12 meses',
+renK:'Seu AI Pass · até {d}',renSoon:'Seu AI Pass termina em {n} dias.',renRun:'Seu AI Pass vale até {d}.',renEnd:'Seu AI Pass terminou.',renH2:'O Pro continua seu.',
+rf1:'Mais um ano: ',rf1b:'30 peças e melodias por dia',rf1s:', 500 no total',rf2:'O ano novo é somado ',rf2b:'no fim',rf2s:' — até {d}, você não perde nada',rf2e:'O ano novo começa no dia do pagamento — até {d}',rf3:'Você paga uma vez, ',rf3b:'nada se renova sozinho',rf4:'Se não renovar, o AI Pass termina — pintores, fusões, Jam e tudo do Pro continuam',
+ctaRen:'AI Pass por mais um ano',ctaRenS:'{p} · até {d}',later:'Agora não',
+doneK:'✓ Pronto',doneH1:'O Pro é seu.',doneH2:'Para sempre.',doneLead:'Os 24 pintores, as fusões, a Jam e os 15 compositores estão desbloqueados.',offH:'Adicionar também o AI Pass?',offS:'Escreva um clima ou dê uma foto, a IA compõe a música e seus pintores a pintam. 30 peças e melodias por dia, 12 meses. Nada se renova sozinho.',laterPaint:'Agora não — vamos pintar',
+passOkH:'O AI Pass está ativo',passOkS:'Até 30 peças e melodias de IA por dia, durante 12 meses.'},
+ja:{kSong:'あなたの曲 · {t}',kImg:'あなたの画像 · {t}',h1a:'ひとつの曲。',h1b:'{m}枚の絵。',
+rowFree:'画家9人、それぞれ2つの表現',rowPro:'画家24人、それぞれ7〜8の表現',rowFu:'2〜4人の画家が1枚の絵をいっしょに',
+chFu:'フュージョン',chFuS:'2〜4人の画家で1枚の絵',chJam:'ジャム',chJamS:'2〜4人の作曲家があなたの写真を演奏',chA3S:'壁に飾れる、透かしなし',more:'手に入るものをすべて見る ↓',
+fuH:'フュージョン — 1枚の絵に2〜4人の画家',fuS:'画家を選ぶと、あなたの曲をいっしょに描きます。',fuStyles:'同じ2人を3つの融合のしかたで：',
+stA:'コラージュ',stAs:'それぞれのやり方で',stE:'合成',stEs:'ひとつの共同作品',stG:'創生',stGs:'遺伝子から生まれた新しい作家',
+bigN:'通りの異なる絵がひとつの曲から：24人から2〜4人、それぞれの表現、3つの融合のしかた',
+jamH:'ジャム — 2〜4人の作曲家がいっしょに',jamS:'Paintianoは逆もできます。写真を音楽にします。ジャムでは2〜4人の作曲家がいっしょに演奏します。Proなら、今の3人に12人の作曲家が加わります。',photo:'あなたの写真',haveC:'{x}はもう使えます',
+wallH:'あなたの曲を壁に',wallS:'透かしなしのA3書き出し — そのまま印刷できます。',
+pntH:'人の画家',pntS:'たとえばこの画家たち — それぞれのやり方であなたの曲を描きます。',varH:'つの表現、ひとりずつ',varS:'横にスワイプすると、{a}がもう一度描きます — 別のやり方で。',dotsFree:'Free {n} + 今日の画家（毎日ちがう画家）',
+palH:'自分のパレット',palS:'12の音にはそれぞれ色があります。Proでは自分の好みに設定できます。',
+all:'これがすべて',once:'一度だけ。ずっとあなたのもの。',why:'これから開くすべての曲と写真に。月額払いなし、自動更新もありません。',
+t1:'サブスクなし',t1s:'支払いは一度だけ',t2a:'App Storeで支払い',t2g:'Google Playで支払い',t2s:'新しい端末で復元できます',t2w:'14日以内なら返金',t2ws:'アプリでワンタップ',t3:'2〜4人いっしょに',t3s:'絵には画家、写真には作曲家',t4:'インディープロジェクト',t4s:'ひとりで作っています',
+addH:'あとからAI Passを追加できます',addS:'Proの追加機能：ムードを書くか写真を渡すと、AIが音楽を作り、それが絵になります。12か月で{p}、自動更新はありません。',
+write:'書く',aiComp:'↓ AIが音楽を作る',aiPaint:'↓ それが絵になる',demoQ:'バルコニーの朝のコーヒー',
+m1:'言葉でムード',m1s:'いくつか言葉を書くと、AIが音楽を作り、それが絵になります',m2:'写真からムード',m2s:'AIが写真のムードから曲を書きます',m3:'アトモスフィア',m3s:'AIが写真の雰囲気を感じとり、写真から流れる音楽に加えます',m4:'メロディー',m4s:'AIが写真から流れる音楽にメロディーを加えます',
+haveKey:'キーを持っています',cmp:'FreeとProをくらべる',ctaPro:'Proを解放',ctaProS:'{p} · 一度だけ、ずっと',subA:'サブスクなし · App Storeで支払い',subG:'サブスクなし · Google Playで支払い',subW:'サブスクなし · 14日以内なら返金',
+pK:'{n}つの表現 · ひとつの曲',pH1:'{a}ならこう描きます。',pH2:'あと{n}人が待っています。',pLead:'Proでは24人の画家すべてが使えます。いっしょに描くこともできます — 1枚の絵に2〜4人。',cap:'{a} · あなたの曲',
+fK:'フュージョン · 2〜4人の画家がいっしょに',fH1:'{a}と{b}。',fH2:'あなたの曲をいっしょに。',fLead:'2〜4人の画家と、3つの融合のしかたからひとつを選びます。ひとつの曲から{m}枚以上の絵。',
+aiK:'AIの無料おためし',aiWrote:'あなたが書いた言葉',aiFromImg:'あなたの写真から',aiMade:'AIが作った音楽',aiH1:'あなたの言葉からAIが作りました。',aiH1i:'あなたの写真からAIが作りました。',aiH1n:'あなたの言葉と写真から音楽を。',aiH2:'もっと作りたい？',
+forGood:'ずっと',m12:'12か月',s1s:'画家24人、作曲家15人',s2s:'1日30曲のAI作曲',aiLead:'AI PassはProの追加機能です。Proを買ったあと、ワンタップで追加できます。',subAi:'そのあとAI Passをご案内します · 自動更新なし',
+haveK:'✓ Proをお持ちです',passH1:'AI Passを追加。',passH2:'あなたの言葉から音楽を。',f1:'1日30曲とメロディー',f1s:'、12か月で合計500',f2:'12か月でAI Passは終わり、',f2s:'自動更新はありません',f3:'Proはずっとあなたのもの',ctaPass:'AI Passを追加',ctaPassS:'{p} · 12か月',
+renK:'あなたのAI Pass · {d}まで',renSoon:'AI Passはあと{n}日で終わります。',renRun:'AI Passは{d}まで使えます。',renEnd:'AI Passは終了しました。',renH2:'Proはずっとあなたのもの。',
+rf1:'もう1年：',rf1b:'1日30曲とメロディー',rf1s:'、合計500',rf2:'新しい1年は',rf2b:'今の期間のあと',rf2s:'に追加 — {d}まで、なにも失いません',rf2e:'新しい1年は支払いの日から — {d}まで',rf3:'支払いは一度だけ、',rf3b:'自動更新はありません',rf4:'延長しなければAI Passは終わります — 画家、フュージョン、ジャムなどProのすべてはそのまま',
+ctaRen:'AI Passをもう1年',ctaRenS:'{p} · {d}まで',later:'今はしない',
+doneK:'✓ 完了',doneH1:'Proはあなたのもの。',doneH2:'ずっと。',doneLead:'24人の画家、フュージョン、ジャム、15人の作曲家がすべて使えます。',offH:'AI Passも追加しますか？',offS:'ムードを書くか写真を渡すと、AIが音楽を作り、あなたの画家たちがそれを描きます。1日30曲とメロディー、12か月。自動更新はありません。',laterPaint:'今はしない — 描こう',
+passOkH:'AI Passが有効になりました',passOkS:'1日最大30曲とメロディーのAI作曲、12か月。'},
+zh:{kSong:'你的歌 · {t}',kImg:'你的图片 · {t}',h1a:'一首歌。',h1b:'{m}幅画。',
+rowFree:'9 位画家，每位 2 种画法',rowPro:'24 位画家，每位 7–8 种画法',rowFu:'2–4 位画家合画一幅',
+chFu:'融合',chFuS:'2–4 位画家画 1 幅画',chJam:'Jam',chJamS:'2–4 位作曲家演奏你的照片',chA3S:'挂上墙，无水印',more:'看看你能得到的一切 ↓',
+fuH:'融合 — 一幅画 2 到 4 位画家',fuS:'选好画家，他们一起画你的歌。',fuStyles:'同样两位，3 种融合方式：',
+stA:'拼贴',stAs:'各展所长',stE:'合成',stEs:'一件共同的作品',stG:'创生',stGs:'由基因诞生的新艺术家',
+bigN:'种不同的画，来自一首歌：24 位画家中选 2–4 位，每位的画法，再加 3 种融合方式',
+jamH:'Jam — 2 到 4 位作曲家同时演奏',jamS:'Paintiano 也能反过来：把照片变成音乐。在 Jam 里，2 到 4 位作曲家一起演奏它。Pro 在你已有的 3 位之外再加 12 位作曲家。',photo:'你的照片',haveC:'{x}：你已经有了',
+wallH:'把你的歌挂上墙',wallS:'A3 导出，无水印 — 可直接打印。',
+pntH:'位画家',pntS:'比如这些 — 每位都用自己的方式画你的歌。',varH:'种画法，每位都有',varS:'左右滑动，{a} 就重画一遍 — 换一种画法。',dotsFree:'Free {n} + 每日画家（每天不同）',
+palH:'自己的调色板',palS:'12 个音各有颜色。在 Pro 里你可以按自己的喜好设定。',
+all:'这一切',once:'一次付款。永远属于你。',why:'适用于你打开的每一首歌和每一张照片。没有月费，也不会自动续费。',
+t1:'无订阅',t1s:'只付一次',t2a:'通过 App Store 支付',t2g:'通过 Google Play 支付',t2s:'换新设备可恢复',t2w:'14 天内可退款',t2ws:'在应用里一键完成',t3:'2 到 4 位一起',t3s:'画家合画一幅，作曲家合奏一张照片',t4:'独立项目',t4s:'由一个人制作',
+addH:'之后可以加上 AI Pass',addS:'Pro 的附加功能：写下一种心情或给一张照片，AI 作曲，音乐自己画出来。12 个月 {p}，不会自动续费。',
+write:'你写下',aiComp:'↓ AI 作曲',aiPaint:'↓ 音乐自己画出来',demoQ:'阳台上的早晨咖啡',
+m1:'用文字写心情',m1s:'写几个词，AI 作曲，音乐自己画出来',m2:'照片里的心情',m2s:'AI 按照片的心情写一首曲子',m3:'氛围',m3s:'AI 感受照片的氛围，把它加进照片奏出的音乐里',m4:'旋律',m4s:'AI 为照片奏出的音乐加上一段旋律',
+haveKey:'我有密钥',cmp:'比较 Free 和 Pro',ctaPro:'解锁 Pro',ctaProS:'{p} · 一次付款，永久拥有',subA:'无订阅 · 通过 App Store 支付',subG:'无订阅 · 通过 Google Play 支付',subW:'无订阅 · 14 天内可退款',
+pK:'{n} 种画法 · 一首歌',pH1:'{a} 这样画它。',pH2:'还有 {n} 位在等你。',pLead:'Pro 有全部 24 位画家。他们还能合画 — 一幅画 2 到 4 位。',cap:'{a} · 你的歌',
+fK:'融合 · 2 到 4 位画家同时',fH1:'{a} 和 {b}。',fH2:'一起画你的歌。',fLead:'选 2 到 4 位画家，再从 3 种融合方式中选一种。一首歌，超过 {m} 幅画。',
+aiK:'你的 AI 免费试用',aiWrote:'你写下的',aiFromImg:'来自你的照片',aiMade:'AI 作的曲',aiH1:'这是 AI 根据你的文字作的。',aiH1i:'这是 AI 根据你的照片作的。',aiH1n:'用你的文字和照片作曲。',aiH2:'还想要更多？',
+forGood:'永久',m12:'12 个月',s1s:'24 位画家，15 位作曲家',s2s:'每天 30 首 AI 作曲',aiLead:'AI Pass 是 Pro 的附加功能。买下 Pro 之后，一键就能加上。',subAi:'之后我们会提供 AI Pass · 不会自动续费',
+haveK:'✓ 你已拥有 Pro',passH1:'加上 AI Pass。',passH2:'用你的文字作曲。',f1:'每天 30 首曲子和旋律',f1s:'，12 个月共 500 首',f2:'12 个月后 AI Pass 结束，',f2s:'不会自动续费',f3:'Pro 永远属于你',ctaPass:'加上 AI Pass',ctaPassS:'{p} · 12 个月',
+renK:'你的 AI Pass · 到 {d}',renSoon:'你的 AI Pass 还有 {n} 天结束。',renRun:'你的 AI Pass 有效期到 {d}。',renEnd:'你的 AI Pass 已结束。',renH2:'Pro 仍然属于你。',
+rf1:'再一年：',rf1b:'每天 30 首曲子和旋律',rf1s:'，共 500 首',rf2:'新的一年',rf2b:'接在最后',rf2s:' — 到 {d}，什么都不损失',rf2e:'新的一年从付款当天开始 — 到 {d}',rf3:'只付一次，',rf3b:'不会自动续费',rf4:'不续期的话 AI Pass 会结束 — 画家、融合、Jam 和 Pro 的一切都保留',
+ctaRen:'AI Pass 再续一年',ctaRenS:'{p} · 到 {d}',later:'以后再说',
+doneK:'✓ 完成',doneH1:'Pro 是你的了。',doneH2:'永远。',doneLead:'全部 24 位画家、融合、Jam 和 15 位作曲家都已解锁。',offH:'也加上 AI Pass 吗？',offS:'写下一种心情或给一张照片，AI 作曲，你的画家们把它画出来。每天 30 首曲子和旋律，12 个月。不会自动续费。',laterPaint:'以后再说 — 去画画',
+passOkH:'AI Pass 已开启',passOkS:'每天最多 30 首 AI 曲子和旋律，为期 12 个月。'},
+zhTW:{kSong:'你的歌 · {t}',kImg:'你的圖片 · {t}',h1a:'一首歌。',h1b:'{m}幅畫。',
+rowFree:'9 位畫家，每位 2 種畫法',rowPro:'24 位畫家，每位 7–8 種畫法',rowFu:'2–4 位畫家合畫一幅',
+chFu:'融合',chFuS:'2–4 位畫家畫 1 幅畫',chJam:'Jam',chJamS:'2–4 位作曲家演奏你的照片',chA3S:'掛上牆，無浮水印',more:'看看你能得到的一切 ↓',
+fuH:'融合 — 一幅畫 2 到 4 位畫家',fuS:'選好畫家，他們一起畫你的歌。',fuStyles:'同樣兩位，3 種融合方式：',
+stA:'拼貼',stAs:'各展所長',stE:'合成',stEs:'一件共同的作品',stG:'創生',stGs:'由基因誕生的新藝術家',
+bigN:'種不同的畫，來自一首歌：24 位畫家中選 2–4 位，每位的畫法，再加 3 種融合方式',
+jamH:'Jam — 2 到 4 位作曲家同時演奏',jamS:'Paintiano 也能反過來：把照片變成音樂。在 Jam 裡，2 到 4 位作曲家一起演奏它。Pro 在你已有的 3 位之外再加 12 位作曲家。',photo:'你的照片',haveC:'{x}：你已經有了',
+wallH:'把你的歌掛上牆',wallS:'A3 匯出，無浮水印 — 可直接列印。',
+pntH:'位畫家',pntS:'例如這些 — 每位都用自己的方式畫你的歌。',varH:'種畫法，每位都有',varS:'左右滑動，{a} 就重畫一遍 — 換一種畫法。',dotsFree:'Free {n} + 每日畫家（每天不同）',
+palH:'自己的調色盤',palS:'12 個音各有顏色。在 Pro 裡你可以照自己的喜好設定。',
+all:'這一切',once:'一次付款。永遠屬於你。',why:'適用於你打開的每一首歌和每一張照片。沒有月費，也不會自動續訂。',
+t1:'無訂閱',t1s:'只付一次',t2a:'透過 App Store 付款',t2g:'透過 Google Play 付款',t2s:'換新裝置可恢復',t2w:'14 天內可退款',t2ws:'在 App 裡一鍵完成',t3:'2 到 4 位一起',t3s:'畫家合畫一幅，作曲家合奏一張照片',t4:'獨立專案',t4s:'由一個人製作',
+addH:'之後可以加上 AI Pass',addS:'Pro 的附加功能：寫下一種心情或給一張照片，AI 作曲，音樂自己畫出來。12 個月 {p}，不會自動續訂。',
+write:'你寫下',aiComp:'↓ AI 作曲',aiPaint:'↓ 音樂自己畫出來',demoQ:'陽台上的早晨咖啡',
+m1:'用文字寫心情',m1s:'寫幾個詞，AI 作曲，音樂自己畫出來',m2:'照片裡的心情',m2s:'AI 依照片的心情寫一首曲子',m3:'氛圍',m3s:'AI 感受照片的氛圍，把它加進照片奏出的音樂裡',m4:'旋律',m4s:'AI 為照片奏出的音樂加上一段旋律',
+haveKey:'我有金鑰',cmp:'比較 Free 和 Pro',ctaPro:'解鎖 Pro',ctaProS:'{p} · 一次付款，永久擁有',subA:'無訂閱 · 透過 App Store 付款',subG:'無訂閱 · 透過 Google Play 付款',subW:'無訂閱 · 14 天內可退款',
+pK:'{n} 種畫法 · 一首歌',pH1:'{a} 這樣畫它。',pH2:'還有 {n} 位在等你。',pLead:'Pro 有全部 24 位畫家。他們還能合畫 — 一幅畫 2 到 4 位。',cap:'{a} · 你的歌',
+fK:'融合 · 2 到 4 位畫家同時',fH1:'{a} 和 {b}。',fH2:'一起畫你的歌。',fLead:'選 2 到 4 位畫家，再從 3 種融合方式中選一種。一首歌，超過 {m} 幅畫。',
+aiK:'你的 AI 免費試用',aiWrote:'你寫下的',aiFromImg:'來自你的照片',aiMade:'AI 作的曲',aiH1:'這是 AI 根據你的文字作的。',aiH1i:'這是 AI 根據你的照片作的。',aiH1n:'用你的文字和照片作曲。',aiH2:'還想要更多？',
+forGood:'永久',m12:'12 個月',s1s:'24 位畫家，15 位作曲家',s2s:'每天 30 首 AI 作曲',aiLead:'AI Pass 是 Pro 的附加功能。買下 Pro 之後，一鍵就能加上。',subAi:'之後我們會提供 AI Pass · 不會自動續訂',
+haveK:'✓ 你已擁有 Pro',passH1:'加上 AI Pass。',passH2:'用你的文字作曲。',f1:'每天 30 首曲子和旋律',f1s:'，12 個月共 500 首',f2:'12 個月後 AI Pass 結束，',f2s:'不會自動續訂',f3:'Pro 永遠屬於你',ctaPass:'加上 AI Pass',ctaPassS:'{p} · 12 個月',
+renK:'你的 AI Pass · 到 {d}',renSoon:'你的 AI Pass 還有 {n} 天結束。',renRun:'你的 AI Pass 有效期到 {d}。',renEnd:'你的 AI Pass 已結束。',renH2:'Pro 仍然屬於你。',
+rf1:'再一年：',rf1b:'每天 30 首曲子和旋律',rf1s:'，共 500 首',rf2:'新的一年',rf2b:'接在最後',rf2s:' — 到 {d}，什麼都不損失',rf2e:'新的一年從付款當天開始 — 到 {d}',rf3:'只付一次，',rf3b:'不會自動續訂',rf4:'不續期的話 AI Pass 會結束 — 畫家、融合、Jam 和 Pro 的一切都保留',
+ctaRen:'AI Pass 再續一年',ctaRenS:'{p} · 到 {d}',later:'以後再說',
+doneK:'✓ 完成',doneH1:'Pro 是你的了。',doneH2:'永遠。',doneLead:'全部 24 位畫家、融合、Jam 和 15 位作曲家都已解鎖。',offH:'也加上 AI Pass 嗎？',offS:'寫下一種心情或給一張照片，AI 作曲，你的畫家們把它畫出來。每天 30 首曲子和旋律，12 個月。不會自動續訂。',laterPaint:'以後再說 — 去畫畫',
+passOkH:'AI Pass 已開啟',passOkS:'每天最多 30 首 AI 曲子和旋律，為期 12 個月。'},
+};
+
+// ─── The paywall's sheet (Dec 2026) ───────────────────────────────────────────
+// One scrolling page with the gold button always at the bottom. Every picture on it is the piece in hand (else the
+// Promenade) painted on the device: the painters, a painter's variants, fusions, the fusion styles, the same fusion
+// framed on a wall. Pro is sold here; the AI Pass (12 months of AI) only to someone who has Pro.
+//   sit 'main'  the general page (its top: the wall of paintings · a locked painter · a fusion)
+//       'ai'    a Free user whose free AI try is used up — the piece AI made, then Pro → AI Pass in two steps
+//       'pass'  Pro, no AI Pass — what the AI Pass does
+//       'renew' an AI Pass running or ended — another year, added at the end
+//       'done'  Pro just bought — and the AI Pass offered once
+const PW_FREE = ['picasso','pollock','kusama','kandinsky','gold','bulge','spiral','pop','monet'];
+const PW_LOCK = ['hokusai','matisse','rothko','miro','klee','mondrian','lichtenstein','delaunay','thomas','mitchell','wave','arcs','bloom','bauhaus','raffel'];
+const PW_GRID = ['delaunay','klee','miro','rothko','raffel','lichtenstein','mondrian','wave','thomas','hokusai'];   // the 15's examples (Matisse is never shown here: his call, Dec 2026)
+const PW_WALL = [['bloom','hokusai','lichtenstein','kusama','rothko','miro','klee'],['mondrian','delaunay','F:hp','thomas','F:hpE','wave','arcs'],['monet','F:kks','raffel','F:lkb','pop','kandinsky','pollock']];
+const PW_FU = {
+  hp:  { keys:['hokusai','pollock'], phs:[1,0], fs:'G', rv:7, pal:'kontra' },   // the one he picked (a Genesis in Kontra)
+  hpE: { keys:['hokusai','pollock'], phs:[1,0], fs:'E', rv:7, pal:'spectral' },
+  kks: { keys:['klee','kusama','spiral'], phs:[0,0,0], fs:'E', rv:7, pal:'spectral' },
+  lkb: { keys:['lichtenstein','kandinsky','bloom'], phs:[0,1,0], fs:'E', rv:7, pal:'spectral' },
+};
+const PW_NAME = { gold:'Klimt', spiral:'af Klint', pop:'Haring', bulge:'Vasarely', arcs:'Stella', bloom:'Sam Francis', wave:'Bridget Riley', thomas:'Alma Thomas', mitchell:'Joan Mitchell',
+  raffel:'RafFel', bauhaus:'Bauhaus', hokusai:'Hokusai', lichtenstein:'Lichtenstein', klee:'Klee', delaunay:'Delaunay', mondrian:'Mondrian', miro:'Miró', rothko:'Rothko', kusama:'Kusama',
+  kandinsky:'Kandinsky', picasso:'Picasso', pollock:'Pollock', monet:'Monet', matisse:'Matisse' };
+const PW_CN = { bach:'J. S. Bach', beethoven:'Beethoven', mozart:'Mozart', debussy:'Debussy', rachmaninov:'Rachmaninov', tchaikovsky:'Tchaikovsky', schubert:'Schubert', einaudi:'Einaudi',
+  hisaishi:'Hisaishi', yiruma:'Yiruma', glass:'Philip Glass', vine:'Carl Vine', chopin:'Chopin', satie:'Satie', gershwin:'Gershwin' };
+const PW_LOCALE = { EN:'en', SK:'sk', DE:'de', FR:'fr', ES:'es', PT:'pt-BR', ja:'ja', zh:'zh-CN', zhTW:'zh-TW' };
+const PW_IMG = new Map();   // song|picture → data URL ('' = could not paint) — kept while the app is open
+const _pwVN = (k) => (typeof ARTIST_VARIANT_N !== 'undefined' && ARTIST_VARIANT_N[k]) || 8;
+// how many paintings: 9 × 2 on Free, every variant of the 24 on Pro, and the fusions — 2 to 4 of the 24, each in any of
+// its variants, in 3 styles (the elementary sums of the variant counts, 2nd to 4th)
+function pwCounts() {
+  let e1 = 0, e2 = 0, e3 = 0, e4 = 0;
+  for (const k of PW_FREE.concat(PW_LOCK)) { const x = _pwVN(k); e4 += e3 * x; e3 += e2 * x; e2 += e1 * x; e1 += x; }
+  return { free: PW_FREE.length * 2, solo: e1, fu: (e2 + e3 + e4) * 3 };
+}
+function pwMil(L, n) {   // the millions as the sentence wants them
+  const m = Math.floor(n / 1e6);
+  if (L === 'ja') return Math.floor(n / 1e8) + '億' + (Math.floor((n % 1e8) / 1e6) * 100) + '万';
+  if (L === 'zh') return (n / 1e8).toFixed(2) + '亿';
+  if (L === 'zhTW') return (n / 1e8).toFixed(2) + '億';
+  if (L === 'SK') return m + ' miliónov';
+  if (L === 'DE') return m + ' Millionen';
+  if (L === 'EN') return m + ' million';
+  return String(m);   // FR · ES · PT: "millions de", "millones de", "milhões de" stand in the sentence
+}
+function pwMilShort(L, n) {
+  const m = Math.floor(n / 1e6), y = (n / 1e8).toFixed(2);
+  return ({ EN: m + 'M', SK: m + ' mil.', DE: m + ' Mio.', FR: m + ' M', ES: m + ' M', PT: m + ' mi', ja: y + '億', zh: y + '亿', zhTW: y + '億' })[L] || (m + 'M');
+}
+function pwFmt(L, n) { try { return new Intl.NumberFormat(PW_LOCALE[L] || 'en').format(n); } catch (_) { return String(n); } }
+// the price before the store / Paddle has told it: written the way the language writes euros
+function pwEur(L) { return (L === 'EN' || L === 'ja' || L === 'zh' || L === 'zhTW') ? '€9.99' : '9,99 €'; }
+
+function PwIm({ u, cls, style }) { return (<div className={'pw-im' + (cls ? ' ' + cls : '')} style={style}>{u ? <img src={u} alt="" /> : null}</div>); }
+
+const PW_CSS = `
+.pw-ov{position:fixed;inset:0;z-index:100000;background:rgba(2,2,6,.72);display:flex;justify-content:center;font-family:'Outfit',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+.pw-sh{position:relative;width:100%;max-width:440px;height:100%;background:#07070d;color:#f2eee8;overflow:hidden;font-variant-numeric:lining-nums}
+@media (min-width:600px){.pw-sh{border-left:1px solid rgba(214,178,92,.18);border-right:1px solid rgba(214,178,92,.18)}}
+.pw-top{position:absolute;left:0;right:0;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 10px) 16px 8px;background:linear-gradient(#07070d 55%,rgba(7,7,13,0));pointer-events:none}
+.pw-top>*{pointer-events:auto}
+.pw-x{width:36px;height:36px;border-radius:50%;background:rgba(10,10,16,.6);border:1px solid rgba(255,255,255,.14);color:rgba(255,255,255,.85);font-size:15px;display:grid;place-items:center;cursor:pointer;padding:0;font-family:inherit}
+.pw-rl{font-size:13px;font-weight:500;line-height:1;color:rgba(242,238,232,.55);padding:9px 12px;border-radius:20px;background:rgba(10,10,16,.6);border:0;cursor:pointer;font-family:inherit}
+.pw-sc{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 150px)}
+.pw-cta{position:absolute;left:0;right:0;bottom:0;z-index:30;padding:26px 16px calc(env(safe-area-inset-bottom,0px) + 14px);background:linear-gradient(rgba(7,7,13,0),rgba(7,7,13,.94) 24%,#07070d)}
+.pw-btn{width:100%;height:62px;border:0;border-radius:19px;background:linear-gradient(180deg,#f3dc92,#d6b25c);color:#1d160a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;box-shadow:0 10px 34px rgba(214,178,92,.32),inset 0 1px 0 rgba(255,255,255,.5);cursor:pointer;font-family:inherit}
+.pw-btn b{font-size:18px;font-weight:700;line-height:1.1}.pw-btn span{font-size:12.5px;font-weight:500;line-height:1;opacity:.8}
+.pw-btn[disabled]{opacity:.55;cursor:default}
+.pw-sub{margin-top:9px;text-align:center;font-size:11.5px;line-height:1.3;color:rgba(242,238,232,.46)}
+.pw-msg{margin:0 0 10px;padding:9px 12px;border-radius:12px;border:1px solid rgba(240,180,138,.35);background:rgba(240,180,138,.08);color:#f0b48a;font-size:12.5px;line-height:1.4;text-align:center}
+.pw-k{font-size:10.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#d6b25c}
+.pw-h1{margin:10px 0 0;font:600 38px/1.02 'Cormorant Garamond','Palatino Linotype',Georgia,serif;text-wrap:balance;letter-spacing:-.005em}
+.pw-h1 em{display:block;font-style:italic;color:#f0d78a}
+.pw-lead{margin:12px auto 0;max-width:340px;font-size:14.5px;line-height:1.45;color:rgba(242,238,232,.72);text-wrap:pretty}
+.pw-lead b{color:#f2eee8;font-weight:600}
+.pw-hd{position:relative;z-index:2;padding:0 20px;text-align:center}
+.pw-wall{position:relative;height:430px;overflow:hidden}
+.pw-wall .rot{position:absolute;left:-80px;right:-80px;top:84px;transform:rotate(-7deg);display:flex;flex-direction:column;gap:8px}
+.pw-row{display:flex;gap:8px;animation:pwDrift 26s ease-in-out infinite alternate}
+.pw-row:nth-child(1){margin-left:-30px}.pw-row:nth-child(2){margin-left:-88px;animation-direction:alternate-reverse}.pw-row:nth-child(3){margin-left:-12px}
+@keyframes pwDrift{from{transform:translateX(-22px)}to{transform:translateX(22px)}}
+@media (prefers-reduced-motion:reduce){.pw-row{animation:none}}
+.pw-wall:before{content:"";position:absolute;left:0;right:0;top:0;height:150px;z-index:1;background:linear-gradient(#07070d 30%,rgba(7,7,13,0))}
+.pw-wall:after{content:"";position:absolute;left:0;right:0;bottom:0;height:150px;background:linear-gradient(rgba(7,7,13,0),#07070d 88%)}
+.pw-t{position:relative;flex:0 0 auto;width:102px;height:136px;border-radius:10px;overflow:hidden;background:#15131c;box-shadow:0 6px 18px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.06)}
+.pw-t.fu{width:124px;box-shadow:0 0 0 1.5px rgba(240,215,138,.85),0 8px 22px rgba(0,0,0,.5)}
+.pw-t.own{opacity:.55}
+.pw-t img,.pw-im img{width:100%;height:100%;object-fit:cover;display:block}
+.pw-t b{position:absolute;left:0;right:0;bottom:0;padding:14px 6px 5px;font-size:9.5px;line-height:1.15;font-weight:600;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.75))}
+.pw-t .fb{position:absolute;top:6px;left:6px;padding:3px 6px;border-radius:6px;background:rgba(240,215,138,.95);color:#1d160a;font-size:8px;font-weight:700;letter-spacing:.12em}
+.pw-t .lk{position:absolute;top:5px;right:5px;width:17px;height:17px;border-radius:50%;background:rgba(8,8,14,.62);display:grid;place-items:center}
+.pw-im{background:#15131c;overflow:hidden}
+.pw-eq{margin:14px auto 0;max-width:353px;border-radius:14px;border:1px solid rgba(214,178,92,.28);background:rgba(255,255,255,.035);overflow:hidden}
+.pw-eq div{display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:6px;padding:9px 12px;font-size:12.5px;line-height:1.2;color:rgba(242,238,232,.46);text-align:left}
+.pw-eq div+div{border-top:1px solid rgba(242,238,232,.08)}
+.pw-eq span:first-child{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.pw-eq b{font-size:14px;color:rgba(242,238,232,.72);white-space:nowrap}
+.pw-eq .p{background:rgba(214,178,92,.07);color:rgba(242,238,232,.72)}.pw-eq .p span:first-child{color:#d6b25c}.pw-eq .p b{color:#f0d78a}
+.pw-eq .bg{background:rgba(214,178,92,.14)}.pw-eq .bg b{font-size:15px}
+.pw-chips{display:flex;justify-content:center;gap:8px;margin-top:14px}
+.pw-chip{flex:1;max-width:116px;padding:8px 6px;border-radius:12px;border:1px solid rgba(214,178,92,.28);background:rgba(255,255,255,.035);font-size:11px;line-height:1.2;color:rgba(242,238,232,.72);text-align:center}
+.pw-chip b{display:block;font-size:15px;color:#f2eee8;margin-bottom:4px}
+.pw-more{margin-top:18px;font-size:12.5px;letter-spacing:.04em;color:rgba(242,238,232,.46);background:none;border:0;cursor:pointer;font-family:inherit}
+.pw-ph{padding-top:calc(env(safe-area-inset-top,0px) + 66px);text-align:center}
+.pw-big{position:relative;margin:0 auto;border-radius:16px;overflow:hidden;background:#15131c;box-shadow:0 0 0 1px rgba(214,178,92,.35),0 24px 60px rgba(0,0,0,.65),0 0 80px rgba(214,178,92,.14)}
+.pw-big img{width:100%;height:100%;object-fit:cover;display:block}
+.pw-cap{position:absolute;left:10px;right:10px;bottom:10px;padding:7px 10px;border-radius:12px;background:rgba(7,7,13,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:11.5px;line-height:1.25;color:rgba(242,238,232,.72)}
+.pw-cap b{color:#f2eee8}
+.pw-strip{display:flex;justify-content:center;gap:5px;margin-top:12px}
+.pw-strip .pw-im{width:36px;height:48px;border-radius:5px;box-shadow:0 0 0 1px rgba(255,255,255,.08)}
+.pw-strip .on{box-shadow:0 0 0 2px #f0d78a}
+.pw-who{display:flex;justify-content:center;align-items:center;gap:7px;margin-top:12px}
+.pw-who .pw-im{width:40px;height:53px;border-radius:6px}
+.pw-who i{font-style:normal;font-weight:600;color:#f0d78a}
+.pw-fs3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px auto 0;max-width:340px}
+.pw-fs3 button{padding:7px 4px;border-radius:12px;border:1px solid rgba(214,178,92,.28);background:none;color:rgba(242,238,232,.72);font-family:inherit;font-size:12px;font-weight:600;line-height:1.15;cursor:pointer}
+.pw-fs3 button small{display:block;margin-top:2px;font-weight:400;font-size:10px;color:rgba(242,238,232,.46)}
+.pw-fs3 .on{background:rgba(214,178,92,.16);border-color:#f0d78a;color:#f0d78a}
+.pw-sec{padding:34px 20px 0}
+.pw-sh2{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.pw-sh2 .n{font-size:30px;font-weight:600;letter-spacing:-.02em;color:#f0d78a}
+.pw-sh2 h2{margin:0;font:600 23px/1.1 'Cormorant Garamond','Palatino Linotype',Georgia,serif}
+.pw-sp{margin:6px 0 0;font-size:13.5px;line-height:1.45;color:rgba(242,238,232,.72)}
+.pw-sp b{color:#f2eee8;font-weight:600}
+.pw-fu{display:grid;grid-template-columns:1fr 1.3fr;gap:10px;margin-top:14px;align-items:center}
+.pw-fu .pr{display:flex;flex-direction:column;gap:6px}
+.pw-fu .pr>div{display:flex;align-items:center;gap:8px;font-size:12.5px;color:rgba(242,238,232,.72)}
+.pw-fu .pr .pw-im{width:38px;height:50px;border-radius:6px;flex:0 0 auto}
+.pw-fu .pr .pl{font-size:17px;font-weight:600;color:#f0d78a;padding-left:13px}
+.pw-fu .res{border-radius:12px;overflow:hidden;aspect-ratio:.618;box-shadow:0 0 0 1px rgba(214,178,92,.35),0 14px 40px rgba(0,0,0,.5)}
+.pw-st3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.pw-st3>div{text-align:center;font-size:12px;font-weight:600;color:rgba(242,238,232,.72)}
+.pw-st3 .pw-im{aspect-ratio:3/4;border-radius:9px;margin-bottom:7px}
+.pw-st3 small{display:block;margin-top:3px;font-weight:400;font-size:10.5px;color:rgba(242,238,232,.46)}
+.pw-bign{margin-top:14px;padding:12px 14px;border-radius:14px;background:rgba(214,178,92,.08);border:1px solid rgba(214,178,92,.28);display:flex;align-items:center;gap:12px}
+.pw-bign b{font-size:23px;font-weight:600;letter-spacing:-.01em;color:#f0d78a;white-space:nowrap}
+.pw-bign span{font-size:12px;line-height:1.35;color:rgba(242,238,232,.72)}
+.pw-jam{display:grid;grid-template-columns:118px 1fr;gap:12px;margin-top:14px;padding:12px;border-radius:16px;border:1px solid rgba(214,178,92,.28);background:rgba(255,255,255,.035)}
+.pw-jam .ph2{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:3/4}
+.pw-jam .ph2 img{width:100%;height:100%;object-fit:cover;display:block}
+.pw-jam .ph2 span{position:absolute;left:6px;bottom:6px;padding:3px 7px;border-radius:7px;background:rgba(7,7,13,.65);font-size:9.5px;color:rgba(242,238,232,.72)}
+.pw-jam .cs{display:flex;flex-direction:column;justify-content:center;gap:9px}
+.pw-jam .c{display:grid;grid-template-columns:78px 1fr;align-items:center;gap:6px;font-size:12px;font-weight:600}
+.pw-bars{display:flex;align-items:flex-end;gap:2px;height:18px}
+.pw-bars i{flex:1;border-radius:1.5px}
+.pw-cmp{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.pw-cmp span{padding:7px 11px;border-radius:20px;border:1px solid rgba(242,238,232,.14);font-size:12.5px;line-height:1;color:rgba(242,238,232,.72)}
+.pw-cmp span.f{color:rgba(242,238,232,.46);border-style:dashed}
+.pw-room{position:relative;margin-top:14px;border-radius:16px;overflow:hidden;aspect-ratio:860/700;background:#15131c}
+.pw-room img{width:100%;height:100%;object-fit:cover;display:block}
+.pw-room .pw-cap{right:auto}
+.pw-g5{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:14px}
+.pw-g5>div{position:relative;aspect-ratio:3/4;border-radius:8px;overflow:hidden}
+.pw-g5 b{position:absolute;left:0;right:0;bottom:0;padding:10px 4px 4px;font-size:8.5px;font-weight:600;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.75))}
+.pw-var{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:14px}
+.pw-var .pw-im{aspect-ratio:3/4;border-radius:8px}
+.pw-dots{margin-top:14px;padding:14px 12px 12px;border-radius:16px;border:1px solid rgba(214,178,92,.28);background:rgba(255,255,255,.035)}
+.pw-dg{display:grid;grid-template-columns:repeat(24,1fr);justify-items:center}
+.pw-dc{display:flex;flex-direction:column;gap:3px}
+.pw-dc i{width:9px;height:9px;border-radius:50%}
+.pw-dc i.on{background:rgba(242,238,232,.46)}.pw-dc i.pro{background:#f0d78a;box-shadow:0 0 6px rgba(240,215,138,.45)}.pw-dc i.no{visibility:hidden}
+.pw-dl{display:flex;justify-content:space-between;gap:8px;margin-top:10px;font-size:12px;line-height:1.25;color:rgba(242,238,232,.46)}
+.pw-dl b{color:#f2eee8}.pw-dl .g b{color:#f0d78a}
+.pw-pal{display:flex;gap:6px;margin-top:14px}.pw-pal i{flex:1;height:34px;border-radius:7px}
+.pw-price{margin:38px 20px 0;padding:24px 18px 18px;border-radius:22px;text-align:center;border:1px solid rgba(214,178,92,.45);background:radial-gradient(120% 90% at 50% 0%,rgba(214,178,92,.16),rgba(214,178,92,.02) 60%),#0b0b12}
+.pw-amt{margin-top:10px;font:600 58px/1 'Cormorant Garamond','Palatino Linotype',Georgia,serif;color:#f2eee8}
+.pw-once{margin-top:6px;font-size:15px;font-weight:600;color:#f0d78a}
+.pw-why{margin:10px auto 0;max-width:300px;font-size:13.5px;line-height:1.45;color:rgba(242,238,232,.72)}
+.pw-tr{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px;text-align:left}
+.pw-tr div{padding:10px 11px;border-radius:13px;background:rgba(255,255,255,.04);font-size:11.5px;line-height:1.35;color:rgba(242,238,232,.46)}
+.pw-tr b{display:block;font-size:13px;line-height:1.2;color:#f2eee8;margin-bottom:2px}
+.pw-demo{display:grid;grid-template-columns:1fr 112px;gap:12px;margin-top:14px;padding:12px;border-radius:16px;border:1px solid rgba(214,178,92,.28);background:rgba(255,255,255,.035);align-items:center}
+.pw-demo small{display:block;font-size:9.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#d6b25c}
+.pw-demo q{display:block;margin-top:5px;font:italic 600 19px/1.15 'Cormorant Garamond','Palatino Linotype',Georgia,serif;quotes:"\\201E" "\\201C"}
+.pw-demo .ar{margin:9px 0;font-size:11px;color:rgba(242,238,232,.46)}
+.pw-pl{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:12px;background:rgba(255,255,255,.05)}
+.pw-pl>i{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#f0d78a;color:#1d160a;display:grid;place-items:center;font-style:normal;font-size:10px}
+.pw-pl .pw-bars{flex:1;min-width:0;height:16px;overflow:hidden}
+.pw-demo .pw-im{border-radius:10px;aspect-ratio:.618}
+.pw-modes{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:14px auto 0;max-width:353px;text-align:left}
+.pw-modes div{padding:9px 10px;border-radius:12px;border:1px solid rgba(214,178,92,.28);background:rgba(255,255,255,.035);font-size:11px;line-height:1.3;color:rgba(242,238,232,.46)}
+.pw-modes b{display:block;font-size:12.5px;line-height:1.2;color:#f2eee8;margin-bottom:3px}
+.pw-foot{margin:18px 20px 0;text-align:center;font-size:12.5px;line-height:1.6;color:rgba(242,238,232,.46)}
+.pw-foot button,.pw-later{background:none;border:0;padding:0 6px;color:rgba(242,238,232,.5);font-family:inherit;font-size:12.5px;font-weight:500;line-height:1.6;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(242,238,232,.25);cursor:pointer}
+.pw-later{display:block;margin:14px auto 0}
+.pw-aic{position:relative;margin:0 auto;width:206px;height:333px;border-radius:16px;overflow:hidden;background:#15131c;box-shadow:0 0 0 1px rgba(214,178,92,.35),0 24px 60px rgba(0,0,0,.65)}
+.pw-aic img{width:100%;height:100%;object-fit:cover;display:block}
+.pw-aic .q{position:absolute;left:10px;right:10px;top:10px;padding:9px 11px;border-radius:12px;background:rgba(7,7,13,.66);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);text-align:left}
+.pw-aic .q small{display:block;font-size:9.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#d6b25c;margin-bottom:5px}
+.pw-aic .q span{font:italic 600 18px/1.15 'Cormorant Garamond','Palatino Linotype',Georgia,serif;color:#f2eee8;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pw-aic .pw-pl{position:absolute;left:10px;right:10px;bottom:10px;background:rgba(7,7,13,.66);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);cursor:pointer;border:0;color:#f2eee8;font-family:inherit;text-align:left}
+.pw-aic .pw-pl div{flex:1;min-width:0;font-size:11px;font-weight:600;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pw-steps{display:flex;align-items:center;gap:8px;margin:14px auto 0;max-width:353px}
+.pw-steps>div:not(.ar){flex:1;display:flex;gap:9px;align-items:center;padding:10px;border-radius:14px;border:1px solid rgba(214,178,92,.28);background:rgba(255,255,255,.035);text-align:left}
+.pw-steps b{flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:#f0d78a;color:#1d160a;display:grid;place-items:center;font-size:12px}
+.pw-steps span{font-size:12px;line-height:1.3;color:rgba(242,238,232,.72)}
+.pw-steps em{display:block;font-style:normal;font-weight:600;font-size:13.5px;color:#f2eee8}
+.pw-steps small{color:rgba(242,238,232,.46);font-size:10.5px}
+.pw-steps .ar{color:#f0d78a;font-size:16px}
+.pw-mt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 20px 0}
+.pw-mt .t{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:1/1.12;border:1px solid rgba(242,238,232,.1);background:#15131c}
+.pw-mt .t img{width:100%;height:100%;object-fit:cover;display:block}
+.pw-mt .lb{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 9px;background:linear-gradient(transparent,rgba(0,0,0,.82));font-size:12.5px;font-weight:600;line-height:1.2;text-align:left}
+.pw-mt .lb span{display:block;font-weight:400;font-size:10.5px;color:rgba(242,238,232,.72);margin-top:2px}
+.pw-mt .qq{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:14px 14px 54px;background:radial-gradient(circle at 30% 20%,rgba(214,178,92,.22),rgba(7,7,13,.95));font:italic 600 19px/1.2 'Cormorant Garamond','Palatino Linotype',Georgia,serif;text-align:center}
+.pw-mt .ov{position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,196,120,.45),rgba(60,40,120,.25) 60%,transparent)}
+.pw-mt svg{position:absolute;left:8%;top:30%;width:84%;height:30%}
+.pw-facts{margin:14px 20px 0;padding:12px 14px;border-radius:14px;border:1px solid rgba(214,178,92,.28);background:rgba(255,255,255,.035);display:grid;gap:7px}
+.pw-facts div{display:flex;gap:9px;font-size:12.5px;line-height:1.35;color:rgba(242,238,232,.72);text-align:left}
+.pw-facts div:before{content:"✓";color:#d6b25c;font-weight:700}
+.pw-facts b{color:#f2eee8;font-weight:600}
+.pw-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:20px;background:rgba(214,178,92,.12);border:1px solid rgba(214,178,92,.28);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#f0d78a}
+.pw-mine{display:flex;justify-content:center;gap:6px;margin-top:14px}
+.pw-mine .pw-im{width:62px;height:100px;border-radius:8px;box-shadow:0 0 0 1px rgba(255,255,255,.1)}
+.pw-offer{padding:16px 14px;border-radius:18px;border:1px solid rgba(214,178,92,.45);background:radial-gradient(120% 90% at 50% 0%,rgba(214,178,92,.12),rgba(214,178,92,.02) 60%),#0b0b12}
+`;
+
+function PwSheet({ restoreLabel, L, sit, ctx, pwPaint, pwSong, pwAi, onAiPlay, pxPro, pxPass, store, busy, msg, onBuyPro, onBuyPass, onClose, onKey, onCompare, onRestore, aiUntil, aiExpired }) {
+  const tx = PW_TX[L] || PW_TX.EN;
+  const T = (k, o) => { let v = tx[k]; if (v == null) v = PW_TX.EN[k] || ''; if (o) for (const x in o) v = v.split('{' + x + '}').join(o[x]); return v; };
+  const N = pwCounts();
+  const sk = (pwSong && pwSong.key) || 'none';
+  const [, setTick] = useState(0);
+  const qRef = useRef([]);
+  const scRef = useRef(null);
+  // the pictures: asked for while the page is drawn, painted one by one in the gaps (the top ones first)
+  const img = (id, spec) => {
+    const k = sk + '|' + id;
+    if (PW_IMG.has(k)) return PW_IMG.get(k) || null;
+    if (pwPaint && !qRef.current.some((j) => j.k === k)) qRef.current.push({ k, spec });
+    return null;
+  };
+  useEffect(() => {
+    let dead = false, tm = null;
+    for (const k of Array.from(PW_IMG.keys())) if (!k.startsWith(sk + '|')) PW_IMG.delete(k);   // another piece: its pictures go
+    qRef.current = qRef.current.filter((j) => j.k.startsWith(sk + '|'));
+    const step = () => {
+      if (dead) return;
+      const j = qRef.current.shift();
+      if (!j) { tm = setTimeout(step, 160); return; }
+      if (!PW_IMG.has(j.k)) { let u = null; try { u = pwPaint ? pwPaint(j.spec) : null; } catch (_) {} PW_IMG.set(j.k, u || ''); setTick((n) => n + 1); }
+      tm = setTimeout(step, 24);
+    };
+    tm = setTimeout(step, 90);
+    return () => { dead = true; clearTimeout(tm); };
+  }, [sk]);
+  const tileSpec = (k) => ({ st: k, w: 204, h: 272, pal: 'spectral' });
+  const fuSpec = (f, w, h) => Object.assign({ st: PW_FU[f].keys[0], fa: { keys: PW_FU[f].keys, phs: PW_FU[f].phs, fs: PW_FU[f].fs, rv: PW_FU[f].rv }, pal: PW_FU[f].pal }, { w, h });
+  // the big fusion, framed on a wall
+  const roomKey = sk + '|room';
+  const roomBusy = useRef(false);
+  const fuBig = img('fu:big', fuSpec('hp', 380, 615));
+  let room = PW_IMG.has(roomKey) ? (PW_IMG.get(roomKey) || null) : null;
+  if (!PW_IMG.has(roomKey) && fuBig && !roomBusy.current) {
+    roomBusy.current = true;
+    const bg = new Image(), art = new Image(); let n = 0;
+    const go = () => { if (++n < 2) return;
+      try { const c = document.createElement('canvas'); c.width = 860; c.height = 700; const x = c.getContext('2d');
+        x.drawImage(bg, 0, 0, 860, 700);
+        const X0 = 268, Y0 = 77, X1 = 592, Y1 = 492; x.fillStyle = '#eeeae2'; x.fillRect(X0, Y0, X1 - X0, Y1 - Y0);
+        const ah = Y1 - Y0 - 40, aw = Math.round(ah * art.width / art.height); x.drawImage(art, X0 + Math.round(((X1 - X0) - aw) / 2), Y0 + 20, aw, ah);
+        const g = x.createLinearGradient(0, Y0, 0, Y0 + 14); g.addColorStop(0, 'rgba(0,0,0,.28)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(X0, Y0, X1 - X0, 14);
+        PW_IMG.set(roomKey, c.toDataURL('image/jpeg', 0.85)); } catch (_) { PW_IMG.set(roomKey, ''); }
+      setTick((v) => v + 1); };
+    bg.onload = go; art.onload = go; bg.onerror = () => { PW_IMG.set(roomKey, ''); }; bg.src = '/paywall/room.webp'; art.src = fuBig;
+  }
+  const lock = (<span className="lk"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#f0d78a" strokeWidth="3" strokeLinecap="round"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg></span>);
+  const bars = (c, seed, n = 16) => { let x = seed; const out = []; for (let i = 0; i < n; i++) { x = (x * 9301 + 49297) % 233280; out.push(<i key={i} style={{ height: (30 + Math.round(x / 233280 * 70)) + '%', background: c }} />); } return <div className="pw-bars">{out}</div>; };
+  const modes = (
+    <div className="pw-modes">
+      <div><b>“ ” {T('m1')}</b>{T('m1s')}</div>
+      <div><b>▣ {T('m2')}</b>{T('m2s')}</div>
+      <div><b>☀ {T('m3')}</b>{T('m3s')}</div>
+      <div><b>♪ {T('m4')}</b>{T('m4s')}</div>
+    </div>);
+  const tiles = (
+    <div className="pw-mt">
+      <div className="t"><div className="qq">„{T('demoQ')}“</div><div className="lb">{T('m1')}<span>{T('m1s')}</span></div></div>
+      <div className="t"><img src="/samples/sample-seurat.jpg" alt="" /><div className="lb">{T('m2')}<span>{T('m2s')}</span></div></div>
+      <div className="t"><img src="/samples/sample-monet.jpg" alt="" /><div className="ov" /><div className="lb">{T('m3')}<span>{T('m3s')}</span></div></div>
+      <div className="t"><PwIm u={img("p:delaunay", tileSpec('delaunay'))}   style={{ width: '100%', height: '100%' }} />
+        <svg viewBox="0 0 100 30" preserveAspectRatio="none"><path d="M0 20 C10 5,20 5,30 15 S50 28,60 12 S80 2,100 14" fill="none" stroke="#f0d78a" strokeWidth="2.2" /><circle cx="30" cy="15" r="2.2" fill="#f0d78a" /><circle cx="60" cy="12" r="2.2" fill="#f0d78a" /><circle cx="85" cy="7" r="2.2" fill="#f0d78a" /></svg>
+        <div className="lb">{T('m4')}<span>{T('m4s')}</span></div></div>
+    </div>);
+  const toSec = () => { try { const el = scRef.current && scRef.current.querySelector('[data-pw-first]'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (_) {} };
+  const title = (pwSong && pwSong.title) || '';
+  const day = (ms) => pfFmtDay(ms, L);
+
+  // ── the top of the page
+  let hero = null;
+  if (sit === 'main' && ctx && ctx.k === 'painter' && ctx.a && PW_NAME[ctx.a]) {
+    const a = ctx.a, vn = _pwVN(a);
+    hero = (<div className="pw-ph">
+      <div className="pw-big" style={{ width: 236, height: 315 }}><PwIm u={img('pb:' + a, { st: a, w: 440, h: 587, pal: 'spectral' })}   style={{ width: '100%', height: '100%' }} /><div className="pw-cap">{(() => { const q = T('cap', { a: '\u0001' }).split('\u0001'); return <>{q[0]}<b>{PW_NAME[a]}</b>{q[1] || ''}</>; })()}</div></div>
+      <div className="pw-strip">{Array.from({ length: vn }, (_, i) => <PwIm u={img('v:' + a + ':' + i, { st: a, ph: i, w: 96, h: 128, pal: 'spectral' })} key={i}   cls={i ? '' : 'on'} />)}</div>
+      <div className="pw-hd" style={{ marginTop: 14 }}><div className="pw-k">{T('pK', { n: vn })}</div>
+        <h1 className="pw-h1" style={{ fontSize: 32 }}>{T('pH1', { a: PW_NAME[a] })}<em>{T('pH2', { n: PW_LOCK.length - (PW_LOCK.includes(a) ? 1 : 0) })}</em></h1>
+        <p className="pw-lead">{T('pLead')}</p></div>
+    </div>);
+  } else if (sit === 'main' && ctx && ctx.k === 'fusion') {
+    hero = (<div className="pw-ph">
+      <div className="pw-big" style={{ width: 190, height: 307 }}>{fuBig ? <img src={fuBig} alt="" /> : null}<div className="pw-cap"><b>Hokusai × Pollock</b> · {T('stG')}</div></div>
+      <div className="pw-who"><PwIm u={img("p:hokusai", tileSpec('hokusai'))}   /><i>×</i><PwIm u={img("p:pollock", tileSpec('pollock'))}   /></div>
+      <div className="pw-hd" style={{ marginTop: 14 }}><div className="pw-k">{T('fK')}</div>
+        <h1 className="pw-h1" style={{ fontSize: 32 }}>{T('fH1', { a: 'Hokusai', b: 'Pollock' })}<em>{T('fH2')}</em></h1>
+        <div className="pw-fs3"><button type="button" onClick={toSec}>{T('stA')}<small>{T('stAs')}</small></button><button type="button" onClick={toSec}>{T('stE')}<small>{T('stEs')}</small></button><button type="button" className="on" onClick={toSec}>{T('stG')}<small>{T('stGs')}</small></button></div>
+        <p className="pw-lead" style={{ fontSize: 14 }}>{T('fLead', { m: pwMil(L, N.fu) })}</p></div>
+    </div>);
+  } else if (sit === 'main') {
+    hero = (<>
+      <div className="pw-wall"><div className="rot">{PW_WALL.map((r, i) => (<div className="pw-row" key={i}>{r.map((k) => {
+        if (k.slice(0, 2) === 'F:') { const f = k.slice(2), F = PW_FU[f]; return (<div className="pw-t fu" key={k}><PwIm u={img('ft:' + f, fuSpec(f, 248, 272))}   style={{ width: '100%', height: '100%' }} /><span className="fb">{(tx.chFu || 'Fusion').toUpperCase()}</span><b>{F.keys.map((x) => PW_NAME[x]).join(' × ')}</b></div>); }
+        const own = PW_FREE.includes(k);
+        return (<div className={'pw-t' + (own ? ' own' : '')} key={k}><PwIm u={img('p:' + k, tileSpec(k))}   style={{ width: '100%', height: '100%' }} />{own ? null : lock}<b>{PW_NAME[k]}</b></div>); })}</div>))}</div></div>
+      <div className="pw-hd" style={{ marginTop: -66 }}>
+        <div className="pw-k">{T(pwSong && pwSong.img ? 'kImg' : 'kSong', { t: title })}</div>
+        <h1 className="pw-h1">{T('h1a')}<em>{T('h1b', { m: pwMil(L, N.fu) })}</em></h1>
+        <div className="pw-eq">
+          <div><span>Free</span><span>{T('rowFree')}</span><b>{N.free}</b></div>
+          <div className="p"><span>Pro</span><span>{T('rowPro')}</span><b>{N.solo}</b></div>
+          <div className="p bg"><span>Pro</span><span>{T('rowFu')}</span><b>{pwMilShort(L, N.fu)}</b></div>
+        </div>
+        <div className="pw-chips"><div className="pw-chip"><b>{T('chFu')}</b>{T('chFuS')}</div><div className="pw-chip"><b>{T('chJam')}</b>{T('chJamS')}</div><div className="pw-chip"><b>A3</b>{T('chA3S')}</div></div>
+        <button type="button" className="pw-more" onClick={toSec}>{T('more')}</button>
+      </div>
+    </>);
+  } else if (sit === 'ai') {
+    const has = !!(pwAi && pwAi.has);
+    hero = (<div className="pw-ph">
+      <div className="pw-k" style={{ marginBottom: 12 }}>{T('aiK')}</div>
+      {has ? (<div className="pw-aic"><PwIm u={img("ai:cur", { st: pwAi.st, w: 380, h: 615 })}   style={{ width: '100%', height: '100%' }} />
+        <div className="q"><small>{pwAi.img ? T('aiFromImg') : T('aiWrote')}</small><span>„{pwAi.quote}“</span></div>
+        <button type="button" className="pw-pl" onClick={() => onAiPlay && onAiPlay()}><i>▶</i><div>{T('aiMade')}</div>{bars('#f0d78a', 7, 7)}</button></div>)
+        : tiles}
+      <div className="pw-hd" style={{ marginTop: 18 }}>
+        <h1 className="pw-h1" style={{ fontSize: 30 }}>{has ? T(pwAi.img ? 'aiH1i' : 'aiH1') : T('aiH1n')}<em>{T('aiH2')}</em></h1>
+        <div className="pw-steps"><div><b>1</b><span><em>Pro</em>{pxPro} · {T('forGood')}<br /><small>{T('s1s')}</small></span></div><div className="ar">→</div><div><b>2</b><span><em>✦ AI Pass</em>{pxPass} · {T('m12')}<br /><small>{T('s2s')}</small></span></div></div>
+        <p className="pw-lead" style={{ fontSize: 13.5 }}>{T('aiLead')}</p>
+      </div></div>);
+  } else if (sit === 'pass') {
+    hero = (<div className="pw-ph"><div className="pw-hd"><span className="pw-badge">{T('haveK')}</span>
+      <h1 className="pw-h1" style={{ marginTop: 14 }}>{T('passH1')}<em>{T('passH2')}</em></h1></div>
+      {tiles}
+      <div className="pw-facts"><div><span><b>{T('f1')}</b>{T('f1s')}</span></div><div><span>{T('f2')}<b>{T('f2s')}</b></span></div><div><span>{T('f3')}</span></div></div>
+    </div>);
+  } else if (sit === 'renew') {
+    const now = Date.now(), run = !!(aiUntil && aiUntil > now && !aiExpired), left = run ? Math.max(1, Math.ceil((aiUntil - now) / 864e5)) : 0;
+    const next = (run ? aiUntil : now) + 365 * 864e5;
+    hero = (<div className="pw-ph"><div className="pw-hd">{run ? <span className="pw-badge">{T('renK', { d: day(aiUntil) })}</span> : null}
+      <h1 className="pw-h1" style={{ marginTop: 14 }}>{!run ? T('renEnd') : left <= 30 ? T('renSoon', { n: left }) : T('renRun', { d: day(aiUntil) })}<em>{T('renH2')}</em></h1>
+      <div className="pw-mine">{['p:hokusai', 'p:delaunay', 'p:kandinsky', 'p:thomas'].map((id) => <PwIm u={img(id, tileSpec(id.slice(2)))} key={id}   />)}</div></div>
+      <div className="pw-facts"><div><span>{T('rf1')}<b>{T('rf1b')}</b>{T('rf1s')}</span></div>
+        <div><span>{run ? <>{T('rf2')}<b>{T('rf2b')}</b>{T('rf2s', { d: day(next) })}</> : T('rf2e', { d: day(next) })}</span></div>
+        <div><span>{T('rf3')}<b>{T('rf3b')}</b></span></div><div><span>{T('rf4')}</span></div></div>
+      <button type="button" className="pw-later" onClick={onClose}>{T('later')}</button>
+    </div>);
+  } else if (sit === 'done') {
+    hero = (<div className="pw-ph"><div className="pw-hd"><span className="pw-badge">{T('doneK')}</span>
+      <h1 className="pw-h1" style={{ marginTop: 14 }}>{T('doneH1')}<em>{T('doneH2')}</em></h1>
+      <p className="pw-lead">{T('doneLead')}</p>
+      <div className="pw-mine" style={{ marginTop: 12 }}><PwIm u={img("p:hokusai", tileSpec('hokusai'))}   /><PwIm u={img("p:delaunay", tileSpec('delaunay'))}   /><div className="pw-im" style={{ width: 62, height: 100, borderRadius: 8 }}>{fuBig ? <img src={fuBig} alt="" /> : null}</div><PwIm u={img("p:miro", tileSpec('miro'))}   /><PwIm u={img("p:lichtenstein", tileSpec('lichtenstein'))}   /></div></div>
+      <div className="pw-sec" style={{ paddingTop: 22 }}><div className="pw-offer"><div className="pw-sh2"><h2><span style={{ color: '#f0d78a' }}>✦</span> {T('offH')}</h2></div>
+        <p className="pw-sp">{T('offS')}</p>{modes}</div></div>
+      <button type="button" className="pw-later" onClick={onClose}>{T('laterPaint')}</button>
+    </div>);
+  }
+
+  // ── what Pro gives, under the top (the general page, and after the AI's two steps)
+  const showSecs = sit === 'main' || sit === 'ai';
+  const lockedC = Object.keys(PW_CN).filter((k) => !(typeof FREE_COMPOSER_KEYS !== 'undefined' ? FREE_COMPOSER_KEYS : ['chopin', 'satie', 'gershwin']).includes(k));
+  const freeC = (typeof FREE_COMPOSER_KEYS !== 'undefined' ? FREE_COMPOSER_KEYS : ['chopin', 'satie', 'gershwin']).map((k) => PW_CN[k] || k).join(' · ');
+  const dots = []; for (const k of PW_FREE.concat(PW_LOCK)) { const n = _pwVN(k), cs = []; for (let i = 0; i < 8; i++) cs.push(<i key={i} className={i >= n ? 'no' : (PW_FREE.includes(k) && i < 2) ? 'on' : 'pro'} />); dots.push(<div className="pw-dc" key={k}>{cs}</div>); }
+  const secs = showSecs ? (<>
+    <div className="pw-sec" data-pw-first="1"><div className="pw-sh2"><h2>{T('fuH')}</h2></div>
+      <p className="pw-sp">{T('fuS')}</p>
+      <div className="pw-fu"><div className="pr"><div><PwIm u={img("p:hokusai", tileSpec('hokusai'))}   />Hokusai</div><div className="pl">+</div><div><PwIm u={img("p:pollock", tileSpec('pollock'))}   />Pollock</div></div>
+        <div className="res">{fuBig ? <img src={fuBig} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} /> : null}</div></div>
+      <p className="pw-sp" style={{ marginTop: 16 }}>{T('fuStyles')}</p>
+      <div className="pw-st3">{[['A', 'stA', 'stAs'], ['E', 'stE', 'stEs'], ['G', 'stG', 'stGs']].map(([f, a, b]) => (
+        <div key={f}><PwIm u={img('fs:' + f, { st: 'hokusai', fa: { keys: ['hokusai', 'pollock'], phs: [1, 0], fs: f, rv: 7 }, pal: 'kontra', w: 240, h: 320 })}   />{T(a)}<small>{T(b)}</small></div>))}</div>
+      <div className="pw-bign"><b>{pwFmt(L, N.fu)}</b><span>{T('bigN')}</span></div></div>
+    <div className="pw-sec"><div className="pw-sh2"><h2>{T('jamH')}</h2></div>
+      <p className="pw-sp">{T('jamS')}</p>
+      <div className="pw-jam"><div className="ph2"><img src="/samples/sample-klimt.jpg" alt="" /><span>{T('photo')}</span></div>
+        <div className="cs"><div className="c">J. S. Bach{bars('#f0d78a', 3)}</div><div className="c">Satie{bars('#a97ff5', 11)}</div><div className="c">Hisaishi{bars('#f06aa6', 29)}</div><div className="c">Philip Glass{bars('#5fc3e4', 47)}</div></div></div>
+      <div className="pw-cmp">{lockedC.map((k) => <span key={k}>{PW_CN[k]}</span>)}<span className="f">{T('haveC', { x: freeC })}</span></div></div>
+    <div className="pw-sec"><div className="pw-sh2"><h2>{T('wallH')}</h2></div>
+      <p className="pw-sp">{T('wallS')}</p>
+      <div className="pw-room">{room ? <img src={room} alt="" /> : null}<div className="pw-cap"><b>Hokusai × Pollock</b> · A3</div></div></div>
+    <div className="pw-sec"><div className="pw-sh2"><span className="n">+{PW_LOCK.length}</span><h2>{T('pntH')}</h2></div>
+      <p className="pw-sp">{T('pntS')}</p>
+      <div className="pw-g5">{PW_GRID.map((k) => (<div key={k}><PwIm u={img('p:' + k, tileSpec(k))}   style={{ width: '100%', height: '100%' }} /><b>{PW_NAME[k]}</b></div>))}</div></div>
+    <div className="pw-sec"><div className="pw-sh2"><span className="n">7–8</span><h2>{T('varH')}</h2></div>
+      <p className="pw-sp">{T('varS', { a: 'Kandinsky' })}</p>
+      <div className="pw-var">{Array.from({ length: Math.min(8, _pwVN('kandinsky')) }, (_, i) => <PwIm u={img('v:kandinsky:' + i, { st: 'kandinsky', ph: i, w: 180, h: 240, pal: 'spectral' })} key={i}   />)}</div>
+      <div className="pw-dots"><div className="pw-dg">{dots}</div><div className="pw-dl"><span>{T('dotsFree', { n: N.free })}</span><span className="g">Pro <b>{N.solo}</b></span></div></div></div>
+    <div className="pw-sec"><div className="pw-sh2"><h2>{T('palH')}</h2></div>
+      <p className="pw-sp">{T('palS')}</p>
+      <div className="pw-pal">{['#e8473c', '#f07a3a', '#f2b33d', '#e7d84a', '#8fcf4f', '#3fae6a', '#3cb2b0', '#3d8fd6', '#4a5fd0', '#7c4fd0', '#b54bc4', '#d9467e'].map((c) => <i key={c} style={{ background: c }} />)}</div></div>
+    <div className="pw-price"><div className="pw-k">{T('all')}</div><div className="pw-amt">{pxPro}</div><div className="pw-once">{T('once')}</div>
+      <p className="pw-why">{T('why')}</p>
+      <div className="pw-tr"><div><b>{T('t1')}</b>{T('t1s')}</div>
+        {store ? <div><b>{T(store === 'google' ? 't2g' : 't2a')}</b>{T('t2s')}</div> : <div><b>{T('t2w')}</b>{T('t2ws')}</div>}
+        <div><b>{T('t3')}</b>{T('t3s')}</div><div><b>{T('t4')}</b>{T('t4s')}</div></div></div>
+    <div className="pw-sec"><div className="pw-sh2"><h2><span style={{ color: '#f0d78a' }}>✦</span> {T('addH')}</h2></div>
+      <p className="pw-sp">{T('addS', { p: pxPass })}</p>
+      <div className="pw-demo"><div><small>{T('write')}</small><q>{T('demoQ')}</q><div className="ar">{T('aiComp')}</div><div className="pw-pl"><i>▶</i><b style={{ fontSize: 11 }}>0:48</b>{bars('#f0d78a', 5, 12)}</div><div className="ar">{T('aiPaint')}</div></div>
+        <PwIm u={img("p:monet", { st: 'monet', w: 200, h: 324, pal: 'spectral' })}   /></div>
+      {modes}</div>
+    <div className="pw-foot">{onKey ? <button type="button" onClick={onKey}>{T('haveKey')}</button> : null}·<button type="button" onClick={onCompare}>{T('cmp')}</button></div>
+  </>) : null;
+
+  // ── the gold button
+  let cta = null;
+  if (sit === 'main' || sit === 'ai') cta = { b: T('ctaPro'), s: T('ctaProS', { p: pxPro }), go: onBuyPro, sub: sit === 'ai' ? T('subAi') : T(store === 'google' ? 'subG' : store ? 'subA' : 'subW') };
+  else if (sit === 'pass' || sit === 'done') cta = { b: T('ctaPass'), s: T('ctaPassS', { p: pxPass }), go: onBuyPass, sub: T(store === 'google' ? 'subG' : store ? 'subA' : 'subW') };
+  else if (sit === 'renew') { const run = !!(aiUntil && aiUntil > Date.now() && !aiExpired); cta = { b: T('ctaRen'), s: T('ctaRenS', { p: pxPass, d: day((run ? aiUntil : Date.now()) + 365 * 864e5) }), go: onBuyPass, sub: T(store === 'google' ? 'subG' : store ? 'subA' : 'subW') }; }
+  const topLink = store ? (onRestore ? <button type="button" className="pw-rl" onClick={onRestore}>{restoreLabel || 'Restore purchases'}</button> : null) : (onKey && (sit === 'main' || sit === 'ai') ? <button type="button" className="pw-rl" onClick={onKey}>{T('haveKey')}</button> : null);
+
+  return (
+    <div className="pw-ov" onClick={(e) => { if (e.target === e.currentTarget) onClose && onClose(); }}>
+      <style>{PW_CSS}</style>
+      <div className="pw-sh" role="dialog" aria-modal="true">
+        <div className="pw-sc" ref={scRef}>{hero}{secs}</div>
+        <div className="pw-top"><button type="button" className="pw-x" aria-label="Close" onClick={onClose}>✕</button>{topLink}</div>
+        {cta && (<div className="pw-cta">
+          {msg ? <p className="pw-msg">{msg}</p> : null}
+          <button type="button" className="pw-btn" disabled={!!busy} onClick={() => cta.go && cta.go()}><b>{cta.b}</b><span>{cta.s}</span></button>
+          <div className="pw-sub">{cta.sub}</div>
+        </div>)}
+      </div>
+    </div>
+  );
+}
+
 // ─── ProPaywall — the modal ────────────────────────────────────────────────────
 // Props: { t, reason, onClose, onActivated, openCheckout, activateLicense, trialLeft }
-function ProPaywall({ t, reason, proStatus, onClose, onActivated, openCheckout, activateLicense, trialLeft, readScale = 1, isDesktop = false, aiUntil = null, aiExpired = false, lang = 'EN', refundUntil = null, licenseKey = null, onRefunded = null }) {
+function ProPaywall({ t, reason, proStatus, onClose, onActivated, openCheckout, activateLicense, trialLeft, readScale = 1, isDesktop = false, aiUntil = null, aiExpired = false, lang = 'EN', refundUntil = null, licenseKey = null, onRefunded = null, ctx = null, pwPaint = null, pwSong = null, pwAi = null, onAiPlay = null }) {
   // reason 'upgraded' = back from a confirmed Pro → Pro AI upgrade: open straight
   // on the success note and close by itself.
   const [view, setView] = useState(reason === 'upgraded' ? 'success' : reason === 'refund' ? 'refund' : 'intro'); // 'intro'|'key'|'about'|'success'
@@ -930,14 +1604,26 @@ function ProPaywall({ t, reason, proStatus, onClose, onActivated, openCheckout, 
   // The iOS app: a purchase answers here (on the web the checkout leaves the page and comes back).
   const [buyBusy, setBuyBusy] = useState(false);
   const [buyMsg, setBuyMsg] = useState('');
-  const done = () => { setView('success'); if (onActivated) onActivated(); setTimeout(() => onClose && onClose(), 1500); };
-  const buy = async (tier) => {
-    if (!PF_STORE) return openCheckout(tier);
+  const [okKind, setOkKind] = useState(reason === 'upgraded' ? 'pass' : 'pro');   // what the success note speaks of
+  const done = (kind) => { setOkKind(kind || 'pro'); setView('success'); if (onActivated) onActivated(); setTimeout(() => onClose && onClose(), 1700); };
+  // Pro bought in the store app: the page turns to "Pro is yours" and offers the AI Pass once (it closes by itself only after that)
+  const buyPro = async () => {
+    if (!PF_STORE) return openCheckout('pro');   // the web: Paddle's window; the key comes by e-mail
     if (buyBusy) return;
     setBuyBusy(true); setBuyMsg('');
-    const r = await openCheckout(tier);
+    const r = await openCheckout('pro');
     setBuyBusy(false);
-    if (r && r.ok) done();
+    if (r && r.ok) { setView('proDone'); if (onActivated) onActivated(); }
+    else if (!(r && r.cancelled)) setBuyMsg(tr('iosBuyFail', 'The purchase could not be completed. Please try again.') + _pfIosWhy(r));
+  };
+  // the AI Pass — only ever on a key that has Pro (12 months; a further year is added at the end)
+  const buyPass = async () => {
+    if (!PF_STORE) return openCheckout(upTier);
+    if (buyBusy) return;
+    setBuyBusy(true); setBuyMsg('');
+    const r = await openCheckout('upgrade');
+    setBuyBusy(false);
+    if (r && r.ok) done('pass');
     else if (!(r && r.cancelled)) setBuyMsg(tr('iosBuyFail', 'The purchase could not be completed. Please try again.') + _pfIosWhy(r));
   };
   const restore = async () => {
@@ -953,7 +1639,7 @@ function ProPaywall({ t, reason, proStatus, onClose, onActivated, openCheckout, 
     setBusy(true); setErrMsg('');
     const r = await activateLicense(keyInput);
     setBusy(false);
-    if (r.ok) { setView('success'); if (onActivated) onActivated(); setTimeout(() => onClose && onClose(), 1500); }
+    if (r.ok) { if (r.tier === 'pro') { setView('proDone'); if (onActivated) onActivated(); } else done('pro'); }
     else { setErrMsg(tr('proInvalidKey', 'This key is not valid. Check your email for the correct key.')); }
   };
 
@@ -994,130 +1680,17 @@ function ProPaywall({ t, reason, proStatus, onClose, onActivated, openCheckout, 
     cursor: 'pointer', fontFamily: 'inherit',
   };
 
-  // ─── Tier card styles (paywall two-tier layout) ──────────────────────────
-  // Each tier renders as a card with title + price + value bullets + CTA.
-  // The "recommended" variant has a brighter gold border + RECOMMENDED ribbon,
-  // used for Pro AI when reason === 'ai_trial' (user just hit the AI wall).
-  const tierCard = {
-    position: 'relative',
-    border: '1px solid rgba(255,255,255,.08)',
-    borderRadius: 20, padding: '18px 16px 16px',
-    background: 'rgba(255,255,255,.04)',
-    marginBottom: 12,
-  };
-  const tierCardHighlight = Object.assign({}, tierCard, {
-    border: `1px solid ${GOLD}`,
-    background: 'rgba(201,168,76,.05)',
-    boxShadow: `0 0 0 1px rgba(201,168,76,.25), 0 6px 22px rgba(201,168,76,.10)`,
-  });
-  const tierTitle = {
-    fontSize: (.8*readScale)+'rem', fontWeight: 700, color: '#f5f5f5',
-    margin: '0 0 4px', letterSpacing: '.01em',
-  };
-  const tierPrice = {
-    fontSize: (.7*readScale)+'rem', color: GOLD, margin: '0 0 14px',
-    letterSpacing: '.01em', fontWeight: 500, display: 'flex', alignItems: 'baseline', flexWrap: 'wrap', gap: '2px 8px',
-  };
-  const tierValueRow = {
-    display: 'flex', alignItems: 'flex-start', gap: 10,
-    margin: '0 0 8px', fontSize: (.64*readScale)+'rem', lineHeight: 1.4,
-    color: 'rgba(242,238,232,.82)',
-  };
-  const tierCheck = {
-    color: GOLD, fontSize: 11, fontWeight: 800, flexShrink: 0, marginTop: 0, width: 20, height: 20, borderRadius: '50%',
-    background: 'rgba(255,255,255,.08)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-  };
-  const recommendedBadge = {
-    position: 'absolute', top: -10, right: 12,
-    background: GOLD, color: '#0a0a12',
-    fontSize: (.52*readScale)+'rem', fontWeight: 700,
-    letterSpacing: '.02em', padding: '4px 10px',
-    borderRadius: 10,
-  };
-
-  // Inline tier card renderer — used twice (intro view + about view).
-  // `tierKey` ∈ 'pro' | 'pro_ai'. `recommended` adds the highlight ribbon +
-  // bright border. Pro AI tier uses the purple AI accent throughout (matches
-  // the in-app AI feature colour); Pro stays in the gold brand colour.
-  const renderTierCard = (tierKey, recommended) => {
-    const isUp = tierKey === 'upgrade';
-    const isAI = tierKey === 'pro_ai' || isUp;
-    // Per-tier accent palette — applied to border highlight, glow, check
-    // marks, price line, RECOMMENDED ribbon, and the CTA button. Pro = gold;
-    // Pro AI = purple (in-app AI accent).
-    const accent       = isAI ? AI_PURPLE        : GOLD;
-    const accentBorder = isAI ? AI_PURPLE_BORDER : 'rgba(201,168,76,.45)';
-    const accentGlow   = isAI ? AI_PURPLE_GLOW   : 'rgba(201,168,76,.25)';
-    const accentBg     = isAI ? AI_PURPLE_BG     : 'rgba(201,168,76,.05)';
-    const accentDim    = isAI ? 'rgba(220,150,255,.25)' : 'rgba(201,168,76,.25)';
-    const cardStyle = recommended
-      ? Object.assign({}, tierCard, {
-          border: `1px solid ${accent}`,
-          background: accentBg,
-          boxShadow: `0 0 0 1px ${accentGlow}, 0 6px 22px ${accentGlow}`,
-        })
-      : Object.assign({}, tierCard, { border: `1px solid ${accentDim}` });
-    const title = isAI
-      ? tr('proAiTierTitle', 'Paintiano Pro AI')
-      : tr('proTierTitle', 'Paintiano Pro');
-    const priceLine = isUp
-      ? tr('proUpgradePrice', '€10 · AI for 12 months')
-      : isAI
-        ? tr('proAiTierPrice', '€19.99 · Pro for life + AI for 12 months')
-        : tr('proTierPrice',   '€9.99 · once, yours for life');
-    const values = isAI ? [
-      isUp ? ['proUpgradeValueAll', 'Your Pro stays, plus:'] : ['proAiValueAll', 'Everything in Pro, plus:'],
-      ['proAiValueText',  'AI composition from text moods'],
-      ['proAiValueImage', 'AI composition from your images'],
-      ['proAiValueAtmo',  'AI atmospheric tinting'],
-      ['proAiValueCompose','AI compose — a new piece written from your picture'],
-      ['proAiValueMelody', 'AI melody — a line sung over your picture'],
-      ['proAiValueFair',  'Up to 30 AI pieces & melodies a day, 500 over the 12 months · fair use'],
-      ['proAiValuePass',  'After 12 months Pro stays yours. Another year of AI is €10 — nothing renews by itself'],
-    ] : [
-      ['proValueArtists', '24 artists (free has 9)'],
-      ['proValueTypes',   '6–9 paint types per artist (free has 2)'],
-      ['proValueComposers','All 15 composers — picture recomposition (free has 3)'],
-      ['proValueDaily',    'Free gets one extra artist and composer a day — Pro has them all, always'],
-      ['proValuePalette', 'Custom palette — set your own 12 colours'],
-      ['proValueDpi',     'A3 print exports, no watermark'],
-      ['proValueLife',    'Lifetime access'],
-    ];
-    // Tier-coloured button styles. Recommended = filled (primary CTA);
-    // non-recommended = outline (secondary).
-    const ctaBtn = { width: '100%', border: 'none', padding: '14px 12px', borderRadius: 24,
-      background: isAI ? 'linear-gradient(135deg,#d8b4ff,#8c5cff)' : 'linear-gradient(135deg,#f0d78a,#c9a84c)',
-      color: isAI ? '#fff' : '#1a1408', fontSize: (.74*readScale)+'rem', fontWeight: 700, letterSpacing: '.01em',
-      cursor: 'pointer', fontFamily: 'inherit', marginBottom: 0,
-      boxShadow: recommended ? ('0 10px 28px ' + (isAI ? 'rgba(140,92,255,.4)' : 'rgba(201,168,76,.35)')) : 'none' };
-    return (
-      <div style={cardStyle}>
-        {recommended && !isUp && (
-          <span style={Object.assign({}, recommendedBadge, { background: accent })}>{tr('proRecommended', 'Recommended')}</span>
-        )}
-        <p style={tierTitle}>{title}</p>
-        <p style={Object.assign({}, tierPrice, { color: accent })}>{(() => { const i = priceLine.indexOf(' · '); if (i < 0) return priceLine; return [
-          <span key="p" style={{ fontSize: (1.3*readScale)+'rem', fontWeight: 800, letterSpacing: '-.01em', lineHeight: 1.1 }}>{priceLine.slice(0, i)}</span>,
-          <span key="w" style={{ fontSize: (.6*readScale)+'rem', fontWeight: 600, color: 'rgba(242,238,232,.6)' }}>{priceLine.slice(i + 3)}</span>,
-        ]; })()}</p>
-        <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 14px' }}>
-          {values.map(([k, fb], i) => (
-            <li key={i} style={tierValueRow}>
-              <span style={Object.assign({}, tierCheck, { color: accent })}>✓</span>
-              <span>{tr(k, fb)}</span>
-            </li>
-          ))}
-        </ul>
-        <button style={Object.assign({}, ctaBtn, buyBusy ? { opacity: .55 } : null)} disabled={buyBusy} onClick={() => buy(tierKey)}>
-          {isUp
-            ? ((renew || aiExpired) ? tr('proRenewCta', 'Add 12 months of AI') : tr('proUpgradeCta', 'Get the AI pass'))
-            : isAI
-              ? tr('proAiGetCta', 'Get Pro AI')
-              : tr('proGetCta', 'Get Pro')}
-        </button>
-      </div>
-    );
-  };
+  // The page itself (Dec 2026): one scrolling sheet, its top made for what opened it (see PwSheet). The key entry,
+  // the Free/Pro comparison, the refund and the short notes keep the small card below.
+  if (view === 'intro' || view === 'proDone') {
+    const sit = view === 'proDone' ? 'done' : (renew || (proStatus === 'pro' && aiExpired)) ? 'renew' : upgradeOnly ? 'pass' : reason === 'ai_trial' ? 'ai' : 'main';
+    const m = PF_PX.map || {};
+    return (<PwSheet L={PW_TX[lang] ? lang : 'EN'} sit={sit} ctx={ctx} pwPaint={pwPaint} pwSong={pwSong} pwAi={pwAi} onAiPlay={onAiPlay}
+      pxPro={m.pro || pwEur(lang)} pxPass={m.up || pwEur(lang)} store={PF_AND ? 'google' : PF_IOS ? 'apple' : null}
+      busy={buyBusy} msg={PF_STORE ? buyMsg : ''} onBuyPro={buyPro} onBuyPass={buyPass} onClose={onClose}
+      onKey={() => setView('key')} onCompare={() => setView('about')} onRestore={PF_STORE ? restore : null} restoreLabel={tr('iosRestore', 'Restore purchases')}
+      aiUntil={aiUntil} aiExpired={aiExpired} />);
+  }
 
   return (
     <div style={overlay} onClick={(e) => { if (e.target === e.currentTarget) onClose && onClose(); }}>
@@ -1133,103 +1706,6 @@ function ProPaywall({ t, reason, proStatus, onClose, onActivated, openCheckout, 
         }}>×</button>
       )}
       <div style={view === 'about' ? cardWide : card}>
-        {view === 'intro' && (
-          <>
-            <div style={{ textAlign: 'center', marginBottom: 14 }}>
-              <div style={{
-                display: 'inline-flex', width: 64, height: 64, borderRadius: '50%',
-                alignItems: 'center', justifyContent: 'center',
-                background: 'linear-gradient(135deg,#f0d78a,#8c5cff)', color: '#fff', fontSize: 28,
-                boxShadow: '0 10px 30px rgba(140,92,255,.35)',
-              }}>✦</div>
-            </div>
-            <p style={{ fontSize: (1.05*readScale)+'rem', fontWeight: 800, textAlign: 'center', margin: '0 0 6px', lineHeight: 1.2 }}>
-              {(renew || (upgradeOnly && aiExpired))
-                ? tr('proPaywallTitleRenew', 'Another year of AI')
-                : upgradeOnly
-                ? tr('proPaywallTitleUpgrade', 'Add AI composition')
-                : reason === 'ai_trial'
-                  ? tr('proPaywallTitleAi', 'You’ve used your free AI compositions')
-                  : tr('proPaywallTitle', 'Unlock the full Paintiano')}
-            </p>
-            <p style={{ fontSize: (.66*readScale)+'rem', color: 'rgba(242,238,232,.66)', textAlign: 'center', margin: '0 0 18px', lineHeight: 1.45 }}>
-              {renew ? tr('proPaywallSubRenew', 'Your AI pass runs until {d}. The new year is added at the end.').replace('{d}', pfFmtDay(aiUntil, lang))
-                : (upgradeOnly && aiExpired) ? tr('proPaywallSubExpired', 'Your AI pass has ended. Pro stays yours.')
-                : upgradeOnly ? tr('proPaywallSubUpgrade', 'You already have every style.') : tr('proPaywallSubtitle', 'Pay once. Keep forever.')}
-            </p>
-            {/* a Pro owner already has a key — the key entry stays in "Learn more" */}
-            {!upgradeOnly && (
-              <button
-                onClick={() => setView('key')}
-                style={{
-                  width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  gap: 8, background: 'rgba(255,255,255,.06)', color: '#f2eee8',
-                  border: '1px solid rgba(255,255,255,.12)', borderRadius: 22, padding: '11px 14px',
-                  margin: '0 0 16px', fontSize: (.66*readScale)+'rem', fontWeight: 600,
-                  letterSpacing: '.01em', cursor: 'pointer', fontFamily: 'inherit',
-                }}>
-                <span aria-hidden="true" style={{ fontSize: (.82*readScale)+'rem', lineHeight: 1 }}>🔑</span>
-                {tr('proHaveKey', 'I already have a key')}
-              </button>
-            )}
-            {PF_STORE && buyMsg && (   /* above the cards: under them it was out of sight */
-              <p ref={(el) => { if (el) { try { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (_) {} } }}
-                style={{ color: '#f0b48a', fontSize: (.66*readScale)+'rem', textAlign: 'center', margin: '0 0 12px', padding: '10px 12px', lineHeight: 1.4, borderRadius: 12, border: '1px solid rgba(240,180,138,.35)', background: 'rgba(240,180,138,.08)' }}>{buyMsg}</p>
-            )}
-            {PRO_CFG.checkoutDisabled ? (
-              <>
-                <div style={{...btnGold, opacity:.45, cursor:'default', pointerEvents:'none', display:'flex', flexDirection:'column', gap:2, padding:'14px 18px'}}>
-                  <span>{tr('proComingSoon', 'Checkout returns in a few days')}</span>
-                  <span style={{fontSize:(.6*readScale)+'rem', fontWeight:400, opacity:.75, letterSpacing:'.02em'}}>
-                    {tr('proCheckoutMoving', 'we\u2019re switching payment providers')}
-                  </span>
-                </div>
-                <p style={{ color: GOLD, fontSize: (.58*readScale)+'rem', textAlign: 'center', margin: '0 0 10px', letterSpacing: '.04em', opacity: .65 }}>
-                  {tr('proBackOnlineSoon', 'one payment · yours for life')}
-                </p>
-              </>
-            ) : (
-              <>
-                {/* Two tier cards, ordered by what brought the user here.
-                    ai_trial → Pro AI on top with "Recommended" ribbon, Pro below.
-                    settings → Pro on top (cheaper, sufficient for most non-AI needs), Pro AI below. */}
-                {upgradeOnly ? (
-                  renderTierCard(upTier, true)
-                ) : reason === 'ai_trial' ? (
-                  renderTierCard('pro_ai', true)   /* AI: Pro does not help — Pro AI only */
-                ) : (
-                  <>
-                    {renderTierCard('pro', false)}
-                    {renderTierCard('pro_ai', false)}
-                  </>
-                )}
-                <p style={{ color: 'rgba(242,238,232,.5)', fontSize: (.58*readScale)+'rem', textAlign: 'center', margin: '0 0 14px' }}>
-                  {tr('proSupportLine', 'You\u2019re also keeping a solo art project independent.')}
-                </p>
-              </>
-            )}
-            <p style={{ textAlign: 'center', margin: '10px 0 0' }}>
-              <span onClick={() => setView('about')} role="button" tabIndex={0}
-                onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setView('about'); } }}
-                style={{ color: 'rgba(242,238,232,.75)', fontSize: (.62*readScale)+'rem', fontWeight: 600, cursor: 'pointer', textDecoration: 'underline', textUnderlineOffset: 3 }}>
-                {tr('proLearnMore', 'Learn more about Pro')} →
-              </span>
-            </p>
-            {PF_STORE && (
-              <p style={{ textAlign: 'center', margin: '10px 0 0' }}>
-                <span onClick={restore} role="button" tabIndex={0}
-                  onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); restore(); } }}
-                  style={{ color: 'rgba(242,238,232,.6)', fontSize: (.6*readScale)+'rem', cursor: 'pointer', textDecoration: 'underline', textUnderlineOffset: 3, opacity: buyBusy ? .5 : 1 }}>
-                  {tr('iosRestore', 'Restore purchases')}
-                </span>
-              </p>
-            )}
-            <p style={{ color: '#555', fontSize: (.55*readScale)+'rem', textAlign: 'center', margin: '12px 0 0', letterSpacing: '.04em' }}>
-              {tr('proPaywallFooter', 'One-time payment · No subscription · VAT included')}
-            </p>
-          </>
-        )}
-
         {view === 'key' && (
           <>
             <p style={{ fontSize: (.85*readScale)+'rem', fontWeight: 600, margin: '0 0 14px' }}>
@@ -1342,8 +1818,8 @@ function ProPaywall({ t, reason, proStatus, onClose, onActivated, openCheckout, 
                     <tr>
                       <th style={Object.assign({}, cellSty, { textAlign: 'left' })}></th>
                       <th style={Object.assign({}, cellSty, { color: FREE_FG, fontWeight: 500 })}>{pfPx('€0')}</th>
-                      <th style={Object.assign({}, cellSty, { color: GOLD, fontWeight: 600, background: GOLD_BG })}>{pfPx('€9.99')}</th>
-                      <th style={Object.assign({}, cellSty, { color: AI_PURPLE, fontWeight: 600, background: PURPLE_BG })}>{pfPx('€19.99')}</th>
+                      <th style={Object.assign({}, cellSty, { color: GOLD, fontWeight: 600, background: GOLD_BG })}>{(PF_PX.map && PF_PX.map.pro) || pwEur(lang)}</th>
+                      <th style={Object.assign({}, cellSty, { color: AI_PURPLE, fontWeight: 600, background: PURPLE_BG })}>{((PF_PX.map && PF_PX.map.pro) || pwEur(lang)) + ' + ' + ((PF_PX.map && PF_PX.map.up) || pwEur(lang))}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -1378,7 +1854,7 @@ function ProPaywall({ t, reason, proStatus, onClose, onActivated, openCheckout, 
               {[
                 ['proAboutHowFree1', 'Eight artists are unlocked from day one. Each unlocked artist has a Pro partner — tap them to see who it is, but only Pro paints with that partner.'],
                 ['proAboutHowFree2', 'Custom palette shows the default 12 colours; editing your own colours is Pro.'],
-                ['proAboutHowFree3', 'Each AI feature (✦) has 1 free try — text mood, Mood-from-image, AI Compose; Atmosphere + Melody share two — then Pro AI gives you up to 30 pieces & melodies a day. Exports always carry a watermark on Free.'],
+                ['proAboutHowFree3', 'Each AI feature (✦) has 1 free try — text mood, Mood-from-image, AI Compose; Atmosphere + Melody share two — then the AI Pass gives you up to 30 pieces & melodies a day. Exports always carry a watermark on Free.'],
               ].map(([k, fb], i) => (
                 <li key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 10, margin: '0 0 11px', fontSize: (.68*readScale)+'rem', lineHeight: 1.5, color: '#cccccc' }}>
                   <span style={{ color: GOLD, flexShrink: 0, marginTop: 1, fontSize: (.7*readScale)+'rem' }}>·</span>
@@ -1392,7 +1868,7 @@ function ProPaywall({ t, reason, proStatus, onClose, onActivated, openCheckout, 
                 two-tier upgrade path. Sets expectations: no subscriptions,
                 no cloud, license is one-device-at-a-time. */}
             <p style={{ fontSize: (.66*readScale)+'rem', color: GOLD, letterSpacing: '.18em', textTransform: 'uppercase', margin: '0 0 10px', opacity: .8 }}>
-              {tr('proAboutHonestTitle3', 'Honest about Pro and Pro AI')}
+              {tr('proAboutHonestTitle3', 'Honest about Pro and the AI Pass')}
             </p>
             <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 22px' }}>
               {[
@@ -1423,25 +1899,16 @@ function ProPaywall({ t, reason, proStatus, onClose, onActivated, openCheckout, 
               </>
             ) : (
               <>
-                {/* Get Pro — gold outline (secondary in the about view); a Pro owner never sees it */}
-                {!upgradeOnly && (
-                <button style={Object.assign({}, btnGoldOutline, { marginBottom: 10 })}
-                        onClick={() => buy('pro')}>
-                  {tr('proGetCta', 'Get Pro')} — {tr('proTierPriceShort', '€9.99')}
+                {/* Free: Pro (the AI Pass comes after it) · Pro: the AI Pass */}
+                {!upgradeOnly ? (
+                <button style={Object.assign({}, btnGold, { marginBottom: 10 })} onClick={buyPro}>
+                  {(PW_TX[lang] || PW_TX.EN).ctaPro} — {(PF_PX.map && PF_PX.map.pro) || pwEur(lang)}
+                </button>
+                ) : (
+                <button style={Object.assign({}, btnGold, { marginBottom: 10 })} onClick={buyPass}>
+                  {(renew || aiExpired) ? (PW_TX[lang] || PW_TX.EN).ctaRen : (PW_TX[lang] || PW_TX.EN).ctaPass} — {(PF_PX.map && PF_PX.map.up) || pwEur(lang)}
                 </button>
                 )}
-                {/* Get Pro AI — purple filled (primary, recommended upgrade) */}
-                <button onClick={() => buy(upgradeOnly ? upTier : 'pro_ai')}
-                  style={{
-                    width: '100%', background: AI_PURPLE, color: '#0a0a12', border: 'none',
-                    padding: '14px 18px', borderRadius: 5, fontSize: (.78*readScale)+'rem',
-                    fontWeight: 600, letterSpacing: '.08em', textTransform: 'uppercase',
-                    cursor: 'pointer', fontFamily: 'inherit', marginBottom: 10,
-                  }}>
-                  {(upgradeOnly && upTier === 'upgrade')
-                    ? <>{(renew || aiExpired) ? tr('proRenewCta', 'Add 12 months of AI') : tr('proUpgradeCta', 'Get the AI pass')} — {tr('proUpgradePriceShort', '€10')}</>
-                    : <>{tr('proAiGetCta', 'Get Pro AI')} — {tr('proAiTierPriceShort', '€19.99')}</>}
-                </button>
               </>
             )}
             <button style={btnGhost} onClick={() => setView('key')}>
@@ -1545,10 +2012,10 @@ function ProPaywall({ t, reason, proStatus, onClose, onActivated, openCheckout, 
               background: 'rgba(201,168,76,.15)', color: GOLD, fontSize: 22, marginBottom: 12,
             }}>✓</div>
             <p style={{ fontSize: (.9*readScale)+'rem', fontWeight: 600, margin: '0 0 6px' }}>
-              {reason === 'upgraded' ? tr('proAiWelcomeTitle', 'Pro AI is active') : tr('proWelcomeTitle', 'Welcome to Pro')}
+              {okKind === 'pass' ? (PW_TX[lang] || PW_TX.EN).passOkH : tr('proWelcomeTitle', 'Welcome to Pro')}
             </p>
             <p style={{ fontSize: (.7*readScale)+'rem', color: '#9a9a9a', margin: 0, lineHeight: 1.5 }}>
-              {reason === 'upgraded' ? tr('proAiWelcomeBody', 'AI is on: up to 30 pieces & melodies a day.') : tr('proWelcomeBody', 'All features unlocked on this device.')}
+              {okKind === 'pass' ? (PW_TX[lang] || PW_TX.EN).passOkS : tr('proWelcomeBody', 'All features unlocked on this device.')}
             </p>
           </div>
         )}
