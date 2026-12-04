@@ -194,7 +194,7 @@ function fmtDay(iso) { try { return new Date(iso).toLocaleDateString('en-GB', { 
 function buildLicenseEmailHtml({ licenseKey, tier, amount, currency, orderId, aiUntil }) {
   const safeKey = String(licenseKey).replace(/[^A-Z0-9-]/g, '');
   const isAI = tier === 'pro_ai';
-  const tierName = isAI ? 'Pro AI' : 'Pro';
+  const tierName = isAI ? 'Pro + AI Pass' : 'Pro';
   // What unlocks — Pro is the full deterministic tool, AI only as a trial;
   // Pro AI adds AI composition under fair use (30 pieces & melodies a day,
   // counted in /api/compose).
@@ -224,7 +224,7 @@ function buildLicenseEmailHtml({ licenseKey, tier, amount, currency, orderId, ai
   <!-- Greeting -->
   <p style="font-size:15px;color:#e8e2d4;margin:32px 0 10px;">Hi,</p>
   <p style="font-size:15px;color:#e8e2d4;margin:0 0 8px;">Thank you for supporting Paintiano. You're one of the early supporters of this little solo art project — it genuinely means a lot.</p>
-  <p style="font-size:15px;color:#e8e2d4;margin:0 0 28px;">Your ${tierName} license is below. ${isAI ? ('Pro is yours for life; the AI pass runs for 12 months' + (aiUntil ? (', until ' + fmtDay(aiUntil)) : '') + ' and never renews by itself — another year is a one-time payment, only if you want it. ') : 'It is yours for life. '}Keep this email — it's the only place this key lives outside our database.</p>
+  <p style="font-size:15px;color:#e8e2d4;margin:0 0 28px;">Your ${tierName} license is below. ${isAI ? ('Pro is yours for life; the AI Pass runs for 12 months' + (aiUntil ? (', until ' + fmtDay(aiUntil)) : '') + ' and never renews by itself — another year is a one-time payment, only if you want it. ') : 'It is yours for life. '}Keep this email — it's the only place this key lives outside our database.</p>
 
   <!-- License key box -->
   <div style="margin:28px 0 32px;padding:26px 22px;background:linear-gradient(135deg,rgba(201,168,76,0.10),rgba(255,208,122,0.04));border:1px solid rgba(255,208,122,0.55);border-radius:14px;text-align:center;">
@@ -298,7 +298,7 @@ function buildLicenseEmailHtml({ licenseKey, tier, amount, currency, orderId, ai
 // previews). Keep it short and friendly with the same key + steps.
 function buildLicenseEmailText({ licenseKey, tier, amount, currency, orderId, aiUntil }) {
   const isAI = tier === 'pro_ai';
-  const tierName = isAI ? 'Pro AI' : 'Pro';
+  const tierName = isAI ? 'Pro + AI Pass' : 'Pro';
   const unlockLine = isAI
     ? 'high-res exports, full style library, no watermark, plus AI composition from text and images'
     : 'high-res exports, full style library, and no watermark';
@@ -307,7 +307,7 @@ function buildLicenseEmailText({ licenseKey, tier, amount, currency, orderId, ai
     'Hi,',
     '',
     `Thank you for supporting Paintiano. Your ${tierName} license is below — keep this email safe.`,
-    isAI ? `Pro is yours for life. The AI pass runs for 12 months${aiUntil ? ' (until ' + fmtDay(aiUntil) + ')' : ''} and never renews by itself; another year is a one-time payment, only if you want it.` : 'It is yours for life.',
+    isAI ? `Pro is yours for life. The AI Pass runs for 12 months${aiUntil ? ' (until ' + fmtDay(aiUntil) + ')' : ''} and never renews by itself; another year is a one-time payment, only if you want it.` : 'It is yours for life.',
     '',
     `LICENSE KEY: ${licenseKey}`,
     '',
@@ -331,7 +331,7 @@ function buildLicenseEmailText({ licenseKey, tier, amount, currency, orderId, ai
   ].join('\n');
 }
 
-// ─── upgrade email (Pro → Pro AI) ───────────────────────────────────────────
+// ─── upgrade email (Pro → Pro + AI Pass) ───────────────────────────────────────────
 // The buyer keeps their key, so this mail has no key box: it names the key by
 // its last four characters and says there is nothing to enter.
 function keyTail(key) {
@@ -340,20 +340,20 @@ function keyTail(key) {
 
 function buildUpgradeEmailHtml({ fromKey, amount, currency, orderId, aiUntil, renewed }) {
   const tail = keyTail(fromKey);
-  const priceLine = (amount != null && currency) ? `${amount} ${currency}` : '€10';
+  const priceLine = (amount != null && currency) ? `${amount} ${currency}` : '€9.99';
   return `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Your Paintiano AI pass</title>
+<title>Your Paintiano AI Pass</title>
 </head>
 <body style="margin:0;padding:0;background:#06060c;color:#e8e2d4;font-family:'Outfit',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;">
 <div style="max-width:560px;margin:0 auto;padding:40px 24px 56px;">
 
   <div style="text-align:center;padding-bottom:32px;border-bottom:1px solid rgba(232,226,212,.12);">
     <div style="font-family:'Cormorant Garamond',Georgia,'Palatino Linotype',serif;font-size:34px;font-weight:600;color:#c9a84c;letter-spacing:-0.5px;line-height:1;">Paintiano</div>
-    <div style="font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:16px;color:#e8e2d4;margin-top:10px;letter-spacing:0.3px;">${renewed ? 'your AI pass is extended' : 'your AI pass is on'}</div>
+    <div style="font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:16px;color:#e8e2d4;margin-top:10px;letter-spacing:0.3px;">${renewed ? 'your AI Pass is extended' : 'your AI Pass is on'}</div>
   </div>
 
   <p style="font-size:15px;color:#e8e2d4;margin:32px 0 10px;">Hi,</p>
@@ -391,11 +391,11 @@ function buildUpgradeEmailHtml({ fromKey, amount, currency, orderId, aiUntil, re
 }
 
 function buildUpgradeEmailText({ fromKey, amount, currency, orderId, aiUntil, renewed }) {
-  const priceLine = (amount != null && currency) ? `${amount} ${currency}` : '€10';
+  const priceLine = (amount != null && currency) ? `${amount} ${currency}` : '€9.99';
   return [
     'Hi,',
     '',
-    renewed ? 'Thank you — your AI pass is extended.' : 'Thank you — your AI pass is on.',
+    renewed ? 'Thank you — your AI Pass is extended.' : 'Thank you — your AI Pass is on.',
     '',
     `Your key ending in ${keyTail(fromKey)} has AI${aiUntil ? ' until ' + fmtDay(aiUntil) : ' for 12 months'}. There is nothing to enter.`,
     'Open https://paintiano.app/play as usual — up to 30 AI pieces & melodies a day, 500 over the 12 months.',
@@ -681,10 +681,10 @@ export default async function handler(req) {
               raw_event: evt,
             });
             await patchLicense(orig.key, { tier: 'pro_ai', ai_until: aiUntil });
-            console.info('paddle-webhook: AI pass set', { orderId, tail: keyTail(orig.key), renewed, until: aiUntil.slice(0, 10) });
+            console.info('paddle-webhook: AI Pass set', { orderId, tail: keyTail(orig.key), renewed, until: aiUntil.slice(0, 10) });
             const mail = await sendLicenseEmail({
               to: email, tier: 'pro_ai', amount: amountMajor, currency: currencyCode, orderId,
-              subject: renewed ? 'Your Paintiano AI pass is extended' : 'Your Paintiano AI pass is on',
+              subject: renewed ? 'Your Paintiano AI Pass is extended' : 'Your Paintiano AI Pass is on',
               html: buildUpgradeEmailHtml({ fromKey: orig.key, amount: amountMajor, currency: currencyCode, orderId, aiUntil, renewed }),
               text: buildUpgradeEmailText({ fromKey: orig.key, amount: amountMajor, currency: currencyCode, orderId, aiUntil, renewed }),
               category: renewed ? 'ai_pass_renewal' : 'license_upgrade',
@@ -693,14 +693,14 @@ export default async function handler(req) {
             return json({ ok: true, upgraded: true, emailed: !!mail.ok });
           }
           // Not a key the pass can go on: the buyer paid about the Pro price, so they get Pro.
-          console.warn('paddle-webhook: AI pass without an eligible key — issuing Pro instead', {
+          console.warn('paddle-webhook: AI Pass without an eligible key — issuing Pro instead', {
             orderId, hadKey: !!fromKey, found: !!orig, status: orig?.status || null, tier: orig?.tier || null,
           });
           tier = 'pro';
         }
 
         const licenseKey = generateLicenseKey();
-        // Pro AI = Pro for life + the AI pass: 12 months from now.
+        // Pro AI = Pro for life + the AI Pass: 12 months from now.
         const newAiUntil = (tier === 'pro_ai') ? plusYear(Date.now()).toISOString() : null;
 
         await insertLicense({
@@ -782,7 +782,7 @@ export default async function handler(req) {
                 ? 'The year of AI from this purchase is taken back. Pro stays yours for life.'
                 : 'Your Paintiano licence key is no longer active, so the app is back to the free version on your devices.';
             const line3 = 'If this was a mistake, or you would like to tell us what did not work for you, just reply to this e-mail — it goes straight to a person.';
-            const what = kind === 'book' ? 'book' : kind === 'pass' ? 'AI pass' : 'licence';
+            const what = kind === 'book' ? 'book' : kind === 'pass' ? 'AI Pass' : 'licence';
             const mail = await sendLicenseEmail({
               to: toAddr, tier: rec.tier, orderId, category: 'refund_notice',
               subject: `Your Paintiano ${what} refund`,
@@ -807,11 +807,11 @@ export default async function handler(req) {
             const back = (u != null && Number.isFinite(u)) ? minusYear(u) : null;
             if (back && back.getTime() > Date.now()) {
               await patchLicense(from.trim(), { ai_until: back.toISOString() });
-              console.info('paddle-webhook: AI pass year refunded — pass shortened', { orderId, tail: keyTail(from), until: back.toISOString().slice(0, 10) });
+              console.info('paddle-webhook: AI Pass year refunded — pass shortened', { orderId, tail: keyTail(from), until: back.toISOString().slice(0, 10) });
               return json({ ok: true, revoked: true, shortened: true });
             }
             await patchLicense(from.trim(), { tier: 'pro', ai_until: null });
-            console.info('paddle-webhook: AI pass refunded — key back to pro', { orderId, tail: keyTail(from) });
+            console.info('paddle-webhook: AI Pass refunded — key back to pro', { orderId, tail: keyTail(from) });
             return json({ ok: true, revoked: true, downgraded: true });
           }
         }
@@ -855,9 +855,9 @@ export default async function handler(req) {
 
         let to = null;
         try { const row = key ? await getLicenseByKey(key) : null; to = row?.email || null; } catch (_) {}
-        const what = isPass ? 'your AI pass' : 'your Paintiano licence';
+        const what = isPass ? 'your AI Pass' : 'your Paintiano licence';
         const line1 = `Paddle, our payment provider, did not approve the refund you asked for, so ${what} is active again.`;
-        const line2 = isPass && aiUntil ? `Your AI pass runs until ${fmtDay(aiUntil)}.` : 'Enter your licence key in the app again (Menu → Paintiano Pro → I already have a key) to switch it back on.';
+        const line2 = isPass && aiUntil ? `Your AI Pass runs until ${fmtDay(aiUntil)}.` : 'Enter your licence key in the app again (Menu → Paintiano Pro → I already have a key) to switch it back on.';
         const line3 = 'If you think the refund should have gone through, just reply to this e-mail and we will look at it in person.';
         const mail = await sendLicenseEmail({
           to, tier: rec.tier, orderId, category: 'refund_rejected',
