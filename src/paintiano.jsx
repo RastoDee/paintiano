@@ -30536,7 +30536,7 @@ const PW_TX = {
 EN:{kSong:'Your song · {t}',kImg:'Your picture · {t}',h1a:'One song.',h1b:'{m} paintings.',
 rowFree:'9 painters, 2 versions each',rowPro:'24 painters, 7–8 versions each',rowFu:'2–4 painters together on one painting',rowBook:'The Book of Golden Music, 9 languages',rowBookN:'14 chapters',bookIn:'+ The Book of Golden Music included',bookInS:'14 chapters · 9 languages',bookAlone:'on its own',
 chFu:'Fusion',chFuS:'2–4 painters on 1 painting',chJam:'Jam',chJamS:'2–4 composers play your photo',chA3S:'on your wall, no watermark',more:'See everything you get ↓',
-fuH:'Fusion — 2 to 4 painters on one painting',fuS:'Pick painters and they paint your song together.',fuStyles:'The same two in the 3 ways of fusing:',
+fuH:'Fusion — 2 to 4 painters on one painting',fuS:'Pick painters and they paint your song together.',fuStyles:'One song in the 3 ways of fusing:',
 stA:'Collage',stAs:'each their own way',stE:'Synthesis',stEs:'one shared work',stG:'Genesis',stGs:'a new artist from their genes',
 bigN:'different paintings from one song: 2–4 of the 24 painters, each one’s version and 3 ways of fusing',
 jamH:'Jam — 2 to 4 composers at once',jamS:'Paintiano works the other way too: it turns a photo into music. In a Jam 2 to 4 composers play it together. Pro adds 12 composers to the 3 you have.',photo:'your photo',haveC:'{x} — you have these',
@@ -30562,7 +30562,7 @@ passOkH:'The AI Pass is on',passOkS:'Up to 30 AI pieces & melodies a day, for 12
 SK:{kSong:'Tvoja pieseň · {t}',kImg:'Tvoj obrázok · {t}',h1a:'Jedna pieseň.',h1b:'{m} obrazov.',
 rowFree:'9 maliarov, každý 2 podoby',rowPro:'24 maliarov, každý 7–8 podôb',rowFu:'2–4 maliari spolu na jednom obraze',rowBook:'Kniha o zlatej hudbe, 9 jazykov',rowBookN:'14 kapitol',bookIn:'+ Kniha o zlatej hudbe v cene',bookInS:'14 kapitol · 9 jazykov',bookAlone:'samostatne',
 chFu:'Fúzia',chFuS:'2–4 maliari na 1 obraze',chJam:'Jam',chJamS:'2–4 skladatelia hrajú tvoju fotku',chA3S:'na stenu, bez watermarku',more:'Pozri, čo všetko dostaneš ↓',
-fuH:'Fúzia — 2 až 4 maliari na jednom obraze',fuS:'Vyber maliarov a namaľujú tvoju pieseň spolu.',fuStyles:'Tí istí dvaja v 3 spôsoboch fúzie:',
+fuH:'Fúzia — 2 až 4 maliari na jednom obraze',fuS:'Vyber maliarov a namaľujú tvoju pieseň spolu.',fuStyles:'Jedna pieseň v 3 spôsoboch fúzie:',
 stA:'Koláž',stAs:'každý po svojom',stE:'Syntéza',stEs:'spoločné dielo',stG:'Genéza',stGs:'nový umelec z génov',
 bigN:'rôznych obrazov z jednej piesne: 2–4 z 24 maliarov, podoba každého a 3 spôsoby spojenia',
 jamH:'Jam — 2 až 4 skladatelia naraz',jamS:'Paintiano vie aj opačne: z fotky urobí hudbu. V Jame ju zahrajú 2 až 4 skladatelia naraz. V Pro máš 12 skladateľov navyše k trom, ktorých máš.',photo:'tvoja fotka',haveC:'{x} máš',
@@ -30588,7 +30588,7 @@ passOkH:'AI Pass je zapnutý',passOkS:'Až 30 AI skladieb a melódií denne, 12 
 DE:{kSong:'Dein Song · {t}',kImg:'Dein Bild · {t}',h1a:'Ein Song.',h1b:'{m} Bilder.',
 rowFree:'9 Maler, je 2 Fassungen',rowPro:'24 Maler, je 7–8 Fassungen',rowFu:'2–4 Maler zusammen auf einem Bild',rowBook:'Das Buch der goldenen Musik, 9 Sprachen',rowBookN:'14 Kapitel',bookIn:'+ Das Buch der goldenen Musik inklusive',bookInS:'14 Kapitel · 9 Sprachen',bookAlone:'einzeln',
 chFu:'Fusion',chFuS:'2–4 Maler auf 1 Bild',chJam:'Jam',chJamS:'2–4 Komponisten spielen dein Foto',chA3S:'für die Wand, ohne Wasserzeichen',more:'Sieh dir an, was du bekommst ↓',
-fuH:'Fusion — 2 bis 4 Maler auf einem Bild',fuS:'Wähle Maler, und sie malen deinen Song gemeinsam.',fuStyles:'Dieselben zwei auf die 3 Arten der Fusion:',
+fuH:'Fusion — 2 bis 4 Maler auf einem Bild',fuS:'Wähle Maler, und sie malen deinen Song gemeinsam.',fuStyles:'Ein Song auf die 3 Arten der Fusion:',
 stA:'Collage',stAs:'jeder auf seine Art',stE:'Synthese',stEs:'ein gemeinsames Werk',stG:'Genese',stGs:'ein neuer Künstler aus ihren Genen',
 bigN:'verschiedene Bilder aus einem Song: 2–4 der 24 Maler, die Fassung jedes einzelnen und 3 Arten der Fusion',
 jamH:'Jam — 2 bis 4 Komponisten zugleich',jamS:'Paintiano geht auch umgekehrt: Aus einem Foto wird Musik. In einer Jam spielen es 2 bis 4 Komponisten zusammen. Pro bringt 12 Komponisten zu deinen 3 dazu.',photo:'dein Foto',haveC:'{x} hast du schon',
@@ -30614,7 +30614,7 @@ passOkH:'Der AI Pass ist aktiv',passOkS:'Bis zu 30 KI-Stücke & Melodien am Tag,
 FR:{kSong:'Ta chanson · {t}',kImg:'Ton image · {t}',h1a:'Une chanson.',h1b:'{m} millions de tableaux.',
 rowFree:'9 peintres, 2 versions chacun',rowPro:'24 peintres, 7–8 versions chacun',rowFu:'2–4 peintres ensemble sur un seul tableau',rowBook:'Le Livre de la musique dorée, 9 langues',rowBookN:'14 chapitres',bookIn:'+ Le Livre de la musique dorée inclus',bookInS:'14 chapitres · 9 langues',bookAlone:'à l’unité',
 chFu:'Fusion',chFuS:'2–4 peintres sur 1 tableau',chJam:'Jam',chJamS:'2–4 compositeurs jouent ta photo',chA3S:'pour ton mur, sans filigrane',more:'Vois tout ce que tu obtiens ↓',
-fuH:'Fusion — 2 à 4 peintres sur un tableau',fuS:'Choisis des peintres, et ils peignent ta chanson ensemble.',fuStyles:'Les deux mêmes, de 3 façons de fusionner :',
+fuH:'Fusion — 2 à 4 peintres sur un tableau',fuS:'Choisis des peintres, et ils peignent ta chanson ensemble.',fuStyles:'Une chanson, de 3 façons de fusionner :',
 stA:'Collage',stAs:'chacun à sa façon',stE:'Synthèse',stEs:'une œuvre commune',stG:'Genèse',stGs:'un nouvel artiste né de leurs gènes',
 bigN:'tableaux différents d’une seule chanson : 2–4 des 24 peintres, la version de chacun et 3 façons de fusionner',
 jamH:'Jam — 2 à 4 compositeurs à la fois',jamS:'Paintiano marche aussi dans l’autre sens : une photo devient musique. Dans une Jam, 2 à 4 compositeurs la jouent ensemble. Pro ajoute 12 compositeurs aux 3 que tu as.',photo:'ta photo',haveC:'{x} : tu les as déjà',
@@ -30640,7 +30640,7 @@ passOkH:'L’AI Pass est actif',passOkS:'Jusqu’à 30 morceaux & mélodies IA p
 ES:{kSong:'Tu canción · {t}',kImg:'Tu imagen · {t}',h1a:'Una canción.',h1b:'{m} millones de cuadros.',
 rowFree:'9 pintores, 2 versiones cada uno',rowPro:'24 pintores, 7–8 versiones cada uno',rowFu:'2–4 pintores juntos en un solo cuadro',rowBook:'El libro de la música dorada, 9 idiomas',rowBookN:'14 capítulos',bookIn:'+ El libro de la música dorada incluido',bookInS:'14 capítulos · 9 idiomas',bookAlone:'por separado',
 chFu:'Fusión',chFuS:'2–4 pintores en 1 cuadro',chJam:'Jam',chJamS:'2–4 compositores tocan tu foto',chA3S:'para tu pared, sin marca de agua',more:'Mira todo lo que obtienes ↓',
-fuH:'Fusión — de 2 a 4 pintores en un cuadro',fuS:'Elige pintores y pintan tu canción juntos.',fuStyles:'Los mismos dos en las 3 formas de fusión:',
+fuH:'Fusión — de 2 a 4 pintores en un cuadro',fuS:'Elige pintores y pintan tu canción juntos.',fuStyles:'Una canción en las 3 formas de fusión:',
 stA:'Collage',stAs:'cada uno a su manera',stE:'Síntesis',stEs:'una obra común',stG:'Génesis',stGs:'un artista nuevo de sus genes',
 bigN:'cuadros distintos de una sola canción: 2–4 de los 24 pintores, la versión de cada uno y 3 formas de fusión',
 jamH:'Jam — de 2 a 4 compositores a la vez',jamS:'Paintiano también funciona al revés: convierte una foto en música. En una Jam la tocan juntos de 2 a 4 compositores. Pro suma 12 compositores a los 3 que tienes.',photo:'tu foto',haveC:'{x}: ya los tienes',
@@ -30666,7 +30666,7 @@ passOkH:'El AI Pass está activo',passOkS:'Hasta 30 piezas y melodías IA al dí
 PT:{kSong:'Sua música · {t}',kImg:'Sua imagem · {t}',h1a:'Uma música.',h1b:'{m} milhões de pinturas.',
 rowFree:'9 pintores, 2 versões cada',rowPro:'24 pintores, 7–8 versões cada',rowFu:'2–4 pintores juntos numa só pintura',rowBook:'O Livro da Música Dourada, 9 idiomas',rowBookN:'14 capítulos',bookIn:'+ O Livro da Música Dourada incluído',bookInS:'14 capítulos · 9 idiomas',bookAlone:'em separado',
 chFu:'Fusão',chFuS:'2–4 pintores em 1 pintura',chJam:'Jam',chJamS:'2–4 compositores tocam sua foto',chA3S:'para a parede, sem marca d’água',more:'Veja tudo o que você ganha ↓',
-fuH:'Fusão — de 2 a 4 pintores numa pintura',fuS:'Escolha pintores e eles pintam sua música juntos.',fuStyles:'Os mesmos dois nos 3 jeitos de fundir:',
+fuH:'Fusão — de 2 a 4 pintores numa pintura',fuS:'Escolha pintores e eles pintam sua música juntos.',fuStyles:'Uma música nos 3 jeitos de fundir:',
 stA:'Colagem',stAs:'cada um à sua maneira',stE:'Síntese',stEs:'uma obra em comum',stG:'Gênese',stGs:'um artista novo dos seus genes',
 bigN:'pinturas diferentes de uma só música: 2–4 dos 24 pintores, a versão de cada um e 3 jeitos de fundir',
 jamH:'Jam — de 2 a 4 compositores de uma vez',jamS:'O Paintiano também funciona ao contrário: transforma uma foto em música. Numa Jam, de 2 a 4 compositores a tocam juntos. O Pro soma 12 compositores aos 3 que você tem.',photo:'sua foto',haveC:'{x}: você já tem',
@@ -30692,7 +30692,7 @@ passOkH:'O AI Pass está ativo',passOkS:'Até 30 peças e melodias de IA por dia
 ja:{kSong:'あなたの曲 · {t}',kImg:'あなたの画像 · {t}',h1a:'ひとつの曲。',h1b:'{m}枚の絵。',
 rowFree:'画家9人、それぞれ2つの表現',rowPro:'画家24人、それぞれ7〜8の表現',rowFu:'2〜4人の画家が1枚の絵をいっしょに',rowBook:'黄金の音楽の書・9言語',rowBookN:'全14章',bookIn:'+ 黄金の音楽の書つき',bookInS:'全14章・9言語',bookAlone:'単品',
 chFu:'フュージョン',chFuS:'2〜4人の画家で1枚の絵',chJam:'ジャム',chJamS:'2〜4人の作曲家があなたの写真を演奏',chA3S:'壁に飾れる、透かしなし',more:'手に入るものをすべて見る ↓',
-fuH:'フュージョン — 1枚の絵に2〜4人の画家',fuS:'画家を選ぶと、あなたの曲をいっしょに描きます。',fuStyles:'同じ2人を3つの融合のしかたで：',
+fuH:'フュージョン — 1枚の絵に2〜4人の画家',fuS:'画家を選ぶと、あなたの曲をいっしょに描きます。',fuStyles:'1曲を3つの融合のしかたで：',
 stA:'コラージュ',stAs:'それぞれのやり方で',stE:'合成',stEs:'ひとつの共同作品',stG:'創生',stGs:'遺伝子から生まれた新しい作家',
 bigN:'通りの異なる絵がひとつの曲から：24人から2〜4人、それぞれの表現、3つの融合のしかた',
 jamH:'ジャム — 2〜4人の作曲家がいっしょに',jamS:'Paintianoは逆もできます。写真を音楽にします。ジャムでは2〜4人の作曲家がいっしょに演奏します。Proなら、今の3人に12人の作曲家が加わります。',photo:'あなたの写真',haveC:'{x}はもう使えます',
@@ -30718,7 +30718,7 @@ passOkH:'AI Passが有効になりました',passOkS:'1日最大30曲とメロ�
 zh:{kSong:'你的歌 · {t}',kImg:'你的图片 · {t}',h1a:'一首歌。',h1b:'{m}幅画。',
 rowFree:'9 位画家，每位 2 种画法',rowPro:'24 位画家，每位 7–8 种画法',rowFu:'2–4 位画家合画一幅',rowBook:'《金色音乐之书》，9 种语言',rowBookN:'14 章',bookIn:'+ 含《金色音乐之书》',bookInS:'14 章 · 9 种语言',bookAlone:'单独购买',
 chFu:'融合',chFuS:'2–4 位画家画 1 幅画',chJam:'Jam',chJamS:'2–4 位作曲家演奏你的照片',chA3S:'挂上墙，无水印',more:'看看你能得到的一切 ↓',
-fuH:'融合 — 一幅画 2 到 4 位画家',fuS:'选好画家，他们一起画你的歌。',fuStyles:'同样两位，3 种融合方式：',
+fuH:'融合 — 一幅画 2 到 4 位画家',fuS:'选好画家，他们一起画你的歌。',fuStyles:'同一首歌，3 种融合方式：',
 stA:'拼贴',stAs:'各展所长',stE:'合成',stEs:'一件共同的作品',stG:'创生',stGs:'由基因诞生的新艺术家',
 bigN:'种不同的画，来自一首歌：24 位画家中选 2–4 位，每位的画法，再加 3 种融合方式',
 jamH:'Jam — 2 到 4 位作曲家同时演奏',jamS:'Paintiano 也能反过来：把照片变成音乐。在 Jam 里，2 到 4 位作曲家一起演奏它。Pro 在你已有的 3 位之外再加 12 位作曲家。',photo:'你的照片',haveC:'{x}：你已经有了',
@@ -30744,7 +30744,7 @@ passOkH:'AI Pass 已开启',passOkS:'每天最多 30 首 AI 曲子和旋律，�
 zhTW:{kSong:'你的歌 · {t}',kImg:'你的圖片 · {t}',h1a:'一首歌。',h1b:'{m}幅畫。',
 rowFree:'9 位畫家，每位 2 種畫法',rowPro:'24 位畫家，每位 7–8 種畫法',rowFu:'2–4 位畫家合畫一幅',rowBook:'《金色音樂之書》，9 種語言',rowBookN:'14 章',bookIn:'+ 含《金色音樂之書》',bookInS:'14 章 · 9 種語言',bookAlone:'單獨購買',
 chFu:'融合',chFuS:'2–4 位畫家畫 1 幅畫',chJam:'Jam',chJamS:'2–4 位作曲家演奏你的照片',chA3S:'掛上牆，無浮水印',more:'看看你能得到的一切 ↓',
-fuH:'融合 — 一幅畫 2 到 4 位畫家',fuS:'選好畫家，他們一起畫你的歌。',fuStyles:'同樣兩位，3 種融合方式：',
+fuH:'融合 — 一幅畫 2 到 4 位畫家',fuS:'選好畫家，他們一起畫你的歌。',fuStyles:'同一首歌，3 種融合方式：',
 stA:'拼貼',stAs:'各展所長',stE:'合成',stEs:'一件共同的作品',stG:'創生',stGs:'由基因誕生的新藝術家',
 bigN:'種不同的畫，來自一首歌：24 位畫家中選 2–4 位，每位的畫法，再加 3 種融合方式',
 jamH:'Jam — 2 到 4 位作曲家同時演奏',jamS:'Paintiano 也能反過來：把照片變成音樂。在 Jam 裡，2 到 4 位作曲家一起演奏它。Pro 在你已有的 3 位之外再加 12 位作曲家。',photo:'你的照片',haveC:'{x}：你已經有了',
@@ -31140,9 +31140,10 @@ function PwSheet({ restoreLabel, L, sit, ctx, pwPaint, pwSong, pwAi, onAiPlay, p
       <p className="pw-sp">{T('fuS')}</p>
       <div className="pw-fu"><div className="pr"><div><PwIm u={img("p:hokusai", tileSpec('hokusai'))}   />Hokusai</div><div className="pl">+</div><div><PwIm u={img("p:pollock", tileSpec('pollock'))}   />Pollock</div></div>
         <div className="res">{fuBig ? <img src={fuBig} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} /> : null}</div></div>
+      {/* one song in the 3 ways of fusing: No Batidao as he picked them (4 Dec 2026) — Collage Riley × Pollock × Stella × Matisse, Synthesis Hokusai × Monet, Genesis the big picture above */}
       <p className="pw-sp" style={{ marginTop: 16 }}>{T('fuStyles')}</p>
       <div className="pw-st3">{[['A', 'stA', 'stAs'], ['E', 'stE', 'stEs'], ['G', 'stG', 'stGs']].map(([f, a, b]) => (
-        <div key={f}><PwIm u={img('fs:' + f, { st: 'hokusai', fa: { keys: ['hokusai', 'pollock'], phs: [1, 0], fs: f, rv: 7 }, pal: 'kontra', w: 240, h: 320 })}   />{T(a)}<small>{T(b)}</small></div>))}</div>
+        <div key={f}><PwIm u={'/paywall/fs-' + f + '.webp'} />{T(a)}<small>{T(b)}</small></div>))}</div>
       <div className="pw-bign"><b>{pwFmt(L, N.fu)}</b><span>{T('bigN')}</span></div></div>
     <div className="pw-sec"><div className="pw-sh2"><h2>{T('jamH')}</h2></div>
       <p className="pw-sp">{T('jamS')}</p>
