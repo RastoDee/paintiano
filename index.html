@@ -674,7 +674,7 @@ footer .v{letter-spacing:.2em;text-transform:uppercase;font-size:.72rem;color:rg
       <h2 id="priceH2" data-i18n-html="price_h2">Start free. Pay once, <em>no subscription.</em></h2>
       <p class="lede" id="priceLede" style="margin-top:16px" data-i18n="price_lede">Every song paints for free. Pro opens every style; the AI Pass adds AI that composes new music.</p>
     </div>
-    <div class="tiers" id="tiers">
+    <div class="tiers n2" id="tiers">
       <div class="tier" id="tierFree">
         <div class="name">Free</div>
         <div class="price">€0<small data-i18n="p_forever">forever</small></div>
@@ -702,7 +702,7 @@ footer .v{letter-spacing:.2em;text-transform:uppercase;font-size:.72rem;color:rg
         </ul>
         <a class="btn btn-gold buy" href="/play?upgrade=pro" data-i18n="pro_cta">Get Pro</a>
       </div>
-      <div class="tier ai" id="tierAi">
+      <div class="tier ai" id="tierAi" hidden>
         <div class="name">AI Pass</div>
         <div class="price"><span id="aiAmt">€9.99</span><small data-i18n="ai_12m">12 months</small></div>
         <div class="was" id="aiWas" data-i18n="ai_was">For Pro users. No subscription.</div>
@@ -1060,21 +1060,23 @@ function applyPricing(d, tier){
   var tiers=document.getElementById('tiers'), tFree=document.getElementById('tierFree'), tPro=document.getElementById('tierPro');
   var h2=document.getElementById('priceH2'), lede=document.getElementById('priceLede');
   var amt=document.getElementById('aiAmt'), was=document.getElementById('aiWas'), first=document.getElementById('aiFirst');
-  var aiCta=document.querySelector('#tierAi .buy');
+  var tAi=document.getElementById('tierAi'), aiCta=document.querySelector('#tierAi .buy');
   var state = tier ? tier : (readOnboarded() ? 'free' : 'new');
   // baseline: the new visitor's view (apply() has just set the default texts)
   if(sec) sec.hidden=false; if(nav) nav.hidden=false;
   if(tiers) tiers.classList.remove('n1','n2');
   if(tFree) tFree.hidden=false; if(tPro) tPro.hidden=false;
+  if(tAi) tAi.hidden=true;   // the AI Pass is sold to Pro users only, so only a Pro visitor sees its card (4 Dec 2026)
   if(amt) amt.textContent='€9.99';
   if(aiCta){ aiCta.setAttribute('href','/play?upgrade=proai'); if(d.proai_cta!=null) aiCta.textContent=d.proai_cta; }
   if(state==='pro_ai'){ if(sec) sec.hidden=true; if(nav) nav.hidden=true; return; }
-  if(state==='free'){
-    if(tFree) tFree.hidden=true; if(tiers) tiers.classList.add('n2');
+  if(state==='new'){ if(tiers) tiers.classList.add('n2'); }
+  else if(state==='free'){
+    if(tFree) tFree.hidden=true; if(tiers) tiers.classList.add('n1');
     if(h2 && d.price_h2_free) h2.innerHTML=d.price_h2_free;
     if(lede && d.price_lede_free) lede.textContent=d.price_lede_free;
   }else if(state==='pro'){
-    if(tFree) tFree.hidden=true; if(tPro) tPro.hidden=true; if(tiers) tiers.classList.add('n1');
+    if(tFree) tFree.hidden=true; if(tPro) tPro.hidden=true; if(tAi) tAi.hidden=false; if(tiers) tiers.classList.add('n1');
     if(h2 && d.price_h2_pro) h2.innerHTML=d.price_h2_pro;
     if(lede && d.price_lede_pro) lede.textContent=d.price_lede_pro;
     if(amt && d.up_price) amt.textContent=d.up_price;
