@@ -212,8 +212,9 @@ def prices(go=False):
         print('changes', len(ch), ' | '.join(ch))
         if go and ch:
             rv = (p.get('regionsVersion') or {}).get('version') or '2022/02'
+            print('regionsVersion', rv, '| keys', sorted(p.keys()))
             for k in ('regionsVersion',): p.pop(k, None)
-            s, j = call('PATCH', f'{API}/oneTimeProducts/{pid}?updateMask=purchaseOptions&regionsVersion.version={urllib.parse.quote(rv, safe="")}', p)
+            s, j = call('PATCH', f'{API}/onetimeproducts/{pid}?updateMask=purchaseOptions&regionsVersion.version={urllib.parse.quote(rv, safe="")}', p)
             must(s, j, 'patch ' + pid); print('saved', pid)
 
 if __name__ == '__main__':
