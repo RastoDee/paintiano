@@ -8816,7 +8816,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       // iOS — the symptom users see as "sound randomly disappears." Cheap to
       // call and a no-op when already running.
       try{const _ac=Tone.getContext().rawContext;if(_ac&&_ac.state==='suspended')_ac.resume().catch(()=>{});}catch(_){}
-      // Apple's browsers: a note of a piece is scheduled at least 120 ms ahead (30 ms elsewhere). On the iPhone a note given
+      // Apple's browsers: a note of a piece is scheduled at least 120 ms ahead (30 ms elsewhere) — the player wakes 250 ms early and
+      // passes the note's moment (at); this is the net for a wake-up that came late. On the iPhone a note given
       // less time started late — it came in already inside its sound, with a jump: the owner's recording of Carl Vine's Toccata on a
       // camera photo (3 Dec 2026) has the very first note leap from silence straight into the waveform, and every note of the first
       // ~20 s did the same while the piano was still loading its soft and hard samples in the background (the busiest time). For You
@@ -13520,22 +13521,33 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       };
       // the texture keeps its own time line too (see the chord loop below): the next event is the intended moment of this
       // one plus its gap, so late timers never slow the piece; far behind (a hidden tab) it starts again from now
-      let _tgt=performance.now();
+      // Apple's browsers (the iPhone): each step wakes LEAD ms before its moment and hands the piano its notes for the moment
+      // itself — a note given the iPhone less time started late, inside its sound, with a pop (Carl Vine's Toccata on the owner's
+      // camera photo, 3–4 Dec 2026: at 30 ms it popped, at 120 ms much less). The cells, the lit keys and the line follow at the
+      // moment (_visAt), so the picture and the sound stay together. Elsewhere LEAD is 0: a step comes at its moment, as before.
+      const LEAD=PF_APPLE_AUDIO?250:0;
+      const _visAt=(tAt,fn)=>{ const d=tAt-performance.now(); if(d>4) pushTimer(fn,Math.round(d)); else fn(); };
+      const _playAt=(tAt,m,v,d,tail)=>{ const fire=()=>{ if(genRef.current!==gen) return; try{ playNote(m,v,d,tail,Tone.now()+Math.max(0,tAt-performance.now())/1000); }catch(_){} };
+        const wk=tAt-LEAD-performance.now(); if(wk>4) pushTimer(fire,Math.round(wk)); else fire(); };
+      let _tgt=performance.now()+LEAD;
       const step=()=>{
         if(genRef.current!==gen)return;
-        { const _now=performance.now(); if(_now-_tgt>1500) _tgt=_now; }
+        { const _now=performance.now(); if(_now-_tgt>1500) _tgt=_now+LEAD; }
+        const _T=_tgt, _iNow=i;   // this event's moment and its index
+        const _vis=[];            // what the eye gets at that moment
+        const _visGo=()=>_visAt(_T,()=>_vis.forEach(f=>{ try{ f(); }catch(_){} }));
         // Read chords LIVE from the ref each step (not the captured local), so a
         // colour change mid-playback that swaps in re-transcribed notes is heard
         // immediately on the very next step — no restart needed, no stale copy.
         const liveChords=chordsRef.current;
-        if(i>=liveChords.length){setPlaying(false);setDisp(liveChords.length);return;}
+        if(i>=liveChords.length){ const _n=liveChords.length; _visAt(_T,()=>{setPlaying(false);setDisp(_n);}); return; }
         // For chord i: take its stored cell (band,cg) so non-row-major directions
         // (vert/spiral) paint the correct cell; fall back to row-major for safety.
         const _ev=liveChords[i]||{};
         const band=_ev.band!=null?_ev.band:Math.floor(i/effCols);
         const cg=_ev.cg!=null?_ev.cg:i%effCols;
         const colStart=cg*colStep;
-        if(ctx){
+        if(ctx){ _vis.push(()=>{
           for(let sk=0;sk<colStep;sk++){
             const col=colStart+sk; if(col>=nc) break;
             for(let j=0;j<CHORD_SIZE;j++){
@@ -13545,7 +13557,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
               ctx.fillStyle=`rgb(${p.r},${p.g},${p.b})`;ctx.fillRect(col*BW+.5,row*BH+.5,BW-1,BH-1);
             }
           }
-        }
+        }); }
         // Skip playback if this chord is a continuation of an identical run
         if(liveChords[i] && liveChords[i]._playable!==false){
           // Unmerged: 3× step interval → notes ring into next 2 chords for legato blend
@@ -13632,20 +13644,20 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                     const mPlay = (isTop && topShift) ? n.m+topShift : n.m;
                     const vv = Math.max(12, Math.round((n.v||64)*velScale*baseVel*env));
                     const at = Math.round(tAt + (rolled?vi*rs:0));
-                    if(at<=0){ try{ playNote(mPlay,vv,segDur,tail); }catch(_){} }
-                    else { pushTimer(()=>{ try{ playNote(mPlay,vv,segDur,tail); }catch(_){}}, at); }
+                    _playAt(_T+Math.max(0,at), mPlay,vv,segDur,tail);
                   });
                   // Occasional grace double-strike on the top voice (a flutter) — rare.
                   if(rnd()<0.08 && topM>-Infinity){
                     const gAt=Math.round(t+gNow*0.45);
                     const gv=Math.max(12,Math.round((notes.find(n=>n.m===topM)?.v||64)*velScale*0.5));
-                    pushTimer(()=>{ try{ playNote(topM,gv,Math.round(segDur*0.6),0.1); }catch(_){}}, gAt);
+                    _playAt(_T+gAt, topM,gv,Math.round(segDur*0.6),0.1);
                   }
                 }
                 t += gNow;
                 r++;
               }
               const tmid=notes.map(({m})=>({m,scaledDur:fullSpan}));
+              _vis.push(()=>{
               setActive(p=>{const s=new Set(p);for(const x of tmid)s.add(x.m);return s;});
               pushTimer(()=>setActive(p=>{const s=new Set(p);tmid.forEach(x=>s.delete(x.m));return s;}),fullSpan);
               const wrap=kbScrollRef.current;
@@ -13657,8 +13669,13 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                   wrap.scrollTo({left:target,behavior:Math.abs(target-wrap.scrollLeft)>200?'instant':'smooth'});
                 }
               }
-              setDisp(i+1); i++;
-              pushTimer(step, Math.round(_gapAt(liveChords,i)/playbackSpeedRef.current));
+              setDisp(_iNow+1);
+              });
+              _visGo(); i++;
+              // the next event keeps the texture's time line, as after any other event (it was timed from this step's own
+              // timer, and the event after the next one came early by this hold's gap)
+              _tgt+=_gapAt(liveChords,i)/playbackSpeedRef.current;
+              timers.current.push(setTimeout(step,Math.max(0,Math.round(_tgt-LEAD-performance.now()))));
               return;
             }
             // Per-note onset offset (offsetMs) supports piano techniques: arpeggio,
@@ -13670,13 +13687,10 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
               const _off=(typeof offsetMs==='number' && offsetMs>0)
                 ? Math.max(0, Math.round(offsetMs/playbackSpeedRef.current))
                 : 0;
-              if(_off>0){
-                pushTimer(()=>{ try{ playNote(m,Math.round(v*velScale),scaledDur); }catch(_){}}, _off);
-              } else {
-                playNote(m,Math.round(v*velScale),scaledDur);
-              }
+              _playAt(_T+_off, m,Math.round(v*velScale),scaledDur,1);
               return{m,scaledDur};
             });
+            _vis.push(()=>{
             // Batch add all notes in this chord in one state update
             setActive(p=>{const s=new Set(p);for(const x of midis)s.add(x.m);return s;});
             // Group removes by clamped duration to minimise state updates
@@ -13690,22 +13704,24 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
             // the painting's colors as the image plays back.
             const wrap=kbScrollRef.current;
             if(wrap){
-              const xs=liveChords[i].n.map(({m})=>midiToKeyX(m)).filter(x=>x!=null);
+              const xs=notes.map(({m})=>midiToKeyX(m)).filter(x=>x!=null);
               if(xs.length){
                 const cx=xs.reduce((a,b)=>a+b,0)/xs.length;
                 const target=Math.max(0,cx - wrap.clientWidth/2 + 13);
                 wrap.scrollTo({left:target,behavior:Math.abs(target-wrap.scrollLeft)>200?'instant':'smooth'});
               }
             }
+            });
           }catch(_){}
         }
-        setDisp(i+1);
+        _vis.push(()=>setDisp(_iNow+1));
+        _visGo();
         i++;
         // Step interval: the texture's own timeline (see _gapAt) — the same with
-        // MELODY on or off.
+        // MELODY on or off. The next step wakes LEAD ms before its moment.
         const _gapMs=_gapAt(liveChords,i);
         _tgt+=_gapMs/playbackSpeedRef.current;
-        timers.current.push(setTimeout(step,Math.max(0,Math.round(_tgt-performance.now()))));
+        timers.current.push(setTimeout(step,Math.max(0,Math.round(_tgt-LEAD-performance.now()))));
       };
       // ── Parallel MELODY voice ────────────────────────────────────────────────
       // The sung line is NOT in chordsRef (texture stays clean). Schedule it on its
@@ -13729,22 +13745,27 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         if(voice.length){
           const voiceGen = genRef.current;
           const voiceGen2 = melodyVoiceGenRef.current;
+          const _T0 = _tgt;   // the texture's first moment: the line runs on the same time line (and wakes LEAD ms early too)
           for(const mn of voice){
             const atRaw = mn.pos*totalMs - playedMs;
             if(atRaw < 0) continue;   // already passed when resuming from the middle
             const atMs = Math.round(atRaw / playbackSpeedRef.current);
             const durMs = Math.max(260, Math.round((mn.durFrac||0.01) * totalMs));
+            const _mT = _T0 + atMs;
             const id = setTimeout(()=>{
               if(genRef.current!==voiceGen) return;          // stopped → don't sound
               if(melodyVoiceGenRef.current!==voiceGen2) return; // melody switched off → silence
               if(!melodyOnRef.current) return;                // belt-and-braces: off → silent
               try{
-                playNote(mn.m, mn.v, Math.round(durMs/playbackSpeedRef.current));
-                try{ const bd=melBeadsRef.current; bd.push({t:performance.now(), m:mn.m, v:mn.v, i:Math.max(0,(dispRef.current||1)-1)}); if(bd.length>48) bd.splice(0,bd.length-48); }catch(_){}
-                setActive(p=>{const s=new Set(p); s.add(mn.m); return s;});
-                pushTimer(()=>setActive(p=>{const s=new Set(p); s.delete(mn.m); return s;}), Math.min(900, Math.round(durMs/playbackSpeedRef.current)));
+                playNote(mn.m, mn.v, Math.round(durMs/playbackSpeedRef.current), 1, Tone.now()+Math.max(0,_mT-performance.now())/1000);
+                _visAt(_mT, ()=>{
+                  if(melodyVoiceGenRef.current!==voiceGen2) return;
+                  try{ const bd=melBeadsRef.current; bd.push({t:performance.now(), m:mn.m, v:mn.v, i:Math.max(0,(dispRef.current||1)-1)}); if(bd.length>48) bd.splice(0,bd.length-48); }catch(_){}
+                  setActive(p=>{const s=new Set(p); s.add(mn.m); return s;});
+                  pushTimer(()=>setActive(p=>{const s=new Set(p); s.delete(mn.m); return s;}), Math.min(900, Math.round(durMs/playbackSpeedRef.current)));
+                });
               }catch(_){}
-            }, atMs);
+            }, Math.max(0, Math.round(_mT-LEAD-performance.now())));
             timers.current.push(id);
           }
         }
@@ -13759,7 +13780,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       // written gap — never "the gap after this timer fired", so a late timer no longer slows the whole piece down.
       // Each step wakes AHEAD ms before its moment: the sound is scheduled for the moment itself (sample-exact even when
       // the timer is late), the paint and the lit keys follow at the moment. Far behind (a hidden tab): it starts again from now.
-      const AHEAD=80; let _tgt=performance.now()+AHEAD;
+      // Apple's browsers wake 250 ms ahead (as the picture's player above: the iPhone started a note given less time late, with a pop)
+      const AHEAD=PF_APPLE_AUDIO?250:80; let _tgt=performance.now()+AHEAD;
       const step=()=>{
         if(i>=chords.length){setPlaying(false);setDisp(chords.length);return;}
         const{n,startMs,recorded}=chords[i];
@@ -13805,7 +13827,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
               try{if(audioSourceRef.current){audioSourceRef.current.stop();audioSourceRef.current=null;}}catch(_){}
               setPlaying(false);setDisp(chords.length);
             }
-          },tail));
+          },tail+_wait));
         }else{
           // Gap to next chord: diff between adjacent startMs when available, else uniform 350ms.
           // For recorded compositions, cap at 1500ms to trim extreme thinking pauses while
