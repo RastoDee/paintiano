@@ -92,8 +92,8 @@ h1 em{font-style:italic;color:#f0d78a}
 <script>
 (function(){
   // App Store Connect's provider token for campaign links (App Analytics → Acquisition → Campaigns → Generate a campaign link: pt=…).
-  // Empty: the App Store link carries no campaign and the code is counted in PostHog and Google Play only.
-  var PT='';
+  // (Rasto's account, 4 Dec 2026.) The code goes as ct, the campaign: App Analytics → Acquisition → Campaigns shows it after 24 h and 5 downloads.
+  var PT='129059773';
   var IOS_ID='6832993159', PKG='app.paintiano';
   var T={
     en:{t:'Get Paintiano',l:'Play a song or drop a photo. Paintiano paints it, note by note.',ios:'Open the App Store',play:'Open Google Play',web:'Play on the web',alt:'or play right here',altS:'· free, no install',boxH:'Didn’t open?',boxP:'{app} blocks store links in its own browser. Tap <strong>⋯</strong> at the top right, choose <strong>{ext}</strong>, then tap the button again.',ext:'Open in external browser',extB:'Open in browser',gen:'This app',cpI:'Or copy the App Store link',cpG:'Or copy the Google Play link',cpd:'Copied ✓',qrH:'On your phone? Scan it',qrP:'Opens the App Store or Google Play on your phone.'},
