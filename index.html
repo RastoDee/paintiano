@@ -653,6 +653,14 @@ function grp(id,key,fn){ $(id).addEventListener('click',function(e){ var b=e.tar
     else if(Math.abs(dx)<8 && Math.abs(dy)<8 && Date.now()-t0<400) $(vw==='room'?'vNear':'vRoom').click(); });
   art.addEventListener('pointercancel',function(){ on=false; }); })();
 grp('trio','data-t',function(v){ tr=v; }); grp('view','data-v',function(v){ vw=v; });
+// the close-up is taller than the room: the page then moves so the whole close-up stands right under the top bar and the switches
+// stay in view just above the button at the bottom (on a short screen the wall above the frame may slip under the bar, never the frame)
+function fitNear(){ requestAnimationFrame(function(){ var art=$('a8'), ctl=document.querySelector('#s8 .wallctl'), bar=document.querySelector('.bar'), cta=document.querySelector('.cta');
+  var a=art.getBoundingClientRect(), c=ctl.getBoundingClientRect(), top=bar?bar.getBoundingClientRect().bottom:0, cr=cta?cta.getBoundingClientRect():null, bot=(cr&&cr.height)?cr.top:innerHeight;
+  var im=dt.querySelector('.dts img'), wm=im?Math.max(0,im.getBoundingClientRect().top-a.top-6):0;   // the wall above the frame
+  var d=a.top-top; d+=Math.min(Math.max(0,c.bottom+10-d-bot),wm);
+  if(Math.abs(d)>4) window.scrollBy({top:d,behavior:rm?'auto':'smooth'}); }); }
+$('view').addEventListener('click',function(e){ if(vw==='near' && e.target.closest && e.target.closest('button')) fitNear(); });
 
 function captions(){
   var sig=T('n_sig'), name='';
