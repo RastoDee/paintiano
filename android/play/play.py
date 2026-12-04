@@ -7,7 +7,7 @@
   play.py send      everything prepared → Google's review
   play.py release VC  that bundle → production and Google's review at once (only on the owner's word)
 Every change goes through one "edit", committed at the end; a failure leaves the console as it was."""
-import os, sys, json, time, glob, urllib.request, urllib.error
+import os, sys, json, time, glob, urllib.request, urllib.error, urllib.parse
 import jwt   # pyjwt + cryptography
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -187,6 +187,33 @@ def shots():
             print('banner', lang)
     step('commit'); s, j = call('POST', f'{API}/edits/{eid}:commit'); must(s, j, 'commit'); print('committed: new screenshots sent to Google')
 
+# Google Play prices of Pro and the AI pass set to the web's (Paddle's) prices — 4 Dec 2026.
+# Every euro country gets 9,99 €; the countries with their own price on the web get that one; all other regions keep Google's.
+WEB_PRICES = {'CZ': ('CZK', 249, 0), 'PL': ('PLN', 42, 990000000), 'HU': ('HUF', 3990, 0), 'GB': ('GBP', 8, 990000000),
+              'US': ('USD', 9, 990000000), 'BR': ('BRL', 34, 900000000), 'IN': ('INR', 449, 0)}
+def prices(go=False):
+    for pid in ('app.paintiano.pro', 'app.paintiano.aipass12m'):
+        step('prices ' + pid + (' (apply)' if go else ' (dry run)'))
+        s, p = call('GET', f'{API}/oneTimeProducts/{pid}'); must(s, p, 'product ' + pid)
+        ch = []
+        for o in p.get('purchaseOptions', []):
+            for c in o.get('regionalPricingAndAvailabilityConfigs', []):
+                rc, pr = c.get('regionCode'), c.get('price') or {}
+                cur = pr.get('currencyCode')
+                want = WEB_PRICES.get(rc) or (('EUR', 9, 990000000) if cur == 'EUR' else None)
+                if not want: continue
+                if want[0] != cur: print('SKIP', rc, 'is priced in', cur, 'not', want[0]); continue
+                old = (int(pr.get('units', 0) or 0), int(pr.get('nanos', 0) or 0))
+                if old == (want[1], want[2]): continue
+                ch.append(f"{rc} {old[0]}.{str(old[1]).rjust(9,'0')[:2]}→{want[1]}.{str(want[2]).rjust(9,'0')[:2]} {cur}")
+                c['price'] = {'currencyCode': cur, 'units': str(want[1]), 'nanos': want[2]}
+        print('changes', len(ch), ' | '.join(ch))
+        if go and ch:
+            rv = (p.get('regionsVersion') or {}).get('version') or '2022/02'
+            for k in ('regionsVersion',): p.pop(k, None)
+            s, j = call('PATCH', f'{API}/oneTimeProducts/{pid}?updateMask=purchaseOptions&regionsVersion.version={urllib.parse.quote(rv, safe="")}', p)
+            must(s, j, 'patch ' + pid); print('saved', pid)
+
 if __name__ == '__main__':
     m = sys.argv[1] if len(sys.argv) > 1 else 'check'
     if m == 'check': check()
@@ -198,5 +225,6 @@ if __name__ == '__main__':
     elif m == 'send': send()
     elif m == 'probe': probe(sys.argv[2])
     elif m == 'release': release(sys.argv[2])
+    elif m == 'prices': prices(len(sys.argv) > 2 and sys.argv[2] == 'go')
     elif m == 'shots': shots()
     else: print(__doc__); sys.exit(1)
