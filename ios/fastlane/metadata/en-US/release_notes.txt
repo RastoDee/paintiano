@@ -1,3 +1,5 @@
-New in 1.4.2
-• Sharing speaks your language: “inspired by …” and the Signature line on Stories, videos, posters and web or print images now follow the app's language.
-• Small text fixes.
+New in 1.4.3
+• Smoother piano on iPhone and iPad: no more crackles on fast chords and accents.
+• A new, clearer Pro page: Pro is paid once and includes the full book; the AI Pass is an add-on for Pro.
+• The ✦ Signature now shows in the Studio's line under the painting whenever it plays.
+• Pictures played as music stay in their key, and the Guide and Concept texts are updated.

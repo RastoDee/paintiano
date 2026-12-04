@@ -1,3 +1,5 @@
-Novedades de la versión 1.4.2
-• Comparte en tu idioma: «inspirado en …» y la Firma en Stories, vídeos, pósters e imágenes para web o impresión aparecen ahora en el idioma de la app.
-• Pequeñas correcciones de texto.
+Novedades de la versión 1.4.3
+• Piano más fluido en iPhone y iPad: sin chasquidos en acordes rápidos y acentos.
+• Una página Pro nueva y más clara: Pro se paga una vez e incluye el libro completo; el AI Pass es un complemento para Pro.
+• En el Estudio, la ✦ Firma aparece ahora en la línea bajo la pintura siempre que suena.
+• Las imágenes tocadas como música se mantienen en su tonalidad, y los textos de la Guía y del Concepto están actualizados.

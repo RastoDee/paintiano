@@ -1,3 +1,5 @@
-Nouveautés de la version 1.4.2
-• Le partage parle ta langue : « inspiré par … » et la Signature sur les Stories, vidéos, affiches et images pour le web ou l'impression suivent désormais la langue de l'app.
-• Petites corrections de texte.
+Nouveautés de la version 1.4.3
+• Un piano plus fluide sur iPhone et iPad : plus de grésillements sur les accords rapides et les accents.
+• Une nouvelle page Pro plus claire : Pro se paie une fois et inclut le livre complet ; l'AI Pass est un complément à Pro.
+• Dans le Studio, la ✦ Signature s'affiche désormais dans la ligne sous la peinture dès qu'elle joue.
+• Les images jouées en musique restent dans leur tonalité, et les textes du Guide et du Concept sont mis à jour.

@@ -1,3 +1,5 @@
-Novinky vo verzii 1.4.2
-• Zdieľanie v tvojom jazyku: „inšpirované …“ a Signatúra na Story, videu, plagáte a obrázku na web či tlač sú teraz v jazyku appky.
-• Drobné opravy textov.
+Novinky vo verzii 1.4.3
+• Plynulejší klavír na iPhone a iPade: žiadne praskanie pri rýchlych akordoch a akcentoch.
+• Nová, prehľadnejšia stránka Pro: Pro zaplatíš raz a je v ňom celá kniha; AI Pass je doplnok k Pro.
+• ✦ Signatúra sa v Štúdiu ukáže v riadku pod maľbou vždy, keď hrá.
+• Obrázky zahrané ako hudba ostávajú v tónine a texty v Príručke a Koncepte sú aktualizované.
