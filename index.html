@@ -100,8 +100,8 @@ h1 em,h2 em{display:block;font:italic 600 1.06em/1 var(--serif);color:var(--gold
 .art.share{aspect-ratio:5/6}
 .art img,.art video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .art .pv{transition:opacity .45s ease}
-.art .pv.wait{opacity:0!important;transition:none}   /* the start: the finished picture stays (the frame's background) until the video runs, then the video fades in over it */
-.art.pst{background-size:cover;background-position:center}
+.art .pv.wait{opacity:.01!important;transition:none}   /* not 0: a phone may stop drawing a video it takes for invisible */   /* the start: the finished picture stays (the frame's background) until the video runs, then the video fades in over it */
+.pst{background-size:cover;background-position:center}
 .art.land{background:#0d0b12;aspect-ratio:3/2;max-height:none}
 .art.land img{object-fit:contain}
 .cap{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:44px 16px 12px;text-align:center;background:linear-gradient(180deg,rgba(7,7,13,0),rgba(7,7,13,.8));font-size:14px;line-height:1.35;pointer-events:none}
@@ -476,8 +476,23 @@ function srcs(){ var g=SONGS[si].tag;
   captions(); }
 // the start of a painting: it keeps its finished picture until its video really runs at the music's time and then fades over into it,
 // so there is never a black frame while a video loads (a phone fetches it only on the tap)
-function hold(v){ var a=artOf(v); if(v.poster){ a.style.backgroundImage='url("'+v.poster+'")'; a.classList.add('pst'); } v.classList.add('wait');
-  if(!v._hw){ v._hw=1; v.addEventListener('timeupdate',function(){ if(v.classList.contains('wait') && !v.paused && !v.seeking && v.currentTime>0.05) v.classList.remove('wait'); }); } }
+function hold(v){ var a=v.parentNode; if(v.poster){ a.style.backgroundImage='url("'+v.poster+'")'; a.classList.add('pst'); } v.classList.add('wait'); v._live=false;   // the picture behind the video itself (the share's phone too)
+  if(v._hw) return; v._hw=1;
+  function shown(){ if(v.classList.contains('wait') && !v.paused && !v.seeking && v.currentTime>0.05){ v.classList.remove('wait'); v._live=true; } }
+  // it shows when a frame of it has really been drawn (an iPhone reports the time moving on while it still has nothing to show); older browsers: the time
+  if('requestVideoFrameCallback' in v){ var cb=function(){ shown(); v.requestVideoFrameCallback(cb); }; v.requestVideoFrameCallback(cb); }
+  else v.addEventListener('timeupdate',shown); }
+// keeping a painting on the music without chasing it: a small drift is steered with the video's speed, only a big one is jumped, and a
+// jump aims ahead by the time a jump takes on this device (a phone fetching the video can take a second) and never comes twice in a row —
+// chasing every quarter second kept a phone's video jumping without ever playing (black)
+var SEEK_LAT=.25;   // how long a jump within a loaded video takes here (learnt; a first load is not counted)
+document.addEventListener('seeked',function(e){ var v=e.target; if(v && v._sk){ var d=(performance.now()-v._sk)/1000; if(v._skm) SEEK_LAT=Math.max(.05,Math.min(.8,SEEK_LAT*.6+d*.4)); v._sk=0; } },true);
+function jump(v,t){ var ld=v.readyState>=2; v._sk=performance.now(); v._skm=ld; v._lj=v._sk; try{ v.playbackRate=1; }catch(_){} seek(v,t+(t>0 && d0(v,t)>0 ? (ld?SEEK_LAT:.15) : 0)); }
+function d0(v,t){ return t-v.currentTime; }
+function steer(v,t){ if(v.seeking || v.readyState<1) return; var d=t-v.currentTime, now=performance.now();
+  if(d<-.5){ if(!v._lj || now-v._lj>1000) jump(v,t); return; }   // ahead of the music: back at once (that part is loaded)
+  if(d>1.5){ if(!v._lj || now-v._lj>3000) jump(v,t); return; }   // far behind: one jump ahead, then the speed does the rest
+  var r=Math.abs(d)<.06 ? 1 : Math.max(.75,Math.min(1.3,1+d*.8)); if(Math.abs(v.playbackRate-r)>.01){ try{ v.playbackRate=r; }catch(_){} } }
 // the first tap should sound and paint at once: when the page has settled, the first song and its painting come down in the background
 // (never with Save-Data on) and the player takes them from memory
 var PRE={};
@@ -486,7 +501,7 @@ setTimeout(function(){ try{ if(navigator.connection && navigator.connection.save
   [SONGS[0].mp3, B+'bb-sig.mp4'].forEach(function(u){ fetch(u).then(function(r){ return r.ok ? r.blob() : null; }).then(function(b){ if(!b) return; PRE[u]=URL.createObjectURL(b);
     if(u===SONGS[0].mp3){ if(si===0 && !on && au.paused && au.currentTime===0) au.src=PRE[u]; }
     else [v1,v7].forEach(function(v){ if(v.getAttribute('src')===u && v.paused && v.currentTime===0) v.src=PRE[u]; }); }).catch(function(){}); }); },1500);
-function follow(v){ if(v.readyState<2) hold(v); if(v.preload!=='auto') v.preload='auto'; if(Math.abs(v.currentTime-au.currentTime)>.2) seek(v,au.currentTime); if(v.paused) vp(v); }
+function follow(v){ if(!v._live && v.readyState<2) hold(v); if(v.preload!=='auto') v.preload='auto'; if(!v.seeking && Math.abs(v.currentTime-au.currentTime)>.2) jump(v,au.currentTime); if(v.paused) vp(v); }
 function sync(){
   var going=on && !solo && !au.paused;
   live().forEach(function(v){ var inv=artOf(v)._in;
@@ -510,7 +525,7 @@ snd.addEventListener('click',function(){
   if(au.currentTime>0 && !au.ended){ var q=null; try{ q=au.play(); }catch(_){} if(q&&q.then) q.then(sync,function(){ on=false; ui(); sync(); }); else sync(); }   // after the page was away: on from where it stopped
   else start(); });
 au.addEventListener('ended',function(){ if(!on) return; track('landing_song_end',{song:SONGS[si].tag}); song((si+1)%SONGS.length); });   // the Bumble-Bee, then Clair de lune, then again
-au.addEventListener('timeupdate',function(){ if(!on || solo) return; live().forEach(function(v){ if(!v.paused && artOf(v)._in && !v.seeking && Math.abs(v.currentTime-au.currentTime)>.25) seek(v,au.currentTime); }); });
+au.addEventListener('timeupdate',function(){ if(!on || solo) return; live().forEach(function(v){ if(!v.paused && artOf(v)._in) steer(v,au.currentTime); }); });
 au.addEventListener('playing',sync);
 // leaving for the app (or a phone putting the page away) stops the song; coming back finds it off
 window.addEventListener('pagehide',function(){ if(on){ on=false; au.pause(); ui(); } endSolo(); });
@@ -608,7 +623,7 @@ kb.addEventListener('pointerdown',function(e){ var b=e.target.closest && e.targe
   if(!tapped){ tapped=true; track('landing_key_tap'); } });
 function kLoop(){ if(solo!=='keys') return; var t=ac.currentTime-kT0;
   if(t>=KEYS.end+.6){ track('landing_hear_end',{what:'keys'}); stopKeys(); resume(); return; }
-  if(t>=0 && vk.readyState>=1 && !vk.seeking && t<(vk.duration||99) && Math.abs(vk.currentTime-t)>.2) seek(vk,t);
+  if(t>=0 && t<(vk.duration||99)) steer(vk,t);
   var now={}; KEYS.notes.forEach(function(n){ if(t>=n[1] && t<n[1]+n[2]) now[n[0]]=1; });
   for(var m in KEYEL) lightK(+m,!!now[m]);
   kRaf=requestAnimationFrame(kLoop); }
@@ -631,7 +646,7 @@ var ty=$('typed'), typed=false, tyT=0;
 function typeMood(){ var tx=T('n_ai_mood'), i=0; typed=true; clearInterval(tyT); tyT=setInterval(function(){ ty.textContent=tx.slice(0,++i); if(i>=tx.length) clearInterval(tyT); },rm?1:90); }
 // one AI piece at a time on its own: the song waits, the painting follows the piece's own sound
 function aiPlayer(kind,btn,extra,snd2,vid,onStart){ var raf=0;
-  function tick(){ if(solo!==kind) return; if(!vid.seeking && vid.readyState>=1 && Math.abs(vid.currentTime-snd2.currentTime)>.2) seek(vid,snd2.currentTime); raf=requestAnimationFrame(tick); }
+  function tick(){ if(solo!==kind) return; steer(vid,snd2.currentTime); raf=requestAnimationFrame(tick); }
   function stop(){ if(solo!==kind) return; solo=null; snd2.pause(); vid.pause(); cancelAnimationFrame(raf); btn.setAttribute('aria-pressed','false'); }
   function play(){ if(solo===kind){ stop(); resume(); return; }
     begin(); solo=kind; if(onStart) onStart(); seek(snd2,0); vid.preload='auto'; seek(vid,0); var q=null; try{ q=snd2.play(); }catch(_){}
