@@ -19949,6 +19949,11 @@ function _scaleKit(scAbs){
   const dPc=(d)=>scAbs[((d%scAbs.length)+scAbs.length)%scAbs.length];
   return {snap,stepSc,inScale,dPc};
 }
+// a pitch kept inside [lo, hi]: untouched when it fits; when the edge has to cut it, the edge steps inward to the nearest
+// tone of the scale — a bare Math.min/max put a fixed C, D, F or G there whatever the key (a false note)
+function _clampK(m,lo,hi,kit){ if(m>=lo && m<=hi) return m; const d=m<lo?1:-1; let y=m<lo?lo:hi; for(let g=0;g<11;g++){ const pc=((y%12)+12)%12; if(kit.inScale(pc)===pc) break; y+=d; } return y; }
+// the same for the fusions, whose key is a table of twelve yes/no
+function _clampKey(m,lo,hi,inKey){ if(m>=lo && m<=hi) return m; const d=m<lo?1:-1; let y=m<lo?lo:hi; for(let g=0;g<11 && !inKey[((y%12)+12)%12];g++) y+=d; return y; }
 const _srcOfSec=(sec,pc)=>sec.src[pc]||{cg:sec.cells[0].cg,band:sec.cells[0].band,_lum:sec.lum,_chroma:sec.chr};
 const _ev=(evts,idxRef,ns,startMs,sc,sec,domPc)=>{ evts.push({n:ns,startMs:Math.max(0,Math.round(startMs)),idx:idxRef.i++,cg:sc.cg,band:sc.band,colStep:4,_chroma:sc._chroma||sec.chr,_flat:0,_domPc:domPc,_lum:sc._lum||sec.lum}); };
 // ═══════════════════════════════════════════════════════════════════════════
@@ -20097,7 +20102,10 @@ function composeImageSatie(px,nc,nr,table,colorMode){
       _ev(evts,ix,[{m:36+root,v:Math.round(50*env),durMs:Math.round(beat*2.7),bass:true}],t,sc,sec,root);
       const third=inScale((root+(major?4:3))%12);
       if(phS!=='naked'){
-        const chTones=[{m:48+root,vv:42},{m:48+third+(third<root?12:0),vv:38},{m:48+((root+seventh)%12)+(((root+seventh)%12)<root?12:0),vv:36}];
+        // the seventh is the scale's own (the 7th degree up from this bar's root) — a fixed +11/+10 put a note outside the key
+        // under most roots (e.g. D# over E in A major); only I and IV happened to come out right
+        const _sd=scAbs.indexOf(root); const sev7=_sd>=0 ? scAbs[(_sd+6)%7] : inScale((root+seventh)%12);
+        const chTones=[{m:48+root,vv:42},{m:48+third+(third<root?12:0),vv:38},{m:48+sev7+(sev7<root?12:0),vv:36}];
         if(phS==='rolled'){ for(let q=0;q<chTones.length;q++) _ev(evts,ix,[{m:chTones[q].m,v:Math.round(chTones[q].vv*env),durMs:Math.round(beat*1.7)}],t+beat+q*Math.round(beat*0.34),sc,sec,root); }
         else _ev(evts,ix,chTones.map(o=>({m:o.m,v:Math.round(o.vv*env),durMs:Math.round(beat*1.9)})),t+beat,sc,sec,root);
       }
@@ -20105,15 +20113,17 @@ function composeImageSatie(px,nc,nr,table,colorMode){
       const restP=0.12+(1-D.texture)*0.45;                      // a still picture breathes more
       if(melSkip>0){ melSkip--; }
       else if(!cadence && jr()>restP && !last){
-        let mm=_cMel(D,kit,u,55,84,prevMel); if(phS==='rolled') mm=Math.min(89,mm+12);
+        let mm=_cMel(D,kit,u,55,84,prevMel); if(phS==='rolled' && mm+12<=89) mm+=12;   // an octave up only when it fits — clamping to 89 played an F whatever the key
         const melPc=((mm%12)+12)%12; const msc=_srcOfSec(sec,melPc);
         const vB=(58+Math.min(18,sec.chr*0.5))*env;
         const P=(m2,vv,startB,durB2)=>_ev(evts,ix,[{m:m2,v:Math.round(vv),durMs:Math.round(beat*durB2*0.96),mel:true}],t+Math.round(startB*beat),msc,sec,melPc);
+        // the neighbour a step away in the scale; at the edge of the range the step goes the other way (clamping to 55/84 played a G or a C whatever the key)
+        const nbIn=(m0,dir)=>{ let n0=kit.stepSc(m0,dir); if(n0<55||n0>84) n0=kit.stepSc(m0,-dir); return Math.max(55,Math.min(84,n0)); };
         let gi; do{ gi=Math.floor(jr()*4); }while(gi===lastGest); lastGest=gi;
         if(_dnaAccent(D,u)>0.55) gi=1;                            // an edge → the "da-taaa"
         if(gi===0){ P(mm,vB,0,2.9); prevMel=mm; }
-        else if(gi===1){ const nb=Math.max(55,Math.min(84,kit.stepSc(mm,jr()<0.5?-1:1))); P(nb,vB*0.86,0,0.95); P(mm,vB,1,1.9); prevMel=mm; }
-        else if(gi===2){ const nb=Math.max(55,Math.min(84,kit.stepSc(mm,jr()<0.5?-1:1))); P(mm,vB*0.95,0,0.95); P(nb,vB*0.85,1,0.95); prevMel=nb; }
+        else if(gi===1){ const nb=nbIn(mm,jr()<0.5?-1:1); P(nb,vB*0.86,0,0.95); P(mm,vB,1,1.9); prevMel=mm; }
+        else if(gi===2){ const nb=nbIn(mm,jr()<0.5?-1:1); P(mm,vB*0.95,0,0.95); P(nb,vB*0.85,1,0.95); prevMel=nb; }
         else { P(mm,vB*0.96,(jr()<0.5?1:2),4.6); prevMel=mm; melSkip=1; }
       }
       t+=barMs;
@@ -20166,11 +20176,11 @@ function composeImageChopin(px,nc,nr,table,colorMode){
       }
       const cadence=(barNo%8===7);
       const restP=0.04+(1-D.texture)*0.2;
-      if(cadence){ const c5=Math.max(60,Math.min(88,64+fifth)); const c1=Math.max(58,Math.min(86,(64+root)>c5?(64+root-12):(64+root)));
+      if(cadence){ const c5=_clampK(64+fifth,60,88,kit); const c1=_clampK((64+root)>c5?(64+root-12):(64+root),58,86,kit);
         _ev(evts,ix,[{m:c5,v:Math.round(56*env),durMs:Math.round(eighth*2.6),mel:true}],t+Math.round((rb()-0.5)*80),sc,sec,fifth);
         _ev(evts,ix,[{m:c1,v:Math.round(60*env),durMs:Math.round(eighth*4.6),mel:true}],t+3*eighth,sc,sec,root); prevMel=c1; }
       if(!cadence && jr()>restP){
-        let mm=_cMel(D,kit,u,58,88,prevMel); if(nearClim) mm=Math.min(93,mm+12);
+        let mm=_cMel(D,kit,u,58,88,prevMel); if(nearClim && mm+12<=93) mm+=12;
         const melPc=((mm%12)+12)%12; const msc=_srcOfSec(sec,melPc);
         const rubato=Math.round((rb()-0.5)*(phC==='recit'?220:120));
         const vMel=Math.round((66+Math.min(20,sec.chr*0.6))*env*(nearClim?1.12:1));
@@ -20178,10 +20188,10 @@ function composeImageChopin(px,nc,nr,table,colorMode){
         let gi; do{ gi=Math.floor(jr()*4); }while(gi===lastGestC); lastGestC=gi;
         const acc=_dnaAccent(D,u);
         if(gi===0){ if(acc>0.3) PE(Math.min(94,kit.stepSc(mm,1)),Math.max(30,vMel-22),-0.3,0.28); PE(mm,vMel,0,5.2); prevMel=mm; }   // the grace-note sigh on an edge
-        else if(gi===1){ PE(mm,vMel,0,1.9); const st=Math.max(56,Math.min(90,kit.stepSc(mm,jr()<0.5?-1:1))); PE(st,vMel-8,2,0.95);
-          let ct=st,cbd=99; for(const pc of [root,third,fifth]){ for(let o=4;o<=6;o++){ const c2=12*o+pc; const dd=Math.abs(c2-st); if(dd>0&&dd<cbd){cbd=dd;ct=c2;} } } ct=Math.max(56,Math.min(90,ct)); PE(ct,vMel-4,3,1.9); prevMel=ct; }
-        else if(gi===2){ const d1=Math.max(55,kit.stepSc(mm,-1)), d2=Math.max(54,kit.stepSc(mm,-2)); PE(mm,vMel,0,1.8); PE(d1,vMel-6,2,1.8); PE(d2,vMel-10,4,1.8); prevMel=d2; }
-        else { for(let q=4;q>=1;q--) PE(Math.max(55,kit.stepSc(mm,-q)),Math.max(28,vMel-16),(4-q)*1,0.9); PE(mm,vMel,4,3.4); prevMel=mm; }
+        else if(gi===1){ PE(mm,vMel,0,1.9); const st=_clampK(kit.stepSc(mm,jr()<0.5?-1:1),56,90,kit); PE(st,vMel-8,2,0.95);
+          let ct=st,cbd=99; for(const pc of [root,third,fifth]){ for(let o=4;o<=6;o++){ const c2=12*o+pc; const dd=Math.abs(c2-st); if(dd>0&&dd<cbd){cbd=dd;ct=c2;} } } ct=_clampK(ct,56,90,kit); PE(ct,vMel-4,3,1.9); prevMel=ct; }
+        else if(gi===2){ const d1=_clampK(kit.stepSc(mm,-1),55,127,kit), d2=_clampK(kit.stepSc(mm,-2),54,127,kit); PE(mm,vMel,0,1.8); PE(d1,vMel-6,2,1.8); PE(d2,vMel-10,4,1.8); prevMel=d2; }
+        else { for(let q=4;q>=1;q--) PE(_clampK(kit.stepSc(mm,-q),55,127,kit),Math.max(28,vMel-16),(4-q)*1,0.9); PE(mm,vMel,4,3.4); prevMel=mm; }
       }
       t+=barMs; if(last && b2>=bars[si]-2) t+=Math.round(barMs*0.12);
     }
@@ -20227,16 +20237,16 @@ function composeImageVine(px,nc,nr,table,colorMode){
       const u0=_cU(D,barNo/totBars), u1=_cU(D,(barNo+1)/totBars); const acc=[];
       for(let k=0;k<8;k++){ const uu=u0+(u1-u0)*(k+0.5)/8; if(_dnaAccent(D,uu)>0.5) acc.push(k); }
       const accs = acc.length>=2 ? acc.slice(0,4) : ((barNo%4===3)?[0,2,5]:[0,3,6]);
-      const isCoda=fPos>=clim && last; const lift=isCoda?Math.min(12,b2*2):0;
+      const isCoda=fPos>=clim && last; const lift=isCoda?Math.min(7,b2):0;   // the coda climbs in steps of the scale (it climbed in whole tones, out of the key and against the bass)
       const scS=_srcOfSec(sec,root);
       if(phV!=='build'){ for(const hb of [0,4]){ const bR=snap(36+root); _ev(evts,ix,[{m:bR,v:Math.round(46*swell),durMs:Math.round(six*4.4),bass:true},{m:stepSc(bR,4),v:Math.round(38*swell),durMs:Math.round(six*4.4),bass:true}],t+hb*six,scS,sec,root); } }
       for(let k=0;k<8;k++){ const isAcc=accs.indexOf(k)>=0;
         if(phV!=='motor' && !isAcc && !(phV==='build'&&k%2===0&&barNo>=2)) continue;
-        const tone=tones[(k*2+((barNo>>1)&1))%4]+(isCoda?lift:0);
+        const tone=isCoda ? stepSc(tones[(k*2+((barNo>>1)&1))%4],lift) : tones[(k*2+((barNo>>1)&1))%4];
         const v=Math.round((44+Math.min(22,sec.chr*0.6))*(isAcc?1.35:1)*swell*(phV==='build'?0.8:1)*(0.85+0.3*_dnaLight(D,u)));
         const ns=[{m:tone,v:Math.min(112,v),durMs:Math.round(six*(phV==='half'?2.6:1.5)),mel:true}]; if(isAcc && phV!=='build') ns.push({m:tone+12,v:Math.max(26,v-18),durMs:Math.round(six*1.5),mel:true});
         const pcT=((tone%12)+12)%12; _ev(evts,ix,ns,t+k*six,_srcOfSec(sec,pcT),sec,pcT);
-        if(isAcc){ const bm=snap(36+root)+(isCoda?Math.min(7,lift):0); _ev(evts,ix,[{m:bm,v:Math.min(110,Math.round(80*swell*(phV==='build'?0.9:1))),durMs:Math.round(six*(phV==='half'?2.2:1.1)),bass:true}],t+k*six,scS,sec,root); } }
+        if(isAcc){ const bm=isCoda ? stepSc(snap(36+root),Math.min(4,lift)) : snap(36+root); _ev(evts,ix,[{m:bm,v:Math.min(110,Math.round(80*swell*(phV==='build'?0.9:1))),durMs:Math.round(six*(phV==='half'?2.2:1.1)),bass:true}],t+k*six,scS,sec,root); } }
       t+=barMs;
     }
   }
@@ -20375,21 +20385,21 @@ function composeImageBach(px,nc,nr,table,colorMode){
       const third=inScale((root+(minor?3:4))%12), fifth=inScale((root+7)%12);
       const sc=_srcOfSec(sec,root); const vBase=(60+Math.min(18,sec.chr*0.5))*terr;
       if(ph==='expo'||ph==='answer'){ const up=ph==='expo'; const tr=up?0:-7;
-        for(let k=0;k<16;k++){ let mm=stepSc(subj[k%8]+tr,(k>=8?1:0)); mm=up?Math.min(96,mm):Math.max(36,mm-12); const pcm=((mm%12)+12)%12;
+        for(let k=0;k<16;k++){ let mm=stepSc(subj[k%8]+tr,(k>=8?1:0)); mm=up?_clampK(mm,0,96,kit):_clampK(mm-12,36,127,kit); const pcm=((mm%12)+12)%12;
           _ev(evts,ix,[{m:snap(mm),v:Math.round(vBase*(k%4===0?1.08:0.92)),durMs:Math.round(six*0.9),bass:!up,mel:up}],t+k*six,_srcOfSec(sec,pcm),sec,pcm);
           if(!up && k%4===0) _ev(evts,ix,[{m:snap(72+[root,third,fifth][(k>>2)%3]),v:Math.round(vBase*0.8),durMs:Math.round(six*3.6)}],t+k*six,sc,sec,root); }
       } else if(ph==='pedal'){
         for(let k=0;k<8;k++) _ev(evts,ix,[{m:snap(36+dom),v:Math.round((58+(k%2?0:8))*terr),durMs:Math.round(six*1.8),bass:true}],t+k*2*six,_srcOfSec(sec,dom),sec,dom);
         const fig=[0,2,1,3,2,4,3,5,4,6,5,7,6,7,7,8].map(st=>stepSc(snap(67+dom),st));
-        for(let k=0;k<16;k++){ const pcm=((fig[k]%12)+12)%12; _ev(evts,ix,[{m:Math.min(96,fig[k]),v:Math.round(vBase*(k%4===0?1.06:0.9)),durMs:Math.round(six*0.9),mel:true}],t+k*six,_srcOfSec(sec,pcm),sec,pcm); }
+        for(let k=0;k<16;k++){ const pcm=((fig[k]%12)+12)%12; _ev(evts,ix,[{m:_clampK(fig[k],0,96,kit),v:Math.round(vBase*(k%4===0?1.06:0.9)),durMs:Math.round(six*0.9),mel:true}],t+k*six,_srcOfSec(sec,pcm),sec,pcm); }
       } else {
         const r0=snap(60+root); let t3=r0+1; while(((t3%12)+12)%12!==third) t3++; let t5=t3+1; while(((t5%12)+12)%12!==fifth) t5++;
         const lift=(f>0.75&&!last)?12:0;
         const pk=(_cMel(D,kit,u,67,84,null)||r0+12)+lift, pk2=(_cMel(D,kit,_cU(D,(barNo+0.5)/totBars),67,84,null)||r0+12)+lift;   // the figure's peaks are the picture's line
         const fig=[r0,t3,t5,pk,t5,t3,r0,t3, r0,t3,t5,pk2,t5,t3,r0,t3].map(m=>m+lift);
         // the subject's head returns on beat 3 where the picture has an edge
-        if(_dnaAccent(D,u)>0.4){ for(let k=0;k<4;k++) fig[8+k]=Math.min(96,snap(subj[k]+lift)); }
-        for(let k=0;k<16;k++){ const pcm=((fig[k]%12)+12)%12; _ev(evts,ix,[{m:Math.min(96,fig[k]),v:Math.round(vBase*(k%4===0?1.06:0.9)+(rb()-0.5)*4),durMs:Math.round(six*0.9),mel:true}],t+k*six,_srcOfSec(sec,pcm),sec,pcm); }
+        if(_dnaAccent(D,u)>0.4){ for(let k=0;k<4;k++) fig[8+k]=_clampK(snap(subj[k]+lift),0,96,kit); }
+        for(let k=0;k<16;k++){ const pcm=((fig[k]%12)+12)%12; _ev(evts,ix,[{m:_clampK(fig[k],0,96,kit),v:Math.round(vBase*(k%4===0?1.06:0.9)+(rb()-0.5)*4),durMs:Math.round(six*0.9),mel:true}],t+k*six,_srcOfSec(sec,pcm),sec,pcm); }
         const walk=[root,fifth,third,fifth,root,inScale((root+2)%12),third,fifth];
         for(let k=0;k<8;k++){ const bm=snap(36+walk[k]); _ev(evts,ix,[{m:bm,v:Math.round((52+(k%2?0:6))*terr),durMs:Math.round(six*1.7),bass:true}],t+k*2*six,_srcOfSec(sec,walk[k]),sec,walk[k]); }
       }
@@ -20644,7 +20654,7 @@ function composeImageHisaishi(px,nc,nr,table,colorMode){
     let mm;
     if(phraseStart || prevMel==null){ mm=snap(Math.min(91,stepSc(_cMel(D,kit,u,64,80,prevMel),5))); }   // the sixth leap, from the line
     else mm=_cMel(D,kit,u,64,91,prevMel);
-    if(ph==='chorus') mm=Math.min(93,stepSc(mm,1));
+    if(ph==='chorus') mm=_clampK(stepSc(mm,1),0,93,kit);
     mm=snap(Math.max(64,Math.min(93,mm)));
     const vM=Math.round((56+Math.min(16,sec.chr*0.5))*env*(ph==='chorus'?1.08:1)); const oct=ph==='chorus';
     const push=(m,off,d,vv)=>{ const pcm=((m%12)+12)%12; const ns=[{m,v:Math.round(vv),durMs:Math.round(q*d),mel:true}]; if(oct) ns.push({m:m-12,v:Math.round(vv*0.78),durMs:Math.round(q*d),mel:true}); _ev(evts,ix,ns,t0+off*q,_srcOfSec(sec,pcm),sec,pcm); };
@@ -21266,7 +21276,7 @@ function composeImageHisaishiSummer(px,nc,nr,table,colorMode){
     if(bar<2) continue;
     const vM=Math.round((62+Math.min(14,sec.chr*0.4))*env); const cell=rhy[(bar+Math.floor(rh()*2))%rhy.length]; let m=pent.snap(_cMel(D,kit,u,69,88,prev));
     cell.forEach((bp,k)=>{ if(k>0 && !(k===1 && rh()<0.35)) m=pent.stepSc(m,(k===cell.length-1 && bar%4===3)?-1:(rh()<0.5?1:-1));   // now and then the note again (his repeated notes)
-      m=Math.max(67,Math.min(91,m)); const dur=(k===cell.length-1)?(4-bp)*0.9:Math.max(0.4,((cell[k+1]||4)-bp)*0.85);
+      m=_clampK(m,67,91,kit); const dur=(k===cell.length-1)?(4-bp)*0.9:Math.max(0.4,((cell[k+1]||4)-bp)*0.85);
       const ns=[{m,v:Math.round(vM*(k===0?1:0.88)),durMs:Math.round(beat*dur),mel:true}]; if(isC) ns.push({m:m-12,v:Math.round(vM*0.78),durMs:Math.round(beat*dur),mel:true});
       _ev(evts,ix,ns,t0+Math.round(bp*beat),_srcOfSec(sec,_fmPc(m)),sec,_fmPc(m)); });
     prev=m;
@@ -21300,7 +21310,7 @@ function composeImageMozartRondo(px,nc,nr,table,colorMode){
         for(let k=0;k<4;k++){ ch.forEach((m,q)=>_ev(evts,ix,[{m,v:Math.round((k%2?44:52)*env),durMs:Math.round(e8*0.55),bass:q===0}],t+k*e8+q*14,sc,sec,root)); }
       } else { const B=_fmIn(r,40); [B,_fmIn(th,B+1),_fmIn(fi,B+1),_fmIn(th,B+1)].forEach((m,k)=>N(m,(k===0?48:36)*env,k*2,1.8)); }
       // the right hand
-      let m=_cMel(D,K,u,69,86,prev); if(S==='A' && b>0 && b<4 && prev!=null) m=Math.min(86,K.stepSc(prev,1));   // each bar of the refrain a step higher
+      let m=_cMel(D,K,u,69,86,prev); if(S==='A' && b>0 && b<4 && prev!=null) m=_clampK(K.stepSc(prev,1),0,86,K);   // each bar of the refrain a step higher
       if(S==='A'){ if(b===7||b===3){ N(_fmIn(r,69),vM,0,3.6,1); N(_fmIn(th,72),vM*0.8,4,3.6,0); prev=_fmIn(r,69); }
         else { const lo=K.stepSc(m,-1), lo2=lo-1>=0?lo-1:lo; [m,lo,lo2===lo?lo:lo2,lo].forEach((x,k)=>N(x,vM*(k===0?1:0.84),k,1,1)); N(K.stepSc(lo,2),vM*1.02,4,2,1); N(K.stepSc(lo,2),vM*0.9,6,2,1); prev=m; } }   // the turn: note · below · a half step lower · below — and the spring up a third
       else if(S==='B'){ [m,K.stepSc(m,-1),K.stepSc(m,-2),K.stepSc(m,-1)].forEach((x,k)=>N(x,vM*0.9,k*2,1.8,1)); prev=m; }
@@ -21371,7 +21381,7 @@ function composeImageTchaikovskyTrepak(px,nc,nr,table,colorMode){
       const N=(m,vv,e,d,two)=>{ const ns=[{m,v:Math.round(vv),durMs:Math.round(e8*d*0.85),mel:true}]; if(two) ns.push({m:_fmNear(_fmPc(stepSc(m,-2)),m-4),v:Math.round(vv*0.8),durMs:Math.round(e8*d*0.85),mel:true}); if(S==='Z') ns.push({m:m-12,v:Math.round(vv*0.85),durMs:Math.round(e8*d*0.85),mel:true}); _ev(evts,ix,ns,t+Math.round(e*e8),_srcOfSec(sec,_fmPc(m)),sec,_fmPc(m)); };
       if(b%4===3){ const c=_fmNear(_fmPc(r),prev||74); N(c,vM*1.05,0,0.8,S==='B'); N(c,vM*1.12,2,0.9,S==='B'); prev=c; }   // the cadence: two stamps
       else { const cell=cells[(b+pi)%cells.length]; let m=_cMel(D,kit,u,S==='B'?76:67,S==='B'?91:86,prev);
-        cell.forEach((e,k)=>{ if(k>0) m=stepSc(m,_dnaAccent(D,u)>0.45&&k===2?3:(rt()<0.55?-1:1)); const d=(cell[k+1]!=null?cell[k+1]:4)-e; N(Math.max(64,Math.min(92,m)),vM*(e===2?1.1:0.9),e,Math.min(d,1.2),S==='B'); }); prev=m; }
+        cell.forEach((e,k)=>{ if(k>0) m=stepSc(m,_dnaAccent(D,u)>0.45&&k===2?3:(rt()<0.55?-1:1)); const d=(cell[k+1]!=null?cell[k+1]:4)-e; N(_clampK(m,64,92,kit),vM*(e===2?1.1:0.9),e,Math.min(d,1.2),S==='B'); }); prev=m; }
       t+=barMs; }
   }
   const T=secs[secs.length-1]; _ev(evts,ix,[{m:_fmIn(dPc(4),31),v:70,durMs:Math.round(e8*1.6),bass:true},{m:_fmIn(dPc(4),43),v:66,durMs:Math.round(e8*1.6)},{m:_fmIn((dPc(4)+4)%12,59),v:62,durMs:Math.round(e8*1.6)},{m:_fmIn(dPc(4),67),v:66,durMs:Math.round(e8*1.6),mel:true}],t,_srcOfSec(T,dPc(4)),T,dPc(4));
@@ -21414,10 +21424,10 @@ function composeImageChopinValse(px,nc,nr,table,colorMode){
       for(const q of [1,2]) _ev(evts,ix,ch.map(m=>({m,v:Math.round((q===1?41:36)*env),durMs:Math.round(beat*0.48)})),t+q*beat,sc,sec,root);
       // the right hand
       const vMel=Math.round((64+Math.min(18,sec.chr*0.5))*env); const nearC=Math.abs(fPos-clim)<0.05;
-      const P=(m,vv,offB,durB)=>{ m=Math.max(60,Math.min(93,m)); const pc=((m%12)+12)%12; const ns=[{m,v:Math.round(vv),durMs:Math.round(beat*durB*0.94),mel:true}];
-        if(nearC) ns.push({m:Math.min(98,m+12),v:Math.round(vv*0.78),durMs:Math.round(beat*durB*0.94),mel:true});
+      const P=(m,vv,offB,durB)=>{ m=_clampK(m,60,93,kit); const pc=((m%12)+12)%12; const ns=[{m,v:Math.round(vv),durMs:Math.round(beat*durB*0.94),mel:true}];
+        if(nearC) ns.push({m:(m+12<=98?m+12:m-12),v:Math.round(vv*0.78),durMs:Math.round(beat*durB*0.94),mel:true});
         _ev(evts,ix,ns,t+Math.round(offB*beat)+Math.round((rb()-0.5)*36),_srcOfSec(sec,pc),sec,pc); };
-      let mm=_cMel(D,kit,u,64,86,prevMel); if(nearC) mm=Math.min(90,mm+5);
+      let mm=_cMel(D,kit,u,64,86,prevMel); if(nearC) mm=_clampK(kit.stepSc(mm,3),0,90,kit);   // a fourth up in the scale (+5 semitones left the key from its 4th degree)
       if(brill){ const up=(barNo%2===0); let x=up?kit.stepSc(mm,-2):kit.stepSc(mm,2);
         for(let q=0;q<6;q++){ P(x,vMel*(q%2===0?0.95:0.8),q*0.5,0.5); x=kit.stepSc(x,up?1:-1); } prevMel=x; }
       else if(inPh===0){ const app=kit.stepSc(mm,1); P(app,vMel*1.05,0,1); P(mm,vMel*0.88,1,2); prevMel=mm; }
@@ -21477,7 +21487,7 @@ function composeImageSatieGnossienne(px,nc,nr,table,colorMode){
         if(q%2===0) _ev(evts,ix,[{m:_fmIn(root,36),v:Math.round(44*env),durMs:Math.round(beat*0.95),bass:true}],tb,sc,sec,root);
         else _ev(evts,ix,[root,third,fifth].map(pc=>({m:_fmIn(pc,53),v:Math.round(34*env),durMs:Math.round(beat*0.9)})),tb,sc,sec,root); }
       const vM=(52+Math.min(14,sec.chr*0.4))*env*(rep===1&&!up?0.9:1);
-      const P=(m,vv,offB,durB)=>{ m=Math.max(58,Math.min(96,m+up)); const pc=((m%12)+12)%12; _ev(evts,ix,[{m,v:Math.round(vv),durMs:Math.round(beat*durB*0.97),mel:true}],t+Math.round(offB*beat)+Math.round((rb()-0.5)*30),_srcOfSec(sec,pc),sec,pc); };
+      const P=(m,vv,offB,durB)=>{ m=_clampK(m+up,58,96,kit); const pc=((m%12)+12)%12; _ev(evts,ix,[{m,v:Math.round(vv),durMs:Math.round(beat*durB*0.97),mel:true}],t+Math.round(offB*beat)+Math.round((rb()-0.5)*30),_srcOfSec(sec,pc),sec,pc); };
       for(const G of gest){
         if(G.k==='turn'){ const g3=[kit.stepSc(G.m,1),G.m,kit.stepSc(G.m,-1)]; g3.forEach((m,k)=>P(m,vM*0.7,G.b+k/6,1/6)); P(G.m,vM,G.b+0.5,G.len-0.5); }
         else if(G.k==='fall'){ let x=G.m; for(let k=0;k<4;k++){ P(x,vM*(k===0?1:0.85),G.b+k*0.5,k===3?1.5:0.5); x=kit.stepSc(x,-1); } }
@@ -21531,9 +21541,9 @@ function composeImageBachPrelude(px,nc,nr,table,colorMode){
     for(let b2=0;b2<bars[si];b2++,barNo++){ if(barNo>=body) break;
       const f=barNo/Math.max(1,totBars-1), u=_cU(D,f); const terr=_dnaLight(D,u)>D.lightness ? 1 : 0.8;
       let root=roots[Math.min(totBars-1,barNo)]; if(barNo===0) root=tonic; if(barNo%8===6) root=dom; if(barNo%8===7) root=tonic;
-      let pcs=tri(root); if(root===dom || barNo%4===2) pcs=pcs.concat([(root+10)%12]);
+      let pcs=tri(root); if(root===dom || barNo%4===2){ const dg=scAbs.indexOf(root); pcs=pcs.concat([dg<0?(root+10)%12:dPc(dg+6)]); }   // the scale's own seventh — a fixed +10 left the key on IV (and on I in major)
       const inv=(barNo%2===1 && root!==tonic) ? pcs[1] : pcs[0];   // every other bar the third in the bass — the line walks
-      const bm=_fmNear(inv,V[0]); BAR(Math.max(36,Math.min(52,bm)),pcs,sec,root,u,terr); } }
+      const bm=_fmNear(inv,V[0]); BAR(_clampK(bm,36,52,kit),pcs,sec,root,u,terr); } }
   const T=secs[secs.length-1];
   for(const pcs of pedV) BAR(_fmIn(dom,36),pcs,T,dom,0.9,1);
   for(const pcs of pedI) BAR(_fmIn(tonic,36),pcs,T,tonic,0.95,0.9);
@@ -21626,7 +21636,7 @@ function _jamBred(P,h,v){
     for(const e of H.mel){ const s=e.startMs||0; if(s<hs||s>=hs+len) continue; const at=a+(s-hs); const rel=(at-a)/qE; const onBeat=Math.abs(rel-Math.round(rel))<0.14;
       const ns=e.n.map(o=>{ let m=o.m; if(!inKey[((m%12)+12)%12]) m=near(m,inKey,3);
         if(onBeat || (o.durMs||0)>=0.8*qE){ const c=chordAt(at); if(c) m=near(m,c,4); }
-        return Object.assign({},o,{m:Math.max(52,Math.min(101,m)),v:Math.max(24,Math.min(120,Math.round((o.v||60)*vs))),durMs:Math.max(60,Math.min(o.durMs||0,Math.round(end-at+150)))}); });
+        return Object.assign({},o,{m:_clampKey(m,52,101,inKey),v:Math.max(24,Math.min(120,Math.round((o.v||60)*vs))),durMs:Math.max(60,Math.min(o.durMs||0,Math.round(end-at+150)))}); });
       out.push(Object.assign({},e,{n:ns,startMs:Math.round(at)})); }
     a+=L;
   }
@@ -21700,10 +21710,10 @@ function _jamGenesis(P,h,v){
   const at={}; const put=(ms,o,who)=>{ const k=Math.round(ms); const g=(at[k]=at[k]||{who,ns:[]}); if(o.mel) g.who=who; g.ns.push(o); };   // a moment with a tune note is the tune's
   for(let b=0;b<NB;b++){ const fig=figs[Math.floor(b/4)%figs.length], L=loud(b);
     if(b===NB-1){ const c=chords[b*2], vx=voice(fig,c);   // the last bar: the home chord, every member of the touch at once, held
-      vx.forEach((m0,i)=>{ let m=m0; while(m>79 && i>0 && m-12>vx[0]) m-=12; put(b*bar,{m:Math.max(28,Math.min(88,m)), v:Math.max(20,Math.min(100,Math.round(60*L))), durMs:Math.round(bar*1.8), bass:i===0}, PT.k); }); break; }
+      vx.forEach((m0,i)=>{ let m=m0; while(m>79 && i>0 && m-12>vx[0]) m-=12; put(b*bar,{m:_clampKey(m,28,88,inKey), v:Math.max(20,Math.min(100,Math.round(60*L))), durMs:Math.round(bar*1.8), bass:i===0}, PT.k); }); break; }
     for(let half=0;half<2;half++){ const c=chords[b*2+half], vx=voice(fig,c);
       for(const o of fig.notes){ const uq=o.u; if(uq>=qpb || (uq<qpb/2)!==(half===0)) continue; const ms=b*bar+uq*qC;
-        let m=vx[Math.max(0,Math.min(vx.length-1,o.i))]; while(m>79 && o.i>0 && m-12>vx[0]) m-=12; m=Math.max(28,Math.min(88,m));   // the touch stays under the tune
+        let m=vx[Math.max(0,Math.min(vx.length-1,o.i))]; while(m>79 && o.i>0 && m-12>vx[0]) m-=12; m=_clampKey(m,28,88,inKey);   // the touch stays under the tune
         put(ms,{m, v:Math.max(20,Math.min(110,Math.round(o.v*L))), durMs:Math.round(Math.min(o.d*qC, bar-uq*qC+qC*0.5)), bass:o.i===0}, PT.k); } } }
   // MELODY: the parent's line (with five, two parents' lines in turn), phrase by phrase at the same point of the picture, brought to the pulse and laid on the new chords
   const melOf=(p)=>{ const qM=qOf(p), w=_jamFold(qM,qC)/qM, L=[]; for(const e of p.ev){ const ns=e.n.filter(o=>o.mel===true); if(ns.length) L.push({s:(e.startMs||0)*w, n:ns.map(o=>Object.assign({},o,{durMs:Math.max(60,Math.round((o.durMs||0)*w))}))}); } return {k:p.k, L, last:L.length ? L[L.length-1].s : 0}; };
@@ -21715,7 +21725,7 @@ function _jamGenesis(P,h,v){
       let s0=Math.round(((a/total)*mLast)/(4*bar))*4*bar; s0=Math.max(0,Math.min(s0,Math.max(0,mLast-len)));
       for(const e of MM.L){ if(e.s<s0||e.s>=s0+len) continue; const t=a+(e.s-s0), rel=t/qC, onBeat=Math.abs(rel-Math.round(rel))<0.14, c=chordAt(t), cs=new Array(12).fill(false); for(const p of c.pcs) cs[p]=true;
         for(const o of e.n){ let m=o.m; if(!inKey[((m%12)+12)%12]) m=near(m,inKey,3); if(onBeat || (o.durMs||0)>=0.8*qC) m=near(m,cs,4);
-          put(t,Object.assign({},o,{m:Math.max(55,Math.min(101,m)), v:Math.max(26,Math.min(118,Math.round((o.v||60)*vs*loud(Math.floor(t/bar))))), durMs:Math.max(60,Math.min(o.durMs,Math.round(total-t))), mel:true}), MM.k); } } } }
+          put(t,Object.assign({},o,{m:_clampKey(m,55,101,inKey), v:Math.max(26,Math.min(118,Math.round((o.v||60)*vs*loud(Math.floor(t/bar))))), durMs:Math.max(60,Math.min(o.durMs,Math.round(total-t))), mel:true}), MM.k); } } } }
   const out=[]; for(const k of Object.keys(at).map(Number).sort((a,b)=>a-b)){ const g=at[k]; out.push(Object.assign({n:g.ns, startMs:k, idx:0, _who:g.who}, meta(k))); }
   if(!out.length) return null;
   const res=_jamOrder(out); res._roles={melody:PM.k, melody2:PM2 ? PM2.k : null, harmony:PH.k, touch:PT.k, pulse:PF.k, q:Math.round(qC)};
@@ -25414,7 +25424,7 @@ const I18N = {
     tierRowPalette:'Custom palette',
     tierRowDpi:'A3 export',
     tierRowMine:'My Music · My Images',
-    tierRowWmark:'Watermark',
+    tierRowWmark:'Watermark',tierRowBook:'The Book of Golden Music',tierBookSum:'summary',
     tierRowAi:'AI features',
     tier3Credits:'1 try per mode',
     tierAiCreditsNote:'One free try per AI mode: text mood · Mood-from-image · AI Compose · Atmosphere + Melody share two.',
@@ -25585,7 +25595,7 @@ const I18N = {
     tierRowPalette:'Eigene Palette',
     tierRowDpi:'A3-Export',
     tierRowMine:'Meine Musik · Meine Bilder',
-    tierRowWmark:'Wasserzeichen',
+    tierRowWmark:'Wasserzeichen',tierRowBook:'Das Buch der goldenen Musik',tierBookSum:'Zusammenfassung',
     tierRowAi:'KI-Funktionen',
     tier3Credits:'1 Versuch je Modus',
     tierAiCreditsNote:'1 Gratisversuch je KI-Modus: Text-Stimmung · Stimmung aus Bild · KI komponieren · Atmosphäre + Melodie teilen sich zwei.',
@@ -25756,7 +25766,7 @@ const I18N = {
     tierRowPalette:'Palette perso.',
     tierRowDpi:'Export A3',
     tierRowMine:'Ma musique · Mes images',
-    tierRowWmark:'Filigrane',
+    tierRowWmark:'Filigrane',tierRowBook:'Le Livre de la musique dorée',tierBookSum:'résumé',
     tierRowAi:'Fonctions IA',
     tier3Credits:'1 essai par mode',
     tierAiCreditsNote:'1 essai gratuit par mode IA : ambiance texte · ambiance image · composer IA · Atmosphère + Mélodie en partagent deux.',
@@ -25927,7 +25937,7 @@ const I18N = {
     tierRowPalette:'Paleta person.',
     tierRowDpi:'Export A3',
     tierRowMine:'Mi música · Mis imágenes',
-    tierRowWmark:'Marca de agua',
+    tierRowWmark:'Marca de agua',tierRowBook:'El libro de la música dorada',tierBookSum:'resumen',
     tierRowAi:'Funciones IA',
     tier3Credits:'1 prueba por modo',
     tierAiCreditsNote:'1 prueba gratis por modo IA: estado de texto · estado imagen · componer IA · Atmósfera + Melodía comparten dos.',
@@ -26097,7 +26107,7 @@ const I18N = {
     tierRowPalette:'Vlastná paleta',
     tierRowDpi:'A3 export',
     tierRowMine:'Moja hudba · Moje obrazy',
-    tierRowWmark:'Vodoznak',
+    tierRowWmark:'Vodoznak',tierRowBook:'Kniha o zlatej hudbe',tierBookSum:'zhrnutie',
     tierRowAi:'AI funkcie',
     tier3Credits:'1 skúška na mód',
     tierAiCreditsNote:'1 skúška zadarmo na každý AI mód: textová nálada · Nálada z obrazu · AI skladba · Atmosféra + Melódia zdieľajú 2.',
@@ -26267,7 +26277,7 @@ const I18N = {
     tierRowPalette:'自定义调色板',
     tierRowDpi:'A3 导出',
     tierRowMine:'我的音乐 · 我的图片',
-    tierRowWmark:'水印',
+    tierRowWmark:'水印',tierRowBook:'金色音乐之书',tierBookSum:'摘要',
     tierRowAi:'AI 功能',
     tier3Credits:'每种模式 1 次',
     tierAiCreditsNote:'每个 AI 模式 1 次免费试用：文字情绪 · 从图像取情绪 · AI 作曲 · 氛围 + 旋律 共享 2 次。',
@@ -26431,7 +26441,7 @@ const I18N = {
     tierRowPalette:'自訂調色盤',
     tierRowDpi:'A3 匯出',
     tierRowMine:'我的音樂 · 我的圖片',
-    tierRowWmark:'浮水印',
+    tierRowWmark:'浮水印',tierRowBook:'金色音樂之書',tierBookSum:'摘要',
     tierRowAi:'AI 功能',
     tier3Credits:'每種模式 1 次',
     tierAiCreditsNote:'每個 AI 模式 1 次免費試用：文字情緒 · 從圖像取情緒 · AI 作曲 · 氛圍 + 旋律 共享 2 次。',
@@ -26606,7 +26616,7 @@ const I18N = {
     tierRowPalette:'Paleta person.',
     tierRowDpi:'Export A3',
     tierRowMine:'Minha música · Minhas imagens',
-    tierRowWmark:'Marca d\'água',
+    tierRowWmark:'Marca d\'água',tierRowBook:'O Livro da Música Dourada',tierBookSum:'resumo',
     tierRowAi:'Recursos de IA',
     tier3Credits:'1 tentativa por modo',
     tierAiCreditsNote:'1 tentativa grátis por modo IA: estado de texto · humor da imagem · compor IA · Atmosfera + Melodia partilham duas.',
@@ -26776,7 +26786,7 @@ const I18N = {
     tierRowPalette:'Custom パレット',
     tierRowDpi:'A3 エクスポート',
     tierRowMine:'マイミュージック · マイ画像',
-    tierRowWmark:'ウォーターマーク',
+    tierRowWmark:'ウォーターマーク',tierRowBook:'黄金の音楽の書',tierBookSum:'要約',
     tierRowAi:'AI 機能',
     tier3Credits:'モードごとに 1 回',
     tierAiCreditsNote:'AI モードごとに 1 回の無料お試し:テキスト気分 · 画像からムード · AI 作曲 · 雰囲気 + メロディは 2 回を共有。',
@@ -29999,7 +30009,7 @@ function pfPxLoad() {
       try {
         const P = window.Paddle; if (!P || !P.PricePreview) return reject(new Error('no paddle'));
         P.Environment.set(PRO_CFG.paddleEnv); P.Initialize({ token: PRO_CFG.paddleClientToken });
-        const ids = { pro: PRO_CFG.paddlePriceIdPro, pro_ai: PRO_CFG.paddlePriceIdProAI, up: PRO_CFG.paddlePriceIdUpgrade };
+        const ids = { pro: PRO_CFG.paddlePriceIdPro, pro_ai: PRO_CFG.paddlePriceIdProAI, up: PRO_CFG.paddlePriceIdUpgrade, book: PRO_CFG.paddlePriceIdBook };
         const items = Object.keys(ids).filter(k => ids[k]).map(k => ({ priceId: ids[k], quantity: 1 }));
         P.PricePreview({ items }).then(r => {
           const m = {};
@@ -30524,7 +30534,7 @@ function ProBadge({ t, readScale = 1, size = 'md', tier = 'pro' }) {
 // {t} title · {m} the millions · {p} a price · {n} a number · {a} {b} names · {d} a date · {x} names
 const PW_TX = {
 EN:{kSong:'Your song · {t}',kImg:'Your picture · {t}',h1a:'One song.',h1b:'{m} paintings.',
-rowFree:'9 painters, 2 versions each',rowPro:'24 painters, 7–8 versions each',rowFu:'2–4 painters together on one painting',
+rowFree:'9 painters, 2 versions each',rowPro:'24 painters, 7–8 versions each',rowFu:'2–4 painters together on one painting',rowBook:'The Book of Golden Music, 9 languages',rowBookN:'14 chapters',bookIn:'+ The Book of Golden Music included',bookInS:'14 chapters · 9 languages',bookAlone:'on its own',
 chFu:'Fusion',chFuS:'2–4 painters on 1 painting',chJam:'Jam',chJamS:'2–4 composers play your photo',chA3S:'on your wall, no watermark',more:'See everything you get ↓',
 fuH:'Fusion — 2 to 4 painters on one painting',fuS:'Pick painters and they paint your song together.',fuStyles:'The same two in the 3 ways of fusing:',
 stA:'Collage',stAs:'each their own way',stE:'Synthesis',stEs:'one shared work',stG:'Genesis',stGs:'a new artist from their genes',
@@ -30550,7 +30560,7 @@ ctaRen:'AI Pass for another year',ctaRenS:'{p} · until {d}',later:'Not now',
 doneK:'✓ Done',doneH1:'Pro is yours.',doneH2:'For good.',doneLead:'All 24 painters, fusions, Jam and 15 composers are unlocked.',offH:'Add the AI Pass too?',offS:'Write a mood or give a photo, AI composes music and your painters paint it. 30 pieces & melodies a day, for 12 months. Nothing renews by itself.',laterPaint:'Not now — let’s paint',
 passOkH:'The AI Pass is on',passOkS:'Up to 30 AI pieces & melodies a day, for 12 months.'},
 SK:{kSong:'Tvoja pieseň · {t}',kImg:'Tvoj obrázok · {t}',h1a:'Jedna pieseň.',h1b:'{m} obrazov.',
-rowFree:'9 maliarov, každý 2 podoby',rowPro:'24 maliarov, každý 7–8 podôb',rowFu:'2–4 maliari spolu na jednom obraze',
+rowFree:'9 maliarov, každý 2 podoby',rowPro:'24 maliarov, každý 7–8 podôb',rowFu:'2–4 maliari spolu na jednom obraze',rowBook:'Kniha o zlatej hudbe, 9 jazykov',rowBookN:'14 kapitol',bookIn:'+ Kniha o zlatej hudbe v cene',bookInS:'14 kapitol · 9 jazykov',bookAlone:'samostatne',
 chFu:'Fúzia',chFuS:'2–4 maliari na 1 obraze',chJam:'Jam',chJamS:'2–4 skladatelia hrajú tvoju fotku',chA3S:'na stenu, bez watermarku',more:'Pozri, čo všetko dostaneš ↓',
 fuH:'Fúzia — 2 až 4 maliari na jednom obraze',fuS:'Vyber maliarov a namaľujú tvoju pieseň spolu.',fuStyles:'Tí istí dvaja v 3 spôsoboch fúzie:',
 stA:'Koláž',stAs:'každý po svojom',stE:'Syntéza',stEs:'spoločné dielo',stG:'Genéza',stGs:'nový umelec z génov',
@@ -30576,7 +30586,7 @@ ctaRen:'AI Pass na ďalší rok',ctaRenS:'{p} · do {d}',later:'Teraz nie',
 doneK:'✓ Hotovo',doneH1:'Pro je tvoje.',doneH2:'Navždy.',doneLead:'Všetkých 24 maliarov, fúzie, Jam a 15 skladateľov máš odomknutých.',offH:'Pridať aj AI Pass?',offS:'Napíšeš náladu alebo dáš fotku, AI zloží hudbu a tvoji maliari ju namaľujú. 30 skladieb a melódií denne, 12 mesiacov. Nič sa samo neobnoví.',laterPaint:'Teraz nie — ideme maľovať',
 passOkH:'AI Pass je zapnutý',passOkS:'Až 30 AI skladieb a melódií denne, 12 mesiacov.'},
 DE:{kSong:'Dein Song · {t}',kImg:'Dein Bild · {t}',h1a:'Ein Song.',h1b:'{m} Bilder.',
-rowFree:'9 Maler, je 2 Fassungen',rowPro:'24 Maler, je 7–8 Fassungen',rowFu:'2–4 Maler zusammen auf einem Bild',
+rowFree:'9 Maler, je 2 Fassungen',rowPro:'24 Maler, je 7–8 Fassungen',rowFu:'2–4 Maler zusammen auf einem Bild',rowBook:'Das Buch der goldenen Musik, 9 Sprachen',rowBookN:'14 Kapitel',bookIn:'+ Das Buch der goldenen Musik inklusive',bookInS:'14 Kapitel · 9 Sprachen',bookAlone:'einzeln',
 chFu:'Fusion',chFuS:'2–4 Maler auf 1 Bild',chJam:'Jam',chJamS:'2–4 Komponisten spielen dein Foto',chA3S:'für die Wand, ohne Wasserzeichen',more:'Sieh dir an, was du bekommst ↓',
 fuH:'Fusion — 2 bis 4 Maler auf einem Bild',fuS:'Wähle Maler, und sie malen deinen Song gemeinsam.',fuStyles:'Dieselben zwei auf die 3 Arten der Fusion:',
 stA:'Collage',stAs:'jeder auf seine Art',stE:'Synthese',stEs:'ein gemeinsames Werk',stG:'Genese',stGs:'ein neuer Künstler aus ihren Genen',
@@ -30602,7 +30612,7 @@ ctaRen:'AI Pass für ein weiteres Jahr',ctaRenS:'{p} · bis {d}',later:'Jetzt ni
 doneK:'✓ Fertig',doneH1:'Pro gehört dir.',doneH2:'Für immer.',doneLead:'Alle 24 Maler, Fusionen, Jam und 15 Komponisten sind freigeschaltet.',offH:'Auch den AI Pass dazu?',offS:'Schreib eine Stimmung oder gib ein Foto, die KI komponiert Musik, und deine Maler malen sie. 30 Stücke & Melodien am Tag, 12 Monate. Nichts verlängert sich von selbst.',laterPaint:'Jetzt nicht — lass uns malen',
 passOkH:'Der AI Pass ist aktiv',passOkS:'Bis zu 30 KI-Stücke & Melodien am Tag, 12 Monate lang.'},
 FR:{kSong:'Ta chanson · {t}',kImg:'Ton image · {t}',h1a:'Une chanson.',h1b:'{m} millions de tableaux.',
-rowFree:'9 peintres, 2 versions chacun',rowPro:'24 peintres, 7–8 versions chacun',rowFu:'2–4 peintres ensemble sur un seul tableau',
+rowFree:'9 peintres, 2 versions chacun',rowPro:'24 peintres, 7–8 versions chacun',rowFu:'2–4 peintres ensemble sur un seul tableau',rowBook:'Le Livre de la musique dorée, 9 langues',rowBookN:'14 chapitres',bookIn:'+ Le Livre de la musique dorée inclus',bookInS:'14 chapitres · 9 langues',bookAlone:'à l’unité',
 chFu:'Fusion',chFuS:'2–4 peintres sur 1 tableau',chJam:'Jam',chJamS:'2–4 compositeurs jouent ta photo',chA3S:'pour ton mur, sans filigrane',more:'Vois tout ce que tu obtiens ↓',
 fuH:'Fusion — 2 à 4 peintres sur un tableau',fuS:'Choisis des peintres, et ils peignent ta chanson ensemble.',fuStyles:'Les deux mêmes, de 3 façons de fusionner :',
 stA:'Collage',stAs:'chacun à sa façon',stE:'Synthèse',stEs:'une œuvre commune',stG:'Genèse',stGs:'un nouvel artiste né de leurs gènes',
@@ -30628,7 +30638,7 @@ ctaRen:'AI Pass pour une année de plus',ctaRenS:'{p} · jusqu’au {d}',later:'
 doneK:'✓ C’est fait',doneH1:'Pro est à toi.',doneH2:'Pour toujours.',doneLead:'Les 24 peintres, les fusions, la Jam et les 15 compositeurs sont débloqués.',offH:'Ajouter aussi l’AI Pass ?',offS:'Écris une ambiance ou donne une photo, l’IA compose la musique et tes peintres la peignent. 30 morceaux & mélodies par jour, pendant 12 mois. Rien ne se renouvelle tout seul.',laterPaint:'Pas maintenant — on peint',
 passOkH:'L’AI Pass est actif',passOkS:'Jusqu’à 30 morceaux & mélodies IA par jour, pendant 12 mois.'},
 ES:{kSong:'Tu canción · {t}',kImg:'Tu imagen · {t}',h1a:'Una canción.',h1b:'{m} millones de cuadros.',
-rowFree:'9 pintores, 2 versiones cada uno',rowPro:'24 pintores, 7–8 versiones cada uno',rowFu:'2–4 pintores juntos en un solo cuadro',
+rowFree:'9 pintores, 2 versiones cada uno',rowPro:'24 pintores, 7–8 versiones cada uno',rowFu:'2–4 pintores juntos en un solo cuadro',rowBook:'El libro de la música dorada, 9 idiomas',rowBookN:'14 capítulos',bookIn:'+ El libro de la música dorada incluido',bookInS:'14 capítulos · 9 idiomas',bookAlone:'por separado',
 chFu:'Fusión',chFuS:'2–4 pintores en 1 cuadro',chJam:'Jam',chJamS:'2–4 compositores tocan tu foto',chA3S:'para tu pared, sin marca de agua',more:'Mira todo lo que obtienes ↓',
 fuH:'Fusión — de 2 a 4 pintores en un cuadro',fuS:'Elige pintores y pintan tu canción juntos.',fuStyles:'Los mismos dos en las 3 formas de fusión:',
 stA:'Collage',stAs:'cada uno a su manera',stE:'Síntesis',stEs:'una obra común',stG:'Génesis',stGs:'un artista nuevo de sus genes',
@@ -30654,7 +30664,7 @@ ctaRen:'AI Pass por otro año',ctaRenS:'{p} · hasta el {d}',later:'Ahora no',
 doneK:'✓ Listo',doneH1:'Pro es tuyo.',doneH2:'Para siempre.',doneLead:'Los 24 pintores, las fusiones, la Jam y los 15 compositores están desbloqueados.',offH:'¿Añadir también el AI Pass?',offS:'Escribe un estado de ánimo o da una foto, la IA compone música y tus pintores la pintan. 30 piezas y melodías al día, 12 meses. Nada se renueva solo.',laterPaint:'Ahora no — a pintar',
 passOkH:'El AI Pass está activo',passOkS:'Hasta 30 piezas y melodías IA al día, durante 12 meses.'},
 PT:{kSong:'Sua música · {t}',kImg:'Sua imagem · {t}',h1a:'Uma música.',h1b:'{m} milhões de pinturas.',
-rowFree:'9 pintores, 2 versões cada',rowPro:'24 pintores, 7–8 versões cada',rowFu:'2–4 pintores juntos numa só pintura',
+rowFree:'9 pintores, 2 versões cada',rowPro:'24 pintores, 7–8 versões cada',rowFu:'2–4 pintores juntos numa só pintura',rowBook:'O Livro da Música Dourada, 9 idiomas',rowBookN:'14 capítulos',bookIn:'+ O Livro da Música Dourada incluído',bookInS:'14 capítulos · 9 idiomas',bookAlone:'em separado',
 chFu:'Fusão',chFuS:'2–4 pintores em 1 pintura',chJam:'Jam',chJamS:'2–4 compositores tocam sua foto',chA3S:'para a parede, sem marca d’água',more:'Veja tudo o que você ganha ↓',
 fuH:'Fusão — de 2 a 4 pintores numa pintura',fuS:'Escolha pintores e eles pintam sua música juntos.',fuStyles:'Os mesmos dois nos 3 jeitos de fundir:',
 stA:'Colagem',stAs:'cada um à sua maneira',stE:'Síntese',stEs:'uma obra em comum',stG:'Gênese',stGs:'um artista novo dos seus genes',
@@ -30680,7 +30690,7 @@ ctaRen:'AI Pass por mais um ano',ctaRenS:'{p} · até {d}',later:'Agora não',
 doneK:'✓ Pronto',doneH1:'O Pro é seu.',doneH2:'Para sempre.',doneLead:'Os 24 pintores, as fusões, a Jam e os 15 compositores estão desbloqueados.',offH:'Adicionar também o AI Pass?',offS:'Escreva um clima ou dê uma foto, a IA compõe a música e seus pintores a pintam. 30 peças e melodias por dia, 12 meses. Nada se renova sozinho.',laterPaint:'Agora não — vamos pintar',
 passOkH:'O AI Pass está ativo',passOkS:'Até 30 peças e melodias de IA por dia, durante 12 meses.'},
 ja:{kSong:'あなたの曲 · {t}',kImg:'あなたの画像 · {t}',h1a:'ひとつの曲。',h1b:'{m}枚の絵。',
-rowFree:'画家9人、それぞれ2つの表現',rowPro:'画家24人、それぞれ7〜8の表現',rowFu:'2〜4人の画家が1枚の絵をいっしょに',
+rowFree:'画家9人、それぞれ2つの表現',rowPro:'画家24人、それぞれ7〜8の表現',rowFu:'2〜4人の画家が1枚の絵をいっしょに',rowBook:'黄金の音楽の書・9言語',rowBookN:'全14章',bookIn:'+ 黄金の音楽の書つき',bookInS:'全14章・9言語',bookAlone:'単品',
 chFu:'フュージョン',chFuS:'2〜4人の画家で1枚の絵',chJam:'ジャム',chJamS:'2〜4人の作曲家があなたの写真を演奏',chA3S:'壁に飾れる、透かしなし',more:'手に入るものをすべて見る ↓',
 fuH:'フュージョン — 1枚の絵に2〜4人の画家',fuS:'画家を選ぶと、あなたの曲をいっしょに描きます。',fuStyles:'同じ2人を3つの融合のしかたで：',
 stA:'コラージュ',stAs:'それぞれのやり方で',stE:'合成',stEs:'ひとつの共同作品',stG:'創生',stGs:'遺伝子から生まれた新しい作家',
@@ -30706,7 +30716,7 @@ ctaRen:'AI Passをもう1年',ctaRenS:'{p} · {d}まで',later:'今はしない'
 doneK:'✓ 完了',doneH1:'Proはあなたのもの。',doneH2:'ずっと。',doneLead:'24人の画家、フュージョン、ジャム、15人の作曲家がすべて使えます。',offH:'AI Passも追加しますか？',offS:'ムードを書くか写真を渡すと、AIが音楽を作り、あなたの画家たちがそれを描きます。1日30曲とメロディー、12か月。自動更新はありません。',laterPaint:'今はしない — 描こう',
 passOkH:'AI Passが有効になりました',passOkS:'1日最大30曲とメロディーのAI作曲、12か月。'},
 zh:{kSong:'你的歌 · {t}',kImg:'你的图片 · {t}',h1a:'一首歌。',h1b:'{m}幅画。',
-rowFree:'9 位画家，每位 2 种画法',rowPro:'24 位画家，每位 7–8 种画法',rowFu:'2–4 位画家合画一幅',
+rowFree:'9 位画家，每位 2 种画法',rowPro:'24 位画家，每位 7–8 种画法',rowFu:'2–4 位画家合画一幅',rowBook:'《金色音乐之书》，9 种语言',rowBookN:'14 章',bookIn:'+ 含《金色音乐之书》',bookInS:'14 章 · 9 种语言',bookAlone:'单独购买',
 chFu:'融合',chFuS:'2–4 位画家画 1 幅画',chJam:'Jam',chJamS:'2–4 位作曲家演奏你的照片',chA3S:'挂上墙，无水印',more:'看看你能得到的一切 ↓',
 fuH:'融合 — 一幅画 2 到 4 位画家',fuS:'选好画家，他们一起画你的歌。',fuStyles:'同样两位，3 种融合方式：',
 stA:'拼贴',stAs:'各展所长',stE:'合成',stEs:'一件共同的作品',stG:'创生',stGs:'由基因诞生的新艺术家',
@@ -30732,7 +30742,7 @@ ctaRen:'AI Pass 再续一年',ctaRenS:'{p} · 到 {d}',later:'以后再说',
 doneK:'✓ 完成',doneH1:'Pro 是你的了。',doneH2:'永远。',doneLead:'全部 24 位画家、融合、Jam 和 15 位作曲家都已解锁。',offH:'也加上 AI Pass 吗？',offS:'写下一种心情或给一张照片，AI 作曲，你的画家们把它画出来。每天 30 首曲子和旋律，12 个月。不会自动续费。',laterPaint:'以后再说 — 去画画',
 passOkH:'AI Pass 已开启',passOkS:'每天最多 30 首 AI 曲子和旋律，为期 12 个月。'},
 zhTW:{kSong:'你的歌 · {t}',kImg:'你的圖片 · {t}',h1a:'一首歌。',h1b:'{m}幅畫。',
-rowFree:'9 位畫家，每位 2 種畫法',rowPro:'24 位畫家，每位 7–8 種畫法',rowFu:'2–4 位畫家合畫一幅',
+rowFree:'9 位畫家，每位 2 種畫法',rowPro:'24 位畫家，每位 7–8 種畫法',rowFu:'2–4 位畫家合畫一幅',rowBook:'《金色音樂之書》，9 種語言',rowBookN:'14 章',bookIn:'+ 含《金色音樂之書》',bookInS:'14 章 · 9 種語言',bookAlone:'單獨購買',
 chFu:'融合',chFuS:'2–4 位畫家畫 1 幅畫',chJam:'Jam',chJamS:'2–4 位作曲家演奏你的照片',chA3S:'掛上牆，無浮水印',more:'看看你能得到的一切 ↓',
 fuH:'融合 — 一幅畫 2 到 4 位畫家',fuS:'選好畫家，他們一起畫你的歌。',fuStyles:'同樣兩位，3 種融合方式：',
 stA:'拼貼',stAs:'各展所長',stE:'合成',stEs:'一件共同的作品',stG:'創生',stGs:'由基因誕生的新藝術家',
@@ -30810,6 +30820,7 @@ function pwMilShort(L, n) {
 function pwFmt(L, n) { try { return new Intl.NumberFormat(PW_LOCALE[L] || 'en').format(n); } catch (_) { return String(n); } }
 // the price before the store / Paddle has told it: written the way the language writes euros
 function pwEur(L) { return (L === 'EN' || L === 'ja' || L === 'zh' || L === 'zhTW') ? '€9.99' : '9,99 €'; }
+function pwEurBook(L) { return (L === 'EN' || L === 'ja' || L === 'zh' || L === 'zhTW') ? '€4.99' : '4,99 €'; }   // the book on its own (web): its local price when Paddle gives one
 
 function PwIm({ u, cls, style }) { return (<div className={'pw-im' + (cls ? ' ' + cls : '')} style={style}>{u ? <img src={u} alt="" /> : null}</div>); }
 
@@ -30926,6 +30937,13 @@ const PW_CSS = `
 .pw-amt{margin-top:10px;font:600 58px/1 'Cormorant Garamond','Palatino Linotype',Georgia,serif;color:#f2eee8}
 .pw-once{margin-top:6px;font-size:15px;font-weight:600;color:#f0d78a}
 .pw-why{margin:10px auto 0;max-width:300px;font-size:13.5px;line-height:1.45;color:rgba(242,238,232,.72)}
+.pw-book{display:flex;align-items:center;gap:12px;margin:14px 0 2px;padding:11px 12px;border-radius:14px;border:1px solid rgba(201,168,76,.35);background:rgba(201,168,76,.07);text-align:left}
+.pw-book i{flex-shrink:0;width:36px;height:36px;border-radius:10px;background:rgba(201,168,76,.12);display:inline-flex;align-items:center;justify-content:center}
+.pw-book span{flex:1;display:flex;flex-direction:column;gap:2px;line-height:1.3}
+.pw-book b{font-size:15px;font-weight:600;color:#f0d78a}
+.pw-book small{font-size:12.5px;color:rgba(242,238,232,.62)}
+.pw-book em{flex-shrink:0;display:flex;flex-direction:column;align-items:flex-end;font-style:normal;line-height:1.25;font-size:13px;color:rgba(242,238,232,.7)}
+.pw-book em small{font-size:11.5px;color:rgba(242,238,232,.5)}
 .pw-tr{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px;text-align:left}
 .pw-tr div{padding:10px 11px;border-radius:13px;background:rgba(255,255,255,.04);font-size:11.5px;line-height:1.35;color:rgba(242,238,232,.46)}
 .pw-tr b{display:block;font-size:13px;line-height:1.2;color:#f2eee8;margin-bottom:2px}
@@ -30975,7 +30993,7 @@ const PW_CSS = `
 .pw-offer{padding:16px 14px;border-radius:18px;border:1px solid rgba(214,178,92,.45);background:radial-gradient(120% 90% at 50% 0%,rgba(214,178,92,.12),rgba(214,178,92,.02) 60%),#0b0b12}
 `;
 
-function PwSheet({ restoreLabel, L, sit, ctx, pwPaint, pwSong, pwAi, onAiPlay, pxPro, pxPass, store, busy, msg, onBuyPro, onBuyPass, onClose, onKey, onCompare, onRestore, aiUntil, aiExpired }) {
+function PwSheet({ restoreLabel, L, sit, ctx, pwPaint, pwSong, pwAi, onAiPlay, pxPro, pxPass, pxBook, store, busy, msg, onBuyPro, onBuyPass, onClose, onKey, onCompare, onRestore, aiUntil, aiExpired }) {
   const tx = PW_TX[L] || PW_TX.EN;
   const T = (k, o) => { let v = tx[k]; if (v == null) v = PW_TX.EN[k] || ''; if (o) for (const x in o) v = v.split('{' + x + '}').join(o[x]); return v; };
   const N = pwCounts();
@@ -31006,24 +31024,10 @@ function PwSheet({ restoreLabel, L, sit, ctx, pwPaint, pwSong, pwAi, onAiPlay, p
   }, [sk]);
   const tileSpec = (k) => ({ st: k, w: 204, h: 272, pal: 'spectral' });
   const fuSpec = (f, w, h) => Object.assign({ st: PW_FU[f].keys[0], fa: { keys: PW_FU[f].keys, phs: PW_FU[f].phs, fs: PW_FU[f].fs, rv: PW_FU[f].rv }, pal: PW_FU[f].pal }, { w, h });
-  // the big fusion, framed on a wall
-  const roomKey = sk + '|room';
-  const roomBusy = useRef(false);
-  const fuBig = img('fu:big', fuSpec('hp', 380, 615));
-  let room = PW_IMG.has(roomKey) ? (PW_IMG.get(roomKey) || null) : null;
-  if (!PW_IMG.has(roomKey) && fuBig && !roomBusy.current) {
-    roomBusy.current = true;
-    const bg = new Image(), art = new Image(); let n = 0;
-    const go = () => { if (++n < 2) return;
-      try { const c = document.createElement('canvas'); c.width = 860; c.height = 700; const x = c.getContext('2d');
-        x.drawImage(bg, 0, 0, 860, 700);
-        const X0 = 268, Y0 = 77, X1 = 592, Y1 = 492; x.fillStyle = '#eeeae2'; x.fillRect(X0, Y0, X1 - X0, Y1 - Y0);
-        const ah = Y1 - Y0 - 40, aw = Math.round(ah * art.width / art.height); x.drawImage(art, X0 + Math.round(((X1 - X0) - aw) / 2), Y0 + 20, aw, ah);
-        const g = x.createLinearGradient(0, Y0, 0, Y0 + 14); g.addColorStop(0, 'rgba(0,0,0,.28)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(X0, Y0, X1 - X0, 14);
-        PW_IMG.set(roomKey, c.toDataURL('image/jpeg', 0.85)); } catch (_) { PW_IMG.set(roomKey, ''); }
-      setTick((v) => v + 1); };
-    bg.onload = go; art.onload = go; bg.onerror = () => { PW_IMG.set(roomKey, ''); }; bg.src = '/paywall/room.webp'; art.src = fuBig;
-  }
+  // The agreed fusion (Hokusai × Pollock, Genesis, Kontra — his favourite from "No Batidao", 4 Dec 2026) is a fixed picture,
+  // the same everywhere it appears (fusion section, the fusion top, the wall, the 'Pro is yours' strip), as in the approved mockup.
+  const fuBig = '/paywall/fu-hp.webp';
+  const room = '/paywall/room-hp.webp';
   const lock = (<span className="lk"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#f0d78a" strokeWidth="3" strokeLinecap="round"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg></span>);
   const bars = (c, seed, n = 16) => { let x = seed; const out = []; for (let i = 0; i < n; i++) { x = (x * 9301 + 49297) % 233280; out.push(<i key={i} style={{ height: (30 + Math.round(x / 233280 * 70)) + '%', background: c }} />); } return <div className="pw-bars">{out}</div>; };
   const modes = (
@@ -31069,7 +31073,7 @@ function PwSheet({ restoreLabel, L, sit, ctx, pwPaint, pwSong, pwAi, onAiPlay, p
   } else if (sit === 'main') {
     hero = (<>
       <div className="pw-wall"><div className="rot">{PW_WALL.map((r, i) => (<div className="pw-row" key={i}>{r.map((k) => {
-        if (k.slice(0, 2) === 'F:') { const f = k.slice(2), F = PW_FU[f]; return (<div className="pw-t fu" key={k}><PwIm u={img('ft:' + f, fuSpec(f, 248, 272))}   style={{ width: '100%', height: '100%' }} /><span className="fb">{(tx.chFu || 'Fusion').toUpperCase()}</span><b>{F.keys.map((x) => PW_NAME[x]).join(' × ')}</b></div>); }
+        if (k.slice(0, 2) === 'F:') { const f = k.slice(2), F = PW_FU[f]; return (<div className="pw-t fu" key={k}><PwIm u={f === 'hp' ? fuBig : img('ft:' + f, fuSpec(f, 248, 272))}   style={{ width: '100%', height: '100%' }} /><span className="fb">{(tx.chFu || 'Fusion').toUpperCase()}</span><b>{F.keys.map((x) => PW_NAME[x]).join(' × ')}</b></div>); }
         const own = PW_FREE.includes(k);
         return (<div className={'pw-t' + (own ? ' own' : '')} key={k}><PwIm u={img('p:' + k, tileSpec(k))}   style={{ width: '100%', height: '100%' }} />{own ? null : lock}<b>{PW_NAME[k]}</b></div>); })}</div>))}</div></div>
       <div className="pw-hd" style={{ marginTop: -66 }}>
@@ -31079,6 +31083,7 @@ function PwSheet({ restoreLabel, L, sit, ctx, pwPaint, pwSong, pwAi, onAiPlay, p
           <div><span>Free</span><span>{T('rowFree')}</span><b>{N.free}</b></div>
           <div className="p"><span>Pro</span><span>{T('rowPro')}</span><b>{N.solo}</b></div>
           <div className="p bg"><span>Pro</span><span>{T('rowFu')}</span><b>{pwMilShort(L, N.fu)}</b></div>
+          <div className="p"><span>Pro</span><span>{T('rowBook')}</span><b>{T('rowBookN')}</b></div>
         </div>
         <div className="pw-chips"><div className="pw-chip"><b>{T('chFu')}</b>{T('chFuS')}</div><div className="pw-chip"><b>{T('chJam')}</b>{T('chJamS')}</div><div className="pw-chip"><b>A3</b>{T('chA3S')}</div></div>
         <button type="button" className="pw-more" onClick={toSec}>{T('more')}</button>
@@ -31159,6 +31164,8 @@ function PwSheet({ restoreLabel, L, sit, ctx, pwPaint, pwSong, pwAi, onAiPlay, p
       <div className="pw-pal">{['#e8473c', '#f07a3a', '#f2b33d', '#e7d84a', '#8fcf4f', '#3fae6a', '#3cb2b0', '#3d8fd6', '#4a5fd0', '#7c4fd0', '#b54bc4', '#d9467e'].map((c) => <i key={c} style={{ background: c }} />)}</div></div>
     <div className="pw-price"><div className="pw-k">{T('all')}</div><div className="pw-amt">{pxPro}</div><div className="pw-once">{T('once')}</div>
       <p className="pw-why">{T('why')}</p>
+      <div className="pw-book"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c9a84c" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14zM20 17v4H6.5A2.5 2.5 0 0 1 4 18.5" /></svg></i>
+        <span><b>{T('bookIn')}</b><small>{T('bookInS')}</small></span>{!store && pxBook ? <em><small>{T('bookAlone')}</small>{pxBook}</em> : null}</div>
       <div className="pw-tr"><div><b>{T('t1')}</b>{T('t1s')}</div>
         {store ? <div><b>{T(store === 'google' ? 't2g' : 't2a')}</b>{T('t2s')}</div> : <div><b>{T('t2w')}</b>{T('t2ws')}</div>}
         <div><b>{T('t3')}</b>{T('t3s')}</div><div><b>{T('t4')}</b>{T('t4s')}</div></div></div>
@@ -31323,7 +31330,7 @@ function ProPaywall({ t, reason, proStatus, onClose, onActivated, openCheckout, 
     const sit = view === 'proDone' ? 'done' : (renew || (proStatus === 'pro' && aiExpired)) ? 'renew' : upgradeOnly ? 'pass' : reason === 'ai_trial' ? 'ai' : 'main';
     const m = PF_PX.map || {};
     return (<PwSheet L={PW_TX[lang] ? lang : 'EN'} sit={sit} ctx={ctx} pwPaint={pwPaint} pwSong={pwSong} pwAi={pwAi} onAiPlay={onAiPlay}
-      pxPro={m.pro || pwEur(lang)} pxPass={m.up || pwEur(lang)} store={PF_AND ? 'google' : PF_IOS ? 'apple' : null}
+      pxPro={m.pro || pwEur(lang)} pxPass={m.up || pwEur(lang)} pxBook={m.book || pwEurBook(lang)} store={PF_AND ? 'google' : PF_IOS ? 'apple' : null}
       busy={buyBusy} msg={PF_STORE ? buyMsg : ''} onBuyPro={buyPro} onBuyPass={buyPass} onClose={onClose}
       onKey={() => setView('key')} onCompare={() => setView('about')} onRestore={PF_STORE ? restore : null} restoreLabel={tr('iosRestore', 'Restore purchases')}
       aiUntil={aiUntil} aiExpired={aiExpired} />);
@@ -31440,6 +31447,7 @@ function ProPaywall({ t, reason, proStatus, onClose, onActivated, openCheckout, 
                 [tr('tierRowMine', 'My Music · My Images'), '1 + 1', '5 + 5', '5 + 5', null],
                 [tr('tierRowDpi', 'A3 export'),    no,      yes,      yes,   null],
                 [tr('tierRowWmark', 'Watermark'),       yes,     no,       no,    null],
+                [tr('tierRowBook', 'The Book of Golden Music'), tr('tierBookSum', 'summary'), yes, yes, null],
                 [tr('tierRowAi', 'AI features'),        credits3, credits3, inf,  '✦'],
                 [tr('proValueLife', 'Lifetime access'), no,      yes,      yes,   null],
               ];
