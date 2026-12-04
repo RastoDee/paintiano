@@ -7280,6 +7280,17 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   const [varySource, setVarySource] = useState(null);
 
   const [originalImgUrl, setOriginalImgUrl] = useState(null);
+  // The photo ON SCREEN is a copy no larger than a screen needs (2048 px on its long side). A phone's own photo (12–48 MP) was shown
+  // whole under the painting, which is blended over it every frame (mix-blend-mode: screen) — on the iPhone the sound popped under that
+  // load (a camera photo popped, the Klimt sample did not; 3 Dec 2026). The original stays as it was for ♥, sharing and the story.
+  const [imgShow, setImgShow] = useState(null);   // { src: the original's address, url: its screen copy }
+  useEffect(()=>{ const src=originalImgUrl; if(!src) return; let dead=false; const im=new Image();
+    im.onload=()=>{ if(dead) return; try{ const L=Math.max(im.naturalWidth, im.naturalHeight), MAX=2048; if(!L || L<=MAX) return;
+      const k=MAX/L, w=Math.max(1,Math.round(im.naturalWidth*k)), h=Math.max(1,Math.round(im.naturalHeight*k)), c=document.createElement('canvas'); c.width=w; c.height=h;
+      const x=c.getContext('2d'); x.imageSmoothingQuality='high'; x.drawImage(im,0,0,w,h);
+      c.toBlob(b=>{ if(dead || !b) return; const u=URL.createObjectURL(b); setImgShow(p=>{ if(p && p.url){ try{ URL.revokeObjectURL(p.url); }catch(_){} } return {src, url:u}; }); }, 'image/jpeg', 0.92); }catch(_){} };
+    im.src=src; return ()=>{ dead=true; }; },[originalImgUrl]);
+  const imgShowUrl = (imgShow && originalImgUrl && imgShow.src===originalImgUrl) ? imgShow.url : originalImgUrl;
   // Data-URL of the lazily-fetched built-in MFI sample image, remembered so
   // _mfiCustomActive can distinguish the sample from a user-picked image.
   const mfiSampleUrlRef = useRef(null);
@@ -13641,7 +13652,10 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                 }
               }
               setDisp(i+1); i++;
-              pushTimer(step, Math.round(_gapAt(liveChords,i)/playbackSpeedRef.current));
+              // the next event keeps the texture's time line, as after any other event (it was timed from this step's own
+              // timer, and the event after the next one came early by this hold's gap)
+              _tgt+=_gapAt(liveChords,i)/playbackSpeedRef.current;
+              timers.current.push(setTimeout(step,Math.max(0,Math.round(_tgt-performance.now()))));
               return;
             }
             // Per-note onset offset (offsetMs) supports piano techniques: arpeggio,
@@ -17306,7 +17320,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       const save = (u)=>{ if(!u) return; const o={ u, src:isImg?'image':'music', k:_k, t:_t, l:_l, r:_r, lk:_lk }; setHomeArt(o); setHomeSide(null); try{ localStorage.setItem('paintiano_home_art', JSON.stringify(o)); }catch(_){}
         _homeBySave(_k, o); try{ const im=new Image(); im.src=u; return im.decode ? im.decode().catch(()=>{}) : null; }catch(_){ return null; } };
       const shrink = (el, w0, h0)=>{ if(!w0 || !h0) return null; const W=Math.min(720, w0), H=Math.round(h0*W/w0); const c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d'); x.fillStyle='#04040a'; x.fillRect(0,0,W,H); x.drawImage(el,0,0,W,H); return c.toDataURL('image/jpeg',0.8); };
-      if(isImg){ if(!originalImgUrl) return; const on=[...document.querySelectorAll('img')].find(i=>i.src===originalImgUrl && i.complete && i.naturalWidth); if(on){ return save(shrink(on, on.naturalWidth, on.naturalHeight)); } const im=new Image(); im.onload=()=>{ try{ save(shrink(im, im.naturalWidth, im.naturalHeight)); }catch(_){} }; im.src=originalImgUrl; return; }
+      if(isImg){ if(!originalImgUrl) return; const on=[...document.querySelectorAll('img')].find(i=>(i.src===originalImgUrl || i.src===imgShowUrl) && i.complete && i.naturalWidth); if(on){ return save(shrink(on, on.naturalWidth, on.naturalHeight)); } const im=new Image(); im.onload=()=>{ try{ save(shrink(im, im.naturalWidth, im.naturalHeight)); }catch(_){} }; im.src=originalImgUrl; return; }
       const cv=canvasRef.current; if(!cv) return;
       if(_canvasBlank(cv)){ const full=_fullPaintCanvas(); if(full) return save(shrink(full, full.width, full.height)); }   // left on a clean canvas: the whole painting; otherwise as far as it got, even a few shapes — the tap goes on from there
       return save(shrink(cv, cv.width, cv.height));
@@ -18672,7 +18686,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   const _FEED_GHOST_A = 0.12, _FEED_GHOST_MS = 15000;   // only for the opening: it fades out over the first seconds, by when the strokes have reached the screen
   const _feedDraw = ()=>{ try{ const c=feedCvRef.current, s=canvasRef.current; if(!c || !s || !s.width || !s.height) return; const w=c.clientWidth, h=c.clientHeight; if(!w || !h) return; const d=Math.min(2, window.devicePixelRatio||1); const W=Math.round(w*d), Hh=Math.round(h*d); if(c.width!==W) c.width=W; if(c.height!==Hh) c.height=Hh; const x=c.getContext('2d'); x.fillStyle='#04040a'; x.fillRect(0,0,W,Hh);
     // a picture: the picture itself, the scan's light over it (screen) — as on the stage
-    if(viewMode==='image' && originalImgUrl){ const F=feedImgElRef.current; if(F.u!==originalImgUrl){ const im=new Image(); im.src=originalImgUrl; F.u=originalImgUrl; F.el=im; } const im=F.el; if(im && im.complete && im.naturalWidth){ if(!F.cv || F.cw!==W || F.ch!==Hh || F.cu!==F.u){ const o=document.createElement('canvas'); o.width=W; o.height=Hh; const ri=Math.max(W/im.naturalWidth, Hh/im.naturalHeight), iw=im.naturalWidth*ri, ih=im.naturalHeight*ri; o.getContext('2d').drawImage(im,(W-iw)/2,(Hh-ih)/2,iw,ih); F.cv=o; F.cw=W; F.ch=Hh; F.cu=F.u; } x.drawImage(F.cv,0,0);
+    if(viewMode==='image' && originalImgUrl){ const F=feedImgElRef.current; if(F.u!==imgShowUrl){ const im=new Image(); im.src=imgShowUrl; F.u=imgShowUrl; F.el=im; } const im=F.el; if(im && im.complete && im.naturalWidth){ if(!F.cv || F.cw!==W || F.ch!==Hh || F.cu!==F.u){ const o=document.createElement('canvas'); o.width=W; o.height=Hh; const ri=Math.max(W/im.naturalWidth, Hh/im.naturalHeight), iw=im.naturalWidth*ri, ih=im.naturalHeight*ri; o.getContext('2d').drawImage(im,(W-iw)/2,(Hh-ih)/2,iw,ih); F.cv=o; F.cw=W; F.ch=Hh; F.cu=F.u; } x.drawImage(F.cv,0,0);
         if(playing || anim || holdPaused){ const r=Math.max(W/s.width, Hh/s.height), dw=s.width*r, dh=s.height*r; x.globalCompositeOperation='screen'; x.globalAlpha=.7; x.drawImage(s,(W-dw)/2,(Hh-dh)/2,dw,dh); x.globalCompositeOperation='source-over'; x.globalAlpha=1; } return; } }
     const r=Math.max(W/s.width, Hh/s.height), dw=s.width*r, dh=s.height*r; x.drawImage(s,(W-dw)/2,(Hh-dh)/2,dw,dh);
     if((playing || anim || holdPaused) && (disp|0)<chords.length){ const G=feedGhostRef.current, now=performance.now(); if((disp|0)<=1 || !G.t0) G.t0=now; const a=_FEED_GHOST_A*Math.max(0, 1-(now-G.t0)/_FEED_GHOST_MS); if(a>0.004){ const g=_feedGhost(); if(g && g.width && g.height){ const rg=Math.max(W/g.width, Hh/g.height), gw=g.width*rg, gh=g.height*rg; x.globalAlpha=a; x.drawImage(g,(W-gw)/2,(Hh-gh)/2,gw,gh); x.globalAlpha=1; } } } }catch(_){} };   // the underpainting over the live strokes: the same picture, so painted places stay as they are
@@ -22478,7 +22492,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         {showTransport && (<>
         {is5Col && (imgMoodThumb || (moodFromImg && originalImgUrl)) && moodContext && !(disp===0 && !playing && !anim) && (
           <div className="pf-track-head" style={{width:'100%',maxWidth:(viewMode==='image'&&originalImgUrl)?`min(100%, 560px)`:`min(100%, ${CW}px)`,marginLeft:'auto',marginRight:'auto',boxSizing:'border-box',marginBottom:6,display:'flex',alignItems:'center',justifyContent:'center',gap:8,flexWrap:'wrap'}}>
-            <img src={imgMoodThumb || originalImgUrl} alt="source" style={{width:44,height:44,objectFit:'cover',borderRadius:8,border:'1px solid rgba(220,150,255,.45)',boxShadow:'0 2px 8px rgba(0,0,0,.4)',opacity:.88,flexShrink:0}}/>
+            <img src={imgMoodThumb || imgShowUrl} alt="source" style={{width:44,height:44,objectFit:'cover',borderRadius:8,border:'1px solid rgba(220,150,255,.45)',boxShadow:'0 2px 8px rgba(0,0,0,.4)',opacity:.88,flexShrink:0}}/>
           </div>
         )}
         <div className="pf-seek-block" style={{width:'100%',maxWidth:(viewMode==='image'&&originalImgUrl)?`min(100%, 560px)`:`min(100%, ${CW}px)`,marginLeft:'auto',marginRight:'auto',boxSizing:'border-box',marginBottom:basicMode?7:8}}>
@@ -22909,7 +22923,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         {_stMfiPic && (
           <div aria-hidden="true" style={{position:'fixed',inset:0,zIndex:10000,pointerEvents:'none',display:'flex',alignItems:'center',justifyContent:'center',background:'#06050b'}}>
             <div className={imgAiBusy ? 'pf-st-mfi pf-st-mfi-busy' : 'pf-st-mfi'} style={{display:'flex',maxWidth:'calc(100vw - 32px)'}}>
-              <img src={originalImgUrl || imgMoodThumb} alt="" style={{display:'block',maxWidth:'100%',maxHeight:'calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 152px)',objectFit:'contain',borderRadius:14,boxShadow:'0 24px 60px rgba(0,0,0,.7)'}}/>
+              <img src={imgShowUrl || imgMoodThumb} alt="" style={{display:'block',maxWidth:'100%',maxHeight:'calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 152px)',objectFit:'contain',borderRadius:14,boxShadow:'0 24px 60px rgba(0,0,0,.7)'}}/>
             </div>
             {/* what AI is doing / the piece's name: in the bar under the picture (a pill here sat behind ✦ Change) */}
           </div>)}
@@ -23479,9 +23493,9 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
           );
         })()}
         {viewMode==='image'&&originalImgUrl&&(!moodFromImg || (!playing&&!anim&&disp===0))&&(
-          <img src={originalImgUrl} alt="original" onLoad={e=>{const w=e.target.naturalWidth,h=e.target.naturalHeight; if(w&&h) setMfiImgAspect(w+' / '+h);}} style={{position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'fill',objectPosition:'0 0',display:'block',zIndex:0,pointerEvents:'none',transition:'opacity .25s ease'}}/>
+          <img src={imgShowUrl} alt="original" onLoad={e=>{const w=e.target.naturalWidth,h=e.target.naturalHeight; if(w&&h) setMfiImgAspect(w+' / '+h);}} style={{position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'fill',objectPosition:'0 0',display:'block',zIndex:0,pointerEvents:'none',transition:'opacity .25s ease'}}/>
         )}
-        {stPeek && (<img className="pf-st-peek" src={originalImgUrl || imgMoodThumb} alt="" aria-hidden="true" style={{position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'cover',display:'block',zIndex:6,pointerEvents:'none'}}/>)}
+        {stPeek && (<img className="pf-st-peek" src={imgShowUrl || imgMoodThumb} alt="" aria-hidden="true" style={{position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'cover',display:'block',zIndex:6,pointerEvents:'none'}}/>)}
         <audio ref={audioElRef} style={{display:'none'}} preload="auto"/>
         <canvas ref={canvasRef} width={CW*_ssF} height={CH*_ssF} role="img" aria-label={chords.length?`music painting, ${chords.length} ${chords.length===1?'chord':'chords'}`:'music painting'} style={{display:'block',position:'relative',zIndex:1,opacity:(viewMode==='image'&&originalImgUrl)?((playing||anim||holdPaused)?0.70:0):1,mixBlendMode:viewMode==='image'&&originalImgUrl?'screen':'normal',transition:'opacity 0.25s ease',...((composeMode||micPainting||(atLiveMax && micActive))?{width:'auto',height:'auto',aspectRatio:CW+' / '+CH,maxWidth:atLiveMax ? `min(calc(100vw - 32px), ${CW}px)` : `min(100%, ${CW}px)`,maxHeight:atLiveMax ? (atLiveMax-2)+'px' : 'calc(100dvh - 210px)'}:(viewMode==='image'&&originalImgUrl)?{width:'100%',height:'auto',maxWidth:`min(100%, 560px)`,aspectRatio:(moodFromImg&&mfiImgAspect)?mfiImgAspect:undefined}:(basicMode&&!isDesktop)?{width:'auto',height:'auto',aspectRatio:CW+' / '+CH,maxWidth:`min(100%, ${CW}px)`,maxHeight:'calc(100dvh - 250px)',marginLeft:'auto',marginRight:'auto'}:{width:'100%',height:'auto',maxWidth:`min(100%, ${CW}px)`}),...(immersive?{width:'100%',height:'auto',maxWidth:'none',maxHeight:'none',aspectRatio:undefined,borderRadius:0,outline:'none',boxShadow:'none'}:{}),...(_stEmpty?{opacity:0}:{})}}/>
         <canvas ref={visualizerRef} width={CW} height={CH} aria-hidden="true" style={{position:'absolute',top:0,left:0,width:'100%',height:'100%',pointerEvents:'none',zIndex:2,mixBlendMode:'screen'}}/>

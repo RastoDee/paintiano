@@ -1116,10 +1116,10 @@ function extractAiJson(raw){
 // always free — _imgMoodCacheGet returns this whenever the hash matches. The
 // hash is the _imgMoodHash of the downsampled sample image.
 const SAMPLE_IMGMOOD = { hash: 0, result: {"title":"A Glance in Pearl Light","tempo":63,"key":"G major","notes":[["G2",2,0,50],["D3",2,2,46],["D4",1.5,1,40],["G4",1.5,3,38],["B4",1,0,58],["D5",1,1,54],["G5",1.5,2,54],["F#5",0.5,3.5,54],["E2",2,4,50],["B2",2,6,46],["G4",1.5,5,40],["B4",1.5,7,38],["E5",1,4,58],["G5",1,5,54],["B4",2,6,54],["C3",2,8,50],["G3",2,10,46],["E4",1.5,9,40],["G4",1.5,11,38],["C5",1,8,58],["E5",1,9,54],["G5",1,10,54],["A5",1,11,54],["D3",2,12,50],["A3",2,14,46],["F#4",1.5,13,40],["A4",1.5,15,38],["F#5",1.5,12,58],["E5",0.5,13.5,54],["D5",2,14.0,54],["G2",2,16,50],["D3",2,18,46],["D4",1.5,17,40],["G4",1.5,19,38],["G5",1,16,58],["B5",1,17,54],["A5",1,18,54],["G5",1,19,54],["C3",2,20,50],["G3",2,22,46],["E4",1.5,21,40],["G4",1.5,23,38],["E5",1,20,58],["G5",0.5,21,54],["A5",0.5,21.5,54],["G5",2,22.0,54],["D3",2,24,50],["C4",2,26,46],["C4",1.5,25,40],["F#4",1.5,27,38],["F#5",1,24,58],["A5",1,25,54],["C5",1,26,54],["B4",1,27,54],["G2",2,28,50],["D3",2,30,46],["B3",1.5,29,40],["D4",1.5,31,38],["G4",4,28,58],["B4",4,28,44],["D5",4,28,42]]} };
-// The soft and the hard layer stay out on Apple's browsers (every iPhone and iPad browser, Safari on a Mac, the iOS app): there
-// their notes popped — Carl Vine's accents, the hardest strikes, popped on every one (3 Dec 2026). The same piece with the middle
-// layer only was clean on the iPhone; Chrome and Android play all three layers without a sound of it.
-const PF_APPLE_AUDIO = (() => { try { return /Apple/.test(navigator.vendor || ''); } catch(_) { return false; } })();
+// A test link (?exp=1, for trying a build on the owner's phone) is a new device to the browser: it starts as an experienced user,
+// not in the beginner's steps. Nothing changes without it.
+const PF_EXP = (() => { try { return new URLSearchParams(location.search).get('exp') === '1'; } catch(_) { return false; } })();
+try { if (PF_EXP && localStorage.getItem('paintiano_step') == null) { localStorage.setItem('paintiano_step', '3'); localStorage.setItem('paintiano_onboarded', '1'); localStorage.setItem('paintiano_tour_seen', '1'); localStorage.setItem('paintiano_swiped_up', '1'); } } catch(_) {}
 const S_BASE = "/salamander/";   // the piano (Salamander, 30 notes in 3 strengths of touch, 4 MB) ships with the app and sits in the service worker's precache: it plays offline and does not depend on a CDN
 const S_URLS = {"A0":"A0.mp3","C1":"C1.mp3","D#1":"Ds1.mp3","F#1":"Fs1.mp3","A1":"A1.mp3","C2":"C2.mp3","D#2":"Ds2.mp3","F#2":"Fs2.mp3","A2":"A2.mp3","C3":"C3.mp3","D#3":"Ds3.mp3","F#3":"Fs3.mp3","A3":"A3.mp3","C4":"C4.mp3","D#4":"Ds4.mp3","F#4":"Fs4.mp3","A4":"A4.mp3","C5":"C5.mp3","D#5":"Ds5.mp3","F#5":"Fs5.mp3","A5":"A5.mp3","C6":"C6.mp3","D#6":"Ds6.mp3","F#6":"Fs6.mp3","A6":"A6.mp3","C7":"C7.mp3","D#7":"Ds7.mp3","F#7":"Fs7.mp3","A7":"A7.mp3","C8":"C8.mp3"};
 // The piano has three layers of touch — the same 30 notes recorded struck softly (X-p.mp3), normally (X.mp3) and hard (X-f.mp3).
@@ -1132,6 +1132,21 @@ const S_URLS = {"A0":"A0.mp3","C1":"C1.mp3","D#1":"Ds1.mp3","F#1":"Fs1.mp3","A1"
 const S_LAYER_MAX_S = 5.3;
 const S_SOFT_BELOW = 52, S_LOUD_FROM = 96;   // a piece with no dynamics of its own (velocity 88–90 throughout) stays on the middle layer
 const _sLayerUrls = (suf) => { const o = {}; for (const k in S_URLS) o[k] = S_URLS[k].replace('.mp3', suf + '.mp3'); return o; };
+// Every sample begins with a 3 ms fade-in once it is decoded. A sample whose first value is far from zero clicks at every note
+// played from it: Fs2.mp3's strike starts right at the file's start, and the iPhone's MP3 decoder cuts a little more off a file's
+// start than other browsers do, so on the iPhone that note began inside its strike, with a jump. Carl Vine's Toccata repeats
+// G2 (played from Fs2) through its first ~22 s, and the owner's recording (3 Dec 2026) has a pop on every one of those notes and
+// nowhere else. On a sample that starts in silence (nearly all of them, and all of them in other browsers) the fade changes nothing.
+const S_FADE_IN_S = 0.003;
+const _sFadeIn = (smp) => { try {
+  const m = smp && smp._buffers && smp._buffers._buffers; if (!m || typeof m.forEach !== 'function') return;
+  m.forEach((tb) => { try {
+    const ab = tb && typeof tb.get === 'function' ? tb.get() : null; if (!ab || ab.__pfFaded) return;
+    const n = Math.min(ab.length, Math.max(1, Math.round(ab.sampleRate * S_FADE_IN_S)));
+    for (let c = 0; c < ab.numberOfChannels; c++) { const d = ab.getChannelData(c); for (let i = 0; i < n; i++) d[i] *= 0.5 - 0.5 * Math.cos(Math.PI * i / n); }
+    ab.__pfFaded = 1;
+  } catch(_) {} });
+} catch(_) {} };
 function pfPiano(opts){
   opts = opts || {};
   const P = { mid:null, soft:null, loud:null, okS:false, okL:false, dead:false };
@@ -1140,11 +1155,10 @@ function pfPiano(opts){
   const one = () => { left--; if (left === 0 && opts.all && !P.dead && opts.onload) opts.onload(); };
   P.mid = mk(S_URLS, () => {
     if (P.dead) return;
+    _sFadeIn(P.mid);
     if (!opts.all && opts.onload) opts.onload();
-    if (PF_APPLE_AUDIO) { one(); one(); } else {
-    try { P.soft = mk(_sLayerUrls('-p'), () => { P.okS = true; one(); }, one); } catch(_) { one(); }
-    try { P.loud = mk(_sLayerUrls('-f'), () => { P.okL = true; one(); }, one); } catch(_) { one(); }
-    }
+    try { P.soft = mk(_sLayerUrls('-p'), () => { _sFadeIn(P.soft); P.okS = true; one(); }, one); } catch(_) { one(); }
+    try { P.loud = mk(_sLayerUrls('-f'), () => { _sFadeIn(P.loud); P.okL = true; one(); }, one); } catch(_) { one(); }
   }, () => { if (!P.dead && opts.onerror) opts.onerror(); });
   const each = (fn) => { [P.mid, P.soft, P.loud].forEach(x => { if (x) { try { fn(x); } catch(_) {} } }); };
   const api = {
