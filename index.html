@@ -99,6 +99,8 @@ h1 em,h2 em{display:block;font:italic 600 1.06em/1 var(--serif);color:var(--gold
 .art.share{aspect-ratio:5/6}
 .art img,.art video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .art .pv{transition:opacity .45s ease}
+.art .pv.wait{opacity:0!important;transition:none}   /* the start: the finished picture stays (the frame's background) until the video runs, then the video fades in over it */
+.art.pst{background-size:cover;background-position:center}
 .art.land{background:#0d0b12;aspect-ratio:3/2;max-height:none}
 .art.land img{object-fit:contain}
 .cap{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:44px 16px 12px;text-align:center;background:linear-gradient(180deg,rgba(7,7,13,0),rgba(7,7,13,.8));font-size:14px;line-height:1.35;pointer-events:none}
@@ -467,20 +469,32 @@ function live(){ return [v1,V2[cur],v3,v7]; }
 var vio=('IntersectionObserver' in window) ? new IntersectionObserver(function(es){ es.forEach(function(e){ e.target._in=e.isIntersecting; }); sync(); },{rootMargin:'160px 0px'}) : null;
 ['a1','a2','a3','a7'].forEach(function(id){ var a=$(id); a._in=!vio; if(vio) vio.observe(a); });
 function srcs(){ var g=SONGS[si].tag;
-  function set(v,n){ var s=B+g+'-'+n+'.mp4'; if(v.getAttribute('src')!==s){ v.poster=B+g+'-'+n+'.webp'; v.setAttribute('src',s); } }
+  function set(v,n){ var s=pre(B+g+'-'+n+'.mp4'); if(v.getAttribute('src')!==s){ v.poster=B+g+'-'+n+'.webp'; v.setAttribute('src',s); } }
   set(v1,'sig'); set(v3,'fu-hp'); set(v7,'sig'); P.forEach(function(p){ set(V2[p[0]],p[0]); });
   each('.t-song',function(e){ e.textContent=SONGS[si].t; });
   captions(); }
-function follow(v){ if(v.preload!=='auto') v.preload='auto'; if(Math.abs(v.currentTime-au.currentTime)>.2) seek(v,au.currentTime); if(v.paused) vp(v); }
+// the start of a painting: it keeps its finished picture until its video really runs at the music's time and then fades over into it,
+// so there is never a black frame while a video loads (a phone fetches it only on the tap)
+function hold(v){ var a=artOf(v); if(v.poster){ a.style.backgroundImage='url("'+v.poster+'")'; a.classList.add('pst'); } v.classList.add('wait');
+  if(!v._hw){ v._hw=1; v.addEventListener('timeupdate',function(){ if(v.classList.contains('wait') && !v.paused && !v.seeking && v.currentTime>0.05) v.classList.remove('wait'); }); } }
+// the first tap should sound and paint at once: when the page has settled, the first song and its painting come down in the background
+// (never with Save-Data on) and the player takes them from memory
+var PRE={};
+function pre(u){ return PRE[u]||u; }
+setTimeout(function(){ try{ if(navigator.connection && navigator.connection.saveData) return; }catch(_){} if(!window.fetch || !window.URL || !URL.createObjectURL) return;
+  [SONGS[0].mp3, B+'bb-sig.mp4'].forEach(function(u){ fetch(u).then(function(r){ return r.ok ? r.blob() : null; }).then(function(b){ if(!b) return; PRE[u]=URL.createObjectURL(b);
+    if(u===SONGS[0].mp3){ if(si===0 && !on && au.paused && au.currentTime===0) au.src=PRE[u]; }
+    else [v1,v7].forEach(function(v){ if(v.getAttribute('src')===u && v.paused && v.currentTime===0) v.src=PRE[u]; }); }).catch(function(){}); }); },1500);
+function follow(v){ if(v.readyState<2) hold(v); if(v.preload!=='auto') v.preload='auto'; if(Math.abs(v.currentTime-au.currentTime)>.2) seek(v,au.currentTime); if(v.paused) vp(v); }
 function sync(){
   var going=on && !solo && !au.paused;
   live().forEach(function(v){ var inv=artOf(v)._in;
     if(going){ if(inv) follow(v); else if(!v.paused) v.pause(); }
     else if(!v.paused) v.pause(); }); }
 function ui(){ snd.setAttribute('aria-pressed',on?'true':'false'); $('sndT').textContent=T(on?'n_snd_on':'n_snd_off'); $('w1').style.display=on?'':'none'; $('x1').style.display=on?'none':''; }
-function start(){ seek(au,0); live().forEach(function(v){ seek(v,0); }); var q=null; try{ q=au.play(); }catch(_){}
+function start(){ seek(au,0); live().forEach(function(v){ hold(v); seek(v,0); }); var q=null; try{ q=au.play(); }catch(_){}
   if(q&&q.then) q.then(sync,function(){ on=false; ui(); sync(); }); else sync(); }
-function song(i){ si=i; au.src=SONGS[si].mp3; srcs(); start(); }
+function song(i){ si=i; au.src=pre(SONGS[si].mp3); srcs(); start(); }
 snd.addEventListener('click',function(){ on=!on; ui(); endSolo();
   track('landing_sound',{on:on});
   if(on){ au.preload='auto';
