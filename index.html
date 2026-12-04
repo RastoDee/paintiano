@@ -51,7 +51,7 @@
 <script>/* a returning user's welcome line is reserved before first paint, so nothing shifts when it fills in */try{var _l=JSON.parse(localStorage.getItem('paintiano_license_v1')||'null');if(_l&&typeof _l.key==='string'&&_l.key)document.documentElement.classList.add('pf-member');else if(localStorage.getItem('paintiano_onboarded')==='1')document.documentElement.classList.add('pf-member','pf-free');}catch(_){}</script>
 <style>
 /* The landing behaves like the app (Dec 2026): one painting per screen, edge to edge, scrolled like For You.
-   With the sound on, the song plays on while you scroll (Flight of the Bumble-Bee, then Clair de lune) and every painting
+   With the sound on, the song plays on while you scroll (Flight of the Bumble-Bee, once: at its end the playing stops and every painting stands finished) and every painting
    paints itself in step with it; a painter switch goes on from where the music is. Without sound nothing moves: every painting
    waits, finished, until ▶ Play music starts the song and the painting together; from then on the same button turns the sound off and
    on (as before), and with the sound off the paintings go on painting in silence. */
@@ -513,7 +513,6 @@ function ui(){ var st=!on?'play':mut?'mute':'on'; snd.setAttribute('data-st',st)
   $('p1').style.display=st==='play'?'':'none'; $('sp').style.display=st==='play'?'none':''; $('w1').style.display=st==='on'?'':'none'; $('x1').style.display=st==='mute'?'':'none'; }
 function start(){ seek(au,0); live().forEach(function(v){ hold(v); seek(v,0); }); var q=null; try{ q=au.play(); }catch(_){}
   if(q&&q.then) q.then(sync,function(){ on=false; ui(); sync(); }); else sync(); }
-function song(i){ si=i; au.src=pre(SONGS[si].mp3); srcs(); start(); }
 // ▶ Play music starts the song and the painting together; from then on the button is the sound: off (the song and the paintings go on
 // in silence) and on again
 snd.addEventListener('click',function(){
@@ -524,7 +523,9 @@ snd.addEventListener('click',function(){
   au.preload='auto';
   if(au.currentTime>0 && !au.ended){ var q=null; try{ q=au.play(); }catch(_){} if(q&&q.then) q.then(sync,function(){ on=false; ui(); sync(); }); else sync(); }   // after the page was away: on from where it stopped
   else start(); });
-au.addEventListener('ended',function(){ if(!on) return; track('landing_song_end',{song:SONGS[si].tag}); song((si+1)%SONGS.length); });   // the Bumble-Bee, then Clair de lune, then again
+// the Bumble-Bee only, once: at its end the playing stops, every painting stands finished and ▶ plays it again from the start
+au.addEventListener('ended',function(){ if(!on) return; track('landing_song_end',{song:SONGS[si].tag}); on=false; mut=false; au.muted=false; ui();
+  live().forEach(function(v){ v.classList.remove('wait'); try{ v.playbackRate=1; }catch(_){} if(v.readyState>=1) seek(v,v.duration||9999); }); sync(); });
 au.addEventListener('timeupdate',function(){ if(!on || solo) return; live().forEach(function(v){ if(!v.paused && artOf(v)._in) steer(v,au.currentTime); }); });
 au.addEventListener('playing',sync);
 // leaving for the app (or a phone putting the page away) stops the song; coming back finds it off
