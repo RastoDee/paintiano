@@ -7669,8 +7669,11 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     if(!imgSigActive) return;
     const s = imgSigRef.current;
     const rest = s ? s.keys.slice(1).join('+') : '';
+    // 5 Dec 2026: the latch is judged only while the picture is in view. Out on the first screen (or while the view is still turning to a picture just
+    // picked there) it holds: it let go there, and the picture came back — or opened — with ✦'s composers seated but no ✦, sometimes without starting to play
+    if(!(viewMode==='image' || (basicMode && liteImageMode))) return;
     const ok = !!s && imgComposer===s.keys[0] && composerStage.join('+')===rest && mode===s.mode && !composerDice
-      && imgPlayMode==='scan' && (viewMode==='image' || (basicMode && liteImageMode));
+      && imgPlayMode==='scan';
     if(ok) return;
     // 5 Dec 2026: the picture was on its ✦ and only the view changed (out to the first screen): remembered, so coming back to it it is on ✦ again — it came back
     // with ✦'s composers seated but no ✦ (and they passed to the next picture as if you had chosen them)
@@ -13126,6 +13129,9 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
             else if(!basicModeRef.current && _isg && _isReturn && !_fr && (_wasSig || _sigCastHeld || _awaySig===_isg.keys.join('+')) && _pS && _pS.keys && _pS.keys.join('+')===_isg.keys.join('+')) _isgOpen = true;   // Hear the painting too: the picture opens on its own ✦ first
           }
           const startMode = (_palKeepI && !_fr && !_isReturn) ? _palKeepI : _isgOpen ? _isg.mode : _fr ? (_fr.mode || autoMode) : (_fromMusic ? mode : (mode==='custom' ? 'custom' : autoMode));
+          // 5 Dec 2026: a gold palette kept over the picture's ✦ is the ✦'s palette for you — the latch compared the palette with ✦'s own, found another,
+          // and let go at once: the picture opened with ✦'s composers but no ✦ (wherever your gold palette was not the one ✦ would have taken)
+          if(_isgOpen && startMode && _isg.mode!==startMode) _isg.mode = startMode;
           if(_isgOpen){ try{ imgSigFnRef.current.apply(_isg); }catch(_){} }
           kontraAutoRef.current = (!_fromMusic && startMode==='kontra'); // auto-kontra only on a fresh image, never when palette carried from Music
           if(startMode!==mode || (_isgOpen && _isg.mode!==startMode)) setMode(startMode);   // (after ✦: a gold palette over its own)
