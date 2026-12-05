@@ -119,10 +119,10 @@ const SIG_CURATED = {
   // the six carols (5 Dec 2026): his picks from two rounds over 216 different fusions, each carol in the key that gives it its Christmas colours
   [XMAS_NAME_SILENTNIGHT]: {keys:['gold','kusama'], ph:3, phs:[3,0], mode:'spectral', fs:'G', rv:7, sd:0},   // Tichá noc: Klimt × Kusama, a Genesis — gold with red and green globes (his pick 5 Dec 2026 for the nocturne writing; before: Miró × Bridget Riley)
   [XMAS_NAME_JINGLEBELLS]: {keys:['matisse','delaunay'], ph:1, phs:[1,5], mode:'spectral', fs:'A', rv:7, sd:0},   // Jingle Bells: Matisse × Delaunay, a Collage — green with white cut-outs and a wreath of rings (his pick 5 Dec 2026 for the rag writing; before: Hokusai × Pollock)
-  [XMAS_NAME_OTANNENBAUM]: {keys:['mitchell','bulge'], ph:4, phs:[4,1], mode:'harmony', fs:'A', rv:7, sd:0},   // O Tannenbaum: Joan Mitchell × Vasarely, a Collage
+  [XMAS_NAME_OTANNENBAUM]: {keys:['mitchell','bulge'], ph:4, phs:[4,1], mode:'harmony', fs:'A', rv:7, sd:0},   // O Tannenbaum: Joan Mitchell × Vasarely, a Collage — green needles and ornaments (his pick 5 Dec 2026 for the waltz writing: the one it had)
   [XMAS_NAME_WEWISHYOU]: {keys:['bloom','wave','pop'], ph:6, phs:[6,2,5], mode:'harmony', fs:'G', rv:7, sd:0},   // We Wish You: Sam Francis × Bridget Riley × Haring, a Genesis — figures on red (his pick 5 Dec 2026 for the baroque writing; before: Kandinsky × Miró)
-  [XMAS_NAME_DECKTHEHALLS]: {keys:['gold','bauhaus','lichtenstein'], ph:4, phs:[4,2,4], mode:'harmony', fs:'A', rv:7, sd:0},   // Deck the Halls: Klimt × Bauhaus × Lichtenstein, a Collage
-  [XMAS_NAME_JOYTOTHEWORLD]: {keys:['bloom','wave','pop'], ph:6, phs:[6,2,5], mode:'spectral', fs:'G', rv:7, sd:0},   // Joy to the World: Sam Francis × Bridget Riley × Haring, a Genesis
+  [XMAS_NAME_DECKTHEHALLS]: {keys:['picasso','lichtenstein','pop'], ph:3, phs:[3,1,1], mode:'kontra', fs:'G', rv:7, sd:0},   // Deck the Halls: Picasso × Lichtenstein × Haring, a Genesis — golden globes and stars on green (his pick 5 Dec 2026 of 66 new fusions, on the étude writing)
+  [XMAS_NAME_JOYTOTHEWORLD]: {keys:['kusama','raffel'], ph:6, phs:[6,4], mode:'spectral', fs:'G', rv:7, sd:0},   // Joy to the World: Kusama × RafFel, a Genesis — lit wheels like fireworks on the dark (his pick 5 Dec 2026 of 66 new fusions, on the hymn writing)
 };
 
 // Image composers write a bar layer by layer — the whole left-hand figure, then
