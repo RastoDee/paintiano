@@ -19373,8 +19373,10 @@ function composeImageCallResponse(px,nc,nr,table,colorMode,keys){
   const ks=(keys||[]).filter(k=>COMPOSER_ENGINES[k]);
   if(ks.length<2) return ks.length===1 ? COMPOSER_ENGINES[ks[0]](px,nc,nr,table,colorMode) : [];
   const prev=_jamCtx; _jamCtx={minor:null}; const P=[];
-  try{ for(const k of ks){ _jamNoteInfo=null; let ev=[]; try{ ev=COMPOSER_ENGINES[k](px,nc,nr,table,colorMode)||[]; }catch(_){ ev=[]; }
-      if(ev.length){ const inf=_jamNoteInfo||{barMs:2000,qpb:4}; P.push({k,ev,bar0:inf.barMs,qpb:inf.qpb}); } } }
+  // a picture's ✦ Signature names each composer's form too (the one that fits the picture): in it a composer plays his second form where that is the one
+  let _fm=null; try{ const S0=globalThis.__IMG_SIG; if(S0 && S0.keys && S0.keys.join()===ks.join() && Array.isArray(S0.fms)) _fm=S0.fms; }catch(_){}
+  try{ ks.forEach((k,ki)=>{ _jamNoteInfo=null; let ev=[]; const eng=(_fm && _fm[ki]===1 && typeof COMPOSER_FORMS2!=='undefined' && COMPOSER_FORMS2[k]) ? COMPOSER_FORMS2[k] : COMPOSER_ENGINES[k]; try{ ev=eng(px,nc,nr,table,colorMode)||[]; }catch(_){ ev=[]; }
+      if(ev.length){ const inf=_jamNoteInfo||{barMs:2000,qpb:4}; P.push({k,ev,bar0:inf.barMs,qpb:inf.qpb}); } }); }
   finally{ _jamCtx=prev; _jamNoteInfo=null; }
   if(P.length<2) return P.length ? P[0].ev : [];
   let h=_jamHash(ks,px); let out=null;
