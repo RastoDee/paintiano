@@ -117,10 +117,10 @@ const SIG_CURATED = {
   [SAMPLE_MIDI_NAME_PROMENADE]:      {keys:['bulge','spiral','hokusai','mondrian'], ph:2, phs:[2,0,0,1], mode:'phi', fs:'A', rv:7, sd:0},   // Promenade: Vasarely × af Klint × Hokusai × Mondrian, a Collage (the computed one, hung)
   [SAMPLE_MIDI_NAME_FIFTH]:          {keys:['pollock','kandinsky','picasso'], ph:0, phs:[0,1,0], mode:'spectral', fs:'G', rv:7, sd:0},   // the Fifth: Pollock × Kandinsky × Picasso, a Genesis
   // the six carols (5 Dec 2026): his picks from two rounds over 216 different fusions, each carol in the key that gives it its Christmas colours
-  [XMAS_NAME_SILENTNIGHT]: {keys:['miro','wave'], ph:2, phs:[2,6], mode:'harmony', fs:'E', rv:7, sd:0},   // Tichá noc: Miró × Bridget Riley, a Synthesis
-  [XMAS_NAME_JINGLEBELLS]: {keys:['hokusai','pollock'], ph:4, phs:[4,5], mode:'harmony', fs:'A', rv:7, sd:0},   // Jingle Bells: Hokusai × Pollock, a Collage
+  [XMAS_NAME_SILENTNIGHT]: {keys:['gold','kusama'], ph:3, phs:[3,0], mode:'spectral', fs:'G', rv:7, sd:0},   // Tichá noc: Klimt × Kusama, a Genesis — gold with red and green globes (his pick 5 Dec 2026 for the nocturne writing; before: Miró × Bridget Riley)
+  [XMAS_NAME_JINGLEBELLS]: {keys:['matisse','delaunay'], ph:1, phs:[1,5], mode:'spectral', fs:'A', rv:7, sd:0},   // Jingle Bells: Matisse × Delaunay, a Collage — green with white cut-outs and a wreath of rings (his pick 5 Dec 2026 for the rag writing; before: Hokusai × Pollock)
   [XMAS_NAME_OTANNENBAUM]: {keys:['mitchell','bulge'], ph:4, phs:[4,1], mode:'harmony', fs:'A', rv:7, sd:0},   // O Tannenbaum: Joan Mitchell × Vasarely, a Collage
-  [XMAS_NAME_WEWISHYOU]: {keys:['kandinsky','miro'], ph:4, phs:[4,2], mode:'harmony', fs:'A', rv:7, sd:0},   // We Wish You: Kandinsky × Miró, a Collage
+  [XMAS_NAME_WEWISHYOU]: {keys:['bloom','wave','pop'], ph:6, phs:[6,2,5], mode:'harmony', fs:'G', rv:7, sd:0},   // We Wish You: Sam Francis × Bridget Riley × Haring, a Genesis — figures on red (his pick 5 Dec 2026 for the baroque writing; before: Kandinsky × Miró)
   [XMAS_NAME_DECKTHEHALLS]: {keys:['gold','bauhaus','lichtenstein'], ph:4, phs:[4,2,4], mode:'harmony', fs:'A', rv:7, sd:0},   // Deck the Halls: Klimt × Bauhaus × Lichtenstein, a Collage
   [XMAS_NAME_JOYTOTHEWORLD]: {keys:['bloom','wave','pop'], ph:6, phs:[6,2,5], mode:'spectral', fs:'G', rv:7, sd:0},   // Joy to the World: Sam Francis × Bridget Riley × Haring, a Genesis
 };
