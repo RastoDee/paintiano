@@ -39375,6 +39375,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     _applyImgSig(); _stepNote('sig');
   };
   const imgSigFnRef = useRef(null); imgSigFnRef.current = { apply:_applyImgSig, release:_imgSigRelease };
+  const imgSigAwayRef = useRef(null);   // the ✦'s keys of a picture left on its ✦ (see the latch's effect below)
   // ✦ of a song stands inside the Studio's Solo | Fusion switch when that switch shows (one control: who paints)
   const _psigOk = ()=> !cockpitEdit && !!songSig && !composeMode && !micActive && !moodContext && viewMode!=='image';
   const _psigIn = ()=> !!studioFs && (ensembleActive || proStatus==='free');
@@ -39387,12 +39388,17 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     const ok = !!s && imgComposer===s.keys[0] && composerStage.join('+')===rest && mode===s.mode && !composerDice
       && imgPlayMode==='scan' && (viewMode==='image' || (basicMode && liteImageMode));
     if(ok) return;
+    // 5 Dec 2026: the picture was on its ✦ and only the view changed (out to the first screen): remembered, so coming back to it it is on ✦ again — it came back
+    // with ✦'s composers seated but no ✦ (and they passed to the next picture as if you had chosen them)
+    imgSigAwayRef.current = (!!s && imgComposer===s.keys[0] && composerStage.join('+')===rest && mode===s.mode && !composerDice && imgPlayMode==='scan') ? s.keys.join('+') : null;
     imgSigActiveRef.current = false; setImgSigActive(false); _setImgSigPin(null); imgSigPrevRef.current = null;
     // a stage only ✦ put up (no Jam session behind it) leaves with the latch
     if(!crOnRef.current && composerStage.length && composerStage.join('+')===rest){ composerStageRef.current=[]; setComposerStage(p=>p.length?[]:p); }
     else if(crOnRef.current && s && imgComposer===s.keys[0] && composerStage.join('+')===rest && !composerDice) setComposerDice(true);   // ✦'s jam stays on screen white: the picture chose it, not you (as a painting's ✦ fusion)
     _imgSigRelease();
   },[imgSigActive, imgComposer, composerStage, mode, composerDice, imgPlayMode, viewMode, basicMode, liteImageMode]);
+  useEffect(()=>{ const a=imgSigAwayRef.current, s=imgSigRef.current; if(!a || viewMode!=='image') return; imgSigAwayRef.current=null;
+    if(!imgSigActiveRef.current && s && s.keys && s.keys.join('+')===a && pixelRef.current && imgPlayMode==='scan'){ try{ _applyImgSig(); }catch(_){} } },[viewMode, imgSig]);   // eslint-disable-line react-hooks/exhaustive-deps
   const [imgDipTick, setImgDipTick] = useState(0);   // a re-read of a playing picture waits for the sound to dip first
   const imgDipRef = useRef(false);
   const busy = playing || anim || working;
@@ -44799,6 +44805,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
             ? (_cDice ? ((crPinsRef.current||[]).length>0 || crFixedRef.current) : (composerStageRef.current||[]).length>0)
             : (!!imgComposerRef.current && !_cDice));
           const _palKeepI = (!basicModeRef.current && !_ownLook && palGoldRef.current && mode!=='custom') ? mode : null;
+          const _awaySig = imgSigAwayRef.current; imgSigAwayRef.current = null;
+          const _wasSig = !!imgSigActiveRef.current;   // the picture was on its ✦ when this load began (a return to it comes back on ✦, below)
           if(imgSigActiveRef.current){
             imgSigActiveRef.current=false; setImgSigActive(false); imgSigPrevRef.current=null;
             if(!crOnRef.current){ composerStageRef.current=[]; setComposerStage(p=>p.length?[]:p); }
@@ -44828,7 +44836,10 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
           } else {
             _liteImgNextIsSigRef.current = false;
             // Advanced: every picture file and sample opens on ✦ too — the mirror of music files and samples
-            if(!basicModeRef.current && _isg && !_isReturn && !_goldC) _isgOpen = true;   // Hear the painting too: the picture opens on its own ✦ first
+            if(!basicModeRef.current && _isg && !_isReturn && !_goldC) _isgOpen = true;
+            // 5 Dec 2026: back to the same picture that was on its ✦ (out to the first screen and in again): it is on ✦ again — the return let the latch go and left
+            // its composers seated as if you had chosen them (gold, no ✦; they then passed to the next picture)
+            else if(!basicModeRef.current && _isg && _isReturn && !_fr && (_wasSig || _sigCastHeld || _awaySig===_isg.keys.join('+')) && _pS && _pS.keys && _pS.keys.join('+')===_isg.keys.join('+')) _isgOpen = true;   // Hear the painting too: the picture opens on its own ✦ first
           }
           const startMode = (_palKeepI && !_fr && !_isReturn) ? _palKeepI : _isgOpen ? _isg.mode : _fr ? (_fr.mode || autoMode) : (_fromMusic ? mode : (mode==='custom' ? 'custom' : autoMode));
           if(_isgOpen){ try{ imgSigFnRef.current.apply(_isg); }catch(_){} }
