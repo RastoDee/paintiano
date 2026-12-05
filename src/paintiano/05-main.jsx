@@ -5080,8 +5080,12 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     if(must!=null){ out.push(must); idx.splice(idx.indexOf(must),1); }
     while(out.length<Math.min(3,n) && idx.length){ h=_dailyHash(h, salt+1); out.push(idx.splice(h%idx.length,1)[0]); }
     return out.sort((a,b)=>a-b); };
-  const dayPieces = useMemo(()=>{ const t=_dayTrio(PF_CORE_PIECES, 19, pieceOfDay); return pfXmasSeason() ? t.concat(PF_XMAS_PIECES) : t; }, [dailyTick, pieceOfDay]);   // through the season the six carols stand beside today's three, for everyone
-  const dayImages = useMemo(()=>{ const t=_dayTrio(PF_CORE_IMGS, 23, null); return pfXmasSeason() ? t.concat(PF_XMAS_IMGS) : t; }, [dailyTick]);   // the three Christmas paintings beside today's three through the season, as the carols
+  // the Christmas ones: three of the carols and three of the paintings a day, drawn like today's three (another three tomorrow), for everyone
+  const _dayOf = (arr, salt)=>{ const idx=arr.slice(), out=[]; let h=_dailyHash(dailyTick, salt); while(out.length<Math.min(3,arr.length) && idx.length){ h=_dailyHash(h, salt+1); out.push(idx.splice(h%idx.length,1)[0]); } return out.sort((x,y)=>x-y); };
+  const xmasPieces = useMemo(()=>_dayOf(PF_XMAS_PIECES, 29), [dailyTick]);
+  const xmasImages = useMemo(()=>_dayOf(PF_XMAS_IMGS, 31), [dailyTick]);
+  const dayPieces = useMemo(()=>{ const t=_dayTrio(PF_CORE_PIECES, 19, pieceOfDay); return pfXmasSeason() ? t.concat(xmasPieces) : t; }, [dailyTick, pieceOfDay, xmasPieces]);   // through the season today's three carols stand beside today's three, for everyone
+  const dayImages = useMemo(()=>{ const t=_dayTrio(PF_CORE_IMGS, 23, null); return pfXmasSeason() ? t.concat(xmasImages) : t; }, [dailyTick, xmasImages]);   // and today's three Christmas paintings, as the carols
   const dayPiecesRef = useRef(dayPieces); dayPiecesRef.current = dayPieces;
   const dayImagesRef = useRef(dayImages); dayImagesRef.current = dayImages;
   const isDailyArtist   = useCallback((k)=> proStatus==='free' && k===artistOfDay, [proStatus, artistOfDay]);
@@ -22467,8 +22471,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
               const _go = (fn)=>()=>{ if(micPainting) stopMicPainting(); if(micListening) stopMicListening(); setComposeMode(false); if(draftOwnerRef.current){ stashDraft(draftOwnerRef.current); draftOwnerRef.current=null; } fn(); setForceSetup(false); setPickMode(null); };
               const _nm = (x)=>{ const a=String(x||'').split(' — '); return [a[0], a.slice(1).join(' — ')]; };
               const _covs = _mfi ? [{k:'m', u:'/studio/cm.webp', n:_nm(PF_PICK_MFI(lang)), go:_go(()=>loadSampleImgMood())}]
-                : _img ? PF_PICK_IMGS(lang).map((x,i)=>({k:'i'+i, i, u:'/studio/c'+i+'.webp', n:_nm(x.n), go:_go(()=>loadSampleImage(i))})).filter(x=>xmasPick ? PF_XMAS_IMGS.includes(x.i) : (x.i<PF_CORE_IMGS && dayImages.includes(x.i)))
-                : PF_PICK_PIECES(lang).map((x,i)=>({k:'p'+i, i, u:'/studio/p'+i+'.webp', n:_nm(x.n), go:_go(()=>loadSampleMidi(i))})).filter(x=>xmasPick ? PF_XMAS_PIECES.includes(x.i) : (x.i<PF_CORE_PIECES && dayPieces.includes(x.i)));
+                : _img ? PF_PICK_IMGS(lang).map((x,i)=>({k:'i'+i, i, u:'/studio/c'+i+'.webp', n:_nm(x.n), go:_go(()=>loadSampleImage(i))})).filter(x=>xmasPick ? xmasImages.includes(x.i) : (x.i<PF_CORE_IMGS && dayImages.includes(x.i)))
+                : PF_PICK_PIECES(lang).map((x,i)=>({k:'p'+i, i, u:'/studio/p'+i+'.webp', n:_nm(x.n), go:_go(()=>loadSampleMidi(i))})).filter(x=>xmasPick ? xmasPieces.includes(x.i) : (x.i<PF_CORE_PIECES && dayPieces.includes(x.i)));
               const _xm = !_mfi && pfXmasSeason();
               const _file = ()=>{ if(pickMode==='sound') refSound.current?.click(); else if(pickMode==='score') refScore.current?.click(); else if(_mfi){ if(aiLocked){ setPickMode(null); setPaywallReason('ai_trial'); return; } refImgMood.current?.click(); } else refImage.current?.click(); };   // the sheet stays until a file is chosen (see the FILE TILE below)
               const _fileEl = (<button type="button" className="pf-pk-pl" onClick={_file}><i className={'pf-pk-ic '+(_mfi ? 'a' : _img ? 'i' : 'm')} aria-hidden="true"><TxIcon n="upload" s={18}/></i><span><b>{_sent(_stripIcon(t('chooseFile')))}</b><small>{_img || _mfi ? 'JPG · PNG · GIF · WEBP · HEIC' : 'MIDI · audio · video · MusicXML'}</small>
@@ -22480,7 +22484,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                 </div>
                 {_xm && (xmasPick
                   ? (<button type="button" className="pf-pk-xm back" onClick={()=>setXmasPick(false)}><span><b>‹ {_stT('xmasBack')}</b></span></button>)
-                  : (<button type="button" className="pf-pk-xm" onClick={()=>setXmasPick(true)}><i aria-hidden="true">{(_img ? PF_XMAS_IMGS : PF_XMAS_PIECES).map(i=>(<u key={i} style={{backgroundImage:'url(/studio/'+(_img ? 'c' : 'p')+i+'.webp)'}}/>))}</i><span><b>{_stT(_img ? 'xmasTI' : 'xmasT')}</b><small>{_stT(_img ? 'xmasSI' : 'xmasS')}</small></span></button>))}
+                  : (<button type="button" className="pf-pk-xm" onClick={()=>setXmasPick(true)}><i aria-hidden="true">{(_img ? xmasImages : xmasPieces).map(i=>(<u key={i} style={{backgroundImage:'url(/studio/'+(_img ? 'c' : 'p')+i+'.webp)'}}/>))}</i><span><b>{_stT(_img ? 'xmasTI' : 'xmasT')}</b><small>{_stT(_img ? 'xmasSI' : 'xmasS')}</small></span></button>))}
                 {!_mfi && (<div className="pf-pk-two">
                   {_fileEl}
                   <button type="button" className="pf-pk-pl" onClick={()=>{ setPickMode(null); _mineOpen(_img ? 'image' : 'music'); }}><i className="pf-pk-ic h" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></i><span><b>{_img ? _stT('miT') : ts('mymusicTitle',({EN:'My Music',SK:'Moja hudba',DE:'Meine Musik',FR:'Ma musique',ES:'Mi música',PT:'Minha música',zh:'我的音乐',zhTW:'我的音樂',ja:'マイミュージック'})[lang]||'My Music')}</b><small>{_stT('pkMine')}</small></span></button>
@@ -22518,7 +22522,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
             ) : (sampleSubPick && pickMode==='image') ? (
             <div style={{display:'flex',flexDirection:'column',gap:10}}>
               {/* IMAGE SAMPLE SUB-PICKER — the eleven public-domain paintings (SAMPLE_IMAGES, in order). */}
-              {PF_PICK_IMGS(lang).map((s,i)=>({...s,i})).filter(s=>xmasPick ? PF_XMAS_IMGS.includes(s.i) : (s.i<PF_CORE_IMGS && dayImages.includes(s.i))).map((s)=>{ const i=s.i; return (
+              {PF_PICK_IMGS(lang).map((s,i)=>({...s,i})).filter(s=>xmasPick ? xmasImages.includes(s.i) : (s.i<PF_CORE_IMGS && dayImages.includes(s.i))).map((s)=>{ const i=s.i; return (
                 <button key={i} onClick={()=>{
                   if(micPainting)stopMicPainting();if(micListening)stopMicListening();setComposeMode(false);
                   if(draftOwnerRef.current){stashDraft(draftOwnerRef.current);draftOwnerRef.current=null;}
@@ -22542,7 +22546,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
               {/* SAMPLE SUB-PICKER — the eleven built-in pieces (BUILTIN_PIECES, in order). Opened by
                   tapping the sample tile in sound/score mode; back returns to
                   the normal picker. Reset on pickMode change via effect. */}
-              {PF_PICK_PIECES(lang).map((s,i)=>({...s,i})).filter(s=>xmasPick ? PF_XMAS_PIECES.includes(s.i) : (s.i<PF_CORE_PIECES && dayPieces.includes(s.i))).map((s)=>{ const i=s.i; return (
+              {PF_PICK_PIECES(lang).map((s,i)=>({...s,i})).filter(s=>xmasPick ? xmasPieces.includes(s.i) : (s.i<PF_CORE_PIECES && dayPieces.includes(s.i))).map((s)=>{ const i=s.i; return (
                 <button key={i} onClick={()=>{
                   if(micPainting)stopMicPainting();if(micListening)stopMicListening();setComposeMode(false);
                   if(draftOwnerRef.current){stashDraft(draftOwnerRef.current);draftOwnerRef.current=null;}
