@@ -5136,11 +5136,13 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     if(must!=null){ out.push(must); idx.splice(idx.indexOf(must),1); }
     while(out.length<Math.min(3,n) && idx.length){ h=_dailyHash(h, salt+1); out.push(idx.splice(h%idx.length,1)[0]); }
     return out.sort((a,b)=>a-b); };
-  // the Christmas ones: three of the carols and three of the paintings a day, drawn like today's three (another three tomorrow), for everyone
-  const _xmasAll = (()=>{ try{ return /\.vercel\.app$/.test(window.location.hostname); }catch(_){ return false; } })();   // on a test deployment all six stand in the sheet, so each can be tried on any day (paintiano.app and the store apps: three a day)
-  const _dayOf = (arr, salt)=>{ if(_xmasAll) return arr.slice(); const idx=arr.slice(), out=[]; let h=_dailyHash(dailyTick, salt); while(out.length<Math.min(3,arr.length) && idx.length){ h=_dailyHash(h, salt+1); out.push(idx.splice(h%idx.length,1)[0]); } return out.sort((x,y)=>x-y); };
-  const xmasPieces = useMemo(()=>_dayOf(PF_XMAS_PIECES, 29), [dailyTick]);
-  const xmasImages = useMemo(()=>_dayOf(PF_XMAS_IMGS, 31), [dailyTick]);
+  // the Christmas ones: of the six carols and the six paintings THREE are offered a day, for everyone and everywhere — the first three one day, the
+  // other three the next, and so on in turn: none comes on two days running and every second day all six have had their turn.
+  // (5 Dec 2026, his word. Before: three drawn by the date's hash — the same one could come day after day — and on a test deployment all six
+  // stood in the sheet at once, so that each could be tried on any day; the first screen's carol takes turns through all six anyway.)
+  const _dayOf = (arr)=>{ const h=Math.ceil(arr.length/2); return (((dailyTick%2)+2)%2===0) ? arr.slice(0, h) : arr.slice(h); };
+  const xmasPieces = useMemo(()=>_dayOf(PF_XMAS_PIECES), [dailyTick]);
+  const xmasImages = useMemo(()=>_dayOf(PF_XMAS_IMGS), [dailyTick]);
   const dayPieces = useMemo(()=>{ const t=_dayTrio(PF_CORE_PIECES, 19, pieceOfDay); return pfXmasSeason() ? t.concat(xmasPieces) : t; }, [dailyTick, pieceOfDay, xmasPieces]);   // through the season today's three carols stand beside today's three, for everyone
   const dayImages = useMemo(()=>{ const t=_dayTrio(PF_CORE_IMGS, 23, null); return pfXmasSeason() ? t.concat(xmasImages) : t; }, [dailyTick, xmasImages]);   // and today's three Christmas paintings, as the carols
   const dayPiecesRef = useRef(dayPieces); dayPiecesRef.current = dayPieces;
