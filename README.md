@@ -105,7 +105,7 @@ Christmas, Deck the Halls, Joy to the World — tunes in the public domain, the 
 (real-time MIDI: 120 to the quarter, every note at its sounding moment; notes of two hands on one key sit in separate
 tracks). Each is in the key that gives its ✦ Signature its Christmas colours. The piece of the day and today's three are
 drawn from the eleven only (`PF_CORE_PIECES`); the carols are offered beside them through the season (`pfXmasSeason`:
-December to 6 January) and stay reachable by link and from saved paintings all year.
+1 to 26 December) and stay reachable by link and from saved paintings all year.
 
 ## Installing on a phone
 
