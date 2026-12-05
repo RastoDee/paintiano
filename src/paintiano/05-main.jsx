@@ -116,6 +116,13 @@ const SIG_CURATED = {
   [SAMPLE_MIDI_NAME_FANTAISIE]:      {keys:['kandinsky','pop','pollock'], ph:4, phs:[4,1,3], mode:'spectral', fs:'E', rv:7, sd:0},   // Fantaisie-Impromptu: Kandinsky × Haring × Pollock, a Synthesis
   [SAMPLE_MIDI_NAME_PROMENADE]:      {keys:['bulge','spiral','hokusai','mondrian'], ph:2, phs:[2,0,0,1], mode:'phi', fs:'A', rv:7, sd:0},   // Promenade: Vasarely × af Klint × Hokusai × Mondrian, a Collage (the computed one, hung)
   [SAMPLE_MIDI_NAME_FIFTH]:          {keys:['pollock','kandinsky','picasso'], ph:0, phs:[0,1,0], mode:'spectral', fs:'G', rv:7, sd:0},   // the Fifth: Pollock × Kandinsky × Picasso, a Genesis
+  // the six carols (5 Dec 2026): his picks from two rounds over 216 different fusions, each carol in the key that gives it its Christmas colours
+  [XMAS_NAME_SILENTNIGHT]: {keys:['miro','wave'], ph:2, phs:[2,6], mode:'harmony', fs:'E', rv:7, sd:0},   // Tichá noc: Miró × Bridget Riley, a Synthesis
+  [XMAS_NAME_JINGLEBELLS]: {keys:['hokusai','pollock'], ph:4, phs:[4,5], mode:'harmony', fs:'A', rv:7, sd:0},   // Jingle Bells: Hokusai × Pollock, a Collage
+  [XMAS_NAME_OTANNENBAUM]: {keys:['mitchell','bulge'], ph:4, phs:[4,1], mode:'harmony', fs:'A', rv:7, sd:0},   // O Tannenbaum: Joan Mitchell × Vasarely, a Collage
+  [XMAS_NAME_WEWISHYOU]: {keys:['kandinsky','miro'], ph:4, phs:[4,2], mode:'harmony', fs:'A', rv:7, sd:0},   // We Wish You: Kandinsky × Miró, a Collage
+  [XMAS_NAME_DECKTHEHALLS]: {keys:['gold','bauhaus','lichtenstein'], ph:4, phs:[4,2,4], mode:'harmony', fs:'A', rv:7, sd:0},   // Deck the Halls: Klimt × Bauhaus × Lichtenstein, a Collage
+  [XMAS_NAME_JOYTOTHEWORLD]: {keys:['bloom','wave','pop'], ph:6, phs:[6,2,5], mode:'spectral', fs:'G', rv:7, sd:0},   // Joy to the World: Sam Francis × Bridget Riley × Haring, a Genesis
 };
 
 // Image composers write a bar layer by layer — the whole left-hand figure, then
@@ -430,7 +437,13 @@ const PF_PICK_PIECES = (lang)=>[
   {n:'Toccata in D minor — Bach',d:({EN:'organ · dramatic',SK:'organ · dramatická',DE:'Orgel · dramatisch',FR:'orgue · dramatique',ES:'órgano · dramática',PT:'órgão · dramática',zh:'管风琴 · 戏剧性',zhTW:'管風琴 · 戲劇性',ja:'オルガン · ドラマチック'})[lang]||'organ · dramatic'},
   {n:'Fantaisie-Impromptu — Chopin',d:({EN:'stormy · tender',SK:'búrlivá · nežná',DE:'stürmisch · zart',FR:'orageuse · tendre',ES:'tormentosa · tierna',PT:'tempestuosa · terna',zh:'激荡 · 温柔',zhTW:'激盪 · 溫柔',ja:'嵐のように · やさしく'})[lang]||'stormy · tender'},
   {n:'Promenade — Mussorgsky',d:({EN:'Pictures at an Exhibition · stately',SK:'Obrázky z výstavy · slávnostná',DE:'Bilder einer Ausstellung · feierlich',FR:'Tableaux d’une exposition · solennelle',ES:'Cuadros de una exposición · solemne',PT:'Quadros de uma Exposição · solene',zh:'图画展览会 · 庄严',zhTW:'展覽會之畫 · 莊嚴',ja:'展覧会の絵 · 堂々と'})[lang]||'Pictures at an Exhibition · stately'},
-  {n:'Symphony No.5 — Beethoven',d:({EN:'fate knocks · powerful',SK:'osud klope · mohutná',DE:'das Schicksal klopft · gewaltig',FR:'le destin frappe · puissante',ES:'el destino llama · poderosa',PT:'o destino bate · poderosa',zh:'命运敲门 · 磅礴',zhTW:'命運敲門 · 磅礴',ja:'運命の扉 · 力強く'})[lang]||'fate knocks · powerful'}
+  {n:'Symphony No.5 — Beethoven',d:({EN:'fate knocks · powerful',SK:'osud klope · mohutná',DE:'das Schicksal klopft · gewaltig',FR:'le destin frappe · puissante',ES:'el destino llama · poderosa',PT:'o destino bate · poderosa',zh:'命运敲门 · 磅礴',zhTW:'命運敲門 · 磅礴',ja:'運命の扉 · 力強く'})[lang]||'fate knocks · powerful'},
+  {n:'Silent Night — Gruber',d:({EN:'still · candlelit',SK:'tichá · pri sviečkach',DE:'still · bei Kerzenlicht',FR:'paisible · aux chandelles',ES:'serena · a la luz de las velas',PT:'serena · à luz das velas',zh:'宁静 · 烛光',zhTW:'寧靜 · 燭光',ja:'静か · ろうそくの灯'})[lang]||'still · candlelit'},
+  {n:'Jingle Bells — Pierpont',d:({EN:'sleigh ride · bright',SK:'jazda na saniach · jasná',DE:'Schlittenfahrt · hell',FR:'en traîneau · joyeuse',ES:'en trineo · alegre',PT:'de trenó · alegre',zh:'雪橇 · 明快',zhTW:'雪橇 · 明快',ja:'そり遊び · 明るく'})[lang]||'sleigh ride · bright'},
+  {n:'O Tannenbaum — Traditional',d:({EN:'evergreen · warm',SK:'vždyzelená · hrejivá',DE:'immergrün · warm',FR:'toujours vert · chaleureuse',ES:'siempre verde · cálida',PT:'sempre verde · calorosa',zh:'常青 · 温暖',zhTW:'常青 · 溫暖',ja:'常緑 · あたたかく'})[lang]||'evergreen · warm'},
+  {n:'We Wish You a Merry Christmas — Traditional',d:({EN:'merry · dancing',SK:'veselá · tanečná',DE:'fröhlich · tänzerisch',FR:'joyeuse · dansante',ES:'alegre · bailable',PT:'alegre · dançante',zh:'欢快 · 舞动',zhTW:'歡快 · 舞動',ja:'陽気 · 踊るように'})[lang]||'merry · dancing'},
+  {n:'Deck the Halls — Traditional',d:({EN:'festive · lively',SK:'sviatočná · živá',DE:'festlich · lebhaft',FR:'festive · vive',ES:'festiva · viva',PT:'festiva · viva',zh:'喜庆 · 活泼',zhTW:'喜慶 · 活潑',ja:'祝祭 · 軽快'})[lang]||'festive · lively'},
+  {n:'Joy to the World — Handel',d:({EN:'jubilant · grand',SK:'jasavá · slávnostná',DE:'jubelnd · festlich',FR:'jubilante · solennelle',ES:'jubilosa · solemne',PT:'jubilosa · solene',zh:'欢腾 · 庄严',zhTW:'歡騰 · 莊嚴',ja:'歓喜 · 壮麗'})[lang]||'jubilant · grand'},
 ];
 const PF_PICK_MFI = (lang)=>(({EN:'Girl with a Pearl Earring',SK:'Dievča s perlovou náušnicou',DE:'Das Mädchen mit dem Perlenohrring',FR:'La Jeune Fille à la perle',ES:'La joven de la perla',PT:'Rapariga com Brinco de Pérola',zh:'戴珍珠耳环的少女',zhTW:'戴珍珠耳環的少女',ja:'真珠の耳飾りの少女'})[lang]||'Girl with a Pearl Earring')+' — Vermeer';   // Mood from image's one sample
 function computeSongSignature(events, opts){
@@ -4940,7 +4953,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   const artistOfDay   = DAILY_ARTIST_POOL[_dailyHash(dailyTick, 7) % DAILY_ARTIST_POOL.length];
   const composerOfDay = DAILY_COMPOSER_POOL[_dailyHash(dailyTick, 11) % DAILY_COMPOSER_POOL.length];
   // the painting of the day: a built-in piece, a painter and his variant, drawn from the date — the same for everyone (the link ?piece=today opens it)
-  const pieceOfDay = _dailyHash(dailyTick, 13) % BUILTIN_PIECES.length;
+  const pieceOfDay = _dailyHash(dailyTick, 13) % PF_CORE_PIECES;   // of the eleven: the carols are the season's extra, never the piece of the day
   const dayVariant = _dailyHash(dailyTick, 17) % ((typeof ARTIST_VARIANT_N!=='undefined' && ARTIST_VARIANT_N[artistOfDay]>1) ? ARTIST_VARIANT_N[artistOfDay] : 6);
   const dayRef = useRef(null); dayRef.current = {piece:pieceOfDay, artist:artistOfDay, v:dayVariant};
   // today's three: of the built-in pieces and of the sample pictures, three per day drawn from the date (the same for
@@ -4949,7 +4962,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     if(must!=null){ out.push(must); idx.splice(idx.indexOf(must),1); }
     while(out.length<Math.min(3,n) && idx.length){ h=_dailyHash(h, salt+1); out.push(idx.splice(h%idx.length,1)[0]); }
     return out.sort((a,b)=>a-b); };
-  const dayPieces = useMemo(()=>_dayTrio(BUILTIN_PIECES.length, 19, pieceOfDay), [dailyTick, pieceOfDay]);
+  const dayPieces = useMemo(()=>{ const t=_dayTrio(PF_CORE_PIECES, 19, pieceOfDay); return pfXmasSeason() ? t.concat(PF_XMAS_PIECES) : t; }, [dailyTick, pieceOfDay]);   // through the season the six carols stand beside today's three, for everyone
   const dayImages = useMemo(()=>_dayTrio((typeof SAMPLE_IMAGES!=='undefined' ? SAMPLE_IMAGES.length : 0), 23, null), [dailyTick]);
   const dayPiecesRef = useRef(dayPieces); dayPiecesRef.current = dayPieces;
   const dayImagesRef = useRef(dayImages); dayImagesRef.current = dayImages;
@@ -19356,7 +19369,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   useEffect(()=>{ if(!studioHome) return; let c=false; myMusicList().then(l=>{ if(c) return; liveMineRef.current=(l||[]).filter(r=>r && !r.empty && r.blob && (r.kind==='midi' || (r.ev && r.ev.v===AUDIO_EV_VER && Array.isArray(r.ev.e) && r.ev.e.length>=40))); }).catch(()=>{}); return ()=>{ c=true; }; },[studioHome, myMusicSlots]);
   // after the Fifth, every piece is drawn from one hat: the others built in and yours — never the one before it, nor the one just heard in For You
   const livePrevRef = useRef(null);
-  const _livePick = (prev)=>{ const no=livePrevRef.current, pool=[]; for(let i=0;i<BUILTIN_PIECES.length;i++) if(i!==PF_FIRST.piece && i!==prev && i!==no) pool.push(i); liveMineRef.current.forEach(r=>{ const k='m'+r.id; if(k!==prev && k!==no) pool.push(k); }); return pool.length ? pool[Math.floor(Math.random()*pool.length)] : pieceOfDay; };
+  const _livePick = (prev)=>{ const no=livePrevRef.current, pool=[]; for(let i=0, n=(pfXmasSeason() ? BUILTIN_PIECES.length : PF_CORE_PIECES);i<n;i++) if(i!==PF_FIRST.piece && i!==prev && i!==no) pool.push(i); liveMineRef.current.forEach(r=>{ const k='m'+r.id; if(k!==prev && k!==no) pool.push(k); }); return pool.length ? pool[Math.floor(Math.random()*pool.length)] : pieceOfDay; };
   const _liveChords = (idx)=>{ const C=liveChordsRef.current; if(C[idx]) return C[idx];
     if(typeof idx==='string'){ const r=liveMineRef.current.find(x=>'m'+x.id===idx); if(!r) return null;
       if(r.kind!=='midi'){ const cs=r.ev.e.map((c,i)=>({...c,idx:i})); C[idx]=cs; return cs; }
@@ -25524,6 +25537,12 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
               {dayPieces.includes(8) && (<button onClick={()=>_loadSampleLite(8)} style={{...btn,...((basicMode&&isDesktop)?{flexDirection:'column',gap:8,height:110,padding:'20px 12px',borderRadius:14,fontSize:(.66*effScale)+'rem'}:{justifyContent:'flex-start',gap:10,padding:'15px 18px',fontSize:(.74*effScale)+'rem'})}}>{_icoSample}<span style={{marginLeft:7}}>Fantaisie-Impromptu · Chopin</span></button>)}
               {dayPieces.includes(9) && (<button onClick={()=>_loadSampleLite(9)} style={{...btn,...((basicMode&&isDesktop)?{flexDirection:'column',gap:8,height:110,padding:'20px 12px',borderRadius:14,fontSize:(.66*effScale)+'rem'}:{justifyContent:'flex-start',gap:10,padding:'15px 18px',fontSize:(.74*effScale)+'rem'})}}>{_icoSample}<span style={{marginLeft:7}}>Promenade · Mussorgsky</span></button>)}
               {dayPieces.includes(10) && (<button onClick={()=>_loadSampleLite(10)} style={{...btn,...((basicMode&&isDesktop)?{flexDirection:'column',gap:8,height:110,padding:'20px 12px',borderRadius:14,fontSize:(.66*effScale)+'rem'}:{justifyContent:'flex-start',gap:10,padding:'15px 18px',fontSize:(.74*effScale)+'rem'})}}>{_icoSample}<span style={{marginLeft:7}}>Symphony No.5 · Beethoven</span></button>)}
+              {dayPieces.includes(11) && (<button onClick={()=>_loadSampleLite(11)} style={{...btn,...((basicMode&&isDesktop)?{flexDirection:'column',gap:8,height:110,padding:'20px 12px',borderRadius:14,fontSize:(.66*effScale)+'rem'}:{justifyContent:'flex-start',gap:10,padding:'15px 18px',fontSize:(.74*effScale)+'rem'})}}>{_icoSample}<span style={{marginLeft:7}}>Silent Night · Gruber</span></button>)}
+              {dayPieces.includes(12) && (<button onClick={()=>_loadSampleLite(12)} style={{...btn,...((basicMode&&isDesktop)?{flexDirection:'column',gap:8,height:110,padding:'20px 12px',borderRadius:14,fontSize:(.66*effScale)+'rem'}:{justifyContent:'flex-start',gap:10,padding:'15px 18px',fontSize:(.74*effScale)+'rem'})}}>{_icoSample}<span style={{marginLeft:7}}>Jingle Bells · Pierpont</span></button>)}
+              {dayPieces.includes(13) && (<button onClick={()=>_loadSampleLite(13)} style={{...btn,...((basicMode&&isDesktop)?{flexDirection:'column',gap:8,height:110,padding:'20px 12px',borderRadius:14,fontSize:(.66*effScale)+'rem'}:{justifyContent:'flex-start',gap:10,padding:'15px 18px',fontSize:(.74*effScale)+'rem'})}}>{_icoSample}<span style={{marginLeft:7}}>O Tannenbaum · Traditional</span></button>)}
+              {dayPieces.includes(14) && (<button onClick={()=>_loadSampleLite(14)} style={{...btn,...((basicMode&&isDesktop)?{flexDirection:'column',gap:8,height:110,padding:'20px 12px',borderRadius:14,fontSize:(.66*effScale)+'rem'}:{justifyContent:'flex-start',gap:10,padding:'15px 18px',fontSize:(.74*effScale)+'rem'})}}>{_icoSample}<span style={{marginLeft:7}}>We Wish You a Merry Christmas · Traditional</span></button>)}
+              {dayPieces.includes(15) && (<button onClick={()=>_loadSampleLite(15)} style={{...btn,...((basicMode&&isDesktop)?{flexDirection:'column',gap:8,height:110,padding:'20px 12px',borderRadius:14,fontSize:(.66*effScale)+'rem'}:{justifyContent:'flex-start',gap:10,padding:'15px 18px',fontSize:(.74*effScale)+'rem'})}}>{_icoSample}<span style={{marginLeft:7}}>Deck the Halls · Traditional</span></button>)}
+              {dayPieces.includes(16) && (<button onClick={()=>_loadSampleLite(16)} style={{...btn,...((basicMode&&isDesktop)?{flexDirection:'column',gap:8,height:110,padding:'20px 12px',borderRadius:14,fontSize:(.66*effScale)+'rem'}:{justifyContent:'flex-start',gap:10,padding:'15px 18px',fontSize:(.74*effScale)+'rem'})}}>{_icoSample}<span style={{marginLeft:7}}>Joy to the World · Handel</span></button>)}
               <button onClick={()=>setLiteSamplePick(false)} style={{...btn,...((basicMode&&isDesktop)?{flexDirection:'column',gap:8,height:110,padding:'20px 12px',borderRadius:14,fontSize:(.66*effScale)+'rem'}:{justifyContent:'flex-start',gap:10,padding:'15px 18px',fontSize:(.74*effScale)+'rem'})}}><span>‹ {t('backToSetup')||'back'}</span></button>
               </>) : (<>
               <button onClick={()=>setLiteSamplePick(true)} style={{...btn,...((basicMode&&isDesktop)?{flexDirection:'column',gap:8,height:110,padding:'20px 12px',borderRadius:14,fontSize:(.66*effScale)+'rem'}:{justifyContent:'flex-start',gap:10,padding:'15px 18px',fontSize:(.74*effScale)+'rem'})}}>{_icoSample}<span style={{marginLeft:7}}>{ts('useMySongSample','Sample')}</span></button>

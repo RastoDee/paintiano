@@ -15,6 +15,12 @@ const PIECES = {
   fantaisie: 'Fantaisie-Impromptu — Chopin',
   promenade: 'Promenade — Mussorgsky',
   fifth: 'Symphony No.5 — Beethoven',
+  silentnight: 'Silent Night — Gruber',
+  jinglebells: 'Jingle Bells — Pierpont',
+  otannenbaum: 'O Tannenbaum — Traditional',
+  wewishyou: 'We Wish You a Merry Christmas — Traditional',
+  deckthehalls: 'Deck the Halls — Traditional',
+  joytotheworld: 'Joy to the World — Handel',
 };
 const ARTISTS = {
   raffel: 'RafFel', lichtenstein: 'Roy Lichtenstein', klee: 'Paul Klee', delaunay: 'Robert Delaunay', picasso: 'Picasso',
