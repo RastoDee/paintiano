@@ -22346,7 +22346,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
           <div onClick={e=>e.stopPropagation()} role="dialog" aria-modal="true" aria-label="choose input" className="pf-picker-dialog" style={{background:'rgba(20,18,30,.92)',border:'1px solid rgba(255,255,255,.06)',borderRadius:24,padding:'22px 18px 16px',minWidth:260,maxWidth:340}}>
             <div style={{textAlign:'center',marginBottom:18,letterSpacing:0,color:PF.cream,fontSize:(.78*effScale)+'rem',fontWeight:500}}>
               {_sent(_stripIcon(pickMode==='sound'?(t('musicInput')||'add music'):pickMode==='midi'?t('midiInput'):pickMode==='audio'?t('audioInput'):pickMode==='score'?t('scoreInput'):pickMode==='mic'?t('micInput'):pickMode==='imgmood'?(t('imgMood')||'mood from image'):t('imageInput')))}
-              {studioOn && (pickMode==='sound'||pickMode==='score'||pickMode==='image') && (<small className="pf-pk-note">{_stT('moreTmrw')}</small>)}
+              {studioOn && !(xmasPick && pickMode!=='image') && (pickMode==='sound'||pickMode==='score'||pickMode==='image') && (<small className="pf-pk-note">{_stT('moreTmrw')}</small>)}
             </div>
             {(studioOn && (pickMode==='sound'||pickMode==='score'||pickMode==='image'||pickMode==='imgmood')) ? (()=>{
               // The Studio: today's three at once, as covers (a piece wears the painting it chose itself, a picture is its own cover) — a tap loads it;
@@ -22442,7 +22442,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                 </button>
               ); })}
               {pfXmasSeason() && (<button onClick={()=>setXmasPick(v=>!v)} className="pf-pk-xm" style={{marginTop:0,justifyContent:'center'}}><span><b>{xmasPick ? '‹ '+_stT('xmasBack') : _stT('xmasT')}</b>{!xmasPick && (<small>{_stT('xmasS')}</small>)}</span></button>)}
-              <div style={{textAlign:'center',fontSize:(.56*effScale)+'rem',color:'rgba(230,222,196,.4)',letterSpacing:'.04em',padding:'2px 0 4px'}}>{_stT('moreTmrw')}</div>
+              {!xmasPick && (<div style={{textAlign:'center',fontSize:(.56*effScale)+'rem',color:'rgba(230,222,196,.4)',letterSpacing:'.04em',padding:'2px 0 4px'}}>{_stT('moreTmrw')}</div>)}
               <button onClick={()=>setSampleSubPick(false)} style={{padding:'8px',background:'transparent',color:'rgba(180,170,150,.5)',border:'none',cursor:'pointer',fontFamily:'inherit',letterSpacing:'.08em',fontSize:(.6*effScale)+'rem',marginTop:4}}>
                 ‹ {t('backToSetup')||'back'}
               </button>
