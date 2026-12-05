@@ -29786,12 +29786,17 @@ function pfBookBuy(){
   if(PF_STORE || typeof window==='undefined') return;
   const go=(Paddle)=>{ try{ window.posthog && window.posthog.capture('checkout_opened', { tier:'book' }); }catch(_){}
     Paddle.Environment.set(PRO_CFG.paddleEnv); Paddle.Initialize({ token: PRO_CFG.paddleClientToken });
-    Paddle.Checkout.open({ items:[{ priceId:PRO_CFG.paddlePriceIdBook, quantity:1 }], settings:{ displayMode:'overlay', theme:'dark', locale:(navigator.language||'en').slice(0,2), successUrl:window.location.origin+'/play?book=1'+_pfVisitParam() } }); };
+    Paddle.Checkout.open({ items:[{ priceId:PRO_CFG.paddlePriceIdBook, quantity:1 }], settings:{ displayMode:'overlay', theme:'dark', locale:_pfPayLocale(), successUrl:window.location.origin+'/play?book=1'+_pfVisitParam() } }); };
   if(window.Paddle) return go(window.Paddle);
   let s=document.querySelector('script[data-paintiano-paddle]');
   if(!s){ s=document.createElement('script'); s.src='https://cdn.paddle.com/paddle/v2/paddle.js'; s.async=true; s.setAttribute('data-paintiano-paddle','1'); document.head.appendChild(s); }
   s.addEventListener('load', ()=>{ if(window.Paddle) go(window.Paddle); });
   s.addEventListener('error', ()=>{ try{ window.location.href='mailto:hello@paintiano.app?subject=Paintiano book - checkout issue'; }catch(_){} });
+}
+// the language of the Paddle checkout = the app's language (kept in paintiano_lang), else the phone's; the same two-letter codes as before
+function _pfPayLocale() {
+  try { const l = localStorage.getItem('paintiano_lang'); if (l) return String(l).slice(0, 2).toLowerCase(); } catch (_) {}
+  return (typeof navigator !== 'undefined' && navigator.language) ? navigator.language.slice(0, 2) : 'en';
 }
 function _pfVisitParam() {
   try {
@@ -30284,7 +30289,7 @@ function useProStatus() {
         settings: {
           displayMode: 'overlay',
           theme: 'dark',
-          locale: (typeof navigator !== 'undefined' && navigator.language) ? navigator.language.slice(0, 2) : 'en',
+          locale: _pfPayLocale(),   // the checkout speaks the app's language, not the phone's
           // ?pv= keeps the same anonymous visit across the return page (funnel; nothing stored)
           successUrl: typeof window !== 'undefined'
             ? window.location.origin + (isUpgrade ? '/play?upgraded=1' : '/?paid=1') + _pfVisitParam()
@@ -30540,7 +30545,7 @@ fuH:'Fusion — 2 to 4 painters on one painting',fuS:'Pick painters and they pai
 stA:'Collage',stAs:'each their own way',stE:'Synthesis',stEs:'one shared work',stG:'Genesis',stGs:'a new artist from their genes',
 bigN:'different paintings from one song: 2–4 of the 24 painters, each one’s version and 3 ways of fusing',
 jamH:'Jam — 2 to 4 composers at once',jamS:'Paintiano works the other way too: it turns a photo into music. In a Jam 2 to 4 composers play it together. Pro adds 12 composers to the 3 you have.',photo:'your photo',haveC:'{x} — you have these',
-wallH:'Your song on the wall',wallS:'A3 export without a watermark — ready to print.',
+wallH:'Your song on the wall',wallS:'A3 export without a watermark — ready to print.',wallN:'3 songs',
 pntH:'painters',pntS:'For example these — each paints your song their own way.',varH:'versions of each',varS:'Swipe sideways and {a} paints it again — differently.',dotsFree:'Free {n} + painter of the day (a different one each day)',
 palH:'Your own palette',palS:'Each of the 12 notes has its colour. In Pro you set them your way.',
 all:'All of this',once:'Once. And it’s yours for good.',why:'For every song and every photo you ever open. No monthly payments, nothing renews by itself.',
@@ -30566,7 +30571,7 @@ fuH:'Fúzia — 2 až 4 maliari na jednom obraze',fuS:'Vyber maliarov a namaľuj
 stA:'Koláž',stAs:'každý po svojom',stE:'Syntéza',stEs:'spoločné dielo',stG:'Genéza',stGs:'nový umelec z génov',
 bigN:'rôznych obrazov z jednej piesne: 2–4 z 24 maliarov, podoba každého a 3 spôsoby spojenia',
 jamH:'Jam — 2 až 4 skladatelia naraz',jamS:'Paintiano vie aj opačne: z fotky urobí hudbu. V Jame ju zahrajú 2 až 4 skladatelia naraz. V Pro máš 12 skladateľov navyše k trom, ktorých máš.',photo:'tvoja fotka',haveC:'{x} máš',
-wallH:'Tvoja pieseň na stene',wallS:'Export A3 bez watermarku — pripravený na tlač.',
+wallH:'Tvoja pieseň na stene',wallS:'Export A3 bez watermarku — pripravený na tlač.',wallN:'3 piesne',
 pntH:'maliarov',pntS:'Napríklad títo — každý maľuje tvoju pieseň po svojom.',varH:'podôb každého',varS:'Potiahni do boku a {a} ju namaľuje znova — inak.',dotsFree:'Free {n} + maliar dňa (každý deň iný)',
 palH:'Vlastná paleta',palS:'Každý z 12 tónov má svoju farbu. V Pro si ich nastavíš po svojom.',
 all:'Všetko toto',once:'Raz. A je to tvoje navždy.',why:'Na každú pieseň a každú fotku, ktorú kedy otvoríš. Žiadne mesačné platby, nič sa samo neobnoví.',
@@ -30592,7 +30597,7 @@ fuH:'Fusion — 2 bis 4 Maler auf einem Bild',fuS:'Wähle Maler, und sie malen d
 stA:'Collage',stAs:'jeder auf seine Art',stE:'Synthese',stEs:'ein gemeinsames Werk',stG:'Genese',stGs:'ein neuer Künstler aus ihren Genen',
 bigN:'verschiedene Bilder aus einem Song: 2–4 der 24 Maler, die Fassung jedes einzelnen und 3 Arten der Fusion',
 jamH:'Jam — 2 bis 4 Komponisten zugleich',jamS:'Paintiano geht auch umgekehrt: Aus einem Foto wird Musik. In einer Jam spielen es 2 bis 4 Komponisten zusammen. Pro bringt 12 Komponisten zu deinen 3 dazu.',photo:'dein Foto',haveC:'{x} hast du schon',
-wallH:'Dein Song an der Wand',wallS:'A3-Export ohne Wasserzeichen — bereit zum Drucken.',
+wallH:'Dein Song an der Wand',wallS:'A3-Export ohne Wasserzeichen — bereit zum Drucken.',wallN:'3 Songs',
 pntH:'Maler',pntS:'Zum Beispiel diese — jeder malt deinen Song auf seine Art.',varH:'Fassungen von jedem',varS:'Wisch zur Seite, und {a} malt ihn neu — anders.',dotsFree:'Free {n} + Maler des Tages (jeden Tag ein anderer)',
 palH:'Eigene Palette',palS:'Jeder der 12 Töne hat seine Farbe. In Pro stellst du sie selbst ein.',
 all:'Das alles',once:'Einmal. Und es gehört dir für immer.',why:'Für jeden Song und jedes Foto, das du je öffnest. Keine Monatszahlungen, nichts verlängert sich von selbst.',
@@ -30618,7 +30623,7 @@ fuH:'Fusion — 2 à 4 peintres sur un tableau',fuS:'Choisis des peintres, et il
 stA:'Collage',stAs:'chacun à sa façon',stE:'Synthèse',stEs:'une œuvre commune',stG:'Genèse',stGs:'un nouvel artiste né de leurs gènes',
 bigN:'tableaux différents d’une seule chanson : 2–4 des 24 peintres, la version de chacun et 3 façons de fusionner',
 jamH:'Jam — 2 à 4 compositeurs à la fois',jamS:'Paintiano marche aussi dans l’autre sens : une photo devient musique. Dans une Jam, 2 à 4 compositeurs la jouent ensemble. Pro ajoute 12 compositeurs aux 3 que tu as.',photo:'ta photo',haveC:'{x} : tu les as déjà',
-wallH:'Ta chanson au mur',wallS:'Export A3 sans filigrane — prêt à imprimer.',
+wallH:'Ta chanson au mur',wallS:'Export A3 sans filigrane — prêt à imprimer.',wallN:'3 chansons',
 pntH:'peintres',pntS:'Par exemple ceux-ci — chacun peint ta chanson à sa façon.',varH:'versions de chacun',varS:'Glisse sur le côté et {a} la repeint — autrement.',dotsFree:'Free {n} + peintre du jour (un autre chaque jour)',
 palH:'Ta propre palette',palS:'Chacune des 12 notes a sa couleur. Dans Pro, tu les règles à ta façon.',
 all:'Tout ceci',once:'Une fois. Et c’est à toi pour toujours.',why:'Pour chaque chanson et chaque photo que tu ouvriras. Pas de paiement mensuel, rien ne se renouvelle tout seul.',
@@ -30644,7 +30649,7 @@ fuH:'Fusión — de 2 a 4 pintores en un cuadro',fuS:'Elige pintores y pintan tu
 stA:'Collage',stAs:'cada uno a su manera',stE:'Síntesis',stEs:'una obra común',stG:'Génesis',stGs:'un artista nuevo de sus genes',
 bigN:'cuadros distintos de una sola canción: 2–4 de los 24 pintores, la versión de cada uno y 3 formas de fusión',
 jamH:'Jam — de 2 a 4 compositores a la vez',jamS:'Paintiano también funciona al revés: convierte una foto en música. En una Jam la tocan juntos de 2 a 4 compositores. Pro suma 12 compositores a los 3 que tienes.',photo:'tu foto',haveC:'{x}: ya los tienes',
-wallH:'Tu canción en la pared',wallS:'Exportación A3 sin marca de agua — lista para imprimir.',
+wallH:'Tu canción en la pared',wallS:'Exportación A3 sin marca de agua — lista para imprimir.',wallN:'3 canciones',
 pntH:'pintores',pntS:'Por ejemplo estos — cada uno pinta tu canción a su manera.',varH:'versiones de cada uno',varS:'Desliza de lado y {a} la vuelve a pintar — distinta.',dotsFree:'Free {n} + pintor del día (cada día otro)',
 palH:'Tu propia paleta',palS:'Cada una de las 12 notas tiene su color. En Pro los eliges a tu manera.',
 all:'Todo esto',once:'Una vez. Y es tuyo para siempre.',why:'Para cada canción y cada foto que abras. Sin pagos mensuales, nada se renueva solo.',
@@ -30670,7 +30675,7 @@ fuH:'Fusão — de 2 a 4 pintores numa pintura',fuS:'Escolha pintores e eles pin
 stA:'Colagem',stAs:'cada um à sua maneira',stE:'Síntese',stEs:'uma obra em comum',stG:'Gênese',stGs:'um artista novo dos seus genes',
 bigN:'pinturas diferentes de uma só música: 2–4 dos 24 pintores, a versão de cada um e 3 jeitos de fundir',
 jamH:'Jam — de 2 a 4 compositores de uma vez',jamS:'O Paintiano também funciona ao contrário: transforma uma foto em música. Numa Jam, de 2 a 4 compositores a tocam juntos. O Pro soma 12 compositores aos 3 que você tem.',photo:'sua foto',haveC:'{x}: você já tem',
-wallH:'Sua música na parede',wallS:'Exportação A3 sem marca d’água — pronta para imprimir.',
+wallH:'Sua música na parede',wallS:'Exportação A3 sem marca d’água — pronta para imprimir.',wallN:'3 músicas',
 pntH:'pintores',pntS:'Por exemplo estes — cada um pinta sua música do seu jeito.',varH:'versões de cada um',varS:'Deslize para o lado e {a} a pinta de novo — diferente.',dotsFree:'Free {n} + pintor do dia (um diferente a cada dia)',
 palH:'Paleta própria',palS:'Cada uma das 12 notas tem sua cor. No Pro você as define do seu jeito.',
 all:'Tudo isso',once:'Uma vez. E é seu para sempre.',why:'Para cada música e cada foto que você abrir. Sem mensalidade, nada se renova sozinho.',
@@ -30696,7 +30701,7 @@ fuH:'フュージョン — 1枚の絵に2〜4人の画家',fuS:'画家を選ぶ
 stA:'コラージュ',stAs:'それぞれのやり方で',stE:'合成',stEs:'ひとつの共同作品',stG:'創生',stGs:'遺伝子から生まれた新しい作家',
 bigN:'通りの異なる絵がひとつの曲から：24人から2〜4人、それぞれの表現、3つの融合のしかた',
 jamH:'ジャム — 2〜4人の作曲家がいっしょに',jamS:'Paintianoは逆もできます。写真を音楽にします。ジャムでは2〜4人の作曲家がいっしょに演奏します。Proなら、今の3人に12人の作曲家が加わります。',photo:'あなたの写真',haveC:'{x}はもう使えます',
-wallH:'あなたの曲を壁に',wallS:'透かしなしのA3書き出し — そのまま印刷できます。',
+wallH:'あなたの曲を壁に',wallS:'透かしなしのA3書き出し — そのまま印刷できます。',wallN:'3曲',
 pntH:'人の画家',pntS:'たとえばこの画家たち — それぞれのやり方であなたの曲を描きます。',varH:'つの表現、ひとりずつ',varS:'横にスワイプすると、{a}がもう一度描きます — 別のやり方で。',dotsFree:'Free {n} + 今日の画家（毎日ちがう画家）',
 palH:'自分のパレット',palS:'12の音にはそれぞれ色があります。Proでは自分の好みに設定できます。',
 all:'これがすべて',once:'一度だけ。ずっとあなたのもの。',why:'これから開くすべての曲と写真に。月額払いなし、自動更新もありません。',
@@ -30722,7 +30727,7 @@ fuH:'融合 — 一幅画 2 到 4 位画家',fuS:'选好画家，他们一起画
 stA:'拼贴',stAs:'各展所长',stE:'合成',stEs:'一件共同的作品',stG:'创生',stGs:'由基因诞生的新艺术家',
 bigN:'种不同的画，来自一首歌：24 位画家中选 2–4 位，每位的画法，再加 3 种融合方式',
 jamH:'Jam — 2 到 4 位作曲家同时演奏',jamS:'Paintiano 也能反过来：把照片变成音乐。在 Jam 里，2 到 4 位作曲家一起演奏它。Pro 在你已有的 3 位之外再加 12 位作曲家。',photo:'你的照片',haveC:'{x}：你已经有了',
-wallH:'把你的歌挂上墙',wallS:'A3 导出，无水印 — 可直接打印。',
+wallH:'把你的歌挂上墙',wallS:'A3 导出，无水印 — 可直接打印。',wallN:'3首歌',
 pntH:'位画家',pntS:'比如这些 — 每位都用自己的方式画你的歌。',varH:'种画法，每位都有',varS:'左右滑动，{a} 就重画一遍 — 换一种画法。',dotsFree:'Free {n} + 每日画家（每天不同）',
 palH:'自己的调色板',palS:'12 个音各有颜色。在 Pro 里你可以按自己的喜好设定。',
 all:'这一切',once:'一次付款。永远属于你。',why:'适用于你打开的每一首歌和每一张照片。没有月费，也不会自动续费。',
@@ -30748,7 +30753,7 @@ fuH:'融合 — 一幅畫 2 到 4 位畫家',fuS:'選好畫家，他們一起畫
 stA:'拼貼',stAs:'各展所長',stE:'合成',stEs:'一件共同的作品',stG:'創生',stGs:'由基因誕生的新藝術家',
 bigN:'種不同的畫，來自一首歌：24 位畫家中選 2–4 位，每位的畫法，再加 3 種融合方式',
 jamH:'Jam — 2 到 4 位作曲家同時演奏',jamS:'Paintiano 也能反過來：把照片變成音樂。在 Jam 裡，2 到 4 位作曲家一起演奏它。Pro 在你已有的 3 位之外再加 12 位作曲家。',photo:'你的照片',haveC:'{x}：你已經有了',
-wallH:'把你的歌掛上牆',wallS:'A3 匯出，無浮水印 — 可直接列印。',
+wallH:'把你的歌掛上牆',wallS:'A3 匯出，無浮水印 — 可直接列印。',wallN:'3首歌',
 pntH:'位畫家',pntS:'例如這些 — 每位都用自己的方式畫你的歌。',varH:'種畫法，每位都有',varS:'左右滑動，{a} 就重畫一遍 — 換一種畫法。',dotsFree:'Free {n} + 每日畫家（每天不同）',
 palH:'自己的調色盤',palS:'12 個音各有顏色。在 Pro 裡你可以照自己的喜好設定。',
 all:'這一切',once:'一次付款。永遠屬於你。',why:'適用於你打開的每一首歌和每一張照片。沒有月費，也不會自動續訂。',
@@ -31027,7 +31032,7 @@ function PwSheet({ restoreLabel, L, sit, ctx, pwPaint, pwSong, pwAi, onAiPlay, p
   // The agreed fusion (Hokusai × Pollock, Genesis, Kontra — his favourite from "No Batidao", 4 Dec 2026) is a fixed picture,
   // the same everywhere it appears (fusion section, the fusion top, the wall, the 'Pro is yours' strip), as in the approved mockup.
   const fuBig = '/paywall/fu-hp.webp';
-  const room = '/paywall/room-hp.webp';
+  const room = '/paywall/room-trio.webp';   // three songs, one fusion (Hokusai × Pollock) framed over the sofa — the landing's wall (Dec 2026)
   const lock = (<span className="lk"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#f0d78a" strokeWidth="3" strokeLinecap="round"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg></span>);
   const bars = (c, seed, n = 16) => { let x = seed; const out = []; for (let i = 0; i < n; i++) { x = (x * 9301 + 49297) % 233280; out.push(<i key={i} style={{ height: (30 + Math.round(x / 233280 * 70)) + '%', background: c }} />); } return <div className="pw-bars">{out}</div>; };
   const modes = (
@@ -31152,7 +31157,7 @@ function PwSheet({ restoreLabel, L, sit, ctx, pwPaint, pwSong, pwAi, onAiPlay, p
       <div className="pw-cmp">{lockedC.map((k) => <span key={k}>{PW_CN[k]}</span>)}<span className="f">{T('haveC', { x: freeC })}</span></div></div>
     <div className="pw-sec"><div className="pw-sh2"><h2>{T('wallH')}</h2></div>
       <p className="pw-sp">{T('wallS')}</p>
-      <div className="pw-room">{room ? <img src={room} alt="" /> : null}<div className="pw-cap"><b>Hokusai × Pollock</b> · A3</div></div></div>
+      <div className="pw-room">{room ? <img src={room} alt="" /> : null}<div className="pw-cap"><b>{T('wallN')}</b> · Hokusai × Pollock · A3</div></div></div>
     <div className="pw-sec"><div className="pw-sh2"><span className="n">+{PW_LOCK.length}</span><h2>{T('pntH')}</h2></div>
       <p className="pw-sp">{T('pntS')}</p>
       <div className="pw-g5">{PW_GRID.map((k) => (<div key={k}><PwIm u={img('p:' + k, tileSpec(k))}   style={{ width: '100%', height: '100%' }} /><b>{PW_NAME[k]}</b></div>))}</div></div>
