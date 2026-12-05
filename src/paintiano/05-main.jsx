@@ -494,7 +494,6 @@ const ISIG4_TW = {E:{C:.35,K:.25,oeC:.15,ed:.2,red:.1},B:{L:.6,Wc:.4},O:{S:.4,oe
   T:{K:.35,red:.25,hvC:.2,oeC:.2},C:{R:.3,H:.25,ed:.3,hvC:.15},W:{L:-.6,bh:.4}};
 const ISIG4_AR = {E:[0,.72],B:[-.03,.86],O:[-.01,.63],F:[0,.57],T:[0,.69],C:[0,.73],W:[.03,.64]};
 const ISIG4_AX = ['E','B','O','F','T','C','W'], ISIG4_CON = 0.2;
-const ISIG4_BWN = ['C','oeC','red','Wc','hvC','H'], ISIG4_BWD = 0.06;   // a black-and-white picture: the measures that only colour moves · how near to the best a Jam must score to be among those its pixels choose from
 const ISIG4_NEAR = 8, ISIG4_MAXH = 4, ISIG4_GCT = 0.4, ISIG4_CW = 0.6, ISIG4_LAMC = 0.04, ISIG4_NS = 4;   // a Jam: from the eight closest · at most four · rich + tense → Genesis · a Collage: its strips against the whole, each hand past two, the strips
 // per composer, how far a near tie leans toward him: calibrated so each leads his fair share of pictures (the closest fit still wins)
 const ISIG4_FAIRC = {satie:-0.155,chopin:0.032,debussy:-0.059,glass:0.037,vine:0.04,gershwin:0.042,yiruma:0.093,bach:-0.117,beethoven:-0.039,rachmaninov:0.2,einaudi:0.071,hisaishi:0.068,mozart:-0.184,schubert:0.111,tchaikovsky:0.029};
@@ -557,10 +556,108 @@ function _isig4Dist(m, P){ let s=0; ISIG4_AX.forEach((a,i)=>{ const d=m[a]-P[i];
 // every composer in his better-fitting form, the closest first
 function _isig4Rank(m){ const out=[]; for(const k in ISIG4_FORMS){ if(typeof COMPOSER_FORMS2!=='undefined' && !COMPOSER_FORMS2[k]) continue; let b=null; ISIG4_FORMS[k].forEach((P,f)=>{ const s=-3*_isig4Dist(m,P); if(!b || s>b.s) b={k,f,s}; }); out.push(b); }
   return out.sort((a,b)=>(b.s-a.s) || (a.k<b.k?-1:1)); }
+// the measures over a spread of pictures (paintings whole, in parts, lighter, darker, greyer, stronger, black-and-white; the app's own paintings): [mean, sd]
+const ISIG5_REF = {L:[0.3534,0.1764],Lsd:[0.1578,0.0772],dark:[0.3599,0.326],light:[0.0761,0.1472],bim:[0.2159,0.4663],C:[13.4756,10.9711],Csd:[9.1416,7.2903],acc:[0.0249,0.0415],warm:[0.2352,0.4364],hEnt:[0.2753,0.24],comp:[0.1205,0.1461],hR:[0.1165,0.1778],hY:[0.2799,0.2865],hG:[0.0416,0.1006],hB:[0.1291,0.1984],hP:[0.0234,0.0713],ed:[4.4506,2.6186],hard:[0.528,0.2655],fine:[0.5517,0.1554],gh:[0.3292,0.1088],gv:[0.2898,0.0964],gd:[0.3804,0.0856],oEnt:[0.8897,0.2471],flat:[0.3797,0.272],sLR:[0.5081,0.2085],sTB:[0.438,0.2164],rep:[0.613,0.2208],bh:[0.0143,0.1118],ctr:[0.0342,0.1251],ctrC:[0.0301,0.0837],glow:[0.1928,0.1722],R:[2.1626,0.6704]};
+const ISIG5_AR = {E:[0,0.543],B:[-0.02,0.976],Wm:[0.005,1.062],O:[-0.014,0.688],F:[0.013,0.507],T:[-0.01,0.606],R:[-0.009,0.781],W:[0.001,0.711],I:[-0.004,0.607],Cl:[0.007,0.546],Co:[-0.016,0.89],D:[-0.003,0.605]};   // each trait's middle and spread over the same pictures
+const ISIG5_FN = {satie:[[-1.794,0.886],[-1.541,0.724]],chopin:[[-1.526,0.626],[-1.343,0.599]],debussy:[[-1.588,0.624],[-1.473,0.744]],glass:[[-1.551,0.519],[-1.575,0.808]],vine:[[-1.837,0.935],[-1.433,0.724]],gershwin:[[-1.742,0.998],[-1.35,0.493]],yiruma:[[-1.608,0.57],[-1.356,0.535]],bach:[[-1.571,0.686],[-1.401,0.477]],beethoven:[[-1.726,0.764],[-1.335,0.452]],rachmaninov:[[-1.98,0.781],[-1.696,0.639]],einaudi:[[-1.634,0.748],[-1.391,0.407]],hisaishi:[[-1.313,0.503],[-1.796,0.931]],mozart:[[-1.886,0.663],[-1.704,0.805]],schubert:[[-1.353,0.468],[-1.505,0.596]],tchaikovsky:[[-1.328,0.473],[-1.884,1.048]]};   // per form: how well pictures fit it as a rule [mean, sd]
+// per form, how far a near tie leans toward it: calibrated on the same pictures so that each of the thirty forms plays in its fair share of Jams (the fit still decides)
+const ISIG5_FAIR = {satie:[-0.124,-0.054],chopin:[0.064,0.046],debussy:[-0.108,-0.272],glass:[0.083,-0.064],vine:[-0.188,-0.081],gershwin:[-0.235,0.14],yiruma:[0.089,0.256],bach:[0.078,0.298],beethoven:[-0.16,0.16],rachmaninov:[-0.259,0.007],einaudi:[-0.104,0.305],hisaishi:[0.204,-0.302],mozart:[-0.005,-0.019],schubert:[0.128,0.151],tchaikovsky:[0.228,-0.264]};
+const ISIG5_CON = 0.089, ISIG5_GCT = 0.05, ISIG5_BETA = 0.5, ISIG5_NEARD = 0.05, ISIG5_NEAR = 10, ISIG5_WX = 0.7;   // two halves this different → Collage · rich + tense past this → Genesis · how much a form's usual fit is taken off · how near to the best a Jam must be for the picture's pixels to choose among them · the Jam is put together from the ten closest composers · a trait the picture has to the extreme counts less in choosing among them (the ten are already of its kind — its other traits decide who of them)
+// ── PICTURE SIGNATURE, fifth reading (5 Dec 2026) ── a picture is read by 34 measures — its light (how much, how spread, dark and light
+// masses, light pooled in one place), its colour (how much, how even, an accent on a quiet ground, warm against cool, opposite hues, and
+// how its colour divides among red, yellow, green, blue and violet), its lines (how many edges, how hard, how fine, which way they run,
+// in how many ways), its build (mirror left–right and top–bottom, a repeating pattern, the middle against the border, heavy below, flat
+// rest, how many colour fields) — into twelve traits, and each of the thirty forms (fifteen composers, two forms each) is described by
+// the same twelve and by the colours it leans to. Every form's fit is weighed against how well pictures fit it as a rule (ISIG5_FN), so
+// no form wins merely because it sits where many pictures fall.
+const ISIG5_AX = ['E','B','Wm','O','F','T','R','W','I','Cl','Co','D'];   // energy · light · warmth · order · flow · tension · richness · weight · nearness · clarity · colour · drama
+const ISIG5_HUE = ['hR','hY','hG','hB','hP'];
+function _isig5Meas(px, nc, nr){
+  const n=nc*nr, L=new Float32Array(n), C=new Float32Array(n), H=new Float32Array(n);
+  let sL=0, sC=0; for(let i=0;i<n;i++){ const p=px[i]; const q=toHsl(p.r,p.g,p.b); L[i]=q[2]; H[i]=q[0]; C[i]=q[1]*Math.min(q[2],100-q[2])/50; sL+=L[i]; sC+=C[i]; }
+  const mL=sL/n, mC=sC/n; let vL=0, vC=0, dark=0, light=0, mid=0, acc=0;
+  const accT=Math.max(28, 2.2*mC+6);
+  for(let i=0;i<n;i++){ vL+=(L[i]-mL)**2; vC+=(C[i]-mC)**2; if(L[i]<22) dark++; else if(L[i]>78) light++; if(L[i]>40 && L[i]<60) mid++; if(C[i]>accT) acc++; }
+  // the colour's shares by hue (weighed with how much colour there is), warm against cool, how evenly the hues are used, opposite hues
+  const hb=new Float32Array(12); let cw=0, warm=0, cool=0;
+  for(let i=0;i<n;i++){ if(C[i]<=8) continue; const w=C[i]; cw+=w; hb[Math.floor(H[i]/30)%12]+=w; if(H[i]>=330 || H[i]<70) warm+=w; else if(H[i]>=170 && H[i]<280) cool+=w; }
+  let hEnt=0, comp=0; const hs=cw?Array.from(hb,v=>v/cw):new Array(12).fill(0);
+  for(const q of hs) if(q>0) hEnt-=q*Math.log(q); hEnt/=Math.log(12);
+  for(let k=0;k<6;k++) comp=Math.max(comp, 2*Math.min(hs[k]+hs[(k+1)%12]*0.5+hs[(k+11)%12]*0.5, hs[k+6]+hs[(k+7)%12]*0.5+hs[(k+5)%12]*0.5));
+  const cs=Math.min(1, mC/18);   // how much the picture's colour counts
+  const sh=(a)=>cs*a.reduce((t,k)=>t+hs[k],0);
+  // edges on the lightness: how many, how hard, how fine, which way
+  let ed=0, hard=0, soft=0, gh=0, gv=0, gd=0, flat=0, d1=0, d4=0; const ob=new Float32Array(8); let obW=0;
+  for(let y=1;y<nr-1;y++) for(let x=1;x<nc-1;x++){ const i=y*nc+x;
+    const X=(L[i-nc+1]+2*L[i+1]+L[i+nc+1])-(L[i-nc-1]+2*L[i-1]+L[i+nc-1]), Y=(L[i+nc-1]+2*L[i+nc]+L[i+nc+1])-(L[i-nc-1]+2*L[i-nc]+L[i-nc+1]);
+    const m=Math.hypot(X,Y)/8; ed+=m; if(m>8) hard+=m; if(m>2) soft+=m; if(m<1.2) flat++;
+    if(m>2){ let t=((Math.atan2(Y,X)*180/Math.PI)%180+180)%180; const w=m; if(t<22.5 || t>=157.5) gv+=w; else if(t>=67.5 && t<112.5) gh+=w; else gd+=w; ob[Math.min(7,Math.floor(t/22.5))]+=w; obW+=w; } }
+  for(let y=0;y<nr;y++) for(let x=0;x+4<nc;x++){ const i=y*nc+x; d1+=Math.abs(L[i+1]-L[i]); d4+=Math.abs(L[i+4]-L[i]); }
+  let oEnt=0; for(const v of ob){ const q=obW?v/obW:0; if(q>0) oEnt-=q*Math.log(q); } oEnt/=Math.log(8);
+  const ni=(nc-2)*(nr-2), gs=gh+gv+gd;
+  // the build: mirrors, a repeating pattern, the middle against the border, heavy below, light pooled in one place, colour fields
+  let sLR=0, sTB=0; for(let y=0;y<nr;y++) for(let x=0;x<nc>>1;x++) sLR+=Math.abs(L[y*nc+x]-L[y*nc+nc-1-x]); for(let y=0;y<nr>>1;y++) for(let x=0;x<nc;x++) sTB+=Math.abs(L[y*nc+x]-L[(nr-1-y)*nc+x]);
+  const sdL=Math.sqrt(vL/n)||1; sLR=1-Math.min(1, sLR/((nc>>1)*nr)/(1.6*sdL)); sTB=1-Math.min(1, sTB/((nr>>1)*nc)/(1.6*sdL));
+  let rep=-1; for(const st of [3,4,6,8]){ let num=0; for(let y=0;y<nr;y++) for(let x=0;x+st<nc;x++){ const i=y*nc+x; num+=(L[i]-mL)*(L[i+st]-mL); } rep=Math.max(rep, vL?num/vL:0); }
+  let top=0,tn=0,bot=0,bn=0, cL=0,cC=0,cn=0, eL=0,eC=0,en=0;
+  for(let y=0;y<nr;y++) for(let x=0;x<nc;x++){ const i=y*nc+x; if(y<nr/3){ top+=L[i]; tn++; } else if(y>=2*nr/3){ bot+=L[i]; bn++; }
+    if(x>=nc*0.28 && x<nc*0.72 && y>=nr*0.28 && y<nr*0.72){ cL+=L[i]; cC+=C[i]; cn++; } else if(x<nc*0.14 || x>=nc*0.86 || y<nr*0.14 || y>=nr*0.86){ eL+=L[i]; eC+=C[i]; en++; } }
+  const idx=Array.from({length:n},(_,i)=>i).sort((a,b)=>L[b]-L[a]).slice(0, Math.max(8, Math.round(n*0.06)));
+  let gx=0, gy=0; for(const i of idx){ gx+=i%nc; gy+=(i/nc)|0; } gx/=idx.length; gy/=idx.length; let gd2=0; for(const i of idx) gd2+=Math.hypot((i%nc-gx)/nc, (((i/nc)|0)-gy)/nr); gd2/=idx.length;
+  const glow=Math.max(0, 1-gd2/0.38)*Math.min(1, (L[idx[idx.length-1]]-mL)/25);   // the lightest places together in one spot, and well above the rest
+  const bins=new Uint16Array(64); for(let i=0;i<n;i++){ const p=px[i]; bins[(p.r>>6)<<4 | (p.g>>6)<<2 | (p.b>>6)]++; } let R=0; for(const v of bins) if(v>n*0.01) R++;
+  return { L:mL/100, Lsd:Math.sqrt(vL/n)/100, dark:dark/n, light:light/n, bim:(dark+light-mid)/n, C:mC, Csd:Math.sqrt(vC/n), acc:acc/n*(mC<14?1:14/mC), warm:cs*(cw?(warm-cool)/cw:0), hEnt:cs*hEnt, comp:cs*comp,
+    hR:sh([11,0]), hY:sh([1,2]), hG:sh([3,4,5]), hB:sh([6,7,8]), hP:sh([9,10]),
+    ed:ed/ni, hard:soft?hard/soft:0, fine:d4?d1/d4:1, gh:gs?gh/gs:0.33, gv:gs?gv/gs:0.33, gd:gs?gd/gs:0.33, oEnt, flat:flat/ni,
+    sLR, sTB, rep, bh:(tn&&bn)?(top/tn-bot/bn)/100:0, ctr:(cn&&en)?(cL/cn-eL/en)/100:0, ctrC:(cn&&en)?(cC/cn-eC/en)/100:0, glow, R:Math.log(1+R) };
+}
+const ISIG5_TW = {
+  E:{ed:.3,Lsd:.2,C:.2,oEnt:.15,fine:.15}, B:{L:.6,light:.3,dark:-.25}, Wm:{warm:.75,hR:.15,hY:.2,hB:-.2},
+  O:{sLR:.3,sTB:.15,rep:.25,gd:-.2,oEnt:-.2,flat:.1}, F:{hard:-.4,fine:-.3,ed:-.15,gh:.15,Csd:-.1}, T:{Lsd:.25,comp:.25,hard:.2,hR:.15,gd:.15,bim:.1},
+  R:{R:.35,hEnt:.3,fine:.2,Csd:.15,flat:-.2}, W:{dark:.45,L:-.3,bh:.3,hard:.1}, I:{ctr:.35,glow:.3,ctrC:.2,dark:.15,flat:.1},
+  Cl:{hard:.4,fine:-.2,R:-.15,sLR:.1,flat:.2,Lsd:.15}, Co:{C:.55,hEnt:.2,acc:.15,Csd:.2}, D:{bim:.35,glow:.3,Lsd:.3,dark:.15} };
+function _isig5Axes(f){ const o={}; for(const a of ISIG5_AX){ let v=0; const T=ISIG5_TW[a]; for(const k in T){ const r=ISIG5_REF[k]; const x=+f[k]; v+=T[k]*Math.max(-2.5,Math.min(2.5,((isFinite(x)?x:r[0])-r[0])/r[1])); } o[a]=Math.tanh(((v-ISIG5_AR[a][0])/ISIG5_AR[a][1])/1.15); }
+  for(const k of ISIG5_HUE){ const r=ISIG5_REF[k]; o[k]=Math.max(-2,Math.min(2.5,((+f[k]||0)-r[0])/r[1])); } return o; }
+// what each form sounds like: [energy, light, warmth, order, flow, tension, richness, weight, nearness, clarity, colour, drama] · the colours it leans to [red, yellow, green, blue, violet]
+const ISIG5_FORMS = {
+  satie:[[[-.9,0,-.1,.5,.6,-.3,-.7,-.1,.3,.2,-.6,-.5],[0,0,.1,.2,0]],[[-.7,-.5,.1,-.1,.3,.3,-.6,.1,.4,-.2,-.5,.2],[.1,.1,0,0,.3]]],            // Gymnopédie · Gnossienne
+  chopin:[[[-.4,-.3,-.2,.1,.8,.2,.1,.2,.6,-.4,-.1,.4],[0,0,0,.6,.5]],[[.5,.4,.3,.3,.3,0,.1,-.4,0,.2,.3,-.2],[.3,.3,0,0,.2]]],                 // Nocturne · Valse
+  debussy:[[[-.3,.1,-.3,-.4,.8,.2,.5,0,-.2,-.7,.5,-.1],[0,0,.5,.7,.2]],[[.2,.6,.1,0,.5,-.3,.3,-.4,-.3,-.3,.4,-.5],[0,.3,.5,.4,0]]],            // Images · Arabesque
+  glass:[[[.4,-.1,-.4,.9,.2,0,.1,0,-.3,.7,-.2,.1],[0,0,0,.6,0]],[[-.4,-.4,-.3,.8,.4,.1,-.3,.3,.2,.3,-.5,.3],[0,0,0,.5,.2]]],                   // Étude · Metamorphosis
+  vine:[[[.9,-.1,.1,.5,-.5,.4,.5,.2,-.4,.8,.4,.5],[.4,.3,0,0,0]],[[-.6,-.4,-.2,.2,.5,.2,-.3,.4,.1,-.1,-.4,.2],[0,0,.2,.3,.2]]],                // Toccata · Elegy
+  gershwin:[[[.8,.5,.6,.3,-.4,.3,.4,.2,-.3,.6,.6,.1],[.4,.7,0,0,0]],[[-.1,-.1,.3,.1,.2,.5,.1,.4,.4,-.1,.1,.5],[.2,.2,0,.6,.2]]],               // Stride · Blues
+  yiruma:[[[-.2,.4,.3,.5,.6,-.6,-.2,-.3,.5,0,-.1,-.6],[.3,.2,.1,0,.2]],[[-.1,-.3,-.5,.4,.5,-.2,.1,-.1,.3,-.3,-.2,-.1],[0,0,.3,.6,0]]],          // Ballad · Rain
+  bach:[[[.3,.2,.2,.7,-.4,0,.6,-.1,-.1,.8,0,-.2],[.2,.5,0,0,0]],[[.2,.2,.2,.8,.4,.1,.3,0,.1,.4,0,0],[.1,.5,.2,0,0]]],                          // Invention · Prelude
+  beethoven:[[[.5,-.4,.2,.1,-.1,.7,.5,.6,0,.4,.1,.9],[.6,0,0,0,.1]],[[.2,.3,.2,.5,0,0,-.3,-.2,.2,.5,-.1,-.3],[.1,.3,.3,0,0]]],                 // Sonata · Bagatelle
+  rachmaninov:[[[.5,-.6,.3,0,-.2,.8,.7,.9,-.2,.1,.2,.9],[.6,0,0,.1,.5]],[[-.5,-.5,.2,0,.9,.4,.2,.3,.5,-.6,0,.4],[.4,.1,0,.1,.4]]],             // Prelude · Vocalise
+  einaudi:[[[-.4,-.2,-.3,.8,.5,-.4,-.4,0,-.5,.1,-.5,-.4],[0,0,.1,.5,0]],[[.3,-.1,-.1,.8,.3,-.2,.1,.2,-.4,.3,-.1,0],[0,.1,.2,.4,0]]],           // Ostinato · Pulse
+  hisaishi:[[[.3,.2,.2,.3,.5,.2,.4,0,.1,0,.4,0],[.2,.2,.4,.2,.1]],[[.6,.9,.3,.3,.2,-.4,.4,-.4,-.4,.3,.6,-.6],[0,.4,.7,.5,0]]],                 // Waltz · Summer
+  mozart:[[[.3,.8,.2,.8,.1,-.6,0,-.6,0,.7,.1,-.7],[.1,.4,.2,.2,0]],[[.7,.5,.3,.7,-.3,-.1,.1,-.4,-.1,.8,.3,-.3],[.3,.4,.1,0,0]]],               // Sonata · Rondo
+  schubert:[[[.1,.3,.2,.2,.8,0,.3,0,.1,-.3,.2,-.1],[.1,.3,.5,.1,0]],[[-.3,-.4,.4,.3,.6,.3,0,.2,.6,-.3,-.1,.4],[.4,.3,.2,0,.1]]],               // Impromptu · Serenade
+  tchaikovsky:[[[-.3,-.2,-.1,.3,.7,.1,.2,.1,.2,-.3,.1,.1],[0,0,.3,.6,.2]],[[.9,.6,.6,.6,-.5,.1,.3,-.1,-.2,.6,.7,0],[.7,.5,.2,0,0]]],           // Barcarolle · Trepak
+};
+const ISIG5_HW = 0.05;   // how much a form's colours count beside its twelve traits
+function _isig5Raw(m, P){ let s=0; ISIG5_AX.forEach((a,i)=>{ const d=m[a]-P[0][i]; s+=d*d; }); s=-3*s/ISIG5_AX.length; ISIG5_HUE.forEach((h,i)=>{ s+=ISIG5_HW*P[1][i]*m[h]; }); return s; }
+// every composer in his better-fitting form (against that form's own usual fit), the closest first
+function _isig5Rank(m){ const out=[]; for(const k in ISIG5_FORMS){ if(typeof COMPOSER_FORMS2!=='undefined' && !COMPOSER_FORMS2[k]) continue; let b=null;
+    ISIG5_FORMS[k].forEach((P,f)=>{ const N=ISIG5_FN[k][f]; const s=(_isig5Raw(m,P)-N[0])/N[1]; if(!b || s>b.s) b={k,f,s}; }); out.push(b); }
+  return out.sort((a,b)=>(b.s-a.s) || (a.k<b.k?-1:1)); }
 const ISIG_CURATED = {
+  // by what the picture shows (the app reads light, colour and line — not that a family dances round a tree): keys, each composer's form (fms: 0 first, 1 second), the Jam's style
   'The Starry Night — Van Gogh': {keys:['debussy','rachmaninov'], fs:'A', mode:'harmony'},   // the swirling sky in Debussy's colours, the dark village and cypress in Rachmaninov's — taking turns
   'Water Lily Pond — Monet':     {keys:['debussy'], mode:'harmony'},                          // Monet's pond is Debussy's own water
   'The Scream — Munch':          {keys:['beethoven','schubert'], fs:'A', mode:'harmony'},     // Beethoven's storm and Schubert's lonely wanderer — taking turns
+  'The Great Wave off Kanagawa — Hokusai': {keys:['debussy','beethoven'], fms:[0,0], fs:'G', mode:'harmony'},            // the sea (Debussy's Images) and the wave's force (a Beethoven sonata)
+  'A Sunday on La Grande Jatte — Seurat':  {keys:['debussy','bach'], fms:[1,1], fs:'E', mode:'harmony'},                 // a still sunny afternoon made of ordered dots: Arabesque and a Bach prelude
+  'Dance at Le Moulin de la Galette — Renoir': {keys:['chopin','hisaishi'], fms:[1,0], fs:'E', mode:'harmony'},          // people dancing in dappled light: two waltzes
+  'Mahana no atua — Gauguin':    {keys:['debussy','gershwin'], fms:[0,1], fs:'G', mode:'harmony'},                       // island colour and a warm, earthy rite
+  'The Kiss — Klimt':            {keys:['rachmaninov','yiruma'], fms:[1,0], fs:'E', mode:'harmony'},                     // an embrace in gold: the Vocalise and a ballad
+  'Composition VII — Kandinsky': {keys:['vine','rachmaninov','gershwin'], fms:[0,0,0], fs:'G', mode:'harmony'},          // a storm of colour: Toccata, a Rachmaninov prelude, stride
+  'The Birth of Venus — Botticelli': {keys:['mozart','debussy'], fms:[0,1], fs:'E', mode:'harmony'},                     // grace on a sea breeze
+  'Hunters in the Snow — Bruegel': {keys:['schubert','bach'], fms:[1,1], fs:'A', mode:'harmony'},                        // the tired way home through the cold, and the village's order below
+  'The Newborn — La Tour':       {keys:['chopin','schubert'], fms:[0,1], fs:'E', mode:'harmony'},                        // one candle, two women, a sleeping child: a nocturne and a serenade
+  'Winter Landscape — Friedrich': {keys:['satie','bach'], fms:[0,1], fs:'E', mode:'harmony'},                            // silence over the snow, a church in the mist
+  'Merry Christmas — Johansen':  {keys:['tchaikovsky','chopin'], fms:[1,0], fs:'A', mode:'harmony'},                     // a dark room and joy round the lit tree: the Trepak's dance and the night — taking turns
 };
 // img: the decoded <img>; title: the file name without its extension. → {keys, fs, mode, h} | null
 function computeImageSignature(img, title){
@@ -579,41 +676,40 @@ function computeImageSignature(img, title){
       const [,ss,ll]=toHsl(p.r,p.g,p.b); if(ss>25 && ll<85 && ll>6) vivid++; }
     const cur=(title && ISIG_CURATED[title]) ? ISIG_CURATED[title] : null;
     const bw=(vivid/(nc*nr))<0.05;
-    if(cur) return { keys:cur.keys.slice(), fs:cur.fs||null, mode:bw?'bw':(cur.mode||'harmony'), h:0, ...(cur.sf!=null ? {sf:cur.sf} : {}) };
+    if(cur) return { keys:cur.keys.slice(), ...(cur.fms ? {fms:cur.fms.slice()} : {}), fs:cur.fs||null, mode:bw?'bw':(cur.mode||'harmony'), h:0, ...(cur.sf!=null ? {sf:cur.sf} : {}) };
     const base=pixelsToImageEvents(px,nc,nr,COF,'harmony','lr',0); const D=_imgDNA(px,nc,nr,base,COF);
     const hues=new Set(D.regions.filter(r=>!r.grey).map(r=>Math.round(r.hue/30)%12));
     const f={E:D.energy,L:D.lightness,W:D.warmth,C:D.chroma,K:D.contrast,T:D.texture,S:D.symmetry,R:Math.log(1+D.regions.length),H:hues.size,M:D.modeIdx};
     const z={}; for(const k in ISIG_REF){ const m=ISIG_REF[k][0], s=ISIG_REF[k][1]; const v=+f[k]; z[k]=Math.max(-3,Math.min(3,((isFinite(v)?v:m)-m)/s)); }
     // the picture's seven traits, and every composer in his closer form
-    // a black-and-white picture (5 Dec 2026): its colour measures say nothing (no colour) and pulled every such picture into the same corner of the
-    // seven traits — two dark photographs in a row got the same two composers. For it they stand at the reference's middle, so its light, lines,
-    // order and weight decide; and of the Jams that fit it nearly as well as the best, the picture's own pixels pick one (always the same one for it).
-    const _ms=(P,w,h,Dn)=>{ const f=_isig4Meas(P,w,h,Dn); if(bw){ for(const k of ISIG4_BWN) if(ISIG4_REF[k]) f[k]=ISIG4_REF[k][0]; } return f; };
-    const m=_isig4Axes(_ms(px,nc,nr,D)); const rank=_isig4Rank(m); const lead=rank[0];
+    // the picture's twelve traits and its colours' shares (the fifth reading), and every composer in his better-fitting form
+    const m=_isig5Axes(_isig5Meas(px,nc,nr)); m.C=m.R; const rank=_isig5Rank(m); const lead=rank[0];
     const ok=(k,have)=>!have.includes(k) && !(ISIG_FAMILY[k] && have.some(b=>ISIG_FAMILY[b]===ISIG_FAMILY[k]));
-    let keys=[lead.k], fs=null;
-    // the style from the picture first: two halves (in the order the music reads it, left → right) of different character (energy,
-    // light, tension, weight) → Collage; rich and tense → Genesis; one even whole → Synthesis
-    const part=(x0,x1)=>{ const q=[]; for(let y=0;y<nr;y++) for(let x=x0;x<x1;x++) q.push(px[y*nc+x]); return _isig4Axes(_ms(q,x1-x0,nr,_imgDNA(q,x1-x0,nr,[],null))); };
-    const hw=nc>>1, hs=[part(0,hw), part(hw,nc)]; let con=0; for(const a of ['E','B','T','W']){ const d=hs[0][a]-hs[1][a]; con+=d*d; } con/=4;
-    const fs0 = con>ISIG4_CON ? 'A' : (m.C+m.T>ISIG4_GCT) ? 'G' : 'E';
-    // the picture's piece is always a Jam (Nov 2026) of two to four composers (each in his closer form): a Synthesis / Genesis judged by
-    // their traits together (the mean, closest to the whole picture), a Collage by its hands each taking the strips they fit best
-    // (four strips, left → right; every hand at least one), weighed with the whole; the leader: the closest — of a Collage, the one with most strips
+    let keys=[lead.k], fms=[lead.f], fs=null;
+    // the style from the picture first: two halves (in the order the music reads it, left → right) of different character → Collage;
+    // rich and tense → Genesis; one even whole → Synthesis
+    const part=(x0,x1)=>{ const q=[]; for(let y=0;y<nr;y++) for(let x=x0;x<x1;x++) q.push(px[y*nc+x]); return _isig5Axes(_isig5Meas(q,x1-x0,nr)); };
+    const hw=nc>>1, hs=[part(0,hw), part(hw,nc)]; let con=0; for(const a of ['E','B','T','W','Co','D']){ const d=hs[0][a]-hs[1][a]; con+=d*d; } con/=6;
+    const fs0 = con>ISIG5_CON ? 'A' : (m.R+m.T>ISIG5_GCT) ? 'G' : 'E';
+    // the picture's piece is always a Jam of two to four composers, each in the form that fits (and plays in that form): a Synthesis / Genesis
+    // judged by their traits together, a Collage by its hands each taking the strips they fit best (four strips, left → right; every hand at
+    // least one), weighed with the whole. Of the Jams that fit nearly as well as the best, the picture's own pixels pick one — always the
+    // same one for the same picture, another for one that only resembles it.
     let strips=null; if(fs0==='A'){ const w=Math.floor(nc/ISIG4_NS); strips=[]; for(let i=0;i<ISIG4_NS;i++) strips.push(part(i*w, i===ISIG4_NS-1 ? nc : (i+1)*w)); }
-    const pool=rank.slice(0,ISIG4_NEAR); if(strips) for(const st of strips){ for(const x of _isig4Rank(st).slice(0,2)) if(!pool.some(y=>y.k===x.k)){ const rx=rank.find(y=>y.k===x.k); if(rx) pool.push(rx); } }
-    let top=null; const mem=[], all=[];
-    const evalM=()=>{ const n=mem.length, c=ISIG4_AX.map((a,q)=>mem.reduce((t,x)=>t+ISIG4_FORMS[x.k][x.f][q],0)/n); let d=_isig4Dist(m,c), own=null;
-      if(strips){ own=new Array(n).fill(0); let dc=0; for(const st of strips){ let bi=0, bd=1e9; mem.forEach((x,i)=>{ const q=_isig4Dist(st, ISIG4_FORMS[x.k][x.f]); if(q<bd){ bd=q; bi=i; } }); own[bi]++; dc+=bd; } dc/=strips.length;
+    const pool=rank.slice(0,ISIG5_NEAR); if(strips) for(const st of strips){ for(const x of _isig5Rank(st).slice(0,2)) if(!pool.some(y=>y.k===x.k)){ const rx=rank.find(y=>y.k===x.k); if(rx) pool.push(rx); } }
+    let top=null; const mem=[], all=[]; const prof=(x)=>ISIG5_FORMS[x.k][x.f], dist=(a,c)=>{ let t=0, ws=0; ISIG5_AX.forEach((ax,i)=>{ const w=1-ISIG5_WX*Math.abs(m[ax]), d=a[ax]-c[i]; t+=w*d*d; ws+=w; }); return t/ws; };
+    const evalM=()=>{ const n=mem.length, c=ISIG5_AX.map((a,q)=>mem.reduce((t,x)=>t+prof(x)[0][q],0)/n); let d=dist(m,c), own=null;
+      if(strips){ own=new Array(n).fill(0); let dc=0; for(const st of strips){ let bi=0, bd=1e9; mem.forEach((x,i)=>{ const q=dist(st, prof(x)[0]); if(q<bd){ bd=q; bi=i; } }); own[bi]++; dc+=bd; } dc/=strips.length;
         if(own.some(o=>o<1)) return; d=ISIG4_CW*dc+(1-ISIG4_CW)*d; }
-      const s=-3*d - (strips ? ISIG4_LAMC*(n-2) : 0) + mem.reduce((t,x)=>t+(ISIG4_FAIRC[x.k]||0),0)/n; if(bw) all.push({mem:mem.slice(), s, own}); if(!top || s>top.s) top={mem:mem.slice(), s, own}; };
+      let hue=0; ISIG5_HUE.forEach((h,i)=>{ hue+=ISIG5_HW*m[h]*mem.reduce((t,x)=>t+prof(x)[1][i],0)/n; });
+      const s=-3*d + hue - (strips ? ISIG4_LAMC*(n-2) : 0) + mem.reduce((t,x)=>t-ISIG5_BETA*ISIG5_FN[x.k][x.f][0]+ISIG5_FAIR[x.k][x.f],0)/n; const e={mem:mem.slice(), s, own}; all.push(e); if(!top || s>top.s) top=e; };
     const go=(i)=>{ if(mem.length>=2) evalM(); if(mem.length>=ISIG4_MAXH) return; for(let j=i;j<pool.length;j++){ if(!ok(pool[j].k, mem.map(y=>y.k))) continue; mem.push(pool[j]); go(j+1); mem.pop(); } };
     go(0);
-    if(bw && top && all.length>1){ const near=all.filter(x=>x.s>=top.s-ISIG4_BWD).sort((a,b)=>(b.s-a.s) || (a.mem.map(y=>y.k).join()<b.mem.map(y=>y.k).join() ? -1 : 1)).slice(0,8);
-      let hh=2166136261; for(let i=0;i<px.length;i+=7){ const q=px[i]; hh=Math.imul(hh ^ ((q.r>>3)<<10 | (q.g>>3)<<5 | (q.b>>3)), 16777619)>>>0; } top=near[hh % near.length]; }
-    if(top){ const ord = top.own ? top.mem.map((x,i)=>[x,top.own[i]]).sort((a,b)=>(b[1]-a[1]) || (b[0].s-a[0].s)).map(q=>q[0]) : top.mem.slice().sort((a,b)=>b.s-a.s); keys=ord.map(x=>x.k); fs=fs0; }
+    if(top){ const near=all.filter(x=>x.s>=top.s-ISIG5_NEARD).sort((a,b)=>(b.s-a.s) || (a.mem.map(y=>y.k).join()<b.mem.map(y=>y.k).join() ? -1 : 1)).slice(0,8);
+      let hh=2166136261; for(let i=0;i<px.length;i+=7){ const q=px[i]; hh=Math.imul(hh ^ ((q.r>>3)<<10 | (q.g>>3)<<5 | (q.b>>3)), 16777619)>>>0; } top=near[hh % near.length];
+      const ord = top.own ? top.mem.map((x,i)=>[x,top.own[i]]).sort((a,b)=>(b[1]-a[1]) || (b[0].s-a[0].s)).map(q=>q[0]) : top.mem.slice().sort((a,b)=>b.s-a.s); keys=ord.map(x=>x.k); fms=ord.map(x=>x.f); fs=fs0; }
     const mode = bw ? 'bw' : (z.K>0.8 || (z.C>0.5 && z.E>0.5)) ? 'kontra' : z.H>0.6 ? 'spectral' : z.S>0.6 ? 'phi' : 'harmony';
-    return { keys, fs, mode, h:0, ...(keys.length===1 ? {sf:lead.f} : {}), z, m };
+    return { keys, fms, fs, mode, h:0, ...(keys.length===1 ? {sf:lead.f} : {}), z, m };
   }catch(_){ return null; }
 }
 // intro = the line over the canvas the first time a Signature plays (what the word means)
@@ -7496,7 +7592,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   const favRestorePostRef = useRef(null);        // … and once it is loaded: AI compose / atmosphere / melody, then Play
   const imgReturnLoadRef = useRef(false);        // the next loadImage is "← image": the picture comes back as it was, not on ✦
   const _liteImgNextIsSigRef = useRef(false);   // Lite: the first picture ever opens on Scan, its first Surprise is ✦
-  const _setImgSigPin = (s)=>{ try{ globalThis.__IMG_SIG = s ? { keys:s.keys.slice(), fs:s.fs||null, h:(s.h|0) } : null; }catch(_){} };
+  const _setImgSigPin = (s)=>{ try{ globalThis.__IMG_SIG = s ? { keys:s.keys.slice(), fs:s.fs||null, h:(s.h|0), fms:(Array.isArray(s.fms) ? s.fms.slice() : null) } : null; }catch(_){} };
   const _cOk = (k)=> !!k && (setupComposers.includes(k) || isDailyComposer(k)) && !composerIsLocked(k);
   // a composer the signature seated without Setup / Pro behind it leaves with the latch
   const _imgSigRelease = ()=>{
