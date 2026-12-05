@@ -657,7 +657,7 @@ const ISIG_CURATED = {
   'Hunters in the Snow — Bruegel': {keys:['schubert','bach'], fms:[1,1], fs:'A', mode:'harmony'},                        // the tired way home through the cold, and the village's order below
   'The Newborn — La Tour':       {keys:['chopin','schubert'], fms:[0,1], fs:'E', mode:'harmony'},                        // one candle, two women, a sleeping child: a nocturne and a serenade
   'Winter Landscape — Friedrich': {keys:['satie','bach'], fms:[0,1], fs:'E', mode:'harmony'},                            // silence over the snow, a church in the mist
-  'Merry Christmas — Johansen':  {keys:['tchaikovsky','chopin'], fms:[1,0], fs:'A', mode:'harmony'},                     // a dark room and joy round the lit tree: the Trepak's dance and the night — taking turns
+  'Merry Christmas — Johansen':  {keys:['chopin','tchaikovsky'], fms:[0,1], fs:'E', mode:'harmony'},                     // a dark room and joy round the lit tree: the Trepak's tune over the nocturne's quiet ground, one even pulse (taking turns it lurched between slow and fast)
 };
 // img: the decoded <img>; title: the file name without its extension. → {keys, fs, mode, h} | null
 function computeImageSignature(img, title){
