@@ -104,8 +104,8 @@ Six Christmas carols stand after the eleven (Dec 2026): Silent Night, Jingle Bel
 Christmas, Deck the Halls, Joy to the World — tunes in the public domain, the piano arrangements written for Paintiano
 (real-time MIDI: 120 to the quarter, every note at its sounding moment; notes of two hands on one key sit in separate
 tracks). Each is in the key that gives its ✦ Signature its Christmas colours. The piece of the day and today's three are
-drawn from the eleven only (`PF_CORE_PIECES`); three of the carols (`PF_XMAS_PIECES`: Silent Night, Jingle Bells, We Wish You a
-Merry Christmas) are offered beside them through the season (`pfXmasSeason`:
+drawn from the eleven only (`PF_CORE_PIECES`); three of the six carols (`PF_XMAS_PIECES`), drawn anew each day like today's three,
+are offered beside them through the season (`pfXmasSeason`:
 1 to 26 December) and stay reachable by link and from saved paintings all year.
 The picture side has the same: three Christmas paintings (`PF_XMAS_IMGS` — La Tour's The Newborn, Friedrich's Winter
 Landscape, Johansen's Merry Christmas; public domain, Wikimedia Commons scans) behind one tile under today's three pictures.

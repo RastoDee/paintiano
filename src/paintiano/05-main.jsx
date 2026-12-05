@@ -119,10 +119,10 @@ const SIG_CURATED = {
   // the six carols (5 Dec 2026): his picks from two rounds over 216 different fusions, each carol in the key that gives it its Christmas colours
   [XMAS_NAME_SILENTNIGHT]: {keys:['gold','kusama'], ph:3, phs:[3,0], mode:'spectral', fs:'G', rv:7, sd:0},   // Tichá noc: Klimt × Kusama, a Genesis — gold with red and green globes (his pick 5 Dec 2026 for the nocturne writing; before: Miró × Bridget Riley)
   [XMAS_NAME_JINGLEBELLS]: {keys:['matisse','delaunay'], ph:1, phs:[1,5], mode:'spectral', fs:'A', rv:7, sd:0},   // Jingle Bells: Matisse × Delaunay, a Collage — green with white cut-outs and a wreath of rings (his pick 5 Dec 2026 for the rag writing; before: Hokusai × Pollock)
-  [XMAS_NAME_OTANNENBAUM]: {keys:['mitchell','bulge'], ph:4, phs:[4,1], mode:'harmony', fs:'A', rv:7, sd:0},   // O Tannenbaum: Joan Mitchell × Vasarely, a Collage
+  [XMAS_NAME_OTANNENBAUM]: {keys:['mitchell','bulge'], ph:4, phs:[4,1], mode:'harmony', fs:'A', rv:7, sd:0},   // O Tannenbaum: Joan Mitchell × Vasarely, a Collage — green needles and ornaments (his pick 5 Dec 2026 for the waltz writing: the one it had)
   [XMAS_NAME_WEWISHYOU]: {keys:['bloom','wave','pop'], ph:6, phs:[6,2,5], mode:'harmony', fs:'G', rv:7, sd:0},   // We Wish You: Sam Francis × Bridget Riley × Haring, a Genesis — figures on red (his pick 5 Dec 2026 for the baroque writing; before: Kandinsky × Miró)
-  [XMAS_NAME_DECKTHEHALLS]: {keys:['gold','bauhaus','lichtenstein'], ph:4, phs:[4,2,4], mode:'harmony', fs:'A', rv:7, sd:0},   // Deck the Halls: Klimt × Bauhaus × Lichtenstein, a Collage
-  [XMAS_NAME_JOYTOTHEWORLD]: {keys:['bloom','wave','pop'], ph:6, phs:[6,2,5], mode:'spectral', fs:'G', rv:7, sd:0},   // Joy to the World: Sam Francis × Bridget Riley × Haring, a Genesis
+  [XMAS_NAME_DECKTHEHALLS]: {keys:['picasso','lichtenstein','pop'], ph:3, phs:[3,1,1], mode:'kontra', fs:'G', rv:7, sd:0},   // Deck the Halls: Picasso × Lichtenstein × Haring, a Genesis — golden globes and stars on green (his pick 5 Dec 2026 of 66 new fusions, on the étude writing)
+  [XMAS_NAME_JOYTOTHEWORLD]: {keys:['kusama','raffel'], ph:6, phs:[6,4], mode:'spectral', fs:'G', rv:7, sd:0},   // Joy to the World: Kusama × RafFel, a Genesis — lit wheels like fireworks on the dark (his pick 5 Dec 2026 of 66 new fusions, on the hymn writing)
 };
 
 // Image composers write a bar layer by layer — the whole left-hand figure, then
@@ -425,7 +425,7 @@ const PF_PICK_IMGS = (lang)=>[
   {n:(({EN:'Composition VII',SK:'Kompozícia VII',DE:'Komposition VII',FR:'Composition VII',ES:'Composición VII',PT:'Composição VII',zh:'构成第七号',zhTW:'構成第七號',ja:'コンポジションVII'})[lang]||'Composition VII')+' — Kandinsky',d:({EN:'colour storm · abstract',SK:'búrka farieb · abstrakcia',DE:'Farbsturm · abstrakt',FR:'tempête de couleurs · abstrait',ES:'tormenta de color · abstracto',PT:'tempestade de cor · abstrato',zh:'色彩风暴 · 抽象',zhTW:'色彩風暴 · 抽象',ja:'色の嵐 · 抽象'})[lang]||'colour storm · abstract'},
   {n:(({EN:'The Birth of Venus',SK:'Zrodenie Venuše',DE:'Die Geburt der Venus',FR:'La Naissance de Vénus',ES:'El nacimiento de Venus',PT:'O Nascimento de Vénus',zh:'维纳斯的诞生',zhTW:'維納斯的誕生',ja:'ヴィーナスの誕生'})[lang]||'The Birth of Venus')+' — Botticelli',d:({EN:'sea breeze · soft pastels',SK:'morský vánok · jemné pastely',DE:'Meeresbrise · zarte Pastelltöne',FR:'brise marine · pastels doux',ES:'brisa marina · pasteles suaves',PT:'brisa do mar · pastéis suaves',zh:'海风 · 柔和粉彩',zhTW:'海風 · 柔和粉彩',ja:'海風 · やわらかなパステル'})[lang]||'sea breeze · soft pastels'},
   {n:(({EN:'Hunters in the Snow',SK:'Lovci v snehu',DE:'Die Jäger im Schnee',FR:'Les Chasseurs dans la neige',ES:'Cazadores en la nieve',PT:'Caçadores na Neve',zh:'雪中猎人',zhTW:'雪中獵人',ja:'雪中の狩人'})[lang]||'Hunters in the Snow')+' — Bruegel',d:({EN:'winter village · cold light',SK:'zimná dedina · chladné svetlo',DE:'Winterdorf · kaltes Licht',FR:'village d’hiver · lumière froide',ES:'pueblo invernal · luz fría',PT:'aldeia de inverno · luz fria',zh:'冬日村庄 · 清冷光线',zhTW:'冬日村莊 · 清冷光線',ja:'冬の村 · 冷たい光'})[lang]||'winter village · cold light'},
-  {n:(({EN:'The Newborn',SK:'Novorodenec',DE:'Das Neugeborene',FR:'Le Nouveau-né',ES:'El recién nacido',PT:'O Recém-nascido',zh:'新生儿',zhTW:'新生兒',ja:'新生児'})[lang]||'The Newborn')+' — La Tour',d:({EN:'one candle · warm red',SK:'jedna sviečka · teplá červená',DE:'eine Kerze · warmes Rot',FR:'une bougie · rouge chaud',ES:'una vela · rojo cálido',PT:'uma vela · vermelho quente',zh:'一支蜡烛 · 暖红',zhTW:'一支蠟燭 · 暖紅',ja:'一本のろうそく · 暖かな赤'})[lang]||'one candle · warm red'},
+  {n:(({EN:'The Newborn',SK:'Novorodeniatko',DE:'Das Neugeborene',FR:'Le Nouveau-né',ES:'El recién nacido',PT:'O Recém-nascido',zh:'新生儿',zhTW:'新生兒',ja:'新生児'})[lang]||'The Newborn')+' — La Tour',d:({EN:'one candle · warm red',SK:'jedna sviečka · teplá červená',DE:'eine Kerze · warmes Rot',FR:'une bougie · rouge chaud',ES:'una vela · rojo cálido',PT:'uma vela · vermelho quente',zh:'一支蜡烛 · 暖红',zhTW:'一支蠟燭 · 暖紅',ja:'一本のろうそく · 暖かな赤'})[lang]||'one candle · warm red'},
   {n:(({EN:'Winter Landscape',SK:'Zimná krajina',DE:'Winterlandschaft',FR:'Paysage d’hiver',ES:'Paisaje de invierno',PT:'Paisagem de Inverno',zh:'冬景',zhTW:'冬景',ja:'冬の風景'})[lang]||'Winter Landscape')+' — Friedrich',d:({EN:'snow and firs · church in mist',SK:'sneh a jedle · kostol v hmle',DE:'Schnee und Tannen · Kirche im Nebel',FR:'neige et sapins · église dans la brume',ES:'nieve y abetos · iglesia en la niebla',PT:'neve e abetos · igreja na névoa',zh:'雪与冷杉 · 雾中教堂',zhTW:'雪與冷杉 · 霧中教堂',ja:'雪ともみの木 · 霧の教会'})[lang]||'snow and firs · church in mist'},
   {n:(({EN:'Merry Christmas',SK:'Veselé Vianoce',DE:'Fröhliche Weihnachten',FR:'Joyeux Noël',ES:'Feliz Navidad',PT:'Feliz Natal',zh:'圣诞快乐',zhTW:'聖誕快樂',ja:'メリークリスマス'})[lang]||'Merry Christmas')+' — Johansen',d:({EN:'candle-lit tree · dancing children',SK:'stromček so sviečkami · tancujúce deti',DE:'Baum im Kerzenlicht · tanzende Kinder',FR:'sapin aux bougies · enfants qui dansent',ES:'árbol con velas · niños bailando',PT:'árvore com velas · crianças a dançar',zh:'烛光圣诞树 · 跳舞的孩子',zhTW:'燭光聖誕樹 · 跳舞的孩子',ja:'ろうそくのツリー · 踊る子どもたち'})[lang]||'candle-lit tree · dancing children'},
 ];
@@ -5080,8 +5080,12 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     if(must!=null){ out.push(must); idx.splice(idx.indexOf(must),1); }
     while(out.length<Math.min(3,n) && idx.length){ h=_dailyHash(h, salt+1); out.push(idx.splice(h%idx.length,1)[0]); }
     return out.sort((a,b)=>a-b); };
-  const dayPieces = useMemo(()=>{ const t=_dayTrio(PF_CORE_PIECES, 19, pieceOfDay); return pfXmasSeason() ? t.concat(PF_XMAS_PIECES) : t; }, [dailyTick, pieceOfDay]);   // through the season the six carols stand beside today's three, for everyone
-  const dayImages = useMemo(()=>{ const t=_dayTrio(PF_CORE_IMGS, 23, null); return pfXmasSeason() ? t.concat(PF_XMAS_IMGS) : t; }, [dailyTick]);   // the three Christmas paintings beside today's three through the season, as the carols
+  // the Christmas ones: three of the carols and three of the paintings a day, drawn like today's three (another three tomorrow), for everyone
+  const _dayOf = (arr, salt)=>{ const idx=arr.slice(), out=[]; let h=_dailyHash(dailyTick, salt); while(out.length<Math.min(3,arr.length) && idx.length){ h=_dailyHash(h, salt+1); out.push(idx.splice(h%idx.length,1)[0]); } return out.sort((x,y)=>x-y); };
+  const xmasPieces = useMemo(()=>_dayOf(PF_XMAS_PIECES, 29), [dailyTick]);
+  const xmasImages = useMemo(()=>_dayOf(PF_XMAS_IMGS, 31), [dailyTick]);
+  const dayPieces = useMemo(()=>{ const t=_dayTrio(PF_CORE_PIECES, 19, pieceOfDay); return pfXmasSeason() ? t.concat(xmasPieces) : t; }, [dailyTick, pieceOfDay, xmasPieces]);   // through the season today's three carols stand beside today's three, for everyone
+  const dayImages = useMemo(()=>{ const t=_dayTrio(PF_CORE_IMGS, 23, null); return pfXmasSeason() ? t.concat(xmasImages) : t; }, [dailyTick, xmasImages]);   // and today's three Christmas paintings, as the carols
   const dayPiecesRef = useRef(dayPieces); dayPiecesRef.current = dayPieces;
   const dayImagesRef = useRef(dayImages); dayImagesRef.current = dayImages;
   const isDailyArtist   = useCallback((k)=> proStatus==='free' && k===artistOfDay, [proStatus, artistOfDay]);
@@ -22467,8 +22471,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
               const _go = (fn)=>()=>{ if(micPainting) stopMicPainting(); if(micListening) stopMicListening(); setComposeMode(false); if(draftOwnerRef.current){ stashDraft(draftOwnerRef.current); draftOwnerRef.current=null; } fn(); setForceSetup(false); setPickMode(null); };
               const _nm = (x)=>{ const a=String(x||'').split(' — '); return [a[0], a.slice(1).join(' — ')]; };
               const _covs = _mfi ? [{k:'m', u:'/studio/cm.webp', n:_nm(PF_PICK_MFI(lang)), go:_go(()=>loadSampleImgMood())}]
-                : _img ? PF_PICK_IMGS(lang).map((x,i)=>({k:'i'+i, i, u:'/studio/c'+i+'.webp', n:_nm(x.n), go:_go(()=>loadSampleImage(i))})).filter(x=>xmasPick ? PF_XMAS_IMGS.includes(x.i) : (x.i<PF_CORE_IMGS && dayImages.includes(x.i)))
-                : PF_PICK_PIECES(lang).map((x,i)=>({k:'p'+i, i, u:'/studio/p'+i+'.webp', n:_nm(x.n), go:_go(()=>loadSampleMidi(i))})).filter(x=>xmasPick ? PF_XMAS_PIECES.includes(x.i) : (x.i<PF_CORE_PIECES && dayPieces.includes(x.i)));
+                : _img ? PF_PICK_IMGS(lang).map((x,i)=>({k:'i'+i, i, u:'/studio/c'+i+'.webp', n:_nm(x.n), go:_go(()=>loadSampleImage(i))})).filter(x=>xmasPick ? xmasImages.includes(x.i) : (x.i<PF_CORE_IMGS && dayImages.includes(x.i)))
+                : PF_PICK_PIECES(lang).map((x,i)=>({k:'p'+i, i, u:'/studio/p'+i+'.webp', n:_nm(x.n), go:_go(()=>loadSampleMidi(i))})).filter(x=>xmasPick ? xmasPieces.includes(x.i) : (x.i<PF_CORE_PIECES && dayPieces.includes(x.i)));
               const _xm = !_mfi && pfXmasSeason();
               const _file = ()=>{ if(pickMode==='sound') refSound.current?.click(); else if(pickMode==='score') refScore.current?.click(); else if(_mfi){ if(aiLocked){ setPickMode(null); setPaywallReason('ai_trial'); return; } refImgMood.current?.click(); } else refImage.current?.click(); };   // the sheet stays until a file is chosen (see the FILE TILE below)
               const _fileEl = (<button type="button" className="pf-pk-pl" onClick={_file}><i className={'pf-pk-ic '+(_mfi ? 'a' : _img ? 'i' : 'm')} aria-hidden="true"><TxIcon n="upload" s={18}/></i><span><b>{_sent(_stripIcon(t('chooseFile')))}</b><small>{_img || _mfi ? 'JPG · PNG · GIF · WEBP · HEIC' : 'MIDI · audio · video · MusicXML'}</small>
@@ -22480,7 +22484,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                 </div>
                 {_xm && (xmasPick
                   ? (<button type="button" className="pf-pk-xm back" onClick={()=>setXmasPick(false)}><span><b>‹ {_stT('xmasBack')}</b></span></button>)
-                  : (<button type="button" className="pf-pk-xm" onClick={()=>setXmasPick(true)}><i aria-hidden="true">{(_img ? PF_XMAS_IMGS : PF_XMAS_PIECES).map(i=>(<u key={i} style={{backgroundImage:'url(/studio/'+(_img ? 'c' : 'p')+i+'.webp)'}}/>))}</i><span><b>{_stT(_img ? 'xmasTI' : 'xmasT')}</b><small>{_stT(_img ? 'xmasSI' : 'xmasS')}</small></span></button>))}
+                  : (<button type="button" className="pf-pk-xm" onClick={()=>setXmasPick(true)}><i aria-hidden="true">{(_img ? xmasImages : xmasPieces).map(i=>(<u key={i} style={{backgroundImage:'url(/studio/'+(_img ? 'c' : 'p')+i+'.webp)'}}/>))}</i><span><b>{_stT(_img ? 'xmasTI' : 'xmasT')}</b><small>{_stT(_img ? 'xmasSI' : 'xmasS')}</small></span></button>))}
                 {!_mfi && (<div className="pf-pk-two">
                   {_fileEl}
                   <button type="button" className="pf-pk-pl" onClick={()=>{ setPickMode(null); _mineOpen(_img ? 'image' : 'music'); }}><i className="pf-pk-ic h" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></i><span><b>{_img ? _stT('miT') : ts('mymusicTitle',({EN:'My Music',SK:'Moja hudba',DE:'Meine Musik',FR:'Ma musique',ES:'Mi música',PT:'Minha música',zh:'我的音乐',zhTW:'我的音樂',ja:'マイミュージック'})[lang]||'My Music')}</b><small>{_stT('pkMine')}</small></span></button>
@@ -22518,7 +22522,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
             ) : (sampleSubPick && pickMode==='image') ? (
             <div style={{display:'flex',flexDirection:'column',gap:10}}>
               {/* IMAGE SAMPLE SUB-PICKER — the eleven public-domain paintings (SAMPLE_IMAGES, in order). */}
-              {PF_PICK_IMGS(lang).map((s,i)=>({...s,i})).filter(s=>xmasPick ? PF_XMAS_IMGS.includes(s.i) : (s.i<PF_CORE_IMGS && dayImages.includes(s.i))).map((s)=>{ const i=s.i; return (
+              {PF_PICK_IMGS(lang).map((s,i)=>({...s,i})).filter(s=>xmasPick ? xmasImages.includes(s.i) : (s.i<PF_CORE_IMGS && dayImages.includes(s.i))).map((s)=>{ const i=s.i; return (
                 <button key={i} onClick={()=>{
                   if(micPainting)stopMicPainting();if(micListening)stopMicListening();setComposeMode(false);
                   if(draftOwnerRef.current){stashDraft(draftOwnerRef.current);draftOwnerRef.current=null;}
@@ -22542,7 +22546,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
               {/* SAMPLE SUB-PICKER — the eleven built-in pieces (BUILTIN_PIECES, in order). Opened by
                   tapping the sample tile in sound/score mode; back returns to
                   the normal picker. Reset on pickMode change via effect. */}
-              {PF_PICK_PIECES(lang).map((s,i)=>({...s,i})).filter(s=>xmasPick ? PF_XMAS_PIECES.includes(s.i) : (s.i<PF_CORE_PIECES && dayPieces.includes(s.i))).map((s)=>{ const i=s.i; return (
+              {PF_PICK_PIECES(lang).map((s,i)=>({...s,i})).filter(s=>xmasPick ? xmasPieces.includes(s.i) : (s.i<PF_CORE_PIECES && dayPieces.includes(s.i))).map((s)=>{ const i=s.i; return (
                 <button key={i} onClick={()=>{
                   if(micPainting)stopMicPainting();if(micListening)stopMicListening();setComposeMode(false);
                   if(draftOwnerRef.current){stashDraft(draftOwnerRef.current);draftOwnerRef.current=null;}
