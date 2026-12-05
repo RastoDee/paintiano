@@ -33180,15 +33180,15 @@ const _gSentences = (s)=>{
 // CHRISTMAS in the Guide (pfXmasSeason): what the season adds is told while it is there — one row under the card it belongs to (For You's
 // card and Share's); the Guide's own texts stay as they are all year
 const GUIDE_XMAS = {
-  EN:{ st_home:`[[icon:✦]] Christmas — Till 26 December the first screen opens on a carol. Swipe up on a carol: its Christmas paintings, then its ✦ Signature.`, st_share:`[[icon:✦]] Greeting — Only on a carol or a Christmas painting. The carol’s ending, the finished painting, then “Happy Holidays”. About 15 seconds. Till 26 December.` },
-  SK:{ st_home:`[[icon:✦]] Vianoce — Do 26. decembra otvára úvodnú obrazovku koleda. Swipni na kolede hore: jej vianočné obrazy, potom jej ✦ Signatúra.`, st_share:`[[icon:✦]] Pozdrav — Len pri kolede a vianočnom obraze. Záver koledy, hotový obraz a „Krásne sviatky“. Asi 15 sekúnd. Do 26. decembra.` },
-  DE:{ st_home:`[[icon:✦]] Weihnachten — Bis 26. Dezember öffnet ein Weihnachtslied den ersten Bildschirm. Wisch auf einem Weihnachtslied nach oben: seine Weihnachtsbilder, dann seine ✦ Signatur.`, st_share:`[[icon:✦]] Gruß — Nur bei einem Weihnachtslied oder Weihnachtsbild. Der Schluss des Lieds, das fertige Bild, dann „Frohe Festtage“. Etwa 15 Sekunden. Bis 26. Dezember.` },
-  FR:{ st_home:`[[icon:✦]] Noël — Jusqu’au 26 décembre, le premier écran s’ouvre sur un chant de Noël. Glisse vers le haut sur un chant : ses peintures de Noël, puis sa ✦ Signature.`, st_share:`[[icon:✦]] Vœux — Seulement sur un chant ou un tableau de Noël. La fin du chant, le tableau achevé, puis « Joyeuses fêtes ». Environ 15 secondes. Jusqu’au 26 décembre.` },
-  ES:{ st_home:`[[icon:✦]] Navidad — Hasta el 26 de diciembre la primera pantalla se abre con un villancico. Desliza arriba en un villancico: sus pinturas navideñas y luego su ✦ Firma.`, st_share:`[[icon:✦]] Saludo — Solo en un villancico o un cuadro navideño. El final del villancico, la pintura terminada y «Felices fiestas». Unos 15 segundos. Hasta el 26 de diciembre.` },
-  PT:{ st_home:`[[icon:✦]] Natal — Até 26 de dezembro o primeiro ecrã abre com uma canção de Natal. Desliza para cima numa canção de Natal: as suas pinturas de Natal, depois a sua ✦ Assinatura.`, st_share:`[[icon:✦]] Votos — Só numa canção ou num quadro de Natal. O final da canção, a pintura acabada e «Boas festas». Cerca de 15 segundos. Até 26 de dezembro.` },
-  zh:{ st_home:`[[icon:✦]] 圣诞——到 12 月 26 日，首屏以一首圣诞颂歌开场。在颂歌上上滑：它的圣诞画作，然后是它的 ✦ 签名。`, st_share:`[[icon:✦]] 贺卡——只在圣诞颂歌或圣诞名画上出现。颂歌的结尾、完成的画，然后是“节日快乐”。约 15 秒。到 12 月 26 日。` },
-  zhTW:{ st_home:`[[icon:✦]] 聖誕——到 12 月 26 日，首頁以一首聖誕頌歌開場。在頌歌上往上滑：它的聖誕畫作，然後是它的 ✦ 簽名。`, st_share:`[[icon:✦]] 賀卡——只在聖誕頌歌或聖誕名畫上出現。頌歌的結尾、完成的畫，然後是「佳節愉快」。約 15 秒。到 12 月 26 日。` },
-  ja:{ st_home:`[[icon:✦]] クリスマス——12月26日まで、最初の画面はクリスマスキャロルで始まる。キャロルで上にスワイプ：そのクリスマスの絵、そして ✦ 署名。`, st_share:`[[icon:✦]] カード——クリスマスキャロルかクリスマスの絵のときだけ。曲の終わり、完成した絵、そして「ハッピーホリデー」。約 15 秒。12月26日まで。` },
+  EN:{ st_home:`[[icon:✦]] Christmas — Till 26 December the first screen opens on a carol. Swipe up on a carol: its Christmas paintings, then its ✦ Signature.`, st_share:`[[icon:✦]] Greeting — Only on a carol or a Christmas painting. The carol’s ending, the finished painting, then “Happy Holidays”. About 25 seconds. Till 26 December.` },
+  SK:{ st_home:`[[icon:✦]] Vianoce — Do 26. decembra otvára úvodnú obrazovku koleda. Swipni na kolede hore: jej vianočné obrazy, potom jej ✦ Signatúra.`, st_share:`[[icon:✦]] Pozdrav — Len pri kolede a vianočnom obraze. Záver koledy, hotový obraz a „Krásne sviatky“. Asi 25 sekúnd. Do 26. decembra.` },
+  DE:{ st_home:`[[icon:✦]] Weihnachten — Bis 26. Dezember öffnet ein Weihnachtslied den ersten Bildschirm. Wisch auf einem Weihnachtslied nach oben: seine Weihnachtsbilder, dann seine ✦ Signatur.`, st_share:`[[icon:✦]] Gruß — Nur bei einem Weihnachtslied oder Weihnachtsbild. Der Schluss des Lieds, das fertige Bild, dann „Frohe Festtage“. Etwa 25 Sekunden. Bis 26. Dezember.` },
+  FR:{ st_home:`[[icon:✦]] Noël — Jusqu’au 26 décembre, le premier écran s’ouvre sur un chant de Noël. Glisse vers le haut sur un chant : ses peintures de Noël, puis sa ✦ Signature.`, st_share:`[[icon:✦]] Vœux — Seulement sur un chant ou un tableau de Noël. La fin du chant, le tableau achevé, puis « Joyeuses fêtes ». Environ 25 secondes. Jusqu’au 26 décembre.` },
+  ES:{ st_home:`[[icon:✦]] Navidad — Hasta el 26 de diciembre la primera pantalla se abre con un villancico. Desliza arriba en un villancico: sus pinturas navideñas y luego su ✦ Firma.`, st_share:`[[icon:✦]] Saludo — Solo en un villancico o un cuadro navideño. El final del villancico, la pintura terminada y «Felices fiestas». Unos 25 segundos. Hasta el 26 de diciembre.` },
+  PT:{ st_home:`[[icon:✦]] Natal — Até 26 de dezembro o primeiro ecrã abre com uma canção de Natal. Desliza para cima numa canção de Natal: as suas pinturas de Natal, depois a sua ✦ Assinatura.`, st_share:`[[icon:✦]] Votos — Só numa canção ou num quadro de Natal. O final da canção, a pintura acabada e «Boas festas». Cerca de 25 segundos. Até 26 de dezembro.` },
+  zh:{ st_home:`[[icon:✦]] 圣诞——到 12 月 26 日，首屏以一首圣诞颂歌开场。在颂歌上上滑：它的圣诞画作，然后是它的 ✦ 签名。`, st_share:`[[icon:✦]] 贺卡——只在圣诞颂歌或圣诞名画上出现。颂歌的结尾、完成的画，然后是“节日快乐”。约 25 秒。到 12 月 26 日。` },
+  zhTW:{ st_home:`[[icon:✦]] 聖誕——到 12 月 26 日，首頁以一首聖誕頌歌開場。在頌歌上往上滑：它的聖誕畫作，然後是它的 ✦ 簽名。`, st_share:`[[icon:✦]] 賀卡——只在聖誕頌歌或聖誕名畫上出現。頌歌的結尾、完成的畫，然後是「佳節愉快」。約 25 秒。到 12 月 26 日。` },
+  ja:{ st_home:`[[icon:✦]] クリスマス——12月26日まで、最初の画面はクリスマスキャロルで始まる。キャロルで上にスワイプ：そのクリスマスの絵、そして ✦ 署名。`, st_share:`[[icon:✦]] カード——クリスマスキャロルかクリスマスの絵のときだけ。曲の終わり、完成した絵、そして「ハッピーホリデー」。約 25 秒。12月26日まで。` },
 };
 const _gXmas = (id, lang)=>{ try{ if(!pfXmasSeason()) return ''; const d=GUIDE_XMAS[lang] || GUIDE_XMAS.EN; return d[id] ? ' ◆ '+d[id] : ''; }catch(_){ return ''; } };
 // "More": ◆ cuts the details into rows, each "Head — text". A row may start with [[picture]] (the visual Guide, Nov 2026);
@@ -34905,12 +34905,23 @@ const PF_XMAS_LOOKS = {
   16:{ m:'xmas',     l:[['pop',0],['wave',6],['miro',3],['matisse',7],['delaunay',7],['mitchell',0]] },                      // Joy to the World (✦ Kusama × RafFel)
 };
 // THE GREETING (Share → Greeting, 5 Dec 2026): not "15 seconds from now" — that began on a half-made painting and stopped before the piece did —
-// but the piece's ENDING: its last phrase to its last chord, where the painting is finished. PF_XMAS_TAIL: where that begins in each carol (ms
-// into the piece), found in the notes by hand — "Sleep in heavenly peace" · "Jingle bells, jingle bells … in a one-horse open sleigh" ·
-// "O Tannenbaum … wie treu sind deine Blätter" · "We wish you a merry Christmas and a happy New Year" · "Troll the ancient Yuletide carol, fa la
-// la …" · "And heaven, and heaven and nature sing". A carol written anew needs its place found anew: one that no longer fits (not 6–20 s before
-// the end) takes the last 12 seconds, as the Christmas paintings' music does.
-const PF_XMAS_TAIL = { 11:111428, 12:77727, 13:78055, 14:52174, 15:72631, 16:71412 };
+// but the piece's ENDING, to its last chord, where the painting is finished. About 25 seconds (his word, 5 Dec 2026 late: the last phrase alone
+// was 15–18 s, and where the last chord rings long, half of that was a tone dying away). PF_XMAS_TAIL: where it begins in each carol (ms into
+// the piece) — a phrase that starts about 20 s before the last chord, found in the notes by hand: "Sleep in heavenly peace" (the second, then
+// its echo and the close) · the whole last chorus of Jingle Bells · the last verse of O Tannenbaum · the last "We wish you a merry Christmas …
+// Good tidings we bring" · "'Tis the season to be jolly" to the end · "Let earth receive her King" to the end. A carol written anew needs its
+// place found anew: one that no longer fits (not 14–28 s before the last chord) starts PF_HI_BACK before it, as the Christmas paintings' music does.
+// The end: PF_HI_STAND after the last chord is struck the wish comes over the finished painting (while that chord still rings — the wish used to
+// wait for the chord to die away and 1.4 s more), stands PF_HI_CARD, and the take ends (not before the chord has ended).
+const PF_XMAS_TAIL = { 11:102857, 12:66818, 13:64722, 14:41956, 15:60000, 16:57066 };
+const PF_HI_BACK = 20500, PF_HI_STAND = 1500, PF_HI_CARD = 3000;
+// THE END OF A TAKE ON AN iPHONE (5 Dec 2026: "Krásne sviatky sa tam neukáže" — his video stopped on the finished painting, the wish was never in it;
+// it is in every take here). WebKit's recorder hands its data over in fetches, and while one fetch is on its way every further one — the one stop()
+// makes, too — is answered with an EMPTY blob: what the recorder still held is lost, and that is the take's last seconds, where the end card is.
+// The take used to end with requestData() and stop() in one breath (a fetch on its way, always), and a timeslice fetch can be on its way at any
+// moment. So on WebKit the take is stopped right after a chunk has arrived (no fetch is on its way then; a moment later if none comes), with no
+// requestData() — the frame goes on being drawn until then, so the video is up to a second longer. Everywhere else stop() alone, at once.
+function _pfWkRec(){ try{ if(_pfIsIOS()) return true; const ua=navigator.userAgent||''; return /Safari\//.test(ua) && !/Chrom(e|ium)\/|Android|Edg\/|OPR\//.test(ua); }catch(_){ return false; } }
 // a carol's look for the first screen and For You: the palette (mode, pal) of its painters, and whether this is the season
 const _xmOf = (piece)=>{ const K=(typeof piece==='number' && pfXmasSeason()) ? PF_XMAS_LOOKS[piece] : null; return K ? { piece, K, mode:(K.m==='xmas' ? 'custom' : K.m), pal:(K.m==='xmas' ? PF_XMAS_PAL : null) } : null; };
 // is this painter in this variant one of the paintings picked for the piece in the player (title: a built-in piece's own name)? In and out of the season
@@ -51546,7 +51557,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     // the first two seconds: "sound on" (a feed plays muted); the last two: the end card over the finished painting
     if(el<1.9 && T.sound){ const a = el<1.3 ? 1 : Math.max(0, 1-(el-1.3)/0.6); const s='🔊  '+T.sound; x.font='700 34px Outfit, "Helvetica Neue", Arial, sans-serif'; const tw=x.measureText(s).width+72, px=(W-tw)/2, py=H-336;
       x.globalAlpha=a; x.fillStyle='rgba(242,238,232,.94)'; x.beginPath(); if(x.roundRect) x.roundRect(px, py, tw, 66, 33); else x.rect(px, py, tw, 66); x.fill(); x.fillStyle='#14121c'; x.textBaseline='middle'; x.fillText(s, W/2, py+34); x.textBaseline='alphabetic'; x.globalAlpha=1; }
-    if(stVidEndAtRef.current && now>=stVidEndAtRef.current){ const e=(now-stVidEndAtRef.current)/1000, a=Math.min(1, e/0.5);   // (the Greeting sets it a moment ahead: the finished painting stands first)
+    if(stVidEndAtRef.current && now>=stVidEndAtRef.current){ const e=(now-stVidEndAtRef.current)/1000, a=Math.min(1, e/0.5); if(!T.c0) T.c0=now; T.c1=now;   // (the Greeting sets it a moment ahead: the finished painting stands first)
       x.fillStyle='rgba(4,4,10,'+(0.62*a)+')'; x.fillRect(0, 0, W, H); x.globalAlpha=a;
       if(T.greet){   // the Christmas Greeting: the snowflake, the wish (large), the same line under it
         try{ const k=110/24; x.save(); x.translate(W/2-55, H/2-250); x.scale(k, k); x.strokeStyle='#fff6dc'; x.lineWidth=1.5; x.lineCap='round'; x.lineJoin='round'; x.stroke(new Path2D(PF_FLAKE_D)); x.restore(); }catch(_){}
@@ -51561,11 +51572,11 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   const _vidStart = (opts)=>{
     const clip = (opts && opts.clip) || 0;   // a clip: the next N seconds from this moment, the piece is not restarted
     const top = !!(clip && opts.top), greet = !!(opts && opts.greet);   // top: the clip's N seconds from the piece's beginning (nothing plays, or it has ended); greet: the Christmas Greeting's last frame
-    // tail (the Greeting): the piece's ending — from its last phrase (a carol: PF_XMAS_TAIL; otherwise 12 s before the end) to its last chord
-    const tail = !clip && !!(opts && opts.tail); let tailAt=0, tailMs=0;
-    if(tail){ const n=chords.length, ms=(i)=>{ const c=chords[i]; return c ? (c.startMs|0) : 0; }; let dl=0; for(const z of ((chords[n-1] && chords[n-1].n)||[])) dl=Math.max(dl, z.durMs|0); const tot=ms(n-1)+dl;
-      let want=tot-12000; const bp=builtinPieceRef.current, w0=(viewMode!=='image' && loadedSource==='midi' && bp!=null) ? PF_XMAS_TAIL[bp] : null; if(w0!=null && tot-w0>=6000 && tot-w0<=20000) want=w0;
-      let bd=Infinity; for(let i=0;i<n;i++){ const d=Math.abs(ms(i)-want); if(d<bd){ bd=d; tailAt=i; } } tailMs=Math.max(3000, tot-ms(tailAt)); }
+    // tail (the Greeting): the piece's ending — from a phrase about 20 s before its last chord (a carol: PF_XMAS_TAIL; otherwise PF_HI_BACK before it) to that chord
+    const tail = !clip && !!(opts && opts.tail); let tailAt=0, tailMs=0, tailDl=0; const wk=_pfWkRec(), hiCard=PF_HI_CARD+(wk ? 1000 : 0);   // (an iPhone: the wish stands a second longer — should the recorder still lose the very end, it loses that)
+    if(tail){ const n=chords.length, ms=(i)=>{ const c=chords[i]; return c ? (c.startMs|0) : 0; }; let dl=0; for(const z of ((chords[n-1] && chords[n-1].n)||[])) dl=Math.max(dl, z.durMs|0); const last=ms(n-1);
+      let want=last-PF_HI_BACK; const bp=builtinPieceRef.current, w0=(viewMode!=='image' && loadedSource==='midi' && bp!=null) ? PF_XMAS_TAIL[bp] : null; if(w0!=null && last-w0>=14000 && last-w0<=28000) want=w0;
+      let bd=Infinity; for(let i=0;i<n;i++){ const d=Math.abs(ms(i)-want); if(d<bd){ bd=d; tailAt=i; } } tailMs=Math.max(2000, last-ms(tailAt)); tailDl=dl; }
     setStShare(false);
     const cv = canvasRef.current;
     if(!_vidOk() || !cv || !chords.length){ _stToastShow(_stT('vNo')); return; }
@@ -51582,7 +51593,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       rec = new MediaRecorder(stream, mime ? {mimeType:mime, videoBitsPerSecond:8000000} : {});
     }catch(_){ try{ if(dest) Tone.getDestination().disconnect(dest); }catch(__){} _stToastShow(_stT('vNo')); return; }
     const parts=[];
-    rec.ondataavailable=(e)=>{ if(e.data && e.data.size) parts.push(e.data); };
+    rec.ondataavailable=(e)=>{ if(e.data && e.data.size) parts.push(e.data); if(rec._pfEnd){ try{ rec._pfEnd(); }catch(_){} } };   // (_pfEnd: the take is to end, and waited for this chunk — see _pfWkRec)
     rec.onstop=()=>{
       cancelAnimationFrame(stVidRafRef.current); stVidRafRef.current=0;
       try{ if(dest) Tone.getDestination().disconnect(dest); }catch(_){}
@@ -51592,8 +51603,13 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       if(stVidLoopRef.current!=null){ const lp=stVidLoopRef.current; stVidLoopRef.current=null; setLoopMode(lp); loopModeRef.current=lp; }
       const type=String(rec.mimeType||mime||'video/webm').split(';')[0] || 'video/webm';
       if(!parts.length){ setStVid(null); _stToastShow(_stT('vNo')); return; }
-      const blob=new Blob(parts, {type});
-      setStVid({phase:'done', blob, url:URL.createObjectURL(blob), type});
+      const blob=new Blob(parts, {type}), url=URL.createObjectURL(blob);
+      setStVid({phase:'done', blob, url, type});
+      // what came out: the take's own length beside the time it was recorded (a recorder that loses the end shows here), how long the end card was drawn
+      try{ const T=stVidTextRef.current||{}, W=stVidWhyRef.current||{}, wall=Math.round((performance.now()-(W.t0||performance.now()))/100)/10, card=(T.c0 && T.c1) ? Math.round((T.c1-T.c0)/100)/10 : 0;
+        const say=(dur)=>{ try{ window.posthog && window.posthog.capture('video_made',{k:T.greet ? 'hi' : (W.clip ? 'clip' : 'full'), wall, dur, card, end:W.why||'', n:parts.length, mb:Math.round(blob.size/104857.6)/10, wk:!!W.wk, type}); }catch(_){} };
+        const v=document.createElement('video'); let told=false; const tell=(d)=>{ if(told) return; told=true; say((typeof d==='number' && isFinite(d)) ? Math.round(d*10)/10 : null); try{ v.removeAttribute('src'); v.load(); }catch(_){} };
+        v.preload='metadata'; v.muted=true; v.onloadedmetadata=()=>tell(v.duration); v.onerror=()=>tell(null); setTimeout(()=>tell(null), 4000); v.src=url; }catch(_){}
     };
     stVidTextRef.current = { title:_vidTitle(), line:_vidLine(), sound:_stT('vSound'), end1:greet ? _stT('xmasHi') : _stT('vEnd1'), end2:_stT('vEnd2'), greet, tail, i0:tailAt };
     stVidT0Ref.current = performance.now(); stVidEndAtRef.current = null;
@@ -51602,29 +51618,48 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     if(tail){ stopAll(); setDisp(tailAt); dispRef.current=tailAt; resumeFromRef.current=tailAt; setHoldPaused(false); holdPausedRef.current=false; }   // the painting stands as it is there, the piece goes on from there
     else if(!clip || top){ stopAll(); setDisp(0); dispRef.current=0; resumeFromRef.current=null; setHoldPaused(false); holdPausedRef.current=false; }
     // the full video draws from its first chord (the canvas is cleared on the next paint; a frame before that would show the old painting)
-    let tailGo=false; const draw=()=>{ try{ if(tail ? tailGo : ((clip && !top) || playingRef.current || dispRef.current>0)) _vidFrame(x, bg); }catch(_){} stVidRafRef.current=requestAnimationFrame(draw); };   // (the Greeting draws from the moment its ending starts to play: the canvas stands as it is there by then, and the brush begins with the music)
+    // (the Greeting draws from the moment its ending starts to play: the canvas stands as it is there by then, and the brush begins with the music.)
+    // The Greeting's end is told HERE, by the frames themselves (it hung on the playing state reaching an effect, and on the chord dying away first):
+    // the last chord is struck (the position reaches the end while it plays) → PF_HI_STAND later the wish → it stands hiCard → the take ends, once
+    // the chord has ended too (8 s more at the most)
+    let tailGo=false, tailRan=false, tailHit=0, tailEnd=false; const nCh=chords.length;
+    const draw=()=>{ try{
+        if(tail){ if(tailGo){ const now=performance.now();
+            if(!tailRan && playingRef.current) tailRan=true;
+            if(tailRan && !tailHit && dispRef.current>=nCh){ tailHit=now; stVidEndAtRef.current=now+PF_HI_STAND; }
+            _vidFrame(x, bg);
+            if(tailHit && !tailEnd && stVidRecRef.current===rec && ((now>=tailHit+PF_HI_STAND+hiCard && !playingRef.current) || now>=tailHit+PF_HI_STAND+hiCard+8000)){ tailEnd=true; _vidStop('end'); } } }
+        else if((clip && !top) || playingRef.current || dispRef.current>0) _vidFrame(x, bg);
+      }catch(_){} stVidRafRef.current=requestAnimationFrame(draw); };
     draw();
     try{ rec.start(1000); }catch(_){ rec.onstop=null; cancelAnimationFrame(stVidRafRef.current); try{ if(dest) Tone.getDestination().disconnect(dest); }catch(__){} _stToastShow(_stT('vNo')); return; }
-    stVidRecRef.current=rec; setStVid({phase:'rec', t0:Date.now(), total:tail ? Math.round((tailMs+1400+2600)/1000) : clip});
+    stVidRecRef.current=rec; setStVid({phase:'rec', t0:Date.now(), total:tail ? Math.round((tailMs+PF_HI_STAND+hiCard)/1000) : clip});
+    stVidWhyRef.current={t0:performance.now(), why:'', clip:!!clip, wk};
     _vidLock();
     if(clip){
       // the end card for its last 2.6 s, then stop (the piece's own end stops it sooner if it comes first)
-      stVidClipTmRef.current = setTimeout(()=>{ if(!stVidRecRef.current) return; stVidEndAtRef.current = performance.now(); stVidClipTmRef.current = setTimeout(()=>{ if(stVidRecRef.current) _vidStop(); }, 2600); }, Math.max(1000, (clip-2.6)*1000));
+      stVidClipTmRef.current = setTimeout(()=>{ if(!stVidRecRef.current) return; stVidEndAtRef.current = performance.now(); stVidClipTmRef.current = setTimeout(()=>{ if(stVidRecRef.current) _vidStop('clip'); }, 2600); }, Math.max(1000, (clip-2.6)*1000));
       if(top){ wakeAudio().then(()=>{ startPlayRef.current && startPlayRef.current({keep:true}); }).catch(()=>{ startPlayRef.current && startPlayRef.current({keep:true}); }); return; }   // from the top, as the whole video starts
       if(!playingRef.current && handlePauseClickRef.current){ try{ handlePauseClickRef.current(); }catch(_){} }   // paused: it plays on from here
       return;
     }
-    if(tail){   // from its place, once the stop has settled (as a touch on the progress line starts it); and a guard, should the end never be told
+    if(tail){   // from its place, once the stop has settled (as a touch on the progress line starts it); and a guard, should the end never come (the piece never started, the frames stopped)
       const go=()=>{ setTimeout(()=>{ try{ if(!stVidRecRef.current) return; if(resumeFromRef.current===null) resumeFromRef.current=tailAt; stVidT0Ref.current=performance.now(); tailGo=true; startPlayRef.current && startPlayRef.current(); }catch(_){} }, 60); };
       wakeAudio().then(go).catch(go);
-      stVidClipTmRef.current = setTimeout(()=>{ if(stVidRecRef.current) _vidStop(); }, tailMs+1400+2600+5000);
+      stVidClipTmRef.current = setTimeout(()=>{ if(stVidRecRef.current) _vidStop('guard'); }, tailMs+tailDl+PF_HI_STAND+hiCard+12000);
       return; }
     wakeAudio().then(()=>{ startPlayRef.current && startPlayRef.current({keep:true}); }).catch(()=>{ startPlayRef.current && startPlayRef.current({keep:true}); });
   };
-  const _vidStop = ()=>{
+  const stVidWhyRef = useRef(null);   // this take: when it began, what ended it (the piece's end, the clip's time, the guard, a tap on stop, leaving the Studio), a clip?, WebKit?
+  const _vidStop = (why)=>{
     const r=stVidRecRef.current; stVidRecRef.current=null;
+    try{ if(r && stVidWhyRef.current && !stVidWhyRef.current.why) stVidWhyRef.current.why = (typeof why==='string' && why) ? why : 'tap'; }catch(_){}
     if(playingRef.current && handlePauseClickRef.current){ try{ handlePauseClickRef.current(); }catch(_){} }   // as it plays NOW (5 Dec 2026): the clip's own timer calls this from the moment the take began — a Clip or a Greeting begun on a paused piece (or from the top) saw "not playing" there, and the music played on under the finished video
-    if(r && r.state!=='inactive'){ try{ r.requestData(); }catch(_){} try{ r.stop(); }catch(_){} }
+    if(!r || r.state==='inactive') return;
+    // the recorder's stop: see _pfWkRec — on WebKit right after a chunk has come (1.4 s at the most), elsewhere at once; no requestData() before it
+    const fin=()=>{ if(r._pfFin) return; r._pfFin=true; r._pfEnd=null; try{ if(r.state!=='inactive') r.stop(); }catch(_){} };
+    if(!_pfWkRec()){ fin(); return; }
+    r._pfEnd=()=>{ r._pfEnd=null; setTimeout(fin, 0); }; setTimeout(fin, 1400);
   };
   const _vidClose = ()=>{ try{ if(stVid && stVid.url) URL.revokeObjectURL(stVid.url); }catch(_){} setStVid(null); };
   // Save the video: a phone hands just the video to the system sheet (→ Save Video puts it in Photos) — as Save does for the pictures;
@@ -51666,13 +51701,13 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   // the take ends a moment after the last chord (the finished painting stays on screen in the video)
   useEffect(()=>{
     if(!stVidRec || playing || anim || !chords.length || disp<chords.length) return;
-    const hold=(stVidTextRef.current && stVidTextRef.current.tail) ? 1400 : 0;   // the Greeting: the finished painting stands clear a moment, then the wish comes over it
-    if(!stVidEndAtRef.current) stVidEndAtRef.current = performance.now()+hold;   // the end card comes up
-    const tm=setTimeout(()=>{ if(stVidRecRef.current) _vidStop(); }, 2600+hold);
+    if(stVidTextRef.current && stVidTextRef.current.tail) return;   // the Greeting tells its own end (its drawing loop, see _vidStart)
+    if(!stVidEndAtRef.current) stVidEndAtRef.current = performance.now();   // the end card comes up
+    const tm=setTimeout(()=>{ if(stVidRecRef.current) _vidStop('end'); }, 2600);
     return ()=>clearTimeout(tm);
   },[stVidRec, playing, anim, disp, chords.length]);
   useEffect(()=>{ if(!stVidRec) return; const iv=setInterval(()=>setStVidTick(n=>n+1), 1000); return ()=>clearInterval(iv); },[stVidRec]);
-  useEffect(()=>{ if(!studioFs && stVidRecRef.current) _vidStop(); },[studioFs]);
+  useEffect(()=>{ if(!studioFs && stVidRecRef.current) _vidStop('leave'); },[studioFs]);
   // the phone's Back in the Studio: it closes what is open (a sheet, the rails…), then goes home — never out of the app
   const stArmOn = studioFs || (studioOn && (!!favView || studioSrcOk));
   const stFsRef = useRef(false); stFsRef.current = stArmOn;
