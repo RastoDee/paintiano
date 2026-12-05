@@ -100,6 +100,13 @@ Chopin’s Fantaisie-Impromptu, Mussorgsky’s first Promenade and the 1st movem
 reduction, the motto’s two fermatas held with tempo changes). Adding one: a constant pair + an entry in `BUILTIN_PIECES`, a tile in the sample sub-picker and the
 Lite picker, `api/og.js` PIECES, the og cards, the Guide's Music card — `npm run check` names what is missing.
 
+Six Christmas carols stand after the eleven (Dec 2026): Silent Night, Jingle Bells, O Tannenbaum, We Wish You a Merry
+Christmas, Deck the Halls, Joy to the World — tunes in the public domain, the piano arrangements written for Paintiano
+(real-time MIDI: 120 to the quarter, every note at its sounding moment; notes of two hands on one key sit in separate
+tracks). Each is in the key that gives its ✦ Signature its Christmas colours. The piece of the day and today's three are
+drawn from the eleven only (`PF_CORE_PIECES`); the carols are offered beside them through the season (`pfXmasSeason`:
+December to 6 January) and stay reachable by link and from saved paintings all year.
+
 ## Installing on a phone
 
 Open https://paintiano.app/play in Safari / Chrome → Share → **Add to Home Screen**. It opens full screen and works offline.
