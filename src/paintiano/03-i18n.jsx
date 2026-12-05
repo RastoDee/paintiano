@@ -1684,6 +1684,13 @@ const XMAS_B64_JOYTOTHEWORLD = "TVRoZAAAAAYAAQAEAeBNVHJrAAAAKgD/AxtKb3kgdG8gdGhl
 const PF_CORE_PIECES = 11;
 const PF_XMAS_PIECES = [11,12,13,14,15,16];   // the six carols; three of them are offered each day, drawn anew daily like today's three pieces (5 Dec 2026)
 function pfXmasSeason(d){ d = d || new Date(); const m = d.getMonth(), day = d.getDate(); return m===11 && day<=26; }
+// the Christmas snowflake (5 Dec 2026): six arms, a chevron on each — drawn in the app's own line (the ❄ character comes as a blue emoji on
+// phones). It is the dot over the "i" of the wordmark (play.html draws the same one before the app is there), stands on the two Christmas
+// tiles and on the greeting video's last frame. Only while pfXmasSeason()
+const PF_FLAKE_D = 'M12 12L12 2M7.02 4.03L12 5.8L16.98 4.03M12 12L20.66 7M16.41 3.7L17.37 8.9L21.39 12.33M12 12L20.66 17M21.39 11.67L17.37 15.1L16.41 20.3M12 12L12 22M16.98 19.97L12 18.2L7.02 19.97M12 12L3.34 17M7.59 20.3L6.63 15.1L2.61 11.67M12 12L3.34 7M2.61 12.33L6.63 8.9L7.59 3.7';
+const PfFlake = ({sw})=>(<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={sw||1.7} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{display:'block',width:'100%',height:'100%'}}><path d={PF_FLAKE_D}/></svg>);   // it fills the box it is put in
+// … before the name on a Christmas tile (its own styles: the tiles stand in sheets with different style sheets)
+const PfFlakeT = ()=>(<span aria-hidden="true" style={{display:'inline-block',width:'1.05em',height:'1.05em',verticalAlign:'-.16em',marginRight:'.32em',color:'#fff6dc',filter:'drop-shadow(0 0 2px rgba(255,226,150,.5))'}}><PfFlake sw={2}/></span>);
 // the one list of built-in pieces: key (the link ?piece=key), name, bytes — the order is the index everywhere (loadSampleMidi, the feed, the painting of the day)
 const BUILTIN_PIECES = [
   {key:"liebestraum", name:SAMPLE_MIDI_NAME, b64:SAMPLE_MIDI_B64},
