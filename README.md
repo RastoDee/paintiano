@@ -107,8 +107,9 @@ tracks). Each is in the key that gives its ✦ Signature its Christmas colours. 
 drawn from the eleven only (`PF_CORE_PIECES`); three of the six carols (`PF_XMAS_PIECES`), drawn anew each day like today's three,
 are offered beside them through the season (`pfXmasSeason`:
 1 to 26 December) and stay reachable by link and from saved paintings all year.
-The picture side has the same: three Christmas paintings (`PF_XMAS_IMGS` — La Tour's The Newborn, Friedrich's Winter
-Landscape, Johansen's Merry Christmas; public domain, Wikimedia Commons scans) behind one tile under today's three pictures.
+The picture side has the same: six Christmas and winter paintings (`PF_XMAS_IMGS` — La Tour's The Newborn, Friedrich's Winter
+Landscape, Johansen's Merry Christmas, Hiroshige's Night Snow at Kambara, Kustodiev's Maslenitsa, Botticelli's Mystic Nativity;
+public domain, Wikimedia Commons scans), three of them a day, behind one tile under today's three pictures.
 
 ## Installing on a phone
 
