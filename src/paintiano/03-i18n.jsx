@@ -1626,7 +1626,7 @@ const SAMPLE_IMAGES = [
   { u: "/samples/sample-xmas-johansen.jpg", t: "Merry Christmas — Johansen" },
   // three more (5 Dec 2026): of the six, three are offered each day
   { u: "/samples/sample-xmas-hiroshige.jpg", t: "Night Snow at Kambara — Hiroshige" },
-  { u: "/samples/sample-xmas-renoir.jpg", t: "Skaters in the Bois de Boulogne — Renoir" },
+  { u: "/samples/sample-xmas-gauguin.jpg", t: "Christmas Night — Gauguin" },
   { u: "/samples/sample-xmas-botticelli.jpg", t: "Mystic Nativity — Botticelli" },
 ];
 const PF_CORE_IMGS = 11, PF_XMAS_IMGS = [11,12,13,14,15,16];   // today's three pictures are drawn from the eleven; of the Christmas ones three are offered each day while pfXmasSeason(), as the carols
