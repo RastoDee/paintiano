@@ -428,6 +428,9 @@ const PF_PICK_IMGS = (lang)=>[
   {n:(({EN:'The Newborn',SK:'Novorodeniatko',DE:'Das Neugeborene',FR:'Le Nouveau-né',ES:'El recién nacido',PT:'O Recém-nascido',zh:'新生儿',zhTW:'新生兒',ja:'新生児'})[lang]||'The Newborn')+' — La Tour',d:({EN:'one candle · warm red',SK:'jedna sviečka · teplá červená',DE:'eine Kerze · warmes Rot',FR:'une bougie · rouge chaud',ES:'una vela · rojo cálido',PT:'uma vela · vermelho quente',zh:'一支蜡烛 · 暖红',zhTW:'一支蠟燭 · 暖紅',ja:'一本のろうそく · 暖かな赤'})[lang]||'one candle · warm red'},
   {n:(({EN:'Winter Landscape',SK:'Zimná krajina',DE:'Winterlandschaft',FR:'Paysage d’hiver',ES:'Paisaje de invierno',PT:'Paisagem de Inverno',zh:'冬景',zhTW:'冬景',ja:'冬の風景'})[lang]||'Winter Landscape')+' — Friedrich',d:({EN:'snow and firs · church in mist',SK:'sneh a jedle · kostol v hmle',DE:'Schnee und Tannen · Kirche im Nebel',FR:'neige et sapins · église dans la brume',ES:'nieve y abetos · iglesia en la niebla',PT:'neve e abetos · igreja na névoa',zh:'雪与冷杉 · 雾中教堂',zhTW:'雪與冷杉 · 霧中教堂',ja:'雪ともみの木 · 霧の教会'})[lang]||'snow and firs · church in mist'},
   {n:(({EN:'Merry Christmas',SK:'Veselé Vianoce',DE:'Fröhliche Weihnachten',FR:'Joyeux Noël',ES:'Feliz Navidad',PT:'Feliz Natal',zh:'圣诞快乐',zhTW:'聖誕快樂',ja:'メリークリスマス'})[lang]||'Merry Christmas')+' — Johansen',d:({EN:'candle-lit tree · dancing children',SK:'stromček so sviečkami · tancujúce deti',DE:'Baum im Kerzenlicht · tanzende Kinder',FR:'sapin aux bougies · enfants qui dansent',ES:'árbol con velas · niños bailando',PT:'árvore com velas · crianças a dançar',zh:'烛光圣诞树 · 跳舞的孩子',zhTW:'燭光聖誕樹 · 跳舞的孩子',ja:'ろうそくのツリー · 踊る子どもたち'})[lang]||'candle-lit tree · dancing children'},
+  {n:(({EN:'Night Snow at Kambara',SK:'Nočný sneh v Kambare',DE:'Nachtschnee bei Kambara',FR:'Neige de nuit à Kambara',ES:'Nieve nocturna en Kambara',PT:'Neve Noturna em Kambara',zh:'蒲原夜雪',zhTW:'蒲原夜雪',ja:'蒲原 夜之雪'})[lang]||'Night Snow at Kambara')+' — Hiroshige',d:({EN:'falling snow · silent village',SK:'padajúci sneh · tichá dedina',DE:'fallender Schnee · stilles Dorf',FR:'neige qui tombe · village silencieux',ES:'nieve que cae · aldea en silencio',PT:'neve a cair · aldeia em silêncio',zh:'落雪 · 寂静的村庄',zhTW:'落雪 · 寂靜的村莊',ja:'降る雪 · 静かな村'})[lang]||'falling snow · silent village'},
+  {n:(({EN:'Skaters in the Bois de Boulogne',SK:'Korčuliari v Bois de Boulogne',DE:'Schlittschuhläufer im Bois de Boulogne',FR:'Patineurs au bois de Boulogne',ES:'Patinadores en el Bois de Boulogne',PT:'Patinadores no Bois de Boulogne',zh:'布洛涅森林的溜冰者',zhTW:'布洛涅森林的溜冰者',ja:'ブローニュの森のスケーター'})[lang]||'Skaters in the Bois de Boulogne')+' — Renoir',d:({EN:'skaters on ice · winter crowd',SK:'korčuliari na ľade · zimný ruch',DE:'Eisläufer · Wintertreiben',FR:'patineurs sur la glace · foule d’hiver',ES:'patinadores sobre hielo · bullicio invernal',PT:'patinadores no gelo · agitação de inverno',zh:'冰上溜冰 · 冬日人群',zhTW:'冰上溜冰 · 冬日人群',ja:'氷上のスケート · 冬のにぎわい'})[lang]||'skaters on ice · winter crowd'},
+  {n:(({EN:'Mystic Nativity',SK:'Mystické narodenie',DE:'Mystische Geburt',FR:'La Nativité mystique',ES:'Natividad mística',PT:'Natividade Mística',zh:'神秘的基督降生',zhTW:'神秘的基督降生',ja:'神秘の降誕'})[lang]||'Mystic Nativity')+' — Botticelli',d:({EN:'dancing angels · gold',SK:'tancujúci anjeli · zlato',DE:'tanzende Engel · Gold',FR:'anges qui dansent · or',ES:'ángeles que bailan · oro',PT:'anjos a dançar · ouro',zh:'起舞的天使 · 金色',zhTW:'起舞的天使 · 金色',ja:'踊る天使 · 金'})[lang]||'dancing angels · gold'},
 ];
 const PF_PICK_PIECES = (lang)=>[
   {n:'Liebestraum No.3 — Liszt',d:({EN:'romantic · lyrical',SK:'romantická · lyrická',DE:'romantisch · lyrisch',FR:'romantique · lyrique',ES:'romántica · lírica',PT:'romântica · lírica',zh:'浪漫 · 抒情',zhTW:'浪漫 · 抒情',ja:'ロマンティック · 拒情的'})[lang]||'romantic · lyrical'},
@@ -658,6 +661,9 @@ const ISIG_CURATED = {
   'The Newborn — La Tour':       {keys:['chopin','schubert'], fms:[0,1], fs:'E', mode:'harmony'},                        // one candle, two women, a sleeping child: a nocturne and a serenade
   'Winter Landscape — Friedrich': {keys:['satie','bach'], fms:[0,1], fs:'E', mode:'harmony'},                            // silence over the snow, a church in the mist
   'Merry Christmas — Johansen':  {keys:['chopin','tchaikovsky'], fms:[0,1], fs:'E', mode:'harmony'},                     // a dark room and joy round the lit tree: the Trepak's tune over the nocturne's quiet ground, one even pulse (taking turns it lurched between slow and fast)
+  'Night Snow at Kambara — Hiroshige': {keys:['yiruma','debussy'], fms:[1,1], fs:'E', mode:'harmony'},                   // snow falling on a silent village at night: Rain and an Arabesque
+  'Skaters in the Bois de Boulogne — Renoir': {keys:['chopin','mozart'], fms:[1,1], fs:'E', mode:'harmony'},             // a crowd gliding on the frozen lake: a waltz's ground, a Rondo's tune
+  'Mystic Nativity — Botticelli': {keys:['bach','hisaishi'], fms:[1,0], fs:'E', mode:'harmony'},                         // angels dancing in a ring over the stable: a Bach prelude's order and a waltz
 };
 // img: the decoded <img>; title: the file name without its extension. → {keys, fs, mode, h} | null
 function computeImageSignature(img, title){
@@ -5081,7 +5087,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     while(out.length<Math.min(3,n) && idx.length){ h=_dailyHash(h, salt+1); out.push(idx.splice(h%idx.length,1)[0]); }
     return out.sort((a,b)=>a-b); };
   // the Christmas ones: three of the carols and three of the paintings a day, drawn like today's three (another three tomorrow), for everyone
-  const _dayOf = (arr, salt)=>{ const idx=arr.slice(), out=[]; let h=_dailyHash(dailyTick, salt); while(out.length<Math.min(3,arr.length) && idx.length){ h=_dailyHash(h, salt+1); out.push(idx.splice(h%idx.length,1)[0]); } return out.sort((x,y)=>x-y); };
+  const _xmasAll = (()=>{ try{ return /\.vercel\.app$/.test(window.location.hostname); }catch(_){ return false; } })();   // on a test deployment all six stand in the sheet, so each can be tried on any day (paintiano.app and the store apps: three a day)
+  const _dayOf = (arr, salt)=>{ if(_xmasAll) return arr.slice(); const idx=arr.slice(), out=[]; let h=_dailyHash(dailyTick, salt); while(out.length<Math.min(3,arr.length) && idx.length){ h=_dailyHash(h, salt+1); out.push(idx.splice(h%idx.length,1)[0]); } return out.sort((x,y)=>x-y); };
   const xmasPieces = useMemo(()=>_dayOf(PF_XMAS_PIECES, 29), [dailyTick]);
   const xmasImages = useMemo(()=>_dayOf(PF_XMAS_IMGS, 31), [dailyTick]);
   const dayPieces = useMemo(()=>{ const t=_dayTrio(PF_CORE_PIECES, 19, pieceOfDay); return pfXmasSeason() ? t.concat(xmasPieces) : t; }, [dailyTick, pieceOfDay, xmasPieces]);   // through the season today's three carols stand beside today's three, for everyone
@@ -7652,6 +7659,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     _applyImgSig(); _stepNote('sig');
   };
   const imgSigFnRef = useRef(null); imgSigFnRef.current = { apply:_applyImgSig, release:_imgSigRelease };
+  const imgSigAwayRef = useRef(null);   // the ✦'s keys of a picture left on its ✦ (see the latch's effect below)
   // ✦ of a song stands inside the Studio's Solo | Fusion switch when that switch shows (one control: who paints)
   const _psigOk = ()=> !cockpitEdit && !!songSig && !composeMode && !micActive && !moodContext && viewMode!=='image';
   const _psigIn = ()=> !!studioFs && (ensembleActive || proStatus==='free');
@@ -7664,12 +7672,17 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     const ok = !!s && imgComposer===s.keys[0] && composerStage.join('+')===rest && mode===s.mode && !composerDice
       && imgPlayMode==='scan' && (viewMode==='image' || (basicMode && liteImageMode));
     if(ok) return;
+    // 5 Dec 2026: the picture was on its ✦ and only the view changed (out to the first screen): remembered, so coming back to it it is on ✦ again — it came back
+    // with ✦'s composers seated but no ✦ (and they passed to the next picture as if you had chosen them)
+    imgSigAwayRef.current = (!!s && imgComposer===s.keys[0] && composerStage.join('+')===rest && mode===s.mode && !composerDice && imgPlayMode==='scan') ? s.keys.join('+') : null;
     imgSigActiveRef.current = false; setImgSigActive(false); _setImgSigPin(null); imgSigPrevRef.current = null;
     // a stage only ✦ put up (no Jam session behind it) leaves with the latch
     if(!crOnRef.current && composerStage.length && composerStage.join('+')===rest){ composerStageRef.current=[]; setComposerStage(p=>p.length?[]:p); }
     else if(crOnRef.current && s && imgComposer===s.keys[0] && composerStage.join('+')===rest && !composerDice) setComposerDice(true);   // ✦'s jam stays on screen white: the picture chose it, not you (as a painting's ✦ fusion)
     _imgSigRelease();
   },[imgSigActive, imgComposer, composerStage, mode, composerDice, imgPlayMode, viewMode, basicMode, liteImageMode]);
+  useEffect(()=>{ const a=imgSigAwayRef.current, s=imgSigRef.current; if(!a || viewMode!=='image') return; imgSigAwayRef.current=null;
+    if(!imgSigActiveRef.current && s && s.keys && s.keys.join('+')===a && pixelRef.current && imgPlayMode==='scan'){ try{ _applyImgSig(); }catch(_){} } },[viewMode, imgSig]);   // eslint-disable-line react-hooks/exhaustive-deps
   const [imgDipTick, setImgDipTick] = useState(0);   // a re-read of a playing picture waits for the sound to dip first
   const imgDipRef = useRef(false);
   const busy = playing || anim || working;
@@ -13076,6 +13089,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
             ? (_cDice ? ((crPinsRef.current||[]).length>0 || crFixedRef.current) : (composerStageRef.current||[]).length>0)
             : (!!imgComposerRef.current && !_cDice));
           const _palKeepI = (!basicModeRef.current && !_ownLook && palGoldRef.current && mode!=='custom') ? mode : null;
+          const _awaySig = imgSigAwayRef.current; imgSigAwayRef.current = null;
+          const _wasSig = !!imgSigActiveRef.current;   // the picture was on its ✦ when this load began (a return to it comes back on ✦, below)
           if(imgSigActiveRef.current){
             imgSigActiveRef.current=false; setImgSigActive(false); imgSigPrevRef.current=null;
             if(!crOnRef.current){ composerStageRef.current=[]; setComposerStage(p=>p.length?[]:p); }
@@ -13105,7 +13120,10 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
           } else {
             _liteImgNextIsSigRef.current = false;
             // Advanced: every picture file and sample opens on ✦ too — the mirror of music files and samples
-            if(!basicModeRef.current && _isg && !_isReturn && !_goldC) _isgOpen = true;   // Hear the painting too: the picture opens on its own ✦ first
+            if(!basicModeRef.current && _isg && !_isReturn && !_goldC) _isgOpen = true;
+            // 5 Dec 2026: back to the same picture that was on its ✦ (out to the first screen and in again): it is on ✦ again — the return let the latch go and left
+            // its composers seated as if you had chosen them (gold, no ✦; they then passed to the next picture)
+            else if(!basicModeRef.current && _isg && _isReturn && !_fr && (_wasSig || _sigCastHeld || _awaySig===_isg.keys.join('+')) && _pS && _pS.keys && _pS.keys.join('+')===_isg.keys.join('+')) _isgOpen = true;   // Hear the painting too: the picture opens on its own ✦ first
           }
           const startMode = (_palKeepI && !_fr && !_isReturn) ? _palKeepI : _isgOpen ? _isg.mode : _fr ? (_fr.mode || autoMode) : (_fromMusic ? mode : (mode==='custom' ? 'custom' : autoMode));
           if(_isgOpen){ try{ imgSigFnRef.current.apply(_isg); }catch(_){} }
