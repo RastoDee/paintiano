@@ -44774,7 +44774,13 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
           // the new picture too — the composer, his form, the Jam and its 📌 stay; everything white (the app chose it) or a ✦: the picture opens
           // on its own ✦. A gold palette stays either way. (For You chooses for itself; a ♥ and a return open as they were.)
           const _ownLook = Date.now()-lookOwnLoadRef.current<15000; if(_ownLook) lookOwnLoadRef.current=0;
-          const _cDice=composerDiceRef.current, _goldC = !imgSigActiveRef.current && !_ownLook && !basicModeRef.current && (crOnRef.current
+          // 5 Dec 2026: composers that are only what the previous picture's ✦ seated (its latch let go on the way out, they stayed) are not a choice
+          // of yours and never pass to the next picture — Friedrich's Satie × Bach played Johansen's Christmas and La Tour's Newborn. As in music:
+          // a new picture opens on its own ✦; only a composer or Jam you chose yourself (gold) holds.
+          const _pS=imgSigRef.current, _castNow=[imgComposerRef.current].concat(composerStageRef.current||[]).filter(Boolean);
+          const _sigCastHeld = !imgSigActiveRef.current && !!(_pS && _pS.keys && _pS.keys.length && _castNow.length && _castNow.every(k=>_pS.keys.includes(k)));
+          if(_sigCastHeld){ composerStageRef.current=[]; setComposerStage(p=>p.length?[]:p); }
+          const _cDice=composerDiceRef.current, _goldC = !_sigCastHeld && !imgSigActiveRef.current && !_ownLook && !basicModeRef.current && (crOnRef.current
             ? (_cDice ? ((crPinsRef.current||[]).length>0 || crFixedRef.current) : (composerStageRef.current||[]).length>0)
             : (!!imgComposerRef.current && !_cDice));
           const _palKeepI = (!basicModeRef.current && !_ownLook && palGoldRef.current && mode!=='custom') ? mode : null;
