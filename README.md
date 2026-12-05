@@ -107,6 +107,8 @@ tracks). Each is in the key that gives its ✦ Signature its Christmas colours. 
 drawn from the eleven only (`PF_CORE_PIECES`); three of the carols (`PF_XMAS_PIECES`: Silent Night, Jingle Bells, We Wish You a
 Merry Christmas) are offered beside them through the season (`pfXmasSeason`:
 1 to 26 December) and stay reachable by link and from saved paintings all year.
+The picture side has the same: three Christmas paintings (`PF_XMAS_IMGS` — La Tour's The Newborn, Friedrich's Winter
+Landscape, Johansen's Merry Christmas; public domain, Wikimedia Commons scans) behind one tile under today's three pictures.
 
 ## Installing on a phone
 
