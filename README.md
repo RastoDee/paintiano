@@ -108,7 +108,7 @@ drawn from the eleven only (`PF_CORE_PIECES`); three of the six carols (`PF_XMAS
 are offered beside them through the season (`pfXmasSeason`:
 1 to 26 December) and stay reachable by link and from saved paintings all year.
 The picture side has the same: six Christmas and winter paintings (`PF_XMAS_IMGS` — La Tour's The Newborn, Friedrich's Winter
-Landscape, Johansen's Merry Christmas, Hiroshige's Night Snow at Kambara, Kustodiev's Maslenitsa, Botticelli's Mystic Nativity;
+Landscape, Johansen's Merry Christmas, Hiroshige's Night Snow at Kambara, Renoir's Skaters in the Bois de Boulogne, Botticelli's Mystic Nativity;
 public domain, Wikimedia Commons scans), three of them a day, behind one tile under today's three pictures.
 
 ## Installing on a phone
