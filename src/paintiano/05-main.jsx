@@ -19864,7 +19864,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   };
   const _vidStop = ()=>{
     const r=stVidRecRef.current; stVidRecRef.current=null;
-    if(playing && handlePauseClickRef.current){ try{ handlePauseClickRef.current(); }catch(_){} }
+    if(playingRef.current && handlePauseClickRef.current){ try{ handlePauseClickRef.current(); }catch(_){} }   // as it plays NOW (5 Dec 2026): the clip's own timer calls this from the moment the take began — a Clip or a Greeting begun on a paused piece (or from the top) saw "not playing" there, and the music played on under the finished video
     if(r && r.state!=='inactive'){ try{ r.requestData(); }catch(_){} try{ r.stop(); }catch(_){} }
   };
   const _vidClose = ()=>{ try{ if(stVid && stVid.url) URL.revokeObjectURL(stVid.url); }catch(_){} setStVid(null); };
@@ -19891,6 +19891,19 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     }catch(e){ try{ await unlockAudio(); }catch(_){} if(e && e.name==='AbortError') return; }
     _vidSave();
   };
+  // SHARE HOLDS THE PIECE (5 Dec 2026, his word): the piece stops where it is the moment Share opens. A Clip (a Greeting) then takes its 15 seconds
+  // from exactly there — before, the seconds it took to get to the button were lost — and the Video starts from the beginning as ever. Closed with
+  // nothing chosen, the piece plays on from where it stopped; after any other choice (Story, Link, Save …) it stays held: a tap plays it on.
+  // stShHoldRef: Share itself stopped it (it was playing); stShActRef: something was chosen in the sheet
+  const stShHoldRef = useRef(false), stShActRef = useRef(false);
+  useEffect(()=>{
+    if(stShare){ stShActRef.current=false; stShHoldRef.current=false;
+      if(playingRef.current && !recording && !stVidRecRef.current && !micActive && !demoReelOn && handlePauseClickRef.current){ stShHoldRef.current=true; try{ handlePauseClickRef.current(); }catch(_){} }
+      return; }
+    const h=stShHoldRef.current, a=stShActRef.current; stShHoldRef.current=false; stShActRef.current=false;
+    if(h && !a && holdPausedRef.current && !playingRef.current && handlePauseClickRef.current){ try{ handlePauseClickRef.current(); }catch(_){} }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  },[stShare]);
   // the take ends a moment after the last chord (the finished painting stays on screen in the video)
   useEffect(()=>{
     if(!stVidRec || playing || anim || !chords.length || disp<chords.length) return;
@@ -23362,7 +23375,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
               <div className="pf-shr-h"><b style={{fontSize:(17*effScale)+'px'}}>{_stT('share')}</b><small>9:16 · TikTok · Reels · Stories</small></div>
               {/* one row of round actions, a short name under each (the name in full and what it does: aria-label and the Guide); a dimmed one says why once it is tapped */}
               <div className={'pf-shr'+(rows.length>=6 ? ' n6' : '')} role="group" aria-label={_stT('share')}>
-                {rows.map(r=>{ const d=(!r.ok && r.why) ? r.why : (r.sub || _stT(r.k+'S')), d1=String(d).charAt(0).toUpperCase()+String(d).slice(1); return (<PfHoldBtn key={r.k} up label={_stT(r.k)+' — '+d} tip={d1} className={'pf-shr-b'+(r.ok ? '' : ' off')} data-k={r.k} aria-disabled={!r.ok || undefined} onClick={()=>{ if(r.ok) r.go(); else setStShWhy(r.why ? r.k : null); }}><i style={{background:r.bg}}>{r.ic}</i><span>{_stT(r.k+'B')}</span></PfHoldBtn>); })}
+                {rows.map(r=>{ const d=(!r.ok && r.why) ? r.why : (r.sub || _stT(r.k+'S')), d1=String(d).charAt(0).toUpperCase()+String(d).slice(1); return (<PfHoldBtn key={r.k} up label={_stT(r.k)+' — '+d} tip={d1} className={'pf-shr-b'+(r.ok ? '' : ' off')} data-k={r.k} aria-disabled={!r.ok || undefined} onClick={()=>{ if(r.ok){ stShActRef.current=true; r.go(); } else setStShWhy(r.why ? r.k : null); }}><i style={{background:r.bg}}>{r.ic}</i><span>{_stT(r.k+'B')}</span></PfHoldBtn>); })}
               </div>
               {(()=>{ const w=rows.find(r=>r.k===stShWhy && !r.ok && r.why); return w ? (<div key={w.k} className="pf-shr-why" role="status">{String(w.why).charAt(0).toUpperCase()+String(w.why).slice(1)}</div>) : null; })()}
               {(()=>{ const a=rows.find(r=>r.k==='aud'); return (a && !!originalImgUrl) ? (
