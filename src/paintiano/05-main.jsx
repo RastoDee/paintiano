@@ -494,6 +494,7 @@ const ISIG4_TW = {E:{C:.35,K:.25,oeC:.15,ed:.2,red:.1},B:{L:.6,Wc:.4},O:{S:.4,oe
   T:{K:.35,red:.25,hvC:.2,oeC:.2},C:{R:.3,H:.25,ed:.3,hvC:.15},W:{L:-.6,bh:.4}};
 const ISIG4_AR = {E:[0,.72],B:[-.03,.86],O:[-.01,.63],F:[0,.57],T:[0,.69],C:[0,.73],W:[.03,.64]};
 const ISIG4_AX = ['E','B','O','F','T','C','W'], ISIG4_CON = 0.2;
+const ISIG4_BWN = ['C','oeC','red','Wc','hvC','H'], ISIG4_BWD = 0.06;   // a black-and-white picture: the measures that only colour moves · how near to the best a Jam must score to be among those its pixels choose from
 const ISIG4_NEAR = 8, ISIG4_MAXH = 4, ISIG4_GCT = 0.4, ISIG4_CW = 0.6, ISIG4_LAMC = 0.04, ISIG4_NS = 4;   // a Jam: from the eight closest · at most four · rich + tense → Genesis · a Collage: its strips against the whole, each hand past two, the strips
 // per composer, how far a near tie leans toward him: calibrated so each leads his fair share of pictures (the closest fit still wins)
 const ISIG4_FAIRC = {satie:-0.155,chopin:0.032,debussy:-0.059,glass:0.037,vine:0.04,gershwin:0.042,yiruma:0.093,bach:-0.117,beethoven:-0.039,rachmaninov:0.2,einaudi:0.071,hisaishi:0.068,mozart:-0.184,schubert:0.111,tchaikovsky:0.029};
@@ -584,12 +585,16 @@ function computeImageSignature(img, title){
     const f={E:D.energy,L:D.lightness,W:D.warmth,C:D.chroma,K:D.contrast,T:D.texture,S:D.symmetry,R:Math.log(1+D.regions.length),H:hues.size,M:D.modeIdx};
     const z={}; for(const k in ISIG_REF){ const m=ISIG_REF[k][0], s=ISIG_REF[k][1]; const v=+f[k]; z[k]=Math.max(-3,Math.min(3,((isFinite(v)?v:m)-m)/s)); }
     // the picture's seven traits, and every composer in his closer form
-    const m=_isig4Axes(_isig4Meas(px,nc,nr,D)); const rank=_isig4Rank(m); const lead=rank[0];
+    // a black-and-white picture (5 Dec 2026): its colour measures say nothing (no colour) and pulled every such picture into the same corner of the
+    // seven traits — two dark photographs in a row got the same two composers. For it they stand at the reference's middle, so its light, lines,
+    // order and weight decide; and of the Jams that fit it nearly as well as the best, the picture's own pixels pick one (always the same one for it).
+    const _ms=(P,w,h,Dn)=>{ const f=_isig4Meas(P,w,h,Dn); if(bw){ for(const k of ISIG4_BWN) if(ISIG4_REF[k]) f[k]=ISIG4_REF[k][0]; } return f; };
+    const m=_isig4Axes(_ms(px,nc,nr,D)); const rank=_isig4Rank(m); const lead=rank[0];
     const ok=(k,have)=>!have.includes(k) && !(ISIG_FAMILY[k] && have.some(b=>ISIG_FAMILY[b]===ISIG_FAMILY[k]));
     let keys=[lead.k], fs=null;
     // the style from the picture first: two halves (in the order the music reads it, left → right) of different character (energy,
     // light, tension, weight) → Collage; rich and tense → Genesis; one even whole → Synthesis
-    const part=(x0,x1)=>{ const q=[]; for(let y=0;y<nr;y++) for(let x=x0;x<x1;x++) q.push(px[y*nc+x]); return _isig4Axes(_isig4Meas(q,x1-x0,nr,_imgDNA(q,x1-x0,nr,[],null))); };
+    const part=(x0,x1)=>{ const q=[]; for(let y=0;y<nr;y++) for(let x=x0;x<x1;x++) q.push(px[y*nc+x]); return _isig4Axes(_ms(q,x1-x0,nr,_imgDNA(q,x1-x0,nr,[],null))); };
     const hw=nc>>1, hs=[part(0,hw), part(hw,nc)]; let con=0; for(const a of ['E','B','T','W']){ const d=hs[0][a]-hs[1][a]; con+=d*d; } con/=4;
     const fs0 = con>ISIG4_CON ? 'A' : (m.C+m.T>ISIG4_GCT) ? 'G' : 'E';
     // the picture's piece is always a Jam (Nov 2026) of two to four composers (each in his closer form): a Synthesis / Genesis judged by
@@ -597,13 +602,15 @@ function computeImageSignature(img, title){
     // (four strips, left → right; every hand at least one), weighed with the whole; the leader: the closest — of a Collage, the one with most strips
     let strips=null; if(fs0==='A'){ const w=Math.floor(nc/ISIG4_NS); strips=[]; for(let i=0;i<ISIG4_NS;i++) strips.push(part(i*w, i===ISIG4_NS-1 ? nc : (i+1)*w)); }
     const pool=rank.slice(0,ISIG4_NEAR); if(strips) for(const st of strips){ for(const x of _isig4Rank(st).slice(0,2)) if(!pool.some(y=>y.k===x.k)){ const rx=rank.find(y=>y.k===x.k); if(rx) pool.push(rx); } }
-    let top=null; const mem=[];
+    let top=null; const mem=[], all=[];
     const evalM=()=>{ const n=mem.length, c=ISIG4_AX.map((a,q)=>mem.reduce((t,x)=>t+ISIG4_FORMS[x.k][x.f][q],0)/n); let d=_isig4Dist(m,c), own=null;
       if(strips){ own=new Array(n).fill(0); let dc=0; for(const st of strips){ let bi=0, bd=1e9; mem.forEach((x,i)=>{ const q=_isig4Dist(st, ISIG4_FORMS[x.k][x.f]); if(q<bd){ bd=q; bi=i; } }); own[bi]++; dc+=bd; } dc/=strips.length;
         if(own.some(o=>o<1)) return; d=ISIG4_CW*dc+(1-ISIG4_CW)*d; }
-      const s=-3*d - (strips ? ISIG4_LAMC*(n-2) : 0) + mem.reduce((t,x)=>t+(ISIG4_FAIRC[x.k]||0),0)/n; if(!top || s>top.s) top={mem:mem.slice(), s, own}; };
+      const s=-3*d - (strips ? ISIG4_LAMC*(n-2) : 0) + mem.reduce((t,x)=>t+(ISIG4_FAIRC[x.k]||0),0)/n; if(bw) all.push({mem:mem.slice(), s, own}); if(!top || s>top.s) top={mem:mem.slice(), s, own}; };
     const go=(i)=>{ if(mem.length>=2) evalM(); if(mem.length>=ISIG4_MAXH) return; for(let j=i;j<pool.length;j++){ if(!ok(pool[j].k, mem.map(y=>y.k))) continue; mem.push(pool[j]); go(j+1); mem.pop(); } };
     go(0);
+    if(bw && top && all.length>1){ const near=all.filter(x=>x.s>=top.s-ISIG4_BWD).sort((a,b)=>(b.s-a.s) || (a.mem.map(y=>y.k).join()<b.mem.map(y=>y.k).join() ? -1 : 1)).slice(0,8);
+      let hh=2166136261; for(let i=0;i<px.length;i+=7){ const q=px[i]; hh=Math.imul(hh ^ ((q.r>>3)<<10 | (q.g>>3)<<5 | (q.b>>3)), 16777619)>>>0; } top=near[hh % near.length]; }
     if(top){ const ord = top.own ? top.mem.map((x,i)=>[x,top.own[i]]).sort((a,b)=>(b[1]-a[1]) || (b[0].s-a[0].s)).map(q=>q[0]) : top.mem.slice().sort((a,b)=>b.s-a.s); keys=ord.map(x=>x.k); fs=fs0; }
     const mode = bw ? 'bw' : (z.K>0.8 || (z.C>0.5 && z.E>0.5)) ? 'kontra' : z.H>0.6 ? 'spectral' : z.S>0.6 ? 'phi' : 'harmony';
     return { keys, fs, mode, h:0, ...(keys.length===1 ? {sf:lead.f} : {}), z, m };
