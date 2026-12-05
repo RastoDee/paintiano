@@ -5087,7 +5087,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     while(out.length<Math.min(3,n) && idx.length){ h=_dailyHash(h, salt+1); out.push(idx.splice(h%idx.length,1)[0]); }
     return out.sort((a,b)=>a-b); };
   // the Christmas ones: three of the carols and three of the paintings a day, drawn like today's three (another three tomorrow), for everyone
-  const _dayOf = (arr, salt)=>{ const idx=arr.slice(), out=[]; let h=_dailyHash(dailyTick, salt); while(out.length<Math.min(3,arr.length) && idx.length){ h=_dailyHash(h, salt+1); out.push(idx.splice(h%idx.length,1)[0]); } return out.sort((x,y)=>x-y); };
+  const _xmasAll = (()=>{ try{ return /\.vercel\.app$/.test(window.location.hostname); }catch(_){ return false; } })();   // on a test deployment all six stand in the sheet, so each can be tried on any day (paintiano.app and the store apps: three a day)
+  const _dayOf = (arr, salt)=>{ if(_xmasAll) return arr.slice(); const idx=arr.slice(), out=[]; let h=_dailyHash(dailyTick, salt); while(out.length<Math.min(3,arr.length) && idx.length){ h=_dailyHash(h, salt+1); out.push(idx.splice(h%idx.length,1)[0]); } return out.sort((x,y)=>x-y); };
   const xmasPieces = useMemo(()=>_dayOf(PF_XMAS_PIECES, 29), [dailyTick]);
   const xmasImages = useMemo(()=>_dayOf(PF_XMAS_IMGS, 31), [dailyTick]);
   const dayPieces = useMemo(()=>{ const t=_dayTrio(PF_CORE_PIECES, 19, pieceOfDay); return pfXmasSeason() ? t.concat(xmasPieces) : t; }, [dailyTick, pieceOfDay, xmasPieces]);   // through the season today's three carols stand beside today's three, for everyone
