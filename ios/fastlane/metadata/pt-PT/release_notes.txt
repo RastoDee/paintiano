@@ -1,7 +1,4 @@
-Novidades da versão 1.4.4
-• A música começa agora com o som real do piano: acabaram as primeiras notas sintéticas enquanto o piano carrega.
-• O Voo do Besouro tem uma nova Assinatura, em dourado e preto.
-• Piano mais suave no iPhone e no iPad: sem estalidos em acordes rápidos e acentos.
-• Uma página Pro nova e mais clara: o Pro paga-se uma vez e inclui o livro completo; o AI Pass é um complemento do Pro.
-• No Estúdio, a Assinatura aparece agora na linha por baixo da pintura sempre que toca.
-• As imagens tocadas como música ficam na sua tonalidade, e os textos do Guia e do Conceito foram atualizados.
+Novidades da 1.5
+• Natal no Paintiano (de 1 a 26 de dezembro): seis cânticos e seis pinturas de Natal, três de cada por dia.
+• Votos: envia um cântico como um vídeo curto que termina com «Boas festas».
+• Cada peça e cada imagem que escolhes abre na sua ✦ Assinatura.

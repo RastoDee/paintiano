@@ -1,7 +1,4 @@
-New in 1.4.4
-• Music now starts on the real piano sound: no more synthetic first notes while the piano loads.
-• Flight of the Bumble-Bee has a new Signature painting, in gold and black.
-• Smoother piano on iPhone and iPad: no more crackles on fast chords and accents.
-• A new, clearer Pro page: Pro is paid once and includes the full book; the AI Pass is an add-on for Pro.
-• The Signature now shows in the Studio's line under the painting whenever it plays.
-• Pictures played as music stay in their key, and the Guide and Concept texts are updated.
+New in 1.5
+• Christmas in Paintiano (1–26 December): six carols and six Christmas paintings, three of each every day.
+• Greeting: send a carol as a short video that ends with "Happy Holidays".
+• Every piece and picture you pick opens on its ✦ Signature.

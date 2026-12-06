@@ -1,7 +1,4 @@
-Novedades de la versión 1.4.4
-• La música empieza ahora con el sonido real del piano: ya no hay primeras notas sintéticas mientras carga el piano.
-• El vuelo del moscardón tiene una nueva Firma, en oro y negro.
-• Piano más fluido en iPhone y iPad: sin chasquidos en acordes rápidos y acentos.
-• Una página Pro nueva y más clara: Pro se paga una vez e incluye el libro completo; el AI Pass es un complemento para Pro.
-• En el Estudio, la Firma aparece ahora en la línea bajo la pintura siempre que suena.
-• Las imágenes tocadas como música se mantienen en su tonalidad, y los textos de la Guía y del Concepto están actualizados.
+Novedades de la 1.5
+• Navidad en Paintiano (del 1 al 26 de diciembre): seis villancicos y seis pinturas navideñas, tres de cada cada día.
+• Saludo: envía un villancico como un vídeo corto que termina con «Felices fiestas».
+• Cada pieza y cada imagen que eliges se abre en su ✦ Firma.
