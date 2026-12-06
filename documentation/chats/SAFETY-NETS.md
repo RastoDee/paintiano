@@ -62,6 +62,7 @@ their workflows. When a net finds a bug there, the fix belongs to the chat that 
 - He asked for the paintings guard himself after it was explained ("A čo ten strážca obrazov?").
 - Main only on his word; while another chat is working on dev he waits with it.
 - "Y" to git-ignoring the two folders with Google Play material in the PC folder (they stay on the PC as they are).
+- "B": the repo stays public, after seeing what a private one would cost with today's iOS builds.
 
 ## 5. How to test
 ```
@@ -94,8 +95,14 @@ Traps:
    in the PC folder next to the repo files are git-ignored (`_google-play/`, `_kluce-google-play/`). *Still open, for
    Obchody:* the `ios` and `android` branches keep their own `.gitignore`, which ignores neither these two folders nor
    `_work/`. If the PC folder is ever switched to one of those branches, a careless `git add` there would still publish them.
-2. *His decision:* the repo is public. Whatever is in the client code can be read by anyone, so nothing that must stay
-   closed can rely on a code or a switch inside the fragments. Decide whether public is intended.
+2. *Decided 6 Dec 2026: the repo stays public ("B").* The reason is cost. Automatic runs are free on a public repo;
+   on a private one they are paid per minute beyond a small monthly allowance, and a minute on a Mac costs about ten
+   times a minute on Linux. Measured 18 Nov – 6 Dec 2026: iOS 598 runs / about 2 445 minutes (it builds on every push to
+   `ios`), Android 293 / 594, everything else under 350 minutes. As a private repo that would be roughly 240 USD a month
+   (an upper estimate from wall-clock times). Going private becomes cheap only if the iOS build stops running on every
+   push — Obchody's call, not asked for.
+   *What follows from "public":* whatever is in the client code can be read by anyone, so nothing that must stay closed
+   may rely on a code or a switch inside the fragments. Such checks belong on the server (`api/`) — for Appka.
 3. No leaked keys were found in the repo; `api/` reads its secrets from the environment. The AI endpoint has an origin
    allow-list, a burst limit and usage caps; the payment webhooks check signatures; the two AI usage tables in
    `supabase/ai_usage.sql` have row level security on, server only. The other tables (licences, Battle) are not
