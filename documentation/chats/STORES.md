@@ -16,7 +16,10 @@ files on those branches level with dev.
   Store Connect (prepare for submission, manual release) with build 818 attached;
   its "What's New" (short, his pick A) is in all languages. **Sent to App Review on his "Odošli" on 6 Dec 2026 14:45
   (CET) with 818; taken back on his word at 19:50 and sent again at 20:05 with build 825 (Paintiano Beta 826: New
-  version ↻, Christmas first), released automatically after approval** (his pick). `[asc-v15-attach]` sets the release
+  version ↻, Christmas first), released automatically after approval** (his pick). At 20:45 taken back again on his
+  word; build 832 (Beta 833, Android internal 431: all six carols and paintings open the whole season) is attached,
+  release type manual until it is sent; to review only on his "Odošli". Android 428 may still be in Google's review
+  (the API cannot pull it): the next production release replaces it. `[asc-v15-attach]` sets the release
   back to manual: run `[asc-auto15]` after it.
 - **Android:** public on Google Play since 2 Dec 2026; the version name follows the iPhone's (1.5 in
   `android/app/build.gradle`). Internal testing holds 1.5 build 425 (6 Dec 2026, the same web state as iOS 818/819),
