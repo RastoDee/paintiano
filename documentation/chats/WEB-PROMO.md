@@ -41,7 +41,7 @@ Free and Pro; Free — Pro; Pro — the AI screens and the AI Pass; Pro with AI 
 card from `public/og/<piece>-<painter>.jpg` — one per built-in piece and carol × 24 painters (408 files), each a picture
 of that very painting made in the app. A new built-in piece needs its 24 cards and its line in `api/og.js`.
 
-**Counting visits.** PostHog, cookieless, EU. The line after `posthog.init` in `index.html` and `play.html` marks the
+**Counting visits.** PostHog, cookieless, EU. Every saved insight filters out internal traffic (switched on 6 Dec 2026; new ones get it by default). The line after `posthog.init` in `index.html` and `play.html` marks the
 team's own devices (`pf_internal`, see APP.md); it must survive any rewrite of the page's head. The landing hands the app
 one random id per visit (`?pv=`) so both count as one anonymous visit.
 
@@ -98,9 +98,9 @@ Names, lists and the plan itself are not in this repo.
   there after the tap: those two need his phone.
 
 ## 6. Open
-- Follow-ups to the journalists who have not answered are due on 9 Dec 2026 (drafts for his "y").
-- The insights and dashboards made in PostHog before 6 Dec 2026 still count the team's own visits: the internal-traffic
-  filter has to be switched on in each (his yes).
+- Press replies: a scheduled check runs twice a day (08:49 and 17:19 Bratislava) until 17 Dec 2026, reports in the project
+  thread "Web a promo"; on 9 Dec 2026 a one-off run proposes follow-ups to those who have not answered (drafts only on his "y").
+  hello@ is delivered to the same mailbox as rasto@.
 - The landing's media were last touched on 4–5 Dec 2026; the ✦ and fusion rules moved on 5–6 Dec. Not compared since:
   hold each against the app as it paints now and re-make what differs.
 - From the Christmas plan, not confirmed again by him: a painting as a gift, short clips through 24 Dec.
