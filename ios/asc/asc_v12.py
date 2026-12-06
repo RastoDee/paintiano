@@ -31,6 +31,7 @@ if v['attributes'].get('releaseType') != 'MANUAL':
     s, j = call('PATCH', '/v1/appStoreVersions/' + vid, {'data': {'type': 'appStoreVersions', 'id': vid, 'attributes': {'releaseType': 'MANUAL'}}}); print('release type MANUAL', s, '' if s == 200 else errs(j))
 step("what's new")
 s, j = call('GET', f'/v1/appStoreVersions/{vid}/appStoreVersionLocalizations?limit=50')
+if os.environ.get('PF_NOTES') == '0': print('  left as it is: this version\'s text is not written yet'); j = {}   # the files still hold the previous version's text
 for l in (j.get('data', []) if s == 200 else []):
     loc = l['attributes'].get('locale'); f = os.path.join(META, loc, 'release_notes.txt')
     if not os.path.exists(f): print('  ', loc, 'no text here'); continue
