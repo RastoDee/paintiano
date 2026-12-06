@@ -1,0 +1,57 @@
+# Runs by itself on every push to dev or main (and on pull requests):
+#   1. the pre-build guard + the build   (npm run build → check-paintiano.js, build-paintiano.js, vite)
+#   2. the smoke test                    (tests/smoke.mjs — the built app opens and paints)
+# A red ✖ next to a commit on GitHub means: do not put this on main.
+name: CI
+
+on:
+  push:
+    branches: [dev, main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            tests/package-lock.json
+
+      - name: Install the app
+        run: npm ci --no-audit --no-fund
+
+      - name: Check + build
+        run: npm run build
+
+      - name: Install the test browser
+        working-directory: tests
+        run: |
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - name: Smoke test
+        working-directory: tests
+        run: node smoke.mjs
+
+      - name: Keep the screenshots when it fails
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-screenshots
+          path: tests/out/
+          retention-days: 7

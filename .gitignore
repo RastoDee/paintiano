@@ -8,3 +8,5 @@ dist-ssr
 .idea
 *.log
 _work/
+tests/out/
+tests/node_modules/
