@@ -22,7 +22,8 @@ files on those branches level with dev.
   `android/app/build.gradle`). Internal testing holds 1.5 build 425 (6 Dec 2026, the same web state as iOS 818/819),
   with 1.5's What's New (`android/play/notes/<lang>.txt`; `[play-notes] [vc:N]` puts it on internal release N, and
   `prod` / `release` carry it). 1.5 (425) went to production and Google's review on his
-  "Odošli" on 6 Dec 2026; it rolls out once Google approves.
+  "Odošli" on 6 Dec 2026; on his word at 20:10 it was replaced by 1.5 (428: New version ↻, Christmas first), in review
+  now; it rolls out once Google approves.
 - `ios` and `android` are level with dev's app code (`2156ef6`).
 - To verify at the start: what is live in each store right now, and whether a review is running.
 
