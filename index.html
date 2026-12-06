@@ -42,6 +42,7 @@
     // so the landing and the app count as the same anonymous visit in the funnel
     window.PF_V=(function(){ try{ var a=new Uint8Array(12); crypto.getRandomValues(a); return Array.prototype.map.call(a,function(x){ return (x%36).toString(36); }).join(''); }catch(_){ return (Math.random().toString(36)+Math.random().toString(36)).replace(/[^a-z0-9]/g,'').slice(0,12); } })();
     posthog.init('phc_opy7KxSYp4vXsGGJBaGo4zzeCUn6hcmdWGUTxxEr2jXD',{api_host:'https://eu.i.posthog.com',persistence:'memory',autocapture:true,capture_pageview:true,person_profiles:'identified_only',bootstrap:{distinctID:window.PF_V}});
+    try{ if(localStorage.getItem('paintiano_hid_ok')==='1') posthog.register({pf_internal:true}); }catch(_){}   // a device with the app's hidden tools unlocked is the team's own: left out by PostHog's internal-traffic filter
   </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
