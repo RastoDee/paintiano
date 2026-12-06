@@ -5898,6 +5898,9 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   const _sigT = (k)=>{ const d=SIG_I18N[lang]||SIG_I18N.EN; return d[k]!==undefined ? d[k] : SIG_I18N.EN[k]; };
   // What was on screen before ✦ — tapping ✦ again (while lit) returns to it.
   const sigPrevRef = useRef(null);
+  // HIS OWN LOOK, ACROSS PIECES (6 Dec 2026, as for pictures — imgOwnRef): a picked piece always opens on its ✦; the gold painter or fusion that
+  // was on screen waits behind it and is back when ✦ is cancelled — also after several pieces on their ✦ in a row
+  const sigOwnRef = useRef(null);
   // A Fusion's rolled address. Next on a Fusion gives EVERY member a variant of its
   // own — before, only member 1 rolled and the others were derived from it, so a trio
   // reached 9 of its 504 paintings. {keys, phs} in fuseDNA's own key order; fuseDNA
@@ -5910,8 +5913,9 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   const _applySig = (s)=>{
     s = s || songSigRef.current;
     if(!s || !s.keys || !s.keys.length) return;
+    const _fu0 = fuRollRef.current;                // (kept for the way back: the fusion's own rolled variants)
     if(fuRollRef.current) _setFuRoll(null);       // a rolled crossing gives way to the signature's own variants
-    if(!sigActiveRef.current) sigPrevRef.current = { style, stage: painterStage.slice(), ph: phaseIndex|0, mode, jamOn, notesMode };
+    if(!sigActiveRef.current) sigPrevRef.current = { style, stage: painterStage.slice(), ph: phaseIndex|0, mode, jamOn, notesMode, fu: _fu0||null, xm: !!xmPalRef.current };
     sigActiveRef.current = true;                  // sync — the Setup guards run before the state effect
     _shuffleOff();
     setNotesMode(false); setStructureSeedLock(null);
@@ -5936,6 +5940,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       setStyle(p.style); setPainterStage(p.stage); setPhaseIndex(p.ph); setMode(p.mode);
       if(!p.jamOn) setJamOn(false); else if(!jamOnRef.current) setJamOn(true);
       _liteJamStyleRef.current = p.stage.length ? p.style : null;
+      if(p.xm && p.mode==='custom') _xmPalSet(true);   // … in the Christmas palette it was in
+      if(p.fu) _setFuRoll(p.fu);                        // … and the fusion in the variants it had
     } else {
       // nothing to return to: keep the artist, drop a stage that only ✦ put up
       if(!jamOnRef.current) setPainterStage(q=>q.length?[]:q);
@@ -11485,15 +11491,17 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       if(_sg && title && SIG_CURATED[title]) Object.assign(_sg, SIG_CURATED[title]);
       try{ globalThis.__PAINT_SIG_PHS = _qrPhs() || _sigPin(_sg); }catch(_){}
       const _sgMusic = sigMusicNextRef.current; sigMusicNextRef.current=false;
-      // GOLD HOLDS — also when you pick another piece (26 Nov 2026): with a gold painter or fusion on screen (you chose it) the new piece is
-      // painted in that look — its painter or fusion, variant and palette stay. Everything white (the app chose it) or a ✦:
-      // the new piece opens on its own ✦ (a gold palette stays even then)
+      // GOLD HELD — when you picked another piece (26 Nov 2026): with a gold painter or fusion on screen (you chose it) the new piece was
+      // painted in that look. 6 DEC 2026 (his word, for pictures and — "Y" — for music): A PICKED PIECE ALWAYS OPENS ON ITS OWN ✦. The gold
+      // look waits behind it (sigOwnRef) and is back when ✦ is cancelled. _keep now only tells that such a look of his was on screen.
+      // (A gold palette stays over the ✦ as before; a ♥, a link and For You's own looks open as they did.)
       const _gold = !stTakenRef.current && (jamOnRef.current ? (jamAllRef.current ? ((jamPinsRef.current||[]).length>0 || jamFixedRef.current) : (painterStageRef.current||[]).length>0)
         : (styleRef.current!=null && !/^(mosaic|notes|mosaicFamily)$/.test(styleRef.current)));
       const _ownLook = Date.now()-lookOwnLoadRef.current<15000; if(_ownLook) lookOwnLoadRef.current=0;
       const _keep = _sgMusic && _gold && !_ownLook && !basicModeRef.current && !sigActiveRef.current && !qrArtistRef.current && !favMusicRestoreRef.current;
       const _palKeep = (palGoldRef.current && !_ownLook) ? modeRef.current : null;
       if(fuRollRef.current && !_keep) _setFuRoll(null);   // a new piece opens on its own variants (a kept look keeps its fusion's)
+      const _wasSig0 = !!sigActiveRef.current;   // the piece before was on its ✦ when this one was picked
       if(sigActiveRef.current && !jamOnRef.current) setPainterStage(p=>p.length?[]:p);
       sigActiveRef.current=false; setSigActive(false); sigPrevRef.current=null;
       songSigRef.current=_sg; setSongSig(_sg); globalThis.__PAINT_SONG_SIG=_sg;
@@ -11501,7 +11509,13 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       // Lite (no poster QR): Kandinsky v0 → Mosaic → ✦ (liteOpenRef). Advanced: music files and samples open on ✦.
       setLiteIntroPiece(false);
       if(basicModeRef.current && !qrArtistRef.current && liteOpenRef.current) liteOpenRef.current(_sg);
-      else if(_sg && _sgMusic && !_keep && !favMusicRestoreRef.current && !qrArtistRef.current && applySigRef.current){ applySigRef.current(_sg); if(_palKeep) setMode(_palKeep); }   // ♥ → Open keeps the ♥'s own look, not ✦
+      else if(_sg && _sgMusic && !favMusicRestoreRef.current && !qrArtistRef.current && applySigRef.current){ applySigRef.current(_sg); if(_palKeep) setMode(_palKeep);   // ♥ → Open keeps the ♥'s own look, not ✦
+        // what ✦ gives way to when he cancels it: his own look (taken just now by _applySig, or carried from the pieces before); after a piece
+        // that was on its ✦ and nothing of his — nothing: that ✦'s painters are not a choice of his and do not come back on this piece
+        const _cp=(o)=> o ? { ...o, stage:(o.stage||[]).slice() } : null;
+        if(_keep) sigOwnRef.current=_cp(sigPrevRef.current);
+        else if(_wasSig0 && !_ownLook) sigPrevRef.current=_cp(sigOwnRef.current);
+        else sigOwnRef.current=null; }
     }catch(_){}
     { const _fr=favMusicRestoreRef.current; if(_fr){ favMusicRestoreRef.current=null; setTimeout(()=>{ try{ favApplyLookRef.current && favApplyLookRef.current(_fr); }catch(_){} }, 260); } }   // ♥ → Open: as it was kept (after the new piece's own deferred picks)
     const wi=events.map((c,i)=>({...c,idx:i}));
