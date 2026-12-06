@@ -201,3 +201,24 @@ export async function sweepGoogleVoided(days = 7) {
   }
   return { seen, results };
 }
+
+// The version on Google Play's production track for everyone (a release rolled out fully), e.g. { v: '1.5.1', vc: 431 }; null when none.
+// Read through an edit that is thrown away again: nothing at Google changes.
+export async function googleLiveVersion() {
+  const tok = await googleToken(); const H = { Authorization: `Bearer ${tok}` };
+  const e = await fetch(`${API()}/edits`, { method: 'POST', headers: H });
+  if (!e.ok) throw new Error('google: no edit ' + e.status);
+  const { id } = await e.json();
+  try {
+    const r = await fetch(`${API()}/edits/${encodeURIComponent(id)}/tracks/production`, { headers: H });
+    if (!r.ok) throw new Error('google: no production track ' + r.status);
+    const j = await r.json(); let best = null;
+    for (const x of (j.releases || [])) {
+      if (x.status !== 'completed') continue;
+      const vc = Math.max(0, ...(x.versionCodes || []).map(Number).filter(Number.isFinite));
+      const m = String(x.name || '').match(/^\s*(\d+(?:\.\d+){0,3})\b/);
+      if (m && (!best || vc > best.vc)) best = { v: m[1], vc };
+    }
+    return best;
+  } finally { fetch(`${API()}/edits/${encodeURIComponent(id)}`, { method: 'DELETE', headers: H }).catch(() => {}); }
+}
