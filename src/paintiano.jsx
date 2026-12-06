@@ -38862,12 +38862,17 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   // taps on the wordmark. Poster maker (POSTER button) stays on 4 taps.
   const [addrChip,setAddrChip]=useState(()=>{ try{ return localStorage.getItem('paintiano_addr_chip')==='1'; }catch(_){ return false; } });
   // HIDDEN TOOLS in the Studio (no wordmark taps there — its wordmark is the menu): hold “Paintiano” ~0.9 s → a small sheet.
-  // The first time on a device it asks for a code (only its hash lives here) and the device remembers; then two switches —
+  // The first time on a device it asks for a code and the device remembers; then two switches —
   // the address chip and the POSTER maker — and “Lock this device”. A plain tap on the wordmark stays the menu.
-  const PF_HID_H = 0x779f151d;
-  const _hidHash = (x)=>{ let h=0x811c9dc5; for(let i=0;i<x.length;i++){ h^=x.charCodeAt(i); h=Math.imul(h,0x01000193)>>>0; } return h>>>0; };
+  // 6 Dec 2026: the repo is public, so the code is checked on the server (api/hidden.js, the code is in the hosting's PF_HIDDEN_CODE)
+  // and nothing about it is in the app. A right code gives the device a token (paintiano_hid_tok); on start the token is asked about
+  // again, so a new code on the server locks every device that had the old one (and a hand-set paintiano_hid_ok alone opens nothing).
   const [hidOpen, setHidOpen] = useState(false);
-  const [hidOk, setHidOk] = useState(()=>{ try{ return localStorage.getItem('paintiano_hid_ok')==='1'; }catch(_){ return false; } });
+  const [hidOk, setHidOk] = useState(()=>{ try{ return localStorage.getItem('paintiano_hid_ok')==='1' && !!localStorage.getItem('paintiano_hid_tok'); }catch(_){ return false; } });
+  useEffect(()=>{ let tok=null; try{ tok=localStorage.getItem('paintiano_hid_tok'); if(localStorage.getItem('paintiano_hid_ok')==='1' && !tok) localStorage.removeItem('paintiano_hid_ok'); }catch(_){} if(!tok) return; let on=true;
+    fetch('/api/hidden',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:tok})}).then(r=>r.json()).then(d=>{ if(!on || !d || d.ok || d.reason!=='wrong') return;   // only a clear "wrong" locks: offline or not set up keeps the device as it is
+      setHidOk(false); setHidOpen(false); setAddrChip(false); setPosterMaker(false); try{ localStorage.removeItem('paintiano_hid_ok'); localStorage.removeItem('paintiano_hid_tok'); localStorage.setItem('paintiano_addr_chip','0'); localStorage.setItem('paintiano_postermaker','0'); }catch(_){} }).catch(()=>{});
+    return ()=>{ on=false; }; },[]);
   // 6 Dec 2026: a device that has the hidden tools unlocked is one of the team's own — its events carry pf_internal, and PostHog's internal-traffic filter leaves
   // them out of the statistics (locked again: counted again). The pages' own PostHog start reads the same flag (play.html, index.html).
   useEffect(()=>{ try{ if(window.posthog){ if(hidOk) window.posthog.register({pf_internal:true}); else window.posthog.unregister('pf_internal'); } }catch(_){} },[hidOk]);
@@ -38881,9 +38886,11 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     H.tm=setTimeout(()=>{ H.tm=null; H.fired=true; setHidHold(false); try{ navigator.vibrate && navigator.vibrate(15); }catch(_){} setHidCode(''); setHidOpen(true); }, 900); };
   const _hidUp = ()=>{ const H=hidHoldRef.current; if(H.tm){ clearTimeout(H.tm); H.tm=null; } setHidHold(false); };
   const _hidKey = (d)=>{ if(hidCode.length>=4) return; const n=hidCode+d; setHidCode(n); if(n.length<4) return;
-    if(_hidHash('pf-hid:'+n)===PF_HID_H){ setTimeout(()=>{ setHidOk(true); setHidCode(''); try{ localStorage.setItem('paintiano_hid_ok','1'); localStorage.removeItem('paintiano_hid_bad'); localStorage.removeItem('paintiano_hid_until'); }catch(_){} }, 160); }
-    else { setHidBad(Date.now()); let _out=false; try{ const b=(parseInt(localStorage.getItem('paintiano_hid_bad')||'0',10)||0)+1; localStorage.setItem('paintiano_hid_bad', String(b)); if(b>=5){ localStorage.setItem('paintiano_hid_until', String(Date.now()+24*3600*1000)); _out=true; } }catch(_){}
-      setTimeout(()=>{ setHidCode(''); if(_out) setHidOpen(false); }, 420); } };
+    const _no = (count)=>{ setHidBad(Date.now()); let _out=false; if(count){ try{ const b=(parseInt(localStorage.getItem('paintiano_hid_bad')||'0',10)||0)+1; localStorage.setItem('paintiano_hid_bad', String(b)); if(b>=5){ localStorage.setItem('paintiano_hid_until', String(Date.now()+24*3600*1000)); _out=true; } }catch(_){} }
+      setTimeout(()=>{ setHidCode(''); if(_out) setHidOpen(false); }, 420); };
+    fetch('/api/hidden',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:n})}).then(r=>r.json()).then(d=>{
+      if(d && d.ok && typeof d.token==='string'){ setHidOk(true); setHidCode(''); try{ localStorage.setItem('paintiano_hid_tok', d.token); localStorage.setItem('paintiano_hid_ok','1'); localStorage.removeItem('paintiano_hid_bad'); localStorage.removeItem('paintiano_hid_until'); }catch(_){} }
+      else _no(!!(d && d.reason==='wrong')); }).catch(()=>_no(false)); };   // only a wrong code counts toward the 24-hour stop; offline just shakes
   // PAINTIANO BATTLE (battle.paintiano.app): a painting you like goes to the competition — from any music, Compose or the Mic.
   // ONE switch for everyone lives in Battle (on / off, off until it is turned on): off → nothing here. The hidden sheet shows
   // its state and opens Battle's admin screen to flip it. While it is on there is a third place next to For You and Studio —
@@ -38981,7 +38988,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   const _hidChip = ()=> setAddrChip(v=>{ const nv=!v; try{ localStorage.setItem('paintiano_addr_chip', nv?'1':'0'); }catch(_){} return nv; });
   const _hidPost = ()=> setPosterMaker(v=>{ const nv=!v; try{ localStorage.setItem('paintiano_postermaker', nv?'1':'0'); }catch(_){} return nv; });
   const _hidLock = ()=>{ setHidOk(false); setHidOpen(false); setAddrChip(false); setPosterMaker(false);   // locked: the tools go off too
-    try{ localStorage.removeItem('paintiano_hid_ok'); localStorage.setItem('paintiano_addr_chip','0'); localStorage.setItem('paintiano_postermaker','0'); }catch(_){} };
+    try{ localStorage.removeItem('paintiano_hid_ok'); localStorage.removeItem('paintiano_hid_tok'); localStorage.setItem('paintiano_addr_chip','0'); localStorage.setItem('paintiano_postermaker','0'); }catch(_){} };
   // Product Hunt launch banner — discreet pill, dismiss is remembered, and the
   // whole thing self-expires at launch time (7 Oct 2026, 09:00 CEST) so no
   // cleanup release is ever needed.
