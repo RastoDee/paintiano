@@ -105,6 +105,8 @@ TestFlight in Paintiano Beta on his iPhone; on Android the internal-testing buil
   that phones on 1.5 show ↻ "New version". Steps: `PF_APP_VER = '1.5.1'` in `05-main.jsx` (dev, then main on his "y"),
   `MARKETING_VERSION` / `versionName` 1.5.1 on `ios` / `android`, web files level, TestFlight Paintiano + Beta, Android
   internal; version 1.5.1 in App Store Connect (an `[asc-v151-attach]` step like 1.5's), What's New one line in 9
-  languages shown to him first; to review only on his "Odošli". Nothing before 1.5 is released.
+  languages shown to him first; to review only on his "Odošli". **Started only on his word** (6 Dec 2026: "we must give
+  people time to download 1.5"; Android 1.5 was out that evening, iOS 1.5 still in review). If the stores stand apart
+  then, `PF_APP_VER` can become `{ios, android}` so one store's 1.5.1 does not touch the other.
 - 1.5 (iOS 818, Android 425) is in review since 6 Dec 2026. Both release by themselves once approved.
   Apple refuses the ✦ sign in What's New: write "Signature".
