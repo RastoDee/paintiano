@@ -7714,6 +7714,10 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   const [imgSigActive, setImgSigActive] = useState(false);
   useEffect(()=>{ imgSigActiveRef.current = imgSigActive; },[imgSigActive]);
   const imgSigPrevRef = useRef(null);            // what was playing before ✦ — tapping ✦ again returns to it
+  // HIS OWN PRESET, ACROSS PICTURES (6 Dec 2026, his word: "vždy, keď otvorím iný obrázok … tak tam bude hrať signatúra. Keď zruším signatúru, tak sa
+  // zapne tá predvoľba, ktorá tam bola predtým" — picture 1 on a gold Jam Beethoven × Bach, another picture picked: it plays its ✦; ✦ cancelled:
+  // the gold Jam Beethoven × Bach is back). Kept while picture after picture opens on its ✦; what he chooses anew replaces it at the next pick
+  const imgOwnRef = useRef(null);
   const imgNameRef = useRef('');                 // the picture's file name — "← image" brings it back under it (title, a hand-picked ✦)
   const favMusicRestoreRef = useRef(null);       // ♥ → Open on a Mic take: the next applyEvents paints it with the ♥'s look
   const favApplyLookRef = useRef(null);          // _favApplyLook (defined further down)
@@ -7738,7 +7742,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   const _applyImgSig = (s)=>{
     s = s || imgSigRef.current;
     if(!s || !s.keys || !s.keys.length) return;
-    if(!imgSigActiveRef.current) imgSigPrevRef.current = { comp: imgComposerRef.current, stage: composerStageRef.current.slice(), mode, crOn: crOnRef.current };
+    if(!imgSigActiveRef.current) imgSigPrevRef.current = { comp: imgComposerRef.current, stage: composerStageRef.current.slice(), mode, crOn: crOnRef.current,
+      dice: !!composerDiceRef.current, pins: (crPinsRef.current||[]).slice(), fixed: !!crFixedRef.current, form: { ...(soloFormRef.current||{k:null,v:0}) } };
     imgSigActiveRef.current = true;               // sync — the Setup guards run before the state effect
     _setImgSigPin(s);
     setComposerDice(false);
@@ -7763,11 +7768,22 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       composerStageRef.current = p.stage.slice(); setComposerStage(p.stage.slice());
       if(p.mode!==mode) setMode(p.mode);
       if(!p.crOn && crOnRef.current){ crOnRef.current=false; setCrOn(false); }
-    } else if(!crOnRef.current){
-      // nothing to return to: keep the lead, drop a stage only ✦ put up
-      composerStageRef.current = []; setComposerStage(q=>q.length?[]:q);
+      else if(p.crOn && !crOnRef.current){ crOnRef.current=true; setCrOn(true); }
+      // … as it was: the Jam's gold pins and its 📌, white or gold, the solo composer's form (6 Dec 2026)
+      if(Array.isArray(p.pins)){ crPinsRef.current=p.pins.slice(); setCrPins(p.pins.slice()); }
+      if(typeof p.fixed==='boolean' && crFixedRef.current!==p.fixed){ crFixedRef.current=p.fixed; setCrFixed(p.fixed); }
+      if(typeof p.dice==='boolean'){ composerDiceRef.current=p.dice; setComposerDice(p.dice); }
+      if(p.form && p.comp && !p.stage.length) soloFormRef.current={ ...p.form };
+    } else {
+      // nothing to return to: ✦'s composers stay, white — the picture chose them, not you (↑ then draws others); a stage only ✦ put up goes
+      if(!crOnRef.current){ composerStageRef.current = []; setComposerStage(q=>q.length?[]:q); }
+      if(!p){ composerDiceRef.current=true; setComposerDice(true); }
     }
+    const _scanWasHis = !!(p && !p.comp && !(p.stage||[]).length);   // no composer before ✦ either: Scan is what he comes back to
     _imgSigRelease();
+    // NEVER DOWN TO SCAN BY ITSELF (6 Dec 2026: "Prečo je tam scan dokonca?"): where none of the composers may stay (not in his Setup, or Pro's),
+    // the release left nobody — the bare Scan, which he had not asked for. A composer is drawn instead, white
+    if(!imgComposerRef.current && !_scanWasHis){ composerDiceRef.current=true; setComposerDice(true); setTimeout(()=>{ try{ _composerRoll(); }catch(_){} }, 0); }
     try{ window.posthog && window.posthog.capture('signature_off',{kind:'img'}); }catch(_){}
   };
   const _toggleImgSig = ()=>{
@@ -7801,7 +7817,9 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     // a stage only ✦ put up (no Jam session behind it) leaves with the latch
     if(!crOnRef.current && composerStage.length && composerStage.join('+')===rest){ composerStageRef.current=[]; setComposerStage(p=>p.length?[]:p); }
     else if(crOnRef.current && s && imgComposer===s.keys[0] && composerStage.join('+')===rest && !composerDice) setComposerDice(true);   // ✦'s jam stays on screen white: the picture chose it, not you (as a painting's ✦ fusion)
+    const _hadC = !!imgComposerRef.current;
     _imgSigRelease();
+    if(_hadC && !imgComposerRef.current){ composerDiceRef.current=true; setComposerDice(true); setTimeout(()=>{ try{ _composerRoll(); }catch(_){} }, 0); }   // never down to Scan by itself (see _imgSigOff)
   },[imgSigActive, imgComposer, composerStage, mode, composerDice, imgPlayMode, viewMode, basicMode, liteImageMode]);
   useEffect(()=>{ const a=imgSigAwayRef.current, s=imgSigRef.current; if(!a || viewMode!=='image') return; imgSigAwayRef.current=null;
     if(!imgSigActiveRef.current && s && s.keys && s.keys.join('+')===a && pixelRef.current && imgPlayMode==='scan'){ try{ _applyImgSig(); }catch(_){} } },[viewMode, imgSig]);   // eslint-disable-line react-hooks/exhaustive-deps
@@ -13211,6 +13229,11 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
             ? (_cDice ? ((crPinsRef.current||[]).length>0 || crFixedRef.current) : (composerStageRef.current||[]).length>0)
             : (!!imgComposerRef.current && !_cDice));
           const _palKeepI = (!basicModeRef.current && !_ownLook && palGoldRef.current && mode!=='custom') ? mode : null;
+          // 6 Dec 2026 — GOLD NO LONGER HOLDS OVER A PICKED PICTURE: every picked picture opens on its own ✦ (see below). What was his (a gold composer,
+          // a gold Jam) is kept — _ownNow — and comes back when he cancels ✦ (imgOwnRef: also after several pictures on their ✦ in a row)
+          const _ownNow = _goldC ? { comp:imgComposerRef.current, stage:(composerStageRef.current||[]).slice(), mode, crOn:!!crOnRef.current, dice:!!_cDice,
+              pins:(crPinsRef.current||[]).slice(), fixed:!!crFixedRef.current, form:{ ...(soloFormRef.current||{k:null,v:0}) } }
+            : ((imgSigActiveRef.current || _sigCastHeld) ? imgOwnRef.current : null);
           const _awaySig = imgSigAwayRef.current; imgSigAwayRef.current = null;
           const _wasSig = !!imgSigActiveRef.current;   // the picture was on its ✦ when this load began (a return to it comes back on ✦, below)
           if(imgSigActiveRef.current){
@@ -13241,8 +13264,9 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
             _liteImgNextIsSigRef.current = _arc; _isgOpen = !_arc;
           } else {
             _liteImgNextIsSigRef.current = false;
-            // Advanced: every picture file and sample opens on ✦ too — the mirror of music files and samples
-            if(!basicModeRef.current && _isg && !_isReturn && !_goldC) _isgOpen = true;
+            // Advanced: every picture file and sample opens on ✦ too — the mirror of music files and samples. ALWAYS (6 Dec 2026): a gold composer
+            // or Jam held the new picture till then; now it waits behind the ✦ (_ownNow)
+            if(!basicModeRef.current && _isg && !_isReturn) _isgOpen = true;
             // 5 Dec 2026: back to the same picture that was on its ✦ (out to the first screen and in again): it is on ✦ again — the return let the latch go and left
             // its composers seated as if you had chosen them (gold, no ✦; they then passed to the next picture)
             else if(!basicModeRef.current && _isg && _isReturn && !_fr && (_wasSig || _sigCastHeld || _awaySig===_isg.keys.join('+')) && _pS && _pS.keys && _pS.keys.join('+')===_isg.keys.join('+')) _isgOpen = true;   // Hear the painting too: the picture opens on its own ✦ first
@@ -13252,6 +13276,11 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
           // and let go at once: the picture opened with ✦'s composers but no ✦ (wherever your gold palette was not the one ✦ would have taken)
           if(_isgOpen && startMode && _isg.mode!==startMode) _isg.mode = startMode;
           if(_isgOpen){ try{ imgSigFnRef.current.apply(_isg); }catch(_){} }
+          // what ✦ gives way to when he cancels it: his own preset; after a picture that was on its ✦ (and no preset of his) nothing — that ✦'s
+          // composers are not a choice of his and do not come back on this picture
+          if(_isgOpen && !_fr && !_isReturn && !basicModeRef.current){ imgOwnRef.current=_ownNow;
+            if(_ownNow) imgSigPrevRef.current={ ..._ownNow, stage:_ownNow.stage.slice(), pins:_ownNow.pins.slice(), form:{ ..._ownNow.form } };
+            else if(_wasSig || _sigCastHeld) imgSigPrevRef.current=null; }
           kontraAutoRef.current = (!_fromMusic && startMode==='kontra'); // auto-kontra only on a fresh image, never when palette carried from Music
           if(startMode!==mode || (_isgOpen && _isg.mode!==startMode)) setMode(startMode);   // (after ✦: a gold palette over its own)
           pixelRef.current={nc,nr,px,lastMode:startMode,colStep:4,mosaicBands:(_mosRows|0)||null};
