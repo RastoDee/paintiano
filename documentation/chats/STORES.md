@@ -101,5 +101,10 @@ TestFlight in Paintiano Beta on his iPhone; on Android the internal-testing buil
 8. Leave the app and come back: the same painting, no sound starting by itself.
 
 ## 6. Open
+- **1.5.1, a check of the ↻ (his wish, 6 Dec 2026):** once 1.5 is out in both stores, a 1.5.1 with no new features, so
+  that phones on 1.5 show ↻ "New version". Steps: `PF_APP_VER = '1.5.1'` in `05-main.jsx` (dev, then main on his "y"),
+  `MARKETING_VERSION` / `versionName` 1.5.1 on `ios` / `android`, web files level, TestFlight Paintiano + Beta, Android
+  internal; version 1.5.1 in App Store Connect (an `[asc-v151-attach]` step like 1.5's), What's New one line in 9
+  languages shown to him first; to review only on his "Odošli". Nothing before 1.5 is released.
 - 1.5 (iOS 818, Android 425) is in review since 6 Dec 2026. Both release by themselves once approved.
   Apple refuses the ✦ sign in What's New: write "Signature".
