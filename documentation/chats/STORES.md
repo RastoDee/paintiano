@@ -11,12 +11,12 @@ files on those branches level with dev.
 ## 2. State today
 - **iOS:** "Paintiano: Music to Painting" is in the App Store worldwide, the EU included (since 30 Nov 2026), mainland China
   excluded on purpose. Version 1.4.4 was approved on 5 Dec 2026. The Christmas version is **1.5** (it was 1.4.5 until
-  6 Dec 2026, never sent to review): Paintiano 1.5 build 812 and Paintiano Beta 1.5 build 813 went to TestFlight on
-  6 Dec 2026 (with the hidden tools' code checked on the server; earlier 1.5: 808/809). Version 1.5 exists in App Store
-  Connect (prepare for submission, manual release) with build 812 attached;
+  6 Dec 2026, never sent to review): Paintiano 1.5 build 818 and Paintiano Beta 1.5 build 819 went to TestFlight on
+  6 Dec 2026 (web state of main `96fec5d`, the mended carols; earlier 1.5: 808/809, 812/813). Version 1.5 exists in App
+  Store Connect (prepare for submission, manual release) with build 818 attached;
   its "What's New" (short, his pick A) is in all languages. Not sent to review.
 - **Android:** public on Google Play since 2 Dec 2026; the version name follows the iPhone's (1.5 in
-  `android/app/build.gradle`). Internal testing holds 1.5 build 422 (6 Dec 2026, the same web state as iOS 812/813),
+  `android/app/build.gradle`). Internal testing holds 1.5 build 425 (6 Dec 2026, the same web state as iOS 818/819),
   with 1.5's What's New (`android/play/notes/<lang>.txt`; `[play-notes] [vc:N]` puts it on internal release N, and
   `prod` / `release` carry it). Production still holds 1.4.4 (397).
 - `ios` and `android` are level with dev's app code (`2156ef6`).
