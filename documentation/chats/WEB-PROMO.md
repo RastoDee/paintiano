@@ -1,6 +1,7 @@
 # Web a promo — handover (6 Dec 2026)
 
-Written by the Appka chat from the owner's recorded decisions. The first Web a promo chat completes sections 3 and 5.
+Written by the Appka chat from the owner's recorded decisions; sections 3, 5 and 6 were filled on 6 Dec 2026 from the
+code and from the press work — what could not be known from there is named as such.
 Business matters (prices, press contacts, campaign plans) are not in this public repo: they are in the owner's Claude memory.
 
 ## 1. What this chat owns
@@ -16,8 +17,37 @@ app-link pages (`paintiano.app/c/<code>`), reels and social posts, the book. Not
   Christmas pictures inside the app remain, until 26 Dec.
 
 ## 3. How it works
-To be written: where the landing's media come from and how they are re-made from the current app, how the pages are
-localized, how a Short is recorded from the app.
+
+**Pages.** `index.html` (the landing, one file with its styles and script), `concept.html`, and under `public/`:
+`pricing.html`, `privacy.html`, `terms.html`, `refunds.html`, `press/` (the press page and its downloads), `c/` (the
+app-link page behind `paintiano.app/c/<code>`). Routes are in `vercel.json` (`/play` → the app, `/concept`, `/press`,
+`/c/:code`, the book's short links `/k/…`).
+
+**Languages.** The landing's texts are keys on the elements (`data-i18n`, `data-i18n-html`) filled from one dictionary in
+the page's script, nine languages (the opening's English text also stands in the HTML itself). A new text = a new key in all nine.
+
+**Media** are under `public/landing/` (the current page uses `public/landing/n/`): for every screen a short video
+(`.mp4`) with a still (`.webp`) and, where it sounds, its music (`.mp3`) — `bb-sig` and `bb-fu-hp` (the Bumble-Bee's
+Signature and a fusion), `keys`, `scream`, `ai-tokyo`, `ai-pearl`, the painter stills `t-<painter><n>.webp`, the wall
+pictures `trio-*-room.webp`, the book covers `book-<LANG>.webp`. They are recordings of the real app, so a change to a
+painter, a fusion or the Bumble-Bee's Signature makes them out of date — that is what "state of the art relative to the
+app" means in practice. *How exactly they were recorded is not written down* (it was done in an earlier chat): write the
+recipe here the next time one is re-made.
+
+**Who sees what.** The landing reads the visitor's licence from the browser and shows only what is relevant: new visitor —
+Free and Pro; Free — Pro; Pro — the AI screens and the AI Pass; Pro with AI — the opening, the stores, the end.
+
+**Link previews.** A shared painting link (`/play?piece=…&artist=…`) is answered for crawlers only by `api/og.js` with a
+card from `public/og/<piece>-<painter>.jpg` — one per built-in piece and carol × 24 painters (408 files), each a picture
+of that very painting made in the app. A new built-in piece needs its 24 cards and its line in `api/og.js`.
+
+**Counting visits.** PostHog, cookieless, EU. The line after `posthog.init` in `index.html` and `play.html` marks the
+team's own devices (`pf_internal`, see APP.md); it must survive any rewrite of the page's head. The landing hands the app
+one random id per visit (`?pv=`) so both count as one anonymous visit.
+
+**Press.** The outreach lives in his mailbox under one label; replies are checked twice a day until mid-December and
+summarised for him with a proposed answer. Nothing is sent without his "y"; a Pro code for a journalist is sent by him.
+Names, lists and the plan itself are not in this repo.
 
 ## 4. Decisions (his rules as they stand)
 
@@ -55,7 +85,24 @@ localized, how a Short is recorded from the app.
 - "Kniha 3.0": the Slovak master first, the other eight languages only after his OK.
 
 ## 5. How to test
-To be written: the landing on a phone with sound on and off, in a browser known as Free, Pro and Pro with AI.
+- Build and serve `dist/`, open `/` as a phone (390 × 844, touch). The CI smoke test only checks that the landing and the
+  Concept page open — everything below is by hand or by a script of your own.
+- **Sound off (as it loads):** nothing moves. **"▶ Pusti hudbu":** the Bumble-Bee plays once on the app's piano, the
+  paintings paint with it, at the end everything stands finished. Switch the sound off mid-way: painting goes on in silence.
+- Switch painters while it plays: painting continues from where the music is. Tap the keys on the keys screen: it paints.
+- Scroll the whole strip: no snapping, no black gaps, no card cut at the screen's edge.
+- **Three visitors:** no licence, a Pro licence, a Pro licence with an AI pass (seed `paintiano_license_v1` before load) —
+  each sees only its own screens (see section 3).
+- All nine languages: no empty text, no key showing, no line breaking the layout (German and French are the long ones).
+- Headless Chrome does not tell whether a video really shows its first frame on an iPhone, or whether the sound starts
+  there after the tap: those two need his phone.
 
 ## 6. Open
-To be written by the first chat of this area.
+- Follow-ups to the journalists who have not answered are due on 9 Dec 2026 (drafts for his "y").
+- The insights and dashboards made in PostHog before 6 Dec 2026 still count the team's own visits: the internal-traffic
+  filter has to be switched on in each (his yes).
+- The landing's media were last touched on 4–5 Dec 2026; the ✦ and fusion rules moved on 5–6 Dec. Not compared since:
+  hold each against the app as it paints now and re-make what differs.
+- From the Christmas plan, not confirmed again by him: a painting as a gift, short clips through 24 Dec.
+- The recording recipe for the landing's media and for a Short (section 3) is still to be written down.
+

@@ -11,13 +11,22 @@ files on those branches level with dev.
 ## 2. State today
 - **iOS:** "Paintiano: Music to Painting" is in the App Store worldwide, the EU included (since 30 Nov 2026), mainland China
   excluded on purpose. Version 1.4.4 was approved on 5 Dec 2026. The project stands at **1.4.5**: Paintiano and Paintiano
-  Beta were uploaded to TestFlight on 6 Dec 2026 from web state `2156ef6`. 1.4.5 has not been sent to review.
-- **Android:** public on Google Play since 2 Dec 2026; the version name follows the iPhone's.
+  Beta were uploaded to TestFlight on 6 Dec 2026 from web state `2156ef6` (builds 805 and 806; several earlier 1.4.5
+  builds went up the same day). 1.4.5 has not been sent to review.
+- **Android:** public on Google Play since 2 Dec 2026; the version name follows the iPhone's (1.4.5 in
+  `android/app/build.gradle`). Internal testing holds 1.4.5 build 415, uploaded on the morning of 6 Dec 2026 — **older
+  than the web state above** (before the ✦ swipe rules of that day): upload again before he tests or before a review.
 - `ios` and `android` are level with dev's app code (`2156ef6`).
 - To verify at the start: what is live in each store right now, and whether a review is running.
 
 ## 3. How it works
-- The apps are the web app in a Capacitor shell; the iOS app starts on `dist/play.html`. The store apps have the Studio only.
+- The apps are the web app in a Capacitor shell. `scripts/ios-web.mjs` (run after `npm run build`; `PF_NATIVE=android` for
+  Android) makes the bundle the app ships: `dist/` with `play.html` as its start page `index.html`, and a small script put
+  into its head that sets `window.__PF_NATIVE` (`'ios'` / `'android'`) and sends `/api/…` calls to paintiano.app through
+  the native HTTP plugin. The store apps have the Studio only.
+- **The slim bundle:** the same script leaves out what only the website needs — the service worker, the landing page and
+  its media, the link-preview cards (`og/`), the book, the showcase, mockups, demo, the press kit, the pricing page.
+  A new web-only folder under `public/` must be added to that list, or the app grows by its size.
 - `ios` / `android` keep their own `package*.json`, `vercel.json`, `capacitor.config.json`, `.gitignore`, `scripts/`, workflows.
 - **Paintiano Beta** (`app.paintiano.beta`) is a second app for test builds, so the real Paintiano on his iPhone stays on the
   store version. Both get every TestFlight build, always the same code.
@@ -26,7 +35,21 @@ files on those branches level with dev.
   for the first upload before starting the second. A commit marked `[metadata]` sends the store texts (`ios/fastlane/metadata`).
 - Android workflow (on `android`): a push builds a debug APK; Google Play actions run only on commits marked `[aab]`,
   `[play-…]` (`android/play/play.py`). Read the workflow's header before using one.
-- To be written: the purchases (Apple, Google), how a web licence key is entered in the apps, the slim bundle.
+- **Purchases** (`07-pro.jsx`, from `PF_IOS` / `PF_AND` on): inside a store app nothing is sold through Paddle. Two
+  products, the same ids in both stores: `app.paintiano.pro` (bought once) and `app.paintiano.aipass12m` (12 months of AI,
+  bought again for a further year; on Google it is used up after each purchase so it can be bought again). "Pro AI" is the
+  two bought one after the other. The plugin is `NativePurchases`. The store's transaction ids / purchase tokens go to
+  `/api/apple` or `/api/google`, which check them at the store and answer with the licence key — from there the app works
+  with the key exactly as on the web. Prices on the paywall are the store's own (`_pfIosPrices`).
+- "Restore purchases" reports everything the store account holds and gets the key back (new phone, reinstall). A payment
+  still pending on Google is not a purchase yet; Restore picks it up once paid.
+- **Refunds:** Apple's own refund sheet through the app's `PfRefund` plugin (Apple decides); a purchase taken back reaches
+  the server by `api/apple-webhook.js` (App Store Server Notifications) and `api/google-voided.js` (daily cron) and
+  switches the licence off — both look the purchase up at the store again and believe nothing in the call itself.
+- **A key bought on the web** can be entered in the apps as on the web (the paywall's "I have a key" view); `/api/validate`
+  answers the same way everywhere. Only the book's "I have a code" link is hidden on the iPhone.
+- **Numbers:** iOS build number and Android versionCode are the workflow's run number, so they only ever grow; the version
+  name is set by hand on both branches together.
 
 ## 4. Decisions (his rules as they stand)
 - **Nothing goes to a store review without his word.** His word is "Odošli". Raising a version, preparing texts and uploading
@@ -46,7 +69,18 @@ files on those branches level with dev.
 - Android: he tests by hand on his own phone or an emulator, not only through Google's automated tests.
 
 ## 5. How to test
-TestFlight in Paintiano Beta on his iPhone; the Android debug APK or the `[emu]` run. To be written: his short phone checklist.
+TestFlight in Paintiano Beta on his iPhone; on Android the internal-testing build from Google Play (an empty commit on
+`android` marked `[aab] [play-upload]`), the debug APK, or the `[emu]` run (screenshots of the app in an emulator).
+
+**His short phone round** (proposed 6 Dec 2026 from what he has been checking — he has not confirmed the list):
+1. Open the app: the first screen paints, a tap starts For You **with sound**.
+2. ↑ a few times in For You, then a tap on the title: the same painting stands in the Studio and keeps playing.
+3. Studio › Music: pick a piece — it opens on its ✦ Signature and plays by itself. The same with a picture.
+4. In the season: the Christmas tile, a carol, a Christmas picture; Share › Greeting to the end card.
+5. Sound: a loud piece on the phone's speaker — no crackle; silent switch on and off.
+6. Share › Video saves and plays in Photos; Save puts the painting into Photos.
+7. The paywall opens with the store's own prices; "Restore purchases" answers. (No real purchase is needed for a round.)
+8. Leave the app and come back: the same painting, no sound starting by itself.
 
 ## 6. Open
 - 1.4.5 (iOS and Android): to review only on his "Odošli", with "What's New" for what changed since 1.4.4 (the Christmas

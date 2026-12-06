@@ -13,6 +13,10 @@ Maliari), not the store shells (Obchody), not Battle's own repo.
   Beta were uploaded from that state (version 1.4.5).
 - Waiting for his eyes on the iPhone (headless Chrome cannot tell): the Greeting video's end card ("Krásne sviatky") on
   iOS; his own photo opening on its ✦; the three-way switch; the swipes on a ✦ in Free; how O Tannenbaum sounds.
+- Waiting for his ears: the six carols on the phone's speaker (no distortion at the loud places); the hand-set Signatures
+  of the Christmas pictures (Johansen, Hiroshige, Gauguin, Botticelli) — they were set by reasoning, not by listening.
+- Reported by him on 5 Dec 2026 and **not reproduced**: a picked Christmas picture "does not start playing by itself —
+  sometimes yes, sometimes no". The ✦ part of that report is fixed; the autoplay part is open (see Open).
 
 ## 3. How it works
 
@@ -26,6 +30,36 @@ on), `jamAll` + `jamPins` + `jamFixed` (the draw, the gold pins, the 📌 lock),
 `_imgSigOff()`, `_imgSigRelease()` (unseats composers who are locked or not in his Setup). Composers: `imgComposer`,
 `composerStage`, `crOn` (Jam session), `crPins`, `crFixed`, `composerDice` (true = white, drawn).
 
+**The Signature tables (`05-main.jsx`).** `SIG_CURATED` — one line per built-in piece and carol:
+`{keys:[painters], ph, phs:[each painter's variant], mode:<palette>, fs:'A'|'E'|'G', rv:7, sd:0}` (`fs`: A Collage,
+E Synthesis, G Genesis; `rv` the fusion rules' version; `sd` the seed). `ISIG_CURATED` — one line per built-in picture, by
+its title: `{keys:[composers], fms:[each composer's form, 0 or 1], fs, mode}`; in a Synthesis the first composer is the
+ground (the accompaniment), the second the tune. A user's picture gets its ✦ from `_isig5Rank` (pixels only).
+The covers in the Music sheet (`public/studio/p<i>.webp`) are pictures of the eleven pieces' Signatures:
+`check-paintiano.js` refuses a build whose `SIG_CURATED` line differs from `sig-covers.json` — re-make the cover, then
+`node check-paintiano.js --covers-made`. The carols' covers (p11–p16) and the first screen's carol pictures
+(`x11`–`x16.webp`) are not guarded: re-make them by hand when a carol's ✦ changes. Picture covers are `c<i>.webp`.
+
+**The picture's ✦ latch — two traps that cost a day (5 Dec 2026).** (1) The latch lets go when composer, stage, form, palette
+or play mode differ from the ✦. He keeps a **gold palette** (`paintiano_pal_gold=1`), so a ✦ whose palette is not his was
+let go the moment it was put on — on his phone only, never in a clean test profile. Since then a gold palette kept over a ✦
+counts as the ✦'s palette (in `loadImage`, before `_applyImgSig`). (2) The cast of the picture before must not be read as
+"his gold composers": `_sigCastHeld` in `loadImage` recognises a stage that is only the previous ✦'s cast and clears it.
+`imgSigAwayRef` remembers a ✦ left by changing the view (Music ↔ Image) so that coming back puts it on again.
+
+**The carols (`03-i18n.jsx`, `XMAS_B64_*`).** Real-time MIDI (960 ticks a second, no tempo map), written by a generator
+— not edited by hand. Each carol has a style of its own: Silent Night a nocturne, Jingle Bells a rag, We Wish You baroque,
+O Tannenbaum a salon waltz, Deck the Halls an étude, Joy to the World a hymn. Two limits found by measuring: nothing under
+A2 except a last chord, and the summed level in the app's piano stays under full scale (about 0.75 at the loudest place) —
+the first versions distorted on the phone. What is left of the generator is on his PC in `_work\xmas\` (the six `.mid`
+files as in the app, their notes as JSON, the last arrangement script); the core script and the piano emulator used for
+measuring were lost with a sandbox and are rebuilt when a carol is next changed.
+
+**Internal traffic.** A device with the hidden tools unlocked (the "Paintiano" wordmark held about a second, then the code:
+`paintiano_hid_ok=1`) sends `pf_internal:true` with every PostHog event — registered in `play.html` and `index.html`
+right after `posthog.init`, and in `05-main.jsx` when the tools are unlocked. The PostHog project's internal-traffic filter
+leaves those events, `vercel.app` and `localhost` out, and is on by default in new insights.
+
 **Free has no Ensemble.** `ensembleActive` is false, so `jamOn` / `crOn` never turn on. A ✦ with several painters still
 paints as a fusion: the stage is up with no Fusion behind it. That state is the source of most Signature bugs — check
 every change in Free.
@@ -34,8 +68,12 @@ every change in Free.
 `_variantBack` (← →, through `varHistRef`; pictures: `_jamVarStep`). `_stLookNow()` / `_stLookApply()` save and restore a
 whole look; `_stHoldOk()` decides which earlier looks ↓ may return to.
 
-**Season.** `play.html` sets `window.__pfXm = {on, c}` in its head script (on from 1 to 26 December; `c` = which of the six
-carols, counted in `localStorage.pf_xm_n`). The carols are built-in pieces 11–16. The Greeting ("Pozdrav") video is in
+**Season.** `pfXmasSeason()` (`03-i18n.jsx`) is true from 1 to 26 December. `play.html` sets `window.__pfXm = {on, c}` in
+its head script (`c` = which of the six carols, counted in `localStorage.pf_xm_n`). The carols are built-in pieces 11–16
+(`PF_XMAS_PIECES`), the Christmas pictures sample pictures 11–16 (`PF_XMAS_IMGS`); the piece of the day and today's three
+are drawn only from the first eleven (`PF_CORE_PIECES`, `PF_CORE_IMGS`). `_dayOf()` gives the first three one day and the
+other three the next (`xmasPieces`, `xmasImages`), the same on dev and on the live site. `PF_XMAS_LOOKS` holds the
+paintings he picked for each carol's opening (always painted with seed 0), `PF_XMAS_PAL` the Christmas palette. The Greeting ("Pozdrav") video is in
 `05-main.jsx` (`PF_XMAS_TAIL`, `PF_HI_*`, `_vidStart`, `_vidStop`, `_pfWkRec` for the iOS recorder).
 
 ## 4. Decisions (his rules as they stand on 6 Dec 2026)
@@ -118,11 +156,23 @@ Superseded rules are left out. When he decides something new, change the line he
   keeps its ✦'s palette; in the Studio the palette is free.
 - The Greeting video runs about 25 seconds; the card comes after the last chord is struck. A change to a carol must not
   forget its Greeting.
+- The carols: "advanced and varied", each in its own style, none sounding like another.
+- The Christmas pictures: Christmas, not winter postcards — and not sport (skaters were dropped). A little religious is
+  welcome when it is half hidden, "like the cross among Friedrich's firs" — not an explicit Nativity in every picture.
+  No Russian painting for now. The six: La Tour (SK "Novorodeniatko"), Friedrich, Johansen, Hiroshige, Gauguin's
+  Christmas Night, Botticelli.
+- A picture's Jam must not swing between very calm and very fast passages: when two composers alternate like that as a
+  Collage, make it a Synthesis (Johansen).
 
 ## 5. How to test
 
 - Build, `npx vite preview --port 4173`, drive it with Playwright as a phone (390×844, touch). Seed `localStorage` before
   load: `paintiano_license_v1` for Pro, nothing for Free; `paintiano_step=3` skips the first steps; `pf_xm_n` fixes the carol.
+  Also `paintiano_onboarded`, `paintiano_tour_seen`, `paintiano_swiped_up` (no first-run hints) and `paintiano_lang=SK`.
+- **Test in his state, not only a clean one:** `paintiano_pal_gold=1` (he holds a gold palette), a painting already in the
+  Studio, a ✦ on the picture before. Two Signature bugs showed only that way.
+- Only three carols and three Christmas pictures are offered a day. To reach the other three, set the browser's clock one
+  day on (Playwright `page.clock`), not a link parameter — and for him: they come by themselves the next day.
 - A second throwaway build with test hooks (`window.__T` exposing state and the swipe handlers) answers "what state is it
   in" far faster than reading the title. The hook and helper scripts are on his PC in `_work\app-tools\` (not yet in the repo).
 - Always run: Free and Pro × a piece taken from For You, a piece picked in the Studio, a picture picked in the Studio.
@@ -138,6 +188,10 @@ Superseded rules are left out. When he decides something new, change the line he
 
 - His iPhone checks listed in "State today".
 - After 26 December the season must switch itself off — look at the first screen and the tiles on the 27th.
+- Autoplay of a picked Christmas picture (his report, see State today): try it on a real iPhone state — sound unlocked or
+  not, coming from For You or from the home card — before calling it done.
+- PostHog: it was not checked on live data that `pf_internal` events are really left out; the insights and dashboards
+  made before 6 Dec 2026 do not have the internal-traffic filter switched on (his yes is needed to change them).
 - The old "✦'s painters one by one" tour (`sigTourRef`) can no longer be reached. Removing it needs his yes.
 - Free: after a ✦ fusion that stayed, picking another piece and switching its ✦ off returns the first painter alone.
 - The test helpers should move from the PC archive into `tests/` (with Poistky), so every chat has them.

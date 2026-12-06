@@ -1,6 +1,6 @@
 # Maliari — handover (6 Dec 2026)
 
-Written by the Appka chat from the owner's recorded decisions. The first Maliari chat completes sections 3 and 5 from the code.
+Written by the Appka chat from the owner's recorded decisions; section 3 was filled from the code on 6 Dec 2026.
 
 ## 1. What this chat owns
 The 24 painters and how they paint: variants, the "listens" (Počúva) variants, how a fusion is drawn (Collage, Synthesis,
@@ -18,8 +18,47 @@ Not the Studio's controls (Appka).
   some Haring variants could use the older kind of figure from his early fusions.
 
 ## 3. How it works
-To be written from the code: where a painter's variants live in `02-draw.jsx`, `ARTIST_DNA`, `ARTIST_VARIANT_N`, `fuseDNA`
-and the fusion addresses, how a mockup or voting page is rendered, how a sample cover in `public/studio/` is re-rendered.
+
+**Keys.** A painter is a key in the code, and some keys are not the painter's name: `gold` Klimt, `pop` Haring, `spiral`
+af Klint, `wave` Riley, `bulge` Vasarely, `arcs` Stella, `bloom` Sam Francis, `thomas` Alma Thomas, `raffel` RafFel; the
+rest are plain (`picasso`, `matisse`, `pollock`, `kusama`, `miro`, `mondrian`, `bauhaus`, `kandinsky`, `rothko`,
+`mitchell`, `monet`, `hokusai`, `lichtenstein`, `klee`, `delaunay`). The list is `ALL_ARTIST_KEYS` in `05-main.jsx`
+(its first entry, `mosaicFamily`, is the Mosaic, not a painter).
+
+**One painter = one function** in `02-draw.jsx`: `draw<Name>Overlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode,
+phaseIndex)`. `chords` is the piece, `lim` how much of it has been played (the painting grows with it), `gc(midi, velocity)`
+gives a tone's colour in the current palette, `mode` is the palette, `phaseIndex` the variant, `sessionSeed` the piece's
+seed (a hash of its notes — the same piece always gives the same painting). Near the top of each function a comment headed
+`VARIANT` lists the variants in order; the variant is picked as `phaseIndex % _capN(n)` (sometimes through a small order
+table). **The "listens" variant** ("What it heard") is as a rule variant 0 — read the painter's `VARIANT` comment, do not
+assume. `_capN` is how Free gets fewer variants.
+
+**The number of variants** is `ARTIST_VARIANT_N` (7 or 8 per painter). It must match the painter's own `_capN(n)`; the
+paintings guard, the poster links and the fusions all read it.
+
+**Fusions.** `ARTIST_DNA` reduces every painter to about twelve genes (ground, marks, size, edge, opacity, layout, outline,
+tone, wobble, lines, layers, density); `ARTIST_VARIANTS` overrides them per variant, in the same order as the solo
+variants (`ARTIST_VARIANTS_R3`: what a variant lends a crossing). `fuseDNA(keys, ph)` crosses the cast into one genome;
+`drawFusionOverlay(…, keys)` paints it, by the style letter `fs`:
+- **A = Collage** → `_fuCollage6`: cut-outs from each member's own painting of the piece, laid on the first one's;
+- **E = Synthesis** → `_fuSynth5`: one hand, built on the first fusion engine;
+- **G = Genesis** → `_fgPaint`: a new painter of the parents' best genes (form, hand, composition, colour).
+`rv` is the version of the fusion rules (`_FU_RV_NOW` = 7). **Old versions stay in the code on purpose:** a saved
+favourite, a poster's QR code and a hung Signature carry their own `rv` and must repaint exactly — never delete an old
+rule set to tidy up.
+Which variant each guest plays: `_fuVariantOf` (a hash of the first painter's variant, the guest's key and slot), unless
+an exact address pins it: `globalThis.__PAINT_FU_PHS` (↑ / ← → on a fusion, a favourite) or `__PAINT_SIG_PHS` (a hung
+Signature, a poster). The style comes from the same address, else from Settings › Ensemble (`__PAINT_FU_STYLE`).
+
+**A painting's address** (what a poster's QR code opens, and what every test and render uses):
+`/play.html?piece=<key>&artist=<key>&v=<variant>` and for a fusion `&with=<key>.<variant>,<key>.<variant>&fs=A|E|G&r=<rv>
+&sd=<seed>`; `&p=` palette, `&t=` tone. The same address paints the same picture every time. On arrival the finished
+painting stands on the screen as one `<img>` with a `data:` source — that is the image to take for a sheet or a cover.
+
+**Pictures under `public/studio/`:** `p<i>.webp` the built-in pieces' covers (their ✦ Signatures; guarded by
+`sig-covers.json`, see APP.md), `c<i>.webp` the picture covers, `s<i>.webp` the showcase paintings, `x11`–`x16.webp` the
+carols' Signatures for the first screen, `first.webp` / `home.webp` the first screen. A cover is this very painting taken
+from the app at its address and saved as WebP (the eleven: 264 × 352) — never drawn another way.
 
 ## 4. Decisions (his rules as they stand)
 
@@ -72,7 +111,18 @@ and the fusion addresses, how a mockup or voting page is rendered, how a sample 
   out, Hokusai not as a featured picture; a showcase fusion is a beautiful Synthesis rather than a Collage.
 
 ## 5. How to test
-`tests/paintings.mjs` for regressions. To be written: the mockup / voting page recipe, the 7-song sheet.
+- `tests/paintings.mjs` for regressions (solo painters only — fusions and Signatures are not covered yet).
+- **A sheet for his pick** (variants, Signature candidates): build, serve `dist/`, open each painting's address headlessly
+  (phone size), take the `<img>`, lay the pictures out in one numbered JPG ("1a, 1b … 6c") and send it in the chat — he
+  answers with the numbers. Keep it readable on a phone: at most about twelve pictures a sheet.
+- **Candidates for a ✦ are new fusions, not templates:** draw the casts, variants and styles at random over the whole
+  space (the last round: 198 fusions for three carols, the best few of each shown), and give every piece a different
+  cast and a different look. Re-using the casts already hung on other pieces was rejected ("you repaint what you already
+  made — there are millions of combinations").
+- A fusion change is checked on a fixed set before and after (Genesis was tuned on 11 pieces × 12 casts on 30 Nov 2026).
+- Not written down by anyone yet: the yes / no voting page for old against new variants and the "7-song sheet". The
+  scripts that made the sheets lived in a cloud sandbox and were lost on 6 Dec 2026; the next ones go to `_work\` on his PC
+  the day they are written.
 
 ## 6. Open
 See "State today".

@@ -33,10 +33,17 @@ names into it.
     The shuffle is "zamiešanie / Shuffle", never dice. The pin 📌 means a pinned cast, the lock 🔒 means Pro only.
 11. **Secrets:** never ask for or accept the Supabase secret key, a database password or the Google client secret. Passwords and
     verification codes are typed by him.
-12. **Working files must not live only in a cloud sandbox.** What is not in the repo goes to his PC under `_work\` (git-ignored).
+12. **Working files must not live only in a cloud sandbox.** What is not in the repo goes to his PC under `_work\` (git-ignored),
+    the moment it is made: a cloud sandbox is replaced without warning (overnight, mid-task) and everything outside the repo
+    goes with it. After such a loss: clone again, `npm ci`, and say plainly what could not be recovered.
 13. **A bug reported with a screenshot:** read the state from the screenshot, find the code path, reproduce it headlessly, fix,
     verify, then ask "OK main?". Ask him only when it cannot be found.
 14. **Say what was not verified.** Headless Chrome is not an iPhone: name what still needs his eyes or ears.
+15. **Only what may be shipped.** Music: public-domain tunes in arrangements written for Paintiano — never a MIDI file or an
+    arrangement taken from another site. Pictures: public-domain paintings only (Wikimedia Commons scans), never a living or
+    protected artist's work. Nothing paid or unpublished (the book's full text, press material under embargo) goes into the repo.
+16. **On his PC and in his accounts:** no file is deleted, nothing is downloaded and no message is sent in his name without
+    his yes. When he stops a running step, stop and wait for his next word.
 
 ## The code
 
@@ -78,17 +85,19 @@ npx vite preview --port 4173     serve dist/ for headless tests
    needs its approved picture renewed in the same push.
 3. Write the changed source files to his PC folder (`paintiano-pwa` on his Desktop) so the PC stays level with dev.
    If his PC cannot be reached from your session, say so in your last message — then the repo is the only copy, so
-   nothing may stay outside it.
-4. Bring `ios` and `android` level: on each branch `git checkout <dev sha> -- play.html src/paintiano.jsx src/paintiano/…`
-   (plus changed `public/` files), commit "Web app brought in level with dev again (…)", push. Those branches keep their own
+   nothing may stay outside it. (The PC bridge refuses `.github/`; that folder arrives there with a `git pull`.)
+4. Bring `ios` and `android` level: on each branch `git checkout <dev sha> -- play.html index.html src/paintiano.jsx
+   src/paintiano/…` (plus changed `public/`, `api/` and `README.md` files; never `src/paintianoRef.jsx`), commit
+   "Web app brought in level with dev again (…)", push. Those branches keep their own
    `package*.json`, `vercel.json`, `capacitor.config.json`, `.gitignore`, `scripts/`, workflows. Do not push there while a
    TestFlight upload is running.
 5. Ask "OK main? (y/n)". On yes: check `origin/main` is an ancestor of dev, then `git push -f origin <sha>:refs/heads/main`.
    Vercel deploys main to paintiano.app; confirm the production deployment succeeded.
 6. TestFlight only when he asks: `gh workflow run ios.yml --ref ios -f upload=true -f beta=false` (Paintiano), wait until it is
    done, then the same with `-f beta=true` (Paintiano Beta). One after the other: the workflow cancels a run in progress.
-   Both apps always get the same build. Android: a push builds a debug APK; anything for Google Play needs a marked commit
-   (see the `android` branch workflow) and his word.
+   Both apps always get the same build; the build number is the workflow's run number. Android: a push builds a debug APK;
+   anything for Google Play needs a marked commit (see the `android` branch workflow) and his word — the TestFlight of
+   Android is an empty commit marked `[aab] [play-upload]` (signed bundle to internal testing, versionCode = run number).
 
 ## Commits
 
