@@ -5,7 +5,8 @@ here, and stays inside its files. The rules common to all are in `/CLAUDE.md`.
 
 | Chat | Area | Mostly touches | Handover |
 |---|---|---|---|
-| **Appka** | Studio, For You, first screen, ✦ Signature, Solo / Fusion / Jam, pictures and composers, share and video, seasons (Christmas), Guide and Concept texts, app texts | `src/paintiano/05-main.jsx`, `04-songs.jsx`, `03-i18n.jsx`, `play.html` | `APP.md` |
+| **Rozcestník** | the chat above the others: he says a problem, a question or a task, it says which chat it belongs to and hands him the message for it. Changes no code. A chat with no area named is the Rozcestník | nothing | `ROUTER.md` |
+| **Appka** | Studio, For You, first screen, ✦ Signature, Solo / Fusion / Jam, pictures and composers, sound and the piano, share and video, seasons (Christmas), Guide and Concept texts, app texts, the paywall, licences and refunds | `src/paintiano/05-main.jsx`, `04-songs.jsx`, `03-i18n.jsx`, `01-core-head.jsx`, `07-pro.jsx`, `play.html`, `api/` | `APP.md` |
 | **Maliari** | painter variants, the "listens" variants, how fusions are drawn, sample and showcase paintings | `src/paintiano/02-draw.jsx`, `public/studio/` | `PAINTERS.md` |
 | **Obchody** | iOS and Android apps: Capacitor shells, TestFlight, App Store and Google Play, in-app purchases, store texts and screenshots | branches `ios`, `android` | `STORES.md` |
 | **Battle** | Paintiano Battle (battle.paintiano.app, its own repo) and the Battle tab inside Paintiano | repo `paintoff`; the Battle parts of `05-main.jsx` | `BATTLE.md` |
@@ -21,7 +22,7 @@ here, and stays inside its files. The rules common to all are in `/CLAUDE.md`.
   A TestFlight upload is started by the chat he asks, after checking that no other upload is running.
 - **A decision of his is written down the same day** in the area's handover file ("Decisions"), in his words where possible.
 - **A chat that gets long** (slow, forgetful) is closed: update the handover file, and the next chat of the same area starts
-  from it. A new chat's first message can be just the area's name.
+  from it. A new chat's first message can be just the area's name; with no area named, the chat is the Rozcestník.
 
 ## The shape of a handover file
 

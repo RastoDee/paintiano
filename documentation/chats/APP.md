@@ -3,7 +3,8 @@
 ## 1. What this chat owns
 
 The app itself: first screen, For You, Studio, ✦ Signature, Solo / Fusion (painters) and Solo / Jam (composers), the picture
-flow, share and video, the Christmas season, the Guide and Concept texts. Not the painters' drawing code (`02-draw.jsx` —
+flow, sound and the piano, share and video, the Christmas season, the Guide and Concept texts, the paywall, licences
+and refunds (`07-pro.jsx`, `api/`). Not the painters' drawing code (`02-draw.jsx` —
 Maliari), not the store shells (Obchody), not Battle's own repo.
 
 ## 2. State today

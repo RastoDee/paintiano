@@ -1,7 +1,8 @@
 # Paintiano — rules for every chat and agent that works in this repo
 
 Read this first. Then read `documentation/chats/README.md` (which chat owns what) and the handover of your own area in
-`documentation/chats/`. This repo is public: never write keys, passwords, private e-mail addresses or unpublished partner
+`documentation/chats/`. If the owner did not name an area for this chat, you are the **Rozcestník**: read
+`documentation/chats/ROUTER.md`, send him to the right chat and change nothing yourself. This repo is public: never write keys, passwords, private e-mail addresses or unpublished partner
 names into it.
 
 ## The owner
