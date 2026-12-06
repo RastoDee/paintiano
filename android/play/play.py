@@ -20,6 +20,9 @@ def _ver():
     try: return re.search(r'versionName\s+"([^"]+)"', open(os.path.join(HERE, '..', 'app', 'build.gradle')).read()).group(1)
     except Exception: return '1.0'
 VER = _ver()
+def NOTES():
+    # What's New of this version (android/play/notes/<language>.txt), shown with the release on every track
+    return [{'language': os.path.basename(f)[:-4], 'text': open(f, encoding='utf-8').read().strip()} for f in sorted(glob.glob(os.path.join(HERE, 'notes', '*.txt')))]
 
 def token():
     sa = json.loads(os.environ['GOOGLE_PLAY_SA_JSON']); now = int(time.time())
@@ -89,7 +92,7 @@ def upload(path):
     for status in ([os.environ['PF_RELEASE_STATUS']] if os.environ.get('PF_RELEASE_STATUS') else ['completed', 'draft']):
         step('edit'); s, j = call('POST', API + '/edits', {}); must(s, j, 'edit'); eid = j['id']
         step('bundle'); s, j = call('POST', f'{UP}/edits/{eid}/bundles?uploadType=media', raw=data, ctype='application/octet-stream'); must(s, j, 'bundle'); vc = j['versionCode']; print('versionCode', vc)
-        step('internal track, ' + status); s, j = call('PUT', f'{API}/edits/{eid}/tracks/internal', {'track': 'internal', 'releases': [{'name': f"{VER} ({vc})", 'versionCodes': [str(vc)], 'status': status}]})
+        step('internal track, ' + status); s, j = call('PUT', f'{API}/edits/{eid}/tracks/internal', {'track': 'internal', 'releases': [{'name': f"{VER} ({vc})", 'versionCodes': [str(vc)], 'status': status, 'releaseNotes': NOTES()}]})
         print('track', s, '' if s == 200 else json.dumps(j)[:300])
         if s != 200: continue
         step('commit'); s, j = call('POST', f'{API}/edits/{eid}:commit'); print('commit', s, '' if s == 200 else json.dumps(j)[:300])
@@ -132,13 +135,24 @@ def prod(vc):
     # sending is a separate step ("send") that is taken only on the owner's word
     step('edit'); s, j = call('POST', API + '/edits', {}); must(s, j, 'edit'); eid = j['id']
     step('countries of production'); s, j = call('GET', f'{API}/edits/{eid}/countryAvailability/production'); print(s, json.dumps(j)[:400])
-    step('production release'); s, j = call('PUT', f'{API}/edits/{eid}/tracks/production', {'track': 'production', 'releases': [{'name': f'{VER} ({vc})', 'versionCodes': [str(vc)], 'status': 'completed'}]})
+    step('production release'); s, j = call('PUT', f'{API}/edits/{eid}/tracks/production', {'track': 'production', 'releases': [{'name': f'{VER} ({vc})', 'versionCodes': [str(vc)], 'status': 'completed', 'releaseNotes': NOTES()}]})
     print('production', s, '' if s == 200 else json.dumps(j)[:500])
     if s != 200: call('DELETE', f'{API}/edits/{eid}'); sys.exit(2)
     step('validate'); s, j = call('POST', f'{API}/edits/{eid}:validate'); print('validate', s, '' if s == 200 else json.dumps(j)[:600])
     step('commit, not sent for review'); s, j = call('POST', f'{API}/edits/{eid}:commit?changesNotSentForReview=true'); print('commit', s, '' if s == 200 else json.dumps(j)[:600])
     if s == 200: print('PREPARED: production has', vc, '- not sent to review'); return
     call('DELETE', f'{API}/edits/{eid}'); print('NOT PREPARED (nothing was sent)'); sys.exit(2)
+
+def notes(vc):
+    # What's New (android/play/notes) put on the internal testing release VC; nothing goes to review
+    step('edit'); s, j = call('POST', API + '/edits', {}); must(s, j, 'edit'); eid = j['id']
+    n = NOTES(); print('languages', [x['language'] for x in n])
+    step('internal track'); s, j = call('PUT', f'{API}/edits/{eid}/tracks/internal', {'track': 'internal', 'releases': [{'name': f'{VER} ({vc})', 'versionCodes': [str(vc)], 'status': 'completed', 'releaseNotes': n}]})
+    print('track', s, '' if s == 200 else json.dumps(j)[:500])
+    if s != 200: call('DELETE', f'{API}/edits/{eid}'); sys.exit(2)
+    step('commit'); s, j = call('POST', f'{API}/edits/{eid}:commit'); print('commit', s, '' if s == 200 else json.dumps(j)[:500])
+    if s == 200: print('committed: internal testing', vc, "has What's New"); return
+    call('DELETE', f'{API}/edits/{eid}'); sys.exit(2)
 
 def send():
     # all changes prepared earlier go to Google's review (an empty edit committed without changesNotSentForReview)
@@ -162,7 +176,7 @@ def release(vc):
     # the bundle already in the library → production, rolled out to everyone once Google approves it;
     # this app's changes go to Google's review at once on commit, so this runs only on the owner's word
     step('edit'); s, j = call('POST', API + '/edits', {}); must(s, j, 'edit'); eid = j['id']
-    step('production release'); s, j = call('PUT', f'{API}/edits/{eid}/tracks/production', {'track': 'production', 'releases': [{'name': f'{VER} ({vc})', 'versionCodes': [str(vc)], 'status': 'completed'}]})
+    step('production release'); s, j = call('PUT', f'{API}/edits/{eid}/tracks/production', {'track': 'production', 'releases': [{'name': f'{VER} ({vc})', 'versionCodes': [str(vc)], 'status': 'completed', 'releaseNotes': NOTES()}]})
     print('production', s, '' if s == 200 else json.dumps(j)[:500])
     if s != 200: call('DELETE', f'{API}/edits/{eid}'); sys.exit(2)
     step('validate'); s, j = call('POST', f'{API}/edits/{eid}:validate'); print('validate', s, '' if s == 200 else json.dumps(j)[:600])
@@ -225,6 +239,7 @@ if __name__ == '__main__':
     elif m == 'diag': diag()
     elif m == 'closed': closed(sys.argv[2])
     elif m == 'prod': prod(sys.argv[2])
+    elif m == 'notes': notes(sys.argv[2])
     elif m == 'send': send()
     elif m == 'probe': probe(sys.argv[2])
     elif m == 'release': release(sys.argv[2])

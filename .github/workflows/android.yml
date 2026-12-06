@@ -2,6 +2,7 @@
 #   • every push to the `android` branch: a debug APK (installable by hand, no secrets) as an artifact
 #   • a commit marked [aab]: the signed release bundle for Google Play (.aab) as an artifact
 #   • a commit marked [play-check] / [play-listing]: Google Play Console through its API (android/play/play.py); [play-upload] with [aab]: the bundle goes to internal testing
+#   • [play-notes] [vc:N]: What's New (android/play/notes) put on internal testing release N
 #   • [play-prod]: build 342 prepared in production, not sent to review; [play-send]: prepared changes sent to Google's review (only on the owner's word)
 #   • a commit marked [emu]: the APK is also started in an emulator and screenshots of it are kept as an artifact
 name: Android
@@ -17,7 +18,7 @@ concurrency:
 
 jobs:
   play:
-    if: ${{ contains(github.event.head_commit.message, '[play-check]') || contains(github.event.head_commit.message, '[play-listing]') || contains(github.event.head_commit.message, '[play-diag]') || contains(github.event.head_commit.message, '[play-closed]') || contains(github.event.head_commit.message, '[play-prod]') || contains(github.event.head_commit.message, '[play-send]') || contains(github.event.head_commit.message, '[play-probe]') || contains(github.event.head_commit.message, '[play-release]') || contains(github.event.head_commit.message, '[play-shots]') }}
+    if: ${{ contains(github.event.head_commit.message, '[play-check]') || contains(github.event.head_commit.message, '[play-listing]') || contains(github.event.head_commit.message, '[play-diag]') || contains(github.event.head_commit.message, '[play-closed]') || contains(github.event.head_commit.message, '[play-prod]') || contains(github.event.head_commit.message, '[play-send]') || contains(github.event.head_commit.message, '[play-probe]') || contains(github.event.head_commit.message, '[play-release]') || contains(github.event.head_commit.message, '[play-shots]') || contains(github.event.head_commit.message, '[play-notes]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -35,12 +36,13 @@ jobs:
           if echo "$MSG" | grep -q "\[play-send\]"; then python3 android/play/play.py send; fi
           if echo "$MSG" | grep -q "\[play-probe\]"; then python3 android/play/play.py probe 342; exit 0; fi
           if echo "$MSG" | grep -q "\[play-release\]"; then VC=$(echo "$MSG" | grep -o "\[vc:[0-9]*\]" | tr -dc 0-9); [ -n "$VC" ] || { echo "no [vc:N] in the commit message"; exit 1; }; python3 android/play/play.py release "$VC"; fi
+          if echo "$MSG" | grep -q "\[play-notes\]"; then VC=$(echo "$MSG" | grep -o "\[vc:[0-9]*\]" | tr -dc 0-9); [ -n "$VC" ] || { echo "no [vc:N] in the commit message"; exit 1; }; python3 android/play/play.py notes "$VC"; fi
           if echo "$MSG" | grep -q "\[play-shots\]"; then python3 android/play/play.py shots; fi
           if echo "$MSG" | grep -q "\[play-prices-dry\]"; then python3 android/play/play.py prices; fi
           if echo "$MSG" | grep -q "\[play-prices-go\]"; then python3 android/play/play.py prices go; fi
           python3 android/play/play.py check
   build:
-    if: ${{ !contains(github.event.head_commit.message, '[play-check]') && !contains(github.event.head_commit.message, '[play-listing]') && !contains(github.event.head_commit.message, '[play-diag]') && !contains(github.event.head_commit.message, '[play-closed]') && !contains(github.event.head_commit.message, '[play-prod]') && !contains(github.event.head_commit.message, '[play-send]') && !contains(github.event.head_commit.message, '[play-probe]') && !contains(github.event.head_commit.message, '[play-release]') && !contains(github.event.head_commit.message, '[play-shots]') }}
+    if: ${{ !contains(github.event.head_commit.message, '[play-check]') && !contains(github.event.head_commit.message, '[play-listing]') && !contains(github.event.head_commit.message, '[play-diag]') && !contains(github.event.head_commit.message, '[play-closed]') && !contains(github.event.head_commit.message, '[play-prod]') && !contains(github.event.head_commit.message, '[play-send]') && !contains(github.event.head_commit.message, '[play-probe]') && !contains(github.event.head_commit.message, '[play-release]') && !contains(github.event.head_commit.message, '[play-shots]') && !contains(github.event.head_commit.message, '[play-notes]') }}
     runs-on: ubuntu-latest
     permissions: { contents: write }
     timeout-minutes: 45
