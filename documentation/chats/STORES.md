@@ -14,11 +14,13 @@ files on those branches level with dev.
   6 Dec 2026, never sent to review): Paintiano 1.5 build 818 and Paintiano Beta 1.5 build 819 went to TestFlight on
   6 Dec 2026 (web state of main `96fec5d`, the mended carols; earlier 1.5: 808/809, 812/813). Version 1.5 exists in App
   Store Connect (prepare for submission, manual release) with build 818 attached;
-  its "What's New" (short, his pick A) is in all languages. Not sent to review.
+  its "What's New" (short, his pick A) is in all languages. **Sent to App Review on his "Odošli" on 6 Dec 2026 14:45
+  (CET), manual release** (`[asc-auto15]` switches it to release after approval).
 - **Android:** public on Google Play since 2 Dec 2026; the version name follows the iPhone's (1.5 in
   `android/app/build.gradle`). Internal testing holds 1.5 build 425 (6 Dec 2026, the same web state as iOS 818/819),
   with 1.5's What's New (`android/play/notes/<lang>.txt`; `[play-notes] [vc:N]` puts it on internal release N, and
-  `prod` / `release` carry it). Production still holds 1.4.4 (397).
+  `prod` / `release` carry it). 1.5 (425) went to production and Google's review on his
+  "Odošli" on 6 Dec 2026; it rolls out once Google approves.
 - `ios` and `android` are level with dev's app code (`2156ef6`).
 - To verify at the start: what is live in each store right now, and whether a review is running.
 
@@ -89,5 +91,5 @@ TestFlight in Paintiano Beta on his iPhone; on Android the internal-testing buil
 8. Leave the app and come back: the same painting, no sound starting by itself.
 
 ## 6. Open
-- 1.5 (iOS and Android): to review only on his "Odošli". What's New is in place on both. On iOS
-  `[asc] [asc-v15-attach] [build:N]` attaches a newer build. Apple refuses the ✦ sign in What's New: write "Signature".
+- 1.5 (iOS 818, Android 425) is in review since 6 Dec 2026. iOS waits for a manual release unless he wants it automatic.
+  Apple refuses the ✦ sign in What's New: write "Signature".
