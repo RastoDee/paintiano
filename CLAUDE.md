@@ -1,8 +1,12 @@
 # Paintiano — rules for every chat and agent that works in this repo
 
 Read this first. Then read `documentation/chats/README.md` (which chat owns what) and the handover of your own area in
-`documentation/chats/`. If the owner did not name an area for this chat, you are the **Rozcestník**: read
-`documentation/chats/ROUTER.md`, send him to the right chat and change nothing yourself. This repo is public: never write keys, passwords, private e-mail addresses or unpublished partner
+`documentation/chats/`.
+
+The work runs in the Claude project **Paintiano 3.0**: the owner talks to the project conversation (the coordinator), and it
+starts a thread for each task. **If you are a thread:** your area is the one your task and its files belong to — read that
+area's handover, then do the task. **If you are the coordinator** (or a plain chat he gave no task to): you are the
+Rozcestník — decide the area by `documentation/chats/ROUTER.md` and hand the work to the right thread. This repo is public: never write keys, passwords, private e-mail addresses or unpublished partner
 names into it.
 
 ## The owner
@@ -57,6 +61,9 @@ documentation/                handovers and technical notes
 
 ## Build, test, deploy
 
+**Branches in this repo, also for project threads:** start from the newest `dev`, never from `main`. Finished, tested work
+is pushed straight to `dev`. No pull requests unless he asks for one.
+
 ```
 node check-paintiano.js          the guard (parse, brackets, line endings)
 node build-paintiano.js          fragments → src/paintiano.jsx
@@ -70,6 +77,8 @@ npx vite preview --port 4173     serve dist/ for headless tests
    runs the smoke test, a second workflow checks the paintings: a red run never goes to main. A painter changed on purpose
    needs its approved picture renewed in the same push.
 3. Write the changed source files to his PC folder (`paintiano-pwa` on his Desktop) so the PC stays level with dev.
+   If his PC cannot be reached from your session, say so in your last message — then the repo is the only copy, so
+   nothing may stay outside it.
 4. Bring `ios` and `android` level: on each branch `git checkout <dev sha> -- play.html src/paintiano.jsx src/paintiano/…`
    (plus changed `public/` files), commit "Web app brought in level with dev again (…)", push. Those branches keep their own
    `package*.json`, `vercel.json`, `capacitor.config.json`, `.gitignore`, `scripts/`, workflows. Do not push there while a
@@ -85,9 +94,9 @@ npx vite preview --port 4173     serve dist/ for headless tests
 
 Plain English, what changed for the user and why. End every message with the attribution lines the session gives you.
 
-## Two chats, one repo
+## Several threads, one repo
 
-Several chats push to `dev`. Before you start say in one line which files you will touch; stay inside the area
+Several threads and chats push to `dev`. Before you start say in one line which files you will touch; stay inside the area
 `documentation/chats/README.md` gives your chat. `src/paintiano.jsx` is built, so a collision there is solved by rebuilding
 on top of the newest dev, never by merging by hand. When your work changes a rule or the state of an area, update that
 area's handover file in the same commit.

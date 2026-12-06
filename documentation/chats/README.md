@@ -1,11 +1,13 @@
-# The chats — who owns what
+# The areas — who owns what
 
-Paintiano is developed in several chats of the Claude project **Paintiano 3.0**. Each chat has one area, one handover file
-here, and stays inside its files. The rules common to all are in `/CLAUDE.md`.
+Paintiano is developed in the Claude project **Paintiano 3.0**: the owner talks to the project conversation (the
+coordinator), which starts a thread for each task. Every task belongs to one of the areas below; each area has one
+handover file here, and a thread stays inside its area's files. "Chat" below means a thread of that area (or an
+ordinary chat he opened for it). The rules common to all are in `/CLAUDE.md`.
 
 | Chat | Area | Mostly touches | Handover |
 |---|---|---|---|
-| **Rozcestník** | the chat above the others: he says a problem, a question or a task, it says which chat it belongs to and hands him the message for it. Changes no code. A chat with no area named is the Rozcestník | nothing | `ROUTER.md` |
+| **Rozcestník** | the project conversation (the coordinator): he says a problem, a question or a task, it decides the area and starts or reuses that area's thread. Changes no code itself | nothing | `ROUTER.md` |
 | **Appka** | Studio, For You, first screen, ✦ Signature, Solo / Fusion / Jam, pictures and composers, sound and the piano, share and video, seasons (Christmas), Guide and Concept texts, app texts, the paywall, licences and refunds | `src/paintiano/05-main.jsx`, `04-songs.jsx`, `03-i18n.jsx`, `01-core-head.jsx`, `07-pro.jsx`, `play.html`, `api/` | `APP.md` |
 | **Maliari** | painter variants, the "listens" variants, how fusions are drawn, sample and showcase paintings | `src/paintiano/02-draw.jsx`, `public/studio/` | `PAINTERS.md` |
 | **Obchody** | iOS and Android apps: Capacitor shells, TestFlight, App Store and Google Play, in-app purchases, store texts and screenshots | branches `ios`, `android` | `STORES.md` |
@@ -22,7 +24,7 @@ here, and stays inside its files. The rules common to all are in `/CLAUDE.md`.
   A TestFlight upload is started by the chat he asks, after checking that no other upload is running.
 - **A decision of his is written down the same day** in the area's handover file ("Decisions"), in his words where possible.
 - **A chat that gets long** (slow, forgetful) is closed: update the handover file, and the next chat of the same area starts
-  from it. A new chat's first message can be just the area's name; with no area named, the chat is the Rozcestník.
+  from it. The coordinator then starts a fresh thread for that area.
 
 ## The shape of a handover file
 
