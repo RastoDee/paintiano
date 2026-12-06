@@ -7083,6 +7083,9 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   const _hidHash = (x)=>{ let h=0x811c9dc5; for(let i=0;i<x.length;i++){ h^=x.charCodeAt(i); h=Math.imul(h,0x01000193)>>>0; } return h>>>0; };
   const [hidOpen, setHidOpen] = useState(false);
   const [hidOk, setHidOk] = useState(()=>{ try{ return localStorage.getItem('paintiano_hid_ok')==='1'; }catch(_){ return false; } });
+  // 6 Dec 2026: a device that has the hidden tools unlocked is one of the team's own — its events carry pf_internal, and PostHog's internal-traffic filter leaves
+  // them out of the statistics (locked again: counted again). The pages' own PostHog start reads the same flag (play.html, index.html).
+  useEffect(()=>{ try{ if(window.posthog){ if(hidOk) window.posthog.register({pf_internal:true}); else window.posthog.unregister('pf_internal'); } }catch(_){} },[hidOk]);
   const [hidCode, setHidCode] = useState('');
   const [hidBad, setHidBad] = useState(0);
   const [hidHold, setHidHold] = useState(false);

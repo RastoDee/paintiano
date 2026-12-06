@@ -90,6 +90,7 @@
     // visit in the funnel. Nothing is stored; the parameter is dropped from the address bar.
     var _pfV=null; try{ var _u=new URL(location.href), _q=_u.searchParams.get('pv'); if(_q && /^[A-Za-z0-9-]{8,64}$/.test(_q)) _pfV=_q; if(_u.searchParams.has('pv')){ _u.searchParams.delete('pv'); history.replaceState(history.state,'',_u.pathname+_u.search+_u.hash); } }catch(_){}
     posthog.init('phc_opy7KxSYp4vXsGGJBaGo4zzeCUn6hcmdWGUTxxEr2jXD',_pfV ? {api_host:'https://eu.i.posthog.com',persistence:'memory',autocapture:true,capture_pageview:true,person_profiles:'identified_only',bootstrap:{distinctID:_pfV}} : {api_host:'https://eu.i.posthog.com',persistence:'memory',autocapture:true,capture_pageview:true,person_profiles:'identified_only'});
+    try{ if(localStorage.getItem('paintiano_hid_ok')==='1') posthog.register({pf_internal:true}); }catch(_){}   // a device with the app's hidden tools unlocked is the team's own: left out by PostHog's internal-traffic filter
   </script>
   <!-- the boot intro (28 Nov 2026): the wordmark on the dark while the app's script is on its way (a first visit on a slow
        connection would otherwise sit on a black screen). When the app is here, the wordmark flies to its place in the app's
