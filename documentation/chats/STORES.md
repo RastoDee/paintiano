@@ -69,6 +69,8 @@ files on those branches level with dev.
 - Store pictures: the painting edge to edge with the caption on it; App Preview videos in 9 languages; calm, nothing choppy.
 - Android: he tests by hand on his own phone or an emulator, not only through Google's automated tests.
 - 6 Dec 2026: the Christmas version is called **1.5** (not 1.4.5), in the App Store and on Google Play alike.
+- 6 Dec 2026, "What's New": short, a few lines on what people can do — "people care about what it does, not technical
+  things". No fixes, switches or internals listed.
 
 ## 5. How to test
 TestFlight in Paintiano Beta on his iPhone; on Android the internal-testing build from Google Play (an empty commit on
