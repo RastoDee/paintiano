@@ -5929,8 +5929,15 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     try{ window.posthog && window.posthog.capture('signature_apply',{n:s.keys.length,lead:s.keys[0]}); }catch(_){}
   };
   const _stTakenClrRef = useRef(null);
-  const _sigOff = ()=>{
-    if(!sigActiveRef.current) return;
+  // A ✦'S FUSION STAYS WITHOUT THE ENSEMBLE TOO (6 Dec 2026, his word: "keď už dovoľujeme signatúru namaľovať aj vo fúzii, tak by sa mala dať
+  // swipovať smerom hore aj v iných farbách" — and ← → as in Pro). Free (and Pro with Fusion off in Setup) has no Ensemble behind a ✦'s
+  // fusion; until now anything that let the ✦ go took its guests down with it, so the first ↑ or ← left the first painter alone. Now the
+  // cast stays while only its colours (↑, a palette) or its variants (← →) change — the ✦ goes out, the switch shows Fusion. It comes down
+  // when he picks a painter, taps Solo, or anything else takes over (a draw, Compose, the microphone, a picture, another piece).
+  const _sigCastUp = ()=>{ const g=songSigRef.current; return !!(g && g.keys && g.keys.length>1 && style===g.keys[0] && painterStage.join('+')===g.keys.slice(1).join('+')); };
+  const _sigOff = (held)=>{
+    const _was = !!sigActiveRef.current;
+    if(!_was && !held) return;
     sigActiveRef.current = false; setSigActive(false);
     const p = sigPrevRef.current; sigPrevRef.current = null;
     const liveSig = songSigRef.current;
@@ -5949,7 +5956,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       // nothing to return to: keep the artist, drop a stage that only ✦ put up
       if(!jamOnRef.current) setPainterStage(q=>q.length?[]:q);
     }
-    try{ window.posthog && window.posthog.capture('signature_off'); }catch(_){}
+    if(_was){ try{ window.posthog && window.posthog.capture('signature_off'); }catch(_){} }
   };
   const _toggleSig = ()=>{ if(working||anim) return; try{ if(_stTakenClrRef.current) _stTakenClrRef.current(); }catch(_){} if(sigActiveRef.current) _sigOff(); else if(chords.length){ _applySig(); _stepNote('sig'); } };
   // An empty canvas has no song to sign: ✦ is inactive there, and a lit ✦ goes
@@ -5964,8 +5971,10 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       && !randomMode && !composeMode && !micPainting && !micListening && viewMode!=='image' && !fuRoll;
     if(ok) return;
     sigActiveRef.current = false; setSigActive(false);
-    // a Free fusion stage has no Ensemble behind it — take it down with the latch
-    if(!jamOnRef.current && painterStage.length && painterStage.join('+')===rest) setPainterStage(p=>p.length?[]:p);
+    // a fusion stage with no Ensemble behind it (Free) comes down with the latch — unless only its colours or its variants changed
+    // (↑, a palette, ← →): then the ✦'s painters stay, see _sigCastUp
+    const _stay = !!s && style===s.keys[0] && !randomMode && !composeMode && !micPainting && !micListening && viewMode!=='image';
+    if(!jamOnRef.current && painterStage.length && painterStage.join('+')===rest && !_stay) setPainterStage(p=>p.length?[]:p);
   },[sigActive, style, painterStage, phaseIndex, mode, randomMode, composeMode, micPainting, micListening, viewMode, fuRoll]);
   // chip taps while JAM / C&R is on: add · remove · (first slot) promote the next
   // The stage holds only EXPLICIT members: slot 1 = the selected artist (if
@@ -6085,7 +6094,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   // Never the same painting twice in a row.
   const _fuRollAll = (keys, keep)=>{
     const ks=_fuKeys(keys); if(ks.length<2) return false;
-    const free = proStatus==='free' && !sigActiveRef.current;
+    const free = proStatus==='free' && !sigActiveRef.current && !(!jamOnRef.current && _sigCastUp());
     const cur=_fusionAddr(ks, (phaseIndexRef.current|0)); const curS=cur ? cur.phs.join(',') : '';
     let phs=null;
     for(let t=0;t<8;t++){
@@ -6540,7 +6549,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       if(imgSigActiveRef.current){ if(d<0) return false;
         const S=globalThis.__IMG_SIG, px=pixelRef.current && pixelRef.current.px; if(!px || !S || !S.keys || S.keys.join()!==ks.join()) return false;
         const sig=ks.join(), h=_jamHash(ks, px)>>>0, st=_fsNorm(S.fs || (J && J.style));
-        imgSigActiveRef.current=false; setImgSigActive(false); _setImgSigPin(null); imgSigPrevRef.current=null; _imgSigRelease();
+        imgSigActiveRef.current=false; setImgSigActive(false); _setImgSigPin(null); imgSigPrevRef.current=null; if(crOnRef.current) _imgSigRelease();   // (no Jam session behind it — Free: the ✦'s composers all stay, see the latch)
         if(crOnRef.current) setComposerDice(true);   // ✦'s composers stay, white — the picture chose them, not you (↑ then draws a new jam, as for the painters)
         globalThis.__JAM_STYLE_PIN=null; globalThis.__JAM_VAR={ sig, h, v:1 };   // its style drawn anew among the Setup's, as for the painters
         { const H=jamVarHistRef.current; H.key=sig+'|'+h; H.st=[{ v:0, md:mode, st, sig:true }]; H.fw=[]; }
@@ -7823,6 +7832,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     // with ✦'s composers seated but no ✦ (and they passed to the next picture as if you had chosen them)
     imgSigAwayRef.current = (!!s && imgComposer===s.keys[0] && composerStage.join('+')===rest && mode===s.mode && !composerDice && imgPlayMode==='scan') ? s.keys.join('+') : null;
     imgSigActiveRef.current = false; setImgSigActive(false); _setImgSigPin(null); imgSigPrevRef.current = null;
+    // … unless only the colours changed (↑, a palette): then the picture's composers stay, the locked ones too — as the painters of a piece's ✦ (_sigCastUp)
+    if(!crOnRef.current && composerStage.length && !!s && imgComposer===s.keys[0] && composerStage.join('+')===rest && !composerDice && imgPlayMode==='scan') return;
     // a stage only ✦ put up (no Jam session behind it) leaves with the latch
     if(!crOnRef.current && composerStage.length && composerStage.join('+')===rest){ composerStageRef.current=[]; setComposerStage(p=>p.length?[]:p); }
     else if(crOnRef.current && s && imgComposer===s.keys[0] && composerStage.join('+')===rest && !composerDice) setComposerDice(true);   // ✦'s jam stays on screen white: the picture chose it, not you (as a painting's ✦ fusion)
@@ -18252,6 +18263,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       if(imgSigActiveRef.current) return true;   // the picture's own ✦: not a choice of yours
       const mem=[L.comp].concat(L.stage||[]).filter(Boolean);
       if(crOnRef.current){ const pins=(crPinsRef.current||[]).filter(Boolean); if(!pins.length) return true; if(!L.cr || pins.some(k=>!mem.includes(k))) return false; return !(crFixedRef.current && mem.length!==pins.length); }
+      if(!crOnRef.current && imgComposerRef.current && composerStageRef.current.length) return mem.join('+')===[imgComposerRef.current].concat(composerStageRef.current).join('+');   // a ✦'s Jam that stayed (Free): its own looks, the ✦ among them
       if(imgComposerRef.current && !composerDice) return L.comp===imgComposerRef.current && !(L.stage||[]).length && !L.cr && !L.sig;   // a gold composer in Solo
       return true; }
     const ok=(k)=>k && k!=='mosaic' && k!=='notes', mem=[L.st].concat(L.sg||[]).filter(ok);
@@ -18259,6 +18271,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     if(stTakenRef.current || sigActiveRef.current) return true;   // not chosen: the piece's own ✦, or a look still to be taken
     const pins=(jamPinsRef.current||[]).filter(ok);
     if(jamOn){ if(!pins.length) return true; if(!L.jo || pins.some(k=>!mem.includes(k))) return false; return !(jamFixedRef.current && mem.length!==pins.length); }
+    if(!jamOn && style && style!=='notes' && painterStage.length) return mem.join('+')===[style].concat(painterStage).filter(ok).join('+');   // a ✦'s fusion that stayed (Free): its own looks, the ✦ among them
     if(style && style!=='notes' && _artMode!==2) return L.st===style && !(L.sg||[]).length && !L.jo && !L.sig;
     return true; };
   // q: quiet — a finger drags the painting (no slide, no buzz, no name: they come when it lands). True = it changed.
@@ -18319,6 +18332,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
           else if(_mixC==='solo'){ if(crOn) _stCrSolo(); setComposerDice(true);   // nobody gold: a new composer, drawn
             setTimeout(()=>{ const go=()=>{ try{ composerRollRef.current && composerRollRef.current(); }catch(_){} }; if(playingRef.current) _imgDip(go); else go(); }, 60); rolled = true; }
           else if(crOn && crFixedRef.current){ rolled = !palGoldRef.current && _fuRollPal(true)===true; }   // a pinned Jam: ↑ brings a new palette (← → its variants), as a pinned Fusion
+          else if(!crOn && imgSigActiveRef.current && composerStageRef.current.length){ rolled = !palGoldRef.current && _fuRollPal(true)===true; }   // a picture's ✦ Jam with no Jam session behind it (Free): its composers stay — ↑ brings its colours only (← → its variants), as a pinned Jam
           else if(!_soloKept){
             const _sigCast = imgSigActiveRef.current;
             const _sgK = (_sigCast && imgSigRef.current) ? (imgSigRef.current.keys||[]).filter(Boolean) : [];   // the ✦'s own composers
@@ -18391,6 +18405,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
           jamPinsRef.current=pins; setJamPins(pins); if(!jamAll) setJamAll(true);
           // a locked fusion (📌) is held like a gold solo: ↑ brings colours only (below), ← → its variants (Nov 2026; before ↑ rolled the variants too)
           if(!(jamFixedRef.current && jamAll && pins.length>1)){ nextRollInProgressRef.current = true; setTimeout(()=>{ nextRollInProgressRef.current = false; }, 600); _jamAllRoll(); rolled = true; } }
+        else if(style!==null && style!=='notes' && painterStage.length){   // a fusion with no Ensemble behind it (Free: the ✦ put it up, _sigCastUp): it stays — ↑ brings its colours only (below), ← → its variants, as a locked fusion in Pro
+        }
         else if(stTakenRef.current){   // a surprise kept with ↓: its painter(s) were never chosen (white) — ↑ goes on as in the surprises: someone else from your set
           stTakenRef.current=false; setStTaken(false);
           if(sigActiveRef.current){ sigPrevRef.current=null; _sigOff(); }
@@ -22229,7 +22245,12 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                 {!studioFs && (<span className="pf-inspired-label" style={{flex:1,textAlign:'center',fontStyle:'italic',fontWeight:400,letterSpacing:'.22em',color:'rgba(201,168,76,.6)',userSelect:'none'}}>{_fsStripLabel('comp', t('inspiredByTitle'))}</span>)}
                 {/* the Studio: one Solo | Fusion switch, as for the painters (↑ on the painting is the composers' 🔀) */}
                 {studioFs && _rollable && (ensembleActive || proStatus==='free') && (<div className="pf-tray-ctl">{(()=>{   // the composers: the same two switches as the painters
-                  const _fr=proStatus==='free', mix=false, sOn=!crOn, fOn=!_fr && crOn;
+                  const _hdC=!crOn && !imgSigActive && !!imgComposer && composerStage.length>0;   // a ✦'s Jam that stayed after the ✦ went out (no Jam session behind it — Free)
+                  const _fr=proStatus==='free', mix=false, sOn=!crOn && !_hdC, fOn=!_fr && crOn;
+                  const _hdSoloC=()=>{ const st=[imgComposerRef.current, ...composerStageRef.current].filter(Boolean), k=st.find(_cOk) || null;   // the first of them who may play alone (Free: not a locked one); none: a composer is drawn
+                    composerStageRef.current=[]; setComposerStage([]);
+                    if(k){ _lastComposerRef.current=k; imgComposerRef.current=k; setImgComposer(k); composerDiceRef.current=false; setComposerDice(false); }
+                    else { imgComposerRef.current=null; setImgComposer(null); composerDiceRef.current=true; setComposerDice(true); setTimeout(()=>{ try{ _composerRoll(); }catch(_){} }, 0); } };
                   // … the same three-way switch for a picture's ✦ (see the painters')
                   const _sgOnC=()=>!!imgSigActiveRef.current && !!imgSig;
                   const _sgSoloC=()=>{ const p0=imgSigPrevRef.current, o=imgOwnRef.current, S=imgSigRef.current, so=(q)=>!!(q && q.comp && !(q.stage||[]).length);
@@ -22243,11 +22264,11 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                     if(p){ imgSigPrevRef.current={ ...p, stage:p.stage.slice(), pins:(p.pins||[]).slice() }; _imgSigOff(); return; }
                     imgSigPrevRef.current=null; const one=!(S && S.keys && S.keys.length>1) || !crOnRef.current; _imgSigOff();
                     if(one){ soloCGoldRef.current = imgComposerRef.current || null; _stCrFusionOn(); } };
-                  const tapS=(e)=>{ if(_sgOnC()){ _sgSoloC(); return; } if(_fr || !crOn) return; crMemRef.current=crPinsRef.current.slice(0,STAGE_MAX); _stCrSolo(); const cg=soloCGoldRef.current; if(cg){ setComposerDice(false); _lastComposerRef.current=cg; imgComposerRef.current=cg; setImgComposer(cg); } };
+                  const tapS=(e)=>{ if(_sgOnC()){ _sgSoloC(); return; } if(_hdC){ _hdSoloC(); return; } if(_fr || !crOn) return; crMemRef.current=crPinsRef.current.slice(0,STAGE_MAX); _stCrSolo(); const cg=soloCGoldRef.current; if(cg){ setComposerDice(false); _lastComposerRef.current=cg; imgComposerRef.current=cg; setImgComposer(cg); } };
                   const tapF=(e)=>{ const _ask3=!!(lvCardRef.current && lvCardRef.current.n===3 && lvCardRef.current.ph==='ask'); if(!crOn || !_fr) _stepNote('fu'); if(_fr){ _pwOpen({k:'jam'}); return; } if(_sgOnC()){ _sgFusionC(); return; } if(crOn){ if(_ask3) return; _crLockTap(e); return; } soloCGoldRef.current = (!composerDice && imgComposerRef.current) ? imgComposerRef.current : null; _stCrFusionOn(); };
                   const holdS=(e)=>{ if(_fr || (sOn && !fOn)){ _segShake(e); return; } if(sOn){ _setMix('c', false); if(!crOn) _stCrFusionOn(); } else _setMix('c', true); };
                   const holdF=(e)=>{ if(_fr){ _pwOpen({k:'jam'}); return; } if(fOn && !sOn){ _segShake(e); return; } if(fOn){ _setMix('c', false); if(crOn) _stCrSolo(); } else _setMix('c', true); };
-                  return (<div className="pf-tray-seg pf-tray-tg" role="group">{imgSig && _isigBtn('left')}<button type="button" aria-pressed={sOn} className={!crOn?'cur':''} onClick={tapS}>{_stT('trSolo')}<svg className="pf-tg-ck" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>{_fr ? (<button type="button" className="lk" onClick={tapF}>{_stT('trJam')}<span aria-hidden="true" className="pf-seg-lk">🔒</span></button>) : (<button type="button" aria-pressed={fOn} className={crOn?'cur':''} onClick={tapF} title={(crOn && !_sgOnC()) ? (crFixed ? _stT('jamOnly') : _stT('jamGuests')) : undefined}>{_stT('trJam')}{crOn && crFixed && !_sgOnC() ? (<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style={{flexShrink:0}}><path d="M16 3H8l1 2v5l-3 3v2h5v6l1 1 1-1v-6h5v-2l-3-3V5z"/></svg>) : null}<svg className="pf-tg-ck" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>)}</div>); })()}</div>)}
+                  return (<div className="pf-tray-seg pf-tray-tg" role="group">{imgSig && _isigBtn('left')}<button type="button" aria-pressed={sOn} className={sOn?'cur':''} onClick={tapS}>{_stT('trSolo')}<svg className="pf-tg-ck" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>{_fr ? (<button type="button" className={_hdC?'lk cur':'lk'} aria-pressed={_hdC} onClick={tapF}>{_stT('trJam')}<span aria-hidden="true" className="pf-seg-lk">🔒</span></button>) : (<button type="button" aria-pressed={fOn} className={crOn?'cur':''} onClick={tapF} title={(crOn && !_sgOnC()) ? (crFixed ? _stT('jamOnly') : _stT('jamGuests')) : undefined}>{_stT('trJam')}{crOn && crFixed && !_sgOnC() ? (<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style={{flexShrink:0}}><path d="M16 3H8l1 2v5l-3 3v2h5v6l1 1 1-1v-6h5v-2l-3-3V5z"/></svg>) : null}<svg className="pf-tg-ck" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>)}</div>); })()}</div>)}
                 {/* composers' 🔀 + Jam session — only when there is more than one composer to roll between */}
                 {!studioFs && _rollable && (<>
                   {_modeBtn(_getCompMode(), _cycleComp, false)}
@@ -22274,7 +22295,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                   const _inSigC = _isgK.includes(c.k);
                   // the Studio's Solo: the composer playing is gold when you chose it (↑ keeps it), white when drawn (↑ draws the next)
                   const _cWhite = studioFs && !crOn && composerDice && !_aiOn && (imgComposer===c.k || _inSigC);
-                  const sel = !_aiOn && !_cWhite && (_crAll ? _cPinned : (imgComposer===c.k || _cIx>0 || _inSigC));
+                  const sel = !_aiOn && !_cWhite && (_crAll ? _cPinned : (imgComposer===c.k || _cIx>0 || _inSigC || (!crOn && composerStage.includes(c.k))));
                   const locked=working;
                   return (<Fragment key={String(c.k)}>{c.k===_tryC && _tryMkEl('comp')}
                     <button key={String(c.k)} data-lk={composerIsLocked(c.k) ? 1 : 0} disabled={locked} onClick={(e)=>{ if(locked||anim)return; if(composerIsLocked(c.k)){ if(!cTasteUsedRef.current){ cTasteUsedRef.current=true; setTasteCKey(c.k); try{ window.posthog && window.posthog.capture('taste_preview', { composer:c.k }); }catch(_){} try{ _stToastShow(String(_stT('tasteToast')).replace('{a}', _pfShort(COMPOSER_INSPIRED[c.k]||c.k))); }catch(_){} _leaveAi(); if(crOn){ setCrOn(false); crOnRef.current=false; } setComposerDice(false); setComposerStage([]); composerStageRef.current=[]; _lastComposerRef.current=c.k; imgComposerRef.current=c.k; setImgComposer(c.k); return; } setPaywallReason('settings'); return; } _leaveAi();
@@ -22284,6 +22305,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                         if(crOn && composerDice){ _crPinTap(c.k); return; } if(crOn && imgComposerRef.current){ _crTap(c.k); return; }
                         if(studioFs && !_aiOn){   // the Studio's Solo: a tap chooses (gold, ↑ keeps it); the gold one tapped again turns white (↑ draws others), by your tap only (27 Nov 2026)
                           if((imgComposer===c.k || _inSigC) && !composerStage.length){ if(composerDice){ soloWhiteCTapRef.current=false; setComposerDice(false); } else { soloWhiteCTapRef.current=true; setComposerDice(true); } return; }   // the gold one tapped: white — ↑ brings other composers (27 Nov 2026); tapped again: gold
+                          if(composerStageRef.current.length){ composerStageRef.current=[]; setComposerStage([]); }   // Solo is one composer: whatever stage is still up (left by a ✦) goes with the pick
                           _stepNote('comp'); setComposerDice(false); _lastComposerRef.current=c.k; imgComposerRef.current=c.k; setImgComposer(c.k); return; }
                         if(!_aiOn && imgComposer===c.k && !composerStage.length){ _toScan(); return; }   // the chosen one tapped again → back to SCAN (an artist → Mosaic)
                         _lastComposerRef.current=c.k; imgComposerRef.current=c.k; setImgComposer(c.k); }}
@@ -22362,7 +22384,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
             {!cockpitEdit && ensembleActive && !studioFs && _modeBtn(jamOn?1:0, _toggleJam, true, true, 36, _artChoiceN()<2)}
             {!cockpitEdit && studioFs && (<div className="pf-tray-ctl">
               {(ensembleActive || (studioFs && proStatus==='free')) && (()=>{   // Solo and Fusion: two switches (one, the other, or both — then ↑ throws the dice); Free: Fusion locked
-                const _fr=proStatus==='free', mix=false, sOn=!jamOn, fOn=!_fr && jamOn, fDis=!_fr && _artChoiceN()<2;   // two modes only: Solo or Fusion — a tap switches, ↑ draws in the mode that is on
+                const _hd=!jamOn && !sigActive && style!==null && style!=='notes' && painterStage.length>0;   // a ✦'s fusion that stayed after the ✦ went out (no Ensemble behind it — Free)
+                const _fr=proStatus==='free', mix=false, sOn=!jamOn && !_hd, fOn=!_fr && jamOn, fDis=!_fr && _artChoiceN()<2;   // two modes only: Solo or Fusion — a tap switches, ↑ draws in the mode that is on
                 // a tap shows it (an off one is turned on first), a hold turns it on or off for the dice; the one playing is filled
                 // ✦ SIGNATURE | SOLO | FUSION IS A THREE-WAY SWITCH (6 Dec 2026, his word: it looks like one, and with ✦ on a tap on Solo or Fusion
                 // "did nothing" — in Free; in Pro Solo led to the Mosaic and Fusion put the 📌 on). With ✦ on: Solo = ✦ off and ONE painter — his own
@@ -22372,18 +22395,18 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                 const _sgSolo=()=>{ const p0=sigPrevRef.current, o=sigOwnRef.current, S=songSigRef.current, ok=(k)=>!!k && k!=='notes' && k!=='mosaic';
                   const p=(p0 && !p0.jamOn && ok(p0.style)) ? p0 : ((o && !o.jamOn && ok(o.style)) ? o : null);   // (his own solo look: the one behind this ✦, or the one kept across pieces)
                   if(p) sigPrevRef.current={ ...p, stage:[] };
-                  if(!(p && !p.jamOn && ok(p.style))){ const sg=soloGoldRef.current, k=ok(sg) ? sg : ((S && S.keys && S.keys[0]) || style); sigPrevRef.current={ style:k, stage:[], ph:(k===style ? (phaseIndex|0) : 0), mode, jamOn:false, notesMode:false, fu:null, xm:false }; }
-                  _sigOff(); if(jamOnRef.current) setJamOn(false); if(painterStage.length) setPainterStage([]); };
+                  if(!(p && !p.jamOn && ok(p.style))){ const sg=soloGoldRef.current, k=ok(sg) ? sg : (((S && S.keys) || []).find(x=>ok(x) && !styleIsLocked(x)) || (S && S.keys && S.keys[0]) || style); sigPrevRef.current={ style:k, stage:[], ph:(k===style ? (phaseIndex|0) : 0), mode, jamOn:false, notesMode:false, fu:null, xm:false }; }
+                  _sigOff(true); if(jamOnRef.current) setJamOn(false); if(painterStage.length) setPainterStage([]); if(fuRollRef.current) _setFuRoll(null); };
                 const _sgFusion=()=>{ const p0=sigPrevRef.current, o=sigOwnRef.current, S=songSigRef.current;
                   const p=(p0 && p0.jamOn && (p0.stage||[]).length) ? p0 : ((o && o.jamOn && (o.stage||[]).length) ? o : null);   // (his own fusion, likewise)
                   if(p){ sigPrevRef.current={ ...p, stage:p.stage.slice() }; _sigOff(); return; }
                   sigPrevRef.current=null; const one=!(S && S.keys && S.keys.length>1) || !jamOnRef.current; _sigOff();
                   if(one){ soloGoldRef.current = (style && style!=='notes' && style!=='mosaic') ? style : null; _stFusionOn(); } };
-                const tapS=(e)=>{ if(_sgOn()){ _sgSolo(); return; } if(_fr || !jamOn) return; { const gl=(jamAll ? jamPinsRef.current : _jamStage()).filter(k=>k && k!=='mosaic' && k!=='notes'); fuGoldMemRef.current=gl.slice(0,STAGE_MAX); } _toggleJam(); const sg=soloGoldRef.current; if(sg){ setPainterStage([]); setNotesMode(false); setStyle(sg); } };
+                const tapS=(e)=>{ if(_sgOn() || _hd){ _sgSolo(); return; } if(_fr || !jamOn) return; { const gl=(jamAll ? jamPinsRef.current : _jamStage()).filter(k=>k && k!=='mosaic' && k!=='notes'); fuGoldMemRef.current=gl.slice(0,STAGE_MAX); } _toggleJam(); const sg=soloGoldRef.current; if(sg){ setPainterStage([]); setNotesMode(false); setStyle(sg); } };
                 const tapF=(e)=>{ const _ask3=!!(lvCardRef.current && lvCardRef.current.n===3 && lvCardRef.current.ph==='ask'); if(!jamOn || !_fr) _stepNote('fu'); if(_fr){ _pwOpen({k:'fusion'}); return; } if(fDis) return; if(_sgOn()){ _sgFusion(); return; } if(jamOn){ if(_ask3) return; _jamLockTap(e); return; } soloGoldRef.current = (style && style!=='notes' && style!=='mosaic') ? style : null; _stFusionOn(); };
                 const holdS=(e)=>{ if(_fr || (sOn && !fOn)){ _segShake(e); return; } if(sOn){ _setMix('p', false); if(!jamOn) _stFusionOn(); } else _setMix('p', true); };
                 const holdF=(e)=>{ if(_fr){ _pwOpen({k:'fusion'}); return; } if(fDis) return; if(fOn && !sOn){ _segShake(e); return; } if(fOn){ _setMix('p', false); if(jamOn) _toggleJam(); } else _setMix('p', true); };
-                return (<div className="pf-tray-seg pf-tray-tg" role="group">{_psigIn() && _psigOk() && _psigBtn()}<button type="button" aria-pressed={sOn} className={!jamOn?'cur':''} onClick={tapS}>{_stT('trSolo')}<svg className="pf-tg-ck" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>{_fr ? (<button type="button" className="lk" onClick={tapF}>{_ensT('fusion')}<span aria-hidden="true" className="pf-seg-lk">🔒</span></button>) : (<button type="button" aria-pressed={fOn} className={jamOn?'cur':''} disabled={fDis} onClick={tapF} title={(jamOn && !_sgOn()) ? (jamFixed ? _stT('fuOnly') : _stT('fuGuests')) : undefined}>{_ensT('fusion')}{jamOn && jamFixed && !_sgOn() ? (<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style={{flexShrink:0}}><path d="M16 3H8l1 2v5l-3 3v2h5v6l1 1 1-1v-6h5v-2l-3-3V5z"/></svg>) : null}<svg className="pf-tg-ck" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>)}</div>); })()}   {/* Free: Fusion shows, locked — a tap opens the paywall */}
+                return (<div className="pf-tray-seg pf-tray-tg" role="group">{_psigIn() && _psigOk() && _psigBtn()}<button type="button" aria-pressed={sOn} className={sOn?'cur':''} onClick={tapS}>{_stT('trSolo')}<svg className="pf-tg-ck" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>{_fr ? (<button type="button" className={_hd?'lk cur':'lk'} aria-pressed={_hd} onClick={tapF}>{_ensT('fusion')}<span aria-hidden="true" className="pf-seg-lk">🔒</span></button>) : (<button type="button" aria-pressed={fOn} className={jamOn?'cur':''} disabled={fDis} onClick={tapF} title={(jamOn && !_sgOn()) ? (jamFixed ? _stT('fuOnly') : _stT('fuGuests')) : undefined}>{_ensT('fusion')}{jamOn && jamFixed && !_sgOn() ? (<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style={{flexShrink:0}}><path d="M16 3H8l1 2v5l-3 3v2h5v6l1 1 1-1v-6h5v-2l-3-3V5z"/></svg>) : null}<svg className="pf-tg-ck" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>)}</div>); })()}   {/* Free: Fusion shows, locked — a tap opens the paywall */}
             </div>)}
             {/* ✦ SIGNATURE — the song's own painting (computeSongSignature); lit while it is on screen */}
             {!_psigIn() && _psigOk() && _psigBtn()}
@@ -22524,7 +22547,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
               // Ensemble ALL: pinned members show as chosen (gold), drawn guests as a shuffle hit (white)
               const _pinned = jamOn && jamAll && jamPins.includes(k);
               const _tk = studioFs && stTaken && !cockpitEdit, _tkMine = _tk && (style===k || painterStage.includes(k) || _inSig);   // a kept surprise: its painters show white (not chosen)
-              const isOn = (!cockpitEdit) && !_tk && (jamOn && jamAll ? _pinned : (style===k || _stIx>0 || _inSig));
+              const isOn = (!cockpitEdit) && !_tk && (jamOn && jamAll ? _pinned : (style===k || _stIx>0 || _inSig || (!jamOn && style!==null && painterStage.includes(k))));   // (… and the guests of a ✦'s fusion that stayed after the ✦ went out — Free)
               const inSet = setupArtists.includes(k);
               const shufHit = (!cockpitEdit) && (_tk ? _tkMine : (shuffleStyle===k || (jamAll && _jamStage().indexOf(k)>=0 && !_pinned)));
               const _ghost = cockpitEdit && !inSet;
@@ -22545,6 +22568,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                   if(jamOn && jamAll && !locked) _jamPinTap(k);
                   return;
                 }
+                if(studioFs && !jamOn && style===k && painterStage.length && !sigActiveRef.current){ setPainterStage([]); if(fuRollRef.current) _setFuRoll(null); return; }   // the first painter of a ✦'s fusion that stayed (Free): alone, still gold
                 if(studioFs && !jamOn && style===k){ _stSoloWhite(); return; }   // the Studio's Solo: the gold one tapped turns white — ↑ brings other painters, still a Solo (27 Nov 2026); a tap on any face: gold again
                 if(studioFs && jamOn && _jamStage().length===1 && _jamStage()[0]===k){ _stAllOn(); return; }   // the Fusion: the last gold one tapped again = let go — ↑ draws a new fusion
                 // 🔀 1 needs an artist: taking the LAST one off switches 🔀 off (it
