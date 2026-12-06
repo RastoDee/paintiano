@@ -55,6 +55,9 @@ files on those branches level with dev.
   answers the same way everywhere. Only the book's "I have a code" link is hidden on the iPhone.
 - **Numbers:** iOS build number and Android versionCode are the workflow's run number, so they only ever grow; the version
   name is set by hand on both branches together.
+- **New version ↻:** `PF_APP_VER` in `05-main.jsx` must equal the version name of the store build it ships in (1.5 now).
+  The app shows ↻ when `/api/app-version` reports a newer store version; a value ahead of the store (1.5.1 while 1.5 is
+  sent) would hide ↻ when that next version really comes out. Raise it together with the version name.
 
 ## 4. Decisions (his rules as they stand)
 - **Nothing goes to a store review without his word.** His word is "Odošli". Raising a version, preparing texts and uploading
