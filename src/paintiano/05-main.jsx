@@ -19573,6 +19573,10 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     const save=(e)=>{ if(e.type==='visibilitychange' && document.visibilityState!=='hidden') return; try{ resumeSaveRef.current && resumeSaveRef.current(); }catch(_){} };
     document.addEventListener('visibilitychange', save); window.addEventListener('pagehide', save);
     let R=null, tm=null, k=0; try{ R=JSON.parse(localStorage.getItem('paintiano_resume')||'null'); }catch(_){}
+    // CHRISTMAS FIRST (6 Dec 2026, his word: his friend updated from Google Play and landed in the painting she had left — she never
+    // saw the Christmas first screen). The first start in the season opens on the Christmas first screen, never on the painting you
+    // left; after that "where you were" works as before. Once a year (pf_xm_hi = the year it was shown).
+    try{ if(pfXmasSeason()){ const y=String(new Date().getFullYear()); if(localStorage.getItem('pf_xm_hi')!==y){ localStorage.setItem('pf_xm_hi', y); if(R){ R=null; localStorage.removeItem('paintiano_resume'); } } } }catch(_){}
     try{ const q=window.location.search||'', h=window.location.hash||'';
       if(R && R.t && Date.now()-R.t < 30*60000 && R.piece!=null && !/[?&](piece|artist|join|from|src)=/.test(q) && !/battle_link=|tickets=/.test(h)){
         const tryGo=()=>{ tm=null; let done=false; try{ done = !resumeGoRef.current || resumeGoRef.current(R)!==false; }catch(_){ done=true; } if(!done && ++k<20) tm=setTimeout(tryGo, 300); };   // once the start is on screen
