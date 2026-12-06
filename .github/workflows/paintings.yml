@@ -1,0 +1,56 @@
+# The paintings guard — runs by itself on every push to dev or main:
+# every painter × every variant is painted and compared with the approved picture in tests/paintings/approved/.
+# A red ✖ here means a painter paints differently than approved. The screenshots of what differs
+# (approved | now) are kept with the run under "Artifacts". See tests/README.md.
+name: Paintings guard
+
+on:
+  push:
+    branches: [dev, main]
+  workflow_dispatch:
+
+concurrency:
+  group: paintings-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  paintings:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            tests/package-lock.json
+
+      - name: Install the app
+        run: npm ci --no-audit --no-fund
+
+      - name: Check + build
+        run: npm run build
+
+      - name: Install the test browser
+        working-directory: tests
+        run: |
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - name: Paintings guard
+        working-directory: tests
+        run: node paintings.mjs
+
+      - name: Keep what differs
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: paintings-that-differ
+          path: tests/out/paintings/
+          retention-days: 14
