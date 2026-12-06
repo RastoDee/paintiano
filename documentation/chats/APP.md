@@ -60,6 +60,8 @@ measuring were lost with a sandbox and are rebuilt when a carol is next changed.
 right after `posthog.init`, and in `05-main.jsx` when the tools are unlocked. The PostHog project's internal-traffic filter
 leaves those events, `vercel.app` and `localhost` out, and is on by default in new insights.
 
+**The hidden tools' code is checked on the server (6 Dec 2026).** The repo is public, so the app holds nothing about the code: the four digits go to `api/hidden.js`, which compares them with `PF_HIDDEN_CODE` in Vercel (set by the owner; never in the repo) and gives back a device token (`paintiano_hid_tok`, an HMAC of the code with a server key). On every start the app asks about its token again; a clear "wrong" locks the device (offline or a missing variable keep it as it is). So a new code in Vercel locks every device unlocked with the old one, and `paintiano_hid_ok=1` set by hand opens nothing. The server allows 10 code tries per address in 10 minutes; the app still stops for 24 h after 5 wrong ones. The old code's hash stays in git history: that is why the owner chose a new code. Battle (`paintoff`, private) still checks the old code in its own client. Still open: in the Atelier, 4 taps on the wordmark switch the POSTER maker on without any code (`_pmLogoTap`) — not changed, waiting for the owner.
+
 **Free has no Ensemble.** `ensembleActive` is false, so `jamOn` / `crOn` never turn on. A ✦ with several painters still
 paints as a fusion: the stage is up with no Fusion behind it. That state is the source of most Signature bugs — check
 every change in Free.

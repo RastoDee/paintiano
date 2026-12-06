@@ -102,7 +102,7 @@ Traps:
    (an upper estimate from wall-clock times). Going private becomes cheap only if the iOS build stops running on every
    push — Obchody's call, not asked for.
    *What follows from "public":* whatever is in the client code can be read by anyone, so nothing that must stay closed
-   may rely on a code or a switch inside the fragments. Such checks belong on the server (`api/`) — for Appka.
+   may rely on a code or a switch inside the fragments. Such checks belong on the server (`api/`) — for Appka. *Done 6 Dec 2026:* the hidden tools' code is checked in `api/hidden.js` (see APP.md).
 3. No leaked keys were found in the repo; `api/` reads its secrets from the environment. The AI endpoint has an origin
    allow-list, a burst limit and usage caps; the payment webhooks check signatures; the two AI usage tables in
    `supabase/ai_usage.sql` have row level security on, server only. The other tables (licences, Battle) are not
