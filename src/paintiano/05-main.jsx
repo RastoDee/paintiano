@@ -9114,7 +9114,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     wrap.scrollLeft = Math.max(0, target);
   },[composeMode]);
 
-  const playNote = useCallback((midi,vel=88,durMs=500,tailScale=1,at=null)=>{
+  const playNote = useCallback((midi,vel=88,durMs=500,tailScale=1,at=null,tailMs=null)=>{   // tailMs: the pedal's own tail (pfPedalTails), if the piece has one
     { const _k=keyShiftRef.current|0; if(_k) midi=Math.max(21,Math.min(108,midi+_k)); }   // a ✦ Variation sounds in its key
     // Spawn a visualizer ripple (skip in image mode — too busy with the photo)
     if (visualizerRef.current && viewModeRef.current !== 'image') {
@@ -9143,7 +9143,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       // a 1.5 s bloom that smears every re-strike into one held cloud. The floor
       // and cap scale together so e.g. tailScale 0.12 → ~180 ms..360 ms tail.
       const _ts=Math.max(0.05,Math.min(1,tailScale));
-      const tailS=Math.min(Math.max(dur*0.4,1.5*_ts),3.0*_ts);
+      const tailS=(tailMs!=null) ? Math.max(0.05,tailMs/1000) : Math.min(Math.max(dur*0.4,1.5*_ts),3.0*_ts);
       // Defensive context resume. Even when the sampler is loaded, scheduling
       // a triggerAttackRelease into a suspended context produces silence on
       // iOS — the symptom users see as "sound randomly disappears." Cheap to
@@ -14145,9 +14145,9 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         const _atMoment=(fn)=>{ if(_wait>4) pushTimer(fn,_wait); else fn(); };
         _atMoment(()=>setDisp(i+1));
         try{
-          const midis=n.map(({m,v,durMs})=>{
+          const midis=n.map(({m,v,durMs,tl})=>{
             const scaledDur=Math.round((durMs||300)/playbackSpeedRef.current);
-            if(viewMode!=='audio' && !originalPlaybackRef.current) playNote(m,v,scaledDur,1,_at);
+            if(viewMode!=='audio' && !originalPlaybackRef.current) playNote(m,v,scaledDur,1,_at,(tl!=null) ? tl/playbackSpeedRef.current : null);
             return{m,scaledDur};
           });
           _atMoment(()=>{

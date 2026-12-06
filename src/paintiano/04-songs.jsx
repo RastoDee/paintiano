@@ -448,7 +448,7 @@ async function renderAudioOffline(events,opts){
         ev.n.forEach(n=>{
           const gain=Math.max(0.01,Math.min(1,(n.v||88)/127));
           const dur=Math.max(0.05,(n.durMs||500)/1000/speed);
-          const tail=Math.min(Math.max(dur*0.4,1.5),3.0);
+          const tail=(n.tl!=null) ? Math.max(0.05,n.tl/1000/speed) : Math.min(Math.max(dur*0.4,1.5),3.0);   // a piece with the pedal: its own tail (pfPedalTails)
           if(samplerReady){
             try{ sampler.triggerAttackRelease(Tone.Frequency(_km(n.m),'midi').toNote(), dur+tail, tSec, gain); }catch(_){}
           }else{

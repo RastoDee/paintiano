@@ -54,6 +54,18 @@ A2 except a last chord, and the summed level in the app's piano stays under full
 the first versions distorted on the phone. What is left of the generator is on his PC in `_work\xmas\` (the six `.mid`
 files as in the app, their notes as JSON, the last arrangement script); the core script and the piano emulator used for
 measuring were lost with a sandbox and are rebuilt when a carol is next changed.
+**The carols mended (6 Dec 2026, his word: "väčšina z nich je falošná").** Three causes, all in the five carols other than
+O Tannenbaum (left as it was, at his word): (1) grace notes — the app groups notes that start within 55 ms (`CWIN`) into one
+chord, so a grace note 44–52 ms before its note was struck WITH it (Eb+F, G#+A) and pulled the beat early; and every note rings
+at least 1.5 s, so an upper grace over a held note (We Wish You, every bar) rang against it. All 76 are gone: no carol may have
+an ornament. (2) Wrong notes in the accompaniment: a bass run struck against the oom-pah (Jingle Bells), scale runs through the
+held chord (Deck, Joy), passing tones struck with a semitone or a seventh in the left hand, the D of "happy NEW year" on C
+(now G), "good ti-dings for Christ-mas" one note a syllable. (3) The 1.5 s tail is a pedal held through the whole piece:
+where chords change every beat, the last one rang under the next. The carols now carry the sustain pedal (MIDI controller 64,
+lifted where the harmony changes); `parseMidi` reads it and `pfPedalTails` (`01-core-head.jsx`) gives each note its own tail
+(`n.tl`, used by `playNote` and `renderAudioOffline`). A file without the pedal plays as before. The mending scripts and the
+before/after recordings (made with the app's piano samples, outside the app) are on the project files under `appka-koledy/`.
+The note changes are small; the first screen's carol pictures (`x11`–`x16`) and covers were not re-made.
 
 **Internal traffic.** A device with the hidden tools unlocked (the "Paintiano" wordmark held about a second, then the code:
 `paintiano_hid_ok=1`) sends `pf_internal:true` with every PostHog event — registered in `play.html` and `index.html`
