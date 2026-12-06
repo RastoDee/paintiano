@@ -1717,7 +1717,7 @@ function parseMidi(buf){
   p+=4;u32();u16();
   const nT=u16(); let div=u16();
   if(!div || (div&0x8000)) div=480;   // 0 → division by zero; SMPTE time division → treat as 480 ppq (timing stays sane)
-  const temps=[{tick:0,uspb:500000}],raw=[],skipped=[];
+  const temps=[{tick:0,uspb:500000}],raw=[],skipped=[],ped=[];
   for(let t=0;t<nT;t++){
     // Scan forward to next MTrk header
     while(p+4<d.length&&!(d[p]===0x4d&&d[p+1]===0x54&&d[p+2]===0x72&&d[p+3]===0x6b))p++;
@@ -1735,7 +1735,8 @@ function parseMidi(buf){
         else if(tp===0x80){const pitch=u8();u8();if(held[pitch]){raw.push([pitch,held[pitch][0],held[pitch][1],tick]);delete held[pitch];}}
         else if(st===0xff){const mt=u8(),ml=vl();if(mt===0x51&&ml===3){const uspb=(u8()<<16)|(u8()<<8)|u8();temps.push({tick,uspb});}else p+=ml;}
         else if(st===0xf0||st===0xf7){p+=vl();}
-        else if(tp===0xb0||tp===0xe0||tp===0xa0){u8();u8();}
+        else if(tp===0xb0){const cc=u8(),cv=u8();if(cc===64)ped.push([tick,cv>=64]);}   // the sustain pedal (only the carols carry it, see toChords)
+        else if(tp===0xe0||tp===0xa0){u8();u8();}
         else if(tp===0xc0||tp===0xd0){u8();}
       }
       // Flush any held notes at track end
@@ -1747,6 +1748,7 @@ function parseMidi(buf){
   }
   raw.sort((a,b)=>a[1]-b[1]);
   temps.sort((a,b)=>a.tick-b.tick);
+  if(ped.length){ ped.sort((a,b)=>a[0]-b[0]); raw.ped=ped; }
   return{raw,div,temps,skipped};
 }
 function t2ms(ticks,div,temps){let ms=0,prev=0,uspb=500000;for(const{tick:tc,uspb:u}of temps){if(tc>=ticks)break;ms+=(tc-prev)*uspb/div/1000;prev=tc;uspb=u;}return ms+(ticks-prev)*uspb/div/1000;}
@@ -1763,7 +1765,7 @@ function groupToEvents(flat,quarterMs){
     const bt=flat[i].startMs,g=[];
     while(i<flat.length&&flat[i].startMs-bt<=CWIN){g.push(flat[i]);i++;}
     const maxDur=Math.max(...g.map(n=>n.durMs));
-    out.push({n:g.map(({m,v,durMs})=>({m,v,durMs})),startMs:bt,durQ:snapDurQ(maxDur/(quarterMs||500))});
+    out.push({n:g.map(({m,v,durMs,tl})=>(tl!=null ? {m,v,durMs,tl} : {m,v,durMs})),startMs:bt,durQ:snapDurQ(maxDur/(quarterMs||500))});
   }
   return out;
 }
@@ -1772,7 +1774,24 @@ function toChords(raw,div,temps){
   if(!raw.length)return[];
   const uspb=temps[temps.length-1]?.uspb||500000,quarterMs=uspb/1000;
   const flat=raw.map(([m,st,v,et])=>({m,v,startMs:t2ms(st,div,temps),durMs:Math.max(80,t2ms(et,div,temps)-t2ms(st,div,temps))}));
+  if(raw.ped) pfPedalTails(flat, raw.ped.map(([tk,dn])=>[t2ms(tk,div,temps),dn]));
   return groupToEvents(flat,quarterMs);
+}
+// THE SUSTAIN PEDAL (6 Dec 2026, the carols: "väčšina z nich je falošná"). The app lets every note ring 1.5–3 s after its
+// written end (playNote's tail) — a pedal held down through the whole piece. Where the chords change every beat (a hymn, a
+// rag, a march) the last chord was still ringing under the next one: D major under A7, A under E — heard as wrong notes.
+// A file that carries the sustain pedal (controller 64) is played as a pianist plays it: a note let go while the pedal is
+// down rings on until the pedal is lifted (80 ms into the next chord, never longer than the usual tail); let go while it is
+// up, it stops at once (PF_PED_DRY). n.tl = that tail in ms. A file without the pedal (every other piece) is not touched.
+const PF_PED_DRY = 150, PF_PED_OVER = 80;
+function pfPedalTails(flat, ped){
+  for(const n of flat){
+    const end=n.startMs+n.durMs, own=Math.min(Math.max(n.durMs*0.4,1500),3000);
+    let down=false, k=0; while(k<ped.length && ped[k][0]<=end){ down=ped[k][1]; k++; }
+    if(!down){ n.tl=PF_PED_DRY; continue; }
+    while(k<ped.length && ped[k][1]) k++;
+    n.tl = k<ped.length ? Math.max(PF_PED_DRY, Math.min(own, ped[k][0]-end+PF_PED_OVER)) : own;
+  }
 }
 
 const PAINT_SCALES = {
