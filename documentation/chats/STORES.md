@@ -10,12 +10,12 @@ files on those branches level with dev.
 
 ## 2. State today
 - **iOS:** "Paintiano: Music to Painting" is in the App Store worldwide, the EU included (since 30 Nov 2026), mainland China
-  excluded on purpose. Version 1.4.4 was approved on 5 Dec 2026. The project stands at **1.4.5**: Paintiano and Paintiano
-  Beta were uploaded to TestFlight on 6 Dec 2026 from web state `2156ef6` (builds 805 and 806; several earlier 1.4.5
-  builds went up the same day). 1.4.5 has not been sent to review.
-- **Android:** public on Google Play since 2 Dec 2026; the version name follows the iPhone's (1.4.5 in
-  `android/app/build.gradle`). Internal testing holds 1.4.5 build 415, uploaded on the morning of 6 Dec 2026 — **older
-  than the web state above** (before the ✦ swipe rules of that day): upload again before he tests or before a review.
+  excluded on purpose. Version 1.4.4 was approved on 5 Dec 2026. The Christmas version is **1.5** (it was 1.4.5 until
+  6 Dec 2026, never sent to review): Paintiano 1.5 build 808 and Paintiano Beta 1.5 build 809 went to TestFlight on
+  6 Dec 2026. Version 1.5 exists in App Store Connect (prepare for submission, manual release) with build 808 attached;
+  its "What's New" is still empty. Not sent to review.
+- **Android:** public on Google Play since 2 Dec 2026; the version name follows the iPhone's (1.5 in
+  `android/app/build.gradle`). Internal testing holds 1.5 build 420 (6 Dec 2026, the same web state as iOS 808/809).
 - `ios` and `android` are level with dev's app code (`2156ef6`).
 - To verify at the start: what is live in each store right now, and whether a review is running.
 
@@ -67,6 +67,7 @@ files on those branches level with dev.
 - Battle is switched to "Web": on paintiano.app, not in the store apps. In test position it may show in TestFlight builds only.
 - Store pictures: the painting edge to edge with the caption on it; App Preview videos in 9 languages; calm, nothing choppy.
 - Android: he tests by hand on his own phone or an emulator, not only through Google's automated tests.
+- 6 Dec 2026: the Christmas version is called **1.5** (not 1.4.5), in the App Store and on Google Play alike.
 
 ## 5. How to test
 TestFlight in Paintiano Beta on his iPhone; on Android the internal-testing build from Google Play (an empty commit on
@@ -83,5 +84,6 @@ TestFlight in Paintiano Beta on his iPhone; on Android the internal-testing buil
 8. Leave the app and come back: the same painting, no sound starting by itself.
 
 ## 6. Open
-- 1.4.5 (iOS and Android): to review only on his "Odošli", with "What's New" for what changed since 1.4.4 (the Christmas
-  carols and pictures, the Greeting video, the ✦ Signature rules of 6 Dec 2026).
+- 1.5 (iOS and Android): to review only on his "Odošli", with "What's New" for what changed since 1.4.4 (the Christmas
+  carols and pictures, the Greeting video, the ✦ Signature rules of 6 Dec 2026) — the texts still to be written and shown
+  to him. On iOS: `[asc] [asc-v15-attach] [build:N]` attaches a newer build; `release_notes.txt` still holds 1.4.4's text.
