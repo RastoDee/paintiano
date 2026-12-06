@@ -102,15 +102,15 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- the first screen's first picture, at hand when the app asks for it: Klimt's Fifth — or, at Christmas, this launch's carol on its ✦ Signature.
        CHRISTMAS (1–26 Dec, the app's pfXmasSeason): window.__pfXm = { on, c } — c: which of the six carols opens this launch (they take turns:
-       the count is kept in pf_xm_n, begun at a carol of chance), null on the very first launch on this device (the app has kept nothing here
-       yet: the Fifth opens as ever, the carols from the next launch on). The wordmark's snowflake (below) and the app read it. -->
+       the count is kept in pf_xm_n, begun at a carol of chance) — on the very first launch on a device as well (6 Dec 2026, his word: in this
+       season it is the same for everyone; till then the first launch kept the Fifth). null only out of the season. The wordmark's snowflake
+       (below) and the app read it. -->
   <script>
   (function(){ var X={on:false,c:null};
     try{ var d=new Date(); X.on=d.getMonth()===11 && d.getDate()<=26; }catch(e){}
-    if(X.on){ try{ var L=window.localStorage, n=parseInt(L.getItem('pf_xm_n'),10);
-      if(!(n>=0)){ var old=false, ks=['paintiano_step','paintiano_onboarded','paintiano_palette_version','paintiano_tone']; for(var i=0;i<ks.length;i++){ if(L.getItem(ks[i])!=null){ old=true; break; } }   // what the app itself keeps from its first launch on (the landing page keeps other keys)
-        n=Math.floor(Math.random()*6); if(!old){ L.setItem('pf_xm_n', String(n)); n=-1; } }
-      if(n>=0){ X.c=n%6; L.setItem('pf_xm_n', String(n+1)); } }catch(e){ X.c=null; } }
+    if(X.on){ var n=-1; try{ n=parseInt(window.localStorage.getItem('pf_xm_n'),10); }catch(e){}
+      if(!(n>=0)) n=Math.floor(Math.random()*6);
+      X.c=n%6; try{ window.localStorage.setItem('pf_xm_n', String(n+1)); }catch(e){} }   // (nothing can be kept here: a carol of chance each time)
     window.__pfXm=X;
     try{ var l=document.createElement('link'); l.rel='preload'; l.as='image'; l.type='image/webp'; l.href=(X.c==null) ? '/studio/first.webp' : '/studio/x'+(11+X.c)+'.webp'; document.head.appendChild(l); }catch(e){}
   })();

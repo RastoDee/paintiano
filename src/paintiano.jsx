@@ -34887,7 +34887,7 @@ const PF_SHADE = { top:[[0,.9],[55,.66],[144,0]], foot:[[0,1],[288,1],[354,.82],
 // CHRISTMAS (1–26 Dec, pfXmasSeason; 5 Dec 2026). The first screen opens on a carol instead of the Fifth: its ✦ Signature first (the picture
 // /studio/x<piece>.webp — this very painting, made in the app — which stays a little longer, _LH_SIG), then its tones in their colours, then
 // the paintings he picked for it by hand: [painter, variant], in the palette m. The six carols take turns from launch to launch (play.html
-// counts: window.__pfXm.c); the very first launch on a device keeps the Fifth. In For You the same paintings are the carol's own round (↑ on
+// counts: window.__pfXm.c) — on the very first launch on a device too (6 Dec 2026; it kept the Fifth till then). In For You the same paintings are the carol's own round (↑ on
 // a carol brings these and its ✦ Signature, nothing else) and the palette stays the carol's; in the Studio the palette is free as ever.
 // m:'xmas' is the Christmas palette PF_XMAS_PAL (C … B: reds, greens, golds and one white): Deck the Halls and Joy to the World take it for
 // their single painters — their ✦ Signatures' own palettes give those no Christmas colours. The Signatures themselves stay as they hang.
@@ -51409,11 +51409,11 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   // the place j in the list: its painting (drawn from the hat once, then kept)
   // The list grows piece by piece: a piece's Mosaic, then its painters — the Fifth's are Klimt and the reel's first seven in their order,
   // every later piece draws seven from the bag (all of PF_REEL, shuffled; no painter twice in one piece).
-  // Christmas: the carol that opens this launch (play.html has counted which: window.__pfXm.c — null on the very first launch on a device)
+  // Christmas: the carol that opens this launch (play.html has counted which: window.__pfXm.c — from the very first launch on a device, 6 Dec 2026; null out of the season)
   const _xmOpen = ()=>{ try{ const X=window.__pfXm; if(!X || X.c==null) return null; return _xmOf(PF_XMAS_PIECES[(X.c|0)%PF_XMAS_PIECES.length]); }catch(_){ return null; } };
   // THE SILENT FIRST SCREEN STAYS WITH THE CAROLS (6 Dec 2026, his word: whoever keeps watching must not be led out of Christmas — after the
   // first carol the next carol, and the next, till the season ends; For You goes on as it did). After a carol the next of the six in their
-  // order, round and round; after the Fifth (the very first launch on a device) the carol the next launch would open with. null: not the season
+  // order, round and round; after the Fifth (should it ever open in the season: no count from play.html) the carol the next launch would open with. null: not the season
   const _xmAfter = (prev)=>{ try{ if(!pfXmasSeason()) return null; const n=PF_XMAS_PIECES.length; let i=PF_XMAS_PIECES.indexOf(prev);
       if(i<0){ let c=0; try{ c=parseInt(localStorage.getItem('pf_xm_n'), 10)||0; }catch(_){} i=((c%n)+n-1)%n; }
       return _xmOf(PF_XMAS_PIECES[(i+1)%n]); }catch(_){ return null; } };
