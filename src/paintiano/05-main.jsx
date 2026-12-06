@@ -1457,15 +1457,15 @@ const _gSentences = (s)=>{
 // CHRISTMAS in the Guide (pfXmasSeason): what the season adds is told while it is there — one row under the card it belongs to (For You's
 // card and Share's); the Guide's own texts stay as they are all year
 const GUIDE_XMAS = {
-  EN:{ st_home:`[[icon:✦]] Christmas — Till 26 December the first screen opens on a carol. Swipe up on a carol: its Christmas paintings, then its ✦ Signature.`, st_share:`[[icon:✦]] Greeting — Only on a carol or a Christmas painting. The carol’s ending, the finished painting, then “Happy Holidays”. About 25 seconds. Till 26 December.` },
-  SK:{ st_home:`[[icon:✦]] Vianoce — Do 26. decembra otvára úvodnú obrazovku koleda. Swipni na kolede hore: jej vianočné obrazy, potom jej ✦ Signatúra.`, st_share:`[[icon:✦]] Pozdrav — Len pri kolede a vianočnom obraze. Záver koledy, hotový obraz a „Krásne sviatky“. Asi 25 sekúnd. Do 26. decembra.` },
-  DE:{ st_home:`[[icon:✦]] Weihnachten — Bis 26. Dezember öffnet ein Weihnachtslied den ersten Bildschirm. Wisch auf einem Weihnachtslied nach oben: seine Weihnachtsbilder, dann seine ✦ Signatur.`, st_share:`[[icon:✦]] Gruß — Nur bei einem Weihnachtslied oder Weihnachtsbild. Der Schluss des Lieds, das fertige Bild, dann „Frohe Festtage“. Etwa 25 Sekunden. Bis 26. Dezember.` },
-  FR:{ st_home:`[[icon:✦]] Noël — Jusqu’au 26 décembre, le premier écran s’ouvre sur un chant de Noël. Glisse vers le haut sur un chant : ses peintures de Noël, puis sa ✦ Signature.`, st_share:`[[icon:✦]] Vœux — Seulement sur un chant ou un tableau de Noël. La fin du chant, le tableau achevé, puis « Joyeuses fêtes ». Environ 25 secondes. Jusqu’au 26 décembre.` },
-  ES:{ st_home:`[[icon:✦]] Navidad — Hasta el 26 de diciembre la primera pantalla se abre con un villancico. Desliza arriba en un villancico: sus pinturas navideñas y luego su ✦ Firma.`, st_share:`[[icon:✦]] Saludo — Solo en un villancico o un cuadro navideño. El final del villancico, la pintura terminada y «Felices fiestas». Unos 25 segundos. Hasta el 26 de diciembre.` },
-  PT:{ st_home:`[[icon:✦]] Natal — Até 26 de dezembro o primeiro ecrã abre com uma canção de Natal. Desliza para cima numa canção de Natal: as suas pinturas de Natal, depois a sua ✦ Assinatura.`, st_share:`[[icon:✦]] Votos — Só numa canção ou num quadro de Natal. O final da canção, a pintura acabada e «Boas festas». Cerca de 25 segundos. Até 26 de dezembro.` },
-  zh:{ st_home:`[[icon:✦]] 圣诞——到 12 月 26 日，首屏以一首圣诞颂歌开场。在颂歌上上滑：它的圣诞画作，然后是它的 ✦ 签名。`, st_share:`[[icon:✦]] 贺卡——只在圣诞颂歌或圣诞名画上出现。颂歌的结尾、完成的画，然后是“节日快乐”。约 25 秒。到 12 月 26 日。` },
-  zhTW:{ st_home:`[[icon:✦]] 聖誕——到 12 月 26 日，首頁以一首聖誕頌歌開場。在頌歌上往上滑：它的聖誕畫作，然後是它的 ✦ 簽名。`, st_share:`[[icon:✦]] 賀卡——只在聖誕頌歌或聖誕名畫上出現。頌歌的結尾、完成的畫，然後是「佳節愉快」。約 25 秒。到 12 月 26 日。` },
-  ja:{ st_home:`[[icon:✦]] クリスマス——12月26日まで、最初の画面はクリスマスキャロルで始まる。キャロルで上にスワイプ：そのクリスマスの絵、そして ✦ 署名。`, st_share:`[[icon:✦]] カード——クリスマスキャロルかクリスマスの絵のときだけ。曲の終わり、完成した絵、そして「ハッピーホリデー」。約 25 秒。12月26日まで。` },
+  EN:{ st_home:`[[icon:✦]] Christmas — Till 26 December the first screen opens on a carol. Tap: the carol plays on its ✦ Signature. Swipe up: its Christmas paintings.`, st_share:`[[icon:✦]] Greeting — Only on a carol or a Christmas painting. The carol’s ending, the finished painting, then “Happy Holidays”. About 25 seconds. Till 26 December.` },
+  SK:{ st_home:`[[icon:✦]] Vianoce — Do 26. decembra otvára úvodnú obrazovku koleda. Ťukni: koleda hrá vo svojej ✦ Signatúre. Swipni hore: jej vianočné obrazy.`, st_share:`[[icon:✦]] Pozdrav — Len pri kolede a vianočnom obraze. Záver koledy, hotový obraz a „Krásne sviatky“. Asi 25 sekúnd. Do 26. decembra.` },
+  DE:{ st_home:`[[icon:✦]] Weihnachten — Bis 26. Dezember öffnet ein Weihnachtslied den ersten Bildschirm. Tippe: Das Lied spielt in seiner ✦ Signatur. Wisch nach oben: seine Weihnachtsbilder.`, st_share:`[[icon:✦]] Gruß — Nur bei einem Weihnachtslied oder Weihnachtsbild. Der Schluss des Lieds, das fertige Bild, dann „Frohe Festtage“. Etwa 25 Sekunden. Bis 26. Dezember.` },
+  FR:{ st_home:`[[icon:✦]] Noël — Jusqu’au 26 décembre, le premier écran s’ouvre sur un chant de Noël. Touche : le chant joue dans sa ✦ Signature. Glisse vers le haut : ses peintures de Noël.`, st_share:`[[icon:✦]] Vœux — Seulement sur un chant ou un tableau de Noël. La fin du chant, le tableau achevé, puis « Joyeuses fêtes ». Environ 25 secondes. Jusqu’au 26 décembre.` },
+  ES:{ st_home:`[[icon:✦]] Navidad — Hasta el 26 de diciembre la primera pantalla se abre con un villancico. Toca: el villancico suena en su ✦ Firma. Desliza arriba: sus pinturas navideñas.`, st_share:`[[icon:✦]] Saludo — Solo en un villancico o un cuadro navideño. El final del villancico, la pintura terminada y «Felices fiestas». Unos 25 segundos. Hasta el 26 de diciembre.` },
+  PT:{ st_home:`[[icon:✦]] Natal — Até 26 de dezembro o primeiro ecrã abre com uma canção de Natal. Toca: a canção toca na sua ✦ Assinatura. Desliza para cima: as suas pinturas de Natal.`, st_share:`[[icon:✦]] Votos — Só numa canção ou num quadro de Natal. O final da canção, a pintura acabada e «Boas festas». Cerca de 25 segundos. Até 26 de dezembro.` },
+  zh:{ st_home:`[[icon:✦]] 圣诞——到 12 月 26 日，首屏以一首圣诞颂歌开场。轻点：颂歌以它的 ✦ 签名播放。上滑：它的圣诞画作。`, st_share:`[[icon:✦]] 贺卡——只在圣诞颂歌或圣诞名画上出现。颂歌的结尾、完成的画，然后是“节日快乐”。约 25 秒。到 12 月 26 日。` },
+  zhTW:{ st_home:`[[icon:✦]] 聖誕——到 12 月 26 日，首頁以一首聖誕頌歌開場。點一下：頌歌以它的 ✦ 簽名播放。往上滑：它的聖誕畫作。`, st_share:`[[icon:✦]] 賀卡——只在聖誕頌歌或聖誕名畫上出現。頌歌的結尾、完成的畫，然後是「佳節愉快」。約 25 秒。到 12 月 26 日。` },
+  ja:{ st_home:`[[icon:✦]] クリスマス——12月26日まで、最初の画面はクリスマスキャロルで始まる。タップ：キャロルが ✦ 署名で流れる。上にスワイプ：そのクリスマスの絵。`, st_share:`[[icon:✦]] カード——クリスマスキャロルかクリスマスの絵のときだけ。曲の終わり、完成した絵、そして「ハッピーホリデー」。約 25 秒。12月26日まで。` },
 };
 const _gXmas = (id, lang)=>{ try{ if(!pfXmasSeason()) return ''; const d=GUIDE_XMAS[lang] || GUIDE_XMAS.EN; return d[id] ? ' ◆ '+d[id] : ''; }catch(_){ return ''; } };
 // "More": ◆ cuts the details into rows, each "Head — text". A row may start with [[picture]] (the visual Guide, Nov 2026);
@@ -3919,7 +3919,11 @@ const STUDIO_HOME_CSS = `
 .pf-sh-art img{display:block;width:100%;height:100%;object-fit:cover}
 .pf-sh-live{position:absolute;inset:0;width:100%;height:100%;display:block}
 .pf-sh-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
-.pf-sh-poster.go{animation:pfPosterOut 6s ease .15s forwards}
+.pf-sh-poster.was{animation:pfPosterWas .01s linear .62s forwards}
+.pf-sh-poster.in{animation:pfPosterIn .5s ease both}
+.pf-sh-poster.go,.pf-sh-poster.in.go{animation:pfPosterOut 6s ease .15s forwards}
+@keyframes pfPosterWas{to{opacity:0}}
+@keyframes pfPosterIn{from{opacity:0}to{opacity:1}}
 @keyframes pfPosterOut{25%{opacity:.26}80%{opacity:.26}to{opacity:0}}
 @media (prefers-reduced-motion: reduce){.pf-sh-poster.go{animation-duration:1.2s}}
 .pf-sh-open{position:absolute;right:12px;top:12px;z-index:6;width:38px;height:38px;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(10,8,18,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.24);color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s}
@@ -19144,14 +19148,19 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       const c={ id:'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6), kind:'img', piece, sel:null, u:null, l:'' };
       setFeedCards([c]); setFeedAt(0); _feedLoad(piece, {img:true}, 'img'); _feedFlashNow(); _feedHintBump(); return;
     }
-    if(first===true){   // the first screen tapped: the painting it shows starts where it is — no intro, no slide; up brings the Mosaic, Kandinsky, ✦ (or ✦ at once after the first time)
-      const LH=liveHomeRef.current; const F=LH ? {piece:LH.piece, sel:LH.sel} : _FEED_FIRST; const pu=(LH && LH.snap()) || PF_FIRST.u;   // the painting the first screen shows right now, as it is there
-      const _xc=!!_xmOf(F.piece);   // a carol (Christmas): it starts as the first screen shows it and ↑ is its own round — the arc waits for another piece
+    if(first===true){   // the first screen tapped: the painting it shows starts where it is — no intro, no slide; up brings the Mosaic, Kandinsky, ✦ (or ✦ at once after the first time). A carol: always its ✦, see below
+      const LH=liveHomeRef.current; let F=LH ? {piece:LH.piece, sel:LH.sel} : _FEED_FIRST, pu=(LH && LH.snap()) || PF_FIRST.u, pu0=null;   // the painting the first screen shows right now, as it is there
+      const _xc=!!_xmOf(F.piece);   // a carol (Christmas): ↑ is its own round — the arc waits for another piece
       if(_xc && arc){ arc=false; try{ localStorage.removeItem('paintiano_feed_arc'); }catch(_){} }
       if(_xc){ try{ window.posthog && window.posthog.capture('xmas_tap', { piece:BUILTIN_KEYS[F.piece], at:F.sel.sig ? 'sig' : (F.sel.style || 'mosaic') }); }catch(_){} }
+      // A CAROL ALWAYS OPENS FOR YOU ON ITS ✦ SIGNATURE (6 Dec 2026, his word: the ✦ is the most beautiful of its paintings, and it stands on the
+      // first screen for 4 seconds only — whoever tapped a moment later started on one of the picked paintings and reached the ✦ after the whole
+      // round of ↑, or never). Tapped past the ✦ (its Mosaic, a picked painting): the ✦'s picture comes in over the painting that was showing
+      // (pu0, a short fade) and the piece plays on its ✦; ↑ then goes through the picked paintings, as it does from the ✦
+      if(_xc && !F.sel.sig){ const u='/studio/x'+F.piece+'.webp', im=(lhImgsRef.current||{})[u]; F={piece:F.piece, sel:{sig:true}}; if(!(im && im.bad)){ pu0=pu; pu=u; } }
       if(!F.sel.sig){ firstLookRef.current={s:F.sel.style, p:F.sel.phase|0, pc:F.piece}; try{ localStorage.setItem('pf_first_look', JSON.stringify(firstLookRef.current)); }catch(_){} }
       feedStepsRef.current = _xc ? [] : arc ? (F.sel.style===null ? ['kandinsky','sig'] : ['mosaic','kandinsky','sig']) : ['sig']; surpriseArtistBagRef.current = [];   // tapped on the Mosaic itself: ↑ goes straight on to Kandinsky
-      const c={ id:'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6), piece:F.piece, sel:F.sel, u:null, l:'', dir:'none', first:true, pu };
+      const c={ id:'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6), piece:F.piece, sel:F.sel, u:null, l:'', dir:'none', first:true, pu, pu0 };
       setFeedCards([c]); setFeedAt(0); _feedLoad(F.piece, F.sel); _feedHintBump(); return;
     }
     const piece=_feedPiece(); if(typeof piece==='string') arc=false;
@@ -21183,7 +21192,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                   {feedUpCue && (<span className="pf-sh-up" aria-hidden="true">{[0,1].map(i=>(<svg key={i} width="26" height="14" viewBox="0 0 26 14"><path d="M3 12L13 3l10 9" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"/></svg>))}</span>)}
                   {_fL && FC.u && (<img src={FC.u} alt="" aria-hidden="true" style={{position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'cover'}}/>)}
                   {_fL ? (<canvas ref={feedCvRef} className="pf-sh-live" aria-label={_fTitle}/>) : (FC.u ? (<img src={FC.u} alt={_fTitle}/>) : null)}
-                  {FC.pu && feedPosterCut!==FC.id && (<img className={'pf-sh-poster'+((feedPosterGo===FC.id) ? ' go' : '')} src={FC.pu} alt="" aria-hidden="true"/>)}   {/* the first screen's picture stays until the piece starts, then melts into it */}
+                  {FC.pu0 && FC.pu && feedPosterCut!==FC.id && (<img className="pf-sh-poster was" src={FC.pu0} alt="" aria-hidden="true"/>)}   {/* a carol tapped past its ✦: the painting that was showing, until the ✦'s picture has come in over it */}
+                  {FC.pu && feedPosterCut!==FC.id && (<img className={'pf-sh-poster'+(FC.pu0 ? ' in' : '')+((feedPosterGo===FC.id) ? ' go' : '')} src={FC.pu} alt="" aria-hidden="true"/>)}   {/* the first screen's picture stays until the piece starts, then melts into it */}
                   <div className="pf-sh-cap"><div className="pf-sh-cap-t">{_fTitle}</div><div className="pf-sh-cap-l">{_fLine}</div></div>
                   {_fL && feedIntro && _fPlay && (()=>{
                     // a caption: the label, two short lines sized to the card as the opening's words are (the longer line fills the width at most), what follows them
