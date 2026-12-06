@@ -15,7 +15,9 @@ files on those branches level with dev.
   6 Dec 2026 (web state of main `96fec5d`, the mended carols; earlier 1.5: 808/809, 812/813). Version 1.5 exists in App
   Store Connect (prepare for submission, manual release) with build 818 attached;
   its "What's New" (short, his pick A) is in all languages. **Sent to App Review on his "Odošli" on 6 Dec 2026 14:45
-  (CET), released automatically after approval** (his pick).
+  (CET) with 818; taken back on his word at 19:50 and sent again at 20:05 with build 825 (Paintiano Beta 826: New
+  version ↻, Christmas first), released automatically after approval** (his pick). `[asc-v15-attach]` sets the release
+  back to manual: run `[asc-auto15]` after it.
 - **Android:** public on Google Play since 2 Dec 2026; the version name follows the iPhone's (1.5 in
   `android/app/build.gradle`). Internal testing holds 1.5 build 425 (6 Dec 2026, the same web state as iOS 818/819),
   with 1.5's What's New (`android/play/notes/<lang>.txt`; `[play-notes] [vc:N]` puts it on internal release N, and
