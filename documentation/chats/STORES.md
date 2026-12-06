@@ -15,7 +15,7 @@ files on those branches level with dev.
   6 Dec 2026 (web state of main `96fec5d`, the mended carols; earlier 1.5: 808/809, 812/813). Version 1.5 exists in App
   Store Connect (prepare for submission, manual release) with build 818 attached;
   its "What's New" (short, his pick A) is in all languages. **Sent to App Review on his "Odošli" on 6 Dec 2026 14:45
-  (CET), manual release** (`[asc-auto15]` switches it to release after approval).
+  (CET), released automatically after approval** (his pick).
 - **Android:** public on Google Play since 2 Dec 2026; the version name follows the iPhone's (1.5 in
   `android/app/build.gradle`). Internal testing holds 1.5 build 425 (6 Dec 2026, the same web state as iOS 818/819),
   with 1.5's What's New (`android/play/notes/<lang>.txt`; `[play-notes] [vc:N]` puts it on internal release N, and
@@ -91,5 +91,5 @@ TestFlight in Paintiano Beta on his iPhone; on Android the internal-testing buil
 8. Leave the app and come back: the same painting, no sound starting by itself.
 
 ## 6. Open
-- 1.5 (iOS 818, Android 425) is in review since 6 Dec 2026. iOS waits for a manual release unless he wants it automatic.
+- 1.5 (iOS 818, Android 425) is in review since 6 Dec 2026. Both release by themselves once approved.
   Apple refuses the ✦ sign in What's New: write "Signature".
