@@ -37660,11 +37660,14 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     if(p && (!liveSig || p.style!==liveSig.keys[0] || p.stage.join('+')!==liveSig.keys.slice(1).join('+') || p.ph!==(liveSig.ph|0) || p.mode!==liveSig.mode)){
       // back to the previous selection (artist, stage, variant, palette)
       if(p.style===null) setNotesMode(!!p.notesMode);
-      setStyle(p.style); setPainterStage(p.stage); setPhaseIndex(p.ph); setMode(p.mode);
+      // (6 Dec 2026, his report — Free, Solo, "Miró × RafFel", RafFel locked and in no ✦ of this piece: a stage with no Fusion behind it is
+      // only ever what a ✦ put up. The look before ✦ was taken while the piece before still stood on ITS ✦ — Joy to the World, Kusama ×
+      // RafFel — so ✦ off brought that fusion onto the new piece, and every painter then picked in Solo was crossed with RafFel.)
+      setStyle(p.style); setPainterStage(p.jamOn ? p.stage : []); setPhaseIndex(p.ph); setMode(p.mode);
       if(!p.jamOn) setJamOn(false); else if(!jamOnRef.current) setJamOn(true);
-      _liteJamStyleRef.current = p.stage.length ? p.style : null;
+      _liteJamStyleRef.current = (p.jamOn && p.stage.length) ? p.style : null;
       if(p.xm && p.mode==='custom') _xmPalSet(true);   // … in the Christmas palette it was in
-      if(p.fu) _setFuRoll(p.fu);                        // … and the fusion in the variants it had
+      if(p.fu && p.jamOn) _setFuRoll(p.fu);             // … and the fusion in the variants it had
     } else {
       // nothing to return to: keep the artist, drop a stage that only ✦ put up
       if(!jamOnRef.current) setPainterStage(q=>q.length?[]:q);
@@ -54243,6 +54246,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                 // must not slide into ALL just because nothing is selected any more).
                 if(_artMode===1 && (jamOn ? (_jamStage().length===1 && _jamStage()[0]===k) : style===k)) _shuffleOff();
                 if(jamOn && !locked){ _jamTap(k); return; }
+                if(!jamOn && painterStage.length) setPainterStage([]);   // Solo is one painter: whatever stage is still up (left by a ✦) goes with the pick
                 selectStyle(k);
               };
               return (<Fragment key={k}>{k===_tryAt && _tryMkEl('art')}
