@@ -65,7 +65,7 @@ where chords change every beat, the last one rang under the next. The carols now
 lifted where the harmony changes); `parseMidi` reads it and `pfPedalTails` (`01-core-head.jsx`) gives each note its own tail
 (`n.tl`, used by `playNote` and `renderAudioOffline`). A file without the pedal plays as before. The mending scripts and the
 before/after recordings (made with the app's piano samples, outside the app) are on the project files under `appka-koledy/`.
-The note changes are small; the first screen's carol pictures (`x11`–`x16`) and covers were not re-made.
+The note changes are small; the first screen's carol pictures (`x11`–`x16`) and covers were not re-made. On main `96fec5d` (his "Y", 6 Dec 2026), `ios` and `android` level with it; the 1.5 store builds 812/813 and Android 422 still have the old carols.
 
 **Internal traffic.** A device with the hidden tools unlocked (the "Paintiano" wordmark held about a second, then the code:
 `paintiano_hid_ok=1`) sends `pf_internal:true` with every PostHog event — registered in `play.html` and `index.html`
