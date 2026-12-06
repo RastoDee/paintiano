@@ -6550,7 +6550,9 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         const S=globalThis.__IMG_SIG, px=pixelRef.current && pixelRef.current.px; if(!px || !S || !S.keys || S.keys.join()!==ks.join()) return false;
         const sig=ks.join(), h=_jamHash(ks, px)>>>0, st=_fsNorm(S.fs || (J && J.style));
         imgSigActiveRef.current=false; setImgSigActive(false); _setImgSigPin(null); imgSigPrevRef.current=null; if(crOnRef.current) _imgSigRelease();   // (no Jam session behind it — Free: the ✦'s composers all stay, see the latch)
-        if(crOnRef.current) setComposerDice(true);   // ✦'s composers stay, white — the picture chose them, not you (↑ then draws a new jam, as for the painters)
+        if(crOnRef.current){ const _cm=[imgComposerRef.current].concat(composerStageRef.current).filter(k=>k && _cOk(k)).slice(0, STAGE_MAX);   // ✦'s composers stay, pinned 📌 (↑ then brings colours — see ↑ on a picture's ✦ Jam)
+          if(_cm.length>1){ crPinsRef.current=_cm; setCrPins(_cm); crFixedRef.current=true; setCrFixed(true); }   // (its own composers — not a pinned jam of his that waited behind the ✦)
+          setComposerDice(true); }
         globalThis.__JAM_STYLE_PIN=null; globalThis.__JAM_VAR={ sig, h, v:1 };   // its style drawn anew among the Setup's, as for the painters
         { const H=jamVarHistRef.current; H.key=sig+'|'+h; H.st=[{ v:0, md:mode, st, sig:true }]; H.fw=[]; }
         _palTo({ v:1, md:null, st }, pal); setJamFlipN(n=>n+1); return true; }
@@ -18331,6 +18333,10 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
           else if(_mixC==='fu'){ if(!crOn) _stCrFusionOn(true); else { crPinsRef.current=[]; setCrPins([]); if(!composerDice) setComposerDice(true); if(playing) _imgDip(()=>_composerRoll()); else _composerRoll(); } rolled = true; }
           else if(_mixC==='solo'){ if(crOn) _stCrSolo(); setComposerDice(true);   // nobody gold: a new composer, drawn
             setTimeout(()=>{ const go=()=>{ try{ composerRollRef.current && composerRollRef.current(); }catch(_){} }; if(playingRef.current) _imgDip(go); else go(); }, 60); rolled = true; }
+          else if(crOn && imgSigActiveRef.current && composerStageRef.current.length){   // a picture's ✦ Jam (Pro, picked in the Studio): its composers stay, pinned 📌 — as a piece's ✦ fusion and as a picture taken from For You; ↑ brings its colours only (6 Dec 2026: it drew a whole new jam)
+            if(!palGoldRef.current){ const _cm=[imgComposerRef.current].concat(composerStageRef.current).filter(k=>k && _cOk(k)).slice(0, STAGE_MAX);
+              if(_cm.length>1){ crPinsRef.current=_cm; setCrPins(_cm); crFixedRef.current=true; setCrFixed(true); }
+              rolled = _fuRollPal(true)===true; } }
           else if(crOn && crFixedRef.current){ rolled = !palGoldRef.current && _fuRollPal(true)===true; }   // a pinned Jam: ↑ brings a new palette (← → its variants), as a pinned Fusion
           else if(!crOn && imgSigActiveRef.current && composerStageRef.current.length){ rolled = !palGoldRef.current && _fuRollPal(true)===true; }   // a picture's ✦ Jam with no Jam session behind it (Free): its composers stay — ↑ brings its colours only (← → its variants), as a pinned Jam
           else if(!_soloKept){
