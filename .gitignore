@@ -10,3 +10,6 @@ dist-ssr
 _work/
 tests/out/
 tests/node_modules/
+# his own Google Play material kept beside the repo files on the PC: never into the (public) repo
+_google-play/
+_kluce-google-play/

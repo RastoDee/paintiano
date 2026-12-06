@@ -61,6 +61,7 @@ their workflows. When a net finds a bug there, the fix belongs to the chat that 
 - "Y" to finishing the audit and putting the smoke test and CI on dev.
 - He asked for the paintings guard himself after it was explained ("A čo ten strážca obrazov?").
 - Main only on his word; while another chat is working on dev he waits with it.
+- "Y" to git-ignoring the two folders with Google Play material in the PC folder (they stay on the PC as they are).
 
 ## 5. How to test
 ```
@@ -89,9 +90,10 @@ Traps:
 
 ## 6. Open
 **Audit of 6 Dec 2026 — findings, in the order they should be dealt with**
-1. *Waiting for his yes (asked twice, not answered):* two folders with Google Play material sit in the PC folder next
-   to the repo files and are not git-ignored. The repo is public; one careless `git add` on the PC would publish them.
-   Proposed: add them to `.gitignore`.
+1. *Done 6 Dec 2026, on his "Y":* the two folders with Google Play material that sit
+   in the PC folder next to the repo files are git-ignored (`_google-play/`, `_kluce-google-play/`). *Still open, for
+   Obchody:* the `ios` and `android` branches keep their own `.gitignore`, which ignores neither these two folders nor
+   `_work/`. If the PC folder is ever switched to one of those branches, a careless `git add` there would still publish them.
 2. *His decision:* the repo is public. Whatever is in the client code can be read by anyone, so nothing that must stay
    closed can rely on a code or a switch inside the fragments. Decide whether public is intended.
 3. No leaked keys were found in the repo; `api/` reads its secrets from the environment. The AI endpoint has an origin
