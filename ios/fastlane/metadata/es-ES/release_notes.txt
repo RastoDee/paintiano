@@ -1,4 +1,2 @@
-Novedades de la 1.5
-• Navidad en Paintiano (del 1 al 26 de diciembre): seis villancicos y seis pinturas navideñas, tres de cada cada día.
-• Saludo: envía un villancico como un vídeo corto que termina con «Felices fiestas».
-• Cada pieza y cada imagen que eliges se abre en su Firma.
+Novedades de la 1.5.1
+• Las Fusiones con Klimt y Génesis pintan de forma más limpia.

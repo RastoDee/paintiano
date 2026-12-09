@@ -1,4 +1,2 @@
-Nouveautés de la 1.5
-• Noël dans Paintiano (du 1er au 26 décembre) : six chants de Noël et six tableaux de Noël, trois de chaque par jour.
-• Vœux : envoie un chant de Noël en courte vidéo qui se termine par « Joyeuses fêtes ».
-• Chaque morceau et chaque tableau que tu choisis s'ouvre sur sa Signature.
+Nouveautés de la 1.5.1
+• Les Fusions avec Klimt et Genèse peignent plus proprement.
