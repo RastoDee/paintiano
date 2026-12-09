@@ -1,8 +1,8 @@
 {"segs":[
- {"kind":"still","src":"a0","dur":3.4,"card":"A1"},
- {"kind":"build","src":"a1","dur":5.6,"card":"A2"},
- {"kind":"build","src":"a2","dur":5.6,"card":"A3"},
- {"kind":"build","src":"a3","dur":5.6,"card":"A4"},
+ {"kind":"still","src":"rA","dur":3.4,"card":"A1"},
+ {"kind":"build","src":"d1","dur":5.6,"card":"A2"},
+ {"kind":"build","src":"e2","dur":5.6,"card":"A3"},
+ {"kind":"build","src":"e3","dur":5.6,"card":"A4"},
  {"kind":"end","dur":3.2,"card":"AE"}],
 "audio":[
  {"file":"aud/furelise.wav","at":0,"len":3.45,"fout":0.35},

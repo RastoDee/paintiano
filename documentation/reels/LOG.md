@@ -1,0 +1,24 @@
+# Reels: exact recipe of every reel made
+
+Every reel made for Paintiano is written here the day it is made: the app address of each painting, the frame used, the spec and the cards, so any reel can be made again or referred to. (Rasto, 9 Dec 2026: "ukladaj takéto veci".)
+
+Render: `node build.cjs name=<address> ...` (poster renderer, needs `npx vite preview --port 4173`), cut: `python3 edit.py <spec>.json out.mp4`, cards: `node cards3.cjs cards3.json`.
+
+## A new painter is born (6 Dec 2026, on FB/IG/TikTok)
+- Made as a live Studio recording; its exact song and variants were NOT recorded. The cast matches Kandinsky v4 (circle with a band), Haring v1 (white outlines on black), Pollock v0, painted as Synthesis.
+- FB reel: facebook.com/reel/29589330920686223 (1080×1920; a frame can be taken from it in the browser with a canvas).
+
+## His first works (9 Dec 2026) — spec `A-his-first-works.json`, cards A1–A4, AE
+- Opener `rA` ("Remember him?"): build frame b018 of `/play.html?piece=furelise&fs=E&r=7&artist=kandinsky&v=4&with=pop.1,pollock.0`
+- Bach `d1`: `/play.html?piece=toccata&fs=A&r=7&artist=kandinsky&v=0&with=pollock.0,pop.0`
+- Satie `e2`: `/play.html?piece=gymnopedie&fs=E&r=7&artist=kandinsky&v=2&with=pollock.1,pop.1`
+- Liszt `e3`: `/play.html?piece=liebestraum&fs=A&r=7&artist=pollock&v=1&with=kandinsky.2,pop.1`
+- Music: Für Elise, Toccata, Gymnopédie, Liebestraum (the app's own audio).
+
+## They never met (9 Dec 2026, approved, to be posted 10 Dec) — spec `B-they-never-met.json`, cards B1–B4, BE
+- b1 Hokusai solo, b2 Pollock solo (variants not recorded), b3: Genesis `p=kontra`, Hokusai v1 + pollock.0, `fs=G&r=7`, music Promenade.
+
+## The Christmas painter (9 Dec 2026) — spec `C-christmas-painter.json`, cards C2–C4, CE
+- c1 `/play.html?piece=jinglebells&p=xmas&fs=E&r=7&artist=delaunay&v=0&with=mondrian.0`
+- c2 `/play.html?piece=silentnight&p=xmas&fs=E&r=7&artist=picasso&v=0&with=lichtenstein.0`
+- c3 `/play.html?piece=deckthehalls&p=xmas&fs=E&r=7&artist=kandinsky&v=1&with=delaunay.1`

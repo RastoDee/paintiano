@@ -2,7 +2,7 @@ const { chromium } = require('playwright'); const fs=require('fs');
 const icon='data:image/png;base64,'+fs.readFileSync('/tmp/reel/icon.png').toString('base64');
 const css=fs.readFileSync('/tmp/reel/fonts/c.css','utf8')+`
 body{margin:0;width:1080px;height:1920px;background:transparent;font-family:Inter,sans-serif;color:#fff}
-.top{position:absolute;top:0;left:0;right:0;height:620px;background:linear-gradient(rgba(6,5,10,.66),rgba(6,5,10,.38) 55%,rgba(6,5,10,0))}
+.top{position:absolute;top:0;left:0;right:0;height:620px;background:linear-gradient(rgba(6,5,10,.86),rgba(6,5,10,.7) 50%,rgba(6,5,10,0))}
 .t{position:absolute;top:210px;left:0;right:0;text-align:center}
 .a{font-size:96px;font-weight:800;letter-spacing:-2px;line-height:1.02;text-shadow:0 3px 18px rgba(0,0,0,.45)}
 .b{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:124px;color:#f1c66b;line-height:1.0;margin-top:2px;text-shadow:0 3px 18px rgba(0,0,0,.5)}
