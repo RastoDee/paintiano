@@ -77,6 +77,9 @@ from the app at its address and saved as WebP (the eleven: 264 × 352) — never
   they are set in balance. "The same picture on every piece, only the colours change" is a fault.
 - Variants of one painter do not keep repeating one subject; variants of two painters must not look like duplicates.
 - Shapes or browns that read as something ugly are rejected outright. No black bare areas.
+- Klimt's old robe (`klrobe`, the long rounded shape) is gone from every fusion, under every rules version, old addresses and kept
+  paintings too (9 Dec 2026: "Klimt už dávno nepoužíva tie formy"). A poster or reel rendered from a `?with=` address needs `&r=7`,
+  or it is painted under the rules of Oct 2026.
 - "Listens" is a style of its own, generative — "don't repeat, create": not a selector among the other variants, not a fixed
   list of motifs, not the painter's famous paintings again. The painter is not bound to his famous motifs.
 - Some painters keep a tone mosaic of the piece (Matisse's Frames, Vasarely): a rework must keep it.
