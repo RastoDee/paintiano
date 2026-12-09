@@ -20886,7 +20886,7 @@ function _fgLayout(comp, A, CW, CH, D, R, v3, ff, v7){
       items.forEach((it,j)=>{ it.x=CW*(0.08+0.84*((0.5+j*0.7548776662+0.04*R())%1)); it.y=CH*(0.08+0.84*((0.5+j*0.5698402910+0.04*R())%1)); it.s=size(it,0.085); });
       const main=items.filter(it=>it.main).sort((a,b)=>a.t-b.t); for(let j=1;j<main.length;j++){ const a=main[j-1], b=main[j]; b.wire=[a.x,a.y]; } break; }
     case 'dance': {   // Haring: a frieze of three rows, the forms side by side, bobbing as they dance
-      const rows=3; items.forEach(it=>{ const f=clamp(it.u,0,0.9999)*rows, row=Math.floor(f); it.x=CW*(0.09+0.82*(f-row)); it.y=CH*((row+0.5)/rows)+Math.sin(it.u*40)*CH*0.035+(R()-0.5)*CH*0.02; it.s=size(it,0.11)*(it.main?1:0.8); it.rot=(R()-0.5)*0.35; }); break; }
+      const rows=3; items.forEach(it=>{ const f=clamp(it.u,0,0.9999)*rows, row=Math.floor(f); it.x=CW*(0.09+0.82*(f-row)); it.y=CH*((row+0.12+0.76*R())/rows)+Math.sin(it.u*40)*CH*0.035;   /* 9 Dec 2026: the rows run into each other, the canvas filled (three lines with bare canvas between, the owner called it a bug) */ it.s=size(it,0.11)*(it.main?1:0.8); it.rot=(R()-0.5)*0.35; }); break; }
     case 'axis': {   // af Klint: one vertical axis, the forms mirrored across it, the loudest on the axis itself
       under.push((ctx,P)=>{ ctx.strokeStyle=_fgCss(P.ink,0.35); ctx.lineWidth=Math.max(0.8,D*0.0022); ctx.beginPath(); ctx.moveTo(CW/2,CH*0.04); ctx.lineTo(CW/2,CH*0.96); ctx.stroke(); });
       const add=[]; items.forEach(it=>{ it.y=CH*(0.08+0.84*it.u); it.s=size(it,0.11); if(it.main && it.rk>0.8){ it.x=CW/2; it.rot=0; } else { const dx=CW*(0.08+0.3*(1-it.reg)); it.x=CW/2-dx; it.rot=-0.3+(R()-0.5)*0.3; add.push(Object.assign({},it,{x:CW/2+dx, flip:1, k:it.k+500})); } }); items.push(...add); break; }
@@ -20897,10 +20897,10 @@ function _fgLayout(comp, A, CW, CH, D, R, v3, ff, v7){
       items.forEach(it=>{ const f=clamp(it.u,0,0.9999)*rows, row=Math.floor(f); it.x=CW*(0.05+0.9*(f-row)); it.y=CH*((row+0.5)/rows); it.s=Math.min(CH/rows*0.5, size(it,0.09)); it.rot=0; }); break; }
     case 'frieze': {   // Pollock: three friezes read like a score, the forms swept along in one rhythm
       if(v7) under.push((ctx,P)=>{   // rules 7: his thrown lines run through the three friezes, under the forms (they stood in rows on bare canvas)
-        const r=_fgRng(7272); for(let row=0;row<3;row++) for(let k=0;k<4;k++){ const pts=[], y0=CH*((row+0.5)/3), amp=CH*0.11, ph=r()*6.28, fq=2+3*r();
+        const r=_fgRng(7272); for(let row=0;row<3;row++) for(let k=0;k<4;k++){ const pts=[], y0=CH*((row+0.5)/3), amp=CH*0.2, ph=r()*6.28, fq=2+3*r();
           for(let i=0;i<=72;i++){ const u=i/72; pts.push([CW*(-0.05+1.1*u), y0+Math.sin(u*fq*6.28+ph)*amp*(0.5+0.5*Math.sin(u*9+k))+Math.sin(u*31+ph*2)*amp*0.12, 0.7+0.5*Math.sin(u*17+k)]); }
           _pkRibbon(ctx,pts,D*(0.004+0.006*r()), k%3===1 ? P.light : k%3===2 ? P.c(A.pcCol(A.tonic,60),0.6) : P.ink, 0.5); } });
-      items.forEach(it=>{ const f=clamp(it.u,0,0.9999)*3, row=Math.floor(f); it.x=CW*(0.04+0.92*(f-row)); it.y=CH*((row+0.2+0.6*R())/3); it.s=size(it,0.085); it.rot=(R()-0.5)*0.5; }); break; }
+      items.forEach(it=>{ const f=clamp(it.u,0,0.9999)*3, row=Math.floor(f); it.x=CW*(0.04+0.92*(f-row)); it.y=CH*((row+0.04+0.92*R())/3); it.s=size(it,0.085);   /* 9 Dec 2026: the friezes run into each other, all-over like his canvases (in rows with bare canvas between, the owner called it a bug) */ it.rot=(R()-0.5)*0.5; }); break; }
     case 'bands': {   // Alma Thomas: narrow upright bands, the forms stacked down them as the piece plays
       const C=v7 ? 5 : 8;
       if(v7) under.push((ctx,P)=>{   // rules 7: her bands themselves — each laid in pale dabs of the colour its passage of the piece has, the ground between them (the forms stood in rows on bare paper)
