@@ -102,9 +102,9 @@ TestFlight in Paintiano Beta on his iPhone; on Android the internal-testing buil
 
 ## 6. Open
 - **1.5.1 (9 Dec 2026):** 1.5 is out in both stores. On his word: `PF_APP_VER = '1.5.1'` (main c0b3c49, with the Klimt and
-  Genesis fusion fixes), TestFlight Paintiano 841 / Beta 842, Android internal 438. Not yet: version 1.5.1 in App Store
-  Connect (`[asc] [asc-v151-attach] [build:841]`, then `[asc-auto151]`, `[asc-submit151]`), What's New (Android:
-  `android/play/notes` still holds 1.5's text), review only on his "Odošli".
+  Genesis fusion fixes), TestFlight Paintiano 841 / Beta 842, Android internal 438. Version 1.5.1 is in App Store Connect with build 841
+  and What's New (his OK, one line on the Klimt and Genesis fusions, 9 languages); Android 438 carries the same text.
+  Next, only on his "Odošli": `[asc-auto151]`, then `[asc-submit151] [build:841]`; Android `[play-release] [vc:438]`.
 - **1.5.1, a check of the ↻ (his wish, 6 Dec 2026):** once 1.5 is out in both stores, a 1.5.1 with no new features, so
   that phones on 1.5 show ↻ "New version". Steps: `PF_APP_VER = '1.5.1'` in `05-main.jsx` (dev, then main on his "y"),
   `MARKETING_VERSION` / `versionName` 1.5.1 on `ios` / `android`, web files level, TestFlight Paintiano + Beta, Android
