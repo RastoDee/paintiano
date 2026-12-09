@@ -1,5 +1,5 @@
 {"segs":[
- {"kind":"still","src":"rA","dur":3.4,"card":"A1"},
+ {"kind":"still","src":"m700","dur":3.4,"card":"A1"},
  {"kind":"build","src":"d1","dur":5.6,"card":"A2"},
  {"kind":"build","src":"e2","dur":5.6,"card":"A3"},
  {"kind":"build","src":"e3","dur":5.6,"card":"A4"},

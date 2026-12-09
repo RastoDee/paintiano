@@ -5,11 +5,11 @@ Every reel made for Paintiano is written here the day it is made: the app addres
 Render: `node build.cjs name=<address> ...` (poster renderer, needs `npx vite preview --port 4173`), cut: `python3 edit.py <spec>.json out.mp4`, cards: `node cards3.cjs cards3.json`.
 
 ## A new painter is born (6 Dec 2026, on FB/IG/TikTok)
-- Made as a live Studio recording; its exact song and variants were NOT recorded. The cast matches Kandinsky v4 (circle with a band), Haring v1 (white outlines on black), Pollock v0, painted as Synthesis.
+- Made as a live Studio recording; the song is Chopin's Fantaisie-Impromptu (`piece=fantaisie`, found 9 Dec by comparing its sound with the app's pieces); the variants were NOT recorded. The cast matches Kandinsky v4 (circle with a band), Haring v1 (white outlines on black), Pollock v0, painted as Synthesis.
 - FB reel: facebook.com/reel/29589330920686223 (1080×1920; a frame can be taken from it in the browser with a canvas).
 
 ## His first works (9 Dec 2026) — spec `A-his-first-works.json`, cards A1–A4, AE
-- Opener `rA` ("Remember him?"): build frame b018 of `/play.html?piece=furelise&fs=E&r=7&artist=kandinsky&v=4&with=pop.1,pollock.0`
+- Opener `m700` ("Remember him?"): `MAXN=700 node build.cjs m700=/play.html?piece=fantaisie&fs=E&r=7&artist=kandinsky&v=4&with=pop.1,pollock.0` (the first 700 chords; `MAXN` caps the painting)
 - Bach `d1`: `/play.html?piece=toccata&fs=A&r=7&artist=kandinsky&v=0&with=pollock.0,pop.0`
 - Satie `e2`: `/play.html?piece=gymnopedie&fs=E&r=7&artist=kandinsky&v=2&with=pollock.1,pop.1`
 - Liszt `e3`: `/play.html?piece=liebestraum&fs=A&r=7&artist=pollock&v=1&with=kandinsky.2,pop.1`
