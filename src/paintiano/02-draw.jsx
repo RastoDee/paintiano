@@ -20605,7 +20605,7 @@ const _FU_NULL=(()=>{ let P; const f=function(){ return P; }; P=new Proxy(f,{ ge
 // the technique of its own painter.
 // ═══════════════════════════════════════════════════════════════════════════
 const _FG={
-  gold:{form:{klcurl:.5,klpanel:.25,klround:.25}, hand:'mosaic', comp:'columns', col:'gold'},   // the robe (klrobe) is out of the deal since 30 Nov 2026 — under rules 4 and later; rules 1–3 keep it (_FG_OLD3)
+  gold:{form:{klcurl:.5,klpanel:.25,klround:.25}, hand:'mosaic', comp:'columns', col:'gold'},   // the robe (klrobe) is out of the deal since 30 Nov 2026, and since 9 Dec 2026 under every rules version (the owner: Klimt no longer paints it, not even in an old address)
   monet:{form:null, hand:'touches', comp:'water', col:'monet'},
   matisse:{form:{mtbird:.3,mtcoral:.3,mtleaf:.2,mtalgae:.2}, hand:'paper', comp:'air', col:'matisse'},
   hokusai:{form:{crest:.6,fuji:.4}, hand:'woodblock', comp:'wave', col:'hokusai'},
@@ -20638,7 +20638,7 @@ const _FG3={ picasso:{form:{pcfacet:.5,diamond:.3,pcpaper:.2}}, klee:{form:{rect
 const _FG7={ bauhaus:{form:{tri:.25,disc:.15,target:.25,rect:.15,arch:.2}} };   // rules 7: the Bauhaus's target among its plain forms (a form with a drawing of its own; bare circles, squares and triangles were a scatter of flat shapes)
 // rules 1–3 (what version 1.4 and the ones before it saved and shared): Klimt's form gene is the curl and the robe, as it was then — a Genesis
 // kept under those rules paints as it did (30 Nov 2026: his ornaments had replaced the robe for every rules number, old paintings too)
-const _FG_OLD3={ gold:{form:{klcurl:.55,klrobe:.45}} };
+const _FG_OLD3={};   // was { gold:{form:{klcurl:.55,klrobe:.45}} } — rules 1–3 kept Klimt's robe; out everywhere since 9 Dec 2026 (the owner's word)
 const _fgGene=(k,v3,v7,o3)=>{ const g0=_FG[k]||_FG.raffel, g=(o3 && _FG_OLD3[k]) ? Object.assign({}, g0, _FG_OLD3[k]) : g0, a=(v3 && _FG3[k]) ? Object.assign({}, g, _FG3[k]) : g; return (v7 && _FG7[k]) ? Object.assign({}, a, _FG7[k]) : a; };
 // forms of the gene engine's own, where the mark vocabulary has none: Klimt's Tree of Life curl and his two ornaments (panel, roundel)
 const _FG_FORM={
