@@ -80,6 +80,8 @@ from the app at its address and saved as WebP (the eleven: 264 × 352) — never
 - Klimt's old robe (`klrobe`, the long rounded shape) is gone from every fusion, under every rules version, old addresses and kept
   paintings too (9 Dec 2026: "Klimt už dávno nepoužíva tie formy"). A poster or reel rendered from a `?with=` address needs `&r=7`,
   or it is painted under the rules of Oct 2026.
+- Rows in Genesis (Pollock's friezes, Haring's dance) follow the piece (9 Dec 2026: "v nejakej skladbe môžu byť riadky, v nejakej nie"):
+  a steady piece (`_hear().regular` ≥ `_FG_ROWED` 0.6) keeps three rows, a free one fills the canvas. Thin rows on bare canvas = bug.
 - "Listens" is a style of its own, generative — "don't repeat, create": not a selector among the other variants, not a fixed
   list of motifs, not the painter's famous paintings again. The painter is not bound to his famous motifs.
 - Some painters keep a tone mosaic of the piece (Matisse's Frames, Vasarely): a rework must keep it.
