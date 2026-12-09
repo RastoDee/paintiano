@@ -70,6 +70,8 @@ Names, lists and the plan itself are not in this repo.
 - A reel is a real recording of the app: a built-in public-domain piece on the app's piano, full-screen paintings, about
   20 seconds, 1080×1920, no shot under 2 seconds, the music even and uncut, "inspired by <painter>" on every label.
   The order of painters is chosen, not random. Nothing "epileptic".
+- How a reel is made (9 Dec 2026, "Guess the painter"): `documentation/reels/` — `rec.cjs` records the built app (`npx vite preview --port 4173`) through a phone-sized headless Chrome at 1080×1920 (CDP screencast) and taps the app's own audio; `asm.py` joins frames and sound; `ov.cjs` renders the text cards, laid over with ffmpeg. The painter's name can be hidden until a set second (`REVEAL=27`). Hokusai + Symphony No. 5 (v=0) needs about 26 s before the wave is clear.
+- Uploading: the built-in browser on his PC cannot pick a file (no file dialog), so the finished reel and its captions go to his Pictures folder and the thread, and he posts from his iPhone.
 - Claude uploads and schedules the posts. Replies to comments: Claude drafts, he approves before anything is posted.
 - Themes he asked to keep for later: "Your song as a wallpaper", "Left or right?", "Guess the painter", "A picture that plays".
 
