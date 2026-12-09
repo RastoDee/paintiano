@@ -1,0 +1,11 @@
+{"segs":[
+ {"kind":"still","src":"a0","dur":3.4,"card":"A1"},
+ {"kind":"build","src":"a1","dur":5.6,"card":"A2"},
+ {"kind":"build","src":"a2","dur":5.6,"card":"A3"},
+ {"kind":"build","src":"a3","dur":5.6,"card":"A4"},
+ {"kind":"end","dur":3.2,"card":"AE"}],
+"audio":[
+ {"file":"aud/furelise.wav","at":0,"len":3.45,"fout":0.35},
+ {"file":"aud/toccata.wav","at":3.15,"len":5.5,"fin":0.1,"fout":0.35},
+ {"file":"aud/gymnopedie.wav","at":8.5,"len":5.5,"fin":0.1,"fout":0.35},
+ {"file":"aud/liebestraum.wav","at":13.85,"len":8.9,"fin":0.1,"fout":1.0}]}

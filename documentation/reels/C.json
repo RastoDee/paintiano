@@ -1,0 +1,10 @@
+{"segs":[
+ {"kind":"tri","src":["s1","s2","s3"],"dur":3.4,"card":"C1"},
+ {"kind":"build","src":"c1","dur":5.6,"card":"C2"},
+ {"kind":"build","src":"c2","dur":5.6,"card":"C3"},
+ {"kind":"build","src":"c3","dur":5.6,"card":"C4"},
+ {"kind":"end","dur":3.2,"card":"CE"}],
+"audio":[
+ {"file":"aud/jinglebells.wav","at":0,"len":8.8,"fout":0.35},
+ {"file":"aud/silentnight.wav","at":8.5,"len":5.5,"fin":0.1,"fout":0.35},
+ {"file":"aud/deckthehalls.wav","at":13.85,"len":8.55,"fin":0.1,"fout":1.0}]}
