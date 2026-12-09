@@ -13,7 +13,7 @@ Render: `node build.cjs name=<address> ...` (poster renderer, needs `npx vite pr
 - Bach `d1`: `/play.html?piece=toccata&fs=A&r=7&artist=kandinsky&v=0&with=pollock.0,pop.0`
 - Satie `e2`: `/play.html?piece=gymnopedie&fs=E&r=7&artist=kandinsky&v=2&with=pollock.1,pop.1`
 - Liszt `e3`: `/play.html?piece=liebestraum&fs=A&r=7&artist=pollock&v=1&with=kandinsky.2,pop.1`
-- Music: Für Elise, Toccata, Gymnopédie, Liebestraum (the app's own audio).
+- Music: Fantaisie-Impromptu (opener), Toccata, Gymnopédie, Liebestraum (the app's own audio).
 
 ## They never met (9 Dec 2026, approved, to be posted 10 Dec) — spec `B-they-never-met.json`, cards B1–B4, BE
 - b1 Hokusai solo, b2 Pollock solo (variants not recorded), b3: Genesis `p=kontra`, Hokusai v1 + pollock.0, `fs=G&r=7`, music Promenade.
