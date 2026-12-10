@@ -1,0 +1,86 @@
+package app.paintiano;
+
+import android.content.ClipData;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.LabeledIntent;
+import android.net.Uri;
+import android.util.Base64;
+import androidx.core.content.FileProvider;
+import com.getcapacitor.JSObject;
+import com.getcapacitor.Plugin;
+import com.getcapacitor.PluginCall;
+import com.getcapacitor.PluginMethod;
+import com.getcapacitor.annotation.CapacitorPlugin;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
+
+// The system share sheet for the web app's files (a video, a Story picture, audio, a score), with "Save to gallery" as its first
+// entry, as the iPhone's sheet has Save Video / Save Image. The file comes over the bridge in base64 pieces (open → chunk … → share)
+// and is kept in the app's cache (cache/pfshare), which only this app and the target it is shared with can read.
+@CapacitorPlugin(name = "PfShare")
+public class PfSharePlugin extends Plugin {
+    private final Map<String, File> files = new HashMap<>();
+
+    static final Map<String, String> SAVE_TOKENS = new HashMap<>();   // PfSaveActivity saves only what this sheet offered
+
+    private static String clean(String n) {
+        String s = n == null ? "" : n.replaceAll("[^\\p{L}\\p{N}._ -]", "_").trim();
+        if (s.isEmpty() || s.startsWith(".")) s = "paintiano" + s;
+        return s.length() > 80 ? s.substring(s.length() - 80) : s;
+    }
+
+    @PluginMethod
+    public void open(PluginCall call) {
+        File dir = new File(getContext().getCacheDir(), "pfshare");
+        if (!dir.exists()) dir.mkdirs();
+        File[] old = dir.listFiles();
+        if (old != null) for (File o : old) if (System.currentTimeMillis() - o.lastModified() > 3600_000L) o.delete();
+        File f = new File(dir, clean(call.getString("name", "paintiano.bin")));
+        if (f.exists()) f.delete();
+        String id = UUID.randomUUID().toString();
+        files.put(id, f);
+        JSObject r = new JSObject(); r.put("id", id); call.resolve(r);
+    }
+
+    @PluginMethod
+    public void chunk(PluginCall call) {
+        File f = files.get(call.getString("id", ""));
+        if (f == null) { call.reject("no file"); return; }
+        try (FileOutputStream o = new FileOutputStream(f, true)) {
+            o.write(Base64.decode(call.getString("b64", ""), Base64.DEFAULT));
+            call.resolve();
+        } catch (Exception e) { call.reject("write: " + e.getMessage()); }
+    }
+
+    @PluginMethod
+    public void share(PluginCall call) {
+        Context ctx = getContext();
+        String id = call.getString("id", null), mime = call.getString("mime", "application/octet-stream"), text = call.getString("text", null);
+        File f = id == null ? null : files.remove(id);
+        Intent send = new Intent(Intent.ACTION_SEND);
+        Uri uri = null;
+        if (f != null && f.exists()) {
+            uri = FileProvider.getUriForFile(ctx, ctx.getPackageName() + ".fileprovider", f);
+            send.setType(mime);
+            send.putExtra(Intent.EXTRA_STREAM, uri);
+            send.setClipData(ClipData.newRawUri("", uri));
+            send.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        } else send.setType("text/plain");
+        if (text != null && !text.isEmpty()) send.putExtra(Intent.EXTRA_TEXT, text);
+        Intent chooser = Intent.createChooser(send, null);
+        String saveLabel = call.getString("saveLabel", null);
+        if (f != null && saveLabel != null && android.os.Build.VERSION.SDK_INT >= 29) {
+            String tok = UUID.randomUUID().toString();
+            SAVE_TOKENS.put(tok, f.getAbsolutePath());
+            Intent save = new Intent(ctx, PfSaveActivity.class);
+            save.putExtra("tok", tok); save.putExtra("mime", mime); save.putExtra("saved", call.getString("savedMsg", "✓"));
+            chooser.putExtra(Intent.EXTRA_INITIAL_INTENTS, new Intent[] { new LabeledIntent(save, ctx.getPackageName(), saveLabel, R.mipmap.ic_launcher) });
+        }
+        chooser.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        try { getActivity().startActivity(chooser); call.resolve(); } catch (Exception e) { call.reject("share: " + e.getMessage()); }
+    }
+}
