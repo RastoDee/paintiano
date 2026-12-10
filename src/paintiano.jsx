@@ -32616,6 +32616,11 @@ function _micSessionPlayback(){ try{ if(typeof navigator!=='undefined' && naviga
 // iPhone with the ring/silent switch on: Web Audio is muted unless a media element plays (the audioSession API is not in every iOS browser — Chrome, in-app
 // browsers). A silent looping <audio>, started in the tap, puts the page in the 'playback' session so the piano is heard; it pauses when the app is hidden.
 let _pfKeepEl = null;
+// The suspend → resume cycles and the rebuilt AudioContext below are for the iPhone's dead-but-"running" sound only. Android (the app's
+// WebView and Chrome) never needs them, and they broke it (10 Dec 2026): the For You start retries called wakeAudio while the piano was
+// still loading, its suspend() on a running context let the next resume() come outside the tap, the context stayed asleep and For You
+// showed 🔇 until a second tap. Outside iOS the sound is only resumed when it really sleeps.
+function _pfAudioIosFix(){ return _pfIsIOS(); }
 function _pfIsIOS(){ try{ const ua=navigator.userAgent||''; return /iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && (navigator.maxTouchPoints||0)>1); }catch(_){ return false; } }
 function _pfSilentWav(){ const n=8000, b=new ArrayBuffer(44+n), v=new DataView(b), w=(o,t)=>{ for(let i=0;i<t.length;i++) v.setUint8(o+i, t.charCodeAt(i)); };
   w(0,'RIFF'); v.setUint32(4,36+n,true); w(8,'WAVE'); w(12,'fmt '); v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true); v.setUint32(24,8000,true); v.setUint32(28,8000,true); v.setUint16(32,1,true); v.setUint16(34,8,true); w(36,'data'); v.setUint32(40,n,true);
@@ -41330,7 +41335,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         // where iOS usually ignores the re-acquire. The flag stays set so the
         // stronger wakeAudio re-acquire fires inside the real Resume/Play tap,
         // which is the gesture iOS actually honours.
-        if(audioWasHiddenRef.current){
+        if(audioWasHiddenRef.current && _pfAudioIosFix()){
           try{
             await ac.suspend();
             await ac.resume();
@@ -41470,7 +41475,10 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     //      re-acquire a torn-down audio device)
     //   3) rebuild the sampler if it died while we were away
     const forcedHidden = audioWasHiddenRef.current;
-    if(forcedHidden){
+    if(forcedHidden && !_pfAudioIosFix()){   // Android, a computer: back from the background the sound is only resumed if it sleeps
+      audioWasHiddenRef.current = false; audioHiddenLongRef.current = false;
+      try{ if(ac.state!=='running') await ac.resume(); }catch(_){}
+    } else if(forcedHidden){
       audioWasHiddenRef.current = false;
       try{ if(samplerOk.current && samplerRef.current) samplerRef.current.releaseAll(); }catch(_){}
       try{
@@ -41511,7 +41519,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       try{
         if(ac.state === 'suspended' || ac.state === 'interrupted'){
           try{ await ac.resume(); }catch(_){}
-        } else if(ac.state === 'running'){
+        } else if(ac.state === 'running' && _pfAudioIosFix()){
           const nowT=Date.now();
           if(nowT - wakeAudioRef.current > 400){
             wakeAudioRef.current=nowT;
@@ -41704,7 +41712,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                 }catch(_){}
                 return;
               }
-              if(_tries > 6) return; // give up — user can tap to retry
+              if(_tries > 6 || !_pfAudioIosFix()){ if(!_pfAudioIosFix() && st!=='running'){ _ac.resume().catch(()=>{}); } return; } // give up — user can tap to retry (outside iOS: no suspend cycle, only a resume)
               // suspend->resume cycle nudges iOS to re-issue the session once
               // the other tab has yielded it.
               Promise.resolve()
