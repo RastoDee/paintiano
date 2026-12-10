@@ -24,6 +24,15 @@
 
         </activity>
 
+        <!-- "Save to gallery" in the share sheet (PfNativePlugin): no screen of its own; exported so the system sheet can start it,
+             it saves only a file this app's sheet offered (a one-time token) -->
+        <activity
+            android:name=".PfSaveActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"

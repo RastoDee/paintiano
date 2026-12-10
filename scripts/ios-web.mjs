@@ -47,12 +47,27 @@ var MT={mp3:'audio/mpeg',wav:'audio/wav',ogg:'audio/ogg',m4a:'audio/mp4',aac:'au
 function media(u,o){var m=/\\.([a-z0-9]+)(?:[?#].*)?$/i.exec(u),x=m?m[1].toLowerCase():'';if(!MT[x]||(o&&o.method&&String(o.method).toUpperCase()!=='GET'))return null;
 return f.call(window,u,{headers:{Range:'bytes=0-'}}).then(function(r){if(!(r.status===206||r.status===200||r.status===0))return r;return r.arrayBuffer().then(function(b){return new Response(b,{status:200,headers:{'Content-Type':MT[x]}});});});}
 window.fetch=function(u,o){try{if(typeof u==='string'){if(u.indexOf('/api/')===0)return nat(u,o);if(${NATIVE === 'ios'}&&(u.charAt(0)==='/'||u.indexOf(LO+'/')===0)){var p=media(u,o);if(p)return p;}}}catch(e){}return f.apply(this,arguments);};}catch(e){}})();</script>`;
+// The Android WebView has no navigator.share (Chrome has it, the WebView does not): every Share / Save / Video / Story / Audio / Score
+// button fell back to a download, which the WebView ignores — nothing happened (10 Dec 2026). Here navigator.share is the app's own
+// PfNative plugin: the system share sheet, with "Save to gallery" first (as the iPhone's sheet has Save Video / Save Image).
+const andShare = NATIVE !== 'android' ? '' : `<script>(function(){try{if(navigator.share)return;
+var T={EN:['Save to gallery','Saved to gallery'],SK:['Uložiť do Galérie','Uložené v Galérii'],DE:['In Galerie speichern','In der Galerie gespeichert'],FR:['Enregistrer dans la galerie','Enregistré dans la galerie'],ES:['Guardar en la galería','Guardado en la galería'],PT:['Guardar na galeria','Guardado na galeria'],zh:['保存到相册','已保存到相册'],zhTW:['儲存到相簿','已儲存到相簿'],ja:['ギャラリーに保存','ギャラリーに保存しました']};
+function lang(){var l=null;try{l=localStorage.getItem('paintiano_lang');}catch(e){}if(l&&T[l])return l;var n=String(navigator.language||'en').toLowerCase();if(/^zh-(tw|hk|mo|hant)/.test(n))return 'zhTW';if(/^zh/.test(n))return 'zh';var k={sk:'SK',cs:'SK',de:'DE',fr:'FR',es:'ES',pt:'PT',ja:'ja'}[n.slice(0,2)];return k||'EN';}
+function P(){var C=window.Capacitor;return C&&C.Plugins&&C.Plugins.PfNative;}
+function b64(u8){var s='',i,C=0x8000;for(i=0;i<u8.length;i+=C)s+=String.fromCharCode.apply(null,u8.subarray(i,i+C));return btoa(s);}
+navigator.canShare=function(d){return !!P()&&!!d&&!!((d.files&&d.files.length)||d.text||d.url);};
+navigator.share=function(d){var p=P();if(!p)return Promise.reject(new DOMException('Share is not available','NotAllowedError'));d=d||{};
+var txt=[d.text,d.url].filter(Boolean).join(' ')||undefined,f=d.files&&d.files[0],t=T[lang()];
+if(!f)return p.share({text:txt}).then(function(){});
+return f.arrayBuffer().then(function(ab){var u8=new Uint8Array(ab);return p.open({name:f.name||'paintiano'}).then(function(r){var id=r.id,CH=393216,i=0;
+function next(){if(i>=u8.length)return p.share({id:id,mime:f.type||'application/octet-stream',text:txt,saveLabel:t[0],savedMsg:'✓ '+t[1]});var c=u8.subarray(i,i+CH);i+=CH;return p.chunk({id:id,b64:b64(c)}).then(next);}
+return next();});}).then(function(){});};}catch(e){}})();</script>`;
 // PF_IOS_DEBUG=1 (simulator diagnostics only, never in a TestFlight build): errors, failed loads and the
 // piano samples' progress are written on top of the page, so a screenshot of the simulator shows them.
 const dbg = process.env.PF_IOS_DEBUG === '1' ? `<script>(function(){var L=[],S={ok:0,bad:0,dec:0,decbad:0};function put(){try{var d=document.getElementById('pfdbg');if(!d){d=document.createElement('div');d.id='pfdbg';d.style.cssText='position:fixed;left:0;right:0;top:44px;z-index:2147483647;background:rgba(0,0,0,.82);color:#7CFC9A;font:11px/1.35 Menlo,monospace;padding:6px 8px;white-space:pre-wrap;word-break:break-all;pointer-events:none';(document.body||document.documentElement).appendChild(d);}d.textContent='samples ok '+S.ok+' bad '+S.bad+' | decode ok '+S.dec+' bad '+S.decbad+' | ctx '+(window.Tone&&Tone.context?Tone.context.state:'?')+' | sw '+('serviceWorker' in navigator)+' | '+location.href+'\\n'+L.slice(-14).join('\\n');}catch(e){}}function log(x){L.push(String(x).slice(0,220));put();}window.addEventListener('error',function(e){log('ERR '+(e.message||'')+' @'+(e.filename||'').split('/').pop()+':'+e.lineno);});window.addEventListener('unhandledrejection',function(e){log('REJ '+(e.reason&&(e.reason.message||e.reason)));});var ce=console.error;console.error=function(){log('CE '+[].slice.call(arguments).join(' '));return ce.apply(console,arguments);};var f=window.fetch;window.fetch=function(u,o){var s=String(u&&u.url||u);return f.apply(this,arguments).then(function(r){if(s.indexOf('salamander')>=0){if(r.ok)S.ok++;else{S.bad++;log('SAMPLE '+r.status+' '+s);}put();}else if(!r.ok)log('HTTP '+r.status+' '+s.slice(0,120));return r;},function(e){if(s.indexOf('salamander')>=0)S.bad++;log('FETCHFAIL '+s.slice(0,120)+' '+(e&&e.message));throw e;});};var AC=window.AudioContext||window.webkitAudioContext;if(AC){var d0=AC.prototype.decodeAudioData;AC.prototype.decodeAudioData=function(){var p=d0.apply(this,arguments);if(p&&p.then)p.then(function(){S.dec++;put();},function(e){S.decbad++;log('DECODE '+(e&&e.message));});return p;};}setInterval(put,1000);})();</script>` : '';
 let html = readFileSync(resolve(out, 'play.html'), 'utf8');
 if (!/<head[^>]*>/i.test(html)) { console.error('ios-web: play.html has no <head>'); process.exit(1); }
-html = html.replace(/<head[^>]*>/i, (m) => m + shim + dbg);
+html = html.replace(/<head[^>]*>/i, (m) => m + shim + andShare + dbg);
 writeFileSync(resolve(out, 'index.html'), html);
 rmSync(resolve(out, 'play.html'), { force: true });
 console.log('ios-web: ready (' + NATIVE + ')');
