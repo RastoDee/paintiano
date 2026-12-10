@@ -107,7 +107,8 @@ TestFlight in Paintiano Beta on his iPhone; on Android the internal-testing buil
   Next, only on his "Odošli": `[asc-auto151]`, then `[asc-submit151] [build:841]`; Android `[play-release] [vc:438]`.
 - **Android internal 440 (10 Dec 2026, his "Hned daj aj na google play"):** 1.5.1 with the Android sound fix (For You starts with
   sound on the first tap, no 🔇). It replaces 438 for an Android release: `[play-release] [vc:440]`, with What's New put on 440 first
-  (`[play-notes] [vc:440]`). Web main still without it until his "y".
+  (`[play-notes] [vc:440]`). Main 5442d56 on his "Y"; on his "odošli" (10 Dec 2026, 21:10 CET) `[play-release] [vc:440]`:
+  production has 1.5.1 (440) with 438's What's New, in Google's review. iOS 1.5.1 (841) not sent (this fix changes nothing on iOS).
 - **1.5.1, a check of the ↻ (his wish, 6 Dec 2026):** once 1.5 is out in both stores, a 1.5.1 with no new features, so
   that phones on 1.5 show ↻ "New version". Steps: `PF_APP_VER = '1.5.1'` in `05-main.jsx` (dev, then main on his "y"),
   `MARKETING_VERSION` / `versionName` 1.5.1 on `ios` / `android`, web files level, TestFlight Paintiano + Beta, Android
