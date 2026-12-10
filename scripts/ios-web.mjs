@@ -49,11 +49,11 @@ return f.call(window,u,{headers:{Range:'bytes=0-'}}).then(function(r){if(!(r.sta
 window.fetch=function(u,o){try{if(typeof u==='string'){if(u.indexOf('/api/')===0)return nat(u,o);if(${NATIVE === 'ios'}&&(u.charAt(0)==='/'||u.indexOf(LO+'/')===0)){var p=media(u,o);if(p)return p;}}}catch(e){}return f.apply(this,arguments);};}catch(e){}})();</script>`;
 // The Android WebView has no navigator.share (Chrome has it, the WebView does not): every Share / Save / Video / Story / Audio / Score
 // button fell back to a download, which the WebView ignores — nothing happened (10 Dec 2026). Here navigator.share is the app's own
-// PfShare plugin: the system share sheet, with "Save to gallery" first (as the iPhone's sheet has Save Video / Save Image).
+// PfNative plugin: the system share sheet, with "Save to gallery" first (as the iPhone's sheet has Save Video / Save Image).
 const andShare = NATIVE !== 'android' ? '' : `<script>(function(){try{if(navigator.share)return;
 var T={EN:['Save to gallery','Saved to gallery'],SK:['Uložiť do Galérie','Uložené v Galérii'],DE:['In Galerie speichern','In der Galerie gespeichert'],FR:['Enregistrer dans la galerie','Enregistré dans la galerie'],ES:['Guardar en la galería','Guardado en la galería'],PT:['Guardar na galeria','Guardado na galeria'],zh:['保存到相册','已保存到相册'],zhTW:['儲存到相簿','已儲存到相簿'],ja:['ギャラリーに保存','ギャラリーに保存しました']};
 function lang(){var l=null;try{l=localStorage.getItem('paintiano_lang');}catch(e){}if(l&&T[l])return l;var n=String(navigator.language||'en').toLowerCase();if(/^zh-(tw|hk|mo|hant)/.test(n))return 'zhTW';if(/^zh/.test(n))return 'zh';var k={sk:'SK',cs:'SK',de:'DE',fr:'FR',es:'ES',pt:'PT',ja:'ja'}[n.slice(0,2)];return k||'EN';}
-function P(){var C=window.Capacitor;return C&&C.Plugins&&C.Plugins.PfShare;}
+function P(){var C=window.Capacitor;return C&&C.Plugins&&C.Plugins.PfNative;}
 function b64(u8){var s='',i,C=0x8000;for(i=0;i<u8.length;i+=C)s+=String.fromCharCode.apply(null,u8.subarray(i,i+C));return btoa(s);}
 navigator.canShare=function(d){return !!P()&&!!d&&!!((d.files&&d.files.length)||d.text||d.url);};
 navigator.share=function(d){var p=P();if(!p)return Promise.reject(new DOMException('Share is not available','NotAllowedError'));d=d||{};

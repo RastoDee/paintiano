@@ -21,8 +21,8 @@ import java.util.UUID;
 // The system share sheet for the web app's files (a video, a Story picture, audio, a score), with "Save to gallery" as its first
 // entry, as the iPhone's sheet has Save Video / Save Image. The file comes over the bridge in base64 pieces (open → chunk … → share)
 // and is kept in the app's cache (cache/pfshare), which only this app and the target it is shared with can read.
-@CapacitorPlugin(name = "PfShare")
-public class PfSharePlugin extends Plugin {
+@CapacitorPlugin(name = "PfNative")
+public class PfNativePlugin extends Plugin {
     private final Map<String, File> files = new HashMap<>();
 
     static final Map<String, String> SAVE_TOKENS = new HashMap<>();   // PfSaveActivity saves only what this sheet offered
@@ -31,6 +31,13 @@ public class PfSharePlugin extends Plugin {
         String s = n == null ? "" : n.replaceAll("[^\\p{L}\\p{N}._ -]", "_").trim();
         if (s.isEmpty() || s.startsWith(".")) s = "paintiano" + s;
         return s.length() > 80 ? s.substring(s.length() - 80) : s;
+    }
+
+    // Android's Back with nothing left to go back to in the app (the quiet first screen): the app goes to the background, as Back does
+    @PluginMethod
+    public void leave(PluginCall call) {
+        getActivity().runOnUiThread(() -> getActivity().moveTaskToBack(true));
+        call.resolve();
     }
 
     @PluginMethod

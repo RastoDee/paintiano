@@ -46,36 +46,50 @@ jobs:
             sleep 30
             adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS || true
             sleep 2
-            adb exec-out screencap -p > shots/1-start.png
-            adb shell input tap 540 1150
+            adb exec-out screencap -p > shots/1-start.png || true
+            adb shell input tap 540 1150 || true
             sleep 4
-            adb shell input tap 540 1150
+            adb shell input tap 540 1150 || true
             sleep 9
-            adb exec-out screencap -p > shots/2-after-tap.png
+            adb exec-out screencap -p > shots/2-after-tap.png || true
             echo "== long press 1s on the painting"
-            adb shell input swipe 540 1000 540 1000 1100
+            adb shell input swipe 540 1000 540 1000 1100 || true
             sleep 2
-            adb exec-out screencap -p > shots/3-second-tap.png
+            adb exec-out screencap -p > shots/3-second-tap.png || true
             echo "== share button"
-            adb shell input tap 969 2205
+            adb shell input tap 969 2205 || true
             sleep 3
-            adb exec-out screencap -p > shots/4-share.png
+            adb exec-out screencap -p > shots/4-share.png || true
             echo "== Story"
-            adb shell input tap 456 2160
+            adb shell input tap 456 2160 || true
             sleep 8
-            adb exec-out screencap -p > shots/5-back.png
-            adb shell input tap 540 1600
+            adb exec-out screencap -p > shots/5-back.png || true
+            adb shell input tap 540 1600 || true
             sleep 6
-            adb exec-out screencap -p > shots/6-sheet.png
+            adb exec-out screencap -p > shots/6-sheet.png || true
             adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 && adb shell cat /sdcard/ui.xml | grep -o 'text="[^"]*"' | head -40 || true
+            echo "== back x3 (chooser, share sheet, For You)"
+            adb shell input keyevent 4 || true
+            sleep 2
+            adb shell input keyevent 4 || true
+            sleep 2
+            adb shell input keyevent 4 || true
+            sleep 4
+            adb exec-out screencap -p > shots/7-backhome.png || true
+            adb shell dumpsys activity activities | grep -m2 -E "topResumedActivity" || true
+            echo "== back on the first screen"
+            adb shell input keyevent 4 || true
+            sleep 3
+            adb shell dumpsys activity activities | grep -m2 -E "topResumedActivity" || true
             adb logcat -d | grep -E "PFDBG|Console|AudioContext|autoplay|chromium|AndroidRuntime|PfShare|Capacitor" | tail -300 > shots/logcat.txt || true
       - name: Into the log
         if: always()
         run: |
           python3 -m pip install -q pillow
-          for f in 1-start 2-after-tap 3-second-tap 4-share 5-back 6-sheet; do
+          set +e
+          for f in 1-start 2-after-tap 3-second-tap 4-share 5-back 6-sheet 7-backhome; do
             [ -f shots/$f.png ] || continue
-            python3 -c "from PIL import Image; im=Image.open('shots/$f.png').convert('RGB'); im=im.resize((360, im.height*360//im.width)); im.save('shots/$f.jpg', quality=50)"
+            python3 -c "from PIL import Image; im=Image.open('shots/$f.png'); im.load().convert('RGB'); im=im.resize((360, im.height*360//im.width)); im.save('shots/$f.jpg', quality=50)"
             echo "B64START $f"; base64 -w 0 shots/$f.jpg; echo; echo "B64END $f"
           done
           echo "LOGCAT"; cat shots/logcat.txt || true
