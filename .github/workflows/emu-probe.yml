@@ -48,7 +48,7 @@ jobs:
             sleep 2
             adb exec-out screencap -p > shots/1-start.png
             adb shell input tap 540 1150
-            sleep 1.5
+            sleep 4
             adb shell input tap 540 1150
             sleep 9
             adb exec-out screencap -p > shots/2-after-tap.png
