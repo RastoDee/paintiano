@@ -90,6 +90,14 @@ other three the next (`xmasPieces`, `xmasImages`), the same on dev and on the li
 paintings he picked for each carol's opening (always painted with seed 0), `PF_XMAS_PAL` the Christmas palette. The Greeting ("Pozdrav") video is in
 `05-main.jsx` (`PF_XMAS_TAIL`, `PF_HI_*`, `_vidStart`, `_vidStop`, `_pfWkRec` for the iOS recorder).
 
+**The sound on Android (10 Dec 2026, his report: a tap on the first screen opened For You silent, with 🔇, the music came only with a
+second tap).** In the Android app's WebView the AudioContext is `running` from the start: it needs no waking. The iPhone's waking tricks
+(`wakeAudio` / `unlockAudio`: suspend → resume of a running context, the double cycle and the rebuilt context after a return from the
+background) put it to sleep there: For You's start retries call `wakeAudio` while the piano is still loading, so the resume came outside
+the tap. Since then those tricks run on iOS only (`_pfAudioIosFix()`); elsewhere the sound is only resumed when it really sleeps.
+Checked in an Android emulator (API 34, the debug APK with a logger of the AudioContext): no suspend after the fix, For You plays on the
+first tap. The probe workflow lives on the thread branch only (`.github/workflows/emu-probe.yml` there), not on `android`.
+
 ## 4. Decisions (his rules as they stand on 6 Dec 2026)
 
 Superseded rules are left out. When he decides something new, change the line here the same day.
