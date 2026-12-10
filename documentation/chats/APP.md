@@ -98,6 +98,14 @@ the tap. Since then those tricks run on iOS only (`_pfAudioIosFix()`); elsewhere
 Checked in an Android emulator (API 34, the debug APK with a logger of the AudioContext): no suspend after the fix, For You plays on the
 first tap. The probe workflow lives on the thread branch only (`.github/workflows/emu-probe.yml` there), not on `android`.
 
+**Android Back and share (10 Dec 2026, his pick "1 a 2" after the Android/iOS audit):** the Android shell sends a window
+event `pfback` on the system Back button (MainActivity, OnBackPressedCallback). 05-main.jsx `pfBackRef` closes the topmost
+thing (paywall, legal, reader, menus, drawers, Studio sheets through `stBackRef`), else leaves For You for the first screen, and
+on the first screen calls `Capacitor.Plugins.PfNative.leave()` (the app goes to the background, it is not killed). The Android
+WebView has no `navigator.share`: the `android` branch polyfills it in `scripts/ios-web.mjs` through the native plugin PfNative
+(system share sheet with an extra "Save to gallery" entry, 9 languages, files saved to Pictures/Movies/Music/Paintiano).
+The web and iOS never get `pfback`, so nothing changes there.
+
 ## 4. Decisions (his rules as they stand on 6 Dec 2026)
 
 Superseded rules are left out. When he decides something new, change the line here the same day.
