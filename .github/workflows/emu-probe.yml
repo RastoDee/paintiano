@@ -67,29 +67,25 @@ jobs:
             adb shell input tap 540 1600 || true
             sleep 6
             adb exec-out screencap -p > shots/6-sheet.png || true
-            adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 && adb shell cat /sdcard/ui.xml | grep -o 'text="[^"]*"' | head -40 || true
-            echo "== back x3 (chooser, share sheet, For You)"
-            adb shell input keyevent 4 || true
-            sleep 2
-            adb shell input keyevent 4 || true
-            sleep 2
-            adb shell input keyevent 4 || true
-            sleep 4
-            adb exec-out screencap -p > shots/7-backhome.png || true
-            adb shell dumpsys activity activities | grep -m2 -E "topResumedActivity" || true
-            echo "== back on the first screen"
-            adb shell input keyevent 4 || true
             sleep 3
-            adb shell dumpsys activity activities | grep -m2 -E "topResumedActivity" || true
+            adb shell uiautomator dump /sdcard/ui.xml || true
+            adb shell cat /sdcard/ui.xml | grep -oE '(text|content-desc)="[^"]+"' | head -60 || true
+            for i in 1 2 3 4; do
+              echo "== back $i"
+              adb shell input keyevent 4 || true
+              sleep 4
+              adb exec-out screencap -p > shots/8-back$i.png || true
+              adb shell dumpsys activity activities | grep -m1 -E "topResumedActivity" || true
+            done
             adb logcat -d | grep -E "PFDBG|Console|AudioContext|autoplay|chromium|AndroidRuntime|PfShare|Capacitor" | tail -300 > shots/logcat.txt || true
       - name: Into the log
         if: always()
         run: |
           python3 -m pip install -q pillow
           set +e
-          for f in 1-start 2-after-tap 3-second-tap 4-share 5-back 6-sheet 7-backhome; do
+          for f in 1-start 2-after-tap 3-second-tap 4-share 5-back 6-sheet 8-back1 8-back2 8-back3 8-back4; do
             [ -f shots/$f.png ] || continue
-            python3 -c "from PIL import Image; im=Image.open('shots/$f.png'); im.load().convert('RGB'); im=im.resize((360, im.height*360//im.width)); im.save('shots/$f.jpg', quality=50)"
+            python3 -c "from PIL import Image; im=Image.open('shots/$f.png'); im=im.convert('RGB'); im=im.resize((360, im.height*360//im.width)); im.save('shots/$f.jpg', quality=50)"
             echo "B64START $f"; base64 -w 0 shots/$f.jpg; echo; echo "B64END $f"
           done
           echo "LOGCAT"; cat shots/logcat.txt || true
