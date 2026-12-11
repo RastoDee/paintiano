@@ -46,3 +46,4 @@ Render: `node build.cjs name=<address> ...` (poster renderer, needs `npx vite pr
   - mpA Collage `/play.html?piece=clairdelune&r=7&fs=A&artist=pollock&v=1&with=mosaic.0` (Pollock × the Mosaic, a little mess)
   - mpB Genesis `/play.html?piece=clairdelune&r=7&fs=G&artist=hokusai&v=1&with=pollock.1,mosaic.0` (Hokusai × Pollock × the Mosaic, full mess)
 - v3 (11 Dec, his "A new one is born repeats, we had it and will have it in the other reel"): card M6 now "One more. / Pure chaos. Same notes."; otherwise v2.
+- v4 (11 Dec, his "what chaos? from newborn to chaos in text; no need to repeat Debussy"): M1 without the Debussy pill; M5 "Then another. / Same notes, wilder."; M6 "And one more. / Every note still there."
