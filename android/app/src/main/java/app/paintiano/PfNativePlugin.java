@@ -12,6 +12,8 @@ import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
+import com.google.android.play.core.appupdate.AppUpdateManagerFactory;
+import com.google.android.play.core.install.model.UpdateAvailability;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.util.HashMap;
@@ -89,5 +91,21 @@ public class PfNativePlugin extends Plugin {
         }
         chooser.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
         try { getActivity().startActivity(chooser); call.resolve(); } catch (Exception e) { call.reject("share: " + e.getMessage()); }
+    }
+
+    // Is a newer build of the app on Google Play for this phone? Play's own in-app update check: by build number (versionCode),
+    // and only once the release has really reached this phone, so a new build of the same version is found too.
+    @PluginMethod
+    public void updateInfo(PluginCall call) {
+        try {
+            AppUpdateManagerFactory.create(getContext()).getAppUpdateInfo()
+                .addOnSuccessListener(info -> {
+                    JSObject r = new JSObject();
+                    r.put("available", info.updateAvailability() == UpdateAvailability.UPDATE_AVAILABLE);
+                    r.put("vc", info.availableVersionCode());
+                    call.resolve(r);
+                })
+                .addOnFailureListener(e -> call.reject(String.valueOf(e.getMessage())));
+        } catch (Exception e) { call.reject(String.valueOf(e.getMessage())); }
     }
 }
