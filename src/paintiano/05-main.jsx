@@ -3406,7 +3406,7 @@ const STUDIO_FX_CSS = `
 .pf-shr-h>small{font-size:calc(min(var(--pf-read-scale,1),1.15) * 12px);font-weight:500;color:rgba(242,238,232,.55);white-space:nowrap}
 .pf-shr{display:flex;justify-content:space-evenly;align-items:flex-start;margin:2px 0 4px}
 .pf-shr-hero{position:relative;height:clamp(150px,24vh,210px);border-radius:24px;overflow:hidden;background:#1b1826;margin:6px 0 12px}
-.pf-shr-hero>img{position:absolute;inset:0;width:100%;height:100%}.pf-shr-hero>img.bg{object-fit:cover;filter:blur(18px) brightness(.7);transform:scale(1.2)}.pf-shr-hero>img.fg{object-fit:contain;padding:8px;box-sizing:border-box}
+.pf-shr-hero>img{position:absolute;inset:0;width:100%;height:100%}.pf-shr-hero>img.bg{display:none}.pf-shr-hero>img.fg{object-fit:cover;object-position:50% 50%}   /* the painting fills the card (his word 11 Dec: a small strip in a big field is awful) */
 .pf-shr-hero .go{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:10px}
 .pf-shr-hero .go>button{flex:1;height:50px;border:0;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:8px;font-family:inherit;font-weight:800;font-size:calc(min(var(--pf-read-scale,1),1.2) * 16px);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s}
 .pf-shr-hero .go>button:active{transform:scale(.96)}
@@ -20289,6 +20289,14 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   useEffect(()=>{ if(!stShare){ setStShot(null); return; } try{ const c=canvasRef.current; if(!c || !c.width){ setStShot(null); return; }
     // a picture whose painting has hardly begun shows the picture itself (a near-black canvas says nothing)
     if(viewMode==='image' && originalImgUrl){ let dark=true; try{ const t=document.createElement('canvas'); t.width=24; t.height=24; const x=t.getContext('2d'); x.drawImage(c,0,0,24,24); const d=x.getImageData(0,0,24,24).data; let sum=0; for(let i=0;i<d.length;i+=4) sum+=d[i]+d[i+1]+d[i+2]; dark = sum/(d.length/4*3) < 22; }catch(_){} if(dark){ setStShot(originalImgUrl); return; } }
+    // the card shows the band of the painting where the most is painted (its own width, the card's shape) — a painting that has only begun is
+    // mostly empty in the middle; the whole tall canvas in a wide card was a thin strip in a big field (his word 11 Dec)
+    try{ const W=c.width, H=c.height, bh=Math.min(H, Math.round(W/1.75)); if(H>bh+8){ const n=48, t=document.createElement('canvas'); t.width=12; t.height=n;
+        const x=t.getContext('2d'); x.drawImage(c,0,0,12,n); const d=x.getImageData(0,0,12,n).data; let mr=0,mg=0,mb=0; for(let i=0;i<d.length;i+=4){ mr+=d[i]; mg+=d[i+1]; mb+=d[i+2]; } const q=d.length/4; mr/=q; mg/=q; mb/=q;
+        const e=[]; for(let r=0;r<n;r++){ let v=0; for(let k=0;k<12;k++){ const i=(r*12+k)*4; v+=Math.abs(d[i]-mr)+Math.abs(d[i+1]-mg)+Math.abs(d[i+2]-mb); } e.push(v); }
+        const w=Math.max(1, Math.round(n*bh/H)); let best=0, bi=0; for(let r=0;r+w<=n;r++){ let v=0; for(let j=r;j<r+w;j++) v+=e[j]; if(v>best){ best=v; bi=r; } }
+        const y0=Math.min(H-bh, Math.max(0, Math.round(bi*H/n))), o=document.createElement('canvas'); o.width=Math.min(W,900); o.height=Math.round(o.width*bh/W);
+        o.getContext('2d').drawImage(c,0,y0,W,bh,0,0,o.width,o.height); setStShot(o.toDataURL('image/jpeg', .8)); return; } }catch(_){}
     setStShot(c.toDataURL('image/jpeg', .72)); }catch(_){ setStShot(null); } },[stShare]);
   const _spCardOn = !!(spQ && spQ.st==='1' && !spOff && studioOn && !studioHome && chords.length>0 && viewMode!=='image' && !_spIsImg());
   useEffect(()=>{ if(!_spCardOn) return; let dead=false, tm=null; const on=_spKeysOn(), NM=(typeof PW_NAME!=='undefined' ? PW_NAME : {});
