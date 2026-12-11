@@ -55,3 +55,23 @@ Render: `node build.cjs name=<address> ...` (poster renderer, needs `npx vite pr
   - eB `/play.html?piece=entertainer&r=7&fs=G&artist=hokusai&v=1&with=pollock.1,mosaic.0`
 - Pieces already used in reels (do not repeat without his word): Clair de lune, the Fifth, Ode to Joy, Für Elise, Fantaisie-Impromptu, Toccata, Gymnopédie, Liebestraum, Promenade, Mountain King, Bumblebee, The Entertainer, Silent Night, Jingle Bells, Deck the Halls.
 - 11 Dec evening, his word: Hokusai × Pollock goes back into the Christmas reel (the note reel no longer uses the pair alone) → **v6 is the current Christmas reel**, v7 is set aside.
+
+## The Spolu campaign: three reels (11 Dec 2026, v1 of each, his "all three, make it a campaign")
+- Idea: one reel per angle of Spolu (painting together through a link). His order (11 Dec): first the reel that says Spolu exists (people far apart, one painting), the quarrel never first. Order: Relay, Chat, Quarrel. No carols (his word); pieces may repeat in this campaign, the three best-fitting were picked.
+- Every painting is a Collage (`fs=A&r=7`): each friend's painter visibly lands on the same painting. The card at the bottom is the app's REAL round card, captured from the built app: `node spolu-cardshot.cjs <name>=<address with &sp=&ns=>` (390x844 at 3x, language EN) → `sc/<name>.png` + button boxes. Titles, the "inspired by" line, the card and the tap ring: `node spolu-ovs.cjs <cards>.json` (Inter + Cormorant Garamond 600 italic from Google Fonts; card 800 px wide, its bottom 372 px above the frame's bottom, clear of the Reels caption). Paintings: `build.cjs`; cut: `edit.py`; music: `rec.cjs <piece> <painter> <v> 30` → the app's own audio.
+- **A · Relay** ("Štafeta", `spolu-A-stafeta-v1.mp4`, 19.35 s) — Liebestraum, spec `S-spolu-relay.json`, cards A1–A5, AE in `spolu-cards-AC.json`
+  - a1 `/play.html?piece=liebestraum&r=7&artist=delaunay&v=0`
+  - a2 `/play.html?piece=liebestraum&r=7&fs=A&artist=delaunay&v=0&with=miro.0` (card `&sp=1&ns=Mia`)
+  - a3 `…&with=miro.0,mitchell.0` (card `&sp=2&ns=Mia,Kenji`)
+  - a4 `…&with=miro.0,mitchell.0,gold.1` (card `&sp=3&ns=Mia,Kenji,Lola`)
+- **C · Chat** (`spolu-C-chat-v1.mp4`, 19.55 s) — In the Hall of the Mountain King, spec `S-spolu-chat.json`, cards C2–C4, CE; the two chat scenes are drawn by `spolu-chat.cjs` (bubbles arriving, the link preview with the real preview title and description from `api/og.js`, the painting as its picture)
+  - x1 `/play.html?piece=mountainking&r=7&artist=monet&v=0`
+  - x2 `/play.html?piece=mountainking&r=7&fs=A&artist=monet&v=0&with=kusama.0` (card `&sp=1&ns=Mia`)
+  - x3 `…&with=kusama.0,kandinsky.2` (card `&sp=2&ns=Mia,Kenji`)
+  - x4 `…&with=kusama.0,kandinsky.2,lichtenstein.0` (card `&sp=3&ns=Mia,Kenji,Mia`)
+- **B · Quarrel** ("Hádka o obraz", `spolu-B-hadka-v1.mp4`, 19.2 s) — Toccata, spec `S-spolu-fight.json`, cards `spolu-cards-B.json`
+  - b1 `/play.html?piece=toccata&r=7&artist=thomas&v=1`
+  - b2 `/play.html?piece=toccata&r=7&fs=A&artist=thomas&v=1&with=picasso.2` (cards `&sp=1&ns=Mia`, and `&sp=2&ns=Mia,Kenji` with the ring on Picasso's ✕)
+  - b3 `…&with=wave.0` (card `&sp=2&ns=Mia,Kenji`)
+  - b4 `…&with=wave.0,picasso.2,kusama.1` (card `&sp=3&ns=Mia,Kenji,Mia`)
+- The proposals shown first (storyboards on Joy to the World, casts as above) and the captions (`popisy.txt`) are in project files `promo/reels/spolu/`, with the audio under `recipe/aud/`.

@@ -1,0 +1,9 @@
+{"segs":[
+ {"kind":"build","src":"a1","dur":3.4,"bdur":1.8,"zm":0.12,"card":"A1"},
+ {"kind":"build","src":"a2","dur":3.8,"bdur":1.8,"zm":0.22,"fx":0.5,"fy":0.35,"card":"A2"},
+ {"kind":"build","src":"a3","dur":3.8,"bdur":1.8,"zm":0.22,"fx":0.6,"fy":0.3,"card":"A3"},
+ {"kind":"build","src":"a4","dur":4.0,"bdur":1.8,"zm":0.22,"fx":0.75,"fy":0.32,"card":"A4"},
+ {"kind":"still","src":"a4","dur":2.6,"zm":0.12,"fx":0.5,"fy":0.42,"card":"A5"},
+ {"kind":"end","dur":3.0,"card":"AE"}],
+"tr":["circleopen","circleopen","circleopen","fade","fade"],
+"audio":[{"file":"aud/liebestraum.wav","at":0,"len":19.4,"fout":1.4}]}
