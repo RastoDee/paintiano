@@ -2460,7 +2460,7 @@ const PF_SHAPE_QS=['(min-width: 769px)','(min-height: 501px)','(orientation: lan
 // inside the iOS and the Android app (window.__PF_NATIVE, set by the app's own start page): the Studio is its only view — no Atelier, no Lite
 // The legal sheet's tabs. The iOS app has no Pricing tab: prices there are Apple's, shown in the purchase window.
 const _pfLegalTabs = ()=> _pfIosApp() ? ['terms','privacy','refunds'] : ['pricing','terms','privacy','refunds'];
-const PF_APP_VER = '1.5.1';   // the store version this web code goes out in: Obchody raises it with every new version for the App Store and Google Play (the round ↻ on the first screen asks for an update while the store has a newer one)
+const PF_APP_VER = '1.5.2';   // the store version this web code goes out in: Obchody raises it with every new version for the App Store and Google Play (the round ↻ on the first screen asks for an update while the store has a newer one)
 function pfVerNewer(a, b){ const x=String(a||'').split('.').map(n=>parseInt(n,10)||0), y=String(b||'').split('.').map(n=>parseInt(n,10)||0); for(let i=0;i<Math.max(x.length,y.length);i++){ const d=(x[i]||0)-(y[i]||0); if(d) return d>0; } return false; }
 const _pfIosApp = ()=>{ try{ return typeof window!=='undefined' && (window.__PF_NATIVE==='ios' || window.__PF_NATIVE==='android'); }catch(_){ return false; } };   // the store apps, iOS and Android alike
 const _pfOnlyStudio = ()=> PF_ONLY_STUDIO || _pfIosApp();   // the Studio is the only view: no Atelier, no Lite (the store apps, and the web since 18 Nov 2026)
