@@ -133,3 +133,7 @@ TestFlight in Paintiano Beta on his iPhone; on Android the internal-testing buil
   version from their build (window.__PF_APPVER from Xcode's MARKETING_VERSION / build.gradle's versionName). On Android a tap on
   the ↻ runs Google Play's own immediate update (PfNative.startUpdate), then the app starts again; on iPhone it opens the App Store.
   No dialog, only the ↻ (his word). Works from the builds that carry it (Android after 445, iOS after 841).
+- **1.5.2 (11 Dec 2026, his "Odošli obe 1.5.2", What's New his OK):** PF_APP_VER '1.5.2' (dev c4fbec5), MARKETING_VERSION /
+  versionName 1.5.2. iOS: TestFlight Paintiano 850 / Beta 851; App Store Connect's unsent 1.5.1 renamed to 1.5.2 (PF_RENAME_FROM),
+  build 850, released automatically after approval, in App Review (WAITING_FOR_REVIEW). Android: 448 internal with What's New,
+  `[play-release] [vc:448]` in Google's review (replaces 445). What's New differs per store (iOS from 1.5, Android from 1.5.1).
