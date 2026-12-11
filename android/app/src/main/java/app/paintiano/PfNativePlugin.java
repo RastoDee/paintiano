@@ -14,6 +14,8 @@ import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
 import com.google.android.play.core.appupdate.AppUpdateManagerFactory;
 import com.google.android.play.core.install.model.UpdateAvailability;
+import com.google.android.play.core.appupdate.AppUpdateOptions;
+import com.google.android.play.core.install.model.AppUpdateType;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.util.HashMap;
@@ -103,9 +105,33 @@ public class PfNativePlugin extends Plugin {
                     JSObject r = new JSObject();
                     r.put("available", info.updateAvailability() == UpdateAvailability.UPDATE_AVAILABLE);
                     r.put("vc", info.availableVersionCode());
+                    try { r.put("own", (int) androidx.core.content.pm.PackageInfoCompat.getLongVersionCode(getContext().getPackageManager().getPackageInfo(getContext().getPackageName(), 0))); } catch (Exception e) { r.put("own", 0); }
                     call.resolve(r);
                 })
                 .addOnFailureListener(e -> call.reject(String.valueOf(e.getMessage())));
         } catch (Exception e) { call.reject(String.valueOf(e.getMessage())); }
+    }
+
+    // The ↻ "New version" tapped: Google Play's own full-screen update (immediate), after which the app starts again by itself.
+    // started=false when Play cannot do it here (then the web opens the store page instead).
+    @PluginMethod
+    public void startUpdate(PluginCall call) {
+        try {
+            com.google.android.play.core.appupdate.AppUpdateManager m = AppUpdateManagerFactory.create(getContext());
+            m.getAppUpdateInfo()
+                .addOnSuccessListener(info -> {
+                    int a = info.updateAvailability();
+                    boolean ok = (a == UpdateAvailability.UPDATE_AVAILABLE || a == UpdateAvailability.DEVELOPER_TRIGGERED_UPDATE_IN_PROGRESS)
+                        && info.isUpdateTypeAllowed(AppUpdateType.IMMEDIATE);
+                    JSObject r = new JSObject();
+                    if (!ok || getActivity() == null) { r.put("started", false); call.resolve(r); return; }
+                    try {
+                        m.startUpdateFlow(info, getActivity(), AppUpdateOptions.defaultOptions(AppUpdateType.IMMEDIATE));
+                        r.put("started", true);
+                    } catch (Exception e) { r.put("started", false); }
+                    call.resolve(r);
+                })
+                .addOnFailureListener(e -> { JSObject r = new JSObject(); r.put("started", false); call.resolve(r); });
+        } catch (Exception e) { JSObject r = new JSObject(); r.put("started", false); call.resolve(r); }
     }
 }
