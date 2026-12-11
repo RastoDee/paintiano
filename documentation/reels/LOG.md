@@ -40,3 +40,8 @@ Render: `node build.cjs name=<address> ...` (poster renderer, needs `npx vite pr
 - m3 `h1s` `/play.html?piece=clairdelune&r=7&artist=hokusai&v=1`, card M3.
 - m4 `h2f` `/play.html?piece=clairdelune&r=7&fs=G&artist=hokusai&v=1&with=pollock.1` (Genesis, as on the landing), card M4.
 - `edit.py` got kind `seq` (a folder of 30 fps frames). Result 25.0 s.
+- v2 (11 Dec, his "Hokusai is not an explicit translation of the notes", "from full order through a little mess to full mess"): the Mosaic itself is a member of every fusion
+  (`with=…,mosaic.0`), so the note colours stay in the picture. Spec `M-note-has-colour-v2.json` (live part 6.6 s: `D=6.6` in mosaic-live.py), cards M1, M2, M7, M5, M6, NE:
+  - mpD Genesis `/play.html?piece=clairdelune&r=7&fs=G&artist=thomas&v=1&with=mosaic.0` (Alma Thomas × the Mosaic, order)
+  - mpA Collage `/play.html?piece=clairdelune&r=7&fs=A&artist=pollock&v=1&with=mosaic.0` (Pollock × the Mosaic, a little mess)
+  - mpB Genesis `/play.html?piece=clairdelune&r=7&fs=G&artist=hokusai&v=1&with=pollock.1,mosaic.0` (Hokusai × Pollock × the Mosaic, full mess)
