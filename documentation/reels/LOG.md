@@ -27,3 +27,15 @@ Render: `node build.cjs name=<address> ...` (poster renderer, needs `npx vite pr
 - v5 (11 Dec): v4 with Jingle Bells `s02` `/play.html?piece=jinglebells&p=xmas&r=7&fs=G&artist=pop&v=2&with=lichtenstein.0,kusama.0` (card D3 "Three pop painters.") first; spec `C-christmas-painter-v5.json`.
 - v6 (11 Dec): v5 with Deck the Halls `hp1` `/play.html?piece=deckthehalls&p=xmas&r=7&fs=G&artist=hokusai&v=1&with=pollock.1` (the landing's Hokusai v1 × Pollock v1 Genesis) in the middle; spec `C-christmas-painter-v6.json`.
 - (9 Dec version, rejected as too alike: Delaunay×Mondrian, Picasso×Lichtenstein, Kandinsky×Delaunay, all fs=E.)
+
+## A note has a colour (11 Dec 2026, v1, his "Y" to render) — spec `M-note-has-colour.json`, cards M1–M4, NE, music Clair de lune (`aud/clairdelune.wav`, the app's own audio)
+- Idea (his): back to the core of Paintiano, a note has a colour, then it turns into a fusion. Not glowing circles: the app's own **Mosaic**.
+- The Mosaic cannot be chosen by URL (`artist=` refuses mosaicFamily) and the poster tool paints the ✦ Signature. Rendered with a
+  LOCAL, NOT COMMITTED hook in the poster tool line of 05-main.jsx (before `window.__pfChords = ()=>`):
+  `window.__pfMosaic = ()=>{ sigActiveRef.current=false; setSigActive(false); randomModeRef.current=false; setRandomMode(false); setStyle(null); setPainterStage([]); setNotesMode(false); };`
+  then build + vite build, `mp2.cjs` (calls it on `/play.html?piece=clairdelune&r=7`), then restore the source with git checkout.
+- m1 `seq` mlive: `mosaic-live.py` — tiles appear in time with the music (lim 1..12), zoom out from the first tile, 7.6 s, card M1.
+- m2 `mz`: the Mosaic filling from chord 8 to the whole song (774 chords), card M2.
+- m3 `h1s` `/play.html?piece=clairdelune&r=7&artist=hokusai&v=1`, card M3.
+- m4 `h2f` `/play.html?piece=clairdelune&r=7&fs=G&artist=hokusai&v=1&with=pollock.1` (Genesis, as on the landing), card M4.
+- `edit.py` got kind `seq` (a folder of 30 fps frames). Result 25.0 s.

@@ -11,6 +11,8 @@ def seg(i,s,tmp):
         v=f"[0:v]fps={FPS},setpts=PTS*{bd*FPS/nb}/1*{1/FPS}*{FPS},trim=duration={bd},setpts=PTS-STARTPTS,scale=1080:1920,format=yuv420p[b];[1:v]scale=2160:3840,{zoom(nh)},trim=duration={hold},format=yuv420p[h];[b][h]concat=n=2:v=1:a=0[v0]"
         ins=['-framerate',str(nb/bd),'-i',f'{src}/b%03d.png','-loop','1','-t',str(hold),'-i',f'{src}/full.png']
         v=f"[0:v]fps={FPS},scale=1080:1920,format=yuv420p[b];[1:v]scale=2160:3840,{zoom(nh)},trim=duration={hold},format=yuv420p[h];[b][h]concat=n=2:v=1:a=0[v0]"
+    elif k=='seq':
+        ins=['-framerate',str(FPS),'-i',f"img/{s['src']}/f%03d.png"]; v=f"[0:v]scale=1080:1920,format=yuv420p,fps={FPS}[v0]"
     elif k=='still':
         n=int(d*FPS); ins=['-loop','1','-t',str(d),'-i',f"img/{s['src']}/full.png"]; v=f"[0:v]scale=2160:3840,{zoom(n)},trim=duration={d},format=yuv420p[v0]"
     elif k in ('tri','duo'):
