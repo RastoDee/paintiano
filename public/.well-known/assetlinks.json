@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.paintiano",
+      "sha256_cert_fingerprints": ["E6:9B:EF:23:16:45:6B:BE:ED:02:13:B9:2E:A1:FE:C3:22:8B:F0:8E:A2:0A:DA:7B:85:EB:FD:E4:69:69:C5:DC"]
+    }
+  }
+]

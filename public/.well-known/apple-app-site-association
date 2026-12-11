@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["6BU276UUXB.app.paintiano", "6BU276UUXB.app.paintiano.beta"],
+        "components": [
+          { "/": "/play", "comment": "a painting, a Spolu invitation or a painting made together opens in the app" },
+          { "/": "/play/*" }
+        ]
+      }
+    ]
+  }
+}
