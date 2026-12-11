@@ -54,3 +54,4 @@ Render: `node build.cjs name=<address> ...` (poster renderer, needs `npx vite pr
   - eA `/play.html?piece=entertainer&r=7&fs=A&artist=pollock&v=1&with=mosaic.0`
   - eB `/play.html?piece=entertainer&r=7&fs=G&artist=hokusai&v=1&with=pollock.1,mosaic.0`
 - Pieces already used in reels (do not repeat without his word): Clair de lune, the Fifth, Ode to Joy, Für Elise, Fantaisie-Impromptu, Toccata, Gymnopédie, Liebestraum, Promenade, Mountain King, Bumblebee, The Entertainer, Silent Night, Jingle Bells, Deck the Halls.
+- 11 Dec evening, his word: Hokusai × Pollock goes back into the Christmas reel (the note reel no longer uses the pair alone) → **v6 is the current Christmas reel**, v7 is set aside.
