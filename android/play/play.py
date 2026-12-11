@@ -231,6 +231,12 @@ def prices(go=False):
             s, j = call('PATCH', f'{API}/onetimeproducts/{pid}?updateMask=purchaseOptions&regionsVersion.version={urllib.parse.quote(rv, safe="")}', p)
             must(s, j, 'patch ' + pid); print('saved', pid)
 
+def certs(vc):
+    # the SHA-256 of the certificates Google Play signs this app with (for /.well-known/assetlinks.json: links open in the app)
+    step('generated apks ' + str(vc)); s, j = call('GET', f'{API}/generatedApks/{vc}'); print('status', s)
+    for g in (j.get('generatedApks') or []): print('certificateSha256Hash', g.get('certificateSha256Hash'))
+    if s != 200: print(json.dumps(j)[:600])
+
 if __name__ == '__main__':
     m = sys.argv[1] if len(sys.argv) > 1 else 'check'
     if m == 'check': check()
@@ -245,4 +251,5 @@ if __name__ == '__main__':
     elif m == 'release': release(sys.argv[2])
     elif m == 'prices': prices(len(sys.argv) > 2 and sys.argv[2] == 'go')
     elif m == 'shots': shots()
+    elif m == 'certs': certs(sys.argv[2])
     else: print(__doc__); sys.exit(1)
