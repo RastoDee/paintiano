@@ -204,6 +204,17 @@ Superseded rules are left out. When he decides something new, change the line he
 - Placement "A and B": a Spolu bar in the ⌄ menu above Pro, and Share redesigned as "V3 One big": the painting large with
   Video and Story on it, the glowing Spolu bar under it, Clip 15 s / Greeting / Link / Save small below. Nothing removed.
   He rejected Spolu as one more icon in the old Share ("already too much there").
+- More rounds (his wish 11 Dec, his pick "A · tap and change"): the link goes back and forth as long as they like. The card
+  shows "Round N", who sent it before ("Rasto → Jana → now you"), the painters on it as circles with ✕ (take out, at least
+  one stays) and + (put one in, at most 4 = STAGE_MAX); every change reloads the painting at once; "Send it back" adds your
+  name. Link: `&sp=<times sent>&ns=<names, comma-separated>`; older links with `&n=`/`&n2=` still open. Same for composers.
+- Links open in the apps (his wish 11 Dec): whoever has the iOS or Android app gets paintiano.app/play links in the app,
+  everyone else in the browser. paintiano.app serves `/.well-known/apple-app-site-association` (both iOS bundle ids,
+  `/play*`) and `/.well-known/assetlinks.json` (the Play app-signing certificate, SHA-256 from `play.py certs`). iOS: Associated
+  Domains turned on for both bundle ids (`[asc-domains]`), `App.entitlements` put on the archive before the export
+  (ios.yml), SceneDelegate/PfBridgeViewController load `capacitor://localhost/?<query>`. Android: verified intent filter for
+  `/play`, MainActivity loads `https://localhost/?<query>` (cold start and when running). Works only from the store builds that
+  carry it, and only once the files are live on main.
 
 ## 5. How to test
 
