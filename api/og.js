@@ -23,7 +23,7 @@ export default function handler(req, res) {
   const desc = !piece ? 'Turn any song, MIDI, audio, or image into a golden-ratio colour painting.'
     : (sp >= 1) ? `${names.length ? names.join(' → ') + ' · ' : ''}Round ${sp + 1}: add a painter or take one out, then send it back. Painted together in Paintiano.`
     : 'Every song has its own painting. Open the link and watch this one paint itself — the same for everyone.';
-  const img = (piece && piece !== 'today' && cast.length > 1) ? `${SITE}/api/og-img?piece=${piece}&a=${cast.join(',')}`
+  const img = (piece && piece !== 'today' && cast.length > 1) ? `${SITE}/api/og-img?piece=${piece}&a=${cast.join(',')}&i=2`
     : (piece && piece !== 'today' && artist) ? `${SITE}/og/${piece}-${artist}.jpg` : `${SITE}/og-cover.png`;
   // the address itself, cleaned to what we know
   const qs = new URLSearchParams();
