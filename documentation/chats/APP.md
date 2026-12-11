@@ -199,7 +199,8 @@ Superseded rules are left out. When he decides something new, change the line he
   (`pf_spolu_name`). Live painting together (step 2) only later.
 - Flow: you send the painting with your painter (`&sp=1&n=Name`) → the friend opens it, a card shows the invite and
   "Add your painter" (Free: free painters, others 🔒 open the paywall) → the app reloads as a fusion of both (`with=…&r=7`,
-  `&sp=2&n=A&n2=B`) → "Send back". The same for pictures with composers is his wish too (next step, not built yet).
+  `&sp=2&n=A&n2=B`) → "Send back". The same for pictures with composers (his wish): `?img=<sample index>&c=<composers>&p=<palette>`, opened as the
+  picture's ✦ so a Pro composer plays for a Free friend too; only built-in pictures have an address (your own photos: no Spolu).
 - Placement "A and B": a Spolu bar in the ⌄ menu above Pro, and Share redesigned as "V3 One big": the painting large with
   Video and Story on it, the glowing Spolu bar under it, Clip 15 s / Greeting / Link / Save small below. Nothing removed.
   He rejected Spolu as one more icon in the old Share ("already too much there").
