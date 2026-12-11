@@ -23,4 +23,5 @@ Render: `node build.cjs name=<address> ...` (poster renderer, needs `npx vite pr
 - c2 Genesis `/play.html?piece=silentnight&p=xmas&fs=G&r=7&artist=hokusai&v=0&with=monet.0`
 - c3 Synthesis `/play.html?piece=deckthehalls&p=xmas&fs=E&r=7&artist=bulge&v=0&with=wave.0`
 - v3 (11 Dec, "more spectacular"): same three paintings, spec `C-christmas-painter-v3.json`: 3 s build, push-in up to 1.5× to a set point (`zm`,`fx`,`fy`), transitions zoomin / circleopen / pixelize / fadewhite (`tr`), a finale with all three side by side.
+- v4 (11 Dec, his order "current, 12, 5", my pick for the end): spec `C-christmas-painter-v4.json`, cards C2, D1, D2: c1 as above; Deck the Halls `s12` `/play.html?piece=deckthehalls&p=xmas&r=7&fs=E&artist=mitchell&v=0&with=kandinsky.3`; Silent Night `s05` `/play.html?piece=silentnight&p=xmas&r=7&fs=E&artist=gold&v=1&with=hokusai.0`. Other candidates he liked: Jingle Bells `fs=G&artist=pop&v=2&with=lichtenstein.0,kusama.0`, Silent Night `fs=E&artist=spiral&v=1&with=thomas.0`.
 - (9 Dec version, rejected as too alike: Delaunay×Mondrian, Picasso×Lichtenstein, Kandinsky×Delaunay, all fs=E.)

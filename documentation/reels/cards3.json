@@ -75,5 +75,29 @@
   "a": "Deck the Halls",
   "b": "Vasarely × Riley",
   "p": "inspired by <b>Victor Vasarely × Bridget Riley</b>"
+ },
+ {
+  "id": "D1",
+  "a": "Deck the Halls",
+  "b": "Mitchell × Kandinsky",
+  "p": "inspired by <b>Joan Mitchell × Wassily Kandinsky</b>"
+ },
+ {
+  "id": "D2",
+  "a": "Silent Night",
+  "b": "Klimt × Hokusai",
+  "p": "inspired by <b>Gustav Klimt × Katsushika Hokusai</b>"
+ },
+ {
+  "id": "D3",
+  "a": "Jingle Bells",
+  "b": "Haring × Lichtenstein × Kusama",
+  "p": "inspired by <b>Keith Haring × Roy Lichtenstein × Yayoi Kusama</b>"
+ },
+ {
+  "id": "D4",
+  "a": "Silent Night",
+  "b": "af Klint × Alma Thomas",
+  "p": "inspired by <b>Hilma af Klint × Alma Thomas</b>"
  }
 ]
