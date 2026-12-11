@@ -59,6 +59,20 @@ class PfBridgeViewController: CAPBridgeViewController {
         return super.webView(with: frame, configuration: configuration)
     }
 
+    // A paintiano.app/play link (universal link, see paintiano.app/.well-known/apple-app-site-association) opens the same
+    // address in the app: the page reads its painting, or its Spolu invitation, from the query, as on the web.
+    override open func viewDidLoad() {
+        super.viewDidLoad()
+        if let q = PfLink.pending { PfLink.pending = nil; pfOpen(q) }
+    }
+
+    func pfOpen(_ q: String) {
+        guard !q.isEmpty, let base = bridge?.config.serverURL ?? URL(string: "capacitor://localhost"),
+              var c = URLComponents(url: base, resolvingAgainstBaseURL: false) else { return }
+        c.path = "/"; c.percentEncodedQuery = q
+        if let u = c.url { webView?.load(URLRequest(url: u)) }
+    }
+
     override open func capacitorDidLoad() {
         bridge?.registerPluginInstance(PfRefundPlugin())
         // The moment the app stops being the active one (the swipe home, the app switcher, the lock button) the page hears
@@ -75,6 +89,15 @@ class PfBridgeViewController: CAPBridgeViewController {
 
     deinit {
         pfObservers.forEach { NotificationCenter.default.removeObserver($0) }
+    }
+}
+
+// A paintiano.app/play link → its query (the painting, the Spolu invitation); nil for any other address.
+enum PfLink {
+    static var pending: String?
+    static func query(_ u: URL?) -> String? {
+        guard let u = u, let h = u.host?.lowercased(), h == "paintiano.app" || h == "www.paintiano.app", u.path.hasPrefix("/play") else { return nil }
+        return URLComponents(url: u, resolvingAgainstBaseURL: false)?.percentEncodedQuery ?? ""
     }
 }
 
