@@ -50465,7 +50465,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     return true; };
   const _mzLeave = ()=>{ const L=mzBackRef.current; mzBackRef.current=null; mzCardRef.current=null; mzOnRef.current=false; setMzOn(false); if(!L) return false;
     nextRollInProgressRef.current = true; setTimeout(()=>{ nextRollInProgressRef.current = false; }, 600);
-    _stLookApply(L); _stBuzz(10); if(studioHome) _feedFlashNow(); else _stFlashNow(); return true; };
+    // the palette chosen in the Mosaic goes back with you (his word 11 Dec): Pollock in Harmony → Mosaic → ↑ Spectral → spread = Pollock in Spectral
+    _stLookApply({ ...L, md:mode, xm:!!xmPalRef.current }); _stBuzz(10); if(studioHome) _feedFlashNow(); else _stFlashNow(); return true; };
   mzFnRef.current = { enter:_mzEnter, leave:_mzLeave };
   const stNavRef = useRef({});
   stNavRef.current = { next:()=>_stNext(true), prev:()=>_stPrev(true), vn:()=>_stVariant(false, true), vb:()=>_stVariant(true, true), undo:(wasUp)=>_stUndo(wasUp),
