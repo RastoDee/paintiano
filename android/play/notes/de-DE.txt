@@ -1,2 +1,4 @@
-Neu in 1.5.1
-• Fusionen mit Klimt und Genese malen jetzt sauberer.
+Neu in 1.5.2
+• Teilen funktioniert, auch mit „In Galerie speichern“.
+• Die Zurück-Taste geht einen Schritt zurück.
+• Neue Version mit einem Tippen direkt in der App installieren.

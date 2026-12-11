@@ -1,2 +1,4 @@
-Novedades de la 1.5.1
-• Las Fusiones con Klimt y Génesis pintan de forma más limpia.
+Novedades de la 1.5.2
+• Compartir funciona, también con «Guardar en la galería».
+• El botón Atrás retrocede un paso.
+• Instala una nueva versión con un toque, dentro de la app.

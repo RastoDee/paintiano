@@ -1,2 +1,4 @@
-New in 1.5.1
-• Fusions with Klimt and Genesis paint more cleanly.
+New in 1.5.2
+• Sharing works, with "Save to gallery" too.
+• The Back button goes one step back.
+• Install a new version with one tap, right in the app.

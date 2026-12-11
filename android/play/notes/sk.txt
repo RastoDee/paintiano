@@ -1,2 +1,4 @@
-Novinky vo verzii 1.5.1
-• Fúzie s Klimtom a Genézou maľujú čistejšie.
+Novinky vo verzii 1.5.2
+• Zdieľanie funguje, aj s „Uložiť do Galérie“.
+• Tlačidlo Späť ide o krok späť.
+• Novú verziu nainštaluješ jedným ťuknutím priamo v appke.
