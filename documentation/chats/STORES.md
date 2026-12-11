@@ -141,3 +141,5 @@ TestFlight in Paintiano Beta on his iPhone; on Android the internal-testing buil
   866/867, 871/872, 876/877. On his "odošli" (11 Dec, 21:36): build 876 (Spolu in more rounds, paintiano.app links open in the
   app) attached ([asc-v152-attach]), sent ([asc-submit152]), released after approval ([asc-auto152]); Android 459
   `[play-release] [vc:459]` (replaces 448). iOS Associated Domains are on for both bundle ids ([asc-domains]).
+  Then (his "zastav ten build") 876 was withdrawn ([asc-cancel]) for the Mosaic palette fix (main 32af4622). On his "Y" (11 Dec,
+  22:47): TestFlight 884/885, build 884 attached and sent, released after approval; Android 466 `[play-release] [vc:466]` (replaces 459).
