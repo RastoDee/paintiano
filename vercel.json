@@ -13,9 +13,14 @@
     { "source": "/", "has": [{ "type": "query", "key": "paid" }], "destination": "/play.html" },
     { "source": "/play", "destination": "/play.html" },
     { "source": "/play/:path*", "destination": "/play.html" },
-    { "source": "/concept", "destination": "/concept.html" }
+    { "source": "/concept", "destination": "/concept.html" },
+    { "source": "/press", "destination": "/press/index.html" },
+    { "source": "/c", "destination": "/c/index.html" },
+    { "source": "/c/:code", "destination": "/c/index.html" }
   ],
   "headers": [
+    { "source": "/.well-known/apple-app-site-association", "headers": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Cache-Control", "value": "public, max-age=3600" } ] },
+    { "source": "/.well-known/assetlinks.json", "headers": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Cache-Control", "value": "public, max-age=3600" } ] },
     {
       "source": "/api/(.*)",
       "headers": [
@@ -45,6 +50,12 @@
       "source": "/concept.html",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=3600, must-revalidate" }
+      ]
+    },
+    {
+      "source": "/c/index.html",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=600, must-revalidate" }
       ]
     },
     {
