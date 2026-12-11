@@ -51,7 +51,11 @@ const dbg = process.env.PF_IOS_DEBUG === '1' ? `<script>(function(){var L=[],S={
 const selftest = (process.env.PF_IOS_DEBUG === '1' && process.env.PF_IOS_SELFTEST === '1') ? '<script>' + readFileSync(resolve(root, 'scripts', 'ios-selftest.js'), 'utf8') + '</script>' : '';
 let html = readFileSync(resolve(out, 'play.html'), 'utf8');
 if (!/<head[^>]*>/i.test(html)) { console.error('ios-web: play.html has no <head>'); process.exit(1); }
-html = html.replace(/<head[^>]*>/i, (m) => m + shim + dbg + selftest);
+// The app's own version (Xcode's MARKETING_VERSION): the web code compares it with the App Store's for the ↻ "New version", so it
+// cannot fall behind when PF_APP_VER in the web code is not raised.
+const appVer = ((readFileSync(resolve(root, 'ios/App/App.xcodeproj/project.pbxproj'), 'utf8').match(/MARKETING_VERSION = ([0-9.]+);/) || [])[1]) || '';
+const verTag = appVer ? `<script>window.__PF_APPVER='${appVer}';</script>` : '';
+html = html.replace(/<head[^>]*>/i, (m) => m + verTag + shim + dbg + selftest);
 writeFileSync(resolve(out, 'index.html'), html);
 rmSync(resolve(out, 'play.html'), { force: true });
 console.log('ios-web: ready');
