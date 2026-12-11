@@ -129,10 +129,10 @@ function rosterIssues() {
   within('DAILY_COMPOSER_POOL (05)', arr(m5, 'DAILY_COMPOSER_POOL'), composers);
   within('FREE_COMPOSER_KEYS (05)', arr(m5, 'FREE_COMPOSER_KEYS'), composers);
   // api/og.js names every painter; public/og holds a card for every built-in piece × painter
-  const og = fs.existsSync('api/og.js') ? fs.readFileSync('api/og.js', 'utf8') : '';
-  const ogArtists = objKeys(og, 'ARTISTS'); need('api/og.js ARTISTS', artists, ogArtists); within('api/og.js ARTISTS', ogArtists, artists);
+  const og = fs.existsSync('api/_lib/og-names.js') ? fs.readFileSync('api/_lib/og-names.js', 'utf8') : (fs.existsSync('api/og.js') ? fs.readFileSync('api/og.js', 'utf8') : '');   // the names live in api/_lib/og-names.js
+  const ogArtists = objKeys(og, 'ARTISTS'); need('og-names ARTISTS', artists, ogArtists); within('og-names ARTISTS', ogArtists, artists);
   const pieces = (read('03-i18n.jsx').match(/key:"([a-z]+)"/g) || []).map((x) => x.slice(5, -1));
-  const ogPieces = objKeys(og, 'PIECES') || []; need('api/og.js PIECES', pieces, ogPieces); within('api/og.js PIECES', ogPieces, pieces);
+  const ogPieces = objKeys(og, 'PIECES') || []; need('og-names PIECES', pieces, ogPieces); within('og-names PIECES', ogPieces, pieces);
   for (const pc of pieces) { const miss = artists.filter((a) => !fs.existsSync(path.join('public', 'og', `${pc}-${a}.jpg`))); if (miss.length) out.push(`public/og: no card for ${pc} × ${miss.join(', ')}`); }
   // the Guide's counts
   const nA = artists.length, nC = composers.length;
