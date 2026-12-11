@@ -127,3 +127,9 @@ TestFlight in Paintiano Beta on his iPhone; on Android the internal-testing buil
   Apple's lookup by version: every App Store release needs a new version anyway (still raise PF_APP_VER).
 - Android 445 (11 Dec 2026, his pick "Áno, do produkcie"): 442 + the new update check. Internal 445, then `[play-release] [vc:445]`:
   production has 445 in Google's review, it replaces 442.
+- **The ↻ rule (Rasto, 11 Dec 2026):** a new second number (1.5 → 1.6) shows the ↻ by itself. A smaller update (third number, or a
+  new build of the same version) shows it only on his yes: with every such release ask him "↻ áno/nie?", and on yes set
+  `api/_lib/update-nudge.js` (ios: the App Store version, android: the Play build) and bring it to main. The apps know their own
+  version from their build (window.__PF_APPVER from Xcode's MARKETING_VERSION / build.gradle's versionName). On Android a tap on
+  the ↻ runs Google Play's own immediate update (PfNative.startUpdate), then the app starts again; on iPhone it opens the App Store.
+  No dialog, only the ↻ (his word). Works from the builds that carry it (Android after 445, iOS after 841).
