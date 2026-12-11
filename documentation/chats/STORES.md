@@ -137,3 +137,7 @@ TestFlight in Paintiano Beta on his iPhone; on Android the internal-testing buil
   versionName 1.5.2. iOS: TestFlight Paintiano 850 / Beta 851; App Store Connect's unsent 1.5.1 renamed to 1.5.2 (PF_RENAME_FROM),
   build 850, released automatically after approval, in App Review (WAITING_FOR_REVIEW). Android: 448 internal with What's New,
   `[play-release] [vc:448]` in Google's review (replaces 445). What's New differs per store (iOS from 1.5, Android from 1.5.1).
+  Then (his "Stiahni build z review ios") 850 was taken out of review ([asc-cancel]) for a build with Spolu; TestFlights 860/861,
+  866/867, 871/872, 876/877. On his "odošli" (11 Dec, 21:36): build 876 (Spolu in more rounds, paintiano.app links open in the
+  app) attached ([asc-v152-attach]), sent ([asc-submit152]), released after approval ([asc-auto152]); Android 459
+  `[play-release] [vc:459]` (replaces 448). iOS Associated Domains are on for both bundle ids ([asc-domains]).
