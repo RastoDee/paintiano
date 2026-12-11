@@ -126,8 +126,12 @@ jobs:
             sleep 15
             adb exec-out screencap -p > shots/3-later.png
             adb shell am start -a android.intent.action.VIEW -c android.intent.category.BROWSABLE -d "'https://paintiano.app/play?piece=silentnight&artist=kandinsky&v=2&r=7&sp=1&n=Rasto'" app.paintiano
-            sleep 25
+            sleep 8
             adb exec-out screencap -p > shots/4-link.png
+            sleep 15
+            adb exec-out screencap -p > shots/5-link-later.png
+            adb shell dumpsys activity activities | grep -i "resumed\|topResumed" | head -5 > shots/resumed.txt || true
+            adb logcat -d | grep -iE "paintiano|ActivityTaskManager|ActivityManager|AndroidRuntime|WindowManager.*Paintiano|render process|crash" | tail -80 > shots/full.txt || true
             adb shell pm get-app-links app.paintiano > shots/applinks.txt || true
             adb logcat -d -s Capacitor:* Capacitor/Console:* chromium:* AndroidRuntime:E | tail -200 > shots/logcat.txt || true
       - name: Screenshots into the log
@@ -135,12 +139,14 @@ jobs:
         run: |
           ls -la shots || true
           python3 -m pip install -q pillow
-          for f in 1-start 2-after-tap 3-later 4-link; do
+          for f in 3-later 4-link 5-link-later; do
             [ -f shots/$f.png ] || continue
             python3 -c "from PIL import Image; im=Image.open('shots/$f.png').convert('RGB'); im=im.resize((540, im.height*540//im.width)); im.save('shots/$f.jpg', quality=55)"
             echo "B64START $f"; base64 -w 20000 shots/$f.jpg; echo "B64END $f"
           done
           echo "APPLINKS"; cat shots/applinks.txt || true
+          echo "RESUMED"; cat shots/resumed.txt || true
+          echo "FULL"; cat shots/full.txt || true
           echo "LOGCAT"; tail -60 shots/logcat.txt || true
       - uses: actions/upload-artifact@v4
         if: ${{ always() && contains(github.event.head_commit.message, '[emu]') }}
