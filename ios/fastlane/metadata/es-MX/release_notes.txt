@@ -1,2 +1,3 @@
-Novedades de la 1.5.1
+Novedades de la 1.5.2
 • Las Fusiones con Klimt y Génesis pintan de forma más limpia.
+• Cuando sale una nueva versión, aparece ↻ arriba.

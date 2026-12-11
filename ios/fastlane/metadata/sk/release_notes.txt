@@ -1,2 +1,3 @@
-Novinky vo verzii 1.5.1
+Novinky vo verzii 1.5.2
 • Fúzie s Klimtom a Genézou maľujú čistejšie.
+• Keď vyjde nová verzia, hore sa ukáže ↻.
