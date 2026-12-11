@@ -125,3 +125,5 @@ TestFlight in Paintiano Beta on his iPhone; on Android the internal-testing buil
   438 → 440 → 442 (all 1.5.1) looked the same. Now it asks again whenever the app comes back to the front (at most every 20 min),
   and Android asks Google Play on the phone itself (PfNative.updateInfo, Play's in-app update API, by versionCode). iOS stays on
   Apple's lookup by version: every App Store release needs a new version anyway (still raise PF_APP_VER).
+- Android 445 (11 Dec 2026, his pick "Áno, do produkcie"): 442 + the new update check. Internal 445, then `[play-release] [vc:445]`:
+  production has 445 in Google's review, it replaces 442.
