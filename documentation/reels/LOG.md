@@ -18,7 +18,8 @@ Render: `node build.cjs name=<address> ...` (poster renderer, needs `npx vite pr
 ## They never met (9 Dec 2026, approved, to be posted 10 Dec) — spec `B-they-never-met.json`, cards B1–B4, BE
 - b1 Hokusai solo, b2 Pollock solo (variants not recorded), b3: Genesis `p=kontra`, Hokusai v1 + pollock.0, `fs=G&r=7`, music Promenade.
 
-## The Christmas painter (9 Dec 2026) — spec `C-christmas-painter.json`, cards C2–C4, CE
-- c1 `/play.html?piece=jinglebells&p=xmas&fs=E&r=7&artist=delaunay&v=0&with=mondrian.0`
-- c2 `/play.html?piece=silentnight&p=xmas&fs=E&r=7&artist=picasso&v=0&with=lichtenstein.0`
-- c3 `/play.html?piece=deckthehalls&p=xmas&fs=E&r=7&artist=kandinsky&v=1&with=delaunay.1`
+## The Christmas painter (remade 11 Dec 2026: "all one mould" — each carol now its own fusion form, pair and background) — spec `C-christmas-painter.json`, cards C2–C4, CE
+- c1 Collage `/play.html?piece=jinglebells&p=xmas&fs=A&r=7&artist=miro&v=0&with=kusama.0`
+- c2 Genesis `/play.html?piece=silentnight&p=xmas&fs=G&r=7&artist=hokusai&v=0&with=monet.0`
+- c3 Synthesis `/play.html?piece=deckthehalls&p=xmas&fs=E&r=7&artist=bulge&v=0&with=wave.0`
+- (9 Dec version, rejected as too alike: Delaunay×Mondrian, Picasso×Lichtenstein, Kandinsky×Delaunay, all fs=E.)

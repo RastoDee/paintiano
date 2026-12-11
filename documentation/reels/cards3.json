@@ -61,19 +61,19 @@
  {
   "id": "C2",
   "a": "Jingle Bells",
-  "b": "Delaunay × Mondrian",
-  "p": "inspired by <b>Robert Delaunay × Piet Mondrian</b>"
+  "b": "Miró × Kusama",
+  "p": "inspired by <b>Joan Miró × Yayoi Kusama</b>"
  },
  {
   "id": "C3",
   "a": "Silent Night",
-  "b": "Picasso × Lichtenstein",
-  "p": "inspired by <b>Pablo Picasso × Roy Lichtenstein</b>"
+  "b": "Hokusai × Monet",
+  "p": "inspired by <b>Katsushika Hokusai × Claude Monet</b>"
  },
  {
   "id": "C4",
   "a": "Deck the Halls",
-  "b": "Kandinsky × Delaunay",
-  "p": "inspired by <b>Wassily Kandinsky × Robert Delaunay</b>"
+  "b": "Vasarely × Riley",
+  "p": "inspired by <b>Victor Vasarely × Bridget Riley</b>"
  }
 ]
