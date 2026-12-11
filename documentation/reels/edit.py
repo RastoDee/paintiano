@@ -3,7 +3,8 @@ FPS=30; XF=0.25
 def run(a): subprocess.run(['ffmpeg','-loglevel','error','-y']+a,check=True)
 def seg(i,s,tmp):
     out=f'{tmp}/s{i}.mp4'; d=s['dur']; k=s['kind']; card=s.get('card')
-    zoom=lambda n: f"zoompan=z='1+0.06*on/{n}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps={FPS}"
+    zm=s.get('zm',0.06); fx=s.get('fx',0.5); fy=s.get('fy',0.5)
+    zoom=lambda n: f"zoompan=z='1+{zm}*pow(on/{n},1.6)':x='iw*{fx}-(iw/zoom*{fx})':y='ih*{fy}-(ih/zoom*{fy})':d=1:s=1080x1920:fps={FPS}"
     if k=='build':
         bd=s.get('bdur',1.5); src=f"img/{s['src']}"; nb=len([f for f in os.listdir(src) if f.startswith('b')])
         hold=d-bd; nh=int(hold*FPS)
@@ -35,7 +36,7 @@ ins=[]; [ins.extend(['-i',f]) for f in files]
 f=''; prev='[0:v]'; t=0
 for i in range(1,len(files)):
     t+=spec['segs'][i-1]['dur']-XF
-    f+=f"{prev}[{i}:v]xfade=transition=fade:duration={XF}:offset={t:.3f}[x{i}];"; prev=f'[x{i}]'
+    f+=f"{prev}[{i}:v]xfade=transition={spec.get('tr',['fade'])[(i-1)%len(spec.get('tr',['fade']))]}:duration={XF}:offset={t:.3f}[x{i}];"; prev=f'[x{i}]'
 total=t+spec['segs'][-1]['dur']
 # audio
 aud=spec['audio']; base=len(files)

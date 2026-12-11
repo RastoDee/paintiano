@@ -22,4 +22,5 @@ Render: `node build.cjs name=<address> ...` (poster renderer, needs `npx vite pr
 - c1 Collage `/play.html?piece=jinglebells&p=xmas&fs=A&r=7&artist=miro&v=0&with=kusama.0`
 - c2 Genesis `/play.html?piece=silentnight&p=xmas&fs=G&r=7&artist=hokusai&v=0&with=monet.0`
 - c3 Synthesis `/play.html?piece=deckthehalls&p=xmas&fs=E&r=7&artist=bulge&v=0&with=wave.0`
+- v3 (11 Dec, "more spectacular"): same three paintings, spec `C-christmas-painter-v3.json`: 3 s build, push-in up to 1.5× to a set point (`zm`,`fx`,`fy`), transitions zoomin / circleopen / pixelize / fadewhite (`tr`), a finale with all three side by side.
 - (9 Dec version, rejected as too alike: Delaunay×Mondrian, Picasso×Lichtenstein, Kandinsky×Delaunay, all fs=E.)
