@@ -120,3 +120,8 @@ TestFlight in Paintiano Beta on his iPhone; on Android the internal-testing buil
   then, `PF_APP_VER` can become `{ios, android}` so one store's 1.5.1 does not touch the other.
 - 1.5 (iOS 818, Android 425) is in review since 6 Dec 2026. Both release by themselves once approved.
   Apple refuses the ✦ sign in What's New: write "Signature".
+- The ↻ "New version" check (11 Dec 2026, his report: 442 came to Google Play and the open app said nothing). Causes: it was
+  asked only at the app's start (an app kept in the background never asked again), and it compared only the version name, so
+  438 → 440 → 442 (all 1.5.1) looked the same. Now it asks again whenever the app comes back to the front (at most every 20 min),
+  and Android asks Google Play on the phone itself (PfNative.updateInfo, Play's in-app update API, by versionCode). iOS stays on
+  Apple's lookup by version: every App Store release needs a new version anyway (still raise PF_APP_VER).

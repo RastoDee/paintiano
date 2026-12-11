@@ -19725,9 +19725,17 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   const _lhWord = liveHomeOn || (showIntro && studioHome && feedAt<0 && !_homeCurV() && !showOnboarding);   // the head's word as the first screen writes it (alone, no ⌄) — under the splash already: its wordmark flies exactly there
   useEffect(()=>{ if(lhBack && (feedAt>=0 || !studioHome || homeSide)) setLhBack(false); },[lhBack, feedAt, studioHome, homeSide]);   // it plays, the Studio or a way of yours opens: For You is on again, the home card as before
   const [pfUpd, setPfUpd] = useState(null);   // the store's address when the App Store / Google Play has a newer version than this one (store apps only)
-  useEffect(()=>{ if(!_pfIosApp()) return; let on=true; const and=window.__PF_NATIVE==='android';
-    fetch('/api/app-version').then(r=>r.ok ? r.json() : null).then(j=>{ const v=j && (and ? j.android : j.ios); if(on && v && v.v && v.url && pfVerNewer(v.v, PF_APP_VER)) setPfUpd(String(v.url)); }).catch(()=>{});
-    return ()=>{ on=false; }; }, []);
+  // asked on start and again each time the app comes back from the background (an app left open for days learns of the update too), at most every 20 min.
+  // Android asks Google Play on the phone itself (PfNative.updateInfo: Play's own in-app update check, by build number, only once the update
+  // really reaches this phone), so a new build of the same version (1.5.1 → 1.5.1) is found as well; an older shell asks the server by version.
+  useEffect(()=>{ if(!_pfIosApp()) return; let on=true, last=0; const and=window.__PF_NATIVE==='android';
+    const ask=()=>{ if(Date.now()-last < 20*60*1000) return; last=Date.now();
+      let P=null; try{ P=and && window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.PfNative; }catch(_){}
+      const srv=()=>fetch('/api/app-version?t='+Math.floor(Date.now()/600000)).then(r=>r.ok ? r.json() : null).then(j=>{ const v=j && (and ? j.android : j.ios); if(on && v && v.v && v.url && pfVerNewer(v.v, PF_APP_VER)) setPfUpd(String(v.url)); }).catch(()=>{});
+      if(P && P.updateInfo) P.updateInfo().then(u=>{ if(on && u && u.available) setPfUpd('https://play.google.com/store/apps/details?id=app.paintiano'); }).catch(srv); else srv(); };
+    ask(); const vis=()=>{ if(document.visibilityState==='visible') ask(); };
+    document.addEventListener('visibilitychange', vis); document.addEventListener('resume', vis); window.addEventListener('pfactive', vis);
+    return ()=>{ on=false; document.removeEventListener('visibilitychange', vis); document.removeEventListener('resume', vis); window.removeEventListener('pfactive', vis); }; }, []);
   const [liveHome, setLiveHome] = useState({i:0, k:0});   // i: the step the reel begins at (from there it goes on by itself: lhStepRef); k: a new key each time For You hands the screen back
   // the first screen watched without a touch (10.5 s or more): all but the painting fades slowly away — the words and the shade under
   // them — as two spread fingers do (TikTok's clear screen); the painters go on taking their turns. A tap brings it back, without sound;
