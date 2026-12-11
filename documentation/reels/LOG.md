@@ -47,3 +47,10 @@ Render: `node build.cjs name=<address> ...` (poster renderer, needs `npx vite pr
   - mpB Genesis `/play.html?piece=clairdelune&r=7&fs=G&artist=hokusai&v=1&with=pollock.1,mosaic.0` (Hokusai × Pollock × the Mosaic, full mess)
 - v3 (11 Dec, his "A new one is born repeats, we had it and will have it in the other reel"): card M6 now "One more. / Pure chaos. Same notes."; otherwise v2.
 - v4 (11 Dec, his "what chaos? from newborn to chaos in text; no need to repeat Debussy"): M1 without the Debussy pill; M5 "Then another. / Same notes, wilder."; M6 "And one more. / Every note still there."
+- v5 (11 Dec, his "you repeat Debussy and Beethoven over and over"): the piece is now **The Entertainer** (Joplin), the only built-in piece that was in no reel yet,
+  music `aud/entertainer.wav` (the app's own audio). Spec `M-note-has-colour-v5.json`, cards as v4. Chord times: `PIECE=piece=entertainer node mt.cjs`;
+  Mosaic: `PIECE=piece=entertainer LIMS=24 node mp2.cjs`; live part: mosaic-live.py with 24 images, D=6.6, `p=(f/(N-1))**1.15; w=130+450*p; cx=30+232*p; cy=44+40*p`.
+  - eD `/play.html?piece=entertainer&r=7&fs=G&artist=thomas&v=1&with=mosaic.0`
+  - eA `/play.html?piece=entertainer&r=7&fs=A&artist=pollock&v=1&with=mosaic.0`
+  - eB `/play.html?piece=entertainer&r=7&fs=G&artist=hokusai&v=1&with=pollock.1,mosaic.0`
+- Pieces already used in reels (do not repeat without his word): Clair de lune, the Fifth, Ode to Joy, Für Elise, Fantaisie-Impromptu, Toccata, Gymnopédie, Liebestraum, Promenade, Mountain King, Bumblebee, The Entertainer, Silent Night, Jingle Bells, Deck the Halls.
