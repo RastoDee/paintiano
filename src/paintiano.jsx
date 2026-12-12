@@ -29771,6 +29771,7 @@ const PRO_CFG = {
   // is null and openCheckout('pro_ai') will fall back to the Pro price.
   paddlePriceIdPro:   'pri_01kt6s053namfk25tvvdw2eaey',
   paddlePriceIdProAI: 'pri_01ktkmf6ghq0kk3vkg2dtnjd7q',
+  paddlePriceIdGift:  'pri_01m9na0ezb7985sfd79jmrd3xb',   // the gift (Dec 2026): Pro + 12 months of AI for someone else, 19.99 €
   // Pro → Pro AI upgrade (€10, so Pro €9.99 + upgrade = the Pro AI €19.99).
   // Opened with customData.upgrade_from = the buyer's Pro key; the webhook then
   // turns that same key into Pro AI. Until the ID is set, a Pro user's upgrade
@@ -29958,12 +29959,13 @@ const PF_IOS = (typeof window !== 'undefined' && window.__PF_NATIVE === 'ios');
 // tokens go to /api/google, which checks them at Google, answers with the licence key and confirms the purchase.
 const PF_AND = (typeof window !== 'undefined' && window.__PF_NATIVE === 'android');
 const PF_STORE = PF_IOS || PF_AND;   // inside a store app: no Paddle, the store's own prices and purchase window
-const PF_IAP = { pro: 'app.paintiano.pro', pass: 'app.paintiano.aipass12m' };   // the pass is a non-renewing subscription
+const PF_IAP = { pro: 'app.paintiano.pro', pass: 'app.paintiano.aipass12m', gift: 'app.paintiano.gift' };   // the pass is a non-renewing subscription; the gift is a consumable (Dec 2026)
 function _pfNP() { try { const C = window.Capacitor; return (C && C.Plugins && C.Plugins.NativePurchases) || null; } catch (_) { return null; } }
 // items: [{ id, pid }] — id = Apple's transaction id / Google's purchase token, pid = the product
-async function _pfIosReport(items, key) {
+async function _pfIosReport(items, key, gift) {
   try {
     const body = PF_AND ? { purchases: items.map((x) => ({ productId: x.pid, token: x.id })), key: key || '' } : { transactions: items.map((x) => x.id), key: key || '' };
+    if (gift) body.gift = gift;
     const r = await fetch(PF_AND ? '/api/google' : '/api/apple', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
     const j = await r.json().catch(() => null);
     return (j && typeof j === 'object') ? j : { ok: false, reason: 'server_error' };
@@ -29972,9 +29974,10 @@ async function _pfIosReport(items, key) {
 // The prices as the App Store shows them to this buyer (Apple requires its own prices on screen).
 function _pfIosPrices() {
   const NP = _pfNP(); if (!NP) return Promise.reject(new Error('no store'));
-  return NP.getProducts({ productIdentifiers: [PF_IAP.pro, PF_IAP.pass], productType: 'inapp' }).then((r) => {
+  return NP.getProducts({ productIdentifiers: [PF_IAP.pro, PF_IAP.pass, PF_IAP.gift], productType: 'inapp' }).then((r) => {
     const by = {}; ((r && r.products) || []).forEach((p) => { if (p) by[p.identifier || p.productIdentifier] = p; });
     const a = by[PF_IAP.pro], b = by[PF_IAP.pass], m = {};
+    if (by[PF_IAP.gift] && by[PF_IAP.gift].priceString) m.gift = by[PF_IAP.gift].priceString;
     if (a && a.priceString) m.pro = a.priceString;
     if (b && b.priceString) m.up = b.priceString;
     if (a && b && typeof a.price === 'number' && typeof b.price === 'number' && a.currencyCode && a.currencyCode === b.currencyCode) {
@@ -29998,6 +30001,41 @@ async function _pfAndSettle(items, r) {
     if (!r.granted.some((g) => g && g.id === String(x.id).slice(-8))) continue;
     try { if (x.pid === PF_IAP.pass) await NP.consumePurchase({ purchaseToken: x.id }); else await NP.acknowledgePurchase({ purchaseToken: x.id }); } catch (_) {}
   }
+}
+// ── The gift (Dec 2026): Pro + 12 months of AI for someone else, bought in the store app (a consumable).
+// The server answers with a NEW key for the recipient (gifts: [{ key, to, mailed }]); the app's own key never changes.
+// A purchase that could not be reported yet is kept here and reported again on the next try (a consumable is not restored by the store).
+const PF_GIFT_PENDING = 'pf_gift_pending_v1';
+function _pfGiftPending() { try { const a = JSON.parse(localStorage.getItem(PF_GIFT_PENDING) || '[]'); return Array.isArray(a) ? a : []; } catch (_) { return []; } }
+function _pfGiftKeep(a) { try { if (a.length) localStorage.setItem(PF_GIFT_PENDING, JSON.stringify(a.slice(-5))); else localStorage.removeItem(PF_GIFT_PENDING); } catch (_) {} }
+async function _pfGiftReport(items, key, gift) {
+  const r = await _pfIosReport(items.map((x) => ({ id: x.id, pid: x.pid })), key, gift);
+  if (r && r.ok && Array.isArray(r.gifts) && r.gifts.length) {
+    _pfGiftKeep(_pfGiftPending().filter((p) => !items.some((x) => x.id === p.id)));
+    const NP = _pfNP();
+    if (PF_AND && NP) for (const x of items) { try { await NP.consumePurchase({ purchaseToken: x.id }); } catch (_) {} }
+    return { ok: true, gifts: r.gifts };
+  }
+  return { ok: false, reason: (r && r.reason) || 'not_granted', detail: r && r.detail };
+}
+// gift = { to, email, lang } → { ok:true, gifts } | { ok:false, cancelled:true } | { ok:false, reason }
+async function pfGiftBuy(gift, key) {
+  const NP = _pfNP(); if (!NP) return { ok: false, reason: 'no_store' };
+  let t;
+  try { t = await NP.purchaseProduct(PF_AND ? { productIdentifier: PF_IAP.gift, productType: 'inapp', quantity: 1, autoAcknowledgePurchases: false } : { productIdentifier: PF_IAP.gift, productType: 'inapp', quantity: 1 }); }
+  catch (e) { const m = String((e && (e.message || e.errorMessage)) || e || ''), c = String((e && e.code) || '');
+    return (/cancel/i.test(m) || /cancel/i.test(c)) ? { ok: false, cancelled: true } : { ok: false, reason: (c && !/^\d*$/.test(c) ? c : m) || 'failed' }; }
+  if (PF_AND && t && String(t.purchaseState) !== '1') return { ok: false, reason: 'pending' };
+  if (!(t && t.transactionId)) return { ok: false, reason: 'failed' };
+  const it = { id: String(t.transactionId), pid: PF_IAP.gift, gift };
+  _pfGiftKeep(_pfGiftPending().filter((p) => p.id !== it.id).concat([it]));
+  return _pfGiftReport([it], key, gift);
+}
+// A gift bought earlier whose key never arrived (no connection at that moment): ask again.
+async function pfGiftRetry(key) {
+  const p = _pfGiftPending(); if (!p.length || !PF_STORE) return null;
+  const r = await _pfGiftReport(p, key, p[p.length - 1].gift || null);
+  return r.ok ? r : null;
 }
 // The purchases the store account holds: [{ id, pid }] (Google Play: only paid ones — a pending payment is not a purchase yet).
 async function _pfStoreOwned() {
@@ -30086,7 +30124,7 @@ function pfPxLoad() {
       try {
         const P = window.Paddle; if (!P || !P.PricePreview) return reject(new Error('no paddle'));
         P.Environment.set(PRO_CFG.paddleEnv); P.Initialize({ token: PRO_CFG.paddleClientToken });
-        const ids = { pro: PRO_CFG.paddlePriceIdPro, pro_ai: PRO_CFG.paddlePriceIdProAI, up: PRO_CFG.paddlePriceIdUpgrade, book: PRO_CFG.paddlePriceIdBook };
+        const ids = { pro: PRO_CFG.paddlePriceIdPro, pro_ai: PRO_CFG.paddlePriceIdProAI, up: PRO_CFG.paddlePriceIdUpgrade, book: PRO_CFG.paddlePriceIdBook, gift: PRO_CFG.paddlePriceIdGift };
         const items = Object.keys(ids).filter(k => ids[k]).map(k => ({ priceId: ids[k], quantity: 1 }));
         P.PricePreview({ items }).then(r => {
           const m = {};
@@ -30328,9 +30366,10 @@ function useProStatus() {
     });
   }, []);
 
-  const openCheckout = useCallback(async (tier = 'pro') => {
+  const openCheckout = useCallback(async (tier = 'pro', gift = null) => {
     if (PF_STORE) {   // the iOS / Android app: the store's purchase window; the answer is the licence key
       try { window.posthog && window.posthog.capture('checkout_opened', { tier, store: PF_AND ? 'google' : 'apple' }); } catch (_) {}
+      if (tier === 'gift') return pfGiftBuy(gift, licenseKey);   // a key for someone else: this app's own key stays as it is
       const r = await pfIosBuy(tier, licenseKey);
       if (r.ok && r.key) { const a = await activateLicense(r.key); return { ok: !!a.ok, reason: a.ok ? null : 'key' }; }
       return r;
@@ -30347,7 +30386,8 @@ function useProStatus() {
       // price and the key; otherwise it is a plain Pro AI sale.
       const isUpgrade = tier === 'upgrade' && !!PRO_CFG.paddlePriceIdUpgrade && !!licenseKey;
       const wantsAI = tier === 'pro_ai' || tier === 'upgrade';
-      const priceId = isUpgrade
+      const isGift = tier === 'gift';   // Pro + AI for someone else: the webhook makes a gift key and e-mails the card (api/_lib/gift.js)
+      const priceId = isGift ? (PRO_CFG.paddlePriceIdGift || PRO_CFG.paddlePriceIdProAI) : isUpgrade
         ? PRO_CFG.paddlePriceIdUpgrade
         : (wantsAI && PRO_CFG.paddlePriceIdProAI)
           ? PRO_CFG.paddlePriceIdProAI
@@ -30357,14 +30397,14 @@ function useProStatus() {
       Paddle.Initialize({ token: PRO_CFG.paddleClientToken });
       Paddle.Checkout.open({
         items: [{ priceId, quantity: 1 }],
-        ...(isUpgrade ? { customData: { upgrade_from: licenseKey } } : {}),
+        ...(isUpgrade ? { customData: { upgrade_from: licenseKey } } : isGift ? { customData: { gift: gift || {} } } : {}),
         settings: {
           displayMode: 'overlay',
           theme: 'dark',
           locale: _pfPayLocale(),   // the checkout speaks the app's language, not the phone's
           // ?pv= keeps the same anonymous visit across the return page (funnel; nothing stored)
           successUrl: typeof window !== 'undefined'
-            ? window.location.origin + (isUpgrade ? '/play?upgraded=1' : '/?paid=1') + _pfVisitParam()
+            ? window.location.origin + (isUpgrade ? '/play?upgraded=1' : isGift ? '/play?gifted=1' : '/?paid=1') + _pfVisitParam()
             : undefined,
         },
       });
@@ -30896,6 +30936,95 @@ function pwMilShort(L, n) {
 }
 function pwFmt(L, n) { try { return new Intl.NumberFormat(PW_LOCALE[L] || 'en').format(n); } catch (_) { return String(n); } }
 // the price before the store / Paddle has told it: written the way the language writes euros
+// ── The gift (Dec 2026): texts of the gift window and of the card, 9 languages.
+const GF_TX = {
+  EN: { btn: 'Buy as a gift', h: 'Gift', s: 'Pro for good + 12 months of AI. The AI year starts when they open the gift.', to: 'To (name)', toPh: 'Mum', mail: 'Their e-mail (optional)', mailPh: 'name@…',
+        noteS: 'Without an e-mail you get the card and send it yourself.', noteW: 'You get the card with the key by e-mail. Add their e-mail and we send it to them too.', go: 'Give · {p}',
+        okH: 'The gift is ready', okS: 'Send the card or save it. The key works in the app and on paintiano.app.', mailed: 'We also e-mailed it to them.', send: 'Send', save: 'Save picture', copy: 'Copy key', copied: 'Copied',
+        webH: 'Thank you!', webS: 'The gift card with the key is on its way to your e-mail.', back: 'Back',
+        cFor: 'A gift for you', cForN: '{to}, a gift for you', c1: 'Paintiano Pro', c2: '+ 12 months of AI', cTag: 'Music that paints. For good, no subscription.', cPath: 'Paintiano → Menu ⌄ → Paintiano Pro → I have a key',
+        shareTx: 'A gift for you: Paintiano Pro + 12 months of AI. Key: {k} · paintiano.app', key: 'Key' },
+  SK: { btn: 'Kúpiť ako darček', h: 'Darček', s: 'Pro navždy + 12 mesiacov AI. Rok AI sa začne, keď si darček otvorí.', to: 'Komu (meno)', toPh: 'Mama', mail: 'Jeho e-mail (nepovinné)', mailPh: 'meno@…',
+        noteS: 'Bez e-mailu dostaneš kartu ty a pošleš ju sám.', noteW: 'Kartu s kľúčom dostaneš e-mailom. Ak zadáš jeho e-mail, pošleme mu ju aj my.', go: 'Darovať · {p}',
+        okH: 'Darček je pripravený', okS: 'Pošli kartu alebo ju ulož. Kľúč funguje v appke aj na paintiano.app.', mailed: 'Poslali sme mu ju aj e-mailom.', send: 'Poslať', save: 'Uložiť obrázok', copy: 'Kopírovať kľúč', copied: 'Skopírované',
+        webH: 'Ďakujeme!', webS: 'Darčeková karta s kľúčom ti príde e-mailom.', back: 'Späť',
+        cFor: 'Darček pre teba', cForN: '{to}, darček pre teba', c1: 'Paintiano Pro', c2: '+ 12 mesiacov AI', cTag: 'Hudba, ktorá maľuje. Navždy, bez predplatného.', cPath: 'Paintiano → Menu ⌄ → Paintiano Pro → Mám kľúč',
+        shareTx: 'Darček pre teba: Paintiano Pro + 12 mesiacov AI. Kľúč: {k} · paintiano.app', key: 'Kľúč' },
+  DE: { btn: 'Als Geschenk kaufen', h: 'Geschenk', s: 'Pro für immer + 12 Monate KI. Das KI-Jahr beginnt, wenn das Geschenk geöffnet wird.', to: 'Für (Name)', toPh: 'Mama', mail: 'Ihre/seine E-Mail (optional)', mailPh: 'name@…',
+        noteS: 'Ohne E-Mail bekommst du die Karte und schickst sie selbst.', noteW: 'Du bekommst die Karte mit dem Schlüssel per E-Mail. Mit ihrer/seiner E-Mail schicken wir sie auch dorthin.', go: 'Schenken · {p}',
+        okH: 'Das Geschenk ist bereit', okS: 'Schick die Karte oder speichere sie. Der Schlüssel gilt in der App und auf paintiano.app.', mailed: 'Wir haben sie auch per E-Mail geschickt.', send: 'Senden', save: 'Bild speichern', copy: 'Schlüssel kopieren', copied: 'Kopiert',
+        webH: 'Danke!', webS: 'Die Geschenkkarte mit dem Schlüssel kommt per E-Mail zu dir.', back: 'Zurück',
+        cFor: 'Ein Geschenk für dich', cForN: '{to}, ein Geschenk für dich', c1: 'Paintiano Pro', c2: '+ 12 Monate KI', cTag: 'Musik, die malt. Für immer, ohne Abo.', cPath: 'Paintiano → Menü ⌄ → Paintiano Pro → Ich habe einen Schlüssel',
+        shareTx: 'Ein Geschenk für dich: Paintiano Pro + 12 Monate KI. Schlüssel: {k} · paintiano.app', key: 'Schlüssel' },
+  FR: { btn: 'Acheter en cadeau', h: 'Cadeau', s: 'Pro pour toujours + 12 mois d’IA. L’année d’IA commence quand le cadeau est ouvert.', to: 'Pour (prénom)', toPh: 'Maman', mail: 'Son e-mail (facultatif)', mailPh: 'nom@…',
+        noteS: 'Sans e-mail, tu reçois la carte et tu l’envoies toi-même.', noteW: 'Tu reçois la carte avec la clé par e-mail. Avec son e-mail, on la lui envoie aussi.', go: 'Offrir · {p}',
+        okH: 'Le cadeau est prêt', okS: 'Envoie la carte ou enregistre-la. La clé marche dans l’app et sur paintiano.app.', mailed: 'On la lui a aussi envoyée par e-mail.', send: 'Envoyer', save: 'Enregistrer l’image', copy: 'Copier la clé', copied: 'Copié',
+        webH: 'Merci !', webS: 'La carte cadeau avec la clé arrive dans ton e-mail.', back: 'Retour',
+        cFor: 'Un cadeau pour toi', cForN: '{to}, un cadeau pour toi', c1: 'Paintiano Pro', c2: '+ 12 mois d’IA', cTag: 'La musique qui peint. Pour toujours, sans abonnement.', cPath: 'Paintiano → Menu ⌄ → Paintiano Pro → J’ai une clé',
+        shareTx: 'Un cadeau pour toi : Paintiano Pro + 12 mois d’IA. Clé : {k} · paintiano.app', key: 'Clé' },
+  ES: { btn: 'Comprar como regalo', h: 'Regalo', s: 'Pro para siempre + 12 meses de IA. El año de IA empieza cuando abra el regalo.', to: 'Para (nombre)', toPh: 'Mamá', mail: 'Su correo (opcional)', mailPh: 'nombre@…',
+        noteS: 'Sin correo, recibes tú la tarjeta y se la envías.', noteW: 'Recibes la tarjeta con la clave por correo. Con su correo, se la enviamos también.', go: 'Regalar · {p}',
+        okH: 'El regalo está listo', okS: 'Envía la tarjeta o guárdala. La clave funciona en la app y en paintiano.app.', mailed: 'También se la enviamos por correo.', send: 'Enviar', save: 'Guardar imagen', copy: 'Copiar clave', copied: 'Copiado',
+        webH: '¡Gracias!', webS: 'La tarjeta regalo con la clave llega a tu correo.', back: 'Volver',
+        cFor: 'Un regalo para ti', cForN: '{to}, un regalo para ti', c1: 'Paintiano Pro', c2: '+ 12 meses de IA', cTag: 'Música que pinta. Para siempre, sin suscripción.', cPath: 'Paintiano → Menú ⌄ → Paintiano Pro → Tengo una clave',
+        shareTx: 'Un regalo para ti: Paintiano Pro + 12 meses de IA. Clave: {k} · paintiano.app', key: 'Clave' },
+  PT: { btn: 'Comprar como presente', h: 'Presente', s: 'Pro para sempre + 12 meses de IA. O ano de IA começa quando o presente for aberto.', to: 'Para (nome)', toPh: 'Mãe', mail: 'E-mail dele/dela (opcional)', mailPh: 'nome@…',
+        noteS: 'Sem e-mail, recebes tu o cartão e envias tu.', noteW: 'Recebes o cartão com a chave por e-mail. Com o e-mail dele/dela, enviamos também.', go: 'Oferecer · {p}',
+        okH: 'O presente está pronto', okS: 'Envia o cartão ou guarda-o. A chave funciona na app e em paintiano.app.', mailed: 'Também o enviámos por e-mail.', send: 'Enviar', save: 'Guardar imagem', copy: 'Copiar chave', copied: 'Copiado',
+        webH: 'Obrigado!', webS: 'O cartão-presente com a chave chega ao teu e-mail.', back: 'Voltar',
+        cFor: 'Um presente para ti', cForN: '{to}, um presente para ti', c1: 'Paintiano Pro', c2: '+ 12 meses de IA', cTag: 'Música que pinta. Para sempre, sem assinatura.', cPath: 'Paintiano → Menu ⌄ → Paintiano Pro → Tenho uma chave',
+        shareTx: 'Um presente para ti: Paintiano Pro + 12 meses de IA. Chave: {k} · paintiano.app', key: 'Chave' },
+  ja: { btn: 'ギフトとして購入', h: 'ギフト', s: 'Pro はずっと + AI 12 か月。AI の 1 年はギフトを開いた日から。', to: '贈る相手（名前）', toPh: 'ママ', mail: '相手のメール（任意）', mailPh: 'name@…',
+        noteS: 'メールがなければ、カードはあなたに届き、あなたが送ります。', noteW: 'キー付きのカードはあなたのメールに届きます。相手のメールがあれば、相手にも送ります。', go: '贈る · {p}',
+        okH: 'ギフトの準備ができました', okS: 'カードを送るか保存してください。キーはアプリでも paintiano.app でも使えます。', mailed: '相手にもメールで送りました。', send: '送る', save: '画像を保存', copy: 'キーをコピー', copied: 'コピーしました',
+        webH: 'ありがとうございます！', webS: 'キー付きのギフトカードがメールで届きます。', back: '戻る',
+        cFor: 'あなたへのギフト', cForN: '{to} さん、あなたへのギフト', c1: 'Paintiano Pro', c2: '+ AI 12 か月', cTag: '絵を描く音楽。ずっと使えて、サブスクなし。', cPath: 'Paintiano → メニュー ⌄ → Paintiano Pro → キーを持っています',
+        shareTx: 'あなたへのギフト：Paintiano Pro + AI 12 か月。キー：{k} · paintiano.app', key: 'キー' },
+  zh: { btn: '作为礼物购买', h: '礼物', s: 'Pro 永久 + 12 个月 AI。AI 的一年从对方打开礼物时开始。', to: '送给（名字）', toPh: '妈妈', mail: '对方邮箱（可选）', mailPh: 'name@…',
+        noteS: '不填邮箱，卡片会给你，由你转发。', noteW: '带密钥的卡片会发到你的邮箱。填了对方邮箱，我们也会发给对方。', go: '赠送 · {p}',
+        okH: '礼物已准备好', okS: '发送卡片或保存。密钥在 App 和 paintiano.app 上都能用。', mailed: '我们也已发到对方邮箱。', send: '发送', save: '保存图片', copy: '复制密钥', copied: '已复制',
+        webH: '谢谢！', webS: '带密钥的礼物卡片正发往你的邮箱。', back: '返回',
+        cFor: '送给你的礼物', cForN: '{to}，送给你的礼物', c1: 'Paintiano Pro', c2: '+ 12 个月 AI', cTag: '会画画的音乐。永久拥有，无需订阅。', cPath: 'Paintiano → 菜单 ⌄ → Paintiano Pro → 我有密钥',
+        shareTx: '送给你的礼物：Paintiano Pro + 12 个月 AI。密钥：{k} · paintiano.app', key: '密钥' },
+  zhTW: { btn: '作為禮物購買', h: '禮物', s: 'Pro 永久 + 12 個月 AI。AI 的一年從對方打開禮物時開始。', to: '送給（名字）', toPh: '媽媽', mail: '對方信箱（選填）', mailPh: 'name@…',
+        noteS: '不填信箱，卡片會給你，由你轉寄。', noteW: '附金鑰的卡片會寄到你的信箱。填了對方信箱，我們也會寄給對方。', go: '贈送 · {p}',
+        okH: '禮物已準備好', okS: '傳送卡片或儲存。金鑰在 App 和 paintiano.app 上都能用。', mailed: '我們也已寄到對方信箱。', send: '傳送', save: '儲存圖片', copy: '複製金鑰', copied: '已複製',
+        webH: '謝謝！', webS: '附金鑰的禮物卡片正寄往你的信箱。', back: '返回',
+        cFor: '送給你的禮物', cForN: '{to}，送給你的禮物', c1: 'Paintiano Pro', c2: '+ 12 個月 AI', cTag: '會畫畫的音樂。永久擁有，無需訂閱。', cPath: 'Paintiano → 選單 ⌄ → Paintiano Pro → 我有金鑰',
+        shareTx: '送給你的禮物：Paintiano Pro + 12 個月 AI。金鑰：{k} · paintiano.app', key: '金鑰' },
+};
+const _GF_LANG = { EN: 'en', SK: 'sk', DE: 'de', FR: 'fr', ES: 'es', PT: 'pt', ja: 'ja', zh: 'zh', zhTW: 'zhTW' };
+function gfT(L, k, o) { let v = (GF_TX[L] || GF_TX.EN)[k]; if (v == null) v = GF_TX.EN[k] || ''; if (o) for (const x in o) v = v.split('{' + x + '}').join(o[x]); return v; }
+// The gift card as a picture (1080 × 1350): the painting, a dark band, the key in a gold box. → Promise<Blob>
+function pfGiftCard(L, key, to) {
+  return new Promise((resolve, reject) => {
+    const im = new Image(); im.crossOrigin = 'anonymous';
+    im.onerror = () => reject(new Error('card image'));
+    im.onload = async () => {
+      try { if (document.fonts && document.fonts.load) await Promise.all([document.fonts.load("600 90px 'Cormorant Garamond'"), document.fonts.load("italic 500 50px 'Cormorant Garamond'"), document.fonts.load("600 40px 'Outfit'")]).catch(() => {}); } catch (_) {}
+      const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+      x.drawImage(im, 0, 0, W, H);
+      let g = x.createLinearGradient(0, 0, 0, 200); g.addColorStop(0, 'rgba(6,6,12,.75)'); g.addColorStop(1, 'rgba(6,6,12,0)'); x.fillStyle = g; x.fillRect(0, 0, W, 200);
+      g = x.createLinearGradient(0, 620, 0, H); g.addColorStop(0, 'rgba(6,6,12,0)'); g.addColorStop(.32, 'rgba(6,6,12,.86)'); g.addColorStop(1, 'rgba(6,6,12,.97)'); x.fillStyle = g; x.fillRect(0, 620, W, H - 620);
+      const serif = "'Cormorant Garamond','Palatino Linotype',Georgia,serif", sans = "'Outfit',system-ui,-apple-system,'Segoe UI',sans-serif";
+      x.textAlign = 'center'; x.fillStyle = '#d9b45a'; x.font = '600 58px ' + serif; x.fillText('Paintiano', W / 2, 92);
+      x.textAlign = 'left'; const m = 64;
+      const fit = (t, f, px, maxW) => { let s = px; do { x.font = f.replace('{s}', s); if (x.measureText(t).width <= maxW) break; s -= 2; } while (s > 20); };
+      const nm = String(to || '').trim(); const line0 = nm ? gfT(L, 'cForN', { to: nm }) : gfT(L, 'cFor');
+      x.fillStyle = '#ffd07a'; fit(line0, 'italic 500 {s}px ' + serif, 50, W - 2 * m); x.fillText(line0, m, 860);
+      x.fillStyle = '#f6f1e4'; fit(gfT(L, 'c1'), '600 {s}px ' + serif, 92, W - 2 * m); x.fillText(gfT(L, 'c1'), m, 958);
+      fit(gfT(L, 'c2'), '600 {s}px ' + serif, 80, W - 2 * m); x.fillText(gfT(L, 'c2'), m, 1046);
+      x.fillStyle = 'rgba(242,238,232,.82)'; fit(gfT(L, 'cTag'), '400 {s}px ' + sans, 30, W - 2 * m); x.fillText(gfT(L, 'cTag'), m, 1100);
+      const bx = m, by = 1138, bw = W - 2 * m, bh = 118, r = 24;
+      x.beginPath(); x.moveTo(bx + r, by); x.arcTo(bx + bw, by, bx + bw, by + bh, r); x.arcTo(bx + bw, by + bh, bx, by + bh, r); x.arcTo(bx, by + bh, bx, by, r); x.arcTo(bx, by, bx + bw, by, r); x.closePath();
+      x.fillStyle = 'rgba(201,168,76,.12)'; x.fill(); x.lineWidth = 3; x.strokeStyle = 'rgba(255,208,122,.75)'; x.stroke();
+      x.textAlign = 'center'; x.fillStyle = '#ffd07a'; fit(String(key), '700 {s}px ' + sans, 62, bw - 40); x.fillText(String(key), W / 2, by + 80);
+      x.fillStyle = 'rgba(242,238,232,.6)'; fit(gfT(L, 'cPath'), '400 {s}px ' + sans, 25, W - 2 * m); x.fillText(gfT(L, 'cPath'), W / 2, 1306);
+      c.toBlob((b) => (b ? resolve(b) : reject(new Error('blob'))), 'image/png');
+    };
+    im.src = '/gift/card-a.jpg';
+  });
+}
 function pwEur(L) { return (L === 'EN' || L === 'ja' || L === 'zh' || L === 'zhTW') ? '€9.99' : '9,99 €'; }
 function pwEurBook(L) { return (L === 'EN' || L === 'ja' || L === 'zh' || L === 'zhTW') ? '€4.99' : '4,99 €'; }   // the book on its own (web): its local price when Paddle gives one
 
@@ -30914,6 +31043,8 @@ const PW_CSS = `
 .pw-btn{width:100%;height:62px;border:0;border-radius:19px;background:linear-gradient(180deg,#f3dc92,#d6b25c);color:#1d160a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;box-shadow:0 10px 34px rgba(214,178,92,.32),inset 0 1px 0 rgba(255,255,255,.5);cursor:pointer;font-family:inherit}
 .pw-btn b{font-size:18px;font-weight:700;line-height:1.1}.pw-btn span{font-size:12.5px;font-weight:500;line-height:1;opacity:.8}
 .pw-btn[disabled]{opacity:.55;cursor:default}
+.pw-gift{width:100%;height:48px;margin-top:10px;border-radius:16px;border:1px solid rgba(214,60,80,.6);background:linear-gradient(180deg,rgba(120,14,34,.55),rgba(60,6,18,.7));color:#fbe9c4;font:700 15.5px/1 inherit;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:9px;cursor:pointer}
+.pw-gift[disabled]{opacity:.55;cursor:default}.pw-sc.g{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 210px)}
 .pw-sub{margin-top:9px;text-align:center;font-size:11.5px;line-height:1.3;color:rgba(242,238,232,.46)}
 .pw-msg{margin:0 0 10px;padding:9px 12px;border-radius:12px;border:1px solid rgba(240,180,138,.35);background:rgba(240,180,138,.08);color:#f0b48a;font-size:12.5px;line-height:1.4;text-align:center}
 .pw-k{font-size:10.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#d6b25c}
@@ -31070,7 +31201,7 @@ const PW_CSS = `
 .pw-offer{padding:16px 14px;border-radius:18px;border:1px solid rgba(214,178,92,.45);background:radial-gradient(120% 90% at 50% 0%,rgba(214,178,92,.12),rgba(214,178,92,.02) 60%),#0b0b12}
 `;
 
-function PwSheet({ restoreLabel, L, sit, ctx, pwPaint, pwSong, pwAi, onAiPlay, pxPro, pxPass, pxBook, store, busy, msg, onBuyPro, onBuyPass, onClose, onKey, onCompare, onRestore, aiUntil, aiExpired }) {
+function PwSheet({ restoreLabel, L, sit, ctx, pwPaint, pwSong, pwAi, onAiPlay, pxPro, pxPass, pxBook, store, busy, msg, onBuyPro, onBuyPass, onClose, onKey, onCompare, onRestore, aiUntil, aiExpired, onGift, giftLabel }) {
   const tx = PW_TX[L] || PW_TX.EN;
   const T = (k, o) => { let v = tx[k]; if (v == null) v = PW_TX.EN[k] || ''; if (o) for (const x in o) v = v.split('{' + x + '}').join(o[x]); return v; };
   const N = pwCounts();
@@ -31266,11 +31397,12 @@ function PwSheet({ restoreLabel, L, sit, ctx, pwPaint, pwSong, pwAi, onAiPlay, p
     <div className="pw-ov" onClick={(e) => { if (e.target === e.currentTarget) onClose && onClose(); }}>
       <style>{PW_CSS}</style>
       <div className="pw-sh" role="dialog" aria-modal="true">
-        <div className="pw-sc" ref={scRef}>{hero}{secs}</div>
+        <div className={'pw-sc' + (onGift && cta ? ' g' : '')} ref={scRef}>{hero}{secs}</div>
         <div className="pw-top"><button type="button" className="pw-x" aria-label="Close" onClick={onClose}>✕</button>{topLink}</div>
         {cta && (<div className="pw-cta">
           {msg ? <p className="pw-msg">{msg}</p> : null}
           <button type="button" className="pw-btn" disabled={!!busy} onClick={() => cta.go && cta.go()}><b>{cta.b}</b><span>{cta.s}</span></button>
+          {onGift ? <button type="button" className="pw-gift" disabled={!!busy} onClick={onGift}><span style={{ fontSize: 20, lineHeight: 1 }}>🎁</span>{giftLabel}</button> : null}
           <div className="pw-sub">{cta.sub}</div>
         </div>)}
       </div>
@@ -31283,7 +31415,7 @@ function PwSheet({ restoreLabel, L, sit, ctx, pwPaint, pwSong, pwAi, onAiPlay, p
 function ProPaywall({ t, reason, proStatus, onClose, onActivated, openCheckout, activateLicense, trialLeft, readScale = 1, isDesktop = false, aiUntil = null, aiExpired = false, lang = 'EN', refundUntil = null, licenseKey = null, onRefunded = null, ctx = null, pwPaint = null, pwSong = null, pwAi = null, onAiPlay = null }) {
   // reason 'upgraded' = back from a confirmed Pro → Pro AI upgrade: open straight
   // on the success note and close by itself.
-  const [view, setView] = useState(reason === 'upgraded' ? 'success' : reason === 'refund' ? 'refund' : 'intro'); // 'intro'|'key'|'about'|'success'
+  const [view, setView] = useState(reason === 'upgraded' ? 'success' : reason === 'refund' ? 'refund' : reason === 'gift' ? 'gift' : reason === 'gifted' ? 'giftWeb' : 'intro'); // 'intro'|'key'|'about'|'success'
   // A Pro owner is only ever offered the upgrade to Pro AI, never Pro again.
   // A key on a running AI pass is offered only its further year (added at the end).
   const renew = proStatus === 'pro_ai' && !!aiUntil;
@@ -31402,6 +31534,93 @@ function ProPaywall({ t, reason, proStatus, onClose, onActivated, openCheckout, 
     cursor: 'pointer', fontFamily: 'inherit',
   };
 
+  // ── The gift (Dec 2026): who it is for → the purchase → the card to send (store apps) / the e-mail (web)
+  const GL = GF_TX[lang] ? lang : 'EN';
+  const [gTo, setGTo] = useState('');
+  const [gMail, setGMail] = useState('');
+  const [gRes, setGRes] = useState(null);      // { key, to, mailed }
+  const [gUrl, setGUrl] = useState('');
+  const [gBlob, setGBlob] = useState(null);
+  const [gCopied, setGCopied] = useState(false);
+  const gMailOk = !gMail.trim() || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(gMail.trim());
+  const gPrice = (PF_PX.map && PF_PX.map.gift) || (PF_STORE ? '' : ((PF_PX.map && PF_PX.map.pro_ai) || ((lang === 'EN' || lang === 'ja' || lang === 'zh' || lang === 'zhTW') ? '€19.99' : '19,99 €')));
+  const gShow = (g) => { setGRes({ key: g.key, to: g.to || '', mailed: !!g.mailed }); setView('giftDone'); };
+  useEffect(() => {   // a gift paid earlier whose key did not arrive (no connection then): it comes now
+    if (view !== 'gift' || !PF_STORE) return; let on = true;
+    pfGiftRetry(licenseKey).then((r) => { if (on && r && r.gifts && r.gifts[0]) gShow(r.gifts[r.gifts.length - 1]); }).catch(() => {});
+    return () => { on = false; };
+  }, [view]);
+  useEffect(() => {   // the card as a picture, made once the key is here
+    if (view !== 'giftDone' || !gRes) return; let on = true, u = '';
+    pfGiftCard(GL, gRes.key, gRes.to).then((b) => { if (!on) return; u = URL.createObjectURL(b); setGBlob(b); setGUrl(u); }).catch(() => {});
+    return () => { on = false; if (u) { try { URL.revokeObjectURL(u); } catch (_) {} } };
+  }, [view, gRes]);
+  const buyGift = async () => {
+    if (buyBusy || !gMailOk) return;
+    const gift = { to: gTo.trim().slice(0, 40), email: gMail.trim(), lang: _GF_LANG[GL] || 'en' };
+    try { window.posthog && window.posthog.capture('gift_checkout', { store: PF_AND ? 'google' : PF_IOS ? 'apple' : 'web', mail: !!gift.email }); } catch (_) {}
+    if (!PF_STORE) return openCheckout('gift', gift);   // the web: Paddle's window; the card comes by e-mail
+    setBuyBusy(true); setBuyMsg('');
+    const r = await openCheckout('gift', gift);
+    setBuyBusy(false);
+    if (r && r.ok && r.gifts && r.gifts[0]) gShow(r.gifts[r.gifts.length - 1]);
+    else if (!(r && r.cancelled)) setBuyMsg(tr('iosBuyFail', 'The purchase could not be completed. Please try again.') + _pfIosWhy(r));
+  };
+  const gFile = () => (gBlob ? new File([gBlob], 'paintiano-gift.png', { type: 'image/png' }) : null);
+  const gSend = async () => {
+    const f = gFile(), text = gfT(GL, 'shareTx', { k: gRes.key });
+    try { if (f && navigator.share && (!navigator.canShare || navigator.canShare({ files: [f] }))) { await navigator.share({ files: [f], text }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+    try { if (navigator.share) { await navigator.share({ text }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+    try { await navigator.clipboard.writeText(text); setGCopied(true); } catch (_) {}
+  };
+  const gSave = async () => {
+    const f = gFile(); if (!f) return;
+    const fine = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+    if (!fine || PF_STORE) { try { if (navigator.share && (!navigator.canShare || navigator.canShare({ files: [f] }))) { await navigator.share({ files: [f] }); return; } } catch (e) { if (e && e.name === 'AbortError') return; } }
+    try { const a = document.createElement('a'); a.href = gUrl; a.download = 'paintiano-gift.png'; document.body.appendChild(a); a.click(); document.body.removeChild(a); } catch (_) {}
+  };
+  const gCopy = async () => { try { await navigator.clipboard.writeText(gRes.key); setGCopied(true); setTimeout(() => setGCopied(false), 1600); } catch (_) { try { window.prompt('', gRes.key); } catch (__) {} } };
+  if (view === 'gift' || view === 'giftDone' || view === 'giftWeb') {
+    const serif = "'Cormorant Garamond','Palatino Linotype',Georgia,serif";
+    const lab = { display: 'block', fontSize: 12.5, color: 'rgba(242,238,232,.62)', margin: '14px 0 6px' };
+    const inp = { width: '100%', boxSizing: 'border-box', padding: '13px 14px', borderRadius: 14, border: '1px solid rgba(255,255,255,.16)', background: 'rgba(255,255,255,.05)', color: '#f2eee8', fontSize: 16, fontFamily: 'inherit', outline: 'none' };
+    return (
+      <div style={overlay} onClick={(e) => { if (e.target === e.currentTarget) onClose && onClose(); }}>
+        <button onClick={onClose} aria-label="Close" style={{ position: 'fixed', top: 'calc(env(safe-area-inset-top, 0px) + 12px)', right: 16, zIndex: 100001, width: 38, height: 38, borderRadius: '50%', background: 'rgba(255,255,255,.1)', border: '1px solid rgba(255,255,255,.14)', color: '#ddd', fontSize: 22, cursor: 'pointer', lineHeight: 1, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>×</button>
+        <div style={Object.assign({}, card, { maxWidth: 380, fontFamily: "'Outfit',system-ui,-apple-system,'Segoe UI',sans-serif" })}>
+          {view === 'gift' && (<>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}><span style={{ fontSize: 30, lineHeight: 1 }}>🎁</span><span style={{ font: '600 32px/1 ' + serif, color: '#f0d78a' }}>{gfT(GL, 'h')}</span></div>
+            <p style={{ margin: '12px 0 4px', fontSize: 14.5, lineHeight: 1.45, color: 'rgba(242,238,232,.86)' }}>{gfT(GL, 's')}</p>
+            <label style={lab}>{gfT(GL, 'to')}</label>
+            <input type="text" value={gTo} maxLength={40} autoComplete="off" placeholder={gfT(GL, 'toPh')} onChange={(e) => setGTo(e.target.value)} style={inp} />
+            <label style={lab}>{gfT(GL, 'mail')}</label>
+            <input type="email" inputMode="email" autoCapitalize="off" autoCorrect="off" value={gMail} maxLength={200} placeholder={gfT(GL, 'mailPh')} onChange={(e) => setGMail(e.target.value)} style={Object.assign({}, inp, gMailOk ? {} : { borderColor: 'rgba(240,120,110,.7)' })} />
+            <p style={{ margin: '9px 0 18px', fontSize: 12.5, lineHeight: 1.4, color: 'rgba(242,238,232,.55)' }}>{gfT(GL, PF_STORE ? 'noteS' : 'noteW')}</p>
+            {buyMsg ? <p style={{ margin: '0 0 10px', fontSize: 12.5, color: '#f0b48a', textAlign: 'center' }}>{buyMsg}</p> : null}
+            <button type="button" disabled={buyBusy || !gMailOk} onClick={buyGift} style={Object.assign({}, btnGold, { height: 54, fontSize: 17, borderRadius: 17, marginBottom: 4, opacity: (buyBusy || !gMailOk) ? .55 : 1 })}>{gfT(GL, 'go', { p: gPrice }).replace(/\s·\s$/, '')}</button>
+            <button type="button" onClick={() => { setBuyMsg(''); setView('intro'); }} style={Object.assign({}, btnGhost, { marginTop: 6, border: 'none', background: 'none' })}>{gfT(GL, 'back')}</button>
+          </>)}
+          {view === 'giftDone' && gRes && (<>
+            <div style={{ textAlign: 'center', font: '600 30px/1.1 ' + serif, color: '#f0d78a' }}>{gfT(GL, 'okH')}</div>
+            <p style={{ margin: '8px 0 14px', fontSize: 13.5, lineHeight: 1.45, color: 'rgba(242,238,232,.78)', textAlign: 'center' }}>{gfT(GL, 'okS')}{gRes.mailed ? ' ' + gfT(GL, 'mailed') : ''}</p>
+            <div style={{ borderRadius: 16, overflow: 'hidden', aspectRatio: '4 / 5', background: '#111', border: '1px solid rgba(255,208,122,.3)' }}>{gUrl ? <img src={gUrl} alt="" style={{ display: 'block', width: '100%', height: '100%', objectFit: 'cover' }} /> : null}</div>
+            <div style={{ display: 'flex', gap: 10, marginTop: 14 }}>
+              <button type="button" onClick={gSend} disabled={!gBlob} style={Object.assign({}, btnGold, { flex: 1, marginBottom: 0, fontSize: 16, borderRadius: 16 })}>{gfT(GL, 'send')}</button>
+              <button type="button" onClick={gSave} disabled={!gBlob} style={Object.assign({}, btnGoldOutline, { flex: 1, marginBottom: 0, fontSize: 15, borderRadius: 16 })}>{gfT(GL, 'save')}</button>
+            </div>
+            <button type="button" onClick={gCopy} style={{ display: 'block', width: '100%', marginTop: 12, background: 'none', border: 'none', color: 'rgba(242,238,232,.62)', fontSize: 13, fontFamily: 'inherit', cursor: 'pointer' }}>{gfT(GL, 'key')}: <b style={{ color: '#ffd07a', letterSpacing: '.03em' }}>{gRes.key}</b> · {gCopied ? gfT(GL, 'copied') : gfT(GL, 'copy')}</button>
+          </>)}
+          {view === 'giftWeb' && (<>
+            <div style={{ textAlign: 'center', fontSize: 40 }}>🎁</div>
+            <div style={{ textAlign: 'center', font: '600 30px/1.1 ' + serif, color: '#f0d78a', marginTop: 6 }}>{gfT(GL, 'webH')}</div>
+            <p style={{ margin: '10px 0 18px', fontSize: 14.5, lineHeight: 1.45, color: 'rgba(242,238,232,.82)', textAlign: 'center' }}>{gfT(GL, 'webS')}</p>
+            <button type="button" onClick={onClose} style={Object.assign({}, btnGold, { marginBottom: 0 })}>OK</button>
+          </>)}
+        </div>
+      </div>
+    );
+  }
+
   // The page itself (Dec 2026): one scrolling sheet, its top made for what opened it (see PwSheet). The key entry,
   // the Free/Pro comparison, the refund and the short notes keep the small card below.
   if (view === 'intro' || view === 'proDone') {
@@ -31411,7 +31630,7 @@ function ProPaywall({ t, reason, proStatus, onClose, onActivated, openCheckout, 
       pxPro={m.pro || pwEur(lang)} pxPass={m.up || pwEur(lang)} pxBook={m.book || pwEurBook(lang)} store={PF_AND ? 'google' : PF_IOS ? 'apple' : null}
       busy={buyBusy} msg={PF_STORE ? buyMsg : ''} onBuyPro={buyPro} onBuyPass={buyPass} onClose={onClose}
       onKey={() => setView('key')} onCompare={() => setView('about')} onRestore={PF_STORE ? restore : null} restoreLabel={tr('iosRestore', 'Restore purchases')}
-      aiUntil={aiUntil} aiExpired={aiExpired} />);
+      aiUntil={aiUntil} aiExpired={aiExpired} onGift={() => { setBuyMsg(''); setView('gift'); }} giftLabel={gfT(GF_TX[lang] ? lang : 'EN', 'btn')} />);
   }
 
   return (
@@ -36658,6 +36877,8 @@ function PaintianoApp() {
       const up = u.get('upgrade');
       if (up === 'pro') setPaywallReason('settings');
       else if (up === 'proai') setPaywallReason('ai_trial');
+      else if (up === 'gift') setPaywallReason('gift');   // /play?upgrade=gift — the gift window straight away (the web's "Give" button, Dec 2026)
+      if (u.get('gifted') === '1') { setPaywallReason('gifted'); u.delete('gifted'); const qs = u.toString(); window.history.replaceState(null, '', window.location.pathname + (qs ? '?' + qs : '') + window.location.hash); }   // back from the gift checkout: the card comes by e-mail
       else if (up === 'fusion') _pwOpen({k:'fusion'});   // /play?upgrade=fusion — the page opens on a fusion of the piece (Dec 2026)
       else if (up && /^painter:[a-z]+$/.test(up)) _pwOpen({k:'painter', a:up.slice(8)});   // /play?upgrade=painter:hokusai — on that painter
       if (up) { u.delete('upgrade'); const qs = u.toString(); window.history.replaceState(null, '', window.location.pathname + (qs ? '?' + qs : '') + window.location.hash); }

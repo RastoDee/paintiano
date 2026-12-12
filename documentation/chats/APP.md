@@ -231,6 +231,14 @@ Superseded rules are left out. When he decides something new, change the line he
   WhatsApp's chat list (`PfNative.shareTo`, an ACTION_SEND to that package). `pfsrc` is never put in the link sent on. Anywhere
   else (iPhone: iOS does not tell an app where a link came from; the web; a link from another app) the share sheet as before.
 
+- 12 Dec 2026, the gift (his "nový produkt všade"): Pro screen → "Buy as a gift" (🎁, under the gold button) → window
+  "To (name)" + their e-mail (optional) → store purchase `app.paintiano.gift` (web: Paddle gift price, customData.gift) →
+  the server makes a NEW pro_ai key with ai_until 2099-12-31 = "not opened"; /api/validate starts the 12 months of AI at
+  the first entry. The buyer's own key never changes. Store apps show card A (painting, key in a gold box) to send or save;
+  the web e-mails it to the buyer. With the recipient's e-mail we e-mail them too (api/_lib/gift.js, 9 languages).
+  A gift key has no in-app refund (the buyer asks by e-mail). /play?upgrade=gift opens the gift window (web "Darovať").
+  Card choice A/B/C still open (built with A).
+
 ## 5. How to test
 
 - Build, `npx vite preview --port 4173`, drive it with Playwright as a phone (390×844, touch). Seed `localStorage` before

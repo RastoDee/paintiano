@@ -49,6 +49,8 @@ async function recentPasses(row, now) {
 export async function refundWindowEnd(row, now = Date.now()) {
   const c = ms(row && row.created_at);
   const apple = /^(apple|google):/.test(String((row && row.order_id) || ''));   // an Apple or Google Play purchase is refunded through that store, never here
+  const gift = !!(row && row.product_id === 'app.paintiano.gift');   // a gift: only the buyer can ask for the money back, by e-mail
+  if (gift) return null;
   if (!apple && c != null && c + REFUND_DAYS * DAY > now) return c + REFUND_DAYS * DAY;
   if (!row || !row.ai_until) return null;          // no pass → nothing newer than the licence itself
   const p = await recentPasses(row, now);
@@ -60,12 +62,13 @@ export async function refundWindowEnd(row, now = Date.now()) {
 //   { status, kind: 'pro'|'pro_ai'|'pass'|null, order_id, bought, until, amount_cents, currency,
 //     exports, ai, eligible, reason: null|'late'|'exports'|'ai'|'repeat'|'inactive' }
 export async function refundCase(key, now = Date.now()) {
-  const rows = await sel(`key=eq.${encodeURIComponent(key)}&select=key,email,status,tier,created_at,order_id,amount_cents,currency,exports,ai_pieces,ai_until&limit=1`);
+  const rows = await sel(`key=eq.${encodeURIComponent(key)}&select=key,email,status,tier,created_at,order_id,amount_cents,currency,exports,ai_pieces,ai_until,product_id&limit=1`);
   const row = rows[0];
   if (!row || String(row.key).startsWith('UPGRADE-')) return null;
   const out = { status: row.status, kind: null, order_id: null, bought: null, until: null, amount_cents: null, currency: null,
                 exports: num(row.exports), ai: num(row.ai_pieces), eligible: false, reason: null };
   if (row.status !== 'active') { out.reason = 'inactive'; return out; }
+  if (row.product_id === 'app.paintiano.gift') { out.reason = 'repeat'; return out; }   // a gift key: the buyer asks by e-mail
 
   const passes = row.ai_until ? await recentPasses(row, now) : [];
   if (passes.length) {

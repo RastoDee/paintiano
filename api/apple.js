@@ -8,6 +8,8 @@
 
 import { applyAppleTransactions, appleConfigured } from './_lib/apple.js';
 
+import { giftInfo } from './_lib/gift.js';
+
 export const config = { runtime: 'edge' };
 
 const HITS = new Map();
@@ -33,8 +35,8 @@ export default async function handler(req) {
   if (!ids.length) return json({ ok: false, reason: 'bad_request' }, 400);
   if (!appleConfigured()) { console.warn('apple: the In-App Purchase key is not set (APPLE_IAP_KEY_ID, APPLE_IAP_ISSUER_ID, APPLE_IAP_KEY_P8)'); return json({ ok: false, reason: 'not_configured' }, 503); }
   try {
-    const r = await applyAppleTransactions(ids, key);
-    return json({ ok: true, key: r.key, granted: r.granted, skipped: r.skipped });
+    const r = await applyAppleTransactions(ids, key, giftInfo(body?.gift));
+    return json({ ok: true, key: r.key, granted: r.granted, skipped: r.skipped, gifts: r.gifts });
   } catch (e) {
     console.error('apple: failed', String(e));
     return json({ ok: false, reason: 'server_error', detail: (e && typeof e.detail === 'string') ? e.detail : undefined }, 503);

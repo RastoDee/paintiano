@@ -16,11 +16,12 @@
 import { insertLicense, getLicenseByKey, patchLicense } from './supabase.js';
 import { passState, extendedUntil, minusYear } from './pass.js';
 import { aiCountOf } from './refund.js';
+import { GIFT_PRODUCT, GIFT_UNOPENED, giftOf, sendGiftEmail } from './gift.js';
 
 export const GOOGLE_PACKAGE = (process.env.GOOGLE_PLAY_PACKAGE || 'app.paintiano').trim();
 export const GOOGLE_PRODUCT_PRO = 'app.paintiano.pro';
 export const GOOGLE_PRODUCT_PASS = 'app.paintiano.aipass12m';
-const PRODUCTS = [GOOGLE_PRODUCT_PRO, GOOGLE_PRODUCT_PASS];
+const PRODUCTS = [GOOGLE_PRODUCT_PRO, GOOGLE_PRODUCT_PASS, GIFT_PRODUCT];
 
 const SB_URL = process.env.SUPABASE_URL;
 const SB_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -80,8 +81,9 @@ export async function googlePurchase(productId, token) {
 // Confirm at Google that the purchase was given. A failure is only logged: the app does the same on its side.
 async function settle(p) {
   try {
-    if (p.productId === GOOGLE_PRODUCT_PASS ? p.consumed : p.acknowledged) return;
-    const r = await fetch(`${API()}/purchases/products/${encodeURIComponent(p.productId)}/tokens/${encodeURIComponent(p.token)}:${p.productId === GOOGLE_PRODUCT_PASS ? 'consume' : 'acknowledge'}`,
+    const use = p.productId === GOOGLE_PRODUCT_PASS || p.productId === GIFT_PRODUCT;   // used up, so it can be bought again
+    if (use ? p.consumed : p.acknowledged) return;
+    const r = await fetch(`${API()}/purchases/products/${encodeURIComponent(p.productId)}/tokens/${encodeURIComponent(p.token)}:${use ? 'consume' : 'acknowledge'}`,
       { method: 'POST', headers: { Authorization: `Bearer ${await googleToken()}`, 'Content-Type': 'application/json' }, body: '{}' });
     if (!r.ok) console.warn('google: settle', p.productId, r.status, (await r.text()).slice(0, 160));
   } catch (e) { console.warn('google: settle failed', String(e).slice(0, 160)); }
@@ -111,10 +113,10 @@ const kept = (p) => ({ productId: p.productId, orderId: p.orderId, token: p.toke
 
 // Give what a set of Google Play purchases entitles to. `key` = the licence key the app holds now (or '').
 // purchases: [{ productId, token }] → { key, granted: [...], skipped: [...] }   key = the licence key the app should use from now on
-export async function applyGooglePurchases(purchases, key) {
+export async function applyGooglePurchases(purchases, key, gift = null) {
   const got = [];
   for (const q of purchases) { const p = await googlePurchase(q.productId, q.token); if (p) got.push(p); }
-  const out = { key: null, granted: [], skipped: [] };
+  const out = { key: null, granted: [], skipped: [], gifts: [] };
   const tail = (p) => String(p.token).slice(-8);
   let holder = null;                                   // the key an AI pass goes on
   if (key) { const row = await getLicenseByKey(key); if (row && row.status === 'active' && !String(row.key).startsWith('UPGRADE-')) holder = row.key; }
@@ -158,6 +160,27 @@ export async function applyGooglePurchases(purchases, key) {
     if (!out.key) out.key = orig.key;
     out.granted.push({ id: tail(p), product: 'pass', until: aiUntil });
     console.info('google: AI pass set', { order, tail: String(orig.key).slice(-4), until: aiUntil.slice(0, 10), test: p.test });
+    await settle(p);
+  }
+
+  // Gifts (Dec 2026): each one is a new key for someone else — never the key this app uses. Consumed, so another can be bought.
+  for (const p of got.filter((x) => x.productId === GIFT_PRODUCT)) {
+    if (p.state !== 'bought') { out.skipped.push({ id: tail(p), why: p.state }); continue; }
+    const order = await orderOf(p);
+    const rec = await rowByOrder(order);
+    if (rec) {                                         // reported again
+      if (rec.status === 'active') { const g = giftOf(rec) || {}; out.gifts.push({ key: rec.key, to: g.to || '', again: true }); await settle(p); }
+      else out.skipped.push({ id: tail(p), why: rec.status });
+      continue;
+    }
+    const g = gift || { to: '', email: '', lang: 'en' };
+    const k = newKey();
+    await insertLicense({ key: k, email: order, status: 'active', tier: 'pro_ai', ai_until: GIFT_UNOPENED, order_id: order, provider: 'google', activations: 0,
+      product_id: GIFT_PRODUCT, amount_cents: null, currency: null, raw_event: { google: kept(p), gift: g } });
+    console.info('google: gift key issued', { order, test: p.test, mailed: !!g.email });
+    let mailed = false;
+    if (g.email) mailed = (await sendGiftEmail({ who: 'recipient', to: g.email, key: k, name: g.to, lang: g.lang })).ok;
+    out.gifts.push({ key: k, to: g.to, mailed });
     await settle(p);
   }
   if (!out.key && holder) out.key = holder;

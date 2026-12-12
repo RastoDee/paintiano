@@ -4909,6 +4909,8 @@ function PaintianoApp() {
       const up = u.get('upgrade');
       if (up === 'pro') setPaywallReason('settings');
       else if (up === 'proai') setPaywallReason('ai_trial');
+      else if (up === 'gift') setPaywallReason('gift');   // /play?upgrade=gift — the gift window straight away (the web's "Give" button, Dec 2026)
+      if (u.get('gifted') === '1') { setPaywallReason('gifted'); u.delete('gifted'); const qs = u.toString(); window.history.replaceState(null, '', window.location.pathname + (qs ? '?' + qs : '') + window.location.hash); }   // back from the gift checkout: the card comes by e-mail
       else if (up === 'fusion') _pwOpen({k:'fusion'});   // /play?upgrade=fusion — the page opens on a fusion of the piece (Dec 2026)
       else if (up && /^painter:[a-z]+$/.test(up)) _pwOpen({k:'painter', a:up.slice(8)});   // /play?upgrade=painter:hokusai — on that painter
       if (up) { u.delete('upgrade'); const qs = u.toString(); window.history.replaceState(null, '', window.location.pathname + (qs ? '?' + qs : '') + window.location.hash); }
