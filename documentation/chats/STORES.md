@@ -82,6 +82,9 @@ files on those branches level with dev.
 - Battle is switched to "Web": on paintiano.app, not in the store apps. In test position it may show in TestFlight builds only.
 - Store pictures: the painting edge to edge with the caption on it; App Preview videos in 9 languages; calm, nothing choppy.
 - Android: he tests by hand on his own phone or an emulator, not only through Google's automated tests.
+- 12 Dec 2026: Christmas gift = Pro + AI Pass (12 months) for 15.99 €, sold **on the web only** (Paddle), the key redeemed
+  in any app. Neither store can sell an in-app purchase as a gift (offer / promo codes are free, not for sale), and the
+  apps must not show or link to the web gift. Built by Appka (key, e-mail) and Web a promo (button, post).
 - 6 Dec 2026: the Christmas version is called **1.5** (not 1.4.5), in the App Store and on Google Play alike.
 - 6 Dec 2026, "What's New": short, a few lines on what people can do — "people care about what it does, not technical
   things". No fixes, switches or internals listed.
