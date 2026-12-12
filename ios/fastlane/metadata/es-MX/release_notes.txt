@@ -1,7 +1,3 @@
-Novedades de la 1.5.2
-• Regalo: regala Pro + 12 meses de IA y envía la tarjeta con la clave.
-• Juntos: envía a un amigo una pieza con tu pintor. Él añade el suyo y pintáis un solo cuadro, ronda a ronda. Con las imágenes es igual, con compositores.
-• Nuevo Compartir: vídeo, story y Juntos arriba del todo.
-• Los enlaces de Paintiano se abren directamente en la app.
-• Las Fusiones con Klimt y Génesis pintan de forma más limpia.
-• Cuando sale una nueva versión, aparece ↻ arriba.
+Novedades de la 1.5.3
+• Ajustes: los compositores tienen discos en lugar de iniciales, igual que en Aspecto.
+• Regalo: una pista más clara en el campo Para.
