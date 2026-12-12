@@ -1147,6 +1147,17 @@ const _sFadeIn = (smp) => { try {
     ab.__pfFaded = 1;
   } catch(_) {} });
 } catch(_) {} };
+// The steady player (see the step loop in 05-main): a phone that keeps waking late for its chords gets its notes scheduled
+// PF_STEADY_LEAD ahead and its picture redrawn at most every PF_STEADY_FRAME. Measured while it plays, never by a list of models;
+// once found the device keeps it (paintiano_steady). ?steady=1 / ?steady=0 force it for a test.
+const PF_STEADY_LEAD = 1200, PF_STEADY_FRAME = 180;
+const _pfSteadyQ = (() => { try { const v = new URLSearchParams(location.search).get('steady'); return v === '1' ? true : v === '0' ? false : null; } catch(_) { return null; } })();
+let _pfSteady = (() => { if (_pfSteadyQ != null) return _pfSteadyQ; try { return localStorage.getItem('paintiano_steady') === '1'; } catch(_) { return false; } })();
+const _pfSteadyOn = () => _pfSteady;
+const _pfSteadySet = () => { if (_pfSteadyQ === false) return; _pfSteady = true; try { localStorage.setItem('paintiano_steady', '1'); } catch(_) {} try { window.__pfSteadyAt = Date.now(); } catch(_) {}
+  try { window.posthog && window.posthog.capture('steady_player', { cores: navigator.hardwareConcurrency || 0, mem: navigator.deviceMemory || 0 }); } catch(_) {} };   // how many phones need it (PostHog)
+// late: the last 40 chords, 1 for one whose timer woke at (or after) its moment; 8 of them make the phone a slow one
+const _pfSteadyMiss = (late) => { if (_pfSteadyQ === false) return false; let n = 0; for (const x of late) n += x; return n >= 8; };
 function pfPiano(opts){
   opts = opts || {};
   const P = { mid:null, soft:null, loud:null, okS:false, okL:false, dead:false };
@@ -46170,10 +46181,64 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       // Each step wakes AHEAD ms before its moment: the sound is scheduled for the moment itself (sample-exact even when
       // the timer is late), the paint and the lit keys follow at the moment. Far behind (a hidden tab): it starts again from now.
       const AHEAD=80; let _tgt=performance.now()+AHEAD;
+      // A slow phone (11 Dec 2026, his report: on a weaker Android the piano drags, loses its tempo, notes pile up and skip): here
+      // every chord also repaints the picture and the lit keys, and when that takes longer than the gap to the next chord, the
+      // timers come late and the music waits for the paint. The step measures how late it wakes; a phone that keeps coming late
+      // (_pfSteadyMiss) plays the rest — and every piece after it — with the steady player below: the notes are scheduled up to
+      // PF_STEADY_LEAD ahead on the sound's own clock, and the picture catches up a few times a second. Every note stays.
+      // A phone that never comes late (an iPhone 16) never leaves this loop: nothing changes there.
+      const _gapTo=(k)=>{ const hasT=info||chords[k-1].recorded||useRecorded; const raw=hasT?Math.max(0,(chords[k].startMs||0)-(chords[k-1].startMs||0)):350; return useRecorded?Math.min(raw,1500):raw; };
+      const _finish=()=>{
+        const last=chords[chords.length-1];
+        const tail=Math.round((last?.n?.reduce((mx,nn)=>Math.max(mx,nn.durMs||0),0)||500)/playbackSpeedRef.current)+300;
+        timers.current.push(setTimeout(()=>{
+          if(aiRecordingRef.current){ setAiRecording(false); setAiSealed(true); }
+          if(loopModeRef.current && !composedModeRef.current){ resumeFromRef.current=0; startPlay(); }
+          else{
+            try{if(audioElRef.current)audioElRef.current.pause();}catch(_){}
+            try{if(audioSourceRef.current){audioSourceRef.current.stop();audioSourceRef.current=null;}}catch(_){}
+            setPlaying(false);setDisp(chords.length);
+          }
+        },tail));
+      };
+      const _showChord=(k)=>{
+        const n=chords[k].n;
+        setDisp(k+1);
+        setActive(()=>{ const s=new Set(); for(const x of n) s.add(x.m); return s; });
+        const wrap=kbScrollRef.current;
+        if(wrap){ const xs=n.map(({m})=>midiToKeyX(m)).filter(x=>x!=null);
+          if(xs.length){const cx=xs.reduce((a,b)=>a+b,0)/xs.length;const target=Math.max(0,cx-wrap.clientWidth/2+13);wrap.scrollTo({left:target,behavior:'instant'});} }
+      };
+      const _steady=(a, ta)=>{   // a: the next chord to sound, ta: its moment (performance.now)
+        const q=[];
+        const tick=()=>{
+          const now=performance.now();
+          if(a<chords.length && ta<now+10) ta=now+40;   // the phone stood still longer than the lead: the music pauses a moment instead of piling up
+          while(a<chords.length && ta<now+PF_STEADY_LEAD){
+            const at=Tone.now()+Math.max(0,ta-now)/1000;
+            if(viewMode!=='audio' && !originalPlaybackRef.current){
+              for(const {m,v,durMs,tl} of chords[a].n){ try{ playNote(m,v,Math.round((durMs||300)/playbackSpeedRef.current),1,at,(tl!=null) ? tl/playbackSpeedRef.current : null); }catch(_){} }
+            }
+            q.push({k:a, t:ta}); a++;
+            if(a<chords.length) ta+=_gapTo(a)/playbackSpeedRef.current;
+          }
+          let k=-1; while(q.length && q[0].t<=now+20) k=q.shift().k;
+          if(k>=0){ try{ _showChord(k); }catch(_){} }
+          if(a>=chords.length && !q.length){ pushTimer(()=>setActive(new Set()), 600); _finish(); return; }
+          const next=q.length ? q[0].t : ta-PF_STEADY_LEAD;
+          timers.current.push(setTimeout(tick, Math.round(Math.max(PF_STEADY_FRAME, Math.min(next-now, PF_STEADY_LEAD/3)))));
+        };
+        tick();
+      };
+      if(_pfSteadyOn()){ _steady(i, _tgt); return; }
+      const _miss=[]; const _t0=performance.now();
       const step=()=>{
         if(i>=chords.length){setPlaying(false);setDisp(chords.length);return;}
         const{n,startMs,recorded}=chords[i];
-        const _now=performance.now(); if(_now-_tgt>1500) _tgt=_now+AHEAD;
+        const _now=performance.now();
+        if(!document.hidden && _now-_t0>3000){ _miss.push(_now-_tgt>-20 ? 1 : 0); if(_miss.length>40) _miss.shift();
+          if(_pfSteadyMiss(_miss)){ _pfSteadySet(); _steady(i, _now+AHEAD); return; } }
+        if(_now-_tgt>1500) _tgt=_now+AHEAD;
         const _wait=Math.max(0,_tgt-_now), _at=Tone.now()+_wait/1000;
         const _atMoment=(fn)=>{ if(_wait>4) pushTimer(fn,_wait); else fn(); };
         _atMoment(()=>setDisp(i+1));
@@ -46199,23 +46264,9 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         }catch(_){}
         i++;
         if(i>=chords.length){
-          const last=chords[chords.length-1];
-          const tail=Math.round((last?.n?.reduce((mx,nn)=>Math.max(mx,nn.durMs||0),0)||500)/playbackSpeedRef.current)+300;
-          timers.current.push(setTimeout(()=>{
-            // Seal AI recording on first full playthrough — applies whether loop
-            // is ON or OFF. Style/Vary picks during this listen are now locked
-            // into the entry; future Play won't reopen recording until a new
-            // Add/Recall resets the lifecycle.
-            if(aiRecordingRef.current){ setAiRecording(false); setAiSealed(true); }
-            if(loopModeRef.current && !composedModeRef.current){
-              resumeFromRef.current=0;
-              startPlay();
-            }else{
-              try{if(audioElRef.current)audioElRef.current.pause();}catch(_){}
-              try{if(audioSourceRef.current){audioSourceRef.current.stop();audioSourceRef.current=null;}}catch(_){}
-              setPlaying(false);setDisp(chords.length);
-            }
-          },tail));
+          // Seal AI recording on first full playthrough (loop on or off): Style/Vary picks during this listen are locked into
+          // the entry; future Play won't reopen recording until a new Add/Recall resets the lifecycle. (_finish, above)
+          _finish();
         }else{
           // Gap to next chord: diff between adjacent startMs when available, else uniform 350ms.
           // For recorded compositions, cap at 1500ms to trim extreme thinking pauses while

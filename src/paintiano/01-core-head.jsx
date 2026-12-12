@@ -1147,6 +1147,17 @@ const _sFadeIn = (smp) => { try {
     ab.__pfFaded = 1;
   } catch(_) {} });
 } catch(_) {} };
+// The steady player (see the step loop in 05-main): a phone that keeps waking late for its chords gets its notes scheduled
+// PF_STEADY_LEAD ahead and its picture redrawn at most every PF_STEADY_FRAME. Measured while it plays, never by a list of models;
+// once found the device keeps it (paintiano_steady). ?steady=1 / ?steady=0 force it for a test.
+const PF_STEADY_LEAD = 1200, PF_STEADY_FRAME = 180;
+const _pfSteadyQ = (() => { try { const v = new URLSearchParams(location.search).get('steady'); return v === '1' ? true : v === '0' ? false : null; } catch(_) { return null; } })();
+let _pfSteady = (() => { if (_pfSteadyQ != null) return _pfSteadyQ; try { return localStorage.getItem('paintiano_steady') === '1'; } catch(_) { return false; } })();
+const _pfSteadyOn = () => _pfSteady;
+const _pfSteadySet = () => { if (_pfSteadyQ === false) return; _pfSteady = true; try { localStorage.setItem('paintiano_steady', '1'); } catch(_) {} try { window.__pfSteadyAt = Date.now(); } catch(_) {}
+  try { window.posthog && window.posthog.capture('steady_player', { cores: navigator.hardwareConcurrency || 0, mem: navigator.deviceMemory || 0 }); } catch(_) {} };   // how many phones need it (PostHog)
+// late: the last 40 chords, 1 for one whose timer woke at (or after) its moment; 8 of them make the phone a slow one
+const _pfSteadyMiss = (late) => { if (_pfSteadyQ === false) return false; let n = 0; for (const x of late) n += x; return n >= 8; };
 function pfPiano(opts){
   opts = opts || {};
   const P = { mid:null, soft:null, loud:null, okS:false, okL:false, dead:false };
