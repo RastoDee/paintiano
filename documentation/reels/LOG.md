@@ -135,3 +135,11 @@ Render: `node build.cjs name=<address> ...` (poster renderer, needs `npx vite pr
 - Reel `darcek-reel-a-gift-you-cant-wrap-v1.mp4` (21.3 s, `gift-card-reel.js`, `picture-play4.cjs`): Gymnopédie No. 1 uncut from the bar at 6.0 s, tune enters at 12.0, card at 18.0, end card at 24.0, faded before 27.0. Sound from `sound-rec.cjs`, notes on time; +4.5 dB with a limiter (about −16 LUFS).
 - Painting: `/play.html?piece=gymnopedie&r=7&fs=A&artist=gold&v=1&with=kusama.0&p=harmony` (Klimt × Kusama, Collage). The gift card in the reel and in the stills (`darcek-obrazok-4x5-v1.png`, `darcek-story-v1.png`) is drawn by `card.cjs` in the style of the Appka thread's card A; project files `darcek/web/`.
 
+## Four more gift reels (12 Dec 2026, v1; his order: 17 Dec "No shipping", 19 Dec "For the one", 21 Dec "Forgot a gift?", 23 Dec "In 10 seconds")
+
+- Each has its own piece, never one that plays in another reel of the same week; all play from the first note, uncut, the end card comes where a new line starts and the sound fades there. Sound from `sound-rec.cjs`, checked against the score, about −16 LUFS. The gift card is drawn by `card.cjs` (style of the app's card A) from the reel's own painting.
+- 17 Dec `darcek-reel-17-no-shipping-v1.mp4` (18.3 s, `gift-reel-17-no-shipping.js`): Promenade (the storyboard said Liebestraum, but that plays on 14 Dec, the same week). `/play.html?piece=promenade&r=7&fs=E&artist=hokusai&v=1&with=monet.0&p=harmony`.
+- 19 Dec `darcek-reel-19-for-the-one-v1.mp4` (20.4 s, `gift-reel-19-for-the-one.js`): Fantaisie-Impromptu. `/play.html?piece=fantaisie&r=7&fs=A&artist=mondrian&v=0&with=kandinsky.3&p=spectral`.
+- 21 Dec `darcek-reel-21-forgot-a-gift-v1.mp4` (18.9 s, `gift-reel-21-forgot-a-gift.js`): Beethoven's Fifth; the text "3 days left" fits only 21 Dec. `/play.html?piece=fifth&r=7&fs=A&artist=lichtenstein&v=1&with=mondrian.0&p=kontra`.
+- 23 Dec `darcek-reel-23-in-10-seconds-v1.mp4` (17.8 s, `gift-reel-23-in-10-seconds.js`): Liebestraum; the app's own screens in English (`/play.html?piece=liebestraum&upgrade=pro` and `&upgrade=gift` with the name typed, 360×640 at 3×), card painting `/play.html?piece=liebestraum&r=7&fs=A&artist=matisse&v=1&with=delaunay.0&p=spectral`.
+
