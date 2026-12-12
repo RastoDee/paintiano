@@ -58,7 +58,7 @@ if(process.env.AT){ for(const t of process.env.AT.split(',')){ await p.evaluate(
 // audio: each shot's own stretch of its recording, cross-faded like the picture; consecutive shots of one continuous take play through
 const XF=R.xf||.6; const clips=[]; let t=0; for(const s of R.shots){ if(s.rec){ const ar=s.arec||s.rec, af=s.afrom??(s.from||0); const last=clips[clips.length-1]; if(last && last.rec===ar && Math.abs(last.from+last.len-af)<.02) last.len+=s.dur; else clips.push({rec:ar,from:af,at:t,len:s.dur}); } t+=s.dur; }
 const args=['-loglevel','error','-y','-f','image2pipe','-framerate',String(FPS),'-c:v','mjpeg','-i','-']; let fc='';
-clips.forEach((c,k)=>{ args.push('-i',`/tmp/reel/pic/${c.rec}/a.wav`); const lastC=k===clips.length-1; const tail=lastC?(R.tail||2.2):XF; const ln=c.len+tail; const fi=k===0?.03:XF, st=Math.max(0,c.at-(k===0?0:0));
+clips.forEach((c,k)=>{ args.push('-i',`/tmp/reel/pic/${c.rec}/a.wav`); const lastC=k===clips.length-1; const CUT=R.cut&&!lastC; const tail=lastC?(R.tail||2.2):(R.cut?.35:XF); const ln=c.len+(CUT?0:tail); const fi=(k===0||R.cut)?.03:XF, st=Math.max(0,c.at-(k===0?0:0));
   fc+=`[${k+1}:a]atrim=start=${c.from}:duration=${ln},asetpts=PTS-STARTPTS,afade=t=in:st=0:d=${fi},afade=t=out:st=${ln-tail}:d=${tail},adelay=${Math.round(st*1000)}|${Math.round(st*1000)}[a${k}];`; });
 fc+=clips.map((c,k)=>`[a${k}]`).join('')+`amix=inputs=${clips.length}:normalize=0,volume=${R.gain||1},atrim=duration=${total.toFixed(3)}[au]`;
 args.push('-filter_complex',fc,'-map','0:v','-map','[au]','-c:v','libx264','-crf','17','-preset','medium','-pix_fmt','yuv420p','-r',String(FPS),'-c:a','aac','-b:a','192k','-movflags','+faststart','-t',total.toFixed(3),OUT);
