@@ -207,6 +207,38 @@ WEB_PRICES = {'CZ': ('CZK', 249, 0), 'PL': ('PLN', 42, 990000000), 'HU': ('HUF',
               'US': ('USD', 9, 990000000), 'BR': ('BRL', 34, 900000000), 'IN': ('INR', 449, 0)}
 # Europe's euro countries only; the African countries Google prices in euro (7,99 €) keep Google's price.
 EURO_EU = set('AT BE BG CY DE EE ES FI FR GR HR IE IT LT LU LV MT NL PT SI SK MC SM VA AD ME XK'.split())
+def gift():
+    # The Christmas gift (Dec 2026, the owner's word): app.paintiano.gift, Pro + 12 months of AI for someone else, 19.99 EUR.
+    # Made like the AI pass (bought again and again, used up by the app after each purchase); prices converted from 19.99 EUR
+    # by Google, euro countries exactly 19.99. Listings in 9 languages. Idempotent; nothing goes to review.
+    import copy
+    sys.path.insert(0, HERE); from gift_texts import T
+    PID = 'app.paintiano.gift'
+    LANG = {'en-US': 'en', 'sk': 'sk', 'de-DE': 'de', 'fr-FR': 'fr', 'es-ES': 'es', 'pt-PT': 'pt', 'zh-CN': 'zhs', 'zh-TW': 'zht', 'ja-JP': 'ja'}
+    step('the AI pass as the model'); s, ref = call('GET', f'{API}/oneTimeProducts/app.paintiano.aipass12m'); must(s, ref, 'aipass12m')
+    print('keys', sorted(ref.keys())); rv = (ref.get('regionsVersion') or {}).get('version') or '2022/02'
+    o = ref['purchaseOptions'][0]; print('option keys', sorted(o.keys()), '| regions', len(o.get('regionalPricingAndAvailabilityConfigs', [])))
+    step('prices from 19.99 EUR'); s, cv = call('POST', f'{API}/pricing:convertRegionPrices', {'price': {'currencyCode': 'EUR', 'units': '19', 'nanos': 990000000}}); must(s, cv, 'convert')
+    conv = {k: v.get('price') for k, v in (cv.get('convertedRegionPrices') or {}).items()}
+    regs = []
+    for c in o.get('regionalPricingAndAvailabilityConfigs', []):
+        rc = c.get('regionCode'); cur = (c.get('price') or {}).get('currencyCode'); nc = copy.deepcopy(c)
+        if cur == 'EUR': nc['price'] = {'currencyCode': 'EUR', 'units': '19', 'nanos': 990000000}
+        elif conv.get(rc) and conv[rc].get('currencyCode') == cur: nc['price'] = conv[rc]
+        else: print('SKIP', rc, cur, conv.get(rc)); continue
+        regs.append(nc)
+    print('regions priced', len(regs), '| e.g.', [(r['regionCode'], r['price']) for r in regs if r['regionCode'] in ('SK', 'US', 'CZ', 'GB')])
+    no = copy.deepcopy(o); no.pop('state', None); no['regionalPricingAndAvailabilityConfigs'] = regs
+    body = {'packageName': PKG, 'productId': PID, 'listings': [{'languageCode': l, 'title': T[k][0], 'description': T[k][1]} for l, k in LANG.items()],
+            'purchaseOptions': [no]}
+    if ref.get('taxAndComplianceSettings'): body['taxAndComplianceSettings'] = ref['taxAndComplianceSettings']
+    step('product'); s, j = call('PATCH', f'{API}/onetimeproducts/{PID}?allowMissing=true&updateMask=listings,purchaseOptions,taxAndComplianceSettings&regionsVersion.version={urllib.parse.quote(rv, safe="")}', body)
+    print('save', s, '' if s == 200 else json.dumps(j)[:800])
+    if s != 200: sys.exit(2)
+    step('switch on'); s, j = call('POST', f'{API}/onetimeproducts/{PID}/purchaseOptions:batchUpdateStates', {'requests': [{'activatePurchaseOptionRequest': {'packageName': PKG, 'productId': PID, 'purchaseOptionId': no.get('purchaseOptionId', 'buy')}}]})
+    print('activate', s, '' if s == 200 else json.dumps(j)[:500])
+    s, j = call('GET', f'{API}/oneTimeProducts/{PID}'); print('now', s, [(x.get('purchaseOptionId'), x.get('state')) for x in j.get('purchaseOptions', [])] if s == 200 else json.dumps(j)[:300])
+
 def prices(go=False):
     for pid in ('app.paintiano.pro', 'app.paintiano.aipass12m'):
         step('prices ' + pid + (' (apply)' if go else ' (dry run)'))
@@ -246,6 +278,7 @@ if __name__ == '__main__':
     elif m == 'closed': closed(sys.argv[2])
     elif m == 'prod': prod(sys.argv[2])
     elif m == 'notes': notes(sys.argv[2])
+    elif m == 'gift': gift()
     elif m == 'send': send()
     elif m == 'probe': probe(sys.argv[2])
     elif m == 'release': release(sys.argv[2])
