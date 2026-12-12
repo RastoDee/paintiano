@@ -164,3 +164,7 @@ RULE: every new build that goes to a store gets its What's New checked against w
 12 Dec 2026 (his "Y tflights android a 1.5.3 build app store"): version 1.5.3 (PF_APP_VER, iOS MARKETING_VERSION, Android
 versionName). Brings the "e.g. Mama" hint of the gift window and the composer discs in Settings. TestFlight + Android internal +
 App Store Connect 1.5.3 with the new build; submitting for review only on his "Odošli" with an approved What's New.
+Done: main 3030a369, TestFlight Paintiano 926 / Beta 927, Android 485 internal. What's New (his pick 1: "Settings: composers have
+discs instead of initials, the same as in Look" + "Gift: a clearer hint in the To field") in ios fastlane metadata and
+android/play/notes. App Store Connect 1.5.3 made (MANUAL) with build 926 and the text ([asc-notes153]); not submitted.
+On "Odošli": [asc-submit153] [build:926], then [asc-auto153] if he wants it out on approval; Google: [play-release] [vc:485].
