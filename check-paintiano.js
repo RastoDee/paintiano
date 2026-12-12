@@ -16,6 +16,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
+import crypto from 'node:crypto';
 
 const SRC = path.join('src', 'paintiano');
 const LANGS = ['EN', 'SK', 'DE', 'FR', 'ES', 'PT', 'zh', 'zhTW', 'ja'];
@@ -186,6 +187,28 @@ function coverIssues() {
   return out;
 }
 if (process.argv.includes('--covers-made')) { fs.writeFileSync('sig-covers.json', JSON.stringify(sigPins(), null, 1) + '\n'); console.log('sig-covers.json written'); process.exit(0); }
+// 12 Dec 2026: the six carols' covers (p11–p16, x11–x16) stayed paintings of the notes from before the 6 Dec fix, and three of them no longer
+// showed what the app paints. carol-covers.json holds, per carol, its hung Signature and a fingerprint of its notes (the MIDI in 03-i18n.jsx):
+// a carol whose notes or Signature change fails here until its cover is painted anew from the app at a phone's size. Then run:
+//   node check-paintiano.js --carol-covers-made
+const CAROLS = ['SILENTNIGHT', 'JINGLEBELLS', 'OTANNENBAUM', 'WEWISHYOU', 'DECKTHEHALLS', 'JOYTOTHEWORLD'];   // p11 … p16
+function carolPrints() {
+  const m = read('05-main.jsx'), t = read('03-i18n.jsx');
+  return CAROLS.map((k) => {
+    const sig = (m.match(new RegExp('\\[XMAS_NAME_' + k + '\\]:\\s*(\\{.*?\\}),')) || [])[1];
+    const b64 = (t.match(new RegExp('const XMAS_B64_' + k + ' = "([^"]*)"')) || [])[1];
+    if (!sig || !b64) return null;
+    return k + ' ' + sig.replace(/\s+/g, '') + ' ' + crypto.createHash('sha1').update(b64).digest('hex').slice(0, 12);
+  });
+}
+function carolCoverIssues() {
+  const now = carolPrints(); const out = [];
+  if (now.some((x) => !x)) return ['a carol\'s Signature or notes were not found (XMAS_NAME_… in 05-main.jsx, XMAS_B64_… in 03-i18n.jsx)'];
+  let made = null; try { made = JSON.parse(fs.readFileSync('carol-covers.json', 'utf8')); } catch (e) { return ['carol-covers.json is missing or unreadable']; }
+  now.forEach((x, i) => { if (made[i] !== x) out.push(`public/studio/p${11 + i}.webp and x${11 + i}.webp show ${CAROLS[i]} painted from other notes or another Signature than now — paint them anew from the app at a phone's size, then: node check-paintiano.js --carol-covers-made`); });
+  return out;
+}
+if (process.argv.includes('--carol-covers-made')) { fs.writeFileSync('carol-covers.json', JSON.stringify(carolPrints(), null, 1) + '\n'); console.log('carol-covers.json written'); process.exit(0); }
 const has = (src, p) => (p instanceof RegExp ? p.test(src) : src.includes(p));
 for (const g of GUARDS) {
   const src = read(g.file);
@@ -210,6 +233,9 @@ else console.log('✓ colour          a mixed stretch keeps its colour in every 
 const covers = coverIssues();
 if (covers.length) { failed++; console.error('✖ covers'); covers.forEach((x) => console.error('     ' + x)); }
 else console.log("✓ covers          the music sheet's covers were made for the Signatures hung now");
+const carolCov = carolCoverIssues();
+if (carolCov.length) { failed++; console.error('✖ carol covers'); carolCov.forEach((x) => console.error('     ' + x)); }
+else console.log("✓ carol covers    the six carols' covers were painted from their notes and Signatures as they are now");
 const shape = shapeIssues();
 if (shape.length) { failed++; shape.forEach((x) => console.error('✖ shape           ' + x)); }
 else console.log('✓ shape           bracket balance and line endings as known');
