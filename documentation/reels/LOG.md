@@ -122,3 +122,10 @@ Render: `node build.cjs name=<address> ...` (poster renderer, needs `npx vite pr
 - **17 Dec · One melody. 100 years of painting** `storocie-malby-v1.mp4` (21.1 s, `week-2-century.js`): the Bumble-Bee from 0, uncut; `artist=gold&v=4` (1907) to 5.0 s, then four bars each: `kandinsky&v=5` (1923), `pollock&v=1` (1950), `kusama&v=6&p=phi` (1965), `pop&v=5` (1982).
 - **19 Dec · 5 days to Christmas. No gift yet?** `darcek-na-poslednu-chvilu-v1.mp4` (24.6 s, `week-3-gift.js`): the END of the Bumble-Bee, 61.67 s to the last note; `/play.html?piece=bumblebee&r=7&fs=G&artist=hokusai&v=1&with=pollock.1&p=kontra` forming, then the wall picture `public/landing/trio-1-room.webp` on the closing run.
 - Files and storyboards: project files `promo/reels/tyzden-15-19/`.
+
+- **v2 of 17 and 19 Dec (12 Dec, his "all three play the Bumble-Bee, that is not acceptable" and "the sound of the third is weak"):** the storyboards were all made on one piece and he only found out from the sound.
+  RULE: reels of one week never play the same piece (the Together reels of that week count too). Already the storyboards are made each on its own piece, and the piece is written in the proposal.
+  - 17 Dec `storocie-malby-v2.mp4` (25.7 s, `week-2-century-v2.js`): Für Elise from 0, uncut; painters change where a line starts (5.0, 10.625, 15.833, 18.75), sound ends on the A minor bar 22.5–23.33. Same addresses as v1 with `piece=furelise` (solo painters `&p=spectral`, Kusama `&p=phi`).
+  - 19 Dec `darcek-na-poslednu-chvilu-v2.mp4` (21.2 s, `week-3-gift-v2.js`): The Entertainer from 0, uncut; end card on the chord that closes the first strain (18.33), faded before the pickup of the repeat. `/play.html?piece=entertainer&r=7&fs=G&artist=hokusai&v=1&with=pollock.1&p=kontra`.
+  - Sound of both from `sound-rec.cjs`, checked with `sound-check.py` (92–100 % of notes within 30 ms). Loudness brought level: all three reels about −16 LUFS (Für Elise +4.6 dB with a limiter). 15 Dec stays v1 (Bumble-Bee + Clair de lune).
+
