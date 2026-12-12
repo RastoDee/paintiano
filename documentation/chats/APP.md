@@ -232,7 +232,7 @@ Superseded rules are left out. When he decides something new, change the line he
   else (iPhone: iOS does not tell an app where a link came from; the web; a link from another app) the share sheet as before.
 
 - 12 Dec 2026, the gift (his "nový produkt všade"): Pro screen → "Buy as a gift" (🎁, under the gold button) → window
-  "To (name)" + their e-mail (optional) → store purchase `app.paintiano.gift` (web: Paddle gift price, customData.gift) →
+  "To (name)" (his word 12 Dec: no recipient e-mail, "it would only lure people") → store purchase `app.paintiano.gift` (web: Paddle gift price, customData.gift) →
   the server makes a NEW pro_ai key with ai_until 2099-12-31 = "not opened"; /api/validate starts the 12 months of AI at
   the first entry. The buyer's own key never changes. Store apps show card A (painting, key in a gold box) to send or save;
   the web e-mails it to the buyer. With the recipient's e-mail we e-mail them too (api/_lib/gift.js, 9 languages).
