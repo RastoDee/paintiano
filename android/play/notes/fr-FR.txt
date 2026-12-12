@@ -1,4 +1,6 @@
 Nouveautés de la 1.5.2
-• Le partage fonctionne, avec « Enregistrer dans la galerie ».
-• Le bouton Retour revient d’une étape.
-• Installe une nouvelle version d’un seul geste, dans l’app.
+• Ensemble : envoie à un ami un morceau avec ton peintre. Il ajoute le sien et vous peignez un seul tableau, tour après tour. Avec les images, c’est pareil, avec des compositeurs.
+• Nouveau Partage : vidéo, story et Ensemble tout en haut.
+• Les liens Paintiano s’ouvrent directement dans l’app.
+• Les Fusions avec Klimt et Genèse peignent plus proprement.
+• Quand une nouvelle version sort, ↻ apparaît en haut.

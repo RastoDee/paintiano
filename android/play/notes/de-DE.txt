@@ -1,4 +1,6 @@
 Neu in 1.5.2
-• Teilen funktioniert, auch mit „In Galerie speichern“.
-• Die Zurück-Taste geht einen Schritt zurück.
-• Neue Version mit einem Tippen direkt in der App installieren.
+• Zusammen: Schick einem Freund ein Stück mit deinem Maler. Er fügt seinen hinzu, und ihr malt ein Bild zusammen, Runde für Runde. Mit Bildern geht es genauso, mit Komponisten.
+• Neues Teilen: Video, Story und Zusammen ganz oben.
+• Paintiano-Links öffnen sich direkt in der App.
+• Fusionen mit Klimt und Genese malen jetzt sauberer.
+• Gibt es eine neue Version, erscheint oben ↻.
