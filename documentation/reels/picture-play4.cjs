@@ -33,7 +33,7 @@ R.shots.forEach((s,i)=>{ const d=s.el=E('div','shot',document.body); d.style.zIn
     s.te=(s.titles||[]).map(T=>{ const w=E('div','t',d); return {T, a:T.a?E('div','a',w,T.a):null, b:T.b?E('div','b',w,T.b):null}; }); s.pl=E('div','pill',d,'<span></span>'); }
   else { const e=E('div','end',d); s.parts=[E('img','ic',e),E('div','nm',e,'Paintiano'),E('div','ln',e),E('div','f1',e,s.e1),E('div','f2',e,s.e2),E('div','fr',e,'Free on iPhone, Android &amp; web'),E('div','url',e,'paintiano.app'),E('div','ask',e,s.ask)]; s.parts[0].src='file:///tmp/reel/icon.png'; } });
 function drawPic(s,lt){ const T=RECS[s.rec].times, F=RECS[s.rec].first||0, rt=(s.from||0)+lt; let i=F; while(i<T.length-2 && T[i+1]<=rt) i++; const k=cl((rt-T[i])/Math.max(.001,T[i+1]-T[i]));
-  setSrc(s.p1,fr(s.rec,i)); setSrc(s.p2,fr(s.rec,i+1)); s.p2.style.opacity=k; setSrc(s.bk,fr(s.rec,F));
+  setSrc(s.p1,fr(s.rec,i)); setSrc(s.p2,fr(s.rec,i+1)); s.p2.style.opacity=k; setSrc(s.bk,fr(s.rec,RECS[s.rec].bk??F));
   const w=s.w, h=s.h, s0=Math.max(1080/w,1920/h); const C=s.cam; let j=0; while(j<C.length-2 && C[j+1].t<=lt) j++; const A=C[j], B=C[Math.min(j+1,C.length-1)], u=B.t>A.t?eio((lt-A.t)/(B.t-A.t)):0;
   const place=K=>{ const sc=s0*K.z, dw=w*sc, dh=h*sc; let x=540-K.cx*dw, y=960-K.cy*dh; x=dw>=1080?cl(x,1080-dw,0):(1080-dw)/2; if(!K.free) y=dh>=1920?cl(y,1920-dh,0):(1920-dh)/2+(K.dy||0); return {x,y,sc}; };
   const PA=place(A), PB=place(B), sc=Math.exp(Math.log(PA.sc)+(Math.log(PB.sc)-Math.log(PA.sc))*u);
@@ -56,7 +56,7 @@ const b=await chromium.launch(); const p=await b.newPage({viewport:{width:1080,h
 await p.goto('file://'+PH); await p.waitForTimeout(500); const total=await p.evaluate(()=>window.TOTAL);
 if(process.env.AT){ for(const t of process.env.AT.split(',')){ await p.evaluate(t=>window.render(t),Number(t)); fs.writeFileSync(`/tmp/reel/at_${t}.jpg`,await p.screenshot({type:'jpeg',quality:80})); } await b.close(); return; }
 // audio: each shot's own stretch of its recording, cross-faded like the picture; consecutive shots of one continuous take play through
-const XF=R.xf||.6; const clips=[]; let t=0; for(const s of R.shots){ if(s.rec){ const last=clips[clips.length-1]; if(last && last.rec===s.rec && Math.abs(last.from+last.len-(s.from||0))<.02) last.len+=s.dur; else clips.push({rec:s.rec,from:s.from||0,at:t,len:s.dur}); } t+=s.dur; }
+const XF=R.xf||.6; const clips=[]; let t=0; for(const s of R.shots){ if(s.rec){ const ar=s.arec||s.rec, af=s.afrom??(s.from||0); const last=clips[clips.length-1]; if(last && last.rec===ar && Math.abs(last.from+last.len-af)<.02) last.len+=s.dur; else clips.push({rec:ar,from:af,at:t,len:s.dur}); } t+=s.dur; }
 const args=['-loglevel','error','-y','-f','image2pipe','-framerate',String(FPS),'-c:v','mjpeg','-i','-']; let fc='';
 clips.forEach((c,k)=>{ args.push('-i',`/tmp/reel/pic/${c.rec}/a.wav`); const lastC=k===clips.length-1; const tail=lastC?(R.tail||2.2):XF; const ln=c.len+tail; const fi=k===0?.03:XF, st=Math.max(0,c.at-(k===0?0:0));
   fc+=`[${k+1}:a]atrim=start=${c.from}:duration=${ln},asetpts=PTS-STARTPTS,afade=t=in:st=0:d=${fi},afade=t=out:st=${ln-tail}:d=${tail},adelay=${Math.round(st*1000)}|${Math.round(st*1000)}[a${k}];`; });
