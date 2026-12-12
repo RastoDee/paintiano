@@ -82,9 +82,14 @@ files on those branches level with dev.
 - Battle is switched to "Web": on paintiano.app, not in the store apps. In test position it may show in TestFlight builds only.
 - Store pictures: the painting edge to edge with the caption on it; App Preview videos in 9 languages; calm, nothing choppy.
 - Android: he tests by hand on his own phone or an emulator, not only through Google's automated tests.
-- 12 Dec 2026: Christmas gift = Pro + AI Pass (12 months) for 15.99 €, sold **on the web only** (Paddle), the key redeemed
-  in any app. Neither store can sell an in-app purchase as a gift (offer / promo codes are free, not for sale), and the
-  apps must not show or link to the web gift. Built by Appka (key, e-mail) and Web a promo (button, post).
+- 12 Dec 2026, the Christmas gift (his words, in this order: web only at 15.99 € → in the apps too → full price, no
+  discount → "a new product everywhere, also on the web"): **Pro + AI Pass 12 months for 19.99 €**, bought "as a gift"
+  with the recipient named, the recipient gets a pro_ai key. Products: App Store `app.paintiano.gift` (consumable,
+  `ios/asc/asc_gift.py`, `[asc-gift]`; needs `ios/asc/iap-gift.png` and goes to review with the version), Google Play
+  `app.paintiano.gift` (`play.py gift`, `[play-gift]`, twice the AI pass's price in each country), Paddle price
+  `pri_01m9na0ezb7985sfd79jmrd3xb` under product Paintiano Pro AI. Pro itself cannot be the gift in the stores: it is
+  bought once per store account and Restore gives it to the buyer. Apple 3.1.1 allows gifts of in-app items and gift
+  vouchers sold by in-app purchase; outside the US an app must not link to buying on the web. Code: Appka.
 - 6 Dec 2026: the Christmas version is called **1.5** (not 1.4.5), in the App Store and on Google Play alike.
 - 6 Dec 2026, "What's New": short, a few lines on what people can do — "people care about what it does, not technical
   things". No fixes, switches or internals listed.
