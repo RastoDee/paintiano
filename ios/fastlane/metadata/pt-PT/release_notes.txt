@@ -1,3 +1,6 @@
 Novidades da 1.5.2
+• Juntos: envia a um amigo uma peça com o teu pintor. Ele junta o dele e pintam um só quadro, ronda a ronda. Com imagens é igual, com compositores.
+• Novo Partilhar: vídeo, story e Juntos logo no topo.
+• Os links do Paintiano abrem diretamente na app.
 • As Fusões com Klimt e Gênese pintam de forma mais limpa.
 • Quando sai uma nova versão, aparece ↻ no topo.

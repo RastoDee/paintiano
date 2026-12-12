@@ -1,3 +1,6 @@
 New in 1.5.2
+• Together: send a friend a song with your painter. They add theirs, and you paint one picture together, round by round. Pictures work the same way, with composers.
+• New Share: video, story and Together right at the top.
+• Paintiano links open straight in the app.
 • Fusions with Klimt and Genesis paint more cleanly.
 • When a new version is out, ↻ appears at the top.
