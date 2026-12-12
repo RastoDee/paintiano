@@ -6,9 +6,10 @@
 //             "ai_until": ISO date | null, "ai_expired": bool, "refund_until": ISO date | null }
 //        or { "valid": false, "reason": "not_found" | "refunded" | "disabled" | "rate_limited" }
 
-import { getLicenseByKey, incrementActivations } from './_lib/supabase.js';
-import { passState } from './_lib/pass.js';
+import { getLicenseByKey, incrementActivations, patchLicense } from './_lib/supabase.js';
+import { passState, plusYear } from './_lib/pass.js';
 import { refundWindowEnd } from './_lib/refund.js';
+import { isUnopened, isGiftRow } from './_lib/gift.js';
 
 export const config = { runtime: 'edge' };
 
@@ -69,8 +70,15 @@ export default async function handler(req) {
   }
 
   try {
-    const row = await getLicenseByKey(key);
+    let row = await getLicenseByKey(key);
     if (!row) return json({ valid: false, reason: 'not_found' });
+    // A gift key that was never entered: its 12 months of AI start now (api/_lib/gift.js).
+    if (row.status === 'active' && isUnopened(row)) {
+      const until = plusYear(Date.now()).toISOString();
+      await patchLicense(row.key, { ai_until: until });
+      row = { ...row, ai_until: until };
+      console.info('validate: gift opened', { tail: String(row.key).slice(-4), until: until.slice(0, 10) });
+    }
     if (row.status === 'refunded') return json({ valid: false, reason: 'refunded' });
     if (row.status === 'disabled') return json({ valid: false, reason: 'disabled' });
 
@@ -82,7 +90,7 @@ export default async function handler(req) {
     // a licence bought in the iOS app has no e-mail (Apple does not pass one on); `store` tells the app where it was bought
     const fromApple = String(row.order_id || '').startsWith('apple:');
     const fromGoogle = String(row.order_id || '').startsWith('google:');   // the Android app: Google passes no e-mail on either
-    const masked = (row.email && !fromApple && !fromGoogle) ? maskEmail(row.email) : null;
+    const masked = (row.email && !fromApple && !fromGoogle && !isGiftRow(row)) ? maskEmail(row.email) : null;   // a gift key never shows the buyer's address
 
     // Tier drives entitlements in the app: 'pro' (full tool, AI only as a trial)
     // or 'pro_ai' (full tool + AI; /api/compose applies the daily fair use). Default to 'pro' for any
@@ -101,6 +109,7 @@ export default async function handler(req) {
       valid: true, status: 'active', email: masked, tier, refund_until: refundUntil, store: fromApple ? 'apple' : (fromGoogle ? 'google' : 'paddle'),
       ai_until: ps.until ? new Date(ps.until).toISOString() : null,
       ai_expired: ps.expired,
+      gift: isGiftRow(row) || undefined,
     });
   } catch (err) {
     console.error('validate error', err);
