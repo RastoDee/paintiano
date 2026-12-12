@@ -14523,6 +14523,7 @@ function _kd2Analyze(chords,gc,mode){
     if(typeof c.startMs==='number'){ prevEnd=c.startMs+(dm||300); if(i) gaps.push(gap); } }
   const gs=gaps.filter(g=>g>0).sort((a,b)=>a-b); const gapHi=gs.length?gs[Math.floor(gs.length*0.88)]:0;
   let tonic=0; for(let p=1;p<12;p++) if(pcW[p]>pcW[tonic]) tonic=p;
+  if(chords[0] && chords[0]._tn!=null) tonic=chords[0]._tn;   // the piece names its home note (see toChords)
   // phrases: cut at a long gap, else every ~cn/P chords — a dense piece says more (P 12…42 with the density)
   const cuts=[]; let a=0; const _P=Math.round(12+30*(ch?ch.density:0.3)); const maxLen=Math.max(5,Math.round(cn/_P));
   for(let i=1;i<=cn;i++){ const e=ev[i]; if(i===cn||(e&&gapHi>0&&e.gap>gapHi&&i-a>=3)||(i-a>=maxLen)){ cuts.push([a,i]); a=i; } }
