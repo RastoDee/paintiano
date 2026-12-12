@@ -44,6 +44,19 @@ public class PfNativePlugin extends Plugin {
         call.resolve();
     }
 
+    // Text straight to one app (Spolu's "Send back" to WhatsApp, when the link came from there): its own chat list, no app picker.
+    // Not installed any more: rejected, and the web app opens the share sheet instead
+    @PluginMethod
+    public void shareTo(PluginCall call) {
+        String pkg = call.getString("pkg", ""), text = call.getString("text", "");
+        if (!"com.whatsapp".equals(pkg) && !"com.whatsapp.w4b".equals(pkg)) { call.reject("pkg"); return; }
+        Intent send = new Intent(Intent.ACTION_SEND);
+        send.setType("text/plain"); send.putExtra(Intent.EXTRA_TEXT, text); send.setPackage(pkg);
+        send.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        try { getActivity().startActivity(send); call.resolve(); }
+        catch (Exception e) { call.reject("no app: " + e.getMessage()); }
+    }
+
     @PluginMethod
     public void open(PluginCall call) {
         File dir = new File(getContext().getCacheDir(), "pfshare");

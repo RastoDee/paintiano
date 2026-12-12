@@ -40,7 +40,11 @@ public class MainActivity extends BridgeActivity {
         if (u == null || !"paintiano.app".equalsIgnoreCase(u.getHost()) || u.getPath() == null || !u.getPath().startsWith("/play")) return;
         String q = u.getEncodedQuery();
         if (q == null || q.isEmpty()) return;
-        final String url = bridge.getLocalUrl() + "/?" + q;
+        // a link that came from WhatsApp (Android tells the app who opened it): Spolu's "Send back" then goes straight to WhatsApp (12 Dec 2026)
+        String src = null;
+        try { Uri r = getReferrer(); String h = r == null ? null : r.getHost();
+              if ("com.whatsapp".equals(h)) src = "wa"; else if ("com.whatsapp.w4b".equals(h)) src = "wab"; } catch (Exception ignored) { }
+        final String url = bridge.getLocalUrl() + "/?" + q + (src != null ? "&pfsrc=" + src : "");
         bridge.getWebView().post(() -> bridge.getWebView().loadUrl(url));
     }
 }
