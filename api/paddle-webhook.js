@@ -54,6 +54,7 @@ import { insertLicense, setLicenseStatus, getLicenseByKey, getLicenseByOrderId, 
 import { passState, extendedUntil, plusYear, minusYear } from './_lib/pass.js';
 import { aiCountOf } from './_lib/refund.js';
 import { bookCodeFor } from './_lib/book.js';
+import { GIFT_PRODUCT, GIFT_UNOPENED, giftInfo, sendGiftEmail } from './_lib/gift.js';
 
 export const config = { runtime: 'edge' };
 
@@ -70,6 +71,8 @@ const PRICE_ID_PRO_AI = process.env.PADDLE_PRICE_ID_PRO_AI || null;
 // literal fallback is fine; the env var wins when set.
 const PRICE_ID_UPGRADE = process.env.PADDLE_PRICE_ID_UPGRADE || 'pri_01m5zep41d8kv3m6tcxbbnxsb2';
 // The book sold on its own (Nov 2026): no licence row — the buyer is e-mailed a stateless book code (_lib/book.js).
+// The gift (Dec 2026): Pro + AI bought for someone else (api/_lib/gift.js). Its own 19.99 € price under the Pro AI product; Pro AI with custom_data.gift counts as a gift too.
+const PRICE_ID_GIFT = process.env.PADDLE_PRICE_ID_GIFT || 'pri_01m9na0ezb7985sfd79jmrd3xb';
 const PRICE_ID_BOOK = process.env.PADDLE_PRICE_ID_BOOK || 'pri_01m86ytn6fpae4hzgtdc9vyp3n';
 const RESEND_API_KEY = process.env.RESEND_API_KEY;     // for emailing the license
 const EMAIL_FROM = 'Paintiano <hello@paintiano.app>';  // verified Resend sender
@@ -177,6 +180,7 @@ function generateLicenseKey() {
 function priceIdToTier(priceId) {
   if (!priceId) return null;
   if (PRICE_ID_BOOK && priceId === PRICE_ID_BOOK) return 'book';
+  if (PRICE_ID_GIFT && priceId === PRICE_ID_GIFT) return 'gift';
   if (PRICE_ID_UPGRADE && priceId === PRICE_ID_UPGRADE) return 'upgrade';
   if (PRICE_ID_PRO_AI && priceId === PRICE_ID_PRO_AI) return 'pro_ai';
   if (PRICE_ID_PRO    && priceId === PRICE_ID_PRO)    return 'pro';
@@ -645,6 +649,25 @@ export default async function handler(req) {
               customer_id: customerId, product_id: productId, variant_id: variantId, amount_cents: amountCents, currency: currencyCode, raw_event: evt });
           } catch (e) { console.error('paddle-webhook: book row not written (the code works; a refund will not switch it off)', e); }
           return json({ ok: true, book: true });
+        }
+
+        // ── A gift (Dec 2026): a new Pro + AI key for someone else, its AI year starting at the first entry ──
+        // The gift price, or Pro AI bought with custom_data.gift (the web's "Give" button), either way.
+        const cdGift = data?.custom_data?.gift;
+        if (tier === 'gift' || (tier === 'pro_ai' && cdGift)) {
+          const g = giftInfo(typeof cdGift === 'object' && cdGift ? cdGift : { to: data?.custom_data?.gift_to, email: data?.custom_data?.gift_email, lang: data?.custom_data?.lang }) || { to: '', email: '', lang: 'en' };
+          const giftKey = generateLicenseKey();
+          await insertLicense({
+            key: giftKey, email, status: 'active', tier: 'pro_ai', ai_until: GIFT_UNOPENED, order_id: orderId, provider: 'paddle', activations: 0,
+            customer_id: customerId, product_id: GIFT_PRODUCT, variant_id: variantId, amount_cents: amountCents, currency: currencyCode,
+            raw_event: { ...evt, gift: g },
+          });
+          console.info('paddle-webhook: gift key issued', { orderId, toRecipient: !!g.email });
+          const mb = await sendGiftEmail({ who: 'buyer', to: email, key: giftKey, name: g.to, lang: g.lang, amount: amountMajor, currency: currencyCode, orderId });
+          if (!mb.ok) console.warn('paddle-webhook: gift e-mail to the buyer NOT sent', mb);
+          let mr = { ok: false };
+          if (g.email) { mr = await sendGiftEmail({ who: 'recipient', to: g.email, key: giftKey, name: g.to, lang: g.lang }); if (!mr.ok) console.warn('paddle-webhook: gift e-mail to the recipient NOT sent', mr); }
+          return json({ ok: true, issued: true, gift: true, emailed: !!mb.ok, recipient: !!mr.ok });
         }
 
         // ── Pro → Pro AI upgrade ──────────────────────────────────────────

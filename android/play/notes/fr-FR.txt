@@ -1,4 +1,5 @@
 Nouveautés de la 1.5.2
+• Cadeau : offre Pro + 12 mois d’IA avec une carte et sa clé.
 • Ensemble : envoie à un ami un morceau avec ton peintre. Il ajoute le sien et vous peignez un seul tableau, tour après tour. Avec les images, c’est pareil, avec des compositeurs.
 • Nouveau Partage : vidéo, story et Ensemble tout en haut.
 • Les liens Paintiano s’ouvrent directement dans l’app.

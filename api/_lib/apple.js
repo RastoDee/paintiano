@@ -14,6 +14,7 @@
 import { insertLicense, getLicenseByKey, patchLicense } from './supabase.js';
 import { passState, extendedUntil, minusYear } from './pass.js';
 import { aiCountOf } from './refund.js';
+import { GIFT_PRODUCT, GIFT_UNOPENED, giftOf, sendGiftEmail } from './gift.js';
 
 export const APPLE_BUNDLE_ID = process.env.APPLE_BUNDLE_ID || 'app.paintiano';
 export const APPLE_PRODUCT_PRO = 'app.paintiano.pro';
@@ -102,10 +103,10 @@ const cents = (t) => (typeof t.price === 'number' ? Math.round(t.price / 10) : n
 
 // Give what a set of Apple transactions entitles to. `key` = the licence key the app holds now (or '').
 // → { key, granted: [...], skipped: [...] }   key = the licence key the app should use from now on
-export async function applyAppleTransactions(ids, key) {
+export async function applyAppleTransactions(ids, key, gift = null) {
   const txs = [];
   for (const id of ids) { const t = await appleTransaction(id); if (t) txs.push(t); }
-  const out = { key: null, granted: [], skipped: [] };
+  const out = { key: null, granted: [], skipped: [], gifts: [] };
   let holder = null;                                   // the key an AI pass goes on
   if (key) { const row = await getLicenseByKey(key); if (row && row.status === 'active' && !String(row.key).startsWith('UPGRADE-')) holder = row.key; }
 
@@ -147,6 +148,26 @@ export async function applyAppleTransactions(ids, key) {
     if (!out.key) out.key = orig.key;
     out.granted.push({ id: t.transactionId, product: 'pass', until: aiUntil });
     console.info('apple: AI pass set', { order, tail: String(orig.key).slice(-4), until: aiUntil.slice(0, 10), env: t.environment });
+  }
+
+  // Gifts (Dec 2026): each one is a new key for someone else — never the key this app uses.
+  for (const t of txs.filter((x) => x.productId === GIFT_PRODUCT)) {
+    if (t.revocationDate) { out.skipped.push({ id: t.transactionId, why: 'revoked' }); continue; }
+    const order = orderOf(t);
+    const rec = await rowByOrder(order);
+    if (rec) {                                         // reported again
+      if (rec.status === 'active') { const g = giftOf(rec) || {}; out.gifts.push({ key: rec.key, to: g.to || '', again: true }); }
+      else out.skipped.push({ id: t.transactionId, why: rec.status });
+      continue;
+    }
+    const g = gift || { to: '', email: '', lang: 'en' };
+    const k = newKey();
+    await insertLicense({ key: k, email: order, status: 'active', tier: 'pro_ai', ai_until: GIFT_UNOPENED, order_id: order, provider: 'apple', activations: 0,
+      product_id: GIFT_PRODUCT, amount_cents: cents(t), currency: t.currency || null, raw_event: { apple: t, gift: g } });
+    console.info('apple: gift key issued', { order, env: t.environment, mailed: !!g.email });
+    let mailed = false;
+    if (g.email) mailed = (await sendGiftEmail({ who: 'recipient', to: g.email, key: k, name: g.to, lang: g.lang })).ok;
+    out.gifts.push({ key: k, to: g.to, mailed });
   }
   if (!out.key && holder) out.key = holder;
   return out;

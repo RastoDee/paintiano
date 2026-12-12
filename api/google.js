@@ -8,6 +8,8 @@
 
 import { applyGooglePurchases, googleConfigured } from './_lib/google.js';
 
+import { giftInfo } from './_lib/gift.js';
+
 export const config = { runtime: 'edge' };
 
 const HITS = new Map();
@@ -39,8 +41,8 @@ export default async function handler(req) {
   if (!list.length) return json({ ok: false, reason: 'bad_request' }, 400);
   if (!googleConfigured()) { console.warn('google: the service account is not set (GOOGLE_PLAY_SA_JSON)'); return json({ ok: false, reason: 'not_configured' }, 503); }
   try {
-    const r = await applyGooglePurchases(list, key);
-    return json({ ok: true, key: r.key, granted: r.granted, skipped: r.skipped });
+    const r = await applyGooglePurchases(list, key, giftInfo(body?.gift));
+    return json({ ok: true, key: r.key, granted: r.granted, skipped: r.skipped, gifts: r.gifts });
   } catch (e) {
     console.error('google: failed', String(e));
     return json({ ok: false, reason: 'server_error', detail: (e && typeof e.detail === 'string') ? e.detail : undefined }, 503);

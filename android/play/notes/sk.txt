@@ -1,4 +1,5 @@
 Novinky vo verzii 1.5.2
+• Darček: kúp Pro + 12 mesiacov AI pre niekoho iného a pošli mu kartu s kľúčom.
 • Spolu: pošli kamarátovi skladbu so svojím maliarom. On pridá svojho a maľujete jeden obraz, kolo po kole. S obrázkami to ide rovnako, len so skladateľmi.
 • Nové Zdieľanie: video, story a Spolu sú hneď navrchu.
 • Odkazy na Paintiano sa otvoria rovno v appke.
