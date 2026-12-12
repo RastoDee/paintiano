@@ -143,3 +143,8 @@ TestFlight in Paintiano Beta on his iPhone; on Android the internal-testing buil
   `[play-release] [vc:459]` (replaces 448). iOS Associated Domains are on for both bundle ids ([asc-domains]).
   Then (his "zastav ten build") 876 was withdrawn ([asc-cancel]) for the Mosaic palette fix (main 32af4622). On his "Y" (11 Dec,
   22:47): TestFlight 884/885, build 884 attached and sent, released after approval; Android 466 `[play-release] [vc:466]` (replaces 459).
+
+12 Dec 2026 (his "stiahni z App Store … a daj tam potom tú opravenú", "Y"): 1.5.2 with build 884 withdrawn ([asc-cancel]); main 4f1a8900
+(We Wish You red, three carol covers re-painted from the app, Free: a swipe from the Signature changes only the palette, the muted
+Together bar). TestFlight Paintiano 897, Beta 898. App Store 1.5.2 with build 897 WAITING_FOR_REVIEW, AFTER_APPROVAL. Google Play 466
+(in review) does not have these fixes yet.
