@@ -38,11 +38,18 @@ ground (the accompaniment), the second the tune. A user's picture gets its ✦ f
 The covers in the Music sheet (`public/studio/p<i>.webp`) are pictures of the eleven pieces' Signatures:
 `check-paintiano.js` refuses a build whose `SIG_CURATED` line differs from `sig-covers.json` — re-make the cover, then
 `node check-paintiano.js --covers-made`. The carols' covers (p11–p16) and the first screen's carol pictures
-(`x11`–`x16.webp`) are not guarded: re-make them by hand when a carol's ✦ changes. Picture covers are `c<i>.webp`.
+(`x11`–`x16.webp`) are guarded by `carol-covers.json` (12 Dec 2026): a carol whose notes or ✦ change fails the check until its
+covers are painted anew FROM THE APP at an iPhone's size (393×852, ✦ on, the piece played to the end, the canvas cropped; 3:4 middle
+for p, the whole canvas for x), then `node check-paintiano.js --carol-covers-made`. Picture covers are `c<i>.webp`.
 12 Dec 2026: the carol pictures stay the original ones (re-made ones were taken back on his word: a painting's layout depends on
 the canvas size, and pictures painted in a 360×640 browser did not match his iPhone, the originals do). We Wish You is red again: the carol fix of 6 Dec tipped its most-heard
 note from C to G and Haring's ground (the tonic's colour) went gold; its MIDI now names its home note C in a silent meta event
 (FF 7F "PFtn" + pitch class, read by parseMidi → the first chord's `_tn` → `_kd2Analyze`'s tonic). The notes are unchanged.
+Later on 12 Dec (his pick "only the 3 that differ"): Jingle Bells, We Wish You and Deck the Halls got new covers painted by the app at
+iPhone size — their originals were painted from the notes before the 6 Dec fix. Silent Night, O Tannenbaum, Joy to the World kept theirs.
+FREE + ✦ (12 Dec 2026, his word): ↑ (or a palette) from a piece's ✦ fusion changes the colours only — the painting stays the ✦'s (its
+address goes on as the fusion's own, `_setFuRoll(_sigPin(s))`, and the Free cap of 2 variants does not touch it), the ✦ mark goes.
+Before, the same painters came back as another painting (Free's 2-variant cap re-read their variants). Pro is unchanged.
 
 **The picture's ✦ latch — two traps that cost a day (5 Dec 2026).** (1) The latch lets go when composer, stage, form, palette
 or play mode differ from the ✦. He keeps a **gold palette** (`paintiano_pal_gold=1`), so a ✦ whose palette is not his was
