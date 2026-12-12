@@ -34,6 +34,14 @@ s, r = call('POST', '/v1/reviewSubmissionItems', {'data': {'type': 'reviewSubmis
 print('item', s, '' if s == 201 else errs(r))
 if s != 201: print('the version could not be added - nothing was submitted'); sys.exit(8)
 
+step('in-app purchases waiting for their first review (they must go with the version)')
+s, j = call('GET', f'/v1/apps/{app}/inAppPurchasesV2?limit=50')
+for d in (j.get('data', []) if s == 200 else []):
+    if d['attributes'].get('state') != 'READY_TO_SUBMIT': continue
+    s2, r2 = call('POST', '/v1/inAppPurchaseSubmissions', {'data': {'type': 'inAppPurchaseSubmissions', 'relationships': {'inAppPurchaseV2': {'data': {'type': 'inAppPurchases', 'id': d['id']}}}}})
+    print('iap', d['attributes'].get('productId'), s2, '' if s2 in (200, 201) else json.dumps(r2)[:600])
+    if s2 not in (200, 201): print('the in-app purchase could not join - nothing was submitted (the draft keeps the version)'); sys.exit(9)
+
 step('submit')
 s, r = call('PATCH', '/v1/reviewSubmissions/' + sid, {'data': {'type': 'reviewSubmissions', 'id': sid, 'attributes': {'submitted': True}}})
 print('submit', s, (r.get('data') or {}).get('attributes', {}).get('state') if s == 200 else errs(r))
