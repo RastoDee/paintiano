@@ -52556,6 +52556,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                 : (<><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></>)}
             </svg>
           </button>
+          {/* the menu's own note (12 Dec 2026, his word): a tap on the muted Together bar keeps the menu open and says why it is muted */}
+          {navMenuOpen && studioOn && !studioFs && stToast && (<div role="status" style={{position:'fixed',left:'50%',top:'calc(env(safe-area-inset-top, 0px) + 76px)',transform:'translateX(-50%)',zIndex:2147483000,padding:'9px 16px',borderRadius:20,background:'rgba(10,8,18,.9)',border:'1px solid rgba(255,107,139,.45)',color:'#f2eee8',fontSize:(.56*effScale)+'rem',letterSpacing:'.03em',whiteSpace:'nowrap',pointerEvents:'none'}}>{pfIcons(stToast)}</div>)}
           {navMenuOpen && studioOn && (()=>{
             // the number on Mine: all that is in it (your music, your pictures, your ♥) — the same as its All tab
             const _fN = favs.length-(favGone!=null?1:0) + myMusicSlots.filter(r=>!r.empty).length + myImgSlots.filter(r=>!r.empty).length, _fOff = micActive||recording;
