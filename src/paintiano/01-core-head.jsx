@@ -1733,7 +1733,7 @@ function parseMidi(buf){
         const tp=st&0xf0;
         if(tp===0x90){const pitch=u8(),vel=u8();if(vel>0)held[pitch]=[tick,vel];else if(held[pitch]){raw.push([pitch,held[pitch][0],held[pitch][1],tick]);delete held[pitch];}}
         else if(tp===0x80){const pitch=u8();u8();if(held[pitch]){raw.push([pitch,held[pitch][0],held[pitch][1],tick]);delete held[pitch];}}
-        else if(st===0xff){const mt=u8(),ml=vl();if(mt===0x51&&ml===3){const uspb=(u8()<<16)|(u8()<<8)|u8();temps.push({tick,uspb});}else p+=ml;}
+        else if(st===0xff){const mt=u8(),ml=vl();if(mt===0x51&&ml===3){const uspb=(u8()<<16)|(u8()<<8)|u8();temps.push({tick,uspb});}else if(mt===0x7f&&ml===5&&d[p]===0x50&&d[p+1]===0x46&&d[p+2]===0x74&&d[p+3]===0x6e){raw._tn=d[p+4]%12;p+=ml;}else p+=ml;}
         else if(st===0xf0||st===0xf7){p+=vl();}
         else if(tp===0xb0){const cc=u8(),cv=u8();if(cc===64)ped.push([tick,cv>=64]);}   // the sustain pedal (only the carols carry it, see toChords)
         else if(tp===0xe0||tp===0xa0){u8();u8();}
@@ -1775,7 +1775,11 @@ function toChords(raw,div,temps){
   const uspb=temps[temps.length-1]?.uspb||500000,quarterMs=uspb/1000;
   const flat=raw.map(([m,st,v,et])=>({m,v,startMs:t2ms(st,div,temps),durMs:Math.max(80,t2ms(et,div,temps)-t2ms(st,div,temps))}));
   if(raw.ped) pfPedalTails(flat, raw.ped.map(([tk,dn])=>[t2ms(tk,div,temps),dn]));
-  return groupToEvents(flat,quarterMs);
+  // a built-in piece may name its home note (Paintiano's own meta event FF 7F "PFtn" + pitch class): the painters' tonic is then that note,
+  // not the most-heard one. We Wish You (12 Dec 2026, his pick): the carol fix of 6 Dec tipped the most-heard note from C to G — Haring's
+  // ground turned from red to gold; C is its home and red is what he chose. Carried on the first chord (copies of it keep it)
+  const out=groupToEvents(flat,quarterMs); if(raw._tn!=null && out.length) out[0]._tn=raw._tn;
+  return out;
 }
 // THE SUSTAIN PEDAL (6 Dec 2026, the carols: "väčšina z nich je falošná"). The app lets every note ring 1.5–3 s after its
 // written end (playNote's tail) — a pedal held down through the whole piece. Where the chords change every beat (a hymn, a
