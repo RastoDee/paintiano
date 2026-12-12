@@ -238,6 +238,8 @@ Superseded rules are left out. When he decides something new, change the line he
   the web e-mails it to the buyer. With the recipient's e-mail we e-mail them too (api/_lib/gift.js, 9 languages).
   A gift key has no in-app refund (the buyer asks by e-mail). /play?upgrade=gift opens the gift window (web "Darovať").
   Card choice A/B/C still open (built with A).
+- 12 Dec 2026, his "Y": Settings → Composers shows the same discs (platne) as the Look panel, not initials. The discs come
+  from the last picture played in the Studio and are kept in localStorage (pf_cmp_faces_v1); before the first picture: initials.
 
 ## 5. How to test
 
