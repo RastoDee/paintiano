@@ -223,9 +223,10 @@ def gift():
     regs = []
     for c in o.get('regionalPricingAndAvailabilityConfigs', []):
         rc = c.get('regionCode'); cur = (c.get('price') or {}).get('currencyCode'); nc = copy.deepcopy(c)
-        if cur == 'EUR': nc['price'] = {'currencyCode': 'EUR', 'units': '19', 'nanos': 990000000}
-        elif conv.get(rc) and conv[rc].get('currencyCode') == cur: nc['price'] = conv[rc]
-        else: print('SKIP', rc, cur, conv.get(rc)); continue
+        # twice the AI pass's own price there (Pro + AI = 2 x 9.99), a .98 ending made .99: the gift costs what Pro + AI cost
+        pr = c.get('price') or {}; n = (int(pr.get('units', 0) or 0) * 1000000000 + int(pr.get('nanos', 0) or 0)) * 2
+        if n % 1000000000 == 980000000: n += 10000000
+        nc['price'] = {'currencyCode': cur, 'units': str(n // 1000000000), 'nanos': n % 1000000000}
         regs.append(nc)
     print('regions priced', len(regs), '| e.g.', [(r['regionCode'], r['price']) for r in regs if r['regionCode'] in ('SK', 'US', 'CZ', 'GB')])
     no = copy.deepcopy(o); no.pop('state', None); no['regionalPricingAndAvailabilityConfigs'] = regs
@@ -235,7 +236,7 @@ def gift():
     step('product'); s, j = call('PATCH', f'{API}/onetimeproducts/{PID}?allowMissing=true&updateMask=listings,purchaseOptions,taxAndComplianceSettings&regionsVersion.version={urllib.parse.quote(rv, safe="")}', body)
     print('save', s, '' if s == 200 else json.dumps(j)[:800])
     if s != 200: sys.exit(2)
-    step('switch on'); s, j = call('POST', f'{API}/onetimeproducts/{PID}/purchaseOptions:batchUpdateStates', {'requests': [{'activatePurchaseOptionRequest': {'packageName': PKG, 'productId': PID, 'purchaseOptionId': no.get('purchaseOptionId', 'buy')}}]})
+    step('switch on'); s, j = call('POST', f'{API}/oneTimeProducts/{PID}/purchaseOptions:batchUpdateStates', {'requests': [{'activatePurchaseOptionRequest': {'packageName': PKG, 'productId': PID, 'purchaseOptionId': no.get('purchaseOptionId', 'buy')}}]})
     print('activate', s, '' if s == 200 else json.dumps(j)[:500])
     s, j = call('GET', f'{API}/oneTimeProducts/{PID}'); print('now', s, [(x.get('purchaseOptionId'), x.get('state')) for x in j.get('purchaseOptions', [])] if s == 200 else json.dumps(j)[:300])
 
