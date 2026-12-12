@@ -39,8 +39,8 @@ The covers in the Music sheet (`public/studio/p<i>.webp`) are pictures of the el
 `check-paintiano.js` refuses a build whose `SIG_CURATED` line differs from `sig-covers.json` — re-make the cover, then
 `node check-paintiano.js --covers-made`. The carols' covers (p11–p16) and the first screen's carol pictures
 (`x11`–`x16.webp`) are not guarded: re-make them by hand when a carol's ✦ changes. Picture covers are `c<i>.webp`.
-12 Dec 2026 (his pick "A"): all twelve carol pictures re-made from today's paintings (`window.__pfFull(3.4,0)` with the
-✦ address, p = centre 3:4 crop at 264×352, x = 980 wide). We Wish You is red again: the carol fix of 6 Dec tipped its most-heard
+12 Dec 2026: the carol pictures stay the original ones (re-made ones were taken back on his word: a painting's layout depends on
+the canvas size, and pictures painted in a 360×640 browser did not match his iPhone, the originals do). We Wish You is red again: the carol fix of 6 Dec tipped its most-heard
 note from C to G and Haring's ground (the tonic's colour) went gold; its MIDI now names its home note C in a silent meta event
 (FF 7F "PFtn" + pitch class, read by parseMidi → the first chord's `_tn` → `_kd2Analyze`'s tonic). The notes are unchanged.
 
