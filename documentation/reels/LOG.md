@@ -129,3 +129,9 @@ Render: `node build.cjs name=<address> ...` (poster renderer, needs `npx vite pr
   - 19 Dec `darcek-na-poslednu-chvilu-v2.mp4` (21.2 s, `week-3-gift-v2.js`): The Entertainer from 0, uncut; end card on the chord that closes the first strain (18.33), faded before the pickup of the repeat. `/play.html?piece=entertainer&r=7&fs=G&artist=hokusai&v=1&with=pollock.1&p=kontra`.
   - Sound of both from `sound-rec.cjs`, checked with `sound-check.py` (92–100 % of notes within 30 ms). Loudness brought level: all three reels about −16 LUFS (Für Elise +4.6 dB with a limiter). 15 Dec stays v1 (Bumble-Bee + Clair de lune).
 
+## Gift post "A gift you can't wrap" (12 Dec 2026, v1; he picked "reel and picture" from the storyboard)
+
+- Product: gift = Pro for life + AI Pass for 12 months, 19.99 €, in the apps and on the web. The post goes out only when the gift is really on sale; it is not in the reels plan without his yes.
+- Reel `darcek-reel-a-gift-you-cant-wrap-v1.mp4` (21.3 s, `gift-card-reel.js`, `picture-play4.cjs`): Gymnopédie No. 1 uncut from the bar at 6.0 s, tune enters at 12.0, card at 18.0, end card at 24.0, faded before 27.0. Sound from `sound-rec.cjs`, notes on time; +4.5 dB with a limiter (about −16 LUFS).
+- Painting: `/play.html?piece=gymnopedie&r=7&fs=A&artist=gold&v=1&with=kusama.0&p=harmony` (Klimt × Kusama, Collage). The gift card in the reel and in the stills (`darcek-obrazok-4x5-v1.png`, `darcek-story-v1.png`) is drawn by `card.cjs` in the style of the Appka thread's card A; project files `darcek/web/`.
+
