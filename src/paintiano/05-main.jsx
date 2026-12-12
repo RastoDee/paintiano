@@ -17371,9 +17371,9 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   // canvas), a small picture made one at a time in the background while the sheet is open, kept for the song and palette.
   const [skinThumbs, setSkinThumbs] = useState({});
   // the composers' cards: each composer's opening of the open picture (his notes; drawn in the open palette's colours)
-  const [cmpNotes, setCmpNotes] = useState({}); const cmpJobRef = useRef(0); const cmpKickRef = useRef(null);
+  const [cmpNotes, setCmpNotes] = useState(()=>{ try{ const o=JSON.parse(localStorage.getItem('pf_cmp_faces_v1')||'{}'); return (o && typeof o==='object') ? o : {}; }catch(_){ return {}; } }); const cmpJobRef = useRef(0); const cmpKickRef = useRef(null);
   cmpKickRef.current = (px,nc,nr,table,cm,bands)=>{ const job=++cmpJobRef.current; if(!studioFs || !px) return; const ks=Object.keys(COMPOSER_ENGINES), out={}; let i=0;
-    const step=()=>{ if(job!==cmpJobRef.current) return; if(i>=ks.length){ setCmpNotes(out); return; } const k=ks[i++];
+    const step=()=>{ if(job!==cmpJobRef.current) return; if(i>=ks.length){ setCmpNotes(out); try{ localStorage.setItem('pf_cmp_faces_v1', JSON.stringify(out)); }catch(_){} return; } const k=ks[i++];
       try{ const d=_cmpFaceNotes(composerPreview(k,px,nc,nr,table,cm,bands)); if(d) out[k]=d; }catch(_){}
       setTimeout(step, 30); };
     setTimeout(step, 700); };
@@ -26059,7 +26059,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                     const on = setupComposers.includes(c.k);
                     const proLock = composerIsLocked(c.k);
                     return (
-                    <button key={c.k} type="button" onClick={()=>{ if(proLock){ try{ window.posthog && window.posthog.capture('composer_locked_tap',{composer:c.k,where:'setup'}); }catch(_){} setShowSetupModal(false); setPaywallReason('settings'); return; } setSetupComposers(prev=> prev.includes(c.k) ? prev.filter(x=>x!==c.k) : [...prev, c.k]); }} aria-pressed={on} title={proLock ? (ts('proArtist','Inspired by {artist} · Pro').replace('{artist}', c.n)) : undefined} style={_faceBtn(on)}><span style={_faceWrap(on, proLock)}>{_skinMono(c.k)}{_faceBadges(on, proLock, isDailyComposer(c.k))}</span><span style={_faceLbl(on)}>{c.n}</span></button>
+                    <button key={c.k} type="button" onClick={()=>{ if(proLock){ try{ window.posthog && window.posthog.capture('composer_locked_tap',{composer:c.k,where:'setup'}); }catch(_){} setShowSetupModal(false); setPaywallReason('settings'); return; } setSetupComposers(prev=> prev.includes(c.k) ? prev.filter(x=>x!==c.k) : [...prev, c.k]); }} aria-pressed={on} title={proLock ? (ts('proArtist','Inspired by {artist} · Pro').replace('{artist}', c.n)) : undefined} style={_faceBtn(on)}><span style={_faceWrap(on, proLock)}>{_skinMono(c.k, false, cmpFaces[c.k])}{_faceBadges(on, proLock, isDailyComposer(c.k))}</span><span style={_faceLbl(on)}>{c.n}</span></button>
                     );
                   })}
                 </div>
