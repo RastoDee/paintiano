@@ -54,13 +54,25 @@ A2 except a last chord, and the summed level in the app's piano stays under full
 the first versions distorted on the phone. What is left of the generator is on his PC in `_work\xmas\` (the six `.mid`
 files as in the app, their notes as JSON, the last arrangement script); the core script and the piano emulator used for
 measuring were lost with a sandbox and are rebuilt when a carol is next changed.
+**The carols mended (6 Dec 2026, his word: "väčšina z nich je falošná").** Three causes, all in the five carols other than
+O Tannenbaum (left as it was, at his word): (1) grace notes — the app groups notes that start within 55 ms (`CWIN`) into one
+chord, so a grace note 44–52 ms before its note was struck WITH it (Eb+F, G#+A) and pulled the beat early; and every note rings
+at least 1.5 s, so an upper grace over a held note (We Wish You, every bar) rang against it. All 76 are gone: no carol may have
+an ornament. (2) Wrong notes in the accompaniment: a bass run struck against the oom-pah (Jingle Bells), scale runs through the
+held chord (Deck, Joy), passing tones struck with a semitone or a seventh in the left hand, the D of "happy NEW year" on C
+(now G), "good ti-dings for Christ-mas" one note a syllable. (3) The 1.5 s tail is a pedal held through the whole piece:
+where chords change every beat, the last one rang under the next. The carols now carry the sustain pedal (MIDI controller 64,
+lifted where the harmony changes); `parseMidi` reads it and `pfPedalTails` (`01-core-head.jsx`) gives each note its own tail
+(`n.tl`, used by `playNote` and `renderAudioOffline`). A file without the pedal plays as before. The mending scripts and the
+before/after recordings (made with the app's piano samples, outside the app) are on the project files under `appka-koledy/`.
+The note changes are small; the first screen's carol pictures (`x11`–`x16`) and covers were not re-made. On main `96fec5d` (his "Y", 6 Dec 2026), `ios` and `android` level with it; the 1.5 store builds 812/813 and Android 422 still have the old carols. He listened to the new recordings and approved them ("Nové sú super", 6 Dec 2026) — the pedal and the no-ornament rule stand for every carol.
 
 **Internal traffic.** A device with the hidden tools unlocked (the "Paintiano" wordmark held about a second, then the code:
 `paintiano_hid_ok=1`) sends `pf_internal:true` with every PostHog event — registered in `play.html` and `index.html`
 right after `posthog.init`, and in `05-main.jsx` when the tools are unlocked. The PostHog project's internal-traffic filter
 leaves those events, `vercel.app` and `localhost` out, and is on by default in new insights.
 
-**The hidden tools' code is checked on the server (6 Dec 2026).** The repo is public, so the app holds nothing about the code: the four digits go to `api/hidden.js`, which compares them with `PF_HIDDEN_CODE` in Vercel (set by the owner; never in the repo) and gives back a device token (`paintiano_hid_tok`, an HMAC of the code with a server key). On every start the app asks about its token again; a clear "wrong" locks the device (offline or a missing variable keep it as it is). So a new code in Vercel locks every device unlocked with the old one, and `paintiano_hid_ok=1` set by hand opens nothing. The server allows 10 code tries per address in 10 minutes; the app still stops for 24 h after 5 wrong ones. The old code's hash stays in git history: that is why the owner chose a new code. Battle (`paintoff`, private) still checks the old code in its own client. Still open: in the Atelier, 4 taps on the wordmark switch the POSTER maker on without any code (`_pmLogoTap`) — not changed, waiting for the owner.
+**The hidden tools' code is checked on the server (6 Dec 2026).** The repo is public, so the app holds nothing about the code: the four digits go to `api/hidden.js`, which compares them with `PF_HIDDEN_CODE` in Vercel (set by the owner; never in the repo) and gives back a device token (`paintiano_hid_tok`, an HMAC of the code with a server key). On every start the app asks about its token again; a clear "wrong" locks the device (offline or a missing variable keep it as it is). So a new code in Vercel locks every device unlocked with the old one, and `paintiano_hid_ok=1` set by hand opens nothing. The server allows 10 code tries per address in 10 minutes; the app still stops for 24 h after 5 wrong ones. The old code's hash stays in git history: that is why the owner chose a new code. The variable is set in Vercel; main 887d57ab answered from the server, and he confirmed the new code works on paintiano.app (6 Dec 2026). The store apps get it with the next 1.5 builds (`ios` / `android` already level). Battle (`paintoff`, private) still checks the old code in its own client. Still open: in the Atelier, 4 taps on the wordmark switch the POSTER maker on without any code (`_pmLogoTap`) — not changed, waiting for the owner.
 
 **Free has no Ensemble.** `ensembleActive` is false, so `jamOn` / `crOn` never turn on. A ✦ with several painters still
 paints as a fusion: the stage is up with no Fusion behind it. That state is the source of most Signature bugs — check
@@ -74,9 +86,25 @@ whole look; `_stHoldOk()` decides which earlier looks ↓ may return to.
 its head script (`c` = which of the six carols, counted in `localStorage.pf_xm_n`). The carols are built-in pieces 11–16
 (`PF_XMAS_PIECES`), the Christmas pictures sample pictures 11–16 (`PF_XMAS_IMGS`); the piece of the day and today's three
 are drawn only from the first eleven (`PF_CORE_PIECES`, `PF_CORE_IMGS`). `_dayOf()` gives the first three one day and the
-other three the next (`xmasPieces`, `xmasImages`), the same on dev and on the live site. `PF_XMAS_LOOKS` holds the
+other three the next (`xmasPieces`, `xmasImages`), the same on dev and on the live site. **All six at once (6 Dec 2026, his word):** through the whole season all six carols and all six Christmas paintings are offered (`xmasPieces` = `PF_XMAS_PIECES`, `xmasImages` = `PF_XMAS_IMGS`), no longer three a day. **Christmas first (6 Dec 2026):** the first start in the season (`pf_xm_hi` = the year) opens on the Christmas first screen even when a painting left under 30 minutes ago would come back ("where you were"), and forgets that painting; later starts resume as before. His report: after an update from Google Play his friend landed in her unfinished painting and never saw Christmas. Reaches store users with the new 1.5 build. **New version ↻ (6 Dec 2026, his pick A of three):** in the store apps a round gold ↻ with "Nová verzia" (9 languages, `updNew`) stands top right on the first screen only, while the App Store / Google Play has a newer version than `PF_APP_VER` (05-main.jsx, now '1.5'); a tap opens the store. The store versions come from `/api/app-version` (Apple lookup, Google Play production track, kept an hour). **Obchody raises `PF_APP_VER` with every new store version**, or users of that version see ↻ forever. Versions before this 1.5 (his word: the 1.5 waiting for review was pulled and replaced) cannot show it. `PF_XMAS_LOOKS` holds the
 paintings he picked for each carol's opening (always painted with seed 0), `PF_XMAS_PAL` the Christmas palette. The Greeting ("Pozdrav") video is in
 `05-main.jsx` (`PF_XMAS_TAIL`, `PF_HI_*`, `_vidStart`, `_vidStop`, `_pfWkRec` for the iOS recorder).
+
+**The sound on Android (10 Dec 2026, his report: a tap on the first screen opened For You silent, with 🔇, the music came only with a
+second tap).** In the Android app's WebView the AudioContext is `running` from the start: it needs no waking. The iPhone's waking tricks
+(`wakeAudio` / `unlockAudio`: suspend → resume of a running context, the double cycle and the rebuilt context after a return from the
+background) put it to sleep there: For You's start retries call `wakeAudio` while the piano is still loading, so the resume came outside
+the tap. Since then those tricks run on iOS only (`_pfAudioIosFix()`); elsewhere the sound is only resumed when it really sleeps.
+Checked in an Android emulator (API 34, the debug APK with a logger of the AudioContext): no suspend after the fix, For You plays on the
+first tap. The probe workflow lives on the thread branch only (`.github/workflows/emu-probe.yml` there), not on `android`.
+
+**Android Back and share (10 Dec 2026, his pick "1 a 2" after the Android/iOS audit):** the Android shell sends a window
+event `pfback` on the system Back button (MainActivity, OnBackPressedCallback). 05-main.jsx `pfBackRef` closes the topmost
+thing (paywall, legal, reader, menus, drawers, Studio sheets through `stBackRef`), else leaves For You for the first screen, and
+on the first screen calls `Capacitor.Plugins.PfNative.leave()` (the app goes to the background, it is not killed). The Android
+WebView has no `navigator.share`: the `android` branch polyfills it in `scripts/ios-web.mjs` through the native plugin PfNative
+(system share sheet with an extra "Save to gallery" entry, 9 languages, files saved to Pictures/Movies/Music/Paintiano).
+The web and iOS never get `pfback`, so nothing changes there.
 
 ## 4. Decisions (his rules as they stand on 6 Dec 2026)
 
@@ -165,6 +193,32 @@ Superseded rules are left out. When he decides something new, change the line he
   Christmas Night, Botticelli.
 - A picture's Jam must not swing between very calm and very fast passages: when two composers alternate like that as a
   Collage, make it a Synthesis (Johansen).
+
+**Spolu — painting together through a link (11 Dec 2026)**
+- His pick from the ideas (no. 5). Step 1 is a link: no account, the name is optional, asked once and kept on the phone
+  (`pf_spolu_name`). Live painting together (step 2) only later.
+- Flow: you send the painting with your painter (`&sp=1&n=Name`) → the friend opens it, a card shows the invite and
+  "Add your painter" (Free: free painters, others 🔒 open the paywall) → the app reloads as a fusion of both (`with=…&r=7`,
+  `&sp=2&n=A&n2=B`) → "Send back". The same for pictures with composers (his wish): `?img=<sample index>&c=<composers>&p=<palette>`, opened as the
+  picture's ✦ so a Pro composer plays for a Free friend too; only built-in pictures have an address (your own photos: no Spolu).
+- Placement "A and B": a Spolu bar in the ⌄ menu above Pro, and Share redesigned as "V3 One big": the painting large with
+  Video and Story on it, the glowing Spolu bar under it, Clip 15 s / Greeting / Link / Save small below. Nothing removed.
+  He rejected Spolu as one more icon in the old Share ("already too much there").
+- More rounds (his wish 11 Dec, his pick "A · tap and change"): the link goes back and forth as long as they like. The card
+  shows "Round N", who sent it before ("Rasto → Jana → now you"), the painters on it as circles with ✕ (take out, at least
+  one stays) and + (put one in, at most 4 = STAGE_MAX); every change reloads the painting at once; "Send it back" adds your
+  name. Link: `&sp=<times sent>&ns=<names, comma-separated>`; older links with `&n=`/`&n2=` still open. Same for composers.
+- Links open in the apps (his wish 11 Dec): whoever has the iOS or Android app gets paintiano.app/play links in the app,
+  everyone else in the browser. paintiano.app serves `/.well-known/apple-app-site-association` (both iOS bundle ids,
+  `/play*`) and `/.well-known/assetlinks.json` (the Play app-signing certificate, SHA-256 from `play.py certs`). iOS: Associated
+  Domains turned on for both bundle ids (`[asc-domains]`), `App.entitlements` put on the archive before the export
+  (ios.yml), SceneDelegate/PfBridgeViewController load `capacitor://localhost/?<query>`. Android: verified intent filter for
+  `/play`, MainActivity loads `https://localhost/?<query>` (cold start and when running). Works only from the store builds that
+  carry it, and only once the files are live on main.
+- "Send it back" to WhatsApp (his pick "B", 12 Dec): on Android, a link that came from WhatsApp (MainActivity reads
+  `getReferrer()`, adds `&pfsrc=wa` or `wab` for WhatsApp Business) shows the WhatsApp mark on the button and goes straight to
+  WhatsApp's chat list (`PfNative.shareTo`, an ACTION_SEND to that package). `pfsrc` is never put in the link sent on. Anywhere
+  else (iPhone: iOS does not tell an app where a link came from; the web; a link from another app) the share sheet as before.
 
 ## 5. How to test
 
