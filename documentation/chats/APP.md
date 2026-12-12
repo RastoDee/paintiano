@@ -215,6 +215,10 @@ Superseded rules are left out. When he decides something new, change the line he
   (ios.yml), SceneDelegate/PfBridgeViewController load `capacitor://localhost/?<query>`. Android: verified intent filter for
   `/play`, MainActivity loads `https://localhost/?<query>` (cold start and when running). Works only from the store builds that
   carry it, and only once the files are live on main.
+- "Send it back" to WhatsApp (his pick "B", 12 Dec): on Android, a link that came from WhatsApp (MainActivity reads
+  `getReferrer()`, adds `&pfsrc=wa` or `wab` for WhatsApp Business) shows the WhatsApp mark on the button and goes straight to
+  WhatsApp's chat list (`PfNative.shareTo`, an ACTION_SEND to that package). `pfsrc` is never put in the link sent on. Anywhere
+  else (iPhone: iOS does not tell an app where a link came from; the web; a link from another app) the share sheet as before.
 
 ## 5. How to test
 

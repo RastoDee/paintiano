@@ -35175,7 +35175,7 @@ const STUDIO_FX_CSS = `
 .pf-sp-card>.pp>button>b.c{display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 30% 25%,#3a2f5c,#15121f 75%);font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:700;font-size:28px;color:#f3d27a;border-color:rgba(243,210,122,.35)}
 .pf-sp-card>.pp>button.lk>b.c{color:rgba(243,210,122,.45)}
 .pf-sp-card>.pp>button.lk>b>i{position:absolute;right:-3px;bottom:-3px;font-style:normal;font-size:14px}
-.pf-sp-card>.k{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#f3d27a;padding-right:36px}.pf-sp-card>.k+.a{margin-top:2px}.pf-sp-card>.pp.on{margin-top:12px}.pf-sp-card>.pp.on>button>b{border-color:rgba(243,210,122,.6)}.pf-sp-card>.pp.on>button:disabled{opacity:1;cursor:default}.pf-sp-card>.pp>button>b>i.del{position:absolute;right:-4px;top:-4px;bottom:auto;width:20px;height:20px;border-radius:50%;background:#2a2636;border:1.5px solid rgba(242,238,232,.5);font-style:normal;font-size:10px;line-height:17px;text-align:center;color:#fff}.pf-sp-card>.pp>button.add>b{display:flex;align-items:center;justify-content:center;border:2px dashed rgba(243,210,122,.6);background:rgba(243,210,122,.08);font-size:30px;font-weight:300;color:#f3d27a}.pf-sp-card>.pp>button.add.open>b{background:rgba(243,210,122,.25)}.pf-sp-card>.pp.pk{margin-top:12px;padding-top:12px;border-top:1px solid rgba(242,238,232,.1)}.pf-sp-card>.go{margin-top:12px;width:100%;height:50px;border:0;border-radius:16px;background:linear-gradient(120deg,#7b2ff7,#f107a3 60%,#ff9a3c);color:#fff;font-family:inherit;font-weight:800;font-size:calc(min(var(--pf-read-scale,1),1.2) * 16px);cursor:pointer}
+.pf-sp-card>.k{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#f3d27a;padding-right:36px}.pf-sp-card>.k+.a{margin-top:2px}.pf-sp-card>.pp.on{margin-top:12px}.pf-sp-card>.pp.on>button>b{border-color:rgba(243,210,122,.6)}.pf-sp-card>.pp.on>button:disabled{opacity:1;cursor:default}.pf-sp-card>.pp>button>b>i.del{position:absolute;right:-4px;top:-4px;bottom:auto;width:20px;height:20px;border-radius:50%;background:#2a2636;border:1.5px solid rgba(242,238,232,.5);font-style:normal;font-size:10px;line-height:17px;text-align:center;color:#fff}.pf-sp-card>.pp>button.add>b{display:flex;align-items:center;justify-content:center;border:2px dashed rgba(243,210,122,.6);background:rgba(243,210,122,.08);font-size:30px;font-weight:300;color:#f3d27a}.pf-sp-card>.pp>button.add.open>b{background:rgba(243,210,122,.25)}.pf-sp-card>.pp.pk{margin-top:12px;padding-top:12px;border-top:1px solid rgba(242,238,232,.1)}.pf-sp-card>.go>.wa{display:inline-flex;align-items:center;gap:8px}.pf-sp-card>.go{margin-top:12px;width:100%;height:50px;border:0;border-radius:16px;background:linear-gradient(120deg,#7b2ff7,#f107a3 60%,#ff9a3c);color:#fff;font-family:inherit;font-weight:800;font-size:calc(min(var(--pf-read-scale,1),1.2) * 16px);cursor:pointer}
 .pf-sp-ask{position:fixed;inset:0;z-index:100003;background:rgba(4,4,10,.6);display:flex;align-items:flex-end}
 .pf-sp-ask>div{width:100%;box-sizing:border-box;background:rgb(14,11,22);border-radius:24px 24px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom, 0px));display:flex;flex-direction:column;gap:10px;color:#f2eee8}
 .pf-sp-ask b{font-size:20px;font-weight:800}.pf-sp-ask small{color:rgba(242,238,232,.6);font-size:13px;margin-top:-6px}
@@ -49667,7 +49667,14 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   const [spThumbs, setSpThumbs] = useState({});
   const [spPick, setSpPick] = useState(false);   // the round's + : the painters (composers) to put in
   const _spWithName = (fn)=>{ let had=null; try{ had=localStorage.getItem('pf_spolu_name'); }catch(_){} if(had!==null) return fn(had); setSpNm(''); setSpAsk({ then:fn }); };
-  const _spSend = (url, text, step)=>{ try{ window.posthog && window.posthog.capture('spolu', { step }); }catch(_){}
+  // Android: a Spolu link that came from WhatsApp (the app sees it, ?pfsrc=wa|wab from MainActivity) goes back straight to WhatsApp's chat list —
+  // no app to pick (his "B", 12 Dec 2026). Anywhere else (the iPhone cannot see where a link came from, the web) the share sheet as before
+  const _spWaPkg = (()=>{ try{ if(window.__PF_NATIVE!=='android') return null; const v=new URLSearchParams(window.location.search).get('pfsrc');
+    const P=window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.PfNative; if(!P || !P.shareTo) return null;
+    return v==='wa' ? 'com.whatsapp' : v==='wab' ? 'com.whatsapp.w4b' : null; }catch(_){ return null; } })();
+  const _spSend = (url, text, step)=>{ try{ window.posthog && window.posthog.capture('spolu', { step, wa: !!(step==='back' && _spWaPkg) }); }catch(_){}
+    if(step==='back' && _spWaPkg){ const sh=()=>{ if(navigator.share) navigator.share({ text, url }).catch(()=>{}); };
+      try{ window.Capacitor.Plugins.PfNative.shareTo({ pkg:_spWaPkg, text:text+' '+url }).catch(sh); }catch(_){ sh(); } return; }
     if(navigator.share){ navigator.share({ text, url }).catch(()=>{}); return; }
     try{ navigator.clipboard.writeText(text+' '+url).then(()=>_stToastShow('✓ '+_stT('lnkOk'))).catch(()=>{}); }catch(_){} };
   // a built-in picture with at least one composer on it: ?img=<its place among the samples>&c=<composers>&p=<palette>
@@ -49693,7 +49700,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   const _spDel = (k)=>{ const L=_spCast(); if(L.length<2) return; _spSet(L.filter(x=>x.k!==k), 'remove', k); };
   // send it back: one more round, your name after theirs (it may stay empty)
   const _spBack = ()=>{ _spWithName((nm)=>{ try{ const u=new URLSearchParams(window.location.search), n0=spQ ? spQ.st : 0, ns=(spQ ? spQ.ns : []).slice(0, n0);
-    while(ns.length<n0) ns.push(''); ns.push(String(nm||'').replace(/,/g,' ')); u.set('sp', String(n0+1)); u.set('ns', ns.join(',')); u.delete('n'); u.delete('n2');
+    while(ns.length<n0) ns.push(''); ns.push(String(nm||'').replace(/,/g,' ')); u.delete('pfsrc'); u.set('sp', String(n0+1)); u.set('ns', ns.join(',')); u.delete('n'); u.delete('n2');
     _spSend('https://paintiano.app/play?'+u.toString(), _spT('spBackMsg', _spIsImg()), 'back'); }catch(_){} }); };
   // out of your fusions / back in: at least two painters always stay in; out of the fusion on screen at once (a new draw)
   const _fuBanToggle = (k, name)=>{ if(!k || k==='mosaic' || k==='notes') return; const cur=fuBanRef.current, on=!cur.includes(k);
@@ -55520,7 +55527,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
               {own.map(k=>{ const T=_th(k); return (<button type="button" key={k} onClick={()=>_spAdd(k)}><b className={T.className} style={T.style}>{T.children}</b>{NM[k]}</button>); })}
               {lk.map(k=>{ const T=_th(k); return (<button type="button" key={k} className="lk" onClick={()=>_pwOpen()}><b className={T.className} style={T.style}>{T.children}<i>🔒</i></b>{NM[k]}</button>); })}
             </div>)}
-            <button type="button" className="go" onClick={_spBack}>{_stT('spBack')}</button>
+            <button type="button" className="go" onClick={_spBack}>{_spWaPkg ? (<span className="wa"><svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><path fill="#25D366" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.3.6 4.5 1.8 6.4L3 29l7.2-1.9c1.8 1 3.8 1.5 5.8 1.5 7 0 12.7-5.7 12.7-12.6S23 3 16 3z"/><path fill="#fff" d="M22.6 19.1c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.2-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.5 0-.6l-1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.3 1.4 3.5c.2.2 2.4 3.7 5.8 5.1 2.9 1.1 3.4.9 4.1.8.6-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.2-.3-.3-.6-.4z"/></svg>{_stT('spBack')}</span>) : _stT('spBack')}</button>
           </div>);
         })()}
         {spAsk && (<div className="pf-sp-ask" onClick={()=>setSpAsk(null)}>
