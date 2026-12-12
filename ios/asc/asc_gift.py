@@ -71,6 +71,8 @@ else:
     print('availability', s, '' if s == 201 else errs(j))
 step('review screenshot')
 s, j = call('GET', f'/v2/inAppPurchases/{gid}/appStoreReviewScreenshot'); png = os.path.join(HERE, 'iap-gift.png')
+if s == 200 and j.get('data') and ((j['data'].get('attributes') or {}).get('assetDeliveryState') or {}).get('state') == 'FAILED':
+    print('old upload failed, removing it', call('DELETE', '/v1/inAppPurchaseAppStoreReviewScreenshots/' + j['data']['id'])[0]); s, j = 404, {}
 if s == 200 and j.get('data'): print('already there')
 elif not os.path.exists(png): print('not yet: ios/asc/iap-gift.png comes with the build that has the gift button')
 else:
