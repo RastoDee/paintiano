@@ -148,3 +148,7 @@ TestFlight in Paintiano Beta on his iPhone; on Android the internal-testing buil
 (We Wish You red, three carol covers re-painted from the app, Free: a swipe from the Signature changes only the palette, the muted
 Together bar). TestFlight Paintiano 897, Beta 898. App Store 1.5.2 with build 897 WAITING_FOR_REVIEW, AFTER_APPROVAL. Google Play 466
 (in review) does not have these fixes yet.
+Then (his "Trochu ignoruješ popisy" + "Y"): What's New of 1.5.2 rewritten in every language (Together, the new Share, links open in
+the app, Klimt/Genesis fusions, ↻), the same text on Google Play (android/play/notes). 1.5.2 taken out of review, the text put in,
+sent again with build 897 (WAITING_FOR_REVIEW, AFTER_APPROVAL). Android 474 `[play-release] [vc:474]` in Google's review (replaces 466).
+RULE: every new build that goes to a store gets its What's New checked against what changed since the store's last version.
