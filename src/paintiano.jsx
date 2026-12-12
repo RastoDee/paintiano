@@ -30938,59 +30938,59 @@ function pwFmt(L, n) { try { return new Intl.NumberFormat(PW_LOCALE[L] || 'en').
 // the price before the store / Paddle has told it: written the way the language writes euros
 // ── The gift (Dec 2026): texts of the gift window and of the card, 9 languages.
 const GF_TX = {
-  EN: { btn: 'Buy as a gift', h: 'Gift', s: 'Pro for good + 12 months of AI. The AI year starts when they open the gift.', to: 'To (name)', toPh: 'Mum', toPre: 'A gift for', toPost: '', toHint: 'Write the name the way it should be on the card.', mail: 'Their e-mail (optional)', mailPh: 'name@…',
+  EN: { btn: 'Buy as a gift', h: 'Gift', s: 'Pro for good + 12 months of AI. The AI year starts when they open the gift.', to: 'To (name)', toPh: 'Mum', mail: 'Their e-mail (optional)', mailPh: 'name@…',
         noteS: 'You get the gift card: send it, print it, or give it any way you like.', noteW: 'The gift card with the key comes to your e-mail: send it, print it, or give it any way you like.', go: 'Give · {p}',
         okH: 'The gift is ready', okS: 'Send the card or save it. The key works in the app and on paintiano.app.', mailed: 'We also e-mailed it to them.', send: 'Send', save: 'Save picture', copy: 'Copy key', copied: 'Copied',
         webH: 'Thank you!', webS: 'The gift card with the key is on its way to your e-mail.', back: 'Back',
-        cFor: 'A gift for you', cForN: 'A gift for {to}', c1: 'Paintiano Pro', c2: '+ 12 months of AI', cTag: 'Music that paints. For good, no subscription.', cPath: 'Paintiano → Menu ⌄ → Paintiano Pro → I have a key',
+        cFor: 'A gift for you', cForN: '{to}, a gift for you', c1: 'Paintiano Pro', c2: '+ 12 months of AI', cTag: 'Music that paints. For good, no subscription.', cPath: 'Paintiano → Menu ⌄ → Paintiano Pro → I have a key',
         shareTx: 'A gift for you: Paintiano Pro + 12 months of AI. Key: {k} · paintiano.app', key: 'Key' },
-  SK: { btn: 'Kúpiť ako darček', h: 'Darček', s: 'Pro navždy + 12 mesiacov AI. Rok AI sa začne, keď si darček otvorí.', to: 'Komu (meno)', toPh: 'mamu', toPre: 'Darček pre', toPost: '', toHint: 'Napíš meno tak, ako má byť na karte.', mail: 'Jeho e-mail (nepovinné)', mailPh: 'meno@…',
+  SK: { btn: 'Kúpiť ako darček', h: 'Darček', s: 'Pro navždy + 12 mesiacov AI. Rok AI sa začne, keď si darček otvorí.', to: 'Komu (meno)', toPh: 'Mama', mail: 'Jeho e-mail (nepovinné)', mailPh: 'meno@…',
         noteS: 'Dostaneš darčekovú kartu: pošli ju, vytlač alebo daruj, ako chceš.', noteW: 'Darčeková karta s kľúčom ti príde e-mailom: pošli ju, vytlač alebo daruj, ako chceš.', go: 'Darovať · {p}',
         okH: 'Darček je pripravený', okS: 'Pošli kartu alebo ju ulož. Kľúč funguje v appke aj na paintiano.app.', mailed: 'Poslali sme mu ju aj e-mailom.', send: 'Poslať', save: 'Uložiť obrázok', copy: 'Kopírovať kľúč', copied: 'Skopírované',
         webH: 'Ďakujeme!', webS: 'Darčeková karta s kľúčom ti príde e-mailom.', back: 'Späť',
-        cFor: 'Darček pre teba', cForN: 'Darček pre {to}', c1: 'Paintiano Pro', c2: '+ 12 mesiacov AI', cTag: 'Hudba, ktorá maľuje. Navždy, bez predplatného.', cPath: 'Paintiano → Menu ⌄ → Paintiano Pro → Mám kľúč',
+        cFor: 'Darček pre teba', cForN: '{to}, darček pre teba', c1: 'Paintiano Pro', c2: '+ 12 mesiacov AI', cTag: 'Hudba, ktorá maľuje. Navždy, bez predplatného.', cPath: 'Paintiano → Menu ⌄ → Paintiano Pro → Mám kľúč',
         shareTx: 'Darček pre teba: Paintiano Pro + 12 mesiacov AI. Kľúč: {k} · paintiano.app', key: 'Kľúč' },
-  DE: { btn: 'Als Geschenk kaufen', h: 'Geschenk', s: 'Pro für immer + 12 Monate KI. Das KI-Jahr beginnt, wenn das Geschenk geöffnet wird.', to: 'Für (Name)', toPh: 'Mama', toPre: 'Ein Geschenk für', toPost: '', toHint: 'Schreib den Namen so, wie er auf der Karte stehen soll.', mail: 'Ihre/seine E-Mail (optional)', mailPh: 'name@…',
+  DE: { btn: 'Als Geschenk kaufen', h: 'Geschenk', s: 'Pro für immer + 12 Monate KI. Das KI-Jahr beginnt, wenn das Geschenk geöffnet wird.', to: 'Für (Name)', toPh: 'Mama', mail: 'Ihre/seine E-Mail (optional)', mailPh: 'name@…',
         noteS: 'Du bekommst die Geschenkkarte: schick sie, druck sie aus oder schenk sie, wie du willst.', noteW: 'Die Geschenkkarte mit dem Schlüssel kommt per E-Mail zu dir: schick sie, druck sie aus oder schenk sie, wie du willst.', go: 'Schenken · {p}',
         okH: 'Das Geschenk ist bereit', okS: 'Schick die Karte oder speichere sie. Der Schlüssel gilt in der App und auf paintiano.app.', mailed: 'Wir haben sie auch per E-Mail geschickt.', send: 'Senden', save: 'Bild speichern', copy: 'Schlüssel kopieren', copied: 'Kopiert',
         webH: 'Danke!', webS: 'Die Geschenkkarte mit dem Schlüssel kommt per E-Mail zu dir.', back: 'Zurück',
-        cFor: 'Ein Geschenk für dich', cForN: 'Ein Geschenk für {to}', c1: 'Paintiano Pro', c2: '+ 12 Monate KI', cTag: 'Musik, die malt. Für immer, ohne Abo.', cPath: 'Paintiano → Menü ⌄ → Paintiano Pro → Ich habe einen Schlüssel',
+        cFor: 'Ein Geschenk für dich', cForN: '{to}, ein Geschenk für dich', c1: 'Paintiano Pro', c2: '+ 12 Monate KI', cTag: 'Musik, die malt. Für immer, ohne Abo.', cPath: 'Paintiano → Menü ⌄ → Paintiano Pro → Ich habe einen Schlüssel',
         shareTx: 'Ein Geschenk für dich: Paintiano Pro + 12 Monate KI. Schlüssel: {k} · paintiano.app', key: 'Schlüssel' },
-  FR: { btn: 'Acheter en cadeau', h: 'Cadeau', s: 'Pro pour toujours + 12 mois d’IA. L’année d’IA commence quand le cadeau est ouvert.', to: 'Pour (prénom)', toPh: 'Maman', toPre: 'Un cadeau pour', toPost: '', toHint: 'Écris le nom tel qu’il doit figurer sur la carte.', mail: 'Son e-mail (facultatif)', mailPh: 'nom@…',
+  FR: { btn: 'Acheter en cadeau', h: 'Cadeau', s: 'Pro pour toujours + 12 mois d’IA. L’année d’IA commence quand le cadeau est ouvert.', to: 'Pour (prénom)', toPh: 'Maman', mail: 'Son e-mail (facultatif)', mailPh: 'nom@…',
         noteS: 'Tu reçois la carte cadeau : envoie-la, imprime-la ou offre-la comme tu veux.', noteW: 'La carte cadeau avec la clé arrive dans ton e-mail : envoie-la, imprime-la ou offre-la comme tu veux.', go: 'Offrir · {p}',
         okH: 'Le cadeau est prêt', okS: 'Envoie la carte ou enregistre-la. La clé marche dans l’app et sur paintiano.app.', mailed: 'On la lui a aussi envoyée par e-mail.', send: 'Envoyer', save: 'Enregistrer l’image', copy: 'Copier la clé', copied: 'Copié',
         webH: 'Merci !', webS: 'La carte cadeau avec la clé arrive dans ton e-mail.', back: 'Retour',
-        cFor: 'Un cadeau pour toi', cForN: 'Un cadeau pour {to}', c1: 'Paintiano Pro', c2: '+ 12 mois d’IA', cTag: 'La musique qui peint. Pour toujours, sans abonnement.', cPath: 'Paintiano → Menu ⌄ → Paintiano Pro → J’ai une clé',
+        cFor: 'Un cadeau pour toi', cForN: '{to}, un cadeau pour toi', c1: 'Paintiano Pro', c2: '+ 12 mois d’IA', cTag: 'La musique qui peint. Pour toujours, sans abonnement.', cPath: 'Paintiano → Menu ⌄ → Paintiano Pro → J’ai une clé',
         shareTx: 'Un cadeau pour toi : Paintiano Pro + 12 mois d’IA. Clé : {k} · paintiano.app', key: 'Clé' },
-  ES: { btn: 'Comprar como regalo', h: 'Regalo', s: 'Pro para siempre + 12 meses de IA. El año de IA empieza cuando abra el regalo.', to: 'Para (nombre)', toPh: 'mamá', toPre: 'Un regalo para', toPost: '', toHint: 'Escribe el nombre tal como debe salir en la tarjeta.', mail: 'Su correo (opcional)', mailPh: 'nombre@…',
+  ES: { btn: 'Comprar como regalo', h: 'Regalo', s: 'Pro para siempre + 12 meses de IA. El año de IA empieza cuando abra el regalo.', to: 'Para (nombre)', toPh: 'Mamá', mail: 'Su correo (opcional)', mailPh: 'nombre@…',
         noteS: 'Recibes la tarjeta regalo: envíala, imprímela o regálala como quieras.', noteW: 'La tarjeta regalo con la clave llega a tu correo: envíala, imprímela o regálala como quieras.', go: 'Regalar · {p}',
         okH: 'El regalo está listo', okS: 'Envía la tarjeta o guárdala. La clave funciona en la app y en paintiano.app.', mailed: 'También se la enviamos por correo.', send: 'Enviar', save: 'Guardar imagen', copy: 'Copiar clave', copied: 'Copiado',
         webH: '¡Gracias!', webS: 'La tarjeta regalo con la clave llega a tu correo.', back: 'Volver',
-        cFor: 'Un regalo para ti', cForN: 'Un regalo para {to}', c1: 'Paintiano Pro', c2: '+ 12 meses de IA', cTag: 'Música que pinta. Para siempre, sin suscripción.', cPath: 'Paintiano → Menú ⌄ → Paintiano Pro → Tengo una clave',
+        cFor: 'Un regalo para ti', cForN: '{to}, un regalo para ti', c1: 'Paintiano Pro', c2: '+ 12 meses de IA', cTag: 'Música que pinta. Para siempre, sin suscripción.', cPath: 'Paintiano → Menú ⌄ → Paintiano Pro → Tengo una clave',
         shareTx: 'Un regalo para ti: Paintiano Pro + 12 meses de IA. Clave: {k} · paintiano.app', key: 'Clave' },
-  PT: { btn: 'Comprar como presente', h: 'Presente', s: 'Pro para sempre + 12 meses de IA. O ano de IA começa quando o presente for aberto.', to: 'Para (nome)', toPh: 'a mãe', toPre: 'Um presente para', toPost: '', toHint: 'Escreve o nome como deve aparecer no cartão.', mail: 'E-mail dele/dela (opcional)', mailPh: 'nome@…',
+  PT: { btn: 'Comprar como presente', h: 'Presente', s: 'Pro para sempre + 12 meses de IA. O ano de IA começa quando o presente for aberto.', to: 'Para (nome)', toPh: 'Mãe', mail: 'E-mail dele/dela (opcional)', mailPh: 'nome@…',
         noteS: 'Recebes o cartão-presente: envia-o, imprime-o ou oferece-o como quiseres.', noteW: 'O cartão-presente com a chave chega ao teu e-mail: envia-o, imprime-o ou oferece-o como quiseres.', go: 'Oferecer · {p}',
         okH: 'O presente está pronto', okS: 'Envia o cartão ou guarda-o. A chave funciona na app e em paintiano.app.', mailed: 'Também o enviámos por e-mail.', send: 'Enviar', save: 'Guardar imagem', copy: 'Copiar chave', copied: 'Copiado',
         webH: 'Obrigado!', webS: 'O cartão-presente com a chave chega ao teu e-mail.', back: 'Voltar',
-        cFor: 'Um presente para ti', cForN: 'Um presente para {to}', c1: 'Paintiano Pro', c2: '+ 12 meses de IA', cTag: 'Música que pinta. Para sempre, sem assinatura.', cPath: 'Paintiano → Menu ⌄ → Paintiano Pro → Tenho uma chave',
+        cFor: 'Um presente para ti', cForN: '{to}, um presente para ti', c1: 'Paintiano Pro', c2: '+ 12 meses de IA', cTag: 'Música que pinta. Para sempre, sem assinatura.', cPath: 'Paintiano → Menu ⌄ → Paintiano Pro → Tenho uma chave',
         shareTx: 'Um presente para ti: Paintiano Pro + 12 meses de IA. Chave: {k} · paintiano.app', key: 'Chave' },
-  ja: { btn: 'ギフトとして購入', h: 'ギフト', s: 'Pro はずっと + AI 12 か月。AI の 1 年はギフトを開いた日から。', to: '贈る相手（名前）', toPh: 'ママ', toPre: '', toPost: 'へのギフト', toHint: 'カードに載せたい形で名前を書いてください。', mail: '相手のメール（任意）', mailPh: 'name@…',
+  ja: { btn: 'ギフトとして購入', h: 'ギフト', s: 'Pro はずっと + AI 12 か月。AI の 1 年はギフトを開いた日から。', to: '贈る相手（名前）', toPh: 'ママ', mail: '相手のメール（任意）', mailPh: 'name@…',
         noteS: 'ギフトカードが届きます。送る、印刷する、好きな方法で贈ってください。', noteW: 'キー付きのギフトカードがメールで届きます。送る、印刷する、好きな方法で贈ってください。', go: '贈る · {p}',
         okH: 'ギフトの準備ができました', okS: 'カードを送るか保存してください。キーはアプリでも paintiano.app でも使えます。', mailed: '相手にもメールで送りました。', send: '送る', save: '画像を保存', copy: 'キーをコピー', copied: 'コピーしました',
         webH: 'ありがとうございます！', webS: 'キー付きのギフトカードがメールで届きます。', back: '戻る',
-        cFor: 'あなたへのギフト', cForN: '{to}へのギフト', c1: 'Paintiano Pro', c2: '+ AI 12 か月', cTag: '絵を描く音楽。ずっと使えて、サブスクなし。', cPath: 'Paintiano → メニュー ⌄ → Paintiano Pro → キーを持っています',
+        cFor: 'あなたへのギフト', cForN: '{to} さん、あなたへのギフト', c1: 'Paintiano Pro', c2: '+ AI 12 か月', cTag: '絵を描く音楽。ずっと使えて、サブスクなし。', cPath: 'Paintiano → メニュー ⌄ → Paintiano Pro → キーを持っています',
         shareTx: 'あなたへのギフト：Paintiano Pro + AI 12 か月。キー：{k} · paintiano.app', key: 'キー' },
-  zh: { btn: '作为礼物购买', h: '礼物', s: 'Pro 永久 + 12 个月 AI。AI 的一年从对方打开礼物时开始。', to: '送给（名字）', toPh: '妈妈', toPre: '送给', toPost: '的礼物', toHint: '按卡片上要显示的样子填写名字。', mail: '对方邮箱（可选）', mailPh: 'name@…',
+  zh: { btn: '作为礼物购买', h: '礼物', s: 'Pro 永久 + 12 个月 AI。AI 的一年从对方打开礼物时开始。', to: '送给（名字）', toPh: '妈妈', mail: '对方邮箱（可选）', mailPh: 'name@…',
         noteS: '你会收到礼物卡片：发送、打印，或用任何方式送出。', noteW: '带密钥的礼物卡片会发到你的邮箱：发送、打印，或用任何方式送出。', go: '赠送 · {p}',
         okH: '礼物已准备好', okS: '发送卡片或保存。密钥在 App 和 paintiano.app 上都能用。', mailed: '我们也已发到对方邮箱。', send: '发送', save: '保存图片', copy: '复制密钥', copied: '已复制',
         webH: '谢谢！', webS: '带密钥的礼物卡片正发往你的邮箱。', back: '返回',
-        cFor: '送给你的礼物', cForN: '送给{to}的礼物', c1: 'Paintiano Pro', c2: '+ 12 个月 AI', cTag: '会画画的音乐。永久拥有，无需订阅。', cPath: 'Paintiano → 菜单 ⌄ → Paintiano Pro → 我有密钥',
+        cFor: '送给你的礼物', cForN: '{to}，送给你的礼物', c1: 'Paintiano Pro', c2: '+ 12 个月 AI', cTag: '会画画的音乐。永久拥有，无需订阅。', cPath: 'Paintiano → 菜单 ⌄ → Paintiano Pro → 我有密钥',
         shareTx: '送给你的礼物：Paintiano Pro + 12 个月 AI。密钥：{k} · paintiano.app', key: '密钥' },
-  zhTW: { btn: '作為禮物購買', h: '禮物', s: 'Pro 永久 + 12 個月 AI。AI 的一年從對方打開禮物時開始。', to: '送給（名字）', toPh: '媽媽', toPre: '送給', toPost: '的禮物', toHint: '按卡片上要顯示的樣子填寫名字。', mail: '對方信箱（選填）', mailPh: 'name@…',
+  zhTW: { btn: '作為禮物購買', h: '禮物', s: 'Pro 永久 + 12 個月 AI。AI 的一年從對方打開禮物時開始。', to: '送給（名字）', toPh: '媽媽', mail: '對方信箱（選填）', mailPh: 'name@…',
         noteS: '你會收到禮物卡片：傳送、列印，或用任何方式送出。', noteW: '附金鑰的禮物卡片會寄到你的信箱：傳送、列印，或用任何方式送出。', go: '贈送 · {p}',
         okH: '禮物已準備好', okS: '傳送卡片或儲存。金鑰在 App 和 paintiano.app 上都能用。', mailed: '我們也已寄到對方信箱。', send: '傳送', save: '儲存圖片', copy: '複製金鑰', copied: '已複製',
         webH: '謝謝！', webS: '附金鑰的禮物卡片正寄往你的信箱。', back: '返回',
-        cFor: '送給你的禮物', cForN: '送給{to}的禮物', c1: 'Paintiano Pro', c2: '+ 12 個月 AI', cTag: '會畫畫的音樂。永久擁有，無需訂閱。', cPath: 'Paintiano → 選單 ⌄ → Paintiano Pro → 我有金鑰',
+        cFor: '送給你的禮物', cForN: '{to}，送給你的禮物', c1: 'Paintiano Pro', c2: '+ 12 個月 AI', cTag: '會畫畫的音樂。永久擁有，無需訂閱。', cPath: 'Paintiano → 選單 ⌄ → Paintiano Pro → 我有金鑰',
         shareTx: '送給你的禮物：Paintiano Pro + 12 個月 AI。金鑰：{k} · paintiano.app', key: '金鑰' },
 };
 const _GF_LANG = { EN: 'en', SK: 'sk', DE: 'de', FR: 'fr', ES: 'es', PT: 'pt', ja: 'ja', zh: 'zh', zhTW: 'zhTW' };
@@ -31591,12 +31591,8 @@ function ProPaywall({ t, reason, proStatus, onClose, onActivated, openCheckout, 
           {view === 'gift' && (<>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}><span style={{ fontSize: 30, lineHeight: 1 }}>🎁</span><span style={{ font: '600 32px/1 ' + serif, color: '#f0d78a' }}>{gfT(GL, 'h')}</span></div>
             <p style={{ margin: '12px 0 4px', fontSize: 14.5, lineHeight: 1.45, color: 'rgba(242,238,232,.86)' }}>{gfT(GL, 's')}</p>
-            <div style={Object.assign({}, inp, { display: 'flex', alignItems: 'baseline', gap: 6, marginTop: 16, padding: '12px 14px' })}>
-              {gfT(GL, 'toPre') ? <span style={{ font: 'italic 500 19px/1.2 ' + serif, color: '#ffd07a', whiteSpace: 'nowrap' }}>{gfT(GL, 'toPre')}</span> : null}
-              <input type="text" value={gTo} maxLength={40} autoComplete="off" placeholder={gfT(GL, 'toPh')} onChange={(e) => setGTo(e.target.value)} style={{ flex: 1, minWidth: 0, border: 'none', outline: 'none', background: 'transparent', color: '#f2eee8', fontSize: 17, fontFamily: 'inherit', padding: 0 }} />
-              {gfT(GL, 'toPost') ? <span style={{ font: 'italic 500 19px/1.2 ' + serif, color: '#ffd07a', whiteSpace: 'nowrap' }}>{gfT(GL, 'toPost')}</span> : null}
-            </div>
-            <p style={{ margin: '7px 2px 0', fontSize: 12, color: 'rgba(242,238,232,.5)' }}>{gfT(GL, 'toHint')}</p>
+            <label style={lab}>{gfT(GL, 'to')}</label>
+            <input type="text" value={gTo} maxLength={40} autoComplete="off" placeholder={gfT(GL, 'toPh')} onChange={(e) => setGTo(e.target.value)} style={inp} />
             <p style={{ margin: '9px 0 18px', fontSize: 12.5, lineHeight: 1.4, color: 'rgba(242,238,232,.55)' }}>{gfT(GL, PF_STORE ? 'noteS' : 'noteW')}</p>
             {buyMsg ? <p style={{ margin: '0 0 10px', fontSize: 12.5, color: '#f0b48a', textAlign: 'center' }}>{buyMsg}</p> : null}
             <button type="button" disabled={buyBusy || !gMailOk} onClick={buyGift} style={Object.assign({}, btnGold, { height: 54, fontSize: 17, borderRadius: 17, marginBottom: 4, opacity: (buyBusy || !gMailOk) ? .55 : 1 })}>{gfT(GL, 'go', { p: gPrice }).replace(/\s·\s$/, '')}</button>
