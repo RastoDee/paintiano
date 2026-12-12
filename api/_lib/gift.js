@@ -120,7 +120,7 @@ export function giftEmail({ who, key, to, lang, amount, currency, orderId }) {
       <div style="font-size:14px;color:rgba(232,226,212,0.8);margin-top:8px;">${esc(t.tag)}</div>
       <div style="margin:20px 0 0;padding:18px 14px;border:1px solid rgba(255,208,122,0.6);border-radius:12px;background:rgba(201,168,76,0.08);text-align:center;">
         <div style="font-size:11px;font-weight:600;color:rgba(255,208,122,0.85);letter-spacing:0.16em;text-transform:uppercase;margin-bottom:8px;">${esc(t.key)}</div>
-        <div style="font-family:'SF Mono',Menlo,Consolas,monospace;font-size:22px;font-weight:700;color:#ffd07a;letter-spacing:0.05em;">${safeKey}</div>
+        <div style="font-family:'SF Mono',Menlo,Consolas,monospace;font-size:20px;font-weight:700;color:#ffd07a;letter-spacing:0.03em;white-space:nowrap;">${safeKey}</div>
       </div>
     </div>
   </div>
