@@ -160,3 +160,7 @@ Then (his "Trochu ignoruješ popisy" + "Y"): What's New of 1.5.2 rewritten in ev
 the app, Klimt/Genesis fusions, ↻), the same text on Google Play (android/play/notes). 1.5.2 taken out of review, the text put in,
 sent again with build 897 (WAITING_FOR_REVIEW, AFTER_APPROVAL). Android 474 `[play-release] [vc:474]` in Google's review (replaces 466).
 RULE: every new build that goes to a store gets its What's New checked against what changed since the store's last version.
+
+12 Dec 2026 (his "Y tflights android a 1.5.3 build app store"): version 1.5.3 (PF_APP_VER, iOS MARKETING_VERSION, Android
+versionName). Brings the "e.g. Mama" hint of the gift window and the composer discs in Settings. TestFlight + Android internal +
+App Store Connect 1.5.3 with the new build; submitting for review only on his "Odošli" with an approved What's New.
