@@ -1,7 +1,3 @@
-Nouveautés de la 1.5.2
-• Cadeau : offre Pro + 12 mois d’IA avec une carte et sa clé.
-• Ensemble : envoie à un ami un morceau avec ton peintre. Il ajoute le sien et vous peignez un seul tableau, tour après tour. Avec les images, c’est pareil, avec des compositeurs.
-• Nouveau Partage : vidéo, story et Ensemble tout en haut.
-• Les liens Paintiano s’ouvrent directement dans l’app.
-• Les Fusions avec Klimt et Genèse peignent plus proprement.
-• Quand une nouvelle version sort, ↻ apparaît en haut.
+Nouveautés de la 1.5.3
+• Réglages : les compositeurs ont des disques au lieu des initiales, comme dans Style.
+• Cadeau : une indication plus claire dans le champ Pour.

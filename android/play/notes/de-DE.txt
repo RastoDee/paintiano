@@ -1,7 +1,3 @@
-Neu in 1.5.2
-• Geschenk: Kauf Pro + 12 Monate KI für jemand anderen und schick die Karte mit dem Schlüssel.
-• Zusammen: Schick einem Freund ein Stück mit deinem Maler. Er fügt seinen hinzu, und ihr malt ein Bild zusammen, Runde für Runde. Mit Bildern geht es genauso, mit Komponisten.
-• Neues Teilen: Video, Story und Zusammen ganz oben.
-• Paintiano-Links öffnen sich direkt in der App.
-• Fusionen mit Klimt und Genese malen jetzt sauberer.
-• Gibt es eine neue Version, erscheint oben ↻.
+Neu in 1.5.3
+• Einstellungen: Die Komponisten haben statt Initialen Platten, genau wie im Look.
+• Geschenk: ein klarerer Hinweis im Feld Für.
