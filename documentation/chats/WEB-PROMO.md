@@ -52,6 +52,7 @@ Names, lists and the plan itself are not in this repo.
 ## 4. Decisions (his rules as they stand)
 
 **Landing**
+- The gift strip (12 Dec 2026, his pick "A"): one strip under the Free and Pro tiers on the landing (`#gift`, keys `gift_t`, `gift_s`, `gift_b`) and the same strip in every language block of `public/pricing.html`. The button opens `/play?upgrade=gift` (the app's gift window, Appka). Web only: hidden when `window.__PF_NATIVE` is set. The price on the pricing page comes from Paddle (`.px-gift`).
 - One continuous strip: no snapping to screens, no black space between parts. One painting per screen, like the app.
 - Nothing on the landing moves without sound. The button says "▶ Pusti hudbu" until the music starts; after that it is the
   sound off / on switch, and with the sound off the paintings keep painting in silence.
