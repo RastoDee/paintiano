@@ -1218,7 +1218,7 @@ const _pfRoomIR = (ctx, secs, pre) => {
 };
 // the organ's notes: fetched and decoded once, kept for every piano after (also the offline ones)
 const ORG_BASE = '/organ/';
-const VIB_GAIN = 2.2;
+const VIB_GAIN = 2.5;
 const ORG_NOTES = ['C2','D#2','F#2','A2','C3','D#3','F#3','A3','C4','D#4','F#4','A4','C5','D#5','F#5','A5','C6','D#6','F#6','A6','C7'];
 // the vibraphone (his "pridať ten vibrafón ako 5. inštrument"): a real one too, VCSL CC0, soft mallets, two strengths, 11 notes
 const VIB_BASE = '/vibes/';
@@ -1233,9 +1233,11 @@ const _pfInstLoad = (inst) => inst === 'organ' ? _pfOrgan() : inst === 'vibes' ?
 // the colour, the room and the echo from a place on the surface
 const _pfSndLook = (s) => { const t = Math.max(0, -s.x), w = 0.75 * s.y;
   return { lp: 18000 * Math.pow(2400 / 18000, t), hp: 20 + 120 * t * t, vib: 0.06 * Math.max(0, (t - 0.4) / 0.6), shelf: 7 * Math.max(0, s.x),
-    wet: w, secs: 1.5 + 4.5 * s.y,   // at most 6 s (the Hall that was heard on his iPhone); 6.9 s with the most echo was too much for it pre: 0.01 + 0.03 * s.y, ew: 0.25 * s.e, fb: 0.15 + 0.17 * s.e,   // the most echo is lower than at first (his words: it need not go so far, the phone could not keep up)
+    // the room at most 6 s (the Hall that was heard on his iPhone; 6.9 s with the most echo was too much for it); the most echo lower
+    // than at first (his words: it need not go so far, the phone could not keep up)
+    wet: w, secs: 1.5 + 4.5 * s.y, pre: 0.01 + 0.03 * s.y, ew: 0.25 * s.e, fb: 0.15 + 0.17 * s.e,
     // a room takes the dry sound down (equal power), a closed colour takes the top away: level them to the plain piano
-    trim: Math.pow(1 / Math.max(0.2, Math.cos(w * Math.PI / 2)), 0.6) * (1 + 0.45 * Math.pow(s.y, 1.5)) * (1 - 0.08 * Math.sqrt(t)) }; };
+    trim: Math.pow(1 / Math.max(0.2, Math.cos(w * Math.PI / 2)), 0.6) * (1 - 0.08 * Math.sqrt(t)) }; };
 // the chain of a sound: where the piano's samplers play into (inp), what else it plays (extra: the other instrument's voices, given the
 // note's own length without the piano's tail); piano:false = the samplers are silent; apply = move to another place without a rebuild
 function _pfSoundChain(s, out){
@@ -1267,12 +1269,12 @@ function _pfSoundChain(s, out){
   C.apply = (q, now, done) => { const L = _pfSndLook(_pfSndClamp(q)), r = (p, v) => { try { now ? (p.value = v) : p.rampTo(v, 0.06); } catch(_) {} };
     route(L);
     r(lp.frequency, L.lp); r(hp.frequency, L.hp); r(vb.depth, L.vib); r(shelf.gain, L.shelf); r(dlg.gain, Math.sin(L.ew * Math.PI / 2)); r(dl.feedback, L.fb);
-    r(dry.gain, Math.cos(L.wet * Math.PI / 2)); r(wg.gain, Math.sin(L.wet * Math.PI / 2)); r(trim.gain, L.trim * C.lvl);
+    r(dry.gain, Math.cos(L.wet * Math.PI / 2)); r(wg.gain, Math.sin(L.wet * Math.PI / 2)); r(trim.gain, L.trim * C.lvl * (1 - (C.roomLvl == null ? 0.12 : C.roomLvl) * Math.min(1, q.y || 0)));
     // a new impulse only when the finger is up and the room changed enough to hear (never while it moves)
     if (now || room < 0) setRoom(L.secs, L.pre);
     else if (done && Math.abs(L.secs - room) > 0.3) { clearTimeout(roomT); roomT = setTimeout(() => setRoom(L.secs, L.pre), 30); } };
   C.lvl = 1;
-  if (s.inst === 'ep') { C.piano = false; C.lvl = 1.07;
+  if (s.inst === 'ep') { C.piano = false; C.lvl = 1.07; C.roomLvl = 0.15;
     const ch = keep(new Tone.Chorus({ frequency:0.7, delayTime:2.5, depth:0.4, wet:0.35 })); ch.connect(gin); ch.start();
     const tr = keep(new Tone.Tremolo({ frequency:4.2, depth:0.35, spread:180 })); tr.connect(ch); tr.start();
     const g = keep(new Tone.Gain(1.2)); g.connect(tr); const gb = keep(new Tone.Gain(0.3)); gb.connect(tr);
@@ -1281,7 +1283,7 @@ function _pfSoundChain(s, out){
     const bell = keep(new Tone.PolySynth(Tone.FMSynth, { harmonicity:7, modulationIndex:1.5, envelope:{ attack:0.001, decay:0.25, sustain:0, release:0.2 }, modulationEnvelope:{ attack:0.001, decay:0.1, sustain:0, release:0.1 } })); bell.maxPolyphony = 32; bell.connect(gb);
     C.extra = (note, midi, dur, time, gain) => { ep.triggerAttackRelease(note, Math.max(0.1, dur + 0.3), time, gain); bell.triggerAttackRelease(note, 0.2, time, gain * 0.8); };
     C.release = (t) => { try { ep.releaseAll(t); bell.releaseAll(t); } catch(_) {} }; }
-  else if (s.inst === 'synth') { C.piano = false; C.lvl = 0.93;
+  else if (s.inst === 'synth') { C.piano = false; C.lvl = 0.93; C.roomLvl = 0.3;   // held notes fill a big room more than the piano's falling ones
     const ch = keep(new Tone.Chorus({ frequency:0.5, delayTime:3, depth:0.5, wet:0.4 })); ch.connect(gin); ch.start();
     const g = keep(new Tone.Gain(0.4)); g.connect(ch);
     const sy = keep(new Tone.PolySynth(Tone.MonoSynth, { oscillator:{ type:'fatsawtooth', count:2, spread:14 }, filter:{ Q:1.5, type:'lowpass', rolloff:-24 },
@@ -1289,7 +1291,7 @@ function _pfSoundChain(s, out){
     C.extra = (note, midi, dur, time, gain) => { sy.triggerAttackRelease(note, Math.max(0.1, dur), time, gain); };
     C.release = (t) => { try { sy.releaseAll(t); } catch(_) {} }; }
   else if (s.inst === 'organ') { C.piano = false;
-    const g = keep(new Tone.Gain(3.0)); g.connect(gin); let org = null;
+    C.roomLvl = 0.4; const g = keep(new Tone.Gain(4.1)); g.connect(gin); let org = null;
     C.ready = _pfOrgan().then(bufs => { if (C.dead) return; org = keep(new Tone.Sampler({ urls:bufs, release:0.5 })); org.connect(g); }).catch(() => {});
     // a pipe sounds as long as the key is down, with the same strength for every touch
     C.extra = (note, midi, dur, time, gain) => { if (org) { try { org.triggerAttackRelease(note, Math.max(0.2, dur), time, 0.45); } catch(_) {} } };
