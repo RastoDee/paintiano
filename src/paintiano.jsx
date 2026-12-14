@@ -50834,7 +50834,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   // the songs' record opened: what was saved in Mine is read again, and the chip of what plays now is the one shown
   useEffect(()=>{ if(platSec!=='src') return; let c=false; myMusicList().then(l=>{ if(!c) setMyMusicSlots(l); }).catch(()=>{}); myImgList().then(l=>{ if(!c) setMyImgSlots(l); }).catch(()=>{});
     try{ const im=viewMode==='image' && !moodFromImg; const xi=im ? xmasImages.findIndex(i=>typeof SAMPLE_IMAGES!=='undefined' && SAMPLE_IMAGES[i] && imgNameRef.current===SAMPLE_IMAGES[i].t+'.jpg')>=0 : xmasPieces.includes(builtinPieceRef.current);
-      setPlatCat((im ? _loadedFromMyImgRef.current : _loadedFromMyMusicRef.current) ? 'mine' : (xi && pfXmasSeason()) ? 'xmas' : 'day'); }catch(_){}
+      setPlatCat((()=>{ try{ return localStorage.getItem('pf_plat_nest')==='1'; }catch(_){ return false; } })() ? 'root' : (im ? _loadedFromMyImgRef.current : _loadedFromMyMusicRef.current) ? 'mine' : (xi && pfXmasSeason()) ? 'xmas' : 'day'); }catch(_){}
     return ()=>{ c=true; }; },[platSec]);  // ••• : everything else, in one sheet ('src': Vytvor — the ways to make your own)
   const platHoldRef = useRef({tm:null, fired:false, x:0, y:0}); const platNmRef = useRef('');
   const _platOk = studioFs && !stLand && !studioLive && !composeMode && !micActive && !studioHome && _stHasArt && _stepAt(2);
@@ -56365,7 +56365,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                   </svg>
                   <div className="pf-plat-nm">
                     <b role="button" tabIndex={0} aria-label={_stT('pnlMore')} onClick={(e)=>{ e.stopPropagation(); if(platSec==='look') setPlatSec('src'); }}/>
-                    <small role="button" tabIndex={0} onClick={(e)=>{ e.stopPropagation(); setPlatSec(platSec==='look' ? 'src' : 'look'); }}>{platSec!=='look' && (<span className="bk">‹ {_stT(_img ? 'platC' : 'platP')}</span>)}{platSec==='pal' ? _stT('tnHold') : platSec==='snd' ? _stT('sxHold') : platSec==='src' ? (<span className="md"/>) : (<>{_stTt && (<span className="tt">{_stTt}</span>)}<span className="md"/></>)}</small>
+                    <small role="button" tabIndex={0} onClick={(e)=>{ e.stopPropagation(); if(platSec==='src' && platCat!=='root' && (()=>{ try{ return localStorage.getItem('pf_plat_nest')==='1'; }catch(_){ return false; } })()){ setPlatCat('root'); return; } setPlatSec(platSec==='look' ? 'src' : 'look'); }}>{platSec!=='look' && (<span className="bk">‹ {(platSec==='src' && platCat!=='root' && (()=>{ try{ return localStorage.getItem('pf_plat_nest')==='1'; }catch(_){ return false; } })()) ? tabs[_img ? 1 : 0].l : _stT(_img ? 'platC' : 'platP')}</span>)}{platSec==='pal' ? _stT('tnHold') : platSec==='snd' ? _stT('sxHold') : platSec==='src' ? (<span className="md"/>) : (<>{_stTt && (<span className="tt">{_stTt}</span>)}<span className="md"/></>)}</small>
                   </div>
                   <button type="button" className="pf-plat-more-b" aria-label={_stT('pnlMore')} onClick={(e)=>{ e.stopPropagation(); setPlatMore(true); }}>{_dots}</button>
                   {platRad && (<div className="pf-plat-rad" onClick={()=>setPlatRad(null)} onContextMenu={(e)=>e.preventDefault()}>
@@ -56385,14 +56385,21 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                 </div>
               </>);
               const _twoOn = (()=>{ try{ return localStorage.getItem('pf_plat_two')==='1'; }catch(_){ return false; } })();   // TEMPORARY (a drawing for his pick, 15 Dec): two arcs, no names over them
-              const _covB = (c)=>(<button key={c.k} type="button" className={'pf-plat-cov'+(c.on?' on':'')+(c.u?'':' nu')+(c.mk?' mkr':'')} disabled={!!c.dis} data-nm={c.n[0]} data-sub={c.n[1]||''} style={c.u ? {backgroundImage:'url('+c.u+')'} : undefined} onClick={(e)=>{ const q=e.currentTarget.getBoundingClientRect(); if(Math.abs(q.left+q.width/2-window.innerWidth/2)>q.width*.5) return; c.go(); }}>{c.ai ? (<u aria-hidden="true">✦ AI</u>) : null}</button>);
+              const _covB = (c)=>(<button key={c.k} type="button" className={'pf-plat-cov'+(c.on?' on':'')+(c.rb?' mk':c.u?'':' nu')+(c.mk?' mkr':'')} disabled={!!c.dis} data-nm={c.n[0]} data-sub={c.n[1]||''} style={c.u ? {backgroundImage:'url('+c.u+')'} : undefined} onClick={(e)=>{ const q=e.currentTarget.getBoundingClientRect(); if(Math.abs(q.left+q.width/2-window.innerWidth/2)>q.width*.5) return; c.go(); }}>{c.ai ? (<u aria-hidden="true">✦ AI</u>) : null}{c.rb ? (<i aria-hidden="true">✦</i>) : null}</button>);
+              const _nestOn = (()=>{ try{ return localStorage.getItem('pf_plat_nest')==='1'; }catch(_){ return false; } })();   // TEMPORARY (a drawing for his pick, 15 Dec): the record first holds Dnes · Vianoce · Moje · Vytvor, a tap opens that one in its place
+              if(_nestOn && platSec==='src'){ const _d=_lib.filter(x=>_isD(x.i)), _x=_xmS ? _lib.filter(x=>_isX(x.i)) : [];
+                const _root=[{k:'gday', u:_d[0] ? _d[0].u : '', n:[_gDay, _stT('moreTmrw')], on:_d.some(x=>x.on), go:()=>setPlatCat('day')}]
+                  .concat(_xmS ? [{k:'gxm', u:_x[0] ? _x[0].u : '', n:[_gXm, _stT(_img ? 'xmasSI' : 'xmasS')], on:_x.some(x=>x.on), go:()=>setPlatCat('xmas')}] : [])
+                  .concat([{k:'gmine', u:_mineRecs[0] ? _mineRecs[0].u : '', n:[_gMine, _img ? _stT('miSub') : ''], on:_mineRecs.some(x=>x.on), go:()=>setPlatCat('mine')}, {k:'gmk', rb:true, u:'', n:[_gMk, _stT(_img ? 'platMkI' : 'platMkM')], go:()=>setPlatCat('make')}]);
+                const _in=(platCat==='make' ? _mkRecs : platCat==='mine' ? _mineRecs : platCat==='xmas' ? _grp(_x, _gXm) : platCat==='day' ? _grp(_d, _gDay) : _root);
+                return createPortal(<><style>{PLAT_CSS}</style><div className="pf-plat-srcw"><div className="pf-plat-songs" key={'n'+platCat}>{(platCat==='mine' && !_in.length) ? (<button type="button" className="pf-plat-cov nu" data-nm={_gMine} data-sub={_stT(_img ? 'mnSaveI' : 'mnSaveM')}/>) : null}{_in.map(_covB)}</div></div>{_platTail()}</>, trayEl); }
               if(_twoOn && platSec==='src'){ const _up=[].concat(_grp(_lib.filter(x=>_isD(x.i)), _gDay), _xmS ? _grp(_lib.filter(x=>_isX(x.i)), _gXm) : []), _dn=[].concat(_mkRecs, _mineRecs.map(x=>({...x})));
                 return createPortal(<><style>{PLAT_CSS}</style><div className="pf-plat-srcw"><div className="pf-plat-songs up">{_up.map(_covB)}</div><div className="pf-plat-songs dn">{_dn.map(_covB)}</div></div>{_platTail()}</>, trayEl); }
               const _srcEl = platSec==='src' ? (<div className="pf-plat-srcw">
                 {(<div className="pf-plat-chips">{[['day',_gDay]].concat(_xmS ? [['xmas',_gXm]] : [], [['mine',_gMine],['make',_gMk]]).map(c=>(<button key={c[0]} type="button" className={_cat===c[0] ? 'cur' : ''} onClick={()=>setPlatCat(c[0])}>{c[1]}</button>))}</div>)}
                 <div className="pf-plat-songs" key={_cat}>
                 {(_cat==='mine' && !_srcCovs.length) ? (<button type="button" className="pf-plat-cov nu" data-nm={_gMine} data-sub={_stT(_img ? 'mnSaveI' : 'mnSaveM')}/>) : null}
-                {_srcCovs.map(c=>(<button key={c.k} type="button" className={'pf-plat-cov'+(c.on?' on':'')+(c.u?'':' nu')+(c.mk?' mkr':'')} disabled={!!c.dis} data-nm={c.n[0]} data-sub={c.n[1]||''} style={c.u ? {backgroundImage:'url('+c.u+')'} : undefined} onClick={(e)=>{ const q=e.currentTarget.getBoundingClientRect(); if(Math.abs(q.left+q.width/2-window.innerWidth/2)>q.width*.5) return; c.go(); }}>{c.ai ? (<u aria-hidden="true">✦ AI</u>) : null}</button>))}
+                {_srcCovs.map(c=>(<button key={c.k} type="button" className={'pf-plat-cov'+(c.on?' on':'')+(c.rb?' mk':c.u?'':' nu')+(c.mk?' mkr':'')} disabled={!!c.dis} data-nm={c.n[0]} data-sub={c.n[1]||''} style={c.u ? {backgroundImage:'url('+c.u+')'} : undefined} onClick={(e)=>{ const q=e.currentTarget.getBoundingClientRect(); if(Math.abs(q.left+q.width/2-window.innerWidth/2)>q.width*.5) return; c.go(); }}>{c.ai ? (<u aria-hidden="true">✦ AI</u>) : null}{c.rb ? (<i aria-hidden="true">✦</i>) : null}</button>))}
               </div></div>) : null;
               return createPortal(<>
                 <style>{PLAT_CSS}</style>
