@@ -238,6 +238,11 @@ function _energyTint(r,g,b){
 // stay visually coherent under pastel.
 let _pastelOn = false;
 function _setPastelOn(b){ _pastelOn = !!b; }
+// The Tone pad's left-right (Dec 2026): how far the painters that push every colour to full saturation (Mondrian, Rothko,
+// Matisse, Kusama) hold back, so pastel on the pad is pastel in their painting too. 0 = saturated as always (Pure).
+let _softAmt = 0;
+function _setSoftAmt(a){ _softAmt = (typeof a==='number' && isFinite(a)) ? Math.max(0, Math.min(1, a)) : 0; }
+function _soften(raw, out){ if(!(_softAmt>0)) return out; const k=_softAmt; return [Math.round(out[0]+(raw[0]-out[0])*k), Math.round(out[1]+(raw[1]-out[1])*k), Math.round(out[2]+(raw[2]-out[2])*k)]; }
 function _pastelTint(r,g,b){
   if(!_pastelOn) return [Math.round(r),Math.round(g),Math.round(b)];
   const R=r/255, G=g/255, B=b/255;
@@ -984,7 +989,7 @@ function drawMondrian(ctx,bx,by,notes,gc,BW,BH){
     const mx=Math.max(r,g,bl,1), k=255/mx;       // stretch brightest channel to full
     let R=r*k, G=g*k, B=bl*k, m2=Math.max(R,G,B);
     const pull=(c)=>c===m2?c:c*0.72;             // deepen the non-dominant channels
-    return [Math.round(Math.min(255,pull(R))),Math.round(Math.min(255,pull(G))),Math.round(Math.min(255,pull(B)))];
+    return _soften([r,g,bl],[Math.round(Math.min(255,pull(R))),Math.round(Math.min(255,pull(G))),Math.round(Math.min(255,pull(B)))]);
   };
 
   if(!boogie){
@@ -1070,7 +1075,7 @@ function drawRothko(ctx,bx,by,notes,gc,BW,BH){
     const mx=Math.max(r,g,b,1), k=(255*boost)/mx;
     let R=r*k,G=g*k,B=b*k,m2=Math.max(R,G,B);
     const pull=(c)=>c===m2?c:c*0.7;
-    return [Math.min(255,pull(R)),Math.min(255,pull(G)),Math.min(255,pull(B))];
+    return _soften([r,g,b],[Math.min(255,pull(R)),Math.min(255,pull(G)),Math.min(255,pull(B))]);
   };
   const voiceCol=(i)=>{ const nt=sorted[((i%Math.max(1,n))+n)%Math.max(1,n)]||{m:60,v:80}; const[r,g,b]=gc(nt.m,nt.v); return [r,g,b]; };
 
@@ -1603,7 +1608,7 @@ function _mtR(a,b){ let s=((((a|0)*73)^((b|0)*113))^0x2f6b1d)>>>0; s^=s>>>16; s=
   const f=()=>{ s=(s+0x6D2B79F5)>>>0; let t=s; t=Math.imul(t^(t>>>15),t|1); t^=t+Math.imul(t^(t>>>7),t|61); return ((t^(t>>>14))>>>0)/4294967296; }; f(); return f; }
 function _mtHue(c){ const r=c[0]/255,g=c[1]/255,b=c[2]/255, mx=Math.max(r,g,b), mn=Math.min(r,g,b), d=mx-mn; if(d<1e-6) return 0; let h= mx===r ? ((g-b)/d)%6 : mx===g ? (b-r)/d+2 : (r-g)/d+4; h*=60; return h<0?h+360:h; }
 const _MT_PIG_H=_MT_PIG.map(_mtHue);
-const _mtPastel=(p)=> (typeof _pastelOn!=='undefined' && _pastelOn && p!==_MT_BLACK && p!==_MT_WHITE) ? p.map(v=>Math.round(v+(250-v)*0.38)) : p;
+const _mtPastel=(p)=>{ const k=(typeof _pastelOn!=='undefined' && _pastelOn) ? 1 : _softAmt; return (k>0 && p!==_MT_BLACK && p!==_MT_WHITE) ? p.map(v=>Math.round(v+(250-v)*0.38*k)) : p; };
 function _mtPigOf(rgb,isBW){
   if(isBW){ const l=Math.round(rgb[0]*0.3+rgb[1]*0.59+rgb[2]*0.11); return [l,l,l]; }
   const mx=Math.max(rgb[0],rgb[1],rgb[2]), mn=Math.min(rgb[0],rgb[1],rgb[2]);
@@ -2005,7 +2010,7 @@ function _matFlat(chords, idx, gc, isBW){
   if(isBW) return rgb;
   if(_pastelOn) return [Math.round(r),Math.round(g),Math.round(b)];
   const mx=Math.max(r,g,b,1), k=255/mx; let R=r*k,G=g*k,B=b*k; const m2=Math.max(R,G,B);
-  const pull=(ch)=>ch===m2?ch:ch*0.45; return [Math.round(pull(R)),Math.round(pull(G)),Math.round(pull(B))];
+  const pull=(ch)=>ch===m2?ch:ch*0.45; return _soften([r,g,b],[Math.round(pull(R)),Math.round(pull(G)),Math.round(pull(B))]);
 }
 function _matDraw(ctx, list, reveal, ss){
   list.sort((a,b)=>a.t-b.t || a.id-b.id);
@@ -4808,7 +4813,7 @@ function _pc2Paint(pick,ctx,CW,CH,chords,lim,gc,ss,mode){
 const _MNV_PRIM=[[214,38,34],[246,206,36],[28,74,164]], _MNV_WHITE=[246,243,236], _MNV_WHITE2=[236,232,222], _MNV_SEAM=[200,196,188], _MNV_GREYS=[[214,211,204],[176,173,168]], _MNV_BLACK=[26,24,26];
 function _mnvPrim(rgb){ const mx=Math.max(rgb[0],rgb[1],rgb[2]), mn=Math.min(rgb[0],rgb[1],rgb[2]), d=mx-mn; if(d<18) return 0; let h= mx===rgb[0]?((rgb[1]-rgb[2])/d)%6 : mx===rgb[1]?(rgb[2]-rgb[0])/d+2 : (rgb[0]-rgb[1])/d+4; h*=60; if(h<0) h+=360; return (h<35||h>=300)?0:(h<150)?1:2; }
 // a chord colour snapped to Mondrian's primaries (the piece decides the mix: warm pieces red and yellow, cold ones blue); grey steps in B&W, lightened in Pastel
-function _mdSnap(rgb,isBW){ const k=_mnvPrim(rgb); if(isBW) return [[70,70,70],[200,200,200],[120,120,120]][k]; const c=_MNV_PRIM[k]; return _pastelOn ? c.map(v=>Math.round(v+(255-v)*0.42)) : c.slice(); }
+function _mdSnap(rgb,isBW){ const k=_mnvPrim(rgb); if(isBW) return [[70,70,70],[200,200,200],[120,120,120]][k]; const c=_MNV_PRIM[k]; const q=_pastelOn ? 1 : _softAmt; return q>0 ? c.map(v=>Math.round(v+(255-v)*0.42*q)) : c.slice(); }
 // ── Mondrian B · Composition with Red, Yellow and Blue (1930) — the classic tableau: white,
 // a few thick black lines, the great plane in one primary, two small ones. The lines fall
 // where the piece's sections fall; the great plane is the climax, in its chord's primary.
@@ -4914,7 +4919,7 @@ function mondrianPhaseVictory(ctx,CW,CH,chords,lim,gc,sessionSeed,mode){
   const E=(t)=>{ const c=chords[clamp(Math.floor(t*cn),0,cn-1)]; return (c&&typeof c._E==='number')?c._E:0.5; };
   const sat=(c)=>{ const mx=Math.max(c[0],c[1],c[2]), mn=Math.min(c[0],c[1],c[2]); return mx?(mx-mn)/mx:0; };
   // the three colours: pure, softened in Pastel tone, grey steps in B&W
-  const PAL=_MNV_PRIM.map(c=> isBW ? (()=>{ const l=c[0]*0.299+c[1]*0.587+c[2]*0.114; return [l,l,l]; })() : (_pastelOn ? c.map(v=>v+(255-v)*0.42) : c));
+  const PAL=_MNV_PRIM.map(c=> isBW ? (()=>{ const l=c[0]*0.299+c[1]*0.587+c[2]*0.114; return [l,l,l]; })() : ((_pastelOn||_softAmt>0) ? c.map(v=>v+(255-v)*0.42*(_pastelOn?1:_softAmt)) : c));
   const reveal=Math.max(1,Math.min(cn,lim))/cn;
   const cols=Math.round(clamp(9+dens*5+(cn>300?1:0),9,15)), u=CW/cols, rows=Math.ceil(CH/u);
   // pack the lattice with planes in reading order: at each free cell a plane of 1–4 × 1–3 units, small ones most often
@@ -4962,7 +4967,7 @@ function drawMondrianOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, ph
     if(Math.max(r,g,bl)-Math.min(r,g,bl)<=6) return [Math.round(r),Math.round(g),Math.round(bl)];
     const mx=Math.max(r,g,bl,1),k=255/mx;let R=r*k,G=g*k,B=bl*k,m2=Math.max(R,G,B);
     const pull=c=>c===m2?c:c*0.72;
-    return [Math.round(Math.min(255,pull(R))),Math.round(Math.min(255,pull(G))),Math.round(Math.min(255,pull(B)))];
+    return _soften([r,g,bl],[Math.round(Math.min(255,pull(R))),Math.round(Math.min(255,pull(G))),Math.round(Math.min(255,pull(B)))]);
   };
   // For Mondrian, pick the MOST SATURATED single voice of a chord rather than
   // averaging (averaging spreads hues into a desaturated near-grey that reads as
@@ -9996,7 +10001,7 @@ function _hgHue(c){ const r=c[0]/255,g=c[1]/255,b=c[2]/255, mx=Math.max(r,g,b), 
 const _HG_PAL_H=_HG_PAL.map(_hgHue);
 const _hgLum=(c)=>(0.299*c[0]+0.587*c[1]+0.114*c[2])/255;
 const _hgSame=(a,b)=>!!(a&&b&&Math.abs(a[0]-b[0])<4&&Math.abs(a[1]-b[1])<4&&Math.abs(a[2]-b[2])<4);
-const _hgPastel=(p)=> (typeof _pastelOn!=='undefined' && _pastelOn && p!==_HG_BLK && p!==_HG_WHT) ? p.map(v=>Math.round(v+(250-v)*0.4)) : p;
+const _hgPastel=(p)=>{ const k=(typeof _pastelOn!=='undefined' && _pastelOn) ? 1 : _softAmt; return (k>0 && p!==_HG_BLK && p!==_HG_WHT) ? p.map(v=>Math.round(v+(250-v)*0.4*k)) : p; };
 function _hgPalOf(rgb,isBW){ if(isBW){ const l=Math.round(rgb[0]*0.3+rgb[1]*0.59+rgb[2]*0.11); return [l,l,l]; }
   const mx=Math.max(rgb[0],rgb[1],rgb[2]), mn=Math.min(rgb[0],rgb[1],rgb[2]); if(mx-mn<20) return mx>200?_HG_WHT:_hgPastel(_HG_PAL[2]);
   const h=_hgHue(rgb); let bi=0,bd=999; for(let i=0;i<_HG_PAL_H.length;i++){ const d=Math.abs(((_HG_PAL_H[i]-h)%360+540)%360-180); if(d<bd){ bd=d; bi=i; } } return _hgPastel(_HG_PAL[bi]); }
@@ -12523,7 +12528,7 @@ function kusamaPhaseB(ctx, CW, CH, chords, lim, gc, sessionSeed){
     const mx=Math.max(domR,domG,domB,1),k=255/mx;
     let R=domR*k,G=domG*k,B=domB*k,m2=Math.max(R,G,B);
     const pull=ch=>ch===m2?ch:ch*0.55;
-    fR=pull(R);fG=pull(G);fB=pull(B);
+    [fR,fG,fB]=_soften([domR,domG,domB],[pull(R),pull(G),pull(B)]);
   }
 
   // Ground: music decides light or dark. Bright piece → pale tinted cream;
