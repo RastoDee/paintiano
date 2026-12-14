@@ -35736,7 +35736,7 @@ const PLAT_CSS = `
 .pf-app-root .pf-strip-grid.pf-tray.pf-plat.pf-plat .pf-plat-srcw{order:1}
 .pf-plat-songs{display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;gap:12px;padding:14px calc(50% - 36px) 0;height:150px;box-sizing:border-box;align-items:flex-start}
 .pf-plat-songs::-webkit-scrollbar{display:none}
-.pf-plat-chips{position:absolute;top:6px;left:0;right:0;z-index:3;display:flex;justify-content:center;gap:8px;padding:0 10px;box-sizing:border-box}
+.pf-plat-chips{position:absolute;top:6px;left:0;right:0;z-index:3;display:flex;justify-content:safe center;gap:8px;padding:0 10px;box-sizing:border-box;overflow-x:auto;scrollbar-width:none}.pf-plat-chips::-webkit-scrollbar{display:none}.pf-plat-chips button{flex:none}
 .pf-plat-chips button{height:32px;padding:0 15px;border-radius:16px;background:rgba(20,16,28,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.16);color:rgba(242,238,232,.85);text-transform:uppercase;letter-spacing:.09em;font-family:inherit;font-size:12px;font-weight:800;line-height:1;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .pf-plat-chips button.cur{background:linear-gradient(135deg,#f0d78a,#c9a24a);color:#121018;border-color:transparent}
 .pf-plat-chips button:disabled{opacity:.45}
@@ -50837,7 +50837,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   const platHoldRef = useRef({tm:null, fired:false, x:0, y:0}); const platNmRef = useRef('');
   const _platOk = studioFs && !stLand && !studioLive && !composeMode && !micActive && !studioHome && _stHasArt && _stepAt(2);
   const _platShow = _platOk && !stQuiet && !showMode && !stShare && !recording && !demoReelOn && !pickMode && !showMoodMenu && !btlTab;
-  useEffect(()=>{ if(!_platShow || stChg) return; const tm=setTimeout(()=>{ setStChg(c=> c || 'paint'); }, 140); return ()=>clearTimeout(tm); },[_platShow, stChg]);
+  useEffect(()=>{ if(!_platShow || stChg==='paint') return; const tm=setTimeout(()=>{ setStChg('paint'); }, 140); return ()=>clearTimeout(tm); },[_platShow, stChg]);   // with a painting on, the record is what is open: never the old panel (a picture being read leaves it on Music for a moment)
   useEffect(()=>{ if(_platOk && !_platShow && stChg==='paint') setStChg(null); },[_platOk, _platShow, stChg]);
   useEffect(()=>{ if(!_platShow){ setPlatRad(null); setPlatMore(false); } },[_platShow]);
   // the arc: every face (palette, instrument) sits on the record's curve, the one in the middle the biggest; its name is said under the record
@@ -56345,11 +56345,13 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                 : (_img
                 ? PF_PICK_IMGS(lang).map((x,i)=>({k:'i'+i, i, u:'/studio/c'+i+'.webp', n:_srcNm(x.n), on:imgNameRef.current===((typeof SAMPLE_IMAGES!=='undefined' && SAMPLE_IMAGES[i]) ? SAMPLE_IMAGES[i].t+'.jpg' : '#'), go:_srcGo(()=>loadSampleImage(i))})).filter(x=>_cat==='xmas' ? xmasImages.includes(x.i) : (x.i<PF_CORE_IMGS && dayImages.includes(x.i)))
                 : PF_PICK_PIECES(lang).map((x,i)=>({k:'p'+i, i, u:'/studio/p'+i+'.webp', n:_srcNm(x.n), on:builtinPieceRef.current===i, go:_srcGo(()=>loadSampleMidi(i))})).filter(x=>_cat==='xmas' ? xmasPieces.includes(x.i) : (x.i<PF_CORE_PIECES && dayPieces.includes(x.i))));
+              const _ownR = (_img ? rows.image.find(r=>r.k==='image') : rows.music.find(r=>r.k==='music'));   // your own picture / piece, one tap away
               const _aiR = (_img ? rows.image.find(r=>r.k==='mfi') : rows.music.find(r=>r.k==='mood'));
-              const _chips = [['day', _stT(_img ? 'platCS' : 'platCK')]].concat(_xmS ? [['xmas', _stT('platCX')]] : []).concat([['mine', _stT('mine')]]);
+              const _chips = [['day', _stT('platCK')]].concat(_xmS ? [['xmas', _stT('platCX')]] : []).concat([['mine', _stT('mine')]]);
               const _srcEl = platSec==='src' ? (<div className="pf-plat-srcw">
                 <div className="pf-plat-chips">
                   {_chips.map(c=>(<button key={c[0]} type="button" className={_cat===c[0] ? 'cur' : ''} aria-pressed={_cat===c[0]} onClick={()=>setPlatCat(c[0])}>{c[1]}</button>))}
+                  {_ownR ? (<button type="button" disabled={!_ownR.ok} onClick={()=>{ if(!_ownR.ok) return; try{ if(playing && handlePauseClickRef.current) handlePauseClickRef.current(); }catch(_){} if(draftOwnerRef.current){ stashDraft(draftOwnerRef.current); draftOwnerRef.current=null; } const el=(_img ? refImage : refSound).current; if(el) el.click(); setPlatSec('look'); }}>{_ownR.t}</button>) : null}
                   {_aiR ? (<button type="button" disabled={!_aiR.ok} onClick={()=>{ if(_aiR.ok){ setPlatSec('look'); _aiR.go(); } }}>{'✦ '+(_img ? _stT('platCN') : 'AI')}</button>) : null}
                 </div>
                 <div className="pf-plat-songs" key={_cat}>
