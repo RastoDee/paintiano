@@ -1172,7 +1172,7 @@ const _pfSoundSet = (id) => { if (PF_SOUNDS.indexOf(id) < 0) return; _pfSound = 
   _pfSoundLive.forEach(p => { try { p.setSound(id); } catch(_) {} });
   try { window.posthog && window.posthog.capture('sound_pick', { sound: id }); } catch(_) {} };
 // the level of each sound against the plain piano (its output gain)
-const PF_SOUND_GAIN = { piano:1, hall:1.12, felt:1.45, lofi:1.25, echo:1.1, pad:1.08, ep:1, synth:1 };   // ep and synth are levelled in their own voices; Soft and Lo-fi
+const PF_SOUND_GAIN = { piano:1, hall:1.4, felt:1.45, lofi:1.25, echo:1.1, pad:1.08, ep:1, synth:1 };   // ep and synth are levelled in their own voices; Soft and Lo-fi
 // stay ~1 dB under the piano so that their peaks keep under full scale
 // a room: stereo noise falling off exponentially, darker as it fades (a one-pole low-pass that closes over the tail); seeded, so every
 // device builds the very same impulse
@@ -1181,7 +1181,7 @@ const _pfRoomIR = (ctx, secs, pre) => {
   const b = ctx.createBuffer(2, n, sr); let seed = 12345;
   const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x3fffffff - 1; };
   for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); let lp = 0;
-    for (let i = p0; i < n; i++) { const t = (i - p0) / sr, k = t / secs; const a = 0.85 - 0.75 * Math.min(1, k * 1.2);
+    for (let i = p0; i < n; i++) { const t = (i - p0) / sr, k = t / secs; const a = 0.9 - 0.5 * Math.min(1, k);
       lp += a * (rnd() - lp); d[i] = lp * Math.pow(0.001, k) * (1 - Math.exp(-t * 400)); } }
   return b;
 };
@@ -1202,7 +1202,7 @@ function _pfSoundChain(id, out){
   const room = (s, p, w, to) => { const r = _pfRoom(to || end, s, p, w); r.nodes.forEach(x => N.push(x)); return r.inp; };
   const F = (o) => keep(new Tone.Filter(o));
   const C = { inp:end, vel:1, tail:1, piano:true, extra:null, nodes:N };
-  if (id === 'hall') C.inp = room(4.2, 0.025, 0.32);
+  if (id === 'hall') C.inp = room(6.0, 0.035, 0.62);
   else if (id === 'felt') { const r = room(2.2, 0.01, 0.22); const lp = F({ type:'lowpass', frequency:1500, rolloff:-24, Q:0.5 }); lp.connect(r); C.inp = lp; C.vel = 0.62; C.tail = 1.3; }
   else if (id === 'lofi') { const r = room(2.0, 0.01, 0.25); const hp = F({ type:'highpass', frequency:140 }); hp.connect(r);
     const lp = F({ type:'lowpass', frequency:2600, rolloff:-24 }); lp.connect(hp); const vb = keep(new Tone.Vibrato({ frequency:0.55, depth:0.06 })); vb.connect(lp); C.inp = vb; C.vel = 0.75; }
