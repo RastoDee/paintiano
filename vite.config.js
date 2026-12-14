@@ -116,6 +116,16 @@ export default defineConfig({
             }
           },
           {
+            // the organ (Sound → Organ) is fetched only when it is picked, then kept for offline
+            urlPattern: /\/organ\/.*\.mp3$/,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'pf-organ',
+              expiration: { maxEntries: 30, maxAgeSeconds: 60 * 60 * 24 * 365 },
+              cacheableResponse: { statuses: [0, 200] }
+            }
+          },
+          {
             // the piano samples are precached from /salamander (see globPatterns); this keeps any other copy (an old
             // CDN address in a cached build) served from the cache once seen
             urlPattern: /salamander\/.*\.mp3$/,
