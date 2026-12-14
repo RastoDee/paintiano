@@ -3452,7 +3452,7 @@ const PLAT_CSS = `
 .pf-app-root .pf-strip-grid.pf-tray.pf-plat.pf-plat .pf-inspired-row .pf-sig[aria-pressed="true"]{background:linear-gradient(135deg,#f0d78a,#c9a24a)!important;color:#121018!important;border-color:transparent!important}
 .pf-app-root .pf-strip-grid.pf-tray.pf-plat.pf-plat .pf-art-grid,.pf-app-root .pf-strip-grid.pf-tray.pf-plat.pf-plat .pf-color-tabs,.pf-app-root .pf-strip-grid.pf-tray.pf-plat.pf-plat .pf-sx-g{display:flex!important;flex-wrap:nowrap!important;grid-template-columns:none!important;overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:x mandatory!important;scrollbar-width:none;gap:12px!important;padding:14px calc(50% - 36px) 0!important;scroll-padding:0!important;height:150px!important;box-sizing:border-box!important;align-items:flex-start!important;justify-content:flex-start!important;margin:0!important;background:none!important;border:0!important;-webkit-mask-image:none!important;mask-image:none!important}
 .pf-app-root .pf-strip-grid.pf-tray.pf-plat.pf-plat .pf-art-grid::-webkit-scrollbar,.pf-app-root .pf-strip-grid.pf-tray.pf-plat.pf-plat .pf-color-tabs::-webkit-scrollbar,.pf-app-root .pf-strip-grid.pf-tray.pf-plat.pf-plat .pf-sx-g::-webkit-scrollbar{display:none}
-.pf-app-root .pf-strip-grid.pf-tray.pf-plat.pf-plat .pf-art-grid>*,.pf-app-root .pf-strip-grid.pf-tray.pf-plat.pf-plat .pf-color-tabs>*,.pf-app-root .pf-strip-grid.pf-tray.pf-plat.pf-plat .pf-sx-g>*{flex:0 0 72px!important;width:72px!important;min-width:0!important;max-width:none!important;height:72px!important;min-height:0!important;margin:0!important;scroll-snap-align:center!important;translate:0 var(--py,0px);scale:var(--ps,1);transition:none!important;box-sizing:border-box!important}
+.pf-app-root .pf-strip-grid.pf-tray.pf-plat.pf-plat .pf-art-grid>*,.pf-app-root .pf-strip-grid.pf-tray.pf-plat.pf-plat .pf-color-tabs>*,.pf-app-root .pf-strip-grid.pf-tray.pf-plat.pf-plat .pf-sx-g>*{flex:0 0 72px!important;width:72px!important;min-width:0!important;max-width:none!important;height:72px!important;min-height:0!important;margin:0!important;scroll-snap-align:center!important;translate:var(--px,0px) var(--py,0px);scale:var(--ps,1);transition:none!important;box-sizing:border-box!important}
 .pf-app-root .pf-strip-grid.pf-tray.pf-plat.pf-plat .pf-try-mk{display:none!important}
 .pf-app-root .pf-strip-grid.pf-tray.pf-plat.pf-plat .pf-art-grid .pf-artist{border-radius:50%!important;clip-path:none!important;overflow:visible!important;padding:0!important;border:2px solid rgba(255,255,255,.18)!important;background:#1b1728!important;font-size:0!important;color:transparent!important;box-shadow:0 8px 22px rgba(0,0,0,.55)!important}
 .pf-app-root .pf-strip-grid.pf-tray.pf-plat.pf-plat .pf-art-grid .pf-artist .pf-sk-face{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;border-radius:50%!important;z-index:0!important;transform:none!important;border:0!important;margin:0!important;-webkit-clip-path:circle(50%);clip-path:circle(50%)}
@@ -3468,15 +3468,15 @@ const PLAT_CSS = `
 .pf-app-root .pf-strip-grid.pf-tray.pf-plat.pf-plat .pf-plat-sx .pf-sx{display:block;padding:0;margin:0;background:none;border:0}
 .pf-app-root .pf-strip-grid.pf-tray.pf-plat.pf-plat .pf-plat-sx .pf-sx-h,.pf-app-root .pf-strip-grid.pf-tray.pf-plat.pf-plat .pf-plat-sx .pf-sx-hint{display:none!important}
 .pf-app-root .pf-strip-grid.pf-tray.pf-plat.pf-plat .pf-sx-d{padding:0!important;background:none!important;border:0!important;display:block!important}
-.pf-app-root .pf-strip-grid.pf-tray.pf-plat.pf-plat .pf-sx-d>i{display:flex!important;width:100%!important;height:100%!important;border-radius:50%!important;border:2px solid rgba(255,255,255,.18)!important;box-sizing:border-box!important;box-shadow:0 8px 22px rgba(0,0,0,.55)}
+.pf-app-root .pf-strip-grid.pf-tray.pf-plat.pf-plat .pf-sx-d>i{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;height:100%!important;border-radius:50%!important;border:2px solid rgba(255,255,255,.18)!important;box-sizing:border-box!important;box-shadow:0 8px 22px rgba(0,0,0,.55)}
 .pf-app-root .pf-strip-grid.pf-tray.pf-plat.pf-plat .pf-sx-d.on>i{border:3px solid #e9c25a!important;box-shadow:0 0 0 2px rgba(0,0,0,.35),0 0 24px rgba(233,194,90,.5)!important}
 .pf-app-root .pf-strip-grid.pf-tray.pf-plat.pf-plat .pf-sx-d>span{display:none!important}
-.pf-app-root .pf-strip-grid.pf-tray.pf-plat.pf-plat .pf-sx-d>i{color:#fff!important;filter:saturate(1.5) brightness(1.35)}
+.pf-app-root .pf-strip-grid.pf-tray.pf-plat.pf-plat .pf-sx-d>i{color:#fff!important}
 .pf-app-root .pf-strip-grid.pf-tray.pf-plat.pf-plat .pf-sx-d>i>svg{width:34px!important;height:34px!important}
 .pf-app-root .pf-strip-grid.pf-tray.pf-plat.pf-plat .pf-plat-srcw{order:1}
 .pf-plat-songs{display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;gap:12px;padding:14px calc(50% - 36px) 0;height:150px;box-sizing:border-box;align-items:flex-start}
 .pf-plat-songs::-webkit-scrollbar{display:none}
-.pf-plat-cov{flex:0 0 72px;width:72px;height:72px;padding:0;margin:0;border-radius:50%;border:2px solid rgba(255,255,255,.18);background:#1b1728 center/cover no-repeat;box-shadow:0 8px 22px rgba(0,0,0,.55);scroll-snap-align:center;translate:0 var(--py,0px);scale:var(--ps,1);cursor:pointer;position:relative;box-sizing:border-box}
+.pf-plat-cov{flex:0 0 72px;width:72px;height:72px;padding:0;margin:0;border-radius:50%;border:2px solid rgba(255,255,255,.18);background:#1b1728 center/cover no-repeat;box-shadow:0 8px 22px rgba(0,0,0,.55);scroll-snap-align:center;translate:var(--px,0px) var(--py,0px);scale:var(--ps,1);cursor:pointer;position:relative;box-sizing:border-box}
 .pf-plat-cov::after{content:'';position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#0b0910;box-shadow:0 0 0 2px rgba(255,255,255,.18)}
 .pf-plat-cov.on{border:3px solid #e9c25a;box-shadow:0 0 0 2px rgba(0,0,0,.35),0 0 24px rgba(233,194,90,.5)}
 .pf-plat-cov.mk{background:conic-gradient(from 0deg,#ff5f6d,#ffc371,#f9f871,#6dd5a0,#4fa3ff,#a06bff,#ff5fa2,#ff5f6d);display:flex;align-items:center;justify-content:center}
@@ -18573,9 +18573,14 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     const lay=()=>{ raf=0; if(dead) return; const W=window.innerWidth, Rf=Math.min(W,460)*1.13-50; let cName='';
       const sec=tr.classList.contains('pf-plat-pal') ? 'pal' : tr.classList.contains('pf-plat-snd') ? 'snd' : tr.classList.contains('pf-plat-src') ? 'src' : 'look';
       let bestA=null; tr.querySelectorAll('.pf-art-grid, .pf-color-tabs, .pf-sx-g, .pf-plat-songs').forEach(row=>{ const rr=row.getBoundingClientRect(); if(!rr.width || !rr.height) return; const cx=rr.left+rr.width/2; let best=null, bd=1e9;
-        for(const k of row.children){ if(!k.offsetWidth) continue; const q=k.getBoundingClientRect(); const dx=(q.left+q.width/2)-cx, a=Math.min(Math.abs(dx), Rf*.96);
-          const dy=Rf-Math.sqrt(Rf*Rf-a*a), _d=Math.abs(dx)/84, sc=Math.max(.6, _d<=1 ? 1.2-.31*_d : .89-.17*(_d-1));
-          { const a1=dy.toFixed(1)+'px', a2=sc.toFixed(3); if(k.style.getPropertyValue('--py')!==a1) k.style.setProperty('--py', a1); if(k.style.getPropertyValue('--ps')!==a2) k.style.setProperty('--ps', a2); }
+        const _ro=row.getBoundingClientRect().left - (row.offsetParent ? row.offsetParent.getBoundingClientRect().left : 0);
+        for(const k of row.children){ if(!k.offsetWidth) continue;
+          // where its slot is (the layout, before any shift of ours): slots are 84 px apart; sizes 1.2 → 1 → .84 → .72 of 72 px, and each is moved so the gaps between neighbours stay the same (10 px)
+          const dx=(k.offsetParent===row ? k.offsetLeft : k.offsetLeft-_ro) + k.offsetWidth/2 - row.scrollLeft - row.clientWidth/2, d=Math.abs(dx)/84;
+          const SZ=[1.2,1,.84,.72,.64], F=[0]; for(let i=1;i<SZ.length;i++) F[i]=F[i-1]+36*SZ[i-1]+10+36*SZ[i];
+          const i0=Math.min(SZ.length-2, Math.floor(d)), fr=Math.min(1.5, d-i0), sc=SZ[i0]+(SZ[i0+1]-SZ[i0])*Math.min(1,fr), fx=F[i0]+(F[i0+1]-F[i0])*fr, px=(dx<0?-1:1)*(fx-Math.abs(dx)), a=Math.min(fx, Rf*.96);
+          const dy=Rf-Math.sqrt(Rf*Rf-a*a);
+          { const a1=dy.toFixed(1)+'px', a2=sc.toFixed(3), a3=px.toFixed(1)+'px'; if(k.style.getPropertyValue('--py')!==a1) k.style.setProperty('--py', a1); if(k.style.getPropertyValue('--ps')!==a2) k.style.setProperty('--ps', a2); if(k.style.getPropertyValue('--px')!==a3) k.style.setProperty('--px', a3); }
           if(Math.abs(dx)<bd){ bd=Math.abs(dx); best=k; } }
         if(best){ cName=nmOf(best); bestA=best; } });
       const nb=tr.querySelector('.pf-plat-nm b'); if(nb){ let txt=cName;
