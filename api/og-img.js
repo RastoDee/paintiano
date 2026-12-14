@@ -5,11 +5,12 @@
 import { ImageResponse } from '@vercel/og';
 import { PIECES, SHORT } from './_lib/og-names.js';
 
-export const config = { runtime: 'edge' };
 
 const h = (type, style, children, extra) => ({ type, props: { style, children, ...(extra || {}) } });
 
-export default async function handler(req) {
+// a Web handler in the Node runtime (the Edge build of @vercel/og sent an empty picture); the picture is made whole before it
+// is sent, so a failure falls back to the first painter's own card instead of an empty answer
+export async function GET(req) {
   const u = new URL(req.url), origin = u.origin;
   const piece = u.searchParams.get('piece');
   const cast = String(u.searchParams.get('a') || '').split(',').filter((k, i, A) => SHORT[k] && A.indexOf(k) === i).slice(0, 4);
@@ -31,7 +32,13 @@ export default async function handler(req) {
     h('div', { position: 'absolute', left: 70, top: 540, fontSize: 21, color: 'rgba(242,238,232,.9)', display: 'flex' }, 'paintiano.app  ·  every song has its own painting'),
     h('div', { position: 'absolute', left: 780, top: 30, width: W, height: H, borderRadius: 18, overflow: 'hidden', display: 'flex', boxShadow: '0 10px 40px rgba(0,0,0,.55)' }, slices),
   ]);
-  return new ImageResponse(el, { width: 1200, height: 630,
-    fonts: [{ name: 'Cormorant', data: serif, weight: 400, style: 'normal' }, { name: 'Outfit', data: sans, weight: 400, style: 'normal' }, { name: 'Outfit', data: bold, weight: 700, style: 'normal' }],
-    headers: { 'Cache-Control': 'public, max-age=86400, s-maxage=604800' } });
+  try {
+    const png = await new ImageResponse(el, { width: 1200, height: 630,
+      fonts: [{ name: 'Cormorant', data: serif, weight: 400, style: 'normal' }, { name: 'Outfit', data: sans, weight: 400, style: 'normal' }, { name: 'Outfit', data: bold, weight: 700, style: 'normal' }] }).arrayBuffer();
+    if (!png || png.byteLength < 1000) throw new Error('empty picture');
+    return new Response(png, { headers: { 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=86400, s-maxage=604800' } });
+  } catch (e) {
+    console.error('og-img', e && e.message);
+    return Response.redirect(`${origin}/og/${piece}-${cast[0]}.jpg`, 302);
+  }
 }
