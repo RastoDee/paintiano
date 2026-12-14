@@ -24090,8 +24090,9 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
               const _chips = [['day', _stT('platCK')]].concat(_xmS ? [['xmas', _stT('platCX')]] : []).concat([['mine', _stT('mine')]]);
               const _srcEl = platSec==='src' ? (<div className="pf-plat-srcw">
                 <div className="pf-plat-chips">
-                  {_chips.map(c=>(<button key={c[0]} type="button" className={_cat===c[0] ? 'cur' : ''} aria-pressed={_cat===c[0]} onClick={()=>setPlatCat(c[0])}>{c[1]}</button>))}
-                  {_ownR ? (<button type="button" disabled={!_ownR.ok} onClick={()=>{ if(!_ownR.ok) return; try{ if(playing && handlePauseClickRef.current) handlePauseClickRef.current(); }catch(_){} if(draftOwnerRef.current){ stashDraft(draftOwnerRef.current); draftOwnerRef.current=null; } const el=(_img ? refImage : refSound).current; if(el) el.click(); setPlatSec('look'); }}>{_ownR.t}</button>) : null}
+                  {_chips.filter(c=>c[0]!=='mine').map(c=>(<button key={c[0]} type="button" className={_cat===c[0] ? 'cur' : ''} aria-pressed={_cat===c[0]} onClick={()=>setPlatCat(c[0])}>{c[1]}</button>))}
+                  {_ownR ? (<button type="button" disabled={!_ownR.ok} onClick={()=>{ if(!_ownR.ok) return; try{ if(playing && handlePauseClickRef.current) handlePauseClickRef.current(); }catch(_){} if(draftOwnerRef.current){ stashDraft(draftOwnerRef.current); draftOwnerRef.current=null; } const el=(_img ? refImage : refSound).current; if(el) el.click(); setPlatSec('look'); }}>{_sent(_stripIcon(t('chooseFile')))}</button>) : null}
+                  <button type="button" className={_cat==='mine' ? 'cur' : ''} aria-pressed={_cat==='mine'} onClick={()=>setPlatCat('mine')}>{_stT('mine')}</button>
                   {_aiR ? (<button type="button" disabled={!_aiR.ok} onClick={()=>{ if(_aiR.ok){ setPlatSec('look'); _aiR.go(); } }}>{'✦ AI'}</button>) : null}
                 </div>
                 <div className="pf-plat-songs" key={_cat}>
