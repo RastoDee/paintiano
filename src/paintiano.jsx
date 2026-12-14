@@ -35736,6 +35736,7 @@ const PLAT_CSS = `
 .pf-app-root .pf-strip-grid.pf-tray.pf-plat.pf-plat .pf-plat-srcw{order:1}
 .pf-plat-songs{display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;gap:12px;padding:14px calc(50% - 36px) 0;height:150px;box-sizing:border-box;align-items:flex-start}
 .pf-plat-songs::-webkit-scrollbar{display:none}
+.pf-plat-songs.up{height:118px}.pf-plat-songs.dn{margin-top:-34px}.pf-plat-songs.dn .pf-plat-cov{flex-basis:60px;width:60px;height:60px}
 .pf-plat-chips{position:absolute;top:6px;left:0;right:0;z-index:3;display:flex;justify-content:safe center;gap:8px;padding:0 8px;box-sizing:border-box;overflow-x:auto;scrollbar-width:none}.pf-plat-chips::-webkit-scrollbar{display:none}.pf-plat-chips button{flex:none}
 .pf-plat-chips button{height:32px;padding:0 14px;border-radius:16px;background:rgba(20,16,28,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.16);color:rgba(242,238,232,.85);text-transform:uppercase;letter-spacing:.09em;font-family:inherit;font-size:12px;font-weight:800;line-height:1;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .pf-plat-chips button.cur{background:linear-gradient(135deg,#f0d78a,#c9a24a);color:#121018;border-color:transparent}
@@ -50843,7 +50844,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   useEffect(()=>{ if(!_platShow){ setPlatRad(null); setPlatMore(false); } },[_platShow]);
   // the arc: every face (palette, instrument) sits on the record's curve, the one in the middle the biggest; its name is said under the record
   // while the record turns, and the chosen one(s) once it stands. A hold on the name (or on the middle face, Solo or ✦) opens the circle
-  useEffect(()=>{ if(!(_platOk && stripOpen && trayEl)) return; const tr=trayEl; let raf=0, tm=0, lastS=0, dead=false; platNmRef.current='';
+  useEffect(()=>{ if(!(_platOk && stripOpen && trayEl)) return; const tr=trayEl; let raf=0, tm=0, lastS=0, dead=false, actRow=null; platNmRef.current='';
     const nmOf=(k)=>{ if(!k) return ''; if(k.dataset && k.dataset.nm){ const d=String(k.dataset.nm).replace(/^✎\s*/,''); return d.charAt(0).toUpperCase()+d.slice(1); } if(k.classList.contains('pf-sx-d')){ const sp=k.querySelector(':scope>span'); return sp ? sp.textContent : ''; }
       let t=''; k.childNodes.forEach(n=>{ if(n.nodeType===3) t+=n.textContent; }); t=t.trim(); if(!t) t=String(k.innerText||'').split('\n')[0].trim();
       return t ? t.toLowerCase().replace(/(^|[\s\-.])(\p{L})/gu, (m,a,b)=>a+b.toUpperCase()) : ''; };
@@ -50859,7 +50860,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
           const dy=Rf-Math.sqrt(Rf*Rf-a*a);
           { const a1=dy.toFixed(1)+'px', a2=sc.toFixed(3), a3=px.toFixed(1)+'px'; if(k.style.getPropertyValue('--py')!==a1) k.style.setProperty('--py', a1); if(k.style.getPropertyValue('--ps')!==a2) k.style.setProperty('--ps', a2); if(k.style.getPropertyValue('--px')!==a3) k.style.setProperty('--px', a3); }
           if(Math.abs(dx)<bd){ bd=Math.abs(dx); best=k; } }
-        if(best){ cName=nmOf(best); bestA=best; } });
+        if(best && (!cName || row===actRow)){ cName=nmOf(best); bestA=best; } });   // two rows (the songs' two arcs): the one last turned or tapped is the one named
       const nb=tr.querySelector('.pf-plat-nm b'); if(nb){ let txt=cName;
         if(sec==='look' && Date.now()-lastS>900 && bestA && (bestA.classList.contains('pf-artist-on') || bestA.hasAttribute('data-fu'))){ const on=[...tr.querySelectorAll('.pf-art-grid .pf-artist-on, .pf-art-grid [data-fu]')].filter(e=>e.getClientRects().length>0);
           if(on.length) txt=on.map(e=>[e.getBoundingClientRect().left, e]).sort((x,y)=>x[0]-y[0]).slice(0,4).map(x=>nmOf(x[1])).filter(Boolean).join(' + '); }
@@ -50867,7 +50868,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       const md=tr.querySelector('.pf-plat-nm .md'); if(md){ let m=''; if(sec==='src'){ m=(bestA && bestA.dataset.sub) || ''; } else if(sec==='look'){ const sg=tr.querySelector('.pf-tray-tg .pf-sig[aria-pressed="true"]'); const cu=tr.querySelector('.pf-tray-tg button.cur:not(.pf-sig)'); m=String(((sg && sg.getClientRects().length) ? sg : cu) ? ((sg && sg.getClientRects().length) ? sg : cu).textContent : '').replace(/🔒/g,'').trim(); }
         if(md.textContent!==m) md.textContent=m; md.style.display=m ? '' : 'none'; } };
     const go=()=>{ if(!raf) raf=requestAnimationFrame(lay); };
-    const onS=()=>{ lastS=Date.now(); go(); clearTimeout(tm); tm=setTimeout(()=>{ go(); setTimeout(go, 200); }, 950); };
+    const onS=(e)=>{ const st=e && e.target; if(st && st.classList && st.classList.contains('pf-plat-songs')) actRow=st; lastS=Date.now(); go(); clearTimeout(tm); tm=setTimeout(()=>{ go(); setTimeout(go, 200); }, 950); };
     const H=platHoldRef.current;
     const pd=(e)=>{ H.fired=false; const t=e.target; if(!t || !t.closest) return; const onNm=!!t.closest('.pf-plat-nm b'); let onC=false;
       if(!onNm && tr.classList.contains('pf-plat-look') && !tr.classList.contains('pf-fu')){ const f=t.closest('.pf-art-grid > *'); if(f){ const q=f.getBoundingClientRect(); onC=Math.abs(q.left+q.width/2-window.innerWidth/2)<q.width*.5; } }
@@ -50878,7 +50879,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     const pu=(e)=>{ if(H.tm){ clearTimeout(H.tm); H.tm=null; } if(H.dn && H.fired && e && e.type==='pointerup'){ const b=hv(e.clientX, e.clientY); if(b){ H.fired=false; b.click(); H.fired=true; setTimeout(()=>{ H.fired=false; }, 350); } } H.dn=false; };   // let go over one = that one
     const ck=(e)=>{ if(H.fired){ H.fired=false; e.stopPropagation(); e.preventDefault(); } };
     const cm=(e)=>{ const t=e.target; if(t && t.closest && t.closest('.pf-plat-nm')) e.preventDefault(); };
-    const cc=(e)=>{ const t=e.target, k=t && t.closest && t.closest('.pf-color-tabs > *, .pf-sx-g > *, .pf-plat-songs > *'); if(!k) return; const row=k.parentNode, rr=row.getBoundingClientRect(), q=k.getBoundingClientRect(); try{ row.scrollTo({left: row.scrollLeft + (q.left+q.width/2) - (rr.left+rr.width/2), behavior:'smooth'}); }catch(_){} };   // a tap on a palette / instrument / song brings it to the middle
+    const cc=(e)=>{ const t=e.target, k=t && t.closest && t.closest('.pf-color-tabs > *, .pf-sx-g > *, .pf-plat-songs > *'); if(!k) return; const row=k.parentNode, rr=row.getBoundingClientRect(), q=k.getBoundingClientRect(); if(row.classList.contains('pf-plat-songs')){ actRow=row; go(); } try{ row.scrollTo({left: row.scrollLeft + (q.left+q.width/2) - (rr.left+rr.width/2), behavior:'smooth'}); }catch(_){} };   // a tap on a palette / instrument / song brings it to the middle
     tr.addEventListener('scroll', onS, true); tr.addEventListener('pointerdown', pd, true); tr.addEventListener('pointermove', pm, true); tr.addEventListener('pointerup', pu, true); tr.addEventListener('pointercancel', pu, true); tr.addEventListener('click', ck, true); tr.addEventListener('click', cc); tr.addEventListener('contextmenu', cm, true);
     window.addEventListener('resize', go); let mo=null; try{ mo=new MutationObserver(go); mo.observe(tr, {subtree:true, childList:true, attributes:true, attributeFilter:['class','aria-pressed','style','data-fu']}); }catch(_){}
     go(); const t1=setTimeout(go, 300), t2=setTimeout(go, 900), iv=setInterval(()=>{ const nb=tr.querySelector('.pf-plat-nm b'); if(nb && !nb.textContent) go(); }, 600);
@@ -56353,16 +56354,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
               const _mineRecs = platSec!=='src' ? [] : ((_img ? myImgSlots : myMusicSlots) || []).filter(r=>r && !r.empty && r.blob).map(r=>({k:'m'+r.id, u:(typeof r.thumb==='string' && r.thumb) ? r.thumb : '', n:[r.name||_gMine, _gMine], on:(_img ? _loadedFromMyImgRef.current : _loadedFromMyMusicRef.current)===r.id, go:_srcGo(()=>{ if(_img) loadFromMyImg(r); else loadFromMyMusic(r); })}));
               const _cat = (platCat==='xmas' && !_xmS) ? 'day' : platCat;
               const _srcCovs = _cat==='make' ? _mkRecs : _cat==='mine' ? _mineRecs : _cat==='xmas' ? _grp(_lib.filter(x=>_isX(x.i)), _gXm) : _grp(_lib.filter(x=>_isD(x.i)), _gDay);   // his "2" (15 Dec): four names over the record, each its own short record
-              const _srcEl = platSec==='src' ? (<div className="pf-plat-srcw">
-                {(<div className="pf-plat-chips">{[['day',_gDay]].concat(_xmS ? [['xmas',_gXm]] : [], [['mine',_gMine],['make',_gMk]]).map(c=>(<button key={c[0]} type="button" className={_cat===c[0] ? 'cur' : ''} onClick={()=>setPlatCat(c[0])}>{c[1]}</button>))}</div>)}
-                <div className="pf-plat-songs" key={_cat}>
-                {(_cat==='mine' && !_srcCovs.length) ? (<button type="button" className="pf-plat-cov nu" data-nm={_gMine} data-sub={_stT(_img ? 'mnSaveI' : 'mnSaveM')}/>) : null}
-                {_srcCovs.map(c=>(<button key={c.k} type="button" className={'pf-plat-cov'+(c.on?' on':'')+(c.u?'':' nu')+(c.mk?' mkr':'')} disabled={!!c.dis} data-nm={c.n[0]} data-sub={c.n[1]||''} style={c.u ? {backgroundImage:'url('+c.u+')'} : undefined} onClick={(e)=>{ const q=e.currentTarget.getBoundingClientRect(); if(Math.abs(q.left+q.width/2-window.innerWidth/2)>q.width*.5) return; c.go(); }}>{c.ai ? (<u aria-hidden="true">✦ AI</u>) : null}</button>))}
-              </div></div>) : null;
-              return createPortal(<>
-                <style>{PLAT_CSS}</style>
-                {platSec==='snd' && (<div className="pf-plat-sx">{_sxPane}</div>)}
-                {_srcEl}
+              const _platTail = ()=>(<>
                 <div className="pf-pnl-head pf-plat-h">
                   <div className="pf-plat-disc" aria-hidden="true"/>
                   <svg className="pf-plat-rim" viewBox="0 0 390 80" aria-hidden="false">
@@ -56391,6 +56383,22 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                     </div>
                   </>)}
                 </div>
+              </>);
+              const _twoOn = (()=>{ try{ return localStorage.getItem('pf_plat_two')==='1'; }catch(_){ return false; } })();   // TEMPORARY (a drawing for his pick, 15 Dec): two arcs, no names over them
+              const _covB = (c)=>(<button key={c.k} type="button" className={'pf-plat-cov'+(c.on?' on':'')+(c.u?'':' nu')+(c.mk?' mkr':'')} disabled={!!c.dis} data-nm={c.n[0]} data-sub={c.n[1]||''} style={c.u ? {backgroundImage:'url('+c.u+')'} : undefined} onClick={(e)=>{ const q=e.currentTarget.getBoundingClientRect(); if(Math.abs(q.left+q.width/2-window.innerWidth/2)>q.width*.5) return; c.go(); }}>{c.ai ? (<u aria-hidden="true">✦ AI</u>) : null}</button>);
+              if(_twoOn && platSec==='src'){ const _up=[].concat(_grp(_lib.filter(x=>_isD(x.i)), _gDay), _xmS ? _grp(_lib.filter(x=>_isX(x.i)), _gXm) : []), _dn=[].concat(_mkRecs, _mineRecs.map(x=>({...x})));
+                return createPortal(<><style>{PLAT_CSS}</style><div className="pf-plat-srcw"><div className="pf-plat-songs up">{_up.map(_covB)}</div><div className="pf-plat-songs dn">{_dn.map(_covB)}</div></div>{_platTail()}</>, trayEl); }
+              const _srcEl = platSec==='src' ? (<div className="pf-plat-srcw">
+                {(<div className="pf-plat-chips">{[['day',_gDay]].concat(_xmS ? [['xmas',_gXm]] : [], [['mine',_gMine],['make',_gMk]]).map(c=>(<button key={c[0]} type="button" className={_cat===c[0] ? 'cur' : ''} onClick={()=>setPlatCat(c[0])}>{c[1]}</button>))}</div>)}
+                <div className="pf-plat-songs" key={_cat}>
+                {(_cat==='mine' && !_srcCovs.length) ? (<button type="button" className="pf-plat-cov nu" data-nm={_gMine} data-sub={_stT(_img ? 'mnSaveI' : 'mnSaveM')}/>) : null}
+                {_srcCovs.map(c=>(<button key={c.k} type="button" className={'pf-plat-cov'+(c.on?' on':'')+(c.u?'':' nu')+(c.mk?' mkr':'')} disabled={!!c.dis} data-nm={c.n[0]} data-sub={c.n[1]||''} style={c.u ? {backgroundImage:'url('+c.u+')'} : undefined} onClick={(e)=>{ const q=e.currentTarget.getBoundingClientRect(); if(Math.abs(q.left+q.width/2-window.innerWidth/2)>q.width*.5) return; c.go(); }}>{c.ai ? (<u aria-hidden="true">✦ AI</u>) : null}</button>))}
+              </div></div>) : null;
+              return createPortal(<>
+                <style>{PLAT_CSS}</style>
+                {platSec==='snd' && (<div className="pf-plat-sx">{_sxPane}</div>)}
+                {_srcEl}
+                {_platTail()}
               </>, trayEl); };
             if(_wantTray){ if(!(stripOpen && trayEl)) return null;   // a moment: the look tray is on its way
               if(_platOk){ return _platHead(); }
