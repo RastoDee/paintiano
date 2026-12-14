@@ -18600,7 +18600,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
           if(Math.abs(dx)<bd){ bd=Math.abs(dx); best=k; } }
         if(best){ cName=nmOf(best); bestA=best; } });
       const nb=tr.querySelector('.pf-plat-nm b'); if(nb){ let txt=cName;
-        if(sec==='look' && Date.now()-lastS>900 && bestA && (bestA.classList.contains('pf-artist-on') || bestA.hasAttribute('data-fu'))){ const on=[...tr.querySelectorAll('.pf-art-grid .pf-artist-on')].filter(e=>e.getClientRects().length>0);
+        if(sec==='look' && Date.now()-lastS>900 && bestA && (bestA.classList.contains('pf-artist-on') || bestA.hasAttribute('data-fu'))){ const on=[...tr.querySelectorAll('.pf-art-grid .pf-artist-on, .pf-art-grid [data-fu]')].filter(e=>e.getClientRects().length>0);
           if(on.length) txt=on.map(e=>[e.getBoundingClientRect().left, e]).sort((x,y)=>x[0]-y[0]).slice(0,4).map(x=>nmOf(x[1])).filter(Boolean).join(' + '); }
         if(txt) platNmRef.current=txt; else txt=platNmRef.current||''; if(nb.textContent!==txt){ nb.textContent=txt; nb.className = txt.length>36 ? 'xxs' : txt.length>26 ? 'xs' : txt.length>17 ? 'sm' : ''; } }
       const md=tr.querySelector('.pf-plat-nm .md'); if(md){ let m=''; if(sec==='src'){ m=(bestA && bestA.dataset.sub) || ''; } else if(sec==='look'){ const sg=tr.querySelector('.pf-tray-tg .pf-sig[aria-pressed="true"]'); const cu=tr.querySelector('.pf-tray-tg button.cur:not(.pf-sig)'); m=String(((sg && sg.getClientRects().length) ? sg : cu) ? ((sg && sg.getClientRects().length) ? sg : cu).textContent : '').replace(/🔒/g,'').trim(); }
