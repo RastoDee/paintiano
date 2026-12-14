@@ -35747,7 +35747,7 @@ const PLAT_CSS = `
 .pf-plat-cov.mk{background:conic-gradient(from 0deg,#ff5f6d,#ffc371,#f9f871,#6dd5a0,#4fa3ff,#a06bff,#ff5fa2,#ff5f6d);display:flex;align-items:center;justify-content:center}
 .pf-plat-cov.mk::after{width:34px;height:34px;margin:-17px 0 0 -17px;background:#120f19;box-shadow:none}
 .pf-plat-cov.mk i{position:relative;z-index:1;font-style:normal;font-size:20px;color:#efc865}
-.pf-plat-cov.mkr{display:flex;align-items:center;justify-content:center;color:#fff}.pf-plat-cov.mkr::after{display:none}.pf-plat-cov.mkr i{display:flex;font-style:normal}.pf-plat-cov.mkr i svg{width:30px;height:30px}.pf-plat-cov.mkr.ai{border:3px solid #e9c25a;box-shadow:0 0 0 2px rgba(0,0,0,.35),0 0 22px rgba(233,194,90,.45)}.pf-plat-cov.mkr:disabled{opacity:.45}
+.pf-plat-cov.mkr::after{display:none}.pf-plat-cov.mkr:disabled{opacity:.5}.pf-plat-cov u{position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);padding:3px 8px;border-radius:10px;background:linear-gradient(135deg,#f0d78a,#c9a24a);color:#121018;font-size:10px;font-weight:800;letter-spacing:.06em;text-decoration:none;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.5)}
 .pf-plat-disc{position:absolute;left:calc(50% - min(100vw,460px)*1.13);top:84px;width:calc(min(100vw,460px)*2.26);height:calc(min(100vw,460px)*2.26);border-radius:50%;z-index:-1;pointer-events:none;
   background:radial-gradient(circle,#0b0910 0 7%,transparent 7.2%),repeating-radial-gradient(circle,rgba(255,255,255,.03) 0 1px,transparent 1px 4px),radial-gradient(circle,#15111c 40%,#0e0b14 100%);
   box-shadow:0 -1.5px 0 rgba(233,194,90,.6),0 -20px 44px rgba(0,0,0,.5)}
@@ -50855,7 +50855,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
           // where its slot is (the layout, before any shift of ours): slots are 84 px apart; sizes 1.2 → 1 → .84 → .72 of 72 px, and each is moved so the gaps between neighbours stay the same (10 px)
           const dx=(k.offsetParent===row ? k.offsetLeft : k.offsetLeft-_ro) + k.offsetWidth/2 - row.scrollLeft - row.clientWidth/2, d=Math.abs(dx)/84;
           const SZ=[1.2,1,.84,.72,.64], F=[0]; for(let i=1;i<SZ.length;i++) F[i]=F[i-1]+36*SZ[i-1]+10+36*SZ[i];
-          const i0=Math.min(SZ.length-2, Math.floor(d)), fr=Math.min(1.5, d-i0), sc=SZ[i0]+(SZ[i0+1]-SZ[i0])*Math.min(1,fr), fx=F[i0]+(F[i0+1]-F[i0])*fr, px=(dx<0?-1:1)*(fx-Math.abs(dx)), a=Math.min(fx, Rf*.96);
+          const i0=Math.min(SZ.length-2, Math.floor(d)), fr=d-i0, sc=SZ[i0]+(SZ[i0+1]-SZ[i0])*Math.min(1,fr), fx=F[i0]+(F[i0+1]-F[i0])*fr, px=(dx<0?-1:1)*(fx-Math.abs(dx)), a=Math.min(fx, Rf*.96);
           const dy=Rf-Math.sqrt(Rf*Rf-a*a);
           { const a1=dy.toFixed(1)+'px', a2=sc.toFixed(3), a3=px.toFixed(1)+'px'; if(k.style.getPropertyValue('--py')!==a1) k.style.setProperty('--py', a1); if(k.style.getPropertyValue('--ps')!==a2) k.style.setProperty('--ps', a2); if(k.style.getPropertyValue('--px')!==a3) k.style.setProperty('--px', a3); }
           if(Math.abs(dx)<bd){ bd=Math.abs(dx); best=k; } }
@@ -56339,25 +56339,22 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
               // How do you feel?, Your piece), then today's covers (in season the carols too), as the Studio's picker has them; a tap plays it
               const _srcGo = (fn)=>()=>{ if(micPainting) stopMicPainting(); if(micListening) stopMicListening(); setComposeMode(false); if(draftOwnerRef.current){ stashDraft(draftOwnerRef.current); draftOwnerRef.current=null; } fn(); setForceSetup(false); setPlatSec('look'); };
               const _srcNm = (x)=>{ const a=String(x||'').split(' — '); return [a[0], a.slice(1).join(' — ')]; };
-              const _xmS = pfXmasSeason(), _cat = (platCat==='xmas' && !_xmS) ? 'day' : platCat;
-              const _mine = (_img ? myImgSlots : myMusicSlots) || [];
-              const _srcCovs = platSec!=='src' ? [] : _cat==='mine'
-                ? _mine.filter(r=>r && !r.empty && r.blob).map(r=>({k:'m'+r.id, u:(typeof r.thumb==='string' && r.thumb) ? r.thumb : '', n:[r.name||_stT('mine'), ''], on:(_img ? _loadedFromMyImgRef.current : _loadedFromMyMusicRef.current)===r.id, go:_srcGo(()=>{ if(_img) loadFromMyImg(r); else loadFromMyMusic(r); })}))
-                : (_img
-                ? PF_PICK_IMGS(lang).map((x,i)=>({k:'i'+i, i, u:'/studio/c'+i+'.webp', n:_srcNm(x.n), on:imgNameRef.current===((typeof SAMPLE_IMAGES!=='undefined' && SAMPLE_IMAGES[i]) ? SAMPLE_IMAGES[i].t+'.jpg' : '#'), go:_srcGo(()=>loadSampleImage(i))})).filter(x=>_cat==='xmas' ? xmasImages.includes(x.i) : (x.i<PF_CORE_IMGS && dayImages.includes(x.i)))
-                : PF_PICK_PIECES(lang).map((x,i)=>({k:'p'+i, i, u:'/studio/p'+i+'.webp', n:_srcNm(x.n), on:builtinPieceRef.current===i, go:_srcGo(()=>loadSampleMidi(i))})).filter(x=>_cat==='xmas' ? xmasPieces.includes(x.i) : (x.i<PF_CORE_PIECES && dayPieces.includes(x.i))));
+              // one record, no chips: the ways to make your own first (the pictures of today's tiles, round; the AI ones wear a ✦ AI label), then today's three,
+              // through the season the carols, then what was saved in Mine. The small line under the name says which part you are in.
+              const _xmS = pfXmasSeason();
               const _own = ()=>{ try{ if(playing && handlePauseClickRef.current) handlePauseClickRef.current(); }catch(_){} if(draftOwnerRef.current){ stashDraft(draftOwnerRef.current); draftOwnerRef.current=null; } const el=(_img ? refImage : refSound).current; if(el) el.click(); setPlatSec('look'); };   // the phone's own chooser, straight away (a tap, so iOS lets it open)
-              // Vytvor: every way to make your own is a record of its own (Choose a piece, ✦ How do you feel?, Compose, Mic; a picture: Choose a picture, ✦ Mood from image)
-              const _mkRecs = (rows[_img ? 'image' : 'music']||[]).map(r=>{ const own=(r.k==='music' || r.k==='image'), ai=(r.k==='mood' || r.k==='mfi'); return {k:r.k, ic:r.ic, g:r.g, ai, dis:!r.ok, nm:(ai ? '✦ ' : '')+(own ? _stT(_img ? 'platOI' : 'platOM') : String(r.t||''))+(r.lk ? ' 🔒' : ''), sub:own ? String(r.s||'').split(' — ')[0] : (r.s||''), go:own ? _own : ()=>{ setPlatSec('look'); r.go(); }}; });
-              const _chips = [['day', _stT('platCK')]].concat(_xmS ? [['xmas', _stT('platCX')]] : []).concat([['mine', _stT('mine')], ['make', _stT('platMk')]]);
+              const _gMk=_stT('platMk'), _gDay=_stT('platCK'), _gXm=_stT('platCX'), _gMine=_stT('mine');
+              const _mkRecs = platSec!=='src' ? [] : (rows[_img ? 'image' : 'music']||[]).filter(r=>r.p).map(r=>{ const own=(r.k==='music' || r.k==='image'), ai=(r.k==='mood' || r.k==='mfi'); return {k:'k'+r.k, mk:true, ai, dis:!r.ok, u:'/guide/'+r.p+'.webp', n:[(own ? _stT(_img ? 'platOI' : 'platOM') : String(r.t||''))+(r.lk ? ' 🔒' : ''), _gMk+' · '+(ai ? '✦ AI · ' : '')+(own ? String(r.s||'').split(' — ')[0] : (r.s||''))], go:own ? _own : ()=>{ setPlatSec('look'); r.go(); }}; });
+              const _lib = platSec!=='src' ? [] : (_img
+                ? PF_PICK_IMGS(lang).map((x,i)=>({k:'i'+i, i, u:'/studio/c'+i+'.webp', n:_srcNm(x.n), on:imgNameRef.current===((typeof SAMPLE_IMAGES!=='undefined' && SAMPLE_IMAGES[i]) ? SAMPLE_IMAGES[i].t+'.jpg' : '#'), go:_srcGo(()=>loadSampleImage(i))}))
+                : PF_PICK_PIECES(lang).map((x,i)=>({k:'p'+i, i, u:'/studio/p'+i+'.webp', n:_srcNm(x.n), on:builtinPieceRef.current===i, go:_srcGo(()=>loadSampleMidi(i))})));
+              const _isX = (i)=>(_img ? xmasImages : xmasPieces).includes(i), _isD = (i)=>i<(_img ? PF_CORE_IMGS : PF_CORE_PIECES) && (_img ? dayImages : dayPieces).includes(i) && !_isX(i);
+              const _grp = (l, g)=>l.map(x=>({...x, n:[x.n[0], g+(x.n[1] ? ' · '+x.n[1] : '')]}));
+              const _mineRecs = platSec!=='src' ? [] : ((_img ? myImgSlots : myMusicSlots) || []).filter(r=>r && !r.empty && r.blob).map(r=>({k:'m'+r.id, u:(typeof r.thumb==='string' && r.thumb) ? r.thumb : '', n:[r.name||_gMine, _gMine], on:(_img ? _loadedFromMyImgRef.current : _loadedFromMyMusicRef.current)===r.id, go:_srcGo(()=>{ if(_img) loadFromMyImg(r); else loadFromMyMusic(r); })}));
+              const _srcCovs = [].concat(_mkRecs, _grp(_lib.filter(x=>_isD(x.i)), _gDay), _xmS ? _grp(_lib.filter(x=>_isX(x.i)), _gXm) : [], _mineRecs);
               const _srcEl = platSec==='src' ? (<div className="pf-plat-srcw">
-                <div className="pf-plat-chips">
-                  {_chips.map(c=>(<button key={c[0]} type="button" className={_cat===c[0] ? 'cur' : ''} aria-pressed={_cat===c[0]} onClick={()=>setPlatCat(c[0])}>{c[1]}</button>))}
-                </div>
-                <div className="pf-plat-songs" key={_cat}>
-                {_cat==='make' ? _mkRecs.map(c=>(<button key={c.k} type="button" className={'pf-plat-cov mkr'+(c.ai?' ai':'')} disabled={c.dis} data-nm={c.nm} data-sub={c.sub} style={{background:'linear-gradient(135deg,'+c.g+')'}} onClick={(e)=>{ const k=e.currentTarget, q=k.getBoundingClientRect(); if(Math.abs(q.left+q.width/2-window.innerWidth/2)>q.width*.5) return; c.go(); }}><i aria-hidden="true">{c.ic}</i></button>)) : null}
-                {(_cat==='mine' && !_srcCovs.length) ? (<button type="button" className="pf-plat-cov nu" data-nm={_stT('mine')} data-sub={_stT(_img ? 'mnSaveI' : 'mnSaveM')}/>) : null}
-                {_cat!=='make' ? _srcCovs.map(c=>(<button key={c.k} type="button" className={'pf-plat-cov'+(c.on?' on':'')+(c.u?'':' nu')} data-nm={c.n[0]} data-sub={c.n[1]||''} style={c.u ? {backgroundImage:'url('+c.u+')'} : undefined} onClick={c.go}/>)) : null}
+                <div className="pf-plat-songs">
+                {_srcCovs.map(c=>(<button key={c.k} type="button" className={'pf-plat-cov'+(c.on?' on':'')+(c.u?'':' nu')+(c.mk?' mkr':'')} disabled={!!c.dis} data-nm={c.n[0]} data-sub={c.n[1]||''} style={c.u ? {backgroundImage:'url('+c.u+')'} : undefined} onClick={(e)=>{ const q=e.currentTarget.getBoundingClientRect(); if(Math.abs(q.left+q.width/2-window.innerWidth/2)>q.width*.5) return; c.go(); }}>{c.ai ? (<u aria-hidden="true">✦ AI</u>) : null}</button>))}
               </div></div>) : null;
               return createPortal(<>
                 <style>{PLAT_CSS}</style>
