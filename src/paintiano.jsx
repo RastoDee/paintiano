@@ -1234,7 +1234,7 @@ const RH_BASE = '/rhodes/';
 const RH_NOTES = ['F1','B1','E2','A2','D3','G3','B3','D4','F4','B4','E5','A5','D6','G6','C7'];
 const RH_GAIN = 0.32;
 const SY_GAIN = 0.133;   // the Moog synth
-const HM_GAIN = 0.33;    // the Hammond
+const HM_GAIN = 0.38;    // the Hammond
 const _pfRhodes = () => Promise.all([_pfSamples('rh2', RH_BASE, RH_NOTES, '-2'), _pfSamples('rh4', RH_BASE, RH_NOTES, '-4')]);
 const _pfInstLoad = (inst) => inst === 'organ' ? _pfOrgan() : inst === 'vibes' ? _pfVibes() : inst === 'ep' ? _pfRhodes() : null;
 // the colour, the room and the echo from a place on the surface
@@ -1313,12 +1313,14 @@ function _pfSoundChain(s, out){
     // a tonewheel organ (his "Y" 14 Dec 2026; no free recordings may be shipped, and a Hammond is electric sine waves from the start):
     // drawbars 16' 8' 5 1/3' full (one tone built on the octave below), the third-harmonic percussion, a slow Leslie (vibrato, tremolo
     // across the two sides) and a little drive
+    // his words on the iPhone (14 Dec 2026): "chrapčí" — the drive and the deep 16' rattled a phone's speaker: no drive, the 16'
+    // lower, the lows under 110 Hz cut (a phone cannot play them anyway)
     const lp = keep(new Tone.Filter({ type:'lowpass', frequency:5500 })); lp.connect(gin);
-    const tr = keep(new Tone.Tremolo({ frequency:0.8, depth:0.25, spread:120 })); tr.connect(lp); tr.start();
+    const hp0 = keep(new Tone.Filter({ type:'highpass', frequency:110 })); hp0.connect(lp);
+    const tr = keep(new Tone.Tremolo({ frequency:0.8, depth:0.25, spread:120 })); tr.connect(hp0); tr.start();
     const vi = keep(new Tone.Vibrato({ frequency:5.8, depth:0.06 })); vi.connect(tr);
-    const dr = keep(new Tone.Distortion({ distortion:0.15, wet:0.3 })); dr.connect(vi);
-    const g = keep(new Tone.Gain(HM_GAIN)); g.connect(dr);
-    const hm = keep(new Tone.PolySynth(Tone.Synth, { oscillator:{ type:'custom', partials:[1, 1, 1] }, envelope:{ attack:0.004, decay:0.1, sustain:1, release:0.05 } }));
+    const g = keep(new Tone.Gain(HM_GAIN)); g.connect(vi);
+    const hm = keep(new Tone.PolySynth(Tone.Synth, { oscillator:{ type:'custom', partials:[0.45, 1, 0.8] }, envelope:{ attack:0.004, decay:0.1, sustain:1, release:0.05 } }));
     hm.maxPolyphony = 24; hm.connect(g);
     const pc = keep(new Tone.PolySynth(Tone.Synth, { oscillator:{ type:'sine' }, envelope:{ attack:0.002, decay:0.25, sustain:0, release:0.05 } }));
     pc.maxPolyphony = 16; const pg = keep(new Tone.Gain(0.5)); pg.connect(g); pc.connect(pg);
