@@ -1,0 +1,4 @@
+Pipe organ (manual 3, open) from the Versilian Community Sample Library (VCSL),
+sampled by Simon Dalzell of Ivy Audio, redistributed by Versilian Studios LLC.
+Licence: CC0 1.0 Universal (public domain). https://github.com/sgossner/VCSL
+Here: 21 notes, cut to 8 s, MP3 128 kb/s, named one octave up (C4 = middle C).
