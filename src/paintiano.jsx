@@ -56346,14 +56346,12 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                 ? PF_PICK_IMGS(lang).map((x,i)=>({k:'i'+i, i, u:'/studio/c'+i+'.webp', n:_srcNm(x.n), on:imgNameRef.current===((typeof SAMPLE_IMAGES!=='undefined' && SAMPLE_IMAGES[i]) ? SAMPLE_IMAGES[i].t+'.jpg' : '#'), go:_srcGo(()=>loadSampleImage(i))})).filter(x=>_cat==='xmas' ? xmasImages.includes(x.i) : (x.i<PF_CORE_IMGS && dayImages.includes(x.i)))
                 : PF_PICK_PIECES(lang).map((x,i)=>({k:'p'+i, i, u:'/studio/p'+i+'.webp', n:_srcNm(x.n), on:builtinPieceRef.current===i, go:_srcGo(()=>loadSampleMidi(i))})).filter(x=>_cat==='xmas' ? xmasPieces.includes(x.i) : (x.i<PF_CORE_PIECES && dayPieces.includes(x.i))));
               const _ownR = (_img ? rows.image.find(r=>r.k==='image') : rows.music.find(r=>r.k==='music'));   // your own picture / piece, one tap away
-              const _aiR = (_img ? rows.image.find(r=>r.k==='mfi') : rows.music.find(r=>r.k==='mood'));
               const _chips = [['day', _stT('platCK')]].concat(_xmS ? [['xmas', _stT('platCX')]] : []).concat([['mine', _stT('mine')]]);
               const _srcEl = platSec==='src' ? (<div className="pf-plat-srcw">
                 <div className="pf-plat-chips">
                   {_chips.filter(c=>c[0]!=='mine').map(c=>(<button key={c[0]} type="button" className={_cat===c[0] ? 'cur' : ''} aria-pressed={_cat===c[0]} onClick={()=>setPlatCat(c[0])}>{c[1]}</button>))}
                   {_ownR ? (<button type="button" disabled={!_ownR.ok} onClick={()=>{ if(!_ownR.ok) return; try{ if(playing && handlePauseClickRef.current) handlePauseClickRef.current(); }catch(_){} if(draftOwnerRef.current){ stashDraft(draftOwnerRef.current); draftOwnerRef.current=null; } const el=(_img ? refImage : refSound).current; if(el) el.click(); setPlatSec('look'); }}>{_sent(_stripIcon(t('chooseFile')))}</button>) : null}
                   <button type="button" className={_cat==='mine' ? 'cur' : ''} aria-pressed={_cat==='mine'} onClick={()=>setPlatCat('mine')}>{_stT('mine')}</button>
-                  {_aiR ? (<button type="button" disabled={!_aiR.ok} onClick={()=>{ if(_aiR.ok){ setPlatSec('look'); _aiR.go(); } }}>{'✦ AI'}</button>) : null}
                 </div>
                 <div className="pf-plat-songs" key={_cat}>
                 {_cat==='mine' ? (<button type="button" className="pf-plat-cov mk" data-nm={_stT('platMk')} data-sub={_stT(_img ? 'platMkI' : 'platMkM')} onClick={(e)=>{ const q=e.currentTarget.getBoundingClientRect(); setPlatRad({cy:q.top+q.height/2, mk:true}); }}><i aria-hidden="true">✦</i></button>) : null}
