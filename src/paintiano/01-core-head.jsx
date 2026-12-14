@@ -1166,10 +1166,10 @@ const _pfSteadyMiss = (late) => { if (_pfSteadyQ === false) return false; let n 
 // taken by every piano the app builds: the live one, the offline render of Audio / Story + sound and the video. The rooms are
 // convolution with an impulse made here (no file, no CDN, the same on every device); loudness is kept level with the plain piano.
 // The organ is a real pipe organ (VCSL, CC0: Versilian Studios, sampled by Simon Dalzell), 21 notes, fetched only when it is picked.
-const PF_INSTS = ['piano','ep','synth','organ','vibes'];
+const PF_INSTS = ['piano','ep','synth','hammond','organ','vibes'];
 const PF_SOUNDS = PF_INSTS;
 const PF_SND_KEY = 'pf_sound_v2';
-const PF_SND_DEF = { piano:{x:0,y:0,e:0}, ep:{x:0,y:0.33,e:0}, synth:{x:0,y:0.4,e:0.5}, organ:{x:0,y:0.67,e:0}, vibes:{x:0,y:0.35,e:0} };
+const PF_SND_DEF = { piano:{x:0,y:0,e:0}, ep:{x:0,y:0.33,e:0}, synth:{x:0,y:0.4,e:0.5}, hammond:{x:0,y:0.3,e:0}, organ:{x:0,y:0.67,e:0}, vibes:{x:0,y:0.35,e:0} };
 // the eight sounds of the first version, as places on the surface
 const PF_SND_V1 = { hall:['piano',{x:0,y:0.83,e:0}], felt:['piano',{x:-0.55,y:0.3,e:0}], lofi:['piano',{x:-1,y:0.27,e:0}],
   echo:['piano',{x:0,y:0.3,e:0.88}], pad:['piano',{x:0,y:0.5,e:0}], ep:['ep',null], synth:['synth',null] };
@@ -1184,7 +1184,7 @@ const _pfSoundLive = new Set();   // the pianos playing now (pfPiano adds itself
 const _pfSndAt = (inst) => _pfSnd.p[inst] || PF_SND_DEF[inst];
 // Free (14 Dec 2026, his word): Piano, E-piano and Synth in their own sound; the organ, the vibraphone and the fine-tuning are Pro.
 // A choice made in Pro stays stored: without Pro it plays as the plain piano / the instrument's own sound, and comes back with Pro.
-const PF_INST_PRO = ['organ','vibes'];
+const PF_INST_PRO = ['hammond','organ','vibes'];
 let _pfSndFree = false;
 const _pfSndCur = () => { const i = (_pfSndFree && PF_INST_PRO.indexOf(_pfSnd.inst) >= 0) ? 'piano' : _pfSnd.inst; return Object.assign({ inst:i }, _pfSndFree ? PF_SND_DEF[i] : _pfSndAt(i)); };
 const _pfSndSetFree = (b) => { b = !!b; if (b === _pfSndFree) return; _pfSndFree = b; const s = _pfSndCur(); _pfSoundLive.forEach(p => { try { p.setSound(s); } catch(_) {} }); };
@@ -1233,6 +1233,8 @@ const _pfVibes = () => Promise.all([_pfSamples('vib1', VIB_BASE, VIB_NOTES, '-v1
 const RH_BASE = '/rhodes/';
 const RH_NOTES = ['F1','B1','E2','A2','D3','G3','B3','D4','F4','B4','E5','A5','D6','G6','C7'];
 const RH_GAIN = 0.32;
+const SY_GAIN = 0.133;   // the Moog synth
+const HM_GAIN = 0.33;    // the Hammond
 const _pfRhodes = () => Promise.all([_pfSamples('rh2', RH_BASE, RH_NOTES, '-2'), _pfSamples('rh4', RH_BASE, RH_NOTES, '-4')]);
 const _pfInstLoad = (inst) => inst === 'organ' ? _pfOrgan() : inst === 'vibes' ? _pfVibes() : inst === 'ep' ? _pfRhodes() : null;
 // the colour, the room and the echo from a place on the surface
@@ -1293,13 +1295,36 @@ function _pfSoundChain(s, out){
     C.extra = (note, midi, dur, time, gain) => { if (!r2) return; const soft = gain < 0.55;
       try { (soft ? r2 : r4).triggerAttackRelease(note, Math.max(0.15, dur + 0.15), time, soft ? Math.min(1, gain * 1.05) : gain); } catch(_) {} };
     C.release = (t) => { try { r2 && r2.releaseAll(t); r4 && r4.releaseAll(t); } catch(_) {} }; }
-  else if (s.inst === 'synth') { C.piano = false; C.lvl = 0.93; C.roomLvl = 0.3;   // held notes fill a big room more than the piano's falling ones
-    const ch = keep(new Tone.Chorus({ frequency:0.5, delayTime:3, depth:0.5, wet:0.4 })); ch.connect(gin); ch.start();
-    const g = keep(new Tone.Gain(0.4)); g.connect(ch);
-    const sy = keep(new Tone.PolySynth(Tone.MonoSynth, { oscillator:{ type:'fatsawtooth', count:2, spread:14 }, filter:{ Q:1.5, type:'lowpass', rolloff:-24 },
-      envelope:{ attack:0.01, decay:1.2, sustain:0.45, release:1.4 }, filterEnvelope:{ attack:0.005, decay:0.9, sustain:0.25, release:1.2, baseFrequency:260, octaves:3.2 } })); sy.maxPolyphony = 32; sy.connect(g);
-    C.extra = (note, midi, dur, time, gain) => { sy.triggerAttackRelease(note, Math.max(0.1, dur), time, gain); };
-    C.release = (t) => { try { sy.releaseAll(t); } catch(_) {} }; }
+  else if (s.inst === 'synth') { C.piano = false; C.roomLvl = 0.3;   // held notes fill a big room more than the piano's falling ones
+    // a classic analog synth (his words 14 Dec 2026: "keby znel ako klasický analógový syntetizátor"; his pick: Moog; then "s 3 oscilátormi,
+    // ale tak, aby to bolo OK"): two detuned saws in one voice (one filter for both, so a phone keeps up) and a square an octave below, a resonant 24 dB low-pass that opens on each note, a little drive
+    const ch = keep(new Tone.Chorus({ frequency:0.5, delayTime:3.5, depth:0.7, wet:0.15 })); ch.connect(gin); ch.start();
+    const dr = keep(new Tone.Distortion({ distortion:0.25, wet:0.5 })); dr.connect(ch);
+    const g = keep(new Tone.Gain(SY_GAIN)); g.connect(dr);
+    const o = { filter:{ Q:5, type:'lowpass', rolloff:-24 }, envelope:{ attack:0.005, decay:0.6, sustain:0.6, release:0.35 },
+      filterEnvelope:{ attack:0.003, decay:0.35, sustain:0.25, release:0.4, baseFrequency:200, octaves:4.2 } };
+    const g1 = keep(new Tone.Gain(1.3)); g1.connect(g); const g2 = keep(new Tone.Gain(0.55)); g2.connect(g);
+    const sy = keep(new Tone.PolySynth(Tone.MonoSynth, Object.assign({ oscillator:{ type:'fatsawtooth', count:2, spread:12 } }, o))); sy.maxPolyphony = 16; sy.connect(g1);
+    const sb = keep(new Tone.PolySynth(Tone.MonoSynth, Object.assign({ oscillator:{ type:'square' }, detune:5 }, o))); sb.maxPolyphony = 16; sb.connect(g2);
+    C.extra = (note, midi, dur, time, gain) => { const d = Math.max(0.1, dur);
+      try { sy.triggerAttackRelease(note, d, time, gain); sb.triggerAttackRelease(Tone.Frequency(midi - 12, 'midi').toFrequency(), d, time, gain); } catch(_) {} };
+    C.release = (t) => { try { sy.releaseAll(t); sb.releaseAll(t); } catch(_) {} }; }
+  else if (s.inst === 'hammond') { C.piano = false; C.roomLvl = 0.3;
+    // a tonewheel organ (his "Y" 14 Dec 2026; no free recordings may be shipped, and a Hammond is electric sine waves from the start):
+    // drawbars 16' 8' 5 1/3' full (one tone built on the octave below), the third-harmonic percussion, a slow Leslie (vibrato, tremolo
+    // across the two sides) and a little drive
+    const lp = keep(new Tone.Filter({ type:'lowpass', frequency:5500 })); lp.connect(gin);
+    const tr = keep(new Tone.Tremolo({ frequency:0.8, depth:0.25, spread:120 })); tr.connect(lp); tr.start();
+    const vi = keep(new Tone.Vibrato({ frequency:5.8, depth:0.06 })); vi.connect(tr);
+    const dr = keep(new Tone.Distortion({ distortion:0.15, wet:0.3 })); dr.connect(vi);
+    const g = keep(new Tone.Gain(HM_GAIN)); g.connect(dr);
+    const hm = keep(new Tone.PolySynth(Tone.Synth, { oscillator:{ type:'custom', partials:[1, 1, 1] }, envelope:{ attack:0.004, decay:0.1, sustain:1, release:0.05 } }));
+    hm.maxPolyphony = 24; hm.connect(g);
+    const pc = keep(new Tone.PolySynth(Tone.Synth, { oscillator:{ type:'sine' }, envelope:{ attack:0.002, decay:0.25, sustain:0, release:0.05 } }));
+    pc.maxPolyphony = 16; const pg = keep(new Tone.Gain(0.5)); pg.connect(g); pc.connect(pg);
+    C.extra = (note, midi, dur, time, gain) => { const d = Math.max(0.12, dur), v = 0.55 + 0.45 * gain;
+      try { hm.triggerAttackRelease(Tone.Frequency(midi - 12, 'midi').toFrequency(), d, time, v); pc.triggerAttackRelease(Tone.Frequency(midi + 19, 'midi').toFrequency(), 0.2, time, v); } catch(_) {} };
+    C.release = (t) => { try { hm.releaseAll(t); pc.releaseAll(t); } catch(_) {} }; }
   else if (s.inst === 'organ') { C.piano = false;
     C.roomLvl = 0.4; const g = keep(new Tone.Gain(4.1)); g.connect(gin); let org = null;
     C.ready = _pfOrgan().then(bufs => { if (C.dead) return; org = keep(new Tone.Sampler({ urls:bufs, release:0.5 })); org.connect(g); }).catch(() => {});
