@@ -132,21 +132,6 @@ WebView has no `navigator.share`: the `android` branch polyfills it in `scripts/
 (system share sheet with an extra "Save to gallery" entry, 9 languages, files saved to Pictures/Movies/Music/Paintiano).
 The web and iOS never get `pfback`, so nothing changes there.
 
-**The Platter (Platňa, 14 Dec 2026, his "5", "Začni to robiť, prerob to celé v deve"):** on a phone in portrait, once the Studio
-has a painting, its controls lie on one turning record at the bottom (mockups: artifact XM5xn4tfA1Bd9CLzsMm3Gp, project files
-appka-ui/platna/v3/). It is the look tray itself, worn differently (`pf-plat` + `pf-plat-look|pal|snd` on `.pf-strip-grid.pf-tray`,
-CSS `PLAT_CSS` in 05-main, head `_platHead()` in the ✦ Change block): the same buttons, taps and holds as before. `_platOk` /
-`_platShow` decide when it shows; it opens by itself (stChg 'paint') and a tap beside the painting does not close it. The faces
-(palettes, instruments) are laid on the arc by an effect that writes `--py`/`--ps`; the big name under the record is the face in
-the middle while it turns, the chosen one(s) once it stands. Rim: Pre teba · Štúdio · Battle (Battle only when `_btlOn()`); the old
-top tabs, ⌄, and the bottom bar (♥, title, share) are off on the platter (♥ = two taps, share in the circle). Hold the name (or the
-middle face in Solo / ✦) = the circle: Maliari/Skladatelia, Paleta, Zvuk, Show (when the painting can be heard / seen), Zdieľať,
-Viac. ••• (top right) and Viac = one sheet with Music, Image, This painting and Mine · sound · clear · home. The line under the
-name (song · Signatúra/Sólo/Fúzia) tapped = today's Music / Image panel. Full screen (spread) lets the painting lie under the
-record; a second spread (quiet) hides the record. Landscape, Compose, Mic and the empty Studio keep the old UI. Naming rule (his):
-where a new name would be needed, use the one the app already has. Translations of the new words were left for after his test
-(SK + EN written, the rest filled plainly). Still to do after his test: the songs as a record (today the panel), Pre teba's own rim.
-
 ## 4. Decisions (his rules as they stand on 6 Dec 2026)
 
 Superseded rules are left out. When he decides something new, change the line here the same day.
