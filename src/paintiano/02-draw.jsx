@@ -241,6 +241,9 @@ function _setPastelOn(b){ _pastelOn = !!b; }
 // The Tone pad's left-right (Dec 2026): how far the painters that push every colour to full saturation (Mondrian, Rothko,
 // Matisse, Kusama) hold back, so pastel on the pad is pastel in their painting too. 0 = saturated as always (Pure).
 let _softAmt = 0;
+let _gcPureNow = false;   // while on, gc() (05-main _gcMake) gives the Pure colour: _picChord takes a chord's hue from it, so the tone moves only saturation and light
+function _rgbHsl(r,g,b){ r/=255; g/=255; b/=255; const mx=Math.max(r,g,b), mn=Math.min(r,g,b), l=(mx+mn)/2; let h=0, s=0; if(mx!==mn){ const d=mx-mn; s=l>0.5?d/(2-mx-mn):d/(mx+mn); h= mx===r ? (g-b)/d+(g<b?6:0) : mx===g ? (b-r)/d+2 : (r-g)/d+4; h/=6; } return [h,s,l]; }
+function _hslRgb(h,s,l){ if(s<=0){ const v=l*255; return [v,v,v]; } const q=l<0.5?l*(1+s):l+s-l*s, p=2*l-q; const f=(t)=>{ if(t<0)t+=1; if(t>1)t-=1; return t<1/6?p+(q-p)*6*t : t<1/2?q : t<2/3?p+(q-p)*(2/3-t)*6 : p; }; return [f(h+1/3)*255, f(h)*255, f(h-1/3)*255]; }
 function _setSoftAmt(a){ _softAmt = (typeof a==='number' && isFinite(a)) ? Math.max(0, Math.min(1, a)) : 0; }
 function _soften(raw, out){ if(!(_softAmt>0)) return out; const k=_softAmt; return [Math.round(out[0]+(raw[0]-out[0])*k), Math.round(out[1]+(raw[1]-out[1])*k), Math.round(out[2]+(raw[2]-out[2])*k)]; }
 function _pastelTint(r,g,b){
@@ -1627,8 +1630,9 @@ function _mtStats(chords,gc,isBW,a,b){ const cnt=new Map(), key=new Map(); const
 // the paper that stands out most against another (hue apart, or light against dark)
 function _mtFar(list,against){ let best=list[0], bs=-1; for(const p of list){ const dh=Math.abs(((_mtHue(p)-_mtHue(against))%360+540)%360-180)/180; const dl=Math.abs(_mtLum(p)-_mtLum(against)); const s=dh*0.6+dl*1.1; if(s>bs){ bs=s; best=p; } } return best; }
 // the most used deep paper of the piece (a ground for white shapes); ultramarine when the piece has none
-function _mtDeep(st,isBW){ if(isBW) return [64,64,70]; for(const p of st){ if(p!==_MT_BLACK && _mtLum(p)<0.5 && Math.max(...p)-Math.min(...p)>60) return p; } return _mtPastel(_MT_PIG[5]); }
-function _mtBright(st,isBW){ if(isBW) return [236,234,226]; for(const p of st){ if(_mtLum(p)>0.55 && p!==_MT_WHITE) return p; } return _mtPastel(_MT_PIG[0]); }
+function _mtDeep(st,isBW){ if(isBW) return [64,64,70]; for(const p of st){ const q=_mtRaw(p); if(p!==_MT_BLACK && _mtLum(q)<0.5 && Math.max(...q)-Math.min(...q)>60) return p; } return _mtPastel(_MT_PIG[5]); }   // judged by the paper before the pastel tone lightened it
+function _mtRaw(p){ const k=((typeof _pastelOn!=='undefined' && _pastelOn) ? 1 : _softAmt)*0.38; if(!(k>0) || p===_MT_BLACK || p===_MT_WHITE) return p; return p.map(v=>Math.max(0,(v-250*k)/(1-k))); }
+function _mtBright(st,isBW){ if(isBW) return [236,234,226]; for(const p of st){ if(_mtLum(_mtRaw(p))>0.55 && p!==_MT_WHITE) return p; } return _mtPastel(_MT_PIG[0]); }
 // the next paper on the list that is not one of these
 function _mtOther(st,not,isBW){ for(const p of st){ if(!not.some(q=>_mtSame(p,q))) return p; }
   const pool=isBW?[[40,40,44],[120,120,120],[200,200,196]]:[_MT_PIG[8],_MT_PIG[4],_MT_PIG[2],_MT_PIG[5],_MT_PIG[0],_MT_PIG[3],_MT_PIG[1],_MT_BLACK].map(_mtPastel); for(const p of pool){ if(!not.some(q=>_mtSame(p,q))) return p; } return pool[0]; }
@@ -1831,7 +1835,7 @@ function matisseVence(ctx,CW,CH,chords,lim,gc,sessionSeed,mode){
   const ss=sessionSeed|0, isBW=mode==='bw', cn=chords.length, D=Math.min(CW,CH), reveal=_matReveal(chords,lim);
   const A=_kd2Analyze(chords,gc,mode), X=_hear(chords,A), st=_mtStats(chords,gc,isBW,0,cn);
   const stone=isBW?[236,234,228]:[240,236,226], ground=_mtDeep(st,isBW); const leaf=isBW?[230,230,224]:(()=>{ const b=_mtBright(st,false); return _mtLum(b)>0.55?b:_mtPastel(_MT_PIG[0]); })();
-  const blade=isBW?[120,120,118]:(()=>{ for(const p of st){ if(!_mtSame(p,ground)&&!_mtSame(p,leaf)&&p!==_MT_WHITE&&_mtLum(p)<0.6) return p; } return _mtPastel(_MT_PIG[8]); })();
+  const blade=isBW?[120,120,118]:(()=>{ for(const p of st){ if(!_mtSame(p,ground)&&!_mtSame(p,leaf)&&p!==_MT_WHITE&&_mtLum(_mtRaw(p))<0.6) return p; } return _mtPastel(_MT_PIG[8]); })();
   const lead=isBW?'rgba(40,40,44,0.9)':'rgba(46,40,44,0.92)', leadW=Math.max(1,D*0.0025);
   /* the piece's own windows: how many lancets (the two wide ones of the apse to the narrow row of the nave), how their heads step, which leaf is cut, whether the blades stand */
   const pr=_seedRnd(55900,_mrPieceKey(chords),0,0); pr(); const nPick=[2,3,3,4,5][Math.floor(pr()*5)%5], stepK=Math.floor(pr()*4)%4, leafKind=['lobed','lobed','feuille','algae'][Math.floor(pr()*4)%4], bladesOn=pr()<0.7, stepH=0.05+0.07*pr();
@@ -1842,7 +1846,7 @@ function matisseVence(ctx,CW,CH,chords,lim,gc,sessionSeed,mode){
   const L=[]; for(let j=0;j<n;j++){ const x=mx+j*(lw+gw), lt=topOf(j); const a=Math.floor(j*cn/n), b=Math.floor((j+1)*cn/n); const h=_mtHearSpan(A,a,b); const r=_mtR(55100+j,ss);
     const gr=isBW?ground:(()=>{ const d=_mtDeep(_mtStats(chords,gc,isBW,a,b),isBW); return _mtLum(d)<0.5 && !_mtSame(d,blade) && !_mtSame(d,leaf) ? d : ground; })();   // the part's own deep glass
     const hd=(p,q)=>Math.abs(((_mtHue(p)-_mtHue(q))%360+540)%360-180), apart=(p)=>hd(p,gr)>=40||Math.abs(_mtLum(p)-_mtLum(gr))>=0.15;
-    const bl=isBW?blade:(apart(blade)?blade:(st.concat([_MT_PIG[8],_MT_PIG[5],_MT_PIG[9]].map(_mtPastel)).find(p=>!_mtSame(p,leaf)&&!_mtSame(p,_MT_WHITE)&&!_mtSame(p,_MT_BLACK)&&_mtLum(p)<0.65&&apart(p))||blade));   // the blades stand off the glass
+    const bl=isBW?blade:(apart(blade)?blade:(st.concat([_MT_PIG[8],_MT_PIG[5],_MT_PIG[9]].map(_mtPastel)).find(p=>!_mtSame(p,leaf)&&!_mtSame(p,_MT_WHITE)&&!_mtSame(p,_MT_BLACK)&&_mtLum(_mtRaw(p))<0.65&&apart(p))||blade));   // the blades stand off the glass
     const blades=(bladesOn?[-1,1]:[]).map(sd=>{ const bh=lh*(0.36+0.46*h.vmax)*(0.8+0.35*r()); return [_mtFinger(_mtSpine(x+lw/2+sd*lw*0.37,bot+lw*0.1,-Math.PI/2+sd*0.03,bh,sd*(r()-.3)*0.25,16),lw*(0.08+0.04*r()),0.1)]; });
     const E=[]; const want=Math.max(3,Math.min(land?7:(n<=2?5:n>=5?8:6),Math.round((3+X.pace*1.5+(A.ch?A.ch.density:0.3)*3.5)*(n>=5?1.3:1)))); const step=Math.max(1,Math.floor((b-a)/want)); for(let i=a;i<b && E.length<want;i+=step){ if(A.ev[i]) E.push(A.ev[i]); }
     const order=E.map((e,i)=>i).sort((p,q)=>E[q].top-E[p].top||p-q); const leaves=[]; const y0=lt+lw*0.6, y1=bot-lw*0.5;
@@ -1929,7 +1933,7 @@ function matisseListen(ctx,CW,CH,chords,lim,gc,sessionSeed,mode){
     const G=_kd2Phrases(A,Math.round((land?8:9)+dens*5)); const n=G.length, per=Math.ceil(n/nR); const H=G.map(q=>_mtHearSpan(A,q.a,q.b));
     let pk=0, pv=-1; H.forEach((h,i)=>{ const v=h.reg*0.6+Math.min(1,h.vmax||0)*0.4; if(v>pv){ pv=v; pk=i; } });
     const accN=G.map(q=>{ let c=0; for(let e=q.a;e<q.b;e++) if(A.ev[e]&&isAcc(A.ev[e])) c++; return c; }); const fruitAt=new Set(accN.map((c,i)=>[c,i]).filter(x=>x[0]>0).sort((x,y)=>y[0]-x[0]||x[1]-y[1]).slice(0,Math.max(1,Math.round(n*0.45))).map(x=>x[1]));
-    const warm=st.filter(p=>{ const hh=_mtHue(p); return (hh<40||hh>330) && _mtLum(p)<0.75 && !_mtSame(p,_MT_BLACK); }); let prev=null, prevK=null;
+    const warm=st.filter(p=>{ const hh=_mtHue(p); return (hh<40||hh>330) && _mtLum(_mtRaw(p))<0.75 && !_mtSame(p,_MT_BLACK); }); let prev=null, prevK=null;
     G.forEach((q,i)=>{ const h=H[i], r=_mtR(57000+i,ss); const row=Math.min(nR-1,Math.floor(i/per)), k=i-row*per, cnt=Math.max(1,Math.min(per,n-row*per)); const fr=(k+0.5)/cnt, xr=(row%2)?1-fr:fr;
       const kind= i===pk ? 'bird' : h.dur>1.3 ? 'algae' : (prevK==='feuille' && r()<0.35) ? 'algae' : 'feuille'; prevK=kind;
       const s=Math.min(bh*0.36,CW*0.64/cnt)*(kind==='bird'?1.25:1)*(0.82+0.3*Math.min(1,h.vmax||0.6));
@@ -4431,7 +4435,13 @@ function _picChord(chords,idx,gc,isBW){
   let aR=0,aG=0,aB=0,aV=0,c=0;
   if(notes&&notes.length)for(const note of notes){const m=note.m!==undefined?note.m:note;const v=note.v!==undefined?note.v:80;const[r,g,b]=gc(m,v);aR+=r;aG+=g;aB+=b;aV+=v;c++;}
   if(!c)return{rgb:[120,100,160],energy:0.5};
-  let rgb=[aR/c,aG/c,aB/c]; if(isBW)rgb=grey(rgb[0],rgb[1],rgb[2]);
+  let rgb=[aR/c,aG/c,aB/c];
+  if(!isBW && (_softAmt>0 || _mixOn>0) && !_gcPureNow){   // a tone off Pure: the chord keeps the hue it has in Pure (an average of soft colours drifted — Matisse's pink turned blue, 14 Dec 2026)
+    let pR=0,pG=0,pB=0; _gcPureNow=true; try{ for(const note of notes){ const m=note.m!==undefined?note.m:note; const v=note.v!==undefined?note.v:80; const q=gc(m,v); pR+=q[0]; pG+=q[1]; pB+=q[2]; } } finally { _gcPureNow=false; }
+    const P=_rgbHsl(pR/c,pG/c,pB/c), M=_rgbHsl(rgb[0],rgb[1],rgb[2]);
+    if(P[1]>0.08) rgb=_hslRgb(P[0], Math.min(M[1], P[1]), M[2]);
+  }
+  if(isBW)rgb=grey(rgb[0],rgb[1],rgb[2]);
   return{rgb:rgb.map(Math.round),energy:Math.max(0,Math.min(1,(aV/c-30)/90))};
 }
 
