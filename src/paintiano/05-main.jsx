@@ -1087,7 +1087,7 @@ function _favPaint(cv, fav, piece, S, liveTone, lay){
     G.__PAINT_FU_PHS = fav.fa ? { keys:fav.fa.keys.slice(), phs:fav.fa.phs.slice(), fs:_fsNorm(fav.fa.fs), rv:(fav.fa.rv|0)||1, ...(fav.fa.sd!=null ? {sd:fav.fa.sd>>>0} : {}) } : null;   // a Favorite keeps the fusion style it was painted in
     G.__PAINT_SIG_PHS = null;
     G.__PAINT_MUSIC_DNA = fav.dna || null;
-    _setSongEnergy(fav.se); _setMixOn(_toneXY(fav.tone).y); _setArtistSeed(fav.seed>>>0); _setVariantCap(fav.cap); _setNoBg(false);
+    _setSongEnergy(fav.se); _setMixOn(_toneXY(fav.tone).y); _setSoftAmt(_toneXY(fav.tone).x); _setArtistSeed(fav.seed>>>0); _setVariantCap(fav.cap); _setNoBg(false);
     const gc = _gcMake(fav.mode, fav.tone, fav.pal, (fav.ks|0)+_kd);
     const style = fav.style || null, seed = fav.seed>>>0, mode = _paintModeOf(fav.mode, fav.pal), ph = fav.phase|0, lim = (fav.lim>0) ? Math.min(chords.length, fav.lim|0) : chords.length;   // fav.lim: a partly painted picture (the first screen painting itself)
     const cp0 = chords;   // See music paints what plays, as on screen: every tone in its own colour
@@ -1129,7 +1129,7 @@ function _favPaint(cv, fav, piece, S, liveTone, lay){
   }catch(_){ ok = false; }
   finally{
     G.__PAINT_FU_PHS = keep.fu; G.__PAINT_SIG_PHS = keep.sig; G.__PAINT_MUSIC_DNA = keep.dna; G.__PAINT_KEY_D = keep.kd;
-    _setSongEnergy(keep.se); _setMixOn(_toneXY(liveTone).y); _setCurE(0.5); _setNoBg(false);
+    _setSongEnergy(keep.se); _setMixOn(_toneXY(liveTone).y); _setSoftAmt(_toneXY(liveTone).x); _setCurE(0.5); _setNoBg(false);
   }
   return ok;
 }
@@ -2533,7 +2533,6 @@ const StPalEditor = memo(function StPalEditor({pal, setPal, sel, setSel, L, onDo
         <button type="button" className="pf-paled-p" onClick={()=>{ setSure(false); setPal(_stPalDefault()); }}>↺ {L.def}</button>
         <button type="button" className="pf-paled-p" onClick={()=>{ setSure(false); setPal(_stPalBw()); }}>{L.bw}</button>
         <button type="button" className={'pf-paled-p'+(sure?' warn':'')} onClick={()=>{ if(!sure){ setSure(true); return; } setSure(false); setPal(Array(12).fill('#888888')); }}>{sure ? L.sure : L.clr}</button>
-        <button type="button" className="pf-paled-p w" onClick={onDone}>{L.done}</button>
       </div>
     </div>);
 });
@@ -2549,14 +2548,13 @@ const StPalView = memo(function StPalView({ring, name, cols, L, ask, onEdit, tog
   useEffect(()=>{ if(!sure) return; const tm=setTimeout(()=>setSure(false), 3000); return ()=>clearTimeout(tm); },[sure]);
   return (
     <div className="pf-paled pf-palv">
-      <div className="pf-palv-t">{ring}<b>{name}</b><span>{L.view}</span></div>
+      <div className="pf-palv-t" onClick={onDone} style={{cursor:'pointer'}}>{ring}<b>{name}</b><span>{L.view}</span></div>
       <div className="pf-paled-notes">{ST_PAL_NOTES.map((n,pc)=>{ const c=cols[pc]||'#888888'; return (<span key={pc} className={'pf-paled-n'+(onTone && pc===sel ? ' on' : '')} style={{background:c, color:_stPalLight(c)?'#1a1408':'#fff', ...(onTone ? {cursor:'pointer'} : {})}}
         onClick={onTone ? ()=>{ if(pc===sel){ onTone('pure'); return; } setSel(pc); } : undefined}>{n}</span>); })}</div>
       {onTone && T && (<PfTonePad tone={tone} onTone={onTone} col={cols[sel]||'#888888'} T={T}/>)}
       <div className="pf-paled-acts">
         {tog && (<button type="button" className="pf-paled-p" onClick={tog.f}>{tog.l}</button>)}
         {onEdit && (<button type="button" className={'pf-paled-p'+(sure?' warn':'')} onClick={()=>{ if(ask && !sure){ setSure(true); return; } setSure(false); onEdit(); }}>{sure ? L.over : '✎ '+L.asC}</button>)}
-        <button type="button" className="pf-paled-p w" onClick={onDone}>{L.done}</button>
       </div>
     </div>);
 });
@@ -4753,7 +4751,7 @@ function PaintianoApp() {
     // notes lean a touch more pure and softer notes lean a touch more
     // pastel, matching musical intuition for inner voicing. _energyTint
     // and _pastelTint stay disabled — the mix is fully resolved in gc().
-    try{_setMixOn(_toneXY(tone).y);}catch(_){}
+    try{_setMixOn(_toneXY(tone).y); _setSoftAmt(_toneXY(tone).x);}catch(_){}
     try{_setPastelOn(false);}catch(_){}
     try{localStorage.setItem('paintiano_tone',tone);}catch(_){}
   },[tone]);
@@ -9057,12 +9055,12 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         G.__PAINT_KEY_D = _kd;
         G.__PAINT_FU_PHS = fv.fa ? { keys:fv.fa.keys.slice(), phs:fv.fa.phs.slice(), fs:_fsNorm(fv.fa.fs), rv:(fv.fa.rv|0)||1, ...(fv.fa.sd!=null ? {sd:fv.fa.sd>>>0} : {}) } : null;
         G.__PAINT_SIG_PHS = null; G.__PAINT_MUSIC_DNA = fv.dna || null;
-        _setSongEnergy(fv.se); _setMixOn(_toneXY(fv.tone).y);
+        _setSongEnergy(fv.se); _setMixOn(_toneXY(fv.tone).y); _setSoftAmt(_toneXY(fv.tone).x);
       },
       leave: ()=>{
         if(!keep) return;
         G.__PAINT_FU_PHS = keep.fu; G.__PAINT_SIG_PHS = keep.sig; G.__PAINT_MUSIC_DNA = keep.dna; G.__PAINT_KEY_D = keep.kd;
-        _setSongEnergy(keep.se); _setMixOn(_toneXY(favLiveToneRef.current).y); _setCurE(0.5); keep=null;
+        _setSongEnergy(keep.se); _setMixOn(_toneXY(favLiveToneRef.current).y); _setSoftAmt(_toneXY(favLiveToneRef.current).x); _setCurE(0.5); keep=null;
       },
     };
   };
@@ -22395,7 +22393,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                     if(dis) return;
                     if(studioFs){   // the Studio: a tap chooses (gold, ↑ keeps it); the chosen one tapped again turns white (↑ brings new colours); a hold views / edits
                       if(palHoldRef.current.fired){ palHoldRef.current.fired=false; return; }
-                      if(stPalView) setStPalView(null);
+                      if(stPalView || stPalEdit){ setStPalView(null); setStPalEdit(false); setCustomArmed(false); return; }   // open: a tap on a palette only closes it (14 Dec 2026, no Done button)
                       if(mode===m){ _palGoldSet(!palGoldRef.current); return; }
                       _stepNote('pal'); _palGoldSet(true); setStPalEdit(false); setCustomArmed(false); setShowColorPalette(false);
                       if(canvasRef.current){canvasRef.current.style.opacity='0';}
@@ -22511,7 +22509,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                 if(cockpitEdit){ togglePalSafe(m); return; }
                 if(studioFs){   // the Studio: a tap chooses (gold, ↑ keeps it); the chosen one tapped again turns white (↑ brings new colours); a hold views / edits
                   if(palHoldRef.current.fired){ palHoldRef.current.fired=false; return; }
-                  if(stPalView) setStPalView(null);
+                  if(stPalView || stPalEdit){ setStPalView(null); setStPalEdit(false); setCustomArmed(false); return; }   // open: a tap on a palette only closes it (14 Dec 2026, no Done button)
                   if(mode===m){ _palGoldSet(!palGoldRef.current); return; }
                   _stepNote('pal'); _palGoldSet(true); setStPalEdit(false); setCustomArmed(false); setShowColorPalette(false);
                   if(canvasRef.current){canvasRef.current.style.opacity='0';}
