@@ -169,8 +169,10 @@ function _setCurOct(chord){
   const avgMidi = sumM / c;
   _curOct = Math.max(0, Math.min(8, Math.floor(avgMidi/12) - 1));
 }
-let _mixOn = false;
-function _setMixOn(b){ _mixOn = !!b; }
+// how much the colours follow the loudness (the Tone pad's ↑, 14 Dec 2026): 0 = always the same, 1 = fully (the old Real tone).
+// A boolean still works: true = 1.
+let _mixOn = 0;
+function _setMixOn(b){ _mixOn = (typeof b==='number' && isFinite(b)) ? Math.max(0, Math.min(1, b)) : (b ? 1 : 0); }
 
 let _enChords = null;
 let _enCausal = false;   // _ensureEnergies: last array was a live take's (causal energies)
@@ -338,7 +340,7 @@ function drawBlockMosaic(ctx,bx,by,notes,gc,BW,BH){
     let R, G, B;
     if(_mixOn){
       const vN=Math.max(0,Math.min(1,((note.v||80)-30)/90));
-      const satKeep=0.25+vN*0.75;
+      const satKeep=1-_mixOn*(1-(0.25+vN*0.75));
       const grey=0.299*r+0.587*g+0.114*b;
       R=Math.round(grey+(r-grey)*satKeep);
       G=Math.round(grey+(g-grey)*satKeep);
@@ -380,7 +382,7 @@ function drawBlockNotes(ctx,bx,by,notes,gc,BW,BH){
     let R, G, B;
     if(_mixOn){
       const vN=Math.max(0,Math.min(1,((note.v||80)-30)/90));
-      const satKeep=0.40+vN*0.60;
+      const satKeep=1-_mixOn*(1-(0.40+vN*0.60));
       const grey=0.299*r+0.587*g+0.114*b;
       R=Math.round(grey+(r-grey)*satKeep);
       G=Math.round(grey+(g-grey)*satKeep);
