@@ -1,0 +1,4 @@
+Electric piano (1977 Rhodes Mark I Stage 73): jRhodes3d by Jeff Learman,
+https://github.com/sfzinstruments/jlearman.jRhodes3d - samples licensed CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0/). Changes: velocity layers 2 and 4 only,
+cut to 7 s, converted to mono MP3 96 kb/s.

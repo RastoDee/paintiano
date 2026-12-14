@@ -1195,7 +1195,7 @@ const _pfSndSave = () => { try { localStorage.setItem(PF_SND_KEY, JSON.stringify
 const _pfSndTell = (ev, o) => { try { window.posthog && window.posthog.capture(ev, o); } catch(_) {} };
 // pick an instrument (it keeps its own place); reset = its own sound again; move = the finger on the surface (done = the finger is up)
 const _pfSndPick = (inst) => { if (PF_INSTS.indexOf(inst) < 0) return; _pfSnd.inst = inst; _pfSndSave();
-  try { if (inst === 'organ') _pfOrgan(); else if (inst === 'vibes') _pfVibes(); } catch(_) {}
+  try { _pfInstLoad(inst); } catch(_) {}
   const s = _pfSndCur(); _pfSoundLive.forEach(p => { try { p.setSound(s); } catch(_) {} }); _pfSndTell('sound_pick', { sound:inst }); };
 const _pfSndReset = (inst) => { if (PF_INSTS.indexOf(inst) < 0) return; delete _pfSnd.p[inst]; _pfSnd.inst = inst; _pfSndSave();
   const s = _pfSndCur(); _pfSoundLive.forEach(p => { try { p.setSound(s); } catch(_) {} }); _pfSndTell('sound_reset', { sound:inst }); };
@@ -1229,7 +1229,12 @@ const _pfSamples = (key, base, notes, end) => _pfSets[key] || (_pfSets[key] = Pr
   .catch(e => { delete _pfSets[key]; throw e; }));
 const _pfOrgan = () => _pfSamples('organ', ORG_BASE, ORG_NOTES, '');
 const _pfVibes = () => Promise.all([_pfSamples('vib1', VIB_BASE, VIB_NOTES, '-v1'), _pfSamples('vib2', VIB_BASE, VIB_NOTES, '-v2')]);
-const _pfInstLoad = (inst) => inst === 'organ' ? _pfOrgan() : inst === 'vibes' ? _pfVibes() : null;
+// the electric piano: a real 1977 Rhodes (jRhodes3d by Jeff Learman, CC BY 4.0 — credited in Terms), 15 notes in 2 strengths, mono
+const RH_BASE = '/rhodes/';
+const RH_NOTES = ['F1','B1','E2','A2','D3','G3','B3','D4','F4','B4','E5','A5','D6','G6','C7'];
+const RH_GAIN = 0.32;
+const _pfRhodes = () => Promise.all([_pfSamples('rh2', RH_BASE, RH_NOTES, '-2'), _pfSamples('rh4', RH_BASE, RH_NOTES, '-4')]);
+const _pfInstLoad = (inst) => inst === 'organ' ? _pfOrgan() : inst === 'vibes' ? _pfVibes() : inst === 'ep' ? _pfRhodes() : null;
 // the colour, the room and the echo from a place on the surface
 const _pfSndLook = (s) => { const t = Math.max(0, -s.x), w = 0.75 * s.y;
   return { lp: 18000 * Math.pow(2400 / 18000, t), hp: 20 + 120 * t * t, vib: 0.06 * Math.max(0, (t - 0.4) / 0.6), shelf: 7 * Math.max(0, s.x),
@@ -1274,15 +1279,20 @@ function _pfSoundChain(s, out){
     if (now || room < 0) setRoom(L.secs, L.pre);
     else if (done && Math.abs(L.secs - room) > 0.3) { clearTimeout(roomT); roomT = setTimeout(() => setRoom(L.secs, L.pre), 30); } };
   C.lvl = 1;
-  if (s.inst === 'ep') { C.piano = false; C.lvl = 1.07; C.roomLvl = 0.15;
-    const ch = keep(new Tone.Chorus({ frequency:0.7, delayTime:2.5, depth:0.4, wet:0.35 })); ch.connect(gin); ch.start();
-    const tr = keep(new Tone.Tremolo({ frequency:4.2, depth:0.35, spread:180 })); tr.connect(ch); tr.start();
-    const g = keep(new Tone.Gain(1.2)); g.connect(tr); const gb = keep(new Tone.Gain(0.3)); gb.connect(tr);
-    const ep = keep(new Tone.PolySynth(Tone.FMSynth, { harmonicity:1, modulationIndex:4.5, oscillator:{ type:'sine' }, modulation:{ type:'sine' },
-      envelope:{ attack:0.003, decay:2.2, sustain:0.25, release:1.2 }, modulationEnvelope:{ attack:0.002, decay:0.35, sustain:0.08, release:0.8 } })); ep.maxPolyphony = 32; ep.connect(g);
-    const bell = keep(new Tone.PolySynth(Tone.FMSynth, { harmonicity:7, modulationIndex:1.5, envelope:{ attack:0.001, decay:0.25, sustain:0, release:0.2 }, modulationEnvelope:{ attack:0.001, decay:0.1, sustain:0, release:0.1 } })); bell.maxPolyphony = 32; bell.connect(gb);
-    C.extra = (note, midi, dur, time, gain) => { ep.triggerAttackRelease(note, Math.max(0.1, dur + 0.3), time, gain); bell.triggerAttackRelease(note, 0.2, time, gain * 0.8); };
-    C.release = (t) => { try { ep.releaseAll(t); bell.releaseAll(t); } catch(_) {} }; }
+  if (s.inst === 'ep') { C.piano = false; C.roomLvl = 0.3;
+    // a real Rhodes (his "1", 14 Dec 2026: the FM e-piano did not please him), two strengths of touch. Lifted for a phone's speaker,
+    // which hardly plays its low body (his words: "musí byť trošku hlasnejší … mám naplno telefón"): the lows thinned, the bell
+    // brought forward, a gentle compressor, about 3 dB over the piano
+    const cmp = keep(new Tone.Compressor({ threshold:-20, ratio:3, attack:0.005, release:0.12 })); cmp.connect(gin);
+    const pk = keep(new Tone.Filter({ type:'peaking', frequency:2500, Q:0.7, gain:4 })); pk.connect(cmp);
+    const hp0 = keep(new Tone.Filter({ type:'highpass', frequency:90 })); hp0.connect(pk);
+    const ch = keep(new Tone.Chorus({ frequency:0.6, delayTime:2.5, depth:0.25, wet:0.22 })); ch.connect(hp0); ch.start();
+    const g = keep(new Tone.Gain(RH_GAIN)); g.connect(ch); let r2 = null, r4 = null;
+    C.ready = _pfRhodes().then(([a, b]) => { if (C.dead) return; r2 = keep(new Tone.Sampler({ urls:a, release:0.9 })); r2.connect(g);
+      r4 = keep(new Tone.Sampler({ urls:b, release:0.9 })); r4.connect(g); }).catch(() => {});
+    C.extra = (note, midi, dur, time, gain) => { if (!r2) return; const soft = gain < 0.55;
+      try { (soft ? r2 : r4).triggerAttackRelease(note, Math.max(0.15, dur + 0.15), time, soft ? Math.min(1, gain * 1.05) : gain); } catch(_) {} };
+    C.release = (t) => { try { r2 && r2.releaseAll(t); r4 && r4.releaseAll(t); } catch(_) {} }; }
   else if (s.inst === 'synth') { C.piano = false; C.lvl = 0.93; C.roomLvl = 0.3;   // held notes fill a big room more than the piano's falling ones
     const ch = keep(new Tone.Chorus({ frequency:0.5, delayTime:3, depth:0.5, wet:0.4 })); ch.connect(gin); ch.start();
     const g = keep(new Tone.Gain(0.4)); g.connect(ch);
