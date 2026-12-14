@@ -18565,7 +18565,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   // the arc: every face (palette, instrument) sits on the record's curve, the one in the middle the biggest; its name is said under the record
   // while the record turns, and the chosen one(s) once it stands. A hold on the name (or on the middle face, Solo or ✦) opens the circle
   useEffect(()=>{ if(!(_platOk && stripOpen && trayEl)) return; const tr=trayEl; let raf=0, tm=0, lastS=0, dead=false; platNmRef.current='';
-    const nmOf=(k)=>{ if(!k) return ''; if(k.dataset && k.dataset.nm) return k.dataset.nm; if(k.classList.contains('pf-sx-d')){ const sp=k.querySelector(':scope>span'); return sp ? sp.textContent : ''; }
+    const nmOf=(k)=>{ if(!k) return ''; if(k.dataset && k.dataset.nm){ const d=String(k.dataset.nm).replace(/^✎\s*/,''); return d.charAt(0).toUpperCase()+d.slice(1); } if(k.classList.contains('pf-sx-d')){ const sp=k.querySelector(':scope>span'); return sp ? sp.textContent : ''; }
       let t=''; k.childNodes.forEach(n=>{ if(n.nodeType===3) t+=n.textContent; }); t=t.trim(); if(!t) t=String(k.innerText||'').split('\n')[0].trim();
       return t ? t.toLowerCase().replace(/(^|[\s\-.])(\p{L})/gu, (m,a,b)=>a+b.toUpperCase()) : ''; };
     const lay=()=>{ raf=0; if(dead) return; const W=window.innerWidth, Rf=Math.min(W,460)*1.13-50; let cName='';
@@ -18577,8 +18577,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
           if(Math.abs(dx)<bd){ bd=Math.abs(dx); best=k; } }
         if(best){ cName=nmOf(best); bestA=best; } });
       const nb=tr.querySelector('.pf-plat-nm b'); if(nb){ let txt=cName;
-        if(Date.now()-lastS>900){ const on=[...tr.querySelectorAll(sec==='pal' ? '.pf-color-tabs .pf-tab-on' : sec==='snd' ? '.pf-sx-g .pf-sx-d.on' : sec==='src' ? '.pf-plat-songs .on' : '.pf-art-grid .pf-artist-on')].filter(e=>e.getClientRects().length>0);
-          if(on.length) txt=on.slice(0,4).map(nmOf).filter(Boolean).join(' + '); }
+        if(sec==='look' && Date.now()-lastS>900 && bestA && (bestA.classList.contains('pf-artist-on') || bestA.hasAttribute('data-fu'))){ const on=[...tr.querySelectorAll('.pf-art-grid .pf-artist-on')].filter(e=>e.getClientRects().length>0);
+          if(on.length) txt=on.map(e=>[e.getBoundingClientRect().left, e]).sort((x,y)=>x[0]-y[0]).slice(0,4).map(x=>nmOf(x[1])).filter(Boolean).join(' + '); }
         if(txt) platNmRef.current=txt; else txt=platNmRef.current||''; if(nb.textContent!==txt){ nb.textContent=txt; nb.className = txt.length>36 ? 'xxs' : txt.length>26 ? 'xs' : txt.length>17 ? 'sm' : ''; } }
       const md=tr.querySelector('.pf-plat-nm .md'); if(md){ let m=''; if(sec==='src'){ m=(bestA && bestA.dataset.sub) || ''; } else if(sec==='look'){ const sg=tr.querySelector('.pf-tray-tg .pf-sig[aria-pressed="true"]'); const cu=tr.querySelector('.pf-tray-tg button.cur:not(.pf-sig)'); m=String(((sg && sg.getClientRects().length) ? sg : cu) ? ((sg && sg.getClientRects().length) ? sg : cu).textContent : '').replace(/🔒/g,'').trim(); }
         if(md.textContent!==m) md.textContent=m; md.style.display=m ? '' : 'none'; } };
