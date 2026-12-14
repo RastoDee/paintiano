@@ -56351,9 +56351,14 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
               const _isX = (i)=>(_img ? xmasImages : xmasPieces).includes(i), _isD = (i)=>i<(_img ? PF_CORE_IMGS : PF_CORE_PIECES) && (_img ? dayImages : dayPieces).includes(i) && !_isX(i);
               const _grp = (l, g)=>l.map(x=>({...x, n:[x.n[0], g+(x.n[1] ? ' · '+x.n[1] : '')]}));
               const _mineRecs = platSec!=='src' ? [] : ((_img ? myImgSlots : myMusicSlots) || []).filter(r=>r && !r.empty && r.blob).map(r=>({k:'m'+r.id, u:(typeof r.thumb==='string' && r.thumb) ? r.thumb : '', n:[r.name||_gMine, _gMine], on:(_img ? _loadedFromMyImgRef.current : _loadedFromMyMusicRef.current)===r.id, go:_srcGo(()=>{ if(_img) loadFromMyImg(r); else loadFromMyMusic(r); })}));
-              const _srcCovs = [].concat(_mkRecs, _grp(_lib.filter(x=>_isD(x.i)), _gDay), _xmS ? _grp(_lib.filter(x=>_isX(x.i)), _gXm) : [], _mineRecs);
+              const _chipsOn = (()=>{ try{ return localStorage.getItem('pf_plat_chips')==='1'; }catch(_){ return false; } })();   // TEMPORARY (his pick pending, 15 Dec): variant 2 — the four names over the record
+              const _cat = (platCat==='xmas' && !_xmS) ? 'day' : platCat;
+              const _srcCovs = _chipsOn ? (_cat==='make' ? _mkRecs : _cat==='mine' ? _mineRecs : _cat==='xmas' ? _grp(_lib.filter(x=>_isX(x.i)), _gXm) : _grp(_lib.filter(x=>_isD(x.i)), _gDay))
+                : [].concat(_mkRecs, _grp(_lib.filter(x=>_isD(x.i)), _gDay), _xmS ? _grp(_lib.filter(x=>_isX(x.i)), _gXm) : [], _mineRecs);
               const _srcEl = platSec==='src' ? (<div className="pf-plat-srcw">
-                <div className="pf-plat-songs">
+                {_chipsOn ? (<div className="pf-plat-chips">{[['day',_gDay]].concat(_xmS ? [['xmas',_gXm]] : [], [['mine',_gMine],['make',_gMk]]).map(c=>(<button key={c[0]} type="button" className={_cat===c[0] ? 'cur' : ''} onClick={()=>setPlatCat(c[0])}>{c[1]}</button>))}</div>) : null}
+                <div className="pf-plat-songs" key={_chipsOn ? _cat : 'all'}>
+                {(_chipsOn && _cat==='mine' && !_srcCovs.length) ? (<button type="button" className="pf-plat-cov nu" data-nm={_gMine} data-sub={_stT(_img ? 'mnSaveI' : 'mnSaveM')}/>) : null}
                 {_srcCovs.map(c=>(<button key={c.k} type="button" className={'pf-plat-cov'+(c.on?' on':'')+(c.u?'':' nu')+(c.mk?' mkr':'')} disabled={!!c.dis} data-nm={c.n[0]} data-sub={c.n[1]||''} style={c.u ? {backgroundImage:'url('+c.u+')'} : undefined} onClick={(e)=>{ const q=e.currentTarget.getBoundingClientRect(); if(Math.abs(q.left+q.width/2-window.innerWidth/2)>q.width*.5) return; c.go(); }}>{c.ai ? (<u aria-hidden="true">✦ AI</u>) : null}</button>))}
               </div></div>) : null;
               return createPortal(<>
