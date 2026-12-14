@@ -49,6 +49,32 @@ one random id per visit (`?pv=`) so both count as one anonymous visit.
 summarised for him with a proposed answer. Nothing is sent without his "y"; a Pro code for a journalist is sent by him.
 Names, lists and the plan itself are not in this repo.
 
+**What the press wrote (state 14 Dec 2026).** Two articles, both of 7 Dec 2026: Synthtopia (USA, its own article,
+"Paintiano Turns Music Into Paintings And Photos Into Music") and Mac4Ever (France, in "Les apps des lecteurs du jour";
+its editor wrote to him and he thanked him). Neither was among the outlets written to by e-mail. Reminders went to all
+37 outlets on 9 Dec; no real answer since, only an automatic one. **A new article shows in the visits before it shows
+in the mail:** look at the exact referring pages in PostHog (`$referrer`, not only the domain) — Synthtopia was found
+that way, two days late, after a report had said "no article yet".
+
+**"In the press" on the landing** (14 Dec 2026, his pick "A"): one line above the footer in `index.html` (`#wrote`, key
+`press_kicker` in nine languages) — the outlets' names in the serif face, each a link to its article, no logos, no quotes.
+A new article = one more `<a>` in that line (it wraps by itself). The same change goes to `ios` and `android`.
+
+**The weekly impact review** (Mondays, the last one on 4 Jan 2027): visits to paintiano.app by country and by referrer,
+the last 7 days against the 7 before (without `vercel.app`, `localhost` and `pf_internal`), the exact referring pages, the
+articles found (mailbox label, mail to rasto@ / hello@, a web search for "Paintiano"), real answers from outlets named as
+answers. Short, in Slovak. Week to 7 Dec: 216 visits, 45 from outside Slovakia. Week to 14 Dec: 245 visits, 207 from
+outside (USA 66, France 46); Synthtopia sent 50, Mac4Ever 13. Slovakia fell from 171 to 38 only because his own devices
+are no longer counted. Store figures are missing from the review: the key that decrypts them was lost with a sandbox on
+6 Dec 2026 and no new pair has been made.
+
+**A post for the channels from an article** (14 Dec 2026): `_work\promo\` on his PC — `paintiano-pisali-o-nas-4x5.jpg`
+(Instagram, Facebook) and `-9x16.jpg` (TikTok, Stories), and under `src\` the page and the two scripts that made them
+(`g.js` takes a finished painting from the built app at its address, `r.js` renders `post.html` in both sizes; the fonts
+come from the npm packages `@fontsource/cormorant-garamond` and `@fontsource/outfit`, because Google Fonts cannot be
+reached from a sandbox). The painting is the Bumble-Bee's ✦ Signature; the text is the article's own headline with the
+outlet's name. Captions (EN and SK) were given to him in the chat; nothing was posted.
+
 ## 4. Decisions (his rules as they stand)
 
 **Landing**
@@ -110,6 +136,14 @@ Names, lists and the plan itself are not in this repo.
 - Press replies: a scheduled check runs twice a day (08:49 and 17:19 Bratislava) until 17 Dec 2026, reports in the project
   thread "Web a promo"; on 9 Dec 2026 a one-off run proposes follow-ups to those who have not answered (drafts only on his "y").
   hello@ is delivered to the same mailbox as rasto@.
+- Synthtopia's article opens with an older picture of the app (his remark). A short request to swap it was written and
+  put into their feedback form (synthtopia.com/feedback: name, his rasto@ address, the title "Paintiano article – updated
+  image", the text pointing to paintiano.app/press) but **not sent**: the form asks a question against robots, which
+  Claude must not answer — he types the site's name and presses Submit. Not known whether he has sent it.
+- The post "Písali o nás" (see section 3) waits for him to publish it or to ask for changes (Slovak text in the picture,
+  another painting).
+- The weekly impact review ran in an old chat outside the project until 14 Dec 2026 and was stopped there on his word
+  ("everything belongs in the project"): it has to be scheduled in the project, Mondays 9:30, the last on 4 Jan 2027.
 - The landing's media were last touched on 4–5 Dec 2026; the ✦ and fusion rules moved on 5–6 Dec. Not compared since:
   hold each against the app as it paints now and re-make what differs.
 - From the Christmas plan, not confirmed again by him: a painting as a gift, short clips through 24 Dec.
