@@ -65,8 +65,9 @@ the last 7 days against the 7 before (without `vercel.app`, `localhost` and `pf_
 articles found (mailbox label, mail to rasto@ / hello@, a web search for "Paintiano"), real answers from outlets named as
 answers. Short, in Slovak. Week to 7 Dec: 216 visits, 45 from outside Slovakia. Week to 14 Dec: 245 visits, 207 from
 outside (USA 66, France 46); Synthtopia sent 50, Mac4Ever 13. Slovakia fell from 171 to 38 only because his own devices
-are no longer counted. Store figures are missing from the review: the key that decrypts them was lost with a sandbox on
-6 Dec 2026 and no new pair has been made.
+are no longer counted. Store figures (downloads, installs) are not part of this review: they are refreshed every morning
+by their own scheduled task into his private dashboard "Paintiano Stats", which also keeps the key that decrypts them —
+read them there. (A copy of that key kept in a sandbox was lost on 6 Dec 2026; the dashboard's own is the one in use.)
 
 **A post for the channels from an article** (14 Dec 2026): `_work\promo\` on his PC — `paintiano-pisali-o-nas-4x5.jpg`
 (Instagram, Facebook) and `-9x16.jpg` (TikTok, Stories), and under `src\` the page and the two scripts that made them
