@@ -1,0 +1,3 @@
+Vibraphone (soft mallets, two strengths) from the Versilian Community Sample Library (VCSL).
+Licence: CC0 1.0 Universal (public domain). https://github.com/sgossner/VCSL
+Here: 11 notes x 2, cut to 6 s, MP3 128 kb/s, named one octave up (C4 = middle C).

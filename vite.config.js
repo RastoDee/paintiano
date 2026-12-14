@@ -116,8 +116,8 @@ export default defineConfig({
             }
           },
           {
-            // the organ (Sound → Organ) is fetched only when it is picked, then kept for offline
-            urlPattern: /\/organ\/.*\.mp3$/,
+            // the organ and the vibraphone (Sound) are fetched only when picked, then kept for offline
+            urlPattern: /\/(organ|vibes)\/.*\.mp3$/,
             handler: 'CacheFirst',
             options: {
               cacheName: 'pf-organ',
