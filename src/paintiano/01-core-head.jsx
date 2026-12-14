@@ -1158,10 +1158,97 @@ const _pfSteadySet = () => { if (_pfSteadyQ === false) return; _pfSteady = true;
   try { window.posthog && window.posthog.capture('steady_player', { cores: navigator.hardwareConcurrency || 0, mem: navigator.deviceMemory || 0 }); } catch(_) {} };   // how many phones need it (PostHog)
 // late: the last 40 chords, 1 for one whose timer woke at (or after) its moment; 8 of them make the phone a slow one
 const _pfSteadyMiss = (late) => { if (_pfSteadyQ === false) return false; let n = 0; for (const x of late) n += x; return n >= 8; };
+// ── The piano's sounds (14 Dec 2026, his pick: A and B, "it must be good"): the same piano in another space or colour (Hall, Soft,
+// Lo-fi, Echo) or another instrument (Piano + pad, E-piano, Synth). One choice for the whole app, kept on the device (pf_sound_v1),
+// taken by every piano the app builds: the live one, the offline render of Audio / Story + sound and the video (it records the
+// destination). The rooms are convolution with an impulse made here (no file, no CDN, the same on every device); every sound is levelled
+// to the plain piano's loudness (PF_SOUND_GAIN, measured: -17 LUFS on Gymnopédie). Ears test: the samples page of 14 Dec 2026.
+const PF_SOUNDS = ['piano','hall','felt','lofi','echo','pad','ep','synth'];
+const PF_SOUND_KEY = 'pf_sound_v1';
+let _pfSound = (() => { try { const v = localStorage.getItem(PF_SOUND_KEY); return PF_SOUNDS.indexOf(v) >= 0 ? v : 'piano'; } catch(_) { return 'piano'; } })();
+const _pfSoundLive = new Set();   // the pianos playing now (pfPiano adds itself, dispose takes it away)
+const _pfSoundGet = () => _pfSound;
+const _pfSoundSet = (id) => { if (PF_SOUNDS.indexOf(id) < 0) return; _pfSound = id; try { localStorage.setItem(PF_SOUND_KEY, id); } catch(_) {}
+  _pfSoundLive.forEach(p => { try { p.setSound(id); } catch(_) {} });
+  try { window.posthog && window.posthog.capture('sound_pick', { sound: id }); } catch(_) {} };
+// the level of each sound against the plain piano (its output gain)
+const PF_SOUND_GAIN = { piano:1, hall:1.12, felt:1.45, lofi:1.25, echo:1.1, pad:1.08, ep:1, synth:1 };   // ep and synth are levelled in their own voices; Soft and Lo-fi
+// stay ~1 dB under the piano so that their peaks keep under full scale
+// a room: stereo noise falling off exponentially, darker as it fades (a one-pole low-pass that closes over the tail); seeded, so every
+// device builds the very same impulse
+const _pfRoomIR = (ctx, secs, pre) => {
+  const sr = ctx.sampleRate, n = Math.max(1, Math.round(sr * (secs + pre))), p0 = Math.round(sr * pre);
+  const b = ctx.createBuffer(2, n, sr); let seed = 12345;
+  const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x3fffffff - 1; };
+  for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); let lp = 0;
+    for (let i = p0; i < n; i++) { const t = (i - p0) / sr, k = t / secs; const a = 0.85 - 0.75 * Math.min(1, k * 1.2);
+      lp += a * (rnd() - lp); d[i] = lp * Math.pow(0.001, k) * (1 - Math.exp(-t * 400)); } }
+  return b;
+};
+// a room with its mix: dry and wet, equal power (as Tone.Reverb's wet)
+const _pfRoom = (out, secs, pre, wet) => {
+  const inp = new Tone.Gain(1), dry = new Tone.Gain(Math.cos(wet * Math.PI / 2)), wg = new Tone.Gain(Math.sin(wet * Math.PI / 2));
+  const cv = new Tone.Convolver(); try { cv.buffer = new Tone.ToneAudioBuffer(_pfRoomIR(Tone.getContext().rawContext, secs, pre)); } catch(_) {}
+  inp.connect(dry); dry.connect(out); inp.connect(cv); cv.connect(wg); wg.connect(out);
+  return { inp, nodes:[inp, dry, wg, cv] };
+};
+// the chain of a sound: where the piano's samplers play into (inp), what else it plays (extra: synth voices, given the note's own length
+// without the piano's tail), how its notes are touched
+// (vel: velocity × this before the layer is chosen; tail: the note's length × this; piano:false = the samplers are silent)
+function _pfSoundChain(id, out){
+  const N = []; const keep = (...a) => { a.forEach(x => N.push(x)); return a[0]; };
+  // every sound but the plain piano ends in a limiter: a room, an echo or an FM strike can sum over full scale on a loud piece
+  const end = (id === 'piano') ? out : keep(new Tone.Limiter(-1)); if (end !== out) end.connect(out);
+  const room = (s, p, w, to) => { const r = _pfRoom(to || end, s, p, w); r.nodes.forEach(x => N.push(x)); return r.inp; };
+  const F = (o) => keep(new Tone.Filter(o));
+  const C = { inp:end, vel:1, tail:1, piano:true, extra:null, nodes:N };
+  if (id === 'hall') C.inp = room(4.2, 0.025, 0.32);
+  else if (id === 'felt') { const r = room(2.2, 0.01, 0.22); const lp = F({ type:'lowpass', frequency:1500, rolloff:-24, Q:0.5 }); lp.connect(r); C.inp = lp; C.vel = 0.62; C.tail = 1.3; }
+  else if (id === 'lofi') { const r = room(2.0, 0.01, 0.25); const hp = F({ type:'highpass', frequency:140 }); hp.connect(r);
+    const lp = F({ type:'lowpass', frequency:2600, rolloff:-24 }); lp.connect(hp); const vb = keep(new Tone.Vibrato({ frequency:0.55, depth:0.06 })); vb.connect(lp); C.inp = vb; C.vel = 0.75; }
+  else if (id === 'echo') { const r = room(2.8, 0.01, 0.22); const dl = keep(new Tone.PingPongDelay({ delayTime:0.375, feedback:0.32, wet:0.22 })); dl.connect(r); C.inp = dl; }
+  else if (id === 'pad') { const r = room(4.5, 0.03, 0.38); C.inp = r;
+    const ch = keep(new Tone.Chorus({ frequency:0.4, delayTime:3.5, depth:0.6, wet:0.5 })); ch.connect(r); ch.start();
+    const lp = F({ type:'lowpass', frequency:1100, rolloff:-24 }); lp.connect(ch); const g = keep(new Tone.Gain(0.11)); g.connect(lp);
+    const pad = keep(new Tone.PolySynth(Tone.Synth, { oscillator:{ type:'fatsawtooth', count:3, spread:22 }, envelope:{ attack:0.9, decay:0.5, sustain:0.8, release:2.6 } })); pad.maxPolyphony = 32; pad.connect(g);
+    C.extra = (note, midi, dur, time, gain) => { if (midi < 84) pad.triggerAttackRelease(note, Math.max(0.3, dur), time, 0.5); }; }
+  else if (id === 'ep') { const r = room(2.6, 0.01, 0.25); C.piano = false;
+    const ch = keep(new Tone.Chorus({ frequency:0.7, delayTime:2.5, depth:0.4, wet:0.35 })); ch.connect(r); ch.start();
+    const tr = keep(new Tone.Tremolo({ frequency:4.2, depth:0.35, spread:180 })); tr.connect(ch); tr.start();
+    const g = keep(new Tone.Gain(1.2)); g.connect(tr); const gb = keep(new Tone.Gain(0.3)); gb.connect(tr);
+    const ep = keep(new Tone.PolySynth(Tone.FMSynth, { harmonicity:1, modulationIndex:4.5, oscillator:{ type:'sine' }, modulation:{ type:'sine' },
+      envelope:{ attack:0.003, decay:2.2, sustain:0.25, release:1.2 }, modulationEnvelope:{ attack:0.002, decay:0.35, sustain:0.08, release:0.8 } })); ep.maxPolyphony = 32; ep.connect(g);
+    const bell = keep(new Tone.PolySynth(Tone.FMSynth, { harmonicity:7, modulationIndex:1.5, envelope:{ attack:0.001, decay:0.25, sustain:0, release:0.2 }, modulationEnvelope:{ attack:0.001, decay:0.1, sustain:0, release:0.1 } })); bell.maxPolyphony = 32; bell.connect(gb);
+    C.extra = (note, midi, dur, time, gain) => { ep.triggerAttackRelease(note, Math.max(0.1, dur + 0.3), time, gain); bell.triggerAttackRelease(note, 0.2, time, gain * 0.8); };
+    C.release = (t) => { try { ep.releaseAll(t); bell.releaseAll(t); } catch(_) {} }; }
+  else if (id === 'synth') { const r = room(3.5, 0.01, 0.3); C.piano = false;
+    const dl = keep(new Tone.PingPongDelay({ delayTime:0.5, feedback:0.25, wet:0.18 })); dl.connect(r);
+    const ch = keep(new Tone.Chorus({ frequency:0.5, delayTime:3, depth:0.5, wet:0.4 })); ch.connect(dl); ch.start();
+    const g = keep(new Tone.Gain(0.4)); g.connect(ch);
+    const s = keep(new Tone.PolySynth(Tone.MonoSynth, { oscillator:{ type:'fatsawtooth', count:2, spread:14 }, filter:{ Q:1.5, type:'lowpass', rolloff:-24 },
+      envelope:{ attack:0.01, decay:1.2, sustain:0.45, release:1.4 }, filterEnvelope:{ attack:0.005, decay:0.9, sustain:0.25, release:1.2, baseFrequency:260, octaves:3.2 } })); s.maxPolyphony = 32; s.connect(g);
+    C.extra = (note, midi, dur, time, gain) => { s.triggerAttackRelease(note, Math.max(0.1, dur), time, gain); };
+    C.release = (t) => { try { s.releaseAll(t); } catch(_) {} }; }
+  if (id === 'pad') C.release = (t) => { try { N.forEach(x => { if (x instanceof Tone.PolySynth) x.releaseAll(t); }); } catch(_) {} };
+  return C;
+}
 function pfPiano(opts){
   opts = opts || {};
   const P = { mid:null, soft:null, loud:null, okS:false, okL:false, dead:false };
-  const mk = (urls, onload, onerror) => new Tone.Sampler({ urls, baseUrl:S_BASE, onload, onerror }).toDestination();
+  // the samplers play into a bus; the bus goes through the chosen sound's chain to the output, the output to the speakers
+  const bus = new Tone.Gain(1), out = new Tone.Gain(1); out.toDestination();
+  let C = null;
+  const setSound = (id) => {
+    if (P.dead) return; const old = C;
+    try { bus.disconnect(); } catch(_) {}
+    try { C = _pfSoundChain(id, out); } catch(_) { C = { inp:out, vel:1, tail:1, piano:true, extra:null, nodes:[] }; }
+    try { out.gain.value = PF_SOUND_GAIN[id] || 1; } catch(_) {}
+    bus.connect(C.inp);
+    // the old chain rings out (its room, its echo) and goes
+    if (old) { try { old.release && old.release(); } catch(_) {} setTimeout(() => { old.nodes.forEach(x => { try { x.dispose(); } catch(_) {} }); }, 5000); }
+  };
+  setSound(opts.sound || _pfSoundGet());
+  const mk = (urls, onload, onerror) => new Tone.Sampler({ urls, baseUrl:S_BASE, onload, onerror }).connect(bus);
   let left = 2;
   const one = () => { left--; if (left === 0 && opts.all && !P.dead && opts.onload) opts.onload(); };
   P.mid = mk(S_URLS, () => {
@@ -1174,17 +1261,27 @@ function pfPiano(opts){
   const each = (fn) => { [P.mid, P.soft, P.loud].forEach(x => { if (x) { try { fn(x); } catch(_) {} } }); };
   const api = {
     get loaded(){ return !!(P.mid && P.mid.loaded); },
+    get sound(){ return C ? _pfSound : 'piano'; },
+    setSound,
     toDestination(){ return api; },
-    triggerAttackRelease(note, dur, time, gain){
-      const v = (gain == null ? 1 : gain) * 127;
-      const whole = !(typeof dur === 'number' && dur <= S_LAYER_MAX_S);
+    // raw: the note's own length, without the tail the caller added for the piano (the synth voices take it); unknown → about half
+    triggerAttackRelease(note, dur, time, gain, raw){
+      const c = C || { vel:1, tail:1, piano:true };
+      const g0 = (gain == null ? 1 : gain), g = Math.min(1, g0 * c.vel);
+      if (c.extra) { try { const m = Tone.Frequency(note).toMidi(); c.extra(note, m, (typeof raw === 'number') ? raw : (typeof dur === 'number' ? dur * 0.55 : 0.5), time, g0); } catch(_) {} }
+      if (!c.piano) return;
+      const d = (typeof dur === 'number') ? dur * c.tail : dur;
+      const v = g * 127;
+      const whole = !(typeof d === 'number' && d <= S_LAYER_MAX_S);
       const L = whole ? P.mid : (v >= 2 && v < S_SOFT_BELOW && P.okS) ? P.soft : (v >= S_LOUD_FROM && P.okL) ? P.loud : P.mid;
-      return L.triggerAttackRelease(note, dur, time, gain);
+      return L.triggerAttackRelease(note, d, time, g);
     },
     triggerRelease(note, time){ each(x => x.triggerRelease(note, time)); },
-    releaseAll(time){ each(x => x.releaseAll(time)); },
-    dispose(){ P.dead = true; each(x => x.dispose()); },
+    releaseAll(time){ each(x => x.releaseAll(time)); try { C && C.release && C.release(time); } catch(_) {} },
+    dispose(){ P.dead = true; _pfSoundLive.delete(api); each(x => x.dispose()); try { C && C.nodes.forEach(x => { try { x.dispose(); } catch(_) {} }); } catch(_) {} try { bus.dispose(); out.dispose(); } catch(_) {} },
   };
+  let _off = !!opts.offline; try { if (Tone.getContext().isOffline) _off = true; } catch(_) {}
+  if (!_off) _pfSoundLive.add(api);   // an offline render keeps the sound it was built with
   return api;
 }
 
