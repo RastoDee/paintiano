@@ -1182,7 +1182,12 @@ let _pfSnd = (() => { const S = { inst:'piano', p:{} };
   return S; })();
 const _pfSoundLive = new Set();   // the pianos playing now (pfPiano adds itself, dispose takes it away)
 const _pfSndAt = (inst) => _pfSnd.p[inst] || PF_SND_DEF[inst];
-const _pfSndCur = () => Object.assign({ inst:_pfSnd.inst }, _pfSndAt(_pfSnd.inst));
+// Free (14 Dec 2026, his word): Piano, E-piano and Synth in their own sound; the organ, the vibraphone and the fine-tuning are Pro.
+// A choice made in Pro stays stored: without Pro it plays as the plain piano / the instrument's own sound, and comes back with Pro.
+const PF_INST_PRO = ['organ','vibes'];
+let _pfSndFree = false;
+const _pfSndCur = () => { const i = (_pfSndFree && PF_INST_PRO.indexOf(_pfSnd.inst) >= 0) ? 'piano' : _pfSnd.inst; return Object.assign({ inst:i }, _pfSndFree ? PF_SND_DEF[i] : _pfSndAt(i)); };
+const _pfSndSetFree = (b) => { b = !!b; if (b === _pfSndFree) return; _pfSndFree = b; const s = _pfSndCur(); _pfSoundLive.forEach(p => { try { p.setSound(s); } catch(_) {} }); };
 const _pfSndIsDef = (s) => { const d = PF_SND_DEF[s.inst] || PF_SND_DEF.piano; return Math.abs(s.x - d.x) < 0.02 && Math.abs(s.y - d.y) < 0.02 && Math.abs(s.e - d.e) < 0.02; };
 // 'piano' = today's plain piano; otherwise the instrument (the offline render lets a room or an echo ring longer)
 const _pfSoundGet = () => { const s = _pfSndCur(); return (s.inst === 'piano' && _pfSndIsDef(s)) ? 'piano' : s.inst; };

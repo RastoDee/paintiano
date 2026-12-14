@@ -3713,6 +3713,7 @@ body:has(.pf-pnl-more[aria-expanded="false"]) .pf-pnl-ibs,body:has(.pf-pnl-more[
 .pf-sx-d>i>b{position:absolute;right:-3px;bottom:-3px;width:20px;height:20px;border-radius:50%;background:#e2bf62;color:#1a1408;display:grid;place-items:center;font-size:12px;font-weight:800}
 .pf-sx-d>span{font-size:calc(var(--pf-read-scale,1) * 12px);font-weight:600;line-height:1.15;text-align:center;margin:0 -8px;max-width:calc(100% + 16px)}   /* Syntetizátor, Sintetizador: whole, not broken in two */
 .pf-sx-d.on>span{color:#e2bf62}
+.pf-sx-d>i>em.pf-sx-lk{position:absolute;top:-5px;right:-5px;font-size:15px;font-style:normal;line-height:1;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
 /* the sources under Music and Image are tiles, two by two (28 Nov 2026; before: four cards one under another, each with a grey line of words — the sheet took half the screen and the painting shrank to half its size) */
 .pf-chg.pnl .pf-chg-rows.src{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
 .pf-chg.pnl .pf-chg-rows.src>.pf-chg-row{position:relative;min-width:0;min-height:calc(min(var(--pf-read-scale,1),1.25) * 46px);padding:6px 10px;gap:9px;border-radius:14px;border:1px solid rgba(242,238,232,.1);background:rgba(255,255,255,.04)}
@@ -18410,7 +18411,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   // eslint-disable-next-line react-hooks/exhaustive-deps
   },[studioFs, studioLive, studioHome]);
   const [stChg, setStChg] = useState(null);   // ✦ Change: null | 'music' | 'image' | 'paint' | 'sound' (the tab that is open)
-  const [sndPick, setSndPick] = useState(()=>_pfSnd.inst);   // the instrument (Studio → Sound), one for the whole app
+  const [sndPick, setSndPick] = useState(()=>_pfSnd.inst);
+  useEffect(()=>{ try{ _pfSndSetFree(proStatus==='free'); }catch(_){} },[proStatus]);   // Free: the organ, the vibraphone and the fine-tuning are Pro   // the instrument (Studio → Sound), one for the whole app
   const [sndRev, setSndRev] = useState(0);   // a reset puts the surface's dot back
   const [sndPad, setSndPad] = useState(false);   // the surface: shut until an instrument is held (his words: open it only when you want it, it makes the canvas small)
   const sndHold = useRef(null);
@@ -23833,14 +23835,16 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
               const ld=_pfInstLoad(id); if(ld){ try{ ld.then(()=>setTimeout(_sxTry,60), ()=>{}); }catch(_){} } else _sxTry(); };
             // held (0.45 s): that instrument plays and the surface opens under the discs; the gold one held again shuts it. The tap that
             // ends a hold does nothing (a tap on the gold one = its own sound)
-            const _sxDown = (id)=>{ const o=sndHold.current; if(o) clearTimeout(o.t); const h={id, fired:false}; h.t=setTimeout(()=>{ h.fired=true; const was=sndPick===id; if(!was){ _pfSndPick(id); setSndPick(id); setSndRev(v=>v+1); } setSndPad(op=> was ? !op : true); try{ navigator.vibrate && navigator.vibrate(12); }catch(_){} }, 450); sndHold.current=h; };
+            const _sxFree = proStatus==='free', _sxLk = (id)=> _sxFree && PF_INST_PRO.indexOf(id)>=0, _sxOn = _sxLk(sndPick) ? 'piano' : sndPick;
+            const _sxPro = ()=>{ setSndPad(false); _pwOpen({k:'sound'}); };   // Free: a locked instrument, or a hold (the fine-tuning) → Pro, at its sound
+            const _sxDown = (id)=>{ const o=sndHold.current; if(o) clearTimeout(o.t); const h={id, fired:false}; h.t=setTimeout(()=>{ h.fired=true; if(_sxFree){ _sxPro(); return; } const was=sndPick===id; if(!was){ _pfSndPick(id); setSndPick(id); setSndRev(v=>v+1); } setSndPad(op=> was ? !op : true); try{ navigator.vibrate && navigator.vibrate(12); }catch(_){} }, 450); sndHold.current=h; };
             const _sxUp = ()=>{ const h=sndHold.current; if(h) clearTimeout(h.t); };
-            const _sxClick = (id)=>{ const h=sndHold.current; if(h && h.id===id && h.fired){ sndHold.current=null; return; } _sxPick(id); };
-            const _sxDisc = (id)=>{ const c=_SX[id], on=sndPick===id; return (<button key={id} type="button" className={'pf-sx-d'+(on?' on':'')} aria-pressed={on} onClick={()=>_sxClick(id)} onPointerDown={()=>_sxDown(id)} onPointerUp={_sxUp} onPointerLeave={_sxUp} onPointerCancel={_sxUp} onContextMenu={(e)=>e.preventDefault()}><i style={{background:'radial-gradient(circle at 35% 30%,'+c[1]+'55,'+c[0]+'33 60%,#15111d)'}}><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{c[2]}</svg>{on && (<b aria-hidden="true">✓</b>)}</i><span>{_stT('sx_'+id)}</span></button>); };
+            const _sxClick = (id)=>{ const h=sndHold.current; if(h && h.id===id && h.fired){ sndHold.current=null; return; } if(_sxLk(id)){ _sxPro(); return; } if(_sxFree && id===_sxOn && sndPick!==id){ _pfSndPick(id); setSndPick(id); setSndRev(v=>v+1); _sxTry(); return; } _sxPick(id); };
+            const _sxDisc = (id)=>{ const c=_SX[id], on=_sxOn===id, lk=_sxLk(id); return (<button key={id} type="button" className={'pf-sx-d'+(on?' on':'')} aria-pressed={on} onClick={()=>_sxClick(id)} onPointerDown={()=>_sxDown(id)} onPointerUp={_sxUp} onPointerLeave={_sxUp} onPointerCancel={_sxUp} onContextMenu={(e)=>e.preventDefault()}><i style={{background:'radial-gradient(circle at 35% 30%,'+c[1]+'55,'+c[0]+'33 60%,#15111d)'}}><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{c[2]}</svg>{on && (<b aria-hidden="true">✓</b>)}{lk && (<em className="pf-sx-lk" aria-hidden="true">🔒</em>)}</i><span>{_stT('sx_'+id)}</span></button>); };
             const _sxPane = (<div className="pf-sx" key="sound">
               <div className="pf-sx-h"><b>{_stT('sxN')}</b></div>
               <div className="pf-sx-g">{PF_INSTS.map(_sxDisc)}</div>
-              {sndPad ? (<PfSoundPad key={sndPick+'.'+sndRev} inst={sndPick} T={_stT} onTry={_sxTry}/>) : (<div className="pf-sx-hint">{_stT('sxHold')}</div>)}
+              {(sndPad && !_sxFree) ? (<PfSoundPad key={sndPick+'.'+sndRev} inst={sndPick} T={_stT} onTry={_sxTry}/>) : (<div className="pf-sx-hint">{_stT('sxHold')}{_sxFree ? ' 🔒' : ''}</div>)}
             </div>);
             // portrait: a panel — the painting stays whole above it, no dark veil over it (a tap on the painting plays / pauses as always, a swipe works, a tap beside it closes)
             const _pnl = !stLand;
