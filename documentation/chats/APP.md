@@ -111,6 +111,8 @@ paintings he picked for each carol's opening (always painted with seed 0), `PF_X
 
 **Names (14 Dec 2026, his words).** Discs: Klavír · Rhodes · Analog · Organ B3 · Organ · Vibrafón (keys `sx_ep`, `sx_synth`, `sx_hammond`, 9 languages). Rhodes stays a brand name because the sound is recordings of a real Rhodes (credited). Moog and Hammond are trademarks and ours are imitations, so no brand on them: "Analog" and "Organ B3" (his pick: "orgán B3 … nebude také nebezpečné").
 
+**Organ B3, faithful (15 Dec 2026, his pick B "najvernejší pre špecialistu").** Registration 888000000 (16' 5 1/3' 8'), soft fast 3rd-harmonic percussion, key click (one pink-noise voice per chord), Leslie at the slow speed as two rotors split at 800 Hz (drum: tremolo only; horn: tremolo, pan, small pitch bend). The old 5.8 Hz vibrato on everything sounded out of tune and is gone. HM_GAIN 0.33 = same loudness as before (-16.4 LUFS in Deck the Halls). Samples: project files appka-zvuk/organ-b3/.
+
 
 **Atmosphere and Melody over "Who plays" (15 Dec 2026).** His words on a screenshot of the Composer tab: "Je to strašne prešpikované … najmä čo sa týka tej atmosféry a melódie. Kľudne si otvorme, ako to bolo, ten ďalší riadok." One action beside "Who paints" / "Who plays" (Show, Hear image) stays the small circle there (his "2" of 14 Dec); two or more (a picture's Atmosphere and Melody) are the row they were before 14 Dec: round icons with a small label OVER the "Who plays" line (`_bar(true)`, `.pf-pnl-acts`). A first try put them as pills under that line; he: "Toto si dal opačne, daj to tak, ako to bolo pôvodne." Lesson: "as it was" means the earlier layout exactly — look it up in the history, do not redraw it.
 
