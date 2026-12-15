@@ -34,8 +34,8 @@ const hold=async(x,y,ms=750)=>{ await T('touchStart',[{x,y,id:1}]); await W(ms);
 const swipe=async(x1,y1,x2,y2,n=16,dt=18)=>{ await T('touchStart',[{x:x1,y:y1,id:1}]); for(let i=1;i<=n;i++){ await T('touchMove',[{x:x1+(x2-x1)*i/n,y:y1+(y2-y1)*i/n,id:1}]); await W(dt);} await T('touchEnd',[]); };
 const spread=async()=>{ await T('touchStart',[{x:165,y:240,id:1},{x:195,y:270,id:2}]); for(let i=1;i<=14;i++){ await T('touchMove',[{x:165-i*7,y:240-i*7,id:1},{x:195+i*7,y:270+i*7,id:2}]); await W(20);} await T('touchEnd',[]); };
 const ctr=async(sel)=>{ const bb=await p.locator(sel).first().boundingBox(); return [bb.x+bb.width/2, bb.y+bb.height/2]; };
-const center=async(nm)=>p.evaluate(async(nm)=>{ const e=[...document.querySelectorAll('.pf-plat-songs .pf-plat-cov')].find(e=>e.dataset.nm===nm); if(!e) return false; const s=e.parentElement; const r=e.getBoundingClientRect(); s.scrollBy({left:(r.x+r.width/2)-180,behavior:'smooth'}); return true; },nm);
-const centerIdx=async(i)=>p.evaluate(async(i)=>{ const cs=[...document.querySelectorAll('.pf-plat-songs .pf-plat-cov')]; const e=cs[i]; if(!e) return false; const r=e.getBoundingClientRect(); e.parentElement.scrollBy({left:(r.x+r.width/2)-180,behavior:'smooth'}); return true; },i);
+const center=async(nm)=>p.evaluate(async(nm)=>{ const e=[...document.querySelectorAll('.pf-plat-songs .pf-plat-cov')].find(e=>e.dataset.nm===nm); if(!e) return false; const s=e.parentElement; const r=e.getBoundingClientRect(); s.scrollBy({left:((r.x+r.width/2)-180)*s.offsetWidth/s.getBoundingClientRect().width,behavior:'smooth'}); return true; },nm);
+const centerIdx=async(i)=>p.evaluate(async(i)=>{ const cs=[...document.querySelectorAll('.pf-plat-songs .pf-plat-cov')]; const e=cs[i]; if(!e) return false; const r=e.getBoundingClientRect(); { const s=e.parentElement; s.scrollBy({left:((r.x+r.width/2)-180)*s.offsetWidth/s.getBoundingClientRect().width,behavior:'smooth'}); }; return true; },i);
 // the record's visible row: its discs' centres on screen (the record is scaled, so nothing is hard-coded)
 const rowK=async()=>p.evaluate(()=>{ const rs=[...document.querySelectorAll('.pf-strip-grid.pf-plat :is(.pf-art-grid,.pf-color-tabs,.pf-plat-songs)')].filter(e=>e.getClientRects().length && e.getBoundingClientRect().height>20); const r=rs[rs.length-1]; if(!r) return [];
   return [...r.children].map(k=>{ const q=k.getBoundingClientRect(); return [q.x+q.width/2, q.y+q.height/2]; }).filter(c=>c[0]>-20 && c[0]<innerWidth+20).sort((a,b)=>a[0]-b[0]); });
@@ -47,8 +47,8 @@ let recOn=false, recDone=null; const recLoop=async()=>{ const cs=await ctx.newCD
 const cue=(k)=>{ cues.push([k, AONLY ? Date.now()/1000 : (times.length? times[times.length-1]:0)]); };
 const AONLY=!!process.env.AUDIO_ONLY;   // the sound is recorded in a second pass without the screencast: with it the headless audio fell behind real time and stuttered (his ear, 15 Dec 2026)
 const tRec0=Date.now();
-if(!AONLY){ recOn=true; recDone=recLoop(); }
-await p.goto(BASE+'/play.html',{waitUntil:'load'});   // out of season the first screen is always the Fifth (PF_FIRST)
+await p.goto(BASE+'/play.html',{waitUntil:'load'});
+if(!AONLY){ recOn=true; recDone=recLoop(); }   // after the page is there: a screenshot asked for during the navigation never came back (take 11 hung)   // out of season the first screen is always the Fifth (PF_FIRST)
 cue('hook'); await W(6500);                                  // the first screen paints itself
 cue('tap'); await tap(180,420); await W(4600);               // tap and listen: For You with the record's rim
 cue('swipe'); await swipe(180,470,180,170); await W(4600);  // swipe up: next painting
