@@ -11,7 +11,7 @@ When Battle is on: voting needs no account; only sending your own painting to co
 - Contact: hello@paintiano.app
 
 In-app purchases (StoreKit):
-- Paintiano Pro (non-consumable): unlocks all painter styles, composers, custom palette and watermark-free export.
+- Paintiano Pro (non-consumable): unlocks all painter styles, composers, the instruments Organ B3, Organ and Vibraphone, fine-tuning the sound, custom palette and watermark-free export.
 - AI pass 12 months (non-renewing subscription): AI composition from a mood or a photo for 12 months. It does not renew. It is offered to Pro owners.
 To see the purchase screen: tap "Paintiano" at the top > Paintiano Pro. (Tapping a locked painter also opens it - except the first one, which is a free try.) Right after Pro is bought, the same screen offers the AI pass; a Pro owner also finds it at "Paintiano" at the top > Paintiano AI Pass. "Restore purchases" is at the top of that screen.
 
@@ -24,3 +24,5 @@ Licence key field: Paintiano is also a web app. People who bought a licence earl
 AI features: a short text or a downscaled photo is sent to our server to compose a short piano piece. It is not a chat.
 
 Microphone: used only when the user chooses to play or hum a melody; the audio is turned into notes on the device.
+
+New in 1.5.3: a Sound tab in the Studio (open a piece > the tabs above the painting > Sound) with six instruments. Piano, Rhodes and Analog are free. Organ B3, Organ and Vibraphone, and fine-tuning the sound (hold an instrument: a surface opens, drag a finger; hold the finger still for echo), are part of Paintiano Pro. Tone of the palettes: Studio > Look, hold a palette. The Rhodes sound uses recordings by Jeff Learman (CC BY 4.0); the pipe organ and the vibraphone come from the Versilian Community Sample Library (CC0). Both are credited in the Terms.
