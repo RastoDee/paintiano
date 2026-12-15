@@ -50861,15 +50861,17 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   const [stHearts, setStHearts] = useState([]);
   const [stFavPend, setStFavPend] = useState(false);
   const _stHasArt = chords.length>0 || (viewMode==='image' && !!originalImgUrl);
+  // the empty Studio (after ✕ Clear) on the record too: the record shows the songs' groups (Dnes · Vianoce · Moje · Vytvor · Obraz), not the old panel
+  const _platE = studioFs && !stLand && !studioLive && !composeMode && !micActive && !studioHome && !_stHasArt && _stepAt(2);
   const _stLandWasRef = useRef(false);
   useEffect(()=>{ if(stLand && _stHasArt && !stripOpen) setStripOpen(true); if(!stLand && _stLandWasRef.current) setStripOpen(false); _stLandWasRef.current = stLand; },[stLand, _stHasArt, stripOpen]);
   const pnlTrayRef = useRef(false);   // the look tray opened by the panel's Look card: it closes with the panel, and the panel with it
-  useEffect(()=>{ if(!studioFs || stLand) return; const want = stChg==='paint' && _stepAt(2) && (_stHasArt || studioLive);
+  useEffect(()=>{ if(!studioFs || stLand) return; const want = stChg==='paint' && _stepAt(2) && (_stHasArt || studioLive || _platE);
     if(want && !stripOpen){ pnlTrayRef.current=true; setStripOpen(true); }
     else if(!want && stripOpen && pnlTrayRef.current){ pnlTrayRef.current=false; setStripOpen(false); }
-    if(stChg==='paint' && _stepAt(2) && !_stHasArt && !studioLive) setStChg('music');   // nothing painted any more (✕ Clear): Look has nothing to show — the panel goes on with Music
+    if(stChg==='paint' && _stepAt(2) && !_stHasArt && !studioLive && !_platE) setStChg('music');   // nothing painted any more (✕ Clear): Look has nothing to show — the panel goes on with Music
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  },[stChg, studioFs, stLand, _stHasArt, studioLive]);
+  },[stChg, studioFs, stLand, _stHasArt, studioLive, _platE]);
   // THE PLATTER (14 Dec 2026, his "5" and "prerob to celé"): on a phone the Studio's controls lie on one record at the bottom — the faces of the
   // painters (a picture: the composers) on its arc, or the palettes, or the instruments; the painting stays whole above it. It is the look tray
   // itself, worn differently: the same buttons, the same taps and holds. Its name held: a circle of what else there is; ••• the rest
@@ -50886,7 +50888,9 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       setPlatCat('root'); }catch(_){}
     return ()=>{ c=true; }; },[platSec]);  // ••• : everything else, in one sheet ('src': Vytvor — the ways to make your own)
   const platHoldRef = useRef({tm:null, fired:false, x:0, y:0}); const platNmRef = useRef('');
-  const _platOk = studioFs && !stLand && !studioLive && !composeMode && !micActive && !studioHome && _stHasArt && _stepAt(2);
+  const _platOk = studioFs && !stLand && !studioLive && !composeMode && !micActive && !studioHome && (_stHasArt || _platE) && _stepAt(2);
+  useEffect(()=>{ if(_platE){ setPlatMore(false); setPlatRad(null); setPlatCat('root'); } },[_platE]);
+  useEffect(()=>{ if(_platE && platSec!=='src') setPlatSec('src'); },[_platE, platSec]);   // nothing painted: only the songs' record (no painters, palettes or sound to turn)
   const _platShow = _platOk && !stQuiet && !showMode && !stShare && !recording && !demoReelOn && !pickMode && !showMoodMenu && !btlTab;
   useEffect(()=>{ if(!_platShow || stChg==='paint') return; const tm=setTimeout(()=>{ setStChg('paint'); }, 140); return ()=>clearTimeout(tm); },[_platShow, stChg]);   // with a painting on, the record is what is open: never the old panel (a picture being read leaves it on Music for a moment)
   useEffect(()=>{ if(_platOk && !_platShow && stChg==='paint') setStChg(null); },[_platOk, _platShow, stChg]);
@@ -52977,7 +52981,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     if(stShare){ setStShare(false); return; }
     // the Platter: Back goes one step — the card or the circle closes, a group goes back to the groups, a record (songs, palettes, sound) back to who paints; from there Back is home
     if(_platOk && stQuiet){ _stQuietSet(false); return; }
-    if(_platShow){ if(platMore){ setPlatMore(false); return; } if(platRad){ setPlatRad(null); return; } if(stPalEdit){ setStPalEdit(false); return; } if(stPalView){ setStPalView(null); return; } if(tnOpen){ setTnOpen(false); return; } if(platSec==='src' && platCat!=='root'){ setPlatCat('root'); return; } if(platSec!=='look'){ setPlatSec('look'); return; } }
+    if(_platShow){ if(platMore){ setPlatMore(false); return; } if(platRad){ setPlatRad(null); return; } if(stPalEdit){ setStPalEdit(false); return; } if(stPalView){ setStPalView(null); return; } if(tnOpen){ setTnOpen(false); return; } if(platSec==='src' && platCat!=='root'){ setPlatCat('root'); return; } if(platSec!=='look' && !_platE){ setPlatSec('look'); return; } }
     if(stChg && !_platShow){ setStChg(null); return; }
     if(showSetupModal){ closeSetup(); return; }
     if(showGuide){ closeGuide(); return; }
@@ -56367,7 +56371,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
             </>); }
             const _pChips = [].concat(_pHero ? [_pHero] : [], _pAct, _pTg.filter(r=>r.k!=='show'));   // Show is not a wheel by "Who paints" (15 Dec 2026, his "1"): it is in ⋯   // this painting: what it can do now — small chips on Look's head
             const _bar = (acts)=>(<div className="pf-pnl-bar">{acts && _pChips.length>0 && (<div className="pf-pnl-acts">{_pChips.map(r=>(<button key={r.k} type="button" className={'pf-pnl-a'+(r.on?' on':'')} aria-pressed={r.on===undefined ? undefined : !!r.on} disabled={!r.ok} onClick={()=>{ if(r.ok) r.go(); }}><i style={{background:'linear-gradient(135deg,'+r.g+')'}}>{r.ic}</i>{pfIcons(r.t)}{r.lk && (<span className="pf-seg-lk" aria-hidden="true">🔒</span>)}</button>))}</div>)}{_ibs(false)}</div>);
-            const _wantTray = _pnl && stChg==='paint' && (_stHasArt || _live);
+            const _wantTray = _pnl && stChg==='paint' && (_stHasArt || _live || _platE);
             // THE PLATTER's own parts, put into the look tray: the record under the faces, Pre teba · Štúdio · Battle on its rim, the name under it
             // (the song under the name: a tap = another song / picture), ••• (everything else) and the circle a hold on the name opens
             const _platHead = ()=>{
@@ -56433,10 +56437,10 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                 </span>), document.body); })()}
                   <div className="pf-plat-nm">
                     <b role="button" tabIndex={0} aria-label={_stT('pnlMore')} onClick={(e)=>{ e.stopPropagation(); if(platSec==='look') setPlatSec('src'); }}/>
-                    <small role="button" tabIndex={0} onClick={(e)=>{ e.stopPropagation(); if(platSec==='src' && platCat!=='root'){ setPlatCat('root'); return; } setPlatSec(platSec==='look' ? 'src' : 'look'); }}>{platSec!=='look' && (<span className="bk">‹ {(platSec==='src' && platCat!=='root') ? tabs[_si ? 1 : 0].l : _stT(_img ? 'platC' : 'platP')}</span>)}{platSec==='pal' ? (tnOpen ? null : _stT('tnHold')) : platSec==='snd' ? _stT('sxHold') : platSec==='src' ? (<span className="md"/>) : (<>{_stTt && (<span className="tt">{_stTt}</span>)}<span className="md"/></>)}</small>
+                    <small role="button" tabIndex={0} onClick={(e)=>{ e.stopPropagation(); if(platSec==='src' && platCat!=='root'){ setPlatCat('root'); return; } if(_platE) return; setPlatSec(platSec==='look' ? 'src' : 'look'); }}>{platSec!=='look' && !(_platE && platCat==='root') && (<span className="bk">‹ {(platSec==='src' && platCat!=='root') ? tabs[_si ? 1 : 0].l : _stT(_img ? 'platC' : 'platP')}</span>)}{platSec==='pal' ? (tnOpen ? null : _stT('tnHold')) : platSec==='snd' ? _stT('sxHold') : platSec==='src' ? (<span className="md"/>) : (<>{_stTt && (<span className="tt">{_stTt}</span>)}<span className="md"/></>)}</small>
                   </div>
                   <button type="button" className="pf-plat-more-b" aria-label={_stT('pnlMore')} onClick={(e)=>{ e.stopPropagation(); setPlatMore(true); }}>{_dots}</button>
-                  {platRad && (<div className="pf-plat-rad" onClick={()=>setPlatRad(null)} onContextMenu={(e)=>e.preventDefault()}>
+                  {platRad && !_platE && (<div className="pf-plat-rad" onClick={()=>setPlatRad(null)} onContextMenu={(e)=>e.preventDefault()}>
                     {platRad.mk && (<div className="pf-plat-rad-h" style={{top:Math.max(70, platRad.cy-Math.max(150, Math.min(235, platRad.cy-190))-105)+'px'}}><b>{_stT('platMk')}</b></div>)}
                     {(platRad.mk ? (rows[_si ? 'image' : 'music']||[]).map(r=>({k:r.k, t:r.t, ic:r.ic, g:r.g, lk:r.lk, dis:!r.ok, go:()=>{ setPlatSec('look'); r.go(); }})) : _rI).map((r,i,_a)=>{ const n=_a.length, _sp=Math.min(152, (n-1)*38), a=Math.PI*(90+_sp/2-(n>1 ? i/(n-1) : .5)*_sp)/180, RX=Math.min(158, _W*.385), RY=Math.max(150, Math.min(235, platRad.cy-190)), x=_W/2+RX*Math.cos(a), y=platRad.cy-RY*Math.sin(a);
                       return (<button key={r.k} type="button" className={r.on?'on':''} disabled={!!r.dis} style={{left:x+'px', top:y+'px', animationDelay:(i*30)+'ms'}} onClick={(e)=>{ e.stopPropagation(); setPlatRad(null); r.go(); }}><i>{r.ic}</i><span>{pfIcons(r.t)}{r.lk ? ' 🔒' : ''}</span></button>); })}
