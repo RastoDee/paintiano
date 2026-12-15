@@ -3517,10 +3517,13 @@ const PLAT_CSS = `
 .pf-plat-nm b{display:block;min-height:28px;font-size:22px;transition:font-size .15s;font-weight:800;letter-spacing:-.01em;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
 .pf-plat-nm small{display:block;margin:4px auto 0;max-width:100%;min-height:20px;font-size:14.5px;line-height:20px;color:rgba(242,238,232,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
 .pf-plat-nm small .tt+.md::before{content:' · '}.pf-plat-nm small .bk{color:#efc865;font-weight:700;margin-right:8px}
-.pf-plat-more-b{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);right:14px;width:42px;height:42px;padding:0;border-radius:50%;background:rgba(20,16,28,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;color:#fff;z-index:5;cursor:pointer}
+.pf-plat-more-b{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);right:14px;width:42px;height:42px;padding:0;border-radius:50%;background:rgba(20,16,28,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;color:#fff;z-index:10006;cursor:pointer}
 .pf-plat-dt{display:inline-flex;gap:3.5px}.pf-plat-dt b{width:4.5px;height:4.5px;border-radius:50%;background:currentColor}
-.pf-plat-rad{position:fixed;inset:0;z-index:20;background:rgba(6,5,10,.5);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);animation:pfPlatIn .18s ease both}
-.pf-app-root .pf-strip-grid.pf-tray.pf-plat.pf-plat:has(.pf-plat-rad) :is(.pf-art-grid,.pf-color-tabs,.pf-sx-g,.pf-plat-songs),.pf-app-root .pf-strip-grid.pf-tray.pf-plat.pf-plat:has(.pf-plat-more-bd) :is(.pf-art-grid,.pf-color-tabs,.pf-sx-g,.pf-plat-songs){position:relative!important;z-index:21!important;pointer-events:none!important}
+.pf-plat-rad{position:fixed;inset:0;z-index:10007;animation:pfPlatIn .18s ease both}
+.pf-plat-rad-bd{position:fixed;inset:0;z-index:10004;pointer-events:none;background:rgba(6,5,10,.5);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);animation:pfPlatIn .18s ease both}
+body:has(.pf-plat-rad) .pf-app-root .pf-strip-grid.pf-tray.pf-plat.pf-plat :is(.pf-art-grid,.pf-color-tabs,.pf-sx-g,.pf-plat-songs),body:has(.pf-plat-more-bd) .pf-app-root .pf-strip-grid.pf-tray.pf-plat.pf-plat :is(.pf-art-grid,.pf-color-tabs,.pf-sx-g,.pf-plat-songs){pointer-events:none!important}
+/* the record behind the circle and the ••• card: only its rows stay sharp, the rest sinks into the veil */
+body:has(.pf-plat-rad) .pf-app-root .pf-strip-grid.pf-tray.pf-plat.pf-plat :is(.pf-plat-disc,.pf-plat-rim,.pf-plat-h,.pf-inspired-row,.pf-plat-chips),body:has(.pf-plat-more-bd) .pf-app-root .pf-strip-grid.pf-tray.pf-plat.pf-plat :is(.pf-plat-disc,.pf-plat-rim,.pf-plat-h,.pf-inspired-row,.pf-plat-chips){opacity:.35;transition:opacity .18s}
 .pf-plat-rad button.hov{color:#f0d78a}.pf-plat-rad button.hov i{border:2px solid #e9c25a;box-shadow:0 0 22px rgba(233,194,90,.45);transform:scale(1.14)}
 .pf-plat-rad button i{transition:transform .12s}
 .pf-plat-ring{display:block;width:30px;height:30px;border-radius:50%;background:conic-gradient(#ff5f6d,#ffc371,#f9f871,#6dd5a0,#4fa3ff,#a06bff,#ff5fa2,#ff5f6d);-webkit-mask:radial-gradient(circle,transparent 0 8px,#000 9px);mask:radial-gradient(circle,transparent 0 8px,#000 9px)}
@@ -3533,7 +3536,7 @@ const PLAT_CSS = `
 @keyframes pfPlatPop{from{opacity:0;transform:scale(.4) translateY(40px)}}
 .pf-plat-rad-h{position:absolute;left:0;right:0;text-align:center;color:#fff;pointer-events:none}.pf-plat-rad-h b{font-size:34px;font-weight:800}
 .pf-plat-rad button:disabled{opacity:.4}
-.pf-plat-card{position:fixed;left:14px;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 250px);z-index:22;padding:18px 14px 16px;border-radius:28px;background:rgba(26,22,34,.72);-webkit-backdrop-filter:blur(22px) saturate(1.3);backdrop-filter:blur(22px) saturate(1.3);border:1px solid rgba(255,255,255,.14);box-shadow:0 24px 60px rgba(0,0,0,.55);animation:pfPlatUp .24s cubic-bezier(.2,.8,.2,1) both;text-align:left}
+.pf-plat-card{position:fixed;left:14px;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 250px);z-index:10007;padding:18px 14px 16px;border-radius:28px;background:rgba(26,22,34,.72);-webkit-backdrop-filter:blur(22px) saturate(1.3);backdrop-filter:blur(22px) saturate(1.3);border:1px solid rgba(255,255,255,.14);box-shadow:0 24px 60px rgba(0,0,0,.55);animation:pfPlatUp .24s cubic-bezier(.2,.8,.2,1) both;text-align:left}
 .pf-plat-card-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:0 6px 12px}
 .pf-plat-card-h b{font-size:24px;font-weight:800;color:#fff}.pf-plat-card-h span{font-size:13px;color:rgba(242,238,232,.55);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pf-plat-card-g{display:grid;grid-template-columns:repeat(4,1fr);row-gap:14px;column-gap:4px}
@@ -3543,11 +3546,16 @@ const PLAT_CSS = `
 .pf-plat-card-g button.warn{color:#ff8a8a}.pf-plat-card-g button.warn i{border-color:#ff6b6b}
 .pf-plat-card-g button:disabled{opacity:.38}
 .pf-plat-card-g button em{font-style:normal;font-size:11px;color:#efc865;margin-top:-3px}
-.pf-plat-more-bd{position:fixed;inset:0;z-index:20;background:rgba(6,5,10,.5);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.pf-plat-more-bd{position:fixed;inset:0;z-index:10004;background:rgba(6,5,10,.5);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 .pf-plat-more{position:fixed;left:0;right:0;bottom:0;z-index:21;max-height:80dvh;overflow-y:auto;overscroll-behavior:contain;background:rgba(16,13,24,.98);border-radius:24px 24px 0 0;padding:8px 14px calc(env(safe-area-inset-bottom,0px) + 14px);box-shadow:0 -20px 60px rgba(0,0,0,.6);animation:pfPlatUp .26s cubic-bezier(.2,.8,.2,1) both;text-align:left}
 .pf-plat-more h4{margin:14px 4px 8px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:rgba(242,238,232,.5);font-weight:800}
 .pf-plat-more .pf-pnl-bar{margin-top:16px}
 @keyframes pfPlatUp{from{transform:translateY(40px);opacity:0}}
+/* the smaller record (his word, 15 Dec 2026: "everything is huge"): the record, its rows and its words at 80 %, the painting gets the room */
+.pf-app-root .pf-strip-grid.pf-tray.pf-plat:not(.pf-plat-mini):not(.pf-plat-q){transform:scale(.8);transform-origin:50% 100%;width:125%!important;max-width:none!important;left:-12.5%!important;right:auto!important;margin-left:0!important}
+.pf-app-root .pf-strip-grid.pf-tray.pf-plat:not(.pf-plat-mini):not(.pf-plat-q) .pf-plat-nm b{font-size:18px}
+.pf-app-root .pf-strip-grid.pf-tray.pf-plat:not(.pf-plat-mini):not(.pf-plat-q) .pf-plat-nm b.sm{font-size:17px}.pf-app-root .pf-strip-grid.pf-tray.pf-plat:not(.pf-plat-mini):not(.pf-plat-q) .pf-plat-nm b.xs{font-size:15px}.pf-app-root .pf-strip-grid.pf-tray.pf-plat:not(.pf-plat-mini):not(.pf-plat-q) .pf-plat-nm b.xxs{font-size:13px}
+.pf-app-root .pf-strip-grid.pf-tray.pf-plat:not(.pf-plat-mini):not(.pf-plat-q) .pf-plat-nm small{font-size:12.5px}
 /* the spreads (his pick, 15 Dec 2026): first spread = the painting full screen with a small record at the foot, second = only the name there */
 .pf-app-root .pf-strip-grid.pf-tray.pf-plat.pf-plat-mini{transform:scale(.58);transform-origin:50% 100%;pointer-events:none;transition:transform .3s ease}
 .pf-app-root .pf-strip-grid.pf-tray.pf-plat.pf-plat-mini>*{pointer-events:auto}
@@ -18716,16 +18724,16 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       if(!onNm && tr.classList.contains('pf-plat-look') && !tr.classList.contains('pf-fu')){ const f=t.closest('.pf-art-grid > *'); if(f){ const q=f.getBoundingClientRect(); onC=Math.abs(q.left+q.width/2-window.innerWidth/2)<q.width*.5; } }
       if(!onNm && !onC) return; clearTimeout(H.tm); H.x=e.clientX; H.y=e.clientY; H.dn=true;
       H.tm=setTimeout(()=>{ H.tm=null; H.fired=true; try{ navigator.vibrate && navigator.vibrate(12); }catch(_){} let cy=window.innerHeight-200; try{ const rw=tr.querySelector('.pf-art-grid, .pf-color-tabs, .pf-sx-g'); const vis=[...tr.querySelectorAll('.pf-art-grid, .pf-color-tabs, .pf-sx-g, .pf-plat-songs')].find(x=>x.getClientRects().length) || rw; if(vis) cy=vis.getBoundingClientRect().top+20; }catch(_){} setPlatRad({cy}); }, 480); };
-    const hv=(x,y)=>{ let b=null; try{ tr.querySelectorAll('.pf-plat-rad button').forEach(k=>{ const q=k.getBoundingClientRect(); const on=!k.disabled && x>=q.left-6 && x<=q.right+6 && y>=q.top-6 && y<=q.bottom+6; if(on) b=k; if(k.classList.contains('hov')!==on) k.classList.toggle('hov', on); }); }catch(_){} return b; };
+    const hv=(x,y)=>{ let b=null; try{ document.querySelectorAll('.pf-plat-rad button').forEach(k=>{ const q=k.getBoundingClientRect(); const on=!k.disabled && x>=q.left-6 && x<=q.right+6 && y>=q.top-6 && y<=q.bottom+6; if(on) b=k; if(k.classList.contains('hov')!==on) k.classList.toggle('hov', on); }); }catch(_){} return b; };
     const pm=(e)=>{ if(H.tm && Math.abs(e.clientX-H.x)+Math.abs(e.clientY-H.y)>10){ clearTimeout(H.tm); H.tm=null; } if(H.dn && H.fired) hv(e.clientX, e.clientY); };   // the circle is open and the finger still down: what it slides over lights up
     const pu=(e)=>{ if(H.tm){ clearTimeout(H.tm); H.tm=null; } if(H.dn && H.fired && e && e.type==='pointerup'){ const b=hv(e.clientX, e.clientY); if(b){ H.fired=false; b.click(); H.fired=true; setTimeout(()=>{ H.fired=false; }, 350); } } H.dn=false; };   // let go over one = that one
     const ck=(e)=>{ if(H.fired){ H.fired=false; e.stopPropagation(); e.preventDefault(); } };
     const cm=(e)=>{ const t=e.target; if(t && t.closest && t.closest('.pf-plat-nm')) e.preventDefault(); };
     const cc=(e)=>{ const t=e.target, k=t && t.closest && t.closest('.pf-color-tabs > *, .pf-sx-g > *, .pf-plat-songs > *'); if(!k) return; const row=k.parentNode, rr=row.getBoundingClientRect(), q=k.getBoundingClientRect(), zf=(row.offsetWidth && rr.width) ? row.offsetWidth/rr.width : 1; if(row.classList.contains('pf-plat-songs')){ actRow=row; go(); } try{ const ox=k.offsetLeft - (k.offsetParent===row ? 0 : row.offsetLeft); row.scrollTo({left: (k.offsetParent===row || k.offsetParent===row.offsetParent) ? ox + k.offsetWidth/2 - row.clientWidth/2 : row.scrollLeft + ((q.left+q.width/2) - (rr.left+rr.width/2))*zf, behavior:'smooth'}); }catch(_){} };   // a tap on a palette / instrument / song brings it to the middle (by its slot: the arc moves the drawn faces sideways, so the drawn place missed the edge ones)
-    tr.addEventListener('scroll', onS, true); tr.addEventListener('pointerdown', pd, true); tr.addEventListener('pointermove', pm, true); tr.addEventListener('pointerup', pu, true); tr.addEventListener('pointercancel', pu, true); tr.addEventListener('click', ck, true); tr.addEventListener('click', cc); tr.addEventListener('contextmenu', cm, true);
+    tr.addEventListener('scroll', onS, true); tr.addEventListener('pointerdown', pd, true); window.addEventListener('pointermove', pm, true); window.addEventListener('pointerup', pu, true); window.addEventListener('pointercancel', pu, true);   // the circle stands on the page, over the record: the finger is followed there too tr.addEventListener('click', ck, true); tr.addEventListener('click', cc); tr.addEventListener('contextmenu', cm, true);
     window.addEventListener('resize', go); let mo=null; try{ mo=new MutationObserver(go); mo.observe(tr, {subtree:true, childList:true, attributes:true, attributeFilter:['class','aria-pressed','style','data-fu']}); }catch(_){}
     go(); const t1=setTimeout(go, 300), t2=setTimeout(go, 900), iv=setInterval(()=>{ const nb=tr.querySelector('.pf-plat-nm b'); if(nb && !nb.textContent) go(); }, 600);
-    return ()=>{ dead=true; cancelAnimationFrame(raf); clearTimeout(tm); clearTimeout(t1); clearTimeout(t2); clearInterval(iv); clearTimeout(H.tm); tr.removeEventListener('scroll', onS, true); tr.removeEventListener('pointerdown', pd, true); tr.removeEventListener('pointermove', pm, true); tr.removeEventListener('pointerup', pu, true); tr.removeEventListener('pointercancel', pu, true); tr.removeEventListener('click', ck, true); tr.removeEventListener('click', cc); tr.removeEventListener('contextmenu', cm, true); window.removeEventListener('resize', go); try{ if(mo) mo.disconnect(); }catch(_){} };
+    return ()=>{ dead=true; cancelAnimationFrame(raf); clearTimeout(tm); clearTimeout(t1); clearTimeout(t2); clearInterval(iv); clearTimeout(H.tm); tr.removeEventListener('scroll', onS, true); tr.removeEventListener('pointerdown', pd, true); window.removeEventListener('pointermove', pm, true); window.removeEventListener('pointerup', pu, true); window.removeEventListener('pointercancel', pu, true); tr.removeEventListener('click', ck, true); tr.removeEventListener('click', cc); tr.removeEventListener('contextmenu', cm, true); window.removeEventListener('resize', go); try{ if(mo) mo.disconnect(); }catch(_){} };
   },[_platOk, stripOpen, trayEl, platSec, platCat]);
   const tnPrevRef = useRef(false);
   useEffect(()=>{ if(_platOk && stripOpen) setTimeout(()=>{ try{ const tr=trayRef.current; if(!tr) return; tr.querySelectorAll('.pf-color-tabs, .pf-sx-g, .pf-plat-songs').forEach(row=>{ const on=row.querySelector('.pf-tab-on, .pf-sx-d.on, .pf-plat-songs > .on'); if(!on || !row.getClientRects().length) return; const rr=row.getBoundingClientRect(), q=on.getBoundingClientRect(); row.scrollTo({left: row.scrollLeft + (q.left+q.width/2) - (rr.left+rr.width/2), behavior:'auto'}); }); }catch(_){} }, 60); },[platSec, platCat, _platOk, stripOpen]);   // a section opened: its chosen one in the middle
@@ -18805,7 +18813,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       if(_an.length){ Promise.all(_an.map(a=>a.finished.catch(()=>{}))).then(()=>{ if(!dead) fit(); }); return; }
       const pt=cv.style.translate, ps=cv.style.scale; _trSet(cv, 'translate 0s, scale 0s'); off(); const r=cv.getBoundingClientRect();
       const land=stLandRef.current, trR=tr.getBoundingClientRect();
-      const _mb=document.querySelector('.pf-st-min') || document.querySelector('.pf-plat-more-b'), top=land ? ((addrChip||posterMaker) ? 66 : 12) : (_mb ? _mb.getBoundingClientRect().bottom+10 : 60), bottom=land ? window.innerHeight-12 : trR.top + (tr.classList.contains('pf-plat') ? 70 : -8), avail=bottom-top;
+      const _mb=document.querySelector('.pf-st-min') || document.querySelector('.pf-plat-more-b'), top=land ? ((addrChip||posterMaker) ? 66 : 12) : (_mb ? _mb.getBoundingClientRect().bottom+10 : 60), bottom=land ? window.innerHeight-12 : trR.top + (tr.classList.contains('pf-plat') ? (tr.classList.contains('pf-plat-mini') || tr.classList.contains('pf-plat-q') ? 70 : 56) : -8), avail=bottom-top;
       const x0=land ? (_mb ? _mb.getBoundingClientRect().right+8 : 12) : 0, x1=land ? trR.left-12 : window.innerWidth, availW=x1-x0;   // on its side: left of the column (and clear of the ⌄)
       if(avail<120 || availW<120 || !r.height){ cv.style.translate=pt; cv.style.scale=ps; return; }
       const sc=land ? Math.min(availW/r.width, avail/r.height) : Math.min(1, avail/r.height); cv.style.scale=String(Math.round(sc*1000)/1000); const r2=cv.getBoundingClientRect();
@@ -24230,13 +24238,13 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                     <b role="button" tabIndex={0} aria-label={_stT('pnlMore')} onClick={(e)=>{ e.stopPropagation(); if(_platQ){ _stQuietSet(false); _stFillSet(false); return; } if(platSec==='look') setPlatSec('src'); }}/>
                     <small role="button" tabIndex={0} onClick={(e)=>{ e.stopPropagation(); if(_platQ){ _stQuietSet(false); _stFillSet(false); return; } if(platSec==='src' && platCat!=='root'){ setPlatCat('root'); return; } if(_platE) return; setPlatSec(platSec==='look' ? 'src' : 'look'); }}>{platSec!=='look' && !(_platE && platCat==='root') && (<span className="bk">‹ {(platSec==='src' && platCat!=='root') ? tabs[_si ? 1 : 0].l : _stT(_img ? 'platC' : 'platP')}</span>)}{platSec==='pal' ? (tnOpen ? _stT('tnShort') : _stT('tnHold')) : platSec==='snd' ? _stT('sxHold') : platSec==='src' ? (<span className="md"/>) : (<>{_stTt && (<span className="tt">{_stTt}</span>)}<span className="md"/></>)}</small>
                   </div>
-                  {(()=>{ const _mbB=(<button type="button" className={'pf-plat-more-b'+(_platMini ? ' mini' : '')} aria-label={_stT('pnlMore')} onClick={(e)=>{ e.stopPropagation(); setPlatMore(true); }}>{_dots}</button>); return _platMini ? createPortal(_mbB, document.body) : _mbB; })()}
-                  {platRad && !_platE && (<div className="pf-plat-rad" onClick={()=>setPlatRad(null)} onContextMenu={(e)=>e.preventDefault()}>
+                  {(()=>{ const _mbB=(<button type="button" className={'pf-plat-more-b'+(_platMini ? ' mini' : '')} aria-label={_stT('pnlMore')} onClick={(e)=>{ e.stopPropagation(); setPlatMore(true); }}>{_dots}</button>); return _platQ ? null : createPortal(_mbB, document.body); })()}
+                  {platRad && !_platE && createPortal(<><div className="pf-plat-rad-bd"/><div className="pf-plat-rad" onClick={()=>setPlatRad(null)} onContextMenu={(e)=>e.preventDefault()}>
                     {platRad.mk && (<div className="pf-plat-rad-h" style={{top:Math.max(70, platRad.cy-Math.max(150, Math.min(235, platRad.cy-190))-105)+'px'}}><b>{_stT('platMk')}</b></div>)}
                     {(platRad.mk ? (rows[_si ? 'image' : 'music']||[]).map(r=>({k:r.k, t:r.t, ic:r.ic, g:r.g, lk:r.lk, dis:!r.ok, go:()=>{ setPlatSec('look'); r.go(); }})) : _rI).map((r,i,_a)=>{ const n=_a.length, _sp=Math.min(152, (n-1)*38), a=Math.PI*(90+_sp/2-(n>1 ? i/(n-1) : .5)*_sp)/180, RX=Math.min(158, _W*.385), RY=Math.max(150, Math.min(235, platRad.cy-190)), x=_W/2+RX*Math.cos(a), y=platRad.cy-RY*Math.sin(a);
                       return (<button key={r.k} type="button" className={r.on?'on':''} disabled={!!r.dis} style={{left:x+'px', top:y+'px', animationDelay:(i*30)+'ms'}} onClick={(e)=>{ e.stopPropagation(); setPlatRad(null); r.go(); }}><i>{r.ic}</i><span>{pfIcons(r.t)}{r.lk ? ' 🔒' : ''}</span></button>); })}
-                  </div>)}
-                  {platMore && (<>
+                  </div></>, document.body)}
+                  {platMore && createPortal(<>
                     <div className="pf-plat-more-bd" onClick={()=>setPlatMore(false)}/>
                     <div className="pf-plat-card" role="dialog" aria-label={_stT('pnlMore')}>
                       <div className="pf-plat-card-h"><b>{_stT('pnlMore')}</b>{_stTt && (<span>{_stTt}</span>)}</div>
@@ -24244,7 +24252,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                         {_vI.map(r=>(<button key={r.k} type="button" className={(r.on?'on':'')+(r.warn?' warn':'')} disabled={!!r.dis} onClick={(e)=>{ e.stopPropagation(); if(r.dis) return; if(!r.keep) setPlatMore(false); r.go(); }}><i>{r.ic}</i><span>{pfIcons(r.t)}{r.lk ? ' 🔒' : ''}</span>{r.ai && (<em>✦ AI</em>)}</button>))}
                       </div>
                     </div>
-                  </>)}
+                  </>, document.body)}
                 </div>
               </>);
               const _covB = (c)=>(<button key={c.k} type="button" className={'pf-plat-cov'+(c.on?' on':'')+(c.rb?' mk':c.u?'':' nu')+(c.mk?' mkr':'')} disabled={!!c.dis} data-nm={c.n[0]} data-sub={c.n[1]||''} style={c.u ? {backgroundImage:'url('+c.u+')'} : undefined} onClick={(e)=>{ const q=e.currentTarget.getBoundingClientRect(); if(Math.abs(q.left+q.width/2-window.innerWidth/2)>q.width*.5) return; c.go(); }}>{c.ai ? (<u aria-hidden="true">✦ AI</u>) : null}{c.rb ? (<i aria-hidden="true">✦</i>) : null}</button>);
