@@ -3518,7 +3518,7 @@ body:has(.pf-plat-fy:not(.btl)) .pf-st-row{padding-left:40px!important;padding-r
 /* the tone view covers the record's name: its own head is the way back (‹ and the palette's name), clear of the rim's words */
 .pf-plat .pf-palv-t::before{content:'‹';color:#f0c040;font-weight:800;font-size:19px;line-height:1;margin-right:-2px}
 .pf-plat .pf-palv-t{margin-top:10px;justify-content:center}.pf-plat .pf-palv-t span{margin-left:0}
-.pf-plat-rim text.go{fill:#ffe08a;stroke:rgba(0,0,0,.8)}
+.pf-plat-rim text.go{fill:#ffe08a;stroke:rgba(0,0,0,.8)}.pf-plat-fy .pf-plat-rim text:not(.cur):not(.go){fill:rgba(242,238,232,.55)}   /* For You: the word not chosen as quiet as For You's is in the Studio (his word, 15 Dec 2026) */
 .pf-plat-nm{position:relative;text-align:center;padding:0 18px;margin-top:-2px;color:#fff;-webkit-touch-callout:none}
 .pf-plat-nm b{display:block;min-height:28px;font-size:22px;transition:font-size .15s;font-weight:800;letter-spacing:-.01em;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
 .pf-plat-nm small{display:block;margin:4px auto 0;max-width:100%;min-height:20px;font-size:14.5px;line-height:20px;color:rgba(242,238,232,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
