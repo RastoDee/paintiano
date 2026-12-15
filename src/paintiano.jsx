@@ -1329,16 +1329,15 @@ function _pfSoundChain(s, out){
     const hVi = keep(new Tone.Vibrato({ frequency:0.75, depth:0.25 })); hVi.connect(hTr);
     const hF = keep(new Tone.Filter({ type:'highpass', frequency:800, rolloff:-12 })); hF.connect(hVi);
     const g = keep(new Tone.Gain(HM_GAIN)); g.connect(dF); g.connect(hF);
-    const hm = keep(new Tone.PolySynth(Tone.Synth, { oscillator:{ type:'custom', partials:[0.35, 1, 0.8] }, envelope:{ attack:0.003, decay:0.05, sustain:1, release:0.04 } }));
+    const hm = keep(new Tone.PolySynth(Tone.Synth, { oscillator:{ type:'custom', partials:[0.35, 1, 0.8] }, envelope:{ attack:0.01, decay:0.05, sustain:1, release:0.08 } }));
     hm.maxPolyphony = 24; hm.connect(g);
-    const pc = keep(new Tone.PolySynth(Tone.Synth, { oscillator:{ type:'sine' }, envelope:{ attack:0.001, decay:0.18, sustain:0, release:0.05 } }));
-    pc.maxPolyphony = 16; const pg = keep(new Tone.Gain(0.35)); pg.connect(g); pc.connect(pg);
-    const bp = keep(new Tone.Filter({ type:'bandpass', frequency:2800, Q:0.8 })); const cg = keep(new Tone.Gain(0.5)); cg.connect(g); bp.connect(cg);
-    const ck = keep(new Tone.NoiseSynth({ noise:{ type:'pink' }, envelope:{ attack:0.0005, decay:0.006, sustain:0, release:0.004 } })); ck.connect(bp);
-    let lastCk = -1;   // one click per chord: the noise voice is single
+    const pc = keep(new Tone.PolySynth(Tone.Synth, { oscillator:{ type:'sine' }, envelope:{ attack:0.004, decay:0.2, sustain:0, release:0.05 } }));
+    pc.maxPolyphony = 16; const pg = keep(new Tone.Gain(0.3)); pg.connect(g); pc.connect(pg);
+    // his words on the iPhone (15 Dec 2026): "puká to tam, praská" — the key click and the sharp starts popped on a phone's speaker:
+    // no key click, a softer start and end of each tone and of the percussion
     C.extra = (note, midi, dur, time, gain) => { const d = Math.max(0.12, dur), v = 0.7 + 0.3 * gain;
       try { hm.triggerAttackRelease(Tone.Frequency(midi - 12, 'midi').toFrequency(), d, time, v); pc.triggerAttackRelease(Tone.Frequency(midi + 19, 'midi').toFrequency(), 0.2, time, v);
-        if (time - lastCk > 0.01) { ck.triggerAttackRelease(0.006, time, 0.6 + 0.4 * gain); lastCk = time; } } catch(_) {} };
+      } catch(_) {} };
     C.release = (t) => { try { hm.releaseAll(t); pc.releaseAll(t); } catch(_) {} }; }
   else if (s.inst === 'organ') { C.piano = false;
     C.roomLvl = 0.4; const g = keep(new Tone.Gain(4.1)); g.connect(gin); let org = null;
