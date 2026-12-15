@@ -1,3 +1,4 @@
 Novinky vo verzii 1.5.3
-• Nastavenia: skladatelia majú namiesto iniciál platne, rovnaké ako vo Vzhľade.
-• Darček: v poli Komu je jasnejšia nápoveda.
+• Zvuk: nová karta v Štúdiu. Hraj na Klavír, Rhodes alebo Analog, s Pro aj na Organ B3, Organ a Vibrafón.
+• Pro: podrž nástroj a dolaď zvuk prstom, od lo-fi po jasný a od suchého po katedrálu. Podržaním pridáš ozvenu.
+• Tón: podrž paletu a prstom nastav farby od sýtych po pastelové.
