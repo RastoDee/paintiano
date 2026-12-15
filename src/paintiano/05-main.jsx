@@ -24202,7 +24202,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                   {k:'mute', t:_stT('sound'), ic:(<TxIcon n={muted?'mute':'sound'} s={20}/>), on:!!muted, keep:true, go:_mute},
                   {k:'clr', t:clearArmed ? t('clearConfirm') : _stT('clr'), ic:_icBin(20), warn:!!clearArmed, keep:true, dis:recording || !_stHasArt, go:()=>{ if(clearBtnRef.current) clearBtnRef.current.click(); }},
                   {k:'set', t:ts('setupPickerLabel','Settings'), ic:_sv2(<><circle cx="12" cy="12" r="3"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></>), go:()=>{ setSetupReturnTo(null); setShowSetupModal(true); }},
-                  {k:'home', t:_stT('sup'), ic:IC.home, go:()=>{ _stHome(); }},   // named after where it goes (his word, 15 Dec 2026): "Pre teba", not "Domov"
+                  {k:'home', t:_stT('sup'), ic:IC.home, go:()=>{ _stForYou(); }},   // the same For You as the rim's word (it had gone to the old home screen, without the rim)   // named after where it goes (his word, 15 Dec 2026): "Pre teba", not "Domov"
                 ]);
               const _mRow = (r)=>(<button key={r.k} type="button" className={'pf-chg-row'+(r.on?' on':'')} disabled={!r.ok} onClick={()=>{ if(!r.ok) return; setPlatMore(false); setPlatSec('look'); r.go(); }}>
                 <span className="pf-chg-ic" style={{background:'linear-gradient(135deg,'+r.g+')'}}>{r.ic}</span>
