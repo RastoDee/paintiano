@@ -1234,7 +1234,7 @@ const RH_BASE = '/rhodes/';
 const RH_NOTES = ['F1','B1','E2','A2','D3','G3','B3','D4','F4','B4','E5','A5','D6','G6','C7'];
 const RH_GAIN = 0.32;
 const SY_GAIN = 0.165;   // the Moog synth
-const HM_GAIN = 0.38;    // the Hammond
+const HM_GAIN = 0.33;    // the Hammond
 const _pfRhodes = () => Promise.all([_pfSamples('rh2', RH_BASE, RH_NOTES, '-2'), _pfSamples('rh4', RH_BASE, RH_NOTES, '-4')]);
 const _pfInstLoad = (inst) => inst === 'organ' ? _pfOrgan() : inst === 'vibes' ? _pfVibes() : inst === 'ep' ? _pfRhodes() : null;
 // the colour, the room and the echo from a place on the surface
@@ -1314,22 +1314,31 @@ function _pfSoundChain(s, out){
       try { sy.triggerAttackRelease(note, d, time, gain); if (midi >= 48) sb.triggerAttackRelease(Tone.Frequency(midi - 12, 'midi').toFrequency(), d, time, gain); } catch(_) {} };   // no square under C2: a phone's speaker buzzes
     C.release = (t) => { try { sy.releaseAll(t); sb.releaseAll(t); } catch(_) {} }; }
   else if (s.inst === 'hammond') { C.piano = false; C.roomLvl = 0.3;
-    // a tonewheel organ (his "Y" 14 Dec 2026; no free recordings may be shipped, and a Hammond is electric sine waves from the start):
-    // drawbars 16' 8' 5 1/3' full (one tone built on the octave below), the third-harmonic percussion, a slow Leslie (vibrato, tremolo
-    // across the two sides) and a little drive
-    // his words on the iPhone (14 Dec 2026): "chrapčí" — the drive and the deep 16' rattled a phone's speaker: no drive, the 16'
-    // lower, the lows under 110 Hz cut (a phone cannot play them anyway)
-    const lp = keep(new Tone.Filter({ type:'lowpass', frequency:5500 })); lp.connect(gin);
-    const hp0 = keep(new Tone.Filter({ type:'highpass', frequency:110 })); hp0.connect(lp);
-    const tr = keep(new Tone.Tremolo({ frequency:0.8, depth:0.25, spread:120 })); tr.connect(hp0); tr.start();
-    const vi = keep(new Tone.Vibrato({ frequency:5.8, depth:0.06 })); vi.connect(tr);
-    const g = keep(new Tone.Gain(HM_GAIN)); g.connect(vi);
-    const hm = keep(new Tone.PolySynth(Tone.Synth, { oscillator:{ type:'custom', partials:[0.45, 1, 0.8] }, envelope:{ attack:0.004, decay:0.1, sustain:1, release:0.05 } }));
+    // a tonewheel organ (his "Y" 14 Dec 2026; no free recordings may be shipped, and a Hammond is electric sine waves from the start)
+    // his words on the iPhone (14 Dec 2026): "chrapčí" — no drive, the lows under 100 Hz cut (a phone's speaker cannot play them)
+    // his pick 15 Dec 2026 ("najvernejší pre špecialistu", sample B): the classic jazz registration 888000000 (16' 5 1/3' 8' on one
+    // tone built on the octave below), a soft fast third-harmonic percussion, the key click, and a Leslie of two rotors at the slow
+    // speed: the bass drum under 800 Hz only swells, the treble horn swells, sweeps across the sides and bends the pitch a little.
+    // The old fast vibrato (5.8 Hz on everything) is gone: it sounded out of tune
+    const lp = keep(new Tone.Filter({ type:'lowpass', frequency:6000 })); lp.connect(gin);
+    const hp0 = keep(new Tone.Filter({ type:'highpass', frequency:100 })); hp0.connect(lp);
+    const dTr = keep(new Tone.Tremolo({ frequency:0.64, depth:0.18, spread:90 })); dTr.connect(hp0); dTr.start();
+    const dF = keep(new Tone.Filter({ type:'lowpass', frequency:800, rolloff:-12 })); dF.connect(dTr);
+    const pan = keep(new Tone.AutoPanner({ frequency:0.75, depth:0.45 })); pan.connect(hp0); pan.start();
+    const hTr = keep(new Tone.Tremolo({ frequency:0.75, depth:0.3, spread:180 })); hTr.connect(pan); hTr.start();
+    const hVi = keep(new Tone.Vibrato({ frequency:0.75, depth:0.25 })); hVi.connect(hTr);
+    const hF = keep(new Tone.Filter({ type:'highpass', frequency:800, rolloff:-12 })); hF.connect(hVi);
+    const g = keep(new Tone.Gain(HM_GAIN)); g.connect(dF); g.connect(hF);
+    const hm = keep(new Tone.PolySynth(Tone.Synth, { oscillator:{ type:'custom', partials:[0.35, 1, 0.8] }, envelope:{ attack:0.003, decay:0.05, sustain:1, release:0.04 } }));
     hm.maxPolyphony = 24; hm.connect(g);
-    const pc = keep(new Tone.PolySynth(Tone.Synth, { oscillator:{ type:'sine' }, envelope:{ attack:0.002, decay:0.25, sustain:0, release:0.05 } }));
-    pc.maxPolyphony = 16; const pg = keep(new Tone.Gain(0.5)); pg.connect(g); pc.connect(pg);
-    C.extra = (note, midi, dur, time, gain) => { const d = Math.max(0.12, dur), v = 0.55 + 0.45 * gain;
-      try { hm.triggerAttackRelease(Tone.Frequency(midi - 12, 'midi').toFrequency(), d, time, v); pc.triggerAttackRelease(Tone.Frequency(midi + 19, 'midi').toFrequency(), 0.2, time, v); } catch(_) {} };
+    const pc = keep(new Tone.PolySynth(Tone.Synth, { oscillator:{ type:'sine' }, envelope:{ attack:0.001, decay:0.18, sustain:0, release:0.05 } }));
+    pc.maxPolyphony = 16; const pg = keep(new Tone.Gain(0.35)); pg.connect(g); pc.connect(pg);
+    const bp = keep(new Tone.Filter({ type:'bandpass', frequency:2800, Q:0.8 })); const cg = keep(new Tone.Gain(0.5)); cg.connect(g); bp.connect(cg);
+    const ck = keep(new Tone.NoiseSynth({ noise:{ type:'pink' }, envelope:{ attack:0.0005, decay:0.006, sustain:0, release:0.004 } })); ck.connect(bp);
+    let lastCk = -1;   // one click per chord: the noise voice is single
+    C.extra = (note, midi, dur, time, gain) => { const d = Math.max(0.12, dur), v = 0.7 + 0.3 * gain;
+      try { hm.triggerAttackRelease(Tone.Frequency(midi - 12, 'midi').toFrequency(), d, time, v); pc.triggerAttackRelease(Tone.Frequency(midi + 19, 'midi').toFrequency(), 0.2, time, v);
+        if (time - lastCk > 0.01) { ck.triggerAttackRelease(0.006, time, 0.6 + 0.4 * gain); lastCk = time; } } catch(_) {} };
     C.release = (t) => { try { hm.releaseAll(t); pc.releaseAll(t); } catch(_) {} }; }
   else if (s.inst === 'organ') { C.piano = false;
     C.roomLvl = 0.4; const g = keep(new Tone.Gain(4.1)); g.connect(gin); let org = null;
