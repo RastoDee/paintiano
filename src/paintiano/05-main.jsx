@@ -3508,6 +3508,7 @@ const PLAT_CSS = `
 .pf-plat-fy{position:fixed;left:0;right:0;bottom:0;height:calc(env(safe-area-inset-bottom, 0px) + 168px);z-index:10000;pointer-events:none;overflow:hidden}
 .pf-plat-fy .pf-plat-disc{top:62px;z-index:0}
 .pf-plat-fy .pf-plat-rim{top:calc(62px - min(100vw,460px)*.1231)}
+.pf-plat-fy .pf-plat-disc{transform:scale(.8);transform-origin:50% 0}.pf-plat-fy .pf-plat-rim{transform:scale(.8);transform-origin:50% 60%}   /* For You's rim the same size as the Studio's (the record there is 20 % smaller): the words, their size and the curve alike (his word, 15 Dec 2026) */
 .pf-plat-fy.btl{z-index:2;height:calc(env(safe-area-inset-bottom, 0px) + 96px)}
 .pf-plat-fy.btl .pf-plat-disc{top:54px}.pf-plat-fy.btl .pf-plat-rim{top:calc(54px - min(100vw,460px)*.1231)}
 /* the tone view covers the record's name: its own head is the way back (‹ and the palette's name), clear of the rim's words */
