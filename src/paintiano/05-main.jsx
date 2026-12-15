@@ -18569,6 +18569,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   // itself, worn differently: the same buttons, the same taps and holds. Its name held: a circle of what else there is; ••• the rest
   const [platSec, setPlatSec] = useState('look');   // look | pal | snd: what lies on the record
   const [platRad, setPlatRad] = useState(null);     // the circle: {cy} (where the record's middle is) or null
+  const [platOth, setPlatOth] = useState(false);   // the songs' record shows the other kind (music ↔ pictures)
+  useEffect(()=>{ if(platSec!=='src') setPlatOth(false); },[platSec]);
   const [platCat, setPlatCat] = useState('day');   // the songs' record: day (Klasika / Vzorky) | xmas | mine
   const [platMore, setPlatMore] = useState(false);
   // the songs' record opened: what was saved in Mine is read again, and the chip of what plays now is the one shown
@@ -24083,15 +24085,16 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
               // the ways to make your own first (the pictures of today's tiles, round; the AI ones wear a ✦ AI label), then today's three,
               // through the season the carols, then what was saved in Mine. The small line under the name says which part you are in.
               const _xmS = pfXmasSeason();
-              const _own = ()=>{ try{ if(playing && handlePauseClickRef.current) handlePauseClickRef.current(); }catch(_){} if(draftOwnerRef.current){ stashDraft(draftOwnerRef.current); draftOwnerRef.current=null; } const el=(_img ? refImage : refSound).current; if(el) el.click(); setPlatSec('look'); };   // the phone's own chooser, straight away (a tap, so iOS lets it open)
+              const _si = platOth ? !_img : _img;   // the songs' record can show the other kind: from music the pictures, from a picture the music (a fifth group on the record)
+              const _own = ()=>{ try{ if(playing && handlePauseClickRef.current) handlePauseClickRef.current(); }catch(_){} if(draftOwnerRef.current){ stashDraft(draftOwnerRef.current); draftOwnerRef.current=null; } const el=(_si ? refImage : refSound).current; if(el) el.click(); setPlatSec('look'); };   // the phone's own chooser, straight away (a tap, so iOS lets it open)
               const _gMk=_stT('platMk'), _gDay=_stT('platCK'), _gXm=_stT('platCX'), _gMine=_stT('mine');
-              const _mkRecs = platSec!=='src' ? [] : (rows[_img ? 'image' : 'music']||[]).filter(r=>r.p).map(r=>{ const own=(r.k==='music' || r.k==='image'), ai=(r.k==='mood' || r.k==='mfi'); return {k:'k'+r.k, mk:true, ai, dis:!r.ok, u:'/guide/'+r.p+'.webp', n:[(own ? _stT(_img ? 'platOI' : 'platOM') : String(r.t||''))+(r.lk ? ' 🔒' : ''), _gMk+' · '+(ai ? '✦ AI · ' : '')+(own ? String(r.s||'').split(' — ')[0] : (r.s||''))], go:own ? _own : ()=>{ setPlatSec('look'); r.go(); }}; });
-              const _lib = platSec!=='src' ? [] : (_img
+              const _mkRecs = platSec!=='src' ? [] : (rows[_si ? 'image' : 'music']||[]).filter(r=>r.p).map(r=>{ const own=(r.k==='music' || r.k==='image'), ai=(r.k==='mood' || r.k==='mfi'); return {k:'k'+r.k, mk:true, ai, dis:!r.ok, u:'/guide/'+r.p+'.webp', n:[(own ? _stT(_si ? 'platOI' : 'platOM') : String(r.t||''))+(r.lk ? ' 🔒' : ''), _gMk+' · '+(ai ? '✦ AI · ' : '')+(own ? String(r.s||'').split(' — ')[0] : (r.s||''))], go:own ? _own : ()=>{ setPlatSec('look'); r.go(); }}; });
+              const _lib = platSec!=='src' ? [] : (_si
                 ? PF_PICK_IMGS(lang).map((x,i)=>({k:'i'+i, i, u:'/studio/c'+i+'.webp', n:_srcNm(x.n), on:imgNameRef.current===((typeof SAMPLE_IMAGES!=='undefined' && SAMPLE_IMAGES[i]) ? SAMPLE_IMAGES[i].t+'.jpg' : '#'), go:_srcGo(()=>loadSampleImage(i))}))
                 : PF_PICK_PIECES(lang).map((x,i)=>({k:'p'+i, i, u:'/studio/p'+i+'.webp', n:_srcNm(x.n), on:builtinPieceRef.current===i, go:_srcGo(()=>loadSampleMidi(i))})));
-              const _isX = (i)=>(_img ? xmasImages : xmasPieces).includes(i), _isD = (i)=>i<(_img ? PF_CORE_IMGS : PF_CORE_PIECES) && (_img ? dayImages : dayPieces).includes(i) && !_isX(i);
+              const _isX = (i)=>(_si ? xmasImages : xmasPieces).includes(i), _isD = (i)=>i<(_si ? PF_CORE_IMGS : PF_CORE_PIECES) && (_si ? dayImages : dayPieces).includes(i) && !_isX(i);
               const _grp = (l, g)=>l.map(x=>({...x, n:[x.n[0], g+(x.n[1] ? ' · '+x.n[1] : '')]}));
-              const _mineRecs = platSec!=='src' ? [] : ((_img ? myImgSlots : myMusicSlots) || []).filter(r=>r && !r.empty && r.blob).map(r=>({k:'m'+r.id, u:(typeof r.thumb==='string' && r.thumb) ? r.thumb : '', n:[r.name||_gMine, _gMine], on:(_img ? _loadedFromMyImgRef.current : _loadedFromMyMusicRef.current)===r.id, go:_srcGo(()=>{ if(_img) loadFromMyImg(r); else loadFromMyMusic(r); })}));
+              const _mineRecs = platSec!=='src' ? [] : ((_si ? myImgSlots : myMusicSlots) || []).filter(r=>r && !r.empty && r.blob).map(r=>({k:'m'+r.id, u:(typeof r.thumb==='string' && r.thumb) ? r.thumb : '', n:[r.name||_gMine, _gMine], on:(_si ? _loadedFromMyImgRef.current : _loadedFromMyMusicRef.current)===r.id, go:_srcGo(()=>{ if(_si) loadFromMyImg(r); else loadFromMyMusic(r); })}));
               const _platTail = ()=>(<>
                 <div className="pf-pnl-head pf-plat-h">
                   <div className="pf-plat-disc" aria-hidden="true"/>
@@ -24103,12 +24106,12 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                   </svg>
                   <div className="pf-plat-nm">
                     <b role="button" tabIndex={0} aria-label={_stT('pnlMore')} onClick={(e)=>{ e.stopPropagation(); if(platSec==='look') setPlatSec('src'); }}/>
-                    <small role="button" tabIndex={0} onClick={(e)=>{ e.stopPropagation(); if(platSec==='src' && platCat!=='root'){ setPlatCat('root'); return; } setPlatSec(platSec==='look' ? 'src' : 'look'); }}>{platSec!=='look' && (<span className="bk">‹ {(platSec==='src' && platCat!=='root') ? tabs[_img ? 1 : 0].l : _stT(_img ? 'platC' : 'platP')}</span>)}{platSec==='pal' ? _stT('tnHold') : platSec==='snd' ? _stT('sxHold') : platSec==='src' ? (<span className="md"/>) : (<>{_stTt && (<span className="tt">{_stTt}</span>)}<span className="md"/></>)}</small>
+                    <small role="button" tabIndex={0} onClick={(e)=>{ e.stopPropagation(); if(platSec==='src' && platCat!=='root'){ setPlatCat('root'); return; } setPlatSec(platSec==='look' ? 'src' : 'look'); }}>{platSec!=='look' && (<span className="bk">‹ {(platSec==='src' && platCat!=='root') ? tabs[_si ? 1 : 0].l : _stT(_img ? 'platC' : 'platP')}</span>)}{platSec==='pal' ? _stT('tnHold') : platSec==='snd' ? _stT('sxHold') : platSec==='src' ? (<span className="md"/>) : (<>{_stTt && (<span className="tt">{_stTt}</span>)}<span className="md"/></>)}</small>
                   </div>
                   <button type="button" className="pf-plat-more-b" aria-label={_stT('pnlMore')} onClick={(e)=>{ e.stopPropagation(); setPlatMore(true); }}>{_dots}</button>
                   {platRad && (<div className="pf-plat-rad" onClick={()=>setPlatRad(null)} onContextMenu={(e)=>e.preventDefault()}>
                     {platRad.mk && (<div className="pf-plat-rad-h" style={{top:Math.max(70, platRad.cy-Math.max(150, Math.min(235, platRad.cy-190))-105)+'px'}}><b>{_stT('platMk')}</b></div>)}
-                    {(platRad.mk ? (rows[_img ? 'image' : 'music']||[]).map(r=>({k:r.k, t:r.t, ic:r.ic, g:r.g, lk:r.lk, dis:!r.ok, go:()=>{ setPlatSec('look'); r.go(); }})) : _rI).map((r,i,_a)=>{ const n=_a.length, _sp=Math.min(152, (n-1)*38), a=Math.PI*(90+_sp/2-(n>1 ? i/(n-1) : .5)*_sp)/180, RX=Math.min(158, _W*.385), RY=Math.max(150, Math.min(235, platRad.cy-190)), x=_W/2+RX*Math.cos(a), y=platRad.cy-RY*Math.sin(a);
+                    {(platRad.mk ? (rows[_si ? 'image' : 'music']||[]).map(r=>({k:r.k, t:r.t, ic:r.ic, g:r.g, lk:r.lk, dis:!r.ok, go:()=>{ setPlatSec('look'); r.go(); }})) : _rI).map((r,i,_a)=>{ const n=_a.length, _sp=Math.min(152, (n-1)*38), a=Math.PI*(90+_sp/2-(n>1 ? i/(n-1) : .5)*_sp)/180, RX=Math.min(158, _W*.385), RY=Math.max(150, Math.min(235, platRad.cy-190)), x=_W/2+RX*Math.cos(a), y=platRad.cy-RY*Math.sin(a);
                       return (<button key={r.k} type="button" className={r.on?'on':''} disabled={!!r.dis} style={{left:x+'px', top:y+'px', animationDelay:(i*30)+'ms'}} onClick={(e)=>{ e.stopPropagation(); setPlatRad(null); r.go(); }}><i>{r.ic}</i><span>{pfIcons(r.t)}{r.lk ? ' 🔒' : ''}</span></button>); })}
                   </div>)}
                   {platMore && (<>
@@ -24126,10 +24129,10 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
               if(platSec==='src'){   // the songs' record is nested (his pick, 15 Dec): first Dnes · Vianoce · Moje · Vytvor, a tap opens that one in its place; back = the gold text under the name
                 const _d=_lib.filter(x=>_isD(x.i)), _x=_xmS ? _lib.filter(x=>_isX(x.i)) : [];
                 const _root=[{k:'gday', u:_d[0] ? _d[0].u : '', n:[_gDay, _stT('moreTmrw')], on:_d.some(x=>x.on), go:()=>setPlatCat('day')}]
-                  .concat(_xmS ? [{k:'gxm', u:_x[0] ? _x[0].u : '', n:[_gXm, _stT(_img ? 'xmasSI' : 'xmasS')], on:_x.some(x=>x.on), go:()=>setPlatCat('xmas')}] : [])
-                  .concat([{k:'gmine', u:_mineRecs[0] ? _mineRecs[0].u : '', n:[_gMine, _img ? _stT('miSub') : ''], on:_mineRecs.some(x=>x.on), go:()=>setPlatCat('mine')}, {k:'gmk', rb:true, u:'', n:[_gMk, _stT(_img ? 'platMkI' : 'platMkM')], go:()=>setPlatCat('make')}]);
+                  .concat(_xmS ? [{k:'gxm', u:_x[0] ? _x[0].u : '', n:[_gXm, _stT(_si ? 'xmasSI' : 'xmasS')], on:_x.some(x=>x.on), go:()=>setPlatCat('xmas')}] : [])
+                  .concat([{k:'gmine', u:_mineRecs[0] ? _mineRecs[0].u : '', n:[_gMine, _si ? _stT('miSub') : ''], on:_mineRecs.some(x=>x.on), go:()=>setPlatCat('mine')}, {k:'gmk', rb:true, u:'', n:[_gMk, _stT(_si ? 'platMkI' : 'platMkM')], go:()=>setPlatCat('make')}, {k:'goth', u:_si ? '/studio/p0.webp' : '/studio/c0.webp', n:[tabs[_si ? 0 : 1].l, tabs[_si ? 0 : 1].s||''], go:()=>{ setPlatOth(v=>!v); setPlatCat('root'); }}]);
                 const _in=[].concat(platCat==='make' ? _mkRecs : platCat==='mine' ? _mineRecs : platCat==='xmas' ? _grp(_x, _gXm) : platCat==='day' ? _grp(_d, _gDay) : _root);
-                return createPortal(<><style>{PLAT_CSS}</style><div className="pf-plat-srcw nest"><div className="pf-plat-songs" key={'n'+platCat} ref={(el)=>{ if(!el || el._c) return; el._c=1; const f=()=>{ try{ const k=el.querySelector('.on') || el.children[0]; if(!k) return; const rr=el.getBoundingClientRect(), q=k.getBoundingClientRect(); el.scrollLeft += (q.left+q.width/2) - (rr.left+rr.width/2); el.dispatchEvent(new Event('scroll')); }catch(_){} }; f(); requestAnimationFrame(f); }}>{(platCat==='mine' && !_in.length) ? (<button type="button" className="pf-plat-cov nu" data-nm={_gMine} data-sub={_stT(_img ? 'mnSaveI' : 'mnSaveM')}/>) : null}{_in.map(_covB)}</div></div>{_platTail()}</>, trayEl); }
+                return createPortal(<><style>{PLAT_CSS}</style><div className="pf-plat-srcw nest"><div className="pf-plat-songs" key={'n'+platCat} ref={(el)=>{ if(!el || el._c) return; el._c=1; const f=()=>{ try{ const k=el.querySelector('.on') || el.children[0]; if(!k) return; const rr=el.getBoundingClientRect(), q=k.getBoundingClientRect(); el.scrollLeft += (q.left+q.width/2) - (rr.left+rr.width/2); el.dispatchEvent(new Event('scroll')); }catch(_){} }; f(); requestAnimationFrame(f); }}>{(platCat==='mine' && !_in.length) ? (<button type="button" className="pf-plat-cov nu" data-nm={_gMine} data-sub={_stT(_si ? 'mnSaveI' : 'mnSaveM')}/>) : null}{_in.map(_covB)}</div></div>{_platTail()}</>, trayEl); }
               return createPortal(<>
                 <style>{PLAT_CSS}</style>
                 {platSec==='snd' && (<div className="pf-plat-sx">{_sxPane}</div>)}
