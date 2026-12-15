@@ -1,5 +1,5 @@
 Novedades de la 1.5.3
 • Sonido: una pestaña nueva en el Estudio. Toca con Piano, Rhodes o Analógico, y con Pro también con Órgano B3, Órgano y Vibráfono.
 • Pro: mantén un instrumento y ajusta su sonido con el dedo, de lo-fi a brillante y de seco a catedral. Deja el dedo quieto para añadir eco.
-• Tono: mantén una paleta y ajusta sus colores con el dedo, de intensos a pastel.
+• Tono: toca Tono junto a las paletas y ajusta los colores de toda la pintura con el dedo, de intensos a pastel.
 • Ajustes: los compositores tienen discos en lugar de iniciales, igual que en Aspecto.
