@@ -35756,6 +35756,7 @@ const PLAT_CSS = `
 .pf-plat-rim{position:absolute;left:0;top:calc(84px - 12.31vw);width:100%;height:auto;overflow:visible;z-index:2;pointer-events:none}
 .pf-plat-rim text{pointer-events:auto;cursor:pointer;font-size:12.5px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;fill:rgba(242,238,232,.7);paint-order:stroke;stroke:rgba(0,0,0,.55);stroke-width:3px}
 .pf-plat-rim text.cur{fill:#efc865;cursor:default}
+.pf-plat-rim text.go{fill:#ffe08a;stroke:rgba(0,0,0,.8)}
 .pf-plat-nm{position:relative;text-align:center;padding:0 18px;margin-top:-2px;color:#fff;-webkit-touch-callout:none}
 .pf-plat-nm b{display:block;min-height:36px;font-size:30px;transition:font-size .15s;font-weight:800;letter-spacing:-.01em;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
 .pf-plat-nm small{display:block;margin:4px auto 0;max-width:100%;min-height:20px;font-size:14.5px;line-height:20px;color:rgba(242,238,232,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
@@ -50634,16 +50635,20 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   // the gesture: a finger rests on the painting (who paints comes up, as ever) and then MOVES — the painting lifts and follows it;
   // let go on the Battle tab → sent, anywhere else → it settles back. A quick swipe never gets here: it is the next painting.
   const btlDragRef = useRef({x0:0, y0:0, ok:false, on:false, mouse:false});
-  const _btlTabRect = ()=>{ try{ const el=document.querySelector('.pf-st-tabs2.st .pf-btl-tab'); return el ? el.getBoundingClientRect() : null; }catch(_){ return null; } };
-  const _btlOver = (x, y)=>{ const r=_btlTabRect(); return r ? (y < r.bottom+46 && x > r.left-70) : (y < 96 && x > window.innerWidth*0.45); };
-  const _btlDragOk = ()=> _btlCan() && studioOn && !studioHome && !stChg && !stShare && !stripOpen && !recording && !btlTab && !btlBusy;
-  const _btlDragDown = (x, y, mouse)=>{ const D=btlDragRef.current; D.on=false; D.mouse=!!mouse; D.x0=x; D.y0=y; D.ok=_btlDragOk() && _stOnArt(x, y); };
-  const _btlDragUp = (x, y)=>{ const D=btlDragRef.current; D.ok=false; if(!D.on) return false; D.on=false; _swipeWasGestureRef.current=true;
+  const _btlTabRect = ()=>{ try{ const el=document.querySelector('.pf-plat-rim text.pf-btl-rim') || document.querySelector('.pf-st-tabs2.st .pf-btl-tab'); return el ? el.getBoundingClientRect() : null; }catch(_){ return null; } };   // on the Platter the target is the word Battle on the rim
+  const _btlRimOn = ()=>{ try{ return !!document.querySelector('.pf-plat-rim text.pf-btl-rim'); }catch(_){ return false; } };
+  const _btlOver = (x, y)=>{ const r=_btlTabRect(); if(r && _btlRimOn()) return y > r.top-64 && x > r.left-60;   // the Platter: anywhere around the word on the rim, bottom right
+    return r ? (y < r.bottom+46 && x > r.left-70) : (y < 96 && x > window.innerWidth*0.45); };
+  const _btlDragOk = ()=> _btlCan() && studioOn && !studioHome && !stShare && ((!stChg && !stripOpen) || _btlRimOn()) && !recording && !btlTab && !btlBusy;
+  const _btlDragDown = (x, y, mouse)=>{ const D=btlDragRef.current; D.on=false; D.held=false; if(D.ht){ clearTimeout(D.ht); D.ht=null; } D.mouse=!!mouse; D.x0=x; D.y0=y; D.ok=_btlDragOk() && _stOnArt(x, y); };
+  const _btlDragUp = (x, y)=>{ const D=btlDragRef.current; D.ok=false; D.held=false; if(D.ht){ clearTimeout(D.ht); D.ht=null; } if(!D.on) return false; D.on=false; D.t1=Date.now(); _swipeWasGestureRef.current=true;
     if(x!=null && _btlOver(x, y)){ const r=_btlTabRect(); setBtlDrag(d=>d ? {...d, x:(r ? r.left+r.width/2 : x), y:(r ? r.top+r.height/2 : 30), over:true, go:true} : d); _stBuzz(22); setTimeout(()=>{ setBtlDrag(null); _btlMark(); }, 260); }
     else setBtlDrag(null);
     return true; };
+  // the Platter: the sheet over the painting takes the touch, so it starts the carry itself — the finger rests a moment, then moves
+  const _btlPlatDown = (x, y, mouse)=>{ _btlDragDown(x, y, mouse); const D=btlDragRef.current; if(D.ok) D.ht=setTimeout(()=>{ D.ht=null; D.held=true; }, 300); };
   const _btlDragMove = (x, y)=>{ const D=btlDragRef.current; if(D.on){ setBtlDrag(d=>d ? {...d, x, y, over:_btlOver(x, y)} : d); return true; }
-    if(!D.ok || !_holdingRef.current || Math.hypot(x-D.x0, y-D.y0) < 12) return false;
+    if(!D.ok || !(_holdingRef.current || D.held) || Math.hypot(x-D.x0, y-D.y0) < 12) return false;
     let img=(_stPosterOn && stPoster && stPoster.img) || null;   // before play the canvas is still empty: the finished still is the painting
     if(!img) try{ const c=canvasRef.current; if(c && c.width){ const W=180, H=Math.round(W*c.height/c.width), o=document.createElement('canvas'); o.width=W; o.height=H; o.getContext('2d').drawImage(c,0,0,W,H); img=o.toDataURL('image/jpeg',0.8); } }catch(_){ img=null; }
     if(!img){ D.ok=false; return false; }
@@ -53563,7 +53568,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
               {stGuide===2 ? line(_stT('obSwipe'), _stT('obSwipeSub'), 'calc(46% + 58px)') : line(_stT('obSend'), _stT('btlHint'), 'calc(30% + 58px)')}{dots}{skip}</div>); })()}
           {btlDrag && (<>
             <div aria-hidden="true" style={{position:'fixed',inset:0,zIndex:100006,background:'rgba(4,4,10,.45)',pointerEvents:'none'}}/>
-            <div aria-hidden="true" className={'pf-btl-drop'+(btlDrag.over ? ' over' : '')}>{_stT('btlDrop')}</div>
+            {(()=>{ const r=_btlRimOn() ? _btlTabRect() : null;   /* the Platter: the line sits right over the word Battle on the rim */
+              return (<div aria-hidden="true" className={'pf-btl-drop'+(btlDrag.over ? ' over' : '')} style={r ? {top:Math.round(r.top-42)+'px', whiteSpace:'nowrap'} : undefined}>{_stT('btlDrop')}</div>); })()}
             <img alt="" src={btlDrag.img} style={{position:'fixed',left:btlDrag.x,top:btlDrag.y,zIndex:100008,width:132,transform:'translate(-50%,-62%) scale('+(btlDrag.go ? .12 : (btlDrag.over ? .78 : 1))+') rotate('+(btlDrag.go ? 0 : -3)+'deg)',opacity:btlDrag.go ? 0 : 1,borderRadius:10,boxShadow:'0 18px 40px rgba(0,0,0,.65), 0 0 0 '+(btlDrag.over ? '2.5px #f2d27a' : '1px rgba(242,238,232,.3)'),pointerEvents:'none',transition:btlDrag.go ? 'left .24s ease-in, top .24s ease-in, transform .24s ease-in, opacity .24s ease-in' : 'transform .14s ease, box-shadow .14s ease'}}/>
           </>)}
           {btlShow && !btlDrag && (<div aria-hidden="true" data-k="btlShow" style={{position:'fixed',inset:0,zIndex:100006,pointerEvents:'none','--dx':btlShow.dx+'px','--dy':btlShow.dy+'px'}}>
@@ -56365,7 +56371,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                     <defs><path id="pfPlatRimP" d="M -126.5 167.2 A 454.7 454.7 0 0 1 516.5 167.2"/></defs>
                     {_rimT(_stT('sup'), '31%', 'side', ()=>{ _stForYou(); })}
                     {_rimT(_stT('studio'), '50%', 'cur', null)}
-                    {_btlOn() && _rimT('Battle', '69%', 'side', ()=>{ _btlTabOpen(); })}
+                    {_btlOn() && _rimT('Battle', '69%', 'side pf-btl-rim'+(btlDrag ? ' go' : ''), ()=>{ _btlTabOpen(); })}
                   </svg>
                   <div className="pf-plat-nm">
                     <b role="button" tabIndex={0} aria-label={_stT('pnlMore')} onClick={(e)=>{ e.stopPropagation(); if(platSec==='look') setPlatSec('src'); }}/>
@@ -56460,7 +56466,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
               </div>
             </>);
           })()}
-          {stripOpen && !stLand && (<div onClick={(e)=>{ if(_stOnArt(e.clientX, e.clientY) || _platOk){ _stTap(e); return; } setStripOpen(false); }} onTouchStart={(e)=>{ const tt=e.touches && e.touches[0]; trayBdRef.current = (tt && e.touches.length===1) ? {x:tt.clientX, y:tt.clientY, t:Date.now(), e:_pfSysEdge(tt.clientY)} : null; }} onTouchEnd={(e)=>{ e.preventDefault(); const st=trayBdRef.current; trayBdRef.current=null; const tt=e.changedTouches && e.changedTouches[0];
+          {stripOpen && !stLand && (<div onPointerDown={(e)=>{ if(_platOk && e.pointerType==='mouse' && e.button===0) _btlPlatDown(e.clientX, e.clientY, true); }} onPointerMove={(e)=>{ if(_platOk && e.pointerType==='mouse' && btlDragRef.current.ok && !btlDragRef.current.on) _btlDragMove(e.clientX, e.clientY); }} onPointerUp={(e)=>{ if(e.pointerType==='mouse' && !btlDragRef.current.on) _btlDragUp(null, null); }} onTouchMove={(e)=>{ if(_platOk && e.touches.length===1) _btlDragMove(e.touches[0].clientX, e.touches[0].clientY); }} onTouchCancel={()=>{ _btlDragUp(null, null); }} onClick={(e)=>{ if(Date.now()-(btlDragRef.current.t1||0) < 450) return;   /* the painting was just carried */ if(_stOnArt(e.clientX, e.clientY) || _platOk){ _stTap(e); return; } setStripOpen(false); }} onTouchStart={(e)=>{ const tt=e.touches && e.touches[0]; trayBdRef.current = (tt && e.touches.length===1) ? {x:tt.clientX, y:tt.clientY, t:Date.now(), e:_pfSysEdge(tt.clientY)} : null; if(_platOk){ if(tt && e.touches.length===1) _btlPlatDown(tt.clientX, tt.clientY); else _btlDragUp(null, null); } }} onTouchEnd={(e)=>{ e.preventDefault(); const st=trayBdRef.current; trayBdRef.current=null; const tt=e.changedTouches && e.changedTouches[0];
+            if(_btlDragUp(tt ? tt.clientX : null, tt ? tt.clientY : null)) return;   // the painting was carried: onto the word Battle on the rim → sent, elsewhere → it settles back
             // swipes on the painting work with the tray open too: ← → its variants, ↑ the next one, ↓ the one before (the row follows)
             if(st && tt && !st.e){ const dx=tt.clientX-st.x, dy=tt.clientY-st.y; if(_stSwipeRef.current){ trayUserRef.current=false; if(_stSwipeRef.current(dx, dy, Date.now()-st.t)) return; } }
             // a tap on the painting plays / pauses as with the tray closed (two taps ♥) — the tray stays, so palettes and painters can be tried while it plays; a tap beside the painting closes the tray
