@@ -50124,7 +50124,9 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   const stTapRef = useRef({ t:0, timer:null }); const stChTapRef = useRef(null);
   const stHomeTapAtRef = useRef(0);   // when a tap on the home card opened the Studio: the same tap's click lands on the stage under it — it must not play the painting
   const _stHeartRef = useRef(null), _stSwipeRef = useRef(null);   // set below, next to the ♥ and the swipes
+  const stPinchAtRef = useRef(0);   // the last two-finger touch: its fingers lifting are no tap (no ♥, no pause)
   const _stTap = (e)=>{ const r=stTapRef.current, now=Date.now(); clearTimeout(r.timer);
+    if(now-stPinchAtRef.current<700){ r.t=0; return; }
     const x = (e && e.clientX!=null) ? e.clientX : window.innerWidth/2, y = (e && e.clientY!=null) ? e.clientY : window.innerHeight/2;
     if(stChTapRef.current && stChTapRef.current(x, y)) return;   // Compose with a chord chosen: a tap moves the frame (no play, no ♥)
     if(now-stHomeTapAtRef.current<700) return;   // the tap that brought you here from the home card
@@ -50805,9 +50807,9 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   const mzFnRef = useRef(null), mzOnRef = useRef(false), mzBackRef = useRef(null), mzCardRef = useRef(null); const [mzOn, setMzOn] = useState(false);
   useEffect(()=>{ if(!studioFs || studioHome) return;   // Music, Compose and the Mic alike: spread two fingers = full screen (For You has its own: the painting alone)
     let d0=0, done=false; const dist=(t)=>Math.hypot(t[0].clientX-t[1].clientX, t[0].clientY-t[1].clientY);
-    const st=(e)=>{ if(e.touches.length===2 && !document.querySelector('[role="dialog"]')){ d0=dist(e.touches); done=false; } };
+    const st=(e)=>{ if(e.touches.length>=2) stPinchAtRef.current=Date.now(); if(e.touches.length===2 && !document.querySelector('[role="dialog"]')){ d0=dist(e.touches); done=false; } };
     const mv=(e)=>{ if(e.touches.length!==2 || !d0 || done) return; const r=dist(e.touches)/d0; if(studioLive){ if(r>1.22){ done=true; _stLiveSet(stLiveLvRef.current+1); } else if(r<0.82){ done=true; _stLiveSet(stLiveLvRef.current-1); } return; } if(r>1.22){ done=true; if(mzOnRef.current && mzFnRef.current){ mzFnRef.current.leave(); return; } if(!stFillNowRef.current) _stFillSet(true); else if(!studioLive) _stQuietSet(true); } else if(r<0.82){ done=true; if(stQuietRef.current) _stQuietSet(false); else if(stFillNowRef.current) _stFillSet(false); else if(mzFnRef.current) mzFnRef.current.enter(); } };   // spread = full screen, spread again = without the words; a pinch goes back a step — and at the painting's normal size it goes into the Mosaic (spread: back)
-    const en=(e)=>{ if(e.touches.length<2) d0=0; };
+    const en=(e)=>{ if(d0 || e.touches.length) stPinchAtRef.current=Date.now(); if(e.touches.length<2) d0=0; };
     document.addEventListener('touchstart', st, {passive:true}); document.addEventListener('touchmove', mv, {passive:true}); document.addEventListener('touchend', en, {passive:true}); document.addEventListener('touchcancel', en, {passive:true});
     return ()=>{ document.removeEventListener('touchstart', st); document.removeEventListener('touchmove', mv); document.removeEventListener('touchend', en); document.removeEventListener('touchcancel', en); };
   // eslint-disable-next-line react-hooks/exhaustive-deps
