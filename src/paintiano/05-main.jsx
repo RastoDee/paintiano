@@ -3649,13 +3649,6 @@ const STUDIO_FX_CSS = `
 .pf-who-a:disabled{opacity:.45;cursor:default}
 .pf-who-a .pf-seg-lk{position:absolute;top:-4px;right:2px;font-size:10px}
 /* two or more of them (a picture's Atmosphere and Melody): a row of their own under "Who plays", with whole names — beside the label they were squeezed (15 Dec 2026, his word) */
-.pf-app-root .pf-strip-grid.pf-tray .pf-inspired-row:has(.pf-who-acts.many){flex-wrap:wrap!important;row-gap:10px}
-.pf-who-slot:has(.pf-who-acts.many){order:9;flex:0 0 100%;margin-right:0}
-.pf-who-acts.many{margin-left:0;gap:8px;flex-wrap:wrap}
-.pf-who-acts.many .pf-who-a{flex-direction:row;gap:8px;max-width:none;padding:4px 14px 4px 4px;border-radius:18px;background:rgba(255,255,255,.07);font-size:11px;letter-spacing:.06em}
-.pf-who-acts.many .pf-who-a>span{max-width:none}
-.pf-who-acts.many .pf-who-a.on{background:rgba(240,215,138,.14)}
-.pf-who-acts.many .pf-who-a .pf-seg-lk{position:static;margin-left:-2px}
 .pf-who-acts:has(>:nth-child(2)){gap:3px;margin-left:6px}
 .pf-pnl-acts{flex:1;min-width:0;display:flex;flex-wrap:nowrap;gap:4px;padding:5px 5px 0;margin:-5px -5px 0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}   /* the padding: room for the on-ring and the lock (the row cut the ring's top off, 28 Nov 2026) */
 .pf-pnl-acts::-webkit-scrollbar{display:none}
@@ -23901,8 +23894,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                   ) : (<button key={x.k} type="button" role="tab" aria-selected={stChg===x.k} className={'pf-chg-tab'+(stChg===x.k?' on':'')} onClick={()=>setStChg(x.k)}><span className="pf-chg-sw" style={{background:'linear-gradient(135deg,'+G[x.k]+')'}}>{IC[x.k]}</span>{(()=>{ const ds=stChg!==x.k ? (rows[x.k]||[]).filter(r=>_dr[r.k] && r.k!==_cur).map(r=>r.k) : []; return ds.length ? (<>{_stkFan(ds, G[x.k])}<b>{x.l}</b><span className="pf-chg-cont" style={{'--stk':_stkC(G[x.k])}}><svg width="8" height="9" viewBox="0 0 9 10" aria-hidden="true"><path d="M1 1v8l7-4z" fill="currentColor"/></svg>{_stT('chgGo')}</span></>) : (<><b>{x.l}</b><small>{x.s}</small></>); })()}</button>))}
                   {_pnl && (<button type="button" className="pf-pnl-more" aria-expanded={pnlMore} aria-label={_stT('pnlMore')} onClick={()=>setPnlMore(v=>!v)}><i/><i/><i/></button>)}
                 </div>
-                {_bar(false)}
-                {whoSlot && _pChips.length>0 && createPortal(<span className={'pf-who-acts'+(_pChips.length>1 ? ' many' : '')}>{_pChips.map(r=>(<button key={r.k} type="button" className={'pf-who-a'+(r.on?' on':'')} aria-pressed={r.on===undefined ? undefined : !!r.on} aria-label={r.t} disabled={!r.ok} onClick={()=>{ if(r.ok) r.go(); }}><i style={{background:'linear-gradient(135deg,'+r.g+')'}}>{r.ic}</i><span>{r.k==='hear' ? _stT(_img ? 'shSee' : 'shHear') : pfIcons(r.t)}</span>{r.lk && (<span className="pf-seg-lk" aria-hidden="true">🔒</span>)}</button>))}</span>, whoSlot)}
+                {_bar(_pChips.length>1)}   {/* two or more (Atmosphere + Melody): their own row over "Who plays", as before 14 Dec; one alone sits beside the label */}
+                {whoSlot && _pChips.length===1 && createPortal(<span className="pf-who-acts">{_pChips.map(r=>(<button key={r.k} type="button" className={'pf-who-a'+(r.on?' on':'')} aria-pressed={r.on===undefined ? undefined : !!r.on} aria-label={r.t} disabled={!r.ok} onClick={()=>{ if(r.ok) r.go(); }}><i style={{background:'linear-gradient(135deg,'+r.g+')'}}>{r.ic}</i><span>{r.k==='hear' ? _stT(_img ? 'shSee' : 'shHear') : pfIcons(r.t)}</span>{r.lk && (<span className="pf-seg-lk" aria-hidden="true">🔒</span>)}</button>))}</span>, whoSlot)}
                 {clearArmed && !recording && _unfinishedN()>=2 && (<div className="pf-chg-clrall">   {/* the first tap on Clear: every unfinished painting at once, the rest stays */}
                   <button type="button" className="pf-chg-chip pf-chg-chip-all" onClick={()=>{ clearAllDrafts(); setStChg(null); _stShow(null); try{ _stToastShow(_stT('clrAllDone')); }catch(_){} setTimeout(()=>{ if(backBtnRef.current) backBtnRef.current.click(); }, 90); }}>{_icBin(15)}{_stT('clrAll').replace('{n}', String(_unfinishedN()))}</button>
                   <small>{pfIcons(_stT('clrAllNote'))}</small></div>)}
