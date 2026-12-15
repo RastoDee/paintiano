@@ -35297,7 +35297,7 @@ function PfTonePad({ tone, onTone, img, T }){
   useEffect(() => {
     let lastE = -1, alive = true;
     const step = () => { if(!alive) return; const e = (typeof _pfLiveE==='number' && isFinite(_pfLiveE)) ? Math.max(0, Math.min(1, _pfLiveE)) : 0.5;
-      if(Math.abs(e - lastE) > 0.02 && top.current){ lastE = e; top.current.style.opacity = String(0.85 - 0.75*e); } raf.current = requestAnimationFrame(step); };
+      if(Math.abs(e - lastE) > 0.02 && top.current){ lastE = e; top.current.style.opacity = String(0.55 - 0.5*e); } raf.current = requestAnimationFrame(step); };
     step();
     return () => { alive = false; cancelAnimationFrame(raf.current); };
   }, []);
@@ -35312,12 +35312,11 @@ function PfTonePad({ tone, onTone, img, T }){
   const px = (v) => 'calc(' + I + 'px + ' + (v*100).toFixed(2) + '% - ' + (v*2*I).toFixed(2) + 'px)';
   const py = (v) => 'calc(' + I + 'px + ' + ((1-v)*100).toFixed(2) + '% - ' + ((1-v)*2*I).toFixed(2) + 'px)';
   const lab = { position:'absolute', fontSize:'calc(var(--pf-read-scale,1) * 12px)', color:'#fff', textShadow:'0 1px 4px rgba(0,0,0,.85)', pointerEvents:'none', whiteSpace:'nowrap' };
-  const pic = img ? { backgroundImage:'url(' + img + ')' } : null;
+  const pic = img && img.base ? { backgroundImage:'url(' + img.base + ')' } : null, picT = img && img.top ? { backgroundImage:'url(' + img.top + ')' } : null;
   return (<div className="pf-tn-w">
-    <div ref={box} className={'pf-sx-pad pf-tn-pad' + (img ? ' pic' : '')} onPointerDown={down} onPointerMove={mv} onPointerUp={up} onPointerCancel={up} role="application" aria-label={T('tnT')}>
+    <div ref={box} className={'pf-sx-pad pf-tn-pad' + (pic ? ' pic' : '')} onPointerDown={down} onPointerMove={mv} onPointerUp={up} onPointerCancel={up} role="application" aria-label={T('tnT')}>
       <b className="pf-tn-l sat" style={pic} aria-hidden="true"></b>
-      <b className="pf-tn-l pas" style={pic} aria-hidden="true"></b>
-      <b ref={top} className="pf-tn-l top" style={pic} aria-hidden="true"></b>
+      <b ref={top} className="pf-tn-l top" style={picT} aria-hidden="true"></b>
       <span style={{ ...lab, left:'50%', top:7, transform:'translateX(-50%)' }}>↑ {T('tnUp')}</span>
       <span style={{ ...lab, left:'50%', bottom:7, transform:'translateX(-50%)' }}>{T('tnDn')} ↓</span>
       <i className="pf-sx-dot" style={{ left:px(q.x), top:py(q.y) }} aria-hidden="true"></i>
@@ -35963,11 +35962,9 @@ body:has(.pf-pnl-more[aria-expanded="false"]) .pf-pnl-ibs,body:has(.pf-pnl-more[
 .pf-tn-h{font-size:15px;font-weight:700;color:#f2eee8;margin:0 4px 6px}
 .pf-tn-pad{height:118px;background:#1a1626;cursor:crosshair}
 .pf-tn-l{position:absolute;inset:0;background:#3a3446 center 30%/cover no-repeat;pointer-events:none}
-.pf-tn-l.sat{filter:saturate(1.3)}
-.pf-tn-l.pas{filter:saturate(.35) brightness(1.3) contrast(.7);-webkit-mask-image:linear-gradient(90deg,transparent 8%,#000 92%);mask-image:linear-gradient(90deg,transparent 8%,#000 92%)}
-.pf-tn-l.top{filter:saturate(.15) brightness(1.08);-webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 62%);mask-image:linear-gradient(180deg,#000 0%,transparent 62%);opacity:.45;transition:opacity .15s}
+.pf-tn-l.top{background-color:transparent;opacity:.3;transition:opacity .15s}
 .pf-tn-pad:not(.pic) .pf-tn-l.sat{background:linear-gradient(90deg,#55515f,#c4bfca)}
-.pf-tn-pad:not(.pic) .pf-tn-l.pas,.pf-tn-pad:not(.pic) .pf-tn-l.top{display:none}
+.pf-tn-pad:not(.pic) .pf-tn-l.top{display:none}
 .pf-tn-cv{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
 .pf-tn-ax{display:flex;justify-content:space-between;margin:6px 8px 0;font-size:calc(var(--pf-read-scale,1) * 12px);color:rgba(242,238,232,.72)}
 .pf-sx-pad{position:relative;height:170px;border-radius:18px;overflow:hidden;border:1px solid rgba(242,238,232,.12);touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair;background:linear-gradient(0deg,rgba(20,16,28,.2),rgba(77,107,214,.32)),linear-gradient(90deg,rgba(123,94,167,.5),rgba(30,24,40,.15) 50%,rgba(240,215,138,.3))}
@@ -50419,7 +50416,15 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       [...c.parentElement.querySelectorAll('img,canvas')].forEach(e=>{ const r=e.getBoundingClientRect(), cs=getComputedStyle(e);
         if(r.width<r0.width*0.8 || r.height<r0.height*0.8 || cs.display==='none' || cs.visibility==='hidden' || !(+cs.opacity>0)) return;
         try{ g.globalAlpha=Math.min(1, +cs.opacity||1); g.drawImage(e, (r.left-r0.left)*sx, (r.top-r0.top)*sy, r.width*sx, r.height*sy); }catch(_){} });
-      return out.toDataURL('image/jpeg', 0.7); }catch(_){ return null; } },[tnOpen]);   // eslint-disable-line react-hooks/exhaustive-deps
+      // baked in pixels (15 Dec 2026, his iPhone: the CSS mask under a filter was dropped there, so the whole pad looked pastel):
+      // left the painting saturated, to the right the app's own pastel sibling; the top layer a grey veil fading down
+      const W=out.width, H=out.height, d=g.getImageData(0,0,W,H), a=d.data, tp=g.createImageData(W,H), b=tp.data;
+      for(let y=0;y<H;y++){ const va=Math.max(0, 1-y/(H*0.62)); for(let x=0;x<W;x++){ const i=(y*W+x)*4, r=a[i], gg=a[i+1], bb=a[i+2];
+        const t=x/(W-1), k=t*t*(3-2*t), l=0.3*r+0.59*gg+0.11*bb, sr=Math.max(0,Math.min(255,l+(r-l)*1.3)), sg=Math.max(0,Math.min(255,l+(gg-l)*1.3)), sb=Math.max(0,Math.min(255,l+(bb-l)*1.3));
+        const pr=_pfPastelRgb(r,gg,bb); a[i]=sr+(pr[0]-sr)*k; a[i+1]=sg+(pr[1]-sg)*k; a[i+2]=sb+(pr[2]-sb)*k;
+        const gl=Math.min(255, (0.3*a[i]+0.59*a[i+1]+0.11*a[i+2])*1.05+12); b[i]=b[i+1]=b[i+2]=gl; b[i+3]=Math.round(255*va); } }
+      g.putImageData(d,0,0); const base=out.toDataURL('image/jpeg', 0.75); g.clearRect(0,0,W,H); g.putImageData(tp,0,0);
+      return { base, top: out.toDataURL('image/png') }; }catch(_){ return null; } },[tnOpen]);   // eslint-disable-line react-hooks/exhaustive-deps
   const [stToast, setStToast] = useState(null);
   const stToastTmRef = useRef(null);
   useEffect(()=>{ if(clearArmed && studioFs && !(stChg && !stLand)){ try{ _stToastShow(t('clearConfirm')); }catch(_){} }   // with the panel open the Clear button itself says it (its own bubble), where the thumb is
