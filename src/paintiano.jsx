@@ -35740,7 +35740,7 @@ const PLAT_CSS = `
 .pf-app-root .pf-strip-grid.pf-tray.pf-plat.pf-plat .pf-plat-sx .pf-sx{display:block;padding:0;margin:0;background:none;border:0}
 .pf-app-root .pf-strip-grid.pf-tray.pf-plat.pf-plat .pf-plat-sx .pf-sx-h,.pf-app-root .pf-strip-grid.pf-tray.pf-plat.pf-plat .pf-plat-sx .pf-sx-hint{display:none!important}
 .pf-app-root .pf-strip-grid.pf-tray.pf-plat.pf-plat .pf-sx-d{padding:0!important;background:none!important;border:0!important;display:block!important}
-.pf-app-root .pf-strip-grid.pf-tray.pf-plat.pf-plat .pf-sx-d>i{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;height:100%!important;border-radius:50%!important;border:2px solid rgba(255,255,255,.18)!important;box-sizing:border-box!important;box-shadow:0 8px 22px rgba(0,0,0,.55)}
+.pf-app-root .pf-strip-grid.pf-tray.pf-plat.pf-plat .pf-sx-d>i{display:flex!important;align-items:center!important;justify-content:center!important;width:72px!important;height:72px!important;min-width:72px!important;flex:none!important;aspect-ratio:1/1;border-radius:50%!important;border:2px solid rgba(255,255,255,.18)!important;box-sizing:border-box!important;box-shadow:0 8px 22px rgba(0,0,0,.55)}
 .pf-app-root .pf-strip-grid.pf-tray.pf-plat.pf-plat .pf-sx-d.on>i{border:3px solid #e9c25a!important;box-shadow:0 0 0 2px rgba(0,0,0,.35),0 0 24px rgba(233,194,90,.5)!important}
 .pf-app-root .pf-strip-grid.pf-tray.pf-plat.pf-plat .pf-sx-d>span{display:none!important}
 .pf-app-root .pf-strip-grid.pf-tray.pf-plat.pf-plat .pf-sx-d>i{color:#fff!important}
