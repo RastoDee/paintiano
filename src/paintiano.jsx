@@ -31401,7 +31401,7 @@ const PW_CSS = `
 .pw-dl{display:flex;justify-content:space-between;gap:8px;margin-top:10px;font-size:12px;line-height:1.25;color:rgba(242,238,232,.46)}
 .pw-dl b{color:#f2eee8}.pw-dl .g b{color:#f0d78a}
 .pw-pal{display:flex;gap:6px;margin-top:14px}.pw-pal i{flex:1;height:34px;border-radius:7px}
-[data-pw-sound]{scroll-margin-top:58px}
+[data-pw-sound],[data-pw-first]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 34px)}
 .pw-snd{margin-top:14px;padding:14px 12px 12px;border-radius:18px;border:1px solid rgba(240,215,138,.18);background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.01))}
 .pw-snd-g{display:grid;grid-template-columns:repeat(6,1fr);gap:3px}
 .pw-snd-d{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;color:#d9d2c6}
