@@ -1233,7 +1233,7 @@ const _pfVibes = () => Promise.all([_pfSamples('vib1', VIB_BASE, VIB_NOTES, '-v1
 const RH_BASE = '/rhodes/';
 const RH_NOTES = ['F1','B1','E2','A2','D3','G3','B3','D4','F4','B4','E5','A5','D6','G6','C7'];
 const RH_GAIN = 0.32;
-const SY_GAIN = 0.133;   // the Moog synth
+const SY_GAIN = 0.165;   // the Moog synth
 const HM_GAIN = 0.38;    // the Hammond
 const _pfRhodes = () => Promise.all([_pfSamples('rh2', RH_BASE, RH_NOTES, '-2'), _pfSamples('rh4', RH_BASE, RH_NOTES, '-4')]);
 const _pfInstLoad = (inst) => inst === 'organ' ? _pfOrgan() : inst === 'vibes' ? _pfVibes() : inst === 'ep' ? _pfRhodes() : null;
@@ -1299,15 +1299,19 @@ function _pfSoundChain(s, out){
     // a classic analog synth (his words 14 Dec 2026: "keby znel ako klasický analógový syntetizátor"; his pick: Moog; then "s 3 oscilátormi,
     // ale tak, aby to bolo OK"): two detuned saws in one voice (one filter for both, so a phone keeps up) and a square an octave below, a resonant 24 dB low-pass that opens on each note, a little drive
     const ch = keep(new Tone.Chorus({ frequency:0.5, delayTime:3.5, depth:0.7, wet:0.15 })); ch.connect(gin); ch.start();
-    const dr = keep(new Tone.Distortion({ distortion:0.25, wet:0.5 })); dr.connect(ch);
+    const hb = keep(new Tone.Filter({ type:'highpass', frequency:75 })); hb.connect(ch);   // his phone's recording: the buzz sat under 100 Hz
+    const dr = keep(new Tone.Distortion({ distortion:0.25, wet:0.5 })); dr.connect(hb);
     const g = keep(new Tone.Gain(SY_GAIN)); g.connect(dr);
     const o = { filter:{ Q:5, type:'lowpass', rolloff:-24 }, envelope:{ attack:0.005, decay:0.6, sustain:0.6, release:0.35 },
       filterEnvelope:{ attack:0.003, decay:0.35, sustain:0.25, release:0.4, baseFrequency:200, octaves:4.2 } };
     const g1 = keep(new Tone.Gain(1.3)); g1.connect(g); const g2 = keep(new Tone.Gain(0.55)); g2.connect(g);
-    const sy = keep(new Tone.PolySynth(Tone.MonoSynth, Object.assign({ oscillator:{ type:'fatsawtooth', count:2, spread:12 } }, o))); sy.maxPolyphony = 16; sy.connect(g1);
-    const sb = keep(new Tone.PolySynth(Tone.MonoSynth, Object.assign({ oscillator:{ type:'square' }, detune:5 }, o))); sb.maxPolyphony = 16; sb.connect(g2);
+    // his words 15 Dec 2026: "v appke to brní" while the render was clean = a phone not keeping up live. So the square below is a plain
+    // voice through ONE shared low-pass (no filter and filter envelope of its own per note), and fewer voices ring at once
+    const sy = keep(new Tone.PolySynth(Tone.MonoSynth, Object.assign({ oscillator:{ type:'fatsawtooth', count:2, spread:12 } }, o))); sy.maxPolyphony = 10; sy.connect(g1);
+    const sl = keep(new Tone.Filter({ type:'lowpass', frequency:480, Q:1 })); sl.connect(g2);
+    const sb = keep(new Tone.PolySynth(Tone.Synth, { oscillator:{ type:'square' }, detune:5, envelope:o.envelope })); sb.maxPolyphony = 10; sb.connect(sl);
     C.extra = (note, midi, dur, time, gain) => { const d = Math.max(0.1, dur);
-      try { sy.triggerAttackRelease(note, d, time, gain); sb.triggerAttackRelease(Tone.Frequency(midi - 12, 'midi').toFrequency(), d, time, gain); } catch(_) {} };
+      try { sy.triggerAttackRelease(note, d, time, gain); if (midi >= 48) sb.triggerAttackRelease(Tone.Frequency(midi - 12, 'midi').toFrequency(), d, time, gain); } catch(_) {} };   // no square under C2: a phone's speaker buzzes
     C.release = (t) => { try { sy.releaseAll(t); sb.releaseAll(t); } catch(_) {} }; }
   else if (s.inst === 'hammond') { C.piano = false; C.roomLvl = 0.3;
     // a tonewheel organ (his "Y" 14 Dec 2026; no free recordings may be shipped, and a Hammond is electric sine waves from the start):
@@ -31397,7 +31401,7 @@ const PW_CSS = `
 .pw-dl{display:flex;justify-content:space-between;gap:8px;margin-top:10px;font-size:12px;line-height:1.25;color:rgba(242,238,232,.46)}
 .pw-dl b{color:#f2eee8}.pw-dl .g b{color:#f0d78a}
 .pw-pal{display:flex;gap:6px;margin-top:14px}.pw-pal i{flex:1;height:34px;border-radius:7px}
-[data-pw-sound]{scroll-margin-top:58px}
+[data-pw-sound],[data-pw-first]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 34px)}
 .pw-snd{margin-top:14px;padding:14px 12px 12px;border-radius:18px;border:1px solid rgba(240,215,138,.18);background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.01))}
 .pw-snd-g{display:grid;grid-template-columns:repeat(6,1fr);gap:3px}
 .pw-snd-d{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;color:#d9d2c6}
@@ -35293,7 +35297,7 @@ function PfTonePad({ tone, onTone, img, T }){
   useEffect(() => {
     let lastE = -1, alive = true;
     const step = () => { if(!alive) return; const e = (typeof _pfLiveE==='number' && isFinite(_pfLiveE)) ? Math.max(0, Math.min(1, _pfLiveE)) : 0.5;
-      if(Math.abs(e - lastE) > 0.02 && top.current){ lastE = e; top.current.style.opacity = String(0.85 - 0.75*e); } raf.current = requestAnimationFrame(step); };
+      if(Math.abs(e - lastE) > 0.02 && top.current){ lastE = e; top.current.style.opacity = String(0.55 - 0.5*e); } raf.current = requestAnimationFrame(step); };
     step();
     return () => { alive = false; cancelAnimationFrame(raf.current); };
   }, []);
@@ -35308,12 +35312,11 @@ function PfTonePad({ tone, onTone, img, T }){
   const px = (v) => 'calc(' + I + 'px + ' + (v*100).toFixed(2) + '% - ' + (v*2*I).toFixed(2) + 'px)';
   const py = (v) => 'calc(' + I + 'px + ' + ((1-v)*100).toFixed(2) + '% - ' + ((1-v)*2*I).toFixed(2) + 'px)';
   const lab = { position:'absolute', fontSize:'calc(var(--pf-read-scale,1) * 12px)', color:'#fff', textShadow:'0 1px 4px rgba(0,0,0,.85)', pointerEvents:'none', whiteSpace:'nowrap' };
-  const pic = img ? { backgroundImage:'url(' + img + ')' } : null;
+  const pic = img && img.base ? { backgroundImage:'url(' + img.base + ')' } : null, picT = img && img.top ? { backgroundImage:'url(' + img.top + ')' } : null;
   return (<div className="pf-tn-w">
-    <div ref={box} className={'pf-sx-pad pf-tn-pad' + (img ? ' pic' : '')} onPointerDown={down} onPointerMove={mv} onPointerUp={up} onPointerCancel={up} role="application" aria-label={T('tnT')}>
+    <div ref={box} className={'pf-sx-pad pf-tn-pad' + (pic ? ' pic' : '')} onPointerDown={down} onPointerMove={mv} onPointerUp={up} onPointerCancel={up} role="application" aria-label={T('tnT')}>
       <b className="pf-tn-l sat" style={pic} aria-hidden="true"></b>
-      <b className="pf-tn-l pas" style={pic} aria-hidden="true"></b>
-      <b ref={top} className="pf-tn-l top" style={pic} aria-hidden="true"></b>
+      <b ref={top} className="pf-tn-l top" style={picT} aria-hidden="true"></b>
       <span style={{ ...lab, left:'50%', top:7, transform:'translateX(-50%)' }}>↑ {T('tnUp')}</span>
       <span style={{ ...lab, left:'50%', bottom:7, transform:'translateX(-50%)' }}>{T('tnDn')} ↓</span>
       <i className="pf-sx-dot" style={{ left:px(q.x), top:py(q.y) }} aria-hidden="true"></i>
@@ -36093,11 +36096,9 @@ body:has(.pf-pnl-more[aria-expanded="false"]) .pf-pnl-ibs,body:has(.pf-pnl-more[
 .pf-app-root:has(.pf-strip-grid.pf-plat) .pf-tn-pad{height:80px}
 .pf-app-root:has(.pf-strip-grid.pf-plat) .pf-tn-w>.pf-sx-hint{display:none}
 .pf-tn-l{position:absolute;inset:0;background:#3a3446 center 30%/cover no-repeat;pointer-events:none}
-.pf-tn-l.sat{filter:saturate(1.3)}
-.pf-tn-l.pas{filter:saturate(.35) brightness(1.3) contrast(.7);-webkit-mask-image:linear-gradient(90deg,transparent 8%,#000 92%);mask-image:linear-gradient(90deg,transparent 8%,#000 92%)}
-.pf-tn-l.top{filter:saturate(.15) brightness(1.08);-webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 62%);mask-image:linear-gradient(180deg,#000 0%,transparent 62%);opacity:.45;transition:opacity .15s}
+.pf-tn-l.top{background-color:transparent;opacity:.3;transition:opacity .15s}
 .pf-tn-pad:not(.pic) .pf-tn-l.sat{background:linear-gradient(90deg,#55515f,#c4bfca)}
-.pf-tn-pad:not(.pic) .pf-tn-l.pas,.pf-tn-pad:not(.pic) .pf-tn-l.top{display:none}
+.pf-tn-pad:not(.pic) .pf-tn-l.top{display:none}
 .pf-tn-cv{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
 .pf-tn-ax{display:flex;justify-content:space-between;margin:6px 8px 0;font-size:calc(var(--pf-read-scale,1) * 12px);color:rgba(242,238,232,.72)}
 .pf-sx-pad{position:relative;height:170px;border-radius:18px;overflow:hidden;border:1px solid rgba(242,238,232,.12);touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair;background:linear-gradient(0deg,rgba(20,16,28,.2),rgba(77,107,214,.32)),linear-gradient(90deg,rgba(123,94,167,.5),rgba(30,24,40,.15) 50%,rgba(240,215,138,.3))}
@@ -50553,7 +50554,15 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       [...c.parentElement.querySelectorAll('img,canvas')].forEach(e=>{ const r=e.getBoundingClientRect(), cs=getComputedStyle(e);
         if(r.width<r0.width*0.8 || r.height<r0.height*0.8 || cs.display==='none' || cs.visibility==='hidden' || !(+cs.opacity>0)) return;
         try{ g.globalAlpha=Math.min(1, +cs.opacity||1); g.drawImage(e, (r.left-r0.left)*sx, (r.top-r0.top)*sy, r.width*sx, r.height*sy); }catch(_){} });
-      return out.toDataURL('image/jpeg', 0.7); }catch(_){ return null; } },[tnOpen]);   // eslint-disable-line react-hooks/exhaustive-deps
+      // baked in pixels (15 Dec 2026, his iPhone: the CSS mask under a filter was dropped there, so the whole pad looked pastel):
+      // left the painting saturated, to the right the app's own pastel sibling; the top layer a grey veil fading down
+      const W=out.width, H=out.height, d=g.getImageData(0,0,W,H), a=d.data, tp=g.createImageData(W,H), b=tp.data;
+      for(let y=0;y<H;y++){ const va=Math.max(0, 1-y/(H*0.62)); for(let x=0;x<W;x++){ const i=(y*W+x)*4, r=a[i], gg=a[i+1], bb=a[i+2];
+        const t=x/(W-1), k=t*t*(3-2*t), l=0.3*r+0.59*gg+0.11*bb, sr=Math.max(0,Math.min(255,l+(r-l)*1.3)), sg=Math.max(0,Math.min(255,l+(gg-l)*1.3)), sb=Math.max(0,Math.min(255,l+(bb-l)*1.3));
+        const pr=_pfPastelRgb(r,gg,bb); a[i]=sr+(pr[0]-sr)*k; a[i+1]=sg+(pr[1]-sg)*k; a[i+2]=sb+(pr[2]-sb)*k;
+        const gl=Math.min(255, (0.3*a[i]+0.59*a[i+1]+0.11*a[i+2])*1.05+12); b[i]=b[i+1]=b[i+2]=gl; b[i+3]=Math.round(255*va); } }
+      g.putImageData(d,0,0); const base=out.toDataURL('image/jpeg', 0.75); g.clearRect(0,0,W,H); g.putImageData(tp,0,0);
+      return { base, top: out.toDataURL('image/png') }; }catch(_){ return null; } },[tnOpen]);   // eslint-disable-line react-hooks/exhaustive-deps
   const [stToast, setStToast] = useState(null);
   const stToastTmRef = useRef(null);
   useEffect(()=>{ if(clearArmed && studioFs && !(stChg && !stLand)){ try{ _stToastShow(t('clearConfirm')); }catch(_){} }   // with the panel open the Clear button itself says it (its own bubble), where the thumb is
