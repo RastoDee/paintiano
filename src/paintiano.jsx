@@ -35748,6 +35748,7 @@ const PLAT_CSS = `
 .pf-plat-cov.mk{background:conic-gradient(from 0deg,#ff5f6d,#ffc371,#f9f871,#6dd5a0,#4fa3ff,#a06bff,#ff5fa2,#ff5f6d);display:flex;align-items:center;justify-content:center}
 .pf-plat-cov.mk::after{width:34px;height:34px;margin:-17px 0 0 -17px;background:#120f19;box-shadow:none}
 .pf-plat-cov.mk i{position:relative;z-index:1;font-style:normal;font-size:20px;color:#efc865}
+.pf-plat .pf-sk-scan{position:relative;background-size:cover!important;background-position:center!important;overflow:hidden}.pf-plat .pf-sk-scan::after{content:'';position:absolute;top:0;bottom:0;left:38%;width:2px;background:#f0d78a;box-shadow:0 0 8px 2px rgba(240,215,138,.75),-14px 0 18px 8px rgba(240,215,138,.18)}
 .pf-plat-cov.mkr::after{display:none}.pf-plat-cov.mkr:disabled{opacity:.5}.pf-plat-cov u{position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);padding:3px 8px;border-radius:10px;background:linear-gradient(135deg,#f0d78a,#c9a24a);color:#121018;font-size:10px;font-weight:800;letter-spacing:.06em;text-decoration:none;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.5)}
 .pf-plat-disc{position:absolute;left:calc(50% - min(100vw,460px)*1.13);top:84px;width:calc(min(100vw,460px)*2.26);height:calc(min(100vw,460px)*2.26);border-radius:50%;z-index:-1;pointer-events:none;
   background:radial-gradient(circle,#0b0910 0 7%,transparent 7.2%),repeating-radial-gradient(circle,rgba(255,255,255,.03) 0 1px,transparent 1px 4px),radial-gradient(circle,#15111c 40%,#0e0b14 100%);
@@ -49947,12 +49948,14 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   // canvas), a small picture made one at a time in the background while the sheet is open, kept for the song and palette.
   const [skinThumbs, setSkinThumbs] = useState({});
   // the composers' cards: each composer's opening of the open picture (his notes; drawn in the open palette's colours)
-  const [cmpNotes, setCmpNotes] = useState(()=>{ try{ const o=JSON.parse(localStorage.getItem('pf_cmp_faces_v1')||'{}'); return (o && typeof o==='object') ? o : {}; }catch(_){ return {}; } }); const cmpJobRef = useRef(0); const cmpKickRef = useRef(null);
-  cmpKickRef.current = (px,nc,nr,table,cm,bands)=>{ const job=++cmpJobRef.current; if(!studioFs || !px) return; const ks=Object.keys(COMPOSER_ENGINES), out={}; let i=0;
+  const [cmpNotes, setCmpNotes] = useState(()=>{ try{ const o=JSON.parse(localStorage.getItem('pf_cmp_faces_v1')||'{}'); return (o && typeof o==='object') ? o : {}; }catch(_){ return {}; } }); const cmpJobRef = useRef(0); const cmpKickRef = useRef(null); const cmpArgsRef = useRef(null);
+  cmpKickRef.current = (px,nc,nr,table,cm,bands)=>{ const job=++cmpJobRef.current; if(px) cmpArgsRef.current={a:[px,nc,nr,table,cm,bands], done:false}; if(!studioFs || !px) return; cmpArgsRef.current.done=true; const ks=Object.keys(COMPOSER_ENGINES), out={}; let i=0;
     const step=()=>{ if(job!==cmpJobRef.current) return; if(i>=ks.length){ setCmpNotes(out); try{ localStorage.setItem('pf_cmp_faces_v1', JSON.stringify(out)); }catch(_){} return; } const k=ks[i++];
       try{ const d=_cmpFaceNotes(composerPreview(k,px,nc,nr,table,cm,bands)); if(d) out[k]=d; }catch(_){}
       setTimeout(step, 30); };
     setTimeout(step, 700); };
+  // a picture read before the Studio opened (a link, Home): its composers' faces are drawn the moment the Studio opens, so no initials show (his pick, 15 Dec)
+  useEffect(()=>{ const q=cmpArgsRef.current; if(studioFs && q && !q.done && cmpKickRef.current) cmpKickRef.current(...q.a); },[studioFs]);
   const cmpFaces = useMemo(()=>{ const o={}; for(const k in cmpNotes){ const u=_cmpFaceDraw(cmpNotes[k], gc, (STUDIO_COMP_MONO[k]||[])[1]||'#3a3350'); if(u) o[k]=u; } return o; },[cmpNotes, gc]);
   const skinThumbRef = useRef({ key:'', done:{} });
   // with no piece on (Settings from an empty screen) the faces paint a small built-in phrase — each painter still shows its hand
@@ -55130,7 +55133,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
               <div className="pf-art-grid" style={{display:'grid',gridTemplateColumns:`repeat(${_cols},1fr)`,gap:6,rowGap:8,alignItems:'center'}}>
                 <button key="scan" disabled={working} onClick={_toScan} title={t('imgScanHint')!=='imgScanHint'?t('imgScanHint'):'read the picture as a score'}
                   className={_scanSel?'pf-artist pf-artist-on':'pf-artist'}
-                  style={{..._chipBase,cursor:working?'default':'pointer',opacity:working?.5:(_aiOn?.4:1),...chipStyle(_scanSel)}}>{studioFs && _skinGlyph(_dirGlyph(imgDir))}{!studioFs && (_dirGlyph(imgDir)+' ')}{t('imgScan')!=='imgScan'?t('imgScan'):'scan'}</button>
+                  style={{..._chipBase,cursor:working?'default':'pointer',opacity:working?.5:(_aiOn?.4:1),...chipStyle(_scanSel)}}>{studioFs && (_platOk && originalImgUrl ? (<span className="pf-sk-face pf-sk-scan" aria-hidden="true" style={{backgroundImage:'url('+originalImgUrl+')'}}/>) : _skinGlyph(_dirGlyph(imgDir)))}{!studioFs && (_dirGlyph(imgDir)+' ')}{t('imgScan')!=='imgScan'?t('imgScan'):'scan'}</button>
                 {/* the Studio: ✦ AI is one of the answers to "Who plays" — a card next to Scan (29 Nov 2026; it was a pill beside the heading) */}
                 {studioFs && (<button key="ai" type="button" disabled={busy||working} aria-pressed={_aiOn} title={aiLocked?(t('aiLockedHint')||'AI is part of the Paintiano AI Pass'):(t('imgCompositionHint')!=='imgCompositionHint'?t('imgCompositionHint'):'AI writes a piece from this image')}
                   onClick={()=>{ if(busy||working) return; if(aiLockedMode('compose')){ setPaywallReason('ai_trial'); return; } if(imgPlayMode!=='compose'){ stopAll(); imgComposeRef.current=false; setAtmoOn(false); setMelodyOn(false); setImgPlayMode('compose'); } }}
