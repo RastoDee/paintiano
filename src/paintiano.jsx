@@ -35784,6 +35784,7 @@ const PLAT_CSS = `
 .pf-plat-nm small .tt+.md::before{content:' · '}.pf-plat-nm small .bk{color:#efc865;font-weight:700;margin-right:8px}
 .pf-plat-more-b{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);right:14px;width:42px;height:42px;padding:0;border-radius:50%;background:rgba(20,16,28,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;color:#fff;z-index:10006;cursor:pointer}
 .pf-plat-dt{display:inline-flex;gap:3.5px}.pf-plat-dt b{width:4.5px;height:4.5px;border-radius:50%;background:currentColor}
+.pf-plat-rad,.pf-plat-card,.pf-plat-more{font-family:'Outfit',system-ui,sans-serif}   /* on the page now, not in the record: they no longer inherit the app's sans and fell back to the serif */
 .pf-plat-rad{position:fixed;inset:0;z-index:10007;animation:pfPlatIn .18s ease both}
 .pf-plat-rad-bd{position:fixed;inset:0;z-index:10004;pointer-events:none;background:rgba(6,5,10,.5);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);animation:pfPlatIn .18s ease both}
 body:has(.pf-plat-rad) .pf-app-root .pf-strip-grid.pf-tray.pf-plat.pf-plat :is(.pf-art-grid,.pf-color-tabs,.pf-sx-g,.pf-plat-songs),body:has(.pf-plat-more-bd) .pf-app-root .pf-strip-grid.pf-tray.pf-plat.pf-plat :is(.pf-art-grid,.pf-color-tabs,.pf-sx-g,.pf-plat-songs){pointer-events:none!important}
