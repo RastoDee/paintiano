@@ -3511,7 +3511,7 @@ const PLAT_CSS = `
 .pf-plat .pf-palv-t{margin-top:10px;justify-content:center}.pf-plat .pf-palv-t span{margin-left:0}
 .pf-plat-rim text.go{fill:#ffe08a;stroke:rgba(0,0,0,.8)}
 .pf-plat-nm{position:relative;text-align:center;padding:0 18px;margin-top:-2px;color:#fff;-webkit-touch-callout:none}
-.pf-plat-nm b{display:block;min-height:36px;font-size:30px;transition:font-size .15s;font-weight:800;letter-spacing:-.01em;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.pf-plat-nm b{display:block;min-height:28px;font-size:22px;transition:font-size .15s;font-weight:800;letter-spacing:-.01em;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
 .pf-plat-nm small{display:block;margin:4px auto 0;max-width:100%;min-height:20px;font-size:14.5px;line-height:20px;color:rgba(242,238,232,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
 .pf-plat-nm small .tt+.md::before{content:' · '}.pf-plat-nm small .bk{color:#efc865;font-weight:700;margin-right:8px}
 .pf-plat-more-b{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);right:14px;width:42px;height:42px;padding:0;border-radius:50%;background:rgba(20,16,28,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;color:#fff;z-index:5;cursor:pointer}
@@ -3525,7 +3525,7 @@ const PLAT_CSS = `
 .pf-plat-rad button{position:absolute;width:76px;margin-left:-38px;margin-top:-33px;padding:0;background:none;border:0;color:#fff;display:flex;flex-direction:column;align-items:center;gap:7px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;animation:pfPlatPop .26s cubic-bezier(.2,.9,.3,1.25) both}
 .pf-plat-rad button i{width:66px;height:66px;border-radius:50%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.24);display:flex;align-items:center;justify-content:center;box-sizing:border-box}
 .pf-plat-rad button.on{color:#f0d78a}.pf-plat-rad button.on i{border:2px solid #e9c25a;box-shadow:0 0 22px rgba(233,194,90,.45)}
-.pf-plat-nm b.sm{font-size:24px}.pf-plat-nm b.xs{font-size:20px}.pf-plat-nm b.xxs{font-size:16px}
+.pf-plat-nm b.sm{font-size:20px}.pf-plat-nm b.xs{font-size:17px}.pf-plat-nm b.xxs{font-size:15px}
 @keyframes pfPlatIn{from{opacity:0}}
 @keyframes pfPlatPop{from{opacity:0;transform:scale(.4) translateY(40px)}}
 .pf-plat-rad-h{position:absolute;left:0;right:0;text-align:center;color:#fff;pointer-events:none}.pf-plat-rad-h b{font-size:34px;font-weight:800}
@@ -3557,8 +3557,9 @@ const PLAT_CSS = `
 .pf-app-root .pf-strip-grid.pf-tray.pf-plat.pf-plat-q .pf-plat-nm{text-shadow:0 1px 8px rgba(0,0,0,.7)}
 .pf-app-root .pf-strip-grid.pf-tray.pf-plat.pf-plat-q .pf-plat-h::before{content:'';display:block;width:36px;height:4px;border-radius:2px;background:rgba(255,255,255,.55);margin:0 auto 8px}
 .pf-app-root .pf-strip-grid.pf-tray.pf-plat.pf-plat-q .pf-plat-nm{pointer-events:auto}
-.pf-app-root .pf-strip-grid.pf-tray.pf-plat.pf-plat-q .pf-plat-nm b{font-size:19px!important;min-height:0!important}
-.pf-app-root .pf-strip-grid.pf-tray.pf-plat.pf-plat-q .pf-plat-nm small{font-size:12.5px!important;margin-top:0!important;color:rgba(255,255,255,.88)!important}
+.pf-app-root .pf-strip-grid.pf-tray.pf-plat.pf-plat-q .pf-plat-nm b{font-size:15px!important;font-weight:700;min-height:0!important}
+.pf-app-root .pf-strip-grid.pf-tray.pf-plat.pf-plat-mini .pf-plat-nm b{font-size:25.9px!important;font-weight:700;min-height:0!important}
+.pf-app-root .pf-strip-grid.pf-tray.pf-plat.pf-plat-q .pf-plat-nm small{font-size:12px!important;margin-top:2px!important;color:rgba(255,255,255,.88)!important}
 .pf-plat-more-b.mini{z-index:10006}
 /* the first time on the record (his pick, 15 Dec 2026): it turns a little by itself, and the name pulses with a gold ring and "Hold" — no sentences */
 .pf-plat-nm.hi b{width:fit-content;max-width:100%;margin:0 auto;padding:0 18px;border-radius:30px;box-sizing:border-box;border:2px solid #efc865;animation:pfPlatHi 1.6s ease-out infinite}
