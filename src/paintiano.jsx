@@ -35216,6 +35216,16 @@ const ENSEMBLE_I18N = {
 // Studio → Sound: the surface (14 Dec 2026, his "nejde to cez gestá?", "1" = hold for the echo). One finger drags the gold dot:
 // across = colour (← lo-fi … bright →), up = room (dry … cathedral). Held still, the rings round the dot grow = more echo; past the
 // most they drop to none and stay there a moment (his words: else no echo is never hit), then grow again; let go when it sounds right. The small ring marks the instrument's own place. No slider, no button.
+// a hold in the Sound tab must do nothing else (his words 15 Dec 2026: a long hold to leave the fine-tuning jumped to the menu, stopped
+// the music or selected the whole screen in blue): the touch stays with the disc or the surface, and once a hold has fired, the release
+// and its click are swallowed before anything under the finger can read them
+const _pfSxKeep = (e) => { try { e.stopPropagation(); } catch(_) {} };
+const _pfSxSwallow = (onEnd) => { const ev = ['click','pointerup','touchend','mouseup','contextmenu','dblclick'];
+  let done = false; const off = () => { if (done) return; done = true; ev.forEach(n => window.removeEventListener(n, kill, true)); };
+  const kill = (e) => { try { if (e.cancelable) e.preventDefault(); e.stopPropagation(); } catch(_) {} if (e.type === 'pointerup' || e.type === 'touchend' || e.type === 'mouseup') { const f = onEnd; onEnd = null; if (f) { try { f(); } catch(_) {} } }
+    if (e.type === 'click' || e.type === 'touchend' || e.type === 'pointerup') setTimeout(off, 350); };
+  ev.forEach(n => window.addEventListener(n, kill, true)); setTimeout(off, 6000);
+  try { const sel = window.getSelection && window.getSelection(); sel && sel.removeAllRanges(); } catch(_) {} };
 function PfSoundPad({ inst, T, onTry }){
   const box = useRef(null), dn = useRef(null), I = 22;
   const [q, setQ] = useState(() => _pfSndAt(inst));
@@ -35247,7 +35257,7 @@ function PfSoundPad({ inst, T, onTry }){
   const py = (v) => 'calc(' + I + 'px + ' + ((1 - v) * 100).toFixed(2) + '% - ' + ((1 - v) * 2 * I).toFixed(2) + 'px)';
   const lab = { position:'absolute', fontSize:'calc(var(--pf-read-scale,1) * 12px)', color:'rgba(242,238,232,.72)', pointerEvents:'none', whiteSpace:'nowrap' };
   return (<div className="pf-sx-pad-w">
-    <div ref={box} className="pf-sx-pad" onPointerDown={down} onPointerMove={mv} onPointerUp={up} onPointerCancel={up} role="application" aria-label={T('sxT')}>
+    <div ref={box} className="pf-sx-pad" onPointerDown={(e) => { _pfSxKeep(e); down(e); }} onPointerMove={mv} onPointerUp={up} onPointerCancel={up} onTouchStart={_pfSxKeep} onTouchMove={_pfSxKeep} onTouchEnd={_pfSxKeep} onClick={_pfSxKeep} onContextMenu={(e) => e.preventDefault()} role="application" aria-label={T('sxT')}>
       <div className="pf-sx-pad-mid" aria-hidden="true"></div>
       <span style={{ ...lab, left:10, top:'50%', transform:'translateY(-50%)' }}>← {T('sxL')}</span>
       <span style={{ ...lab, right:10, top:'50%', transform:'translateY(-50%)' }}>{T('sxB')} →</span>
@@ -35944,7 +35954,7 @@ body:has(.pf-pnl-more[aria-expanded="false"]) .pf-pnl-ibs,body:has(.pf-pnl-more[
 .pf-pnl-tabs.four .pf-chg-tab b{font-size:calc(var(--pf-read-scale,1) * 11.5px);letter-spacing:-.02em;max-width:100%}   /* Compositeur, Komponist: whole on a 375 px phone */
 @media (max-width:350px){.pf-pnl-tabs.four{grid-template-columns:repeat(4,minmax(0,1fr)) 36px!important}}
 /* Sound: round discs with their names, the one that plays gold with ✓ */
-.pf-sx{padding:2px 4px 6px}
+.pf-sx{padding:2px 4px 6px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .pf-sx-h{display:flex;align-items:baseline;gap:8px;margin:12px 4px 8px;min-width:0}
 .pf-sx-h b{font-size:calc(var(--pf-read-scale,1) * 15px);color:#f2eee8;white-space:nowrap}
 .pf-sx-h small{font-size:calc(var(--pf-read-scale,1) * 12.5px);color:rgba(242,238,232,.55);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
@@ -56096,10 +56106,11 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
             // ends a hold does nothing (a tap on the gold one = its own sound)
             const _sxFree = proStatus==='free', _sxLk = (id)=> _sxFree && PF_INST_PRO.indexOf(id)>=0, _sxOn = _sxLk(sndPick) ? 'piano' : sndPick;
             const _sxPro = ()=>{ setSndPad(false); _pwOpen({k:'sound'}); };   // Free: a locked instrument, or a hold (the fine-tuning) → Pro, at its sound
-            const _sxDown = (id)=>{ const o=sndHold.current; if(o) clearTimeout(o.t); const h={id, fired:false}; h.t=setTimeout(()=>{ h.fired=true; if(_sxFree){ _sxPro(); return; } const was=sndPick===id; if(!was){ _pfSndPick(id); setSndPick(id); setSndRev(v=>v+1); } setSndPad(op=> was ? !op : true); try{ navigator.vibrate && navigator.vibrate(12); }catch(_){} }, 450); sndHold.current=h; };
-            const _sxUp = ()=>{ const h=sndHold.current; if(h) clearTimeout(h.t); };
-            const _sxClick = (id)=>{ const h=sndHold.current; if(h && h.id===id && h.fired){ sndHold.current=null; return; } if(_sxLk(id)){ _sxPro(); return; } if(_sxFree && id===_sxOn && sndPick!==id){ _pfSndPick(id); setSndPick(id); setSndRev(v=>v+1); _sxTry(); return; } _sxPick(id); };
-            const _sxDisc = (id)=>{ const c=_SX[id], on=_sxOn===id, lk=_sxLk(id); return (<button key={id} type="button" className={'pf-sx-d'+(on?' on':'')} aria-pressed={on} onClick={()=>_sxClick(id)} onPointerDown={()=>_sxDown(id)} onPointerUp={_sxUp} onPointerLeave={_sxUp} onPointerCancel={_sxUp} onContextMenu={(e)=>e.preventDefault()}><i style={{background:'radial-gradient(circle at 35% 30%,'+c[1]+'55,'+c[0]+'33 60%,#15111d)'}}><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{c[2]}</svg>{on && (<b aria-hidden="true">✓</b>)}{lk && (<em className="pf-sx-lk" aria-hidden="true">🔒</em>)}</i><span>{_stT('sx_'+id)}</span></button>); };
+            const _sxDown = (id)=>{ const o=sndHold.current; if(o) clearTimeout(o.t); const h={id, fired:false}; h.t=setTimeout(()=>{ h.fired=true; _pfSxSwallow(()=>_sxUp()); if(_sxFree){ _sxPro(); return; } h.was=sndPick===id; if(!h.was){ _pfSndPick(id); setSndPick(id); setSndRev(v=>v+1); } try{ navigator.vibrate && navigator.vibrate(12); }catch(_){} }, 450); sndHold.current=h; };
+            // the surface opens / shuts when the finger lets go, so nothing moves under a finger still down
+            const _sxUp = ()=>{ const h=sndHold.current; if(!h) return; clearTimeout(h.t); if(h.fired && !h.done && !_sxFree){ h.done=true; const was=h.was; setSndPad(op=> was ? !op : true); } };
+            const _sxClick = (id)=>{ const h=sndHold.current; if(h && h.fired){ sndHold.current=null; return; } if(_sxLk(id)){ _sxPro(); return; } if(_sxFree && id===_sxOn && sndPick!==id){ _pfSndPick(id); setSndPick(id); setSndRev(v=>v+1); _sxTry(); return; } _sxPick(id); };
+            const _sxDisc = (id)=>{ const c=_SX[id], on=_sxOn===id, lk=_sxLk(id); return (<button key={id} type="button" className={'pf-sx-d'+(on?' on':'')} aria-pressed={on} onClick={(e)=>{ _pfSxKeep(e); _sxClick(id); }} onPointerDown={(e)=>{ _pfSxKeep(e); _sxDown(id); }} onPointerUp={_sxUp} onPointerLeave={_sxUp} onPointerCancel={_sxUp} onTouchStart={_pfSxKeep} onTouchMove={_pfSxKeep} onTouchEnd={_pfSxKeep} onContextMenu={(e)=>e.preventDefault()}><i style={{background:'radial-gradient(circle at 35% 30%,'+c[1]+'55,'+c[0]+'33 60%,#15111d)'}}><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{c[2]}</svg>{on && (<b aria-hidden="true">✓</b>)}{lk && (<em className="pf-sx-lk" aria-hidden="true">🔒</em>)}</i><span>{_stT('sx_'+id)}</span></button>); };
             const _sxPane = (<div className="pf-sx" key="sound">
               <div className="pf-sx-h"><b>{_stT('sxN')}</b></div>
               <div className="pf-sx-g">{PF_INSTS.map(_sxDisc)}</div>
