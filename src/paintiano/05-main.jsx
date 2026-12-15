@@ -3493,7 +3493,7 @@ const PLAT_CSS = `
 .pf-plat-disc{position:absolute;left:calc(50% - min(100vw,460px)*1.13);top:84px;width:calc(min(100vw,460px)*2.26);height:calc(min(100vw,460px)*2.26);border-radius:50%;z-index:-1;pointer-events:none;
   background:radial-gradient(circle,#0b0910 0 7%,transparent 7.2%),repeating-radial-gradient(circle,rgba(255,255,255,.03) 0 1px,transparent 1px 4px),radial-gradient(circle,#15111c 40%,#0e0b14 100%);
   box-shadow:0 -1.5px 0 rgba(233,194,90,.6),0 -20px 44px rgba(0,0,0,.5)}
-.pf-plat-rim{position:absolute;left:0;top:calc(84px - 12.31vw);width:100%;height:auto;overflow:visible;z-index:2;pointer-events:none}
+.pf-plat-rim{position:absolute;left:calc(50% - min(100vw,460px)/2);top:calc(84px - min(100vw,460px)*.1231);width:min(100vw,460px);height:auto;overflow:visible;z-index:2;pointer-events:none}
 .pf-plat-rim text{pointer-events:auto;cursor:pointer;font-size:12.5px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;fill:rgba(242,238,232,.7);paint-order:stroke;stroke:rgba(0,0,0,.55);stroke-width:3px}
 .pf-plat-rim text.cur{fill:#efc865;cursor:default}
 .pf-plat-rim text.go{fill:#ffe08a;stroke:rgba(0,0,0,.8)}
