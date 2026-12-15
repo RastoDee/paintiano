@@ -36,7 +36,11 @@ const spread=async()=>{ await T('touchStart',[{x:165,y:240,id:1},{x:195,y:270,id
 const ctr=async(sel)=>{ const bb=await p.locator(sel).first().boundingBox(); return [bb.x+bb.width/2, bb.y+bb.height/2]; };
 const center=async(nm)=>p.evaluate(async(nm)=>{ const e=[...document.querySelectorAll('.pf-plat-songs .pf-plat-cov')].find(e=>e.dataset.nm===nm); if(!e) return false; const s=e.parentElement; const r=e.getBoundingClientRect(); s.scrollBy({left:(r.x+r.width/2)-180,behavior:'smooth'}); return true; },nm);
 const centerIdx=async(i)=>p.evaluate(async(i)=>{ const cs=[...document.querySelectorAll('.pf-plat-songs .pf-plat-cov')]; const e=cs[i]; if(!e) return false; const r=e.getBoundingClientRect(); e.parentElement.scrollBy({left:(r.x+r.width/2)-180,behavior:'smooth'}); return true; },i);
-const groupIdx=async(i)=>{ await centerIdx(i); await W(900); await tap(180,482); };
+// the record's visible row: its discs' centres on screen (the record is scaled, so nothing is hard-coded)
+const rowK=async()=>p.evaluate(()=>{ const rs=[...document.querySelectorAll('.pf-strip-grid.pf-plat :is(.pf-art-grid,.pf-color-tabs,.pf-plat-songs)')].filter(e=>e.getClientRects().length && e.getBoundingClientRect().height>20); const r=rs[rs.length-1]; if(!r) return [];
+  return [...r.children].map(k=>{ const q=k.getBoundingClientRect(); return [q.x+q.width/2, q.y+q.height/2]; }).filter(c=>c[0]>-20 && c[0]<innerWidth+20).sort((a,b)=>a[0]-b[0]); });
+const rowAt=async(dx)=>{ const ks=await rowK(); const cx=180; const c=ks.reduce((b,k)=>Math.abs(k[0]-cx)<Math.abs(b[0]-cx)?k:b, ks[0]||[180,482]); if(!dx) return c; const i=ks.indexOf(c); return ks[Math.max(0,Math.min(ks.length-1,i+dx))]; };
+const groupIdx=async(i)=>{ await centerIdx(i); await W(900); const c=await rowAt(0); await tap(c[0],c[1]); };
 // the recorder
 const times=[]; let n=0, t0=0; const cues=[];
 let recOn=false, recDone=null; const recLoop=async()=>{ const cs=await ctx.newCDPSession(p); while(recOn){ try{ const r=await cs.send('Page.captureScreenshot',{format:'jpeg',quality:88,optimizeForSpeed:true}); const i=n++; times.push(Date.now()/1000); fs.writeFileSync(`${out}/f/${String(i).padStart(5,'0')}.jpg`,Buffer.from(r.data,'base64')); }catch(_){ await new Promise(r=>setTimeout(r,30)); } } };   // screenshots, not the screencast: the screencast ignores the device pixel ratio (360 px frames)
@@ -51,12 +55,12 @@ cue('swipe'); await swipe(180,470,180,170); await W(4600);  // swipe up: next pa
 cue('studio');                                               // tap Štúdio on the rim
 const st=await p.evaluate(()=>{ const t=[...document.querySelectorAll('.pf-plat-fy textPath')].map(e=>e.getBoundingClientRect()).filter(r=>r.width>0).sort((a,b)=>b.x-a.x)[0]; return t?[t.x+t.width/2,t.y+t.height/2]:null; });
 await tap(st[0],st[1]); await W(3400);
-cue('art'); for(let k=0;k<8;k++){ const c=await p.evaluate(()=>{ const nb=document.querySelector('.pf-plat-nm b'); return nb?nb.textContent.trim():''; }); if(c.startsWith(ART)) break; await swipe(230,482,150,482,10,24); await W(650); }
-await tap(180,482); await W(2600);   // turn the record to a painter, tap = his style
+cue('art'); for(let k=0;k<8;k++){ const c=await p.evaluate(()=>{ const nb=document.querySelector('.pf-plat-nm b'); return nb?nb.textContent.trim():''; }); if(c.startsWith(ART)) break; const ry=(await rowAt(0))[1]; await swipe(230,ry,150,ry,10,24); await W(650); }
+{ const c=await rowAt(0); await tap(c[0],c[1]); } await W(2600);   // turn the record to a painter, tap = his style
 cue('hold'); let [nx,ny]=await ctr('.pf-plat-nm b'); await hold(nx,ny,800); await W(1300);
 const rad=async(k)=>p.evaluate((k)=>{ const bs=[...document.querySelectorAll('.pf-plat-rad button')]; const b=bs[k]; if(!b) return null; const r=b.getBoundingClientRect(); return [r.x+r.width/2,r.y+r.height/2]; },k);
 let rp=await rad(1); await tap(rp[0],rp[1]); await W(1400);              // Paleta
-cue('col'); await tap(269,493); await W(1800); await tap(91,493); await W(2200);
+cue('col'); { const c=await rowAt(1); await tap(c[0],c[1]); } await W(1800); { const c=await rowAt(-2); await tap(c[0],c[1]); } await W(2200);
 cue('photo'); let [bx,by]=await ctr('.pf-plat-nm .bk'); await tap(bx,by); await W(700);   // ‹ back to the painters
 [nx,ny]=await ctr('.pf-plat-nm b'); await tap(nx,ny); await W(1000);      // the name = songs
 await p.evaluate(()=>document.querySelectorAll('.pf-plat-songs .pf-plat-cov').length).then(async k=>{ await groupIdx(k-1); }); await W(700);                                         // the 5th platter: Picture
