@@ -3575,7 +3575,7 @@ body:has(.pf-plat-rad) .pf-app-root .pf-strip-grid.pf-tray.pf-plat.pf-plat :is(.
 .pf-app-root .pf-plat-opt.pf-plat .pf-styles-inner,.pf-app-root .pf-plat-opt.pf-plat .pf-colors-inner,.pf-app-root .pf-plat-opt.pf-plat .pf-inspired-row{display:none!important}
 .pf-plat-cov .ic{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#f2eee8;font-style:normal;pointer-events:none}.pf-plat-cov .ic svg{width:30px;height:30px}.pf-plat-cov .ic .pf-plat-dt{gap:5px}.pf-plat-cov .ic .pf-plat-dt b{width:6px;height:6px}.pf-plat-cov .ic .pf-plat-ring{width:34px;height:34px}
 .pf-plat-cov.op::after{display:none}.pf-plat-cov.op{background:radial-gradient(circle at 50% 38%,#2f2942 0,#17131f 72%)}.pf-plat-cov .ic u.pf-plat-ring{position:static;left:auto;bottom:auto;transform:none;padding:0;box-shadow:none;width:38px;height:38px;border-radius:50%;background:conic-gradient(#ff5f6d,#ffc371,#f9f871,#6dd5a0,#4fa3ff,#a06bff,#ff5fa2,#ff5f6d)}
-.pf-plat-cnr.l{left:14px}.pf-plat-cnr.r{right:14px}@media (max-width:359px){.pf-plat-cnr{width:38px!important;height:38px!important}.pf-plat-cnr.l{left:7px}.pf-plat-cnr.r{right:7px}}   /* ‹ on the left, pointing out of the phone (his word), ✦ on the right */
+.pf-plat-cnr.l{left:14px}.pf-plat-cnr.r{right:14px}.pf-app-root:has(.pf-strip-grid.pf-strip-compose.pf-plat) :is(.pf-piano-dock,.pf-transport-dock){visibility:hidden!important;pointer-events:none!important}@media (max-width:359px){.pf-plat-cnr{width:38px!important;height:38px!important}.pf-plat-cnr.l{left:7px}.pf-plat-cnr.r{right:7px}}   /* ‹ on the left, pointing out of the phone (his word), ✦ on the right */
 .pf-app-root .pf-strip-grid.pf-tray.pf-plat .pf-art-grid>*,.pf-app-root .pf-strip-grid.pf-tray.pf-plat .pf-color-tabs>*,.pf-app-root .pf-strip-grid.pf-tray.pf-plat .pf-sx-g>*,.pf-app-root .pf-strip-grid.pf-tray.pf-plat .pf-plat-songs>*{opacity:var(--po,1)!important;transition:opacity .15s}   /* five on the record (his word): beat the art-grid's own opacity */
 .pf-app-root .pf-strip-grid.pf-tray.pf-plat [data-eg=l]{-webkit-mask-image:linear-gradient(to bottom left,#000 20%,transparent 70%);mask-image:linear-gradient(to bottom left,#000 20%,transparent 70%)}.pf-app-root .pf-strip-grid.pf-tray.pf-plat [data-eg=r]{-webkit-mask-image:linear-gradient(to bottom right,#000 20%,transparent 70%);mask-image:linear-gradient(to bottom right,#000 20%,transparent 70%)}   /* one more on each side, half gone behind the edge: the wheel goes on (his word) */.pf-plat-cnr span{font-size:18px;color:#efc865;line-height:1}.pf-plat-cnr.on{border-color:#efc865;box-shadow:0 0 0 2px rgba(239,200,101,.35)}
 .pf-app-root .pf-strip-grid.pf-tray.pf-plat:not(.pf-plat-mini):not(.pf-plat-q) .pf-plat-nm{padding-left:128px!important;padding-right:128px!important;padding-bottom:48px!important;box-sizing:border-box}   /* the name and its line clear of the corners' buttons (74 px on screen through the 58 %) */
@@ -3950,7 +3950,7 @@ body:has(.pf-pnl-more[aria-expanded="false"]) .pf-pnl-ibs,body:has(.pf-pnl-more[
 /* the Studio hint has no bubble (28 Nov 2026): the tab lights gold (.lit.g) and the line under the title says it (.pf-fy-hint) */
 .pf-st-tabs2.st{position:fixed;left:50%;top:calc(env(safe-area-inset-top, 0px) + 14px);transform:translateX(-50%);z-index:10001}
 @media (prefers-reduced-motion:reduce){.pf-st-tabs2 button.lit{animation:none}.pf-st-tabs2 button.lit.g::after{animation:none}}
-.pf-st-thumb{position:fixed;right:max(12px, env(safe-area-inset-right, 0px));top:calc(env(safe-area-inset-top, 0px) + 12px);z-index:10001;width:40px;height:40px;padding:0;border-radius:10px;border:1px solid rgba(220,150,255,.6);cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.5);-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:none}
+.pf-st-thumb{position:fixed;left:max(14px, env(safe-area-inset-left, 0px));top:calc(env(safe-area-inset-top, 0px) + 12px);z-index:10001;width:40px;height:40px;padding:0;border-radius:10px;border:1px solid rgba(220,150,255,.6);cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.5);-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:none}
 /* the paused ▶: a soft white mark with no dark disc, and it fades by itself — the painting stays clean (29 Nov 2026) */
 .pf-st-paused{position:fixed;left:50%;top:50%;z-index:10001;width:56px;height:56px;margin:-28px 0 0 -28px;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;filter:drop-shadow(0 1px 6px rgba(0,0,0,.45));animation:pfStPausedSoft 2.1s ease-out both}
 .pf-st-paused svg{width:40px;height:40px;margin-left:5px}
@@ -18669,7 +18669,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   const [stFavPend, setStFavPend] = useState(false);
   const _stHasArt = chords.length>0 || (viewMode==='image' && !!originalImgUrl);
   // the empty Studio (after ✕ Clear) on the record too: the record shows the songs' groups (Dnes · Vianoce · Moje · Vytvor · Obraz), not the old panel
-  const _platE = studioFs && !stLand && !studioLive && !composeMode && !micActive && !studioHome && !_stHasArt && _stepAt(1);
+  const _cmP = (studioLive || composeMode || micActive) && !!stChg;   /* Compose / Mic with the panel asked for (✦): the record, not the old panel (his screenshots, 15 Dec 2026); the keys and the mic stay when it is closed */
+  const _platE = studioFs && !stLand && (!(studioLive || composeMode || micActive) || _cmP) && !studioHome && !_stHasArt && _stepAt(1);
   const _stLandWasRef = useRef(false);
   useEffect(()=>{ if(stLand && _stHasArt && !stripOpen) setStripOpen(true); if(!stLand && _stLandWasRef.current) setStripOpen(false); _stLandWasRef.current = stLand; },[stLand, _stHasArt, stripOpen]);
   const pnlTrayRef = useRef(false);   // the look tray opened by the panel's Look card: it closes with the panel, and the panel with it
@@ -18698,7 +18699,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       setPlatCat('root'); }catch(_){}
     return ()=>{ c=true; }; },[platSec]);  // ••• : everything else, in one sheet ('src': Vytvor — the ways to make your own)
   const platHoldRef = useRef({tm:null, fired:false, x:0, y:0}); const platOptRef = useRef({back:'look'}); const platNmRef = useRef('');   // platOptRef: a hold on the name turns the record itself to Painters · Palette · Sound · Share (his idea, 15 Dec 2026)
-  const _platOk = studioFs && !stLand && !studioLive && !composeMode && !micActive && !studioHome && (_stHasArt || _platE) && _stepAt(1);   // the Platter from the first step on (his "1", 15 Dec 2026): a newcomer's Studio is the record too
+  const _platOk = studioFs && !stLand && (!(studioLive || composeMode || micActive) || _cmP) && !studioHome && (_stHasArt || _platE) && _stepAt(1);   // the Platter from the first step on (his "1", 15 Dec 2026): a newcomer's Studio is the record too
   useEffect(()=>{ if(_platE){ setPlatMore(false); setPlatRad(null); setPlatCat('root'); } },[_platE]);
   const platEForcedRef = useRef(false);
   useEffect(()=>{ if(_platE && platSec!=='src'){ platEForcedRef.current=true; setPlatSec('src'); } else if(!_platE && platEForcedRef.current){ platEForcedRef.current=false; setPlatSec('look'); } },[_platE, platSec]);   // the canvas empty only for a moment (a picture loading after music): back to the painters / composers once it paints, not left on the songs   // nothing painted: only the songs' record (no painters, palettes or sound to turn)
@@ -24236,7 +24237,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
               const _pMore = [].concat(_pAct, _pTg);
               const _sv2 = (d)=>(<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{d}</svg>);
               const _vI = [].concat(_pHero ? [{k:'hear', t:_pHero.t, ic:_pHero.ic, go:_pHero.go}] : [])
-                .concat(_pMore.map(r=>({k:r.k, t:r.t, ic:r.ic, on:!!r.on, lk:r.lk, dis:!r.ok, ai:r.g===G.ai, go:r.go, keep:r.on!==undefined})))
+                .concat(_pMore.filter(r=>r.k!=='loop').map(r=>({k:r.k, t:r.t, ic:r.ic, on:!!r.on, lk:r.lk, dis:!r.ok, ai:r.g===G.ai, go:r.go, keep:r.on!==undefined})))
                 .concat([
                   {k:'share', t:_stT('share'), ic:_shSv, go:()=>setStShare(true)},
                   {k:'sp', t:_stT('sp'), ic:_sv2(<><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9.5" r="2.4"/><path d="M3.5 19c.6-3.2 3-5 5.5-5s4.9 1.8 5.5 5M14.5 14.6c.8-.4 1.6-.6 2.5-.6 2 0 3.6 1.3 4 4"/></>), go:()=>{ if(_spAddr()) _spInvite(); else _stToastShow(_stT('spWhy')); }},
@@ -24244,7 +24245,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                   {k:'mute', t:_stT('sound'), ic:(<TxIcon n={muted?'mute':'sound'} s={20}/>), on:!!muted, keep:true, go:_mute},
                   {k:'clr', t:clearArmed ? t('clearConfirm') : _stT('clr'), ic:_icBin(20), warn:!!clearArmed, keep:true, dis:recording || !_stHasArt, go:()=>{ if(clearBtnRef.current) clearBtnRef.current.click(); }},
                   {k:'set', t:ts('setupPickerLabel','Settings'), ic:_sv2(<><circle cx="12" cy="12" r="3"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></>), go:()=>{ setSetupReturnTo(null); setShowSetupModal(true); }},
-                  {k:'home', t:_stT('sup'), ic:IC.home, go:()=>{ _stForYou(); }},   // the same For You as the rim's word (it had gone to the old home screen, without the rim)   // named after where it goes (his word, 15 Dec 2026): "Pre teba", not "Domov"
+                  /* For You is not here any more: it is the word on the record's rim, right above (his word, 15 Dec 2026: "nemusí to byť také prepchaté") */
                 ]);
               const _mRow = (r)=>(<button key={r.k} type="button" className={'pf-chg-row'+(r.on?' on':'')} disabled={!r.ok} onClick={()=>{ if(!r.ok) return; setPlatMore(false); setPlatSec('look'); r.go(); }}>
                 <span className="pf-chg-ic" style={{background:'linear-gradient(135deg,'+r.g+')'}}>{r.ic}</span>
