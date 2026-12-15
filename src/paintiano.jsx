@@ -35762,6 +35762,9 @@ const PLAT_CSS = `
 .pf-plat-fy .pf-plat-rim{top:calc(62px - min(100vw,460px)*.1231)}
 .pf-plat-fy.btl{z-index:2;height:calc(env(safe-area-inset-bottom, 0px) + 96px)}
 .pf-plat-fy.btl .pf-plat-disc{top:54px}.pf-plat-fy.btl .pf-plat-rim{top:calc(54px - min(100vw,460px)*.1231)}
+/* the tone view covers the record's name: its own head is the way back (‹ and the palette's name), clear of the rim's words */
+.pf-plat .pf-palv-t::before{content:'‹';color:#f0c040;font-weight:800;font-size:19px;line-height:1;margin-right:-2px}
+.pf-plat .pf-palv-t{margin-top:10px;justify-content:center}.pf-plat .pf-palv-t span{margin-left:0}
 .pf-plat-rim text.go{fill:#ffe08a;stroke:rgba(0,0,0,.8)}
 .pf-plat-nm{position:relative;text-align:center;padding:0 18px;margin-top:-2px;color:#fff;-webkit-touch-callout:none}
 .pf-plat-nm b{display:block;min-height:36px;font-size:30px;transition:font-size .15s;font-weight:800;letter-spacing:-.01em;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
@@ -50845,6 +50848,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   const [platRad, setPlatRad] = useState(null);     // the circle: {cy} (where the record's middle is) or null
   const [platOth, setPlatOth] = useState(false);   // the songs' record shows the other kind (music ↔ pictures)
   useEffect(()=>{ if(platSec!=='src') setPlatOth(false); },[platSec]);
+  useEffect(()=>{ if(_platOk && platSec!=='pal'){ setStPalView(null); setStPalEdit(false); } },[platSec]);   // leaving the palettes closes their tone view / editor too
   const [platCat, setPlatCat] = useState('day');   // the songs' record: day (Klasika / Vzorky) | xmas | mine
   const [platMore, setPlatMore] = useState(false);
   // the songs' record opened: what was saved in Mine is read again, and the chip of what plays now is the one shown
@@ -52944,7 +52948,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     if(stShare){ setStShare(false); return; }
     // the Platter: Back goes one step — the card or the circle closes, a group goes back to the groups, a record (songs, palettes, sound) back to who paints; from there Back is home
     if(_platOk && stQuiet){ _stQuietSet(false); return; }
-    if(_platShow){ if(platMore){ setPlatMore(false); return; } if(platRad){ setPlatRad(null); return; } if(stPalEdit){ setStPalEdit(false); return; } if(platSec==='src' && platCat!=='root'){ setPlatCat('root'); return; } if(platSec!=='look'){ setPlatSec('look'); return; } }
+    if(_platShow){ if(platMore){ setPlatMore(false); return; } if(platRad){ setPlatRad(null); return; } if(stPalEdit){ setStPalEdit(false); return; } if(stPalView){ setStPalView(null); return; } if(platSec==='src' && platCat!=='root'){ setPlatCat('root'); return; } if(platSec!=='look'){ setPlatSec('look'); return; } }
     if(stChg && !_platShow){ setStChg(null); return; }
     if(showSetupModal){ closeSetup(); return; }
     if(showGuide){ closeGuide(); return; }
