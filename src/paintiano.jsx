@@ -1233,7 +1233,7 @@ const _pfVibes = () => Promise.all([_pfSamples('vib1', VIB_BASE, VIB_NOTES, '-v1
 const RH_BASE = '/rhodes/';
 const RH_NOTES = ['F1','B1','E2','A2','D3','G3','B3','D4','F4','B4','E5','A5','D6','G6','C7'];
 const RH_GAIN = 0.32;
-const SY_GAIN = 0.133;   // the Moog synth
+const SY_GAIN = 0.31;   // the Moog synth
 const HM_GAIN = 0.38;    // the Hammond
 const _pfRhodes = () => Promise.all([_pfSamples('rh2', RH_BASE, RH_NOTES, '-2'), _pfSamples('rh4', RH_BASE, RH_NOTES, '-4')]);
 const _pfInstLoad = (inst) => inst === 'organ' ? _pfOrgan() : inst === 'vibes' ? _pfVibes() : inst === 'ep' ? _pfRhodes() : null;
@@ -1299,11 +1299,11 @@ function _pfSoundChain(s, out){
     // a classic analog synth (his words 14 Dec 2026: "keby znel ako klasický analógový syntetizátor"; his pick: Moog; then "s 3 oscilátormi,
     // ale tak, aby to bolo OK"): two detuned saws in one voice (one filter for both, so a phone keeps up) and a square an octave below, a resonant 24 dB low-pass that opens on each note, a little drive
     const ch = keep(new Tone.Chorus({ frequency:0.5, delayTime:3.5, depth:0.7, wet:0.15 })); ch.connect(gin); ch.start();
-    const dr = keep(new Tone.Distortion({ distortion:0.25, wet:0.5 })); dr.connect(ch);
+    const dr = keep(new Tone.Distortion({ distortion:0.12, wet:0.3, oversample:'2x' })); dr.connect(ch);   // gentler: his "začal brnieť" (15 Dec 2026)
     const g = keep(new Tone.Gain(SY_GAIN)); g.connect(dr);
-    const o = { filter:{ Q:5, type:'lowpass', rolloff:-24 }, envelope:{ attack:0.005, decay:0.6, sustain:0.6, release:0.35 },
+    const o = { filter:{ Q:3.5, type:'lowpass', rolloff:-24 }, envelope:{ attack:0.005, decay:0.6, sustain:0.6, release:0.35 },
       filterEnvelope:{ attack:0.003, decay:0.35, sustain:0.25, release:0.4, baseFrequency:200, octaves:4.2 } };
-    const g1 = keep(new Tone.Gain(1.3)); g1.connect(g); const g2 = keep(new Tone.Gain(0.55)); g2.connect(g);
+    const g1 = keep(new Tone.Gain(1.3)); g1.connect(g); const g2 = keep(new Tone.Gain(0.42)); g2.connect(g);
     const sy = keep(new Tone.PolySynth(Tone.MonoSynth, Object.assign({ oscillator:{ type:'fatsawtooth', count:2, spread:12 } }, o))); sy.maxPolyphony = 16; sy.connect(g1);
     const sb = keep(new Tone.PolySynth(Tone.MonoSynth, Object.assign({ oscillator:{ type:'square' }, detune:5 }, o))); sb.maxPolyphony = 16; sb.connect(g2);
     C.extra = (note, midi, dur, time, gain) => { const d = Math.max(0.1, dur);
