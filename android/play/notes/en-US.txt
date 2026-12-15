@@ -1,4 +1,4 @@
 New in 1.5.3
 • Sound: a new tab in the Studio. Play on Piano, Rhodes or Analog, and with Pro also on Organ B3, Organ and Vibraphone.
 • Pro: hold an instrument and fine-tune its sound with your finger, from lo-fi to bright and from dry to cathedral. Hold still to add echo.
-• Tone: hold a palette and set its colours with your finger, from saturated to pastel.
+• Tone: tap Tone beside the palettes and set the colours of the whole painting with your finger, from saturated to pastel.

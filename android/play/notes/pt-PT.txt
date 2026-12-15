@@ -1,4 +1,4 @@
 Novidades da 1.5.3
 • Som: um novo separador no Estúdio. Toca com Piano, Rhodes ou Analógico e, com Pro, também com Órgão B3, Órgão e Vibrafone.
 • Pro: mantém um instrumento e ajusta o som com o dedo, de lo-fi a brilhante e de seco a catedral. Mantém o dedo parado para juntar eco.
-• Tom: mantém uma paleta e ajusta as cores com o dedo, de intensas a pastel.
+• Tom: toca em Tom junto às paletas e ajusta as cores de toda a pintura com o dedo, de intensas a pastel.

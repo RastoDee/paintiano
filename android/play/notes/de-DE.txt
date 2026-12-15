@@ -1,4 +1,4 @@
 Neu in 1.5.3
 • Klang: ein neuer Reiter im Studio. Spiel auf Klavier, Rhodes oder Analog, mit Pro auch auf Orgel B3, Orgel und Vibrafon.
 • Pro: Halte ein Instrument und stell seinen Klang mit dem Finger ein, von Lo-fi bis hell und von trocken bis Kathedrale. Länger halten gibt Echo.
-• Tönung: Halte eine Palette und stell ihre Farben mit dem Finger ein, von satt bis pastell.
+• Tönung: Tippe auf Tönung neben den Paletten und stell die Farben des ganzen Bildes mit dem Finger ein, von satt bis pastell.
