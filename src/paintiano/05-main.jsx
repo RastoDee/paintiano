@@ -18856,9 +18856,10 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   const _trayCenter = (smooth)=>{ try{ const tr=trayRef.current; if(!tr) return; const rows=tr.querySelectorAll('.pf-art-grid'); const row=rows[rows.length-1]; if(!row) return;
     const _fu = viewModeRef.current==='image' ? crOnRef.current : jamOnRef.current; const ons=row.querySelectorAll(_fu ? '[data-fu]' : '.pf-artist-on');
     // Fusion: the chosen stand together in the middle of the row — about as many faces left of them as right (the rest keep their order)
-    { const kids=[...row.children], sel=kids.filter(k=>k.hasAttribute('data-fu')), un=kids.filter(k=>!k.hasAttribute('data-fu')), half=Math.floor(un.length/2);
-      un.forEach((k,i)=>{ k.style.order = (_fu && sel.length>0 && i<half) ? '-300' : ''; }); }
-    if(_fu && ons.length>1){ const rr=row.getBoundingClientRect(); let L=1e9,R=-1e9; ons.forEach(b=>{ const q=b.getBoundingClientRect(); L=Math.min(L,q.left); R=Math.max(R,q.right); }); row.scrollTo({left: row.scrollLeft + (L+R)/2 - (rr.left+rr.width/2), behavior: smooth ? 'smooth' : 'auto'}); return; }   // Fusion: its members sit together — the group is centred
+    { const kids=[...row.children], isM=(k)=>_fu ? k.hasAttribute('data-fu') : (k.classList.contains('pf-artist-on') && ons.length>1), sel=kids.filter(isM), un=kids.filter(k=>!isM(k)), half=Math.floor(un.length/2);
+      un.forEach((k,i)=>{ const o=(sel.length>(_fu?0:1) && i<half) ? '-300' : ''; if(k.style.order!==o) k.style.order=o; }); if(!_fu) sel.forEach(k=>{ if(k.style.order!=='-200') k.style.order='-200'; }); }   // a Signature too: its painters stand together in the middle (his word)
+    { const ev=ons.length>1 && ons.length%2===0; if(ev) row.style.setProperty('scroll-snap-type','none','important'); else if(row.style.getPropertyValue('scroll-snap-type')) row.style.removeProperty('scroll-snap-type'); }   // an even group: the gap between the middle two stands in the middle (snapping would pull a face there)
+    if(ons.length>1){ const rr=row.getBoundingClientRect(); let L=1e9,R=-1e9; ons.forEach(b=>{ const q=b.getBoundingClientRect(); L=Math.min(L,q.left); R=Math.max(R,q.right); }); row.scrollTo({left: row.scrollLeft + (L+R)/2 - (rr.left+rr.width/2), behavior: smooth ? 'smooth' : 'auto'}); return; }   // Fusion: its members sit together — the group is centred
     let on=row.querySelector('.pf-artist-on'); if(!on){ const h=row.querySelector('.pf-sk-hit'); on=h && h.closest('.pf-artist'); } if(!on) return;
     const rr=row.getBoundingClientRect(), q=on.getBoundingClientRect(); row.scrollTo({left: row.scrollLeft + (q.left+q.width/2) - (rr.left+rr.width/2), behavior: smooth ? 'smooth' : 'auto'}); }catch(_){} };
   const trayUserRef = useRef(false);
