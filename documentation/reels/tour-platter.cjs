@@ -39,11 +39,11 @@ const centerIdx=async(i)=>p.evaluate(async(i)=>{ const cs=[...document.querySele
 const groupIdx=async(i)=>{ await centerIdx(i); await W(900); await tap(180,482); };
 // the recorder
 const times=[]; let n=0, t0=0; const cues=[];
-cdp.on('Page.screencastFrame',async f=>{ const i=n++; fs.writeFileSync(`${out}/f/${String(i).padStart(5,'0')}.jpg`,Buffer.from(f.data,'base64')); times.push(f.metadata.timestamp); cdp.send('Page.screencastFrameAck',{sessionId:f.sessionId}).catch(()=>{}); });
+let recOn=false, recDone=null; const recLoop=async()=>{ const cs=await ctx.newCDPSession(p); while(recOn){ try{ const r=await cs.send('Page.captureScreenshot',{format:'jpeg',quality:88,optimizeForSpeed:true}); const i=n++; times.push(Date.now()/1000); fs.writeFileSync(`${out}/f/${String(i).padStart(5,'0')}.jpg`,Buffer.from(r.data,'base64')); }catch(_){ await new Promise(r=>setTimeout(r,30)); } } };   // screenshots, not the screencast: the screencast ignores the device pixel ratio (360 px frames)
 const cue=(k)=>{ cues.push([k, AONLY ? Date.now()/1000 : (times.length? times[times.length-1]:0)]); };
 const AONLY=!!process.env.AUDIO_ONLY;   // the sound is recorded in a second pass without the screencast: with it the headless audio fell behind real time and stuttered (his ear, 15 Dec 2026)
 const tRec0=Date.now();
-if(!AONLY) await cdp.send('Page.startScreencast',{format:'jpeg',quality:90,maxWidth:720,maxHeight:1280,everyNthFrame:1});
+if(!AONLY){ recOn=true; recDone=recLoop(); }
 await p.goto(BASE+'/play.html',{waitUntil:'load'});   // out of season the first screen is always the Fifth (PF_FIRST)
 cue('hook'); await W(6500);                                  // the first screen paints itself
 cue('tap'); await tap(180,420); await W(4600);               // tap and listen: For You with the record's rim
@@ -65,7 +65,7 @@ await groupIdx(1); await W(4200);                                         // the
 cue('big'); await spread(); await W(2600); await spread(); await W(2400);
 cue('share'); [nx,ny]=await ctr('.pf-plat-nm b'); await tap(nx,ny); await W(1300);
 [nx,ny]=await ctr('.pf-plat-nm b'); await hold(nx,ny,800); await W(1200); rp=await p.evaluate(()=>{ const bs=[...document.querySelectorAll('.pf-plat-rad button')]; const b=bs[bs.length-1]; if(!b) return null; const r=b.getBoundingClientRect(); return [r.x+r.width/2,r.y+r.height/2]; }); if(rp){ await tap(rp[0],rp[1]); } await W(4000);
-if(!AONLY) await cdp.send('Page.stopScreencast');
+if(!AONLY){ recOn=false; await recDone; }
 console.log('real secs',(Date.now()-tRec0)/1000);
 await p.evaluate(()=>{ window.__audOn=false; });
 { const A=await p.evaluate(()=>window.__aud.map(c=>({sr:c.sr, t:c.b.map(x=>x[0]), n:c.b.map(x=>x[1].length)})));
