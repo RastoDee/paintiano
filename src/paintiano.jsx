@@ -35914,6 +35914,12 @@ const STUDIO_FX_CSS = `
 .pf-app-root .pf-strip-grid.pf-tray .pf-inspired-row .pf-who-l:has(+.pf-who-slot){margin-right:0}
 .pf-who-slot{margin-right:auto;display:flex;align-items:center;min-width:0}
 .pf-who-acts{display:flex;gap:6px;margin-left:8px}
+.pf-hear-ln{display:flex;align-items:center;gap:10px;width:calc(100% - 8px);margin:10px 4px 2px;padding:8px 12px 8px 8px;border-radius:14px;border:1px solid rgba(242,238,232,.1);background:rgba(255,255,255,.04);color:#f2eee8;font-family:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pf-hear-ln .pf-chg-sw{width:26px;height:26px;border-radius:8px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff}
+.pf-hear-ln .pf-chg-sw svg{width:15px;height:15px}
+.pf-hear-ln b{flex:1;min-width:0;font-size:calc(var(--pf-read-scale,1) * 13.5px);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pf-hear-ln>i{font-style:normal;font-size:18px;opacity:.5}
+.pf-hear-ln:active{transform:scale(.99)}
 .pf-who-a{position:relative;flex:none;display:flex;flex-direction:column;align-items:center;gap:3px;padding:0;border:0;background:none;color:rgba(242,238,232,.62);font-family:inherit;font-size:8.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-style:normal;cursor:pointer;max-width:58px}
 .pf-who-a>span{max-width:58px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1}
 .pf-who-a>i{flex:none;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-style:normal}
@@ -56211,7 +56217,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                 </div>)}
               </div>
             </>); }
-            const _pChips = [].concat(_pHero ? [_pHero] : [], _pAct, _pTg.filter(r=>r.k!=='show'));   // Show is not a wheel by "Who paints" (15 Dec 2026, his "1"): it is in ⋯   // this painting: what it can do now — small chips on Look's head
+            const _pChips = [].concat(_pAct, _pTg.filter(r=>r.k!=='show'));   // Show is not a wheel by "Who paints" (15 Dec 2026, his "1"): it is in ⋯   // this painting: what it can do now — small chips on Look's head
             const _bar = (acts)=>(<div className="pf-pnl-bar">{acts && _pChips.length>0 && (<div className="pf-pnl-acts">{_pChips.map(r=>(<button key={r.k} type="button" className={'pf-pnl-a'+(r.on?' on':'')} aria-pressed={r.on===undefined ? undefined : !!r.on} disabled={!r.ok} onClick={()=>{ if(r.ok) r.go(); }}><i style={{background:'linear-gradient(135deg,'+r.g+')'}}>{r.ic}</i>{pfIcons(r.t)}{r.lk && (<span className="pf-seg-lk" aria-hidden="true">🔒</span>)}</button>))}</div>)}{_ibs(false)}</div>);
             const _wantTray = _pnl && stChg==='paint' && (_stHasArt || _live);
             if(_wantTray){ if(!(stripOpen && trayEl)) return null;   // a moment: the look tray is on its way
@@ -56224,6 +56230,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                   ) : (<button key={x.k} type="button" role="tab" aria-selected={stChg===x.k} className={'pf-chg-tab'+(stChg===x.k?' on':'')} onClick={()=>setStChg(x.k)}><span className="pf-chg-sw" style={{background:'linear-gradient(135deg,'+(x.g||G[x.k])+')'}}>{x.ic||IC[x.k]}</span>{(()=>{ const ds=stChg!==x.k ? (rows[x.k]||[]).filter(r=>_dr[r.k] && r.k!==_cur).map(r=>r.k) : []; return ds.length ? (<>{_stkFan(ds, G[x.k])}<b>{x.l}</b><span className="pf-chg-cont" style={{'--stk':_stkC(G[x.k])}}><svg width="8" height="9" viewBox="0 0 9 10" aria-hidden="true"><path d="M1 1v8l7-4z" fill="currentColor"/></svg>{_stT('chgGo')}</span></>) : (<><b>{x.l}</b><small>{x.s}</small></>); })()}</button>))}
                   {_pnl && (<button type="button" className="pf-pnl-more" aria-expanded={pnlMore} aria-label={_stT('pnlMore')} onClick={()=>setPnlMore(v=>!v)}><i/><i/><i/></button>)}
                 </div>
+                {/* Hear / See (16 Dec 2026, his "2"): a whole line under the tabs, drawn like them — the bridge between music and picture. Only once the piece has played to its end, as before */}
+                {_pHero && (<button type="button" className="pf-hear-ln" onClick={_pHero.go}><span className="pf-chg-sw" style={{background:'linear-gradient(135deg,'+_pHero.g+')'}}>{_pHero.ic}</span><b>{pfIcons(_pHero.t)}</b><i aria-hidden="true">›</i></button>)}
                 {_bar(_pChips.length>1)}   {/* two or more (Atmosphere + Melody): their own row over "Who plays", as before 14 Dec; one alone sits beside the label */}
                 {whoSlot && _pChips.length===1 && createPortal(<span className="pf-who-acts">{_pChips.map(r=>(<button key={r.k} type="button" className={'pf-who-a'+(r.on?' on':'')} aria-pressed={r.on===undefined ? undefined : !!r.on} aria-label={r.t} disabled={!r.ok} onClick={()=>{ if(r.ok) r.go(); }}><i style={{background:'linear-gradient(135deg,'+r.g+')'}}>{r.ic}</i><span>{r.k==='hear' ? _stT(_img ? 'shSee' : 'shHear') : pfIcons(r.t)}</span>{r.lk && (<span className="pf-seg-lk" aria-hidden="true">🔒</span>)}</button>))}</span>, whoSlot)}
                 {clearArmed && !recording && _unfinishedN()>=2 && (<div className="pf-chg-clrall">   {/* the first tap on Clear: every unfinished painting at once, the rest stays */}
