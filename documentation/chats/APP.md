@@ -170,7 +170,8 @@ The edge's band reaches down to the discs' middles: a drag from a disc's upper h
 still picks the disc). In the first spread the dot rides the small record; in the second the bottom line is thin gold with the dot.
 Music and pictures share ONE record (his Y, 16 Dec 2026, so it is not empty after Christmas): Vybrať skladbu · Ukážky · Vianoce,
 ♥ Moje in the middle as the divide (my music and my pictures), then Vianoce · Ukážky · Vybrať obraz; a gold HUDBA / OBRAZ above
-the name says the side. The Studio's top has one disc "Hudba · Obraz" for it.
+the name says the side. The Studio's top on its own is gone (his Y, 16 Dec 2026: four discs were weak): Mikro · Komponovať
+open the music end of this record and ✦ Nálada z obrazu closes the pictures' end; this record is the top (a tap on the name stays).
 
 ## 4. Decisions (his rules as they stand on 6 Dec 2026)
 
