@@ -1,0 +1,135 @@
+# Maliari — handover (6 Dec 2026)
+
+Written by the Appka chat from the owner's recorded decisions; section 3 was filled from the code on 6 Dec 2026.
+
+## 1. What this chat owns
+The 24 painters and how they paint: variants, the "listens" (Počúva) variants, how a fusion is drawn (Collage, Synthesis,
+Genesis), the sample and showcase paintings. Code: `src/paintiano/02-draw.jsx`, pictures under `public/studio/`.
+Not the Studio's controls (Appka).
+
+## 2. State today
+- All 24 painters went through the rework of November 2026 (analysis → mockup → his pick), a second "critical" round on
+  26 Nov and a "same picture on every piece" round after it. He considers the set good; work now is single weak variants.
+- Every painter has a "listens" variant. Most have 7 or 8 variants.
+- The three fusion engines were rebuilt on 30 Nov 2026 (see Decisions) and tuned on a fixed test set per engine.
+- `tests/paintings.mjs` (6 Dec 2026) compares every painter × variant with its approved picture on every push. **A variant
+  changed on purpose needs its approved picture renewed in the same push** (`--approve <painter>`, see `tests/README.md`).
+- Open wishes, none started: Kusama's glowing points read to him as her installation, not her painting ("not now");
+  some Haring variants could use the older kind of figure from his early fusions.
+
+## 3. How it works
+
+**Keys.** A painter is a key in the code, and some keys are not the painter's name: `gold` Klimt, `pop` Haring, `spiral`
+af Klint, `wave` Riley, `bulge` Vasarely, `arcs` Stella, `bloom` Sam Francis, `thomas` Alma Thomas, `raffel` RafFel; the
+rest are plain (`picasso`, `matisse`, `pollock`, `kusama`, `miro`, `mondrian`, `bauhaus`, `kandinsky`, `rothko`,
+`mitchell`, `monet`, `hokusai`, `lichtenstein`, `klee`, `delaunay`). The list is `ALL_ARTIST_KEYS` in `05-main.jsx`
+(its first entry, `mosaicFamily`, is the Mosaic, not a painter).
+
+**One painter = one function** in `02-draw.jsx`: `draw<Name>Overlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode,
+phaseIndex)`. `chords` is the piece, `lim` how much of it has been played (the painting grows with it), `gc(midi, velocity)`
+gives a tone's colour in the current palette, `mode` is the palette, `phaseIndex` the variant, `sessionSeed` the piece's
+seed (a hash of its notes — the same piece always gives the same painting). Near the top of each function a comment headed
+`VARIANT` lists the variants in order; the variant is picked as `phaseIndex % _capN(n)` (sometimes through a small order
+table). **The "listens" variant** ("What it heard") is as a rule variant 0 — read the painter's `VARIANT` comment, do not
+assume. `_capN` is how Free gets fewer variants.
+
+**The number of variants** is `ARTIST_VARIANT_N` (7 or 8 per painter). It must match the painter's own `_capN(n)`; the
+paintings guard, the poster links and the fusions all read it.
+
+**Fusions.** `ARTIST_DNA` reduces every painter to about twelve genes (ground, marks, size, edge, opacity, layout, outline,
+tone, wobble, lines, layers, density); `ARTIST_VARIANTS` overrides them per variant, in the same order as the solo
+variants (`ARTIST_VARIANTS_R3`: what a variant lends a crossing). `fuseDNA(keys, ph)` crosses the cast into one genome;
+`drawFusionOverlay(…, keys)` paints it, by the style letter `fs`:
+- **A = Collage** → `_fuCollage6`: cut-outs from each member's own painting of the piece, laid on the first one's;
+- **E = Synthesis** → `_fuSynth5`: one hand, built on the first fusion engine;
+- **G = Genesis** → `_fgPaint`: a new painter of the parents' best genes (form, hand, composition, colour).
+`rv` is the version of the fusion rules (`_FU_RV_NOW` = 7). **Old versions stay in the code on purpose:** a saved
+favourite, a poster's QR code and a hung Signature carry their own `rv` and must repaint exactly — never delete an old
+rule set to tidy up.
+Which variant each guest plays: `_fuVariantOf` (a hash of the first painter's variant, the guest's key and slot), unless
+an exact address pins it: `globalThis.__PAINT_FU_PHS` (↑ / ← → on a fusion, a favourite) or `__PAINT_SIG_PHS` (a hung
+Signature, a poster). The style comes from the same address, else from Settings › Ensemble (`__PAINT_FU_STYLE`).
+
+**A painting's address** (what a poster's QR code opens, and what every test and render uses):
+`/play.html?piece=<key>&artist=<key>&v=<variant>` and for a fusion `&with=<key>.<variant>,<key>.<variant>&fs=A|E|G&r=<rv>
+&sd=<seed>`; `&p=` palette, `&t=` tone. The same address paints the same picture every time. On arrival the finished
+painting stands on the screen as one `<img>` with a `data:` source — that is the image to take for a sheet or a cover.
+
+**Pictures under `public/studio/`:** `p<i>.webp` the built-in pieces' covers (their ✦ Signatures; guarded by
+`sig-covers.json`, see APP.md), `c<i>.webp` the picture covers, `s<i>.webp` the showcase paintings, `x11`–`x16.webp` the
+carols' Signatures for the first screen, `first.webp` / `home.webp` the first screen. A cover is this very painting taken
+from the app at its address and saved as WebP (the eleven: 264 × 352) — never drawn another way.
+
+## 4. Decisions (his rules as they stand)
+
+**How the work goes**
+- Painter by painter, each in his own best way. Render the variants, an honest assessment, a mockup, his pick, then build.
+  Old and new variants go on a yes / no page; he decides what is dropped. Nothing is retired without his yes.
+- 7, at most 8 variants per painter.
+
+**The quality bar**
+- The bar is "Klimt listens": a real artwork, as if the painter drew it. Simple first-idea variants are not enough.
+- A painter must stay unmistakably himself — and the colour must still come from the piece. Both, or the painter cannot stay.
+- Never a caricature: no cartoon of an iconic picture, curves truly round, an iconic motif very close to the original or
+  left out. But a variant too close to one original painting is a worry too (a copy), and it must carry the piece's colours.
+- A variant draws progressively with the music; one that appears at once and stands still is not good enough.
+- A variant's layout varies per piece, yet keeps a hand-balanced composition: the piece gives the objects and colours, then
+  they are set in balance. "The same picture on every piece, only the colours change" is a fault.
+- Variants of one painter do not keep repeating one subject; variants of two painters must not look like duplicates.
+- Shapes or browns that read as something ugly are rejected outright. No black bare areas.
+- Klimt's old robe (`klrobe`, the long rounded shape) is gone from every fusion, under every rules version, old addresses and kept
+  paintings too (9 Dec 2026: "Klimt už dávno nepoužíva tie formy"). A poster or reel rendered from a `?with=` address needs `&r=7`,
+  or it is painted under the rules of Oct 2026.
+- Rows in Genesis (Pollock's friezes, Haring's dance) follow the piece (9 Dec 2026: "v nejakej skladbe môžu byť riadky, v nejakej nie"):
+  a steady piece (`_hear().regular` ≥ `_FG_ROWED` 0.6) keeps three rows, a free one fills the canvas. Thin rows on bare canvas = bug.
+- "Listens" is a style of its own, generative — "don't repeat, create": not a selector among the other variants, not a fixed
+  list of motifs, not the painter's famous paintings again. The painter is not bound to his famous motifs.
+- Some painters keep a tone mosaic of the piece (Matisse's Frames, Vasarely): a rework must keep it.
+
+**Colour**
+- The Mosaic is the Mosaic and stays exactly as it is. A painting takes its colours from the Mosaic (its largest colour
+  families, at a middle strength — not neon). Only Mondrian, Lichtenstein, Bauhaus, Klimt, Hokusai and Picasso keep their own.
+- Mondrian is strict: only his colours, the piece decides which go where. Lichtenstein shows the piece's colours only as the
+  optical effect of his inks through Ben-Day dots. Bauhaus primaries sheets keep to the primaries.
+
+**Single painters**
+- Pollock: variant 1 (Classic drip) never changes in structure or density. His strength is being dense and colourful; no more
+  "scribbles". The Mural is his "listens".
+- Kandinsky stays as he is. Monet and Hokusai were not reworked.
+- Haring: his name stays ("inspired by"); his protected characters do not appear, also not in fusions; pure Haring, colourful.
+- Lichtenstein's explosion stays as a gene in the fusions although it is no longer a solo variant.
+- Mitchell keeps the old impasto stroke in oil colours; dark for minor, heavy pieces, light for major.
+
+**Fusions**
+- A fusion is one new picture, not layering, as strong as the solo variants. Three types, all kept:
+  **Collage** — cut-outs from the painters' own paintings of the piece, laid on the first painter's;
+  **Synthesis** — built on the original first fusion engine; no painter's literal motifs or explicit objects, only traits;
+  **Genesis** — one new painter bred from each parent's best genes.
+- Collage and Synthesis must not show the same shapes. Explicit shapes belong in a Collage.
+- The reference look is the fusions he put on Saatchi Art. "The paintings must be beautiful."
+- Stars with five or more points, triangles, rhombuses, trapezoids and random polygons read as childish — avoid.
+- A change to the fusions must not change the landing page's pictures.
+
+**Showing them**
+- Wording everywhere: "inspired by <painter>", never "by".
+- Showcase and promo pictures: varied and colourful, no monochrome painting, not one painter in every spot, Matisse left
+  out, Hokusai not as a featured picture; a showcase fusion is a beautiful Synthesis rather than a Collage.
+
+- The Tone pad reaches Genesis and Synthesis too (16 Dec 2026, his iPhone: "no difference"): `_fgColour` lifts its colours by `_softAmt`, and the kept fusion paintings (`_FG_KEEP`, `_FU4/5/6`) are keyed by the tone, so a change on the pad repaints them. Pure is unchanged (approved pictures the same).
+
+## 5. How to test
+- `tests/paintings.mjs` for regressions (solo painters only — fusions and Signatures are not covered yet).
+- **A sheet for his pick** (variants, Signature candidates): build, serve `dist/`, open each painting's address headlessly
+  (phone size), take the `<img>`, lay the pictures out in one numbered JPG ("1a, 1b … 6c") and send it in the chat — he
+  answers with the numbers. Keep it readable on a phone: at most about twelve pictures a sheet.
+- **Candidates for a ✦ are new fusions, not templates:** draw the casts, variants and styles at random over the whole
+  space (the last round: 198 fusions for three carols, the best few of each shown), and give every piece a different
+  cast and a different look. Re-using the casts already hung on other pieces was rejected ("you repaint what you already
+  made — there are millions of combinations").
+- A fusion change is checked on a fixed set before and after (Genesis was tuned on 11 pieces × 12 casts on 30 Nov 2026).
+- Not written down by anyone yet: the yes / no voting page for old against new variants and the "7-song sheet". The
+  scripts that made the sheets lived in a cloud sandbox and were lost on 6 Dec 2026; the next ones go to `_work\` on his PC
+  the day they are written.
+
+## 6. Open
+See "State today".
