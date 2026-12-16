@@ -164,6 +164,8 @@ left, and its name is **Sir GawAIn** (his pick, the same in every language) with
 plays the left corner is a purple **AI** ring (no fill; pale when off, brighter when on; Share again once it has played); a tap
 shows Atmosphere · Melody in the row of Signature · Solo · Jam (the right corner swaps them back). Atmosphere and Melody are also
 in •••. Everything AI is drawn in the pink-violet AI colour. The Signature star in the right corner is 17 px (was 22).
+The piece's progress lies on the record's gold edge (green while it plays, gold when it stands); a finger drawn along the
+edge seeks, a tap on Pre teba / Štúdio still switches, a drag never does (his pick of four, 16 Dec 2026).
 
 ## 4. Decisions (his rules as they stand on 6 Dec 2026)
 
