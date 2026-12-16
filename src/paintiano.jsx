@@ -51039,7 +51039,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         if(sec==='look' && (_grpOn || _inG)){   /* a Signature: the name is the one in the middle, a gold one too (his word: else you never learn which gold one is Raffel) */ const on=_onG;
           if(on.length) txt=on.map(e=>[e.getBoundingClientRect().left, e]).sort((x,y)=>x[0]-y[0]).slice(0,4).map(x=>nmOf(x[1])).filter(Boolean).join(' + '); }
         if(txt && sec==='look' && !_grpOn && !_inG && bestA && !bestA.classList.contains('pf-artist-on') && (bestA.dataset.lk==='1' || bestA.querySelector('.pf-lk, [data-lk="1"]')) && !/🔒/.test(txt)) txt=txt+' 🔒';   /* a locked painter in the middle does not paint by turning: the name says so (his screenshot, 15 Dec 2026: "Matisse" over another painter's painting) */
-        { const ib=(sec==='look' && !!txt && !/🔒/.test(txt) && !(!_grpOn && !_inG && bestA && bestA.closest('.pf-art-grid') && !bestA.dataset.k)) ? '1' : '';   /* not over Mosaic / Notes: no painter */ if((tr.dataset.ib||'')!==ib) tr.dataset.ib=ib; }   /* the painting is "inspired by" the painters (composers) named: said above the name (his word, 16 Dec 2026: "zmizlo inspired by") */ if(txt) platNmRef.current=txt; else txt=platNmRef.current||''; if(nb.textContent!==txt){ nb.textContent=txt; } { let rs=1; try{ rs=Math.min(1.5, parseFloat(getComputedStyle(nb).getPropertyValue('--pf-read-scale'))||1); }catch(_){} const L=txt.length*rs, c = L>36 ? 'xxs' : L>26 ? 'xs' : L>17 ? 'sm' : ''; if(nb.className!==c) nb.className=c; } }   // the app's text size counts: 4 painters at 1.5x take the smallest size, then two lines
+        { const ib=(sec==='look' && tr.classList.contains('pf-plat-look') && !!txt && !/🔒/.test(txt) && !(!_grpOn && !_inG && bestA && bestA.closest('.pf-art-grid') && !bestA.dataset.k)) ? '1' : '';   /* not over Mosaic / Notes: no painter */ if((tr.dataset.ib||'')!==ib) tr.dataset.ib=ib; }   /* the painting is "inspired by" the painters (composers) named: said above the name (his word, 16 Dec 2026: "zmizlo inspired by") */ if(txt) platNmRef.current=txt; else txt=platNmRef.current||''; if(nb.textContent!==txt){ nb.textContent=txt; } { let rs=1; try{ rs=Math.min(1.5, parseFloat(getComputedStyle(nb).getPropertyValue('--pf-read-scale'))||1); }catch(_){} const L=txt.length*rs, c = L>36 ? 'xxs' : L>26 ? 'xs' : L>17 ? 'sm' : ''; if(nb.className!==c) nb.className=c; } }   // the app's text size counts: 4 painters at 1.5x take the smallest size, then two lines
       const md=tr.querySelector('.pf-plat-nm .md'); if(md){ let m=''; if(sec==='src'){ m=(bestA && bestA.dataset.sub) || ''; } else if(sec==='look'){ const sg=tr.querySelector('.pf-tray-tg .pf-sig[aria-pressed="true"]'); const cu=tr.querySelector('.pf-tray-tg button.cur:not(.pf-sig)'); m=String(((sg && sg.getClientRects().length) ? sg : cu) ? ((sg && sg.getClientRects().length) ? sg : cu).textContent : '').replace(/🔒/g,'').trim(); }
         if(md.textContent!==m) md.textContent=m; md.style.display=m ? '' : 'none'; }
       try{ const sm=tr.querySelector('.pf-plat-nm small'), full=sec==='look' && !tr.classList.contains('pf-plat-mini') && !tr.classList.contains('pf-plat-q'), cur=parseFloat(tr.style.getPropertyValue('bottom'))||0; let nbt=0;
@@ -55046,9 +55046,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                       if(stPalView || stPalEdit){ setStPalView(null); setStPalEdit(false); setCustomArmed(false); return; }   // open: a tap on a palette only closes it (14 Dec 2026, no Done button)
                       if(mode===m){ _palGoldSet(!palGoldRef.current); return; }
                       _stepNote('pal'); _palGoldSet(true); setStPalEdit(false); setCustomArmed(false); setShowColorPalette(false);
-                      if(canvasRef.current){canvasRef.current.style.opacity='0';}
                       kontraAutoRef.current=false;
-                      setTimeout(()=>{setMode(m);if(canvasRef.current)canvasRef.current.style.opacity='1';},200);
+                      if(studioFs){ setMode(m); } else { if(canvasRef.current){canvasRef.current.style.opacity='0';} setTimeout(()=>{setMode(m);if(canvasRef.current)canvasRef.current.style.opacity='1';},200); }   /* the Studio: the painting changes its colours in place, no dip to black (his video, 16 Dec 2026) */
                       return; }
                     if(isCustomTab && mode==='custom'){
                       if(!customArmed){
@@ -55164,9 +55163,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                   if(stPalView || stPalEdit){ setStPalView(null); setStPalEdit(false); setCustomArmed(false); return; }   // open: a tap on a palette only closes it (14 Dec 2026, no Done button)
                   if(mode===m){ _palGoldSet(!palGoldRef.current); return; }
                   _stepNote('pal'); _palGoldSet(true); setStPalEdit(false); setCustomArmed(false); setShowColorPalette(false);
-                  if(canvasRef.current){canvasRef.current.style.opacity='0';}
                   kontraAutoRef.current=false;
-                  setTimeout(()=>{setMode(m);if(canvasRef.current)canvasRef.current.style.opacity='1';},200);
+                  if(studioFs){ setMode(m); } else { if(canvasRef.current){canvasRef.current.style.opacity='0';} setTimeout(()=>{setMode(m);if(canvasRef.current)canvasRef.current.style.opacity='1';},200); }   /* the Studio: the painting changes its colours in place, no dip to black (his video, 16 Dec 2026) */
                   return; }
                 if(isCustomTab && mode==='custom'){
                   if(!customArmed){
