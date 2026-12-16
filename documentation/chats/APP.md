@@ -140,6 +140,8 @@ WebView has no `navigator.share`: the `android` branch polyfills it in `scripts/
 (system share sheet with an extra "Save to gallery" entry, 9 languages, files saved to Pictures/Movies/Music/Paintiano).
 The web and iOS never get `pfback`, so nothing changes there.
 
+**PARKED (16 Dec 2026 21:24, his word):** the Platter's architecture "fails, is built upside down"; it is parked and work goes back to improving the interface of the running app (dev). All Platter code stays on branch `claude/project-thread-qvu7st` (last 6aa33692: a finger on the discs turns the record, the edge band only to a disc's upper third, no iPhone panning on the edge drag; not in any Beta, last Beta 1033 from 1a52ca99). Nothing of it goes to dev without his yes.
+
 **The Platter (Platňa, 14 Dec 2026, his "5", "Začni to robiť, prerob to celé v deve"):** on a phone in portrait, once the Studio
 has a painting, its controls lie on one turning record at the bottom (mockups: artifact XM5xn4tfA1Bd9CLzsMm3Gp, project files
 appka-ui/platna/v3/). It is the look tray itself, worn differently (`pf-plat` + `pf-plat-look|pal|snd` on `.pf-strip-grid.pf-tray`,
