@@ -155,6 +155,16 @@ record; a second spread (quiet) hides the record. Name size (his picks 15 Dec): 
 where a new name would be needed, use the one the app already has. Translations of the new words were left for after his test
 (SK + EN written, the rest filled plainly). Still to do after his test: the songs as a record (today the panel), Pre teba's own rim. On the record the palettes' row ends with dev's ◐ Tone (15 Dec): its pad opens under the record, the big name reads "Tón", Back or "‹ Maliari" shuts it; hold a palette = its notes' colours only.
 
+**Platter, 16 Dec 2026 (branch `claude/project-thread-qvu7st`, Beta 1029):** holding the name opens ONE record (his "1"): ◐ Tone
+at the far left, the palettes, a gold divider in the middle, the six instruments; the palette in use stands just left of the
+divider, the instrument in use just right, and the name reads e.g. "Harmónia · Klavír". The Painters · Palette · Sound record is
+no longer opened; a tap on the name goes back; holding an instrument opens its fine-tuning (Free → Pro). Pictures: the AI disc
+among the composers answers a tap while the picture plays (it stops it and AI composes), shows "1 try" while the free try is
+left, and its name is **Sir GawAIn** (his pick, the same in every language) with the gold "AI composer" above it. While a picture
+plays the left corner is a purple **AI** ring (no fill; pale when off, brighter when on; Share again once it has played); a tap
+shows Atmosphere · Melody in the row of Signature · Solo · Jam (the right corner swaps them back). Atmosphere and Melody are also
+in •••. Everything AI is drawn in the pink-violet AI colour. The Signature star in the right corner is 17 px (was 22).
+
 ## 4. Decisions (his rules as they stand on 6 Dec 2026)
 
 Superseded rules are left out. When he decides something new, change the line here the same day.
