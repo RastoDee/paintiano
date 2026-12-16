@@ -164,8 +164,13 @@ left, and its name is **Sir GawAIn** (his pick, the same in every language) with
 plays the left corner is a purple **AI** ring (no fill; pale when off, brighter when on; Share again once it has played); a tap
 shows Atmosphere · Melody in the row of Signature · Solo · Jam (the right corner swaps them back). Atmosphere and Melody are also
 in •••. Everything AI is drawn in the pink-violet AI colour. The Signature star in the right corner is 17 px (was 22).
-The piece's progress lies on the record's gold edge (green while it plays, gold when it stands); a finger drawn along the
-edge seeks, a tap on Pre teba / Štúdio still switches, a drag never does (his pick of four, 16 Dec 2026).
+The piece's progress is only a small gold dot riding the record's gold edge (his word: not green, no line); only a finger drawn
+along the edge seeks, a tap on the edge does nothing except on Pre teba / Štúdio, which switch (his pick of four, 16 Dec 2026).
+The edge's band reaches down to the discs' middles: a drag from a disc's upper half seeks, from its middle down it spins (a tap
+still picks the disc). In the first spread the dot rides the small record; in the second the bottom line is thin gold with the dot.
+Music and pictures share ONE record (his Y, 16 Dec 2026, so it is not empty after Christmas): Vybrať skladbu · Ukážky · Vianoce,
+♥ Moje in the middle as the divide (my music and my pictures), then Vianoce · Ukážky · Vybrať obraz; a gold HUDBA / OBRAZ above
+the name says the side. The Studio's top has one disc "Hudba · Obraz" for it.
 
 ## 4. Decisions (his rules as they stand on 6 Dec 2026)
 
