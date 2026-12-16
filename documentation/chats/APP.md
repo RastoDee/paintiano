@@ -172,6 +172,9 @@ Music and pictures share ONE record (his Y, 16 Dec 2026, so it is not empty afte
 ♥ Moje in the middle as the divide (my music and my pictures), then Vianoce · Ukážky · Vybrať obraz; a gold HUDBA / OBRAZ above
 the name says the side. The Studio's top on its own is gone (his Y, 16 Dec 2026: four discs were weak): Mikro · Komponovať
 open the music end of this record and ✦ Nálada z obrazu closes the pictures' end; this record is the top (a tap on the name stays).
+Compose and the Mic sit on the record too (his Y, 16 Dec 2026): no ⌄ and no top tabs; the record's gold edge with Pre teba /
+Štúdio on its rim lies behind the Mic's Zmeniť · REC · Kamera (labels gone) and behind Compose's ♥ · share above the keys;
+the name (gold HUDBA, then Mikro / Komponovať) replaces the palette, and a tap on it goes one level up, to the one record.
 
 ## 4. Decisions (his rules as they stand on 6 Dec 2026)
 
