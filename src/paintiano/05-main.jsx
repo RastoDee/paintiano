@@ -24117,7 +24117,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         const _imgNoTtl = _img && !_ttl && !!originalImgUrl && chords.length>0;
         const _stMeta = (!_live && (_ttl || _stEmpty || _mfiBusy || _imgNoTtl)) || (_live && !composeMode && !micActive && chords.length>0 && !(micSong && micSong.phase==='reading'));
         const _stTt = _live ? (_stT('micTake')+(micTakeAt ? ' '+(d=>String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'))(new Date(micTakeAt)) : '')) : (_ttl ? _ttl.charAt(0).toUpperCase()+_ttl.slice(1) : '');
-        const _stOpenP = ()=>{ _tipDone('chg'); _stShow(null); setStChg((stTip==='chg' || _zc3 || !_stHasArt) ? 'music' : 'paint'); };
+        const _stOpenP = ()=>{ _tipDone('chg'); _stShow(null); const _pw = studioFs && !stLand && !studioHome && _stepAt(1) && !showMode && !stShare && !recording && !demoReelOn && !pickMode && !showMoodMenu && !btlTab; setStChg((!_pw && (stTip==='chg' || _zc3 || !_stHasArt)) ? 'music' : 'paint'); };   /* when the record will show, go to it straight away: no flash of the old panel first (his screen recording, 16 Dec 2026) */
         return (<>
           {/* the Studio, one screen: ⌄ home (top left), the song and its painter, ♥ · ✦ Change · share — always there, never a rail */}
           {stFill && (<><span className="pf-st-corner l" aria-hidden="true"/><span className="pf-st-corner r" aria-hidden="true"/></>)}   {/* full screen: the top corners rounded, as at home */}
