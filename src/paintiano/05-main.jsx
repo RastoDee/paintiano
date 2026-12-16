@@ -3510,6 +3510,7 @@ const PLAT_CSS = `
 .pf-plat-cov.mk i{position:relative;z-index:1;font-style:normal;font-size:20px;color:#efc865}
 .pf-plat .pf-sk-scan{position:relative;background-size:cover!important;background-position:center!important;overflow:hidden}.pf-plat .pf-sk-scan::after{content:'';position:absolute;top:0;bottom:0;left:38%;width:2px;background:#f0d78a;box-shadow:0 0 8px 2px rgba(240,215,138,.75),-14px 0 18px 8px rgba(240,215,138,.18)}
 .pf-plat-cov.mkr::after{display:none}.pf-plat-cov.mkr:disabled{opacity:.5}.pf-plat-cov u{position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);padding:3px 8px;border-radius:10px;background:linear-gradient(135deg,#f0d78a,#c9a24a);color:#121018;font-size:10px;font-weight:800;letter-spacing:.06em;text-decoration:none;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.5)}
+.pf-plat-prog{position:absolute;left:calc(50% - min(100vw,460px)*1.13);top:84px;width:calc(min(100vw,460px)*2.26);height:calc(min(100vw,460px)*2.26);z-index:3;overflow:visible;pointer-events:none}.pf-plat-prog path{fill:none;stroke:#e9c25a;stroke-width:3.4;stroke-linecap:round;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 5px rgba(233,194,90,.55))}.pf-plat-prog path.go{stroke:#4de3a0;filter:drop-shadow(0 0 6px rgba(77,227,160,.6))}.pf-plat-prog path.hit{stroke:transparent;stroke-width:30;filter:none;pointer-events:stroke;cursor:pointer;touch-action:none}
 .pf-plat-disc{position:absolute;left:calc(50% - min(100vw,460px)*1.13);top:84px;width:calc(min(100vw,460px)*2.26);height:calc(min(100vw,460px)*2.26);border-radius:50%;z-index:-1;pointer-events:none;
   background:radial-gradient(circle,#0b0910 0 7%,transparent 7.2%),repeating-radial-gradient(circle,rgba(255,255,255,.03) 0 1px,transparent 1px 4px),radial-gradient(circle,#15111c 40%,#0e0b14 100%);
   box-shadow:0 -1.5px 0 rgba(233,194,90,.6),0 -20px 44px rgba(0,0,0,.5)}
@@ -18718,6 +18719,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   useEffect(()=>{ if(_platOk && platSec!=='pal' && platSec!=='cus'){ setStPalView(null); setStPalEdit(false); setTnOpen(false); } },[platSec]);   // leaving the palettes closes their tone view / editor too
   const [platCat, setPlatCat] = useState('day');   // the songs' record: day (Klasika / Vzorky) | xmas | mine
   const [platMore, setPlatMore] = useState(false);
+  const platSeekRef = useRef(null), platRimAxRef = useRef(0); const [platRimT, setPlatRimT] = useState(0);   // a finger drawn along the record's edge (the piece's progress)
   const [platAi, setPlatAi] = useState(false);   // the AI row (Atmosphere · Melody) over the painting's foot, by the purple AI corner while a picture plays (his pick, 16 Dec 2026)
   const [platTg, setPlatTg] = useState(false);   // Signature · Solo · Fusion shown over the painting's foot, by a tap on the mode under the name
   const [platHi, setPlatHi] = useState(()=>{ try{ return !localStorage.getItem('pf_plat_hint_v1'); }catch(_){ return false; } });   // the first time on the record: a turn by itself + the name pulses
@@ -24341,9 +24343,23 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
               const _isX = (i)=>(_si ? xmasImages : xmasPieces).includes(i), _isD = (i)=>i<(_si ? PF_CORE_IMGS : PF_CORE_PIECES) && !_isX(i);   /* Ukážky / Samples: all eleven, not today's three (his word, 15 Dec 2026) */
               const _grp = (l, g)=>l.map(x=>({...x, n:[x.n[0], g+(x.n[1] ? ' · '+x.n[1] : '')]}));
               const _mineRecs = platSec!=='src' ? [] : ((_si ? myImgSlots : myMusicSlots) || []).filter(r=>r && !r.empty && r.blob).map(r=>({k:'m'+r.id, u:(typeof r.thumb==='string' && r.thumb) ? r.thumb : '', n:[r.name||_gMine, _gMine], on:(_si ? _loadedFromMyImgRef.current : _loadedFromMyMusicRef.current)===r.id, go:_srcGo(()=>{ if(_si) loadFromMyImg(r); else loadFromMyMusic(r); })}));
+              // the piece's progress on the record's gold edge (his pick, 16 Dec 2026): green while it plays, gold when it stands; a finger drawn along the edge goes anywhere in the piece (a tap on Pre teba / Štúdio still switches: the words lie above)
+              const _platRimProg = ()=>{ if(!chords.length || studioLive || stVidRec) return null; const ax=platRimAxRef.current || 0.8, f=Math.max(0, Math.min(1, disp/Math.max(1, chords.length))), r=499;
+                const pt=(a)=>(500+r*Math.sin(a)).toFixed(1)+' '+(500-r*Math.cos(a)).toFixed(1), a1=-ax+2*ax*f;
+                const _fa=(e, el)=>{ const q=el.ownerSVGElement ? el.ownerSVGElement.getBoundingClientRect() : el.getBoundingClientRect(); const cx=q.left+q.width/2, cy=q.top+q.height/2; const a=Math.atan2(e.clientX-cx, cy-e.clientY); return Math.max(0, Math.min(1, (a+ax)/(2*ax))); };
+                const _ix=(fr)=>Math.min(chords.length-1, Math.max(0, Math.floor(fr*chords.length)));
+                return (<svg className="pf-plat-prog" viewBox="0 0 1000 1000" aria-hidden="true" ref={(el)=>{ if(!el) return; const q=el.getBoundingClientRect(); if(!q.width) return; const a=Math.asin(Math.min(1, (window.innerWidth/2)/(q.width/2))); if(Math.abs(a-(platRimAxRef.current||0))>.005){ platRimAxRef.current=a; setTimeout(()=>setPlatRimT(v=>v+1), 0); } }}>   {/* the visible part of the edge, from the screen's left side to its right (the record is drawn scaled) */}
+                  {f>0.002 && (<path d={'M'+pt(-ax)+' A'+r+' '+r+' 0 0 1 '+pt(a1)} className={playing ? 'go' : ''}/>)}
+                  <path className="hit" d={'M'+pt(-ax)+' A'+r+' '+r+' 0 0 1 '+pt(ax)}
+                    onPointerDown={(e)=>{ if(recording) return; e.stopPropagation(); try{ e.currentTarget.setPointerCapture(e.pointerId); }catch(_){} platSeekRef.current={x:e.clientX, y:e.clientY, on:false}; }}
+                    onPointerMove={(e)=>{ const S=platSeekRef.current; if(!S || recording) return; e.stopPropagation(); if(!S.on){ if(Math.abs(e.clientX-S.x)<8) return; S.on=true; stopAll(); } const i=_ix(_fa(e, e.currentTarget)); setDisp(i); dispRef.current=i; resumeFromRef.current=i; }}
+                    onPointerUp={(e)=>{ const S=platSeekRef.current; platSeekRef.current=null; e.stopPropagation(); try{ e.currentTarget.releasePointerCapture(e.pointerId); }catch(_){} if(!S || recording) return; if(!S.on){ const el=e.currentTarget; let wd=null; try{ el.style.pointerEvents='none'; const u=document.elementFromPoint(e.clientX, e.clientY); el.style.pointerEvents=''; wd=u && u.closest && u.closest('.pf-plat-rim text'); }catch(_){ el.style.pointerEvents=''; } if(wd){ try{ wd.dispatchEvent(new MouseEvent('click', {bubbles:true})); }catch(_){} return; }   /* a tap on Pre teba / Štúdio / Battle switches as before; a finger drawn along the edge never does (his word) */ stopAll(); const i0=_ix(_fa(e, e.currentTarget)); setDisp(i0); dispRef.current=i0; resumeFromRef.current=i0; } const idx=resumeFromRef.current; setTimeout(()=>{ try{ if(resumeFromRef.current===null && idx!==null) resumeFromRef.current=idx; startPlayRef.current && startPlayRef.current(); }catch(_){} }, 60); }}
+                    onPointerCancel={()=>{ platSeekRef.current=null; }}/>
+                </svg>); };
               const _platTail = ()=>(<>
                 <div className="pf-pnl-head pf-plat-h">
                   <div className="pf-plat-disc" aria-hidden="true"/>
+                  {_platRimProg()}
                   <svg className="pf-plat-rim" viewBox="0 0 390 80" aria-hidden="false">
                     <defs><path id="pfPlatRimP" d="M -126.5 167.2 A 454.7 454.7 0 0 1 516.5 167.2"/></defs>
                     {_rimT(_stT('sup'), '31%', 'side', ()=>{ _stForYou(); })}
