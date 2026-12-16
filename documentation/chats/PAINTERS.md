@@ -115,6 +115,8 @@ from the app at its address and saved as WebP (the eleven: 264 × 352) — never
 - Showcase and promo pictures: varied and colourful, no monochrome painting, not one painter in every spot, Matisse left
   out, Hokusai not as a featured picture; a showcase fusion is a beautiful Synthesis rather than a Collage.
 
+- The Tone pad reaches Genesis and Synthesis too (16 Dec 2026, his iPhone: "no difference"): `_fgColour` lifts its colours by `_softAmt`, and the kept fusion paintings (`_FG_KEEP`, `_FU4/5/6`) are keyed by the tone, so a change on the pad repaints them. Pure is unchanged (approved pictures the same).
+
 ## 5. How to test
 - `tests/paintings.mjs` for regressions (solo painters only — fusions and Signatures are not covered yet).
 - **A sheet for his pick** (variants, Signature candidates): build, serve `dist/`, open each painting's address headlessly

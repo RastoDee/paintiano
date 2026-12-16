@@ -23401,6 +23401,10 @@ function _fgColour(key,A,bw,v7){
     }[key];
     if(O) P=Object.assign({}, P, O); }
   if(bw){ const g=(c)=>{ const l=c[0]*0.299+c[1]*0.587+c[2]*0.114; return [l,l,l]; }; const c0=P.c; return {ground:g(P.ground), ink:g(P.ink), light:g(P.light), c:(c,r)=>g(c0(c,r))}; }
+  // the Tone pad (16 Dec 2026, his iPhone: "no difference"): a gene re-pigments the piece's colours at its own strength, so pastel never reached a
+  // Genesis or Synthesis painting. Pastel lifts every colour as the painters' own pastel does (Haring, Matisse); greys, black and white stay.
+  if(_softAmt>0){ const k=_softAmt*0.4, sf=(c)=>(!c || Math.max(c[0],c[1],c[2])-Math.min(c[0],c[1],c[2])<24) ? c : c.map(v=>v+(250-v)*k), c0=P.c;
+    P=Object.assign({}, P, {ground:sf(P.ground), light:sf(P.light), c:(c,r)=>sf(c0(c,r))}); }
   return P;
 }
 // ── GENESIS · RULES 7 (30 Nov 2026) ── the gene engine tuned on a fixed set (11 pieces × 12 casts). The deal is as it was — who gives the form, the hand, the
@@ -23665,7 +23669,7 @@ function _fgFill(form, Fm, own){ const kinds=form ? Object.entries(form) : [['bl
   return w ? t/w : 0.55; }
 function _fgPaint(ctx,CW,CH,chords,lim,gc,ss,mode,F,ph,noGround){
   const tr=(ctx.getTransform ? ctx.getTransform() : null), sx=Math.min(3,Math.max(1,tr ? Math.hypot(tr.a,tr.b) : 1)), sy=Math.min(3,Math.max(1,tr ? Math.hypot(tr.c,tr.d) : 1));
-  const key=[F.keys.join(','),ph,ss|0,CW,CH,mode,chords.length,sx.toFixed(3),sy.toFixed(3),noGround?1:0,F.rv|0].join('|');
+  const key=[F.keys.join(','),ph,ss|0,CW,CH,mode,chords.length,sx.toFixed(3),sy.toFixed(3),noGround?1:0,F.rv|0,'t'+_softAmt.toFixed(3)+'/'+_mixOn.toFixed(3)].join('|');   // the tone too: a pastel set on the Tone pad repaints a kept Genesis (16 Dec 2026)
   let K=_FG_KEEP.find(q=>q.key===key && q.chords===chords);
   if(!K){
     const keys=F.keys, D=Math.min(CW,CH), bw=mode==='bw', A=_kd2Analyze(chords,gc,mode); if(!A.cn) return; A.hr=_hear(chords,A);   // what the piece is like: its steadiness decides whether a frieze stands in rows
@@ -23806,7 +23810,7 @@ function _fu4Layout(chords, CW, CH, S, ss, K){
 function _fuCollage4(ctx,CW,CH,chords,lim,gc,ss,mode,F,noGround){
   const tr=(ctx.getTransform ? ctx.getTransform() : null), sx=Math.min(3,Math.max(1,tr ? Math.hypot(tr.a,tr.b) : 1)), sy=Math.min(3,Math.max(1,tr ? Math.hypot(tr.c,tr.d) : 1));
   let pk=''; { const e0=_curE; try{ _setCurE(0.5); for(let q=60;q<72;q++) pk+=String(gc(q,100))+';'; }catch(_){} _setCurE(e0); }   // the palette's twelve colours: another palette or tone is another painting
-  const key=['C4',F.keys.join(','),ss|0,CW,CH,mode,chords.length,sx.toFixed(3),sy.toFixed(3),noGround?1:0,pk].join('|');
+  const key=['C4',F.keys.join(','),ss|0,CW,CH,mode,chords.length,sx.toFixed(3),sy.toFixed(3),noGround?1:0,pk,'t'+_softAmt.toFixed(3)+'/'+_mixOn.toFixed(3)].join('|');
   let K=_FU4_KEEP.find(q=>q.key===key && q.chords===chords);
   if(!K){ const keys=F.keys, D=Math.min(CW,CH), bw=mode==='bw', A=_kd2Analyze(chords,gc,mode); if(!A.cn) return;
     const P=keys.map(k=>{ const g=Object.assign({}, _fgGene(k,true), _FU4_GENE[k]||null), P0=_fgColour(g.col,A,bw); return {form:g.form, hand:_FG_HAND[g.hand]||_FG_HAND.flat, grid:_FU4_GRID.test(k), PAL:Object.assign({},P0,{ground:_fuPig3(P0.ground), c:(c,q)=>_fuPig3(P0.c(c,q))})}; });
@@ -24414,7 +24418,7 @@ function _fuSynth5(ctx, CW, CH, chords, lim, gc, ss, mode, F0, noGround){
   const F = _fu0Fuse(F0.keys, F0.phs); if(!F) return;
   const tr=(ctx.getTransform ? ctx.getTransform() : null), sx=Math.min(3,Math.max(1,tr ? Math.hypot(tr.a,tr.b) : 1)), sy=Math.min(3,Math.max(1,tr ? Math.hypot(tr.c,tr.d) : 1));
   let pk=''; { const e0=_curE; try{ _setCurE(0.5); for(let q=60;q<72;q++) pk+=String(gc(q,100))+';'; }catch(_){} _setCurE(e0); }   // the palette's twelve colours: another palette or tone is another painting
-  const key=['S5',F.keys.join(','),F.phs.join(','),ss|0,CW,CH,mode,chords.length,sx.toFixed(3),sy.toFixed(3),pk,JSON.stringify([F.density,F.size,F.edge,F.alpha,F.outline,F.wobble,F.lines,F.layers,F.tilt,F.layout])].join('|');
+  const key=['S5',F.keys.join(','),F.phs.join(','),ss|0,CW,CH,mode,chords.length,sx.toFixed(3),sy.toFixed(3),pk,JSON.stringify([F.density,F.size,F.edge,F.alpha,F.outline,F.wobble,F.lines,F.layers,F.tilt,F.layout]),'t'+_softAmt.toFixed(3)+'/'+_mixOn.toFixed(3)].join('|');
   let K=_FU5_KEEP.find(q=>q.key===key && q.chords===chords);
   if(!K){
     const S=Math.min(CW,CH), n=chords.length;
@@ -24673,7 +24677,7 @@ function _fuCollage6(ctx,CW,CH,chords,lim,gc,ss,mode,F,noGround,seed){
   _fu6Own(ctx, keys[0], CW, CH, chords, L, gc, seed, mode, phs[0], !!noGround);
   const sheet=(m,q)=>{ const src=_fu6Can(Math.ceil(CW*q), Math.ceil(CH*q)), g=src.getContext('2d'); g.setTransform(q,0,0,q,0,0); _fu6Own(g, keys[m], CW, CH, chords, n, gc, seed, mode, phs[m], false); if(!plan.cut[m]) _fu6Cut(plan, m, _fu6Look(src,CW,CH), CW, CH); return src; };
   // the cut-outs at this canvas's own sharpness
-  const q=Math.max(1, Math.min(sc, Math.sqrt(_fu6Budget()/(CW*CH)))), key=key0+'|'+q.toFixed(3);
+  const q=Math.max(1, Math.min(sc, Math.sqrt(_fu6Budget()/(CW*CH)))), key=key0+'|'+q.toFixed(3)+'|'+'t'+_softAmt.toFixed(3)+'/'+_mixOn.toFixed(3);
   let K=_FU6_KEEP.find(o=>o.key===key);
   if(!K){ K={key, pat:new Array(plan.P.length).fill(null), got:new Array(keys.length).fill(false), boom:null}; _FU6_KEEP.unshift(K);
     while(_FU6_KEEP.length>2){ const old=_FU6_KEEP.pop(); for(const t of old.pat) if(t){ t.can.width=1; t.can.height=1; } if(old.boom && old.boom.can){ old.boom.can.width=1; old.boom.can.height=1; } } }
