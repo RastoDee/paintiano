@@ -36230,6 +36230,7 @@ html body .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid{--d
 .pf-bub-b:disabled{opacity:.4;cursor:default}
 .pf-bub-b .sw{width:100%;height:100%;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#e4d8bf;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.22)}.pf-bub-b .sw svg{width:22px;height:22px}
 .pf-bub-b .pal{width:100%;height:100%;border-radius:50%;background:conic-gradient(#ff4d4d,#ffb03a,#ffe34d,#5ee07a,#3ad0ff,#4d6bff,#b05cff,#ff4dc4,#ff4d4d);-webkit-mask:radial-gradient(circle,transparent 0 30%,#000 31%);mask:radial-gradient(circle,transparent 0 30%,#000 31%)}
+.pf-bub-b.cur .sw{box-shadow:inset 0 0 0 1.25px rgba(232,195,106,.6)}.pf-bub-b.cur>span{color:#ecd9a8}
 .pf-bub-b.full>i{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.22);color:#e4d8bf}
 .pf-bub-b .dots{display:flex;gap:4px}.pf-bub-b .dots i{width:4.5px;height:4.5px;border-radius:50%;background:#e4d8bf}
 .pf-bub-b.face>i>i{position:absolute;inset:0;border-radius:50%;overflow:hidden;display:block}.pf-bub-b.face .pf-sk-face{position:absolute;inset:0;width:100%!important;height:100%!important;border-radius:50%!important;border:0!important;background-size:cover!important;background-position:center!important;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:#fff}
@@ -50958,7 +50959,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   // one level back (29 Nov 2026): a picker or the mood sheet opened from the panel remembers the tab it came from — its Cancel / ✕ opens
   // the panel on that tab again, not the bare painting. Opened from elsewhere (For You's circle), Cancel closes as before.
   const pkBackRef = useRef(null);
-  const _pkBack = ()=>{ const b=pkBackRef.current; pkBackRef.current=null; if(b && studioOn) setStChg(b); };
+  const _pkBack = ()=>{ const b=pkBackRef.current; pkBackRef.current=null; if(b && studioOn){ if(b.bub) setStBub(b.bub); else setStChg(b); } };   // Cancel = one step back: to the panel card, or to the bubble arc it came from (his word, 17 Dec 2026)
   useEffect(()=>{ if(!pickMode && !showMoodMenu) pkBackRef.current=null; },[pickMode, showMoodMenu]);   // picked something, or closed another way: nothing to go back to
   useEffect(()=>{ if(!stChg) setPnlMore(false); }, [stChg]);   // ⋯ closes with the panel
   // the paused ▶ waits until the painting is back in its place after the panel closes: it was measured at once, while the painting was still
@@ -55801,7 +55802,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
 
       {studioOn && (<style>{STUDIO_SHEET_CSS}</style>)}
       {pickMode && (
-        <div onClick={()=>setPickMode(null)} className={(studioOn?'pf-st-sheet ':'')+"pf-picker-overlay"+(['imgmood','sound','midi','audio','score','image'].includes(pickMode)?' pf-picker-left':'')+' pf-picker-'+((pickMode==='sound'||pickMode==='midi'||pickMode==='audio'||pickMode==='score')?'music':(pickMode==='image')?'image':(pickMode==='imgmood')?'mfi':(pickMode==='mic')?'mic':'mood')} style={{position:'fixed',inset:0,background:'rgba(0,0,0,.7)',display:'flex',alignItems:'center',justifyContent:'center',zIndex:studioOn?100001:1000,padding:20,backdropFilter:'blur(8px)',WebkitBackdropFilter:'blur(8px)'}}>
+        <div onClick={()=>{ setPickMode(null); _pkBack(); }} className={(studioOn?'pf-st-sheet ':'')+"pf-picker-overlay"+(['imgmood','sound','midi','audio','score','image'].includes(pickMode)?' pf-picker-left':'')+' pf-picker-'+((pickMode==='sound'||pickMode==='midi'||pickMode==='audio'||pickMode==='score')?'music':(pickMode==='image')?'image':(pickMode==='imgmood')?'mfi':(pickMode==='mic')?'mic':'mood')} style={{position:'fixed',inset:0,background:'rgba(0,0,0,.7)',display:'flex',alignItems:'center',justifyContent:'center',zIndex:studioOn?100001:1000,padding:20,backdropFilter:'blur(8px)',WebkitBackdropFilter:'blur(8px)'}}>
           <div onClick={e=>e.stopPropagation()} role="dialog" aria-modal="true" aria-label="choose input" className="pf-picker-dialog" style={{background:'rgba(20,18,30,.92)',border:'1px solid rgba(255,255,255,.06)',borderRadius:24,padding:'22px 18px 16px',minWidth:260,maxWidth:340}}>
             <div style={{textAlign:'center',marginBottom:18,letterSpacing:0,color:PF.cream,fontSize:(.78*effScale)+'rem',fontWeight:500}}>
               {_sent(_stripIcon(pickMode==='sound'?(t('musicInput')||'add music'):pickMode==='midi'?t('midiInput'):pickMode==='audio'?t('audioInput'):pickMode==='score'?t('scoreInput'):pickMode==='mic'?t('micInput'):pickMode==='imgmood'?(t('imgMood')||'mood from image'):t('imageInput')))}
@@ -56430,8 +56431,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
               const _tl=(k)=>{ const x=tabs.find(z=>z.k===k); return x ? x.l : ''; };
               const _moreIc=(<b className="dots" aria-hidden="true"><i/><i/><i/></b>);
               const R={
-                music:{k:'music', l:_tl('music'), ic:_sw(G.music, IC.music), go:()=>_to('music')},
-                image:{k:'image', l:_tl('image'), ic:_sw(G.image, IC.image), go:()=>_to('image')},
+                music:{k:'music', l:_tl('music'), ic:_sw(G.music, IC.music), cls:(_img ? '' : 'cur'), go:()=>_to('music')},   // cur: the mode that plays now, a fine gold ring inside (his pick 4, much subtler)
+                image:{k:'image', l:_tl('image'), ic:_sw(G.image, IC.image), cls:(_img ? 'cur' : ''), go:()=>_to('image')},
                 who:{k:'who', l:_ensT(_img ? 'composers' : 'painters'),   /* bubble name: Painters (his pick 17 Dec 2026; Vibe is only the panel's tab) */ ic:_sw(G.paint, IC.paint),   /* neutral everywhere, also in the middle of the Painters arc: a Fusion has no one face (his word, 17 Dec 2026) */ ok:_lookOk, go:()=>_to('who')},
                 pal:{k:'pal', l:_stT('bubPal'), ic:_palIc, ok:_lookOk, go:()=>_to('pal')},
                 sound:{k:'sound', l:_stT('sxT'), ic:_sxIc(_sxOn), bg:_pfEarth(_sxC[1]+','+_sxC[0]), cls:'full', go:()=>_to('sound')},   // a full circle in the instrument's own colour (his pick 1, 17 Dec 2026)
@@ -56445,9 +56446,10 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
               else {
                 const cur=R[stBub]; if(cur) els.push(B(Object.assign({}, cur, {on:true, go:()=>_to('root')}), {left:cx, top:cy-46}, 56));
                 let items=[];
-                if(stBub==='music' || stBub==='image') items=(rows[stBub]||[]).map(r=>({k:r.k, l:pfIcons(r.t), ic:(r.p ? null : _sw(r.g, r.ic)), bg:(r.p ? 'url(/guide/'+r.p+'.webp) center/cover' : undefined), ok:!!r.ok, lk:r.lk, go:()=>{ setStBub(null); r.go(); }}));
+                if(stBub==='music' || stBub==='image') items=(rows[stBub]||[]).map(r=>({k:r.k, l:pfIcons(r.t), ic:(r.p ? null : _sw(r.g, r.ic)), bg:(r.p ? 'url(/guide/'+r.p+'.webp) center/cover' : undefined), ok:!!r.ok, lk:r.lk, go:()=>{ setStBub(null); r.go(); pkBackRef.current={bub:stBub}; }}));
                 else if(stBub==='ai') items=rows.ai.map(r=>({k:r.k, l:r.t, ic:_aiIc[r.k], bg:'radial-gradient(circle at 35% 30%, rgba(255,154,216,.5), rgba(192,58,154,.3) 60%, rgb(21,17,29))', ok:!!r.ok, on:!!r.on, ck:!!r.on, lk:r.lk && !r.on, go:r.go}));
-                else if(stBub==='sound') items=PF_INSTS.map(id=>({k:id, l:_stT('sx_'+id), ic:_sxIc(id), bg:_sxBg(id), on:_sxOn===id, ck:_sxOn===id, lk:_sxLk(id), go:()=>_sxClick(id),   // as in the panel (his word): a tap = this instrument / its own sound again, a hold = the fine-tuning on / off, the middle bubble closes it all
+                else if(stBub==='sound') items=(()=>{ const L=PF_INSTS, c=Math.max(0, L.indexOf(_sxOn)); return [-2,-1,0,1,2,3].map(d=>L[(c+d+L.length*2)%L.length]); })().map(id=>({k:id, l:_stT('sx_'+id), ic:_sxIc(id), bg:_sxBg(id), on:_sxOn===id, lk:_sxLk(id),   // the instrument that plays sits in the middle, the others around it as on a record, no tick (his pick 1, 17 Dec 2026)
+                  go:()=>_sxClick(id),   // as in the panel (his word): a tap = this instrument / its own sound again, a hold = the fine-tuning on / off, the middle bubble closes it all
                  
                   ev:{onPointerDown:(e)=>{ _pfSxKeep(e); _sxDown(id); if(sndHold.current) sndHold.current.bub=true; }, onPointerUp:()=>{ _sxUp(); }, onPointerLeave:_sxUp, onPointerCancel:_sxUp, onContextMenu:(e)=>e.preventDefault()}}));   // held: its fine-tuning surface, in the panel (it needs the room)
                 else if(stBub==='more'){
@@ -56458,8 +56460,9 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                   items.push({k:'home', l:_stT('home'), ic:IC.home, ok:!recording, go:()=>{ setStBub(null); _stHome(); }});
                   if(_showOk) items.push({k:'show', l:_hs('show')[0], ic:(<TxIcon n="show" s={20}/>), on:!!showMode, go:toggleShow});
                 }
-                const n=items.length, two=n>6, a=two ? items.slice(0, Math.ceil(n/2)) : items, b=two ? items.slice(Math.ceil(n/2)) : [];
-                a.forEach((o,i)=>els.push(B(o, _pos(a.length,i,two?225:160,a.length>2?212:240,a.length>2?328:300), 48)));
+                const n=items.length, two=n>6 && stBub!=='sound', a=two ? items.slice(0, Math.ceil(n/2)) : items, b=two ? items.slice(Math.ceil(n/2)) : [];
+                if(stBub==='sound') items.forEach((o,i)=>{ const an=(270+(i-2)*24)*Math.PI/180, r=(i===2 ? 172 : 158); els.push(B(o, {left:Math.round(cx+r*_rr*Math.cos(an)), top:Math.round(cy+r*Math.sin(an)), lx:Math.round(-Math.sign(Math.cos(an))*Math.min(14, Math.abs(Math.cos(an))*28))}, i===2 ? 54 : 48)); });
+                else a.forEach((o,i)=>els.push(B(o, _pos(a.length,i,two?225:160,a.length>2?212:240,a.length>2?328:300), 48)));
                 b.forEach((o,i)=>els.push(B(o, _pos(b.length,i,138,b.length>2?218:242,b.length>2?322:298), 46)));
                 if(stBub==='who' || stBub==='pal'){ try{ document.body.style.setProperty('--bub-b', Math.max(120, _H-(cy-(stBub==='pal' ? 205 : 80)))+'px'); }catch(_){} }   // Palette: the arc is the palettes, its hint and Tone's surface above it
               }
