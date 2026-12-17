@@ -266,6 +266,8 @@ Superseded rules are left out. When he decides something new, change the line he
 
 - 16 Dec 2026 evening, after the Platter was parked (his word), ideas from it brought to the running app, each on his pick from the page https://claude.ai/artifact/F1yc7WvnF9MkoJYSbhk9J6: AI is pink everywhere (Atmosphere and Melody discs as the AI tile; "Sound is the purple one"); a palette tap in the Studio recolours in place, no dip to black (D1); an empty Mine shows a pink heart, "Empty for now" (mnEmptyT, 9 languages) and the tab's old line under it (D5). Not now: all 11 pieces/pictures (D2), gold INSPIRED (D3), Sir GawAIn (D4). Open: the panel's first look (A, all palettes must stay in sight), the small card on Music/Image (C, after A).
 
+- 17 Dec 2026 (his C2, mockups in project files appka/plocha/): the middle size (one spread) has no panel any more — a tap on the title brings round see-through bubbles onto the painting (Music · Image · Painter · Palette · Sound · AI with a picture · More), each opens its choices in an arc; Painter and Palette are the look tray drawn see-through (stBub 'who' / 'pal'). The lower part darkens a little. A tap on the painting closes them. The second spread is the painting alone, like For You. The normal size keeps its panel; A2 for it is NOT to be built until he says (17 Dec 06:59).
+
 ## 5. How to test
 
 - Build, `npx vite preview --port 4173`, drive it with Playwright as a phone (390×844, touch). Seed `localStorage` before
