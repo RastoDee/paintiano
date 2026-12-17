@@ -3699,7 +3699,7 @@ const STUDIO_FX_CSS = `
 .pf-pnl-acts::-webkit-scrollbar{display:none}
 .pf-pnl-ibs{display:flex;gap:6px;margin-left:auto;flex:none}
 .pf-pnl-acts+.pf-pnl-ibs{padding-left:8px;border-left:1px solid rgba(228,216,191,.12)}
-.pf-pnl-bar:has(.pf-pnl-acts){flex-wrap:nowrap;justify-content:center;gap:5px}.pf-pnl-bar:has(.pf-pnl-acts) .pf-pnl-acts{flex:none;overflow:visible;margin:-5px 0 0;gap:1px}.pf-pnl-bar:has(.pf-pnl-acts) .pf-pnl-a{min-width:44px;max-width:50px;padding:0;letter-spacing:.03em;overflow-wrap:anywhere}.pf-pnl-bar:has(.pf-pnl-acts) .pf-pnl-ibs{margin-left:0;gap:4px;padding-left:5px}   /* ••• open with this painting's own actions: all eight in ONE centred line, the actions' discs as small as the buttons (his word, 17 Dec 2026) */
+.pf-pnl-bar:has(.pf-pnl-acts){flex-wrap:nowrap;justify-content:space-between;gap:5px}.pf-pnl-bar:has(.pf-pnl-acts) .pf-pnl-acts{flex:none;overflow:visible;margin:-5px 0 0;gap:1px}.pf-pnl-bar:has(.pf-pnl-acts) .pf-pnl-a{min-width:44px;max-width:50px;padding:0;letter-spacing:.03em;overflow-wrap:anywhere}.pf-pnl-bar:has(.pf-pnl-acts) .pf-pnl-ibs{margin-left:auto;gap:4px;padding-left:0;border-left:0}   /* ••• open with this painting's own actions: all eight in ONE line, this painting's actions on the left, the services on the right: two kinds, not pushed to the centre (his word, 17 Dec 2026) */
 .pf-pnl-a{position:relative;flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:54px;max-width:78px;padding:0 2px;border:0;background:none;color:rgba(228,216,191,.72);font-family:inherit;font-size:calc(var(--pf-read-scale,1) * 9px);font-weight:600;letter-spacing:.08em;text-transform:uppercase;line-height:1.15;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;white-space:normal}
 .pf-pnl-a>i{flex:none;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-style:normal}
 .pf-pnl-a>i svg{width:18px;height:18px}
@@ -18197,7 +18197,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     // new variation.
     const varyBlocked = composeMode||micPainting||micListening||recording||working;
     if(varyBlocked) return;
-    if(!(playing||holdPausedRef.current)) return;   // VARY only while the piece plays: on a stopped canvas it loaded a blank variation
+    // also after the piece has played to its end: the same piece once more in another key (his word, 17 Dec 2026); it starts to play
     if(!varySource||!chords.length||varyBwOff){return;}
     // ✦ VARIATION = the same painting in another key: the notes stay as they are (so the shapes and their places, the painters'
     // choices, the title), the piece sounds ks semitones away (playNote) in that key's colours (gc). It used to transpose the
@@ -18216,7 +18216,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       if(evts.length){ setMidiBlob(new Blob([encodeMidi(evts, varySource.tempo||100)],{type:'audio/midi'})); setMidiName(String(varySource.title||'Paintiano').replace(/[^\w\s]/g,'').replace(/\s+/g,'_')+'_var.mid'); }
     }catch(_){}
     setVaryFlash(true);setTimeout(()=>setVaryFlash(false),350);
-    if(wasPlaying){ resumeFromRef.current=0; setTimeout(()=>{ startPlayRef.current?.(); }, 60); }
+    resumeFromRef.current=0; setTimeout(()=>{ startPlayRef.current?.(); }, 60); void wasPlaying;   // stopped or ended: it plays the Variation too
   };
 
   // the caption under a folded look panel (and on top in the studio): palette · the painters / composers · ✦
@@ -23941,7 +23941,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         const _img = viewMode==='image' && !moodFromImg;
         const _live = studioLive;
         const _vr = stVidRec || recording;   // a video or the picture's sound is being recorded: the rails rest
-        const _varyOk = !!(currentMood && varySource && (moodContext || moodFromImg) && chords.length>0 && (playing||holdPaused) && !working && !recording && !varyBwOff);
+        const _varyOk = !!(currentMood && varySource && (moodContext || moodFromImg) && chords.length>0 && !working && !recording && !varyBwOff);   // stays after the end (his word, 17 Dec 2026)
         const _showVary = !!(currentMood && varySource && (moodContext || moodFromImg) && !varyBwOff);
         const _ttl = _img ? (((compositionName||'').trim()) || (info && info.title) || '') : (()=>{ const x=((info && info.title) || ((compositionName||'').trim()) || ''); return (moodContext || moodFromImg) ? _moodTitleLoc(x, t('moodNames')) : x; })();
         const _loopOk = !!(currentMood && (moodFromImg || (!loadedSource && viewMode!=='image' && !composeMode && !micActive)));
@@ -24045,7 +24045,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                 return [{k:'hear', ic:(_img ? (<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>) : (<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 15v-3a9 9 0 0 1 18 0v3"/><rect x="2.5" y="14" width="5" height="7" rx="2"/><rect x="16.5" y="14" width="5" height="7" rx="2"/></svg>)),
                   g:_img ? '#7ab3ff,#3f7bff' : '#ffb08a,#ff5f8f', t:_img ? (t('seeMusic')||'See music') : (t('hearImage')||'Hear image'), s:_hok ? '' : (_img ? (t('seeMusicDis')||'') : (t('hearImageDis')||'')), ok:_hok, go:()=>{ if(_hr && !_hr.disabled){ setStChg(null); _hr.click(); } }}]; })())
                .concat(_morphOk ? [{k:'morph', ic:IC.morph, g:G.morph, t:_hs('morph')[0], s:_hs('morph')[1], ok:!(recording||working), go:()=>{ setStChg(null); const go=()=>{ if(morphBtnRef.current) morphBtnRef.current.click(); }; if(playing && handlePauseClickRef.current){ handlePauseClickRef.current(); setTimeout(go, 160); } else go(); }}] : [])
-               .concat(_showVary ? [{k:'vary', ic:(<TxIcon n="sparkle" s={18}/>), g:G.vary, t:_hs('vary')[0], s:_hs('vary')[1], ok:_varyOk, go:()=>{ if(_varyOk){ setStChg(null); _doVary(); } }}] : [])
+               .concat(_showVary ? [{k:'vary', ic:(<TxIcon n="sparkle" s={18}/>), g:G.vary, t:_hs('vary')[0], s:_hs('vary')[1], ok:_varyOk, go:()=>{ if(_varyOk) _doVary(); }}   /* the panel / the arc stays open: key after key until he closes it himself (his word, 17 Dec 2026) */] : [])
                .concat(_loopOk ? [{k:'loop', ic:(<TxIcon n="loop" s={17}/>), g:G.paint, t:_hs('loop')[0], s:_hs('loop')[1], ok:!recording, on:!!loopMode, go:()=>{ if(recording) return; const v=!loopMode; setLoopMode(v); loopModeRef.current=v; }}] : [])
                .concat(_showOk ? [{k:'show', ic:(<TxIcon n="show" s={17}/>), g:G.paint, t:_hs('show')[0], s:_hs('show')[1], ok:true, on:!!showMode, go:toggleShow}] : []),
             };
@@ -24160,12 +24160,12 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                   items.push({k:'clr', l:_stT('clr'), ic:_icBin(20), ok:!(recording || !_stHasArt), cls:clearArmed?'warn':'', say:clearArmed ? t('clearConfirm') : null, go:()=>{ if(clearBtnRef.current) clearBtnRef.current.click(); }});
                   items.push({k:'home', l:_stT('home'), ic:IC.home, ok:!recording, go:()=>{ setStBub(null); _stHome(); }});
                   if(_showOk) items.push({k:'show', l:_hs('show')[0], ic:(<TxIcon n="show" s={20}/>), on:!!showMode, go:toggleShow});
-                  moreSvc=items.length; [].concat(_pAct, _pTg.filter(r=>r.k!=='show')).forEach(r=>items.push({k:r.k, l:pfIcons(r.t), ic:_sw(r.g, r.ic), ok:!!r.ok, on:r.on, lk:r.lk, go:()=>{ if(r.on===undefined) setStBub(null); r.go(); }}));   // this painting's own actions last: with two arcs they are the inner one, the services the outer (his word, 17 Dec 2026)
+                  moreSvc=items.length; [].concat(_pAct, _pTg.filter(r=>r.k!=='show')).forEach(r=>items.push({k:r.k, l:pfIcons(r.t), ic:_sw(r.g, r.ic), ok:!!r.ok, on:r.on, lk:r.lk, go:()=>{ if(r.on===undefined && r.k!=='vary') setStBub(null); r.go(); }}));   // Vary keeps the arc open (key after key). This painting's own actions last: with two arcs they are the inner one, the services the outer (his word, 17 Dec 2026)
                 }
                 const n=items.length, two=n>6 && stBub!=='sound', cut=(stBub==='more' && moreSvc>0 && moreSvc<n) ? moreSvc : Math.ceil(n/2), a=two ? items.slice(0, cut) : items, b=two ? items.slice(cut) : [];
                 if(stBub==='sound') items.forEach((o,i)=>{ const an=(270+(i-2.5)*24)*Math.PI/180, r=162;   /* 3 + 3, a gap in the middle, the one that plays just left of it (his word: an even count stays centred) */ els.push(B(o, {left:Math.round(cx+r*_rr*Math.cos(an)), top:Math.round(cy+r*Math.sin(an)), lx:Math.round(-Math.sign(Math.cos(an))*Math.min(14, Math.abs(Math.cos(an))*28))}, i===2 ? 54 : 48)); });
-                else if(stBub==='more' && two){ const _st=(r,m,st)=>{ const h=st*(m-1)/2; return [270-h, 270+h]; }, ga=_st(226,a.length,17), gb=_st(144,b.length,26);   /* as tight as Signature · Solo · Fusion, the outer arc to match (his word, 17 Dec 2026) */
-                  a.forEach((o,i)=>els.push(B(o, _pos(a.length,i,226,ga[0],ga[1]), 48))); b.forEach((o,i)=>els.push(B(o, _pos(b.length,i,144,gb[0],gb[1]), 48))); }
+                else if(stBub==='more' && two){ const _st=(r,m,st)=>{ const h=st*(m-1)/2; return [270-h, 270+h]; }, ga=_st(228,a.length,20), gb=_st(144,b.length,26);   /* as tight as Signature · Solo · Fusion, the outer arc to match (his word, 17 Dec 2026) */
+                  a.forEach((o,i)=>els.push(B(o, _pos(a.length,i,228,ga[0],ga[1]), 48))); b.forEach((o,i)=>els.push(B(o, _pos(b.length,i,144,gb[0],gb[1]), 48))); }
                 else { a.forEach((o,i)=>els.push(B(o, _pos(a.length,i,two?225:160,a.length>2?212:240,a.length>2?328:300), 48)));
                 b.forEach((o,i)=>els.push(B(o, _pos(b.length,i,138,b.length>2?218:242,b.length>2?322:298), 46))); }
                 if(stBub==='who' || stBub==='pal'){ try{ document.body.style.setProperty('--bub-b', Math.max(120, _H-(cy-(stBub==='pal' ? 205 : 80)))+'px'); }catch(_){} }   // Palette: the arc is the palettes, its hint and Tone's surface above it
