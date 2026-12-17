@@ -6736,9 +6736,13 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   // leave no room, so Next rolls the crossing's variants instead. Without pins:
   // 2–4 painters from the shuffle pool, count and members random; member 1 gets
   // a random variant, the others derive theirs.
+  // a pinned fusion 📌 with a gold palette: ↑ has no colours to bring — it is the next fusion type (Collage → Synthesis → Genesis) with new variants (his picks, 17 Dec 2026)
+  const _fuUpGold = ()=>{ if(!palGoldRef.current || proStatus==='free') return false; const fa=_fusionAddr(_jamStage(), phaseIndexRef.current|0); if(!fa) return false;
+    const ks=fa.keys.slice(), cur=fa.phs.join(','); let phs=null; for(let t=0;t<8;t++){ phs=ks.map(k=>{ const n=Math.max(1,(typeof ARTIST_VARIANT_N!=='undefined' && ARTIST_VARIANT_N[k])||1); return (Math.random()*n)|0; }); if(phs.join(',')!==cur) break; }
+    setPhaseIndex(phs[0]); _setFuRoll({ keys:ks, phs, fs:_fsNext(_fsNorm(fa.fs),'art') }); try{ _fireInspiredFlash(true); }catch(_){} return true; };
   const _jamAllRoll = ()=>{
     const pins=jamPinsRef.current.filter(k=>k && k!=='mosaic' && !_fuOut(k));
-    if(jamFixedRef.current && pins.length){ setNotesMode(false); setStyle(pins[0]); setPainterStage(pins.slice(1)); _fuRollAll(pins); _fuRollPal(); return; }   // a fixed cast: the same painters, new variants and palette — no guests
+    if(jamFixedRef.current && pins.length){ setNotesMode(false); setStyle(pins[0]); setPainterStage(pins.slice(1)); if(pins.length>1 && _fuUpGold()) return; _fuRollAll(pins); _fuRollPal(); return; }   // a fixed cast: the same painters, new variants and palette — no guests
     if(pins.length){
       const room=STAGE_MAX-pins.length;
       const gpool=SHUFFLE_POOL.filter(k=>!pins.includes(k) && (setupArtists.includes(k)||isDailyArtist(k)||(proStatus==='free' && (k===tastePreviewKey || k===guestKey))) && !styleIsLocked(k) && !_fuOut(k));
@@ -19086,6 +19090,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
           rolled = true; }
         // a white palette: ↑ brings new colours too (also under a gold painter — then only the colours change); a gold one stays
         if(!palGoldRef.current && _fuRollPal(true)) rolled = true;
+        // a pinned fusion 📌 with a gold palette: nothing left to draw — ↑ is the next fusion type (Collage → Synthesis → Genesis) with new variants, the same painters and colours; ← → stay its variants (his picks 1 and 1, 17 Dec 2026)
+        if(!rolled && palGoldRef.current && jamOn && jamFixedRef.current && _jamStage().length>1 && _fuUpGold()) rolled = true;
       }
     }catch(_){}
     if(!rolled) return false;
