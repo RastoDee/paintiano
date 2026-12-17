@@ -18592,7 +18592,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   // picture). A bubble opens its own choices in the same place; the bubble you came from waits under them (a tap on it = back to the six). The lower part
   // of the painting darkens a little so they read on any painting; a tap on the painting = all gone, it plays on. Painter and Palette are the look tray
   // itself, drawn see-through over the painting (stBub 'who' / 'pal'). The normal size keeps its panel
-  const [stBub, setStBub] = useState(null); const stBubRef = useRef(null); stBubRef.current = stBub;   // ✦ Change: null | 'music' | 'image' | 'paint' | 'sound' (the tab that is open)
+  const [stBub, setStBub] = useState(null); const stBubRef = useRef(null); const bubBdRef = useRef(null); stBubRef.current = stBub;   // ✦ Change: null | 'music' | 'image' | 'paint' | 'sound' (the tab that is open)
   const [sndPick, setSndPick] = useState(()=>_pfSnd.inst);
   useEffect(()=>{ try{ _pfSndSetFree(proStatus==='free'); }catch(_){} },[proStatus]);   // Free: the organ, the vibraphone and the fine-tuning are Pro   // the instrument (Studio → Sound), one for the whole app
   const [sndRev, setSndRev] = useState(0);   // a reset puts the surface's dot back
@@ -18624,7 +18624,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       seg.forEach((b,i)=>{ const a=(ns>2 ? 240+60*i/(ns-1) : ns===2 ? 252+36*i : 270)*Math.PI/180; _pfBubPut(b, cx+118*k*Math.cos(a), cy-8+118*Math.sin(a)); });
       // every painter that plays (one, or all of a Fusion) sits in the middle, side by side, in their Fusion order (his word, 17 Dec); the rest follow round
       const _num=(e)=>{ const t=[...e.children].find(x=>x.title && /^\d$/.test(x.title)); return t ? +t.title : 9; };
-      const ons=pts.filter(e=>e.classList && e.classList.contains('pf-artist-on')).sort((x,y)=>_num(x)-_num(y)), seq0=ons.concat(pts.filter(e=>!ons.includes(e)));
+      const ons=pts.filter(e=>e.classList && (e.classList.contains('pf-artist-on') || _num(e)<9)).sort((x,y)=>_num(x)-_num(y)), seq0=ons.concat(pts.filter(e=>!ons.includes(e)));
       const _kk=(e)=>(e.dataset.k||(e.textContent||'').replace(/[\d📌]/gu,'').trim()), _po=(!ons.length && bubWhoOffRef.current && bubWhoOffRef.current.order) || null;   // un-gilded: everyone keeps their seat
       const seq=_po ? seq0.slice().sort((x,y)=>{ const i=_po.indexOf(_kk(x)), j=_po.indexOf(_kk(y)); return (i<0?1e3:i)-(j<0?1e3:j); }) : seq0;
       const N=seq.length, on=ons.map(_kk).join(','), c0=Math.max(0, ons.length-1)/2; if(bubWhoOffRef.current==null || bubWhoOffRef.current.on!==on){ const pm=bubWhoOffRef.current && bubWhoOffRef.current.mid, pi=(!ons.length && pm) ? seq.findIndex(e=>_kk(e)===pm) : -1; bubWhoOffRef.current={on, c:pi>=0 ? pi : c0}; }   // a new pick comes to the middle; un-gilded, the same painter stays in the middle (his word, 17 Dec)
@@ -18634,10 +18634,12 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     place(); const t=setTimeout(place, 320);
     // the turn: a finger on a painter (or the arc) moved sideways
     let st=null, moved=false, swallow=false;
-    const down=(e)=>{ const tg=e.target; const p=e.touches ? e.touches[0] : e; if(!tg || !tg.closest || !(tg.closest('.pf-art-grid') || (_pfBubZone(p.clientY) && !tg.closest('.pf-tray-seg, .pf-bub-b, .pf-st-meta')))) return; st={x:p.clientX, o:(bubWhoOffRef.current && bubWhoOffRef.current.c)||0}; moved=false; };
-    const move=(e)=>{ if(!st) return; const p=e.touches ? e.touches[0] : e; const dx=p.clientX-st.x; if(!moved && Math.abs(dx)<7) return; moved=true; try{ if(e.cancelable) e.preventDefault(); }catch(_){}
+    const down=(e)=>{ const tg=e.target; const p=e.touches ? e.touches[0] : e; if(!p) return; if(!tg || !tg.closest || !(tg.closest('.pf-art-grid') || (_pfBubZone(p.clientY) && !tg.closest('.pf-tray-seg, .pf-bub-b, .pf-st-meta')))) return; st={x:p.clientX, y:p.clientY, t:Date.now(), onP:!!tg.closest('.pf-art-grid'), o:(bubWhoOffRef.current && bubWhoOffRef.current.c)||0}; moved=false; };
+    const move=(e)=>{ if(!st) return; const p=e.touches ? e.touches[0] : e; const dx=p.clientX-st.x, dy=p.clientY-st.y; if(!moved){ if(Math.abs(dx)<10 && Math.abs(dy)<10) return; if(Math.abs(dy)>Math.abs(dx)){ st.v=true; return; } } if(st.v) return; moved=true;   // a finger that wanders less than 10 px is still a tap; an up / down move is the painting's swipe, not a turn try{ if(e.cancelable) e.preventDefault(); }catch(_){}
       const {k}=_pfBubGeo(); if(bubWhoOffRef.current) bubWhoOffRef.current.c = st.o - dx/(R*k)*180/Math.PI/STEP; document.body.classList.add('pf-bub-drag'); place(); };   // round, as the Platter: after the last comes the first
-    const up=()=>{ if(st && moved) swallow=true; st=null; document.body.classList.remove('pf-bub-drag'); setTimeout(()=>{ swallow=false; }, 60); };
+    const up=(e)=>{ if(st && moved) swallow=true;
+      if(st && st.v && st.onP){ const te=e && e.changedTouches && e.changedTouches[0]; if(te && _stSwipeRef.current && _stSwipeRef.current(te.clientX-st.x, te.clientY-st.y, Date.now()-st.t)) swallow=true; }   // up / down that began on a painter: the painting's swipe, as on the painting
+      st=null; document.body.classList.remove('pf-bub-drag'); setTimeout(()=>{ swallow=false; }, 60); };
     const clk=(e)=>{ if(swallow){ swallow=false; e.stopPropagation(); e.preventDefault(); } };
     document.addEventListener('touchstart', down, {passive:true}); document.addEventListener('touchmove', move, {passive:false}); document.addEventListener('touchend', up); document.addEventListener('touchcancel', up);
     document.addEventListener('mousedown', down); document.addEventListener('mousemove', move); document.addEventListener('mouseup', up); document.addEventListener('click', clk, true);
@@ -18645,7 +18647,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       document.removeEventListener('touchstart', down); document.removeEventListener('touchmove', move); document.removeEventListener('touchend', up); document.removeEventListener('touchcancel', up);
       document.removeEventListener('mousedown', down); document.removeEventListener('mousemove', move); document.removeEventListener('mouseup', up); document.removeEventListener('click', clk, true);
       _pfBubClr('.pf-art-grid > *, .pf-tray-seg > button'); try{ document.querySelectorAll('.pf-art-grid > *').forEach(b=>b.style.removeProperty('pointer-events')); }catch(_){} };
-  },[stBub, trayEl, stripOpen, jamOn, crOn, style, effectiveStyle, sigActive, imgSigActive, viewMode]);
+  },[stBub, trayEl, stripOpen, jamOn, crOn, style, effectiveStyle, sigActive, imgSigActive, viewMode, painterStage, jamPins, jamFixed, jamAll]);   // a guest drawn by ↑ comes to the middle too
   useEffect(()=>{ const b=document.body; b.classList.toggle('pf-bub', !!stBub); b.classList.toggle('pf-bub-who', stBub==='who'); b.classList.toggle('pf-bub-pal', stBub==='pal'); return ()=>{ b.classList.remove('pf-bub','pf-bub-who','pf-bub-pal'); }; },[stBub]);
   // one level back (29 Nov 2026): a picker or the mood sheet opened from the panel remembers the tab it came from — its Cancel / ✕ opens
   // the panel on that tab again, not the bare painting. Opened from elsewhere (For You's circle), Cancel closes as before.
@@ -24159,7 +24161,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
               }
               return createPortal(<>
                 <div className="pf-bub-dim" aria-hidden="true"/>
-                {!(stBub==='who' || stBub==='pal') && (<div className="pf-bub-bd" onClick={_close} onTouchEnd={(e)=>{ e.preventDefault(); _close(); }}/>)}
+                {!(stBub==='who' || stBub==='pal') && (<div className="pf-bub-bd" onClick={_close} onTouchStart={(e)=>{ const tt=e.touches && e.touches[0]; bubBdRef.current=(tt && e.touches.length===1) ? {x:tt.clientX, y:tt.clientY, t:Date.now()} : null; }} onTouchEnd={(e)=>{ e.preventDefault(); const t0=bubBdRef.current, te=e.changedTouches && e.changedTouches[0]; bubBdRef.current=null; if(t0 && te && _stSwipeRef.current){ const dx=te.clientX-t0.x, dy=te.clientY-t0.y; if(Math.max(Math.abs(dx),Math.abs(dy))>30 && _stSwipeRef.current(dx, dy, Date.now()-t0.t)) return; } _close(); }}/>)}   {/* a swipe beside the bubbles is the painting's swipe, the arc stays; a tap closes */}
                 <div role="dialog" aria-label={_stT('chT')} className="pf-bub">{els}</div>
                 {stBub==='sound' && bubPad && !_sxFree && (()=>{ const g=_pfBubGeo(), D=Math.round(Math.min(260, window.innerWidth-60)), top=Math.max(90, Math.round(g.cy-190-D-50)); return (<>
                   <div className="pf-sx-rd-bd" aria-hidden="true" onClick={()=>setBubPad(false)} onTouchEnd={(e)=>{ e.preventDefault(); setBubPad(false); }}/>
@@ -24257,7 +24259,10 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
               </div>
             </>);
           })()}
-          {stripOpen && !stLand && (<div onClick={(e)=>{ if(stBubRef.current){ if((stBubRef.current==='who' || stBubRef.current==='pal') && _pfBubZone(e.clientY)) return; setStripOpen(false); return; } if(_stOnArt(e.clientX, e.clientY)){ _stTap(e); return; } setStripOpen(false); }} onTouchStart={(e)=>{ const tt=e.touches && e.touches[0]; trayBdRef.current = (tt && e.touches.length===1) ? {x:tt.clientX, y:tt.clientY, t:Date.now(), e:_pfSysEdge(tt.clientY)} : null; }} onTouchEnd={(e)=>{ e.preventDefault(); if(stBubRef.current){ const t0=trayBdRef.current, te=e.changedTouches && e.changedTouches[0]; trayBdRef.current=null; if((stBubRef.current==='who' || stBubRef.current==='pal') && ((t0 && _pfBubZone(t0.y)) || (te && _pfBubZone(te.clientY)))) return; setStripOpen(false); return; } const st=trayBdRef.current; trayBdRef.current=null; const tt=e.changedTouches && e.changedTouches[0];
+          {stripOpen && !stLand && (<div onClick={(e)=>{ if(stBubRef.current){ if((stBubRef.current==='who' || stBubRef.current==='pal') && _pfBubZone(e.clientY)) return; setStripOpen(false); return; } if(_stOnArt(e.clientX, e.clientY)){ _stTap(e); return; } setStripOpen(false); }} onTouchStart={(e)=>{ const tt=e.touches && e.touches[0]; trayBdRef.current = (tt && e.touches.length===1) ? {x:tt.clientX, y:tt.clientY, t:Date.now(), e:_pfSysEdge(tt.clientY)} : null; }} onTouchEnd={(e)=>{ e.preventDefault(); if(stBubRef.current){ const t0=trayBdRef.current, te=e.changedTouches && e.changedTouches[0]; trayBdRef.current=null;
+              // swipes work with the Painters / Palette arc open too (his word, 17 Dec 2026): up / down anywhere, sideways above the arc (on the arc a sideways move turns it)
+              if(t0 && te && !t0.e && _stSwipeRef.current){ const dx=te.clientX-t0.x, dy=te.clientY-t0.y, inZ=(stBubRef.current==='who' || stBubRef.current==='pal') && _pfBubZone(t0.y); if(Math.max(Math.abs(dx),Math.abs(dy))>30 && (Math.abs(dy)>Math.abs(dx) || !inZ)){ trayUserRef.current=false; if(_stSwipeRef.current(dx, dy, Date.now()-t0.t)) return; } }
+              if((stBubRef.current==='who' || stBubRef.current==='pal') && ((t0 && _pfBubZone(t0.y)) || (te && _pfBubZone(te.clientY)))) return; setStripOpen(false); return; } const st=trayBdRef.current; trayBdRef.current=null; const tt=e.changedTouches && e.changedTouches[0];
             // swipes on the painting work with the tray open too: ← → its variants, ↑ the next one, ↓ the one before (the row follows)
             if(st && tt && !st.e){ const dx=tt.clientX-st.x, dy=tt.clientY-st.y; if(_stSwipeRef.current){ trayUserRef.current=false; if(_stSwipeRef.current(dx, dy, Date.now()-st.t)) return; } }
             // a tap on the painting plays / pauses as with the tray closed (two taps ♥) — the tray stays, so palettes and painters can be tried while it plays; a tap beside the painting closes the tray
@@ -24597,9 +24602,9 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
               const _fmN = (_isImgFlash && imgPlayMode!=='compose' && _stepAt(2))
                 ? (imgComposer ? (_soloHas(imgComposer) ? _formName(imgComposer, _soloForm()) : '') : String(t('dir_'+(imgDir||'lr'))||''))
                 : '';
-              if(!_ens) return (<><div style={{..._fName,fontSize:'1.4em',lineHeight:1.1}}>{_fLabel}</div>{_fmN && (<div style={{display:'flex',alignItems:'center',justifyContent:'center',gap:'.9em',marginTop:'.75em',fontStyle:'normal',fontSize:'.46em',letterSpacing:'.34em',fontWeight:600,opacity:.95}}><span style={{width:'2.4em',height:1,background:'rgba(240,222,180,.75)',boxShadow:'0 0 1px rgba(20,14,18,.65)'}}/><span>{_fmN}</span><span style={{width:'2.4em',height:1,background:'rgba(240,222,180,.75)',boxShadow:'0 0 1px rgba(20,14,18,.65)'}}/></div>)}</>);   // a composer alone: which of his two forms
+              if(!_ens) return (<><div style={{..._fName,fontSize:'.9em',lineHeight:1.12}}>{_fLabel}</div>{_fmN && (<div style={{display:'flex',alignItems:'center',justifyContent:'center',gap:'.9em',marginTop:'.75em',fontStyle:'normal',fontSize:'.46em',letterSpacing:'.34em',fontWeight:600,opacity:.95}}><span style={{width:'2.4em',height:1,background:'rgba(240,222,180,.75)',boxShadow:'0 0 1px rgba(20,14,18,.65)'}}/><span>{_fmN}</span><span style={{width:'2.4em',height:1,background:'rgba(240,222,180,.75)',boxShadow:'0 0 1px rgba(20,14,18,.65)'}}/></div>)}</>);   // a composer alone: which of his two forms
               const _sep = _isImgFlash ? '↔' : '×';
-              const _fs = _ens.length>=4 ? '.9em' : _ens.length===3 ? '1.02em' : '1.16em';
+              const _fs = '.9em';   // one size, as with four — also for two and for a solo (his word, 17 Dec 2026: nothing grows as the names get fewer)
               return (<div style={{..._fName,fontSize:_fs,lineHeight:1.12,whiteSpace:'normal',maxWidth:'86vw'}}>{_ens.map((n,i)=>(<Fragment key={i}>{i>0 && (<div style={{fontFamily:"'Outfit',sans-serif",fontStyle:'normal',fontWeight:400,fontSize:'.42em',opacity:.75,margin:'1px 0'}}>{_sep}</div>)}<div style={{whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'}}>{n}</div>{_hold && _rows[i] && _rows[i].r.map(k=>(<div key={k} style={{..._hNote,fontSize:'.7em',lineHeight:1.2,margin:'.1em auto .3em',maxWidth:'24em',whiteSpace:(String(_H[k]||'').length+String(_H[k+'D'+(_rows[i].g||'')]||_H[k+'D']||'').length<=40) ? 'nowrap' : 'normal'}}><span style={{fontFamily:"'Outfit',sans-serif",fontStyle:'normal',fontSize:'.6em',letterSpacing:'.18em',textTransform:'uppercase',fontWeight:700,color:'#ffe9ae',whiteSpace:'nowrap'}}>{_H[k]}</span>{' \u2014 '+(_H[k+'D'+(_rows[i].g||'')]||_H[k+'D']||'')}</div>))}</Fragment>))}{_hold && _sigF && (<div style={{..._hNote,fontSize:'.7em',lineHeight:1.3,margin:'1.3em auto 0',maxWidth:'20em',textWrap:'balance'}}>{_sigT(_isImgFlash ? 'introImg' : 'intro')}</div>)}</div>);
             })()}
           </div>
