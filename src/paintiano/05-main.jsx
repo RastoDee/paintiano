@@ -9922,7 +9922,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   // the home card plays with a longer look-ahead: a small card needs no tight sync, and the sound must not crackle while the card is mirrored
   const feedLaRef = useRef(0);
   const _acRunning = ()=>{ try{ const ac=Tone.getContext().rawContext; return !ac || ac.state==='running'; }catch(_){ return true; } };
-  const unlockAudio = useCallback(async ()=>{
+  const selfSusRef = useRef(false);   // our own suspend → resume below: its 'suspended' is not a lost sound
+  const unlockAudio = useCallback(async (gesture)=>{
     _pfKeepAlive(true);   // first, still inside the tap (iOS silent switch)
     try{ Tone.start(); }catch(_){}
     // Shorten Tone's scheduler look-ahead from its default 100ms to 30ms.
@@ -9963,7 +9964,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         try{
           ac.addEventListener('statechange', ()=>{
             const s = ac.state;
-            if(s==='interrupted' || s==='suspended'){
+            if((s==='interrupted' || s==='suspended') && !selfSusRef.current){
               try{ if(samplerOk.current && samplerRef.current) samplerRef.current.releaseAll(); }catch(_){}
               try{ if(audioElRef.current) audioElRef.current.pause(); }catch(_){}
               // The context went dead mid-session (iOS audio-session steal, etc).
@@ -9988,12 +9989,17 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         // stronger wakeAudio re-acquire fires inside the real Resume/Play tap,
         // which is the gesture iOS actually honours.
         if(audioWasHiddenRef.current && _pfAudioIosFix()){
+          selfSusRef.current=true;
           try{
             await ac.suspend();
             await ac.resume();
           }catch(_){
             try{ await ac.resume(); }catch(__){}
           }
+          selfSusRef.current=false;
+          // a key in Compose is a real tap: one re-acquire is enough. Before (17 Dec 2026, his words "v Compose púka všetko"),
+          // after any trip out of the app every key suspended and resumed the sound again — a pop on every note
+          if(gesture===true) audioWasHiddenRef.current=false;
         }
         // Silent kick (also re-routes output to the speaker post-resume).
         try{
@@ -10546,7 +10552,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     // canvas is where the note lands.
     setStripOpen(false);
     const vel = event && typeof event === 'object' ? velocityFromEvent(event) : 88;
-    unlockAudio();playNote(midi,vel,2500);
+    unlockAudio(true);playNote(midi,vel,2500);
     pressInfo.current[midi]={pressTime:performance.now(),vel};
     if(!pendingRef.current.includes(midi)){pendingRef.current=[...pendingRef.current,midi];setPending([...pendingRef.current]);}
     clearTimeout(kbTimer.current);kbTimer.current=setTimeout(commit,KB_WIN);
