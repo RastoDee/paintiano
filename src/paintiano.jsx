@@ -35745,17 +35745,18 @@ const MINE_CSS = `
 .pf-mine{position:fixed;inset:0;z-index:100002;overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box;background:#0b0a10;color:#e4d8bf;font-family:'Outfit','Helvetica Neue',Arial,sans-serif;padding:calc(env(safe-area-inset-top, 0px) + 14px) max(16px, env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 24px) max(16px, env(safe-area-inset-left, 0px));animation:pfMineIn .22s ease-out}
 @keyframes pfMineIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .pf-mine-hd{display:flex;align-items:center;gap:10px;max-width:720px;margin:0 auto 14px}
-.pf-mine-ttl{flex:1;font-family:'Cormorant Garamond',Georgia,serif;font-size:calc(var(--pf-read-scale,1) * 30px);line-height:1}
+.pf-mine-ttl{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-family:'Cormorant Garamond',Georgia,serif;font-size:calc(var(--pf-read-scale,1) * 30px);line-height:1}
 .pf-mine-ed{height:34px;padding:0 14px;border-radius:17px;border:1px solid rgba(228,216,191,.18);background:transparent;color:rgba(228,216,191,.85);font-family:inherit;font-size:calc(var(--pf-read-scale,1) * 13px);font-weight:600;cursor:pointer}
 .pf-mine-ed.on{background:#e4d8bf;color:#14110a;border-color:#e4d8bf}
 .pf-mine-close{width:36px;height:36px;padding:0;border-radius:50%;border:1px solid rgba(228,216,191,.16);background:rgba(255,255,255,.05);color:#e4d8bf;display:flex;align-items:center;justify-content:center;cursor:pointer}
-.pf-mine-tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;max-width:720px;margin:0 auto 14px;padding-bottom:2px}
-.pf-mine.edit .pf-mine-tabs{flex-wrap:wrap;overflow:visible}   /* Edit: Delete all goes to the next line, the tabs are never cut (his screenshot 17 Dec 2026) */
+.pf-mine-tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;max-width:720px;margin:0 auto 14px;padding-bottom:2px}
+.pf-mine-ed.pf-mine-all{background:#ff4d64;border-color:#ff4d64;color:#fff;margin-left:auto;white-space:nowrap}
+.pf-mine-ed.pf-mine-all+.pf-mine-ed{margin-left:8px}
 .pf-mine-tabs::-webkit-scrollbar{display:none}
 .pf-mine-tab.pf-mine-all{background:#ff4d64;border-color:#ff4d64;color:#fff}
 .pf-mine-undo{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom, 0px) + 22px);transform:translateX(-50%);z-index:5;display:inline-flex;align-items:center;gap:12px;padding:9px 10px 9px 16px;border-radius:22px;background:rgba(20,16,30,.97);border:1px solid rgba(228,216,191,.18);color:#e4d8bf;font-size:calc(var(--pf-read-scale,1) * 13px);white-space:nowrap;box-shadow:0 8px 30px rgba(0,0,0,.5)}
 .pf-mine-undo button{font:inherit;font-weight:600;height:30px;padding:0 14px;border-radius:15px;border:1px solid rgba(240,192,64,.6);background:transparent;color:#f0c040;cursor:pointer}
-.pf-mine-tab{flex-shrink:0;display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 11px;border-radius:17px;border:1px solid rgba(228,216,191,.14);background:transparent;color:rgba(228,216,191,.7);font-family:inherit;font-size:calc(var(--pf-read-scale,1) * 13px);font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pf-mine-tab{flex-shrink:0;display:inline-flex;align-items:center;gap:4px;height:34px;padding:0 8px;border-radius:17px;border:1px solid rgba(228,216,191,.14);background:transparent;color:rgba(228,216,191,.7);font-family:inherit;font-size:calc(var(--pf-read-scale,1) * 13px);font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .pf-mine-tab small{font-size:calc(var(--pf-read-scale,1) * 11px);font-weight:500;opacity:.6}
 .pf-mine-tab.on{background:#e4d8bf;color:#14110a;border-color:#e4d8bf}
 .pf-mine-tab svg{color:#ff5a8a}
@@ -36203,10 +36204,10 @@ html body .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid{--d
 .pf-mic-sb{position:relative;flex:none;width:56px;height:56px;padding:0;border-radius:50%;border:1px solid rgba(228,216,191,.14);background:rgba(255,255,255,.07);color:#f0d78a;display:flex;align-items:center;justify-content:center;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent;transition:transform .12s}
 .pf-mic-lvl{border-color:transparent;background:transparent;gap:3px;align-items:center;cursor:default}.pf-mic-lvl>i{display:block;width:4px;border-radius:2px;background:rgba(122,179,255,.9);transition:height .08s}
 .pf-mic-sb:active{transform:scale(.93)}.pf-mic-sb:disabled{cursor:default}
-.pf-mic-rec{position:relative;flex-shrink:0;width:88px;height:88px;padding:0;border-radius:50%;border:4px solid #fff;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent;box-shadow:0 0 0 7px rgba(255,77,100,.12),0 0 36px rgba(255,77,100,.3);transition:box-shadow .2s}
-.pf-mic-rec>span:not(.pf-hb-lbl){display:block;width:68px;height:68px;border-radius:50%;background-color:#3b1826;background-image:radial-gradient(circle at 35% 30%, rgba(255,140,155,.22), rgba(255,140,155,0) 62%);transition:width .22s ease, height .22s ease, border-radius .22s ease, background-color .22s ease}
-.pf-mic-rec.on{box-shadow:0 0 0 7px rgba(255,77,100,.2),0 0 46px rgba(255,77,100,.55)}
-.pf-mic-rec.on>span:not(.pf-hb-lbl){width:30px;height:30px;border-radius:9px;background-color:#a8445a}   /* Stop: a muted raspberry, clearer than the maroon, not red (his words, 17 Dec 2026); the colour fades while it shrinks — no red flash */
+.pf-mic-rec{position:relative;flex-shrink:0;width:88px;height:88px;padding:0;border-radius:50%;border:4px solid #fff;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent;box-shadow:none;transition:box-shadow .2s}   /* the phone's own record button (his pick 2, 17 Dec 2026): white ring, a soft red, no glow */
+.pf-mic-rec>span:not(.pf-hb-lbl){display:block;width:68px;height:68px;border-radius:50%;background-color:#e5484d;transition:width .22s ease, height .22s ease, border-radius .22s ease, background-color .22s ease}
+.pf-mic-rec.on{box-shadow:none}
+.pf-mic-rec.on>span:not(.pf-hb-lbl){width:30px;height:30px;border-radius:8px}   /* Stop: a muted raspberry, clearer than the maroon, not red (his words, 17 Dec 2026); the colour fades while it shrinks — no red flash */
 .pf-mic-mid{position:fixed;left:50%;transform:translate(-50%,-50%);z-index:10000;pointer-events:none;width:min(340px, calc(100vw - 48px));display:flex;flex-direction:column;align-items:center;text-align:center}
 .pf-mic-rings{position:relative;width:min(210px, 25dvh);height:min(210px, 25dvh);display:flex;align-items:center;justify-content:center;color:#8accff;margin-bottom:min(26px, 3dvh);transition:transform .1s}
 .pf-mic-rings>i{position:absolute;border-radius:50%;border:1px solid rgba(90,172,255,.14);inset:0}.pf-mic-rings>i:nth-child(2){inset:11.5%;border-color:rgba(90,172,255,.24)}.pf-mic-rings>i:nth-child(3){inset:23%;border-color:rgba(90,172,255,.5);background:radial-gradient(circle,rgba(90,172,255,.26),rgba(90,172,255,.04) 72%);box-shadow:0 0 44px rgba(90,172,255,.22);transition:box-shadow .1s}
@@ -53511,12 +53512,12 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
             <style>{MINE_CSS}</style>
             <div className="pf-mine-hd">
               <span className="pf-mine-ttl">{_stT('mine')}</span>
+              {mineEdit && items.length>0 && (<button type="button" className="pf-mine-ed pf-mine-all" onClick={(e)=>{ e.stopPropagation(); _delAll(); }}>{mineAllArm===showMine ? _stT('mnDelSure').replace('{n}', items.length) : _stT('mnDelAll')}</button>)}   {/* Delete all up beside Done: the tabs stay one line (his pick 2, 17 Dec 2026) */}
               {items.length>0 && (<button type="button" className={'pf-mine-ed'+(mineEdit?' on':'')} onClick={(e)=>{ e.stopPropagation(); setMineEdit(v=>!v); setMineArm(null); }}>{mineEdit ? _stT('mnDone') : _stT('mnEdit')}</button>)}
               <button type="button" className="pf-mine-close" onClick={_close} aria-label="close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
             </div>
             <div className="pf-mine-tabs" role="tablist">
               {tabs.map(x=>(<button key={x.k} type="button" role="tab" aria-selected={showMine===x.k} className={'pf-mine-tab'+(showMine===x.k?' on':'')} onClick={(e)=>{ e.stopPropagation(); setShowMine(x.k); setMineArm(null); setMineAllArm(null); }}>{x.ic}{x.l}<small>{x.n}</small></button>))}
-              {mineEdit && items.length>0 && (<button type="button" className="pf-mine-tab pf-mine-all" onClick={(e)=>{ e.stopPropagation(); _delAll(); }}>{mineAllArm===showMine ? _stT('mnDelSure').replace('{n}', items.length) : _stT('mnDelAll')}</button>)}
             </div>
             {items.length===0 ? (<div className="pf-mine-empty"><span className="pf-mine-eh" aria-hidden="true"><svg width="38" height="38" viewBox="0 0 24 24" fill="#fff"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.3 2.6.7-1.4 2.2-2.6 4.3-2.6 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg></span><b className="pf-mine-et">{_stT('mnEmptyT')}</b><span className="pf-mine-es">{_empty}</span></div>) : (   /* empty: a heart and "Empty for now" over what belongs here (his word, 16 Dec 2026, from the Platter) */
             <div className="pf-mine-grid" key={showMine}>
