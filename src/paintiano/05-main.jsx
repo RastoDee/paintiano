@@ -2960,6 +2960,15 @@ const ENSEMBLE_I18N = {
 // the music or selected the whole screen in blue): the touch stays with the disc or the surface, and once a hold has fired, the release
 // and its click are swallowed before anything under the finger can read them
 const _pfSxKeep = (e) => { try { e.stopPropagation(); } catch(_) {} };
+// the bubbles on the painting (17 Dec 2026): a look-tray button set into its place on the arc — 'fixed', then measured and corrected (an ancestor with
+// a transform makes 'fixed' its own box). The tray's rules are !important, so these are too
+const _PF_BUB_P = ['position','left','top','transform','z-index','margin','opacity','visibility'];
+const _pfBubPut = (b, x, y, op) => { try { const sp=(p,v)=>b.style.setProperty(p, v, 'important'); sp('position','fixed'); sp('left',Math.round(x)+'px'); sp('top',Math.round(y)+'px'); sp('transform','translate(-50%,-50%)'); sp('z-index','10008'); sp('margin','0');
+  if(op!=null){ sp('opacity', String(op)); sp('visibility', op>0.05 ? 'visible' : 'hidden'); }
+  const g=b.getBoundingClientRect(); if(!g.width) return; const ic=b.querySelector('.pf-sk-face,.pf-sk-ring') || b, gi=ic.getBoundingClientRect(), dx=x-(gi.left+gi.width/2), dy=y-(gi.top+gi.height/2);
+  if(Math.abs(dx)>1 || Math.abs(dy)>1){ sp('left',Math.round(parseFloat(b.style.left)+dx)+'px'); sp('top',Math.round(parseFloat(b.style.top)+dy)+'px'); } } catch(_) {} };
+const _pfBubClr = (sel) => { try { document.querySelectorAll(sel).forEach(b=>_PF_BUB_P.forEach(p=>b.style.removeProperty(p))); } catch(_) {} };
+const _pfBubGeo = () => { const m=document.querySelector('.pf-st-meta.pf-st-tt'), r=m && m.getBoundingClientRect(), H=window.innerHeight, W=window.innerWidth; return {cy:((r && r.top>80) ? r.top : H-110)-14, cx:W/2, k:Math.min(1, W/390)}; };
 const _pfSxSwallow = (onEnd) => { const ev = ['click','pointerup','touchend','mouseup','contextmenu','dblclick'];
   let done = false; const off = () => { if (done) return; done = true; ev.forEach(n => window.removeEventListener(n, kill, true)); };
   const kill = (e) => { try { if (e.cancelable) e.preventDefault(); e.stopPropagation(); } catch(_) {} if (e.type === 'pointerup' || e.type === 'touchend' || e.type === 'mouseup') { const f = onEnd; onEnd = null; if (f) { try { f(); } catch(_) {} } }
@@ -3225,6 +3234,7 @@ const STUDIO_SKIN_CSS = `
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-color-tabs .pf-tab.pf-tab-on>span:last-child{color:#e9c25a!important;font-weight:700!important}   /* a gold ring (your choice): its name is gold too */
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-color-tabs .pf-tab.pf-tab-on.pf-tab-w>span:last-child{color:#f2eee8!important}
 .pf-app-root .pf-skin .pf-color-tabs .pf-tn-b .pf-sk-ring{background:transparent!important}
+.pf-skin .pf-sk-ring:not(.pf-tn-ring){display:flex!important;align-items:center;justify-content:center}.pf-skin .pf-sk-ring:not(.pf-tn-ring) i{width:32%!important;height:32%!important;flex:none;border:0!important;background:#15111d!important}   /* a calm wheel with a small dark centre, as A2's Palette icon (17 Dec 2026) */
 .pf-app-root .pf-skin .pf-color-tabs .pf-tn-b .pf-sk-ring i{display:flex!important;align-items:center;justify-content:center;background:#2a2536;border:1px solid rgba(242,238,232,.18)!important;color:#f0c040}
 .pf-app-root .pf-skin .pf-color-tabs .pf-tn-b.on .pf-sk-ring{border-color:#f0c040!important}
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-color-tabs .pf-tn-b.on>span:last-child{color:#e9c25a!important;font-weight:700!important}
@@ -3872,6 +3882,11 @@ body.pf-bub .pf-pnl-head{display:none!important}
 body.pf-bub .pf-app-root .pf-strip-grid.pf-tray{top:auto!important;bottom:var(--bub-b,180px)!important;background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0!important;max-height:none!important;overflow:visible!important;padding:0 6px!important;z-index:10007!important;animation:pfBubFade .25s ease both}
 body.pf-bub-who .pf-app-root .pf-tray .pf-colors-inner,body.pf-bub-who .pf-app-root .pf-tray .pf-tn-hold,body.pf-bub-pal .pf-app-root .pf-tray .pf-styles-inner{display:none!important}
 body.pf-bub .pf-app-root .pf-tray .pf-who-l{display:none!important}
+body.pf-bub-pal .pf-app-root .pf-strip-grid.pf-tray .pf-color-tabs .pf-tab{width:78px!important;gap:4px!important}
+body.pf-bub-pal .pf-app-root .pf-strip-grid.pf-tray .pf-color-tabs .pf-tab .pf-sk-ring{width:48px!important;height:48px!important;border:0!important;outline:0;box-shadow:0 0 0 2px rgba(10,8,16,.35),0 3px 14px rgba(0,0,0,.55)!important;display:flex!important;align-items:center;justify-content:center}
+body.pf-bub-pal .pf-app-root .pf-strip-grid.pf-tray .pf-color-tabs .pf-tab:not(.pf-tn-b) .pf-sk-ring i{width:30%!important;height:30%!important;inset:auto!important;position:static!important;border-radius:50%!important;background:#15111d!important;border:0!important;box-shadow:none!important}
+body.pf-bub-pal .pf-app-root .pf-strip-grid.pf-tray .pf-color-tabs .pf-tn-b .pf-sk-ring i{width:100%!important;height:100%!important;background:rgba(22,18,30,.55)!important}
+body.pf-bub-pal .pf-app-root .pf-strip-grid.pf-tray .pf-color-tabs .pf-tab.pf-tab-on .pf-sk-ring,body.pf-bub-pal .pf-app-root .pf-strip-grid.pf-tray .pf-color-tabs .pf-tn-b.on .pf-sk-ring{outline:2.5px solid #e8c36a!important;outline-offset:2px}
 body.pf-bub .pf-app-root .pf-tray .pf-inspired-row{justify-content:center!important;height:auto!important;margin-bottom:6px}
 body.pf-bub .pf-app-root .pf-tray .pf-sx-hint,body.pf-bub .pf-app-root .pf-strip-grid.pf-tray .pf-color-tabs .pf-tab>span:last-child{text-shadow:0 0 4px #000,0 1px 2px #000;color:#fff!important}
 body.pf-bub .pf-app-root .pf-strip-grid.pf-tray .pf-inspired-row .pf-tray-seg{background:none!important;border:0!important;box-shadow:none!important;gap:22px!important;padding:0!important}
@@ -3883,7 +3898,11 @@ body.pf-bub .pf-app-root .pf-strip-grid.pf-tray .pf-inspired-row .pf-tray-seg>bu
 body.pf-bub .pf-app-root .pf-strip-grid.pf-tray .pf-inspired-row .pf-tray-seg>button.cur,body.pf-bub .pf-app-root .pf-strip-grid.pf-tray .pf-inspired-row .pf-tray-seg>button[aria-pressed="true"]{color:#f3d58a!important}
 body.pf-bub .pf-app-root .pf-strip-grid.pf-tray .pf-inspired-row .pf-tray-seg .pf-tg-ck{display:none!important}
 body.pf-bub .pf-app-root .pf-strip-grid.pf-tray .pf-inspired-row .pf-tray-seg .pf-seg-lk{position:absolute;right:12px;top:-4px;margin:0}
-body.pf-bub .pf-app-root .pf-strip-grid.pf-tray .pf-art-grid{--pw:58px!important;padding:6px 10px 4px!important;gap:12px!important}
+body.pf-bub .pf-app-root .pf-strip-grid.pf-tray .pf-art-grid{--pw:50px!important;--d:50px!important;padding:0!important;gap:0!important;overflow:visible!important;height:0!important;min-height:0!important}
+body.pf-bub .pf-sig-st{display:none}
+body.pf-bub .pf-app-root .pf-strip-grid.pf-tray .pf-art-grid .pf-artist>span:not(.pf-sk-face):last-child,body.pf-bub .pf-app-root .pf-strip-grid.pf-tray .pf-art-grid .pf-artist{text-transform:none!important;letter-spacing:0!important}
+body.pf-bub .pf-app-root .pf-strip-grid.pf-tray .pf-art-grid>*{width:78px!important;flex:none!important;transition:opacity .2s ease}
+body.pf-bub .pf-app-root .pf-strip-grid.pf-tray .pf-art-grid .pf-try-mk{width:50px!important;height:50px!important;border-radius:50%!important;background:rgba(22,18,30,.55)!important;justify-content:center!important;font-size:9px!important}
 body.pf-bub .pf-app-root .pf-strip-grid.pf-tray .pf-art-grid .pf-artist{height:calc(var(--pw) + 22px)!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;clip-path:none!important;overflow:visible!important;align-items:flex-end!important;justify-content:center!important}
 body.pf-bub .pf-app-root .pf-strip-grid.pf-tray .pf-art-grid .pf-artist .pf-sk-face{inset:0 auto auto 0!important;width:var(--pw)!important;height:var(--pw)!important;border-radius:50%!important;box-shadow:0 0 0 2px rgba(10,8,16,.35),0 3px 14px rgba(0,0,0,.55)}
 body.pf-bub .pf-app-root .pf-strip-grid.pf-tray .pf-art-grid .pf-artist::after{display:none!important}
@@ -8123,8 +8142,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   // ✦ of a song stands inside the Studio's Solo | Fusion switch when that switch shows (one control: who paints)
   const _psigOk = ()=> !cockpitEdit && !!songSig && !composeMode && !micActive && !moodContext && viewMode!=='image';
   const _psigIn = ()=> !!studioFs && (ensembleActive || proStatus==='free');
-  const _psigBtn = ()=> (<button onClick={_toggleSig} disabled={!chords.length} className="pf-sig" title={_sigT('tip')} aria-label={_sigT('label')} aria-pressed={sigActive} style={{position:'absolute',left:0,top:'50%',transform:'translateY(-50%)',padding:'2px 9px',borderRadius:11,fontSize:(.42*effScale)+'rem',fontFamily:'inherit',letterSpacing:'.08em',textTransform:'uppercase',cursor:chords.length?'pointer':'default',opacity:chords.length?1:0.35,whiteSpace:'nowrap',transition:'color .18s, background .18s, border-color .18s, opacity .18s',background:sigActive?'linear-gradient(180deg,#f0d78a,#c9a84c)':'transparent',border:'1px solid '+(sigActive?'rgba(240,215,138,.9)':'rgba(201,168,76,.4)'),color:sigActive?'#1a1408':'rgba(201,168,76,.8)',fontWeight:sigActive?700:500}}>✦ {_sigT('label')}</button>);
-  const _isigBtn = (side)=> (<button onClick={_toggleImgSig} disabled={!chords.length} className="pf-sig" title={_sigT('tipImg')} aria-label={_sigT('label')} aria-pressed={imgSigActive} style={{position:'absolute',[side]:0,top:'50%',transform:'translateY(-50%)',padding:'2px 9px',borderRadius:11,fontSize:(.42*effScale)+'rem',fontFamily:'inherit',letterSpacing:'.08em',textTransform:'uppercase',cursor:chords.length?'pointer':'default',opacity:chords.length?1:0.35,whiteSpace:'nowrap',transition:'color .18s, background .18s, border-color .18s, opacity .18s',background:imgSigActive?'linear-gradient(180deg,#f0d78a,#c9a84c)':'transparent',border:'1px solid '+(imgSigActive?'rgba(240,215,138,.9)':'rgba(201,168,76,.4)'),color:imgSigActive?'#1a1408':'rgba(201,168,76,.8)',fontWeight:imgSigActive?700:500}}>✦ {_sigT('label')}</button>);
+  const _psigBtn = ()=> (<button onClick={_toggleSig} disabled={!chords.length} className="pf-sig" title={_sigT('tip')} aria-label={_sigT('label')} aria-pressed={sigActive} style={{position:'absolute',left:0,top:'50%',transform:'translateY(-50%)',padding:'2px 9px',borderRadius:11,fontSize:(.42*effScale)+'rem',fontFamily:'inherit',letterSpacing:'.08em',textTransform:'uppercase',cursor:chords.length?'pointer':'default',opacity:chords.length?1:0.35,whiteSpace:'nowrap',transition:'color .18s, background .18s, border-color .18s, opacity .18s',background:sigActive?'linear-gradient(180deg,#f0d78a,#c9a84c)':'transparent',border:'1px solid '+(sigActive?'rgba(240,215,138,.9)':'rgba(201,168,76,.4)'),color:sigActive?'#1a1408':'rgba(201,168,76,.8)',fontWeight:sigActive?700:500}}><span className="pf-sig-st">✦ </span>{_sigT('label')}</button>);
+  const _isigBtn = (side)=> (<button onClick={_toggleImgSig} disabled={!chords.length} className="pf-sig" title={_sigT('tipImg')} aria-label={_sigT('label')} aria-pressed={imgSigActive} style={{position:'absolute',[side]:0,top:'50%',transform:'translateY(-50%)',padding:'2px 9px',borderRadius:11,fontSize:(.42*effScale)+'rem',fontFamily:'inherit',letterSpacing:'.08em',textTransform:'uppercase',cursor:chords.length?'pointer':'default',opacity:chords.length?1:0.35,whiteSpace:'nowrap',transition:'color .18s, background .18s, border-color .18s, opacity .18s',background:imgSigActive?'linear-gradient(180deg,#f0d78a,#c9a84c)':'transparent',border:'1px solid '+(imgSigActive?'rgba(240,215,138,.9)':'rgba(201,168,76,.4)'),color:imgSigActive?'#1a1408':'rgba(201,168,76,.8)',fontWeight:imgSigActive?700:500}}><span className="pf-sig-st">✦ </span>{_sigT('label')}</button>);
   useEffect(()=>{
     if(!imgSigActive) return;
     const s = imgSigRef.current;
@@ -17790,8 +17809,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       else for(let pc=0; pc<12; pc++){ const c=colorPreview(m,pc); cols.push('rgb('+c[0]+','+c[1]+','+c[2]+')'); }
     }catch(_){}
     if(cols.length<2) cols = ['#6a6478','#2a2636'];
-    const _st = 360/cols.length;
-    return 'conic-gradient('+cols.map((c,i)=>c+' '+(i*_st)+'deg '+((i+1)*_st)+'deg').join(',')+')';
+    // soft (17 Dec 2026, his word: the hard slices were "too colourful, disrupting" — like the Palette icon of his A2 pick): the same twelve colours, blended
+    return 'conic-gradient('+cols.concat([cols[0]]).join(',')+')';
   };
   const _skinRing = (m)=>(<span className="pf-sk-ring" aria-hidden="true" style={{background:_palWheelBg(m)}}><i/></span>);
   // a painter's face: the song painted by them, a soft colour while it is being made
@@ -18519,6 +18538,44 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   const sndHold = useRef(null);
   useEffect(()=>{ if(stBub && !_bubOk){ setStBub(null); if(stBub==='who' || stBub==='pal'){ setStripOpen(false); setStChg(null); } } },[stBub, _bubOk]);
   useEffect(()=>{ const tr = stBub==='who' || stBub==='pal'; if(!tr){ bubTrayRef.current=false; return; } if(stripOpen) bubTrayRef.current=true; else if(bubTrayRef.current){ bubTrayRef.current=false; setStBub(null); } },[stBub, stripOpen]);   // the tray shut (a tap on the painting, a pull down): the bubbles go too
+  // Palette: its six discs (the palettes and Tone) stand in the same arc as every other bubble (17 Dec 2026, his word: "they fit") — the tray's own
+  // buttons, moved into place, so a tap and a hold work as ever
+  useEffect(()=>{ if(stBub!=='pal') return; let raf=0, dead=false;
+    const place=()=>{ if(dead) return; const tr=trayRef.current; const bs=tr ? [...tr.querySelectorAll('.pf-color-tabs > button')] : []; if(!bs.length){ raf=requestAnimationFrame(place); return; }
+      const m=document.querySelector('.pf-st-meta.pf-st-tt'), r=m && m.getBoundingClientRect(), H=window.innerHeight, W=window.innerWidth, cy=((r && r.top>80) ? r.top : H-110)-14, cx=W/2, k=Math.min(1, W/390), n=bs.length;
+      bs.forEach((b,i)=>{ const a=(n>1 ? 205+(335-205)*i/(n-1) : 270)*Math.PI/180; _pfBubPut(b, cx+165*k*Math.cos(a), cy+165*Math.sin(a));
+        // its colours, softened (his word: like A2's Palette icon — each its own colours, but calm): the hard twelve slices become one smooth wheel
+        const rg=b.querySelector('.pf-sk-ring'); if(rg && !rg.dataset.bubSoft){ const bi=rg.style.backgroundImage||getComputedStyle(rg).backgroundImage||''; const cs=(bi.match(new RegExp('rgba?\\x28[^\\x29]*\\x29','g'))||[]).filter((c,j,a)=>j===0 || c!==a[j-1]); if(cs.length>2){ rg.dataset.bubSoft=rg.style.backgroundImage||'-'; rg.style.backgroundImage='conic-gradient('+cs.concat([cs[0]]).join(',')+')'; } } }); };
+    place(); const t=setTimeout(place, 320);
+    return ()=>{ dead=true; cancelAnimationFrame(raf); clearTimeout(t); try{ _pfBubClr('.pf-color-tabs > button'); document.querySelectorAll('.pf-sk-ring[data-bub-soft]').forEach(r=>{ const o=r.dataset.bubSoft; delete r.dataset.bubSoft; r.style.backgroundImage = o==='-' ? '' : o; }); }catch(_){} };
+  },[stBub, trayEl, stripOpen, mode]);
+  // Painter (his C2 mockup, exactly): Signature · Solo · Fusion on a small arc, the painters on the big arc over them; a finger along the arc turns it
+  // as on the Platter (the painters glide along it, the one at the end fades) — a tap still picks, a hold still does what it did
+  const bubWhoOffRef = useRef(null);
+  useEffect(()=>{ if(stBub!=='who'){ bubWhoOffRef.current=null; return; } let raf=0, dead=false; const STEP=34, R=205, A0=206, A1=334;
+    const _pts=()=>{ const tr=trayRef.current; return tr ? [...tr.querySelectorAll('.pf-art-grid > *')] : []; };
+    const _clamp=(o,n)=>Math.min(270, Math.max(270-(n-1)*STEP, o));
+    const place=()=>{ if(dead) return; const tr=trayRef.current, pts=_pts(); if(!tr || !pts.length){ raf=requestAnimationFrame(place); return; }
+      const {cx,cy,k}=_pfBubGeo(), seg=[...tr.querySelectorAll('.pf-tray-seg > button')], ns=seg.length;
+      seg.forEach((b,i)=>{ const a=(ns>2 ? 240+60*i/(ns-1) : ns===2 ? 252+36*i : 270)*Math.PI/180; _pfBubPut(b, cx+118*k*Math.cos(a), cy-8+118*Math.sin(a)); });
+      if(bubWhoOffRef.current==null){ const on=pts.findIndex(e=>e.classList && e.classList.contains('pf-artist-on')); bubWhoOffRef.current=_clamp(270-Math.max(0,on)*STEP, pts.length); }
+      const off=bubWhoOffRef.current;
+      pts.forEach((b,i)=>{ const ang=off+i*STEP, out=ang<A0 ? A0-ang : ang>A1 ? ang-A1 : 0, op=Math.max(0, 1-out/18), a=ang*Math.PI/180; _pfBubPut(b, cx+R*k*Math.cos(a), cy+R*Math.sin(a), op); b.style.setProperty('pointer-events', op>0.5 ? 'auto' : 'none', 'important'); }); };
+    place(); const t=setTimeout(place, 320);
+    // the turn: a finger on a painter (or the arc) moved sideways
+    let st=null, moved=false, swallow=false;
+    const down=(e)=>{ const tg=e.target; if(!tg || !tg.closest || !tg.closest('.pf-art-grid')) return; const p=e.touches ? e.touches[0] : e; st={x:p.clientX, o:bubWhoOffRef.current||0}; moved=false; };
+    const move=(e)=>{ if(!st) return; const p=e.touches ? e.touches[0] : e; const dx=p.clientX-st.x; if(!moved && Math.abs(dx)<7) return; moved=true; try{ if(e.cancelable) e.preventDefault(); }catch(_){}
+      const {k}=_pfBubGeo(); bubWhoOffRef.current=_clamp(st.o + dx/(R*k)*180/Math.PI, _pts().length); place(); };
+    const up=()=>{ if(st && moved) swallow=true; st=null; setTimeout(()=>{ swallow=false; }, 60); };
+    const clk=(e)=>{ if(swallow){ swallow=false; e.stopPropagation(); e.preventDefault(); } };
+    document.addEventListener('touchstart', down, {passive:true}); document.addEventListener('touchmove', move, {passive:false}); document.addEventListener('touchend', up); document.addEventListener('touchcancel', up);
+    document.addEventListener('mousedown', down); document.addEventListener('mousemove', move); document.addEventListener('mouseup', up); document.addEventListener('click', clk, true);
+    return ()=>{ dead=true; cancelAnimationFrame(raf); clearTimeout(t);
+      document.removeEventListener('touchstart', down); document.removeEventListener('touchmove', move); document.removeEventListener('touchend', up); document.removeEventListener('touchcancel', up);
+      document.removeEventListener('mousedown', down); document.removeEventListener('mousemove', move); document.removeEventListener('mouseup', up); document.removeEventListener('click', clk, true);
+      _pfBubClr('.pf-art-grid > *, .pf-tray-seg > button'); try{ document.querySelectorAll('.pf-art-grid > *').forEach(b=>b.style.removeProperty('pointer-events')); }catch(_){} };
+  },[stBub, trayEl, stripOpen, jamOn, crOn, style, effectiveStyle, sigActive, imgSigActive, viewMode]);
   useEffect(()=>{ const b=document.body; b.classList.toggle('pf-bub', !!stBub); b.classList.toggle('pf-bub-who', stBub==='who'); b.classList.toggle('pf-bub-pal', stBub==='pal'); return ()=>{ b.classList.remove('pf-bub','pf-bub-who','pf-bub-pal'); }; },[stBub]);
   // one level back (29 Nov 2026): a picker or the mood sheet opened from the panel remembers the tab it came from — its Cancel / ✕ opens
   // the panel on that tab again, not the bare painting. Opened from elsewhere (For You's circle), Cancel closes as before.
@@ -24023,7 +24080,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                 const n=items.length, two=n>6, a=two ? items.slice(0, Math.ceil(n/2)) : items, b=two ? items.slice(Math.ceil(n/2)) : [];
                 a.forEach((o,i)=>els.push(B(o, _pos(a.length,i,two?225:160,a.length>2?212:240,a.length>2?328:300), 48)));
                 b.forEach((o,i)=>els.push(B(o, _pos(b.length,i,138,b.length>2?218:242,b.length>2?322:298), 46)));
-                if(stBub==='who' || stBub==='pal'){ try{ document.body.style.setProperty('--bub-b', Math.max(120, _H-(cy-80))+'px'); }catch(_){} }
+                if(stBub==='who' || stBub==='pal'){ try{ document.body.style.setProperty('--bub-b', Math.max(120, _H-(cy-(stBub==='pal' ? 205 : 80)))+'px'); }catch(_){} }   // Palette: the arc is the palettes, its hint and Tone's surface above it
               }
               return createPortal(<>
                 <div className="pf-bub-dim" aria-hidden="true"/>
