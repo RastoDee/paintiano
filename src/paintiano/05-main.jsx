@@ -11794,6 +11794,9 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     // Do NOT run the stopped-session cleanup below (it nulls the owner, drops
     // the draft, and resets colour/style) — that's for abandoned sessions only.
     if(composeMode){ clear(); return; }
+    // the Studio: a Compose painting whose keys were put away for a moment (a play, the panel, Vibe) is still Compose: Clear wipes the
+    // notes only and the keys come back — never the whole Studio from the start (his words, 17 Dec 2026)
+    if(studioClrRef.current && (draftOwnerRef.current==='compose' || composedModeRef.current) && !micPainting && !micListening && !micArmed){ stopAll(); clear(); draftOwnerRef.current='compose'; setComposeMode(true); setClearArmed(false); return; }
     // Armed MIC: mic stopped but user is still in MIC context. Clear discards
     // only the active preset's stash (the other preset's draft is preserved)
     // and stays in armed so the big REC button stays on the canvas.
