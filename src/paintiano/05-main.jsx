@@ -1604,23 +1604,24 @@ const GuideVisRows = ({rows, lang, M, rs})=>{ const out=[]; let tiles=[];
       <div style={{minWidth:0}}>{r.h && (<div style={{fontSize:14.5*rs,fontWeight:700,lineHeight:1.3}}>{pfIcons(r.h)}</div>)}<div style={{fontSize:13.5*rs,lineHeight:1.4,color:'rgba(242,238,232,.72)',marginTop:r.h?2:0}}>{pfIcons(r.x)}</div></div>
     </div>); });
   flush(); return (<>{out}</>); };
+// earthy (his pick 1, 17 Dec 2026): dark discs with a soft tint, light icons; the colour wheel stays a colour wheel
 const GUIDE_TOPIC = {
-  studio:{g:'linear-gradient(135deg,#4de3a0,#2f9fc9)', i:'studio'},
-  start:{g:'linear-gradient(135deg,#f0d78a,#c9a84c)', dk:1, i:'start'},
+  studio:{g:'radial-gradient(circle at 35% 30%, rgba(77,227,160,.34), rgba(47,159,201,.2) 60%, #15111d)', i:'studio'},
+  start:{g:'radial-gradient(circle at 35% 30%, rgba(240,215,138,.34), rgba(201,168,76,.2) 60%, #15111d)', i:'start'},
   colors:{g:'conic-gradient(from 0deg,#ff5a5a,#ffb03a,#f5e14a,#6fdc6a,#3fc7c9,#4c7dff,#a46bff,#ff5ab4,#ff5a5a)', i:'colors'},
-  style:{g:'linear-gradient(135deg,#cdb2ff,#8c5cff)', i:'style'},
-  music:{g:'linear-gradient(135deg,#7ab3ff,#3f7bff)', i:'music'},
-  tools:{g:'linear-gradient(135deg,#8fd6c8,#3fa7b3)', i:'tools'},
-  save:{g:'linear-gradient(135deg,#ff5f8f,#a86bff)', i:'save'},
-  pro:{g:'linear-gradient(135deg,#f0d78a,#b8892f)', dk:1, i:'pro'},
-  book:{g:'linear-gradient(135deg,#ffb08a,#ff7a3d)', i:'book'},
-  battle:{g:'linear-gradient(135deg,#ff9a62,#e3415e)', i:'battle'},
-  concept:{g:'linear-gradient(135deg,#cdb2ff,#8c5cff)', i:'start'},
+  style:{g:'radial-gradient(circle at 35% 30%, rgba(205,178,255,.34), rgba(140,92,255,.2) 60%, #15111d)', i:'style'},
+  music:{g:'radial-gradient(circle at 35% 30%, rgba(122,179,255,.34), rgba(63,123,255,.2) 60%, #15111d)', i:'music'},
+  tools:{g:'radial-gradient(circle at 35% 30%, rgba(143,214,200,.34), rgba(63,167,179,.2) 60%, #15111d)', i:'tools'},
+  save:{g:'radial-gradient(circle at 35% 30%, rgba(255,95,143,.34), rgba(168,107,255,.2) 60%, #15111d)', i:'save'},
+  pro:{g:'radial-gradient(circle at 35% 30%, rgba(240,215,138,.34), rgba(184,137,47,.2) 60%, #15111d)', i:'pro'},
+  book:{g:'radial-gradient(circle at 35% 30%, rgba(255,176,138,.34), rgba(255,122,61,.2) 60%, #15111d)', i:'book'},
+  battle:{g:'radial-gradient(circle at 35% 30%, rgba(255,154,98,.34), rgba(227,65,94,.2) 60%, #15111d)', i:'battle'},
+  concept:{g:'radial-gradient(circle at 35% 30%, rgba(205,178,255,.34), rgba(140,92,255,.2) 60%, #15111d)', i:'start'},
   // the Studio Guide's four steps
-  tab0:{g:'linear-gradient(135deg,#f0d78a,#c9a84c)', dk:1, i:'start'},
-  tab1:{g:'linear-gradient(135deg,#7ab3ff,#3f7bff)', i:'music'},
-  tab2:{g:'linear-gradient(135deg,#cdb2ff,#8c5cff)', i:'style'},
-  tab3:{g:'linear-gradient(135deg,#ff5f8f,#a86bff)', i:'save'},
+  tab0:{g:'radial-gradient(circle at 35% 30%, rgba(240,215,138,.34), rgba(201,168,76,.2) 60%, #15111d)', i:'start'},
+  tab1:{g:'radial-gradient(circle at 35% 30%, rgba(122,179,255,.34), rgba(63,123,255,.2) 60%, #15111d)', i:'music'},
+  tab2:{g:'radial-gradient(circle at 35% 30%, rgba(205,178,255,.34), rgba(140,92,255,.2) 60%, #15111d)', i:'style'},
+  tab3:{g:'radial-gradient(circle at 35% 30%, rgba(255,95,143,.34), rgba(168,107,255,.2) 60%, #15111d)', i:'save'},
 };
 const GUIDE_HUB = ['start','colors','style','music','tools','save','pro','book'];
 // in the Studio Battle takes the Book's place (the Book is one level up, in the menu); its card also stays in the Studio's 30 seconds
@@ -2825,7 +2826,7 @@ function txStyle(token, opts={}){
   };
   const T = {
     primary:{ border:'none', color:'#08120c', fontWeight:700,
-      background:'linear-gradient(135deg,#5fd99a,#37a96b)', boxShadow:'0 5px 18px rgba(78,203,141,.4)' },
+      background:'radial-gradient(circle at 35% 30%, rgba(95,217,154,.34), rgba(55,169,107,.2) 60%, #15111d)', boxShadow:'0 5px 18px rgba(78,203,141,.4)' },
     neutral:{ border:'1px solid rgba(201,168,76,.28)', background:'rgba(255,255,255,.04)', color:'rgba(201,168,76,.85)' },
     active:{ border:'1px solid #e8c766', background:'rgba(201,168,76,.18)', color:'#e8c766', boxShadow:'0 3px 10px rgba(201,168,76,.22)' },
     pink:{ border:'1px solid rgba(232,85,122,.5)', background:'rgba(232,85,122,.14)', color:'#ff7a9c', fontWeight:700 },
@@ -2969,6 +2970,10 @@ const _pfBubPut = (b, x, y, op) => { try { const sp=(p,v)=>b.style.setProperty(p
     d = gi.width ? {x:x-(gi.left+gi.width/2), y:y-(gi.top+gi.height/2)} : null; b.style.removeProperty('transition'); if(!d) return; b._pfBubD=d; }
   sp('left',Math.round(x+d.x)+'px'); sp('top',Math.round(y+d.y)+'px'); } catch(_) {} };
 const _pfBubClr = (sel) => { try { document.querySelectorAll(sel).forEach(b=>{ _PF_BUB_P.forEach(p=>b.style.removeProperty(p)); b._pfBubD=null; }); } catch(_) {} };
+// Earthy controls (his pick 1, 17 Dec 2026: "zemité všade" — the controls stop shouting, the painting carries the colour): a control's
+// two colours become a dark disc with a soft tint of them, as the instruments already were. Paintings, palettes and pictures keep their colours.
+const _pfRgb = (c) => { c=String(c||'').trim(); const h=c.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i); if(h){ let x=h[1]; if(x.length===3) x=x.split('').map(v=>v+v).join(''); return [0,2,4].map(i=>parseInt(x.substr(i,2),16)).join(','); } const m=c.match(/\d+(\.\d+)?/g); return m ? m.slice(0,3).join(',') : '128,128,128'; };
+const _pfEarth = (g) => { const cs=String(g||'').match(/#[0-9a-f]{3,8}|rgba?\x28[^\x29]*\x29/gi)||[]; const a=cs[0]||'#888', b=cs[cs.length-1]||a; return 'radial-gradient(circle at 35% 30%, rgba('+_pfRgb(a)+',.34), rgba('+_pfRgb(b)+',.2) 60%, #15111d)'; };
 const _pfBubGeo = () => { const m=document.querySelector('.pf-st-meta.pf-st-tt'), r=m && m.getBoundingClientRect(), H=window.innerHeight, W=window.innerWidth; return {cy:((r && r.top>80) ? r.top : H-110)-14, cx:W/2, k:Math.min(1, W/390)}; };
 // the guard zone round the painters' and palettes' arcs (his word, 17 Dec 2026: turning the arc must not throw you out): a finger there turns or misses, never closes
 const _pfBubZone = (y) => { const {cy}=_pfBubGeo(); return y > cy-46-205-60 && y < cy+30; };
@@ -3130,7 +3135,7 @@ footer a{color:rgba(242,238,232,.5)!important}
 .plan{background:rgba(255,255,255,.035)!important;border:1px solid rgba(255,255,255,.1)!important;border-radius:18px!important;padding:16px!important;box-shadow:none!important;transform:none!important}
 .plan.pro{border-color:rgba(201,168,76,.45)!important}
 .plan.proai{border-color:rgba(205,178,255,.4)!important;background:rgba(140,92,255,.06)!important}
-.plan.proai[data-badge]::before{background:linear-gradient(135deg,#cdb2ff,#8c5cff)!important;color:#14091f!important;box-shadow:none!important;font-size:.6em!important;top:-9px!important;right:16px!important}
+.plan.proai[data-badge]::before{background:radial-gradient(circle at 35% 30%, rgba(205,178,255,.34), rgba(140,92,255,.2) 60%, #15111d)!important;color:#14091f!important;box-shadow:none!important;font-size:.6em!important;top:-9px!important;right:16px!important}
 .plan-name{font-family:inherit!important;font-size:1em!important;font-weight:700!important;color:#f2eee8!important;margin:0!important;letter-spacing:0!important}
 .plan-sub{font-family:inherit!important;font-style:normal!important;font-size:.78em!important;color:rgba(242,238,232,.5)!important;margin:2px 0 0!important}
 .plan-price{margin:6px 0 2px!important}
@@ -3146,7 +3151,7 @@ footer a{color:rgba(242,238,232,.5)!important}
 .plan.free .cta{display:none!important}
 .plan .cta{border-radius:999px!important;padding:13px 16px!important;font-size:.95em!important;font-weight:700!important;letter-spacing:0!important;text-transform:none!important;box-shadow:none!important;border:0!important}
 .plan.pro .cta{background:linear-gradient(135deg,#f0d78a,#c9a84c)!important;color:#1a1408!important}
-.plan.proai .cta{background:linear-gradient(135deg,#cdb2ff,#8c5cff)!important;color:#14091f!important}
+.plan.proai .cta{background:radial-gradient(circle at 35% 30%, rgba(205,178,255,.34), rgba(140,92,255,.2) 60%, #15111d)!important;color:#14091f!important}
 .cta-note{font-family:inherit!important;font-style:normal!important;font-size:.74em!important;color:rgba(242,238,232,.62)!important}
 `;
 // STUDIO SKIN — the look sheet in the Studio: palettes as colour rings, painters as round faces (this song painted
@@ -3203,7 +3208,7 @@ const STUDIO_SKIN_CSS = `
 .pf-app-root .pf-strip-grid.pf-tray .pf-inspired-row .pf-tray-tg .pf-tg-ck{display:none}
 .pf-app-root .pf-strip-grid.pf-tray .pf-inspired-row .pf-sig{color:rgba(240,215,138,.9)!important}
 .pf-app-root .pf-strip-grid.pf-tray .pf-inspired-row .pf-sig:disabled{opacity:.4!important}
-.pf-app-root .pf-strip-grid.pf-tray .pf-inspired-row .pf-sig[aria-pressed="true"]{background:linear-gradient(135deg,#f0d78a,#c9a24a)!important;color:#121018!important}
+.pf-app-root .pf-strip-grid.pf-tray .pf-inspired-row .pf-sig[aria-pressed="true"]{background:linear-gradient(135deg,rgba(240,215,138,.26),rgba(201,162,74,.16))!important;color:#f0d78a!important;border-color:rgba(240,215,138,.6)!important}   /* gold, but earthy, not shouting (his word, 17 Dec 2026) */
 .pf-app-root .pf-strip-grid.pf-tray .pf-inspired-row .pf-tray-tg:has(.pf-sig[aria-pressed="true"]) button.cur:not(.pf-sig){background:transparent!important;color:rgba(242,238,232,.62)!important}
 .pf-app-root .pf-strip-grid.pf-tray .pf-inspired-row>.pf-sig{order:0;height:30px!important;border:1px solid rgba(240,215,138,.45)!important}
 @media (max-height:620px){.pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist{height:calc(var(--pw) * 1.2)}}
@@ -3254,7 +3259,7 @@ const STUDIO_SKIN_CSS = `
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-color-tabs .pf-tn-b.on>span:last-child{color:#e9c25a!important;font-weight:700!important}
 .pf-st-tray .pf-st-bar{opacity:0!important;pointer-events:none!important;transition:opacity .2s}
 .pf-ai-pill{order:-1;position:relative;flex-shrink:0;border:1px solid rgba(169,127,245,.75);background:linear-gradient(135deg,rgba(120,70,200,.32),rgba(60,30,110,.28));color:#e4d2ff;font-family:inherit;font-size:calc(min(var(--pf-read-scale,1),1.2) * 10px);font-weight:700;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;border-radius:12px;padding:4px 10px;cursor:pointer;box-shadow:0 0 14px rgba(160,110,255,.35);-webkit-tap-highlight-color:transparent}
-.pf-ai-pill.on{background:linear-gradient(135deg,#c9a2ff,#7a3ff0);color:#fff;border-color:rgba(220,200,255,.95)}
+.pf-ai-pill.on{background:radial-gradient(circle at 35% 30%, rgba(201,162,255,.34), rgba(122,63,240,.2) 60%, #15111d);color:#fff;border-color:rgba(220,200,255,.95)}
 .pf-ai-pill:disabled{opacity:.5;cursor:default}
 .pf-ai-pro{margin-left:6px;font-size:.8em;letter-spacing:.06em;padding:1px 5px;border-radius:6px;background:rgba(228,178,255,.2);color:#f0dcff}
 .pf-app-root .pf-strip-grid.pf-tray.pf-paledit .pf-styles-inner{display:none!important}
@@ -3465,7 +3470,7 @@ const MINE_CSS = `
 .pf-mine-ren-box button:disabled{opacity:.4}
 .pf-mine-empty{max-width:420px;margin:48px auto 0;text-align:center;font-size:calc(var(--pf-read-scale,1) * 15px);line-height:1.55;color:rgba(240,215,138,.88)}
 .pf-mine-empty{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:22vh}
-.pf-mine-eh{width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,#ff8fb3,#ff4f86);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 30px rgba(255,79,134,.35)}
+.pf-mine-eh{width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 35% 30%, rgba(255,143,179,.34), rgba(255,79,134,.2) 60%, #15111d);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 30px rgba(255,79,134,.35)}
 .pf-mine-et{font-size:calc(var(--pf-read-scale,1) * 22px);font-weight:600;color:#f2eee8}
 .pf-mine-es{max-width:300px;color:rgba(242,238,232,.55);font-size:calc(var(--pf-read-scale,1) * 14px)}
 `;
@@ -3877,7 +3882,7 @@ html body .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid{--d
 .pf-mic-lvl{border-color:transparent;background:transparent;gap:3px;align-items:center;cursor:default}.pf-mic-lvl>i{display:block;width:4px;border-radius:2px;background:rgba(122,179,255,.9);transition:height .08s}
 .pf-mic-sb:active{transform:scale(.93)}.pf-mic-sb:disabled{cursor:default}
 .pf-mic-rec{position:relative;flex-shrink:0;width:88px;height:88px;padding:0;border-radius:50%;border:4px solid #fff;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent;box-shadow:0 0 0 7px rgba(255,77,100,.12),0 0 36px rgba(255,77,100,.3);transition:box-shadow .2s}
-.pf-mic-rec>span:not(.pf-hb-lbl){display:block;width:68px;height:68px;border-radius:50%;background:linear-gradient(135deg,#ff6a7f,#ff3d5e);transition:width .22s ease, height .22s ease, border-radius .22s ease}
+.pf-mic-rec>span:not(.pf-hb-lbl){display:block;width:68px;height:68px;border-radius:50%;background:radial-gradient(circle at 35% 30%, rgba(255,106,127,.34), rgba(255,61,94,.2) 60%, #15111d);transition:width .22s ease, height .22s ease, border-radius .22s ease}
 .pf-mic-rec.on{box-shadow:0 0 0 7px rgba(255,77,100,.2),0 0 46px rgba(255,77,100,.55)}
 .pf-mic-rec.on>span:not(.pf-hb-lbl){width:30px;height:30px;border-radius:9px}
 .pf-mic-mid{position:fixed;left:50%;transform:translate(-50%,-50%);z-index:10000;pointer-events:none;width:min(340px, calc(100vw - 48px));display:flex;flex-direction:column;align-items:center;text-align:center}
@@ -4089,7 +4094,7 @@ const STUDIO_SHEET_CSS = `
 .pf-pk-xm.back b{color:#f2eee8;font-weight:600}
 .pf-pk-pl{display:flex;align-items:center;gap:10px;min-width:0;min-height:58px;padding:8px 12px;border-radius:14px;border:1px solid rgba(242,238,232,.1);background:rgba(255,255,255,.04);font-family:inherit;color:#f2eee8;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s}
 .pf-pk-ic{flex:none;width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff}
-.pf-pk-ic.m{background:linear-gradient(135deg,#7ab3ff,#3f7bff)}.pf-pk-ic.i{background:linear-gradient(135deg,#ffb08a,#ff7a3d)}.pf-pk-ic.a{background:linear-gradient(135deg,#cdb2ff,#8c5cff)}.pf-pk-ic.h{background:linear-gradient(135deg,#ff9ec0,#ff5a8a)}
+.pf-pk-ic.m{background:radial-gradient(circle at 35% 30%, rgba(122,179,255,.34), rgba(63,123,255,.2) 60%, #15111d)}.pf-pk-ic.i{background:radial-gradient(circle at 35% 30%, rgba(255,176,138,.34), rgba(255,122,61,.2) 60%, #15111d)}.pf-pk-ic.a{background:radial-gradient(circle at 35% 30%, rgba(205,178,255,.34), rgba(140,92,255,.2) 60%, #15111d)}.pf-pk-ic.h{background:radial-gradient(circle at 35% 30%, rgba(255,158,192,.34), rgba(255,90,138,.2) 60%, #15111d)}
 .pf-pk-pl>span{display:block;min-width:0}
 .pf-pk-pl b{display:block;font-size:calc(var(--pf-read-scale,1) * 14px);font-weight:700;line-height:1.2}
 .pf-pk-pl small{display:block;margin-top:1px;font-size:calc(var(--pf-read-scale,1) * 11px);line-height:1.25;color:rgba(242,238,232,.6)}
@@ -4114,17 +4119,17 @@ const STUDIO_SHEET_CSS = `
 .pf-app-root .pf-st-sheet .pf-pt-ic>span:first-of-type>svg,.pf-app-root .pf-st-sheet .pf-sv>span:first-of-type>svg{position:absolute;left:14px;top:50%;margin-top:-22px;width:44px;height:44px;padding:12px;box-sizing:border-box;border-radius:50%;color:#1a1408;background:linear-gradient(135deg,#e2c477,#b8892f)}
 .pf-app-root .pf-st-sheet .pf-pt-smp>span:first-of-type>svg{background:linear-gradient(135deg,#f0d78a,#c9a84c);color:#1a1408}
 .pf-app-root .pf-st-sheet .pf-pt-file>span:first-of-type>svg{color:#fff}
-.pf-app-root .pf-st-sheet.pf-picker-music .pf-pt-file>span:first-of-type>svg{background:linear-gradient(135deg,#7ab3ff,#3f7bff)}
-.pf-app-root .pf-st-sheet.pf-picker-image .pf-pt-file>span:first-of-type>svg{background:linear-gradient(135deg,#ffb08a,#ff7a3d)}
-.pf-app-root .pf-st-sheet.pf-picker-mfi .pf-pt-file>span:first-of-type>svg{background:linear-gradient(135deg,#cdb2ff,#8c5cff)}
-.pf-app-root .pf-st-sheet .pf-pt-mine>span:first-of-type>svg{background:linear-gradient(135deg,#ff9ec0,#ff5a8a);color:#fff}
+.pf-app-root .pf-st-sheet.pf-picker-music .pf-pt-file>span:first-of-type>svg{background:radial-gradient(circle at 35% 30%, rgba(122,179,255,.34), rgba(63,123,255,.2) 60%, #15111d)}
+.pf-app-root .pf-st-sheet.pf-picker-image .pf-pt-file>span:first-of-type>svg{background:radial-gradient(circle at 35% 30%, rgba(255,176,138,.34), rgba(255,122,61,.2) 60%, #15111d)}
+.pf-app-root .pf-st-sheet.pf-picker-mfi .pf-pt-file>span:first-of-type>svg{background:radial-gradient(circle at 35% 30%, rgba(205,178,255,.34), rgba(140,92,255,.2) 60%, #15111d)}
+.pf-app-root .pf-st-sheet .pf-pt-mine>span:first-of-type>svg{background:radial-gradient(circle at 35% 30%, rgba(255,158,192,.34), rgba(255,90,138,.2) 60%, #15111d);color:#fff}
 .pf-app-root .pf-st-sheet .pf-pt-img{position:absolute;left:14px;top:50%;margin-top:-22px;width:44px;height:44px;border-radius:50%;background:#1b1728 center/cover no-repeat;border:1px solid rgba(242,238,232,.22);box-sizing:border-box}
-.pf-app-root .pf-st-sheet .pf-sv-sparkle>span:first-of-type>svg{background:linear-gradient(135deg,#4de3a0,#2f9fc9);color:#fff}
-.pf-app-root .pf-st-sheet .pf-sv-rec>span:first-of-type>svg{background:linear-gradient(135deg,#ff8a5c,#e0446a);color:#fff}
-.pf-app-root .pf-st-sheet .pf-sv-notes>span:first-of-type>svg{background:linear-gradient(135deg,#b49bff,#6a4fd8);color:#fff}
-.pf-app-root .pf-st-sheet .pf-sv-web>span:first-of-type>svg{background:linear-gradient(135deg,#7ab3ff,#3f7bff);color:#fff}
-.pf-app-root .pf-st-sheet .pf-sv-gallery>span:first-of-type>svg{background:linear-gradient(135deg,#cdb2ff,#8c5cff);color:#fff}
-.pf-app-root .pf-st-sheet .pf-sv-gallery2>span:first-of-type>svg{background:linear-gradient(135deg,#8fd6a4,#3fb37a);color:#fff}
+.pf-app-root .pf-st-sheet .pf-sv-sparkle>span:first-of-type>svg{background:radial-gradient(circle at 35% 30%, rgba(77,227,160,.34), rgba(47,159,201,.2) 60%, #15111d);color:#fff}
+.pf-app-root .pf-st-sheet .pf-sv-rec>span:first-of-type>svg{background:radial-gradient(circle at 35% 30%, rgba(255,138,92,.34), rgba(224,68,106,.2) 60%, #15111d);color:#fff}
+.pf-app-root .pf-st-sheet .pf-sv-notes>span:first-of-type>svg{background:radial-gradient(circle at 35% 30%, rgba(180,155,255,.34), rgba(106,79,216,.2) 60%, #15111d);color:#fff}
+.pf-app-root .pf-st-sheet .pf-sv-web>span:first-of-type>svg{background:radial-gradient(circle at 35% 30%, rgba(122,179,255,.34), rgba(63,123,255,.2) 60%, #15111d);color:#fff}
+.pf-app-root .pf-st-sheet .pf-sv-gallery>span:first-of-type>svg{background:radial-gradient(circle at 35% 30%, rgba(205,178,255,.34), rgba(140,92,255,.2) 60%, #15111d);color:#fff}
+.pf-app-root .pf-st-sheet .pf-sv-gallery2>span:first-of-type>svg{background:radial-gradient(circle at 35% 30%, rgba(143,214,164,.34), rgba(63,179,122,.2) 60%, #15111d);color:#fff}
 .pf-app-root .pf-st-sheet .pf-sv-paper{padding-top:14px!important}
 .pf-app-root .pf-st-sheet .pf-sv-paper>span:first-of-type>svg{top:12px;margin-top:0}
 .pf-app-root .pf-st-sheet .pf-sv-paper>span:first-of-type{min-height:22px}
@@ -4138,7 +4143,7 @@ const STUDIO_SHEET_CSS = `
 .pf-sm-x{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);right:max(16px,env(safe-area-inset-right,0px));height:36px;border:0;background:transparent;color:rgba(242,238,232,.62);font-family:inherit;font-size:calc(var(--pf-read-scale,1) * 14px);font-weight:600;letter-spacing:0;display:flex;align-items:center;justify-content:center;padding:0 2px;cursor:pointer}
 .pf-app-root .pf-st-mood input{height:54px!important;border-radius:27px!important;padding:0 60px 0 20px!important;background:rgba(255,255,255,.06)!important;border:1px solid rgba(242,238,232,.16)!important;font-size:16px!important;transition:border-color .2s, box-shadow .2s}
 .pf-app-root .pf-st-mood input:focus{border-color:rgba(190,140,255,.65)!important;box-shadow:0 0 0 4px rgba(150,100,255,.14)}
-.pf-sm-send{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:0;padding:0;display:flex;align-items:center;justify-content:center;color:#fff;background:linear-gradient(135deg,#b48bff,#7a3ff0);cursor:pointer;transition:opacity .2s}
+.pf-sm-send{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:0;padding:0;display:flex;align-items:center;justify-content:center;color:#fff;background:radial-gradient(circle at 35% 30%, rgba(180,139,255,.34), rgba(122,63,240,.2) 60%, #15111d);cursor:pointer;transition:opacity .2s}
 .pf-sm-send:disabled{opacity:.25;cursor:default}
 .pf-sm-send:not(:disabled){animation:pfSmGlow 1.8s ease-out infinite}
 @keyframes pfSmGlow{0%{box-shadow:0 0 0 0 rgba(150,100,255,.55)}100%{box-shadow:0 0 0 12px rgba(150,100,255,0)}}
@@ -4410,7 +4415,7 @@ const STUDIO_HOME_CSS = `
 .pf-sh-heart{position:absolute;left:50%;top:45%;z-index:4;font-size:64px;line-height:1;color:#ff4d7d;transform:translate(-50%,-50%);animation:pfShHeartPop .9s ease forwards;pointer-events:none;text-shadow:0 6px 24px rgba(255,60,120,.5)}
 @keyframes pfShHeartPop{0%{transform:translate(-50%,-50%) scale(.3);opacity:0}25%{transform:translate(-50%,-50%) scale(1.15);opacity:1}70%{opacity:1}100%{transform:translate(-50%,-60%) scale(1);opacity:0}}
 @keyframes pfShFloat{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-6px) rotate(-1.5deg)}}
-.pf-sh-chip{position:absolute;left:12px;top:12px;display:flex;align-items:center;gap:6px;padding:5px 12px 5px 6px;border-radius:12px;background:var(--g,linear-gradient(135deg,#7ab3ff,#3f7bff));border:2.5px solid #fff;box-shadow:0 6px 14px rgba(0,0,0,.35);color:#fff;font-size:calc(var(--pf-read-scale,1) * 12.5px);font-weight:800;letter-spacing:0;text-shadow:0 1px 0 rgba(0,0,0,.18);white-space:nowrap;max-width:calc(100% - 46px);box-sizing:border-box;rotate:-4deg;animation:pfShChipIn .45s cubic-bezier(.2,1.6,.4,1) both}   /* a sticker in the source's colours, like the draft stickers on the Change tiles */
+.pf-sh-chip{position:absolute;left:12px;top:12px;display:flex;align-items:center;gap:6px;padding:5px 12px 5px 6px;border-radius:12px;background:var(--g,radial-gradient(circle at 35% 30%, rgba(122,179,255,.34), rgba(63,123,255,.2) 60%, #15111d));border:2.5px solid #fff;box-shadow:0 6px 14px rgba(0,0,0,.35);color:#fff;font-size:calc(var(--pf-read-scale,1) * 12.5px);font-weight:800;letter-spacing:0;text-shadow:0 1px 0 rgba(0,0,0,.18);white-space:nowrap;max-width:calc(100% - 46px);box-sizing:border-box;rotate:-4deg;animation:pfShChipIn .45s cubic-bezier(.2,1.6,.4,1) both}   /* a sticker in the source's colours, like the draft stickers on the Change tiles */
 .pf-sh-chip-ic{width:22px;height:22px;border-radius:7px;background:rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .pf-sh-chip-t{overflow:hidden;text-overflow:ellipsis;min-width:0}
 @keyframes pfShChipIn{from{scale:.6;opacity:0}to{scale:1;opacity:1}}
@@ -21270,10 +21275,10 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
             const _go = (fn)=>()=>{ setNavMenuOpen(false); fn(); };
             const _cap = (x)=>{ x=String(x||''); return x.charAt(0).toLocaleUpperCase()+x.slice(1); };
             const tiles = [
-              {k:'favs', label:_stT('mine'), n:_fN, bg:'linear-gradient(135deg,#ff9ec0,#ff5a8a)', ic:_sv(<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>), off:_fOff, go:()=>{ if(_fOff){ setNavMenuOpen(false); return; } _mineOpen('all'); }},
+              {k:'favs', label:_stT('mine'), n:_fN, bg:'radial-gradient(circle at 35% 30%, rgba(255,158,192,.34), rgba(255,90,138,.2) 60%, #15111d)', ic:_sv(<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>), off:_fOff, go:()=>{ if(_fOff){ setNavMenuOpen(false); return; } _mineOpen('all'); }},
               {k:'guide', label:t('guide'), bg:'linear-gradient(135deg,#f0d78a,#c9a84c)', dk:1, ic:(<span style={{fontSize:22,fontWeight:700,lineHeight:1}}>?</span>), go:_go(()=>{ setGuideReturnCardId(null); setShowGuide(true); })},
-              {k:'concept', label:t('concept'), bg:'linear-gradient(135deg,#cdb2ff,#8c5cff)', ic:(<span style={{fontFamily:"'Cormorant Garamond',Georgia,serif",fontSize:28,lineHeight:1}}>φ</span>), go:_go(()=>setShowAbout(true))},
-              {k:'book', label:ts('gcat_book','Book'), bg:'linear-gradient(135deg,#ffb08a,#ff7a3d)', ic:_sv(<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14zM20 17v4H6.5A2.5 2.5 0 0 1 4 18.5"/>), go:_go(()=>setShowBook(true))},
+              {k:'concept', label:t('concept'), bg:'radial-gradient(circle at 35% 30%, rgba(205,178,255,.34), rgba(140,92,255,.2) 60%, #15111d)', ic:(<span style={{fontFamily:"'Cormorant Garamond',Georgia,serif",fontSize:28,lineHeight:1}}>φ</span>), go:_go(()=>setShowAbout(true))},
+              {k:'book', label:ts('gcat_book','Book'), bg:'radial-gradient(circle at 35% 30%, rgba(255,176,138,.34), rgba(255,122,61,.2) 60%, #15111d)', ic:_sv(<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14zM20 17v4H6.5A2.5 2.5 0 0 1 4 18.5"/>), go:_go(()=>setShowBook(true))},
             ];
             // On an AI pass the row tells its end date and opens the further year; a pass that has ended says so.
             const _pro = !isPro ? {t:'Paintiano Pro', s:_stT('proSub')}
@@ -21315,16 +21320,16 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                     </button>)}
                   <div style={{borderRadius:18,background:'rgba(255,255,255,.045)',border:'1px solid rgba(255,255,255,.07)',overflow:'hidden'}}>
                     <button type="button" role="menuitem" onClick={_go(()=>setLangOpen(true))} style={_row}>
-                      {_ri('linear-gradient(135deg,#9ad2ff,#3f7bff)', _sv(<><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></>, 17))}
+                      {_ri('radial-gradient(circle at 35% 30%, rgba(154,210,255,.34), rgba(63,123,255,.2) 60%, #15111d)', _sv(<><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></>, 17))}
                       <span style={{flex:1,fontSize:'calc(var(--pf-read-scale,1) * 14.5px)',fontWeight:600}}>{_stT('lang')}</span>
                       <span style={{fontSize:'calc(var(--pf-read-scale,1) * 12.5px)',color:'rgba(242,238,232,.55)',fontWeight:600}}>{_lc}</span>{_chev}
                     </button>
                     <button type="button" role="menuitem" onClick={_go(()=>{ setSetupReturnTo(null); setShowSetupModal(true); })} style={{..._row,borderTop:'1px solid rgba(255,255,255,.07)'}}>
-                      {_ri('linear-gradient(135deg,#8fd6a4,#3fb37a)', _sv(<><circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/><path d="M12 2a10 10 0 0 0 0 20c.9 0 1.6-.7 1.6-1.6 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H16a6 6 0 0 0 6-6c0-4.9-4.5-8.6-10-8.6z"/></>, 17))}
+                      {_ri('radial-gradient(circle at 35% 30%, rgba(143,214,164,.34), rgba(63,179,122,.2) 60%, #15111d)', _sv(<><circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/><path d="M12 2a10 10 0 0 0 0 20c.9 0 1.6-.7 1.6-1.6 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H16a6 6 0 0 0 6-6c0-4.9-4.5-8.6-10-8.6z"/></>, 17))}
                       <span style={{flex:1,fontSize:'calc(var(--pf-read-scale,1) * 14.5px)',fontWeight:600}}>{ts('setupPickerLabel','Settings')}</span>{_chev}
                     </button>
                     <div style={{..._row,cursor:'default',borderTop:'1px solid rgba(255,255,255,.07)'}}>
-                      {_ri('linear-gradient(135deg,#8fd6c8,#3fa7b3)', (<span style={{fontSize:14,fontWeight:700,fontFamily:"'Cormorant Garamond',Georgia,serif"}}>Aa</span>))}
+                      {_ri('radial-gradient(circle at 35% 30%, rgba(143,214,200,.34), rgba(63,167,179,.2) 60%, #15111d)', (<span style={{fontSize:14,fontWeight:700,fontFamily:"'Cormorant Garamond',Georgia,serif"}}>Aa</span>))}
                       <span style={{flex:1,fontSize:'calc(var(--pf-read-scale,1) * 14.5px)',fontWeight:600}}>{_cap(t('fsLabel'))}</span>
                       <span role="group" aria-label={t('fsLabel')} style={{display:'flex',gap:3,padding:3,borderRadius:16,background:'rgba(255,255,255,.07)'}}>
                         {[[1,12],[1.25,15],[1.5,18]].map(([v,z])=>{ const on=readScale===v; return (
@@ -21392,15 +21397,15 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                 </>) : (<>
                   <div className="pf-hid-card">
                     {_sw(addrChip, _hidChip, '#', 'linear-gradient(135deg,#f0d78a,#c9a84c)', _stT('hidChip'), _stT('hidChipS'))}
-                    {_sw(posterMaker, _hidPost, '⬇', 'linear-gradient(135deg,#f3b07a,#d2763f)', _stT('hidPost'), _stT('hidPostS'))}
+                    {_sw(posterMaker, _hidPost, '⬇', 'radial-gradient(circle at 35% 30%, rgba(243,176,122,.34), rgba(210,118,63,.2) 60%, #15111d)', _stT('hidPost'), _stT('hidPostS'))}
                     <div className="pf-hid-r" data-k="hidStep" style={{cursor:'default'}}>   {/* the step, by hand — for testing (the readiness starts again) */}
-                      <span className="pf-hid-ic" style={{background:'linear-gradient(135deg,#cdb2ff,#8c5cff)'}}>↗</span>
+                      <span className="pf-hid-ic" style={{background:'radial-gradient(circle at 35% 30%, rgba(205,178,255,.34), rgba(140,92,255,.2) 60%, #15111d)'}}>↗</span>
                       <span style={{flex:1,minWidth:0}}><b>{_stT('hidStep')+' · '+_stT('stp'+pfStepEff)}</b><small>{_stT('hidStepS')}</small>
                         <span style={{display:'flex',flexWrap:'wrap',gap:5,marginTop:7}}>{[0,1,2,3].map(n=>(<button key={n} type="button" onClick={()=>_stepPick(n)} style={{flex:'1 1 auto',minWidth:0,padding:'6px 7px',border:0,borderRadius:9,fontFamily:'inherit',fontSize:11.5,fontWeight:700,cursor:'pointer',whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis',background:pfStepEff===n?'linear-gradient(135deg,#f0d78a,#c9a84c)':'rgba(255,255,255,.1)',color:pfStepEff===n?'#1a1408':'rgba(242,238,232,.8)'}}>{_stT('stp'+n)}</button>))}</span></span></div>
                     <div className="pf-hid-r" data-k="hidBtl3" style={{cursor:'default',boxSizing:'border-box'}}>   {/* where Battle's switch stands; it is switched only in the Battle web app (battle.paintiano.app) */}
                       <span className="pf-hid-ic" style={{background:'linear-gradient(135deg,#f2d27a,#c9a84c)'}}>⚔</span>
                       <span style={{flex:1,minWidth:0}}><b>{_stT('hidBtl')}{btlMode ? ' · '+btlMode.toUpperCase() : ''}</b><small>{(btlMode==='on' ? 'paintiano.app + dev + iOS/Android' : btlMode==='web' ? 'paintiano.app + dev' : btlMode==='test' ? 'dev + TestFlight' : btlMode==='off' ? '—' : '…')+' · '+_stT('hidBtlS')}</small></span></div>
-                    <div className="pf-hid-r" style={{cursor:'default'}}><span className="pf-hid-ic" style={{background:'linear-gradient(135deg,#9be0b8,#3fa97a)'}}>⤢</span><span style={{flex:1,minWidth:0}}><b>{_stT('hidExp')}</b><small>{_stT('hidExpS')}</small></span><span aria-hidden="true" style={{flex:'none',width:46,textAlign:'center',color:'#e2c477',fontSize:18,fontWeight:700}}>✓</span></div>
+                    <div className="pf-hid-r" style={{cursor:'default'}}><span className="pf-hid-ic" style={{background:'radial-gradient(circle at 35% 30%, rgba(155,224,184,.34), rgba(63,169,122,.2) 60%, #15111d)'}}>⤢</span><span style={{flex:1,minWidth:0}}><b>{_stT('hidExp')}</b><small>{_stT('hidExpS')}</small></span><span aria-hidden="true" style={{flex:'none',width:46,textAlign:'center',color:'#e2c477',fontSize:18,fontWeight:700}}>✓</span></div>
                   </div>
                   <button type="button" className="pf-hid-lock" onClick={_hidLock}>{_stT('hidLock')}</button>
                 </>)}
@@ -21634,7 +21639,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         const _shOk = !!f && !favBad && !isImgFav;
         const _sv = (d)=>(<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{d}</svg>);
         const rows = [
-          {k:'pic', bg:'linear-gradient(135deg,#4de3a0,#2f9fc9)', ic:_sv(<><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><circle cx="12" cy="10" r="2.5"/><path d="M8 18l3-3 2 2 3-3"/></>), go:()=>{ setStFavShare(false); _favStory(); }},
+          {k:'pic', bg:'radial-gradient(circle at 35% 30%, rgba(77,227,160,.34), rgba(47,159,201,.2) 60%, #15111d)', ic:_sv(<><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><circle cx="12" cy="10" r="2.5"/><path d="M8 18l3-3 2 2 3-3"/></>), go:()=>{ setStFavShare(false); _favStory(); }},
           {k:'sav', bg:'linear-gradient(135deg,#e2c477,#b8892f)', ic:_sv(<><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V17"/></>), go:()=>{ setStFavShare(false); setShowSizePicker(true); }},
         ];
         return (
@@ -22036,13 +22041,13 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                   <div className="pf-chg-h">{_stT('chT')}</div>
                   {_stepAt(2) && (<>
                   <div className="pf-chg-tabs" role="tablist" style={{gridTemplateColumns:'repeat('+tabs.length+',minmax(0,1fr))'}}>
-                    {tabs.map(x=>(<button key={x.k} type="button" role="tab" aria-selected={tab===x.k} className={'pf-chg-tab'+(tab===x.k?' on':'')} onClick={()=>setStChg(x.k)}><span className="pf-chg-sw" style={{background:'linear-gradient(135deg,'+x.g+')'}}>{_sv(x.ic, 16)}</span>{(()=>{ const ds=tab!==x.k ? _dks(rows[x.k]) : []; return ds.length ? (<>{_stkFan(ds, x.g)}<b>{x.l}</b><span className="pf-chg-cont" style={{'--stk':_stkC(x.g)}}><svg width="8" height="9" viewBox="0 0 9 10" aria-hidden="true"><path d="M1 1v8l7-4z" fill="currentColor"/></svg>{_stT('chgGo')}</span></>) : (<><b>{x.l}</b><small>{x.s}</small></>); })()}</button>))}
+                    {tabs.map(x=>(<button key={x.k} type="button" role="tab" aria-selected={tab===x.k} className={'pf-chg-tab'+(tab===x.k?' on':'')} onClick={()=>setStChg(x.k)}><span className="pf-chg-sw" style={{background:_pfEarth(x.g)}}>{_sv(x.ic, 16)}</span>{(()=>{ const ds=tab!==x.k ? _dks(rows[x.k]) : []; return ds.length ? (<>{_stkFan(ds, x.g)}<b>{x.l}</b><span className="pf-chg-cont" style={{'--stk':_stkC(x.g)}}><svg width="8" height="9" viewBox="0 0 9 10" aria-hidden="true"><path d="M1 1v8l7-4z" fill="currentColor"/></svg>{_stT('chgGo')}</span></>) : (<><b>{x.l}</b><small>{x.s}</small></>); })()}</button>))}
                   </div>
                   </>)}
                   <div className="pf-chg-rows" key={_stepAt(2) ? tab : 's1'}>
                     {(_stepAt(2) ? rows[tab] : [rows.music[0], rows.image[0], rows.music[2], rows.music[3]]).map(r=>(   /* Začni / Hraj sa: the four ways in, plain */
                       <button key={r.k} type="button" className="pf-chg-row" disabled={!r.ok} onClick={()=>{ if(r.ok){ if(!_stepAt(2)) _stepNote('src'); r.go(); } }}>
-                        <span className="pf-chg-ic" style={{background:'linear-gradient(135deg,'+r.g+')'}}>{r.ic}{r.dot && _stk(r.k, r.g)}</span>
+                        <span className="pf-chg-ic" style={{background:_pfEarth(r.g)}}>{r.ic}{r.dot && _stk(r.k, r.g)}</span>
                         <span className="pf-chg-tx"><b>{r.t}{r.lk && (<span className="pf-seg-lk" aria-hidden="true">🔒</span>)}</b>{r.s && (<small>{r.s}</small>)}</span>
                       </button>))}
                   </div>
@@ -22108,7 +22113,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                   (globalThis.__PAINT_MUSIC_DNA=null),setComposeMode(true);
                   setMicArmed(false);
                 } else setComposeMode(false);
-              }} disabled={!composeMode && (busy || micPainting || micListening)} title={composeMode?t('composing'):busy?t('stopRecFirst'):micPainting?t('stopSingFirst'):micListening?t('stopListenFirst'):hasComposeDraft?t('compose')+' · draft saved':t('compose')} style={{display:'flex',alignItems:'center',justifyContent:'center',gap:9,padding:isNotPhone?'40px 24px':14,height:isNotPhone?110:64,borderRadius:14,cursor:'pointer',fontFamily:'inherit',fontSize:(.78*effScale)+'rem',fontWeight:500,letterSpacing:0,color:composeMode||hasComposeDraft?'#eafff4':'rgba(120,200,160,.85)',background:(composeMode||hasComposeDraft)?'linear-gradient(135deg,#236b4f,#3a9b73)':'transparent',border:'1px solid '+((composeMode||hasComposeDraft)?'rgba(78,203,141,.65)':'rgba(78,203,141,.22)'),boxShadow:(composeMode||hasComposeDraft)?'0 0 0 1px rgba(78,203,141,.25), 0 4px 14px rgba(58,155,115,.25)':'none',opacity:(!composeMode&&(busy||micPainting||micListening))?.4:1,transition:'all .18s'}}>{(composeMode||hasComposeDraft)&&<span style={{width:7,height:7,borderRadius:'50%',background:'#4ecb8d',boxShadow:'0 0 6px #4ecb8d',flexShrink:0}}/>}<span className="pf-chip-icon" style={{display:'inline-flex',alignItems:'center',justifyContent:'center',width:'1.2rem',height:'1.2rem'}}><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1.5"/><line x1="9" y1="6" x2="9" y2="14"/><line x1="15" y1="6" x2="15" y2="14"/><line x1="6.5" y1="6" x2="6.5" y2="12"/><line x1="11.5" y1="6" x2="11.5" y2="12"/><line x1="17.5" y1="6" x2="17.5" y2="12"/></svg></span> {_sent(composeMode?t('composing'):t('compose'))}</button>
+              }} disabled={!composeMode && (busy || micPainting || micListening)} title={composeMode?t('composing'):busy?t('stopRecFirst'):micPainting?t('stopSingFirst'):micListening?t('stopListenFirst'):hasComposeDraft?t('compose')+' · draft saved':t('compose')} style={{display:'flex',alignItems:'center',justifyContent:'center',gap:9,padding:isNotPhone?'40px 24px':14,height:isNotPhone?110:64,borderRadius:14,cursor:'pointer',fontFamily:'inherit',fontSize:(.78*effScale)+'rem',fontWeight:500,letterSpacing:0,color:composeMode||hasComposeDraft?'#eafff4':'rgba(120,200,160,.85)',background:(composeMode||hasComposeDraft)?'radial-gradient(circle at 35% 30%, rgba(35,107,79,.34), rgba(58,155,115,.2) 60%, #15111d)':'transparent',border:'1px solid '+((composeMode||hasComposeDraft)?'rgba(78,203,141,.65)':'rgba(78,203,141,.22)'),boxShadow:(composeMode||hasComposeDraft)?'0 0 0 1px rgba(78,203,141,.25), 0 4px 14px rgba(58,155,115,.25)':'none',opacity:(!composeMode&&(busy||micPainting||micListening))?.4:1,transition:'all .18s'}}>{(composeMode||hasComposeDraft)&&<span style={{width:7,height:7,borderRadius:'50%',background:'#4ecb8d',boxShadow:'0 0 6px #4ecb8d',flexShrink:0}}/>}<span className="pf-chip-icon" style={{display:'inline-flex',alignItems:'center',justifyContent:'center',width:'1.2rem',height:'1.2rem'}}><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1.5"/><line x1="9" y1="6" x2="9" y2="14"/><line x1="15" y1="6" x2="15" y2="14"/><line x1="6.5" y1="6" x2="6.5" y2="12"/><line x1="11.5" y1="6" x2="11.5" y2="12"/><line x1="17.5" y1="6" x2="17.5" y2="12"/></svg></span> {_sent(composeMode?t('composing'):t('compose'))}</button>
               <button className="pf-mic" onClick={()=>{
                 if(busy && !micActive) return;
                 if(!micActive && composeMode) return;
@@ -22536,7 +22541,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                   }
                 });
               }
-            }} disabled={sourcePickerLocked} title={recording?t('stopRecFirst'):composeSource==='ai'?(t('morphAiUnavailable')||'Morph for AI generated mood unavailable'):!currentMood?t('pickMoodFirst'):t('morphInto')} style={{display:'inline-flex',alignItems:'center',gap:6,padding:'7px 14px',marginLeft:'auto',marginRight:isMobilePortrait?6:0,borderRadius:22,border:'none',cursor:sourcePickerLocked?'default':'pointer',fontFamily:'inherit',fontSize:(.55*effScale)+'rem',fontWeight:600,letterSpacing:'.1em',textTransform:'uppercase',color:'#fff',background:chords.length&&currentMood&&!sourcePickerLocked&&composeSource!=='ai'?'linear-gradient(135deg,#7c4df5,#a97ff5)':'rgba(124,77,245,.3)',opacity:chords.length&&currentMood&&!sourcePickerLocked&&composeSource!=='ai'?1:.55,transition:'all .18s'}}>{t('morph')}</button>
+            }} disabled={sourcePickerLocked} title={recording?t('stopRecFirst'):composeSource==='ai'?(t('morphAiUnavailable')||'Morph for AI generated mood unavailable'):!currentMood?t('pickMoodFirst'):t('morphInto')} style={{display:'inline-flex',alignItems:'center',gap:6,padding:'7px 14px',marginLeft:'auto',marginRight:isMobilePortrait?6:0,borderRadius:22,border:'none',cursor:sourcePickerLocked?'default':'pointer',fontFamily:'inherit',fontSize:(.55*effScale)+'rem',fontWeight:600,letterSpacing:'.1em',textTransform:'uppercase',color:'#fff',background:chords.length&&currentMood&&!sourcePickerLocked&&composeSource!=='ai'?'radial-gradient(circle at 35% 30%, rgba(124,77,245,.34), rgba(169,127,245,.2) 60%, #15111d)':'rgba(124,77,245,.3)',opacity:chords.length&&currentMood&&!sourcePickerLocked&&composeSource!=='ai'?1:.55,transition:'all .18s'}}>{t('morph')}</button>
           )}
           {!loadedSource && !composeMode && !micActive && moodContext && (
             moodFromImg ? (
@@ -23343,7 +23348,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
             return (<div style={{display:'flex',flexDirection:'column',alignItems:'center',gap:10,paddingTop:2}}>
               <button type="button" onClick={()=>{ if(_ref.current && !_ref.current.disabled){ setStripOpen(false); _ref.current.click(); } }} disabled={_dis}
                 style={{display:'flex',flexDirection:'column',alignItems:'center',gap:6,background:'none',border:0,padding:'4px 0 0',fontFamily:'inherit',color:'rgba(242,238,232,.92)',cursor:_dis?'default':'pointer',opacity:_dis?.45:1,WebkitTapHighlightColor:'transparent'}}>
-                <span style={{width:54,height:54,borderRadius:'50%',display:'flex',alignItems:'center',justifyContent:'center',color:'#fff',background:_img?'linear-gradient(135deg,#7ab3ff,#3f7bff)':'linear-gradient(135deg,#ffb08a,#ff5f8f)',boxShadow:_dis?'none':(_img?'0 0 22px rgba(90,150,255,.45)':'0 0 22px rgba(255,120,130,.45)')}}>
+                <span style={{width:54,height:54,borderRadius:'50%',display:'flex',alignItems:'center',justifyContent:'center',color:'#fff',background:_img?'radial-gradient(circle at 35% 30%, rgba(122,179,255,.34), rgba(63,123,255,.2) 60%, #15111d)':'radial-gradient(circle at 35% 30%, rgba(255,176,138,.34), rgba(255,95,143,.2) 60%, #15111d)',boxShadow:_dis?'none':(_img?'0 0 22px rgba(90,150,255,.45)':'0 0 22px rgba(255,120,130,.45)')}}>
                   {_img ? (<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>)
                     : (<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 15v-3a9 9 0 0 1 18 0v3"/><rect x="2.5" y="14" width="5" height="7" rx="2"/><rect x="16.5" y="14" width="5" height="7" rx="2"/></svg>)}
                 </span>
@@ -23368,7 +23373,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         const tone=msg ? (msg.tone==='ok' ? 'rgba(140,255,180,.9)' : msg.tone==='wait' ? 'rgba(201,168,76,.9)' : 'rgba(255,140,120,.95)') : null;
         return (<div role="status" style={{position:'fixed',left:0,right:0,bottom:0,zIndex:10012,padding:'0 max(12px, env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 14px) max(12px, env(safe-area-inset-left, 0px))',pointerEvents:'none'}}>
           <div style={{pointerEvents:'auto',maxWidth:460,margin:'0 auto',display:'flex',alignItems:'center',gap:12,padding:'12px 12px 12px 14px',background:'rgba(22,20,30,.96)',backdropFilter:'blur(14px)',WebkitBackdropFilter:'blur(14px)',border:'1px solid rgba(255,255,255,.09)',borderRadius:18,boxShadow:'0 18px 50px rgba(0,0,0,.6)'}}>
-            <span style={{width:42,height:42,borderRadius:'50%',flexShrink:0,display:'flex',alignItems:'center',justifyContent:'center',color:'#fff',background:isA ? 'linear-gradient(135deg,#ff8a7a,#e8475f)' : 'linear-gradient(135deg,#a98bff,#6f4bff)'}}><TxIcon n={isA ? 'rec' : 'notes'} s={18}/></span>
+            <span style={{width:42,height:42,borderRadius:'50%',flexShrink:0,display:'flex',alignItems:'center',justifyContent:'center',color:'#fff',background:isA ? 'radial-gradient(circle at 35% 30%, rgba(255,138,122,.34), rgba(232,71,95,.2) 60%, #15111d)' : 'radial-gradient(circle at 35% 30%, rgba(169,139,255,.34), rgba(111,75,255,.2) 60%, #15111d)'}}><TxIcon n={isA ? 'rec' : 'notes'} s={18}/></span>
             <span style={{flex:1,minWidth:0,display:'flex',flexDirection:'column',gap:2}}>
               {busy ? (<span style={{fontSize:14,fontWeight:600,color:'rgba(247,243,236,.95)',whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'}}>{msg ? msg.text : t('rendering')}</span>) : (()=>{
                 // the name before the extension can be changed — the file is saved under it (as in the Atelier's rows)
@@ -24109,7 +24114,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
               const _to=(k)=>{ if(k==='who' || k==='pal'){ setStBub(k); setStChg('paint'); return; } if(stBub==='who' || stBub==='pal'){ setStripOpen(false); setStChg(null); } setStBub(k); };
               const B=(o,p,s)=>(<button key={o.k} type="button" className={'pf-bub-b'+(o.on?' on':'')+(o.cls?' '+o.cls:'')} style={{left:p.left+'px', top:p.top+'px', '--s':(s||48)+'px'}} disabled={o.ok===false} aria-pressed={o.on===undefined ? undefined : !!o.on}
                 onClick={(e)=>{ e.stopPropagation(); if(o.ok!==false && o.go) o.go(); }} {...(o.ev||{})}><i style={o.bg ? {background:o.bg} : undefined}>{o.ic}{o.ck && (<b className="ck" aria-hidden="true">✓</b>)}{o.lk && (<em aria-hidden="true">🔒</em>)}{o.say && (<span className="say" role="status">{o.say}</span>)}</i><span>{o.l}</span></button>);
-              const _sw=(g, ic)=>(<b className="sw" style={{background:'linear-gradient(135deg,'+g+')'}}>{ic}</b>);
+              const _sw=(g, ic)=>(<b className="sw" style={{background:_pfEarth(g)}}>{ic}</b>);
               const _palIc=(<b className="pal" aria-hidden="true" style={{background:_palWheelBg(mode)}}/>);   // the palette that plays (his pick 1, 17 Dec 2026), as the Sound bubble shows its instrument
               const _sxC=_SX[_sxOn] || _SX.piano, _sxIc=(id)=>{ const c=_SX[id]; return (<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{c[2]}</svg>); };
               const _sxBg=(id)=>{ const c=_SX[id]; return 'radial-gradient(circle at 35% 30%,'+c[1]+'55,'+c[0]+'33 60%,#15111d)'; };
@@ -24120,7 +24125,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                 image:{k:'image', l:_tl('image'), ic:_sw(G.image, IC.image), go:()=>_to('image')},
                 who:{k:'who', l:_ensT(_img ? 'composers' : 'painters'),   /* bubble name: Painters (his pick 17 Dec 2026; Vibe is only the panel's tab) */ ic:((_who.length && (_img || skinThumbs[(jamOn && _jamStage().length>1 ? _jamStage()[0] : (effectiveStyle||shuffleStyle||style||'mosaic'))])) ? _who[0] : _sw(G.paint, IC.paint)), cls:'face', ok:_lookOk, go:()=>_to('who')},
                 pal:{k:'pal', l:_stT('bubPal'), ic:_palIc, ok:_lookOk, go:()=>_to('pal')},
-                sound:{k:'sound', l:_stT('sxT'), ic:_sxIc(_sxOn), bg:'linear-gradient(135deg,'+_sxC[1]+','+_sxC[0]+')', cls:'full', go:()=>_to('sound')},   // a full circle in the instrument's own colour (his pick 1, 17 Dec 2026)
+                sound:{k:'sound', l:_stT('sxT'), ic:_sxIc(_sxOn), bg:_pfEarth(_sxC[1]+','+_sxC[0]), cls:'full', go:()=>_to('sound')},   // a full circle in the instrument's own colour (his pick 1, 17 Dec 2026)
                 ai:{k:'ai', l:_stT('aiTab'), ic:(<span className="pf-ai-gl">{_stT('aiTab')}</span>), bg:'radial-gradient(circle at 35% 30%, rgba(255,154,216,.5), rgba(192,58,154,.3) 60%, rgb(21,17,29))', go:()=>_to('ai')},
                 more:{k:'more', l:_stT('pnlMore'), ic:_moreIc, go:()=>_to('more')},
                 hear:_pHero ? {k:'hear', l:_stT(_img ? 'shSee' : 'shHear'), ic:_sw(_pHero.g, _pHero.ic), go:()=>{ setStBub(null); _pHero.go(); }} : null,   // Hear image / See music: its own bubble once the piece has played to its end (his word, 17 Dec)
@@ -24170,7 +24175,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                 <div className="pf-chg-rows src">
                   {_r1.map(r=>(
                     <button key={r.k} type="button" className={'pf-chg-row'+(_pnl && r.p ? ' pic' : '')+((r.k==='mood'||r.k==='mfi') ? ' ai' : '')+(r.k===_cur ? ' on' : '')} style={_pnl && r.p ? {backgroundImage:'url(/guide/'+r.p+'.webp)'} : undefined} disabled={!r.ok} onClick={()=>{ if(r.ok){ _stepNote('src'); r.go(); } }}>
-                      <span className="pf-chg-ic" style={{background:'linear-gradient(135deg,'+r.g+')'}}>{r.ic}{_dr[r.k] && r.k!==_cur && _stk(r.k, r.g)}</span>
+                      <span className="pf-chg-ic" style={{background:_pfEarth(r.g)}}>{r.ic}{_dr[r.k] && r.k!==_cur && _stk(r.k, r.g)}</span>
                       <span className="pf-chg-tx"><b>{pfIcons(r.t)}</b>{(_pnl && r.p ? r.s2 : r.s) && (<small>{pfIcons(_pnl && r.p ? r.s2 : r.s)}</small>)}</span>
                     </button>))}
                 </div>
@@ -24182,7 +24187,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
               </div>
             </>); }
             const _pChips = [].concat(_pAct, _pTg.filter(r=>r.k!=='show'));   // Show is not a wheel by "Who paints" (15 Dec 2026, his "1"): it is in ⋯   // this painting: what it can do now — small chips on Look's head
-            const _bar = (acts)=>(<div className="pf-pnl-bar">{acts && _pChips.length>0 && (<div className="pf-pnl-acts">{_pChips.map(r=>(<button key={r.k} type="button" className={'pf-pnl-a'+(r.on?' on':'')} aria-pressed={r.on===undefined ? undefined : !!r.on} disabled={!r.ok} onClick={()=>{ if(r.ok) r.go(); }}><i style={{background:'linear-gradient(135deg,'+r.g+')'}}>{r.ic}</i>{pfIcons(r.t)}{r.lk && (<span className="pf-seg-lk" aria-hidden="true">🔒</span>)}</button>))}</div>)}{_ibs(false)}</div>);
+            const _bar = (acts)=>(<div className="pf-pnl-bar">{acts && _pChips.length>0 && (<div className="pf-pnl-acts">{_pChips.map(r=>(<button key={r.k} type="button" className={'pf-pnl-a'+(r.on?' on':'')} aria-pressed={r.on===undefined ? undefined : !!r.on} disabled={!r.ok} onClick={()=>{ if(r.ok) r.go(); }}><i style={{background:_pfEarth(r.g)}}>{r.ic}</i>{pfIcons(r.t)}{r.lk && (<span className="pf-seg-lk" aria-hidden="true">🔒</span>)}</button>))}</div>)}{_ibs(false)}</div>);
             const _wantTray = _pnl && stChg==='paint' && (_stHasArt || _live);
             if(_wantTray){ if(!(stripOpen && trayEl)) return null;   // a moment: the look tray is on its way
               return createPortal(<div className="pf-pnl-head" role="dialog" aria-label={_stT('chT')}>
@@ -24190,9 +24195,9 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                 <div className={'pf-chg-tabs four'+(tabs.length>4?' five':'')+(_pnl?' pf-pnl-tabs':'')} role="tablist">
                   {tabs.map(x=> x.k==='paint' ? (
                     // Painter — a tab like Music and Image (its faces show who paints now); under it: Look (the row of faces) and This painting
-                    <button key="paint" type="button" role="tab" aria-selected={stChg==='paint'} className={'pf-chg-tab'+(stChg==='paint'?' on':'')} onClick={()=>setStChg('paint')}><span className="pf-chg-sw" style={{background:'linear-gradient(135deg,'+G.paint+')',color:'#1a1408'}}>{IC.paint}</span><b>{x.l}</b>{_who.length ? (<span className="pf-chg-who">{_who}</span>) : (<small>{x.s}</small>)}</button>
-                  ) : (<button key={x.k} type="button" role="tab" aria-selected={stChg===x.k} className={'pf-chg-tab'+(stChg===x.k?' on':'')} onClick={()=>setStChg(x.k)}><span className="pf-chg-sw" style={{background:'linear-gradient(135deg,'+(x.g||G[x.k])+')'}}>{x.ic||IC[x.k]}</span>{(()=>{ const ds=stChg!==x.k ? (rows[x.k]||[]).filter(r=>_dr[r.k] && r.k!==_cur).map(r=>r.k) : []; return ds.length ? (<>{_stkFan(ds, G[x.k])}<b>{x.l}</b><span className="pf-chg-cont" style={{'--stk':_stkC(G[x.k])}}><svg width="8" height="9" viewBox="0 0 9 10" aria-hidden="true"><path d="M1 1v8l7-4z" fill="currentColor"/></svg>{_stT('chgGo')}</span></>) : (<><b>{x.l}</b><small>{x.s}</small></>); })()}</button>))}
-                  {_pnl && _pHero && (<button type="button" className="pf-chg-tab pf-hear-tab" onClick={_pHero.go}><span className="pf-chg-sw" style={{background:'linear-gradient(135deg,'+_pHero.g+')'}}>{_pHero.ic}</span><b>{_stT(_img ? 'shSee' : 'shHear')}</b></button>)}   {/* Hear image / See music: a fifth circle beside Vibe, once the piece has played to its end (his word, 17 Dec) */}
+                    <button key="paint" type="button" role="tab" aria-selected={stChg==='paint'} className={'pf-chg-tab'+(stChg==='paint'?' on':'')} onClick={()=>setStChg('paint')}><span className="pf-chg-sw" style={{background:_pfEarth(G.paint),color:'#f2e6cc'}}>{IC.paint}</span><b>{x.l}</b>{_who.length ? (<span className="pf-chg-who">{_who}</span>) : (<small>{x.s}</small>)}</button>
+                  ) : (<button key={x.k} type="button" role="tab" aria-selected={stChg===x.k} className={'pf-chg-tab'+(stChg===x.k?' on':'')} onClick={()=>setStChg(x.k)}><span className="pf-chg-sw" style={{background:_pfEarth(x.g||G[x.k])}}>{x.ic||IC[x.k]}</span>{(()=>{ const ds=stChg!==x.k ? (rows[x.k]||[]).filter(r=>_dr[r.k] && r.k!==_cur).map(r=>r.k) : []; return ds.length ? (<>{_stkFan(ds, G[x.k])}<b>{x.l}</b><span className="pf-chg-cont" style={{'--stk':_stkC(G[x.k])}}><svg width="8" height="9" viewBox="0 0 9 10" aria-hidden="true"><path d="M1 1v8l7-4z" fill="currentColor"/></svg>{_stT('chgGo')}</span></>) : (<><b>{x.l}</b><small>{x.s}</small></>); })()}</button>))}
+                  {_pnl && _pHero && (<button type="button" className="pf-chg-tab pf-hear-tab" onClick={_pHero.go}><span className="pf-chg-sw" style={{background:_pfEarth(_pHero.g)}}>{_pHero.ic}</span><b>{_stT(_img ? 'shSee' : 'shHear')}</b></button>)}   {/* Hear image / See music: a fifth circle beside Vibe, once the piece has played to its end (his word, 17 Dec) */}
                   {_pnl && (<button type="button" className="pf-pnl-more" aria-expanded={pnlMore} aria-label={_stT('pnlMore')} onClick={()=>setPnlMore(v=>!v)}><i/><i/><i/></button>)}
                 </div>
                 {/* Hear / See: no longer a line under the tabs — the fifth circle above (17 Dec 2026) */}
@@ -24201,7 +24206,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                   <div className="pf-sx-g">{PF_INSTS.map(_sxDisc)}</div>
                   {(sndPad && !_sxFree) ? (<PfSoundPad key={sndPick+'.'+sndRev} inst={sndPick} T={_stT} onTry={_sxTry}/>) : (<div className="pf-sx-hint">{_stT('tnHold')+' · '+(/^[A-ZÀ-Ž]/.test(_stT('sxHold')) ? _stT('sxHold').charAt(0).toLocaleLowerCase()+_stT('sxHold').slice(1) : _stT('sxHold'))}{_sxFree ? ' 🔒' : ''}</div>)}
                 </div>, vibeSlot)}
-                {whoSlot && _pChips.length===1 && createPortal(<span className="pf-who-acts">{_pChips.map(r=>(<button key={r.k} type="button" className={'pf-who-a'+(r.on?' on':'')} aria-pressed={r.on===undefined ? undefined : !!r.on} aria-label={r.t} disabled={!r.ok} onClick={()=>{ if(r.ok) r.go(); }}><i style={{background:'linear-gradient(135deg,'+r.g+')'}}>{r.ic}</i><span>{r.k==='hear' ? _stT(_img ? 'shSee' : 'shHear') : pfIcons(r.t)}</span>{r.lk && (<span className="pf-seg-lk" aria-hidden="true">🔒</span>)}</button>))}</span>, whoSlot)}
+                {whoSlot && _pChips.length===1 && createPortal(<span className="pf-who-acts">{_pChips.map(r=>(<button key={r.k} type="button" className={'pf-who-a'+(r.on?' on':'')} aria-pressed={r.on===undefined ? undefined : !!r.on} aria-label={r.t} disabled={!r.ok} onClick={()=>{ if(r.ok) r.go(); }}><i style={{background:_pfEarth(r.g)}}>{r.ic}</i><span>{r.k==='hear' ? _stT(_img ? 'shSee' : 'shHear') : pfIcons(r.t)}</span>{r.lk && (<span className="pf-seg-lk" aria-hidden="true">🔒</span>)}</button>))}</span>, whoSlot)}
                 {clearArmed && !recording && _unfinishedN()>=2 && (<div className="pf-chg-clrall">   {/* the first tap on Clear: every unfinished painting at once, the rest stays */}
                   <button type="button" className="pf-chg-chip pf-chg-chip-all" onClick={()=>{ clearAllDrafts(); setStChg(null); _stShow(null); try{ _stToastShow(_stT('clrAllDone')); }catch(_){} setTimeout(()=>{ if(backBtnRef.current) backBtnRef.current.click(); }, 90); }}>{_icBin(15)}{_stT('clrAll').replace('{n}', String(_unfinishedN()))}</button>
                   <small>{pfIcons(_stT('clrAllNote'))}</small></div>)}
@@ -24214,25 +24219,25 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                 <div className={'pf-chg-tabs four'+(tabs.length>4?' five':'')+(_pnl?' pf-pnl-tabs':'')} role="tablist">
                   {tabs.map(x=> x.k==='paint' ? (
                     // Painter — a tab like Music and Image (its faces show who paints now); under it: Look (the row of faces) and This painting
-                    <button key="paint" type="button" role="tab" aria-selected={stChg==='paint'} className={'pf-chg-tab'+(stChg==='paint'?' on':'')} onClick={()=>setStChg('paint')}><span className="pf-chg-sw" style={{background:'linear-gradient(135deg,'+G.paint+')',color:'#1a1408'}}>{IC.paint}</span><b>{x.l}</b>{_who.length ? (<span className="pf-chg-who">{_who}</span>) : (<small>{x.s}</small>)}</button>
-                  ) : (<button key={x.k} type="button" role="tab" aria-selected={stChg===x.k} className={'pf-chg-tab'+(stChg===x.k?' on':'')} onClick={()=>setStChg(x.k)}><span className="pf-chg-sw" style={{background:'linear-gradient(135deg,'+(x.g||G[x.k])+')'}}>{x.ic||IC[x.k]}</span>{(()=>{ const ds=stChg!==x.k ? (rows[x.k]||[]).filter(r=>_dr[r.k] && r.k!==_cur).map(r=>r.k) : []; return ds.length ? (<>{_stkFan(ds, G[x.k])}<b>{x.l}</b><span className="pf-chg-cont" style={{'--stk':_stkC(G[x.k])}}><svg width="8" height="9" viewBox="0 0 9 10" aria-hidden="true"><path d="M1 1v8l7-4z" fill="currentColor"/></svg>{_stT('chgGo')}</span></>) : (<><b>{x.l}</b><small>{x.s}</small></>); })()}</button>))}
-                  {_pnl && _pHero && (<button type="button" className="pf-chg-tab pf-hear-tab" onClick={_pHero.go}><span className="pf-chg-sw" style={{background:'linear-gradient(135deg,'+_pHero.g+')'}}>{_pHero.ic}</span><b>{_stT(_img ? 'shSee' : 'shHear')}</b></button>)}   {/* Hear image / See music: a fifth circle beside Vibe, once the piece has played to its end (his word, 17 Dec) */}
+                    <button key="paint" type="button" role="tab" aria-selected={stChg==='paint'} className={'pf-chg-tab'+(stChg==='paint'?' on':'')} onClick={()=>setStChg('paint')}><span className="pf-chg-sw" style={{background:_pfEarth(G.paint),color:'#f2e6cc'}}>{IC.paint}</span><b>{x.l}</b>{_who.length ? (<span className="pf-chg-who">{_who}</span>) : (<small>{x.s}</small>)}</button>
+                  ) : (<button key={x.k} type="button" role="tab" aria-selected={stChg===x.k} className={'pf-chg-tab'+(stChg===x.k?' on':'')} onClick={()=>setStChg(x.k)}><span className="pf-chg-sw" style={{background:_pfEarth(x.g||G[x.k])}}>{x.ic||IC[x.k]}</span>{(()=>{ const ds=stChg!==x.k ? (rows[x.k]||[]).filter(r=>_dr[r.k] && r.k!==_cur).map(r=>r.k) : []; return ds.length ? (<>{_stkFan(ds, G[x.k])}<b>{x.l}</b><span className="pf-chg-cont" style={{'--stk':_stkC(G[x.k])}}><svg width="8" height="9" viewBox="0 0 9 10" aria-hidden="true"><path d="M1 1v8l7-4z" fill="currentColor"/></svg>{_stT('chgGo')}</span></>) : (<><b>{x.l}</b><small>{x.s}</small></>); })()}</button>))}
+                  {_pnl && _pHero && (<button type="button" className="pf-chg-tab pf-hear-tab" onClick={_pHero.go}><span className="pf-chg-sw" style={{background:_pfEarth(_pHero.g)}}>{_pHero.ic}</span><b>{_stT(_img ? 'shSee' : 'shHear')}</b></button>)}   {/* Hear image / See music: a fifth circle beside Vibe, once the piece has played to its end (his word, 17 Dec) */}
                   {_pnl && (<button type="button" className="pf-pnl-more" aria-expanded={pnlMore} aria-label={_stT('pnlMore')} onClick={()=>setPnlMore(v=>!v)}><i/><i/><i/></button>)}
                 </div>
                 {_pnl && _bar(false)}
                 {stChg==='paint' ? (<div className="pf-chg-rows" key="paint">
                   {/* Look: painters, palettes, fusions (a picture: composers and instruments) — the way into the look tray */}
-                  {(()=>{ const r=rows.paint.find(x=>x.k==='look'); return r ? (<button type="button" className="pf-chg-row" disabled={!r.ok} onClick={()=>{ if(r.ok) r.go(); }}><span className="pf-chg-ic" style={{background:'linear-gradient(135deg,'+r.g+')'}}>{r.ic}</span><span className="pf-chg-tx"><b>{r.t}{r.lk && (<span className="pf-seg-lk" aria-hidden="true">🔒</span>)}</b>{r.s && (<small>{r.s}</small>)}</span></button>) : null; })()}
+                  {(()=>{ const r=rows.paint.find(x=>x.k==='look'); return r ? (<button type="button" className="pf-chg-row" disabled={!r.ok} onClick={()=>{ if(r.ok) r.go(); }}><span className="pf-chg-ic" style={{background:_pfEarth(r.g)}}>{r.ic}</span><span className="pf-chg-tx"><b>{r.t}{r.lk && (<span className="pf-seg-lk" aria-hidden="true">🔒</span>)}</b>{r.s && (<small>{r.s}</small>)}</span></button>) : null; })()}
                   {/* this painting: what it can do now — the one big step, then its switches (no grey rows: what can't be done isn't shown) */}
                   {(_pHero || _pAct.length>0 || _pTg.length>0) && (<div className="pf-chg-lbl">{_img ? _stT('thisI') : _stT('thisP')}</div>)}
-                  {_pHero && (<button type="button" className={'pf-chg-hero'+(_img?' see':'')} onClick={_pHero.go}><span className="pf-chg-ic" style={{background:'linear-gradient(135deg,'+_pHero.g+')'}}>{_pHero.ic}</span><span className="pf-chg-tx"><b>{_pHero.t}</b><small>{_img ? _stT('seeS') : _stT('hearS')}</small></span><span className="pf-chg-go" aria-hidden="true">›</span></button>)}
-                  {_pAct.map(r=>(<button key={r.k} type="button" className="pf-chg-row" disabled={!r.ok} onClick={()=>{ if(r.ok) r.go(); }}><span className="pf-chg-ic" style={{background:'linear-gradient(135deg,'+r.g+')'}}>{r.ic}</span><span className="pf-chg-tx"><b>{pfIcons(r.t)}{r.lk && (<span className="pf-seg-lk" aria-hidden="true">🔒</span>)}</b>{r.s && (<small>{pfIcons(r.s)}</small>)}</span></button>))}
-                  {_pTg.length>0 && (<div className="pf-chg-cc">{_pTg.map(r=>(<button key={r.k} type="button" className={'pf-chg-c'+(r.on?' on':'')} aria-pressed={!!r.on} disabled={!r.ok} onClick={()=>{ if(r.ok) r.go(); }}><span className="pf-chg-ci" style={{'--g':'linear-gradient(135deg,'+r.g+')'}}>{r.ic}</span><span className="pf-chg-tx"><b>{pfIcons(r.t)}{r.lk && (<span className="pf-seg-lk" aria-hidden="true">🔒</span>)}</b>{r.s && (<small>{pfIcons(r.s)}</small>)}</span></button>))}</div>)}
+                  {_pHero && (<button type="button" className={'pf-chg-hero'+(_img?' see':'')} onClick={_pHero.go}><span className="pf-chg-ic" style={{background:_pfEarth(_pHero.g)}}>{_pHero.ic}</span><span className="pf-chg-tx"><b>{_pHero.t}</b><small>{_img ? _stT('seeS') : _stT('hearS')}</small></span><span className="pf-chg-go" aria-hidden="true">›</span></button>)}
+                  {_pAct.map(r=>(<button key={r.k} type="button" className="pf-chg-row" disabled={!r.ok} onClick={()=>{ if(r.ok) r.go(); }}><span className="pf-chg-ic" style={{background:_pfEarth(r.g)}}>{r.ic}</span><span className="pf-chg-tx"><b>{pfIcons(r.t)}{r.lk && (<span className="pf-seg-lk" aria-hidden="true">🔒</span>)}</b>{r.s && (<small>{pfIcons(r.s)}</small>)}</span></button>))}
+                  {_pTg.length>0 && (<div className="pf-chg-cc">{_pTg.map(r=>(<button key={r.k} type="button" className={'pf-chg-c'+(r.on?' on':'')} aria-pressed={!!r.on} disabled={!r.ok} onClick={()=>{ if(r.ok) r.go(); }}><span className="pf-chg-ci" style={{'--g':_pfEarth(r.g)}}>{r.ic}</span><span className="pf-chg-tx"><b>{pfIcons(r.t)}{r.lk && (<span className="pf-seg-lk" aria-hidden="true">🔒</span>)}</b>{r.s && (<small>{pfIcons(r.s)}</small>)}</span></button>))}</div>)}
                 </div>) : (
                 stChg==='sound' ? _sxPane : stChg==='ai' ? _aiPane : (<div className="pf-chg-rows src" key={stChg}>
                   {(rows[stChg]||[]).map(r=>(
                     <button key={r.k} type="button" className={'pf-chg-row'+(r.on?' on':'')+(_pnl && r.p ? ' pic' : '')+((r.k==='mood'||r.k==='mfi') ? ' ai' : '')} style={_pnl && r.p ? {backgroundImage:'url(/guide/'+r.p+'.webp)'} : undefined} disabled={!r.ok} onClick={()=>{ if(r.ok) r.go(); }}>
-                      <span className="pf-chg-ic" style={{background:'linear-gradient(135deg,'+r.g+')'}}>{r.ic}{_dr[r.k] && r.k!==_cur && _stk(r.k, r.g)}</span>
+                      <span className="pf-chg-ic" style={{background:_pfEarth(r.g)}}>{r.ic}{_dr[r.k] && r.k!==_cur && _stk(r.k, r.g)}</span>
                       <span className="pf-chg-tx"><b>{pfIcons(r.t)}{r.lk && (<span className="pf-seg-lk" aria-hidden="true">🔒</span>)}</b>{(_pnl && r.p ? r.s2 : r.s) && (<small>{pfIcons(_pnl && r.p ? r.s2 : r.s)}</small>)}</span>
                       {r.on!==undefined && (<span className={'pf-chg-tg'+(r.on?' on':'')} aria-hidden="true"><i/></span>)}
                     </button>))}
@@ -24382,18 +24387,18 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
           const _sv = (d)=>(<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{d}</svg>);
           const rows = [
             ...(_camHere ? [{k:'camSv', ok:true, bg:'linear-gradient(135deg,#f0d78a,#c9a84c)', ic:_sv(<><path d="M12 3v11M7.5 9.5L12 14l4.5-4.5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></>), go:()=>{ setStShare(false); _camSave(); }}] : []),   // the Mic's Camera film → Photos
-            {k:'vid', ok:_vOk, bg:'linear-gradient(135deg,#ff5f8f,#a86bff)', ic:_sv(<><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></>), go:()=>_vidStart()},
-            ...(_cOk ? [{k:'clip', ok:true, bg:'linear-gradient(135deg,#ff8a5b,#ff4f7b)', ic:_sv(<><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></>), go:()=>_vidStart({clip:15})}] : []),
-            {k:'pic', ok:_pOk, sub:(playing || holdPaused) ? _stT('picNow') : null, bg:'linear-gradient(135deg,#4de3a0,#2f9fc9)', ic:_sv(<><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><circle cx="12" cy="10" r="2.5"/><path d="M8 18l3-3 2 2 3-3"/></>), go:()=>{ setStShare(false); prevBackRef.current='share-next'; exportImage('story', true, null, null, false); }, why:_why},
+            {k:'vid', ok:_vOk, bg:'radial-gradient(circle at 35% 30%, rgba(255,95,143,.34), rgba(168,107,255,.2) 60%, #15111d)', ic:_sv(<><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></>), go:()=>_vidStart()},
+            ...(_cOk ? [{k:'clip', ok:true, bg:'radial-gradient(circle at 35% 30%, rgba(255,138,91,.34), rgba(255,79,123,.2) 60%, #15111d)', ic:_sv(<><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></>), go:()=>_vidStart({clip:15})}] : []),
+            {k:'pic', ok:_pOk, sub:(playing || holdPaused) ? _stT('picNow') : null, bg:'radial-gradient(circle at 35% 30%, rgba(77,227,160,.34), rgba(47,159,201,.2) 60%, #15111d)', ic:_sv(<><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><circle cx="12" cy="10" r="2.5"/><path d="M8 18l3-3 2 2 3-3"/></>), go:()=>{ setStShare(false); prevBackRef.current='share-next'; exportImage('story', true, null, null, false); }, why:_why},
             // CHRISTMAS (pfXmasSeason): on a carol or a Christmas painting — the Greeting: the piece's ending (see PF_XMAS_TAIL) — the painting comes with the
             // brush, its last strokes are laid as the last phrase plays, it stands finished, then the snowflake and “Happy Holidays” in the app's language;
             // shared, it carries the painting's link as every video does
-            ...(_xmNow() ? [{k:'hi', ok:_vOk, bg:'linear-gradient(135deg,#2f9d63,#d9b45a)', ic:(<span aria-hidden="true" style={{display:'flex',width:24,height:24}}><PfFlake sw={1.9}/></span>), go:()=>{ try{ window.posthog && window.posthog.capture('xmas_greet', { kind:_img ? 'img' : 'carol' }); }catch(_){} _vidStart({greet:true, tail:true}); }}] : []),
-            ...((!_img && _paintAddr()) ? [{k:'lnk', ok:true, bg:'linear-gradient(135deg,#8fd3ff,#4a7bff)', ic:_sv(<><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.5 1.5"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.5-1.5"/></>), go:()=>{ setStShare(false); const _a=_paintAddr(); const _ok=()=>_stToastShow('✓ '+_stT('lnkOk')); try{ if(navigator.share && !hasFinePointer){ navigator.share({title:'Paintiano', text:(_vidTitle()||'Paintiano'), url:_a}).catch(()=>{}); return; } }catch(_){} try{ navigator.clipboard.writeText(_a).then(_ok, ()=>{ window.prompt('', _a); }); }catch(_){ window.prompt('', _a); } }}] : []),
+            ...(_xmNow() ? [{k:'hi', ok:_vOk, bg:'radial-gradient(circle at 35% 30%, rgba(47,157,99,.34), rgba(217,180,90,.2) 60%, #15111d)', ic:(<span aria-hidden="true" style={{display:'flex',width:24,height:24}}><PfFlake sw={1.9}/></span>), go:()=>{ try{ window.posthog && window.posthog.capture('xmas_greet', { kind:_img ? 'img' : 'carol' }); }catch(_){} _vidStart({greet:true, tail:true}); }}] : []),
+            ...((!_img && _paintAddr()) ? [{k:'lnk', ok:true, bg:'radial-gradient(circle at 35% 30%, rgba(143,211,255,.34), rgba(74,123,255,.2) 60%, #15111d)', ic:_sv(<><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.5 1.5"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.5-1.5"/></>), go:()=>{ setStShare(false); const _a=_paintAddr(); const _ok=()=>_stToastShow('✓ '+_stT('lnkOk')); try{ if(navigator.share && !hasFinePointer){ navigator.share({title:'Paintiano', text:(_vidTitle()||'Paintiano'), url:_a}).catch(()=>{}); return; } }catch(_){} try{ navigator.clipboard.writeText(_a).then(_ok, ()=>{ window.prompt('', _a); }); }catch(_){ window.prompt('', _a); } }}] : []),
             ...(_img ? [
               {k:'stA', ok:_aOk, sub:_hasRec ? _stT('stAR') : null, bg:'linear-gradient(135deg,#f0d78a,#c9a84c)', ic:_sv(<><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 14.5V8.5l4-1v6"/><circle cx="9.6" cy="14.6" r="1.5"/><circle cx="13.6" cy="13.6" r="1.5"/></>), go:_go('story', !_hasRec)},
-              {k:'aud', ok:_aOk, sub:_hasRec ? _stT('audR') : null, bg:'linear-gradient(135deg,#ff8a7a,#e8475f)', ic:_sv(<><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></>), go:_go('audio', !_hasRec)},
-              {k:'xml', ok:_xOk, bg:'linear-gradient(135deg,#a98bff,#6f4bff)', ic:_sv(<><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></>), go:_go('score', true)},
+              {k:'aud', ok:_aOk, sub:_hasRec ? _stT('audR') : null, bg:'radial-gradient(circle at 35% 30%, rgba(255,138,122,.34), rgba(232,71,95,.2) 60%, #15111d)', ic:_sv(<><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></>), go:_go('audio', !_hasRec)},
+              {k:'xml', ok:_xOk, bg:'radial-gradient(circle at 35% 30%, rgba(169,139,255,.34), rgba(111,75,255,.2) 60%, #15111d)', ic:_sv(<><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></>), go:_go('score', true)},
             ] : [
               {k:'sav', ok:_sOk, bg:'linear-gradient(135deg,#e2c477,#b8892f)', ic:_sv(<><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V17"/></>), go:()=>{ setStShare(false); setShowSizePicker(true); }, why:_why},
             ]),
@@ -24498,7 +24503,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
             <div style={{fontSize:(17*effScale)+'px',fontWeight:700,letterSpacing:'-.01em',lineHeight:1.2,color:'#fff'}}>{_stT('vDone')}</div>
             <video src={stVid.url} playsInline autoPlay loop controls style={{display:'block',height:'min(54dvh, 480px)',aspectRatio:'9 / 16',maxWidth:'100%',borderRadius:14,background:'#000'}}/>
             <div style={{display:'flex',gap:10,width:'100%'}}>
-              <button type="button" onClick={_vidShare} style={{flex:2,padding:'14px 12px',borderRadius:24,border:0,fontFamily:'inherit',fontSize:(.6*effScale)+'rem',fontWeight:700,letterSpacing:'.14em',textTransform:'uppercase',color:'#fff',background:'linear-gradient(135deg,#ff5f8f,#a86bff)',cursor:'pointer'}}>{_stT('vShare')}</button>
+              <button type="button" onClick={_vidShare} style={{flex:2,padding:'14px 12px',borderRadius:24,border:0,fontFamily:'inherit',fontSize:(.6*effScale)+'rem',fontWeight:700,letterSpacing:'.14em',textTransform:'uppercase',color:'#fff',background:'radial-gradient(circle at 35% 30%, rgba(255,95,143,.34), rgba(168,107,255,.2) 60%, #15111d)',cursor:'pointer'}}>{_stT('vShare')}</button>
               <button type="button" onClick={_vidSave} style={{flex:1,padding:'14px 12px',borderRadius:24,border:'1px solid rgba(242,238,232,.25)',fontFamily:'inherit',fontSize:(.6*effScale)+'rem',fontWeight:600,letterSpacing:'.12em',textTransform:'uppercase',color:'#f2eee8',background:'transparent',cursor:'pointer'}}>{_stT('vSave')}</button>
             </div>
             <button type="button" onClick={_vidClose} style={{background:'none',border:0,color:'rgba(242,238,232,.55)',fontFamily:'inherit',fontSize:(.56*effScale)+'rem',letterSpacing:'.1em',cursor:'pointer',padding:4}}>{_stT('vClose')}</button>
@@ -24822,13 +24827,13 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
               {_stylePillKind && _fsPillEl(_stylePillKind, false)}
               {showPaletteFs && (
                 <button onClick={(e)=>{ e.stopPropagation(); cycleColorFs(); wakeControls(); }} className="pf-lift" aria-label="cycle palette"
-                  style={{display:'inline-flex',alignItems:'center',justifyContent:'center',gap:5,padding:'12px 24px',borderRadius:26,cursor:'pointer',fontFamily:'inherit',fontSize:(.62*effScale)+'rem',fontWeight:700,letterSpacing:'.12em',textTransform:'uppercase',whiteSpace:'nowrap',color:'#fff',background:'linear-gradient(135deg,#5b8bf0,#3361d9)',border:'1px solid #5b8bf0',boxShadow:'0 6px 22px rgba(91,139,240,.45)',WebkitTapHighlightColor:'transparent'}}>
+                  style={{display:'inline-flex',alignItems:'center',justifyContent:'center',gap:5,padding:'12px 24px',borderRadius:26,cursor:'pointer',fontFamily:'inherit',fontSize:(.62*effScale)+'rem',fontWeight:700,letterSpacing:'.12em',textTransform:'uppercase',whiteSpace:'nowrap',color:'#fff',background:'radial-gradient(circle at 35% 30%, rgba(91,139,240,.34), rgba(51,97,217,.2) 60%, #15111d)',border:'1px solid #5b8bf0',boxShadow:'0 6px 22px rgba(91,139,240,.45)',WebkitTapHighlightColor:'transparent'}}>
                   {t(mode)||mode} ›
                 </button>
               )}
               {showVaryFs && (
                 <button onClick={(e)=>{ e.stopPropagation(); _doVary(); wakeControls(); }} className="pf-lift" aria-label={t('vary')}
-                  style={{display:'inline-flex',alignItems:'center',justifyContent:'center',gap:5,padding:'12px 24px',borderRadius:26,cursor:'pointer',fontFamily:'inherit',fontSize:(.62*effScale)+'rem',fontWeight:700,letterSpacing:'.12em',textTransform:'uppercase',whiteSpace:'nowrap',color:'#fff',background:'linear-gradient(135deg,#d4622a,#f47c3c)',border:'1px solid #f47c3c',boxShadow:'0 6px 22px rgba(212,98,42,.45)',WebkitTapHighlightColor:'transparent'}}>
+                  style={{display:'inline-flex',alignItems:'center',justifyContent:'center',gap:5,padding:'12px 24px',borderRadius:26,cursor:'pointer',fontFamily:'inherit',fontSize:(.62*effScale)+'rem',fontWeight:700,letterSpacing:'.12em',textTransform:'uppercase',whiteSpace:'nowrap',color:'#fff',background:'radial-gradient(circle at 35% 30%, rgba(212,98,42,.34), rgba(244,124,60,.2) 60%, #15111d)',border:'1px solid #f47c3c',boxShadow:'0 6px 22px rgba(212,98,42,.45)',WebkitTapHighlightColor:'transparent'}}>
                   {t('vary')}
                 </button>
               )}
@@ -24836,13 +24841,13 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                   swipe gesture instead). Same conditions as the normal-screen Next. */}
               {isDesktop && showNextFs && (
                 <button onClick={(e)=>{ e.stopPropagation(); nextRollInProgressRef.current=true; _diceRoll(); _fireInspiredFlash(); wakeControls(); }} className="pf-lift" aria-label="next painting"
-                  style={{display:'inline-flex',alignItems:'center',justifyContent:'center',gap:5,padding:'12px 24px',borderRadius:26,cursor:'pointer',fontFamily:'inherit',fontSize:(.62*effScale)+'rem',fontWeight:700,letterSpacing:'.12em',textTransform:'uppercase',whiteSpace:'nowrap',color:'#fff',background:'linear-gradient(135deg,#e8557a,#d13b66)',border:'1px solid #e8557a',boxShadow:'0 6px 22px rgba(209,59,102,.45)',WebkitTapHighlightColor:'transparent'}}>
+                  style={{display:'inline-flex',alignItems:'center',justifyContent:'center',gap:5,padding:'12px 24px',borderRadius:26,cursor:'pointer',fontFamily:'inherit',fontSize:(.62*effScale)+'rem',fontWeight:700,letterSpacing:'.12em',textTransform:'uppercase',whiteSpace:'nowrap',color:'#fff',background:'radial-gradient(circle at 35% 30%, rgba(232,85,122,.34), rgba(209,59,102,.2) 60%, #15111d)',border:'1px solid #e8557a',boxShadow:'0 6px 22px rgba(209,59,102,.45)',WebkitTapHighlightColor:'transparent'}}>
                   next ›
                 </button>
               )}
               {isDesktop && showNextComposerFs && (
                 <button onClick={(e)=>{ e.stopPropagation(); _composerRoll(); _fireInspiredFlash(); wakeControls(); }} className="pf-lift" aria-label="next composer"
-                  style={{display:'inline-flex',alignItems:'center',justifyContent:'center',gap:5,padding:'12px 24px',borderRadius:26,cursor:'pointer',fontFamily:'inherit',fontSize:(.62*effScale)+'rem',fontWeight:700,letterSpacing:'.12em',textTransform:'uppercase',whiteSpace:'nowrap',color:'#fff',background:'linear-gradient(135deg,#e8557a,#d13b66)',border:'1px solid #e8557a',boxShadow:'0 6px 22px rgba(209,59,102,.45)'}}>
+                  style={{display:'inline-flex',alignItems:'center',justifyContent:'center',gap:5,padding:'12px 24px',borderRadius:26,cursor:'pointer',fontFamily:'inherit',fontSize:(.62*effScale)+'rem',fontWeight:700,letterSpacing:'.12em',textTransform:'uppercase',whiteSpace:'nowrap',color:'#fff',background:'radial-gradient(circle at 35% 30%, rgba(232,85,122,.34), rgba(209,59,102,.2) 60%, #15111d)',border:'1px solid #e8557a',boxShadow:'0 6px 22px rgba(209,59,102,.45)'}}>
                   next ›
                 </button>
               )}
@@ -25604,11 +25609,11 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
             {studioOn && (()=>{ const _mh=String(_stT('h_morph')||'').split(' — ');
               return (
               <div style={{display:'flex',alignItems:'center',gap:12,marginBottom:16}}>
-                <span aria-hidden="true" style={{flexShrink:0,width:44,height:44,borderRadius:'50%',display:'flex',alignItems:'center',justifyContent:'center',background:'linear-gradient(135deg,#8b5cf6,#ec4899)',color:'#fff',boxShadow:'0 6px 18px rgba(200,90,255,.35)'}}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9"><circle cx="9" cy="12" r="5.5"/><circle cx="15" cy="12" r="5.5"/></svg></span>
+                <span aria-hidden="true" style={{flexShrink:0,width:44,height:44,borderRadius:'50%',display:'flex',alignItems:'center',justifyContent:'center',background:'radial-gradient(circle at 35% 30%, rgba(139,92,246,.34), rgba(236,72,153,.2) 60%, #15111d)',color:'#fff',boxShadow:'0 6px 18px rgba(200,90,255,.35)'}}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9"><circle cx="9" cy="12" r="5.5"/><circle cx="15" cy="12" r="5.5"/></svg></span>
                 <div style={{flex:1,minWidth:0}}>
                   <div style={{display:'flex',alignItems:'center',gap:8,fontSize:(18*effScale)+'px',fontWeight:800,color:'#fff',lineHeight:1.2}}>
                     <span>{_mh[0]}</span>
-                    {(morphPoolLoading || morphPoolSource==='ai') && (<span style={{fontSize:(11*effScale)+'px',fontWeight:700,padding:'3px 8px',borderRadius:999,background:'linear-gradient(135deg,#8b5cf6,#ec4899)',color:'#fff',opacity:morphPoolLoading?.6:1}}>{morphPoolLoading?'✦ …':'✦ AI'}</span>)}
+                    {(morphPoolLoading || morphPoolSource==='ai') && (<span style={{fontSize:(11*effScale)+'px',fontWeight:700,padding:'3px 8px',borderRadius:999,background:'radial-gradient(circle at 35% 30%, rgba(139,92,246,.34), rgba(236,72,153,.2) 60%, #15111d)',color:'#fff',opacity:morphPoolLoading?.6:1}}>{morphPoolLoading?'✦ …':'✦ AI'}</span>)}
                   </div>
                   {_mh[1] && (<div style={{fontSize:(13*effScale)+'px',color:'rgba(242,238,232,.55)',marginTop:2,lineHeight:1.3}}>{_sent(_mh[1])}</div>)}
                 </div>
@@ -25626,7 +25631,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                 <div key={i} style={{display:'flex',alignItems:'flex-start'}}>
                   {i>0 && (<span aria-hidden="true" style={{marginTop:14,width:16,textAlign:'center',fontSize:(14*effScale)+'px',color:_on?'rgba(236,180,255,.9)':'rgba(242,238,232,.22)'}}>→</span>)}
                   <button type="button" disabled={_start||!_on} onClick={()=>{ if(_start||!_on) return; const _nx=morphSel.filter(x=>x!==m); setMorphSel(_nx); _morphApply(_nx, false); }} style={{display:'flex',flexDirection:'column',alignItems:'center',gap:6,width:64,padding:0,background:'none',border:'none',fontFamily:'inherit',color:'#fff',cursor:(!_start&&_on)?'pointer':'default'}}>
-                    <span style={{position:'relative',width:46,height:46,boxSizing:'border-box',borderRadius:'50%',display:'flex',alignItems:'center',justifyContent:'center',fontSize:22,background:_start?'rgba(255,255,255,.06)':_on?'linear-gradient(135deg,#8b5cf6,#ec4899)':'transparent',border:_start?'2px solid #e2c477':_on?'none':'1.5px dashed rgba(242,238,232,.25)',boxShadow:(_on&&!_start)?'0 6px 18px rgba(200,90,255,.35)':'none',transition:'background .2s'}}>
+                    <span style={{position:'relative',width:46,height:46,boxSizing:'border-box',borderRadius:'50%',display:'flex',alignItems:'center',justifyContent:'center',fontSize:22,background:_start?'rgba(255,255,255,.06)':_on?'radial-gradient(circle at 35% 30%, rgba(139,92,246,.34), rgba(236,72,153,.2) 60%, #15111d)':'transparent',border:_start?'2px solid #e2c477':_on?'none':'1.5px dashed rgba(242,238,232,.25)',boxShadow:(_on&&!_start)?'0 6px 18px rgba(200,90,255,.35)':'none',transition:'background .2s'}}>
                       {_on ? (MOOD_EMOJI[m]||'✦') : (<span style={{color:'rgba(242,238,232,.35)',fontSize:18,lineHeight:1}}>+</span>)}
                       {(!_start && _on) && (<b style={{position:'absolute',top:-3,right:-3,width:18,height:18,borderRadius:'50%',background:'#fff',color:'#7c3aed',fontSize:11,lineHeight:'18px',textAlign:'center'}}>{i}</b>)}
                     </span>
@@ -25655,7 +25660,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                     if(prev.length>=3) return prev;          // cap at 3
                     return [...prev, m];                     // add to end of chain
                   });
-                }} style={studioOn ? {display:'inline-flex',alignItems:'center',gap:7,padding:isSel?'8px 14px 8px 8px':'9px 14px 9px 12px',borderRadius:999,border:'1px solid '+(isSel?'transparent':'rgba(255,255,255,.1)'),background:isSel?'linear-gradient(135deg,#8b5cf6,#ec4899)':'rgba(255,255,255,.06)',color:'#fff',fontFamily:'inherit',fontSize:(14*effScale)+'px',fontWeight:isSel?700:500,lineHeight:1.2,whiteSpace:'nowrap',cursor:full?'default':'pointer',opacity:full?.35:1,boxShadow:isSel?'0 4px 14px rgba(200,90,255,.3)':'none',transition:'opacity .18s'} : {position:'relative',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',gap:4,padding:'10px 4px',background:isSel?'rgba(220,150,255,.22)':'rgba(220,150,255,.06)',color:isSel?'#fff':(full?'rgba(220,180,255,.3)':PF.cream),border:'1px solid '+(isSel?'rgba(220,150,255,.8)':'rgba(220,150,255,.25)'),borderRadius:12,cursor:full?'default':'pointer',fontFamily:'inherit',opacity:full?.5:1,transition:'all .18s'}}>
+                }} style={studioOn ? {display:'inline-flex',alignItems:'center',gap:7,padding:isSel?'8px 14px 8px 8px':'9px 14px 9px 12px',borderRadius:999,border:'1px solid '+(isSel?'transparent':'rgba(255,255,255,.1)'),background:isSel?'radial-gradient(circle at 35% 30%, rgba(139,92,246,.34), rgba(236,72,153,.2) 60%, #15111d)':'rgba(255,255,255,.06)',color:'#fff',fontFamily:'inherit',fontSize:(14*effScale)+'px',fontWeight:isSel?700:500,lineHeight:1.2,whiteSpace:'nowrap',cursor:full?'default':'pointer',opacity:full?.35:1,boxShadow:isSel?'0 4px 14px rgba(200,90,255,.3)':'none',transition:'opacity .18s'} : {position:'relative',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',gap:4,padding:'10px 4px',background:isSel?'rgba(220,150,255,.22)':'rgba(220,150,255,.06)',color:isSel?'#fff':(full?'rgba(220,180,255,.3)':PF.cream),border:'1px solid '+(isSel?'rgba(220,150,255,.8)':'rgba(220,150,255,.25)'),borderRadius:12,cursor:full?'default':'pointer',fontFamily:'inherit',opacity:full?.5:1,transition:'all .18s'}}>
                   {studioOn ? (<>
                     {isSel && (<b style={{display:'inline-block',width:20,height:20,borderRadius:'50%',background:'#fff',color:'#7c3aed',fontSize:(11*effScale)+'px',lineHeight:'20px',textAlign:'center',flexShrink:0}}>{selIdx+1}</b>)}
                     {MOOD_EMOJI[m]||'✦'} {_sent((t('moodNames')||{})[m]||m)}
@@ -25670,7 +25675,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
             </div>
             <div style={{display:studioOn?'none':'flex',gap:8,marginTop:16}}>
               <button onClick={()=>{setShowMorphMenu(false);setMorphSel([]);}} style={{flex:1,padding:'10px 16px',background:'transparent',color:'rgba(230,222,196,.5)',border:'1px solid rgba(255,255,255,.08)',borderRadius:12,cursor:'pointer',fontSize:(.66*effScale)+'rem',fontFamily:'inherit',letterSpacing:0,fontWeight:500}}>{_sent(t('cancel'))}</button>
-              <button onClick={()=>_morphApply(morphSel, true)} style={{flex:1,padding:'10px 16px',background:'linear-gradient(135deg,#7c4df5,#a97ff5)',color:'#fff',border:'none',borderRadius:12,cursor:'pointer',fontSize:(.66*effScale)+'rem',fontFamily:'inherit',letterSpacing:0,fontWeight:500}}>{_sent(t('morphGo'))}</button>
+              <button onClick={()=>_morphApply(morphSel, true)} style={{flex:1,padding:'10px 16px',background:'radial-gradient(circle at 35% 30%, rgba(124,77,245,.34), rgba(169,127,245,.2) 60%, #15111d)',color:'#fff',border:'none',borderRadius:12,cursor:'pointer',fontSize:(.66*effScale)+'rem',fontFamily:'inherit',letterSpacing:0,fontWeight:500}}>{_sent(t('morphGo'))}</button>
             </div>
           </div>
         </div>
@@ -25782,7 +25787,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         {/* VARY — moved from the look strip to the dock (row 1, right of Loop).
             Same visibility gate as Loop: mood + mood-from-image pieces only. */}
         {currentMood && (moodFromImg || (!loadedSource && viewMode!=='image' && !composeMode && !micActive)) && !varyBwOff && (
-          <button className="pf-lift pf-dock-vary" onClick={_doVary} disabled={composeMode||micPainting||micListening||recording||working||!chords.length||!(playing||holdPaused)} title={recording?t('stopRecFirst'):!varySource?t('pickMoodFirst'):t('reroll')} style={{...txStyle('neutral',{effScale}),border:'none',color:'#fff',background:varySource&&chords.length&&(playing||holdPaused)&&!(composeMode||micPainting||micListening||recording||working)?'linear-gradient(135deg,#d4622a,#f47c3c)':'rgba(212,98,42,.3)',opacity:varySource&&chords.length&&(playing||holdPaused)&&!(composeMode||micPainting||micListening||recording||working)?1:.55}}>{t('vary')}</button>
+          <button className="pf-lift pf-dock-vary" onClick={_doVary} disabled={composeMode||micPainting||micListening||recording||working||!chords.length||!(playing||holdPaused)} title={recording?t('stopRecFirst'):!varySource?t('pickMoodFirst'):t('reroll')} style={{...txStyle('neutral',{effScale}),border:'none',color:'#fff',background:varySource&&chords.length&&(playing||holdPaused)&&!(composeMode||micPainting||micListening||recording||working)?'radial-gradient(circle at 35% 30%, rgba(212,98,42,.34), rgba(244,124,60,.2) 60%, #15111d)':'rgba(212,98,42,.3)',opacity:varySource&&chords.length&&(playing||holdPaused)&&!(composeMode||micPainting||micListening||recording||working)?1:.55}}>{t('vary')}</button>
         )}
         {/* Original ⇄ Piano source toggle — appears once the mic session
             (Voice or Music) has a finalised audio blob and the mic is no
@@ -26539,7 +26544,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
               {isPro && !_pfOnlyStudio() && (
               <div className="pf-setup-view" style={{border:'1px solid rgba(255,255,255,.07)',borderRadius:20,background:'rgba(255,255,255,.045)',padding:16}}>
                 <div style={{display:'flex',alignItems:'center',gap:12}}>
-                  <div aria-hidden="true" style={{flex:'0 0 auto',width:40,height:40,borderRadius:'50%',display:'flex',alignItems:'center',justifyContent:'center',color:'#fff',background:'linear-gradient(135deg,#4de3a0,#2f9fc9)'}}>
+                  <div aria-hidden="true" style={{flex:'0 0 auto',width:40,height:40,borderRadius:'50%',display:'flex',alignItems:'center',justifyContent:'center',color:'#fff',background:'radial-gradient(circle at 35% 30%, rgba(77,227,160,.34), rgba(47,159,201,.2) 60%, #15111d)'}}>
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M9 6h6M9 18h6"/></svg>
                   </div>
                   <div style={{flex:'1 1 auto',minWidth:0}}>
@@ -26571,17 +26576,17 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                 const _optB = {display:'flex',flexDirection:'column',alignItems:'center',gap:6,background:'none',border:0,padding:0,cursor:'pointer',fontFamily:'inherit',WebkitTapHighlightColor:'transparent'};
                 return (<div className="pf-setup-overview" style={{display:'flex',flexDirection:'column',marginTop:-14}}>
                   <button type="button" className="pf-setup-artists" onClick={()=>setSetupSub('art')} style={_rowS} {..._gate(2)}>
-                    {_icoS(_kBrush, 0, 'linear-gradient(135deg,#cdb2ff,#8c5cff)')}
+                    {_icoS(_kBrush, 0, 'radial-gradient(circle at 35% 30%, rgba(205,178,255,.34), rgba(140,92,255,.2) 60%, #15111d)')}
                     <span style={{flex:1,minWidth:0}}><span style={_ttl}>{_ensT('painters')}</span><span style={_sub}>{_inSt(setupArtists.length, ALL_ARTIST_KEYS.length)}</span></span>
                     <span className="pf-set-stk" aria-hidden="true">{setupArtists.slice(0,4).map(k=>(<span key={k}>{_skinFace(k==='mosaicFamily' ? 'mosaic' : k)}</span>))}</span>{_chev}
                   </button>
                   <button type="button" className="pf-setup-composers" onClick={()=>setSetupSub('cmp')} style={_rowS} {..._gate(2)}>
-                    {_icoS(_kNote, 0, 'linear-gradient(135deg,#7ab3ff,#3f7bff)')}
+                    {_icoS(_kNote, 0, 'radial-gradient(circle at 35% 30%, rgba(122,179,255,.34), rgba(63,123,255,.2) 60%, #15111d)')}
                     <span style={{flex:1,minWidth:0}}><span style={_ttl}>{_ensT('composers')}</span><span style={_sub}>{_inSt(setupComposers.length, ALL_COMPOSER_KEYS.length)}</span></span>
                     <span className="pf-set-stk" aria-hidden="true">{_cmpL.filter(k=>setupComposers.includes(k)).slice(0,4).map(k=>(<span key={k}>{_skinMono(k, false, cmpFaces[k])}</span>))}</span>{_chev}
                   </button>
                   <button type="button" className="pf-setup-palettes" onClick={()=>setSetupSub('pal')} style={_rowS} {..._gate(2)}>
-                    {_icoS(_kPalette, 0, 'linear-gradient(135deg,#ff9ec0,#ff7a3d)')}
+                    {_icoS(_kPalette, 0, 'radial-gradient(circle at 35% 30%, rgba(255,158,192,.34), rgba(255,122,61,.2) 60%, #15111d)')}
                     <span style={{flex:1,minWidth:0}}><span style={_ttl}>{ts('setupPalettesTitle','Palettes')}</span><span style={_sub}>{_inSt(setupPalettes.length, ALL_PALETTE_KEYS.length)}</span></span>
                     <span className="pf-set-stk" aria-hidden="true">{ALL_PALETTE_KEYS.filter(k=>setupPalettes.includes(k)).slice(0,4).map(k=>(<span key={k} className="pf-set-pw" style={{background:_palWheelBg(k)}}><i/></span>))}</span>{_chev}
                   </button>
@@ -26604,7 +26609,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
               {/* Inspired by — the painters' set. Order: the big choice first (artists), its colour settings
                   right below (palettes, tone), then the music side (composers), then Ensemble — which joins both. */}
               {setupSub==='art' && (<div className="pf-setup-artists" {...(studioOn && !_stepAt(2) ? {style:{position:'relative',opacity:.4}, onClickCapture:(e)=>{ e.preventDefault(); e.stopPropagation(); _stepSet(2); }} : {})}>
-                {_secHead(_icoS(_kBrush, 0, 'linear-gradient(135deg,#cdb2ff,#8c5cff)'), ts('setupArtistsTitle',({EN:'Inspired by',SK:'Inšpirované',DE:'Inspiriert von',FR:'Inspiré par',ES:'Inspirado por',PT:'Inspirado por',zh:'灵感来源',zhTW:'靈感來源',ja:'インスパイア'})[lang]||'Inspired by'), setupArtists.length+' / '+ALL_ARTIST_KEYS.length, ()=>setSetupArtists(ALL_ARTIST_KEYS.slice()), ()=>setSetupArtists([]))}
+                {_secHead(_icoS(_kBrush, 0, 'radial-gradient(circle at 35% 30%, rgba(205,178,255,.34), rgba(140,92,255,.2) 60%, #15111d)'), ts('setupArtistsTitle',({EN:'Inspired by',SK:'Inšpirované',DE:'Inspiriert von',FR:'Inspiré par',ES:'Inspirado por',PT:'Inspirado por',zh:'灵感来源',zhTW:'靈感來源',ja:'インスパイア'})[lang]||'Inspired by'), setupArtists.length+' / '+ALL_ARTIST_KEYS.length, ()=>setSetupArtists(ALL_ARTIST_KEYS.slice()), ()=>setSetupArtists([]))}
                 {proStatus==='free' && !tasteUsedRef.current && (<div style={{fontSize:_px(12.5),lineHeight:1.4,color:'rgba(242,238,232,.6)',marginBottom:12}}>{ts('tasteHint',({EN:'Tap your favourite locked \uD83D\uDD12 artist — it unlocks for you to try.',SK:'\u0164ukni na svojho ob\u013E\u00FAben\u00E9ho zamknut\u00E9ho \uD83D\uDD12 umelca \u2014 odomkne sa ti na vysk\u00FA\u0161anie.',DE:'Tippe deinen liebsten gesperrten \uD83D\uDD12 K\u00FCnstler an \u2014 er wird f\u00FCr dich freigeschaltet.',FR:'Touche ton artiste verrouill\u00E9 \uD83D\uDD12 pr\u00E9f\u00E9r\u00E9 \u2014 il se d\u00E9verrouille pour toi.',ES:'Toca tu artista bloqueado \uD83D\uDD12 favorito \u2014 se desbloquea para que lo pruebes.',PT:'Toca no teu artista bloqueado \uD83D\uDD12 favorito \u2014 desbloqueia para experimentares.',zh:'\u70B9\u4E00\u4E0B\u4F60\u6700\u559C\u6B22\u7684\u9501\u5B9A\uD83D\uDD12\u827A\u672F\u5BB6\u2014\u2014\u4F1A\u4E3A\u4F60\u89E3\u9501\u8BD5\u7528\u3002',zhTW:'\u9EDE\u4E00\u4E0B\u4F60\u6700\u559C\u6B61\u7684\u9396\u5B9A\uD83D\uDD12\u85DD\u8853\u5BB6\u2014\u2014\u6703\u70BA\u4F60\u89E3\u9396\u8A66\u7528\u3002',ja:'\u597D\u304D\u306A\u30ED\u30C3\u30AF\u3055\u308C\u305F\uD83D\uDD12\u30A2\u30FC\u30C6\u30A3\u30B9\u30C8\u3092\u30BF\u30C3\u30D7\u2014\u3042\u306A\u305F\u306E\u305F\u3081\u306B\u89E3\u9664\u3055\u308C\u307E\u3059\u3002'})[lang]||'Tap your favourite locked artist — it unlocks for you to try.')}</div>)}
                 <div style={_faceGrid}>
                   {ALL_ARTIST_KEYS.map(k=>{
@@ -26621,7 +26626,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                     const locked = styleIsLocked(k);
                     // RafFel keeps only the ✦ star in its label — chip styling matches
                     // every other artist (the gold chip read as pre-selected).
-                    const chipStyleOn = {background:'linear-gradient(135deg,#cdb2ff,#8c5cff)',border:'1px solid transparent',color:'#fff'};
+                    const chipStyleOn = {background:'radial-gradient(circle at 35% 30%, rgba(205,178,255,.34), rgba(140,92,255,.2) 60%, #15111d)',border:'1px solid transparent',color:'#fff'};
                     const chipStyleOff = {background:'rgba(255,255,255,.06)',border:'1px solid rgba(255,255,255,.1)',color:'rgba(242,238,232,.6)'};
                     return (
                     <button key={k} type="button" onClick={()=>{ if(locked){ setShowSetupModal(false); _lockTap(k); return; } toggleArt(k); }} aria-pressed={on} title={locked ? (ts('proArtist','Inspired by {artist} · Pro').replace('{artist}', _fullName)) : undefined} style={_faceBtn(on)}><span style={_faceWrap(on, locked)}>{_skinFace(k==='mosaicFamily' ? 'mosaic' : k)}{_faceBadges(on, locked, isDailyArtist(k))}</span><span style={_faceLbl(on)}>{_label}</span></button>
@@ -26631,7 +26636,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
               </div>)}
               {/* Palettes — chip grid; solid = in the set, dashed = out. */}
               {setupSub==='pal' && (<div className="pf-setup-palettes" {...(studioOn && !_stepAt(2) ? {style:{position:'relative',opacity:.4}, onClickCapture:(e)=>{ e.preventDefault(); e.stopPropagation(); _stepSet(2); }} : {})}>
-                {_secHead(_icoS(_kPalette, 0, 'linear-gradient(135deg,#ff9ec0,#ff7a3d)'), ts('setupPalettesTitle','Palettes'), setupPalettes.length+' / '+ALL_PALETTE_KEYS.length, ()=>setSetupPalettes(ALL_PALETTE_KEYS.slice()), ()=>setSetupPalettes([]))}
+                {_secHead(_icoS(_kPalette, 0, 'radial-gradient(circle at 35% 30%, rgba(255,158,192,.34), rgba(255,122,61,.2) 60%, #15111d)'), ts('setupPalettesTitle','Palettes'), setupPalettes.length+' / '+ALL_PALETTE_KEYS.length, ()=>setSetupPalettes(ALL_PALETTE_KEYS.slice()), ()=>setSetupPalettes([]))}
                 <div style={{display:'grid',gridTemplateColumns:'repeat(5,1fr)',gap:4,paddingTop:4}}>
                   {ALL_PALETTE_KEYS.map(k=>{
                     const on = setupPalettes.includes(k);
@@ -26651,7 +26656,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
               {/* Composers — painting→music mirror of the Artists set: chips chosen here appear in the image panel and
                   feed the Lite surprise roulette. Scan is a mode, always on, not listed. */}
               {setupSub==='cmp' && (<div className="pf-setup-composers" {...(studioOn && !_stepAt(2) ? {style:{position:'relative',opacity:.4}, onClickCapture:(e)=>{ e.preventDefault(); e.stopPropagation(); _stepSet(2); }} : {})}>
-                {_secHead(_icoS(_kNote, 0, 'linear-gradient(135deg,#7ab3ff,#3f7bff)'), ({EN:'Composers',SK:'Skladatelia',DE:'Komponisten',FR:'Compositeurs',ES:'Compositores',PT:'Compositores',zh:'作曲家',zhTW:'作曲家',ja:'作曲家'})[lang]||'Composers', setupComposers.length+' / '+ALL_COMPOSER_KEYS.length, ()=>setSetupComposers(ALL_COMPOSER_KEYS.slice()), ()=>setSetupComposers([]))}
+                {_secHead(_icoS(_kNote, 0, 'radial-gradient(circle at 35% 30%, rgba(122,179,255,.34), rgba(63,123,255,.2) 60%, #15111d)'), ({EN:'Composers',SK:'Skladatelia',DE:'Komponisten',FR:'Compositeurs',ES:'Compositores',PT:'Compositores',zh:'作曲家',zhTW:'作曲家',ja:'作曲家'})[lang]||'Composers', setupComposers.length+' / '+ALL_COMPOSER_KEYS.length, ()=>setSetupComposers(ALL_COMPOSER_KEYS.slice()), ()=>setSetupComposers([]))}
                 <div style={_faceGrid}>
                   {[{k:'glass',n:'Glass'},{k:'satie',n:'Satie'},{k:'chopin',n:'Chopin'},{k:'vine',n:'Carl Vine'},{k:'gershwin',n:'Gershwin'},{k:'yiruma',n:'Yiruma'},{k:'bach',n:'Bach'},{k:'beethoven',n:'Beethoven'},{k:'debussy',n:'Debussy'},{k:'rachmaninov',n:'Rachmaninov'},{k:'einaudi',n:'Einaudi'},{k:'hisaishi',n:'Hisaishi'},{k:'mozart',n:'Mozart'},{k:'schubert',n:'Schubert'},{k:'tchaikovsky',n:'Tchaikovsky'}].map(c=>{
                     const on = setupComposers.includes(c.k);
@@ -26668,7 +26673,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
               <div className="pf-setup-ensemble" style={{marginTop:-14,padding:'14px 2px 16px',borderBottom:'1px solid rgba(255,255,255,.06)',...(studioOn && !_stepAt(3) ? {opacity:.4} : {})}} {...(studioOn && !_stepAt(3) ? {onClickCapture:(e)=>{ e.preventDefault(); e.stopPropagation(); _stepSet(3); }} : {})}>
                 {/* the tour points at this header row (title + master switch): the whole card is taller than a phone screen */}
                 <div className="pf-setup-ensemble-head" style={{display:'flex',alignItems:'center',gap:12}}>
-                  <div aria-hidden="true" style={{flex:'0 0 auto',width:32,height:32,borderRadius:'50%',display:'flex',alignItems:'center',justifyContent:'center',color:'#fff',background:'linear-gradient(135deg,#cdb2ff,#8c5cff)'}}>
+                  <div aria-hidden="true" style={{flex:'0 0 auto',width:32,height:32,borderRadius:'50%',display:'flex',alignItems:'center',justifyContent:'center',color:'#fff',background:'radial-gradient(circle at 35% 30%, rgba(205,178,255,.34), rgba(140,92,255,.2) 60%, #15111d)'}}>
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><circle cx="9" cy="12" r="5.5"/><circle cx="15" cy="12" r="5.5"/></svg>
                   </div>
                   <div style={{flex:'1 1 auto',minWidth:0}}>
@@ -26678,7 +26683,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                     </div>
                     <div style={{marginTop:3,fontSize:_px(12.5),lineHeight:1.4,color:'rgba(230,222,196,.68)'}}>{_ensT('sub')}</div>
                   </div>
-                  <button onClick={()=>{ if(proStatus==='free'){ try{ window.posthog && window.posthog.capture('ensemble_locked_tap'); }catch(_){} setShowSetupModal(false); setPaywallReason('settings'); return; } setEnsembleOn(v=>{ const nx=!v; try{ localStorage.setItem('paintiano_setup_ensemble', nx?'1':'0'); }catch(_){} try{ window.posthog && window.posthog.capture('ensemble_toggle',{on:nx}); }catch(_){} return nx; }); }} role="switch" aria-checked={ensembleActive} aria-label={_ensT('title')} style={{flex:'0 0 auto',width:50,height:30,borderRadius:15,border:0,background:ensembleActive?'linear-gradient(135deg,#4de3a0,#2fc98a)':'rgba(255,255,255,.14)',position:'relative',cursor:'pointer',padding:0,transition:'background .18s'}}>
+                  <button onClick={()=>{ if(proStatus==='free'){ try{ window.posthog && window.posthog.capture('ensemble_locked_tap'); }catch(_){} setShowSetupModal(false); setPaywallReason('settings'); return; } setEnsembleOn(v=>{ const nx=!v; try{ localStorage.setItem('paintiano_setup_ensemble', nx?'1':'0'); }catch(_){} try{ window.posthog && window.posthog.capture('ensemble_toggle',{on:nx}); }catch(_){} return nx; }); }} role="switch" aria-checked={ensembleActive} aria-label={_ensT('title')} style={{flex:'0 0 auto',width:50,height:30,borderRadius:15,border:0,background:ensembleActive?'radial-gradient(circle at 35% 30%, rgba(77,227,160,.34), rgba(47,201,138,.2) 60%, #15111d)':'rgba(255,255,255,.14)',position:'relative',cursor:'pointer',padding:0,transition:'background .18s'}}>
                     <span style={{position:'absolute',top:3,left:ensembleActive?23:3,width:24,height:24,borderRadius:'50%',background:'#fff',boxShadow:'0 2px 6px rgba(0,0,0,.35)',transition:'left .18s'}}/>
                   </button>
                 </div>
@@ -26693,14 +26698,14 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
               </div>
               {studioOn && (<div className="pf-setup-battle" style={{padding:'14px 2px',borderBottom:'1px solid rgba(255,255,255,.06)',...(!_stepAt(2) && !_PF_FROM_BTL ? {opacity:.4} : {})}} {...(!_stepAt(2) && !_PF_FROM_BTL ? {onClickCapture:(e)=>{ e.preventDefault(); e.stopPropagation(); _stepSet(2); }} : {})}>   {/* Battle on or off for this device — off, its tab is gone even while a round runs */}
                 <div style={{display:'flex',alignItems:'center',gap:12}}>
-                  <div aria-hidden="true" style={{flex:'0 0 auto',width:32,height:32,borderRadius:'50%',display:'flex',alignItems:'center',justifyContent:'center',color:'#fff',background:'linear-gradient(135deg,#ff9a62,#e3415e)'}}>
+                  <div aria-hidden="true" style={{flex:'0 0 auto',width:32,height:32,borderRadius:'50%',display:'flex',alignItems:'center',justifyContent:'center',color:'#fff',background:'radial-gradient(circle at 35% 30%, rgba(255,154,98,.34), rgba(227,65,94,.2) 60%, #15111d)'}}>
                     <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="M13 19l6-6M16 16l4 4M19 21l2-2"/><path d="M14.5 6.5 18 3h3v3l-3.5 3.5"/><path d="M5 14l4 4M7 17l-3 3M3 19l2 2"/></svg>
                   </div>
                   <div style={{flex:'1 1 auto',minWidth:0}}>
                     <div role="heading" aria-level={2} style={_hStyle}>Battle</div>
                     <div style={{marginTop:3,fontSize:_px(12.5),lineHeight:1.4,color:'rgba(230,222,196,.68)'}}>{_stT('btlSetS')}</div>
                   </div>
-                  <button onClick={()=>{ setBtlMeOff(v=>{ const nx=!v; try{ localStorage.setItem('paintiano_btl_off', nx?'1':'0'); }catch(_){} try{ window.posthog && window.posthog.capture('battle_toggle',{on:!nx}); }catch(_){} return nx; }); }} role="switch" aria-checked={!btlMeOff} aria-label="Battle" style={{flex:'0 0 auto',width:50,height:30,borderRadius:15,border:0,background:!btlMeOff?'linear-gradient(135deg,#4de3a0,#2fc98a)':'rgba(255,255,255,.14)',position:'relative',cursor:'pointer',padding:0,transition:'background .18s'}}>
+                  <button onClick={()=>{ setBtlMeOff(v=>{ const nx=!v; try{ localStorage.setItem('paintiano_btl_off', nx?'1':'0'); }catch(_){} try{ window.posthog && window.posthog.capture('battle_toggle',{on:!nx}); }catch(_){} return nx; }); }} role="switch" aria-checked={!btlMeOff} aria-label="Battle" style={{flex:'0 0 auto',width:50,height:30,borderRadius:15,border:0,background:!btlMeOff?'radial-gradient(circle at 35% 30%, rgba(77,227,160,.34), rgba(47,201,138,.2) 60%, #15111d)':'rgba(255,255,255,.14)',position:'relative',cursor:'pointer',padding:0,transition:'background .18s'}}>
                     <span style={{position:'absolute',top:3,left:!btlMeOff?23:3,width:24,height:24,borderRadius:'50%',background:'#fff',boxShadow:'0 2px 6px rgba(0,0,0,.35)',transition:'left .18s'}}/>
                   </button>
                 </div>
