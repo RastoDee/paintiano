@@ -46859,7 +46859,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         const tail=_lp ? Math.max(0, Math.round((chords.length>1 ? _gapTo(chords.length-1) : 500)/playbackSpeedRef.current)-AHEAD) : Math.round((last?.n?.reduce((mx,nn)=>Math.max(mx,nn.durMs||0),0)||500)/playbackSpeedRef.current)+300;
         timers.current.push(setTimeout(()=>{
           if(aiRecordingRef.current){ setAiRecording(false); setAiSealed(true); }
-          if(loopModeRef.current && !composedModeRef.current){ resumeFromRef.current=0; loopSeamRef.current=true;
+          if(loopModeRef.current && !composedModeRef.current){ resumeFromRef.current=0; loopSeamRef.current=true; stTrayKeepRef.current=Date.now();   // a Loop's next round never folds the panel or the arc: only he closes them (his word, 17 Dec 2026)
             // every round of the Loop is drawn anew, as ↑ would (a ✦ / pinned look keeps its painters and changes colours, a gold solo painter its variant…) — never the same painting again (his word, 17 Dec 2026)
             let _rl=false; try{ if(studioFsRef.current && (viewModeRef.current!=='image' || moodFromImgRef.current) && stNextRef.current){ stNextRef.current(true); _rl=true; } }catch(_){}
             startPlay(_rl ? {keep:true} : undefined); setTimeout(()=>{ loopSeamRef.current=false; }, 2500); }
