@@ -3946,6 +3946,7 @@ body.pf-bub-pal .pf-app-root .pf-strip-grid.pf-tray .pf-color-tabs .pf-tab .pf-s
 body.pf-bub-pal .pf-app-root .pf-strip-grid.pf-tray .pf-color-tabs .pf-tab:not(.pf-tn-b) .pf-sk-ring i{width:30%!important;height:30%!important;inset:auto!important;position:static!important;border-radius:50%!important;background:#15111d!important;border:0!important;box-shadow:none!important}
 body.pf-bub-pal .pf-app-root .pf-strip-grid.pf-tray .pf-color-tabs .pf-tn-b .pf-sk-ring i{width:100%!important;height:100%!important;background:rgba(22,18,30,.55)!important}
 body.pf-bub-pal .pf-app-root .pf-strip-grid.pf-tray .pf-color-tabs .pf-tab.pf-tab-on .pf-sk-ring,body.pf-bub-pal .pf-app-root .pf-strip-grid.pf-tray .pf-color-tabs .pf-tn-b.on .pf-sk-ring{outline:2.5px solid #e8c36a!important;outline-offset:2px}
+body.pf-bub-pal .pf-app-root .pf-strip-grid.pf-tray .pf-color-tabs .pf-tab.pf-tab-on.pf-tab-w .pf-sk-ring{outline-color:rgba(228,216,191,.9)!important}   /* the arc: the playing palette tapped again is white, as in the panel (17 Dec 2026) */
 body.pf-bub .pf-app-root .pf-tray .pf-inspired-row{justify-content:center!important;height:auto!important;margin-bottom:6px}
 body.pf-bub .pf-app-root .pf-tray .pf-sx-hint,body.pf-bub .pf-app-root .pf-strip-grid.pf-tray .pf-color-tabs .pf-tab>span:last-child{text-shadow:0 0 4px #000,0 1px 2px #000;color:#fff!important}
 body.pf-bub .pf-app-root .pf-strip-grid.pf-tray .pf-inspired-row .pf-tray-seg{background:none!important;border:0!important;box-shadow:none!important;gap:22px!important;padding:0!important}
