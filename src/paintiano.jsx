@@ -56441,7 +56441,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
               };
               const _root=['music','image','who','pal','sound'].concat(rows.ai.length ? ['ai'] : []).concat(_pHero ? ['hear'] : []).concat(['more']);
               const els=[];
-              if(stBub==='root'){ const n=_root.length; _root.forEach((k,i)=>els.push(B(R[k], _pos(n,i,n>6?178:165,n>6?196:205,n>6?344:335), n>6?50:52))); }
+              if(stBub==='root'){ const n=_root.length, g=n>=8 ? [165,196,344,44] : n===7 ? [165,198,342,46] : [165,205,335,52]; _root.forEach((k,i)=>els.push(B(R[k], _pos(n,i,g[0],g[1],g[2]), g[3]))); }   // 7 or 8 (with AI and Hear / See): smaller and tighter, so Music and More stay on screen
               else {
                 const cur=R[stBub]; if(cur) els.push(B(Object.assign({}, cur, {on:true, go:()=>_to('root')}), {left:cx, top:cy-46}, 56));
                 let items=[];
