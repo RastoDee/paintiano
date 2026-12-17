@@ -3713,6 +3713,17 @@ body:has(.pf-pnl-more[aria-expanded="false"]) .pf-pnl-ibs,body:has(.pf-pnl-more[
 .pf-pnl-tabs.four.five .pf-pnl-more{width:34px;height:34px}
 .pf-pnl-tabs.four.five .pf-chg-tab{padding-left:0;padding-right:0}
 .pf-pnl-tabs.four.five .pf-chg-tab b{font-size:calc(var(--pf-read-scale,1) * 10px);letter-spacing:-.035em}   /* Compositeur whole on a 375 px phone */
+/* the panel's top row (17 Dec 2026, his A1, centred): round icons without frames, the name under them, the open one with a gold ring */
+.pf-pnl-tabs,.pf-pnl-tabs.four,.pf-pnl-tabs.four.five{display:flex!important;justify-content:center;align-items:flex-start;gap:14px!important;grid-template-columns:none!important}
+.pf-pnl-tabs .pf-chg-tab,.pf-pnl-tabs.four .pf-chg-tab,.pf-pnl-tabs.four.five .pf-chg-tab{flex:0 0 64px;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:6px!important;padding:4px 0!important;border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important}
+.pf-pnl-tabs .pf-chg-tab .pf-chg-sw{width:40px!important;height:40px!important;border-radius:50%!important;flex:0 0 auto}
+.pf-pnl-tabs .pf-chg-tab.on .pf-chg-sw{box-shadow:0 0 0 2px #15111d,0 0 0 4px #d8b35a}
+.pf-pnl-tabs .pf-chg-tab b,.pf-pnl-tabs.four .pf-chg-tab b,.pf-pnl-tabs.four.five .pf-chg-tab b{font-size:calc(var(--pf-read-scale,1) * 13px)!important;letter-spacing:-.01em!important;color:#cfc9d6;max-width:72px}
+.pf-pnl-tabs .pf-chg-tab.on b{color:#e2bd5e}
+.pf-pnl-tabs .pf-pnl-more{flex:0 0 40px;width:40px!important;height:40px!important;margin:4px 12px 0!important;align-self:flex-start!important}   /* as wide as a tab with its margins: the icons' row sits in the middle */
+.pf-tray>.pf-vibe-slot{order:3}.pf-vibe-sx{margin-top:12px}.pf-vibe-sx .pf-sx-hint{margin-top:8px}
+/* Vibe: painters as round discs, like on the arc (his y, 17 Dec 2026) */
+html body .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid{--d:60px}html body .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid>*{flex:0 0 var(--d)!important;width:var(--d)!important}html body .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist{clip-path:none;height:calc(var(--d) + 24px);padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:visible;align-items:flex-end!important;justify-content:center!important;text-align:center;white-space:nowrap!important;font-size:10.5px!important}html body .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist .pf-sk-face{inset:0 auto auto 0;width:var(--d)!important;height:var(--d)!important;border-radius:50%!important;border:1px solid rgba(255,255,255,.14)!important;box-sizing:border-box}html body .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist::after{display:none}html body .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist-on{border:0!important;box-shadow:none!important}html body .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist:not(.pf-artist-on):has(.pf-sk-hit){border:0!important}html body .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist-on .pf-sk-face{border:2.5px solid #e9c25a!important;border-radius:50%!important;box-shadow:0 0 18px rgba(233,194,90,.36)!important}html body .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist .pf-sk-face.pf-sk-hit{border:2px solid rgba(242,238,232,.85)!important}html body .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist>span:not(.pf-sk-face){top:2px!important;left:4px!important}html body .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist{text-transform:none!important;letter-spacing:0!important;font-size:10.5px!important;font-weight:600!important}
 @media (max-width:350px){.pf-pnl-tabs.four.five{grid-template-columns:repeat(5,minmax(0,1fr)) 32px!important}}
 .pf-ai-gl{font-weight:800;font-size:10px;letter-spacing:-.02em;color:#fff;line-height:1}
 @media (max-width:350px){.pf-pnl-tabs.four{grid-template-columns:repeat(4,minmax(0,1fr)) 36px!important}}
@@ -17699,7 +17710,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   // put while it is open (otherwise every new note repaints all of them — they flicker)
   const _skinPkRef = useRef('');
   const trayRef = useRef(null);   // the Studio's look tray (the look sheet at the bottom)
-  const [whoSlot, setWhoSlot] = useState(null);   // beside "Who paints" / "Who plays": this painting's Show, Hear image… (14 Dec 2026, his "2": not a row of their own)
+  const [whoSlot, setWhoSlot] = useState(null);
+  const [vibeSlot, setVibeSlot] = useState(null);   // under the palettes in the look tray: Vibe's instruments (17 Dec 2026)   // beside "Who paints" / "Who plays": this painting's Show, Hear image… (14 Dec 2026, his "2": not a row of their own)
   const [trayEl, setTrayEl] = useState(null);   // … the same element as state: on Look the panel's head (its three cards, round buttons) is put into it
   const _trayRefCb = useCallback((el)=>{ trayRef.current=el; setTrayEl(el); },[]);
   const _skinOpen = (studioFs && stripOpen) || showSetupModal;   // the look sheet, or Settings (the same faces)
@@ -22786,7 +22798,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
           </div>
           )}
           </div>
-          {studioFs && !stPalEdit && !stPalView && !cockpitEdit && !tnOpen && (<div className="pf-sx-hint pf-tn-hold">{_stT('tnHold')}</div>)}
+          {studioFs && (<div className="pf-vibe-slot" ref={setVibeSlot}/>)}{/* Vibe (17 Dec 2026, his pick): the instruments under the palettes in the panel */}
+          {studioFs && !stPalEdit && !stPalView && !cockpitEdit && !tnOpen && stChg!=='paint' && (<div className="pf-sx-hint pf-tn-hold">{_stT('tnHold')}</div>)}
           {studioFs && tnOpen && !stPalEdit && !stPalView && !cockpitEdit && (<PfTonePad tone={tone} onTone={setTone} img={tnImg} T={_stT}/>)}
           {studioFs && stPalEdit && mode==='custom' && (<StPalEditor pal={activePalette} setPal={setCustomPalette} sel={stPalSel} setSel={setStPalSel} onDone={()=>{ setStPalEdit(false); setCustomArmed(false); }} T={_stT}
             L={{hint:_stT('palHint'), def:_stT('palDef'), clr:_stT('clr'), sure:_stT('palSure'), done:_stT('trDone'), more:_stT('palMore'), bw:String(t('bw')||'b/w').toUpperCase()}}/>)}
@@ -23986,9 +23999,9 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
             const tabs = [
               {k:'music', l:_sent(t('music')!=='music'?t('music'):'Music'), s:_stT('chMusT')},
               {k:'image', l:_sent(t('image').replace(/[^\p{L}]/gu,'')), s:_stT('chImgT')},
-              {k:'paint', l:_img ? _stT('chComp') : _stT('look'), s:_img ? _stT('chCompT') : _stT('chPaintT')},
-              {k:'sound', l:_stT('sxT'), s:''},   // the piano's sound (14 Dec 2026, his pick: its own tab)
-            ].concat(rows.ai.length ? [{k:'ai', l:_stT('aiTab'), s:'', g:G.aitab, ic:(<span className="pf-ai-gl">{_stT('aiTab')}</span>)}] : []);
+              {k:'paint', l:'Vibe', s:_img ? _stT('chCompT') : _stT('chPaintT')},   // Vibe = Look and Sound together (17 Dec 2026, his word; never translated)
+            ].concat(stChg==='sound' ? [{k:'sound', l:_stT('sxT'), s:''}] : []).concat([   // the piano's sound (14 Dec 2026, his pick: its own tab)
+            ]).concat(rows.ai.length ? [{k:'ai', l:_stT('aiTab'), s:'', g:G.aitab, ic:(<span className="pf-ai-gl">{_stT('aiTab')}</span>)}] : []);
             // Sound (14 Dec 2026, his picks): four instruments as round discs (the one that plays is gold with ✓) and the surface below them.
             // A tap on another instrument plays it in its own last place; a tap on the gold one again = its own sound (one tap, no other
             // button). Heard at once: the painting playing changes its sound; stopped, a short chord lets it be heard
@@ -24058,9 +24071,9 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
               const R={
                 music:{k:'music', l:_tl('music'), ic:_sw(G.music, IC.music), go:()=>_to('music')},
                 image:{k:'image', l:_tl('image'), ic:_sw(G.image, IC.image), go:()=>_to('image')},
-                who:{k:'who', l:_tl('paint'), ic:((_who.length && (_img || skinThumbs[(jamOn && _jamStage().length>1 ? _jamStage()[0] : (effectiveStyle||shuffleStyle||style||'mosaic'))])) ? _who[0] : _sw(G.paint, IC.paint)), cls:'face', ok:_lookOk, go:()=>_to('who')},
+                who:{k:'who', l:(_img ? _stT('chComp') : _stT('look')), ic:((_who.length && (_img || skinThumbs[(jamOn && _jamStage().length>1 ? _jamStage()[0] : (effectiveStyle||shuffleStyle||style||'mosaic'))])) ? _who[0] : _sw(G.paint, IC.paint)), cls:'face', ok:_lookOk, go:()=>_to('who')},
                 pal:{k:'pal', l:_stT('bubPal'), ic:_palIc, ok:_lookOk, go:()=>_to('pal')},
-                sound:{k:'sound', l:_tl('sound'), ic:_sxIc(_sxOn), bg:_sxBg(_sxOn), go:()=>_to('sound')},
+                sound:{k:'sound', l:_stT('sxT'), ic:_sxIc(_sxOn), bg:_sxBg(_sxOn), go:()=>_to('sound')},
                 ai:{k:'ai', l:_stT('aiTab'), ic:(<span className="pf-ai-gl">{_stT('aiTab')}</span>), bg:'radial-gradient(circle at 35% 30%, rgba(255,154,216,.5), rgba(192,58,154,.3) 60%, rgb(21,17,29))', go:()=>_to('ai')},
                 more:{k:'more', l:_stT('pnlMore'), ic:_moreIc, go:()=>_to('more')},
               };
@@ -24132,6 +24145,10 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                 {/* Hear / See (16 Dec 2026, his "2"): a whole line under the tabs, drawn like them — the bridge between music and picture. Only once the piece has played to its end, as before */}
                 {_pHero && (<button type="button" className="pf-hear-ln" onClick={_pHero.go}><span className="pf-chg-sw" style={{background:'linear-gradient(135deg,'+_pHero.g+')'}}>{_pHero.ic}</span><b>{pfIcons(_pHero.t)}</b><i aria-hidden="true">›</i></button>)}
                 {_bar(_pChips.length>1)}   {/* two or more (Atmosphere + Melody): their own row over "Who plays", as before 14 Dec; one alone sits beside the label */}
+                {vibeSlot && createPortal(<div className="pf-sx pf-vibe-sx">
+                  <div className="pf-sx-g">{PF_INSTS.map(_sxDisc)}</div>
+                  {(sndPad && !_sxFree) ? (<PfSoundPad key={sndPick+'.'+sndRev} inst={sndPick} T={_stT} onTry={_sxTry}/>) : (<div className="pf-sx-hint">{_stT('tnHold')+' · '+(/^[A-ZÀ-Ž]/.test(_stT('sxHold')) ? _stT('sxHold').charAt(0).toLocaleLowerCase()+_stT('sxHold').slice(1) : _stT('sxHold'))}{_sxFree ? ' 🔒' : ''}</div>)}
+                </div>, vibeSlot)}
                 {whoSlot && _pChips.length===1 && createPortal(<span className="pf-who-acts">{_pChips.map(r=>(<button key={r.k} type="button" className={'pf-who-a'+(r.on?' on':'')} aria-pressed={r.on===undefined ? undefined : !!r.on} aria-label={r.t} disabled={!r.ok} onClick={()=>{ if(r.ok) r.go(); }}><i style={{background:'linear-gradient(135deg,'+r.g+')'}}>{r.ic}</i><span>{r.k==='hear' ? _stT(_img ? 'shSee' : 'shHear') : pfIcons(r.t)}</span>{r.lk && (<span className="pf-seg-lk" aria-hidden="true">🔒</span>)}</button>))}</span>, whoSlot)}
                 {clearArmed && !recording && _unfinishedN()>=2 && (<div className="pf-chg-clrall">   {/* the first tap on Clear: every unfinished painting at once, the rest stays */}
                   <button type="button" className="pf-chg-chip pf-chg-chip-all" onClick={()=>{ clearAllDrafts(); setStChg(null); _stShow(null); try{ _stToastShow(_stT('clrAllDone')); }catch(_){} setTimeout(()=>{ if(backBtnRef.current) backBtnRef.current.click(); }, 90); }}>{_icBin(15)}{_stT('clrAll').replace('{n}', String(_unfinishedN()))}</button>
@@ -26494,7 +26511,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                 const _cmpL = ['glass','satie','chopin','vine','gershwin','yiruma','bach','beethoven','debussy','rachmaninov','einaudi','hisaishi','mozart','schubert','tchaikovsky'];
                 const _tnOpt = [['pure',({EN:'Pure',SK:'Čisté',DE:'Pur',FR:'Pur',ES:'Puro',PT:'Puro',zh:'纯净',zhTW:'純淨',ja:'ピュア'})[lang]||'Pure','none'],['real',({EN:'Vivid',SK:'Živé',DE:'Lebendig',FR:'Vif',ES:'Vivo',PT:'Vivo',zh:'鲜活',zhTW:'鮮活',ja:'ビビッド'})[lang]||'Vivid','saturate(.7) brightness(1.05)'],['pastel',({EN:'Pastel',SK:'Pastel',DE:'Pastell',FR:'Pastel',ES:'Pastel',PT:'Pastel',zh:'柔和',zhTW:'柔和',ja:'パステル'})[lang]||'Pastel','saturate(.38) brightness(1.3)']];
                 const _tnOn = (k)=> (_isToneKey(tone) && String(tone)===k) || (k==='pure' && !['pure','real','pastel'].includes(String(tone)) && false);
-                const _pal0 = (setupPalettes[0] || 'spectral');
+                const _tnCells = ['#e8212b','#f4c20d','#1f6fe0','#14a85a','#ff7a1a','#8a2be2','#00b8c8','#e0207a','#f4c20d','#1f6fe0','#e8212b','#14a85a','#8a2be2','#ff7a1a','#e0207a','#00b8c8'];   // Tone as a bit of a painting (his "1"): not a palette's disc
+                const _tnSoft = [0,1,0,1,0,0,1,0,1,0,1,0,0,1,0,1];
                 const _circ = (on)=>({position:'relative',width:44,height:44,borderRadius:'50%',boxShadow:on?'0 0 0 2px #07060c, 0 0 0 4px #d8b35a':'none'});
                 const _optL = (on)=>({fontSize:_px(12),fontWeight:on?600:500,color:on?'#e2bd5e':'rgba(242,238,232,.6)'});
                 const _optB = {display:'flex',flexDirection:'column',alignItems:'center',gap:6,background:'none',border:0,padding:0,cursor:'pointer',fontFamily:'inherit',WebkitTapHighlightColor:'transparent'};
@@ -26523,7 +26541,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                     <div role="radiogroup" style={{display:'flex',gap:18,padding:'12px 0 0 44px'}}>
                       {_tnOpt.map(([k,lb,fl])=>{ const on=_tnOn(k); return (
                         <button key={k} type="button" role="radio" aria-checked={on} onClick={()=>setTone(k)} style={_optB}>
-                          <span style={{..._circ(on),background:_palWheelBg(_pal0),filter:fl}}><i style={{position:'absolute',left:'35%',top:'35%',width:'30%',height:'30%',borderRadius:'50%',background:'#15111d'}}/></span>
+                          <span style={{..._circ(on),overflow:'hidden',display:'grid',gridTemplateColumns:'repeat(4,1fr)',gridTemplateRows:'repeat(4,1fr)'}}>{_tnCells.map((c,i)=>(<i key={i} style={{background:c,filter:(k==='pastel' || (k==='real' && _tnSoft[i])) ? 'saturate(.42) brightness(1.32)' : 'none'}}/>))}</span>
                           <span style={_optL(on)}>{lb}</span>
                         </button>); })}
                     </div>
