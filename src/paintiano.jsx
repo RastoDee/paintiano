@@ -56459,7 +56459,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
               const els=[];
               if(stBub==='root'){ const n=_root.length, g=n>=8 ? [165,196,344,44] : n===7 ? [165,198,342,46] : [165,205,335,52]; _root.forEach((k,i)=>els.push(B(R[k], _pos(n,i,g[0],g[1],g[2]), g[3]))); }   // 7 or 8 (with AI and Hear / See): smaller and tighter, so Music and More stay on screen
               else {
-                const cur=R[stBub]; if(cur) els.push(B(Object.assign({}, cur, {on:true, go:()=>_to('root')}), {left:cx, top:cy-46}, 56));
+                const cur=R[stBub]; if(cur) els.push(B(Object.assign({}, cur, {k:'mid:'+cur.k, on:true, go:()=>_to('root')}), {left:cx, top:cy-46}, 56));   // its own key: the Image arc's first disc is also 'image', and two equal keys left a dead Image bubble on the painting (his screenshot, 17 Dec 2026)
                 let items=[], moreSvc=0;
                 if(stBub==='music' || stBub==='image') items=(rows[stBub]||[]).map(r=>({k:r.k, l:pfIcons(r.t), ic:(r.p ? null : _sw(r.g, r.ic)), bg:(r.p ? 'url(/guide/'+r.p+'.webp) center/cover' : undefined), ok:!!r.ok, lk:r.lk, go:()=>{ setStBub(null); r.go(); pkBackRef.current={bub:stBub}; }}));
                 else if(stBub==='ai') items=rows.ai.map(r=>({k:r.k, l:r.t, ic:_aiIc[r.k], bg:'radial-gradient(circle at 35% 30%, rgba(255,154,216,.5), rgba(192,58,154,.3) 60%, rgb(21,17,29))', ok:!!r.ok, on:!!r.on, ck:!!r.on, lk:r.lk && !r.on, go:r.go}));
