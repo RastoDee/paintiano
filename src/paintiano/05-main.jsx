@@ -18494,23 +18494,22 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     return ()=>{ document.removeEventListener('touchstart', ts, {capture:true}); document.removeEventListener('touchmove', tm, {capture:true}); document.removeEventListener('touchend', te, {capture:true}); document.removeEventListener('touchcancel', te, {capture:true}); };
   },[]);
   // FULL SCREEN in the Studio (a choice, remembered): the painting covers the screen, its edges cropped — two fingers: spread on, pinch off
-  // A picture is not stretched by itself: it comes in its own size; spread = full screen for that picture, the next one comes in its own size again
+  // Music and pictures share the size; it is remembered, and the Studio opens in the size (and the painting-alone step) it was left in
   // a short window (the in-app browser a link from Battle opens, Safari with its bars, a small iPhone): the whole painting would be narrow,
   // so the Studio starts full screen there — unless this browser already chose (a pinch shows the whole painting and is remembered as before)
   const [stFillM, setStFillM] = useState(()=>{ try{ const v=localStorage.getItem('paintiano_st_fill'); if(v==='1') return true; if(v==='0') return false; }catch(_){}
     try{ const w=window.innerWidth, h=window.innerHeight; return h>w && w<=600 && !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches) && (h-203)/1.618 < w*0.9; }catch(_){ return false; } });
-  const [stFillPic, setStFillPic] = useState(false);
   // Compose and the Mic: two steps of their own (not remembered) — a spread: just the painting, as large as it goes above the keys / buttons
   // (♥ · ✦ Change · share and ⌄ go); a second: the painting on the whole screen, only the keys stay (the Mic: the painting alone). A pinch: a step back
-  const stFill = studioLive ? stLiveLv===2 : (viewMode==='image' ? stFillPic : stFillM);
-  useEffect(()=>{ setStFillPic(false); },[originalImgUrl]);
-  const _stFillSet = (v)=>{ if(viewModeRef.current==='image') setStFillPic(!!v); else { setStFillM(!!v); try{ localStorage.setItem('paintiano_st_fill', v ? '1' : '0'); }catch(_){} } try{ if(navigator.vibrate) navigator.vibrate(10); }catch(_){} };
+  const stFill = studioLive ? stLiveLv===2 : stFillM;   // music and pictures share one size, remembered: the Studio opens in the size it was left in (Rasto, 17 Dec)
+  const _stFillSet = (v)=>{ setStFillM(!!v); try{ localStorage.setItem('paintiano_st_fill', v ? '1' : '0'); }catch(_){} try{ if(navigator.vibrate) navigator.vibrate(10); }catch(_){} };
   // full screen without the words: a second spread takes the song's lines away (they no longer fade by themselves), a pinch brings them back —
   // the tabs, ⌄ and the three buttons stay. From here For You opens just the painting
   const stFillNowRef = useRef(false); stFillNowRef.current = stFill;
   const [stQuiet, setStQuiet] = useState(false); const stQuietRef = useRef(false); stQuietRef.current = stQuiet;
-  const _stQuietSet = (v)=>{ v=!!v; if(stQuietRef.current===v) return; stQuietRef.current=v; setStQuiet(v); try{ if(navigator.vibrate) navigator.vibrate(10); }catch(_){} };
-  useEffect(()=>{ if(stQuiet && (!studioFs || !stFill || studioLive)){ stQuietRef.current=false; setStQuiet(false); } },[stQuiet, studioFs, stFill, studioLive]);
+  const stQuietPref = useRef((()=>{ try{ return localStorage.getItem('paintiano_st_quiet')==='1'; }catch(_){ return false; } })());   // the painting alone is remembered too
+  const _stQuietSet = (v)=>{ v=!!v; if(stQuietRef.current===v) return; stQuietRef.current=v; setStQuiet(v); stQuietPref.current=v; try{ localStorage.setItem('paintiano_st_quiet', v ? '1' : '0'); }catch(_){} try{ if(navigator.vibrate) navigator.vibrate(10); }catch(_){} };
+  useEffect(()=>{ if(stQuiet && (!studioFs || !stFill || studioLive)){ stQuietRef.current=false; setStQuiet(false); } else if(!stQuiet && stQuietPref.current && studioFs && stFill && !studioLive){ stQuietRef.current=true; setStQuiet(true); } },[stQuiet, studioFs, stFill, studioLive]);
   const _bubOk = !!(studioFs && stFill && !stQuiet && !studioLive && !stLand && !studioHome && !composeMode && !micActive);   // the bubbles: only in the middle size
   const bubTrayRef = useRef(false);
   // PINCH IN = THE MOSAIC (27 Nov 2026, his wish: the native transcription — tones → colours — is the concept itself, so it is one gesture away from any
