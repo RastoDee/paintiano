@@ -56418,7 +56418,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
             if(stBub){   // ON THE PAINTING (17 Dec 2026, his C2): see stBub
               const _mtE=document.querySelector('.pf-st-meta.pf-st-tt'), _mr=_mtE && _mtE.getBoundingClientRect();
               const _W=window.innerWidth, _H=window.innerHeight, cy=Math.round(((_mr && _mr.top>80) ? _mr.top : _H-110) - 14), cx=Math.round(_W/2), _rr=Math.min(1, _W/390);
-              const _pos=(n,i,r,a0,a1)=>{ const a=(n>1 ? a0+(a1-a0)*i/(n-1) : 270)*Math.PI/180; return {left:Math.round(cx+r*_rr*Math.cos(a)), top:Math.round(cy+r*Math.sin(a)), lx:Math.round(-Math.cos(a)*9)}; };   // lx: the label leans away from the lower neighbour, so a long name (Skladatelia) does not run into its disc
+              const _pos=(n,i,r,a0,a1)=>{ const a=(n>1 ? a0+(a1-a0)*i/(n-1) : 270)*Math.PI/180; return {left:Math.round(cx+r*_rr*Math.cos(a)), top:Math.round(cy+r*Math.sin(a)), lx:Math.round(-Math.sign(Math.cos(a))*Math.min(14, Math.abs(Math.cos(a))*28))}; };   // lx: the label leans away from the lower neighbour, so a long name (Skladatelia) does not run into its disc
               const _close=()=>{ if(stBub==='who' || stBub==='pal'){ setStripOpen(false); setStChg(null); } setStBub(null); };
               const _to=(k)=>{ if(k==='who' || k==='pal'){ setStBub(k); setStChg('paint'); return; } if(stBub==='who' || stBub==='pal'){ setStripOpen(false); setStChg(null); } setStBub(k); };
               const B=(o,p,s)=>(<button key={o.k} type="button" className={'pf-bub-b'+(o.on?' on':'')+(o.cls?' '+o.cls:'')} style={{left:p.left+'px', top:p.top+'px', '--s':(s||48)+'px', '--lx':(p.lx||0)+'px'}} disabled={o.ok===false} aria-pressed={o.on===undefined ? undefined : !!o.on}
