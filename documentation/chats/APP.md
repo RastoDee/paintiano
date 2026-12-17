@@ -142,6 +142,8 @@ The web and iOS never get `pfback`, so nothing changes there.
 
 ## 4. Decisions (his rules as they stand on 6 Dec 2026)
 
+- **An approved mockup is built exactly as approved** (17 Dec 2026, his word, after the bubbles came out with rows instead of arcs): same layout, same order, same look. If something cannot be done that way, ask him BEFORE building it — never change it quietly and tell him after the push.
+
 Superseded rules are left out. When he decides something new, change the line here the same day.
 
 **The four places**
