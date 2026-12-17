@@ -56473,8 +56473,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                 }
                 const n=items.length, two=n>6 && stBub!=='sound', cut=(stBub==='more' && moreSvc>0 && moreSvc<n) ? moreSvc : Math.ceil(n/2), a=two ? items.slice(0, cut) : items, b=two ? items.slice(cut) : [];
                 if(stBub==='sound') items.forEach((o,i)=>{ const an=(270+(i-2.5)*24)*Math.PI/180, r=162;   /* 3 + 3, a gap in the middle, the one that plays just left of it (his word: an even count stays centred) */ els.push(B(o, {left:Math.round(cx+r*_rr*Math.cos(an)), top:Math.round(cy+r*Math.sin(an)), lx:Math.round(-Math.sign(Math.cos(an))*Math.min(14, Math.abs(Math.cos(an))*28))}, i===2 ? 54 : 48)); });
-                else if(stBub==='more' && two){ const _st=(r,m,st)=>{ const h=st*(m-1)/2; return [270-h, 270+h]; }, ga=_st(212,a.length,18), gb=_st(122,b.length,30);   /* as tight as Signature · Solo · Fusion, the outer arc to match (his word, 17 Dec 2026) */
-                  a.forEach((o,i)=>els.push(B(o, _pos(a.length,i,212,ga[0],ga[1]), 48))); b.forEach((o,i)=>els.push(B(o, _pos(b.length,i,122,gb[0],gb[1]), 48))); }
+                else if(stBub==='more' && two){ const _st=(r,m,st)=>{ const h=st*(m-1)/2; return [270-h, 270+h]; }, ga=_st(226,a.length,17), gb=_st(144,b.length,26);   /* as tight as Signature · Solo · Fusion, the outer arc to match (his word, 17 Dec 2026) */
+                  a.forEach((o,i)=>els.push(B(o, _pos(a.length,i,226,ga[0],ga[1]), 48))); b.forEach((o,i)=>els.push(B(o, _pos(b.length,i,144,gb[0],gb[1]), 48))); }
                 else { a.forEach((o,i)=>els.push(B(o, _pos(a.length,i,two?225:160,a.length>2?212:240,a.length>2?328:300), 48)));
                 b.forEach((o,i)=>els.push(B(o, _pos(b.length,i,138,b.length>2?218:242,b.length>2?322:298), 46))); }
                 if(stBub==='who' || stBub==='pal'){ try{ document.body.style.setProperty('--bub-b', Math.max(120, _H-(cy-(stBub==='pal' ? 205 : 80)))+'px'); }catch(_){} }   // Palette: the arc is the palettes, its hint and Tone's surface above it
