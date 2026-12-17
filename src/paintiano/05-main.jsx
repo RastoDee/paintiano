@@ -3437,6 +3437,7 @@ const MINE_CSS = `
 .pf-mine-ed.on{background:#e4d8bf;color:#14110a;border-color:#e4d8bf}
 .pf-mine-close{width:36px;height:36px;padding:0;border-radius:50%;border:1px solid rgba(228,216,191,.16);background:rgba(255,255,255,.05);color:#e4d8bf;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .pf-mine-tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;max-width:720px;margin:0 auto 14px;padding-bottom:2px}
+.pf-mine.edit .pf-mine-tabs{flex-wrap:wrap;overflow:visible}   /* Edit: Delete all goes to the next line, the tabs are never cut (his screenshot 17 Dec 2026) */
 .pf-mine-tabs::-webkit-scrollbar{display:none}
 .pf-mine-tab.pf-mine-all{background:#ff4d64;border-color:#ff4d64;color:#fff}
 .pf-mine-undo{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom, 0px) + 22px);transform:translateX(-50%);z-index:5;display:inline-flex;align-items:center;gap:12px;padding:9px 10px 9px 16px;border-radius:22px;background:rgba(20,16,30,.97);border:1px solid rgba(228,216,191,.18);color:#e4d8bf;font-size:calc(var(--pf-read-scale,1) * 13px);white-space:nowrap;box-shadow:0 8px 30px rgba(0,0,0,.5)}
@@ -3890,9 +3891,9 @@ html body .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid{--d
 .pf-mic-lvl{border-color:transparent;background:transparent;gap:3px;align-items:center;cursor:default}.pf-mic-lvl>i{display:block;width:4px;border-radius:2px;background:rgba(122,179,255,.9);transition:height .08s}
 .pf-mic-sb:active{transform:scale(.93)}.pf-mic-sb:disabled{cursor:default}
 .pf-mic-rec{position:relative;flex-shrink:0;width:88px;height:88px;padding:0;border-radius:50%;border:4px solid #fff;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent;box-shadow:0 0 0 7px rgba(255,77,100,.12),0 0 36px rgba(255,77,100,.3);transition:box-shadow .2s}
-.pf-mic-rec>span:not(.pf-hb-lbl){display:block;width:68px;height:68px;border-radius:50%;background:radial-gradient(circle at 35% 30%, rgba(255,106,127,.34), rgba(255,61,94,.2) 60%, #15111d);transition:width .22s ease, height .22s ease, border-radius .22s ease}
+.pf-mic-rec>span:not(.pf-hb-lbl){display:block;width:68px;height:68px;border-radius:50%;background-color:#3b1826;background-image:radial-gradient(circle at 35% 30%, rgba(255,140,155,.22), rgba(255,140,155,0) 62%);transition:width .22s ease, height .22s ease, border-radius .22s ease, background-color .22s ease}
 .pf-mic-rec.on{box-shadow:0 0 0 7px rgba(255,77,100,.2),0 0 46px rgba(255,77,100,.55)}
-.pf-mic-rec.on>span:not(.pf-hb-lbl){width:30px;height:30px;border-radius:9px;background:radial-gradient(circle at 35% 30%, #f07a86, #cf3f57 72%)}   /* Stop: a clear warm red, not the dark maroon (his word, 17 Dec 2026), not a sharp red either */
+.pf-mic-rec.on>span:not(.pf-hb-lbl){width:30px;height:30px;border-radius:9px;background-color:#a8445a}   /* Stop: a muted raspberry, clearer than the maroon, not red (his words, 17 Dec 2026); the colour fades while it shrinks — no red flash */
 .pf-mic-mid{position:fixed;left:50%;transform:translate(-50%,-50%);z-index:10000;pointer-events:none;width:min(340px, calc(100vw - 48px));display:flex;flex-direction:column;align-items:center;text-align:center}
 .pf-mic-rings{position:relative;width:min(210px, 25dvh);height:min(210px, 25dvh);display:flex;align-items:center;justify-content:center;color:#8accff;margin-bottom:min(26px, 3dvh);transition:transform .1s}
 .pf-mic-rings>i{position:absolute;border-radius:50%;border:1px solid rgba(90,172,255,.14);inset:0}.pf-mic-rings>i:nth-child(2){inset:11.5%;border-color:rgba(90,172,255,.24)}.pf-mic-rings>i:nth-child(3){inset:23%;border-color:rgba(90,172,255,.5);background:radial-gradient(circle,rgba(90,172,255,.26),rgba(90,172,255,.04) 72%);box-shadow:0 0 44px rgba(90,172,255,.22);transition:box-shadow .1s}
