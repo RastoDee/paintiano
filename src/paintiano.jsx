@@ -24296,8 +24296,14 @@ function _fu0Mark(ctx, kind, r, col, F, R, ang, col2){
         ctx.beginPath(); ctx.moveTo(0,-rr*.45); ctx.lineTo(0,rr*.2); ctx.moveTo(-rr*.6,-rr*.5); ctx.lineTo(0,-rr*.25); ctx.lineTo(rr*.6,-rr*.6); ctx.moveTo(-rr*.5,rr*.8); ctx.lineTo(0,rr*.2); ctx.lineTo(rr*.5,rr*.8); ctx.strokeStyle='#111'; ctx.lineWidth=Math.max(4,rr*.42); ctx.stroke(); ctx.strokeStyle=col; ctx.lineWidth=Math.max(2,rr*.26); ctx.stroke(); break; }
       case 'radiant': { // Haring: radiating strokes
         ctx.lineWidth=Math.max(1.5,rr*.1); for(let j=0;j<8;j++){ const a=j/8*6.2832; ctx.beginPath(); ctx.moveTo(Math.cos(a)*rr*.5,Math.sin(a)*rr*.5); ctx.lineTo(Math.cos(a)*rr,Math.sin(a)*rr); ctx.stroke(); } break; }
-      case 'brush': { // Mitchell: a bundle of loaded strokes
-        ctx.lineCap='round'; for(let j=0;j<4;j++){ ctx.beginPath(); ctx.lineWidth=Math.max(1,rr*(0.25+R()*0.35)); ctx.strokeStyle=(j%2)?col:col2; const y0=(R()-.5)*rr; ctx.moveTo(-rr*1.4,y0); ctx.quadraticCurveTo((R()-.5)*rr,y0+(R()-.5)*rr*1.5,rr*1.4,y0+(R()-.5)*rr); ctx.stroke(); } break; }
+      case 'brush': { // Mitchell: a knot of her loaded strokes, laid with solo Mitchell's own brush (_jmBrush) — slim, crossing, hooked, running dry at the end, one pale, now and then one dark
+        // (it was four parallel round-capped lines, fat and alike: sausages, 17 Dec 2026)
+        const c1=_fuRgb(col), c2=_fuRgb(col2), nS=3+(R()*4|0), dir=R()*3.1416, Wm=Math.max(2,Math.min(rr*0.42,(F._S||600)*0.045));
+        for(let j=0;j<nS;j++){ const a=dir+(R()-.5)*1.6, L=rr*(1.1+R()*1.3), ca=Math.cos(a), sa=Math.sin(a), ox=(R()-.5)*rr*0.9, oy=(R()-.5)*rr*0.9, hook=(R()-.5)*L*0.4, K=8, pts=[];
+          for(let k=0;k<=K;k++){ const u=k/K, q=u-0.5, arc=hook*(1-4*q*q)*0.5+(u>0.75?hook*(u-0.75)*1.6:0); pts.push([ox+ca*q*L-sa*arc, oy+sa*q*L+ca*arc]); }
+          const pale=(j===nS-1 && R()<0.6), dark=(!pale && R()<0.12), c=pale?(F.groundLum>128?[248,244,236]:[236,230,214]):dark?[c1[0]*0.35,c1[1]*0.35,c1[2]*0.4]:(j%2?c2:c1);
+          _jmBrush(ctx, pts, Wm*(0.6+R()*0.45), c, pale?0.85:0.95, 0.45+R()*0.35, R, false); }
+        ctx.beginPath(); break; }
       case 'crest': { // Hokusai: the wave with claws
         ctx.lineWidth=Math.max(1.5,rr*.14); ctx.beginPath(); ctx.moveTo(-rr*1.6,rr*.4); ctx.quadraticCurveTo(-rr*.4,-rr*1.2,rr*.9,-rr*.6); ctx.quadraticCurveTo(rr*.3,-rr*.5,rr*.1,-rr*.1); ctx.stroke();
         for(let j=0;j<4;j++){ ctx.beginPath(); const x0=-rr*.6+j*rr*.45; ctx.moveTo(x0,-rr*.3-j*rr*.12); ctx.quadraticCurveTo(x0+rr*.2,-rr*.6-j*rr*.1,x0+rr*.1,-rr*.9-j*rr*.08); ctx.lineWidth=Math.max(1,rr*.06); ctx.stroke(); } break; }
