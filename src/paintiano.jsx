@@ -56432,7 +56432,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
               const R={
                 music:{k:'music', l:_tl('music'), ic:_sw(G.music, IC.music), go:()=>_to('music')},
                 image:{k:'image', l:_tl('image'), ic:_sw(G.image, IC.image), go:()=>_to('image')},
-                who:{k:'who', l:_ensT(_img ? 'composers' : 'painters'),   /* bubble name: Painters (his pick 17 Dec 2026; Vibe is only the panel's tab) */ ic:((_who.length && (_img || skinThumbs[(jamOn && _jamStage().length>1 ? _jamStage()[0] : (effectiveStyle||shuffleStyle||style||'mosaic'))])) ? _who[0] : _sw(G.paint, IC.paint)), cls:'face', ok:_lookOk, go:()=>_to('who')},
+                who:{k:'who', l:_ensT(_img ? 'composers' : 'painters'),   /* bubble name: Painters (his pick 17 Dec 2026; Vibe is only the panel's tab) */ ic:_sw(G.paint, IC.paint),   /* neutral, not the painter's face: with a Fusion one face says nothing (his word, 17 Dec 2026) */ ok:_lookOk, go:()=>_to('who')},
                 pal:{k:'pal', l:_stT('bubPal'), ic:_palIc, ok:_lookOk, go:()=>_to('pal')},
                 sound:{k:'sound', l:_stT('sxT'), ic:_sxIc(_sxOn), bg:_pfEarth(_sxC[1]+','+_sxC[0]), cls:'full', go:()=>_to('sound')},   // a full circle in the instrument's own colour (his pick 1, 17 Dec 2026)
                 ai:{k:'ai', l:_stT('aiTab'), ic:(<span className="pf-ai-gl">{_stT('aiTab')}</span>), bg:'radial-gradient(circle at 35% 30%, rgba(255,154,216,.5), rgba(192,58,154,.3) 60%, rgb(21,17,29))', go:()=>_to('ai')},
