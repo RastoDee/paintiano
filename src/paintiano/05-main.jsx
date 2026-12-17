@@ -2978,20 +2978,27 @@ const _pfSxSwallow = (onEnd) => { const ev = ['click','pointerup','touchend','mo
     if (e.type === 'click' || e.type === 'touchend' || e.type === 'pointerup') setTimeout(off, 350); };
   ev.forEach(n => window.addEventListener(n, kill, true)); setTimeout(off, 6000);
   try { const sel = window.getSelection && window.getSelection(); sel && sel.removeAllRanges(); } catch(_) {} };
-function PfSoundPad({ inst, T, onTry }){
+// round (on the painting, his pick B 17 Dec 2026): the same surface as a disc with a gold edge over the Sound arc. The disc is mapped
+// onto the square, so every sound the panel can make stays in reach (its corners too)
+const _pfDisc2Sq = (u, v) => { const a = 2 + u*u - v*v, b = 2 - u*u + v*v, r2 = 2*Math.SQRT2;
+  return { x: Math.max(-1, Math.min(1, 0.5*Math.sqrt(Math.max(0, a + r2*u)) - 0.5*Math.sqrt(Math.max(0, a - r2*u)))), y: Math.max(-1, Math.min(1, 0.5*Math.sqrt(Math.max(0, b + r2*v)) - 0.5*Math.sqrt(Math.max(0, b - r2*v)))) }; };
+const _pfSq2Disc = (x, y) => ({ u: x*Math.sqrt(1 - y*y/2), v: y*Math.sqrt(1 - x*x/2) });
+function PfSoundPad({ inst, T, onTry, round }){
   const box = useRef(null), dn = useRef(null), I = 22;
   const [q, setQ] = useState(() => _pfSndAt(inst));
   useEffect(() => { setQ(_pfSndAt(inst)); }, [inst]);
   useEffect(() => () => { const d = dn.current; if (d) { cancelAnimationFrame(d.raf); clearTimeout(d.tm); } }, []);
   const at = (ev) => { const r = box.current.getBoundingClientRect();
+    if (round) { const R = r.width / 2 - I; let u = (ev.clientX - r.left - r.width / 2) / R, v = (r.top + r.height / 2 - ev.clientY) / R; const l = Math.hypot(u, v); if (l > 1) { u /= l; v /= l; }
+      const q = _pfDisc2Sq(u, v); return { x: q.x, y: (q.y + 1) / 2 }; }
     return { x: Math.max(-1, Math.min(1, ((ev.clientX - r.left - I) / (r.width - 2 * I)) * 2 - 1)),
              y: Math.max(0, Math.min(1, 1 - (ev.clientY - r.top - I) / (r.height - 2 * I))) }; };
   const move = (o, done) => { _pfSndMove(o, done); setQ(_pfSndAt(_pfSnd.inst)); };
   const down = (ev) => { if (!box.current) return; try { box.current.setPointerCapture(ev.pointerId); } catch(_) {}
     const d = { id:ev.pointerId, x0:ev.clientX, y0:ev.clientY, drag:false, hold:false, raf:0, tm:0, e:0 }; dn.current = d;
     // a press away from the dot moves it there at once; a press that stays still becomes the hold (echo)
-    const r = box.current.getBoundingClientRect(), cur = _pfSndAt(_pfSnd.inst);
-    const cx = r.left + I + (cur.x + 1) / 2 * (r.width - 2 * I), cy = r.top + I + (1 - cur.y) * (r.height - 2 * I);
+    const r = box.current.getBoundingClientRect(), cur = _pfSndAt(_pfSnd.inst), cd = round ? _pfSq2Disc(cur.x, cur.y * 2 - 1) : null;
+    const cx = round ? r.left + r.width / 2 + cd.u * (r.width / 2 - I) : r.left + I + (cur.x + 1) / 2 * (r.width - 2 * I), cy = round ? r.top + r.height / 2 - cd.v * (r.height / 2 - I) : r.top + I + (1 - cur.y) * (r.height - 2 * I);
     if (Math.hypot(ev.clientX - cx, ev.clientY - cy) > 34) move(at(ev), false);
     d.tm = setTimeout(() => { if (dn.current !== d || d.drag) return; d.hold = true; d.e = _pfSndAt(_pfSnd.inst).e; let t0 = performance.now();
       const step = (t) => { if (dn.current !== d) return; d.e += (t - t0) / 2600; t0 = t;
@@ -3007,20 +3014,23 @@ function PfSoundPad({ inst, T, onTry }){
   const d0 = PF_SND_DEF[inst] || PF_SND_DEF.piano;
   const px = (v) => 'calc(' + I + 'px + ' + ((v + 1) / 2 * 100).toFixed(2) + '% - ' + ((v + 1) / 2 * 2 * I).toFixed(2) + 'px)';
   const py = (v) => 'calc(' + I + 'px + ' + ((1 - v) * 100).toFixed(2) + '% - ' + ((1 - v) * 2 * I).toFixed(2) + 'px)';
+  // round: a point (x, y) of the square shown where it sits on the disc
+  const RD = (x, y) => _pfSq2Disc(x, y * 2 - 1), pc = (n) => 'calc(50% + (50% - ' + I + 'px) * ' + n.toFixed(4) + ')';
+  const pxy = (x, y) => round ? { left: pc(RD(x, y).u), top: pc(-RD(x, y).v) } : { left: px(x), top: py(y) };
   const lab = { position:'absolute', fontSize:'calc(var(--pf-read-scale,1) * 12px)', color:'rgba(242,238,232,.72)', pointerEvents:'none', whiteSpace:'nowrap' };
   return (<div className="pf-sx-pad-w">
     <div ref={box} className="pf-sx-pad" onPointerDown={(e) => { _pfSxKeep(e); down(e); }} onPointerMove={mv} onPointerUp={up} onPointerCancel={up} onTouchStart={_pfSxKeep} onTouchMove={_pfSxKeep} onTouchEnd={_pfSxKeep} onClick={_pfSxKeep} onContextMenu={(e) => e.preventDefault()} role="application" aria-label={T('sxT')}>
-      <div className="pf-sx-pad-mid" aria-hidden="true"></div>
-      <span style={{ ...lab, left:10, top:'50%', transform:'translateY(-50%)' }}>← {T('sxL')}</span>
-      <span style={{ ...lab, right:10, top:'50%', transform:'translateY(-50%)' }}>{T('sxB')} →</span>
-      <span style={{ ...lab, left:'50%', top:8, transform:'translateX(-50%)' }}>↑ {T('sxUp')}</span>
-      <span style={{ ...lab, left:'50%', bottom:8, transform:'translateX(-50%)' }}>{T('sxDn')} ↓</span>
-      <i className="pf-sx-home" style={{ left:px(d0.x), top:py(d0.y) }} aria-hidden="true"></i>
+      <div className="pf-sx-pad-mid" aria-hidden="true"></div>{round && (<div className="pf-sx-pad-mid h" aria-hidden="true"></div>)}
+      <span style={{ ...lab, left:round ? 14 : 10, top:'50%', transform:'translateY(-50%)' }}>{round ? '' : '← '}{T('sxL')}</span>
+      <span style={{ ...lab, right:round ? 14 : 10, top:'50%', transform:'translateY(-50%)' }}>{T('sxB')}{round ? '' : ' →'}</span>
+      <span style={{ ...lab, left:'50%', top:round ? 14 : 8, transform:'translateX(-50%)' }}>{round ? '' : '↑ '}{T('sxUp')}</span>
+      <span style={{ ...lab, left:'50%', bottom:round ? 14 : 8, transform:'translateX(-50%)' }}>{T('sxDn')}{round ? '' : ' ↓'}</span>
+      <i className="pf-sx-home" style={pxy(d0.x, d0.y)} aria-hidden="true"></i>
       {[0, 1, 2].map(k => { const a = Math.max(0, Math.min(1, q.e * 3 - k)), rr = 24 + 13 * k + 4 * a; return a > 0.02 ? (<i key={k} className="pf-sx-ring" aria-hidden="true"
-        style={{ left:px(q.x), top:py(q.y), width:2 * rr, height:2 * rr, opacity:0.7 * a * (1 - k * 0.25) }}></i>) : null; })}
-      <i className="pf-sx-dot" style={{ left:px(q.x), top:py(q.y) }} aria-hidden="true"></i>
+        style={{ ...pxy(q.x, q.y), width:2 * rr, height:2 * rr, opacity:0.7 * a * (1 - k * 0.25) }}></i>) : null; })}
+      <i className="pf-sx-dot" style={pxy(q.x, q.y)} aria-hidden="true"></i>
     </div>
-    <div className="pf-sx-hint">{T('sxHint')}</div>
+    {!round && (<div className="pf-sx-hint">{T('sxHint')}</div>)}
   </div>);
 }
 // THE TONE PAD (14 Dec 2026, his design): one surface in the colour of the note picked above it (gold ring). ← → saturated to
@@ -3748,6 +3758,14 @@ html body .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid{--d
 .pf-tn-ax{display:flex;justify-content:space-between;margin:6px 8px 0;font-size:calc(var(--pf-read-scale,1) * 12px);color:rgba(242,238,232,.72)}
 .pf-sx-pad{position:relative;height:170px;border-radius:18px;overflow:hidden;border:1px solid rgba(242,238,232,.12);touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair;background:linear-gradient(0deg,rgba(20,16,28,.2),rgba(77,107,214,.32)),linear-gradient(90deg,rgba(123,94,167,.5),rgba(30,24,40,.15) 50%,rgba(240,215,138,.3))}
 .pf-sx-pad-mid{position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(242,238,232,.12);pointer-events:none}
+.pf-sx-pad-mid.h{left:0;right:0;top:50%;bottom:auto;width:auto;height:1px}
+.pf-sx-rd{position:fixed;left:50%;z-index:100004;transform:translateX(-50%);font-family:'Outfit','Helvetica Neue',Arial,sans-serif;color:#fff}
+.pf-sx-rd .pf-sx-pad-w{margin:0}
+.pf-sx-rd .pf-sx-pad{height:auto;aspect-ratio:1;border-radius:50%;border:2px solid rgba(226,189,94,.8);background:radial-gradient(circle,rgba(30,22,48,.3),rgba(20,16,30,.55));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.pf-sx-rd .pf-sx-pad-mid{background:none;border-left:1px dashed rgba(242,238,232,.22)}
+.pf-sx-rd .pf-sx-pad-mid.h{border-left:0;border-top:1px dashed rgba(242,238,232,.22)}
+.pf-sx-rd>b{display:block;text-align:center;margin-bottom:8px;color:#e2bd5e;font-weight:700;font-size:13px;text-shadow:0 1px 3px #000}
+.pf-sx-rd-bd{position:fixed;inset:0;z-index:100003}
 .pf-sx-pad>i{position:absolute;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none}
 .pf-sx-home{width:10px;height:10px;border:1.5px solid rgba(240,215,138,.8)}
 .pf-sx-ring{border:1.5px solid rgba(246,226,164,.9)}
@@ -6475,7 +6493,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     if(_fuKeys(_jamStage()).join()!==r.keys.join() || (phaseIndex|0)!==(r.phs[0]|0)) _setFuRoll(null);
   },[style, painterStage, phaseIndex]);
   const _jamTap = (k)=>{
-    if(k==='mosaic' || k==='notes') return;   // the Mosaic and Notes do not join a Fusion
+    if(k==='notes') return;   // Notes do not join a Fusion; the Mosaic does, with its own genes (his word, 17 Dec 2026)
     _stepNote('fu');   // a painter tapped into a fusion: the Experimentuj move (the steps' readiness)
     const cur=_jamStage(); const i=cur.indexOf(k);
     if(i>=0){
@@ -6662,12 +6680,12 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   // until the next draw. The stage is always pins first, then guests, max 5.
   // Fusion's lock: with it, the gold ones alone (no guests) — ↑ brings their variants and a palette. A tap on Fusion while it is on flips the lock
   const _jamSetStage = (pins, fixedOn)=>{ const st=_jamStage().filter(Boolean); const guests=st.filter(x=>!pins.includes(x)); const stage=(fixedOn ? pins : pins.concat(guests)).slice(0, STAGE_MAX); if(stage.length){ setNotesMode(false); setStyle(stage[0]); setPainterStage(stage.slice(1)); } };
-  const _jamLockTap = (e)=>{ const on=!jamFixedRef.current; let pins=jamPinsRef.current.filter(x=>x && x!=='mosaic' && x!=='notes'); if(on && pins.length<2){ const st=_jamStage().filter(x=>x && x!=='mosaic' && x!=='notes' && !pins.includes(x)); pins=pins.concat(st).slice(0,STAGE_MAX); }   // pinning with nobody (or one) pinned: the painters on screen turn gold too
+  const _jamLockTap = (e)=>{ const on=!jamFixedRef.current; let pins=jamPinsRef.current.filter(x=>x && x!=='notes'); if(on && pins.length<2){ const st=_jamStage().filter(x=>x && x!=='notes' && !pins.includes(x)); pins=pins.concat(st).slice(0,STAGE_MAX); }   // pinning with nobody (or one) pinned: the painters on screen turn gold too
     if(on && pins.length<2){ if(e) _segShake(e); return; }   // a pinned fusion is at least two — one alone is a solo with a gold one
     if(on){ jamPinsRef.current=pins; setJamPins(pins); }
     jamFixedRef.current=on; setJamFixed(on); _stBuzz(8); if(on) _jamSetStage(pins, true); else _jamAllRoll(); };
   const _jamPinTap = (k)=>{   // a tap pins (gold) or unpins; with the lock on, the stage is the gold ones alone
-    if(!k || k==='mosaic' || k==='notes') return;
+    if(!k || k==='notes') return;
     _stepNote('fu');   // a painter tapped into a fusion: the Experimentuj move
     const pins0=jamPinsRef.current.slice(); const pins = pins0.includes(k) ? pins0.filter(x=>x!==k) : (pins0.length>=STAGE_MAX ? null : pins0.concat(k)); if(!pins) return;
     if(jamFixedRef.current && pins.length<2){ jamFixedRef.current=false; setJamFixed(false); }   // unpinned down to one: no longer a pinned fusion — ↑ seats guests again
@@ -18568,6 +18586,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   const [sndPick, setSndPick] = useState(()=>_pfSnd.inst);
   useEffect(()=>{ try{ _pfSndSetFree(proStatus==='free'); }catch(_){} },[proStatus]);   // Free: the organ, the vibraphone and the fine-tuning are Pro   // the instrument (Studio → Sound), one for the whole app
   const [sndRev, setSndRev] = useState(0);   // a reset puts the surface's dot back
+  const [bubPad, setBubPad] = useState(false);   // the round fine-tuning on the painting (his pick B, 17 Dec 2026): open while the Sound arc is
+  useEffect(()=>{ setBubPad(false); }, [stBub]);
   const [sndPad, setSndPad] = useState(false);   // the surface: shut until an instrument is held (his words: open it only when you want it, it makes the canvas small)
   const sndHold = useRef(null);
   useEffect(()=>{ if(stBub && !_bubOk){ setStBub(null); if(stBub==='who' || stBub==='pal'){ setStripOpen(false); setStChg(null); } } },[stBub, _bubOk]);
@@ -23143,7 +23163,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                 });
                 return;
               }
-              if(jamOn) return;   // the Mosaic and Notes stay out of a Fusion (dimmed while one is on)
+              if(jamOn){ if(jamAll) _jamPinTap('mosaic'); else if(studioFs && _jamStage().length===1 && _jamStage()[0]==='mosaic') _stAllOn(); else _jamTap('mosaic'); return; }   // the Mosaic joins a Fusion like a painter (his word, 17 Dec 2026)
               // choosing Mosaic = choosing a painter: 🔀 goes off, and its variants (Mosaic ↔ Notes) come on Next — never ALL
               const _mosaicOwn = ()=>{ _artQuiet(''); setRandomMode(true); randomModeRef.current=true; setMosaicShuffleLock(true); setShuffleArtistIndex(0); setNotesMode(false); diceBagRef.current=[]; diceBagKeyRef.current=''; };   // the Mosaic itself (not a roll to Notes)
               if(style!==null){ selectStyle(style); _mosaicOwn(); return; }
@@ -23163,7 +23183,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                 if(!notesMode){ setNotesMode(true); }
                 else { setNotesMode(false); }
               }
-            }} className={(((cockpitEdit ? setupArtists.includes('mosaicFamily') : mosaicManual))?'pf-artist pf-artist-on':'pf-artist')+(randomMode && mosaicShuffleLock?' pf-art-lock':'')} title={cockpitEdit ? (setupArtists.includes('mosaicFamily')?'in your set — tap to remove':'tap to add to your set') : lockTip} data-fu={(studioFs && jamOn && !cockpitEdit && _jamStage().indexOf('mosaic')>=0) ? 1 : undefined} style={{order:(studioFs && jamOn && !cockpitEdit && _jamStage().indexOf('mosaic')>=0) ? -100+_jamStage().indexOf('mosaic') : undefined,width:'100%',padding:'8px 4px',borderRadius:20,fontSize:(.54*effScale)+'rem',fontWeight:600,letterSpacing:'.04em',fontFamily:'inherit',textTransform:'uppercase',cursor:'pointer',whiteSpace:'nowrap',transition:'all .18s',...(cockpitEdit&&!setupArtists.includes('mosaicFamily')?{background:'transparent',border:'1px dashed rgba(242,238,232,.22)',color:'rgba(230,222,196,.4)'}:chipStyle(cockpitEdit ? setupArtists.includes('mosaicFamily') : mosaicManual)),...(!cockpitEdit&&!mosaicManual&&inFamilyShuffle?{border:'1px solid rgba(242,238,232,.7)',boxShadow:'0 0 0 1px rgba(242,238,232,.25)'}:{}),opacity:(!cockpitEdit && jamOn)?0.35:(!cockpitEdit && _artMode===2 && !mosaicManual && !inFamilyShuffle && !studioFs)?0.55:1,position:'relative'}}>{studioFs && _skinFace('mosaic', inFamilyShuffle && !mosaicManual && !cockpitEdit)}{_mosIx>=0 ? t('mosaicStyle') : subLabel}{_stageBadge(_mosIx, [])}</button>
+            }} className={(((cockpitEdit ? setupArtists.includes('mosaicFamily') : mosaicManual))?'pf-artist pf-artist-on':'pf-artist')+(randomMode && mosaicShuffleLock?' pf-art-lock':'')} title={cockpitEdit ? (setupArtists.includes('mosaicFamily')?'in your set — tap to remove':'tap to add to your set') : lockTip} data-fu={(studioFs && jamOn && !cockpitEdit && _jamStage().indexOf('mosaic')>=0) ? 1 : undefined} style={{order:(studioFs && jamOn && !cockpitEdit && _jamStage().indexOf('mosaic')>=0) ? -100+_jamStage().indexOf('mosaic') : undefined,width:'100%',padding:'8px 4px',borderRadius:20,fontSize:(.54*effScale)+'rem',fontWeight:600,letterSpacing:'.04em',fontFamily:'inherit',textTransform:'uppercase',cursor:'pointer',whiteSpace:'nowrap',transition:'all .18s',...(cockpitEdit&&!setupArtists.includes('mosaicFamily')?{background:'transparent',border:'1px dashed rgba(242,238,232,.22)',color:'rgba(230,222,196,.4)'}:chipStyle(cockpitEdit ? setupArtists.includes('mosaicFamily') : mosaicManual)),...(!cockpitEdit&&!mosaicManual&&inFamilyShuffle?{border:'1px solid rgba(242,238,232,.7)',boxShadow:'0 0 0 1px rgba(242,238,232,.25)'}:{}),opacity:(!cockpitEdit && _artMode===2 && !mosaicManual && !inFamilyShuffle && !studioFs)?0.55:1,position:'relative'}}>{studioFs && _skinFace('mosaic', inFamilyShuffle && !mosaicManual && !cockpitEdit)}{_mosIx>=0 ? t('mosaicStyle') : subLabel}{_stageBadge(_mosIx, [])}</button>
             ); })()}
             {/* ── Per-artist chips (un-paired). Every artist is its own toggle.
                 Free tier: Pro-only artists show a small lock + are dimmed; tapping
@@ -24043,7 +24063,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
             const _sxPro = ()=>{ setSndPad(false); _pwOpen({k:'sound'}); };   // Free: a locked instrument, or a hold (the fine-tuning) → Pro, at its sound
             const _sxDown = (id)=>{ const o=sndHold.current; if(o) clearTimeout(o.t); const h={id, fired:false}; h.t=setTimeout(()=>{ h.fired=true; _pfSxSwallow(()=>_sxUp()); if(_sxFree){ _sxPro(); return; } h.was=sndPick===id; if(!h.was){ _pfSndPick(id); setSndPick(id); setSndRev(v=>v+1); } try{ navigator.vibrate && navigator.vibrate(12); }catch(_){} }, 450); sndHold.current=h; };
             // the surface opens / shuts when the finger lets go, so nothing moves under a finger still down
-            const _sxUp = ()=>{ const h=sndHold.current; if(!h) return; clearTimeout(h.t); if(h.fired && !h.done && !_sxFree){ h.done=true; const was=h.was; if(h.bub){ setStBub(null); setStChg('sound'); setSndPad(true); return; } setSndPad(op=> was ? !op : true); } };   // held on the painting's Sound arc: its fine-tuning opens in the panel
+            const _sxUp = ()=>{ const h=sndHold.current; if(!h) return; clearTimeout(h.t); if(h.fired && !h.done && !_sxFree){ h.done=true; const was=h.was; if(h.bub){ setBubPad(true); return; } setSndPad(op=> was ? !op : true); } };   // held on the painting's Sound arc: its fine-tuning opens right there, round, over the arc (his pick B)
             const _sxClick = (id)=>{ const h=sndHold.current; if(h && h.fired){ sndHold.current=null; return; } if(_sxLk(id)){ _sxPro(); return; } if(_sxFree && id===_sxOn && sndPick!==id){ _pfSndPick(id); setSndPick(id); setSndRev(v=>v+1); _sxTry(); return; } _sxPick(id); };
             const _sxDisc = (id)=>{ const c=_SX[id], on=_sxOn===id, lk=_sxLk(id); return (<button key={id} type="button" className={'pf-sx-d'+(on?' on':'')} aria-pressed={on} onClick={(e)=>{ _pfSxKeep(e); _sxClick(id); }} onPointerDown={(e)=>{ _pfSxKeep(e); _sxDown(id); }} onPointerUp={_sxUp} onPointerLeave={_sxUp} onPointerCancel={_sxUp} onTouchStart={_pfSxKeep} onTouchMove={_pfSxKeep} onTouchEnd={_pfSxKeep} onContextMenu={(e)=>e.preventDefault()}><i style={{background:'radial-gradient(circle at 35% 30%,'+c[1]+'55,'+c[0]+'33 60%,#15111d)'}}><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{c[2]}</svg>{on && (<b aria-hidden="true">✓</b>)}{lk && (<em className="pf-sx-lk" aria-hidden="true">🔒</em>)}</i><span>{_stT('sx_'+id)}</span></button>); };
             const _sxPane = (<div className="pf-sx" key="sound">
@@ -24098,8 +24118,9 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                 sound:{k:'sound', l:_stT('sxT'), ic:_sxIc(_sxOn), bg:_sxBg(_sxOn), go:()=>_to('sound')},
                 ai:{k:'ai', l:_stT('aiTab'), ic:(<span className="pf-ai-gl">{_stT('aiTab')}</span>), bg:'radial-gradient(circle at 35% 30%, rgba(255,154,216,.5), rgba(192,58,154,.3) 60%, rgb(21,17,29))', go:()=>_to('ai')},
                 more:{k:'more', l:_stT('pnlMore'), ic:_moreIc, go:()=>_to('more')},
+                hear:_pHero ? {k:'hear', l:_stT(_img ? 'shSee' : 'shHear'), ic:_sw(_pHero.g, _pHero.ic), go:()=>{ setStBub(null); _pHero.go(); }} : null,   // Hear image / See music: its own bubble once the piece has played to its end (his word, 17 Dec)
               };
-              const _root=['music','image','who','pal','sound'].concat(rows.ai.length ? ['ai'] : []).concat(['more']);
+              const _root=['music','image','who','pal','sound'].concat(rows.ai.length ? ['ai'] : []).concat(_pHero ? ['hear'] : []).concat(['more']);
               const els=[];
               if(stBub==='root'){ const n=_root.length; _root.forEach((k,i)=>els.push(B(R[k], _pos(n,i,n>6?178:165,n>6?196:205,n>6?344:335), n>6?50:52))); }
               else {
@@ -24110,7 +24131,6 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                 else if(stBub==='sound') items=PF_INSTS.map(id=>({k:id, l:_stT('sx_'+id), ic:_sxIc(id), bg:_sxBg(id), on:_sxOn===id, ck:_sxOn===id, lk:_sxLk(id), go:()=>_sxClick(id),
                   ev:{onPointerDown:(e)=>{ _pfSxKeep(e); _sxDown(id); if(sndHold.current) sndHold.current.bub=true; }, onPointerUp:()=>{ _sxUp(); }, onPointerLeave:_sxUp, onPointerCancel:_sxUp, onContextMenu:(e)=>e.preventDefault()}}));   // held: its fine-tuning surface, in the panel (it needs the room)
                 else if(stBub==='more'){
-                  if(_pHero) items.push({k:'hear', l:_stT(_img ? 'shSee' : 'shHear'), ic:_sw(_pHero.g, _pHero.ic), go:()=>{ setStBub(null); _pHero.go(); }});
                   [].concat(_pAct, _pTg.filter(r=>r.k!=='show')).forEach(r=>items.push({k:r.k, l:pfIcons(r.t), ic:_sw(r.g, r.ic), ok:!!r.ok, on:r.on, lk:r.lk, go:()=>{ if(r.on===undefined) setStBub(null); r.go(); }}));
                   items.push({k:'mine', l:_stT('mine'), ic:IC.favs, go:()=>{ setStBub(null); _stShow(null); _mineOpen('all'); }});
                   items.push({k:'mute', l:_stT('sound'), ic:(<TxIcon n={muted?'mute':'sound'} s={20}/>), on:!!muted, go:_mute});
@@ -24127,6 +24147,10 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                 <div className="pf-bub-dim" aria-hidden="true"/>
                 {!(stBub==='who' || stBub==='pal') && (<div className="pf-bub-bd" onClick={_close} onTouchEnd={(e)=>{ e.preventDefault(); _close(); }}/>)}
                 <div role="dialog" aria-label={_stT('chT')} className="pf-bub">{els}</div>
+                {stBub==='sound' && bubPad && !_sxFree && (()=>{ const g=_pfBubGeo(), D=Math.round(Math.min(260, window.innerWidth-60)), top=Math.max(90, Math.round(g.cy-190-D-26)); return (<>
+                  <div className="pf-sx-rd-bd" aria-hidden="true" onClick={()=>setBubPad(false)} onTouchEnd={(e)=>{ e.preventDefault(); setBubPad(false); }}/>
+                  <div className="pf-sx-rd" style={{top, width:D}}><b>{_stT('sx_'+sndPick)}</b><PfSoundPad key={sndPick+'.'+sndRev} inst={sndPick} T={_stT} onTry={_sxTry} round/></div>
+                </>); })()}   {/* a tap beside it: back to the arc */}
                 {(stBub==='who' || stBub==='pal') && trayEl && createPortal(<div className="pf-pnl-head" aria-hidden="true"/>, trayEl)}   {/* the tray keeps its panel look (its rules ask for the head; the bubbles hide it) */}
               </>, document.body);
             }
@@ -24162,10 +24186,10 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                     // Painter — a tab like Music and Image (its faces show who paints now); under it: Look (the row of faces) and This painting
                     <button key="paint" type="button" role="tab" aria-selected={stChg==='paint'} className={'pf-chg-tab'+(stChg==='paint'?' on':'')} onClick={()=>setStChg('paint')}><span className="pf-chg-sw" style={{background:'linear-gradient(135deg,'+G.paint+')',color:'#1a1408'}}>{IC.paint}</span><b>{x.l}</b>{_who.length ? (<span className="pf-chg-who">{_who}</span>) : (<small>{x.s}</small>)}</button>
                   ) : (<button key={x.k} type="button" role="tab" aria-selected={stChg===x.k} className={'pf-chg-tab'+(stChg===x.k?' on':'')} onClick={()=>setStChg(x.k)}><span className="pf-chg-sw" style={{background:'linear-gradient(135deg,'+(x.g||G[x.k])+')'}}>{x.ic||IC[x.k]}</span>{(()=>{ const ds=stChg!==x.k ? (rows[x.k]||[]).filter(r=>_dr[r.k] && r.k!==_cur).map(r=>r.k) : []; return ds.length ? (<>{_stkFan(ds, G[x.k])}<b>{x.l}</b><span className="pf-chg-cont" style={{'--stk':_stkC(G[x.k])}}><svg width="8" height="9" viewBox="0 0 9 10" aria-hidden="true"><path d="M1 1v8l7-4z" fill="currentColor"/></svg>{_stT('chgGo')}</span></>) : (<><b>{x.l}</b><small>{x.s}</small></>); })()}</button>))}
+                  {_pnl && _pHero && (<button type="button" className="pf-chg-tab pf-hear-tab" onClick={_pHero.go}><span className="pf-chg-sw" style={{background:'linear-gradient(135deg,'+_pHero.g+')'}}>{_pHero.ic}</span><b>{_stT(_img ? 'shSee' : 'shHear')}</b></button>)}   {/* Hear image / See music: a fifth circle beside Vibe, once the piece has played to its end (his word, 17 Dec) */}
                   {_pnl && (<button type="button" className="pf-pnl-more" aria-expanded={pnlMore} aria-label={_stT('pnlMore')} onClick={()=>setPnlMore(v=>!v)}><i/><i/><i/></button>)}
                 </div>
-                {/* Hear / See (16 Dec 2026, his "2"): a whole line under the tabs, drawn like them — the bridge between music and picture. Only once the piece has played to its end, as before */}
-                {_pHero && (<button type="button" className="pf-hear-ln" onClick={_pHero.go}><span className="pf-chg-sw" style={{background:'linear-gradient(135deg,'+_pHero.g+')'}}>{_pHero.ic}</span><b>{pfIcons(_pHero.t)}</b><i aria-hidden="true">›</i></button>)}
+                {/* Hear / See: no longer a line under the tabs — the fifth circle above (17 Dec 2026) */}
                 {_bar(_pChips.length>1)}   {/* two or more (Atmosphere + Melody): their own row over "Who plays", as before 14 Dec; one alone sits beside the label */}
                 {vibeSlot && createPortal(<div className="pf-sx pf-vibe-sx">
                   <div className="pf-sx-g">{PF_INSTS.map(_sxDisc)}</div>
@@ -24186,6 +24210,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                     // Painter — a tab like Music and Image (its faces show who paints now); under it: Look (the row of faces) and This painting
                     <button key="paint" type="button" role="tab" aria-selected={stChg==='paint'} className={'pf-chg-tab'+(stChg==='paint'?' on':'')} onClick={()=>setStChg('paint')}><span className="pf-chg-sw" style={{background:'linear-gradient(135deg,'+G.paint+')',color:'#1a1408'}}>{IC.paint}</span><b>{x.l}</b>{_who.length ? (<span className="pf-chg-who">{_who}</span>) : (<small>{x.s}</small>)}</button>
                   ) : (<button key={x.k} type="button" role="tab" aria-selected={stChg===x.k} className={'pf-chg-tab'+(stChg===x.k?' on':'')} onClick={()=>setStChg(x.k)}><span className="pf-chg-sw" style={{background:'linear-gradient(135deg,'+(x.g||G[x.k])+')'}}>{x.ic||IC[x.k]}</span>{(()=>{ const ds=stChg!==x.k ? (rows[x.k]||[]).filter(r=>_dr[r.k] && r.k!==_cur).map(r=>r.k) : []; return ds.length ? (<>{_stkFan(ds, G[x.k])}<b>{x.l}</b><span className="pf-chg-cont" style={{'--stk':_stkC(G[x.k])}}><svg width="8" height="9" viewBox="0 0 9 10" aria-hidden="true"><path d="M1 1v8l7-4z" fill="currentColor"/></svg>{_stT('chgGo')}</span></>) : (<><b>{x.l}</b><small>{x.s}</small></>); })()}</button>))}
+                  {_pnl && _pHero && (<button type="button" className="pf-chg-tab pf-hear-tab" onClick={_pHero.go}><span className="pf-chg-sw" style={{background:'linear-gradient(135deg,'+_pHero.g+')'}}>{_pHero.ic}</span><b>{_stT(_img ? 'shSee' : 'shHear')}</b></button>)}   {/* Hear image / See music: a fifth circle beside Vibe, once the piece has played to its end (his word, 17 Dec) */}
                   {_pnl && (<button type="button" className="pf-pnl-more" aria-expanded={pnlMore} aria-label={_stT('pnlMore')} onClick={()=>setPnlMore(v=>!v)}><i/><i/><i/></button>)}
                 </div>
                 {_pnl && _bar(false)}
