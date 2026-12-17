@@ -35295,6 +35295,7 @@ const _pfRgb = (c) => { c=String(c||'').trim(); const h=c.match(/^#([0-9a-f]{3}|
 const _PF_MOOD_HUE = {furious:0,angry:4,enraged:2,aggressive:8,fierce:10,epic:16,passionate:350,love:338,romantic:332,tender:346,devoted:326,warm:24,nostalgic:30,wistful:34,hopeful:40,joyful:46,happy:50,summery:44,radiant:52,calm:200,serene:186,relaxed:170,peaceful:176,quiet:196,dreamy:272,ethereal:262,mystical:282,mysterious:258,magical:290,sad:220,melancholic:228,lonely:232,gloomy:236,tense:12,anxious:300,excited:310,euphoric:316,playful:96,funny:84,fresh:140,triumphant:42,heroic:20,majestic:48,spooky:278,terrifying:356,stormy:214};
 const _pfMoodHue = (m)=>{ if(_PF_MOOD_HUE[m]!=null) return _PF_MOOD_HUE[m]; let h=7; for(const c of String(m)) h=(h*31+c.charCodeAt(0))%360; return h; };
 const _pfMoodBg = (m)=>{ const h=_pfMoodHue(m); return 'radial-gradient(circle at 35% 30%, hsla('+h+',58%,52%,.42), hsla('+h+',58%,40%,.22) 60%, #15111d)'; };   // a mood as an earthy disc, the app's own controls (his pick A, 17 Dec 2026): Morph and How do you feel? alike
+const _pfCap = (x) => String(x||'').replace(/^[a-z\u00e0-\u017e]/, (c) => c.toLocaleUpperCase());   /* a palette's name starts with a capital (Harmony, Spektrum); φ / Phi and Chinese, Japanese stay as written */
 const _pfEarth = (g) => { const cs=String(g||'').match(/#[0-9a-f]{3,8}|rgba?\x28[^\x29]*\x29/gi)||[]; const a=cs[0]||'#888', b=cs[cs.length-1]||a; return 'radial-gradient(circle at 35% 30%, rgba('+_pfRgb(a)+',.34), rgba('+_pfRgb(b)+',.2) 60%, #15111d)'; };
 const _pfBubGeo = () => { const m=document.querySelector('.pf-st-meta.pf-st-tt'), r=m && m.getBoundingClientRect(), H=window.innerHeight, W=window.innerWidth; return {cy:((r && r.top>80) ? r.top : H-110)-14, cx:W/2, k:Math.min(1, W/390)}; };
 // the guard zone round the painters' and palettes' arcs (his word, 17 Dec 2026: turning the arc must not throw you out): a finger there turns or misses, never closes
@@ -36116,6 +36117,10 @@ html body .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid{--d
 .pf-sx-d>i>b{position:absolute;right:-3px;bottom:-3px;width:20px;height:20px;border-radius:50%;background:#e2bf62;color:#1a1408;display:grid;place-items:center;font-size:12px;font-weight:800}
 .pf-sx-d>span{font-size:calc(var(--pf-read-scale,1) * 10px);letter-spacing:-.1px;font-weight:600;line-height:1.15;text-align:center;margin:0 -3px;max-width:calc(100% + 6px);white-space:nowrap}   /* Syntetizátor, Sintetizador: whole, not broken in two */
 .pf-sx-d.on>span{color:#e2bf62}
+html body .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist:not([data-long]),html body .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-color-tabs .pf-tab>span:last-child,html body .pf-app-root .pf-vibe-sx .pf-sx-d>span{font-size:calc(min(var(--pf-read-scale,1),1.15) * 11px)!important}html:lang(ja) body .pf-app-root .pf-vibe-sx .pf-sx-d>span,html:lang(zh) body .pf-app-root .pf-vibe-sx .pf-sx-d>span{font-size:calc(min(var(--pf-read-scale,1),1.15) * 9.6px)!important;letter-spacing:-.02em!important}   /* six instruments in Japanese (ビブラフォン, B3 オルガン) fit only a little smaller */
+html body .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist,html body .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-color-tabs .pf-tab>span:last-child,html body .pf-app-root .pf-vibe-sx .pf-sx-d>span{font-weight:600!important;letter-spacing:0!important;text-transform:none!important;color:rgba(228,216,191,.78)!important}
+html body .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist.pf-artist-on,html body .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-color-tabs .pf-tab.pf-tab-on>span:last-child,html body .pf-app-root .pf-vibe-sx .pf-sx-d.on>span{color:#e8c36a!important;font-weight:700!important}
+html body .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-color-tabs .pf-tab.pf-tab-on.pf-tab-w>span:last-child{color:#e4d8bf!important}   /* the Vibe card: painters, palettes and instruments named alike — one size, cream, the chosen one gold (his Y, 17 Dec 2026) */
 .pf-sx-d>i>em.pf-sx-lk{position:absolute;top:-5px;right:-5px;font-size:15px;font-style:normal;line-height:1;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
 /* the sources under Music and Image are tiles, two by two (28 Nov 2026; before: four cards one under another, each with a grey line of words — the sheet took half the screen and the painting shrank to half its size) */
 .pf-chg.pnl .pf-chg-rows.src{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
@@ -36274,6 +36279,8 @@ body.pf-bub-pal .pf-app-root .pf-strip-grid.pf-tray .pf-color-tabs .pf-tab.pf-ta
 body.pf-bub-pal .pf-app-root .pf-strip-grid.pf-tray .pf-color-tabs .pf-tab.pf-tab-on.pf-tab-w .pf-sk-ring{outline-color:rgba(228,216,191,.9)!important}   /* the arc: the playing palette tapped again is white, as in the panel (17 Dec 2026) */
 body.pf-bub .pf-app-root .pf-tray .pf-inspired-row{justify-content:center!important;height:auto!important;margin-bottom:6px}
 body.pf-bub .pf-app-root .pf-tray .pf-sx-hint,body.pf-bub .pf-app-root .pf-strip-grid.pf-tray .pf-color-tabs .pf-tab>span:last-child{text-shadow:0 0 4px #000,0 1px 2px #000;color:#fff!important}
+html body.pf-bub .pf-app-root .pf-strip-grid.pf-tray .pf-color-tabs .pf-tab>span:last-child,html body.pf-bub .pf-app-root .pf-strip-grid.pf-tray .pf-art-grid .pf-artist{color:#fff!important}
+html body.pf-bub .pf-app-root .pf-strip-grid.pf-tray .pf-color-tabs .pf-tab.pf-tab-on>span:last-child,html body.pf-bub .pf-app-root .pf-strip-grid.pf-tray .pf-art-grid .pf-artist.pf-artist-on{color:#e8c36a!important;font-weight:700!important}html body.pf-bub .pf-app-root .pf-strip-grid.pf-tray .pf-color-tabs .pf-tab.pf-tab-on.pf-tab-w>span:last-child{color:#e4d8bf!important}   /* on the painting the names stay white to be read, the chosen one gold as in the card */
 body.pf-bub .pf-app-root .pf-strip-grid.pf-tray .pf-inspired-row .pf-tray-seg{background:none!important;border:0!important;box-shadow:none!important;gap:22px!important;padding:0!important}
 body.pf-bub .pf-app-root .pf-strip-grid.pf-tray .pf-inspired-row .pf-tray-seg>button{position:relative;display:flex!important;flex-direction:column!important;align-items:center!important;gap:4px!important;height:auto!important;min-height:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;color:#fff!important;font-size:11px!important;font-weight:600!important;width:auto!important;letter-spacing:0!important;font-family:'Outfit','Helvetica Neue',Arial,sans-serif!important;text-shadow:0 0 4px #000,0 1px 2px #000}
 body.pf-bub .pf-app-root .pf-strip-grid.pf-tray .pf-inspired-row .pf-tray-seg>button::before{content:'○';flex:0 0 auto;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;color:#e4d8bf;background:rgba(22,18,30,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 0 0 2px rgba(10,8,16,.35),0 3px 14px rgba(0,0,0,.55)}
@@ -55045,7 +55052,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                     setTimeout(()=>{setMode(m);if(canvasRef.current)canvasRef.current.style.opacity='1';},200);
                   }} style={{padding:'8px 0',textAlign:'center',fontSize:(.6*effScale)+'rem',fontWeight:600,letterSpacing:'.06em',fontFamily:'inherit',textTransform:'uppercase',cursor:'pointer',borderRadius:10,transition:'color .18s, background .18s, box-shadow .18s, border-color .18s',opacity:(dis&&!cockpitEdit)?0.32:1,whiteSpace:'nowrap',overflow:'visible',...(_ghost?{background:'transparent',border:'1px dashed rgba(228,216,191,.22)',color:'rgba(230,222,196,.4)'}:((!cockpitEdit && mode===m) ? {background:PF.card2,border:'1px solid rgba(201,168,76,.4)',color:'rgba(220,180,90,.98)',boxShadow:'none'} : chipStyle(cockpitEdit ? _inSet : false)))}}>
                     {studioFs && _skinRing(m)}<span style={{display:'inline-flex',alignItems:'center',justifyContent:'center',gap:0}}>
-                      <span>{armed?('✎ '+t('editShort')):((studioFs && m==='custom' && mode==='custom' && proStatus!=='free') ? '✎ '+t(m) : t(m))}</span>
+                      <span>{armed?('✎ '+t('editShort')):((studioFs && m==='custom' && mode==='custom' && proStatus!=='free') ? '✎ '+_pfCap(t(m)) : _pfCap(t(m)))}</span>
                       {armed && isFree && <ProBadge t={t} readScale={effScale} size="sm" />}
                     </span>
                   </button>
@@ -55161,7 +55168,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                 setTimeout(()=>{setMode(m);if(canvasRef.current)canvasRef.current.style.opacity='1';},200);
               }} style={{padding:'8px 0',textAlign:'center',fontSize:(.6*effScale)+'rem',fontWeight:600,letterSpacing:'.06em',fontFamily:'inherit',textTransform:'uppercase',cursor:'pointer',borderRadius:10,transition:'color .18s, background .18s, box-shadow .18s, border-color .18s',whiteSpace:'nowrap',overflow:'visible',...(_ghost?{background:'transparent',border:'1px dashed rgba(228,216,191,.22)',color:'rgba(230,222,196,.4)'}:((!cockpitEdit && mode===m) ? {background:PF.card2,border:'1px solid rgba(201,168,76,.4)',color:'rgba(220,180,90,.98)',boxShadow:'none'} : chipStyle(cockpitEdit ? _inSet : false)))}}>
                 {studioFs && _skinRing(m)}<span style={{display:'inline-flex',alignItems:'center',justifyContent:'center',gap:0}}>
-                  <span>{armed?('✎ '+t('editShort')):((studioFs && m==='custom' && mode==='custom' && proStatus!=='free') ? '✎ '+t(m) : t(m))}</span>
+                  <span>{armed?('✎ '+t('editShort')):((studioFs && m==='custom' && mode==='custom' && proStatus!=='free') ? '✎ '+_pfCap(t(m)) : _pfCap(t(m)))}</span>
                   {armed && isFree && <ProBadge t={t} readScale={effScale} size="sm" />}
                 </span>
               </button>
@@ -55524,7 +55531,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
               const mosaicManual = (style===null && (!shuffleStyle || mosaicShuffleLock) && !(jamOn && painterStage.length)) || _mosIx>=0;   // Mosaic chosen (its variants on Next) is lit too
               // Sub-label reflects the current rendered family member.
               const subKind = (shuffleStyle==='notes' || ((!shuffleStyle || shuffleStyle==='mosaic') && notesMode)) ? 'notes' : 'mosaic';
-              const subLabel = subKind==='notes' ? t('notesStyle') : t('mosaicStyle');
+              const subLabel = (subKind==='notes' ? t('notesStyle') : t('mosaicStyle')).replace(/^./, c=>c.toLocaleUpperCase());
               const lockTip = randomMode
                 ? (mosaicShuffleLock ? 'mosaic family locked — tap to release back to full shuffle' : 'tap to lock shuffle to mosaic / notes')
                 : (subKind==='notes' ? 'notes — tap to clear back to mosaic' : 'mosaic — tap for note names');
