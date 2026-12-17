@@ -107,6 +107,8 @@ from the app at its address and saved as WebP (the eleven: 264 × 352) — never
   **Genesis** — one new painter bred from each parent's best genes.
 - Collage and Synthesis must not show the same shapes. Explicit shapes belong in a Collage.
 - The reference look is the fusions he put on Saatchi Art. "The paintings must be beautiful."
+- Synthesis (17 Dec 2026, his screenshot: "pills, terrible"): the first hand drew Alma Thomas's dab and Monet's touch as one round-capped stroke — a pill. Now Thomas lays short runs of her dabs (columns, rows, pieces of her rings, a dab alone; he asked for variety, not only columns) and Monet his two-tone touches (`mdab`). Haring's hearts in the Synthesis only one chord in five ("kitsch"), the others his radiant lines or a disc; the plan is told the heart, so the layout stays. Under every rules version.
+- The Mosaic (not the Notes) is a member of fusions of every type (17 Dec 2026, his Y): Collage cuts it as before; the Synthesis paints on the piece's own Mosaic under a veil of its ground (its chords paint no mark); Genesis genes `_FG.mosaic` — no form, hand `tiles` (crisp note tiles in rows), composition `grid`, colour `mosaic` (the notes' own colours on its dark).
 - Stars with five or more points, triangles, rhombuses, trapezoids and random polygons read as childish — avoid.
 - A change to the fusions must not change the landing page's pictures.
 

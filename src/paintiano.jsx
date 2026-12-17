@@ -23284,8 +23284,10 @@ const _FG={
   arcs:{form:{nestpoly:.6,protractor:.4}, hand:'bands', comp:'concentric', col:'stella'},
   bulge:{form:{disc:1}, hand:'opgrid', comp:'bulge', col:'vasarely'},
   bauhaus:{form:{tri:.3,disc:.3,rect:.2,arch:.2}, hand:'crisp', comp:'construct', col:'bauhaus'},
+  mosaic:{form:null, hand:'tiles', comp:'grid', col:'mosaic'},   // the Mosaic (17 Dec 2026): no form of its own — it lends its hand (every form laid in crisp tiles of the note colours), its order (the grid) and its colour (the notes' own, on its night)
   raffel:{form:{rfseed:.5,rfrose:.5}, hand:'goldrings', comp:'golden', col:'raffel'}   // his forms of today: the Sunflower and the rose window (Golden music lives in his hand and composition)
 };
+_FG.notes=_FG.mosaic;
 const _FG_LINE=/^(goldspiral|wavyline|chain|phiarc|rays|rflissa|rfsand)$/;
 // rules 3: the genes reviewed — Picasso's form his planes, harlequin diamonds and pasted papers (the guitar is a picture, not a gene);
 // Lichtenstein keeps his mirror and his explosion (a strong gene of his own, from his comic panels); Klee's his own Castle-and-Sun forms and
@@ -23385,6 +23387,7 @@ function _fgColour(key,A,bw,v7){
     stella:{ground:[232,226,212], ink:[20,20,24], light:[250,248,240], c:(c)=>_mzSnapG(c,_FG_SW.stella)},
     vasarely:{ground:pig(tonic,0.6,0.85,0.32,0.4), ink:[20,20,24], light:[250,248,240], c:(c,r)=> r<0.5 ? pig(c,0.7,0.95,0.55,0.65) : pig([255-tonic[0],255-tonic[1],255-tonic[2]],0.7,0.95,0.5,0.6)},
     bauhaus:{ground:[236,230,214], ink:[20,20,24], light:[248,244,234], c:(c,r)=> r<0.12 ? [24,22,28] : _fgSnap(c,_FG_SW.bauhaus)},
+    mosaic:{ground:[8,8,14], ink:[236,232,222], light:[250,248,240], c:(c)=>c},   // the Mosaic: the notes' own colours, untouched, on its dark
     raffel:{ground:_fgMix([14,8,22],pig(tonic,0.5,0.7,0.1,0.14),0.3), ink:[214,180,96], light:[244,226,170], c:(c,r)=> r<0.1 ? [214,180,96] : pig(c,0.7,0.95,0.5,0.62)}   // his night, the piece's colours lit in it, gold for the accents
   }[key] || {ground:[240,234,222], ink:[30,30,36], light:[248,246,240], c:(c)=>pig(c,0.55,0.85,0.35,0.55)};
   if(v7){   // rules 7: the colour genes that painted dim or pale are turned up (see GENESIS · RULES 7)
@@ -23432,6 +23435,9 @@ function _fgPal7(P0){
 const _FG_HAND={
   // a hand paints OVER the form as its parent drew it (its inner drawing shows through), then everything is cut to the form
   flat:{},
+  // the Mosaic: the form laid in rows of crisp tiles, each a note's colour (the form's two and their lighter and darker shades), a dark joint between them, as the app's own Mosaic
+  tiles:{pat:true, tex:(t,W,h,s,c,c2,P,R)=>{ t.fillStyle=_fgCss(P.ground); t.fillRect(0,0,W,W); const rh=Math.max(2.5,s*0.09), j=Math.max(0.5,s*0.008);
+      for(let y=0;y<W;y+=rh){ let x=-R()*rh; while(x<W){ const w=rh*(0.5+R()*R()*4), k=R(), q=k<0.4?c:k<0.7?c2:k<0.85?_fgMix(c,[255,255,255],0.25):_fgMix(c2,[0,0,0],0.25); t.fillStyle=_fgCss(q); t.fillRect(x+j,y+j,w-2*j,rh-2*j); x+=w; } } }},
   // Monet: the form broken into loaded touches of its colour and its neighbours, its own drawing glimpsed between them
   touches:{pat:true, tex:(t,W,h,s,c,c2,P,R)=>{ const N=Math.min(320,Math.round(W*W/(s*s)*15));
       for(let i=0;i<N;i++){ const k=R(), q=k<0.4?c:k<0.6?_fgMix(c,[255,255,255],0.32):k<0.76?_fgMix(c,[0,0,0],0.2):k<0.9?c2:P.light; _monDab(t,R()*W,R()*W,s*(0.2+0.2*R()),s*(0.07+0.05*R()),(R()-0.5)*0.5,q,0.85,R,false); } }},
@@ -23846,7 +23852,7 @@ const _FU0_RS = new Uint32Array(1);
 const _fu0Rnd = () => { _FU0_RS[0] = (_FU0_RS[0]*1664525+1013904223)>>>0; return _FU0_RS[0]/0x100000000; };
 function _fu0Seed(bx,by,BW,BH){ _FU0_RS[0] = ((bx*73)^(by*113)^(BW*271)^(BH*947))>>>0; return _fu0Rnd; }
 // each mark's reach around its centre, in r — half its width, half its height (99: across the whole canvas) — and the paint it lays down, in r² (measured from _fu0Mark itself)
-const _FU0_BOX={arc:[1.05,1.04,0.43],arch:[1,0.7,1.59],arrow:[0.4,1.03,0.48],asterisk:[1.03,0.9,0.46],bar:[0.3,2.5,3],beam:[3.03,0.67,0.68],benday:[1.07,1.07,3.53],blob:[0.96,0.9,2.22],brush:[1.67,0.81,3.55],chain:[1.1,0.73,0.35],checker:[0.77,0.77,2.35],cloud:[1.27,1.2,3.27],crest:[1.67,1.17,0.8],cross:[1,1.2,1.1],cube:[0.87,1,2.64],cutout:[0.6,1,0.39],dab:[1.47,0.68,2.53],diamond:[0.6,1,1.24],disc:[1,1,3.19],dot:[1,1,3.19],dotcluster:[0.98,1.01,0.83],dotline:[1.03,0.33,0.07],drip:[6.2,2.07,6.81],eye:[1,0.6,1.93],facet:[0.87,1,2],fan:[0.98,0.99,0.8],field:[2.2,0.55,4.88],figure:[0.83,1,1.78],goldspiral:[0.98,1.02,1.2],gridline:[0.5,0.5,5.33],gridrect:[1.07,1.18,5.04],hatch:[3.93,2.03,2.42],heart:[0.9,0.93,1.95],kring:[1.63,1.07,1.73],leaf:[0.47,1,1.23],neon:[1.6,0.77,0.41],nest:[1,1,4],nestpoly:[0.97,1,2.45],orphic:[1,1,3.19],panel:[1.1,0.8,3.52],petal:[0.87,0.33,0.55],phiarc:[1.01,0.99,0.19],pixels:[1.03,1.03,3.48],poly:[0.87,1,2],protractor:[1.08,1.09,0.82],radiant:[1.07,1.07,0.6],rain:[1.06,1.03,0.63],rays:[1.01,1,0.72],rect:[1,1.13,4.53],ring:[1.1,1.1,1.27],scallop:[1.73,0.63,0.7],speech:[1.07,0.9,2.62],sphere:[1,1,3.19],splat:[1.88,1.78,3],star:[0.97,0.93,1.39],starburst:[1,1,1.04],stem:[0.13,1.13,0.18],step:[1.07,1.07,0.54],stripes:[99,1.37,66.67],target:[1,1,3.19],tile:[1,1,4],tri:[0.93,0.95,1.35],tvbox:[0.9,0.6,1.03],vdrip:[0.3,1.47,0.75],vstripes:[1.37,99,66.67],wavyline:[99,0.73,12.55],zigzag:[2.03,0.57,0.7]};
+const _FU0_BOX={arc:[1.05,1.04,0.43],arch:[1,0.7,1.59],arrow:[0.4,1.03,0.48],asterisk:[1.03,0.9,0.46],bar:[0.3,2.5,3],beam:[3.03,0.67,0.68],benday:[1.07,1.07,3.53],blob:[0.96,0.9,2.22],brush:[1.67,0.81,3.55],chain:[1.1,0.73,0.35],checker:[0.77,0.77,2.35],cloud:[1.27,1.2,3.27],crest:[1.67,1.17,0.8],cross:[1,1.2,1.1],cube:[0.87,1,2.64],cutout:[0.6,1,0.39],dab:[1.47,0.68,2.53],mdab:[1.2,0.8,1.6],diamond:[0.6,1,1.24],disc:[1,1,3.19],dot:[1,1,3.19],dotcluster:[0.98,1.01,0.83],dotline:[1.03,0.33,0.07],drip:[6.2,2.07,6.81],eye:[1,0.6,1.93],facet:[0.87,1,2],fan:[0.98,0.99,0.8],field:[2.2,0.55,4.88],figure:[0.83,1,1.78],goldspiral:[0.98,1.02,1.2],gridline:[0.5,0.5,5.33],gridrect:[1.07,1.18,5.04],hatch:[3.93,2.03,2.42],heart:[0.9,0.93,1.95],kring:[1.63,1.07,1.73],leaf:[0.47,1,1.23],neon:[1.6,0.77,0.41],nest:[1,1,4],nestpoly:[0.97,1,2.45],orphic:[1,1,3.19],panel:[1.1,0.8,3.52],petal:[0.87,0.33,0.55],phiarc:[1.01,0.99,0.19],pixels:[1.03,1.03,3.48],poly:[0.87,1,2],protractor:[1.08,1.09,0.82],radiant:[1.07,1.07,0.6],rain:[1.06,1.03,0.63],rays:[1.01,1,0.72],rect:[1,1.13,4.53],ring:[1.1,1.1,1.27],scallop:[1.73,0.63,0.7],speech:[1.07,0.9,2.62],sphere:[1,1,3.19],splat:[1.88,1.78,3],star:[0.97,0.93,1.39],starburst:[1,1,1.04],stem:[0.13,1.13,0.18],step:[1.07,1.07,0.54],stripes:[99,1.37,66.67],target:[1,1,3.19],tile:[1,1,4],tri:[0.93,0.95,1.35],tvbox:[0.9,0.6,1.03],vdrip:[0.3,1.47,0.75],vstripes:[1.37,99,66.67],wavyline:[99,0.73,12.55],zigzag:[2.03,0.57,0.7]};
 const _FU0_HOLE=0.2, _FU0_LA=0.72, _FU0_PILE=[1.0,1.8], _FU0_SMALL=[0.17,0.2,0.7,2.4], _FU0_THIN=[0.9,0.82], _FU0_THICK=[1.5,10,0.6,0.35,0.55], _FU0_VEIL=[0.3,0.35,4,0.85,0.94];   // the four nets (see _fuSynth5)
 // a canvas that takes every stroke and keeps none: the plan reads the marks without painting them
 const _FU0_NOCTX=(()=>{ const f=()=>{}, o={}; for(const m of ['arc','beginPath','bezierCurveTo','clip','closePath','ellipse','fill','fillRect','lineTo','moveTo','quadraticCurveTo','rect','restore','rotate','save','stroke','strokeRect','translate']) o[m]=f; return o; })();
@@ -23871,7 +23877,7 @@ const _FU0_DNA = {
   arcs:         {ground:'#eeeec0',mark:{nest:1},                          size:[.1,.4],  edge:0,  alpha:1,  layout:{radial:.5,grid:.5},      outline:0, tone:'pure',    wobble:0,  lines:0, layers:1,density:.3, halftone:0},
   pop:          {ground:'#ffd23f',mark:{heart:.5,radiant:.3,figure:.2},   size:[.05,.15],edge:0,  alpha:1,  layout:{grid:.7,scatter:.3},     outline:1, tone:'primary', wobble:.2, lines:0, layers:1,density:.6, halftone:0},
   mitchell:     {ground:'#f3f0e8',mark:{brush:1},                         size:[.04,.14],edge:.2, alpha:.85,layout:{scatter:1},              outline:0, tone:'pure',    wobble:.9, lines:.4,layers:2,density:.35,halftone:0},
-  monet:        {ground:'#cfd6c8',mark:{field:.5,dab:.5},                 size:[.01,.1], edge:.7, alpha:.55,layout:{stack:.6,field:.4},      outline:0, tone:'pastel',  wobble:.5, lines:0, layers:3,density:.9, halftone:0},
+  monet:        {ground:'#cfd6c8',mark:{field:.5,mdab:.5},                 size:[.01,.1], edge:.7, alpha:.55,layout:{stack:.6,field:.4},      outline:0, tone:'pastel',  wobble:.5, lines:0, layers:3,density:.9, halftone:0},
   hokusai:      {ground:'#e6e0d0',mark:{crest:.5,ring:.5},                size:[.03,.16],edge:0,  alpha:.95,layout:{stack:.6,flow:.4},      outline:.6,tone:'pure',    wobble:.3, lines:.3,layers:1,density:.25,halftone:0},
   lichtenstein: {ground:'#fffdf5',mark:{benday:.7,blob:.3},               size:[.05,.2], edge:0,  alpha:1,  layout:{scatter:.6,grid:.4},     outline:1, tone:'primary', wobble:.1, lines:0, layers:1,density:.4, halftone:1},
   klee:         {ground:'#d9cfb6',mark:{tile:1},                          size:[.04,.1], edge:.35,alpha:.9, layout:{grid:1},                 outline:0, tone:'pastel',  wobble:.1, lines:.2,layers:1,density:1,  halftone:0},
@@ -24055,14 +24061,14 @@ const _FU0_VAR = {
     {mark:{brush:1},size:[.05,.2],layout:{radial:1},density:.5},
   ],
   monet: [
-    {mark:{field:.5,dab:.5},size:[.01,.1],edge:.7,alpha:.55,layout:{stack:.6,field:.4},density:.9},
-    {ground:'#1a1a2a',mark:{bar:.7,dab:.3},size:[.01,.05],edge:.2,alpha:.8,layout:{grid:1},density:.9},
+    {mark:{field:.5,mdab:.5},size:[.01,.1],edge:.7,alpha:.55,layout:{stack:.6,field:.4},density:.9},
+    {ground:'#1a1a2a',mark:{bar:.7,mdab:.3},size:[.01,.05],edge:.2,alpha:.8,layout:{grid:1},density:.9},
     {ground:'#2a1a3a',mark:{bar:1},size:[.005,.02],edge:.1,alpha:.9,layout:{grid:1},density:1},
     {ground:'#f0d8a8',mark:{field:1},size:[.3,.6],edge:.5,alpha:.5,layout:{stack:1},density:.6,tone:'pastel'},
     {ground:'#f0d84a',mark:{dot:.7,disc:.3},size:[.01,.03],edge:.1,alpha:.8,layout:{field:1},density:1},
     {ground:'#c8e8d8',mark:{field:1},size:[.3,.6],edge:.6,alpha:.4,layout:{stack:1},density:.6,tone:'pastel'},
-    {mark:{field:.5,dab:.5},size:[.01,.1],edge:.7,alpha:.55,layout:{stack:1},density:.9},
-    {ground:'#1a1a2a',mark:{bar:.7,dab:.3},size:[.01,.05],edge:.2,alpha:.8,layout:{grid:1},density:.9},
+    {mark:{field:.5,mdab:.5},size:[.01,.1],edge:.7,alpha:.55,layout:{stack:1},density:.9},
+    {ground:'#1a1a2a',mark:{bar:.7,mdab:.3},size:[.01,.05],edge:.2,alpha:.8,layout:{grid:1},density:.9},
   ],
   hokusai: [
     {mark:{ring:.7,crest:.3},size:[.02,.06],layout:{stack:1},density:.3},
@@ -24231,7 +24237,19 @@ function _fu0Mark(ctx, kind, r, col, F, R, ang, col2){
       case 'blob': { const k=6+(R()*4|0); for(let j=0;j<=k;j++){ const a=j/k*6.2832, q=rr*(0.7+R()*0.6*(0.3+F.wobble)); const px=Math.cos(a)*q, py=Math.sin(a)*q; j?ctx.lineTo(px,py):ctx.moveTo(px,py);} ctx.closePath(); ctx.fill(); break; }
       case 'petal': { ctx.moveTo(0,0); ctx.bezierCurveTo(rr*1.2,-rr*1.1,rr*1.2,rr*1.1,0,rr*.1); ctx.bezierCurveTo(-rr*.3,rr*.6,-rr*.3,-rr*.6,0,0); ctx.fill(); break; }
       case 'star': { for(let j=0;j<10;j++){ const a=j/10*6.2832, q=j%2?rr*.45:rr; j?ctx.lineTo(Math.cos(a)*q,Math.sin(a)*q):ctx.moveTo(Math.cos(a)*q,Math.sin(a)*q);} ctx.closePath(); ctx.fill(); break; }
-      case 'dab': ctx.lineWidth=Math.max(1,rr*.9); ctx.moveTo(-rr,0); ctx.lineTo(rr,(R()-.5)*rr); ctx.stroke(); break;
+      case 'dab': { // Alma Thomas: a short run of her dabs, slightly irregular quadrilaterals with the ground between them — a column, a row, a piece of one of her rings, or a dab alone (it was one round-capped stroke: a pill, 17 Dec 2026)
+        const c1=_fuRgb(col), L=rr*0.62, T=rr*0.5, gp=rr*0.14, f=R();
+        const one=(x,y,a)=>{ const l=L*(0.75+R()*0.5), k=0.9+R()*0.2, q=[]; for(let z=0;z<8;z++) q.push(R()-0.5);
+          ctx.fillStyle=`rgb(${Math.min(255,c1[0]*k)|0},${Math.min(255,c1[1]*k)|0},${Math.min(255,c1[2]*k)|0})`; _thDab(ctx, x, y, l, T*(0.85+R()*0.25), a+(R()-0.5)*0.08, q, 0.16); };
+        if(f<0.62){ if(f<0.3) ctx.rotate(1.5708); const nd=2+(R()*3|0), x0=-(nd*(L+gp)-gp)/2; for(let j=0;j<nd;j++) one(x0+j*(L+gp)+L/2,(R()-0.5)*T*0.12,0); }   // a column or a row
+        else if(f<0.88){ const nd=3+(R()*3|0), Rr=rr*(1.1+R()*0.6), st=(L+gp)/Rr, am=R()*6.2832, a0=am-st*(nd-1)/2, mx=Math.cos(am)*Rr, my=Math.sin(am)*Rr; for(let j=0;j<nd;j++){ const a=a0+j*st; one(Math.cos(a)*Rr-mx, Math.sin(a)*Rr-my, a+1.5708); } }   // a piece of a ring
+        else one(0,0,R()<0.5?0:1.5708);   // one dab alone
+        break; }
+      case 'mdab': { // Monet: a few loaded horizontal touches, two-tone like solo Monet (it was the same round-capped pill as Thomas's)
+        const n=3+(R()*3|0), c1=_fuRgb(col), c2=_fuRgb(col2);
+        for(let j=0;j<n;j++){ const tm=R()*0.55, lt=(R()-.5)*0.3; const c=[0,1,2].map(i=>{ const v=c1[i]+(c2[i]-c1[i])*tm; return lt>0?v+(255-v)*lt:v*(1+lt); });
+          _monDab(ctx,(R()-.5)*rr*1.2,(R()-.5)*rr*0.8,rr*(0.7+R()*0.6),rr*(0.28+R()*0.16),(R()-.5)*0.25,c,1,R,false); }
+        ctx.beginPath(); break; }
       case 'stripe': ctx.lineWidth=Math.max(1,rr*.5); ctx.moveTo(-rr*6,0); ctx.lineTo(rr*6,0); ctx.stroke(); break;
       case 'wave': { ctx.lineWidth=Math.max(1,rr*.22); ctx.moveTo(-rr*2.5,0); for(let j=1;j<=4;j++){ ctx.quadraticCurveTo(-rr*2.5+rr*1.25*j-rr*.6, (j%2?-1:1)*rr*.9, -rr*2.5+rr*1.25*j, 0);} ctx.stroke(); break; }
       case 'spiral': { ctx.lineWidth=Math.max(1,rr*.1); for(let j=0;j<=40;j++){ const t=j/40*6.2832*2.5, q=rr*j/40; j?ctx.lineTo(Math.cos(t)*q,Math.sin(t)*q):ctx.moveTo(0,0);} ctx.stroke(); break; }
@@ -24367,20 +24385,24 @@ function _fu0Layer(g, K, layer, i0, i1, more, grow, pos, rec){
       // this chord's painter — a fair round-robin, so a duo really is 50/50;
       // the painter keeps its own vocabulary and size, the hand stays fused
       const PD=_fu0DnaOf(F.keys[(i+layer)%F.keys.length], F.phs[(i+layer)%F.keys.length]);
+      if(/^(mosaic|notes)$/.test(F.keys[(i+layer)%F.keys.length])){   // the Mosaic (17 Dec 2026)
+        break; }   // its chords paint no mark: the Mosaic itself lies under the hand as the ground (_fuSynth5)
       let kind=_fu0Pick(PD.mark,R());
       // Kusama's flat patchwork panels read as plain squares next to another
       // hand — in a crossing they become a loose drift of polka dots.
       const _kus = F.keys[(i+layer)%F.keys.length]==='kusama';
       if(_kus && kind==='panel') kind='dotcluster';
+      // Haring's hearts: only now and then — a heart on every one of his chords turned the crossing into kitsch (17 Dec 2026); the others are his radiant lines or a dot
+      const _hs=(kind==='heart' && ((i*7+layer*3)%5)!==0), _k0=kind; if(_hs) kind=((i+layer)%3===1) ? 'radiant' : 'disc';   // the plan below is told the heart, so the painting's layout stays as it was
       const sz0=(F.size[0]+PD.size[0])/2, sz1=(F.size[1]+PD.size[1])/2;
       const base=S*(sz0+(sz1-sz0)*(0.2+E*0.8))*(1.5-lf*0.7)*(j===0?1:0.6)*grow;
-      const r=Math.max(_kus&&kind==='dotcluster' ? S*0.03 : 1.2, base*(0.8+R()*0.4));
+      const r=Math.max(_kus&&kind==='dotcluster' ? S*0.03 : 1.2, base*(0.8+R()*0.4))*(_hs&&kind==='disc' ? 0.78 : 1);   // a disc in a heart's place lays as much paint as the heart did
       const [cr,cg,cb]=gc(m,v);
       const col=_fu0Tone([cr,cg,cb],F,R());   // the song's own colour, through the one blended tone
       const n2=ns[(j+1)%ns.length]; const [c2r,c2g,c2b]=gc(n2.m!==undefined?n2.m:60, n2.v!==undefined?n2.v:80);
       const col2=_fu0Tone([c2r,c2g,c2b],F,R());
       const mx=x+(j?(R()-.5)*r*2.2:0), my=y+(j?(R()-.5)*r*2.2:0);
-      if(rec) rec.push(mx,my,r,kind);
+      if(rec) rec.push(mx,my,(_hs&&kind==='disc')?r/0.78:r,_k0);
       g.save(); g.translate(mx, my);
       _fu0Mark(g, kind, r, col, F, R, (/^(field|stripe|stripes|figure|cross|cube|panel|nest|wavyline|bar|gridline|vstripes|checker|stem|arch|step|speech|arrow|scallop|rain|vdrip)$/.test(kind))?0:(R()-.5)*F.wobble*1.2, col2);
       g.restore();
@@ -24502,10 +24524,11 @@ function _fuSynth5(ctx, CW, CH, chords, lim, gc, ss, mode, F0, noGround){
       prev=[x,y]; }
     ctx.stroke(); ctx.restore(); };
   const can=()=>(typeof document!=='undefined') ? document.createElement('canvas') : (typeof OffscreenCanvas!=='undefined' ? new OffscreenCanvas(1,1) : null);
+  const mzK=Fm.keys.find(k=>k==='mosaic'||k==='notes'), mzGround=()=>{ if(!mzK) return; _fu6Own(ctx, mzK, CW, CH, chords, L, gc, ss, mode, 0, true); ctx.save(); ctx.globalAlpha=0.5; ctx.fillStyle=Fm.ground; ctx.fillRect(0,0,CW,CH); ctx.restore(); };   // the Mosaic in the cast (17 Dec 2026): the piece's own Mosaic is the ground, under a veil of the hand's ground, and the others paint on it
   const straight=K.big || !!ctx.__vector;   // a poster, or the vector export (every mark its own shape): drawn straight, no sheets
   if(!straight && !K.lay){ K.lay=[]; for(let q=0;q<Fm.layers;q++){ const cv=can(); if(!cv){ K.lay=null; K.big=true; break; } K.lay.push({can:cv, cx:null}); } K.done=-1; }
   if(straight || !K.lay){   // straight onto the canvas: the layers one after another, as the hand first painted
-    if(!noGround){ ctx.fillStyle=Fm.ground; ctx.fillRect(0,0,CW,CH); }
+    if(!noGround){ ctx.fillStyle=Fm.ground; ctx.fillRect(0,0,CW,CH); } mzGround();
     const pos=[]; for(let layer=0; layer<Fm.layers; layer++) _fu0Layer(ctx, K, layer, 0, L, K.more, K.grow, pos, null);
     line(pos); _setCurE(0.5); return; }
   // kept: every layer on its own sheet, painted on as the piece grows; the sheets laid over the ground in their order
@@ -24513,7 +24536,7 @@ function _fuSynth5(ctx, CW, CH, chords, lim, gc, ss, mode, F0, noGround){
     for(const l of K.lay){ l.can.width=w; l.can.height=h; l.cx=l.can.getContext('2d'); l.cx.setTransform(sx,0,0,sy,0,0); }
     K.done=0; K.pos=[]; }
   if(L>K.done){ for(let layer=0; layer<Fm.layers; layer++) _fu0Layer(K.lay[layer].cx, K, layer, K.done, L, K.more, K.grow, K.pos, null); K.done=L; }
-  if(!noGround){ ctx.fillStyle=Fm.ground; ctx.fillRect(0,0,CW,CH); }
+  if(!noGround){ ctx.fillStyle=Fm.ground; ctx.fillRect(0,0,CW,CH); } mzGround();
   for(const l of K.lay) ctx.drawImage(l.can,0,0,CW,CH);
   line(K.pos); _setCurE(0.5);
 }
