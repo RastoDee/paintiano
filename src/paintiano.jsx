@@ -36224,7 +36224,8 @@ html body .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid{--d
 .pf-bub-b.on>i{outline:2.5px solid #e8c36a;outline-offset:2px}.pf-bub-b.on>span{color:#f3d58a}
 .pf-bub-b:disabled{opacity:.4;cursor:default}
 .pf-bub-b .sw{width:100%;height:100%;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.22)}.pf-bub-b .sw svg{width:22px;height:22px}
-.pf-bub-b .pal{width:72%;height:72%;border-radius:50%;background:conic-gradient(#ff4d4d,#ffb03a,#ffe34d,#5ee07a,#3ad0ff,#4d6bff,#b05cff,#ff4dc4,#ff4d4d);-webkit-mask:radial-gradient(circle,transparent 0 30%,#000 31%);mask:radial-gradient(circle,transparent 0 30%,#000 31%)}
+.pf-bub-b .pal{width:100%;height:100%;border-radius:50%;background:conic-gradient(#ff4d4d,#ffb03a,#ffe34d,#5ee07a,#3ad0ff,#4d6bff,#b05cff,#ff4dc4,#ff4d4d);-webkit-mask:radial-gradient(circle,transparent 0 30%,#000 31%);mask:radial-gradient(circle,transparent 0 30%,#000 31%)}
+.pf-bub-b.full>i{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.22);color:#fff}
 .pf-bub-b .dots{display:flex;gap:4px}.pf-bub-b .dots i{width:4.5px;height:4.5px;border-radius:50%;background:#f2eee8}
 .pf-bub-b.face>i>i{position:absolute;inset:0;border-radius:50%;overflow:hidden;display:block}.pf-bub-b.face .pf-sk-face{position:absolute;inset:0;width:100%!important;height:100%!important;border-radius:50%!important;border:0!important;background-size:cover!important;background-position:center!important;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:#fff}
 .pf-bub-b .pf-ai-gl{font-weight:800;font-size:15px;color:#fff}
@@ -56359,12 +56360,13 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
             // Sound (14 Dec 2026, his picks): four instruments as round discs (the one that plays is gold with ✓) and the surface below them.
             // A tap on another instrument plays it in its own last place; a tap on the gold one again = its own sound (one tap, no other
             // button). Heard at once: the painting playing changes its sound; stopped, a short chord lets it be heard
-            const _SX = {piano:['#c9a84c','#f0d78a',<><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 5v8M12 5v8M16 5v8M8 13v6M12 13v6M16 13v6"/></>],
-              ep:['#b5523b','#ff9d7a',<><rect x="3" y="10" width="18" height="9" rx="2"/><path d="M8 10v5M12 10v5M16 10v5M5 6c1.5-2 3-2 4.5 0s3 2 4.5 0 3-2 4.5 0"/></>],
-              synth:['#a0368c','#ff86de',<path d="M2 16l5-9v9l5-9v9l5-9v9l5-9"/>],
-              hammond:['#9a5b24','#f0b06a',<><path d="M5 3v10M9.5 3v15M14 3v12M18.5 3v7"/><circle cx="5" cy="15" r="1.8"/><circle cx="9.5" cy="20" r="1.8"/><circle cx="14" cy="17" r="1.8"/><circle cx="18.5" cy="12" r="1.8"/></>],
-              organ:['#4d6bd6','#8aa6ff',<path d="M4 20V10M8 20V6M12 20V3M16 20V6M20 20V10M2.5 20h19M3 15h2M7 13h2M11 11h2M15 13h2M19 15h2"/>],
-              vibes:['#2f8f8a','#7fd8cf',<><path d="M3 8h4M8.5 8h4M14 8h3.5M19 8h2.5"/><path d="M3 8v4M7 8v6M8.5 8v7M12.5 8v8M14 8v9M17.5 8v10" opacity=".55"/><path d="M5 21l4-6M19 21l-4-6"/></>]};
+            // icons redrawn 17 Dec 2026 (his pick 1: the Sound bubble shows the instrument that plays, so the piano must read as a piano, not a radiator)
+            const _SX = {piano:['#c9a84c','#f0d78a',<><rect x="2.5" y="5" width="19" height="14" rx="1.5"/><path d="M6.3 5v14M10.1 5v14M13.9 5v14M17.7 5v14"/><rect x="5" y="5" width="2.6" height="8" rx=".5" fill="currentColor" stroke="none"/><rect x="8.8" y="5" width="2.6" height="8" rx=".5" fill="currentColor" stroke="none"/><rect x="16.4" y="5" width="2.6" height="8" rx=".5" fill="currentColor" stroke="none"/></>],
+              ep:['#b5523b','#ff9d7a',<><rect x="2.5" y="11" width="19" height="9" rx="1.2"/><path d="M6.3 11v9M10.1 11v9M13.9 11v9M17.7 11v9"/><rect x="5" y="11" width="2.6" height="5" rx=".4" fill="currentColor" stroke="none"/><rect x="8.8" y="11" width="2.6" height="5" rx=".4" fill="currentColor" stroke="none"/><rect x="16.4" y="11" width="2.6" height="5" rx=".4" fill="currentColor" stroke="none"/><path d="M13 2l-3 4.5h4L11 9"/></>],
+              synth:['#a0368c','#ff86de',<><rect x="2.5" y="4" width="19" height="16" rx="2"/><circle cx="7" cy="8.5" r="1.6"/><circle cx="12" cy="8.5" r="1.6"/><circle cx="17" cy="8.5" r="1.6"/><path d="M5 16.5h3v-3h4v3h4v-3h3"/></>],
+              hammond:['#9a5b24','#f0b06a',<><path d="M6 3v4M9.5 3v6M13 3v3M16.5 3v5"/><rect x="2.5" y="11" width="19" height="4" rx="1"/><rect x="2.5" y="16.5" width="19" height="4" rx="1"/><path d="M7 11v4M11.5 11v4M16 11v4M7 16.5v4M11.5 16.5v4M16 16.5v4"/></>],
+              organ:['#4d6bd6','#8aa6ff',<><path d="M2.5 21h19"/><rect x="3" y="11" width="3" height="10" rx="1.5"/><rect x="7.3" y="7" width="3" height="14" rx="1.5"/><rect x="11.6" y="3" width="3" height="18" rx="1.5" fill="currentColor"/><rect x="15.9" y="7" width="3" height="14" rx="1.5"/><path d="M19.8 21V12.5" strokeWidth="3"/></>],
+              vibes:['#2f8f8a','#7fd8cf',<><rect x="3" y="4" width="3.2" height="15" rx="1"/><rect x="7.6" y="5.5" width="3.2" height="12" rx="1"/><rect x="12.2" y="7" width="3.2" height="9" rx="1"/><rect x="16.8" y="8.5" width="3.2" height="6" rx="1"/><path d="M14 22l6-4"/><circle cx="20.6" cy="17.6" r="1.6" fill="currentColor"/></>]};
             const _sxTry = ()=>{ if(playing) return; try{ unlockAudio(); }catch(_){} try{ const sm=samplerRef.current; if(samplerOk.current && sm){ const t0=Tone.now()+0.08; [60,64,67,72].forEach((m,i)=>sm.triggerAttackRelease(Tone.Frequency(m,'midi').toNote(), 2.2, t0+i*0.14, 0.5, 1.4)); } }catch(_){} };
             const _sxPick = (id)=>{ if(sndPick===id) _pfSndReset(id); else _pfSndPick(id); setSndPick(id); setSndRev(v=>v+1);
               // the organ's notes come from the network the first time: the chord waits for them
@@ -56417,7 +56419,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
               const B=(o,p,s)=>(<button key={o.k} type="button" className={'pf-bub-b'+(o.on?' on':'')+(o.cls?' '+o.cls:'')} style={{left:p.left+'px', top:p.top+'px', '--s':(s||48)+'px'}} disabled={o.ok===false} aria-pressed={o.on===undefined ? undefined : !!o.on}
                 onClick={(e)=>{ e.stopPropagation(); if(o.ok!==false && o.go) o.go(); }} {...(o.ev||{})}><i style={o.bg ? {background:o.bg} : undefined}>{o.ic}{o.ck && (<b className="ck" aria-hidden="true">✓</b>)}{o.lk && (<em aria-hidden="true">🔒</em>)}{o.say && (<span className="say" role="status">{o.say}</span>)}</i><span>{o.l}</span></button>);
               const _sw=(g, ic)=>(<b className="sw" style={{background:'linear-gradient(135deg,'+g+')'}}>{ic}</b>);
-              const _palIc=(<b className="pal" aria-hidden="true"/>);
+              const _palIc=(<b className="pal" aria-hidden="true" style={{background:_palWheelBg(mode)}}/>);   // the palette that plays (his pick 1, 17 Dec 2026), as the Sound bubble shows its instrument
               const _sxC=_SX[_sxOn] || _SX.piano, _sxIc=(id)=>{ const c=_SX[id]; return (<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{c[2]}</svg>); };
               const _sxBg=(id)=>{ const c=_SX[id]; return 'radial-gradient(circle at 35% 30%,'+c[1]+'55,'+c[0]+'33 60%,#15111d)'; };
               const _tl=(k)=>{ const x=tabs.find(z=>z.k===k); return x ? x.l : ''; };
@@ -56427,7 +56429,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                 image:{k:'image', l:_tl('image'), ic:_sw(G.image, IC.image), go:()=>_to('image')},
                 who:{k:'who', l:_ensT(_img ? 'composers' : 'painters'),   /* bubble name: Painters (his pick 17 Dec 2026; Vibe is only the panel's tab) */ ic:((_who.length && (_img || skinThumbs[(jamOn && _jamStage().length>1 ? _jamStage()[0] : (effectiveStyle||shuffleStyle||style||'mosaic'))])) ? _who[0] : _sw(G.paint, IC.paint)), cls:'face', ok:_lookOk, go:()=>_to('who')},
                 pal:{k:'pal', l:_stT('bubPal'), ic:_palIc, ok:_lookOk, go:()=>_to('pal')},
-                sound:{k:'sound', l:_stT('sxT'), ic:_sxIc(_sxOn), bg:_sxBg(_sxOn), go:()=>_to('sound')},
+                sound:{k:'sound', l:_stT('sxT'), ic:_sxIc(_sxOn), bg:'linear-gradient(135deg,'+_sxC[1]+','+_sxC[0]+')', cls:'full', go:()=>_to('sound')},   // a full circle in the instrument's own colour (his pick 1, 17 Dec 2026)
                 ai:{k:'ai', l:_stT('aiTab'), ic:(<span className="pf-ai-gl">{_stT('aiTab')}</span>), bg:'radial-gradient(circle at 35% 30%, rgba(255,154,216,.5), rgba(192,58,154,.3) 60%, rgb(21,17,29))', go:()=>_to('ai')},
                 more:{k:'more', l:_stT('pnlMore'), ic:_moreIc, go:()=>_to('more')},
                 hear:_pHero ? {k:'hear', l:_stT(_img ? 'shSee' : 'shHear'), ic:_sw(_pHero.g, _pHero.ic), go:()=>{ setStBub(null); _pHero.go(); }} : null,   // Hear image / See music: its own bubble once the piece has played to its end (his word, 17 Dec)
