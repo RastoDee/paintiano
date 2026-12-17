@@ -3152,6 +3152,7 @@ const STUDIO_SKIN_CSS = `
 .pf-app-root .pf-strip-grid.pf-skin .pf-artist.pf-artist-on{color:#f0c040!important;font-weight:700!important}
 .pf-sk-face{display:block;flex-shrink:0;width:54px;height:54px;border-radius:50%;background:#1b1728 center/cover no-repeat;border:2px solid rgba(242,238,232,.08);box-shadow:0 4px 14px rgba(0,0,0,.5);box-sizing:border-box;transition:transform .12s, border-color .18s, box-shadow .18s}
 .pf-artist:active .pf-sk-face{transform:scale(.92)}
+.pf-set-stk{display:flex;flex:0 0 auto;padding-left:9px}.pf-set-stk>span{display:block;margin-left:-9px}.pf-set-stk .pf-sk-face{width:30px;height:30px;border:0;box-shadow:0 0 0 2px #07060c;font-size:11px}.pf-set-stk .pf-set-pw{position:relative;width:30px;height:30px;border-radius:50%;box-shadow:0 0 0 2px #07060c}.pf-set-stk .pf-set-pw i{position:absolute;left:35%;top:35%;width:30%;height:30%;border-radius:50%;background:#15111d}
 .pf-artist[data-lk="1"] .pf-sk-face{opacity:.38;filter:saturate(.55)}
 .pf-artist.pf-artist-out{color:rgba(242,238,232,.32)!important}
 .pf-artist-out .pf-sk-face{filter:grayscale(1) brightness(.5);opacity:.6}
@@ -5182,6 +5183,8 @@ function PaintianoApp() {
     } catch(_) {}
   }, []);
   const [showSetupModal, setShowSetupModal] = useState(false);
+  const [setupSub, setSetupSub] = useState(null);   // Settings on one screen; a tap on Painters / Composers / Palettes opens its grid (null = the overview)
+  useEffect(()=>{ if(!showSetupModal) setSetupSub(null); },[showSetupModal]);
   const [setupReturnTo, setSetupReturnTo] = useState(null);
   const [guideReturnCardId, setGuideReturnCardId] = useState(null);
   const [guideTab, setGuideTab] = useState(null);   // a step toast's "Show me": the Guide opens on that step's tab
@@ -20673,7 +20676,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     if(showMine){ if(mineEdit){ setMineEdit(false); setMineArm(null); return; } setShowMine(null); return; }
     if(stShare){ setStShare(false); return; }
     if(stChg){ setStChg(null); return; }
-    if(showSetupModal){ closeSetup(); return; }
+    if(showSetupModal){ if(setupSub){ setSetupSub(null); return; } closeSetup(); return; }
     if(showGuide){ closeGuide(); return; }
     if(showSizePicker){ setShowSizePicker(false); return; }
     if(showMorphMenu){ setShowMorphMenu(false); return; }
@@ -22614,7 +22617,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                   </button>
                   );
                 })}
-                {studioFs && !cockpitEdit && _tnBtn()}
+                {/* Tone: in Settings since 17 Dec 2026 */}
               </div>
               ); })()}
               {/* READ-ONLY palette preview of the active mode (harmony/spectral/bw) —
@@ -22729,7 +22732,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                 </span>
               </button>
               );})}
-            {studioFs && !cockpitEdit && _tnBtn()}
+            {/* Tone: in Settings since 17 Dec 2026 */}
             </div>
             ); })()}
             {showColorPalette && (mode!=='custom' || (proStatus==='free' && customArmed)) && (
@@ -26419,11 +26422,11 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         // Section head — icon, title, "n / total", and the All / None shortcuts (a multi-pick group)
         const _secHead = (ico, title, count, onAll, onNone)=>(
           <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:8,marginBottom:12}}>
-            <div style={{display:'flex',alignItems:'center',gap:8,minWidth:0}}>
+            {setupSub ? (<div style={{fontSize:_px(22),fontWeight:700,color:'#f2eee8',fontVariantNumeric:'tabular-nums',whiteSpace:'nowrap'}}>{String(count||'').replace(' / ', ' '+(({EN:'of',SK:'z',DE:'von',FR:'sur',ES:'de',PT:'de'})[lang]||'/')+' ')}</div>) : (<div style={{display:'flex',alignItems:'center',gap:8,minWidth:0}}>
               {ico}
               <div role="heading" aria-level={2} style={{..._hStyle,whiteSpace:'nowrap'}}>{title}</div>
               {count!=null && (<span style={{fontSize:_px(12),color:'rgba(230,222,196,.62)',fontVariantNumeric:'tabular-nums',whiteSpace:'nowrap'}}>{count}</span>)}
-            </div>
+            </div>)}
             {onAll && (<div style={{display:'inline-flex',gap:6,flexShrink:0}}>
               <button type="button" onClick={onAll} style={_pillOn}>{_sent(ts('setupAll','All'))}</button>
               <button type="button" onClick={onNone} style={_pillOff}>{_sent(ts('setupNone','None'))}</button>
@@ -26434,10 +26437,10 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         // painters and composers as faces — the same round faces as the Studio's look sheet; on = gold ring + ✓, off = dimmed
         const _faceGrid = {display:'grid',gridTemplateColumns:'repeat(5,minmax(0,1fr))',gap:'14px 4px',paddingTop:8};
         const _faceBtn = (on)=>({display:'flex',flexDirection:'column',alignItems:'center',gap:6,minWidth:0,background:'none',border:0,padding:'4px 0',cursor:'pointer',fontFamily:'inherit',WebkitTapHighlightColor:'transparent'});
-        const _faceWrap = (on, locked)=>({position:'relative',display:'block',borderRadius:'50%',opacity:on?1:(locked?.3:.38),boxShadow:on?'0 0 0 3px #07060c, 0 0 0 5px rgba(240,215,138,.9)':'none',transition:'opacity .18s, box-shadow .18s'});
+        const _faceWrap = (on, locked)=>({position:'relative',display:'block',borderRadius:'50%',opacity:on?1:(locked?.3:.45),filter:on?'none':'grayscale(1) brightness(.6)',boxShadow:'none',transition:'opacity .18s, box-shadow .18s'});
         const _faceLbl = (on)=>({maxWidth:'calc(100% + 12px)',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap',fontSize:_px(11.5),fontWeight:600,letterSpacing:'-.02em',color:on?'#f2eee8':'rgba(242,238,232,.62)'});   // the palettes' case and size — whole names (Lichtenstein, Rachmaninov) fit
         const _faceBadges = (on, locked, daily)=>(<>
-          {on && (<span aria-hidden="true" style={{position:'absolute',right:-5,bottom:-5,width:20,height:20,borderRadius:'50%',background:'linear-gradient(135deg,#f0d78a,#c9a84c)',color:'#1a1408',display:'flex',alignItems:'center',justifyContent:'center',fontSize:11,fontWeight:800}}>✓</span>)}
+          {false && on && (<span aria-hidden="true" style={{position:'absolute',right:-5,bottom:-5,width:20,height:20,borderRadius:'50%',background:'linear-gradient(135deg,#f0d78a,#c9a84c)',color:'#1a1408',display:'flex',alignItems:'center',justifyContent:'center',fontSize:11,fontWeight:800}}>✓</span>)}
           {locked && (<span aria-hidden="true" style={{position:'absolute',right:-4,bottom:-4,fontSize:13}}>🔒</span>)}
           {daily && (<span onClick={openDailyInfo} role="button" title={ts('dailyTitle','Artist of the day')} style={{position:'absolute',top:-9,left:'50%',transform:'translateX(-50%)',fontSize:(.36*effScale)+'rem',fontWeight:700,letterSpacing:'.12em',padding:'1px 6px',borderRadius:9,background:'linear-gradient(180deg,#f0d78a,#c9a84c)',color:'#1a1408',whiteSpace:'nowrap',lineHeight:1.3,cursor:'pointer'}}>✦ {ts('dailyBadge','today')}</span>)}
         </>);
@@ -26451,8 +26454,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         <div onClick={(e)=>{ if(e.target===e.currentTarget && okMin) closeSetup(); }} style={{position:'fixed',inset:0,zIndex:100000,background:'#07060c',display:'flex',justifyContent:'center'}}>
           <div onClick={e=>e.stopPropagation()} role="dialog" aria-modal="true" aria-label="setup" className="pf-setup-dialog" style={{position:'relative',width:'100%',maxWidth:980,height:'100%',display:'flex',flexDirection:'column',color:'rgba(247,243,236,.92)',fontFamily:'inherit',borderLeft:'1px solid rgba(201,168,76,.08)',borderRight:'1px solid rgba(201,168,76,.08)',background:'rgba(8,6,14,0.35)'}}>
             <div style={{flexShrink:0,padding:'14px 16px 8px',display:'flex',alignItems:'center',gap:10,position:'relative',zIndex:2}}>
-              <div style={{width:34,height:34}} aria-hidden="true" />
-              <div style={{flex:1,textAlign:'center',color:'#f2eee8',fontSize:_px(17),fontWeight:700}}>{ts('setupPickerLabel','Setup')}</div>
+              {setupSub ? (<button type="button" onClick={()=>setSetupSub(null)} aria-label="back" style={{background:'rgba(255,255,255,.08)',border:'1px solid rgba(255,255,255,.1)',color:'rgba(247,243,236,.85)',width:34,height:34,borderRadius:'50%',cursor:'pointer',fontSize:'1.2rem',display:'inline-flex',alignItems:'center',justifyContent:'center',padding:0,fontFamily:'inherit'}}>‹</button>) : (<div style={{width:34,height:34}} aria-hidden="true" />)}
+              <div style={{flex:1,textAlign:'center',color:'#f2eee8',fontSize:_px(17),fontWeight:700}}>{setupSub==='art' ? _ensT('painters') : setupSub==='cmp' ? _ensT('composers') : setupSub==='pal' ? ts('setupPalettesTitle','Palettes') : ts('setupPickerLabel','Setup')}</div>
               <button onClick={()=>{ if(okMin) closeSetup(); }} disabled={!okMin} aria-label="close" title="close" style={{background:'rgba(255,255,255,.08)',border:'1px solid rgba(255,255,255,.1)',color:okMin?'rgba(247,243,236,.85)':'rgba(247,243,236,.25)',width:34,height:34,borderRadius:'50%',cursor:okMin?'pointer':'default',fontSize:'1.1rem',display:'inline-flex',alignItems:'center',justifyContent:'center',padding:0,fontFamily:'inherit'}}>×</button>
             </div>
             <div className="pf-setup-body" style={{flex:1,overflowY:'auto',padding:'10px 20px 18px',display:'flex',flexDirection:'column',gap:28}}>
@@ -26480,9 +26483,56 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                 <div style={{marginTop:10,fontSize:_px(12.5),lineHeight:1.45,color:'rgba(242,238,232,.6)'}}>{_stT('sub')}</div>
               </div>
               )}
+              {!setupSub && (()=>{
+                // the overview (17 Dec 2026, his pick): one row per set — count and a few faces, › opens its grid; Tone; Ensemble; Battle
+                const _rowS = {display:'flex',alignItems:'center',gap:12,width:'100%',padding:'14px 2px',border:0,borderBottom:'1px solid rgba(255,255,255,.06)',background:'transparent',color:'inherit',fontFamily:'inherit',textAlign:'left',cursor:'pointer',WebkitTapHighlightColor:'transparent'};
+                const _ttl = {display:'block',fontSize:_px(16),fontWeight:700,color:'#f2eee8'};
+                const _sub = {display:'block',marginTop:2,fontSize:_px(12.5),color:'rgba(242,238,232,.55)'};
+                const _inSt = (n,m)=> (({EN:'{n} of {m} in the Studio',SK:'{n} z {m} v Štúdiu',DE:'{n} von {m} im Studio',FR:'{n} sur {m} dans le Studio',ES:'{n} de {m} en el Estudio',PT:'{n} de {m} no Estúdio',zh:'工作室中 {n} / {m}',zhTW:'工作室中 {n} / {m}',ja:'スタジオに {n} / {m}'})[lang]||'{n} of {m} in the Studio').replace('{n}',n).replace('{m}',m);
+                const _chev = (<span aria-hidden="true" style={{flex:'0 0 auto',color:'rgba(242,238,232,.35)',fontSize:22,lineHeight:1,marginLeft:2}}>›</span>);
+                const _gate = (lv)=> (studioOn && !_stepAt(lv) ? {style:{opacity:.4}, onClickCapture:(e)=>{ e.preventDefault(); e.stopPropagation(); _stepSet(lv); }} : {});
+                const _cmpL = ['glass','satie','chopin','vine','gershwin','yiruma','bach','beethoven','debussy','rachmaninov','einaudi','hisaishi','mozart','schubert','tchaikovsky'];
+                const _tnOpt = [['pure',({EN:'Pure',SK:'Čisté',DE:'Pur',FR:'Pur',ES:'Puro',PT:'Puro',zh:'纯净',zhTW:'純淨',ja:'ピュア'})[lang]||'Pure','none'],['real',({EN:'Vivid',SK:'Živé',DE:'Lebendig',FR:'Vif',ES:'Vivo',PT:'Vivo',zh:'鲜活',zhTW:'鮮活',ja:'ビビッド'})[lang]||'Vivid','saturate(.7) brightness(1.05)'],['pastel',({EN:'Pastel',SK:'Pastel',DE:'Pastell',FR:'Pastel',ES:'Pastel',PT:'Pastel',zh:'柔和',zhTW:'柔和',ja:'パステル'})[lang]||'Pastel','saturate(.38) brightness(1.3)']];
+                const _tnOn = (k)=> (_isToneKey(tone) && String(tone)===k) || (k==='pure' && !['pure','real','pastel'].includes(String(tone)) && false);
+                const _pal0 = (setupPalettes[0] || 'spectral');
+                const _circ = (on)=>({position:'relative',width:44,height:44,borderRadius:'50%',boxShadow:on?'0 0 0 2px #07060c, 0 0 0 4px #d8b35a':'none'});
+                const _optL = (on)=>({fontSize:_px(12),fontWeight:on?600:500,color:on?'#e2bd5e':'rgba(242,238,232,.6)'});
+                const _optB = {display:'flex',flexDirection:'column',alignItems:'center',gap:6,background:'none',border:0,padding:0,cursor:'pointer',fontFamily:'inherit',WebkitTapHighlightColor:'transparent'};
+                return (<div className="pf-setup-overview" style={{display:'flex',flexDirection:'column',marginTop:-14}}>
+                  <button type="button" className="pf-setup-artists" onClick={()=>setSetupSub('art')} style={_rowS} {..._gate(2)}>
+                    {_icoS(_kBrush, 0, 'linear-gradient(135deg,#cdb2ff,#8c5cff)')}
+                    <span style={{flex:1,minWidth:0}}><span style={_ttl}>{_ensT('painters')}</span><span style={_sub}>{_inSt(setupArtists.length, ALL_ARTIST_KEYS.length)}</span></span>
+                    <span className="pf-set-stk" aria-hidden="true">{setupArtists.slice(0,4).map(k=>(<span key={k}>{_skinFace(k==='mosaicFamily' ? 'mosaic' : k)}</span>))}</span>{_chev}
+                  </button>
+                  <button type="button" className="pf-setup-composers" onClick={()=>setSetupSub('cmp')} style={_rowS} {..._gate(2)}>
+                    {_icoS(_kNote, 0, 'linear-gradient(135deg,#7ab3ff,#3f7bff)')}
+                    <span style={{flex:1,minWidth:0}}><span style={_ttl}>{_ensT('composers')}</span><span style={_sub}>{_inSt(setupComposers.length, ALL_COMPOSER_KEYS.length)}</span></span>
+                    <span className="pf-set-stk" aria-hidden="true">{_cmpL.filter(k=>setupComposers.includes(k)).slice(0,4).map(k=>(<span key={k}>{_skinMono(k, false, cmpFaces[k])}</span>))}</span>{_chev}
+                  </button>
+                  <button type="button" className="pf-setup-palettes" onClick={()=>setSetupSub('pal')} style={_rowS} {..._gate(2)}>
+                    {_icoS(_kPalette, 0, 'linear-gradient(135deg,#ff9ec0,#ff7a3d)')}
+                    <span style={{flex:1,minWidth:0}}><span style={_ttl}>{ts('setupPalettesTitle','Palettes')}</span><span style={_sub}>{_inSt(setupPalettes.length, ALL_PALETTE_KEYS.length)}</span></span>
+                    <span className="pf-set-stk" aria-hidden="true">{ALL_PALETTE_KEYS.filter(k=>setupPalettes.includes(k)).slice(0,4).map(k=>(<span key={k} className="pf-set-pw" style={{background:_palWheelBg(k)}}><i/></span>))}</span>{_chev}
+                  </button>
+                  {/* Tone: back in Settings, for the whole app (17 Dec 2026, his word); a saved painting and a link keep their own tone */}
+                  <div className="pf-setup-tone" style={{padding:'14px 2px 16px',borderBottom:'1px solid rgba(255,255,255,.06)'}}>
+                    <div style={{display:'flex',alignItems:'center',gap:12}}>
+                      {_icoS(_kTone, 0, 'linear-gradient(135deg,#f0d78a,#c9a84c)')}
+                      <span style={{flex:1,minWidth:0}}><span style={_ttl}>{({EN:'Tone',SK:'Tón',DE:'Ton',FR:'Ton',ES:'Tono',PT:'Tom',zh:'色调',zhTW:'色調',ja:'トーン'})[lang]||'Tone'}</span><span style={_sub}>{({EN:'the colours of every painting',SK:'farby všetkých obrazov',DE:'die Farben aller Bilder',FR:'les couleurs de toutes les peintures',ES:'los colores de todas las pinturas',PT:'as cores de todas as pinturas',zh:'所有画作的颜色',zhTW:'所有畫作的顏色',ja:'すべての絵の色'})[lang]||'the colours of every painting'}</span></span>
+                    </div>
+                    <div role="radiogroup" style={{display:'flex',gap:18,padding:'12px 0 0 44px'}}>
+                      {_tnOpt.map(([k,lb,fl])=>{ const on=_tnOn(k); return (
+                        <button key={k} type="button" role="radio" aria-checked={on} onClick={()=>setTone(k)} style={_optB}>
+                          <span style={{..._circ(on),background:_palWheelBg(_pal0),filter:fl}}><i style={{position:'absolute',left:'35%',top:'35%',width:'30%',height:'30%',borderRadius:'50%',background:'#15111d'}}/></span>
+                          <span style={_optL(on)}>{lb}</span>
+                        </button>); })}
+                    </div>
+                  </div>
+                </div>);
+              })()}
               {/* Inspired by — the painters' set. Order: the big choice first (artists), its colour settings
                   right below (palettes, tone), then the music side (composers), then Ensemble — which joins both. */}
-              <div className="pf-setup-artists" {...(studioOn && !_stepAt(2) ? {style:{position:'relative',opacity:.4}, onClickCapture:(e)=>{ e.preventDefault(); e.stopPropagation(); _stepSet(2); }} : {})}>
+              {setupSub==='art' && (<div className="pf-setup-artists" {...(studioOn && !_stepAt(2) ? {style:{position:'relative',opacity:.4}, onClickCapture:(e)=>{ e.preventDefault(); e.stopPropagation(); _stepSet(2); }} : {})}>
                 {_secHead(_icoS(_kBrush, 0, 'linear-gradient(135deg,#cdb2ff,#8c5cff)'), ts('setupArtistsTitle',({EN:'Inspired by',SK:'Inšpirované',DE:'Inspiriert von',FR:'Inspiré par',ES:'Inspirado por',PT:'Inspirado por',zh:'灵感来源',zhTW:'靈感來源',ja:'インスパイア'})[lang]||'Inspired by'), setupArtists.length+' / '+ALL_ARTIST_KEYS.length, ()=>setSetupArtists(ALL_ARTIST_KEYS.slice()), ()=>setSetupArtists([]))}
                 {proStatus==='free' && !tasteUsedRef.current && (<div style={{fontSize:_px(12.5),lineHeight:1.4,color:'rgba(242,238,232,.6)',marginBottom:12}}>{ts('tasteHint',({EN:'Tap your favourite locked \uD83D\uDD12 artist — it unlocks for you to try.',SK:'\u0164ukni na svojho ob\u013E\u00FAben\u00E9ho zamknut\u00E9ho \uD83D\uDD12 umelca \u2014 odomkne sa ti na vysk\u00FA\u0161anie.',DE:'Tippe deinen liebsten gesperrten \uD83D\uDD12 K\u00FCnstler an \u2014 er wird f\u00FCr dich freigeschaltet.',FR:'Touche ton artiste verrouill\u00E9 \uD83D\uDD12 pr\u00E9f\u00E9r\u00E9 \u2014 il se d\u00E9verrouille pour toi.',ES:'Toca tu artista bloqueado \uD83D\uDD12 favorito \u2014 se desbloquea para que lo pruebes.',PT:'Toca no teu artista bloqueado \uD83D\uDD12 favorito \u2014 desbloqueia para experimentares.',zh:'\u70B9\u4E00\u4E0B\u4F60\u6700\u559C\u6B22\u7684\u9501\u5B9A\uD83D\uDD12\u827A\u672F\u5BB6\u2014\u2014\u4F1A\u4E3A\u4F60\u89E3\u9501\u8BD5\u7528\u3002',zhTW:'\u9EDE\u4E00\u4E0B\u4F60\u6700\u559C\u6B61\u7684\u9396\u5B9A\uD83D\uDD12\u85DD\u8853\u5BB6\u2014\u2014\u6703\u70BA\u4F60\u89E3\u9396\u8A66\u7528\u3002',ja:'\u597D\u304D\u306A\u30ED\u30C3\u30AF\u3055\u308C\u305F\uD83D\uDD12\u30A2\u30FC\u30C6\u30A3\u30B9\u30C8\u3092\u30BF\u30C3\u30D7\u2014\u3042\u306A\u305F\u306E\u305F\u3081\u306B\u89E3\u9664\u3055\u308C\u307E\u3059\u3002'})[lang]||'Tap your favourite locked artist — it unlocks for you to try.')}</div>)}
                 <div style={_faceGrid}>
@@ -26507,29 +26557,29 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                     );
                   })}
                 </div>
-              </div>
+              </div>)}
               {/* Palettes — chip grid; solid = in the set, dashed = out. */}
-              <div className="pf-setup-palettes" {...(studioOn && !_stepAt(2) ? {style:{position:'relative',opacity:.4}, onClickCapture:(e)=>{ e.preventDefault(); e.stopPropagation(); _stepSet(2); }} : {})}>
+              {setupSub==='pal' && (<div className="pf-setup-palettes" {...(studioOn && !_stepAt(2) ? {style:{position:'relative',opacity:.4}, onClickCapture:(e)=>{ e.preventDefault(); e.stopPropagation(); _stepSet(2); }} : {})}>
                 {_secHead(_icoS(_kPalette, 0, 'linear-gradient(135deg,#ff9ec0,#ff7a3d)'), ts('setupPalettesTitle','Palettes'), setupPalettes.length+' / '+ALL_PALETTE_KEYS.length, ()=>setSetupPalettes(ALL_PALETTE_KEYS.slice()), ()=>setSetupPalettes([]))}
                 <div style={{display:'grid',gridTemplateColumns:'repeat(5,1fr)',gap:4,paddingTop:4}}>
                   {ALL_PALETTE_KEYS.map(k=>{
                     const on = setupPalettes.includes(k);
                     return (
                     <button key={k} type="button" onClick={()=>togglePal(k)} aria-pressed={on} style={{display:'flex',flexDirection:'column',alignItems:'center',gap:8,minWidth:0,background:'none',border:0,padding:'4px 0',cursor:'pointer',fontFamily:'inherit',fontSize:_px(12.5),fontWeight:600,color:on?'#f2eee8':'rgba(242,238,232,.62)',WebkitTapHighlightColor:'transparent'}}>
-                      <span style={{position:'relative',width:50,height:50,borderRadius:'50%',background:_palWheelBg(k),opacity:on?1:.32,boxShadow:on?'0 0 0 3px #07060c, 0 0 0 5px rgba(240,215,138,.9)':'none',transition:'opacity .18s, box-shadow .18s'}}>
+                      <span style={{position:'relative',width:50,height:50,borderRadius:'50%',background:_palWheelBg(k),opacity:on?1:.45,filter:on?'none':'grayscale(1) brightness(.6)',boxShadow:'none',transition:'opacity .18s, box-shadow .18s'}}>
                         <span aria-hidden="true" style={{position:'absolute',inset:4,borderRadius:'50%',border:'3px solid #0e0b16'}}/>
-                        {on && (<span aria-hidden="true" style={{position:'absolute',right:-5,bottom:-5,width:20,height:20,borderRadius:'50%',background:'linear-gradient(135deg,#f0d78a,#c9a84c)',color:'#1a1408',display:'flex',alignItems:'center',justifyContent:'center',fontSize:11,fontWeight:800}}>✓</span>)}
+                        {false && on && (<span aria-hidden="true" style={{position:'absolute',right:-5,bottom:-5,width:20,height:20,borderRadius:'50%',background:'linear-gradient(135deg,#f0d78a,#c9a84c)',color:'#1a1408',display:'flex',alignItems:'center',justifyContent:'center',fontSize:11,fontWeight:800}}>✓</span>)}
                       </span>
                       <span style={{maxWidth:'100%',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{_sent(_palLabels[k])}</span>
                     </button>
                     );
                   })}
                 </div>
-              </div>
+              </div>)}
               {/* (Tone left Settings on 14 Dec 2026, his word: it is set on the Tone pad — hold a palette in Look.) */}
               {/* Composers — painting→music mirror of the Artists set: chips chosen here appear in the image panel and
                   feed the Lite surprise roulette. Scan is a mode, always on, not listed. */}
-              <div className="pf-setup-composers" {...(studioOn && !_stepAt(2) ? {style:{position:'relative',opacity:.4}, onClickCapture:(e)=>{ e.preventDefault(); e.stopPropagation(); _stepSet(2); }} : {})}>
+              {setupSub==='cmp' && (<div className="pf-setup-composers" {...(studioOn && !_stepAt(2) ? {style:{position:'relative',opacity:.4}, onClickCapture:(e)=>{ e.preventDefault(); e.stopPropagation(); _stepSet(2); }} : {})}>
                 {_secHead(_icoS(_kNote, 0, 'linear-gradient(135deg,#7ab3ff,#3f7bff)'), ({EN:'Composers',SK:'Skladatelia',DE:'Komponisten',FR:'Compositeurs',ES:'Compositores',PT:'Compositores',zh:'作曲家',zhTW:'作曲家',ja:'作曲家'})[lang]||'Composers', setupComposers.length+' / '+ALL_COMPOSER_KEYS.length, ()=>setSetupComposers(ALL_COMPOSER_KEYS.slice()), ()=>setSetupComposers([]))}
                 <div style={_faceGrid}>
                   {[{k:'glass',n:'Glass'},{k:'satie',n:'Satie'},{k:'chopin',n:'Chopin'},{k:'vine',n:'Carl Vine'},{k:'gershwin',n:'Gershwin'},{k:'yiruma',n:'Yiruma'},{k:'bach',n:'Bach'},{k:'beethoven',n:'Beethoven'},{k:'debussy',n:'Debussy'},{k:'rachmaninov',n:'Rachmaninov'},{k:'einaudi',n:'Einaudi'},{k:'hisaishi',n:'Hisaishi'},{k:'mozart',n:'Mozart'},{k:'schubert',n:'Schubert'},{k:'tchaikovsky',n:'Tchaikovsky'}].map(c=>{
@@ -26540,13 +26590,14 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                     );
                   })}
                 </div>
-              </div>
+              </div>)}
+              {!setupSub && (<>
               {/* Ensemble — opt-in (Pro), one master switch; the Fusion style is chosen separately for painters and composers.
                   Default ON for Pro; the choice is stored only when the switch is flipped. */}
-              <div className="pf-setup-ensemble" style={{border:'1px solid rgba(255,255,255,.07)',borderRadius:20,background:'rgba(255,255,255,.045)',padding:16,...(studioOn && !_stepAt(3) ? {opacity:.4} : {})}} {...(studioOn && !_stepAt(3) ? {onClickCapture:(e)=>{ e.preventDefault(); e.stopPropagation(); _stepSet(3); }} : {})}>
+              <div className="pf-setup-ensemble" style={{marginTop:-14,padding:'14px 2px 16px',borderBottom:'1px solid rgba(255,255,255,.06)',...(studioOn && !_stepAt(3) ? {opacity:.4} : {})}} {...(studioOn && !_stepAt(3) ? {onClickCapture:(e)=>{ e.preventDefault(); e.stopPropagation(); _stepSet(3); }} : {})}>
                 {/* the tour points at this header row (title + master switch): the whole card is taller than a phone screen */}
                 <div className="pf-setup-ensemble-head" style={{display:'flex',alignItems:'center',gap:12}}>
-                  <div aria-hidden="true" style={{flex:'0 0 auto',width:40,height:40,borderRadius:'50%',display:'flex',alignItems:'center',justifyContent:'center',color:'#fff',background:'linear-gradient(135deg,#cdb2ff,#8c5cff)'}}>
+                  <div aria-hidden="true" style={{flex:'0 0 auto',width:32,height:32,borderRadius:'50%',display:'flex',alignItems:'center',justifyContent:'center',color:'#fff',background:'linear-gradient(135deg,#cdb2ff,#8c5cff)'}}>
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><circle cx="9" cy="12" r="5.5"/><circle cx="15" cy="12" r="5.5"/></svg>
                   </div>
                   <div style={{flex:'1 1 auto',minWidth:0}}>
@@ -26560,42 +26611,18 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                     <span style={{position:'absolute',top:3,left:ensembleActive?23:3,width:24,height:24,borderRadius:'50%',background:'#fff',boxShadow:'0 2px 6px rgba(0,0,0,.35)',transition:'left .18s'}}/>
                   </button>
                 </div>
-                <button type="button" onClick={()=>setEnsHelp(v=>!v)} aria-expanded={ensHelp} style={{margin:'10px 0 0',padding:'6px 0',border:0,background:'transparent',color:'rgba(242,238,232,.8)',fontFamily:'inherit',fontSize:_px(12.5),fontWeight:500,display:'inline-flex',alignItems:'center',gap:6,cursor:'pointer'}}>
-                  {_ensT('howTo')}
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{transform:ensHelp?'rotate(180deg)':'none',transition:'transform .18s'}}><path d="m6 9 6 6 6-6"/></svg>
-                </button>
-                {ensHelp && (<div style={{marginTop:4,padding:'12px 14px',borderRadius:14,background:PF.card2,fontSize:_px(12.5),lineHeight:1.5,color:'rgba(230,222,196,.78)'}}>{pfIcons(_ensT('desc'))}</div>)}
-                <div style={{height:1,background:'rgba(255,255,255,.07)',margin:'12px 0 14px'}}/>
-                {/* the fusion style: three tiles, each a small painting of the painters on stage (else Matisse with Hokusai) in that style — Collage,
-                    Synthesis, Genesis; a tap switches one on or off, one always stays on; more than one on, the style is drawn for every fusion */}
-                <div style={{opacity:ensembleActive?1:0.42}}>
-                  <div style={{display:'flex',alignItems:'baseline',justifyContent:'space-between',gap:8,marginBottom:10}}>
-                    <span style={{fontSize:_px(14),fontWeight:500,color:PF.cream}}>{_ensT('fsStyle')}</span>
-                    <span style={{fontSize:_px(12),color:'rgba(230,222,196,.55)',textAlign:'right'}}>{_ensT('fsPickN')}</span>
-                  </div>
-                  <div role="group" aria-label={_ensT('fsStyle')} style={{display:'grid',gridTemplateColumns:'repeat(3,minmax(0,1fr))',gap:8}}>
-                    {['A','E','G'].map(v=>{ const on=fuPick.indexOf(v)>=0, th=fsThumbs[v], nm=_ensT(v==='A' ? 'fsTurns' : v==='E' ? 'fsNew' : 'fsGen'), wide=nm.length>=5 && /[\u3040-\u30ff\u3400-\u9fff]/.test(nm); return (
-                      <button key={v} type="button" aria-pressed={on} disabled={!ensembleActive} onClick={()=>_toggleFuPick(v)}
-                        style={{position:'relative',display:'block',padding:0,minWidth:0,width:'100%',aspectRatio:'0.6',borderRadius:14,overflow:'hidden',fontFamily:'inherit',color:'inherit',textAlign:'left',cursor:ensembleActive?'pointer':'default',
-                          border:'1px solid '+(on?'rgba(220,180,90,.8)':'rgba(255,255,255,.12)'),background:'#15121c',boxShadow:on?'0 0 0 1px rgba(220,180,90,.25),0 6px 18px rgba(0,0,0,.35)':'none',transition:'border-color .15s, box-shadow .15s'}}>
-                        {th && (<span aria-hidden="true" style={{position:'absolute',inset:0,backgroundImage:'url('+th+')',backgroundSize:'cover',backgroundPosition:'center',filter:on?'none':'grayscale(.75) brightness(.55)',transition:'filter .2s'}}/>)}
-                        <span style={{position:'absolute',left:0,right:0,bottom:0,padding:'18px 6px 7px',background:'linear-gradient(rgba(10,8,14,0),rgba(10,8,14,.9) 30%)'}}>
-                          <span aria-hidden="true" style={{display:'block',height:24,marginBottom:6,borderRadius:6,border:'1px solid rgba(255,255,255,.08)',background:'#100d17'+(fsThumbs['m'+v] ? ' url('+fsThumbs['m'+v]+') center/100% 100% no-repeat' : ''),filter:on?'none':'grayscale(.75) brightness(.6)'}}/>
-                          <span style={{display:'flex',alignItems:'center',gap:3,minWidth:0,fontSize:_px(wide ? 10.5 : 12),fontWeight:600,letterSpacing:'-.01em',color:PF.cream,whiteSpace:'nowrap'}}><FsGlyph v={v} w={16} h={12}/><span style={{minWidth:0,overflow:'hidden',textOverflow:'ellipsis'}}>{nm}</span></span>
-                          <span style={{display:'-webkit-box',WebkitLineClamp:2,WebkitBoxOrient:'vertical',overflow:'hidden',minHeight:'2.5em',marginTop:2,fontSize:_px(10),lineHeight:1.25,color:'rgba(230,222,196,.72)'}}>{_ensT(v==='A' ? 'fsTurnsSub' : v==='E' ? 'fsNewSub' : 'fsGenSub')}</span>
-                        </span>
-                        <span aria-hidden="true" style={{position:'absolute',top:6,right:6,width:20,height:20,borderRadius:'50%',display:'flex',alignItems:'center',justifyContent:'center',border:'1.5px solid '+(on?'#dcb45a':'rgba(255,255,255,.55)'),background:on?'#dcb45a':'rgba(10,8,14,.35)'}}>
-                          {on && (<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#1a1408" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>)}
-                        </span>
-                      </button>); })}
-                  </div>
-                  <div style={{marginTop:10,fontSize:_px(12),lineHeight:1.45,color:'rgba(230,222,196,.62)'}}>{_ensT('fsTip')}</div>
+                {/* the fusion style as three round pictures — Collage, Synthesis, Genesis; a tap switches one on or off, one always stays on */}
+                <div role="group" aria-label={_ensT('fsStyle')} style={{display:'flex',gap:18,padding:'12px 0 0 44px',opacity:ensembleActive?1:0.42}}>
+                  {['A','E','G'].map(v=>{ const on=fuPick.indexOf(v)>=0, th=fsThumbs[v]; return (
+                    <button key={v} type="button" aria-pressed={on} disabled={!ensembleActive} onClick={()=>_toggleFuPick(v)} style={{display:'flex',flexDirection:'column',alignItems:'center',gap:6,background:'none',border:0,padding:0,cursor:ensembleActive?'pointer':'default',fontFamily:'inherit',WebkitTapHighlightColor:'transparent'}}>
+                      <span style={{width:44,height:44,borderRadius:'50%',background:'#15121c'+(th ? ' url('+th+') center/cover no-repeat' : ''),boxShadow:on?'0 0 0 2px #07060c, 0 0 0 4px #d8b35a':'none',filter:on?'none':'grayscale(1) brightness(.6)'}}/>
+                      <span style={{fontSize:_px(12),fontWeight:on?600:500,color:on?'#e2bd5e':'rgba(242,238,232,.6)'}}>{_ensT(v==='A' ? 'fsTurns' : v==='E' ? 'fsNew' : 'fsGen')}</span>
+                    </button>); })}
                 </div>
-                <p style={{margin:'12px 2px 0',fontSize:_px(12),lineHeight:1.4,fontStyle:'italic',color:'rgba(230,222,196,.58)'}}>{_ensT('fsNote')}</p>
               </div>
-              {studioOn && (<div className="pf-setup-battle" style={{border:'1px solid rgba(255,255,255,.07)',borderRadius:20,background:'rgba(255,255,255,.045)',padding:16,...(!_stepAt(2) && !_PF_FROM_BTL ? {opacity:.4} : {})}} {...(!_stepAt(2) && !_PF_FROM_BTL ? {onClickCapture:(e)=>{ e.preventDefault(); e.stopPropagation(); _stepSet(2); }} : {})}>   {/* Battle on or off for this device — off, its tab is gone even while a round runs */}
+              {studioOn && (<div className="pf-setup-battle" style={{padding:'14px 2px',borderBottom:'1px solid rgba(255,255,255,.06)',...(!_stepAt(2) && !_PF_FROM_BTL ? {opacity:.4} : {})}} {...(!_stepAt(2) && !_PF_FROM_BTL ? {onClickCapture:(e)=>{ e.preventDefault(); e.stopPropagation(); _stepSet(2); }} : {})}>   {/* Battle on or off for this device — off, its tab is gone even while a round runs */}
                 <div style={{display:'flex',alignItems:'center',gap:12}}>
-                  <div aria-hidden="true" style={{flex:'0 0 auto',width:40,height:40,borderRadius:'50%',display:'flex',alignItems:'center',justifyContent:'center',color:'#fff',background:'linear-gradient(135deg,#ff9a62,#e3415e)'}}>
+                  <div aria-hidden="true" style={{flex:'0 0 auto',width:32,height:32,borderRadius:'50%',display:'flex',alignItems:'center',justifyContent:'center',color:'#fff',background:'linear-gradient(135deg,#ff9a62,#e3415e)'}}>
                     <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="M13 19l6-6M16 16l4 4M19 21l2-2"/><path d="M14.5 6.5 18 3h3v3l-3.5 3.5"/><path d="M5 14l4 4M7 17l-3 3M3 19l2 2"/></svg>
                   </div>
                   <div style={{flex:'1 1 auto',minWidth:0}}>
@@ -26607,13 +26634,12 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                   </button>
                 </div>
               </div>)}
+              </>)}
               {!okMin && (
                 <div style={{padding:'10px 12px',borderRadius:8,background:'rgba(232,85,122,.12)',border:'1px solid rgba(232,85,122,.4)',color:'#ff9ab4',fontSize:(.6*effScale)+'rem',lineHeight:1.4}}>{ts('setupMinError','Choose at least 1 palette and 1 artist.')}</div>
               )}
             </div>
-            <div className="pf-setup-footer" style={{padding:'14px 20px 22px',borderTop:'1px solid rgba(255,255,255,.06)',display:'flex',alignItems:'center',justifyContent:'center',gap:10}}>
-              <button onClick={()=>{ if(okMin) closeSetup(); }} disabled={!okMin} style={{flex:1,maxWidth:420,height:52,background:okMin?'linear-gradient(135deg,#f0d78a,#c9a84c)':'rgba(255,255,255,.06)',color:okMin?'#1a1408':'rgba(242,238,232,.35)',border:0,borderRadius:26,cursor:okMin?'pointer':'default',fontFamily:'inherit',fontSize:_px(16),fontWeight:700,boxShadow:okMin?'0 10px 28px rgba(201,168,76,.3)':'none',transition:'background .18s'}}>{_sent(ts('setupSave','Done'))}</button>
-            </div>
+            {/* (the Done button left on 17 Dec 2026 with the one-screen Settings: ✕ closes) */}
           </div>
         </div>
         );
