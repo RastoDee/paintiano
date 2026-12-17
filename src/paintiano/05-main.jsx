@@ -3425,6 +3425,10 @@ const _xmOf = (piece)=>{ const K=(typeof piece==='number' && pfXmasSeason()) ? P
 const _xmPick = (title, st, ph)=>{ if(!st || !title) return false; const i=BUILTIN_NAMES.indexOf(String(title)), K=i>=0 ? PF_XMAS_LOOKS[i] : null; return !!K && K.l.some(x=>x[0]===st && x[1]===(ph|0)); };
 // MINE — My Music · My Images · ♥ Favorites as one grid of paintings
 const MINE_CSS = `
+.pf-mine-drafts{display:flex;flex-direction:column;align-items:center;gap:6px;margin:22px auto 26px;padding:0 16px}
+.pf-mine-drafts button{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:999px;border:1px solid rgba(255,110,110,.55);color:#ff8a8a;background:rgba(255,80,80,.08);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.pf-mine-drafts button.on{background:#ff4d64;border-color:#ff4d64;color:#fff}
+.pf-mine-drafts small{font-size:11px;color:rgba(228,216,191,.5);text-align:center}
 .pf-mine{position:fixed;inset:0;z-index:100002;overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box;background:#0b0a10;color:#e4d8bf;font-family:'Outfit','Helvetica Neue',Arial,sans-serif;padding:calc(env(safe-area-inset-top, 0px) + 14px) max(16px, env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 24px) max(16px, env(safe-area-inset-left, 0px));animation:pfMineIn .22s ease-out}
 @keyframes pfMineIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .pf-mine-hd{display:flex;align-items:center;gap:10px;max-width:720px;margin:0 auto 14px}
@@ -3888,7 +3892,7 @@ html body .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid{--d
 .pf-mic-rec{position:relative;flex-shrink:0;width:88px;height:88px;padding:0;border-radius:50%;border:4px solid #fff;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent;box-shadow:0 0 0 7px rgba(255,77,100,.12),0 0 36px rgba(255,77,100,.3);transition:box-shadow .2s}
 .pf-mic-rec>span:not(.pf-hb-lbl){display:block;width:68px;height:68px;border-radius:50%;background:radial-gradient(circle at 35% 30%, rgba(255,106,127,.34), rgba(255,61,94,.2) 60%, #15111d);transition:width .22s ease, height .22s ease, border-radius .22s ease}
 .pf-mic-rec.on{box-shadow:0 0 0 7px rgba(255,77,100,.2),0 0 46px rgba(255,77,100,.55)}
-.pf-mic-rec.on>span:not(.pf-hb-lbl){width:30px;height:30px;border-radius:9px}
+.pf-mic-rec.on>span:not(.pf-hb-lbl){width:30px;height:30px;border-radius:9px;background:radial-gradient(circle at 35% 30%, #f07a86, #cf3f57 72%)}   /* Stop: a clear warm red, not the dark maroon (his word, 17 Dec 2026), not a sharp red either */
 .pf-mic-mid{position:fixed;left:50%;transform:translate(-50%,-50%);z-index:10000;pointer-events:none;width:min(340px, calc(100vw - 48px));display:flex;flex-direction:column;align-items:center;text-align:center}
 .pf-mic-rings{position:relative;width:min(210px, 25dvh);height:min(210px, 25dvh);display:flex;align-items:center;justify-content:center;color:#8accff;margin-bottom:min(26px, 3dvh);transition:transform .1s}
 .pf-mic-rings>i{position:absolute;border-radius:50%;border:1px solid rgba(90,172,255,.14);inset:0}.pf-mic-rings>i:nth-child(2){inset:11.5%;border-color:rgba(90,172,255,.24)}.pf-mic-rings>i:nth-child(3){inset:23%;border-color:rgba(90,172,255,.5);background:radial-gradient(circle,rgba(90,172,255,.26),rgba(90,172,255,.04) 72%);box-shadow:0 0 44px rgba(90,172,255,.22);transition:box-shadow .1s}
@@ -9292,7 +9296,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   // ── MINE — My Music, My Images and the ♥ Favorites in one place: a filter on top, every one of them a tile with its painting ──
   const [showMine, setShowMine] = useState(null);   // null | 'all' | 'music' | 'image' | 'fav'
   const [mineEdit, setMineEdit] = useState(false);  // the ✕ on every tile (Edit, or a held tile)
-  const [mineAllArm, setMineAllArm] = useState(null);   // Edit → Delete all: the tab whose red button asks once more
+  const [mineAllArm, setMineAllArm] = useState(null);
+  const [mineDrArm, setMineDrArm] = useState(false);   // Mine → Clear everything unfinished: the red button asks once more   // Edit → Delete all: the tab whose red button asks once more
   const mineAllTmRef = useRef(null), mineUndoTmRef = useRef(null);
   const [mineUndo, setMineUndo] = useState(null);       // what Delete all took away, for a few seconds (Undo)
   useEffect(()=>{ if(!mineEdit) return; const tm=setTimeout(()=>{ try{ const b=document.querySelector('.pf-mine-all'); b && b.scrollIntoView({inline:'end', block:'nearest'}); }catch(_){} }, 60); return ()=>clearTimeout(tm); },[mineEdit, showMine]);
@@ -9301,7 +9306,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   const [mineThumbs, setMineThumbs] = useState({}); // favorite id → its painting, small
   const mineThumbRef = useRef(new Map());
   const mineHoldRef = useRef({tm:null, fired:false});
-  const _mineOpen = (k)=>{ setMineEdit(false); setMineArm(null); setShowMine(k||'all'); setNavMenuOpen(false);
+  const _mineOpen = (k)=>{ setMineEdit(false); setMineArm(null); setMineDrArm(false); setShowMine(k||'all'); setNavMenuOpen(false);
     myMusicList().then(l=>setMyMusicSlots(l)); myImgList().then(l=>setMyImgSlots(l)); if(!favViewRef.current) favList().then(l=>setFavs(l)); };
   useEffect(()=>{ if(!mineArm) return; const tm=setTimeout(()=>setMineArm(null), 3000); return ()=>clearTimeout(tm); },[mineArm]);
   // the menu opens: Mine's number counts your music and pictures too, so read them now
@@ -11794,9 +11799,6 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     // Do NOT run the stopped-session cleanup below (it nulls the owner, drops
     // the draft, and resets colour/style) — that's for abandoned sessions only.
     if(composeMode){ clear(); return; }
-    // the Studio: a Compose painting whose keys were put away for a moment (a play, the panel, Vibe) is still Compose: Clear wipes the
-    // notes only and the keys come back — never the whole Studio from the start (his words, 17 Dec 2026)
-    if(studioClrRef.current && (draftOwnerRef.current==='compose' || composedModeRef.current) && !micPainting && !micListening && !micArmed){ stopAll(); clear(); draftOwnerRef.current='compose'; setComposeMode(true); setClearArmed(false); return; }
     // Armed MIC: mic stopped but user is still in MIC context. Clear discards
     // only the active preset's stash (the other preset's draft is preserved)
     // and stays in armed so the big REC button stays on the canvas.
@@ -21209,6 +21211,9 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                   {mineEdit && (<button type="button" className={'pf-mine-del'+(mineArm===it.k?' on':'')} onClick={(e)=>{ e.stopPropagation(); _del(it); }} aria-label={_stT('mnDel')}>{mineArm===it.k ? _stT('mnDel') : '✕'}</button>)}
                 </div>))}
             </div>)}
+            {_unfinishedN()>=2 && (<div className="pf-mine-drafts" onClick={(e)=>e.stopPropagation()}>   {/* every unfinished painting at once (moved here from Clear, his pick 17 Dec 2026): two taps */}
+              <button type="button" className={mineDrArm?'on':''} onClick={()=>{ if(!mineDrArm){ setMineDrArm(true); return; } setMineDrArm(false); clearAllDrafts(); setShowMine(null); setStChg(null); _stShow(null); try{ _stToastShow(_stT('clrAllDone')); }catch(_){} setTimeout(()=>{ if(backBtnRef.current) backBtnRef.current.click(); }, 90); }}>{_icBin(15)}{mineDrArm ? t('clearConfirm') : _stT('clrAll').replace('{n}', String(_unfinishedN()))}</button>
+              <small>{pfIcons(_stT('clrAllNote'))}</small></div>)}
             {mineUndo && (<div className="pf-mine-undo" role="status" onClick={(e)=>e.stopPropagation()}>{_stT('mnDeleted').replace('{n}', mineUndo.n)}<button type="button" onClick={(e)=>{ e.stopPropagation(); _undoAll(); }}>{_favT('undo')}</button></div>)}
             {mineRen && (<div className="pf-mine-ren" onClick={(e)=>{ e.stopPropagation(); if(e.target===e.currentTarget) setMineRen(null); }}>
               <form className="pf-mine-ren-box" onSubmit={(e)=>{ e.preventDefault(); _ren(); }}>
@@ -24250,9 +24255,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                   {(sndPad && !_sxFree) ? (<PfSoundPad key={sndPick+'.'+sndRev} inst={sndPick} T={_stT} onTry={_sxTry}/>) : (<div className="pf-sx-hint">{_stT('tnHold')+' · '+(/^[A-ZÀ-Ž]/.test(_stT('sxHold')) ? _stT('sxHold').charAt(0).toLocaleLowerCase()+_stT('sxHold').slice(1) : _stT('sxHold'))}{_sxFree ? ' 🔒' : ''}</div>)}
                 </div>, vibeSlot)}
                 {whoSlot && !_pnl && _pChips.length===1 && createPortal(<span className="pf-who-acts">{_pChips.map(r=>(<button key={r.k} type="button" className={'pf-who-a'+(r.on?' on':'')} aria-pressed={r.on===undefined ? undefined : !!r.on} aria-label={r.t} disabled={!r.ok} onClick={()=>{ if(r.ok) r.go(); }}><i style={{background:_pfEarth(r.g)}}>{r.ic}</i><span>{r.k==='hear' ? _stT(_img ? 'shSee' : 'shHear') : pfIcons(r.t)}</span>{r.lk && (<span className="pf-seg-lk" aria-hidden="true">🔒</span>)}</button>))}</span>, whoSlot)}
-                {clearArmed && !recording && _unfinishedN()>=2 && (<div className="pf-chg-clrall">   {/* the first tap on Clear: every unfinished painting at once, the rest stays */}
-                  <button type="button" className="pf-chg-chip pf-chg-chip-all" onClick={()=>{ clearAllDrafts(); setStChg(null); _stShow(null); try{ _stToastShow(_stT('clrAllDone')); }catch(_){} setTimeout(()=>{ if(backBtnRef.current) backBtnRef.current.click(); }, 90); }}>{_icBin(15)}{_stT('clrAll').replace('{n}', String(_unfinishedN()))}</button>
-                  <small>{pfIcons(_stT('clrAllNote'))}</small></div>)}
+                {/* the first tap on Clear asks once more at the bin, nothing else: "clear everything unfinished" lives in Mine (his pick, 17 Dec 2026; the red chip here read as the confirm) */}
               </div>, trayEl); }
             return (<>
               {_bdEl}
@@ -24285,9 +24288,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                       {r.on!==undefined && (<span className={'pf-chg-tg'+(r.on?' on':'')} aria-hidden="true"><i/></span>)}
                     </button>))}
                 </div>))}
-                {clearArmed && !recording && _unfinishedN()>=2 && (<div className="pf-chg-clrall">   {/* the first tap on Clear: every unfinished painting at once, the rest stays */}
-                  <button type="button" className="pf-chg-chip pf-chg-chip-all" onClick={()=>{ clearAllDrafts(); setStChg(null); _stShow(null); try{ _stToastShow(_stT('clrAllDone')); }catch(_){} setTimeout(()=>{ if(backBtnRef.current) backBtnRef.current.click(); }, 90); }}>{_icBin(15)}{_stT('clrAll').replace('{n}', String(_unfinishedN()))}</button>
-                  <small>{pfIcons(_stT('clrAllNote'))}</small></div>)}
+                {/* the first tap on Clear asks once more at the bin, nothing else: "clear everything unfinished" lives in Mine (his pick, 17 Dec 2026; the red chip here read as the confirm) */}
                 {!_pnl && (<div className="pf-chg-chips">
                   <button type="button" className="pf-chg-chip" onClick={()=>{ setStChg(null); _stShow(null); _mineOpen('all'); }}>{IC.favs}{_stT('mine')}</button>
                   <button type="button" className={'pf-chg-chip'+(muted?' on':'')} onClick={_mute} {..._hold} aria-pressed={!!muted}><TxIcon n={muted?'mute':'sound'} s={16}/>{_stT('sound')}</button>
