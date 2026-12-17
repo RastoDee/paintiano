@@ -7964,7 +7964,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   // stays untouched; always false now.
   const [compositionName, setCompositionName] = useState('');
   const loopModeRef = useRef(false);
-  const loopSeamRef = useRef(false);   // Loop: the next round starts on the next beat and the last notes ring on into it, no cut (his word, 17 Dec 2026)
+  const loopSeamRef = useRef(false);
+  const stNextRef = useRef(null);   // the Studio's ↑ (_stNext), for a Loop's next round: each round draws anew by the same rules as ↑ (his word, 17 Dec 2026)   // Loop: the next round starts on the next beat and the last notes ring on into it, no cut (his word, 17 Dec 2026)
   const [varySource, setVarySource] = useState(null);
 
   const [originalImgUrl, setOriginalImgUrl] = useState(null);
@@ -14549,7 +14550,10 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         const tail=_lp ? Math.max(0, Math.round((chords.length>1 ? _gapTo(chords.length-1) : 500)/playbackSpeedRef.current)-AHEAD) : Math.round((last?.n?.reduce((mx,nn)=>Math.max(mx,nn.durMs||0),0)||500)/playbackSpeedRef.current)+300;
         timers.current.push(setTimeout(()=>{
           if(aiRecordingRef.current){ setAiRecording(false); setAiSealed(true); }
-          if(loopModeRef.current && !composedModeRef.current){ resumeFromRef.current=0; loopSeamRef.current=true; startPlay(); setTimeout(()=>{ loopSeamRef.current=false; }, 2500); }
+          if(loopModeRef.current && !composedModeRef.current){ resumeFromRef.current=0; loopSeamRef.current=true;
+            // every round of the Loop is drawn anew, as ↑ would (a ✦ / pinned look keeps its painters and changes colours, a gold solo painter its variant…) — never the same painting again (his word, 17 Dec 2026)
+            let _rl=false; try{ if(studioFsRef.current && (viewModeRef.current!=='image' || moodFromImgRef.current) && stNextRef.current){ stNextRef.current(true); _rl=true; } }catch(_){}
+            startPlay(_rl ? {keep:true} : undefined); setTimeout(()=>{ loopSeamRef.current=false; }, 2500); }
           else{
             try{if(audioElRef.current)audioElRef.current.pause();}catch(_){}
             try{if(audioSourceRef.current){audioSourceRef.current.stop();audioSourceRef.current=null;}}catch(_){}
@@ -18049,7 +18053,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       if(r && r.width>60 && r.height>60 && r.bottom>0 && r.top<H){ const t=Math.max(r.top,0), b=Math.min(r.bottom,H); cx=stLandRef.current ? r.left+r.width/2 : W/2; cy=(t+b)/2; aw=Math.min(r.width,W)*0.92; ah=(b-t)*0.9; }   // upright, the painting is centred on the screen: its middle IS the screen's middle, whatever a drag, a slide or a wider-than-the-phone picture does to its box — only on its side (left of the column) is the box's own middle the one
       aw=Math.min(aw, W*0.94); ah=Math.min(ah, H*0.9);   // and never wider than the screen itself (a picture wider than the phone)
       const plate=!!(card.dataset && card.dataset.plate); if(plate){ aw=W*0.94; ah=H*0.88; }   // the hold plate is read, not glanced at: it is never shrunk to a low picture — only to the screen
-      if(document.body.classList.contains('pf-bub')){ const zt=_pfBubGeo().cy-46-205-60, t0=r ? Math.max(r.top,0) : 60; if(zt-t0>100){ cy=(t0+zt)/2; ah=Math.min(ah, (zt-t0)*0.92); } }   // bubbles open: the names stay above their arc, never under the discs (his screenshot, 17 Dec 2026)
+      if(document.body.classList.contains('pf-bub')){ let zt=1e9; try{ document.querySelectorAll('.pf-bub-b, .pf-bub-who .pf-art-grid > *, .pf-bub-pal .pf-art-grid > *, .pf-bub-who .pf-tray-seg > button, .pf-bub-pal .pf-tray-seg > button').forEach(e=>{ const q=e.getBoundingClientRect(); if(q.width>0 && q.height>0 && q.bottom>0 && (parseFloat(getComputedStyle(e).opacity)||0)>0.3) zt=Math.min(zt, q.top); }); }catch(_){} if(zt>H) zt=_pfBubGeo().cy-46-205-60; zt-=26; const t0=r ? Math.max(r.top,0) : 60; /* the top of the arcs that are open NOW: one arc, two arcs, the painters' arc (his word, 17 Dec 2026: flexible, not one fixed height) */ if(zt-t0>100){ cy=(t0+zt)/2; ah=Math.min(ah, (zt-t0)*0.92); } }   // bubbles open: the names stay above their arc, never under the discs (his screenshot, 17 Dec 2026)
       const sc=Math.max(plate ? 0.7 : 0.4, Math.min(1, aw/Math.max(1,card.offsetWidth), ah/Math.max(1,card.offsetHeight)));
       if(plate && !document.body.classList.contains('pf-bub')){ const hh=card.offsetHeight*sc/2+12; cy=Math.max(hh, Math.min(H-hh, cy)); }
       el.style.left=Math.round(cx)+'px'; el.style.top=Math.round(cy)+'px'; el.style.transform='scale('+sc.toFixed(3)+')';
@@ -18659,7 +18663,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       document.removeEventListener('mousedown', down); document.removeEventListener('mousemove', move); document.removeEventListener('mouseup', up); document.removeEventListener('click', clk, true);
       _pfBubClr('.pf-art-grid > *, .pf-tray-seg > button'); try{ document.querySelectorAll('.pf-art-grid > *').forEach(b=>b.style.removeProperty('pointer-events')); }catch(_){} };
   },[stBub, trayEl, stripOpen, jamOn, crOn, style, effectiveStyle, sigActive, imgSigActive, viewMode, painterStage, jamPins, jamFixed, jamAll]);   // a guest drawn by ↑ comes to the middle too
-  useEffect(()=>{ const b=document.body; b.classList.toggle('pf-bub', !!stBub); b.classList.toggle('pf-bub-who', stBub==='who'); b.classList.toggle('pf-bub-pal', stBub==='pal'); try{ flashFitRef.current && flashFitRef.current(); }catch(_){} return ()=>{ b.classList.remove('pf-bub','pf-bub-who','pf-bub-pal'); }; },[stBub]);
+  useEffect(()=>{ const b=document.body; b.classList.toggle('pf-bub', !!stBub); b.classList.toggle('pf-bub-who', stBub==='who'); b.classList.toggle('pf-bub-pal', stBub==='pal'); try{ flashFitRef.current && flashFitRef.current(); }catch(_){} const _ft=[90, 320].map(ms=>setTimeout(()=>{ try{ flashFitRef.current && flashFitRef.current(); }catch(_){} }, ms)); return ()=>{ _ft.forEach(clearTimeout); b.classList.remove('pf-bub','pf-bub-who','pf-bub-pal'); }; },[stBub]);
   // one level back (29 Nov 2026): a picker or the mood sheet opened from the panel remembers the tab it came from — its Cancel / ✕ opens
   // the panel on that tab again, not the bare painting. Opened from elsewhere (For You's circle), Cancel closes as before.
   const pkBackRef = useRef(null);
@@ -18878,6 +18882,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     if(style && style!=='notes' && _artMode!==2) return L.st===style && !(L.sg||[]).length && !L.jo && !L.sig;
     return true; };
   // q: quiet — a finger drags the painting (no slide, no buzz, no name: they come when it lands). True = it changed.
+  stNextRef.current = (q)=>_stNext(q);
   const _stPrev = (q)=>{
     if(!((disp>0||playing||holdPaused) && !anim && !working && !demoReelOn && !recording && !micActive)) return false;
     const H=stLookHistRef.current; if(H.key===_stHistKey() && H.st.length && !_stHoldOk(H.st[H.st.length-1])) H.st=[];
