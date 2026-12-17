@@ -1501,12 +1501,12 @@ const PW_CSS = `
 `;
 
 // the paywall's Sound: the five instruments as in the Studio and the surface, its dot wandering and its echo ringing (14 Dec 2026)
-const PW_SX = [['piano','#c9a84c','#f0d78a',<><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 5v8M12 5v8M16 5v8M8 13v6M12 13v6M16 13v6"/></>],
-  ['ep','#b5523b','#ff9d7a',<><rect x="3" y="10" width="18" height="9" rx="2"/><path d="M8 10v5M12 10v5M16 10v5M5 6c1.5-2 3-2 4.5 0s3 2 4.5 0 3-2 4.5 0"/></>],
-  ['synth','#a0368c','#ff86de',<path d="M2 16l5-9v9l5-9v9l5-9v9l5-9"/>],
-  ['hammond','#9a5b24','#f0b06a',<><path d="M5 3v10M9.5 3v15M14 3v12M18.5 3v7"/><circle cx="5" cy="15" r="1.8"/><circle cx="9.5" cy="20" r="1.8"/><circle cx="14" cy="17" r="1.8"/><circle cx="18.5" cy="12" r="1.8"/></>],
-  ['organ','#4d6bd6','#8aa6ff',<path d="M4 20V10M8 20V6M12 20V3M16 20V6M20 20V10M2.5 20h19M3 15h2M7 13h2M11 11h2M15 13h2M19 15h2"/>],
-  ['vibes','#2f8f8a','#7fd8cf',<><path d="M3 8h4M8.5 8h4M14 8h3.5M19 8h2.5"/><path d="M3 8v4M7 8v6M8.5 8v7M12.5 8v8M14 8v9M17.5 8v10" opacity=".55"/><path d="M5 21l4-6M19 21l-4-6"/></>]];
+const PW_SX = [['piano','#c9a84c','#f0d78a',<><rect x="2.5" y="5" width="19" height="14" rx="1.5"/><path d="M6.3 5v14M10.1 5v14M13.9 5v14M17.7 5v14"/><rect x="5" y="5" width="2.6" height="8" rx=".5" fill="currentColor" stroke="none"/><rect x="8.8" y="5" width="2.6" height="8" rx=".5" fill="currentColor" stroke="none"/><rect x="16.4" y="5" width="2.6" height="8" rx=".5" fill="currentColor" stroke="none"/></>],
+  ['ep','#b5523b','#ff9d7a',<><rect x="2.5" y="11" width="19" height="9" rx="1.2"/><path d="M6.3 11v9M10.1 11v9M13.9 11v9M17.7 11v9"/><rect x="5" y="11" width="2.6" height="5" rx=".4" fill="currentColor" stroke="none"/><rect x="8.8" y="11" width="2.6" height="5" rx=".4" fill="currentColor" stroke="none"/><rect x="16.4" y="11" width="2.6" height="5" rx=".4" fill="currentColor" stroke="none"/><path d="M13 2l-3 4.5h4L11 9"/></>],
+  ['synth','#a0368c','#ff86de',<><rect x="2.5" y="4" width="19" height="16" rx="2"/><circle cx="7" cy="8.5" r="1.6"/><circle cx="12" cy="8.5" r="1.6"/><circle cx="17" cy="8.5" r="1.6"/><path d="M5 16.5h3v-3h4v3h4v-3h3"/></>],
+  ['hammond','#9a5b24','#f0b06a',<><path d="M6 3v4M9.5 3v6M13 3v3M16.5 3v5"/><rect x="2.5" y="11" width="19" height="4" rx="1"/><rect x="2.5" y="16.5" width="19" height="4" rx="1"/><path d="M7 11v4M11.5 11v4M16 11v4M7 16.5v4M11.5 16.5v4M16 16.5v4"/></>],
+  ['organ','#4d6bd6','#8aa6ff',<><path d="M2.5 21h19"/><rect x="3" y="11" width="3" height="10" rx="1.5"/><rect x="7.3" y="7" width="3" height="14" rx="1.5"/><rect x="11.6" y="3" width="3" height="18" rx="1.5" fill="currentColor"/><rect x="15.9" y="7" width="3" height="14" rx="1.5"/><path d="M19.8 21V12.5" strokeWidth="3"/></>],
+  ['vibes','#2f8f8a','#7fd8cf',<><rect x="3" y="4" width="3.2" height="15" rx="1"/><rect x="7.6" y="5.5" width="3.2" height="12" rx="1"/><rect x="12.2" y="7" width="3.2" height="9" rx="1"/><rect x="16.8" y="8.5" width="3.2" height="6" rx="1"/><path d="M14 22l6-4"/><circle cx="20.6" cy="17.6" r="1.6" fill="currentColor"/></>]];   // the same icons as the Studio's Sound (redrawn 17 Dec 2026)
 function PwSound({ L }){
   const S = (typeof STUDIO_I18N !== 'undefined') ? (STUDIO_I18N[L] || STUDIO_I18N.EN || {}) : {};
   const w = (k, d) => S[k] || d;
