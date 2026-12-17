@@ -3699,6 +3699,7 @@ const STUDIO_FX_CSS = `
 .pf-pnl-acts::-webkit-scrollbar{display:none}
 .pf-pnl-ibs{display:flex;gap:6px;margin-left:auto;flex:none}
 .pf-pnl-acts+.pf-pnl-ibs{padding-left:8px;border-left:1px solid rgba(228,216,191,.12)}
+.pf-pnl-bar:has(.pf-pnl-acts){flex-wrap:wrap;justify-content:center;row-gap:10px}.pf-pnl-bar:has(.pf-pnl-acts) .pf-pnl-acts{flex:none;overflow:visible;margin:-5px 0 0}.pf-pnl-bar:has(.pf-pnl-acts) .pf-pnl-ibs{margin-left:0}   /* ••• open with this painting's own actions: one centred line, it wraps rather than squeezes (his word, 17 Dec 2026) */
 .pf-pnl-a{position:relative;flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:54px;max-width:78px;padding:0 2px;border:0;background:none;color:rgba(228,216,191,.72);font-family:inherit;font-size:calc(var(--pf-read-scale,1) * 9px);font-weight:600;letter-spacing:.08em;text-transform:uppercase;line-height:1.15;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;white-space:normal}
 .pf-pnl-a>i{flex:none;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-style:normal}
 .pf-pnl-a>i svg{width:18px;height:18px}
@@ -24146,7 +24147,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
               if(stBub==='root'){ const n=_root.length, g=n>=8 ? [165,196,344,44] : n===7 ? [165,198,342,46] : [165,205,335,52]; _root.forEach((k,i)=>els.push(B(R[k], _pos(n,i,g[0],g[1],g[2]), g[3]))); }   // 7 or 8 (with AI and Hear / See): smaller and tighter, so Music and More stay on screen
               else {
                 const cur=R[stBub]; if(cur) els.push(B(Object.assign({}, cur, {on:true, go:()=>_to('root')}), {left:cx, top:cy-46}, 56));
-                let items=[];
+                let items=[], moreSvc=0;
                 if(stBub==='music' || stBub==='image') items=(rows[stBub]||[]).map(r=>({k:r.k, l:pfIcons(r.t), ic:(r.p ? null : _sw(r.g, r.ic)), bg:(r.p ? 'url(/guide/'+r.p+'.webp) center/cover' : undefined), ok:!!r.ok, lk:r.lk, go:()=>{ setStBub(null); r.go(); pkBackRef.current={bub:stBub}; }}));
                 else if(stBub==='ai') items=rows.ai.map(r=>({k:r.k, l:r.t, ic:_aiIc[r.k], bg:'radial-gradient(circle at 35% 30%, rgba(255,154,216,.5), rgba(192,58,154,.3) 60%, rgb(21,17,29))', ok:!!r.ok, on:!!r.on, ck:!!r.on, lk:r.lk && !r.on, go:r.go}));
                 else if(stBub==='sound') items=(()=>{ const L=PF_INSTS, c=Math.max(0, L.indexOf(_sxOn)); return [-2,-1,0,1,2,3].map(d=>L[(c+d+L.length*2)%L.length]); })().map(id=>({k:id, l:_stT('sx_'+id), ic:_sxIc(id), bg:_sxBg(id), on:_sxOn===id, lk:_sxLk(id),   // the instrument that plays sits in the middle, the others around it as on a record, no tick (his pick 1, 17 Dec 2026)
@@ -24154,14 +24155,14 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                  
                   ev:{onPointerDown:(e)=>{ _pfSxKeep(e); _sxDown(id); if(sndHold.current) sndHold.current.bub=true; }, onPointerUp:()=>{ _sxUp(); }, onPointerLeave:_sxUp, onPointerCancel:_sxUp, onContextMenu:(e)=>e.preventDefault()}}));   // held: its fine-tuning surface, in the panel (it needs the room)
                 else if(stBub==='more'){
-                  [].concat(_pAct, _pTg.filter(r=>r.k!=='show')).forEach(r=>items.push({k:r.k, l:pfIcons(r.t), ic:_sw(r.g, r.ic), ok:!!r.ok, on:r.on, lk:r.lk, go:()=>{ if(r.on===undefined) setStBub(null); r.go(); }}));
                   items.push({k:'mine', l:_stT('mine'), ic:IC.favs, go:()=>{ setStBub(null); _stShow(null); _mineOpen('all'); }});
                   items.push({k:'mute', l:_stT('sound'), ic:(<TxIcon n={muted?'mute':'sound'} s={20}/>), on:!!muted, go:_mute});
                   items.push({k:'clr', l:_stT('clr'), ic:_icBin(20), ok:!(recording || !_stHasArt), cls:clearArmed?'warn':'', say:clearArmed ? t('clearConfirm') : null, go:()=>{ if(clearBtnRef.current) clearBtnRef.current.click(); }});
                   items.push({k:'home', l:_stT('home'), ic:IC.home, ok:!recording, go:()=>{ setStBub(null); _stHome(); }});
                   if(_showOk) items.push({k:'show', l:_hs('show')[0], ic:(<TxIcon n="show" s={20}/>), on:!!showMode, go:toggleShow});
+                  moreSvc=items.length; [].concat(_pAct, _pTg.filter(r=>r.k!=='show')).forEach(r=>items.push({k:r.k, l:pfIcons(r.t), ic:_sw(r.g, r.ic), ok:!!r.ok, on:r.on, lk:r.lk, go:()=>{ if(r.on===undefined) setStBub(null); r.go(); }}));   // this painting's own actions last: with two arcs they are the inner one, the services the outer (his word, 17 Dec 2026)
                 }
-                const n=items.length, two=n>6 && stBub!=='sound', a=two ? items.slice(0, Math.ceil(n/2)) : items, b=two ? items.slice(Math.ceil(n/2)) : [];
+                const n=items.length, two=n>6 && stBub!=='sound', cut=(stBub==='more' && moreSvc>0 && moreSvc<n) ? moreSvc : Math.ceil(n/2), a=two ? items.slice(0, cut) : items, b=two ? items.slice(cut) : [];
                 if(stBub==='sound') items.forEach((o,i)=>{ const an=(270+(i-2.5)*24)*Math.PI/180, r=162;   /* 3 + 3, a gap in the middle, the one that plays just left of it (his word: an even count stays centred) */ els.push(B(o, {left:Math.round(cx+r*_rr*Math.cos(an)), top:Math.round(cy+r*Math.sin(an)), lx:Math.round(-Math.sign(Math.cos(an))*Math.min(14, Math.abs(Math.cos(an))*28))}, i===2 ? 54 : 48)); });
                 else a.forEach((o,i)=>els.push(B(o, _pos(a.length,i,two?225:160,a.length>2?212:240,a.length>2?328:300), 48)));
                 b.forEach((o,i)=>els.push(B(o, _pos(b.length,i,138,b.length>2?218:242,b.length>2?322:298), 46)));
@@ -24214,12 +24215,12 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                   {_pnl && (<button type="button" className="pf-pnl-more" aria-expanded={pnlMore} aria-label={_stT('pnlMore')} onClick={()=>setPnlMore(v=>!v)}><i/><i/><i/></button>)}
                 </div>
                 {/* Hear / See: no longer a line under the tabs — the fifth circle above (17 Dec 2026) */}
-                {_bar(_pChips.length>1)}   {/* two or more (Atmosphere + Melody): their own row over "Who plays", as before 14 Dec; one alone sits beside the label */}
+                {_bar(pnlMore && _pChips.length>0)}   {/* only with ••• open, beside its buttons, as in the bubbles (his word, 17 Dec 2026: no row at all until ••• is tapped); before: two or more (Atmosphere + Melody): their own row over "Who plays", as before 14 Dec; one alone sits beside the label */}
                 {vibeSlot && createPortal(<div className="pf-sx pf-vibe-sx">
                   <div className="pf-sx-g">{PF_INSTS.map(_sxDisc)}</div>
                   {(sndPad && !_sxFree) ? (<PfSoundPad key={sndPick+'.'+sndRev} inst={sndPick} T={_stT} onTry={_sxTry}/>) : (<div className="pf-sx-hint">{_stT('tnHold')+' · '+(/^[A-ZÀ-Ž]/.test(_stT('sxHold')) ? _stT('sxHold').charAt(0).toLocaleLowerCase()+_stT('sxHold').slice(1) : _stT('sxHold'))}{_sxFree ? ' 🔒' : ''}</div>)}
                 </div>, vibeSlot)}
-                {whoSlot && _pChips.length===1 && createPortal(<span className="pf-who-acts">{_pChips.map(r=>(<button key={r.k} type="button" className={'pf-who-a'+(r.on?' on':'')} aria-pressed={r.on===undefined ? undefined : !!r.on} aria-label={r.t} disabled={!r.ok} onClick={()=>{ if(r.ok) r.go(); }}><i style={{background:_pfEarth(r.g)}}>{r.ic}</i><span>{r.k==='hear' ? _stT(_img ? 'shSee' : 'shHear') : pfIcons(r.t)}</span>{r.lk && (<span className="pf-seg-lk" aria-hidden="true">🔒</span>)}</button>))}</span>, whoSlot)}
+                {whoSlot && !_pnl && _pChips.length===1 && createPortal(<span className="pf-who-acts">{_pChips.map(r=>(<button key={r.k} type="button" className={'pf-who-a'+(r.on?' on':'')} aria-pressed={r.on===undefined ? undefined : !!r.on} aria-label={r.t} disabled={!r.ok} onClick={()=>{ if(r.ok) r.go(); }}><i style={{background:_pfEarth(r.g)}}>{r.ic}</i><span>{r.k==='hear' ? _stT(_img ? 'shSee' : 'shHear') : pfIcons(r.t)}</span>{r.lk && (<span className="pf-seg-lk" aria-hidden="true">🔒</span>)}</button>))}</span>, whoSlot)}
                 {clearArmed && !recording && _unfinishedN()>=2 && (<div className="pf-chg-clrall">   {/* the first tap on Clear: every unfinished painting at once, the rest stays */}
                   <button type="button" className="pf-chg-chip pf-chg-chip-all" onClick={()=>{ clearAllDrafts(); setStChg(null); _stShow(null); try{ _stToastShow(_stT('clrAllDone')); }catch(_){} setTimeout(()=>{ if(backBtnRef.current) backBtnRef.current.click(); }, 90); }}>{_icBin(15)}{_stT('clrAll').replace('{n}', String(_unfinishedN()))}</button>
                   <small>{pfIcons(_stT('clrAllNote'))}</small></div>)}
