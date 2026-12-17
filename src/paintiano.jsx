@@ -38591,13 +38591,15 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     if(!s || !s.keys || !s.keys.length) return;
     const _fu0 = fuRollRef.current;                // (kept for the way back: the fusion's own rolled variants)
     if(fuRollRef.current) _setFuRoll(null);       // a rolled crossing gives way to the signature's own variants
-    if(!sigActiveRef.current) sigPrevRef.current = { style, stage: painterStage.slice(), ph: phaseIndex|0, mode, jamOn, notesMode, fu: _fu0||null, xm: !!xmPalRef.current };
+    if(!sigActiveRef.current) sigPrevRef.current = { style, stage: painterStage.slice(), ph: phaseIndex|0, mode, jamOn, notesMode, fu: _fu0||null, xm: !!xmPalRef.current, pins: (jamPinsRef.current||[]).slice(), fixed: !!jamFixedRef.current, all: !!jamAll };
     sigActiveRef.current = true;                  // sync — the Setup guards run before the state effect
     _shuffleOff();
     setNotesMode(false); setStructureSeedLock(null);
     kontraAutoRef.current = false;
     _liteJamStyleRef.current = s.keys.length>1 ? s.keys[0] : null;
-    if(s.keys.length>1 && ensembleOnRef.current) setJamOn(true);
+    if(s.keys.length>1 && ensembleOnRef.current){ setJamOn(true);
+      // Pro: the ✦'s cast is pinned 📌, as when a piece opens on it — also when Fusion was on before (17 Dec 2026, his report: Fusion → ✦ → ↑ drew other painters)
+      const _pp=s.keys.filter(k=>k && k!=='mosaic' && k!=='notes').slice(0,STAGE_MAX); jamPinsRef.current=_pp; setJamPins(_pp); if(!jamAll || !jamOnRef.current) jamFixKeepRef.current=true; setJamAll(true); jamFixedRef.current=_pp.length>1; setJamFixed(_pp.length>1); }
     if(s.keys.length===1 && jamOnRef.current) setJamOn(false);   // one painter: the Signature is a solo
     setStyle(s.keys[0]); setPainterStage(s.keys.slice(1)); setPhaseIndex(s.ph|0);
     setMode(s.mode); _xmPalSet(false); setShowColorPalette(false); setCustomArmed(false);
@@ -38628,6 +38630,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       _liteJamStyleRef.current = (p.jamOn && p.stage.length) ? p.style : null;
       if(p.xm && p.mode==='custom') _xmPalSet(true);   // … in the Christmas palette it was in
       if(p.fu && p.jamOn) _setFuRoll(p.fu);             // … and the fusion in the variants it had
+      if(p.pins){ jamPinsRef.current=p.pins.slice(); setJamPins(p.pins.slice()); jamFixedRef.current=!!p.fixed; setJamFixed(!!p.fixed); if(p.jamOn) setJamAll(!!p.all); }   // … and its gold and 📌 as they were
     } else {
       // nothing to return to: keep the artist, drop a stage that only ✦ put up
       if(!jamOnRef.current) setPainterStage(q=>q.length?[]:q);
@@ -50341,6 +50344,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   // The swipe / hold flash sits on the PAINTING (not the screen): centred on it and scaled down until it fits inside it —
   // five names, a header and the style pill never run off it (the tray open, on its side, a small phone).
   const flashBoxRef = useRef(null);
+  const flashFitRef = useRef(null);   // the bubbles call it when they open or close (the names move above their arc)
   useLayoutEffect(()=>{ const el=flashBoxRef.current; if(!el) return;
     const fit=()=>{ try{ const card=el.firstElementChild; if(!card) return; const cv=canvasWrapRef.current, r0=cv && cv.getBoundingClientRect();
       // where the painting RESTS: a running slide moves it (translate) for a moment — take that out, so the names do not hop with it
@@ -50350,12 +50354,14 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       if(r && r.width>60 && r.height>60 && r.bottom>0 && r.top<H){ const t=Math.max(r.top,0), b=Math.min(r.bottom,H); cx=stLandRef.current ? r.left+r.width/2 : W/2; cy=(t+b)/2; aw=Math.min(r.width,W)*0.92; ah=(b-t)*0.9; }   // upright, the painting is centred on the screen: its middle IS the screen's middle, whatever a drag, a slide or a wider-than-the-phone picture does to its box — only on its side (left of the column) is the box's own middle the one
       aw=Math.min(aw, W*0.94); ah=Math.min(ah, H*0.9);   // and never wider than the screen itself (a picture wider than the phone)
       const plate=!!(card.dataset && card.dataset.plate); if(plate){ aw=W*0.94; ah=H*0.88; }   // the hold plate is read, not glanced at: it is never shrunk to a low picture — only to the screen
+      if(document.body.classList.contains('pf-bub')){ const zt=_pfBubGeo().cy-46-205-60, t0=r ? Math.max(r.top,0) : 60; if(zt-t0>100){ cy=(t0+zt)/2; ah=Math.min(ah, (zt-t0)*0.92); } }   // bubbles open: the names stay above their arc, never under the discs (his screenshot, 17 Dec 2026)
       const sc=Math.max(plate ? 0.7 : 0.4, Math.min(1, aw/Math.max(1,card.offsetWidth), ah/Math.max(1,card.offsetHeight)));
-      if(plate){ const hh=card.offsetHeight*sc/2+12; cy=Math.max(hh, Math.min(H-hh, cy)); }
+      if(plate && !document.body.classList.contains('pf-bub')){ const hh=card.offsetHeight*sc/2+12; cy=Math.max(hh, Math.min(H-hh, cy)); }
       el.style.left=Math.round(cx)+'px'; el.style.top=Math.round(cy)+'px'; el.style.transform='scale('+sc.toFixed(3)+')';
       // then look where the names really landed: an ancestor that is a containing block (a transform, a filter — iOS) shifts a fixed box
       // from where it was told to be, and the names ran off the right edge — so measure and move them back by the difference
       const q=card.getBoundingClientRect(); if(q.width){ const ex=(q.left+q.width/2)-cx, ey=(q.top+q.height/2)-cy; if(Math.abs(ex)>1 || Math.abs(ey)>1){ el.style.left=Math.round(cx-ex)+'px'; el.style.top=Math.round(cy-ey)+'px'; } } }catch(_){} };
+    flashFitRef.current=fit;
     fit(); const t1=setTimeout(fit, 140), t2=setTimeout(fit, 420);   // the painting may still be on its way (the tray, a turn)
     let ro=null; try{ ro=new ResizeObserver(fit); if(el.firstElementChild) ro.observe(el.firstElementChild); }catch(_){}
     window.addEventListener('resize', fit);
@@ -50957,7 +50963,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       document.removeEventListener('mousedown', down); document.removeEventListener('mousemove', move); document.removeEventListener('mouseup', up); document.removeEventListener('click', clk, true);
       _pfBubClr('.pf-art-grid > *, .pf-tray-seg > button'); try{ document.querySelectorAll('.pf-art-grid > *').forEach(b=>b.style.removeProperty('pointer-events')); }catch(_){} };
   },[stBub, trayEl, stripOpen, jamOn, crOn, style, effectiveStyle, sigActive, imgSigActive, viewMode, painterStage, jamPins, jamFixed, jamAll]);   // a guest drawn by ↑ comes to the middle too
-  useEffect(()=>{ const b=document.body; b.classList.toggle('pf-bub', !!stBub); b.classList.toggle('pf-bub-who', stBub==='who'); b.classList.toggle('pf-bub-pal', stBub==='pal'); return ()=>{ b.classList.remove('pf-bub','pf-bub-who','pf-bub-pal'); }; },[stBub]);
+  useEffect(()=>{ const b=document.body; b.classList.toggle('pf-bub', !!stBub); b.classList.toggle('pf-bub-who', stBub==='who'); b.classList.toggle('pf-bub-pal', stBub==='pal'); try{ flashFitRef.current && flashFitRef.current(); }catch(_){} return ()=>{ b.classList.remove('pf-bub','pf-bub-who','pf-bub-pal'); }; },[stBub]);
   // one level back (29 Nov 2026): a picker or the mood sheet opened from the panel remembers the tab it came from — its Cancel / ✕ opens
   // the panel on that tab again, not the bare painting. Opened from elsewhere (For You's circle), Cancel closes as before.
   const pkBackRef = useRef(null);
@@ -51303,13 +51309,15 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
             nextRollInProgressRef.current = true; setTimeout(()=>{ nextRollInProgressRef.current = false; }, 600);
             setStyle(null); if(_ix>=0) setShuffleArtistIndex(_ix); setShufVariant((Math.random()*_N)|0); rolled = true; } }
         else if(jamOn){   // Fusion on: ↑ always draws a fusion — the gold stay, the rest are drawn anew; a kept surprise is let go
+          let _ja=jamAll; { const _sg=songSigRef.current, _sk=(_sg && _sg.keys || []).filter(k=>k && k!=='mosaic' && k!=='notes').slice(0,STAGE_MAX);   // on a ✦'s fusion: ↑ keeps its painters, pinned 📌 — new colours only (rule of 6 Dec 2026; 17 Dec his report: after Fusion → ✦, ↑ drew other painters)
+            if(sigActiveRef.current && _sk.length>1 && _sigCastUp()){ jamPinsRef.current=_sk; setJamPins(_sk); if(!jamAll){ jamFixKeepRef.current=true; setJamAll(true); } _ja=true; jamFixedRef.current=true; setJamFixed(true); } }
           if(stTakenRef.current){ stTakenRef.current=false; setStTaken(false); }
           if(sigActiveRef.current){ sigPrevRef.current=null; _sigOff(); }
           if(!randomMode) _shuffleOn(); if(mosaicShuffleLock) setMosaicShuffleLock(false);
-          const pins=(jamAll ? jamPinsRef.current : []).filter(k=>k && k!=='mosaic' && k!=='notes').slice(0,STAGE_MAX);   // only the gold on screen stay (pins are shown only with the draw on); white members are drawn anew
+          const pins=(_ja ? jamPinsRef.current : []).filter(k=>k && k!=='mosaic' && k!=='notes').slice(0,STAGE_MAX);   // only the gold on screen stay (pins are shown only with the draw on); white members are drawn anew
           jamPinsRef.current=pins; setJamPins(pins); if(!jamAll) setJamAll(true);
           // a locked fusion (📌) is held like a gold solo: ↑ brings colours only (below), ← → its variants (Nov 2026; before ↑ rolled the variants too)
-          if(!(jamFixedRef.current && jamAll && pins.length>1)){ nextRollInProgressRef.current = true; setTimeout(()=>{ nextRollInProgressRef.current = false; }, 600); _jamAllRoll(); rolled = true; } }
+          if(!(jamFixedRef.current && _ja && pins.length>1)){ nextRollInProgressRef.current = true; setTimeout(()=>{ nextRollInProgressRef.current = false; }, 600); _jamAllRoll(); rolled = true; } }
         else if(style!==null && style!=='notes' && painterStage.length){   // a fusion with no Ensemble behind it (Free: the ✦ put it up, _sigCastUp): it stays — ↑ brings its colours only (below), ← → its variants, as a locked fusion in Pro
         }
         else if(stTakenRef.current){   // a surprise kept with ↓: its painter(s) were never chosen (white) — ↑ goes on as in the surprises: someone else from your set
@@ -56387,7 +56395,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
             // the surface opens / shuts when the finger lets go, so nothing moves under a finger still down
             const _sxUp = ()=>{ const h=sndHold.current; if(!h) return; clearTimeout(h.t); if(h.fired && !h.done && !_sxFree){ h.done=true; const was=h.was; if(h.bub){ setBubPad(op=> was ? !op : true); return; } setSndPad(op=> was ? !op : true); } };   // held on the painting's Sound arc: its fine-tuning opens right there, round, over the arc (his pick B)
             const _sxClick = (id)=>{ const h=sndHold.current; if(h && h.fired){ sndHold.current=null; return; } if(_sxLk(id)){ _sxPro(); return; } if(_sxFree && id===_sxOn && sndPick!==id){ _pfSndPick(id); setSndPick(id); setSndRev(v=>v+1); _sxTry(); return; } _sxPick(id); };
-            const _sxDisc = (id)=>{ const c=_SX[id], on=_sxOn===id, lk=_sxLk(id); return (<button key={id} type="button" className={'pf-sx-d'+(on?' on':'')} aria-pressed={on} onClick={(e)=>{ _pfSxKeep(e); _sxClick(id); }} onPointerDown={(e)=>{ _pfSxKeep(e); _sxDown(id); }} onPointerUp={_sxUp} onPointerLeave={_sxUp} onPointerCancel={_sxUp} onTouchStart={_pfSxKeep} onTouchMove={_pfSxKeep} onTouchEnd={_pfSxKeep} onContextMenu={(e)=>e.preventDefault()}><i style={{background:'radial-gradient(circle at 35% 30%,'+c[1]+'55,'+c[0]+'33 60%,#15111d)'}}><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{c[2]}</svg>{on && (<b aria-hidden="true">✓</b>)}{lk && (<em className="pf-sx-lk" aria-hidden="true">🔒</em>)}</i><span>{_stT('sx_'+id)}</span></button>); };
+            const _sxDisc = (id)=>{ const c=_SX[id], on=_sxOn===id, lk=_sxLk(id); return (<button key={id} type="button" className={'pf-sx-d'+(on?' on':'')} aria-pressed={on} onClick={(e)=>{ _pfSxKeep(e); _sxClick(id); }} onPointerDown={(e)=>{ _pfSxKeep(e); _sxDown(id); }} onPointerUp={_sxUp} onPointerLeave={_sxUp} onPointerCancel={_sxUp} onTouchStart={_pfSxKeep} onTouchMove={_pfSxKeep} onTouchEnd={_pfSxKeep} onContextMenu={(e)=>e.preventDefault()}><i style={{background:'radial-gradient(circle at 35% 30%,'+c[1]+'55,'+c[0]+'33 60%,#15111d)'}}><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{c[2]}</svg>{lk && (<em className="pf-sx-lk" aria-hidden="true">🔒</em>)}</i><span>{_stT('sx_'+id)}</span></button>); };
             const _sxPane = (<div className="pf-sx" key="sound">
               <div className="pf-sx-h"><b>{_stT('sxN')}</b></div>
               <div className="pf-sx-g">{PF_INSTS.map(_sxDisc)}</div>
