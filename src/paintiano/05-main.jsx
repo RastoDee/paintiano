@@ -2963,11 +2963,12 @@ const _pfSxKeep = (e) => { try { e.stopPropagation(); } catch(_) {} };
 // the bubbles on the painting (17 Dec 2026): a look-tray button set into its place on the arc — 'fixed', then measured and corrected (an ancestor with
 // a transform makes 'fixed' its own box). The tray's rules are !important, so these are too
 const _PF_BUB_P = ['position','left','top','transform','z-index','margin','opacity','visibility'];
-const _pfBubPut = (b, x, y, op) => { try { const sp=(p,v)=>b.style.setProperty(p, v, 'important'); sp('position','fixed'); sp('left',Math.round(x)+'px'); sp('top',Math.round(y)+'px'); sp('transform','translate(-50%,-50%)'); sp('z-index','10008'); sp('margin','0');
+const _pfBubPut = (b, x, y, op) => { try { const sp=(p,v)=>b.style.setProperty(p, v, 'important'); sp('position','fixed'); sp('transform','translate(-50%,-50%)'); sp('z-index','10008'); sp('margin','0');
   if(op!=null){ sp('opacity', String(op)); sp('visibility', op>0.05 ? 'visible' : 'hidden'); }
-  const g=b.getBoundingClientRect(); if(!g.width) return; const ic=b.querySelector('.pf-sk-face,.pf-sk-ring') || b, gi=ic.getBoundingClientRect(), dx=x-(gi.left+gi.width/2), dy=y-(gi.top+gi.height/2);
-  if(Math.abs(dx)>1 || Math.abs(dy)>1){ sp('left',Math.round(parseFloat(b.style.left)+dx)+'px'); sp('top',Math.round(parseFloat(b.style.top)+dy)+'px'); } } catch(_) {} };
-const _pfBubClr = (sel) => { try { document.querySelectorAll(sel).forEach(b=>_PF_BUB_P.forEach(p=>b.style.removeProperty(p))); } catch(_) {} };
+  let d=b._pfBubD; if(!d){ sp('transition','none'); sp('left',Math.round(x)+'px'); sp('top',Math.round(y)+'px'); const ic=b.querySelector('.pf-sk-face,.pf-sk-ring') || b, gi=ic.getBoundingClientRect();   // measured once, still: where 'fixed' really lands (and the disc's own place in the button)
+    d = gi.width ? {x:x-(gi.left+gi.width/2), y:y-(gi.top+gi.height/2)} : null; b.style.removeProperty('transition'); if(!d) return; b._pfBubD=d; }
+  sp('left',Math.round(x+d.x)+'px'); sp('top',Math.round(y+d.y)+'px'); } catch(_) {} };
+const _pfBubClr = (sel) => { try { document.querySelectorAll(sel).forEach(b=>{ _PF_BUB_P.forEach(p=>b.style.removeProperty(p)); b._pfBubD=null; }); } catch(_) {} };
 const _pfBubGeo = () => { const m=document.querySelector('.pf-st-meta.pf-st-tt'), r=m && m.getBoundingClientRect(), H=window.innerHeight, W=window.innerWidth; return {cy:((r && r.top>80) ? r.top : H-110)-14, cx:W/2, k:Math.min(1, W/390)}; };
 const _pfSxSwallow = (onEnd) => { const ev = ['click','pointerup','touchend','mouseup','contextmenu','dblclick'];
   let done = false; const off = () => { if (done) return; done = true; ev.forEach(n => window.removeEventListener(n, kill, true)); };
@@ -3858,7 +3859,7 @@ body:has(.pf-pnl-more[aria-expanded="false"]) .pf-pnl-ibs,body:has(.pf-pnl-more[
 .pf-st-bar::before{transition:opacity .6s ease;content:"";position:absolute;left:0;right:0;top:0;bottom:calc(-1 * (env(safe-area-inset-bottom, 0px) + 140px));background:linear-gradient(180deg,rgba(6,6,12,0) 0,rgba(6,6,12,.72) calc(100% - env(safe-area-inset-bottom, 0px) - 140px),rgba(6,6,12,.72) 100%);z-index:-1}   /* down to the screen's very edge: no seam under the buttons (full display) */
 .pf-st-bar:not(:has(*))::before{opacity:0}   /* nothing in the bar (the quiet first screen): no shade either — it lay over the piece's colour bars there, a dark band that dimmed them (27 Nov 2026) */
 .pf-st-quiet .pf-st-min{display:none!important}
-.pf-bub-dim{position:fixed;inset:0;z-index:10000;pointer-events:none;background:radial-gradient(ellipse 125% 62% at 50% 94%,rgba(8,6,14,.78) 0%,rgba(8,6,14,.62) 45%,rgba(8,6,14,0) 80%);animation:pfBubFade .25s ease both}
+.pf-bub-dim{position:fixed;inset:0;z-index:10000;pointer-events:none;background:radial-gradient(ellipse 125% 62% at 50% 94%,rgba(6,4,12,.88) 0%,rgba(6,4,12,.74) 48%,rgba(6,4,12,0) 84%);animation:pfBubFade .25s ease both}
 .pf-bub-bd{position:fixed;inset:0;z-index:10006;background:transparent;touch-action:none}
 .pf-bub-b{position:fixed;z-index:10008;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px;width:78px;padding:0;margin:0;border:0;background:none;color:#fff;font-family:'Outfit','Helvetica Neue',Arial,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;animation:pfBubIn .28s cubic-bezier(.2,.8,.2,1) both}
 .pf-bub-b>i{position:relative;width:var(--s,48px);height:var(--s,48px);flex:0 0 auto;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;background:rgba(22,18,30,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 0 0 2px rgba(10,8,16,.35),0 3px 14px rgba(0,0,0,.55);transition:transform .15s ease}
@@ -3901,7 +3902,9 @@ body.pf-bub .pf-app-root .pf-strip-grid.pf-tray .pf-inspired-row .pf-tray-seg .p
 body.pf-bub .pf-app-root .pf-strip-grid.pf-tray .pf-art-grid{--pw:50px!important;--d:50px!important;padding:0!important;gap:0!important;overflow:visible!important;height:0!important;min-height:0!important}
 body.pf-bub .pf-sig-st{display:none}
 body.pf-bub .pf-app-root .pf-strip-grid.pf-tray .pf-art-grid .pf-artist>span:not(.pf-sk-face):last-child,body.pf-bub .pf-app-root .pf-strip-grid.pf-tray .pf-art-grid .pf-artist{text-transform:none!important;letter-spacing:0!important}
-body.pf-bub .pf-app-root .pf-strip-grid.pf-tray .pf-art-grid>*{width:78px!important;flex:none!important;transition:opacity .2s ease}
+body.pf-bub .pf-app-root .pf-strip-grid.pf-tray .pf-art-grid>*,body.pf-bub-pal .pf-app-root .pf-strip-grid.pf-tray .pf-color-tabs>button{transition:left .32s cubic-bezier(.2,.8,.2,1),top .32s cubic-bezier(.2,.8,.2,1),opacity .2s ease!important}
+body.pf-bub-drag .pf-app-root .pf-strip-grid.pf-tray .pf-art-grid>*{transition:opacity .2s ease!important}
+body.pf-bub .pf-app-root .pf-strip-grid.pf-tray .pf-art-grid>*{width:78px!important;flex:none!important}
 body.pf-bub .pf-app-root .pf-strip-grid.pf-tray .pf-art-grid .pf-try-mk{width:50px!important;height:50px!important;border-radius:50%!important;background:rgba(22,18,30,.55)!important;justify-content:center!important;font-size:9px!important}
 body.pf-bub .pf-app-root .pf-strip-grid.pf-tray .pf-art-grid .pf-artist{height:calc(var(--pw) + 22px)!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;clip-path:none!important;overflow:visible!important;align-items:flex-end!important;justify-content:center!important}
 body.pf-bub .pf-app-root .pf-strip-grid.pf-tray .pf-art-grid .pf-artist .pf-sk-face{inset:0 auto auto 0!important;width:var(--pw)!important;height:var(--pw)!important;border-radius:50%!important;box-shadow:0 0 0 2px rgba(10,8,16,.35),0 3px 14px rgba(0,0,0,.55)}
@@ -18543,7 +18546,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   useEffect(()=>{ if(stBub!=='pal') return; let raf=0, dead=false;
     const place=()=>{ if(dead) return; const tr=trayRef.current; const bs=tr ? [...tr.querySelectorAll('.pf-color-tabs > button')] : []; if(!bs.length){ raf=requestAnimationFrame(place); return; }
       const m=document.querySelector('.pf-st-meta.pf-st-tt'), r=m && m.getBoundingClientRect(), H=window.innerHeight, W=window.innerWidth, cy=((r && r.top>80) ? r.top : H-110)-14, cx=W/2, k=Math.min(1, W/390), n=bs.length;
-      bs.forEach((b,i)=>{ const a=(n>1 ? 205+(335-205)*i/(n-1) : 270)*Math.PI/180; _pfBubPut(b, cx+165*k*Math.cos(a), cy+165*Math.sin(a));
+      const pl=bs.filter(b=>!b.classList.contains('pf-tn-b')), np=pl.length, c=Math.max(0, pl.findIndex(b=>b.classList.contains('pf-tab-on')));   // the palette that plays: in the middle, the others on both sides, round as a wheel (his word, 17 Dec); Tone stays at the right end
+      bs.forEach((b,i)=>{ const ip=pl.indexOf(b); if(ip<0){ _pfBubPut(b, cx-86*k, cy-40); return; }   /* Tone: beside Palette, on its left (as on the Platter: Tone first) */ let j=((ip-c)%np+np)%np; if(j>np/2) j-=np; const a=(270+j*26)*Math.PI/180; _pfBubPut(b, cx+165*k*Math.cos(a), cy+165*Math.sin(a));
         // its colours, softened (his word: like A2's Palette icon — each its own colours, but calm): the hard twelve slices become one smooth wheel
         const rg=b.querySelector('.pf-sk-ring'); if(rg && !rg.dataset.bubSoft){ const bi=rg.style.backgroundImage||getComputedStyle(rg).backgroundImage||''; const cs=(bi.match(new RegExp('rgba?\\x28[^\\x29]*\\x29','g'))||[]).filter((c,j,a)=>j===0 || c!==a[j-1]); if(cs.length>2){ rg.dataset.bubSoft=rg.style.backgroundImage||'-'; rg.style.backgroundImage='conic-gradient('+cs.concat([cs[0]]).join(',')+')'; } } }); };
     place(); const t=setTimeout(place, 320);
@@ -18554,20 +18558,20 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   const bubWhoOffRef = useRef(null);
   useEffect(()=>{ if(stBub!=='who'){ bubWhoOffRef.current=null; return; } let raf=0, dead=false; const STEP=24, R=205, A0=222, A1=318;   // five on the arc, neat, none over another (his word, 17 Dec)
     const _pts=()=>{ const tr=trayRef.current; return tr ? [...tr.querySelectorAll('.pf-art-grid > *')] : []; };
-    const _clamp=(o,n)=>Math.min(270, Math.max(270-(n-1)*STEP, o));
+    const _onIx=(pts)=>Math.max(0, pts.findIndex(e=>e.classList && e.classList.contains('pf-artist-on')));
     const place=()=>{ if(dead) return; const tr=trayRef.current, pts=_pts(); if(!tr || !pts.length){ raf=requestAnimationFrame(place); return; }
       const {cx,cy,k}=_pfBubGeo(), seg=[...tr.querySelectorAll('.pf-tray-seg > button')], ns=seg.length;
       seg.forEach((b,i)=>{ const a=(ns>2 ? 240+60*i/(ns-1) : ns===2 ? 252+36*i : 270)*Math.PI/180; _pfBubPut(b, cx+118*k*Math.cos(a), cy-8+118*Math.sin(a)); });
-      if(bubWhoOffRef.current==null){ const on=pts.findIndex(e=>e.classList && e.classList.contains('pf-artist-on')); bubWhoOffRef.current=_clamp(270-Math.max(0,on)*STEP, pts.length); }
-      const off=bubWhoOffRef.current;
-      pts.forEach((b,i)=>{ const ang=off+i*STEP, out=ang<A0 ? A0-ang : ang>A1 ? ang-A1 : 0, op=Math.max(0, 1-out/18), a=ang*Math.PI/180; _pfBubPut(b, cx+R*k*Math.cos(a), cy+R*Math.sin(a), op); b.style.setProperty('pointer-events', op>0.5 ? 'auto' : 'none', 'important'); }); };
+      const N=pts.length, on=_onIx(pts); if(bubWhoOffRef.current==null || bubWhoOffRef.current.on!==on) bubWhoOffRef.current={on, c:on};   // the one that plays: in the middle (a new pick comes to the middle)
+      const cc=bubWhoOffRef.current.c, py=cy-46;   // the painters' arc sits higher: their names stay clear of Signature · Solo · Fusion
+      pts.forEach((b,i)=>{ let j=((i-cc)%N+N)%N; if(j>N/2) j-=N; const ang=270+j*STEP, out=ang<A0 ? A0-ang : ang>A1 ? ang-A1 : 0, op=Math.max(0, 1-out/18), a=ang*Math.PI/180; _pfBubPut(b, cx+R*k*Math.cos(a), py+R*Math.sin(a), op); b.style.setProperty('pointer-events', op>0.5 ? 'auto' : 'none', 'important'); }); };
     place(); const t=setTimeout(place, 320);
     // the turn: a finger on a painter (or the arc) moved sideways
     let st=null, moved=false, swallow=false;
-    const down=(e)=>{ const tg=e.target; if(!tg || !tg.closest || !tg.closest('.pf-art-grid')) return; const p=e.touches ? e.touches[0] : e; st={x:p.clientX, o:bubWhoOffRef.current||0}; moved=false; };
+    const down=(e)=>{ const tg=e.target; if(!tg || !tg.closest || !tg.closest('.pf-art-grid')) return; const p=e.touches ? e.touches[0] : e; st={x:p.clientX, o:(bubWhoOffRef.current && bubWhoOffRef.current.c)||0}; moved=false; };
     const move=(e)=>{ if(!st) return; const p=e.touches ? e.touches[0] : e; const dx=p.clientX-st.x; if(!moved && Math.abs(dx)<7) return; moved=true; try{ if(e.cancelable) e.preventDefault(); }catch(_){}
-      const {k}=_pfBubGeo(); bubWhoOffRef.current=_clamp(st.o + dx/(R*k)*180/Math.PI, _pts().length); place(); };
-    const up=()=>{ if(st && moved) swallow=true; st=null; setTimeout(()=>{ swallow=false; }, 60); };
+      const {k}=_pfBubGeo(); if(bubWhoOffRef.current) bubWhoOffRef.current.c = st.o - dx/(R*k)*180/Math.PI/STEP; document.body.classList.add('pf-bub-drag'); place(); };   // round, as the Platter: after the last comes the first
+    const up=()=>{ if(st && moved) swallow=true; st=null; document.body.classList.remove('pf-bub-drag'); setTimeout(()=>{ swallow=false; }, 60); };
     const clk=(e)=>{ if(swallow){ swallow=false; e.stopPropagation(); e.preventDefault(); } };
     document.addEventListener('touchstart', down, {passive:true}); document.addEventListener('touchmove', move, {passive:false}); document.addEventListener('touchend', up); document.addEventListener('touchcancel', up);
     document.addEventListener('mousedown', down); document.addEventListener('mousemove', move); document.addEventListener('mouseup', up); document.addEventListener('click', clk, true);
