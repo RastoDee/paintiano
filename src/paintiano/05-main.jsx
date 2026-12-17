@@ -3765,7 +3765,7 @@ html body .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid{--d
 .pf-sx-rd .pf-sx-pad-mid{background:none;border-left:1px dashed rgba(242,238,232,.22)}
 .pf-sx-rd .pf-sx-pad-mid.h{border-left:0;border-top:1px dashed rgba(242,238,232,.22)}
 .pf-sx-rd>b{display:block;text-align:center;margin-bottom:8px;color:#e2bd5e;font-weight:700;font-size:13px;text-shadow:0 1px 3px #000}
-.pf-sx-rd-bd{position:fixed;inset:0;z-index:100003}
+.pf-sx-rd-bd{position:fixed;inset:0;z-index:10007}
 .pf-sx-pad>i{position:absolute;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none}
 .pf-sx-home{width:10px;height:10px;border:1.5px solid rgba(240,215,138,.8)}
 .pf-sx-ring{border:1.5px solid rgba(246,226,164,.9)}
@@ -24063,7 +24063,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
             const _sxPro = ()=>{ setSndPad(false); _pwOpen({k:'sound'}); };   // Free: a locked instrument, or a hold (the fine-tuning) → Pro, at its sound
             const _sxDown = (id)=>{ const o=sndHold.current; if(o) clearTimeout(o.t); const h={id, fired:false}; h.t=setTimeout(()=>{ h.fired=true; _pfSxSwallow(()=>_sxUp()); if(_sxFree){ _sxPro(); return; } h.was=sndPick===id; if(!h.was){ _pfSndPick(id); setSndPick(id); setSndRev(v=>v+1); } try{ navigator.vibrate && navigator.vibrate(12); }catch(_){} }, 450); sndHold.current=h; };
             // the surface opens / shuts when the finger lets go, so nothing moves under a finger still down
-            const _sxUp = ()=>{ const h=sndHold.current; if(!h) return; clearTimeout(h.t); if(h.fired && !h.done && !_sxFree){ h.done=true; const was=h.was; if(h.bub){ setBubPad(true); return; } setSndPad(op=> was ? !op : true); } };   // held on the painting's Sound arc: its fine-tuning opens right there, round, over the arc (his pick B)
+            const _sxUp = ()=>{ const h=sndHold.current; if(!h) return; clearTimeout(h.t); if(h.fired && !h.done && !_sxFree){ h.done=true; const was=h.was; if(h.bub){ setBubPad(op=> was ? !op : true); return; } setSndPad(op=> was ? !op : true); } };   // held on the painting's Sound arc: its fine-tuning opens right there, round, over the arc (his pick B)
             const _sxClick = (id)=>{ const h=sndHold.current; if(h && h.fired){ sndHold.current=null; return; } if(_sxLk(id)){ _sxPro(); return; } if(_sxFree && id===_sxOn && sndPick!==id){ _pfSndPick(id); setSndPick(id); setSndRev(v=>v+1); _sxTry(); return; } _sxPick(id); };
             const _sxDisc = (id)=>{ const c=_SX[id], on=_sxOn===id, lk=_sxLk(id); return (<button key={id} type="button" className={'pf-sx-d'+(on?' on':'')} aria-pressed={on} onClick={(e)=>{ _pfSxKeep(e); _sxClick(id); }} onPointerDown={(e)=>{ _pfSxKeep(e); _sxDown(id); }} onPointerUp={_sxUp} onPointerLeave={_sxUp} onPointerCancel={_sxUp} onTouchStart={_pfSxKeep} onTouchMove={_pfSxKeep} onTouchEnd={_pfSxKeep} onContextMenu={(e)=>e.preventDefault()}><i style={{background:'radial-gradient(circle at 35% 30%,'+c[1]+'55,'+c[0]+'33 60%,#15111d)'}}><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{c[2]}</svg>{on && (<b aria-hidden="true">✓</b>)}{lk && (<em className="pf-sx-lk" aria-hidden="true">🔒</em>)}</i><span>{_stT('sx_'+id)}</span></button>); };
             const _sxPane = (<div className="pf-sx" key="sound">
@@ -24128,7 +24128,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                 let items=[];
                 if(stBub==='music' || stBub==='image') items=(rows[stBub]||[]).map(r=>({k:r.k, l:pfIcons(r.t), ic:(r.p ? null : _sw(r.g, r.ic)), bg:(r.p ? 'url(/guide/'+r.p+'.webp) center/cover' : undefined), ok:!!r.ok, lk:r.lk, go:()=>{ setStBub(null); r.go(); }}));
                 else if(stBub==='ai') items=rows.ai.map(r=>({k:r.k, l:r.t, ic:_aiIc[r.k], bg:'radial-gradient(circle at 35% 30%, rgba(255,154,216,.5), rgba(192,58,154,.3) 60%, rgb(21,17,29))', ok:!!r.ok, on:!!r.on, ck:!!r.on, lk:r.lk && !r.on, go:r.go}));
-                else if(stBub==='sound') items=PF_INSTS.map(id=>({k:id, l:_stT('sx_'+id), ic:_sxIc(id), bg:_sxBg(id), on:_sxOn===id, ck:_sxOn===id, lk:_sxLk(id), go:()=>_sxClick(id),
+                else if(stBub==='sound') items=PF_INSTS.map(id=>({k:id, l:_stT('sx_'+id), ic:_sxIc(id), bg:_sxBg(id), on:_sxOn===id, ck:_sxOn===id, lk:_sxLk(id), go:()=>_sxClick(id),   // as in the panel (his word): a tap = this instrument / its own sound again, a hold = the fine-tuning on / off, the middle bubble closes it all
+                 
                   ev:{onPointerDown:(e)=>{ _pfSxKeep(e); _sxDown(id); if(sndHold.current) sndHold.current.bub=true; }, onPointerUp:()=>{ _sxUp(); }, onPointerLeave:_sxUp, onPointerCancel:_sxUp, onContextMenu:(e)=>e.preventDefault()}}));   // held: its fine-tuning surface, in the panel (it needs the room)
                 else if(stBub==='more'){
                   [].concat(_pAct, _pTg.filter(r=>r.k!=='show')).forEach(r=>items.push({k:r.k, l:pfIcons(r.t), ic:_sw(r.g, r.ic), ok:!!r.ok, on:r.on, lk:r.lk, go:()=>{ if(r.on===undefined) setStBub(null); r.go(); }}));
