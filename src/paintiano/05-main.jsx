@@ -19092,6 +19092,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         if(!palGoldRef.current && _fuRollPal(true)) rolled = true;
         // a pinned fusion 📌 with a gold palette: nothing left to draw — ↑ is the next fusion type (Collage → Synthesis → Genesis) with new variants, the same painters and colours; ← → stay its variants (his picks 1 and 1, 17 Dec 2026)
         if(!rolled && palGoldRef.current && jamOn && jamFixedRef.current && _jamStage().length>1 && _fuUpGold()) rolled = true;
+        /* a gold painter alone (Solo) with a gold palette: nothing left to draw either — ↑ is another variant of the same painter, chosen at random, the colours kept; ← → stay its variants in order (his pick 1, 17 Dec 2026) */
+        if(!rolled && palGoldRef.current && !jamOn && style && style!=='notes' && !painterStage.length && !sigActiveRef.current && !stTakenRef.current){ const _N=Math.max(1,_effVariants()|0), _cv=phaseIndexRef.current|0; if(_N>1){ let _v=(Math.random()*(_N-1))|0; if(_v>=_cv) _v++; setPhaseIndex(_v); rolled = true; } }
       }
     }catch(_){}
     if(!rolled) return false;
