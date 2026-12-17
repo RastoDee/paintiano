@@ -3259,6 +3259,9 @@ const STUDIO_SKIN_CSS = `
 .pf-ai-pro{margin-left:6px;font-size:.8em;letter-spacing:.06em;padding:1px 5px;border-radius:6px;background:rgba(228,178,255,.2);color:#f0dcff}
 .pf-app-root .pf-strip-grid.pf-tray.pf-paledit .pf-styles-inner{display:none!important}
 .pf-paled{display:flex;flex-direction:column;gap:10px}
+/* on the painting (bubbles): a glass card, only under the editor, so it no longer melts into a busy painting (17 Dec 2026, his pick A) */
+body.pf-bub .pf-paled{margin:0 10px;padding:12px 12px 14px;border-radius:24px;background:rgba(20,12,8,.28);-webkit-backdrop-filter:blur(18px) saturate(.7);backdrop-filter:blur(18px) saturate(.7);border:1px solid rgba(255,255,255,.18)}
+body.pf-bub .pf-paled-hint{color:rgba(242,238,232,.9)}
 .pf-palv-t{display:flex;align-items:center;gap:10px;min-height:40px}
 .pf-palv-t .pf-sk-ring{border-color:#f0c040}
 .pf-palv-t b{color:#f0c040;font-size:calc(min(var(--pf-read-scale,1),1.2) * 12.5px);letter-spacing:.14em;font-weight:700}
