@@ -1398,21 +1398,21 @@ const TasteInfoSheet = memo(function TasteInfoSheet({onClose, onPro, T, name, co
   useModalFocusTrap(panelRef);
   return (<>
     <div onClick={onClose} style={{position:'fixed',inset:0,zIndex:100000,background:'rgba(4,4,10,.6)'}}/>
-    <div ref={panelRef} role="dialog" aria-modal="true" data-pf-sheet="" aria-label={T('tasteT')} style={{position:'fixed',left:0,right:0,bottom:0,zIndex:100001,maxWidth:560,margin:'0 auto',background:'rgb(14,11,22)',borderRadius:'22px 22px 0 0',borderTop:'1px solid rgba(242,238,232,.12)',padding:'10px max(18px, env(safe-area-inset-right, 0px)) calc(20px + env(safe-area-inset-bottom, 0px)) max(18px, env(safe-area-inset-left, 0px))',boxSizing:'border-box',color:'#f2eee8',fontFamily:'inherit',boxShadow:'0 -10px 40px rgba(0,0,0,.5)'}}>
-      <div aria-hidden="true" style={{width:40,height:4,borderRadius:2,background:'rgba(242,238,232,.25)',margin:'0 auto 12px'}}/>
+    <div ref={panelRef} role="dialog" aria-modal="true" data-pf-sheet="" aria-label={T('tasteT')} style={{position:'fixed',left:0,right:0,bottom:0,zIndex:100001,maxWidth:560,margin:'0 auto',background:'rgb(14,11,22)',borderRadius:'22px 22px 0 0',borderTop:'1px solid rgba(228,216,191,.12)',padding:'10px max(18px, env(safe-area-inset-right, 0px)) calc(20px + env(safe-area-inset-bottom, 0px)) max(18px, env(safe-area-inset-left, 0px))',boxSizing:'border-box',color:'#e4d8bf',fontFamily:'inherit',boxShadow:'0 -10px 40px rgba(0,0,0,.5)'}}>
+      <div aria-hidden="true" style={{width:40,height:4,borderRadius:2,background:'rgba(228,216,191,.25)',margin:'0 auto 12px'}}/>
       <div style={{display:'flex',alignItems:'center',gap:14}}>
         <span aria-hidden="true" style={{flex:'0 0 auto',width:52,height:52,borderRadius:'50%',display:'flex',alignItems:'center',justifyContent:'center',background:'linear-gradient(135deg,#f0d78a,#c9a84c)',boxShadow:'0 6px 18px rgba(201,168,76,.35)',fontSize:24,lineHeight:1}}>🔓</span>
         <div style={{minWidth:0}}>
           <div style={{fontSize:(20*readScale)+'px',fontWeight:800,color:'#fff',lineHeight:1.2}}>{T('tasteT')}</div>
-          <div style={{fontSize:(13.5*readScale)+'px',color:'rgba(242,238,232,.66)',marginTop:4,lineHeight:1.45}}>{T(comp ? 'tasteSubC' : 'tasteSub')}</div>
+          <div style={{fontSize:(13.5*readScale)+'px',color:'rgba(228,216,191,.66)',marginTop:4,lineHeight:1.45}}>{T(comp ? 'tasteSubC' : 'tasteSub')}</div>
         </div>
       </div>
-      <div style={{marginTop:16,padding:'12px 14px',borderRadius:16,border:'1px solid rgba(242,238,232,.1)',background:'rgba(255,255,255,.035)'}}>
+      <div style={{marginTop:16,padding:'12px 14px',borderRadius:16,border:'1px solid rgba(228,216,191,.1)',background:'rgba(255,255,255,.035)'}}>
         {name ? (<>
-          <div style={{fontSize:(12*readScale)+'px',color:'rgba(242,238,232,.5)'}}>{T('tasteNow')}</div>
-          <div style={{fontSize:(15*readScale)+'px',fontWeight:600,color:'#f2eee8',marginTop:1}}>{name}</div>
-          <div style={{fontSize:(12*readScale)+'px',color:'rgba(242,238,232,.62)',marginTop:2}}>{String(T(comp ? 'tasteRelockC' : 'tasteRelock')).replace('{a}', name)}</div>
-        </>) : (<div style={{fontSize:(13.5*readScale)+'px',color:'rgba(242,238,232,.78)',lineHeight:1.45}}>{T('tasteHow')}</div>)}
+          <div style={{fontSize:(12*readScale)+'px',color:'rgba(228,216,191,.5)'}}>{T('tasteNow')}</div>
+          <div style={{fontSize:(15*readScale)+'px',fontWeight:600,color:'#e4d8bf',marginTop:1}}>{name}</div>
+          <div style={{fontSize:(12*readScale)+'px',color:'rgba(228,216,191,.62)',marginTop:2}}>{String(T(comp ? 'tasteRelockC' : 'tasteRelock')).replace('{a}', name)}</div>
+        </>) : (<div style={{fontSize:(13.5*readScale)+'px',color:'rgba(228,216,191,.78)',lineHeight:1.45}}>{T('tasteHow')}</div>)}
       </div>
       <button type="button" onClick={()=>{ onClose(); if(onPro) onPro(); }} style={{display:'flex',alignItems:'center',justifyContent:'center',width:'100%',minHeight:50,marginTop:18,padding:'0 18px',borderRadius:25,border:0,cursor:'pointer',fontFamily:'inherit',fontWeight:700,fontSize:(15*readScale)+'px',color:'#1a1205',background:'linear-gradient(135deg,#f0d78a,#c9a84c)'}}>{T(comp ? 'tasteCtaC' : 'tasteCta')}</button>
     </div>
@@ -1424,19 +1424,19 @@ const DailyInfoPopover = memo(function DailyInfoPopover({onClose, onPro, ts, art
   // the Studio: a sheet from the bottom like its others — the gold ✦, today's pair, one gold button to Pro; it closes pulled down or by a tap beside
   if(studio) return (<>
     <div onClick={onClose} style={{position:'fixed',inset:0,zIndex:100000,background:'rgba(4,4,10,.6)'}}/>
-    <div ref={panelRef} role="dialog" aria-modal="true" data-pf-sheet="" aria-label={ts('dailyTitle','Artist of the day')} style={{position:'fixed',left:0,right:0,bottom:0,zIndex:100001,maxWidth:560,margin:'0 auto',background:'rgb(14,11,22)',borderRadius:'22px 22px 0 0',borderTop:'1px solid rgba(242,238,232,.12)',padding:'10px max(18px, env(safe-area-inset-right, 0px)) calc(20px + env(safe-area-inset-bottom, 0px)) max(18px, env(safe-area-inset-left, 0px))',boxSizing:'border-box',color:'#f2eee8',fontFamily:'inherit',boxShadow:'0 -10px 40px rgba(0,0,0,.5)'}}>
-      <div aria-hidden="true" style={{width:40,height:4,borderRadius:2,background:'rgba(242,238,232,.25)',margin:'0 auto 12px'}}/>
+    <div ref={panelRef} role="dialog" aria-modal="true" data-pf-sheet="" aria-label={ts('dailyTitle','Artist of the day')} style={{position:'fixed',left:0,right:0,bottom:0,zIndex:100001,maxWidth:560,margin:'0 auto',background:'rgb(14,11,22)',borderRadius:'22px 22px 0 0',borderTop:'1px solid rgba(228,216,191,.12)',padding:'10px max(18px, env(safe-area-inset-right, 0px)) calc(20px + env(safe-area-inset-bottom, 0px)) max(18px, env(safe-area-inset-left, 0px))',boxSizing:'border-box',color:'#e4d8bf',fontFamily:'inherit',boxShadow:'0 -10px 40px rgba(0,0,0,.5)'}}>
+      <div aria-hidden="true" style={{width:40,height:4,borderRadius:2,background:'rgba(228,216,191,.25)',margin:'0 auto 12px'}}/>
       <div style={{display:'flex',alignItems:'center',gap:14}}>
         <span aria-hidden="true" style={{flex:'0 0 auto',width:52,height:52,borderRadius:'50%',display:'flex',alignItems:'center',justifyContent:'center',color:'#1a1205',background:'linear-gradient(135deg,#f0d78a,#c9a84c)',boxShadow:'0 6px 18px rgba(201,168,76,.35)',fontSize:24,lineHeight:1}}>✦</span>
         <div style={{minWidth:0}}>
           <div style={{fontSize:(20*readScale)+'px',fontWeight:800,color:'#fff',lineHeight:1.2}}>{ts('dailyTitle','Artist of the day')}</div>
-          <div style={{fontSize:(13.5*readScale)+'px',color:'rgba(242,238,232,.66)',marginTop:4,lineHeight:1.45}}>{ts('dailyExplain','Paintiano paints in the styles of 24 painters and 15 composers. Nine of them are always yours — and every day one more painter and one more composer join them for a day.')}</div>
+          <div style={{fontSize:(13.5*readScale)+'px',color:'rgba(228,216,191,.66)',marginTop:4,lineHeight:1.45}}>{ts('dailyExplain','Paintiano paints in the styles of 24 painters and 15 composers. Nine of them are always yours — and every day one more painter and one more composer join them for a day.')}</div>
         </div>
       </div>
-      <div style={{marginTop:16,padding:'12px 14px',borderRadius:16,border:'1px solid rgba(242,238,232,.1)',background:'rgba(255,255,255,.035)'}}>
-        <div style={{fontSize:(12*readScale)+'px',color:'rgba(242,238,232,.5)'}}>{ts('dailyTodayIs','Today')}</div>
-        <div style={{fontSize:(15*readScale)+'px',fontWeight:600,color:'#f2eee8',marginTop:1}}>{artistName} · {composerName}</div>
-        <div style={{fontSize:(12*readScale)+'px',color:'rgba(242,238,232,.62)',marginTop:2}}>{ts('dailyTomorrowPair','Tomorrow — another pair.')}</div>
+      <div style={{marginTop:16,padding:'12px 14px',borderRadius:16,border:'1px solid rgba(228,216,191,.1)',background:'rgba(255,255,255,.035)'}}>
+        <div style={{fontSize:(12*readScale)+'px',color:'rgba(228,216,191,.5)'}}>{ts('dailyTodayIs','Today')}</div>
+        <div style={{fontSize:(15*readScale)+'px',fontWeight:600,color:'#e4d8bf',marginTop:1}}>{artistName} · {composerName}</div>
+        <div style={{fontSize:(12*readScale)+'px',color:'rgba(228,216,191,.62)',marginTop:2}}>{ts('dailyTomorrowPair','Tomorrow — another pair.')}</div>
       </div>
       <button type="button" onClick={()=>{ onClose(); if(onPro) onPro(); }} style={{display:'flex',alignItems:'center',justifyContent:'center',width:'100%',minHeight:50,marginTop:18,padding:'0 18px',borderRadius:25,border:0,cursor:'pointer',fontFamily:'inherit',fontWeight:700,fontSize:(15*readScale)+'px',color:'#1a1205',background:'linear-gradient(135deg,#f0d78a,#c9a84c)'}}>{ts('dailyAllPro','All 24, always → Paintiano Pro')}</button>
     </div>
@@ -1526,10 +1526,10 @@ const _GV_GES = {
   dtap:()=>[_gvDot(32,29,1), <circle key="2" cx="32" cy="29" r="12" fill="none" stroke="#e2c477" strokeWidth="1.2" opacity=".55"/>, <circle key="3" cx="32" cy="29" r="17" fill="none" stroke="#e2c477" strokeWidth="1.2" opacity=".3"/>, <text key="4" x="50" y="14" fill="#e2c477" fontSize="10" fontWeight="800">2×</text>],
   hold:()=>[_gvDot(32,29,1), <path key="2" d="M32 13 a16 16 0 1 1 -0.1 0" fill="none" stroke="#e2c477" strokeWidth="2" strokeDasharray="70 40"/>],
   pinch:()=>[_gvDot(26,35,1), _gvDot(38,23,2), _gvArr(25,36,17,44,3), _gvArr(39,22,47,14,4)],
-  line:()=>[<line key="1" x1="20" y1="50" x2="44" y2="50" stroke="rgba(242,238,232,.5)" strokeWidth="2"/>, <line key="2" x1="20" y1="50" x2="31" y2="50" stroke="#e2c477" strokeWidth="2.4"/>, _gvDot(31,50,3), _gvArr(31,42,41,42,4)],
+  line:()=>[<line key="1" x1="20" y1="50" x2="44" y2="50" stroke="rgba(228,216,191,.5)" strokeWidth="2"/>, <line key="2" x1="20" y1="50" x2="31" y2="50" stroke="#e2c477" strokeWidth="2.4"/>, _gvDot(31,50,3), _gvArr(31,42,41,42,4)],
   carry:()=>[<rect key="1" x="38" y="7" width="7" height="5" rx="1.5" fill="#e2c477" opacity=".75"/>, _gvDot(31,38,2), _gvArr(32,34,40,15,3)],
 };
-const GvGes = ({k})=>(<svg width="64" height="58" viewBox="0 0 64 58" aria-hidden="true" style={{display:'block',fontFamily:'Outfit,sans-serif'}}><rect x="18" y="3" width="28" height="52" rx="6" fill="none" stroke="rgba(242,238,232,.45)" strokeWidth="1.6"/>{(_GV_GES[k]||_GV_GES.tap)()}</svg>);
+const GvGes = ({k})=>(<svg width="64" height="58" viewBox="0 0 64 58" aria-hidden="true" style={{display:'block',fontFamily:'Outfit,sans-serif'}}><rect x="18" y="3" width="28" height="52" rx="6" fill="none" stroke="rgba(228,216,191,.45)" strokeWidth="1.6"/>{(_GV_GES[k]||_GV_GES.tap)()}</svg>);
 const GvCrop = ({spec, lang, M, bw, bh})=>{ const mods=spec.split('~'), head=mods.shift(), mm=head.match(/^([a-zA-Z_]+)([#@].*)$/);
   const sh=mm && _gvShot(M, lang, mm[1]), r=mm && _gvRect(sh, mm[2]); const tall=mods.indexOf('tall')>=0;
   if(!r) return (<span style={{width:tall?52:bw*.8,height:tall?84:bh*.8,borderRadius:10,background:'rgba(255,255,255,.06)'}}/>);
@@ -1539,8 +1539,8 @@ const GvCrop = ({spec, lang, M, bw, bh})=>{ const mods=spec.split('~'), head=mod
     {mods.indexOf('ban')>=0 && (<svg style={{position:'absolute',left:'50%',top:'50%',transform:'translate(-50%,-50%)'}} width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="#e5262b" strokeWidth="2.4"/><line x1="4.9" y1="19.1" x2="19.1" y2="4.9" stroke="#e5262b" strokeWidth="2.4"/></svg>)}
   </span>); };
 const _gvRing = (k, i)=>{ const base={width:26,height:26,borderRadius:'50%',position:'relative',flexShrink:0,background:'conic-gradient(#ff5a5a,#ffb03a,#f5e14a,#6fdc6a,#3fc7c9,#4c7dff,#a46bff,#ff5ab4,#ff5a5a)'};
-  if(k==='12') return (<svg key={i} width="56" height="56" viewBox="0 0 58 58" aria-hidden="true">{Array.from({length:12}, (_,j)=>{ const a=j/12*Math.PI*2-Math.PI/2; return (<circle key={j} cx={29+Math.cos(a)*21} cy={29+Math.sin(a)*21} r="4.6" fill={'hsl('+(j*30)+' 85% 60%)'}/>); })}<text x="29" y="33" textAnchor="middle" fill="#f2eee8" fontSize="11" fontWeight="700">12</text></svg>);
-  return (<span key={i} style={{...base, filter:k==='gray'?'grayscale(1)':undefined, boxShadow:k==='gold'?'0 0 0 2px #100d18, 0 0 0 4px #e2c477':k==='white'?'0 0 0 2px #100d18, 0 0 0 4px #f2eee8':undefined}}><span style={{position:'absolute',inset:7,borderRadius:'50%',background:'#100d18'}}/></span>); };
+  if(k==='12') return (<svg key={i} width="56" height="56" viewBox="0 0 58 58" aria-hidden="true">{Array.from({length:12}, (_,j)=>{ const a=j/12*Math.PI*2-Math.PI/2; return (<circle key={j} cx={29+Math.cos(a)*21} cy={29+Math.sin(a)*21} r="4.6" fill={'hsl('+(j*30)+' 85% 60%)'}/>); })}<text x="29" y="33" textAnchor="middle" fill="#e4d8bf" fontSize="11" fontWeight="700">12</text></svg>);
+  return (<span key={i} style={{...base, filter:k==='gray'?'grayscale(1)':undefined, boxShadow:k==='gold'?'0 0 0 2px #100d18, 0 0 0 4px #e2c477':k==='white'?'0 0 0 2px #100d18, 0 0 0 4px #e4d8bf':undefined}}><span style={{position:'absolute',inset:7,borderRadius:'50%',background:'#100d18'}}/></span>); };
 const GvPic = ({v, lang, M})=>{ const parts=String(v||'').split('+'), bw=84/parts.length-(parts.length>1?4:0), bh=58;
   return parts.map((p, i)=>{ const c=p.indexOf(':'), k=c<0 ? p : p.slice(0,c), a=c<0 ? '' : p.slice(c+1);
     if(k==='crop') return (<GvCrop key={i} spec={a} lang={lang} M={M} bw={bw} bh={bh}/>);
@@ -1554,12 +1554,12 @@ const GvPic = ({v, lang, M})=>{ const parts=String(v||'').split('+'), bw=84/part
     if(k==='tx') return (<span key={i} style={{width:44,height:44,borderRadius:'50%',background:'linear-gradient(135deg,#f0d78a,#c9a84c)',color:'#fff8e6',display:'flex',alignItems:'center',justifyContent:'center'}}><TxIcon n={a} s={21}/></span>);   // a Studio chip as it looks in the panel (Show)
     if(k==='bin') return (<span key={i} style={{display:'flex',color:'#f0d78a'}}>{_icBin(28)}</span>);   // Clear's button
     if(k==='clock') return (<svg key={i} width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="none" stroke="#e2c477" strokeWidth="2"/><path d="M20 11v9l6 4" stroke="#e2c477" strokeWidth="2" fill="none" strokeLinecap="round"/></svg>);
-    if(k==='sheet') return (<svg key={i} width="64" height="50" viewBox="0 0 64 50" aria-hidden="true"><rect x="6" y="20" width="52" height="28" rx="8" fill="rgba(242,238,232,.12)"/><rect x="26" y="24" width="12" height="2.5" rx="1" fill="rgba(242,238,232,.5)"/>{_gvArr(32,4,32,17,'a')}</svg>);
+    if(k==='sheet') return (<svg key={i} width="64" height="50" viewBox="0 0 64 50" aria-hidden="true"><rect x="6" y="20" width="52" height="28" rx="8" fill="rgba(228,216,191,.12)"/><rect x="26" y="24" width="12" height="2.5" rx="1" fill="rgba(228,216,191,.5)"/>{_gvArr(32,4,32,17,'a')}</svg>);
     if(k==='scan') return (<svg key={i} width="80" height="40" viewBox="0 0 80 40" aria-hidden="true" fill="none" stroke="#e2c477" strokeWidth="1.6" strokeLinecap="round">
-      <rect x="2" y="4" width="16" height="32" rx="3" stroke="rgba(242,238,232,.35)"/><path d="M5 10h10M5 16h10M5 22h10M5 28h10"/>
-      <rect x="22" y="4" width="16" height="32" rx="3" stroke="rgba(242,238,232,.35)"/><path d="M26 8v24M30 8v24M34 8v24"/>
-      <rect x="42" y="4" width="16" height="32" rx="3" stroke="rgba(242,238,232,.35)"/><path d="M50 20m-1 0a1 1 0 1 1 2 0a4 4 0 1 1 -6 -1a7 7 0 1 1 10 6"/>
-      <rect x="62" y="4" width="16" height="32" rx="3" stroke="rgba(242,238,232,.35)"/><path d="M70 20a7 7 0 1 0 -5 6a4 4 0 1 0 6 -4"/></svg>);
+      <rect x="2" y="4" width="16" height="32" rx="3" stroke="rgba(228,216,191,.35)"/><path d="M5 10h10M5 16h10M5 22h10M5 28h10"/>
+      <rect x="22" y="4" width="16" height="32" rx="3" stroke="rgba(228,216,191,.35)"/><path d="M26 8v24M30 8v24M34 8v24"/>
+      <rect x="42" y="4" width="16" height="32" rx="3" stroke="rgba(228,216,191,.35)"/><path d="M50 20m-1 0a1 1 0 1 1 2 0a4 4 0 1 1 -6 -1a7 7 0 1 1 10 6"/>
+      <rect x="62" y="4" width="16" height="32" rx="3" stroke="rgba(228,216,191,.35)"/><path d="M70 20a7 7 0 1 0 -5 6a4 4 0 1 0 6 -4"/></svg>);
     // signs that iOS would draw as emoji (▶ ↔ ↩ ♥ ⚙ …) are asked for as text: a blue ▶▶ box stood in the Guide (29 Nov 2026). Real pictures (🎭 🎙 …) stay as they are
     const _txt=(g)=> typeof g==='string' ? Array.from(g).map(ch=> (ch.codePointAt(0)>=0x2190 && ch.codePointAt(0)<0x3100) ? ch+'\uFE0E' : ch).join('') : g;
     return (<span key={i} style={{fontSize:26,lineHeight:1,color:'#f0d78a',fontWeight:800,fontVariantEmoji:'text'}}>{pfIcons(_txt(a||k))}</span>); }); };
@@ -1567,7 +1567,7 @@ const GvHero = ({v, lang, M})=>{ const p=v.split(':'), sh=_gvShot(M, lang, p[1])
   // the stretch of the screen: y0-y1, or first..last — from the top of one control to the foot of another (their places come with the screenshots, so the cut never falls through a row)
   const nm=String(p[2]||'').match(/^([a-z_]+)\.\.([a-z_]+)$/i), ra=nm && sh.S.r && sh.S.r[nm[1]], rb=nm && sh.S.r && sh.S.r[nm[2]];
   const yr=(ra && rb) ? [Math.max(0, ra[1]-8), Math.min(sh.H, rb[1]+rb[3]+8)] : (p[2]||'0-844').split('-').map(Number), y0=yr[0], hh=Math.max(20, yr[1]-y0);
-  return (<div style={{position:'relative',width:'100%',paddingTop:(hh/sh.W*100)+'%',borderRadius:16,overflow:'hidden',border:'1px solid rgba(242,238,232,.1)',margin:'6px 0 8px'}}>
+  return (<div style={{position:'relative',width:'100%',paddingTop:(hh/sh.W*100)+'%',borderRadius:16,overflow:'hidden',border:'1px solid rgba(228,216,191,.1)',margin:'6px 0 8px'}}>
     <img src={sh.src} alt="" style={{position:'absolute',left:0,top:(-y0/hh*100)+'%',width:'100%',height:'auto',display:'block'}}/>
     {(p[3]||'').split(',').filter(Boolean).map((q)=>{ const kv=q.split('='), r=sh.S.r && sh.S.r[kv[0]]; if(!r) return null;
       const side=r[0]>30, lx=Math.max(1, Math.min(92, r[0]/sh.W*100)), ty=Math.max(2, Math.min(90, (side ? r[1]+r[3]/2-y0 : r[1]-y0)/hh*100));
@@ -1579,29 +1579,29 @@ const GvFlow = ({r, lang, M, rs})=>{ const items=r.v.slice(5).split(','), labels
     <div style={{display:'flex',alignItems:'center',gap:4}}>{items.map((it, i)=>{ const sh=it[0]==='@' ? null : _gvShot(M, lang, it), rc=sh && (_gvRect(sh,'#canvas') || [40,70,310,500]);
       const bg = it[0]==='@' ? {backgroundImage:'url(/guide/'+it.slice(1)+'.webp)',backgroundSize:'cover',backgroundPosition:'center'} : sh ? {backgroundImage:'url('+sh.src+')',backgroundSize:(sh.W/rc[2]*100)+'% auto',backgroundPosition:(rc[0]/(sh.W-rc[2])*100)+'% '+(rc[1]/(sh.H-rc[3])*100)+'%'} : {};
       return (<Fragment key={i}>{i>0 && (<span aria-hidden="true" style={{color:'#e2c477',fontWeight:800,fontSize:15,marginBottom:18}}>↑</span>)}
-        <span style={{flex:1,minWidth:0,display:'flex',flexDirection:'column',alignItems:'center',gap:5}}><span style={{display:'block',width:'100%',aspectRatio:'.62',borderRadius:9,border:'1px solid rgba(242,238,232,.12)',backgroundRepeat:'no-repeat',...bg}}/>
-          <span style={{fontSize:10.5*rs,color:'rgba(242,238,232,.75)',textAlign:'center',lineHeight:1.2}}>{pfIcons(labels[i]||'')}</span></span></Fragment>); })}</div>
+        <span style={{flex:1,minWidth:0,display:'flex',flexDirection:'column',alignItems:'center',gap:5}}><span style={{display:'block',width:'100%',aspectRatio:'.62',borderRadius:9,border:'1px solid rgba(228,216,191,.12)',backgroundRepeat:'no-repeat',...bg}}/>
+          <span style={{fontSize:10.5*rs,color:'rgba(228,216,191,.75)',textAlign:'center',lineHeight:1.2}}>{pfIcons(labels[i]||'')}</span></span></Fragment>); })}</div>
   </div>); };
 const GuideVisRows = ({rows, lang, M, rs})=>{ const out=[]; let tiles=[];
   const flush=()=>{ if(!tiles.length) return; const ts=tiles; tiles=[];
     out.push(<div key={'t'+out.length} style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:8,padding:'8px 0'}}>{ts.map((r,i)=>(
-      <div key={i} style={{background:'rgba(255,255,255,.045)',border:'1px solid rgba(242,238,232,.08)',borderRadius:16,padding:'8px 10px 10px',display:'flex',flexDirection:'column',gap:4,minWidth:0}}>
-        <GvGes k={r.v.slice(2)}/>{r.h && (<div style={{fontSize:14*rs,fontWeight:700}}>{pfIcons(r.h)}</div>)}<div style={{fontSize:12.5*rs,lineHeight:1.32,color:'rgba(242,238,232,.72)'}}>{pfIcons(r.x)}</div></div>))}</div>); };
+      <div key={i} style={{background:'rgba(255,255,255,.045)',border:'1px solid rgba(228,216,191,.08)',borderRadius:16,padding:'8px 10px 10px',display:'flex',flexDirection:'column',gap:4,minWidth:0}}>
+        <GvGes k={r.v.slice(2)}/>{r.h && (<div style={{fontSize:14*rs,fontWeight:700}}>{pfIcons(r.h)}</div>)}<div style={{fontSize:12.5*rs,lineHeight:1.32,color:'rgba(228,216,191,.72)'}}>{pfIcons(r.x)}</div></div>))}</div>); };
   rows.forEach((r, i)=>{
     if(r.v && r.v.indexOf('g:')===0){ tiles.push(r); return; } flush();
     if(r.sec){ out.push(<div key={i} style={{display:'flex',alignItems:'center',gap:8,margin:'14px 0 4px',fontSize:11*rs,letterSpacing:'.14em',textTransform:'uppercase',color:'rgba(226,196,119,.85)',fontWeight:700}}>{r.n && (<span style={{width:18,height:18,borderRadius:'50%',background:_GV_GOLD,color:'#1a1205',fontSize:11,letterSpacing:0,display:'flex',alignItems:'center',justifyContent:'center'}}>{r.n}</span>)}{pfIcons(r.h)}</div>); return; }
     if(r.v && r.v.indexOf('hero:')===0){ out.push(<GvHero key={i} v={r.v} lang={lang} M={M}/>); return; }
     if(r.v && r.v.indexOf('flow:')===0){ out.push(<GvFlow key={i} r={r} lang={lang} M={M} rs={rs}/>); return; }
-    if(r.v==='keys'){ out.push(<div key={i} style={{padding:'10px 0',borderTop:'1px solid rgba(242,238,232,.07)'}}>{r.h && (<div style={{fontSize:14.5*rs,fontWeight:700,marginBottom:8}}>{pfIcons(r.h)}</div>)}
+    if(r.v==='keys'){ out.push(<div key={i} style={{padding:'10px 0',borderTop:'1px solid rgba(228,216,191,.07)'}}>{r.h && (<div style={{fontSize:14.5*rs,fontWeight:700,marginBottom:8}}>{pfIcons(r.h)}</div>)}
       <div style={{display:'flex',flexWrap:'wrap',gap:'8px 12px'}}>{String(r.x||'').split('|').map((kv,j)=>{ const e=kv.indexOf('='), k=e<0?kv:kv.slice(0,e), w=e<0?'':kv.slice(e+1);
-        return (<span key={j} style={{display:'flex',alignItems:'center',gap:6,fontSize:12.5*rs,color:'rgba(242,238,232,.75)'}}>{k.trim().split(' ').filter(Boolean).map((kk,m)=>(<span key={m} style={{minWidth:24,height:24,padding:'0 7px',borderRadius:6,background:'linear-gradient(180deg,#2a2536,#1b1724)',border:'1px solid rgba(242,238,232,.18)',borderBottomWidth:3,color:'#f2eee8',fontSize:11.5,fontWeight:700,display:'flex',alignItems:'center',justifyContent:'center'}}>{kk}</span>))}{w.trim()}</span>); })}</div></div>); return; }
+        return (<span key={j} style={{display:'flex',alignItems:'center',gap:6,fontSize:12.5*rs,color:'rgba(228,216,191,.75)'}}>{k.trim().split(' ').filter(Boolean).map((kk,m)=>(<span key={m} style={{minWidth:24,height:24,padding:'0 7px',borderRadius:6,background:'linear-gradient(180deg,#2a2536,#1b1724)',border:'1px solid rgba(228,216,191,.18)',borderBottomWidth:3,color:'#e4d8bf',fontSize:11.5,fontWeight:700,display:'flex',alignItems:'center',justifyContent:'center'}}>{kk}</span>))}{w.trim()}</span>); })}</div></div>); return; }
     const wc = r.v && r.v.indexOf('crop:')===0 && r.v.indexOf('+')<0 && (()=>{ const sp=r.v.slice(5).split('~')[0], mm=sp.match(/^([a-zA-Z_]+)([#@].*)$/), sh=mm && _gvShot(M, lang, mm[1]), rc=mm && _gvRect(sh, mm[2]); return (rc && rc[2]/rc[3]>2.6) ? {sh, rc} : null; })();
-    if(wc){ const {sh, rc}=wc; out.push(<div key={i} style={{padding:'10px 0',borderTop:'1px solid rgba(242,238,232,.07)'}}>
-      <div aria-hidden="true" style={{width:'100%',maxWidth:Math.min(340, rc[2]*1.05),paddingTop:Math.min(340, rc[2]*1.05)/rc[2]*rc[3]+'px',borderRadius:12,backgroundImage:'url('+sh.src+')',backgroundRepeat:'no-repeat',backgroundSize:(sh.W/rc[2]*100)+'% auto',backgroundPosition:(rc[0]/Math.max(1, sh.W-rc[2])*100)+'% '+(rc[1]/Math.max(1, sh.H-rc[3])*100)+'%',boxShadow:'0 0 0 1px rgba(242,238,232,.1)',marginBottom:8}}/>
-      {r.h && (<div style={{fontSize:14.5*rs,fontWeight:700,lineHeight:1.3}}>{pfIcons(r.h)}</div>)}<div style={{fontSize:13.5*rs,lineHeight:1.4,color:'rgba(242,238,232,.72)',marginTop:r.h?2:0}}>{pfIcons(r.x)}</div></div>); return; }
-    out.push(<div key={i} style={{display:'flex',gap:12,alignItems:'center',padding:'9px 0',borderTop:'1px solid rgba(242,238,232,.07)'}}>
+    if(wc){ const {sh, rc}=wc; out.push(<div key={i} style={{padding:'10px 0',borderTop:'1px solid rgba(228,216,191,.07)'}}>
+      <div aria-hidden="true" style={{width:'100%',maxWidth:Math.min(340, rc[2]*1.05),paddingTop:Math.min(340, rc[2]*1.05)/rc[2]*rc[3]+'px',borderRadius:12,backgroundImage:'url('+sh.src+')',backgroundRepeat:'no-repeat',backgroundSize:(sh.W/rc[2]*100)+'% auto',backgroundPosition:(rc[0]/Math.max(1, sh.W-rc[2])*100)+'% '+(rc[1]/Math.max(1, sh.H-rc[3])*100)+'%',boxShadow:'0 0 0 1px rgba(228,216,191,.1)',marginBottom:8}}/>
+      {r.h && (<div style={{fontSize:14.5*rs,fontWeight:700,lineHeight:1.3}}>{pfIcons(r.h)}</div>)}<div style={{fontSize:13.5*rs,lineHeight:1.4,color:'rgba(228,216,191,.72)',marginTop:r.h?2:0}}>{pfIcons(r.x)}</div></div>); return; }
+    out.push(<div key={i} style={{display:'flex',gap:12,alignItems:'center',padding:'9px 0',borderTop:'1px solid rgba(228,216,191,.07)'}}>
       {r.v && (<span aria-hidden="true" style={{flex:'0 0 84px',minHeight:58,borderRadius:12,background:'rgba(255,255,255,.04)',display:'flex',alignItems:'center',justifyContent:'center',gap:5,overflow:'hidden',position:'relative',padding:'4px 0'}}><GvPic v={r.v} lang={lang} M={M}/></span>)}
-      <div style={{minWidth:0}}>{r.h && (<div style={{fontSize:14.5*rs,fontWeight:700,lineHeight:1.3}}>{pfIcons(r.h)}</div>)}<div style={{fontSize:13.5*rs,lineHeight:1.4,color:'rgba(242,238,232,.72)',marginTop:r.h?2:0}}>{pfIcons(r.x)}</div></div>
+      <div style={{minWidth:0}}>{r.h && (<div style={{fontSize:14.5*rs,fontWeight:700,lineHeight:1.3}}>{pfIcons(r.h)}</div>)}<div style={{fontSize:13.5*rs,lineHeight:1.4,color:'rgba(228,216,191,.72)',marginTop:r.h?2:0}}>{pfIcons(r.x)}</div></div>
     </div>); });
   flush(); return (<>{out}</>); };
 // earthy (his pick 1, 17 Dec 2026): dark discs with a soft tint, light icons; the colour wheel stays a colour wheel
@@ -1637,7 +1637,7 @@ const GUIDE2_CSS = `.pf-g2 *{box-sizing:border-box}
 
 .pf-g2-tabs button{transition:background .15s,color .15s}
 .pf-g2-hub{scrollbar-width:none}.pf-g2-hub::-webkit-scrollbar{display:none}
-.pf-g2-search::placeholder{color:rgba(242,238,232,.62)}
+.pf-g2-search::placeholder{color:rgba(228,216,191,.62)}
 .pf-g2-search::-webkit-search-cancel-button{display:none}
 @media (max-height:600px){.pf-g2-big{min-height:112px!important;margin-top:12px!important}.pf-g2-grid{margin-top:14px!important;row-gap:12px!important}.pf-g2-grid .pf-g2-tp>span:first-child{width:52px!important;height:52px!important}}
 .pf-g2-stage{position:absolute;inset:0;z-index:1;overflow:hidden;container-type:size}
@@ -1686,7 +1686,7 @@ const GuideWheel = ({id, lang})=>{
   const P = _gPal(id), R = 120, r = 94;
   return (
     <svg viewBox={(-R)+' '+(-R)+' '+(2*R)+' '+(2*R)} style={{width:240,maxWidth:'100%',height:'auto',maxHeight:'100%',display:'block'}} aria-hidden="true">
-      <circle r={r-34} fill="none" stroke="rgba(242,238,232,.1)"/>
+      <circle r={r-34} fill="none" stroke="rgba(228,216,191,.1)"/>
       {_G_ORDER[P.o].map((pc,i)=>{ const a=i/12*Math.PI*2-Math.PI/2, x=Math.cos(a)*r, y=Math.sin(a)*r, big=(id==='harmony' && (pc===0 || pc===7));
         return (<g key={pc}>
           <circle cx={x} cy={y} r={big?22:18} fill={_gCol(P, pc)} stroke={big?'#fff':'none'} strokeWidth={big?2.5:0}/>
@@ -1703,7 +1703,7 @@ const GuidePal5 = ({t, rs})=>(
       const lb = String(t(k)||k); return (
       <div key={k} style={{display:'flex',flexDirection:'column',alignItems:'center',gap:7,width:96}}>
         <span style={{width:62,height:62,borderRadius:'50%',background:bg,boxShadow:'0 8px 24px rgba(0,0,0,.4)'}}/>
-        <span style={{fontSize:13*rs,fontWeight:600,color:'rgba(242,238,232,.88)'}}>{lb.charAt(0).toLocaleUpperCase()+lb.slice(1)}</span>
+        <span style={{fontSize:13*rs,fontWeight:600,color:'rgba(228,216,191,.88)'}}>{lb.charAt(0).toLocaleUpperCase()+lb.slice(1)}</span>
       </div>); })}
   </div>);
 // the Studio's gestures: up, tap, double tap, hold (the rest is in ✦ Change)
@@ -1715,7 +1715,7 @@ const GuideGes = ({lang, rs})=>{
         <div key={k} style={{display:'flex',flexDirection:'column',alignItems:'center',gap:6,textAlign:'center',minWidth:0}}>
           <span style={{width:56,height:56,borderRadius:'50%',border:'1px solid rgba(77,227,160,.45)',background:'radial-gradient(circle,rgba(77,227,160,.16),rgba(77,227,160,0) 70%)',display:'flex',alignItems:'center',justifyContent:'center',color:'#7ef0bf',fontSize:f,fontWeight:700,letterSpacing:g==='●●'?2:0}}>{g}</span>
           <span style={{fontSize:13.5*rs,fontWeight:700,lineHeight:1.2}}>{S[k]}</span>
-          <span style={{fontSize:11.5*rs,color:'rgba(242,238,232,.6)',lineHeight:1.25}}>{S[k+'s']}</span>
+          <span style={{fontSize:11.5*rs,color:'rgba(228,216,191,.6)',lineHeight:1.25}}>{S[k+'s']}</span>
         </div>))}
     </div>);
 };
@@ -1756,7 +1756,7 @@ const TOUR_I18N = {
 const tourWords = (lang)=>{ const L=TOUR_I18N[lang]||TOUR_I18N.EN, E=TOUR_I18N.EN; return { ui:(k)=>(L.ui[k]!==undefined ? L.ui[k] : E.ui[k]), cap:(d,k)=>((L[d] && L[d][k]!==undefined) ? L[d][k] : E[d][k]) }; };
 const tourRich = (s)=> String(s||'').split('*').map((x,i)=> i%2 ? (<b key={i}>{x}</b>) : x);
 const TOUR_CSS = `
-.pf-tour{position:fixed;inset:0;z-index:100050;background:#07060c;color:#f2eee8;font-family:'Outfit','Helvetica Neue',Arial,sans-serif;display:flex;justify-content:center;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:none}
+.pf-tour{position:fixed;inset:0;z-index:100050;background:#07060c;color:#e4d8bf;font-family:'Outfit','Helvetica Neue',Arial,sans-serif;display:flex;justify-content:center;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:none}
 .pf-tour-in{position:relative;width:100%;max-width:480px;height:100%;overflow:hidden;cursor:pointer}
 .pf-tour-glow{position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 42%,#1d1630,#07060c 70%)}
 .pf-tour-vw{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 128px);bottom:calc(env(safe-area-inset-bottom,0px) + 70px);display:flex;justify-content:center;align-items:flex-start}
@@ -1765,16 +1765,16 @@ const TOUR_CSS = `
 .pf-tour-vw.fs .pf-tour-v{width:100%;height:100%;max-width:none;aspect-ratio:auto;border-radius:0;box-shadow:none}
 .pf-tour-shade{position:absolute;left:0;right:0;top:0;height:150px;background:linear-gradient(180deg,rgba(7,6,12,.72),rgba(7,6,12,0));pointer-events:none}
 .pf-tour-bars{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);left:12px;right:12px;display:flex;gap:4px;z-index:4}
-.pf-tour-bars span{flex:1;height:3px;border-radius:2px;background:rgba(242,238,232,.25);overflow:hidden}
-.pf-tour-bars span.d{background:rgba(242,238,232,.92)}
-.pf-tour-bars i{display:block;height:100%;width:0;background:rgba(242,238,232,.92)}
+.pf-tour-bars span{flex:1;height:3px;border-radius:2px;background:rgba(228,216,191,.25);overflow:hidden}
+.pf-tour-bars span.d{background:rgba(228,216,191,.92)}
+.pf-tour-bars i{display:block;height:100%;width:0;background:rgba(228,216,191,.92)}
 .pf-tour-hd{position:absolute;top:calc(env(safe-area-inset-top,0px) + 22px);left:14px;right:14px;display:flex;align-items:center;justify-content:space-between;z-index:4;cursor:default}
-.pf-tour-hd .tt{display:flex;align-items:baseline;gap:8px;min-width:0;font-size:calc(var(--pf-read-scale,1) * 13.5px);font-weight:600;color:rgba(242,238,232,.86);text-shadow:0 1px 8px rgba(0,0,0,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pf-tour-hd .tt{display:flex;align-items:baseline;gap:8px;min-width:0;font-size:calc(var(--pf-read-scale,1) * 13.5px);font-weight:600;color:rgba(228,216,191,.86);text-shadow:0 1px 8px rgba(0,0,0,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pf-tour-hd .tt em{font-style:normal;font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:20px;color:#f0c75e}
 .pf-tour-hd>div:last-child{display:flex;flex-shrink:0}
 .pf-app-root:lang(zh),.pf-app-root:lang(zh-CN),.pf-app-root:lang(zh-TW){word-break:keep-all;line-break:strict}
 .pf-app-root:lang(ja){line-break:strict;word-break:normal}
-.pf-tour-bt{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.12);background:rgba(7,6,12,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#f2eee8;display:inline-flex;align-items:center;justify-content:center;padding:0;margin-left:8px;cursor:pointer}
+.pf-tour-bt{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.12);background:rgba(7,6,12,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#e4d8bf;display:inline-flex;align-items:center;justify-content:center;padding:0;margin-left:8px;cursor:pointer}
 .pf-tour-cap{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 64px);width:92%;max-width:440px;box-sizing:border-box;transform:translateX(-50%);text-align:center;font-family:'Outfit',system-ui,sans-serif;pointer-events:none;z-index:3}   /* the captions as Gen Z knows them from TikTok / CapCut: big words that pop in one by one, the key words on a gold marker, a short line under them (Nov 2026) */
 .pf-tour.fs .pf-tour-cap{top:21%}
 .pf-tour-cap::before{content:'';position:absolute;left:-10%;right:-10%;top:-40%;bottom:-50%;background:radial-gradient(closest-side,rgba(6,5,10,.7),rgba(6,5,10,.38) 60%,rgba(6,5,10,0));z-index:-1;pointer-events:none}
@@ -1788,23 +1788,23 @@ const TOUR_CSS = `
 @keyframes pfCapIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .pf-tour b{font-weight:800;color:#f0c75e}   /* the gold word (the end card's "Now *you*"): plain gold, no candy gradient */
 .pf-tour-ft{position:absolute;left:14px;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);display:flex;align-items:center;justify-content:space-between;z-index:4;cursor:default}
-.pf-tour-ft .h{font-size:calc(var(--pf-read-scale,1) * 12px);color:rgba(242,238,232,.72);text-shadow:0 1px 8px rgba(0,0,0,.85);transition:opacity .6s}
-.pf-tour-sk{font-family:inherit;font-size:calc(var(--pf-read-scale,1) * 13px);font-weight:600;padding:8px 16px;border-radius:99px;background:rgba(7,6,12,.5);border:1px solid rgba(255,255,255,.15);color:#f2eee8;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.pf-tour-err{position:absolute;left:24px;right:24px;top:45%;text-align:center;font-size:calc(var(--pf-read-scale,1) * 15px);color:rgba(242,238,232,.8);z-index:4}
+.pf-tour-ft .h{font-size:calc(var(--pf-read-scale,1) * 12px);color:rgba(228,216,191,.72);text-shadow:0 1px 8px rgba(0,0,0,.85);transition:opacity .6s}
+.pf-tour-sk{font-family:inherit;font-size:calc(var(--pf-read-scale,1) * 13px);font-weight:600;padding:8px 16px;border-radius:99px;background:rgba(7,6,12,.5);border:1px solid rgba(255,255,255,.15);color:#e4d8bf;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.pf-tour-err{position:absolute;left:24px;right:24px;top:45%;text-align:center;font-size:calc(var(--pf-read-scale,1) * 15px);color:rgba(228,216,191,.8);z-index:4}
 .pf-tour-end{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:0 28px;overflow:hidden;cursor:default;animation:pfTourFade .45s ease both}
 .pf-tour-end .bg{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(24px) brightness(.36) saturate(1.3);z-index:-1}
 .pf-tour-end .lg{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:54px;line-height:1;color:#f0c75e;text-shadow:0 6px 30px rgba(0,0,0,.5)}
 .pf-tour-end .h{font-weight:800;font-size:calc(var(--pf-read-scale,1) * 36px);letter-spacing:-.8px;line-height:1.1}
-.pf-tour-end .s{font-size:calc(var(--pf-read-scale,1) * 15px);line-height:1.45;color:rgba(242,238,232,.8);max-width:300px}
+.pf-tour-end .s{font-size:calc(var(--pf-read-scale,1) * 15px);line-height:1.45;color:rgba(228,216,191,.8);max-width:300px}
 .pf-tour-go{margin-top:12px;font-family:inherit;border:0;cursor:pointer;padding:15px 30px;border-radius:99px;font-weight:800;font-size:calc(var(--pf-read-scale,1) * 18px);background:linear-gradient(135deg,#f0d78a,#c9a84c);color:#1a1408;box-shadow:0 12px 34px rgba(201,168,76,.45)}
-.pf-tour-lk{font-family:inherit;border:0;background:none;color:rgba(242,238,232,.74);font-size:calc(var(--pf-read-scale,1) * 14px);padding:6px 10px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.pf-tour-lk{font-family:inherit;border:0;background:none;color:rgba(228,216,191,.74);font-size:calc(var(--pf-read-scale,1) * 14px);padding:6px 10px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 .pf-tour-lk.g{color:#f0c75e;font-weight:600}
 .pf-tour-ring{position:absolute;left:0;top:calc(100% + 30px);display:flex;flex-direction:column;align-items:center;gap:5px;border:0;background:none;padding:0;margin:0;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent;font-family:'Outfit',system-ui,sans-serif;animation:pfTourFade .5s ease both}
 .pf-tour-ring .r{position:relative;width:62px;height:62px;border-radius:50%;padding:3px;background:conic-gradient(from 200deg,#ff5fa2,#ff9d4d,#f0c75e,#ff5fa2);box-shadow:0 6px 20px rgba(0,0,0,.5);animation:pfTourPulse 2.6s ease-in-out infinite}
 .pf-tour-ring .r>i{display:block;width:100%;height:100%;border-radius:50%;padding:3px;background:#07060c}
 .pf-tour-ring img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}
 .pf-tour-ring .n{position:absolute;right:-8px;bottom:-3px;font-size:10.5px;font-weight:800;letter-spacing:.04em;padding:2px 6px;border-radius:99px;background:#ff5f6d;color:#fff;border:2px solid #07060c;line-height:1.2}
-.pf-tour-ring .lb{font-size:calc(var(--pf-read-scale,1) * 12px);font-weight:700;color:#f2eee8;padding:2px 9px;border-radius:99px;background:rgba(7,6,12,.62);white-space:nowrap}
+.pf-tour-ring .lb{font-size:calc(var(--pf-read-scale,1) * 12px);font-weight:700;color:#e4d8bf;padding:2px 9px;border-radius:99px;background:rgba(7,6,12,.62);white-space:nowrap}
 .pf-tour-ring:active .r{transform:scale(.94)}
 @keyframes pfTourPop{from{opacity:0;transform:translateX(-50%) translateY(14px) rotate(-2.5deg) scale(.92)}to{opacity:1;transform:translateX(-50%) rotate(-2.5deg)}}
 @keyframes pfTourFade{from{opacity:0}to{opacity:1}}
@@ -1899,7 +1899,7 @@ const TourPlayer = memo(function TourPlayer({kind, lang, onClose, onPlay}){
 // page, the last page of a chapter leads into the next. Where the reader stopped, the text size and the look are kept on the device.
 const PF_RD_CSS = `
 .pf-rd{position:fixed;inset:0;z-index:100200;display:flex;flex-direction:column;background:var(--rb);color:var(--rf);font-family:'Outfit','Helvetica Neue',Arial,sans-serif;-webkit-user-select:none;user-select:none;touch-action:pan-y;overscroll-behavior:contain}
-.pf-rd[data-th="dark"]{--rb:#0c0a12;--rf:#ece6da;--ra:#e2c468;--rm:rgba(242,238,232,.66);--rl:rgba(255,255,255,.16)}
+.pf-rd[data-th="dark"]{--rb:#0c0a12;--rf:#ece6da;--ra:#e2c468;--rm:rgba(228,216,191,.66);--rl:rgba(255,255,255,.16)}
 .pf-rd[data-th="paper"]{--rb:#f4eedd;--rf:#262019;--ra:#9a7b1f;--rm:#6b6152;--rl:rgba(0,0,0,.16)}
 .pf-rd-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(12px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 6px max(16px,env(safe-area-inset-left,0px));font-size:13px;color:var(--rm)}
 .pf-rd-top span{flex:1;min-width:0;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1958,14 +1958,14 @@ const PF_RD_CSS = `
 .pf-rd-bar i{display:block;height:100%;background:var(--ra);border-radius:2px;transition:width .26s ease-out}
 .pf-rd-bot{display:flex;justify-content:space-between;gap:12px;padding:7px 28px calc(14px + env(safe-area-inset-bottom,0px));font-size:12.5px;color:var(--rm)}
 .pf-rd-bot span:first-child{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pf-rd-sh{position:absolute;left:0;right:0;bottom:0;z-index:3;max-width:560px;margin:0 auto;background:#15111f;color:#f2eee8;border-radius:22px 22px 0 0;border-top:1px solid rgba(255,255,255,.14);padding:10px 22px calc(18px + env(safe-area-inset-bottom,0px));box-shadow:0 -18px 50px rgba(0,0,0,.5)}
+.pf-rd-sh{position:absolute;left:0;right:0;bottom:0;z-index:3;max-width:560px;margin:0 auto;background:#15111f;color:#e4d8bf;border-radius:22px 22px 0 0;border-top:1px solid rgba(255,255,255,.14);padding:10px 22px calc(18px + env(safe-area-inset-bottom,0px));box-shadow:0 -18px 50px rgba(0,0,0,.5)}
 .pf-rd-sh .g{width:40px;height:4px;border-radius:2px;background:rgba(255,255,255,.25);margin:0 auto 10px}
-.pf-rd-row{display:flex;align-items:center;justify-content:space-between;margin:8px 0;font-size:13.5px;color:rgba(242,238,232,.72)}
+.pf-rd-row{display:flex;align-items:center;justify-content:space-between;margin:8px 0;font-size:13.5px;color:rgba(228,216,191,.72)}
 .pf-rd-seg{display:flex;gap:8px}
-.pf-rd-seg button{min-width:52px;height:40px;padding:0 13px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:none;color:#f2eee8;font:inherit;font-size:14.5px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pf-rd-seg button{min-width:52px;height:40px;padding:0 13px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:none;color:#e4d8bf;font:inherit;font-size:14.5px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .pf-rd-seg button[aria-pressed="true"]{border-color:#e9cf86;color:#f0d98c;font-weight:600}
 .pf-rd-toc{margin-top:8px;border-top:1px solid rgba(255,255,255,.12);padding-top:6px;max-height:42vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
-.pf-rd-toc button{display:block;width:100%;text-align:left;background:none;border:0;padding:8px 0;color:rgba(242,238,232,.88);font-family:'Cormorant Garamond','Songti SC','Hiragino Mincho ProN',Georgia,serif;font-size:18px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pf-rd-toc button{display:block;width:100%;text-align:left;background:none;border:0;padding:8px 0;color:rgba(228,216,191,.88);font-family:'Cormorant Garamond','Songti SC','Hiragino Mincho ProN',Georgia,serif;font-size:18px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .pf-rd-toc button[aria-current="true"]{color:#f0d98c;font-weight:600}
 `;
 const _pfBookPos = (L)=>{ try{ const p=(JSON.parse(localStorage.getItem('paintiano_book_pos')||'{}')||{})[L]; return (p && p.c>=0) ? p : null; }catch(_){ return null; } };
@@ -2042,12 +2042,12 @@ const BookCodeBox = memo(function BookCodeBox({ts, rs=1, open0=false, onOk=null}
   const [v, setV] = useState('');
   const [st, setSt] = useState(open0 ? 'paid' : '');   // '' | 'paid' | 'busy' | 'bad'
   const go = async (e)=>{ if(e){ e.preventDefault(); e.stopPropagation(); } if(st==='busy' || !v.trim()) return; setSt('busy'); const r=await pfBookCodeTry(v); if(r.ok){ setSt(''); onOk && onOk(r.code); } else setSt('bad'); };
-  if(!open) return (<button type="button" onClick={(e)=>{ e.stopPropagation(); setOpen(true); }} style={{marginTop:14,background:'none',border:0,padding:'6px 10px',cursor:'pointer',fontFamily:'inherit',fontSize:13.5*rs,color:'rgba(242,238,232,.7)',textDecoration:'underline',textUnderlineOffset:3}}>{ts('bookHaveCode','I have a code')}</button>);
+  if(!open) return (<button type="button" onClick={(e)=>{ e.stopPropagation(); setOpen(true); }} style={{marginTop:14,background:'none',border:0,padding:'6px 10px',cursor:'pointer',fontFamily:'inherit',fontSize:13.5*rs,color:'rgba(228,216,191,.7)',textDecoration:'underline',textUnderlineOffset:3}}>{ts('bookHaveCode','I have a code')}</button>);
   return (<form onSubmit={go} onClick={(e)=>e.stopPropagation()} style={{marginTop:14,width:'100%',maxWidth:320}}>
     {st==='paid' && (<div style={{marginBottom:8,fontSize:13.5*rs,lineHeight:1.4,color:'#f0d78a',textWrap:'balance'}}>{ts('bookPaid','Thank you. Your book code is in your e-mail \u2014 paste it here.')}</div>)}
     <div style={{display:'flex',gap:8}}>
       <input value={v} onChange={(e)=>{ setV(e.target.value); if(st==='bad') setSt(''); }} placeholder={ts('bookCodePh','Code from the e-mail')} aria-label={ts('bookCodePh','Code from the e-mail')} autoCapitalize="characters" autoCorrect="off" spellCheck={false}
-        style={{flex:1,minWidth:0,height:44,borderRadius:12,border:'1px solid '+(st==='bad' ? '#e5746a' : 'rgba(240,215,138,.45)'),background:'rgba(255,255,255,.06)',color:'#f2eee8',padding:'0 12px',fontFamily:'inherit',fontSize:16,letterSpacing:'.04em'}}/>
+        style={{flex:1,minWidth:0,height:44,borderRadius:12,border:'1px solid '+(st==='bad' ? '#e5746a' : 'rgba(240,215,138,.45)'),background:'rgba(255,255,255,.06)',color:'#e4d8bf',padding:'0 12px',fontFamily:'inherit',fontSize:16,letterSpacing:'.04em'}}/>
       <button type="submit" disabled={st==='busy'} style={{height:44,padding:'0 16px',borderRadius:12,border:0,cursor:'pointer',fontFamily:'inherit',fontWeight:700,fontSize:14.5*rs,background:'linear-gradient(135deg,#f0d78a,#c9a84c)',color:'#1a1408',opacity:st==='busy' ? .6 : 1}}>{ts('bookCodeGo','Unlock')}</button>
     </div>
     {st==='bad' && (<div role="alert" style={{marginTop:8,fontSize:13*rs,color:'#f0a39a'}}>{ts('bookCodeBad','That code does not match.')}</div>)}
@@ -2153,32 +2153,32 @@ const GuideModal = memo(function GuideModal({pro=false, onRead=null, rdK=0, book
   const topicName = (k)=> k.indexOf('tab')===0 ? stepName(+k.slice(3)) : k==='studio' ? (STUDIO_I18N[lang] || STUDIO_I18N.EN).studio : k==='concept' ? _cap(t('conceptTitle')||'Concept') : k==='book' ? _cap(ts('gcat_book','Book')) : k==='battle' ? 'Battle' : _cap(t('gcat_'+k)!=='gcat_'+k ? t('gcat_'+k) : k);
   const circle = (k, z, iz)=>(<span aria-hidden="true" style={{width:z,height:z,borderRadius:'50%',flexShrink:0,display:'flex',alignItems:'center',justifyContent:'center',background:T(k).g,color:T(k).dk?'#1a1408':'#fff'}}><GuideIco k={T(k).i} z={iz}/></span>);
   const xIco = (z)=>(<svg width={z} height={z} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>);
-  const glass = {borderRadius:'50%',border:'1px solid rgba(255,255,255,.1)',background:'rgba(255,255,255,.08)',color:'#f2eee8',display:'flex',alignItems:'center',justifyContent:'center',padding:0,cursor:'pointer',flexShrink:0};
+  const glass = {borderRadius:'50%',border:'1px solid rgba(255,255,255,.1)',background:'rgba(255,255,255,.08)',color:'#e4d8bf',display:'flex',alignItems:'center',justifyContent:'center',padding:0,cursor:'pointer',flexShrink:0};
   const artBg = (blur)=> art ? (<img src={art} alt="" aria-hidden="true" style={{position:'absolute',left:-40,top:-40,width:'calc(100% + 80px)',height:'calc(100% + 80px)',objectFit:'cover',filter:blur,pointerEvents:'none'}}/>) : null;
   const isArt = story && (story.k==='concept' || story.k==='book' || story.k==='bsum');
 
   // ── the home of the Guide ──
   const featEl = (<>
-      <button type="button" className="pf-g2-feat pf-g2-big" onClick={()=> onTour ? onTour('reel') : open(studio ? 'studio' : 'start', 0, true)} style={{position:'relative',marginTop:16,minHeight:150,flexShrink:0,borderRadius:24,overflow:'hidden',display:'flex',alignItems:'flex-end',gap:12,padding:'16px 16px 16px 18px',border:0,background:'linear-gradient(135deg,#2a1d48,#13101b 60%,#3a2a12)',color:'#f2eee8',textAlign:'left',cursor:'pointer',transition:'transform .12s'}}>
+      <button type="button" className="pf-g2-feat pf-g2-big" onClick={()=> onTour ? onTour('reel') : open(studio ? 'studio' : 'start', 0, true)} style={{position:'relative',marginTop:16,minHeight:150,flexShrink:0,borderRadius:24,overflow:'hidden',display:'flex',alignItems:'flex-end',gap:12,padding:'16px 16px 16px 18px',border:0,background:'linear-gradient(135deg,#2a1d48,#13101b 60%,#3a2a12)',color:'#e4d8bf',textAlign:'left',cursor:'pointer',transition:'transform .12s'}}>
         {onTour ? (<img src={TOUR_POSTER} alt="" aria-hidden="true" style={{position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'cover',filter:'saturate(1.15)',pointerEvents:'none'}}/>) : artBg('blur(2px) brightness(.62) saturate(1.2)')}
         <span aria-hidden="true" style={{position:'absolute',inset:0,background:'linear-gradient(180deg,rgba(7,6,12,0) 10%,rgba(7,6,12,.86))'}}/>
         {onTour && (<span aria-hidden="true" style={{position:'absolute',left:14,top:12,display:'inline-flex',alignItems:'center',gap:6,fontSize:11.5,fontWeight:800,letterSpacing:'.05em',padding:'4px 10px',borderRadius:99,background:'rgba(7,6,12,.5)',border:'1px solid rgba(255,255,255,.18)'}}><i style={{width:7,height:7,borderRadius:'50%',background:'#ff5f6d',boxShadow:'0 0 8px rgba(255,95,109,.8)'}}/>{TW.ui('vid')} · 0:43</span>)}
         <span style={{position:'relative',flex:1,minWidth:0}}>
           <span style={{display:'block',fontSize:21*rs,fontWeight:700,lineHeight:1.15}}>{onTour ? TW.ui('t') : (studio ? U.featS : U.featC)}</span>
-          <span style={{display:'block',marginTop:5,fontSize:13*rs,color:'rgba(242,238,232,.78)'}}>{onTour ? TW.ui('sub') : (studio ? U.featSsub : U.featCsub)}</span>
+          <span style={{display:'block',marginTop:5,fontSize:13*rs,color:'rgba(228,216,191,.78)'}}>{onTour ? TW.ui('sub') : (studio ? U.featSsub : U.featCsub)}</span>
         </span>
         <span aria-hidden="true" style={{position:'relative',width:54,height:54,borderRadius:'50%',flexShrink:0,background:'linear-gradient(135deg,#f0d78a,#c9a84c)',color:'#1a1408',display:'flex',alignItems:'center',justifyContent:'center',boxShadow:'0 8px 24px rgba(201,168,76,.45)'}}><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
       </button>
-      {onTour && (<button type="button" className="pf-g2-row" onClick={()=>open(studio ? 'studio' : 'start', 0, true)} style={{marginTop:10,flexShrink:0,display:'flex',alignItems:'center',justifyContent:'space-between',gap:10,padding:'10px 14px',borderRadius:14,background:'rgba(255,255,255,.04)',border:'1px solid rgba(255,255,255,.07)',color:'rgba(242,238,232,.85)',fontFamily:'inherit',fontSize:13.5*rs,textAlign:'left',cursor:'pointer'}}><span style={{minWidth:0,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{TW.ui('step')}: {studio ? U.featS : U.featC}</span><span aria-hidden="true" style={{color:'rgba(240,199,94,.9)',fontSize:16}}>›</span></button>)}   {/* the 30-second cards, one by one, as before */}
+      {onTour && (<button type="button" className="pf-g2-row" onClick={()=>open(studio ? 'studio' : 'start', 0, true)} style={{marginTop:10,flexShrink:0,display:'flex',alignItems:'center',justifyContent:'space-between',gap:10,padding:'10px 14px',borderRadius:14,background:'rgba(255,255,255,.04)',border:'1px solid rgba(255,255,255,.07)',color:'rgba(228,216,191,.85)',fontFamily:'inherit',fontSize:13.5*rs,textAlign:'left',cursor:'pointer'}}><span style={{minWidth:0,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{TW.ui('step')}: {studio ? U.featS : U.featC}</span><span aria-hidden="true" style={{color:'rgba(240,199,94,.9)',fontSize:16}}>›</span></button>)}   {/* the 30-second cards, one by one, as before */}
   </>);
   const conceptEl = (
-      <button type="button" className="pf-g2-feat" onClick={()=>open('concept', 0)} style={{flexShrink:0,minHeight:72,borderRadius:20,display:'flex',alignItems:'center',gap:14,padding:'12px 18px',background:'linear-gradient(120deg,rgba(140,92,255,.22),rgba(240,192,64,.10))',border:'1px solid rgba(205,178,255,.25)',color:'#f2eee8',textAlign:'left',cursor:'pointer',transition:'transform .12s'}}>
+      <button type="button" className="pf-g2-feat" onClick={()=>open('concept', 0)} style={{flexShrink:0,minHeight:72,borderRadius:20,display:'flex',alignItems:'center',gap:14,padding:'12px 18px',background:'linear-gradient(120deg,rgba(140,92,255,.22),rgba(240,192,64,.10))',border:'1px solid rgba(205,178,255,.25)',color:'#e4d8bf',textAlign:'left',cursor:'pointer',transition:'transform .12s'}}>
         <span aria-hidden="true" style={{fontFamily:"'Cormorant Garamond',Georgia,serif",fontSize:40,lineHeight:1,color:'#f0d78a',width:34,textAlign:'center'}}>φ</span>
         <span style={{flex:1,minWidth:0}}>
           <span style={{display:'block',fontSize:16*rs,fontWeight:700}}>{topicName('concept')}</span>
-          <span style={{display:'block',marginTop:2,fontSize:13*rs,color:'rgba(242,238,232,.62)'}}>{U.conceptSub}</span>
+          <span style={{display:'block',marginTop:2,fontSize:13*rs,color:'rgba(228,216,191,.62)'}}>{U.conceptSub}</span>
         </span>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{color:'rgba(242,238,232,.4)'}}><path d="M9 6l6 6-6 6"/></svg>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{color:'rgba(228,216,191,.4)'}}><path d="M9 6l6 6-6 6"/></svg>
       </button>
   );
   const hub = (
@@ -2188,39 +2188,39 @@ const GuideModal = memo(function GuideModal({pro=false, onRead=null, rdK=0, book
         <div id="paintiano-guide-title" style={{fontSize:17*rs,fontWeight:700}}>{_cap(t('guideTitle')||'Guide')}</div>
         <span style={{width:40}} aria-hidden="true"/>
       </div>
-      <label style={{marginTop:16,height:44,flexShrink:0,borderRadius:22,background:'rgba(255,255,255,.08)',border:'1px solid '+(focusedInput==='guide'?'rgba(240,215,138,.6)':'rgba(255,255,255,.1)'),display:'flex',alignItems:'center',gap:10,padding:'0 14px 0 16px',color:'rgba(242,238,232,.62)'}}>
+      <label style={{marginTop:16,height:44,flexShrink:0,borderRadius:22,background:'rgba(255,255,255,.08)',border:'1px solid '+(focusedInput==='guide'?'rgba(240,215,138,.6)':'rgba(255,255,255,.1)'),display:'flex',alignItems:'center',gap:10,padding:'0 14px 0 16px',color:'rgba(228,216,191,.62)'}}>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
         <input type="search" className="pf-g2-search" value={guideQuery} onChange={e=>setGuideQuery(e.target.value)}
           onFocus={()=>{ inputFocus.current=true; setFocusedInput('guide'); }} onBlur={()=>{ inputFocus.current=false; setFocusedInput(null); }}
           placeholder={U.search} aria-label={U.search} autoCapitalize="off" autoComplete="off" spellCheck={false} inputMode="search" enterKeyHint="search"
-          style={{flex:1,minWidth:0,height:'100%',background:'none',border:0,outline:'none',color:'#f2eee8',fontSize:16,fontFamily:'inherit',WebkitAppearance:'none'}}/>
+          style={{flex:1,minWidth:0,height:'100%',background:'none',border:0,outline:'none',color:'#e4d8bf',fontSize:16,fontFamily:'inherit',WebkitAppearance:'none'}}/>
         {q && (<button type="button" onClick={()=>setGuideQuery('')} aria-label="clear" style={{...glass,width:26,height:26,background:'rgba(255,255,255,.12)'}}>{xIco(12)}</button>)}
       </label>
       {q ? (
         <div style={{marginTop:12,display:'flex',flexDirection:'column'}}>
-          {hits.length===0 && (<div style={{padding:'40px 8px',textAlign:'center',color:'rgba(242,238,232,.5)',fontSize:15*rs}}>{t('noMatches')||'no matches'}</div>)}
+          {hits.length===0 && (<div style={{padding:'40px 8px',textAlign:'center',color:'rgba(228,216,191,.5)',fontSize:15*rs}}>{t('noMatches')||'no matches'}</div>)}
           {hits.map((c)=>(
-            <button key={c.id} type="button" className="pf-g2-row" onClick={()=>openCard(c)} style={{display:'flex',alignItems:'center',gap:14,padding:'11px 4px',background:'none',border:0,borderTop:'1px solid rgba(242,238,232,.07)',color:'#f2eee8',textAlign:'left',cursor:'pointer',transition:'transform .12s'}}>
+            <button key={c.id} type="button" className="pf-g2-row" onClick={()=>openCard(c)} style={{display:'flex',alignItems:'center',gap:14,padding:'11px 4px',background:'none',border:0,borderTop:'1px solid rgba(228,216,191,.07)',color:'#e4d8bf',textAlign:'left',cursor:'pointer',transition:'transform .12s'}}>
               {circle(tk(c), 40, 18)}
               <span style={{flex:1,minWidth:0}}>
                 <span style={{display:'block',fontSize:15*rs,fontWeight:700}}>{pfIcons(c.title)}</span>
-                <span style={{display:'block',marginTop:2,fontSize:13*rs,lineHeight:1.35,color:'rgba(242,238,232,.6)',whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'}}>{c.body}</span>
+                <span style={{display:'block',marginTop:2,fontSize:13*rs,lineHeight:1.35,color:'rgba(228,216,191,.6)',whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'}}>{c.body}</span>
               </span>
             </button>))}
         </div>
       ) : studio ? (<>
         <div role="tablist" aria-label={_cap(t('guideTitle')||'Guide')} className="pf-g2-tabs" style={{marginTop:14,flexShrink:0,display:'flex',gap:2,padding:4,borderRadius:16,background:'rgba(255,255,255,.06)',border:'1px solid rgba(255,255,255,.08)'}}>
           {[0,1,2,3].map(n=>{ const on=gTab===n, done=n<step; return (
-            <button key={n} type="button" role="tab" aria-selected={on} onClick={()=>setGTab(n)} style={{flex:'1 1 auto',minWidth:0,height:38,border:0,borderRadius:12,padding:'0 7px',fontSize:13*Math.min(rs,1.15),fontWeight:700,cursor:'pointer',whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis',background:on?'linear-gradient(135deg,#f0d78a,#c9a84c)':'none',color:on?'#1a1408':(done?'#e2c477':'rgba(242,238,232,.72)')}}>{stepName(n)}{done ? ' ✓' : ''}</button>); })}
+            <button key={n} type="button" role="tab" aria-selected={on} onClick={()=>setGTab(n)} style={{flex:'1 1 auto',minWidth:0,height:38,border:0,borderRadius:12,padding:'0 7px',fontSize:13*Math.min(rs,1.15),fontWeight:700,cursor:'pointer',whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis',background:on?'linear-gradient(135deg,#f0d78a,#c9a84c)':'none',color:on?'#1a1408':(done?'#e2c477':'rgba(228,216,191,.72)')}}>{stepName(n)}{done ? ' ✓' : ''}</button>); })}
         </div>
         {gTab===0 && featEl}
         <div key={'gt'+gTab} className="pf-g2-in" style={{marginTop:14,display:'grid',gridTemplateColumns:'1fr 1fr',gap:9,flexShrink:0}}>
           {/* the step's cards as tiles: two to a line, `wide` ones across, `thin` ones a slim line — each wears a painting Paintiano made (GUIDE_TILE_ART) */}
           {GUIDE_STEPS[gTab].rows.map((ids)=>{ const g=GUIDE_STEPS[gTab], id=ids[0], c=byId[id]; if(!c) return null; const r=SU.r[id] || SE.r[id], k=tk(c), ttl=pfIcons(r ? r[0] : c.title), ln=pfIcons(r ? r[1] : c.body);
             if((g.thin||[]).indexOf(id)>=0) return (
-              <button key={id} type="button" className="pf-g2-row" onClick={()=>openCard(c)} style={{gridColumn:'span 2',display:'flex',alignItems:'center',gap:12,padding:'9px 12px',borderRadius:16,background:'rgba(255,255,255,.045)',border:'1px solid rgba(255,255,255,.07)',color:'#f2eee8',textAlign:'left',cursor:'pointer',transition:'transform .12s'}}>
+              <button key={id} type="button" className="pf-g2-row" onClick={()=>openCard(c)} style={{gridColumn:'span 2',display:'flex',alignItems:'center',gap:12,padding:'9px 12px',borderRadius:16,background:'rgba(255,255,255,.045)',border:'1px solid rgba(255,255,255,.07)',color:'#e4d8bf',textAlign:'left',cursor:'pointer',transition:'transform .12s'}}>
                 <span aria-hidden="true" style={{width:34,height:34,borderRadius:11,flexShrink:0,display:'flex',alignItems:'center',justifyContent:'center',background:T(k).g,color:T(k).dk?'#1a1408':'#fff',fontSize:17,lineHeight:1}}>{pfIcons(c.glyph)}</span>
-                <span style={{flex:1,minWidth:0,fontSize:14.5*rs,lineHeight:1.3}}><b style={{color:'#e2c477',fontWeight:700}}>{ttl}</b><span style={{color:'rgba(242,238,232,.72)'}}>{'\u2003'}{ln}</span></span>
+                <span style={{flex:1,minWidth:0,fontSize:14.5*rs,lineHeight:1.3}}><b style={{color:'#e2c477',fontWeight:700}}>{ttl}</b><span style={{color:'rgba(228,216,191,.72)'}}>{'\u2003'}{ln}</span></span>
               </button>);
             const wide=(g.wide||[]).indexOf(id)>=0, a=GUIDE_TILE_ART[id], fill={position:'absolute',inset:0,width:'100%',height:'100%'};
             const art = Array.isArray(a) ? (<span aria-hidden="true" style={{...fill,display:'flex'}}>{a.map((x,i)=>(<img key={i} src={'/guide/'+x+'.webp'} alt="" loading="lazy" style={{flex:1,minWidth:0,height:'100%',objectFit:'cover'}}/>))}</span>)
@@ -2231,31 +2231,31 @@ const GuideModal = memo(function GuideModal({pro=false, onRead=null, rdK=0, book
                   <svg viewBox="0 0 100 100" preserveAspectRatio="none" style={{position:'absolute',inset:0,width:'100%',height:'100%'}}><path d="M8 12H54M8 30H54M8 48H54" stroke="#fff" strokeWidth="1.6" strokeDasharray="2 3" fill="none" opacity=".9"/></svg></span>)
               : a ? (<img aria-hidden="true" src={'/guide/'+a+'.webp'} alt="" loading="lazy" style={{...fill,objectFit:'cover'}}/>) : null;
             return (
-              <button key={id} type="button" className="pf-g2-row" onClick={()=>openCard(c)} style={{position:'relative',gridColumn:wide?'span 2':'auto',height:Math.round((wide?116:136)*Math.max(1,rs)),borderRadius:22,overflow:'hidden',border:0,padding:0,background:T(k).g,color:'#f2eee8',textAlign:'left',cursor:'pointer',transition:'transform .12s',isolation:'isolate'}}>
+              <button key={id} type="button" className="pf-g2-row" onClick={()=>openCard(c)} style={{position:'relative',gridColumn:wide?'span 2':'auto',height:Math.round((wide?116:136)*Math.max(1,rs)),borderRadius:22,overflow:'hidden',border:0,padding:0,background:T(k).g,color:'#e4d8bf',textAlign:'left',cursor:'pointer',transition:'transform .12s',isolation:'isolate'}}>
                 {art}
                 <span aria-hidden="true" style={{position:'absolute',inset:0,background:'linear-gradient(180deg,rgba(7,6,12,0) 30%,rgba(7,6,12,.88))'}}/>
                 <span aria-hidden="true" style={{position:'absolute',top:10,left:10,height:28,minWidth:28,padding:'0 7px',borderRadius:10,background:'rgba(7,6,12,.45)',border:'1px solid rgba(255,255,255,.18)',display:'flex',alignItems:'center',justifyContent:'center',fontSize:13,fontWeight:700,color:'#f0d78a',lineHeight:1}}>{pfIcons(c.glyph)}</span>
                 <span style={{position:'absolute',left:13,right:12,bottom:11}}>
                   <b style={{display:'block',fontSize:18*rs,fontWeight:800,letterSpacing:'-.01em',lineHeight:1.1,textShadow:'0 1px 6px rgba(0,0,0,.45)'}}>{ttl}</b>
-                  <span style={{display:'block',marginTop:3,fontSize:12.5*rs,lineHeight:1.25,color:'rgba(242,238,232,.82)'}}>{ln}</span>
+                  <span style={{display:'block',marginTop:3,fontSize:12.5*rs,lineHeight:1.25,color:'rgba(228,216,191,.82)'}}>{ln}</span>
                 </span>
               </button>); })}
           {(()=>{ const g=GUIDE_STEPS[gTab];
             if(g.plus){ const ps=g.plus.filter(id=>byId[id]); if(!ps.length) return null; return (
               <div className="pf-g2-mini" style={{gridColumn:'span 2',marginTop:2,display:'grid',gridTemplateColumns:'repeat(3,minmax(0,1fr))',gap:7}}>{ps.map((id)=>{ const c=byId[id], sh=shotOf(c); return (   /* the rest of the step: small tiles, each wearing its own real screen */
-                <button key={id} type="button" className="pf-g2-row" onClick={()=>openCard(c)} style={{position:'relative',height:Math.round(80*Math.max(1,rs)),borderRadius:16,overflow:'hidden',border:'1px solid rgba(255,255,255,.08)',padding:0,background:'rgba(255,255,255,.06)',color:'#f2eee8',cursor:'pointer',textAlign:'left',fontFamily:'inherit'}}>
+                <button key={id} type="button" className="pf-g2-row" onClick={()=>openCard(c)} style={{position:'relative',height:Math.round(80*Math.max(1,rs)),borderRadius:16,overflow:'hidden',border:'1px solid rgba(255,255,255,.08)',padding:0,background:'rgba(255,255,255,.06)',color:'#e4d8bf',cursor:'pointer',textAlign:'left',fontFamily:'inherit'}}>
                   {sh && (<img aria-hidden="true" src={sh.src} alt="" loading="lazy" style={{position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'cover',objectPosition:'center '+(sh.r ? Math.round((sh.r[1]+sh.r[3]/2)/(sh.h||844)*100) : (/\/menu\./.test(sh.src) ? 68 : 32))+'%'}}/>)}
                   <span aria-hidden="true" style={{position:'absolute',inset:0,background:'linear-gradient(180deg,rgba(7,6,12,.05) 18%,rgba(7,6,12,.86))'}}/>
                   <b style={{position:'absolute',left:9,right:7,bottom:7,fontSize:12.5*rs,fontWeight:700,lineHeight:1.15,textShadow:'0 1px 5px rgba(0,0,0,.65)'}}>{(SU.p && SU.p[id]) || pfIcons(c.title)}</b>
                 </button>); })}</div>); }
             const nx=(SU.nx && SU.nx[gTab]) || SE.nx[gTab]; if(!nx || g.nx==null) return null; const [n0,n1]=nx.split('{s}'); return (
-              <div style={{gridColumn:'span 2',marginTop:4,textAlign:'center',fontSize:13*rs,lineHeight:1.55,color:'rgba(242,238,232,.6)'}}>{n0}<button type="button" onClick={()=>setGTab(g.nx)} style={{background:'none',border:0,padding:0,color:'#e2c477',fontWeight:700,fontSize:'inherit',cursor:'pointer'}}>{stepName(g.nx)}</button>{n1}</div>); })()}
+              <div style={{gridColumn:'span 2',marginTop:4,textAlign:'center',fontSize:13*rs,lineHeight:1.55,color:'rgba(228,216,191,.6)'}}>{n0}<button type="button" onClick={()=>setGTab(g.nx)} style={{background:'none',border:0,padding:0,color:'#e2c477',fontWeight:700,fontSize:'inherit',cursor:'pointer'}}>{stepName(g.nx)}</button>{n1}</div>); })()}
         </div>
         <div style={{flex:1,minHeight:20}}/>
-        {(()=>{ const X=SU.x || SE.x, row=(ic, tx, gold, fn)=>(<button type="button" className="pf-g2-row" onClick={fn} style={{display:'flex',alignItems:'center',gap:13,padding:'10px 14px',borderRadius:16,background:gold?'linear-gradient(120deg,rgba(240,215,138,.16),rgba(240,215,138,.05))':'rgba(255,255,255,.045)',border:'1px solid '+(gold?'rgba(226,196,119,.45)':'rgba(255,255,255,.08)'),color:'#f2eee8',textAlign:'left',cursor:'pointer',transition:'transform .12s'}}>
-            <span aria-hidden="true" style={{width:36,height:36,borderRadius:11,flexShrink:0,display:'flex',alignItems:'center',justifyContent:'center',background:gold?'linear-gradient(135deg,#f0d78a,#c9a84c)':'rgba(255,255,255,.1)',color:gold?'#1a1408':'#f2eee8',fontSize:17,fontWeight:700}}>{ic}</span>
-            <span style={{flex:1,minWidth:0}}><b style={{display:'block',fontSize:14.5*rs}}>{tx[0]}</b><span style={{fontSize:12.5*rs,color:'rgba(242,238,232,.6)'}}>{tx[1]}</span></span>
-            <span aria-hidden="true" style={{color:'rgba(242,238,232,.4)'}}>›</span></button>);
+        {(()=>{ const X=SU.x || SE.x, row=(ic, tx, gold, fn)=>(<button type="button" className="pf-g2-row" onClick={fn} style={{display:'flex',alignItems:'center',gap:13,padding:'10px 14px',borderRadius:16,background:gold?'linear-gradient(120deg,rgba(240,215,138,.16),rgba(240,215,138,.05))':'rgba(255,255,255,.045)',border:'1px solid '+(gold?'rgba(226,196,119,.45)':'rgba(255,255,255,.08)'),color:'#e4d8bf',textAlign:'left',cursor:'pointer',transition:'transform .12s'}}>
+            <span aria-hidden="true" style={{width:36,height:36,borderRadius:11,flexShrink:0,display:'flex',alignItems:'center',justifyContent:'center',background:gold?'linear-gradient(135deg,#f0d78a,#c9a84c)':'rgba(255,255,255,.1)',color:gold?'#1a1408':'#e4d8bf',fontSize:17,fontWeight:700}}>{ic}</span>
+            <span style={{flex:1,minWidth:0}}><b style={{display:'block',fontSize:14.5*rs}}>{tx[0]}</b><span style={{fontSize:12.5*rs,color:'rgba(228,216,191,.6)'}}>{tx[1]}</span></span>
+            <span aria-hidden="true" style={{color:'rgba(228,216,191,.4)'}}>›</span></button>);
           return (<div style={{display:'flex',flexDirection:'column',gap:8,marginBottom:12,flexShrink:0}}>
             {onReplay && row('↺', X.rp, false, ()=>onReplay())}
             {onAll && step<3 && row('✦', X.all, true, ()=>{ onAll(); setGTab(3); })}
@@ -2265,7 +2265,7 @@ const GuideModal = memo(function GuideModal({pro=false, onRead=null, rdK=0, book
         {featEl}
         <div className="pf-g2-grid" style={{display:'grid',gridTemplateColumns:'repeat(4,1fr)',rowGap:18,marginTop:22,flexShrink:0}}>
           {((studio && all.some(c=>c.id==='battle')) ? GUIDE_HUB_ST : GUIDE_HUB).map((k)=>(
-            <button key={k} type="button" className="pf-g2-tp" onClick={()=>open(k, 0)} style={{display:'flex',flexDirection:'column',alignItems:'center',gap:8,background:'none',border:0,padding:0,color:'rgba(242,238,232,.92)',fontSize:12.5*rs,fontWeight:600,cursor:'pointer',minWidth:0,transition:'transform .12s'}}>
+            <button key={k} type="button" className="pf-g2-tp" onClick={()=>open(k, 0)} style={{display:'flex',flexDirection:'column',alignItems:'center',gap:8,background:'none',border:0,padding:0,color:'rgba(228,216,191,.92)',fontSize:12.5*rs,fontWeight:600,cursor:'pointer',minWidth:0,transition:'transform .12s'}}>
               {circle(k, 60, 24)}<span style={{maxWidth:'100%',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{topicName(k)}</span>
             </button>))}
         </div>
@@ -2300,16 +2300,16 @@ const GuideModal = memo(function GuideModal({pro=false, onRead=null, rdK=0, book
     </div>); };
   const tourView = (c)=> stageView(c.tour, (<>
     <div style={{fontSize:18*rs,fontWeight:800,lineHeight:1.2,letterSpacing:'-.01em'}}>{pfIcons(c.title)}</div>
-    <div style={{marginTop:4,fontSize:14.5*rs,lineHeight:1.38,color:'rgba(242,238,232,.8)'}}>{pfIcons(c.body)}</div></>));
+    <div style={{marginTop:4,fontSize:14.5*rs,lineHeight:1.38,color:'rgba(228,216,191,.8)'}}>{pfIcons(c.body)}</div></>));
   // a card that wears its screen: its name and line in the card, ▶ Show me (a tour) and More (the full text) under them
   const cardShotView = (c)=>{ const tr = GUIDE_TOURS[c.id] && tourOf(c.id);
     return stageView(shotOf(c), (<>
       <div style={{fontSize:24*rs,fontWeight:800,lineHeight:1.12,letterSpacing:'-.015em'}}>{pfIcons(c.title)}</div>
-      <div style={{marginTop:6,fontSize:15.5*rs,lineHeight:1.4,color:'rgba(242,238,232,.82)'}}>{pfIcons(c.body)}</div>
+      <div style={{marginTop:6,fontSize:15.5*rs,lineHeight:1.4,color:'rgba(228,216,191,.82)'}}>{pfIcons(c.body)}</div>
       {(tr || c.more || c.link) && (<div style={{marginTop:12,display:'flex',alignItems:'center',gap:14,flexWrap:'wrap'}}>
         {tr && (<button type="button" onClick={(e)=>{ e.stopPropagation(); setSheet(false); setStory({k:'tour:'+c.id, i:0, back:{k:story.k, i:story.i}}); }} style={{height:40,padding:'0 18px',borderRadius:20,border:0,background:'linear-gradient(135deg,#f0d78a,#c9a84c)',color:'#1a1408',display:'inline-flex',alignItems:'center',gap:7,fontSize:14*rs,fontWeight:700,cursor:'pointer'}}>
           <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>{(GUIDE_TOUR_I18N[lang]||GUIDE_TOUR_I18N.EN).go}</button>)}
-        {(c.more || c.link) && (<button type="button" onClick={(e)=>{ e.stopPropagation(); if(c.link){ const _one=_linkSheet(c); if(_one){ setSheet(_one); return; } setSheet(false); setStory({k:'lnk:'+c.link.join(','), i:0, back:{k:story.k, i:story.i}}); } else setSheet(true); }} style={{height:40,padding:'0 4px',border:0,background:'none',color:'rgba(242,238,232,.72)',display:'inline-flex',alignItems:'center',gap:6,fontSize:14*rs,fontWeight:600,cursor:'pointer'}}>
+        {(c.more || c.link) && (<button type="button" onClick={(e)=>{ e.stopPropagation(); if(c.link){ const _one=_linkSheet(c); if(_one){ setSheet(_one); return; } setSheet(false); setStory({k:'lnk:'+c.link.join(','), i:0, back:{k:story.k, i:story.i}}); } else setSheet(true); }} style={{height:40,padding:'0 4px',border:0,background:'none',color:'rgba(228,216,191,.72)',display:'inline-flex',alignItems:'center',gap:6,fontSize:14*rs,fontWeight:600,cursor:'pointer'}}>
           {(t('guideMore')&&t('guideMore')!=='guideMore')?t('guideMore'):'More'}
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>)}
       </div>)}</>)); };
@@ -2319,13 +2319,13 @@ const GuideModal = memo(function GuideModal({pro=false, onRead=null, rdK=0, book
       {isArt && (<span aria-hidden="true" style={{position:'absolute',inset:0,background:'radial-gradient(120% 70% at 50% 35%,rgba(7,6,12,0),rgba(7,6,12,.7) 70%,rgba(7,6,12,.95))'}}/>)}
       <div aria-hidden="true" style={{position:'absolute',top:top+'10px)',left:12,right:12,display:'flex',gap:4,zIndex:3}}>
         {cards.map((_,i)=> (story.auto && i===story.i)
-          ? (<span key={i+'a'} style={{flex:1,height:3,borderRadius:2,background:'rgba(242,238,232,.22)',overflow:'hidden'}}><span ref={autoFillRef} style={{display:'block',height:'100%',width:'0%',borderRadius:2,background:'rgba(242,238,232,.92)'}}/></span>)
-          : (<span key={i} style={{flex:1,height:3,borderRadius:2,background:i<=story.i?'rgba(242,238,232,.92)':'rgba(242,238,232,.22)',transition:'background .2s'}}/>))}
+          ? (<span key={i+'a'} style={{flex:1,height:3,borderRadius:2,background:'rgba(228,216,191,.22)',overflow:'hidden'}}><span ref={autoFillRef} style={{display:'block',height:'100%',width:'0%',borderRadius:2,background:'rgba(228,216,191,.92)'}}/></span>)
+          : (<span key={i} style={{flex:1,height:3,borderRadius:2,background:i<=story.i?'rgba(228,216,191,.92)':'rgba(228,216,191,.22)',transition:'background .2s'}}/>))}
       </div>
       <div style={{position:'absolute',top:top+'24px)',left:14,right:14,display:'flex',alignItems:'center',justifyContent:'space-between',zIndex:3}}>
         <div style={{display:'flex',alignItems:'center',gap:9,fontSize:14.5*rs,fontWeight:700}}>
           {circle(story.k==='bsum' ? 'book' : kTop(story.k), 30, 14)}{story.k.indexOf('tour:')===0 ? pfIcons((byId[story.k.slice(5)]||{}).title||'') : topicName(story.k==='bsum' ? 'book' : kTop(story.k))}
-          {cards.length>1 && (<span style={{fontWeight:500,fontSize:13*rs,color:'rgba(242,238,232,.62)',fontVariantNumeric:'tabular-nums'}}>{(story.i+1)+' / '+cards.length}</span>)}
+          {cards.length>1 && (<span style={{fontWeight:500,fontSize:13*rs,color:'rgba(228,216,191,.62)',fontVariantNumeric:'tabular-nums'}}>{(story.i+1)+' / '+cards.length}</span>)}
         </div>
         <button type="button" onClick={(e)=>{ e.stopPropagation(); closeStory(); }} aria-label="close" style={{...glass,width:36,height:36}}>{xIco(15)}</button>
       </div>
@@ -2334,28 +2334,28 @@ const GuideModal = memo(function GuideModal({pro=false, onRead=null, rdK=0, book
           {card.sum && (<div style={{maxHeight:'100%',overflowY:'auto',width:'100%',maxWidth:420}}>
             {card.quote ? (<>
               <div style={{fontFamily:"'Cormorant Garamond',Georgia,serif",fontStyle:'italic',fontWeight:600,fontSize:33*Math.min(rs,1.2),lineHeight:1.2,color:'#f0d78a',textWrap:'balance'}}>{card.quote[0]}<br/>{card.quote[1]}</div>
-              <div style={{marginTop:26,fontSize:14.5*rs,lineHeight:1.5,color:'rgba(242,238,232,.72)',textWrap:'balance'}}>{card.foot}</div>
+              <div style={{marginTop:26,fontSize:14.5*rs,lineHeight:1.5,color:'rgba(228,216,191,.72)',textWrap:'balance'}}>{card.foot}</div>
             </>) : (<>
               {card.brand ? (<><div style={{fontWeight:700,fontSize:13*rs,letterSpacing:'.2em',color:'#f0d78a'}}>PAINTIANO</div>
-                <div style={{marginTop:6,fontFamily:"'Cormorant Garamond',Georgia,serif",fontStyle:'italic',fontWeight:600,fontSize:27*Math.min(rs,1.2),lineHeight:1.15,color:'#f2eee8',textWrap:'balance'}}>{card.brand}</div></>)
+                <div style={{marginTop:6,fontFamily:"'Cormorant Garamond',Georgia,serif",fontStyle:'italic',fontWeight:600,fontSize:27*Math.min(rs,1.2),lineHeight:1.15,color:'#e4d8bf',textWrap:'balance'}}>{card.brand}</div></>)
                 : (<div style={{fontFamily:"'Cormorant Garamond',Georgia,serif",fontWeight:600,fontSize:31*Math.min(rs,1.2),lineHeight:1.1,color:'#f0d78a',textWrap:'balance'}}>{card.title}</div>)}
-              <div style={{marginTop:17,fontSize:15.5*rs,lineHeight:1.5,color:'rgba(242,238,232,.88)',textAlign:'left'}}>{card.body}</div>
+              <div style={{marginTop:17,fontSize:15.5*rs,lineHeight:1.5,color:'rgba(228,216,191,.88)',textAlign:'left'}}>{card.body}</div>
             </>)}
           </div>)}
           {!card.sum && (card.id==='book' ? circle('book', 104, 44) : (<div aria-hidden="true" style={{fontFamily:"'Cormorant Garamond',Georgia,serif",fontSize:104*Math.min(rs,1.2),lineHeight:1,color:'#f0d78a',textShadow:'0 6px 40px rgba(240,192,64,.35)'}}>{card.glyph}</div>))}
-          {!card.sum && (<div style={{marginTop:16,fontFamily:"'Cormorant Garamond',Georgia,serif",fontWeight:600,fontSize:(card.id==='book'?29:34)*rs,lineHeight:1.08,textWrap:'balance',color:'#f2eee8'}}>{card.title}</div>)}
+          {!card.sum && (<div style={{marginTop:16,fontFamily:"'Cormorant Garamond',Georgia,serif",fontWeight:600,fontSize:(card.id==='book'?29:34)*rs,lineHeight:1.08,textWrap:'balance',color:'#e4d8bf'}}>{card.title}</div>)}
           {!card.sum && (<div style={{marginTop:16,display:'flex',flexDirection:'column',gap:9,maxWidth:340}}>
-            {_gSentences(card.body).map((ln,i)=>(<div key={i} className="pf-g2-ln" style={{animationDelay:(140+i*90)+'ms',fontSize:16.5*rs,lineHeight:1.42,color:'rgba(242,238,232,.86)',textWrap:'balance'}}>{ln}</div>))}
+            {_gSentences(card.body).map((ln,i)=>(<div key={i} className="pf-g2-ln" style={{animationDelay:(140+i*90)+'ms',fontSize:16.5*rs,lineHeight:1.42,color:'rgba(228,216,191,.86)',textWrap:'balance'}}>{ln}</div>))}
           </div>)}
           {card.book && (pro || bookOwn) && (()=>{ const _bp=_pfBookPos(BOOK_LANGS.indexOf(lang)>=0 ? lang : 'EN'); void rdK; return (<>
             <button type="button" onClick={(e)=>{ e.stopPropagation(); onRead && onRead(); }} style={{marginTop:22,height:48,padding:'0 24px',borderRadius:24,border:0,cursor:'pointer',fontFamily:'inherit',background:'linear-gradient(135deg,#f0d78a,#c9a84c)',color:'#1a1408',display:'inline-flex',alignItems:'center',gap:10,fontSize:15*rs,fontWeight:700,textDecoration:'none',boxShadow:'0 10px 28px rgba(201,168,76,.4)'}}><GuideIco k="book" z={18}/>{_bp ? ts('bookCont','Continue reading') : ts('bookRead','Read the book')}</button>
-            {_bp && (<div style={{marginTop:10,fontSize:13*rs,color:'rgba(242,238,232,.7)'}}>{_bp.t}{' \u00b7 '}{(_bp.p|0)+' %'}</div>)}
+            {_bp && (<div style={{marginTop:10,fontSize:13*rs,color:'rgba(228,216,191,.7)'}}>{_bp.t}{' \u00b7 '}{(_bp.p|0)+' %'}</div>)}
             <button type="button" onClick={(e)=>{ e.stopPropagation(); open('bsum', 0); }} style={{marginTop:12,height:44,padding:'0 24px',borderRadius:24,border:'1px solid rgba(240,215,138,.5)',cursor:'pointer',fontFamily:'inherit',background:'none',color:'#f0d78a',display:'inline-flex',alignItems:'center',gap:10,fontSize:15*rs,fontWeight:600,textDecoration:'none',boxShadow:'none'}}><GuideIco k="book" z={18}/>{ts('bookExcerptCta','Book summary')}</button>
           </>); })()}
           {card.book && !(pro || bookOwn) && (<>
             <button type="button" onClick={(e)=>{ e.stopPropagation(); open('bsum', 0); }} style={{marginTop:22,height:48,padding:'0 24px',borderRadius:24,border:0,cursor:'pointer',fontFamily:'inherit',background:'linear-gradient(135deg,#f0d78a,#c9a84c)',color:'#1a1408',display:'inline-flex',alignItems:'center',gap:10,fontSize:15*rs,fontWeight:700,textDecoration:'none',boxShadow:'0 10px 28px rgba(201,168,76,.4)'}}><GuideIco k="book" z={18}/>{ts('bookExcerptCta','Book summary')}</button>
             {!PF_STORE && (<button type="button" onClick={(e)=>{ e.stopPropagation(); pfBookBuy(); }} style={{marginTop:12,height:44,padding:'0 24px',borderRadius:24,border:'1px solid rgba(240,215,138,.5)',cursor:'pointer',fontFamily:'inherit',background:'none',color:'#f0d78a',display:'inline-flex',alignItems:'center',gap:10,fontSize:15*rs,fontWeight:600,textDecoration:'none',boxShadow:'none'}}><GuideIco k="book" z={18}/>{String(ts('bookBuy','Buy the book \u00b7 {p}')).replace('{p}', PRO_CFG.displayPriceBook)}</button>)}
-            <div style={{marginTop:16,maxWidth:320,fontSize:13.5*rs,lineHeight:1.45,color:'rgba(242,238,232,.74)',textWrap:'balance'}}>{PF_STORE ? (<><span style={{color:'#f0d78a',fontWeight:700,letterSpacing:'.12em'}}>{'\u2726 PRO'}</span><br/>{ts('bookProLine','')}</>) : (<>{ts('bookBuyNote','')}<br/><span style={{color:'#f0d78a',fontWeight:700,letterSpacing:'.12em'}}>{'\u2726 PRO'}</span>{' '}{ts('bookInPro','')}</>)}</div>
+            <div style={{marginTop:16,maxWidth:320,fontSize:13.5*rs,lineHeight:1.45,color:'rgba(228,216,191,.74)',textWrap:'balance'}}>{PF_STORE ? (<><span style={{color:'#f0d78a',fontWeight:700,letterSpacing:'.12em'}}>{'\u2726 PRO'}</span><br/>{ts('bookProLine','')}</>) : (<>{ts('bookBuyNote','')}<br/><span style={{color:'#f0d78a',fontWeight:700,letterSpacing:'.12em'}}>{'\u2726 PRO'}</span>{' '}{ts('bookInPro','')}</>)}</div>
             {/* the iPhone app has no book code: Apple lets a code open only what can also be bought inside the app, and there the book comes with Pro */}
             {!PF_IOS && (<BookCodeBox ts={ts} rs={rs} open0={bookAsk} onOk={onBookCode}/>)}
           </>)}
@@ -2369,10 +2369,10 @@ const GuideModal = memo(function GuideModal({pro=false, onRead=null, rdK=0, book
               : (<span aria-hidden="true" style={{width:132,height:132,borderRadius:'50%',display:'flex',alignItems:'center',justifyContent:'center',background:T(tk(card)).g,boxShadow:'0 18px 60px rgba(0,0,0,.45)',fontSize:54,lineHeight:1,color:T(tk(card)).dk?'#1a1408':'#fff'}}>{pfIcons(card.glyph)}</span>)}
           </div>
           <div style={{fontSize:27*rs,fontWeight:700,lineHeight:1.12,textWrap:'balance'}}>{pfIcons(card.title)}</div>
-          <div style={{marginTop:10,fontSize:16*rs,lineHeight:1.45,color:'rgba(242,238,232,.8)',maxWidth:340,textWrap:'balance'}}>{pfIcons(card.body)}</div>
+          <div style={{marginTop:10,fontSize:16*rs,lineHeight:1.45,color:'rgba(228,216,191,.8)',maxWidth:340,textWrap:'balance'}}>{pfIcons(card.body)}</div>
           {(!card.tour && GUIDE_TOURS[card.id] && tourOf(card.id)) ? (<button type="button" onClick={(e)=>{ e.stopPropagation(); setSheet(false); setStory({k:'tour:'+card.id, i:0, back:{k:story.k, i:story.i}}); }} style={{marginTop:20,height:44,padding:'0 22px',borderRadius:22,border:0,background:'linear-gradient(135deg,#f0d78a,#c9a84c)',color:'#1a1408',display:'inline-flex',alignItems:'center',gap:8,fontSize:14.5*rs,fontWeight:700,cursor:'pointer'}}>
             <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>{(GUIDE_TOUR_I18N[lang]||GUIDE_TOUR_I18N.EN).go}
-          </button>) : (card.more || card.link) && (<button type="button" onClick={(e)=>{ e.stopPropagation(); if(card.link){ const _one=_linkSheet(card); if(_one){ setSheet(_one); return; } setSheet(false); setStory({k:'lnk:'+card.link.join(','), i:0, back:{k:story.k, i:story.i}}); } else setSheet(true); }} style={{marginTop:20,height:40,padding:'0 20px',borderRadius:20,background:'rgba(255,255,255,.08)',border:'1px solid rgba(255,255,255,.1)',color:'#f2eee8',display:'inline-flex',alignItems:'center',gap:8,fontSize:14*rs,fontWeight:600,cursor:'pointer'}}>
+          </button>) : (card.more || card.link) && (<button type="button" onClick={(e)=>{ e.stopPropagation(); if(card.link){ const _one=_linkSheet(card); if(_one){ setSheet(_one); return; } setSheet(false); setStory({k:'lnk:'+card.link.join(','), i:0, back:{k:story.k, i:story.i}}); } else setSheet(true); }} style={{marginTop:20,height:40,padding:'0 20px',borderRadius:20,background:'rgba(255,255,255,.08)',border:'1px solid rgba(255,255,255,.1)',color:'#e4d8bf',display:'inline-flex',alignItems:'center',gap:8,fontSize:14*rs,fontWeight:600,cursor:'pointer'}}>
             {(t('guideMore')&&t('guideMore')!=='guideMore')?t('guideMore'):'More'}
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
           </button>)}
@@ -2381,20 +2381,20 @@ const GuideModal = memo(function GuideModal({pro=false, onRead=null, rdK=0, book
     </div>
     {sheet && sheetCard && sheetCard.more && (<>
       <div onClick={()=>setSheet(false)} style={{position:'absolute',inset:0,zIndex:5,background:'rgba(4,4,10,.55)'}}/>
-      <div role="dialog" aria-label={sheetCard.title} className="pf-g2-sheet" style={{position:'absolute',left:0,right:0,bottom:0,maxHeight:'80%',zIndex:6,display:'flex',flexDirection:'column',background:'rgba(16,13,24,.98)',borderRadius:'24px 24px 0 0',borderTop:'1px solid rgba(242,238,232,.12)',boxShadow:'0 -18px 50px rgba(0,0,0,.6)'}}>
-        <button type="button" onClick={()=>setSheet(false)} aria-label="close" style={{flexShrink:0,height:28,background:'none',border:0,padding:0,cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center'}}><span aria-hidden="true" style={{width:40,height:4,borderRadius:2,background:'rgba(242,238,232,.25)'}}/></button>
+      <div role="dialog" aria-label={sheetCard.title} className="pf-g2-sheet" style={{position:'absolute',left:0,right:0,bottom:0,maxHeight:'80%',zIndex:6,display:'flex',flexDirection:'column',background:'rgba(16,13,24,.98)',borderRadius:'24px 24px 0 0',borderTop:'1px solid rgba(228,216,191,.12)',boxShadow:'0 -18px 50px rgba(0,0,0,.6)'}}>
+        <button type="button" onClick={()=>setSheet(false)} aria-label="close" style={{flexShrink:0,height:28,background:'none',border:0,padding:0,cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center'}}><span aria-hidden="true" style={{width:40,height:4,borderRadius:2,background:'rgba(228,216,191,.25)'}}/></button>
         <div style={{overflowY:'auto',padding:'0 18px calc(env(safe-area-inset-bottom, 0px) + 18px)'}}>
           <div style={{fontSize:19*rs,fontWeight:700,margin:'2px 0 8px'}}>{pfIcons(sheetCard.title)}</div>
           {(()=>{ const _rows=_gRows(sheetCard.more+_gXmas(sheetCard.id, lang)), _pk=sheetCard.peek||3; if(_rows.some(r=>r.v || r.sec)) return (<GuideVisRows rows={_rows} lang={lang} M={tourM[lang]} rs={rs}/>); const _cut=(!sheetAll && _rows.length>_pk+1) ? _rows.slice(0,_pk) : _rows; return (<>
           {_cut.map((r,i)=>(
-            <div key={i} style={{display:'flex',gap:12,padding:'11px 0',borderTop:'1px solid rgba(242,238,232,.07)'}}>
+            <div key={i} style={{display:'flex',gap:12,padding:'11px 0',borderTop:'1px solid rgba(228,216,191,.07)'}}>
               <span aria-hidden="true" style={{width:9,height:9,borderRadius:'50%',flexShrink:0,marginTop:6*rs,background:T(tk(sheetCard)).g}}/>
               <div style={{minWidth:0}}>
                 {r.h && (<div style={{fontSize:14.5*rs,fontWeight:700,lineHeight:1.3}}>{pfIcons(r.h)}</div>)}
-                <div style={{fontSize:13.5*rs,lineHeight:1.42,color:'rgba(242,238,232,.72)',marginTop:r.h?2:0}}>{pfIcons(r.x)}</div>
+                <div style={{fontSize:13.5*rs,lineHeight:1.42,color:'rgba(228,216,191,.72)',marginTop:r.h?2:0}}>{pfIcons(r.x)}</div>
               </div>
             </div>))}
-          {_cut.length<_rows.length && (<button type="button" onClick={()=>setSheetAll(true)} style={{marginTop:8,height:44,width:'100%',borderRadius:22,background:'rgba(255,255,255,.08)',border:'1px solid rgba(255,255,255,.1)',color:'#f2eee8',fontSize:14.5*rs,fontWeight:700,fontFamily:'inherit',cursor:'pointer'}}>{((t('guideMore')&&t('guideMore')!=='guideMore')?t('guideMore'):'More')+' · '+(_rows.length-_cut.length)}</button>)}
+          {_cut.length<_rows.length && (<button type="button" onClick={()=>setSheetAll(true)} style={{marginTop:8,height:44,width:'100%',borderRadius:22,background:'rgba(255,255,255,.08)',border:'1px solid rgba(255,255,255,.1)',color:'#e4d8bf',fontSize:14.5*rs,fontWeight:700,fontFamily:'inherit',cursor:'pointer'}}>{((t('guideMore')&&t('guideMore')!=='guideMore')?t('guideMore'):'More')+' · '+(_rows.length-_cut.length)}</button>)}
           </>); })()}
         </div>
       </div>
@@ -2404,7 +2404,7 @@ const GuideModal = memo(function GuideModal({pro=false, onRead=null, rdK=0, book
   return (
     <div ref={panelRef} role="dialog" aria-modal="true" aria-labelledby={story ? undefined : 'paintiano-guide-title'} aria-label={story ? topicName(story.k) : undefined} className="pf-g2"
       onTouchStart={(e)=>e.stopPropagation()} onTouchEnd={(e)=>e.stopPropagation()}
-      style={{position:'fixed',inset:0,zIndex:100000,background:'#07060c',color:'#f2eee8',fontFamily:"'Outfit','Helvetica Neue',Arial,sans-serif",display:'flex',justifyContent:'center'}}>
+      style={{position:'fixed',inset:0,zIndex:100000,background:'#07060c',color:'#e4d8bf',fontFamily:"'Outfit','Helvetica Neue',Arial,sans-serif",display:'flex',justifyContent:'center'}}>
       <style>{GUIDE2_CSS}</style>
       <div style={{position:'relative',width:'100%',maxWidth:480,height:'100%',display:'flex',flexDirection:'column',overflow:'hidden'}}>
         {story ? storyView : hub}
@@ -2938,7 +2938,7 @@ function PfHoldBtn({ label, tip, up: tipUp, onClick, onPointerDown, onPointerUp,
 function FsGlyph({ v, w=28, h=20, fo=.6, mr=0, shadow=false, title }){
   const sty = { flexShrink:0, verticalAlign:'middle', marginRight:mr||undefined, ...(shadow ? { filter:'drop-shadow(0 0 1px rgba(20,14,18,.8))' } : null) };
   const a11y = title ? { role:'img', 'aria-label':title } : { 'aria-hidden':'true' };
-  if(v==='G') return (<svg width={w} height={h} viewBox="0 0 28 20" fill="none" strokeLinecap="round" {...a11y} style={sty}>{title && <title>{title}</title>}<path d="M2 4C8 4 8 16 14 16S20 4 26 4" stroke="#dcb45a" strokeWidth="2.6"/><path d="M2 16C8 16 8 4 14 4S20 16 26 16" stroke="#a97ff5" strokeWidth="2.6"/><path d="M5.5 6.5v7M22.5 6.5v7" stroke="rgba(242,238,232,.55)" strokeWidth="1.4"/></svg>);
+  if(v==='G') return (<svg width={w} height={h} viewBox="0 0 28 20" fill="none" strokeLinecap="round" {...a11y} style={sty}>{title && <title>{title}</title>}<path d="M2 4C8 4 8 16 14 16S20 4 26 4" stroke="#dcb45a" strokeWidth="2.6"/><path d="M2 16C8 16 8 4 14 4S20 16 26 16" stroke="#a97ff5" strokeWidth="2.6"/><path d="M5.5 6.5v7M22.5 6.5v7" stroke="rgba(228,216,191,.55)" strokeWidth="1.4"/></svg>);
   return v==='E'
     ? (<svg width={w} height={h} viewBox="0 0 28 20" {...a11y} style={sty}>{title && <title>{title}</title>}<circle cx="10.5" cy="10" r="6.5" fill="#dcb45a" fillOpacity={fo}/><circle cx="17.5" cy="10" r="6.5" fill="#a97ff5" fillOpacity={fo}/></svg>)
     : (<svg width={w} height={h} viewBox="0 0 28 20" {...a11y} style={sty}>{title && <title>{title}</title>}<rect x="1.5" y="4" width="5" height="12" rx="1.6" fill="#dcb45a"/><rect x="8.5" y="4" width="5" height="12" rx="1.6" fill="#a97ff5"/><rect x="15.5" y="4" width="5" height="12" rx="1.6" fill="#dcb45a"/><rect x="22" y="4" width="5" height="12" rx="1.6" fill="#a97ff5"/></svg>);
@@ -3022,7 +3022,7 @@ function PfSoundPad({ inst, T, onTry, round }){
   // round: a point (x, y) of the square shown where it sits on the disc
   const RD = (x, y) => _pfSq2Disc(x, y * 2 - 1), pc = (n) => 'calc(50% + (50% - ' + I + 'px) * ' + n.toFixed(4) + ')';
   const pxy = (x, y) => round ? { left: pc(RD(x, y).u), top: pc(-RD(x, y).v) } : { left: px(x), top: py(y) };
-  const lab = { position:'absolute', fontSize:'calc(var(--pf-read-scale,1) * 12px)', color:'rgba(242,238,232,.72)', pointerEvents:'none', whiteSpace:'nowrap' };
+  const lab = { position:'absolute', fontSize:'calc(var(--pf-read-scale,1) * 12px)', color:'rgba(228,216,191,.72)', pointerEvents:'none', whiteSpace:'nowrap' };
   return (<div className="pf-sx-pad-w">
     <div ref={box} className="pf-sx-pad" onPointerDown={(e) => { _pfSxKeep(e); down(e); }} onPointerMove={mv} onPointerUp={up} onPointerCancel={up} onTouchStart={_pfSxKeep} onTouchMove={_pfSxKeep} onTouchEnd={_pfSxKeep} onClick={_pfSxKeep} onContextMenu={(e) => e.preventDefault()} role="application" aria-label={T('sxT')}>
       <div className="pf-sx-pad-mid" aria-hidden="true"></div>{round && (<div className="pf-sx-pad-mid h" aria-hidden="true"></div>)}
@@ -3104,18 +3104,18 @@ const STUDIO_I18N = {
 // of their CSS inside the shadow root: the Studio's type (white bold titles, grey text, gold links and dots), cards like the
 // paywall's (✓ in a gold ring, gold pill to buy, Pro AI violet), no logo, no "Open the app" (you are in it).
 const LEGAL_ST_CSS = `
-.legal-root{background:transparent!important;font-family:inherit!important;color:#f2eee8!important;min-height:0!important;line-height:1.6!important}
+.legal-root{background:transparent!important;font-family:inherit!important;color:#e4d8bf!important;min-height:0!important;line-height:1.6!important}
 .wrap{max-width:600px!important;margin:0 auto!important;padding:4px 0 24px!important}
 header{text-align:left!important;margin:0 0 20px!important;padding:0!important;border:0!important}
 header .logo{display:none!important}
-header h1{font-family:inherit!important;font-style:normal!important;font-weight:700!important;font-size:1.45em!important;line-height:1.2!important;color:#f2eee8!important;margin:0!important;letter-spacing:-.01em!important;text-wrap:balance}
-header .meta{font-size:.8em!important;color:rgba(242,238,232,.5)!important;margin-top:6px!important;letter-spacing:0!important;line-height:1.5!important}
-h2{font-family:inherit!important;font-weight:700!important;font-size:1.05em!important;color:#f2eee8!important;margin:26px 0 8px!important;letter-spacing:0!important}
-h3{font-family:inherit!important;font-weight:600!important;font-size:.94em!important;color:#f2eee8!important;margin:16px 0 6px!important;letter-spacing:0!important}
-p,li{font-size:.9em!important;color:rgba(242,238,232,.74)!important;line-height:1.6!important}
-strong{color:#f2eee8!important;font-weight:600!important}
+header h1{font-family:inherit!important;font-style:normal!important;font-weight:700!important;font-size:1.45em!important;line-height:1.2!important;color:#e4d8bf!important;margin:0!important;letter-spacing:-.01em!important;text-wrap:balance}
+header .meta{font-size:.8em!important;color:rgba(228,216,191,.5)!important;margin-top:6px!important;letter-spacing:0!important;line-height:1.5!important}
+h2{font-family:inherit!important;font-weight:700!important;font-size:1.05em!important;color:#e4d8bf!important;margin:26px 0 8px!important;letter-spacing:0!important}
+h3{font-family:inherit!important;font-weight:600!important;font-size:.94em!important;color:#e4d8bf!important;margin:16px 0 6px!important;letter-spacing:0!important}
+p,li{font-size:.9em!important;color:rgba(228,216,191,.74)!important;line-height:1.6!important}
+strong{color:#e4d8bf!important;font-weight:600!important}
 a{color:#e0b95e!important;border-bottom:0!important;text-decoration:none!important}
-.muted{color:rgba(242,238,232,.62)!important;font-size:.8em!important}
+.muted{color:rgba(228,216,191,.62)!important;font-size:.8em!important}
 ul{list-style:none!important;padding-left:0!important}
 ul li{position:relative!important;padding-left:16px!important}
 ul li::before{content:''!important;position:absolute!important;left:2px!important;top:.7em!important;width:5px!important;height:5px!important;border-radius:50%!important;background:#c9a84c!important}
@@ -3124,69 +3124,69 @@ ol li::marker{color:#e0b95e;font-weight:700}
 .highlight,.contact,.faq{background:rgba(255,255,255,.04)!important;border:1px solid rgba(255,255,255,.09)!important;border-radius:16px!important;padding:14px 16px!important;margin:0 0 20px!important;box-shadow:none!important}
 .contact,.faq{margin-top:26px!important}
 .highlight h3,.contact h2{font-size:.62em!important;letter-spacing:.24em!important;text-transform:uppercase!important;color:rgba(201,168,76,.95)!important;font-weight:600!important;margin:0 0 8px!important}
-.highlight p{color:#f2eee8!important}
-.faq h3{color:#f2eee8!important;font-size:.9em!important}
-.faq p{color:rgba(242,238,232,.6)!important}
-table th{color:rgba(242,238,232,.5)!important;font-weight:600!important}
+.highlight p{color:#e4d8bf!important}
+.faq h3{color:#e4d8bf!important;font-size:.9em!important}
+.faq p{color:rgba(228,216,191,.6)!important}
+table th{color:rgba(228,216,191,.5)!important;font-weight:600!important}
 table th,table td{border-bottom:1px solid rgba(255,255,255,.08)!important}
-footer{margin-top:28px!important;padding-top:14px!important;border-top:1px solid rgba(255,255,255,.08)!important;color:rgba(242,238,232,.36)!important;font-size:.7em!important;text-align:center!important;line-height:1.7!important}
-footer a{color:rgba(242,238,232,.5)!important}
+footer{margin-top:28px!important;padding-top:14px!important;border-top:1px solid rgba(255,255,255,.08)!important;color:rgba(228,216,191,.36)!important;font-size:.7em!important;text-align:center!important;line-height:1.7!important}
+footer a{color:rgba(228,216,191,.5)!important}
 .grid{display:flex!important;flex-direction:column!important;gap:12px!important;margin:0!important}
 .plan{background:rgba(255,255,255,.035)!important;border:1px solid rgba(255,255,255,.1)!important;border-radius:18px!important;padding:16px!important;box-shadow:none!important;transform:none!important}
 .plan.pro{border-color:rgba(201,168,76,.45)!important}
 .plan.proai{border-color:rgba(205,178,255,.4)!important;background:rgba(140,92,255,.06)!important}
 .plan.proai[data-badge]::before{background:radial-gradient(circle at 35% 30%, rgba(205,178,255,.34), rgba(140,92,255,.2) 60%, #15111d)!important;color:#14091f!important;box-shadow:none!important;font-size:.6em!important;top:-9px!important;right:16px!important}
-.plan-name{font-family:inherit!important;font-size:1em!important;font-weight:700!important;color:#f2eee8!important;margin:0!important;letter-spacing:0!important}
-.plan-sub{font-family:inherit!important;font-style:normal!important;font-size:.78em!important;color:rgba(242,238,232,.5)!important;margin:2px 0 0!important}
+.plan-name{font-family:inherit!important;font-size:1em!important;font-weight:700!important;color:#e4d8bf!important;margin:0!important;letter-spacing:0!important}
+.plan-sub{font-family:inherit!important;font-style:normal!important;font-size:.78em!important;color:rgba(228,216,191,.5)!important;margin:2px 0 0!important}
 .plan-price{margin:6px 0 2px!important}
-.plan-price .amount{font-family:inherit!important;font-weight:800!important;font-size:1.65em!important;color:#f2eee8!important;letter-spacing:-.01em!important}
+.plan-price .amount{font-family:inherit!important;font-weight:800!important;font-size:1.65em!important;color:#e4d8bf!important;letter-spacing:-.01em!important}
 .plan.pro .plan-price .amount{color:#e0b95e!important}
 .plan.proai .plan-price .amount,.plan.proai .plan-name{color:#cdb2ff!important}
-.plan-tagline{color:rgba(242,238,232,.55)!important;font-size:.8em!important;margin-bottom:10px!important;letter-spacing:0!important}
+.plan-tagline{color:rgba(228,216,191,.55)!important;font-size:.8em!important;margin-bottom:10px!important;letter-spacing:0!important}
 .plan ul{margin-bottom:14px!important}
-.plan ul li{padding:5px 0 5px 28px!important;font-size:.86em!important;color:rgba(242,238,232,.82)!important}
+.plan ul li{padding:5px 0 5px 28px!important;font-size:.86em!important;color:rgba(228,216,191,.82)!important}
 .plan ul li::before{content:'✓'!important;width:18px!important;height:18px!important;border-radius:50%!important;left:0!important;top:7px!important;background:rgba(201,168,76,.2)!important;color:#e0b95e!important;font-size:10px!important;font-weight:700!important;display:flex!important;align-items:center!important;justify-content:center!important}
-.plan.free ul li::before{background:rgba(255,255,255,.08)!important;color:rgba(242,238,232,.6)!important}
+.plan.free ul li::before{background:rgba(255,255,255,.08)!important;color:rgba(228,216,191,.6)!important}
 .plan.proai ul li::before{background:rgba(205,178,255,.18)!important;color:#cdb2ff!important}
 .plan.free .cta{display:none!important}
 .plan .cta{border-radius:999px!important;padding:13px 16px!important;font-size:.95em!important;font-weight:700!important;letter-spacing:0!important;text-transform:none!important;box-shadow:none!important;border:0!important}
 .plan.pro .cta{background:linear-gradient(135deg,#f0d78a,#c9a84c)!important;color:#1a1408!important}
 .plan.proai .cta{background:radial-gradient(circle at 35% 30%, rgba(205,178,255,.34), rgba(140,92,255,.2) 60%, #15111d)!important;color:#14091f!important}
-.cta-note{font-family:inherit!important;font-style:normal!important;font-size:.74em!important;color:rgba(242,238,232,.62)!important}
+.cta-note{font-family:inherit!important;font-style:normal!important;font-size:.74em!important;color:rgba(228,216,191,.62)!important}
 `;
 // STUDIO SKIN — the look sheet in the Studio: palettes as colour rings, painters as round faces (this song painted
 // by each of them), composers as monograms. The buttons and what they do are the Classic ones; only the look changes.
 const STUDIO_SKIN_CSS = `
 .pf-app-root .pf-strip-grid.pf-skin .pf-color-tabs{gap:2px!important}
-.pf-app-root .pf-strip-grid.pf-skin .pf-color-tabs .pf-tab{display:flex!important;flex-direction:column;align-items:center;gap:6px;background:none!important;border:0!important;box-shadow:none!important;padding:2px 0 0!important;border-radius:0!important;font-size:calc(min(var(--pf-read-scale,1), 1.25) * 10px)!important;letter-spacing:.1em!important;color:rgba(242,238,232,.62)!important;transform:none!important}
+.pf-app-root .pf-strip-grid.pf-skin .pf-color-tabs .pf-tab{display:flex!important;flex-direction:column;align-items:center;gap:6px;background:none!important;border:0!important;box-shadow:none!important;padding:2px 0 0!important;border-radius:0!important;font-size:calc(min(var(--pf-read-scale,1), 1.25) * 10px)!important;letter-spacing:.1em!important;color:rgba(228,216,191,.62)!important;transform:none!important}
 .pf-app-root .pf-strip-grid.pf-skin .pf-color-tabs .pf-tab.pf-tab-on{color:#f0c040!important;font-weight:700!important}
 .pf-sk-ring{display:block;width:44px;height:44px;border-radius:50%;padding:3px;border:2px solid transparent;box-sizing:border-box;transition:border-color .18s, transform .12s}
 .pf-sk-ring i{display:block;width:100%;height:100%;border-radius:50%;border:3px solid #0e0b16;box-sizing:border-box}
 .pf-tab-on .pf-sk-ring{border-color:#f0c040}
 .pf-tab:active .pf-sk-ring{transform:scale(.92)}
 .pf-app-root .pf-strip-grid.pf-skin .pf-art-grid{row-gap:12px!important;column-gap:2px!important;align-items:start!important}
-.pf-app-root .pf-strip-grid.pf-skin .pf-artist{display:flex!important;flex-direction:column;align-items:center;gap:5px;background:none!important;border:0!important;box-shadow:none!important;padding:3px 0 0!important;border-radius:0!important;font-size:calc(min(var(--pf-read-scale,1), 1.25) * 10px)!important;letter-spacing:.05em!important;color:rgba(242,238,232,.66)!important;overflow:visible!important;transform:none!important}
+.pf-app-root .pf-strip-grid.pf-skin .pf-artist{display:flex!important;flex-direction:column;align-items:center;gap:5px;background:none!important;border:0!important;box-shadow:none!important;padding:3px 0 0!important;border-radius:0!important;font-size:calc(min(var(--pf-read-scale,1), 1.25) * 10px)!important;letter-spacing:.05em!important;color:rgba(228,216,191,.66)!important;overflow:visible!important;transform:none!important}
 .pf-app-root .pf-strip-grid.pf-skin .pf-artist.pf-artist-on{color:#f0c040!important;font-weight:700!important}
-.pf-sk-face{display:block;flex-shrink:0;width:54px;height:54px;border-radius:50%;background:#1b1728 center/cover no-repeat;border:2px solid rgba(242,238,232,.08);box-shadow:0 4px 14px rgba(0,0,0,.5);box-sizing:border-box;transition:transform .12s, border-color .18s, box-shadow .18s}
+.pf-sk-face{display:block;flex-shrink:0;width:54px;height:54px;border-radius:50%;background:#1b1728 center/cover no-repeat;border:2px solid rgba(228,216,191,.08);box-shadow:0 4px 14px rgba(0,0,0,.5);box-sizing:border-box;transition:transform .12s, border-color .18s, box-shadow .18s}
 .pf-artist:active .pf-sk-face{transform:scale(.92)}
 .pf-set-stk{display:flex;flex:0 0 auto;padding-left:9px}.pf-set-stk>span{display:block;margin-left:-9px}.pf-set-stk .pf-sk-face{width:30px;height:30px;border:0;box-shadow:0 0 0 2px #07060c;font-size:11px}.pf-set-stk .pf-set-pw{position:relative;width:30px;height:30px;border-radius:50%;box-shadow:0 0 0 2px #07060c}.pf-set-stk .pf-set-pw i{position:absolute;left:35%;top:35%;width:30%;height:30%;border-radius:50%;background:#15111d}
 .pf-artist[data-lk="1"] .pf-sk-face{opacity:.38;filter:saturate(.55)}
-.pf-artist.pf-artist-out{color:rgba(242,238,232,.32)!important}
+.pf-artist.pf-artist-out{color:rgba(228,216,191,.32)!important}
 .pf-artist-out .pf-sk-face{filter:grayscale(1) brightness(.5);opacity:.6}
 .pf-out-badge{position:absolute;top:0;right:calc(50% - 30px);width:22px;height:22px;display:flex;align-items:center;justify-content:center;z-index:3}
 .pf-artist-on .pf-sk-face{border-color:#f0c040;box-shadow:0 0 0 2px rgba(240,192,64,.35),0 4px 14px rgba(0,0,0,.5)}
 .pf-artist,.pf-artist *,.pf-tray,.pf-tray *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important;-webkit-tap-highlight-color:transparent!important}
 .pf-artist:focus{outline:none}
-.pf-sk-face.pf-sk-hit{border-color:rgba(242,238,232,.8)}
+.pf-sk-face.pf-sk-hit{border-color:rgba(228,216,191,.8)}
 .pf-sk-face.pf-sk-wait{animation:pfSkWait 1.4s ease-in-out infinite}
 @keyframes pfSkWait{50%{opacity:.55}}
-.pf-sk-mono{display:flex;align-items:center;justify-content:center;font-family:var(--serif,'Cormorant Garamond',Georgia,serif);font-size:18px;font-weight:600;color:#f2eee8;letter-spacing:0;text-transform:none}
+.pf-sk-mono{display:flex;align-items:center;justify-content:center;font-family:var(--serif,'Cormorant Garamond',Georgia,serif);font-size:18px;font-weight:600;color:#e4d8bf;letter-spacing:0;text-transform:none}
 .pf-app-root .pf-strip-grid.pf-skin .pf-inspired-label{visibility:hidden}
 .pf-app-root .pf-strip-grid.pf-skin .pf-sig-info{display:none}
-.pf-sk-glyph{display:flex;align-items:center;justify-content:center;font-size:18px;color:#f2eee8;background:rgba(255,255,255,.06)}
+.pf-sk-glyph{display:flex;align-items:center;justify-content:center;font-size:18px;color:#e4d8bf;background:rgba(255,255,255,.06)}
 @media (prefers-reduced-motion: reduce){.pf-sk-face.pf-sk-wait{animation:none}}
 /* the Studio's look tray: at the bottom, the painting whole above it; palettes as rings, a row of faces to swipe (a camera's filters) */
-.pf-app-root .pf-strip-grid.pf-tray::before{content:"";display:block;flex-shrink:0;width:40px;height:4px;border-radius:2px;background:rgba(242,238,232,.25);margin:0 auto}
+.pf-app-root .pf-strip-grid.pf-tray::before{content:"";display:block;flex-shrink:0;width:40px;height:4px;border-radius:2px;background:rgba(228,216,191,.25);margin:0 auto}
 .pf-app-root .pf-strip-grid.pf-tray .pf-colors-inner{gap:8px!important}
 .pf-app-root .pf-strip-grid.pf-tray .pf-color-tabs{display:flex!important;flex-wrap:nowrap!important;justify-content:center!important;gap:8px!important;grid-template-columns:none!important}
 .pf-app-root .pf-strip-grid.pf-tray .pf-color-tabs{gap:2px!important;justify-content:stretch!important}
@@ -3200,16 +3200,16 @@ const STUDIO_SKIN_CSS = `
 .pf-tray-ctl{display:flex;align-items:center;gap:8px;margin-left:auto}
 .pf-app-root .pf-strip-grid.pf-tray .pf-inspired-row .pf-sig{order:-1;position:static!important;transform:none!important}
 /* the Look panel, concept A (29 Nov 2026): "Who paints" and ONE switch — ✦ Signature · Solo · Fusion in one track, the one that is on is the thumb (white; the Signature gold, and then it alone is lit) */
-.pf-app-root .pf-strip-grid.pf-tray .pf-inspired-row .pf-who-l{margin-right:auto;font-size:calc(min(var(--pf-read-scale,1),1.15) * 15px);font-weight:700;letter-spacing:0;text-transform:none;font-style:normal;color:#f2eee8;white-space:nowrap}
+.pf-app-root .pf-strip-grid.pf-tray .pf-inspired-row .pf-who-l{margin-right:auto;font-size:calc(min(var(--pf-read-scale,1),1.15) * 15px);font-weight:700;letter-spacing:0;text-transform:none;font-style:normal;color:#e4d8bf;white-space:nowrap}
 .pf-app-root .pf-strip-grid.pf-tray .pf-inspired-row .pf-tray-ctl{margin-left:auto}
 .pf-app-root .pf-strip-grid.pf-tray .pf-inspired-row .pf-tray-tg{gap:0!important;padding:3px!important;border-radius:18px!important;background:rgba(255,255,255,.07)!important}
-.pf-app-root .pf-strip-grid.pf-tray .pf-inspired-row .pf-sig,.pf-app-root .pf-strip-grid.pf-tray .pf-inspired-row .pf-tray-tg button{position:static!important;transform:none!important;box-sizing:border-box!important;height:28px!important;padding:0 12px!important;border:0!important;border-radius:14px!important;background:transparent!important;font-size:calc(min(var(--pf-read-scale,1),1.15) * 12.5px)!important;font-weight:700!important;letter-spacing:0!important;text-transform:none!important;line-height:1!important;display:inline-flex!important;align-items:center!important;gap:5px!important;white-space:nowrap;color:rgba(242,238,232,.62)!important;opacity:1!important;box-shadow:none!important}
-.pf-app-root .pf-strip-grid.pf-tray .pf-inspired-row .pf-tray-tg button.cur{background:#f2eee8!important;color:#121018!important}
+.pf-app-root .pf-strip-grid.pf-tray .pf-inspired-row .pf-sig,.pf-app-root .pf-strip-grid.pf-tray .pf-inspired-row .pf-tray-tg button{position:static!important;transform:none!important;box-sizing:border-box!important;height:28px!important;padding:0 12px!important;border:0!important;border-radius:14px!important;background:transparent!important;font-size:calc(min(var(--pf-read-scale,1),1.15) * 12.5px)!important;font-weight:700!important;letter-spacing:0!important;text-transform:none!important;line-height:1!important;display:inline-flex!important;align-items:center!important;gap:5px!important;white-space:nowrap;color:rgba(228,216,191,.62)!important;opacity:1!important;box-shadow:none!important}
+.pf-app-root .pf-strip-grid.pf-tray .pf-inspired-row .pf-tray-tg button.cur{background:#e4d8bf!important;color:#121018!important}
 .pf-app-root .pf-strip-grid.pf-tray .pf-inspired-row .pf-tray-tg .pf-tg-ck{display:none}
 .pf-app-root .pf-strip-grid.pf-tray .pf-inspired-row .pf-sig{color:rgba(240,215,138,.9)!important}
 .pf-app-root .pf-strip-grid.pf-tray .pf-inspired-row .pf-sig:disabled{opacity:.4!important}
 .pf-app-root .pf-strip-grid.pf-tray .pf-inspired-row .pf-sig[aria-pressed="true"]{background:linear-gradient(135deg,rgba(240,215,138,.26),rgba(201,162,74,.16))!important;color:#f0d78a!important;border-color:rgba(240,215,138,.6)!important}   /* gold, but earthy, not shouting (his word, 17 Dec 2026) */
-.pf-app-root .pf-strip-grid.pf-tray .pf-inspired-row .pf-tray-tg:has(.pf-sig[aria-pressed="true"]) button.cur:not(.pf-sig){background:transparent!important;color:rgba(242,238,232,.62)!important}
+.pf-app-root .pf-strip-grid.pf-tray .pf-inspired-row .pf-tray-tg:has(.pf-sig[aria-pressed="true"]) button.cur:not(.pf-sig){background:transparent!important;color:rgba(228,216,191,.62)!important}
 .pf-app-root .pf-strip-grid.pf-tray .pf-inspired-row>.pf-sig{order:0;height:30px!important;border:1px solid rgba(240,215,138,.45)!important}
 @media (max-height:620px){.pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist{height:calc(var(--pw) * 1.2)}}
 @media (max-width:350px){.pf-app-root .pf-strip-grid.pf-tray.pf-tray:has(.pf-pnl-head) .pf-color-tabs{gap:0!important}.pf-app-root .pf-strip-grid.pf-tray.pf-tray:has(.pf-pnl-head) .pf-color-tabs .pf-tab{width:46px!important}.pf-app-root .pf-strip-grid.pf-tray.pf-tray:has(.pf-pnl-head) .pf-color-tabs .pf-sk-ring{width:38px;height:38px}.pf-app-root .pf-strip-grid.pf-tray.pf-tray:has(.pf-pnl-head) .pf-color-tabs .pf-tab>span:last-child{max-width:none!important;font-size:9.5px!important;letter-spacing:0!important}}   /* a small phone: six wheels with their names still fit (15 Dec 2026) */
@@ -3226,7 +3226,7 @@ const STUDIO_SKIN_CSS = `
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist .pf-sk-face{position:absolute;inset:0;z-index:-2;width:100%!important;height:100%!important;border-radius:21px!important;border:0!important;box-shadow:none!important;transform:none!important}
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist::after{content:'';position:absolute;inset:42% 0 0 0;z-index:-1;border-radius:0 0 21px 21px;background:linear-gradient(transparent,rgba(0,0,0,.82));pointer-events:none}
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist-on{border:3px solid #e9c25a!important;box-shadow:none!important}
-.pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist:not(.pf-artist-on):has(.pf-sk-hit){border:2px solid rgba(242,238,232,.85)!important}   /* a drawn (white) painter: a white frame, as the white ring of a disc */
+.pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist:not(.pf-artist-on):has(.pf-sk-hit){border:2px solid rgba(228,216,191,.85)!important}   /* a drawn (white) painter: a white frame, as the white ring of a disc */
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist-on .pf-sk-face{border-radius:19px!important}
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist-on::after{border-radius:0 0 19px 19px}
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist>span:not(.pf-sk-face){top:7px!important;left:8px!important;right:auto!important;transform:none!important;font-size:10.5px!important;line-height:1.3!important}
@@ -3242,19 +3242,19 @@ const STUDIO_SKIN_CSS = `
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid:has(.pf-artist-ai) .pf-artist-on{border:0!important;box-shadow:none!important}
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid:has(.pf-artist-ai) .pf-artist:not(.pf-artist-on):has(.pf-sk-hit){border:0!important}
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid:has(.pf-artist-ai) .pf-artist-on .pf-sk-face{border:2.5px solid #e9c25a!important;border-radius:50%!important;box-shadow:0 0 18px rgba(233,194,90,.36)!important}
-.pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid:has(.pf-artist-ai) .pf-artist .pf-sk-face.pf-sk-hit{border:2px solid rgba(242,238,232,.85)!important}
+.pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid:has(.pf-artist-ai) .pf-artist .pf-sk-face.pf-sk-hit{border:2px solid rgba(228,216,191,.85)!important}
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid:has(.pf-artist-ai) .pf-artist>span:not(.pf-sk-face){top:2px!important;left:4px!important}
 @media (max-height:620px){.pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid:has(.pf-artist-ai){--d:min(76px,calc((100vw - 58px) / 4))}}
 @media (max-width:350px){.pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid:has(.pf-artist-ai) .pf-artist{font-size:9.5px!important}.pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid:has(.pf-artist-ai) .pf-artist[data-long]{font-size:8.2px!important}}
 /* palettes: one row — the wheels with their names under them, the chosen name white or gold as its ring; ◐ Tone last (15 Dec 2026, his design) */
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-color-tabs{position:relative;justify-content:space-between!important;align-items:flex-start!important;gap:0!important;min-height:44px}
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-color-tabs .pf-tab{position:static!important;flex:0 0 auto!important;width:50px!important;gap:5px!important}
-.pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-color-tabs .pf-tab>span:last-child{display:block!important;position:static!important;transform:none!important;max-width:none!important;font-size:calc(min(var(--pf-read-scale,1),1.15) * 10.5px)!important;font-weight:400!important;letter-spacing:.04em!important;text-transform:lowercase!important;white-space:nowrap!important;color:rgba(242,238,232,.62)!important}
+.pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-color-tabs .pf-tab>span:last-child{display:block!important;position:static!important;transform:none!important;max-width:none!important;font-size:calc(min(var(--pf-read-scale,1),1.15) * 10.5px)!important;font-weight:400!important;letter-spacing:.04em!important;text-transform:lowercase!important;white-space:nowrap!important;color:rgba(228,216,191,.62)!important}
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-color-tabs .pf-tab.pf-tab-on>span:last-child{color:#e9c25a!important;font-weight:700!important}   /* a gold ring (your choice): its name is gold too */
-.pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-color-tabs .pf-tab.pf-tab-on.pf-tab-w>span:last-child{color:#f2eee8!important}
+.pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-color-tabs .pf-tab.pf-tab-on.pf-tab-w>span:last-child{color:#e4d8bf!important}
 .pf-app-root .pf-skin .pf-color-tabs .pf-tn-b .pf-sk-ring{background:transparent!important}
 .pf-skin .pf-sk-ring:not(.pf-tn-ring){display:flex!important;align-items:center;justify-content:center}.pf-skin .pf-sk-ring:not(.pf-tn-ring) i{width:32%!important;height:32%!important;flex:none;border:0!important;background:#15111d!important}   /* a calm wheel with a small dark centre, as A2's Palette icon (17 Dec 2026) */
-.pf-app-root .pf-skin .pf-color-tabs .pf-tn-b .pf-sk-ring i{display:flex!important;align-items:center;justify-content:center;background:#2a2536;border:1px solid rgba(242,238,232,.18)!important;color:#f0c040}
+.pf-app-root .pf-skin .pf-color-tabs .pf-tn-b .pf-sk-ring i{display:flex!important;align-items:center;justify-content:center;background:#2a2536;border:1px solid rgba(228,216,191,.18)!important;color:#f0c040}
 .pf-app-root .pf-skin .pf-color-tabs .pf-tn-b.on .pf-sk-ring{border-color:#f0c040!important}
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-color-tabs .pf-tn-b.on>span:last-child{color:#e9c25a!important;font-weight:700!important}
 .pf-st-tray .pf-st-bar{opacity:0!important;pointer-events:none!important;transition:opacity .2s}
@@ -3266,43 +3266,43 @@ const STUDIO_SKIN_CSS = `
 .pf-paled{display:flex;flex-direction:column;gap:10px}
 /* on the painting (bubbles): a glass card, only under the editor, so it no longer melts into a busy painting (17 Dec 2026, his pick A) */
 body.pf-bub .pf-paled{margin:0 10px;padding:12px 12px 14px;border-radius:24px;background:rgba(20,12,8,.28);-webkit-backdrop-filter:blur(18px) saturate(.7);backdrop-filter:blur(18px) saturate(.7);border:1px solid rgba(255,255,255,.18)}
-body.pf-bub .pf-paled-hint{color:rgba(242,238,232,.9)}
+body.pf-bub .pf-paled-hint{color:rgba(228,216,191,.9)}
 .pf-palv-t{display:flex;align-items:center;gap:10px;min-height:40px}
 .pf-palv-t .pf-sk-ring{border-color:#f0c040}
 .pf-palv-t b{color:#f0c040;font-size:calc(min(var(--pf-read-scale,1),1.2) * 12.5px);letter-spacing:.14em;font-weight:700}
-.pf-palv-t span{margin-left:auto;color:rgba(242,238,232,.5);font-size:calc(min(var(--pf-read-scale,1),1.2) * 12px)}
+.pf-palv-t span{margin-left:auto;color:rgba(228,216,191,.5);font-size:calc(min(var(--pf-read-scale,1),1.2) * 12px)}
 .pf-palv .pf-paled-n{display:flex;align-items:center;justify-content:center;cursor:default}
-.pf-app-root .pf-skin .pf-color-tabs .pf-tab.pf-tab-on.pf-tab-w{color:#f2eee8!important;font-weight:600!important}
-.pf-app-root .pf-skin .pf-color-tabs .pf-tab.pf-tab-on.pf-tab-w .pf-sk-ring{border-color:rgba(242,238,232,.9)!important}
+.pf-app-root .pf-skin .pf-color-tabs .pf-tab.pf-tab-on.pf-tab-w{color:#e4d8bf!important;font-weight:600!important}
+.pf-app-root .pf-skin .pf-color-tabs .pf-tab.pf-tab-on.pf-tab-w .pf-sk-ring{border-color:rgba(228,216,191,.9)!important}
 .pf-skin .pf-color-tabs .pf-tab{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-.pf-paled-hint{font-size:12px;color:rgba(242,238,232,.6);padding:0 2px}
+.pf-paled-hint{font-size:12px;color:rgba(228,216,191,.6);padding:0 2px}
 .pf-paled-notes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px 8px}
 .pf-paled-n{aspect-ratio:1;max-width:52px;width:100%;justify-self:center;border-radius:50%;border:0;font-family:inherit;font-size:13px;font-weight:700;box-shadow:inset 0 0 0 2px rgba(255,255,255,.14);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:box-shadow .15s,transform .12s}
 .pf-paled-n.on{box-shadow:0 0 0 3px #0f0d17,0 0 0 5px #f0c040}
 .pf-paled-n:active{transform:scale(.92)}
 .pf-paled-row{display:flex;align-items:center;gap:8px}
 .pf-paled-row .pf-paled-hue{flex:1;min-width:0}
-.pf-paled-c{position:relative;flex-shrink:0;width:38px;height:38px;border-radius:50%;border:0;padding:0;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.18);cursor:pointer;-webkit-tap-highlight-color:transparent;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:#f2eee8;overflow:hidden}
+.pf-paled-c{position:relative;flex-shrink:0;width:38px;height:38px;border-radius:50%;border:0;padding:0;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.18);cursor:pointer;-webkit-tap-highlight-color:transparent;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:#e4d8bf;overflow:hidden}
 .pf-paled-more{background:conic-gradient(#f22,#fd2,#2d4,#2cf,#24f,#d2f,#f22)}
 .pf-paled-more input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
 .pf-paled-hue{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:14px;background:rgba(255,255,255,.05);touch-action:none;cursor:pointer}
-.pf-paled-hn{width:24px;font-size:13px;font-weight:700;color:#f2eee8}
+.pf-paled-hn{width:24px;font-size:13px;font-weight:700;color:#e4d8bf}
 .pf-paled-ht{position:relative;flex:1;height:22px;border-radius:11px;background:linear-gradient(90deg,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)}
 .pf-paled-ht i{position:absolute;top:-3px;width:28px;height:28px;margin-left:-14px;border-radius:50%;border:3px solid #fff;box-sizing:border-box;box-shadow:0 2px 8px rgba(0,0,0,.45);pointer-events:none}
 .pf-paled-acts{display:flex;align-items:center;gap:8px}
-.pf-paled-p{border:0;border-radius:16px;padding:7px 13px;font-family:inherit;font-size:calc(min(var(--pf-read-scale,1),1.2) * 12.5px);font-weight:600;background:rgba(255,255,255,.07);color:rgba(242,238,232,.85);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pf-paled-p{border:0;border-radius:16px;padding:7px 13px;font-family:inherit;font-size:calc(min(var(--pf-read-scale,1),1.2) * 12.5px);font-weight:600;background:rgba(255,255,255,.07);color:rgba(228,216,191,.85);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .pf-paled-p.warn{background:rgba(255,90,90,.18);color:#ffb3b3}
-.pf-paled-p.w{margin-left:auto;background:#f2eee8;color:#121018}
+.pf-paled-p.w{margin-left:auto;background:#e4d8bf;color:#121018}
 .pf-tray-seg{display:flex;background:rgba(255,255,255,.07);border-radius:16px;padding:3px;gap:2px}
-.pf-tray-seg button{border:0;background:none;color:rgba(242,238,232,.62);font-family:inherit;font-size:calc(min(var(--pf-read-scale,1),1.2) * 12px);font-weight:600;padding:5px 12px;border-radius:13px;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.pf-tray-seg button.on{background:#f2eee8;color:#121018}
+.pf-tray-seg button{border:0;background:none;color:rgba(228,216,191,.62);font-family:inherit;font-size:calc(min(var(--pf-read-scale,1),1.2) * 12px);font-weight:600;padding:5px 12px;border-radius:13px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pf-tray-seg button.on{background:#e4d8bf;color:#121018}
 .pf-tray-seg button:disabled{opacity:.35;cursor:default}
-.pf-tray-seg button.lk{color:rgba(242,238,232,.62)}
+.pf-tray-seg button.lk{color:rgba(228,216,191,.62)}
 .pf-tray-tg{background:none;padding:0;gap:6px}
 .pf-tray-tg button{display:inline-flex;align-items:center;gap:5px;padding:5px 11px 5px 13px;border:1px solid rgba(255,255,255,.14);background:transparent;color:rgba(230,222,196,.45);font-weight:500;border-radius:18px;transition:background .15s,border-color .15s,color .15s}
-.pf-tray-tg button.on{background:rgba(220,180,90,.12);border-color:rgba(220,180,90,.75);color:#f2eee8}   /* as Collage / Synthesis in Settings */
+.pf-tray-tg button.on{background:rgba(220,180,90,.12);border-color:rgba(220,180,90,.75);color:#e4d8bf}   /* as Collage / Synthesis in Settings */
 .pf-tray-tg .pf-tg-ck{opacity:0;flex-shrink:0}.pf-tray-tg button.on .pf-tg-ck,.pf-tray-tg button.cur .pf-tg-ck{opacity:.9}
-.pf-tray-tg button.cur{background:#f2eee8;border-color:#f2eee8;color:#121018;font-weight:600}   /* the one playing now */
+.pf-tray-tg button.cur{background:#e4d8bf;border-color:#e4d8bf;color:#121018;font-weight:600}   /* the one playing now */
 .pf-tray-tg button{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 .pf-tray-tg button.lk{padding-right:13px}
 .pf-tray-tg button.shk{animation:pfTgShk .32s}
@@ -3422,21 +3422,21 @@ const _xmOf = (piece)=>{ const K=(typeof piece==='number' && pfXmasSeason()) ? P
 const _xmPick = (title, st, ph)=>{ if(!st || !title) return false; const i=BUILTIN_NAMES.indexOf(String(title)), K=i>=0 ? PF_XMAS_LOOKS[i] : null; return !!K && K.l.some(x=>x[0]===st && x[1]===(ph|0)); };
 // MINE — My Music · My Images · ♥ Favorites as one grid of paintings
 const MINE_CSS = `
-.pf-mine{position:fixed;inset:0;z-index:100002;overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box;background:#0b0a10;color:#f2eee8;font-family:'Outfit','Helvetica Neue',Arial,sans-serif;padding:calc(env(safe-area-inset-top, 0px) + 14px) max(16px, env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 24px) max(16px, env(safe-area-inset-left, 0px));animation:pfMineIn .22s ease-out}
+.pf-mine{position:fixed;inset:0;z-index:100002;overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box;background:#0b0a10;color:#e4d8bf;font-family:'Outfit','Helvetica Neue',Arial,sans-serif;padding:calc(env(safe-area-inset-top, 0px) + 14px) max(16px, env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 24px) max(16px, env(safe-area-inset-left, 0px));animation:pfMineIn .22s ease-out}
 @keyframes pfMineIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .pf-mine-hd{display:flex;align-items:center;gap:10px;max-width:720px;margin:0 auto 14px}
 .pf-mine-ttl{flex:1;font-family:'Cormorant Garamond',Georgia,serif;font-size:calc(var(--pf-read-scale,1) * 30px);line-height:1}
-.pf-mine-ed{height:34px;padding:0 14px;border-radius:17px;border:1px solid rgba(242,238,232,.18);background:transparent;color:rgba(242,238,232,.85);font-family:inherit;font-size:calc(var(--pf-read-scale,1) * 13px);font-weight:600;cursor:pointer}
-.pf-mine-ed.on{background:#f2eee8;color:#14110a;border-color:#f2eee8}
-.pf-mine-close{width:36px;height:36px;padding:0;border-radius:50%;border:1px solid rgba(242,238,232,.16);background:rgba(255,255,255,.05);color:#f2eee8;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.pf-mine-ed{height:34px;padding:0 14px;border-radius:17px;border:1px solid rgba(228,216,191,.18);background:transparent;color:rgba(228,216,191,.85);font-family:inherit;font-size:calc(var(--pf-read-scale,1) * 13px);font-weight:600;cursor:pointer}
+.pf-mine-ed.on{background:#e4d8bf;color:#14110a;border-color:#e4d8bf}
+.pf-mine-close{width:36px;height:36px;padding:0;border-radius:50%;border:1px solid rgba(228,216,191,.16);background:rgba(255,255,255,.05);color:#e4d8bf;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .pf-mine-tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;max-width:720px;margin:0 auto 14px;padding-bottom:2px}
 .pf-mine-tabs::-webkit-scrollbar{display:none}
 .pf-mine-tab.pf-mine-all{background:#ff4d64;border-color:#ff4d64;color:#fff}
-.pf-mine-undo{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom, 0px) + 22px);transform:translateX(-50%);z-index:5;display:inline-flex;align-items:center;gap:12px;padding:9px 10px 9px 16px;border-radius:22px;background:rgba(20,16,30,.97);border:1px solid rgba(242,238,232,.18);color:#f2eee8;font-size:calc(var(--pf-read-scale,1) * 13px);white-space:nowrap;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.pf-mine-undo{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom, 0px) + 22px);transform:translateX(-50%);z-index:5;display:inline-flex;align-items:center;gap:12px;padding:9px 10px 9px 16px;border-radius:22px;background:rgba(20,16,30,.97);border:1px solid rgba(228,216,191,.18);color:#e4d8bf;font-size:calc(var(--pf-read-scale,1) * 13px);white-space:nowrap;box-shadow:0 8px 30px rgba(0,0,0,.5)}
 .pf-mine-undo button{font:inherit;font-weight:600;height:30px;padding:0 14px;border-radius:15px;border:1px solid rgba(240,192,64,.6);background:transparent;color:#f0c040;cursor:pointer}
-.pf-mine-tab{flex-shrink:0;display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 11px;border-radius:17px;border:1px solid rgba(242,238,232,.14);background:transparent;color:rgba(242,238,232,.7);font-family:inherit;font-size:calc(var(--pf-read-scale,1) * 13px);font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pf-mine-tab{flex-shrink:0;display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 11px;border-radius:17px;border:1px solid rgba(228,216,191,.14);background:transparent;color:rgba(228,216,191,.7);font-family:inherit;font-size:calc(var(--pf-read-scale,1) * 13px);font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .pf-mine-tab small{font-size:calc(var(--pf-read-scale,1) * 11px);font-weight:500;opacity:.6}
-.pf-mine-tab.on{background:#f2eee8;color:#14110a;border-color:#f2eee8}
+.pf-mine-tab.on{background:#e4d8bf;color:#14110a;border-color:#e4d8bf}
 .pf-mine-tab svg{color:#ff5a8a}
 .pf-mine-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:720px;margin:0 auto;animation:pfMineIn .2s ease-out}
 @media (min-width:600px){.pf-mine-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -3460,26 +3460,26 @@ const MINE_CSS = `
 .pf-mine-del{position:absolute;top:7px;right:7px;z-index:2;min-width:30px;height:30px;padding:0 9px;border-radius:15px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.62);color:#fff;font-family:inherit;font-size:calc(var(--pf-read-scale,1) * 13px);font-weight:700;display:flex;align-items:center;justify-content:center;cursor:pointer;animation:pfMineIn .15s ease-out}
 .pf-mine-del.on{background:#e0465a;border-color:transparent}
 .pf-mine-ren{position:fixed;inset:0;z-index:3;background:rgba(4,4,10,.6);display:flex;align-items:center;justify-content:center;padding:0 max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px))}
-.pf-mine-ren-box{width:100%;max-width:380px;box-sizing:border-box;display:flex;flex-direction:column;gap:14px;padding:18px;border-radius:18px;background:#15121f;border:1px solid rgba(242,238,232,.14)}
+.pf-mine-ren-box{width:100%;max-width:380px;box-sizing:border-box;display:flex;flex-direction:column;gap:14px;padding:18px;border-radius:18px;background:#15121f;border:1px solid rgba(228,216,191,.14)}
 .pf-mine-ren-box b{font-size:15px;font-weight:600}
-.pf-mine-ren-box input{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:12px;border:1px solid rgba(242,238,232,.22);background:#0b0a10;color:#f2eee8;font-family:inherit;font-size:16px;outline:none}
+.pf-mine-ren-box input{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:12px;border:1px solid rgba(228,216,191,.22);background:#0b0a10;color:#e4d8bf;font-family:inherit;font-size:16px;outline:none}
 .pf-mine-ren-box input:focus{border-color:#f0d78a}
 .pf-mine-ren-box div{display:flex;gap:10px;justify-content:flex-end}
-.pf-mine-ren-box button{height:38px;padding:0 16px;border-radius:19px;border:1px solid rgba(242,238,232,.2);background:transparent;color:#f2eee8;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.pf-mine-ren-box button{height:38px;padding:0 16px;border-radius:19px;border:1px solid rgba(228,216,191,.2);background:transparent;color:#e4d8bf;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
 .pf-mine-ren-box button.on{background:#f0d78a;border-color:#f0d78a;color:#14110a}
 .pf-mine-ren-box button:disabled{opacity:.4}
 .pf-mine-empty{max-width:420px;margin:48px auto 0;text-align:center;font-size:calc(var(--pf-read-scale,1) * 15px);line-height:1.55;color:rgba(240,215,138,.88)}
 .pf-mine-empty{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:22vh}
 .pf-mine-eh{width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 35% 30%, rgba(255,143,179,.34), rgba(255,79,134,.2) 60%, #15111d);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 30px rgba(255,79,134,.35)}
-.pf-mine-et{font-size:calc(var(--pf-read-scale,1) * 22px);font-weight:600;color:#f2eee8}
-.pf-mine-es{max-width:300px;color:rgba(242,238,232,.55);font-size:calc(var(--pf-read-scale,1) * 14px)}
+.pf-mine-et{font-size:calc(var(--pf-read-scale,1) * 22px);font-weight:600;color:#e4d8bf}
+.pf-mine-es{max-width:300px;color:rgba(228,216,191,.55);font-size:calc(var(--pf-read-scale,1) * 14px)}
 `;
 const STUDIO_FX_CSS = `
 .pf-app-root{--pf-side:min(360px, 42vw)}
 .pf-st-land.pf-st-tray .pf-st-bar{opacity:1!important}
-.pf-st-land .pf-st-bar{left:auto!important;right:0!important;width:var(--pf-side)!important;box-sizing:border-box;z-index:10006!important;padding-left:14px!important;padding-right:max(14px, env(safe-area-inset-right, 0px))!important;background:linear-gradient(180deg,rgba(12,10,19,0) 0,rgb(12,10,19) 20px)!important;border-left:1px solid rgba(242,238,232,.1)}
+.pf-st-land .pf-st-bar{left:auto!important;right:0!important;width:var(--pf-side)!important;box-sizing:border-box;z-index:10006!important;padding-left:14px!important;padding-right:max(14px, env(safe-area-inset-right, 0px))!important;background:linear-gradient(180deg,rgba(12,10,19,0) 0,rgb(12,10,19) 20px)!important;border-left:1px solid rgba(228,216,191,.1)}
 @media (min-width:700px){.pf-chg{left:0!important;right:0!important;margin:0 auto;width:min(600px, 100%)!important}}   /* a tablet upright: the sheet keeps a phone's width, centred */
-.pf-st-land .pf-chg{left:auto!important;right:0!important;width:var(--pf-side)!important;top:0!important;max-height:none!important;border-radius:0!important;margin:0!important;border-top:0!important;border-left:1px solid rgba(242,238,232,.12);padding-top:calc(env(safe-area-inset-top, 0px) + 12px)!important}
+.pf-st-land .pf-chg{left:auto!important;right:0!important;width:var(--pf-side)!important;top:0!important;max-height:none!important;border-radius:0!important;margin:0!important;border-top:0!important;border-left:1px solid rgba(228,216,191,.12);padding-top:calc(env(safe-area-inset-top, 0px) + 12px)!important}
 .pf-app-root.pf-st-land .pf-strip-grid.pf-tray::before{display:none}
 /* the room under the last faces for the foot (title · ♥ · ✦ Change · share): a real box, not padding — Safari leaves a flex column's bottom padding out of what can be scrolled */
 .pf-st-land .pf-strip-grid.pf-tray::after{content:"";display:block;flex:0 0 auto;height:calc(160px * min(var(--pf-read-scale,1),1.2))}
@@ -3488,9 +3488,9 @@ const STUDIO_FX_CSS = `
 .pf-app-root.pf-st-land .pf-strip-grid.pf-tray .pf-art-grid>*{flex:0 0 62px!important;width:62px!important}
 .pf-st-land .pf-tray .pf-sk-face{width:52px;height:52px}
 .pf-chbar{display:flex;align-items:center;gap:6px;margin:0 2px 8px;padding:7px;border-radius:18px;background:rgba(20,17,30,.94);border:1px solid rgba(240,192,64,.35)}
-.pf-chb{flex-shrink:0;border:0;border-radius:14px;padding:8px 11px;font-family:inherit;font-size:calc(min(var(--pf-read-scale,1),1.15) * 13px);font-weight:600;background:rgba(255,255,255,.08);color:#f2eee8;cursor:pointer;-webkit-tap-highlight-color:transparent;white-space:nowrap}
+.pf-chb{flex-shrink:0;border:0;border-radius:14px;padding:8px 11px;font-family:inherit;font-size:calc(min(var(--pf-read-scale,1),1.15) * 13px);font-weight:600;background:rgba(255,255,255,.08);color:#e4d8bf;cursor:pointer;-webkit-tap-highlight-color:transparent;white-space:nowrap}
 .pf-chb:disabled{opacity:.35;cursor:default}
-.pf-chb.w{background:#f2eee8;color:#121018}
+.pf-chb.w{background:#e4d8bf;color:#121018}
 .pf-chb.r{background:rgba(255,90,90,.18);color:#ffb3b3}
 .pf-chb.x{margin-left:auto}
 .pf-chb.g{background:linear-gradient(135deg,#f0d78a,#c9a84c);color:#1a1408;padding:8px 13px;display:inline-flex;align-items:center}
@@ -3499,10 +3499,10 @@ const STUDIO_FX_CSS = `
 .pf-ch-seek .pf-ch-tr{position:relative;height:4px;border-radius:2px;background:rgba(255,255,255,.14)}
 .pf-ch-seek .pf-ch-tr i{position:absolute;left:0;top:0;bottom:0;border-radius:2px;background:linear-gradient(90deg,#c9a84c,#f0d78a)}
 .pf-ch-seek .pf-ch-tr b{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#f0d78a;box-shadow:0 0 0 4px rgba(240,215,138,.22),0 2px 8px rgba(0,0,0,.6)}
-.pf-ch-undo{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 auto 8px;width:max-content;max-width:100%;padding:7px 8px 7px 16px;border-radius:20px;background:rgba(20,16,30,.97);border:1px solid rgba(242,238,232,.18);color:#f2eee8;font-size:calc(min(var(--pf-read-scale,1),1.15) * 13px);white-space:nowrap}
+.pf-ch-undo{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 auto 8px;width:max-content;max-width:100%;padding:7px 8px 7px 16px;border-radius:20px;background:rgba(20,16,30,.97);border:1px solid rgba(228,216,191,.18);color:#e4d8bf;font-size:calc(min(var(--pf-read-scale,1),1.15) * 13px);white-space:nowrap}
 .pf-ch-undo button{font:inherit;font-weight:600;height:28px;padding:0 13px;border-radius:14px;border:1px solid rgba(240,192,64,.6);background:transparent;color:#f0c040;cursor:pointer}
-.pf-chn{font-size:11.5px;color:rgba(242,238,232,.6);font-variant-numeric:tabular-nums;padding:0 2px}
-.pf-cht{flex:1;min-width:0;font-size:calc(min(var(--pf-read-scale,1),1.15) * 12.5px);color:rgba(242,238,232,.82);padding:0 6px}
+.pf-chn{font-size:11.5px;color:rgba(228,216,191,.6);font-variant-numeric:tabular-nums;padding:0 2px}
+.pf-cht{flex:1;min-width:0;font-size:calc(min(var(--pf-read-scale,1),1.15) * 12.5px);color:rgba(228,216,191,.82);padding:0 6px}
 .pf-st-work-glow{position:absolute;left:50%;top:50%;width:min(70vw,320px);height:min(70vw,320px);margin:calc(min(70vw,320px)/-2) 0 0 calc(min(70vw,320px)/-2);border-radius:50%;background:radial-gradient(circle,rgba(240,215,138,.16),rgba(150,90,220,.08) 45%,transparent 70%);animation:pfStWork 3.2s ease-in-out infinite}
 @keyframes pfStWork{0%,100%{transform:scale(.9);opacity:.6}50%{transform:scale(1.08);opacity:1}}
 .pf-st-heart{animation:pfStHeart .9s cubic-bezier(.2,.8,.2,1) forwards;transform-origin:50% 60%;filter:drop-shadow(0 6px 18px rgba(255,59,107,.55))}
@@ -3565,8 +3565,8 @@ const STUDIO_FX_CSS = `
 .pf-st-vd{position:absolute;left:50%;bottom:calc(100% + 9px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:7px;pointer-events:none;animation:pfStVd 2.6s ease both}   /* the painter's variants, a moment after each change (30 Nov 2026): white = open, gold rim = Pro — never under the canvas's own edge, never moving it */
 .pf-st-vd.lk{animation-duration:4.8s}
 .pf-st-vd-row{display:flex;gap:6px;align-items:center;filter:drop-shadow(0 1px 3px rgba(0,0,0,.6))}
-.pf-st-vd-row>i{display:block;width:5px;height:5px;border-radius:3px;background:rgba(242,238,232,.42);box-sizing:border-box}
-.pf-st-vd-row>i.on{width:16px;background:rgba(242,238,232,.95)}
+.pf-st-vd-row>i{display:block;width:5px;height:5px;border-radius:3px;background:rgba(228,216,191,.42);box-sizing:border-box}
+.pf-st-vd-row>i.on{width:16px;background:rgba(228,216,191,.95)}
 .pf-st-vd-row>i.pro{background:transparent;border:1px solid rgba(240,200,90,.75)}
 .pf-st-vd-row>i.pro.on{background:#f0c040;border:0;box-shadow:0 0 8px rgba(240,192,64,.8)}
 .pf-st-vd-say{pointer-events:auto!important;white-space:nowrap;font-size:calc(var(--pf-read-scale,1) * 12px);font-weight:700;letter-spacing:.03em;color:#ffe9a6;text-shadow:0 0 3px rgba(0,0,0,.95),0 0 9px rgba(0,0,0,.85),0 1px 14px rgba(0,0,0,.7);cursor:pointer;-webkit-tap-highlight-color:transparent}   /* readable on a light painting too (a small phone: the painting runs under the title) */
@@ -3576,7 +3576,7 @@ const STUDIO_FX_CSS = `
 @keyframes pfStCapSay{0%{opacity:0}8%{opacity:1}90%{opacity:1}100%{opacity:0}}
 .pf-shr-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 10px;margin:4px 2px 8px}
 .pf-shr-h>b{font-weight:700;letter-spacing:-.01em;line-height:1.2;color:#fff}
-.pf-shr-h>small{font-size:calc(min(var(--pf-read-scale,1),1.15) * 12px);font-weight:500;color:rgba(242,238,232,.55);white-space:nowrap}
+.pf-shr-h>small{font-size:calc(min(var(--pf-read-scale,1),1.15) * 12px);font-weight:500;color:rgba(228,216,191,.55);white-space:nowrap}
 .pf-shr{display:flex;justify-content:space-evenly;align-items:flex-start;margin:2px 0 4px}
 .pf-shr-hero{position:relative;height:clamp(150px,24vh,210px);border-radius:24px;overflow:hidden;background:#1b1826;margin:6px 0 12px}
 .pf-shr-hero>img{position:absolute;inset:0;width:100%;height:100%}.pf-shr-hero>img.bg{display:none}.pf-shr-hero>img.fg{object-fit:cover;object-position:50% 50%}   /* the painting fills the card (his word 11 Dec: a small strip in a big field is awful) */
@@ -3592,32 +3592,32 @@ const STUDIO_FX_CSS = `
 .pf-shr-sp>.av{display:flex;flex:none}.pf-shr-sp>.av>i{width:30px;height:30px;border-radius:50%;border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;font-size:13px;background:#f3d27a;color:#111}
 .pf-shr-sp>.av>i+i{margin-left:-8px;background:#1b1826;color:#fff}
 .pf-shr.sm .pf-shr-b>i{width:50px;height:50px;border-radius:17px;background:#1f1c2b;box-shadow:none}
-.pf-sp-card{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom, 0px));z-index:10005;background:rgba(12,11,18,.94);border:1px solid rgba(243,210,122,.28);border-radius:24px;padding:16px 14px 14px;color:#f2eee8;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 10px 40px rgba(0,0,0,.5);animation:pfShrWhy .3s ease both}
-.pf-sp-card>.x{position:absolute;top:8px;right:8px;width:32px;height:32px;border:0;border-radius:50%;background:rgba(242,238,232,.08);color:rgba(242,238,232,.7);font-size:14px;cursor:pointer}
+.pf-sp-card{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom, 0px));z-index:10005;background:rgba(12,11,18,.94);border:1px solid rgba(243,210,122,.28);border-radius:24px;padding:16px 14px 14px;color:#e4d8bf;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 10px 40px rgba(0,0,0,.5);animation:pfShrWhy .3s ease both}
+.pf-sp-card>.x{position:absolute;top:8px;right:8px;width:32px;height:32px;border:0;border-radius:50%;background:rgba(228,216,191,.08);color:rgba(228,216,191,.7);font-size:14px;cursor:pointer}
 .pf-sp-card>.a{font-size:calc(min(var(--pf-read-scale,1),1.2) * 14px);font-weight:700;padding-right:36px}
 .pf-sp-card>.b{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;color:#f3d27a;font-size:calc(min(var(--pf-read-scale,1),1.2) * 18px);margin-top:2px}
 .pf-sp-card>.q{margin:12px 0 8px;font-weight:800;font-size:calc(min(var(--pf-read-scale,1),1.2) * 15px)}
 .pf-sp-card>.pp{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;-webkit-overflow-scrolling:touch}
 .pf-sp-card>.pp::-webkit-scrollbar{display:none}
-.pf-sp-card>.pp>button{flex:none;width:62px;display:flex;flex-direction:column;align-items:center;gap:5px;border:0;background:none;color:rgba(242,238,232,.86);font-family:inherit;font-size:11.5px;font-weight:600;padding:0;cursor:pointer;text-align:center;line-height:1.15}
-.pf-sp-card>.pp>button>b{position:relative;width:56px;height:56px;border-radius:50%;background:#2a2636 center/cover;border:2px solid rgba(242,238,232,.18)}
+.pf-sp-card>.pp>button{flex:none;width:62px;display:flex;flex-direction:column;align-items:center;gap:5px;border:0;background:none;color:rgba(228,216,191,.86);font-family:inherit;font-size:11.5px;font-weight:600;padding:0;cursor:pointer;text-align:center;line-height:1.15}
+.pf-sp-card>.pp>button>b{position:relative;width:56px;height:56px;border-radius:50%;background:#2a2636 center/cover;border:2px solid rgba(228,216,191,.18)}
 .pf-sp-card>.pp>button>b.c{display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 30% 25%,#3a2f5c,#15121f 75%);font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:700;font-size:28px;color:#f3d27a;border-color:rgba(243,210,122,.35)}
 .pf-sp-card>.pp>button.lk>b.c{color:rgba(243,210,122,.45)}
 .pf-sp-card>.pp>button.lk>b>i{position:absolute;right:-3px;bottom:-3px;font-style:normal;font-size:14px}
-.pf-sp-card>.k{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#f3d27a;padding-right:36px}.pf-sp-card>.k+.a{margin-top:2px}.pf-sp-card>.pp.on{margin-top:12px}.pf-sp-card>.pp.on>button>b{border-color:rgba(243,210,122,.6)}.pf-sp-card>.pp.on>button:disabled{opacity:1;cursor:default}.pf-sp-card>.pp>button>b>i.del{position:absolute;right:-4px;top:-4px;bottom:auto;width:20px;height:20px;border-radius:50%;background:#2a2636;border:1.5px solid rgba(242,238,232,.5);font-style:normal;font-size:10px;line-height:17px;text-align:center;color:#fff}.pf-sp-card>.pp>button.add>b{display:flex;align-items:center;justify-content:center;border:2px dashed rgba(243,210,122,.6);background:rgba(243,210,122,.08);font-size:30px;font-weight:300;color:#f3d27a}.pf-sp-card>.pp>button.add.open>b{background:rgba(243,210,122,.25)}.pf-sp-card>.pp.pk{margin-top:12px;padding-top:12px;border-top:1px solid rgba(242,238,232,.1)}.pf-sp-card>.go>.wa{display:inline-flex;align-items:center;gap:8px}.pf-sp-card>.go{margin-top:12px;width:100%;height:50px;border:0;border-radius:16px;background:linear-gradient(120deg,#7b2ff7,#f107a3 60%,#ff9a3c);color:#fff;font-family:inherit;font-weight:800;font-size:calc(min(var(--pf-read-scale,1),1.2) * 16px);cursor:pointer}
+.pf-sp-card>.k{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#f3d27a;padding-right:36px}.pf-sp-card>.k+.a{margin-top:2px}.pf-sp-card>.pp.on{margin-top:12px}.pf-sp-card>.pp.on>button>b{border-color:rgba(243,210,122,.6)}.pf-sp-card>.pp.on>button:disabled{opacity:1;cursor:default}.pf-sp-card>.pp>button>b>i.del{position:absolute;right:-4px;top:-4px;bottom:auto;width:20px;height:20px;border-radius:50%;background:#2a2636;border:1.5px solid rgba(228,216,191,.5);font-style:normal;font-size:10px;line-height:17px;text-align:center;color:#fff}.pf-sp-card>.pp>button.add>b{display:flex;align-items:center;justify-content:center;border:2px dashed rgba(243,210,122,.6);background:rgba(243,210,122,.08);font-size:30px;font-weight:300;color:#f3d27a}.pf-sp-card>.pp>button.add.open>b{background:rgba(243,210,122,.25)}.pf-sp-card>.pp.pk{margin-top:12px;padding-top:12px;border-top:1px solid rgba(228,216,191,.1)}.pf-sp-card>.go>.wa{display:inline-flex;align-items:center;gap:8px}.pf-sp-card>.go{margin-top:12px;width:100%;height:50px;border:0;border-radius:16px;background:linear-gradient(120deg,#7b2ff7,#f107a3 60%,#ff9a3c);color:#fff;font-family:inherit;font-weight:800;font-size:calc(min(var(--pf-read-scale,1),1.2) * 16px);cursor:pointer}
 .pf-sp-ask{position:fixed;inset:0;z-index:100003;background:rgba(4,4,10,.6);display:flex;align-items:flex-end}
-.pf-sp-ask>div{width:100%;box-sizing:border-box;background:rgb(14,11,22);border-radius:24px 24px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom, 0px));display:flex;flex-direction:column;gap:10px;color:#f2eee8}
-.pf-sp-ask b{font-size:20px;font-weight:800}.pf-sp-ask small{color:rgba(242,238,232,.6);font-size:13px;margin-top:-6px}
-.pf-sp-ask input{height:50px;border-radius:14px;border:1px solid rgba(242,238,232,.2);background:#1b1826;color:#fff;font-family:inherit;font-size:17px;padding:0 14px;outline:none}
+.pf-sp-ask>div{width:100%;box-sizing:border-box;background:rgb(14,11,22);border-radius:24px 24px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom, 0px));display:flex;flex-direction:column;gap:10px;color:#e4d8bf}
+.pf-sp-ask b{font-size:20px;font-weight:800}.pf-sp-ask small{color:rgba(228,216,191,.6);font-size:13px;margin-top:-6px}
+.pf-sp-ask input{height:50px;border-radius:14px;border:1px solid rgba(228,216,191,.2);background:#1b1826;color:#fff;font-family:inherit;font-size:17px;padding:0 14px;outline:none}
 .pf-sp-ask .go{height:52px;border:0;border-radius:16px;background:linear-gradient(120deg,#7b2ff7,#f107a3 60%,#ff9a3c);color:#fff;font-family:inherit;font-weight:800;font-size:16px;cursor:pointer}
-.pf-sp-ask .sk{height:40px;border:0;background:none;color:rgba(242,238,232,.6);font-family:inherit;font-size:14px;cursor:pointer}
-.pf-shr-b{position:relative;flex:0 1 72px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:8px;padding:0;border:0;background:transparent;font-family:inherit;color:#f2eee8;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pf-sp-ask .sk{height:40px;border:0;background:none;color:rgba(228,216,191,.6);font-family:inherit;font-size:14px;cursor:pointer}
+.pf-shr-b{position:relative;flex:0 1 72px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:8px;padding:0;border:0;background:transparent;font-family:inherit;color:#e4d8bf;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .pf-shr-b>i{flex:none;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.35);transition:transform .12s}
 .pf-shr-b:active>i{transform:scale(.93)}
 .pf-shr-b>span:not(.pf-hb-lbl){max-width:100%;font-size:12.5px;font-weight:600;letter-spacing:.01em;line-height:1.2;text-align:center;text-wrap:balance;word-break:keep-all}
 .pf-shr-b.off{cursor:default}.pf-shr-b.off>i,.pf-shr-b.off>span:not(.pf-hb-lbl){opacity:.38}
 .pf-shr-b.off:active>i{transform:none}
-.pf-shr-why{font-size:calc(var(--pf-read-scale,1) * 12px);line-height:1.3;color:rgba(242,238,232,.62);text-align:center;margin:0;animation:pfShrWhy .25s ease both}
+.pf-shr-why{font-size:calc(var(--pf-read-scale,1) * 12px);line-height:1.3;color:rgba(228,216,191,.62);text-align:center;margin:0;animation:pfShrWhy .25s ease both}
 @keyframes pfShrWhy{from{opacity:0}to{opacity:1}}
 @media (max-width:350px){.pf-shr-b>i{width:50px;height:50px}.pf-shr-b>span:not(.pf-hb-lbl){font-size:11px}.pf-shr-h>small{font-size:calc(min(var(--pf-read-scale,1),1.15) * 11px)}}
 .pf-shr.n6 .pf-shr-b>i{width:50px;height:50px}   /* six in the row (at Christmas the Greeting joins them): the circles a little smaller, so that they still stand apart on a narrow phone */
@@ -3651,7 +3651,7 @@ const STUDIO_FX_CSS = `
 .pf-st-bar:has(.pf-st-star.q)::before{opacity:.45}
 /* a held button's name: the panel's own small label under the button, in gold — where the chips' names stand (28 Nov 2026; before: a white box over the Music / Image / Look tiles) */
 .pf-hb-lbl{position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);white-space:nowrap;font-size:calc(var(--pf-read-scale,1) * 9px);font-weight:600;letter-spacing:.08em;text-transform:uppercase;line-height:1.15;color:#f0d78a;pointer-events:none;animation:pfHbIn .18s ease-out both;z-index:2}
-.pf-hb-lbl.up{top:auto;bottom:calc(100% + 10px);width:max-content;max-width:min(230px, calc(100vw - 40px));white-space:normal;text-align:center;text-transform:none;letter-spacing:0;font-size:calc(var(--pf-read-scale,1) * 12.5px);font-weight:600;line-height:1.3;color:#f2eee8;padding:7px 11px;border-radius:12px;background:rgba(24,20,36,.97);border:1px solid rgba(240,215,138,.4);box-shadow:0 8px 24px rgba(0,0,0,.55);z-index:5;animation:pfHbUp .16s ease-out both}
+.pf-hb-lbl.up{top:auto;bottom:calc(100% + 10px);width:max-content;max-width:min(230px, calc(100vw - 40px));white-space:normal;text-align:center;text-transform:none;letter-spacing:0;font-size:calc(var(--pf-read-scale,1) * 12.5px);font-weight:600;line-height:1.3;color:#e4d8bf;padding:7px 11px;border-radius:12px;background:rgba(24,20,36,.97);border:1px solid rgba(240,215,138,.4);box-shadow:0 8px 24px rgba(0,0,0,.55);z-index:5;animation:pfHbUp .16s ease-out both}
 @keyframes pfHbUp{from{opacity:0}to{opacity:1}}
 .pf-mic-col:first-child .pf-hb-lbl.up{left:-10px;transform:none}.pf-mic-col:last-child .pf-hb-lbl.up{left:auto;right:-10px;transform:none}
 .pf-shr-b:first-child>.pf-hb-lbl.up{left:0;transform:none}.pf-shr-b:last-child:not(:first-child)>.pf-hb-lbl.up{left:auto;right:0;transform:none}
@@ -3666,7 +3666,7 @@ const STUDIO_FX_CSS = `
 .pf-pnl-ibs>.pf-pnl-ib:nth-child(2){--hbx:46px}.pf-pnl-ibs>.pf-pnl-ib:nth-child(3){--hbx:92px}.pf-pnl-ibs>.pf-pnl-ib:nth-child(4){--hbx:138px}.pf-pnl-ibs>.pf-pnl-ib:nth-child(5){--hbx:184px}
 @keyframes pfHbInS{from{opacity:0}to{opacity:1}}
 /* the panel (a tap on the title in the Studio): the painting whole above it, three cards, round buttons (held: their names) */
-.pf-pnl-ib{position:relative;flex:none;width:40px;height:40px;padding:0;border-radius:50%;border:1px solid rgba(242,238,232,.2);background:rgba(255,255,255,.05);color:#f2eee8;display:flex;align-items:center;justify-content:center;cursor:pointer;font-family:inherit;font-size:15px;font-weight:700;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.pf-pnl-ib{position:relative;flex:none;width:40px;height:40px;padding:0;border-radius:50%;border:1px solid rgba(228,216,191,.2);background:rgba(255,255,255,.05);color:#e4d8bf;display:flex;align-items:center;justify-content:center;cursor:pointer;font-family:inherit;font-size:15px;font-weight:700;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .pf-pnl-ib svg{width:18px;height:18px}
 .pf-pnl-ib:active{transform:scale(.92)}
 .pf-pnl-ib:disabled{opacity:.35;cursor:default}
@@ -3678,13 +3678,13 @@ const STUDIO_FX_CSS = `
 .pf-app-root .pf-strip-grid.pf-tray .pf-inspired-row .pf-who-l:has(+.pf-who-slot){margin-right:0}
 .pf-who-slot{margin-right:auto;display:flex;align-items:center;min-width:0}
 .pf-who-acts{display:flex;gap:6px;margin-left:8px}
-.pf-hear-ln{display:flex;align-items:center;gap:10px;width:calc(100% - 8px);margin:10px 4px 2px;padding:8px 12px 8px 8px;border-radius:14px;border:1px solid rgba(242,238,232,.1);background:rgba(255,255,255,.04);color:#f2eee8;font-family:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pf-hear-ln{display:flex;align-items:center;gap:10px;width:calc(100% - 8px);margin:10px 4px 2px;padding:8px 12px 8px 8px;border-radius:14px;border:1px solid rgba(228,216,191,.1);background:rgba(255,255,255,.04);color:#e4d8bf;font-family:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .pf-hear-ln .pf-chg-sw{width:26px;height:26px;border-radius:8px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff}
 .pf-hear-ln .pf-chg-sw svg{width:15px;height:15px}
 .pf-hear-ln b{flex:1;min-width:0;font-size:calc(var(--pf-read-scale,1) * 13.5px);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pf-hear-ln>i{font-style:normal;font-size:18px;opacity:.5}
 .pf-hear-ln:active{transform:scale(.99)}
-.pf-who-a{position:relative;flex:none;display:flex;flex-direction:column;align-items:center;gap:3px;padding:0;border:0;background:none;color:rgba(242,238,232,.62);font-family:inherit;font-size:8.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-style:normal;cursor:pointer;max-width:58px}
+.pf-who-a{position:relative;flex:none;display:flex;flex-direction:column;align-items:center;gap:3px;padding:0;border:0;background:none;color:rgba(228,216,191,.62);font-family:inherit;font-size:8.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-style:normal;cursor:pointer;max-width:58px}
 .pf-who-a>span{max-width:58px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1}
 .pf-who-a>i{flex:none;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-style:normal}
 .pf-who-a>i svg{width:15px;height:15px}
@@ -3698,8 +3698,8 @@ const STUDIO_FX_CSS = `
 .pf-pnl-acts{flex:1;min-width:0;display:flex;flex-wrap:nowrap;gap:4px;padding:5px 5px 0;margin:-5px -5px 0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}   /* the padding: room for the on-ring and the lock (the row cut the ring's top off, 28 Nov 2026) */
 .pf-pnl-acts::-webkit-scrollbar{display:none}
 .pf-pnl-ibs{display:flex;gap:6px;margin-left:auto;flex:none}
-.pf-pnl-acts+.pf-pnl-ibs{padding-left:8px;border-left:1px solid rgba(242,238,232,.12)}
-.pf-pnl-a{position:relative;flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:54px;max-width:78px;padding:0 2px;border:0;background:none;color:rgba(242,238,232,.72);font-family:inherit;font-size:calc(var(--pf-read-scale,1) * 9px);font-weight:600;letter-spacing:.08em;text-transform:uppercase;line-height:1.15;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;white-space:normal}
+.pf-pnl-acts+.pf-pnl-ibs{padding-left:8px;border-left:1px solid rgba(228,216,191,.12)}
+.pf-pnl-a{position:relative;flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:54px;max-width:78px;padding:0 2px;border:0;background:none;color:rgba(228,216,191,.72);font-family:inherit;font-size:calc(var(--pf-read-scale,1) * 9px);font-weight:600;letter-spacing:.08em;text-transform:uppercase;line-height:1.15;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;white-space:normal}
 .pf-pnl-a>i{flex:none;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-style:normal}
 .pf-pnl-a>i svg{width:18px;height:18px}
 .pf-pnl-a:active>i{transform:scale(.92)}
@@ -3710,8 +3710,8 @@ const STUDIO_FX_CSS = `
 /* the panel's three tabs are boxed tiles with an icon each again (28 Nov 2026, late: as words, a waiting draft's small picture hung beside the word and looked stuck on) */
 .pf-pnl-tabs{gap:6px!important;grid-template-columns:minmax(0,.92fr) minmax(0,.92fr) minmax(0,1.16fr) 40px!important}
 /* ⋯: the four round buttons (Mine · sound · clear · home) wait behind it — the panel opens on what you came for (29 Nov 2026) */
-.pf-pnl-more{width:40px;height:40px;padding:0;border-radius:50%;border:1px solid rgba(242,238,232,.2);background:rgba(255,255,255,.05);display:flex;align-items:center;justify-content:center;gap:3.5px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s}
-.pf-pnl-more>i{display:block;width:3.5px;height:3.5px;border-radius:50%;background:#f2eee8}
+.pf-pnl-more{width:40px;height:40px;padding:0;border-radius:50%;border:1px solid rgba(228,216,191,.2);background:rgba(255,255,255,.05);display:flex;align-items:center;justify-content:center;gap:3.5px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s}
+.pf-pnl-more>i{display:block;width:3.5px;height:3.5px;border-radius:50%;background:#e4d8bf}
 .pf-pnl-more:active{transform:scale(.92)}.pf-pnl-more[aria-expanded="true"]{border-color:rgba(240,215,138,.6)}.pf-pnl-more[aria-expanded="true"]>i{background:#f0d78a}
 @media (max-width:350px){.pf-pnl-tabs{grid-template-columns:minmax(0,.92fr) minmax(0,.92fr) minmax(0,1.16fr) 36px!important;gap:5px!important}.pf-pnl-more{width:36px;height:36px;align-self:center}.pf-pnl-tabs .pf-chg-sw{display:none}.pf-pnl-tabs .pf-chg-tab{justify-content:center;padding:8px 4px}}
 body:has(.pf-pnl-more[aria-expanded="false"]) .pf-pnl-ibs,body:has(.pf-pnl-more[aria-expanded="false"]) .pf-pnl-bar:not(:has(.pf-pnl-acts)){display:none!important}   /* the third card's name is the longest (Compositeur) */
@@ -3743,44 +3743,44 @@ body:has(.pf-pnl-more[aria-expanded="false"]) .pf-pnl-ibs,body:has(.pf-pnl-more[
 .pf-pnl-tabs .pf-pnl-more{flex:0 0 40px;width:40px!important;height:40px!important;margin:4px 12px 0!important;align-self:flex-start!important}   /* as wide as a tab with its margins: the icons' row sits in the middle */
 .pf-tray>.pf-vibe-slot{order:3}.pf-vibe-sx{margin-top:12px}.pf-vibe-sx .pf-sx-hint{margin-top:8px}
 /* Vibe: painters as round discs, like on the arc (his y, 17 Dec 2026) */
-html body .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid{--d:60px}html body .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid>*{flex:0 0 var(--d)!important;width:var(--d)!important}html body .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist{clip-path:none;height:calc(var(--d) + 24px);padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:visible;align-items:flex-end!important;justify-content:center!important;text-align:center;white-space:nowrap!important;font-size:10.5px!important}html body .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist .pf-sk-face{inset:0 auto auto 0;width:var(--d)!important;height:var(--d)!important;border-radius:50%!important;border:1px solid rgba(255,255,255,.14)!important;box-sizing:border-box}html body .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist::after{display:none}html body .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist-on{border:0!important;box-shadow:none!important}html body .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist:not(.pf-artist-on):has(.pf-sk-hit){border:0!important}html body .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist-on .pf-sk-face{border:2.5px solid #e9c25a!important;border-radius:50%!important;box-shadow:0 0 18px rgba(233,194,90,.36)!important}html body .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist .pf-sk-face.pf-sk-hit{border:2px solid rgba(242,238,232,.85)!important}html body .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist>span:not(.pf-sk-face){top:2px!important;left:4px!important}html body .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist{text-transform:none!important;letter-spacing:0!important;font-size:10.5px!important;font-weight:600!important}
+html body .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid{--d:60px}html body .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid>*{flex:0 0 var(--d)!important;width:var(--d)!important}html body .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist{clip-path:none;height:calc(var(--d) + 24px);padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:visible;align-items:flex-end!important;justify-content:center!important;text-align:center;white-space:nowrap!important;font-size:10.5px!important}html body .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist .pf-sk-face{inset:0 auto auto 0;width:var(--d)!important;height:var(--d)!important;border-radius:50%!important;border:1px solid rgba(255,255,255,.14)!important;box-sizing:border-box}html body .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist::after{display:none}html body .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist-on{border:0!important;box-shadow:none!important}html body .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist:not(.pf-artist-on):has(.pf-sk-hit){border:0!important}html body .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist-on .pf-sk-face{border:2.5px solid #e9c25a!important;border-radius:50%!important;box-shadow:0 0 18px rgba(233,194,90,.36)!important}html body .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist .pf-sk-face.pf-sk-hit{border:2px solid rgba(228,216,191,.85)!important}html body .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist>span:not(.pf-sk-face){top:2px!important;left:4px!important}html body .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist{text-transform:none!important;letter-spacing:0!important;font-size:10.5px!important;font-weight:600!important}
 @media (max-width:350px){.pf-pnl-tabs.four.five{grid-template-columns:repeat(5,minmax(0,1fr)) 32px!important}}
 .pf-ai-gl{font-weight:800;font-size:10px;letter-spacing:-.02em;color:#fff;line-height:1}
 @media (max-width:350px){.pf-pnl-tabs.four{grid-template-columns:repeat(4,minmax(0,1fr)) 36px!important}}
 /* Sound: round discs with their names, the one that plays gold with ✓ */
 .pf-sx{padding:2px 4px 6px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .pf-sx-h{display:flex;align-items:baseline;gap:8px;margin:12px 4px 8px;min-width:0}
-.pf-sx-h b{font-size:calc(var(--pf-read-scale,1) * 15px);color:#f2eee8;white-space:nowrap}
-.pf-sx-h small{font-size:calc(var(--pf-read-scale,1) * 12.5px);color:rgba(242,238,232,.55);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.pf-sx-h b{font-size:calc(var(--pf-read-scale,1) * 15px);color:#e4d8bf;white-space:nowrap}
+.pf-sx-h small{font-size:calc(var(--pf-read-scale,1) * 12.5px);color:rgba(228,216,191,.55);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .pf-sx-g{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px 2px}
 .pf-sx-g.four{grid-template-columns:repeat(4,minmax(0,1fr))}
 .pf-sx-pad-w{margin:16px 4px 2px}
 .pf-tn-w{margin:4px 0 0}
-.pf-tn-h{font-size:15px;font-weight:700;color:#f2eee8;margin:0 4px 6px}
+.pf-tn-h{font-size:15px;font-weight:700;color:#e4d8bf;margin:0 4px 6px}
 .pf-tn-pad{height:118px;background:#1a1626;cursor:crosshair}
 .pf-tn-l{position:absolute;inset:0;background:#3a3446 center 30%/cover no-repeat;pointer-events:none}
 .pf-tn-l.top{background-color:transparent;opacity:.3;transition:opacity .15s}
 .pf-tn-pad:not(.pic) .pf-tn-l.sat{background:linear-gradient(90deg,#55515f,#c4bfca)}
 .pf-tn-pad:not(.pic) .pf-tn-l.top{display:none}
 .pf-tn-cv{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
-.pf-tn-ax{display:flex;justify-content:space-between;margin:6px 8px 0;font-size:calc(var(--pf-read-scale,1) * 12px);color:rgba(242,238,232,.72)}
-.pf-sx-pad{position:relative;height:170px;border-radius:18px;overflow:hidden;border:1px solid rgba(242,238,232,.12);touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair;background:linear-gradient(0deg,rgba(20,16,28,.2),rgba(77,107,214,.32)),linear-gradient(90deg,rgba(123,94,167,.5),rgba(30,24,40,.15) 50%,rgba(240,215,138,.3))}
-.pf-sx-pad-mid{position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(242,238,232,.12);pointer-events:none}
+.pf-tn-ax{display:flex;justify-content:space-between;margin:6px 8px 0;font-size:calc(var(--pf-read-scale,1) * 12px);color:rgba(228,216,191,.72)}
+.pf-sx-pad{position:relative;height:170px;border-radius:18px;overflow:hidden;border:1px solid rgba(228,216,191,.12);touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair;background:linear-gradient(0deg,rgba(20,16,28,.2),rgba(77,107,214,.32)),linear-gradient(90deg,rgba(123,94,167,.5),rgba(30,24,40,.15) 50%,rgba(240,215,138,.3))}
+.pf-sx-pad-mid{position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(228,216,191,.12);pointer-events:none}
 .pf-sx-pad-mid.h{left:0;right:0;top:50%;bottom:auto;width:auto;height:1px}
 .pf-sx-rd{position:fixed;left:50%;z-index:100004;transform:translateX(-50%);font-family:'Outfit','Helvetica Neue',Arial,sans-serif;color:#fff}
 .pf-sx-rd .pf-sx-pad-w{margin:0}
 .pf-sx-rd .pf-sx-pad{height:auto;aspect-ratio:1;border-radius:50%;border:2px solid rgba(226,189,94,.8);background:radial-gradient(circle,rgba(30,22,48,.3),rgba(20,16,30,.55));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-.pf-sx-rd .pf-sx-pad-mid{background:none;border-left:1px dashed rgba(242,238,232,.22)}
-.pf-sx-rd .pf-sx-pad-mid.h{border-left:0;border-top:1px dashed rgba(242,238,232,.22)}
+.pf-sx-rd .pf-sx-pad-mid{background:none;border-left:1px dashed rgba(228,216,191,.22)}
+.pf-sx-rd .pf-sx-pad-mid.h{border-left:0;border-top:1px dashed rgba(228,216,191,.22)}
 .pf-sx-rd>b{display:block;text-align:center;margin-bottom:8px;color:#e2bd5e;font-weight:700;font-size:13px;text-shadow:0 1px 3px #000}
 .pf-sx-rd-bd{position:fixed;inset:0;z-index:10007}
 .pf-sx-pad>i{position:absolute;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none}
 .pf-sx-home{width:10px;height:10px;border:1.5px solid rgba(240,215,138,.8)}
 .pf-sx-ring{border:1.5px solid rgba(246,226,164,.9)}
 .pf-sx-dot{width:30px;height:30px;background:#f6e2a4;box-shadow:0 0 0 7px rgba(246,226,164,.2),0 2px 8px rgba(0,0,0,.5)}
-.pf-sx-hint{text-align:center;font-size:calc(var(--pf-read-scale,1) * 11.5px);color:rgba(242,238,232,.55);margin-top:8px;line-height:1.35}
+.pf-sx-hint{text-align:center;font-size:calc(var(--pf-read-scale,1) * 11.5px);color:rgba(228,216,191,.55);margin-top:8px;line-height:1.35}
 .pf-sx-d{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;background:none;border:0;padding:0;color:#d9d2c6;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none}
-.pf-sx-d>i{position:relative;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;border:2px solid rgba(242,238,232,.14);color:#efe9df;font-style:normal;transition:transform .12s}
+.pf-sx-d>i{position:relative;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;border:2px solid rgba(228,216,191,.14);color:#efe9df;font-style:normal;transition:transform .12s}
 .pf-sx-d:active>i{transform:scale(.92)}
 .pf-sx-d{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 .pf-sx-d.on>i{border-color:#e2bf62;box-shadow:0 0 0 4px rgba(201,168,76,.18);color:#f6e2a4}
@@ -3790,7 +3790,7 @@ html body .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid{--d
 .pf-sx-d>i>em.pf-sx-lk{position:absolute;top:-5px;right:-5px;font-size:15px;font-style:normal;line-height:1;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
 /* the sources under Music and Image are tiles, two by two (28 Nov 2026; before: four cards one under another, each with a grey line of words — the sheet took half the screen and the painting shrank to half its size) */
 .pf-chg.pnl .pf-chg-rows.src{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
-.pf-chg.pnl .pf-chg-rows.src>.pf-chg-row{position:relative;min-width:0;min-height:calc(min(var(--pf-read-scale,1),1.25) * 46px);padding:6px 10px;gap:9px;border-radius:14px;border:1px solid rgba(242,238,232,.1);background:rgba(255,255,255,.04)}
+.pf-chg.pnl .pf-chg-rows.src>.pf-chg-row{position:relative;min-width:0;min-height:calc(min(var(--pf-read-scale,1),1.25) * 46px);padding:6px 10px;gap:9px;border-radius:14px;border:1px solid rgba(228,216,191,.1);background:rgba(255,255,255,.04)}
 .pf-chg.pnl .pf-chg-rows.src>.pf-chg-row.on{border-color:rgba(217,183,101,.55)}
 .pf-chg.pnl .pf-chg-rows.src>.pf-chg-row:last-child:nth-child(odd){grid-column:1/-1}   /* a fifth one (save to My Music) takes the whole width */
 .pf-chg.pnl .pf-chg-rows.src .pf-chg-ic{position:static;width:26px;height:26px;border-radius:9px}
@@ -3801,14 +3801,14 @@ html body .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid{--d
 /* … and each wears a painting, as the menu's tiles do (Mine · Guide · Concept · Book) — the Guide's own: the same ones for the same things (GUIDE_TILE_ART): song for Your song, mood for How do you feel? and Mood from image, play for Compose, photo for Your picture. Mic has none of its own there (keys and voice are one card, with the clef): it wears the guitar. The name and a short line of words stand on its shaded foot. A tile with no painting (save to My Music) stays the small one */
 .pf-chg.pnl .pf-chg-rows.src:has(>.pic){gap:8px}
 .pf-chg.pnl .pf-chg-rows.src>.pf-chg-row.pic{min-height:calc(min(var(--pf-read-scale,1),1.25) * 88px);padding:0 12px 10px;gap:0;align-items:flex-end;border:0;border-radius:18px;overflow:hidden;background-color:#15131d;background-size:cover;background-position:50% 40%}
-.pf-chg.pnl .pf-chg-rows.src>.pf-chg-row.pic::before{content:'';position:absolute;inset:0;border-radius:18px;box-shadow:inset 0 0 0 1px rgba(242,238,232,.1);background:linear-gradient(180deg,rgba(7,6,12,0) 18%,rgba(7,6,12,.9))}
+.pf-chg.pnl .pf-chg-rows.src>.pf-chg-row.pic::before{content:'';position:absolute;inset:0;border-radius:18px;box-shadow:inset 0 0 0 1px rgba(228,216,191,.1);background:linear-gradient(180deg,rgba(7,6,12,0) 18%,rgba(7,6,12,.9))}
 .pf-chg.pnl .pf-chg-rows.src>.pf-chg-row.pic.on::before{box-shadow:inset 0 0 0 1.5px rgba(217,183,101,.8)}
 .pf-chg.pnl .pf-chg-rows.src>.pf-chg-row.pic .pf-chg-ic{width:0;height:0;background:none!important}
 .pf-chg.pnl .pf-chg-rows.src>.pf-chg-row.pic .pf-chg-ic>svg{display:none}
 .pf-chg.pnl .pf-chg-rows.src>.pf-chg-row.pic .pf-chg-stk{top:7px;right:8px}
 .pf-chg.pnl .pf-chg-rows.src>.pf-chg-row.pic .pf-chg-tx{position:relative;gap:1px}
 .pf-chg.pnl .pf-chg-rows.src>.pf-chg-row.pic .pf-chg-tx b{font-size:calc(var(--pf-read-scale,1) * 15.5px);font-weight:700;text-shadow:0 1px 8px rgba(0,0,0,.75)}
-.pf-chg.pnl .pf-chg-rows.src>.pf-chg-row.pic .pf-chg-tx small{display:block;font-size:calc(var(--pf-read-scale,1) * 11.5px);line-height:1.25;color:rgba(242,238,232,.88);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 6px rgba(0,0,0,.85)}
+.pf-chg.pnl .pf-chg-rows.src>.pf-chg-row.pic .pf-chg-tx small{display:block;font-size:calc(var(--pf-read-scale,1) * 11.5px);line-height:1.25;color:rgba(228,216,191,.88);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 6px rgba(0,0,0,.85)}
 /* Music / Picture as round discs in one row (his A, 17 Dec 2026): like Vibe, AI with a pink ring, room left at the bottom for the iPhone's own round buttons, the same height for Music and Picture */
 .pf-chg.pnl .pf-chg-rows.src:has(>.pic){display:flex;flex-direction:row;flex-wrap:nowrap;align-items:flex-start;justify-content:center;gap:22px;padding:18px 0 64px;min-height:186px;box-sizing:border-box}
 .pf-chg.pnl .pf-chg-rows.src:has(>.pic:nth-child(5)){gap:10px}
@@ -3833,7 +3833,7 @@ html body .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid{--d
 @keyframes pfStTipInL{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .pf-zc-up{animation:pfZcUp .5s ease 3.6s both}   /* the first card's ↑ waits until the piece's title (large in the middle, 3.8 s) is fading, so it never sits on "inspired by …" */
 @keyframes pfZcUp{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translateX(-50%)}}
-.pf-st-min{position:fixed;left:max(12px, env(safe-area-inset-left, 0px));top:calc(env(safe-area-inset-top, 0px) + 12px);z-index:10001;width:40px;height:40px;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(10,8,18,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(242,238,232,.18);color:#f2eee8;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pf-st-min{position:fixed;left:max(12px, env(safe-area-inset-left, 0px));top:calc(env(safe-area-inset-top, 0px) + 12px);z-index:10001;width:40px;height:40px;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(10,8,18,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(228,216,191,.18);color:#e4d8bf;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .pf-st-tabs2{display:flex;gap:26px;align-items:flex-end;white-space:nowrap}
 .pf-st-tabs2 button{position:relative;border:0;background:none;margin:0;padding:8px 4px 7px;font-family:'Outfit',system-ui,sans-serif;font-size:calc(var(--pf-read-scale,1) * 15px);font-weight:700;letter-spacing:.01em;line-height:1;color:rgba(255,255,255,.62);text-shadow:0 1px 10px rgba(0,0,0,.75);cursor:pointer;-webkit-tap-highlight-color:transparent;pointer-events:auto;transition:opacity .15s}
 .pf-st-tabs2 button::before{content:'';position:absolute;inset:-8px -12px}
@@ -3872,13 +3872,13 @@ html body .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid{--d
 .pf-st-play{position:fixed;z-index:10008;width:76px;height:76px;margin:-38px 0 0 -38px;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(10,8,18,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.3);cursor:pointer;animation:pfStPausedIn .18s ease-out;box-shadow:0 4px 24px rgba(0,0,0,.4)}
 .pf-st-play svg{margin-left:4px}
 .pf-st-play:active{transform:scale(.94)}
-.pf-mic-clock{position:fixed;left:50%;top:calc(env(safe-area-inset-top, 0px) + 18px);transform:translateX(-50%);z-index:10001;display:flex;align-items:center;gap:7px;padding:6px 12px;border-radius:14px;background:rgba(10,8,18,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#f2eee8;font-size:calc(var(--pf-read-scale,1) * 13px);font-weight:700;letter-spacing:.06em;font-variant-numeric:tabular-nums;pointer-events:none}
+.pf-mic-clock{position:fixed;left:50%;top:calc(env(safe-area-inset-top, 0px) + 18px);transform:translateX(-50%);z-index:10001;display:flex;align-items:center;gap:7px;padding:6px 12px;border-radius:14px;background:rgba(10,8,18,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#e4d8bf;font-size:calc(var(--pf-read-scale,1) * 13px);font-weight:700;letter-spacing:.06em;font-variant-numeric:tabular-nums;pointer-events:none}
 .pf-mic-clock i{width:8px;height:8px;border-radius:50%;background:#ff4d64;box-shadow:0 0 8px #ff4d64;animation:pfMicBlink 1.2s ease-in-out infinite}
 @keyframes pfMicBlink{50%{opacity:.35}}
 .pf-mic-row{display:flex;align-items:center;justify-content:center;gap:30px;width:100%;max-width:380px}
 .pf-mic-col{display:flex;flex-direction:column;align-items:center;gap:8px;width:76px;transition:opacity .2s}
-.pf-mic-lbl{font-size:12.5px;font-weight:600;line-height:1.15;color:rgba(242,238,232,.85);white-space:nowrap}.pf-mic-lbl.r{font-size:13.5px;font-weight:700;letter-spacing:.03em;color:#fff}
-.pf-mic-sb{position:relative;flex:none;width:56px;height:56px;padding:0;border-radius:50%;border:1px solid rgba(242,238,232,.14);background:rgba(255,255,255,.07);color:#f0d78a;display:flex;align-items:center;justify-content:center;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent;transition:transform .12s}
+.pf-mic-lbl{font-size:12.5px;font-weight:600;line-height:1.15;color:rgba(228,216,191,.85);white-space:nowrap}.pf-mic-lbl.r{font-size:13.5px;font-weight:700;letter-spacing:.03em;color:#fff}
+.pf-mic-sb{position:relative;flex:none;width:56px;height:56px;padding:0;border-radius:50%;border:1px solid rgba(228,216,191,.14);background:rgba(255,255,255,.07);color:#f0d78a;display:flex;align-items:center;justify-content:center;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent;transition:transform .12s}
 .pf-mic-lvl{border-color:transparent;background:transparent;gap:3px;align-items:center;cursor:default}.pf-mic-lvl>i{display:block;width:4px;border-radius:2px;background:rgba(122,179,255,.9);transition:height .08s}
 .pf-mic-sb:active{transform:scale(.93)}.pf-mic-sb:disabled{cursor:default}
 .pf-mic-rec{position:relative;flex-shrink:0;width:88px;height:88px;padding:0;border-radius:50%;border:4px solid #fff;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent;box-shadow:0 0 0 7px rgba(255,77,100,.12),0 0 36px rgba(255,77,100,.3);transition:box-shadow .2s}
@@ -3890,8 +3890,8 @@ html body .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid{--d
 .pf-mic-rings>i{position:absolute;border-radius:50%;border:1px solid rgba(90,172,255,.14);inset:0}.pf-mic-rings>i:nth-child(2){inset:11.5%;border-color:rgba(90,172,255,.24)}.pf-mic-rings>i:nth-child(3){inset:23%;border-color:rgba(90,172,255,.5);background:radial-gradient(circle,rgba(90,172,255,.26),rgba(90,172,255,.04) 72%);box-shadow:0 0 44px rgba(90,172,255,.22);transition:box-shadow .1s}
 .pf-mic-rings>svg{position:relative}
 .pf-mic-mid>b{font-size:min(24px, 6.4vw);font-weight:700;letter-spacing:-.01em;line-height:1.15;color:#fff}
-.pf-mic-mid>span{margin-top:8px;font-size:calc(min(var(--pf-read-scale,1),1.15) * 14.5px);line-height:1.35;color:rgba(242,238,232,.66)}
-.pf-mic-mid>small{margin-top:14px;max-width:300px;font-size:calc(min(var(--pf-read-scale,1),1.15) * 12px);line-height:1.4;color:rgba(242,238,232,.42)}
+.pf-mic-mid>span{margin-top:8px;font-size:calc(min(var(--pf-read-scale,1),1.15) * 14.5px);line-height:1.35;color:rgba(228,216,191,.66)}
+.pf-mic-mid>small{margin-top:14px;max-width:300px;font-size:calc(min(var(--pf-read-scale,1),1.15) * 12px);line-height:1.4;color:rgba(228,216,191,.42)}
 @media (max-height:620px){.pf-mic-mid>small{margin-top:8px}.pf-mic-row{gap:22px}.pf-mic-rec{width:76px;height:76px}.pf-mic-rec>span:not(.pf-hb-lbl){width:58px;height:58px}}
 /* the Mic, one spread: its buttons in one small row (no captions), so the painting really grows */
 .pf-live-1 .pf-st-micdock{flex-direction:row!important;justify-content:center!important;align-items:center!important;gap:22px!important;padding-top:8px!important;padding-bottom:calc(10px + env(safe-area-inset-bottom, 0px))!important}
@@ -3913,16 +3913,16 @@ html body .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid{--d
 .pf-st-quiet .pf-st-min{display:none!important}
 .pf-bub-dim{position:fixed;inset:0;z-index:10000;pointer-events:none;background:radial-gradient(ellipse 125% 62% at 50% 94%,rgba(6,4,12,.88) 0%,rgba(6,4,12,.74) 48%,rgba(6,4,12,0) 84%);animation:pfBubFade .25s ease both}
 .pf-bub-bd{position:fixed;inset:0;z-index:10006;background:transparent;touch-action:none}
-.pf-bub-b{position:fixed;z-index:10008;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px;width:78px;padding:0;margin:0;border:0;background:none;color:#fff;font-family:'Outfit','Helvetica Neue',Arial,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;animation:pfBubIn .28s cubic-bezier(.2,.8,.2,1) both}
+.pf-bub-b{position:fixed;z-index:10008;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px;width:78px;padding:0;margin:0;border:0;background:none;color:#e4d8bf;font-family:'Outfit','Helvetica Neue',Arial,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;animation:pfBubIn .28s cubic-bezier(.2,.8,.2,1) both}
 .pf-bub-b>i{position:relative;width:var(--s,48px);height:var(--s,48px);flex:0 0 auto;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;background:rgba(22,18,30,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 0 0 2px rgba(10,8,16,.35),0 3px 14px rgba(0,0,0,.55);transition:transform .15s ease}
 .pf-bub-b:active>i{transform:scale(.92)}
 .pf-bub-b>span{font-size:calc(var(--pf-read-scale,1) * 11px);font-weight:600;line-height:1.15;text-align:center;text-shadow:0 0 4px #000,0 1px 2px #000;max-width:78px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pf-bub-b.on>i{outline:2.5px solid #e8c36a;outline-offset:2px}.pf-bub-b.on>span{color:#f3d58a}
 .pf-bub-b:disabled{opacity:.4;cursor:default}
-.pf-bub-b .sw{width:100%;height:100%;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.22)}.pf-bub-b .sw svg{width:22px;height:22px}
+.pf-bub-b .sw{width:100%;height:100%;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#e4d8bf;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.22)}.pf-bub-b .sw svg{width:22px;height:22px}
 .pf-bub-b .pal{width:100%;height:100%;border-radius:50%;background:conic-gradient(#ff4d4d,#ffb03a,#ffe34d,#5ee07a,#3ad0ff,#4d6bff,#b05cff,#ff4dc4,#ff4d4d);-webkit-mask:radial-gradient(circle,transparent 0 30%,#000 31%);mask:radial-gradient(circle,transparent 0 30%,#000 31%)}
-.pf-bub-b.full>i{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.22);color:#fff}
-.pf-bub-b .dots{display:flex;gap:4px}.pf-bub-b .dots i{width:4.5px;height:4.5px;border-radius:50%;background:#f2eee8}
+.pf-bub-b.full>i{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.22);color:#e4d8bf}
+.pf-bub-b .dots{display:flex;gap:4px}.pf-bub-b .dots i{width:4.5px;height:4.5px;border-radius:50%;background:#e4d8bf}
 .pf-bub-b.face>i>i{position:absolute;inset:0;border-radius:50%;overflow:hidden;display:block}.pf-bub-b.face .pf-sk-face{position:absolute;inset:0;width:100%!important;height:100%!important;border-radius:50%!important;border:0!important;background-size:cover!important;background-position:center!important;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:#fff}
 .pf-bub-b .pf-ai-gl{font-weight:800;font-size:15px;color:#fff}
 .pf-bub-b em{position:absolute;right:-5px;top:-7px;font-size:12px;font-style:normal}
@@ -3945,12 +3945,12 @@ body.pf-bub .pf-app-root .pf-tray .pf-inspired-row{justify-content:center!import
 body.pf-bub .pf-app-root .pf-tray .pf-sx-hint,body.pf-bub .pf-app-root .pf-strip-grid.pf-tray .pf-color-tabs .pf-tab>span:last-child{text-shadow:0 0 4px #000,0 1px 2px #000;color:#fff!important}
 body.pf-bub .pf-app-root .pf-strip-grid.pf-tray .pf-inspired-row .pf-tray-seg{background:none!important;border:0!important;box-shadow:none!important;gap:22px!important;padding:0!important}
 body.pf-bub .pf-app-root .pf-strip-grid.pf-tray .pf-inspired-row .pf-tray-seg>button{position:relative;display:flex!important;flex-direction:column!important;align-items:center!important;gap:4px!important;height:auto!important;min-height:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;color:#fff!important;font-size:11px!important;font-weight:600!important;width:auto!important;letter-spacing:0!important;font-family:'Outfit','Helvetica Neue',Arial,sans-serif!important;text-shadow:0 0 4px #000,0 1px 2px #000}
-body.pf-bub .pf-app-root .pf-strip-grid.pf-tray .pf-inspired-row .pf-tray-seg>button::before{content:'○';flex:0 0 auto;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;color:#f2eee8;background:rgba(22,18,30,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 0 0 2px rgba(10,8,16,.35),0 3px 14px rgba(0,0,0,.55)}
+body.pf-bub .pf-app-root .pf-strip-grid.pf-tray .pf-inspired-row .pf-tray-seg>button::before{content:'○';flex:0 0 auto;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;color:#e4d8bf;background:rgba(22,18,30,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 0 0 2px rgba(10,8,16,.35),0 3px 14px rgba(0,0,0,.55)}
 body.pf-bub .pf-app-root .pf-strip-grid.pf-tray .pf-inspired-row .pf-tray-seg>button:last-child::before{content:'◎'}
 body.pf-bub .pf-app-root .pf-strip-grid.pf-tray .pf-inspired-row .pf-tray-seg>button.pf-sig::before{content:'✦';color:#f3d58a}
 body.pf-bub .pf-app-root .pf-strip-grid.pf-tray .pf-inspired-row .pf-tray-seg>button.cur::before,body.pf-bub .pf-app-root .pf-strip-grid.pf-tray .pf-inspired-row .pf-tray-seg>button.pf-sig.on::before,body.pf-bub .pf-app-root .pf-strip-grid.pf-tray .pf-inspired-row .pf-tray-seg>button[aria-pressed="true"]::before{outline:2.5px solid #e8c36a;outline-offset:2px}
 body.pf-bub .pf-app-root .pf-strip-grid.pf-tray .pf-inspired-row .pf-tray-seg:has(>button.pf-sig[aria-pressed="true"])>button:not(.pf-sig)::before{outline:0}   /* Signature on: only Signature shines, not Fusion too (his word, 17 Dec 2026) */
-body.pf-bub .pf-app-root .pf-strip-grid.pf-tray .pf-inspired-row .pf-tray-seg:has(>button.pf-sig[aria-pressed="true"])>button:not(.pf-sig){color:#f2eee8!important}
+body.pf-bub .pf-app-root .pf-strip-grid.pf-tray .pf-inspired-row .pf-tray-seg:has(>button.pf-sig[aria-pressed="true"])>button:not(.pf-sig){color:#e4d8bf!important}
 body.pf-bub .pf-app-root .pf-strip-grid.pf-tray .pf-inspired-row .pf-tray-seg>button.cur,body.pf-bub .pf-app-root .pf-strip-grid.pf-tray .pf-inspired-row .pf-tray-seg>button[aria-pressed="true"]{color:#f3d58a!important}
 body.pf-bub .pf-app-root .pf-strip-grid.pf-tray .pf-inspired-row .pf-tray-seg .pf-tg-ck{display:none!important}
 body.pf-bub .pf-app-root .pf-strip-grid.pf-tray .pf-inspired-row .pf-tray-seg .pf-seg-pin{position:absolute;top:-3px;left:calc(50% + 9px);width:19px;height:19px;padding:3.5px;box-sizing:border-box;border-radius:50%;background:#e8c36a;color:#1a1408;box-shadow:0 1px 4px rgba(0,0,0,.5)}   /* pinned Fusion: a small badge on its disc, the disc stays on the arc (his word, 17 Dec 2026) */
@@ -3974,7 +3974,7 @@ body.pf-bub .pf-app-root .pf-strip-grid.pf-tray .pf-art-grid .pf-artist-on .pf-s
 .pf-st-bar.pf-st-bar-live::before{bottom:calc(-1 * var(--stb, 0px));background:linear-gradient(180deg,rgba(6,6,12,0) 0,rgba(6,6,12,.72) calc(100% - var(--stb, 0px)),rgba(6,6,12,.72) 100%)}   /* Compose / Mic: the shade runs under their dock to the screen's edge — no lighter strip at the bottom on full screen */
 .pf-studio-fill.pf-studio-live .pf-transport-dock{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-top-color:transparent!important}
 .pf-studio-fill.pf-studio-live .pf-piano-dock > div{opacity:.8!important}   /* Compose full screen: the painting shows behind the keys too (the shade keeps them readable) */
-.pf-st-meta{width:100%;max-width:520px;text-align:center;color:#f2eee8;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.pf-st-meta{width:100%;max-width:520px;text-align:center;color:#e4d8bf;text-shadow:0 1px 8px rgba(0,0,0,.8)}
 .pf-st-meta{transition:opacity .6s ease, transform .6s ease}
 .pf-st-meta [role="button"],.pf-st-meta button{pointer-events:auto;padding:8px 6px;margin:-8px -6px;-webkit-tap-highlight-color:transparent}   /* ✦ Signature, the artist of the day: the lines' own buttons work (the bar lets the rest through to the painting) */
 .pf-st-meta.hide [role="button"],.pf-st-meta.hide button{pointer-events:none}
@@ -3991,7 +3991,7 @@ body.pf-bub .pf-app-root .pf-strip-grid.pf-tray .pf-art-grid .pf-artist-on .pf-s
 .pf-st-take:active{opacity:.7}
 .pf-st-meta-e{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:calc(var(--pf-read-scale,1) * 22px);color:#f3ead2}
 .pf-st-acts{display:flex;align-items:center;justify-content:center;gap:22px;transition:margin .25s ease}
-.pf-st-act{pointer-events:auto;width:48px;height:48px;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(10,8,18,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(242,238,232,.2);color:#f2eee8;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s, opacity .2s}
+.pf-st-act{pointer-events:auto;width:48px;height:48px;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(10,8,18,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(228,216,191,.2);color:#e4d8bf;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s, opacity .2s}
 .pf-st-act:active{transform:scale(.9)}
 .pf-st-act:disabled{opacity:.4;cursor:default}
 /* ♥ and share wait until there is a painting to keep: hidden (not greyed) on the first screen, they fade in on the same spot — ✦ Change does not move */
@@ -4002,48 +4002,48 @@ body.pf-bub .pf-app-root .pf-strip-grid.pf-tray .pf-art-grid .pf-artist-on .pf-s
 .pf-st-chg:active{transform:scale(.95)}
 .pf-st-chg.glow{animation:pfStChgGlow 2s ease-in-out infinite}
 @keyframes pfStChgGlow{0%,100%{box-shadow:0 0 0 0 rgba(240,215,138,.55),0 8px 24px -6px rgba(217,183,101,.6)}50%{box-shadow:0 0 0 12px rgba(240,215,138,0),0 8px 24px -6px rgba(217,183,101,.6)}}
-.pf-chg{position:fixed;left:0;right:0;bottom:0;z-index:10007;max-height:86dvh;overflow-y:auto;box-sizing:border-box;background:rgb(14,11,22);border-radius:22px 22px 0 0;border-top:1px solid rgba(242,238,232,.12);padding:10px max(16px, env(safe-area-inset-right, 0px)) calc(16px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));box-shadow:0 -18px 50px rgba(0,0,0,.6);display:flex;flex-direction:column;gap:12px;color:#f2eee8;animation:pfChgUp .26s cubic-bezier(.2,.8,.2,1)}
+.pf-chg{position:fixed;left:0;right:0;bottom:0;z-index:10007;max-height:86dvh;overflow-y:auto;box-sizing:border-box;background:rgb(14,11,22);border-radius:22px 22px 0 0;border-top:1px solid rgba(228,216,191,.12);padding:10px max(16px, env(safe-area-inset-right, 0px)) calc(16px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));box-shadow:0 -18px 50px rgba(0,0,0,.6);display:flex;flex-direction:column;gap:12px;color:#e4d8bf;animation:pfChgUp .26s cubic-bezier(.2,.8,.2,1)}
 @keyframes pfChgUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
-.pf-chg-grab{width:40px;height:4px;border-radius:2px;background:rgba(242,238,232,.25);margin:0 auto;flex-shrink:0}
+.pf-chg-grab{width:40px;height:4px;border-radius:2px;background:rgba(228,216,191,.25);margin:0 auto;flex-shrink:0}
 .pf-chg-h{font-family:'Cormorant Garamond',Georgia,serif;font-size:calc(var(--pf-read-scale,1) * 23px);line-height:1.15;text-align:center}
 .pf-chg-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.pf-chg-tab{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0;padding:11px 10px;border-radius:16px;border:1px solid rgba(242,238,232,.1);background:rgba(255,255,255,.04);color:#f2eee8;font-family:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pf-chg-tab{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0;padding:11px 10px;border-radius:16px;border:1px solid rgba(228,216,191,.1);background:rgba(255,255,255,.04);color:#e4d8bf;font-family:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .pf-chg-tab.on{border-color:#d9b765;background:rgba(217,183,101,.09)}
 .pf-chg-tab.who{border-color:rgba(217,183,101,.7);background:linear-gradient(160deg,rgba(217,183,101,.16),rgba(255,255,255,.02))}
 .pf-chg-tab:disabled{opacity:.4;cursor:default}
 .pf-chg-who{display:flex;padding-left:8px}
 .pf-chg-who i{display:block;margin-left:-8px;width:24px;height:24px;border-radius:50%;overflow:hidden}
-.pf-chg-who .pf-sk-face{display:flex!important;align-items:center;justify-content:center;box-sizing:border-box;width:24px!important;height:24px!important;border-radius:50%;background-color:#1b1728;background-position:center;background-size:cover;background-repeat:no-repeat;border:1.5px solid #14121c!important;box-shadow:none!important;font-family:var(--serif,'Cormorant Garamond',Georgia,serif);font-size:11px!important;font-weight:600;color:#f2eee8;animation:none!important}
-.pf-chg-lbl{font-size:calc(var(--pf-read-scale,1) * 11.5px);color:rgba(242,238,232,.5);margin:2px 2px 0}
-.pf-chg-hero{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border-radius:16px;border:1px solid rgba(255,140,150,.45);background:linear-gradient(135deg,rgba(255,95,143,.22),rgba(255,176,138,.12));color:#f2eee8;font-family:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pf-chg-who .pf-sk-face{display:flex!important;align-items:center;justify-content:center;box-sizing:border-box;width:24px!important;height:24px!important;border-radius:50%;background-color:#1b1728;background-position:center;background-size:cover;background-repeat:no-repeat;border:1.5px solid #14121c!important;box-shadow:none!important;font-family:var(--serif,'Cormorant Garamond',Georgia,serif);font-size:11px!important;font-weight:600;color:#e4d8bf;animation:none!important}
+.pf-chg-lbl{font-size:calc(var(--pf-read-scale,1) * 11.5px);color:rgba(228,216,191,.5);margin:2px 2px 0}
+.pf-chg-hero{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border-radius:16px;border:1px solid rgba(255,140,150,.45);background:linear-gradient(135deg,rgba(255,95,143,.22),rgba(255,176,138,.12));color:#e4d8bf;font-family:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .pf-chg-hero.see{border-color:rgba(122,179,255,.5);background:linear-gradient(135deg,rgba(63,123,255,.25),rgba(122,179,255,.1))}
 .pf-chg-hero:active,.pf-chg-c:active{transform:scale(.98)}
-.pf-chg-go{font-size:calc(var(--pf-read-scale,1) * 20px);color:rgba(242,238,232,.7)}
+.pf-chg-go{font-size:calc(var(--pf-read-scale,1) * 20px);color:rgba(228,216,191,.7)}
 .pf-chg-cc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .pf-chg-cc>.pf-chg-c:last-child:nth-child(odd){grid-column:1 / -1}
-.pf-chg-c{display:flex;align-items:center;gap:10px;min-width:0;padding:10px 11px;border-radius:16px;border:1px solid rgba(242,238,232,.06);background:rgba(255,255,255,.05);color:#f2eee8;font-family:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s,color .2s}
+.pf-chg-c{display:flex;align-items:center;gap:10px;min-width:0;padding:10px 11px;border-radius:16px;border:1px solid rgba(228,216,191,.06);background:rgba(255,255,255,.05);color:#e4d8bf;font-family:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s,color .2s}
 .pf-chg-c .pf-chg-tx b{font-size:calc(var(--pf-read-scale,1) * 13.5px)}
 .pf-chg-c .pf-chg-tx small{font-size:calc(var(--pf-read-scale,1) * 11.5px);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.pf-chg-ci{flex-shrink:0;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.09);color:#f2eee8}
+.pf-chg-ci{flex-shrink:0;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.09);color:#e4d8bf}
 .pf-chg-ci svg{width:16px;height:16px}
-.pf-chg-c.on{background:#f2eee8;color:#121018}
+.pf-chg-c.on{background:#e4d8bf;color:#121018}
 .pf-chg-c.on .pf-chg-tx small{color:rgba(18,16,24,.62)}
 .pf-chg-c.on .pf-chg-ci{background:var(--g);color:#fff}
 .pf-chg-c:disabled{opacity:.45;cursor:default}
 .pf-chg-tab b{font-size:calc(var(--pf-read-scale,1) * 13.5px);font-weight:600}
-.pf-chg-tab small{font-size:calc(var(--pf-read-scale,1) * 11px);line-height:1.3;color:rgba(242,238,232,.55)}
+.pf-chg-tab small{font-size:calc(var(--pf-read-scale,1) * 11px);line-height:1.3;color:rgba(228,216,191,.55)}
 .pf-chg-sw{width:28px;height:28px;border-radius:9px;display:flex;align-items:center;justify-content:center;color:#fff}
 .pf-chg-sw svg{width:16px;height:16px}
 .pf-chg-rows{display:flex;flex-direction:column;gap:6px;animation:pfChgIn .2s ease-out}
 @keyframes pfChgIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.pf-chg-row{display:flex;align-items:center;gap:12px;width:100%;padding:9px 12px;border-radius:14px;border:1px solid rgba(242,238,232,.08);background:rgba(255,255,255,.03);color:#f2eee8;font-family:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s}
+.pf-chg-row{display:flex;align-items:center;gap:12px;width:100%;padding:9px 12px;border-radius:14px;border:1px solid rgba(228,216,191,.08);background:rgba(255,255,255,.03);color:#e4d8bf;font-family:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s}
 .pf-chg-row:active{transform:scale(.98)}
 .pf-chg-row:disabled{opacity:.4;cursor:default}
 .pf-chg-row.on{border-color:rgba(217,183,101,.55)}
 .pf-chg-ic{position:relative;flex-shrink:0;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff}
 .pf-chg-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .pf-chg-tx b{font-size:calc(var(--pf-read-scale,1) * 14.5px);font-weight:600}
-.pf-chg-tx small{font-size:calc(var(--pf-read-scale,1) * 12px);line-height:1.35;color:rgba(242,238,232,.6)}
+.pf-chg-tx small{font-size:calc(var(--pf-read-scale,1) * 12px);line-height:1.35;color:rgba(228,216,191,.6)}
 .pf-chg-dot{position:absolute;right:-1px;top:-1px;width:10px;height:10px;border-radius:50%;background:#f0d78a;border:2px solid #0e0b16}
 .pf-chg-tab{position:relative}
 .pf-chg-stk{position:absolute;top:7px;right:8px;width:34px;height:44px;border-radius:7px;border:2px solid #fff;background:radial-gradient(circle at 30% 30%,#ffd36b 0 18%,transparent 19%),radial-gradient(circle at 70% 58%,#ff5f8f 0 22%,transparent 23%),linear-gradient(160deg,#2a1636,#120d1c);background-size:cover;background-position:center;rotate:7deg;box-shadow:0 5px 14px rgba(0,0,0,.45),0 0 16px -2px var(--stk,#ff7a3d);animation:pfStkBob 2.6s ease-in-out infinite;pointer-events:none}
@@ -4051,71 +4051,71 @@ body.pf-bub .pf-app-root .pf-strip-grid.pf-tray .pf-art-grid .pf-artist-on .pf-s
 @keyframes pfStkBob{50%{translate:0 -2px}}
 @media (prefers-reduced-motion:reduce){.pf-chg-stk{animation:none}}
 .pf-chg-cont{display:inline-flex;align-items:center;gap:5px;font-size:calc(var(--pf-read-scale,1) * 11px);font-weight:600;color:var(--stk,#ffb08a)}
-.pf-chg-tg{flex-shrink:0;width:38px;height:22px;border-radius:11px;background:rgba(242,238,232,.18);position:relative;transition:background .2s}
+.pf-chg-tg{flex-shrink:0;width:38px;height:22px;border-radius:11px;background:rgba(228,216,191,.18);position:relative;transition:background .2s}
 .pf-chg-tg i{position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s}
 .pf-chg-tg.on{background:#c9a84c}
 .pf-chg-tg.on i{transform:translateX(16px)}
 .pf-chg-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding-top:2px}
-.pf-chg-chip{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:20px;border:1px solid rgba(242,238,232,.16);background:rgba(28,24,40,.5);color:rgba(242,238,232,.88);font-family:inherit;font-size:calc(var(--pf-read-scale,1) * 13px);font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pf-chg-chip{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:20px;border:1px solid rgba(228,216,191,.16);background:rgba(28,24,40,.5);color:rgba(228,216,191,.88);font-family:inherit;font-size:calc(var(--pf-read-scale,1) * 13px);font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .pf-chg-chip svg{width:15px;height:15px}
 .pf-chg-chip.on{border-color:rgba(240,215,138,.6);color:#f0d78a}
 .pf-chg-chip.warn{background:rgba(220,70,90,.85);border-color:transparent;color:#fff}
 .pf-chg-chip:disabled{opacity:.4}
 .pf-chg-clrall{display:flex;flex-direction:column;align-items:center;gap:6px;margin:0 0 12px;animation:pfStTipInL .25s ease-out both}
-.pf-chg-clrall small{font-size:calc(var(--pf-read-scale,1) * 11px);color:rgba(242,238,232,.5);text-align:center}
+.pf-chg-clrall small{font-size:calc(var(--pf-read-scale,1) * 11px);color:rgba(228,216,191,.5);text-align:center}
 .pf-chg-chip.pf-chg-chip-all{border-color:rgba(255,110,110,.55);color:#ff8a8a;background:rgba(255,80,80,.08)}
 `;
 // STUDIO SHEETS — the pickers in the Studio (Add music, image, Save, My Music, mood, morph, recent) as sheets like Share:
 // from the bottom, rows with a coloured circle; the mood sheet comes from the top so the keyboard never covers it.
 const STUDIO_SHEET_CSS = `
 .pf-app-root .pf-st-sheet{align-items:flex-end!important;justify-content:center!important;padding:0!important;background:rgba(4,4,10,.6)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;overflow:hidden!important}
-.pf-app-root .pf-st-sheet>div{width:100%!important;max-width:560px!important;min-width:0!important;box-sizing:border-box!important;margin:0!important;background:rgb(14,11,22)!important;border:0!important;border-top:1px solid rgba(242,238,232,.12)!important;border-radius:22px 22px 0 0!important;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))!important;box-shadow:0 -18px 50px rgba(0,0,0,.6)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;max-height:88dvh!important;overflow-y:auto!important;overscroll-behavior:contain;animation:pfStSheetUp .28s cubic-bezier(.2,.8,.2,1) both}
-.pf-app-root .pf-st-sheet>div::before{content:"";display:block;flex-shrink:0;width:40px;height:4px;border-radius:2px;background:rgba(242,238,232,.25);margin:0 auto 12px}
+.pf-app-root .pf-st-sheet>div{width:100%!important;max-width:560px!important;min-width:0!important;box-sizing:border-box!important;margin:0!important;background:rgb(14,11,22)!important;border:0!important;border-top:1px solid rgba(228,216,191,.12)!important;border-radius:22px 22px 0 0!important;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))!important;box-shadow:0 -18px 50px rgba(0,0,0,.6)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;max-height:88dvh!important;overflow-y:auto!important;overscroll-behavior:contain;animation:pfStSheetUp .28s cubic-bezier(.2,.8,.2,1) both}
+.pf-app-root .pf-st-sheet>div::before{content:"";display:block;flex-shrink:0;width:40px;height:4px;border-radius:2px;background:rgba(228,216,191,.25);margin:0 auto 12px}
 .pf-app-root .pf-st-sheet:not(.pf-st-mm)>div>div:first-of-type{display:flex!important;flex-wrap:wrap!important;align-items:baseline!important;justify-content:space-between!important;gap:2px 10px!important;font-size:calc(var(--pf-read-scale,1) * 17px)!important;font-weight:700!important;letter-spacing:-.01em!important;text-transform:none!important;line-height:1.2!important;color:#fff!important;margin:4px 2px 12px!important;text-align:left!important}
-.pf-pk-note{flex:none;font-size:calc(var(--pf-read-scale,1) * 12px);font-weight:500;letter-spacing:0;color:rgba(242,238,232,.55);white-space:nowrap}
+.pf-pk-note{flex:none;font-size:calc(var(--pf-read-scale,1) * 12px);font-weight:500;letter-spacing:0;color:rgba(228,216,191,.55);white-space:nowrap}
 .pf-pk-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .pf-pk-row.one{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
-.pf-pk-cov{position:relative;aspect-ratio:3/4;min-width:0;border:0;border-radius:16px;overflow:hidden;background:#15131d center/cover no-repeat;padding:0 10px 9px;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;text-align:left;font-family:inherit;color:#f2eee8;cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;transition:transform .12s}
+.pf-pk-cov{position:relative;aspect-ratio:3/4;min-width:0;border:0;border-radius:16px;overflow:hidden;background:#15131d center/cover no-repeat;padding:0 10px 9px;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;text-align:left;font-family:inherit;color:#e4d8bf;cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;transition:transform .12s}
 .pf-pk-cov:active,.pf-pk-pl:active{transform:scale(.97)}
-.pf-pk-cov::before{content:'';position:absolute;inset:0;border-radius:16px;box-shadow:inset 0 0 0 1px rgba(242,238,232,.12);background:linear-gradient(180deg,rgba(7,6,12,0) 38%,rgba(7,6,12,.93))}
+.pf-pk-cov::before{content:'';position:absolute;inset:0;border-radius:16px;box-shadow:inset 0 0 0 1px rgba(228,216,191,.12);background:linear-gradient(180deg,rgba(7,6,12,0) 38%,rgba(7,6,12,.93))}
 .pf-pk-cov>b,.pf-pk-cov>small{position:relative;max-width:100%}
 .pf-pk-cov>b{font-size:calc(var(--pf-read-scale,1) * 13.5px);font-weight:700;line-height:1.15;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;text-shadow:0 1px 8px rgba(0,0,0,.8)}
-.pf-pk-cov>small{font-size:calc(var(--pf-read-scale,1) * 11px);line-height:1.2;color:rgba(242,238,232,.86);margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;text-shadow:0 1px 6px rgba(0,0,0,.85)}
+.pf-pk-cov>small{font-size:calc(var(--pf-read-scale,1) * 11px);line-height:1.2;color:rgba(228,216,191,.86);margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;text-shadow:0 1px 6px rgba(0,0,0,.85)}
 .pf-pk-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:10px}
-.pf-pk-xm{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;margin-top:10px;padding:8px 12px;border-radius:14px;border:1px solid rgba(233,196,106,.38);background:rgba(233,196,106,.07);font-family:inherit;color:#f2eee8;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s}
+.pf-pk-xm{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;margin-top:10px;padding:8px 12px;border-radius:14px;border:1px solid rgba(233,196,106,.38);background:rgba(233,196,106,.07);font-family:inherit;color:#e4d8bf;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s}
 .pf-pk-xm:active{transform:scale(.98)}
 .pf-pk-xm>i{display:flex;flex:none}
 .pf-pk-xm>i>u{width:26px;height:36px;border-radius:6px;background:#15131d center/cover no-repeat;box-shadow:0 0 0 1.5px #0d0c12;margin-left:-9px}
 .pf-pk-xm>i>u:first-child{margin-left:0}
 .pf-pk-xm>span{display:flex;flex-direction:column;min-width:0}
 .pf-pk-xm b{font-size:calc(var(--pf-read-scale,1) * 14px);font-weight:700;line-height:1.2;color:#f0d78a}
-.pf-pk-xm small{font-size:calc(var(--pf-read-scale,1) * 11.5px);line-height:1.25;color:rgba(242,238,232,.7);margin-top:2px}
-.pf-pk-xm.back{justify-content:center;min-height:44px;border-color:rgba(242,238,232,.1);background:rgba(255,255,255,.04)}
-.pf-pk-xm.back b{color:#f2eee8;font-weight:600}
-.pf-pk-pl{display:flex;align-items:center;gap:10px;min-width:0;min-height:58px;padding:8px 12px;border-radius:14px;border:1px solid rgba(242,238,232,.1);background:rgba(255,255,255,.04);font-family:inherit;color:#f2eee8;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s}
+.pf-pk-xm small{font-size:calc(var(--pf-read-scale,1) * 11.5px);line-height:1.25;color:rgba(228,216,191,.7);margin-top:2px}
+.pf-pk-xm.back{justify-content:center;min-height:44px;border-color:rgba(228,216,191,.1);background:rgba(255,255,255,.04)}
+.pf-pk-xm.back b{color:#e4d8bf;font-weight:600}
+.pf-pk-pl{display:flex;align-items:center;gap:10px;min-width:0;min-height:58px;padding:8px 12px;border-radius:14px;border:1px solid rgba(228,216,191,.1);background:rgba(255,255,255,.04);font-family:inherit;color:#e4d8bf;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s}
 .pf-pk-ic{flex:none;width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff}
 .pf-pk-ic.m{background:radial-gradient(circle at 35% 30%, rgba(122,179,255,.34), rgba(63,123,255,.2) 60%, #15111d)}.pf-pk-ic.i{background:radial-gradient(circle at 35% 30%, rgba(255,176,138,.34), rgba(255,122,61,.2) 60%, #15111d)}.pf-pk-ic.a{background:radial-gradient(circle at 35% 30%, rgba(205,178,255,.34), rgba(140,92,255,.2) 60%, #15111d)}.pf-pk-ic.h{background:radial-gradient(circle at 35% 30%, rgba(255,158,192,.34), rgba(255,90,138,.2) 60%, #15111d)}
 .pf-pk-pl>span{display:block;min-width:0}
 .pf-pk-pl b{display:block;font-size:calc(var(--pf-read-scale,1) * 14px);font-weight:700;line-height:1.2}
-.pf-pk-pl small{display:block;margin-top:1px;font-size:calc(var(--pf-read-scale,1) * 11px);line-height:1.25;color:rgba(242,238,232,.6)}
+.pf-pk-pl small{display:block;margin-top:1px;font-size:calc(var(--pf-read-scale,1) * 11px);line-height:1.25;color:rgba(228,216,191,.6)}
 .pf-pk-pl em{display:block;margin-top:5px;font-style:normal;font-size:calc(var(--pf-read-scale,1) * 10.5px);font-weight:600;letter-spacing:.03em;color:rgba(228,178,255,.9)}
 .pf-pk-rec{display:flex;flex-direction:column;gap:6px;margin-top:14px}
-.pf-pk-rec>div{font-size:calc(var(--pf-read-scale,1) * 12px);font-weight:600;color:rgba(242,238,232,.55);margin:0 2px 2px}
+.pf-pk-rec>div{font-size:calc(var(--pf-read-scale,1) * 12px);font-weight:600;color:rgba(228,216,191,.55);margin:0 2px 2px}
 .pf-pk-rec>button{padding:10px 14px;border-radius:12px;border:1px solid rgba(220,150,255,.18);background:rgba(255,255,255,.03);font-family:inherit;font-size:calc(var(--pf-read-scale,1) * 13.5px);font-weight:600;color:rgba(228,178,255,.92);text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
 @media (max-width:380px){.pf-pk-cov>b{font-size:calc(var(--pf-read-scale,1) * 12.5px);-webkit-line-clamp:4}}
 @media (max-width:350px){.pf-pk-row{gap:6px}.pf-pk-cov{padding:0 7px 7px}.pf-pk-cov>b{font-size:calc(var(--pf-read-scale,1) * 11.5px);-webkit-line-clamp:4}.pf-pk-cov>small{font-size:calc(var(--pf-read-scale,1) * 9.5px)}.pf-pk-two{grid-template-columns:minmax(0,1fr);gap:6px}.pf-pk-pl{min-height:50px}}
-.pf-pk-x{display:block;width:100%;margin-top:6px;padding:12px 8px 4px;background:transparent;border:0;font-family:inherit;font-size:calc(var(--pf-read-scale,1) * 14px);font-weight:600;color:rgba(242,238,232,.62);text-align:center;cursor:pointer}
+.pf-pk-x{display:block;width:100%;margin-top:6px;padding:12px 8px 4px;background:transparent;border:0;font-family:inherit;font-size:calc(var(--pf-read-scale,1) * 14px);font-weight:600;color:rgba(228,216,191,.62);text-align:center;cursor:pointer}
 .pf-app-root .pf-st-sheet.pf-st-top{align-items:flex-start!important}
-.pf-app-root .pf-st-sheet.pf-st-top>div{border-top:0!important;border-bottom:1px solid rgba(242,238,232,.12)!important;border-radius:0 0 22px 22px!important;padding:calc(env(safe-area-inset-top,0px) + 16px) max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px))!important;box-shadow:0 18px 50px rgba(0,0,0,.6)!important;max-height:94dvh!important;animation-name:pfStSheetDown}
+.pf-app-root .pf-st-sheet.pf-st-top>div{border-top:0!important;border-bottom:1px solid rgba(228,216,191,.12)!important;border-radius:0 0 22px 22px!important;padding:calc(env(safe-area-inset-top,0px) + 16px) max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px))!important;box-shadow:0 18px 50px rgba(0,0,0,.6)!important;max-height:94dvh!important;animation-name:pfStSheetDown}
 .pf-app-root .pf-st-sheet.pf-st-top>div::before{display:none}
-.pf-app-root .pf-st-sheet.pf-st-top>div::after{content:"";display:block;flex-shrink:0;width:40px;height:4px;border-radius:2px;background:rgba(242,238,232,.25);margin:10px auto 0}
+.pf-app-root .pf-st-sheet.pf-st-top>div::after{content:"";display:block;flex-shrink:0;width:40px;height:4px;border-radius:2px;background:rgba(228,216,191,.25);margin:10px auto 0}
 @keyframes pfStSheetUp{from{transform:translateY(48px);opacity:0}to{transform:none;opacity:1}}
 @keyframes pfStSheetDown{from{transform:translateY(-48px);opacity:0}to{transform:none;opacity:1}}
-.pf-app-root .pf-st-sheet .pf-picker-tile,.pf-app-root .pf-st-sheet .pf-sv{position:relative;display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:2px;width:100%!important;box-sizing:border-box!important;min-height:68px;padding:12px 14px!important;border-radius:16px!important;border:1px solid rgba(242,238,232,.1)!important;background:rgba(255,255,255,.035)!important;color:#f2eee8!important;text-align:left!important;letter-spacing:0!important;transition:transform .12s!important;-webkit-tap-highlight-color:transparent}
+.pf-app-root .pf-st-sheet .pf-picker-tile,.pf-app-root .pf-st-sheet .pf-sv{position:relative;display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:2px;width:100%!important;box-sizing:border-box!important;min-height:68px;padding:12px 14px!important;border-radius:16px!important;border:1px solid rgba(228,216,191,.1)!important;background:rgba(255,255,255,.035)!important;color:#e4d8bf!important;text-align:left!important;letter-spacing:0!important;transition:transform .12s!important;-webkit-tap-highlight-color:transparent}
 .pf-app-root .pf-st-sheet .pf-picker-tile:active,.pf-app-root .pf-st-sheet .pf-sv:active{transform:scale(.98)}
 .pf-app-root .pf-st-sheet .pf-pt-ic,.pf-app-root .pf-st-sheet .pf-sv{padding-left:72px!important}
-.pf-app-root .pf-st-sheet .pf-picker-tile>span:first-of-type,.pf-app-root .pf-st-sheet .pf-sv>span:first-of-type{display:flex!important;justify-content:flex-start!important;align-items:center!important;flex-wrap:wrap;gap:6px!important;margin:0!important;font-weight:600!important;color:#f2eee8!important;letter-spacing:.01em!important;text-align:left!important}
-.pf-app-root .pf-st-sheet .pf-picker-tile>span:nth-of-type(2),.pf-app-root .pf-st-sheet .pf-sv>div{display:block!important;margin:0!important;white-space:normal!important;color:rgba(242,238,232,.6)!important;text-align:left!important;letter-spacing:0!important}
+.pf-app-root .pf-st-sheet .pf-picker-tile>span:first-of-type,.pf-app-root .pf-st-sheet .pf-sv>span:first-of-type{display:flex!important;justify-content:flex-start!important;align-items:center!important;flex-wrap:wrap;gap:6px!important;margin:0!important;font-weight:600!important;color:#e4d8bf!important;letter-spacing:.01em!important;text-align:left!important}
+.pf-app-root .pf-st-sheet .pf-picker-tile>span:nth-of-type(2),.pf-app-root .pf-st-sheet .pf-sv>div{display:block!important;margin:0!important;white-space:normal!important;color:rgba(228,216,191,.6)!important;text-align:left!important;letter-spacing:0!important}
 .pf-app-root .pf-st-sheet .pf-pt-ic>span:first-of-type>svg,.pf-app-root .pf-st-sheet .pf-sv>span:first-of-type>svg{position:absolute;left:14px;top:50%;margin-top:-22px;width:44px;height:44px;padding:12px;box-sizing:border-box;border-radius:50%;color:#1a1408;background:linear-gradient(135deg,#e2c477,#b8892f)}
 .pf-app-root .pf-st-sheet .pf-pt-smp>span:first-of-type>svg{background:linear-gradient(135deg,#f0d78a,#c9a84c);color:#1a1408}
 .pf-app-root .pf-st-sheet .pf-pt-file>span:first-of-type>svg{color:#fff}
@@ -4123,7 +4123,7 @@ const STUDIO_SHEET_CSS = `
 .pf-app-root .pf-st-sheet.pf-picker-image .pf-pt-file>span:first-of-type>svg{background:radial-gradient(circle at 35% 30%, rgba(255,176,138,.34), rgba(255,122,61,.2) 60%, #15111d)}
 .pf-app-root .pf-st-sheet.pf-picker-mfi .pf-pt-file>span:first-of-type>svg{background:radial-gradient(circle at 35% 30%, rgba(205,178,255,.34), rgba(140,92,255,.2) 60%, #15111d)}
 .pf-app-root .pf-st-sheet .pf-pt-mine>span:first-of-type>svg{background:radial-gradient(circle at 35% 30%, rgba(255,158,192,.34), rgba(255,90,138,.2) 60%, #15111d);color:#fff}
-.pf-app-root .pf-st-sheet .pf-pt-img{position:absolute;left:14px;top:50%;margin-top:-22px;width:44px;height:44px;border-radius:50%;background:#1b1728 center/cover no-repeat;border:1px solid rgba(242,238,232,.22);box-sizing:border-box}
+.pf-app-root .pf-st-sheet .pf-pt-img{position:absolute;left:14px;top:50%;margin-top:-22px;width:44px;height:44px;border-radius:50%;background:#1b1728 center/cover no-repeat;border:1px solid rgba(228,216,191,.22);box-sizing:border-box}
 .pf-app-root .pf-st-sheet .pf-sv-sparkle>span:first-of-type>svg{background:radial-gradient(circle at 35% 30%, rgba(77,227,160,.34), rgba(47,159,201,.2) 60%, #15111d);color:#fff}
 .pf-app-root .pf-st-sheet .pf-sv-rec>span:first-of-type>svg{background:radial-gradient(circle at 35% 30%, rgba(255,138,92,.34), rgba(224,68,106,.2) 60%, #15111d);color:#fff}
 .pf-app-root .pf-st-sheet .pf-sv-notes>span:first-of-type>svg{background:radial-gradient(circle at 35% 30%, rgba(180,155,255,.34), rgba(106,79,216,.2) 60%, #15111d);color:#fff}
@@ -4136,48 +4136,48 @@ const STUDIO_SHEET_CSS = `
 .pf-app-root .pf-st-sheet .pf-sv-paper:active{transform:none}
 .pf-app-root .pf-st-sheet .pf-sv-paper>div.pf-paper-row{display:flex!important;width:calc(100% + 58px)!important;margin:20px 0 0 -58px!important}
 .pf-paper:active{transform:scale(.97)}
-.pf-app-root .pf-st-sheet .pf-sv-chk{border-bottom:0!important;padding:6px 2px!important;margin-bottom:0!important;color:rgba(242,238,232,.82)!important}
+.pf-app-root .pf-st-sheet .pf-sv-chk{border-bottom:0!important;padding:6px 2px!important;margin-bottom:0!important;color:rgba(228,216,191,.82)!important}
 .pf-app-root .pf-st-mood>div{position:relative}
 .pf-app-root .pf-st-sheet.pf-st-mood>div>div:first-of-type{display:block!important;margin:2px 52px 14px 4px!important}
 /* the mood sheet's Cancel (29 Nov 2026): the word, as on every other sheet — it was a ✕ in a ring. It stays in the top corner: the keyboard is under this sheet */
-.pf-sm-x{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);right:max(16px,env(safe-area-inset-right,0px));height:36px;border:0;background:transparent;color:rgba(242,238,232,.62);font-family:inherit;font-size:calc(var(--pf-read-scale,1) * 14px);font-weight:600;letter-spacing:0;display:flex;align-items:center;justify-content:center;padding:0 2px;cursor:pointer}
-.pf-app-root .pf-st-mood input{height:54px!important;border-radius:27px!important;padding:0 60px 0 20px!important;background:rgba(255,255,255,.06)!important;border:1px solid rgba(242,238,232,.16)!important;font-size:16px!important;transition:border-color .2s, box-shadow .2s}
+.pf-sm-x{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);right:max(16px,env(safe-area-inset-right,0px));height:36px;border:0;background:transparent;color:rgba(228,216,191,.62);font-family:inherit;font-size:calc(var(--pf-read-scale,1) * 14px);font-weight:600;letter-spacing:0;display:flex;align-items:center;justify-content:center;padding:0 2px;cursor:pointer}
+.pf-app-root .pf-st-mood input{height:54px!important;border-radius:27px!important;padding:0 60px 0 20px!important;background:rgba(255,255,255,.06)!important;border:1px solid rgba(228,216,191,.16)!important;font-size:16px!important;transition:border-color .2s, box-shadow .2s}
 .pf-app-root .pf-st-mood input:focus{border-color:rgba(190,140,255,.65)!important;box-shadow:0 0 0 4px rgba(150,100,255,.14)}
 .pf-sm-send{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:0;padding:0;display:flex;align-items:center;justify-content:center;color:#fff;background:radial-gradient(circle at 35% 30%, rgba(180,139,255,.34), rgba(122,63,240,.2) 60%, #15111d);cursor:pointer;transition:opacity .2s}
 .pf-sm-send:disabled{opacity:.25;cursor:default}
 .pf-sm-send:not(:disabled){animation:pfSmGlow 1.8s ease-out infinite}
 @keyframes pfSmGlow{0%{box-shadow:0 0 0 0 rgba(150,100,255,.55)}100%{box-shadow:0 0 0 12px rgba(150,100,255,0)}}
-.pf-sm-ph{position:absolute;left:21px;right:60px;top:50%;pointer-events:none;color:rgba(242,238,232,.45);font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transform:translateY(-50%);animation:pfSmPh .45s ease both}
+.pf-sm-ph{position:absolute;left:21px;right:60px;top:50%;pointer-events:none;color:rgba(228,216,191,.45);font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transform:translateY(-50%);animation:pfSmPh .45s ease both}
 @keyframes pfSmPh{from{opacity:0;transform:translateY(-10%)}to{opacity:1;transform:translateY(-50%)}}
-.pf-sm-chip{display:inline-flex;align-items:center;gap:7px;max-width:100%;padding:9px 14px 9px 11px;border-radius:22px;font-family:inherit;line-height:1.2;cursor:pointer;color:#f2eee8;transition:transform .12s, background-color .18s;-webkit-tap-highlight-color:transparent}
+.pf-sm-chip{display:inline-flex;align-items:center;gap:7px;max-width:100%;padding:9px 14px 9px 11px;border-radius:22px;font-family:inherit;line-height:1.2;cursor:pointer;color:#e4d8bf;transition:transform .12s, background-color .18s;-webkit-tap-highlight-color:transparent}
 .pf-sm-chip:active{transform:scale(.95)}
-.pf-sm-sub{flex-shrink:0;margin:0 4px 16px;font-size:calc(var(--pf-read-scale,1) * 12px);line-height:1.3;color:rgba(242,238,232,.55)}
-.pf-sm-lab{flex-shrink:0;margin:0 2px 8px;font-size:calc(var(--pf-read-scale,1) * 13px);font-weight:700;line-height:1.25;color:rgba(242,238,232,.8)}
+.pf-sm-sub{flex-shrink:0;margin:0 4px 16px;font-size:calc(var(--pf-read-scale,1) * 12px);line-height:1.3;color:rgba(228,216,191,.55)}
+.pf-sm-lab{flex-shrink:0;margin:0 2px 8px;font-size:calc(var(--pf-read-scale,1) * 13px);font-weight:700;line-height:1.25;color:rgba(228,216,191,.8)}
 .pf-sm-try{flex-shrink:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-bottom:16px}
-.pf-sm-try>button{display:flex;align-items:center;gap:8px;min-width:0;min-height:46px;padding:6px 12px;border-radius:14px;border:1px solid rgba(180,150,255,.28);background:rgba(150,110,255,.1);font-family:inherit;font-size:calc(min(var(--pf-read-scale,1),1.15) * 13px);font-weight:600;line-height:1.2;color:#f2eee8;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s}
+.pf-sm-try>button{display:flex;align-items:center;gap:8px;min-width:0;min-height:46px;padding:6px 12px;border-radius:14px;border:1px solid rgba(180,150,255,.28);background:rgba(150,110,255,.1);font-family:inherit;font-size:calc(min(var(--pf-read-scale,1),1.15) * 13px);font-weight:600;line-height:1.2;color:#e4d8bf;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s}
 .pf-sm-try>button>i{flex:none;font-style:normal;font-size:20px;line-height:1}
 .pf-sm-try>button>span{min-width:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .pf-sm-md{flex-shrink:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-content:start;gap:8px;margin-bottom:8px}
-.pf-sm-t{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:0;height:76px;padding:0 3px;border-radius:16px;border:1px solid rgba(242,238,232,.1);background:rgba(255,255,255,.04);font-family:inherit;color:#f2eee8;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s}
+.pf-sm-t{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:0;height:76px;padding:0 3px;border-radius:16px;border:1px solid rgba(228,216,191,.1);background:rgba(255,255,255,.04);font-family:inherit;color:#e4d8bf;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s}
 .pf-sm-t>i{font-style:normal;font-size:27px;line-height:1}
 .pf-sm-md.all{grid-template-columns:repeat(3,minmax(0,1fr))}
 .pf-sm-t{container-type:inline-size}
 .pf-sm-t>span{--fs:calc(min(var(--pf-read-scale,1),1.15) * 12px);max-width:100%;font-size:var(--fs);font-weight:600;line-height:1.1;text-align:center;text-wrap:balance;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
 @supports (width:1cqw){.pf-sm-t>span{font-size:max(9.5px,min(var(--fs),calc((100cqw - 1px) / (var(--n,1) * .58))))}}
-.pf-sm-t.d{border-style:dashed;border-color:rgba(242,238,232,.3);background:rgba(255,255,255,.03)}
+.pf-sm-t.d{border-style:dashed;border-color:rgba(228,216,191,.3);background:rgba(255,255,255,.03)}
 .pf-sm-t.pf-sm-all>i{color:#f0d78a}
 .pf-sm-t:active,.pf-sm-try>button:active{transform:scale(.95)}
 @media (max-width:350px){.pf-sm-try{grid-template-columns:minmax(0,1fr);gap:6px}.pf-sm-try>button{min-height:42px}.pf-sm-md{gap:6px}.pf-sm-t{padding:0 2px}.pf-sm-t>span{--fs:calc(min(var(--pf-read-scale,1),1.15) * 10.5px)}}
 .pf-sm-chip i{font-style:normal;font-size:1.25em;line-height:1}
 @media (prefers-reduced-motion: reduce){.pf-sm-send:not(:disabled),.pf-sm-ph{animation:none}}
-.pf-st-glass{height:40px;min-width:40px;padding:0 12px;border-radius:20px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.08);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#f2eee8;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-family:inherit;font-size:calc(var(--pf-read-scale,1) * 12px);font-weight:700;letter-spacing:.08em;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pf-st-glass{height:40px;min-width:40px;padding:0 12px;border-radius:20px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.08);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#e4d8bf;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-family:inherit;font-size:calc(var(--pf-read-scale,1) * 12px);font-weight:700;letter-spacing:.08em;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .pf-st-glass:active{transform:scale(.94)}
-.pf-app-root .pf-st-sheet input[type="text"]{font-size:16px!important;text-align:left!important;border-radius:14px!important;background:rgba(255,255,255,.05)!important;border:1px solid rgba(242,238,232,.14)!important;padding:12px 14px!important}
+.pf-app-root .pf-st-sheet input[type="text"]{font-size:16px!important;text-align:left!important;border-radius:14px!important;background:rgba(255,255,255,.05)!important;border:1px solid rgba(228,216,191,.14)!important;padding:12px 14px!important}
 `;
 // the sources as colour circles — the Studio home and New share them
 const STUDIO_SRC_CSS = `
 .pf-sh-grid{position:relative;flex-shrink:0;margin-top:16px;width:100%;max-width:380px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));row-gap:14px;column-gap:4px}
-.pf-sh-src{display:flex;flex-direction:column;align-items:center;gap:7px;background:none;border:0;padding:0;color:#f2eee8;font-family:inherit;font-size:calc(var(--pf-read-scale,1) * 11px);font-weight:600;line-height:1.2;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pf-sh-src{display:flex;flex-direction:column;align-items:center;gap:7px;background:none;border:0;padding:0;color:#e4d8bf;font-family:inherit;font-size:calc(var(--pf-read-scale,1) * 11px);font-weight:600;line-height:1.2;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .pf-sh-src:disabled{opacity:.4;cursor:default}
 .pf-sh-ic{position:relative;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#0e0b16;transition:transform .12s}
 .pf-sh-src:active .pf-sh-ic{transform:scale(.92)}
@@ -4193,9 +4193,9 @@ const STUDIO_HOME_CSS = `
 .pf-st-home .pf-sh-vig{position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 32%,rgba(7,6,12,0) 0%,rgba(7,6,12,.55) 60%,rgba(7,6,12,.94) 100%);pointer-events:none}
 .pf-studio-home .pf-topbar{position:fixed!important;top:calc(env(safe-area-inset-top,0px) + 12px)!important;left:max(14px,env(safe-area-inset-left,0px))!important;right:max(14px,env(safe-area-inset-right,0px))!important;width:auto!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 .pf-studio-home .pf-topbar button[aria-label="menu"]{background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.1)!important;width:40px!important;height:40px!important;border-radius:50%!important}
-.pf-studio-home .pf-topbar button[aria-label="menu"] svg{stroke:#f2eee8}
+.pf-studio-home .pf-topbar button[aria-label="menu"] svg{stroke:#e4d8bf}
 .pf-studio-home .pf-topbar button[aria-label="menu"]:not(.pf-st-word){visibility:hidden}
-.pf-upd{position:fixed;top:calc(env(safe-area-inset-top,0px) + 14px);right:max(14px, env(safe-area-inset-right,0px));z-index:10002;display:flex;flex-direction:column;align-items:center;gap:5px;text-decoration:none;pointer-events:auto;-webkit-tap-highlight-color:transparent;font-family:'Outfit',system-ui,sans-serif}.pf-upd .r{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;border:1.5px solid #f0c75e;color:#f0c75e;background:rgba(7,6,12,.45);box-shadow:0 4px 16px rgba(0,0,0,.45)}.pf-upd .lb{font-size:calc(var(--pf-read-scale,1) * 10px);font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#f2eee8;text-shadow:0 1px 6px rgba(0,0,0,.7);white-space:nowrap}.pf-upd:active .r{transform:scale(.94)}
+.pf-upd{position:fixed;top:calc(env(safe-area-inset-top,0px) + 14px);right:max(14px, env(safe-area-inset-right,0px));z-index:10002;display:flex;flex-direction:column;align-items:center;gap:5px;text-decoration:none;pointer-events:auto;-webkit-tap-highlight-color:transparent;font-family:'Outfit',system-ui,sans-serif}.pf-upd .r{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;border:1.5px solid #f0c75e;color:#f0c75e;background:rgba(7,6,12,.45);box-shadow:0 4px 16px rgba(0,0,0,.45)}.pf-upd .lb{font-size:calc(var(--pf-read-scale,1) * 10px);font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#e4d8bf;text-shadow:0 1px 6px rgba(0,0,0,.7);white-space:nowrap}.pf-upd:active .r{transform:scale(.94)}
 .pf-st-word{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border:0;border-radius:20px;background:none;font-family:'PfBoot','Cormorant Garamond',Georgia,serif;font-weight:600;font-size:24px;line-height:1;color:#f0c040;text-shadow:0 2px 18px rgba(0,0,0,.6);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .pf-st-word:active{transform:translate(-50%,-50%) scale(.95)}
 .pf-st-word.txt{cursor:default}.pf-st-word.txt:active{transform:translate(-50%,-50%)}   /* the first screen: the word alone, it does not press in */
@@ -4208,11 +4208,11 @@ const STUDIO_HOME_CSS = `
 .pf-xf{position:absolute;left:50%;top:.2em;width:.44em;height:.44em;transform:translate(-46%,-50%);color:#fff6dc;line-height:0;pointer-events:none;filter:drop-shadow(0 0 1.5px rgba(255,226,150,.5))}
 @keyframes pfHidFill{0%{opacity:.25;clip-path:inset(0 100% 0 0)}100%{opacity:1;clip-path:inset(0 0 0 0)}}
 .pf-hid-t{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:26px;color:#e2c477;text-align:center;line-height:1.1}
-.pf-hid-s{font-size:13px;color:rgba(242,238,232,.6);text-align:center;margin-top:4px}
+.pf-hid-s{font-size:13px;color:rgba(228,216,191,.6);text-align:center;margin-top:4px}
 @keyframes pfFsPillIn{from{opacity:0}to{opacity:1}}
-.pf-lang-sub{font-size:calc(min(var(--pf-read-scale,1),1.2) * 12.5px);color:rgba(242,238,232,.55);text-align:center;margin-top:4px}
+.pf-lang-sub{font-size:calc(min(var(--pf-read-scale,1),1.2) * 12.5px);color:rgba(228,216,191,.55);text-align:center;margin-top:4px}
 .pf-lang-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 8px;margin:22px auto 8px;padding:0 6px;width:100%;max-width:420px;box-sizing:border-box}
-.pf-lang{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0;background:none;border:0;padding:0;color:rgba(242,238,232,.82);font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pf-lang{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0;background:none;border:0;padding:0;color:rgba(228,216,191,.82);font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .pf-lang-f{display:block;width:72px;height:72px;border-radius:50%;padding:3px;border:2px solid transparent;box-sizing:border-box;transition:transform .12s,border-color .18s}
 .pf-lang:active .pf-lang-f{transform:scale(.94)}
 .pf-lang.on .pf-lang-f{border-color:#f0c040}
@@ -4225,18 +4225,18 @@ const STUDIO_HOME_CSS = `
 .pf-hid-dots.bad{animation:pfHidShake .36s}.pf-hid-dots.bad i.f{background:#e0574f;border-color:#e0574f}
 @keyframes pfHidShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
 .pf-hid-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 6px 6px;max-width:340px;width:100%;margin:0 auto;box-sizing:border-box}
-.pf-hid-pad button{height:54px;border-radius:16px;background:#1d1a26;border:1px solid rgba(255,255,255,.06);color:#f2eee8;font-family:inherit;font-size:22px;font-weight:500;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pf-hid-pad button{height:54px;border-radius:16px;background:#1d1a26;border:1px solid rgba(255,255,255,.06);color:#e4d8bf;font-family:inherit;font-size:22px;font-weight:500;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .pf-hid-pad button:active{background:#2a2636}
-.pf-hid-pad button.g{background:none;border-color:transparent;color:rgba(242,238,232,.55);font-size:14px}
+.pf-hid-pad button.g{background:none;border-color:transparent;color:rgba(228,216,191,.55);font-size:14px}
 .pf-hid-card{background:#1b1923;border:1px solid rgba(255,255,255,.06);border-radius:18px;margin-top:18px;overflow:hidden}
-.pf-hid-r{display:flex;align-items:center;gap:13px;width:100%;box-sizing:border-box;padding:14px;background:none;border:0;color:#f2eee8;font-family:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pf-hid-r{display:flex;align-items:center;gap:13px;width:100%;box-sizing:border-box;padding:14px;background:none;border:0;color:#e4d8bf;font-family:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .pf-hid-r+.pf-hid-r{border-top:1px solid rgba(255,255,255,.06)}
-.pf-hid-btlin{display:flex;flex-wrap:wrap;gap:8px;padding:0 14px 14px 63px;box-sizing:border-box}.pf-hid-btlin input{flex:1 1 120px;min-width:0;box-sizing:border-box;padding:10px 12px;border-radius:12px;border:1px solid rgba(242,238,232,.22);background:rgba(255,255,255,.05);color:#f2eee8;font:inherit;font-size:16px}.pf-hid-btlin button{flex:1 1 100%;padding:10px 12px;border-radius:12px;border:0;background:linear-gradient(135deg,#f2d27a,#c9a84c);color:#1a1408;font:inherit;font-size:14px;font-weight:700;cursor:pointer}.pf-hid-btlin button:disabled{opacity:.5}.pf-hid-btlin small{flex:1 1 100%;color:#f3a38f;font-size:12px}
-.pf-hid-seg{display:flex;flex:none;border:1px solid rgba(242,238,232,.22);border-radius:16px;overflow:hidden}.pf-hid-seg button{border:0;background:none;color:#b9b5ad;font-family:inherit;font-size:13px;font-weight:600;padding:8px 11px;cursor:pointer;-webkit-tap-highlight-color:transparent}.pf-hid-seg button.on{background:linear-gradient(135deg,#f2d27a,#c9a84c);color:#0f0f12}
-.pf-hid-r b{display:block;font-size:14px;font-weight:600}.pf-hid-r small{display:block;font-size:11.5px;color:rgba(242,238,232,.55);margin-top:2px;line-height:1.35}
+.pf-hid-btlin{display:flex;flex-wrap:wrap;gap:8px;padding:0 14px 14px 63px;box-sizing:border-box}.pf-hid-btlin input{flex:1 1 120px;min-width:0;box-sizing:border-box;padding:10px 12px;border-radius:12px;border:1px solid rgba(228,216,191,.22);background:rgba(255,255,255,.05);color:#e4d8bf;font:inherit;font-size:16px}.pf-hid-btlin button{flex:1 1 100%;padding:10px 12px;border-radius:12px;border:0;background:linear-gradient(135deg,#f2d27a,#c9a84c);color:#1a1408;font:inherit;font-size:14px;font-weight:700;cursor:pointer}.pf-hid-btlin button:disabled{opacity:.5}.pf-hid-btlin small{flex:1 1 100%;color:#f3a38f;font-size:12px}
+.pf-hid-seg{display:flex;flex:none;border:1px solid rgba(228,216,191,.22);border-radius:16px;overflow:hidden}.pf-hid-seg button{border:0;background:none;color:#b9b5ad;font-family:inherit;font-size:13px;font-weight:600;padding:8px 11px;cursor:pointer;-webkit-tap-highlight-color:transparent}.pf-hid-seg button.on{background:linear-gradient(135deg,#f2d27a,#c9a84c);color:#0f0f12}
+.pf-hid-r b{display:block;font-size:14px;font-weight:600}.pf-hid-r small{display:block;font-size:11.5px;color:rgba(228,216,191,.55);margin-top:2px;line-height:1.35}
 .pf-hid-ic{flex:none;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:#1a1408}
 .pf-hid-sw{flex:none;width:46px;height:28px;border-radius:14px;background:#3a3644;position:relative;transition:background .15s}
-.pf-hid-sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#f2eee8;transition:left .15s}
+.pf-hid-sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#e4d8bf;transition:left .15s}
 .pf-hid-sw.on{background:#c9a84c}.pf-hid-sw.on::after{left:21px}
 .pf-hid-lock{display:block;margin:16px auto 4px;background:none;border:0;color:rgba(226,196,119,.85);font-family:inherit;font-size:13px;cursor:pointer}
 .pf-st-fy{position:absolute;left:50%;top:calc(50% + 24px);transform:translateX(-50%);font-family:'Outfit',system-ui,sans-serif;font-size:calc(var(--pf-read-scale,1) * 13px);font-weight:700;letter-spacing:.01em;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.7);white-space:nowrap;pointer-events:none;padding-bottom:6px}
@@ -4254,11 +4254,11 @@ const STUDIO_HOME_CSS = `
 .pf-sh-cap-t{font-size:calc(var(--pf-read-scale,1) * clamp(10px,4.7cqw,13px));font-weight:700;line-height:1.2;color:#fff;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .pf-sh-cap-l{margin-top:3px;font-size:calc(var(--pf-read-scale,1) * clamp(9px,4.4cqw,11px));letter-spacing:.02em;color:#f0d78a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @container (max-width:180px){.pf-sh-cap-l{display:none}}
-.pf-sh-ghost{position:absolute;inset:0;border-radius:24px;border:1px solid rgba(242,238,232,.12);background:rgba(242,238,232,.07)}
+.pf-sh-ghost{position:absolute;inset:0;border-radius:24px;border:1px solid rgba(228,216,191,.12);background:rgba(228,216,191,.07)}
 .pf-sh-g1{transform:rotate(6deg) translate(14px,6px)}.pf-sh-g2{transform:rotate(-5deg) translate(-12px,4px)}
 .pf-st-home,.pf-st-home *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 .pf-sh-art img{pointer-events:none;-webkit-user-drag:none}
-.pf-sh-art{position:absolute;inset:0;border-radius:24px;overflow:hidden;border:1px solid rgba(242,238,232,.18);box-shadow:0 30px 60px rgba(0,0,0,.65);animation:pfShFloat 6s ease-in-out infinite;background:#0b0910}
+.pf-sh-art{position:absolute;inset:0;border-radius:24px;overflow:hidden;border:1px solid rgba(228,216,191,.18);box-shadow:0 30px 60px rgba(0,0,0,.65);animation:pfShFloat 6s ease-in-out infinite;background:#0b0910}
 .pf-lh{position:absolute;inset:0;overflow:hidden;background:#0a0814}
 .pf-lh canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 30%;animation:pfLhBreath 16s ease-in-out infinite alternate}   /* the reel paints here; it breathes a little, so a painting that stands is never still */
 @keyframes pfLhBreath{from{transform:scale(1)}to{transform:scale(1.045)}}
@@ -4269,9 +4269,9 @@ const STUDIO_HOME_CSS = `
    Before: the piece's title large in the middle of the painting for a moment, the line to the sound over the painting's foot. */
 .pf-lh-shade{position:absolute;inset:0;z-index:1;pointer-events:none;transition:opacity .6s ease;background:linear-gradient(180deg,rgba(5,5,12,.9) 0,rgba(5,5,12,.66) calc(env(safe-area-inset-top, 0px) + 55px),rgba(5,5,12,0) calc(env(safe-area-inset-top, 0px) + 144px)),linear-gradient(0deg,#05050c 0,#05050c calc(env(safe-area-inset-bottom, 0px) + 288px),rgba(5,5,12,.82) calc(env(safe-area-inset-bottom, 0px) + 354px),rgba(5,5,12,0) calc(env(safe-area-inset-bottom, 0px) + 472px))}
 .pf-lh-txt{position:absolute;left:0;right:0;bottom:calc(112px + env(safe-area-inset-bottom, 0px));z-index:4;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 20px;pointer-events:none;transition:opacity .6s ease;animation:pfLhUp .6s cubic-bezier(.2,.7,.2,1) both}
-.pf-lh-txt small{font-size:calc(var(--pf-read-scale,1) * 10.5px);font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:rgba(242,238,232,.82);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pf-lh-txt small{font-size:calc(var(--pf-read-scale,1) * 10.5px);font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:rgba(228,216,191,.82);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pf-lh-txt i{font-family:'Cormorant Garamond',Georgia,serif;font-size:calc(var(--pf-read-scale,1) * 18px);line-height:1.15;color:#f0d78a;margin-top:6px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:pfLhBy .45s ease both}
-.pf-lh-txt>b{display:block;font-family:'Cormorant Garamond','Songti SC','Noto Serif SC','Hiragino Mincho ProN','Yu Mincho',Georgia,serif;font-weight:600;font-size:min(50px,12.8vw);line-height:1;color:#f2eee8;margin:22px 0 30px;white-space:nowrap}
+.pf-lh-txt>b{display:block;font-family:'Cormorant Garamond','Songti SC','Noto Serif SC','Hiragino Mincho ProN','Yu Mincho',Georgia,serif;font-weight:600;font-size:min(50px,12.8vw);line-height:1;color:#e4d8bf;margin:22px 0 30px;white-space:nowrap}
 .pf-lh-txt>b em{display:block;font-style:normal;padding-bottom:.12em;background:linear-gradient(95deg,#ffd96e,#f6e7b8 50%,#f0c040);-webkit-background-clip:text;background-clip:text;color:transparent}
 @keyframes pfLhUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes pfLhBy{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
@@ -4372,10 +4372,10 @@ const STUDIO_HOME_CSS = `
 .pf-sh-back{animation:pfShBack .34s ease-out,pfShFloat 6s ease-in-out .34s infinite}
 @keyframes pfShBack{from{transform:translateY(-110%) rotate(-8deg);opacity:0}to{transform:translateY(0) rotate(-1.5deg);opacity:1}}
 .pf-sh-fhint{position:absolute;left:-60px;right:-60px;top:calc(100% + 22px);display:flex;justify-content:center;pointer-events:none;animation:pfShHintIn .5s ease .6s both}
-.pf-sh-fpill{display:inline-flex;align-items:center;gap:9px;padding:6px 13px 6px 10px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 6px 20px rgba(0,0,0,.35);font-family:'Outfit',sans-serif;font-size:calc(var(--pf-read-scale,1) * 11px);font-weight:500;letter-spacing:.02em;color:rgba(242,238,232,.88);white-space:nowrap}
+.pf-sh-fpill{display:inline-flex;align-items:center;gap:9px;padding:6px 13px 6px 10px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 6px 20px rgba(0,0,0,.35);font-family:'Outfit',sans-serif;font-size:calc(var(--pf-read-scale,1) * 11px);font-weight:500;letter-spacing:.02em;color:rgba(228,216,191,.88);white-space:nowrap}
 .pf-sh-fit{display:inline-flex;align-items:center;gap:5px}
 .pf-sh-fit b{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;background:linear-gradient(135deg,#f0d78a,#c9a84c);color:#1a1408}
-.pf-sh-fdot{display:block;width:3px;height:3px;border-radius:50%;background:rgba(242,238,232,.3)}
+.pf-sh-fdot{display:block;width:3px;height:3px;border-radius:50%;background:rgba(228,216,191,.3)}
 .pf-sh-bob b{animation:pfShBob 1.6s ease-in-out infinite}
 @keyframes pfShBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 @keyframes pfShHintIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
@@ -4432,20 +4432,20 @@ const STUDIO_HOME_CSS = `
 .pf-sh-line{font-size:calc(var(--pf-read-scale,1) * 11.5px);letter-spacing:.04em;color:#f0d78a;text-wrap:balance}
 .pf-sh-q{position:relative;flex-shrink:0;margin-top:22px;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:23px;line-height:1}
 .pf-sh-links{position:relative;flex-shrink:0;margin-top:14px;display:flex;flex-wrap:wrap;justify-content:center;gap:0 22px}
-.pf-sh-links .pf-sh-fav{display:flex;align-items:center;gap:7px;color:rgba(242,238,232,.5)}
-.pf-sh-links .pf-sh-fav.on{color:rgba(242,238,232,.88)}
-.pf-sh-fav i{font-style:normal;font-size:1.25em;line-height:1;color:rgba(242,238,232,.5)}
+.pf-sh-links .pf-sh-fav{display:flex;align-items:center;gap:7px;color:rgba(228,216,191,.5)}
+.pf-sh-links .pf-sh-fav.on{color:rgba(228,216,191,.88)}
+.pf-sh-fav i{font-style:normal;font-size:1.25em;line-height:1;color:rgba(228,216,191,.5)}
 .pf-sh-fav.on i{color:#f0c040;text-shadow:0 0 10px rgba(240,192,64,.45)}
 .pf-sh-fav.pf-sh-pulse i{animation:pfShHeart 1.1s ease 2}
-.pf-sh-links .pf-sh-fav.hint{text-transform:none;letter-spacing:.02em;font-weight:500;color:rgba(242,238,232,.75)}
+.pf-sh-links .pf-sh-fav.hint{text-transform:none;letter-spacing:.02em;font-weight:500;color:rgba(228,216,191,.75)}
 @keyframes pfShHeart{0%,100%{transform:scale(1)}40%{transform:scale(1.45)}}
 .pf-st-daily{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:10px;padding:6px 16px 6px 7px;border-radius:24px;background:rgba(20,16,30,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(240,215,138,.35);box-shadow:0 8px 30px rgba(0,0,0,.45);white-space:nowrap;font-family:'Outfit',sans-serif;cursor:pointer;animation:pfStDaily .5s ease both}
 .pf-st-daily>i{display:block;width:28px;height:28px;border-radius:50%;background:conic-gradient(#e2c477,#8c5cff,#3fb37a,#e2c477);box-shadow:0 0 0 2px #0e0b16,0 0 0 3px rgba(240,215,138,.6)}
 .pf-st-daily>span{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15}
 .pf-st-daily small{font-size:calc(var(--pf-read-scale,1) * 10.5px);font-weight:700;letter-spacing:.2em;color:#f0d78a;text-transform:uppercase}
-.pf-st-daily b{font-size:calc(var(--pf-read-scale,1) * 13px);font-weight:600;color:#f2eee8}
+.pf-st-daily b{font-size:calc(var(--pf-read-scale,1) * 13px);font-weight:600;color:#e4d8bf}
 @keyframes pfStDaily{from{opacity:0;transform:translate(-50%,-70%)}to{opacity:1;transform:translate(-50%,-50%)}}
-.pf-sh-links button{background:none;border:0;padding:8px 4px;color:rgba(242,238,232,.72);font-family:inherit;font-size:calc(var(--pf-read-scale,1) * 11px);font-weight:600;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.pf-sh-links button{background:none;border:0;padding:8px 4px;color:rgba(228,216,191,.72);font-family:inherit;font-size:calc(var(--pf-read-scale,1) * 11px);font-weight:600;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
 .pf-studio-home .pf-help-fab{display:none!important}
 @media (prefers-reduced-motion: reduce){.pf-sh-bg,.pf-sh-art,.pf-sh-play{animation:none}.pf-sh-fly{animation-duration:.01s!important}}
 @media (max-height:720px){.pf-sh-q{margin-top:14px}.pf-sh-meta{margin-top:10px}.pf-sh-grid{row-gap:10px}}
@@ -4558,8 +4558,8 @@ const PF_DESK_KEYS = {
 const PF_DESK_CSS = `
 .pf-desk-shell{position:fixed;inset:0;background:radial-gradient(120% 90% at 50% 40%,#12121c 0%,#06060c 62%);display:flex;align-items:center;justify-content:center;overflow:hidden}
 .pf-desk-shell iframe{--h:min(calc(100dvh - 28px),1000px);height:var(--h);width:min(100vw,max(372px,min(calc(var(--h) * .5),500px)));border:0;border-radius:26px;background:#000;box-shadow:0 0 0 1px rgba(255,255,255,.09),0 30px 90px rgba(0,0,0,.65);display:block}
-.pf-desk-keys{position:absolute;left:calc(50% + min(250px,max(186px,min(calc(100dvh - 28px),1000px) * .25)) + 36px);bottom:34px;display:grid;grid-template-columns:auto auto;gap:9px 12px;align-items:center;font:500 12.5px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;color:rgba(242,238,232,.5);white-space:nowrap;user-select:none}
-.pf-desk-keys kbd{justify-self:start;font:600 11.5px/1 inherit;font-family:inherit;color:rgba(242,238,232,.82);padding:5px 8px;border-radius:7px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);min-width:14px;text-align:center}
+.pf-desk-keys{position:absolute;left:calc(50% + min(250px,max(186px,min(calc(100dvh - 28px),1000px) * .25)) + 36px);bottom:34px;display:grid;grid-template-columns:auto auto;gap:9px 12px;align-items:center;font:500 12.5px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;color:rgba(228,216,191,.5);white-space:nowrap;user-select:none}
+.pf-desk-keys kbd{justify-self:start;font:600 11.5px/1 inherit;font-family:inherit;color:rgba(228,216,191,.82);padding:5px 8px;border-radius:7px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);min-width:14px;text-align:center}
 .pf-desk-keys span.k{display:flex;gap:4px}
 @media (max-width:1100px){ .pf-desk-keys{display:none} }
 `;
@@ -6783,7 +6783,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   const _stageBadge = (ix, roles, kind)=> (ix<0) ? null : (kind==='fix')
     ? (<span title={roles[ix]||String(ix+1)} style={{position:'absolute',top:-7,right:6,minWidth:14,fontSize:(.36*effScale)+'rem',fontWeight:700,letterSpacing:'.04em',padding:'1px 5px',borderRadius:9,background:'linear-gradient(180deg,#c4b5ff,#8f6cf0)',color:'#14102a',lineHeight:1.3,textAlign:'center',pointerEvents:'none'}}>{ix+1}</span>)
     : (kind==='guest')
-    ? (<span title={roles[ix]||String(ix+1)} style={{position:'absolute',top:-7,right:6,minWidth:14,fontSize:(.36*effScale)+'rem',fontWeight:700,letterSpacing:'.04em',padding:'0 5px',borderRadius:9,background:PF.card2,border:'1px solid rgba(242,238,232,.75)',color:PF.cream,lineHeight:1.3,textAlign:'center',pointerEvents:'none'}}>{ix+1}</span>)
+    ? (<span title={roles[ix]||String(ix+1)} style={{position:'absolute',top:-7,right:6,minWidth:14,fontSize:(.36*effScale)+'rem',fontWeight:700,letterSpacing:'.04em',padding:'0 5px',borderRadius:9,background:PF.card2,border:'1px solid rgba(228,216,191,.75)',color:PF.cream,lineHeight:1.3,textAlign:'center',pointerEvents:'none'}}>{ix+1}</span>)
     : (<span title={roles[ix]||String(ix+1)} style={{position:'absolute',top:-7,right:6,minWidth:14,fontSize:(.36*effScale)+'rem',fontWeight:700,letterSpacing:'.04em',padding:'1px 5px',borderRadius:9,background:'linear-gradient(180deg,#f0d78a,#c9a84c)',color:'#1a1408',lineHeight:1.3,textAlign:'center',pointerEvents:'none',...(kind==='pin'?{display:'inline-flex',alignItems:'center',justifyContent:'center',gap:2}:{})}}>{kind==='pin' && _pinIcon('#1a1408', 7)}{ix+1}</span>);
   const _pinIcon = (col, px)=> (<svg width={px} height={px} viewBox="0 0 24 24" fill="none" stroke={col} strokeWidth={px<9?3:2.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{flexShrink:0}}><line x1="12" y1="17" x2="12" y2="22"/><path d="M5 17h14v-1.8a2 2 0 0 0-1.1-1.8l-1.8-.9A2 2 0 0 1 15 10.8V6h1a2 2 0 0 0 0-4H8a2 2 0 0 0 0 4h1v4.8a2 2 0 0 1-1.1 1.8l-1.8.9A2 2 0 0 0 5 15.2Z"/></svg>);
   const _diceRoll = (other) => {   // other===true (↑ in the Studio): someone else — never the painter on screen again in another variant
@@ -7396,7 +7396,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   const chipStyle = useCallback((on)=>({
     color: on ? 'rgba(220,180,90,.98)' : PF.cream,
     background: PF.card2,
-    border: '1px solid '+(on ? 'rgba(201,168,76,.4)' : 'rgba(242,238,232,.08)'),
+    border: '1px solid '+(on ? 'rgba(201,168,76,.4)' : 'rgba(228,216,191,.08)'),
     boxShadow: 'none',
   }),[]);
   // (since v2.6.0) in active view, Color/Style live in a strip that's collapsed by
@@ -16477,7 +16477,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     () => paintScale!=='off' ? paintScalePCs(paintScale) : null,
     [paintScale]
   );
-  const pianoColor={loading:'rgba(242,238,232,.4)',ready:'rgba(242,238,232,.5)',error:'rgba(201,168,76,.7)'};
+  const pianoColor={loading:'rgba(228,216,191,.4)',ready:'rgba(228,216,191,.5)',error:'rgba(201,168,76,.7)'};
   const pianoLabel={loading:t('loadingPiano'),ready:t('grandPiano'),error:t('synthPiano')};
   const changeLang=(l)=>{setLang(l);try{localStorage.setItem('paintiano_lang',l);}catch(_){}}
   useEffect(()=>{ try{ document.documentElement.lang = FAV_LOCALE[lang]||'en'; }catch(_){} },[lang]);   // the page's own language: line breaking, hyphenation, screen readers
@@ -20819,11 +20819,11 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
               if(ks.length<2) return nm(ks[0])+' · v'+_soloForm()+' · '+mode;
               let v=0, fs=null; try{ const J=globalThis.__COMP_JAM_STYLE, VV=globalThis.__JAM_VAR; if(J && J.sig===ks.join()){ fs=_fsNorm(J.style); v=(VV && VV.sig===J.sig && (VV.h>>>0)===(J.h>>>0)) ? (VV.v|0) : (J.v|0); } }catch(_){}
               const tail=' · v'+v+' · '+mode+((fs==='E' || fs==='G') ? ' · '+fs : '');
-              if(crOn && crPins.length) return (<>{ks.map((k,i)=>(<span key={k}>{i>0?' × ':''}<span style={{color:crPins.includes(k)?'#c9a84c':'rgba(242,238,232,.85)'}}>{nm(k)}</span></span>))}{tail}</>);
+              if(crOn && crPins.length) return (<>{ks.map((k,i)=>(<span key={k}>{i>0?' × ':''}<span style={{color:crPins.includes(k)?'#c9a84c':'rgba(228,216,191,.85)'}}>{nm(k)}</span></span>))}{tail}</>);
               return ks.map(nm).join(' × ')+tail;
             }
             const _fa=_fusionAddr(_jamStage(), paintPhase);
-            if(_fa && jamOn && jamAll && jamPins.length) return (<>{_fa.keys.map((k,i)=>(<span key={k}>{i>0?' × ':''}<span style={{color:jamPins.includes(k)?'#c9a84c':'rgba(242,238,232,.85)'}}>{_painterLabel(k)+' v'+_fa.phs[i]}</span></span>))}{' · '+mode+((_fa.fs==='E' || _fa.fs==='G') ? ' · '+_fa.fs : '')}</>);
+            if(_fa && jamOn && jamAll && jamPins.length) return (<>{_fa.keys.map((k,i)=>(<span key={k}>{i>0?' × ':''}<span style={{color:jamPins.includes(k)?'#c9a84c':'rgba(228,216,191,.85)'}}>{_painterLabel(k)+' v'+_fa.phs[i]}</span></span>))}{' · '+mode+((_fa.fs==='E' || _fa.fs==='G') ? ' · '+_fa.fs : '')}</>);
             if(_fa) return _fa.keys.map((k,i)=>_painterLabel(k)+' v'+_fa.phs[i]).join(' × ')+' · '+mode+((_fa.fs==='E' || _fa.fs==='G') ? ' · '+_fa.fs : '');
             const _k = style || (shuffleStyle && shuffleStyle!=='mosaic' && shuffleStyle!=='notes' ? shuffleStyle : null);
             return (_k ? (STYLE_INSPIRED[_k]||_k) : '—')+' · v'+(style?(phaseIndex|0):(shufVariant|0))+' · '+mode;
@@ -20835,12 +20835,12 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       {studioOn && (pfStepEff===0 || zcReplay) && zcK>0 && (studioHome || (studioFs && chords.length>0)) && !(spQ && !spOff) && !liveHomeOn && !stChg && !favView && !btlTab && !showGuide && !showSetupModal && !showMine && !stShare && !stGuide && !showOnboarding && !showIntro && (()=>{
         // ZAČNI — the first minute: one line at a time over the painting that plays (1 swipe up · 2 ♥ · 3 your turn) — from For You on: the first screen has its own words and one gesture, the tap
         const h=_stT('zc'+zcK+'h'), b=_stT('zc'+zcK);
-        return (<div className="pf-zc" role="status" style={{position:'fixed',left:'max(22px, env(safe-area-inset-left, 0px))',right:'max(22px, env(safe-area-inset-right, 0px))',bottom:'calc(env(safe-area-inset-bottom, 0px) + 152px)',zIndex:10003,maxWidth:420,margin:'0 auto',borderRadius:22,padding:'18px 18px 12px',background:'rgba(12,10,18,.86)',border:'1px solid rgba(226,196,119,.55)',boxShadow:'0 10px 30px rgba(0,0,0,.45)',textAlign:'center',color:'#f2eee8',pointerEvents:'none',fontFamily:"'Outfit',system-ui,sans-serif"}}>
+        return (<div className="pf-zc" role="status" style={{position:'fixed',left:'max(22px, env(safe-area-inset-left, 0px))',right:'max(22px, env(safe-area-inset-right, 0px))',bottom:'calc(env(safe-area-inset-bottom, 0px) + 152px)',zIndex:10003,maxWidth:420,margin:'0 auto',borderRadius:22,padding:'18px 18px 12px',background:'rgba(12,10,18,.86)',border:'1px solid rgba(226,196,119,.55)',boxShadow:'0 10px 30px rgba(0,0,0,.45)',textAlign:'center',color:'#e4d8bf',pointerEvents:'none',fontFamily:"'Outfit',system-ui,sans-serif"}}>
           {zcK===1 && (<div aria-hidden="true" className="pf-zc-up" style={{position:'absolute',left:'50%',top:-82,transform:'translateX(-50%)',width:60,height:60,borderRadius:'50%',background:'rgba(12,10,18,.55)',border:'1px solid rgba(255,255,255,.35)',display:'flex',alignItems:'center',justifyContent:'center',fontSize:28}}>↑</div>)}
           <div style={{fontFamily:"'Cormorant Garamond',serif",fontSize:27,fontWeight:600,color:'#e2c477',lineHeight:1.05}}>{h}</div>
           <div style={{fontSize:15,marginTop:8,lineHeight:1.4}}>{b}</div>
           <div aria-hidden="true" style={{display:'flex',justifyContent:'center',gap:7,marginTop:12}}>{[1,2,3].map(n=>(<i key={n} style={{width:n===zcK?20:7,height:7,borderRadius:n===zcK?4:'50%',background:n===zcK?'#e2c477':'rgba(255,255,255,.3)'}}/>))}</div>
-          <button type="button" onClick={()=>{ if(zcReplayRef.current && pfStepRef.current>0) _zcEnd(); else _stepSet(1); }} style={{pointerEvents:'auto',marginTop:6,padding:'6px 12px',border:0,background:'none',color:'rgba(242,238,232,.6)',fontFamily:'inherit',fontSize:12,letterSpacing:'.06em',cursor:'pointer'}}>{_stT('obSkip')}</button>
+          <button type="button" onClick={()=>{ if(zcReplayRef.current && pfStepRef.current>0) _zcEnd(); else _stepSet(1); }} style={{pointerEvents:'auto',marginTop:6,padding:'6px 12px',border:0,background:'none',color:'rgba(228,216,191,.6)',fontFamily:'inherit',fontSize:12,letterSpacing:'.06em',cursor:'pointer'}}>{_stT('obSkip')}</button>
         </div>); })()}
       {lvCard && studioOn && (()=>{   // a step is ripe: one move opens it (ask) — or it has just come (done)
         const n=lvCard.n, ask=lvCard.ph==='ask', jam=viewMode==='image', sN=_stT('stp'+n);
@@ -20849,12 +20849,12 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         const h = ask ? (n===2 ? _stT('lv2h') : _stT(jam ? 'lv3hJ' : 'lv3h')) : _stT('lvD'+n+'h');
         const b = ask ? (n===2 ? _stT('lv2b') : _stT(jam ? 'lv3bJ' : 'lv3b')) : _stT('lvD'+n+'b');
         const _bt = {pointerEvents:'auto',padding:'8px 18px',borderRadius:999,border:0,background:'linear-gradient(180deg,#f0d78a,#d8b65a)',color:'#1d160a',fontWeight:700,fontSize:14,fontFamily:'inherit',cursor:'pointer'};
-        const _ln = {pointerEvents:'auto',border:0,background:'none',color:'rgba(242,238,232,.6)',fontSize:12.5,letterSpacing:'.05em',fontFamily:'inherit',cursor:'pointer',padding:'6px 8px'};
-        return (<div role="status" className="pf-lv" style={{position:'fixed',left:'max(16px, env(safe-area-inset-left, 0px))',right:'max(16px, env(safe-area-inset-right, 0px))',bottom:'calc(env(safe-area-inset-bottom, 0px) + '+bot+'px)',zIndex:10010,maxWidth:440,margin:'0 auto',borderRadius:22,padding:'15px 16px 10px',background:'rgba(14,11,20,.95)',border:'1px solid rgba(226,196,119,.8)',boxShadow:'0 0 34px rgba(226,196,119,.28)',color:'#f2eee8',textAlign:'center',pointerEvents:'none',fontFamily:"'Outfit',system-ui,sans-serif"}}>
+        const _ln = {pointerEvents:'auto',border:0,background:'none',color:'rgba(228,216,191,.6)',fontSize:12.5,letterSpacing:'.05em',fontFamily:'inherit',cursor:'pointer',padding:'6px 8px'};
+        return (<div role="status" className="pf-lv" style={{position:'fixed',left:'max(16px, env(safe-area-inset-left, 0px))',right:'max(16px, env(safe-area-inset-right, 0px))',bottom:'calc(env(safe-area-inset-bottom, 0px) + '+bot+'px)',zIndex:10010,maxWidth:440,margin:'0 auto',borderRadius:22,padding:'15px 16px 10px',background:'rgba(14,11,20,.95)',border:'1px solid rgba(226,196,119,.8)',boxShadow:'0 0 34px rgba(226,196,119,.28)',color:'#e4d8bf',textAlign:'center',pointerEvents:'none',fontFamily:"'Outfit',system-ui,sans-serif"}}>
           <style>{'.pf-lv-tr{position:relative;display:inline-block;width:92px;height:30px;border-radius:15px;background:rgba(226,196,119,.12);border:1px dashed rgba(226,196,119,.55);vertical-align:middle;margin:0 9px}.pf-lv-tr i{position:absolute;top:5px;right:7px;width:18px;height:18px;border-radius:50%;background:#e2c477;box-shadow:0 0 14px rgba(226,196,119,.9);animation:pfLvSw 1.7s ease-in-out infinite}@keyframes pfLvSw{0%{transform:translateX(0);opacity:0}18%{opacity:1}72%{transform:translateX(-60px);opacity:1}100%{transform:translateX(-60px);opacity:0}}@media (prefers-reduced-motion:reduce){.pf-lv-tr i{animation:none}}'+(ask && n===3 ? '.pf-tray-tg button:nth-child(2){box-shadow:0 0 0 2px #e2c477,0 0 22px rgba(226,196,119,.75)!important;border-radius:14px}' : '')}</style>
           <div style={{color:'#e2c477',fontWeight:700,letterSpacing:'.12em',fontSize:11.5,textTransform:'uppercase'}}>{lab}</div>
           <div style={{fontFamily:"'Cormorant Garamond',Georgia,serif",fontWeight:600,fontSize:27,lineHeight:1.1,marginTop:6,color:'#f7f1e2'}}>{h}</div>
-          <div style={{fontSize:14,lineHeight:1.45,marginTop:6,color:'rgba(242,238,232,.82)'}}>{b}</div>
+          <div style={{fontSize:14,lineHeight:1.45,marginTop:6,color:'rgba(228,216,191,.82)'}}>{b}</div>
           {ask && n===2 && (<div aria-hidden="true" style={{marginTop:11,color:'#e2c477',fontWeight:700,fontSize:15,display:'flex',alignItems:'center',justifyContent:'center'}}>{_stT('lv2g')}<span className="pf-lv-tr"><i/></span>←</div>)}
           {ask && n===3 && !stripOpen && studioFs && (<div style={{marginTop:11}}><button type="button" onClick={()=>{ _stShow(null); setStChg('paint'); }} style={_bt}>{_stT('lv3open')}</button></div>)}
           {ask ? (<div style={{marginTop:4}}><button type="button" onClick={_lvLater} style={_ln}>{_stT('stpLater')}</button></div>)
@@ -20918,7 +20918,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         return (
           <div style={{position:'fixed',inset:0,zIndex:99998,background:'radial-gradient(ellipse at 50% -10%,#0e0b16,#06060c 55%)',display:'flex',flexDirection:'column',alignItems:'center',padding:'90px 16px 22px',overflowY:'auto',animation:'pfDemoFade .5s ease-out'}}>
             <h1 style={{fontFamily:"'Cormorant Garamond',serif",fontWeight:600,fontSize:'2.2rem',color:PF.gold,letterSpacing:'-.01em',marginBottom:4,textAlign:'center'}}>{t('onbTitle')||'Paintiano'}</h1>
-            <div style={{fontFamily:"'Cormorant Garamond',serif",fontStyle:'italic',fontSize:'.95rem',color:'rgba(242,238,232,.7)',marginBottom:22,textAlign:'center'}}>{t('onbSubtitle')||'music turns into paintings'}</div>
+            <div style={{fontFamily:"'Cormorant Garamond',serif",fontStyle:'italic',fontSize:'.95rem',color:'rgba(228,216,191,.7)',marginBottom:22,textAlign:'center'}}>{t('onbSubtitle')||'music turns into paintings'}</div>
 
             {/* Demo box — same shape in all 3 phases */}
             <div style={{position:'relative',width:'min(440px, 92vw)',aspectRatio:'1.4 / 1',borderRadius:18,border:'1px solid rgba(201,168,76,.3)',overflow:'hidden',background:'radial-gradient(ellipse at 30% 20%, #2a1545 0%, #100620 30%, #06060c 70%)',boxShadow:'0 18px 60px rgba(0,0,0,.5)'}}>
@@ -20950,18 +20950,18 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
               )}
             </div>
 
-            <div style={{fontFamily:"'Cormorant Garamond',serif",fontStyle:'italic',fontSize:'.9rem',color:'rgba(242,238,232,.7)',marginTop:18,textAlign:'center'}}>
+            <div style={{fontFamily:"'Cormorant Garamond',serif",fontStyle:'italic',fontSize:'.9rem',color:'rgba(228,216,191,.7)',marginTop:18,textAlign:'center'}}>
               {t('onbCaption')||'Liebestraum — Liszt · painted by Pollock'}
             </div>
 
             {/* Phase-specific bottom area */}
             {!isPlaying && !isDone && (
-              <div style={{marginTop:24,maxWidth:'min(420px, 90vw)',fontSize:'.78rem',lineHeight:1.6,color:'rgba(242,238,232,.5)',textAlign:'center'}}>
+              <div style={{marginTop:24,maxWidth:'min(420px, 90vw)',fontSize:'.78rem',lineHeight:1.6,color:'rgba(228,216,191,.5)',textAlign:'center'}}>
                 {t('onbDescription')||'Paintiano listens to music and turns each chord into a brushstroke. Every painting is unique.'}
               </div>
             )}
             {isPlaying && (
-              <div style={{marginTop:22,fontFamily:"'Cormorant Garamond',serif",fontStyle:'italic',fontSize:'.8rem',color:'rgba(242,238,232,.5)',letterSpacing:'.04em',textAlign:'center'}}>
+              <div style={{marginTop:22,fontFamily:"'Cormorant Garamond',serif",fontStyle:'italic',fontSize:'.8rem',color:'rgba(228,216,191,.5)',letterSpacing:'.04em',textAlign:'center'}}>
                 {t('onbHint')||'each chord becomes a brushstroke…'}
               </div>
             )}
@@ -20973,7 +20973,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
             )}
 
             {/* Skip — always visible at the bottom */}
-            <button onClick={skipOnboarding} style={{marginTop:'auto',marginBottom:8,padding:'10px 24px',background:'transparent',border:'none',color:'rgba(242,238,232,.4)',fontFamily:'inherit',fontSize:'.7rem',fontWeight:500,letterSpacing:'.2em',textTransform:'uppercase',cursor:'pointer',WebkitTapHighlightColor:'transparent'}}>
+            <button onClick={skipOnboarding} style={{marginTop:'auto',marginBottom:8,padding:'10px 24px',background:'transparent',border:'none',color:'rgba(228,216,191,.4)',fontFamily:'inherit',fontSize:'.7rem',fontWeight:500,letterSpacing:'.2em',textTransform:'uppercase',cursor:'pointer',WebkitTapHighlightColor:'transparent'}}>
               {t('onbSkip')||'skip'}
             </button>
           </div>
@@ -21020,17 +21020,17 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         // the Studio: a sheet like Save and Share — the name, the five places (the gold one is where it goes), gold Save; pulled down / a tap beside cancels
         if(studioOn) return (<>
           <div onClick={_close} style={{position:'fixed',inset:0,zIndex:20000,background:'rgba(4,4,10,.6)'}}/>
-          <div role="dialog" aria-modal="true" data-pf-sheet="" aria-label={_stT('mnSaveM')} style={{position:'fixed',left:0,right:0,bottom:0,zIndex:20001,maxWidth:560,margin:'0 auto',background:'rgb(14,11,22)',borderRadius:'22px 22px 0 0',borderTop:'1px solid rgba(242,238,232,.12)',padding:'10px max(18px, env(safe-area-inset-right, 0px)) calc(20px + env(safe-area-inset-bottom, 0px)) max(18px, env(safe-area-inset-left, 0px))',boxSizing:'border-box',boxShadow:'0 -10px 40px rgba(0,0,0,.5)'}}>
-            <div aria-hidden="true" style={{width:40,height:4,borderRadius:2,background:'rgba(242,238,232,.25)',margin:'0 auto 10px'}}/>
+          <div role="dialog" aria-modal="true" data-pf-sheet="" aria-label={_stT('mnSaveM')} style={{position:'fixed',left:0,right:0,bottom:0,zIndex:20001,maxWidth:560,margin:'0 auto',background:'rgb(14,11,22)',borderRadius:'22px 22px 0 0',borderTop:'1px solid rgba(228,216,191,.12)',padding:'10px max(18px, env(safe-area-inset-right, 0px)) calc(20px + env(safe-area-inset-bottom, 0px)) max(18px, env(safe-area-inset-left, 0px))',boxSizing:'border-box',boxShadow:'0 -10px 40px rgba(0,0,0,.5)'}}>
+            <div aria-hidden="true" style={{width:40,height:4,borderRadius:2,background:'rgba(228,216,191,.25)',margin:'0 auto 10px'}}/>
             <div style={{textAlign:'left',fontSize:(17*effScale)+'px',fontWeight:700,letterSpacing:'-.01em',lineHeight:1.2,color:'#fff',margin:'4px 2px 14px'}}>{_stT('mnSaveM')}</div>
             {myMusicSaveTargetSlot === null && myMusicCapHit ? (
-              <div style={{padding:'14px 14px',borderRadius:14,background:'rgba(201,168,76,.08)',border:'1px solid rgba(201,168,76,.3)',color:'#f2eee8',fontSize:14,lineHeight:1.45,textAlign:'center'}}>{_stT('mmFree')}<button type="button" onClick={()=>{ setShowMyMusicSaveModal(false); setPaywallReason('settings'); }} style={{display:'block',margin:'12px auto 0',height:40,padding:'0 22px',borderRadius:20,border:0,background:'linear-gradient(135deg,#f0d78a,#c9a84c)',color:'#1a1408',fontWeight:700,fontFamily:'inherit',fontSize:14,cursor:'pointer'}}>✦ Pro</button></div>
+              <div style={{padding:'14px 14px',borderRadius:14,background:'rgba(201,168,76,.08)',border:'1px solid rgba(201,168,76,.3)',color:'#e4d8bf',fontSize:14,lineHeight:1.45,textAlign:'center'}}>{_stT('mmFree')}<button type="button" onClick={()=>{ setShowMyMusicSaveModal(false); setPaywallReason('settings'); }} style={{display:'block',margin:'12px auto 0',height:40,padding:'0 22px',borderRadius:20,border:0,background:'linear-gradient(135deg,#f0d78a,#c9a84c)',color:'#1a1408',fontWeight:700,fontFamily:'inherit',fontSize:14,cursor:'pointer'}}>✦ Pro</button></div>
             ) : myMusicSaveTargetSlot === null ? (
               <div style={{padding:'12px 14px',borderRadius:14,background:'rgba(232,85,122,.1)',border:'1px solid rgba(232,85,122,.35)',color:'#ff9ab4',fontSize:14,lineHeight:1.45,textAlign:'center'}}>{ts('mymusicFull',({EN:'Archive is full (5/5). Open the archive and delete a slot first.',SK:'Archív je plný (5/5). Otvor archív a najprv odstráň slot.',DE:'Archiv voll (5/5). Öffne das Archiv und lösche zuerst einen Slot.',FR:'Archive pleine (5/5). Ouvrez l\'archive et supprimez d\'abord un slot.',ES:'Archivo lleno (5/5). Abre el archivo y elimina un slot primero.',PT:'Arquivo cheio (5/5). Abra o arquivo e apague um slot primeiro.',zh:'档案已满(5/5)。请先打开档案并删除一个位置。',zhTW:'檔案已滿(5/5)。請先開啟檔案並刪除一個位置。',ja:'アーカイブが満杯(5/5)。アーカイブを開いてスロットを削除してください。'})[lang]||'Archive is full (5/5). Delete a slot first.')}</div>
             ) : (<>
-              <input type="text" value={myMusicSaveName} onChange={e=>setMyMusicSaveName(e.target.value)} onKeyDown={e=>{ if(e.key==='Enter' && !_off) _mmGo(); }} placeholder={ts('mymusicNamePlaceholder',({EN:'Song name',SK:'Názov skladby',DE:'Songname',FR:'Nom de la chanson',ES:'Nombre de canción',PT:'Nome da música',zh:'歌曲名称',zhTW:'歌曲名稱',ja:'曲名'})[lang]||'Song name')} maxLength={120} autoFocus style={{width:'100%',boxSizing:'border-box',height:48,padding:'0 16px',borderRadius:14,background:'rgba(255,255,255,.05)',border:'1px solid rgba(255,255,255,.14)',color:'#f2eee8',fontFamily:'inherit',fontSize:16,outline:'none'}}/>
+              <input type="text" value={myMusicSaveName} onChange={e=>setMyMusicSaveName(e.target.value)} onKeyDown={e=>{ if(e.key==='Enter' && !_off) _mmGo(); }} placeholder={ts('mymusicNamePlaceholder',({EN:'Song name',SK:'Názov skladby',DE:'Songname',FR:'Nom de la chanson',ES:'Nombre de canción',PT:'Nome da música',zh:'歌曲名称',zhTW:'歌曲名稱',ja:'曲名'})[lang]||'Song name')} maxLength={120} autoFocus style={{width:'100%',boxSizing:'border-box',height:48,padding:'0 16px',borderRadius:14,background:'rgba(255,255,255,.05)',border:'1px solid rgba(255,255,255,.14)',color:'#e4d8bf',fontFamily:'inherit',fontSize:16,outline:'none'}}/>
               <div style={{display:'flex',gap:8,marginTop:14}}>{[1,2,3,4,5].map(i=>{ const r=(myMusicSlots||[]).find(x=>x && x.id===i), on=i===myMusicSaveTargetSlot, full=!!(r && !r.empty);
-                return (<div key={i} style={{flex:1,minWidth:0,height:58,borderRadius:12,boxSizing:'border-box',border:'1px solid '+(on?'#e2c477':'rgba(242,238,232,.12)'),background:on?'rgba(226,196,119,.12)':full?'rgba(255,255,255,.07)':'rgba(255,255,255,.03)',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',gap:2,color:on?'#e2c477':'rgba(242,238,232,.5)',fontSize:12,fontWeight:on?700:500,overflow:'hidden'}}>
+                return (<div key={i} style={{flex:1,minWidth:0,height:58,borderRadius:12,boxSizing:'border-box',border:'1px solid '+(on?'#e2c477':'rgba(228,216,191,.12)'),background:on?'rgba(226,196,119,.12)':full?'rgba(255,255,255,.07)':'rgba(255,255,255,.03)',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',gap:2,color:on?'#e2c477':'rgba(228,216,191,.5)',fontSize:12,fontWeight:on?700:500,overflow:'hidden'}}>
                   <span>{i}</span><span style={{fontSize:10,fontWeight:400,maxWidth:'90%',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{on ? '✦' : full ? (r.name||'♪') : (i>_slotCap ? '🔒' : '·')}</span></div>); })}</div>
               {myMusicSaveErr && (<div style={{marginTop:12,padding:'10px 12px',borderRadius:12,background:'rgba(232,85,122,.1)',border:'1px solid rgba(232,85,122,.35)',color:'#ff9ab4',fontSize:13,lineHeight:1.4,textAlign:'center'}}>{ts('mymusicSaveErr',({EN:'Could not save — private/incognito mode blocks storage. Try a normal window.',SK:'Nedalo sa uložiť — inkognito režim blokuje úložisko. Skús normálne okno.',DE:'Speichern fehlgeschlagen — der Inkognito-Modus blockiert den Speicher. Versuch ein normales Fenster.',FR:'Échec de l\'enregistrement — le mode privé bloque le stockage. Essaie une fenêtre normale.',ES:'No se pudo guardar — el modo incógnito bloquea el almacenamiento. Prueba una ventana normal.',PT:'Não foi possível guardar — o modo anónimo bloqueia o armazenamento. Tenta uma janela normal.',zh:'无法保存——隐身模式阻止了存储。请使用普通窗口。',zhTW:'無法儲存——無痕模式封鎖了儲存。請使用一般視窗。',ja:'保存できません — シークレットモードはストレージをブロックします。通常のウィンドウでお試しください。'})[lang]||'Could not save — private mode blocks storage.')}</div>)}
             </>)}
@@ -21041,7 +21041,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
           <div onClick={e=>e.stopPropagation()} style={{width:'100%',maxWidth:400,background:'#0e0b16',border:'1px solid rgba(201,168,76,.35)',borderRadius:16,padding:'20px 22px 22px',display:'flex',flexDirection:'column',gap:16}}>
             <div style={{fontSize:(.7*effScale)+'rem',fontWeight:500,letterSpacing:'.16em',textTransform:'uppercase',color:'rgba(220,180,90,.9)',textAlign:'center'}}>{ts('mymusicSaveTitle',({EN:'Save to My Music',SK:'Uložiť do Mojej hudby',DE:'In Meine Musik speichern',FR:'Enregistrer dans Ma musique',ES:'Guardar en Mi música',PT:'Guardar em Minha música',zh:'保存到我的音乐',zhTW:'儲存到我的音樂',ja:'マイミュージックに保存'})[lang]||'Save to My Music')}</div>
             {myMusicSaveTargetSlot === null && myMusicCapHit ? (
-              <div style={{padding:'12px 14px',borderRadius:8,background:'rgba(201,168,76,.08)',border:'1px solid rgba(201,168,76,.3)',color:'#f2eee8',fontSize:(.62*effScale)+'rem',lineHeight:1.4,textAlign:'center'}}>{_stT('mmFree')}<button type="button" onClick={()=>{ setShowMyMusicSaveModal(false); setPaywallReason('settings'); }} style={{display:'block',margin:'10px auto 0',height:36,padding:'0 18px',borderRadius:18,border:0,background:'linear-gradient(135deg,#f0d78a,#c9a84c)',color:'#1a1408',fontWeight:700,fontFamily:'inherit',cursor:'pointer'}}>✦ Pro</button></div>
+              <div style={{padding:'12px 14px',borderRadius:8,background:'rgba(201,168,76,.08)',border:'1px solid rgba(201,168,76,.3)',color:'#e4d8bf',fontSize:(.62*effScale)+'rem',lineHeight:1.4,textAlign:'center'}}>{_stT('mmFree')}<button type="button" onClick={()=>{ setShowMyMusicSaveModal(false); setPaywallReason('settings'); }} style={{display:'block',margin:'10px auto 0',height:36,padding:'0 18px',borderRadius:18,border:0,background:'linear-gradient(135deg,#f0d78a,#c9a84c)',color:'#1a1408',fontWeight:700,fontFamily:'inherit',cursor:'pointer'}}>✦ Pro</button></div>
             ) : myMusicSaveTargetSlot === null ? (
               <div style={{padding:'12px 14px',borderRadius:8,background:'rgba(232,85,122,.12)',border:'1px solid rgba(232,85,122,.4)',color:'#ff9ab4',fontSize:(.62*effScale)+'rem',lineHeight:1.4,textAlign:'center'}}>{ts('mymusicFull',({EN:'Archive is full (5/5). Open the archive and delete a slot first.',SK:'Archív je plný (5/5). Otvor archív a najprv odstráň slot.',DE:'Archiv voll (5/5). Öffne das Archiv und lösche zuerst einen Slot.',FR:'Archive pleine (5/5). Ouvrez l\'archive et supprimez d\'abord un slot.',ES:'Archivo lleno (5/5). Abre el archivo y elimina un slot primero.',PT:'Arquivo cheio (5/5). Abra o arquivo e apague um slot primeiro.',zh:'档案已满(5/5)。请先打开档案并删除一个位置。',zhTW:'檔案已滿(5/5)。請先開啟檔案並刪除一個位置。',ja:'アーカイブが満杯(5/5)。アーカイブを開いてスロットを削除してください。'})[lang]||'Archive is full (5/5). Delete a slot first.')}</div>
             ) : (
@@ -21266,7 +21266,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
             </svg>
           </button>
           {/* the menu's own note (12 Dec 2026, his word): a tap on the muted Together bar keeps the menu open and says why it is muted */}
-          {navMenuOpen && studioOn && !studioFs && stToast && (<div role="status" style={{position:'fixed',left:'50%',top:'calc(env(safe-area-inset-top, 0px) + 76px)',transform:'translateX(-50%)',zIndex:2147483000,padding:'9px 16px',borderRadius:20,background:'rgba(10,8,18,.9)',border:'1px solid rgba(255,107,139,.45)',color:'#f2eee8',fontSize:(.56*effScale)+'rem',letterSpacing:'.03em',whiteSpace:'nowrap',pointerEvents:'none'}}>{pfIcons(stToast)}</div>)}
+          {navMenuOpen && studioOn && !studioFs && stToast && (<div role="status" style={{position:'fixed',left:'50%',top:'calc(env(safe-area-inset-top, 0px) + 76px)',transform:'translateX(-50%)',zIndex:2147483000,padding:'9px 16px',borderRadius:20,background:'rgba(10,8,18,.9)',border:'1px solid rgba(255,107,139,.45)',color:'#e4d8bf',fontSize:(.56*effScale)+'rem',letterSpacing:'.03em',whiteSpace:'nowrap',pointerEvents:'none'}}>{pfIcons(stToast)}</div>)}
           {navMenuOpen && studioOn && (()=>{
             // the number on Mine: all that is in it (your music, your pictures, your ♥) — the same as its All tab
             const _fN = favs.length-(favGone!=null?1:0) + myMusicSlots.filter(r=>!r.empty).length + myImgSlots.filter(r=>!r.empty).length, _fOff = micActive||recording;
@@ -21284,9 +21284,9 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
             const _pro = !isPro ? {t:'Paintiano Pro', s:_stT('proSub')}
               : !isProAI ? {t:'Paintiano AI Pass', s: aiExpired ? t('proPaywallSubExpired') : _stT('proAiSub')}
               : aiUntil ? {t:String(t('aiPassRow')).replace('{d}', pfFmtDay(aiUntil, lang)), s:pfPx(t('aiPassRowSub'))} : null;
-            const _row = {display:'flex',alignItems:'center',gap:14,width:'100%',boxSizing:'border-box',padding:'12px 14px',background:'none',border:0,color:'#f2eee8',fontFamily:'inherit',textAlign:'left',cursor:'pointer',WebkitTapHighlightColor:'transparent'};
+            const _row = {display:'flex',alignItems:'center',gap:14,width:'100%',boxSizing:'border-box',padding:'12px 14px',background:'none',border:0,color:'#e4d8bf',fontFamily:'inherit',textAlign:'left',cursor:'pointer',WebkitTapHighlightColor:'transparent'};
             const _ri = (bg, ic)=>(<span style={{flexShrink:0,width:34,height:34,borderRadius:'50%',display:'flex',alignItems:'center',justifyContent:'center',background:bg,color:'#fff'}}>{ic}</span>);
-            const _chev = (<span aria-hidden="true" style={{color:'rgba(242,238,232,.3)',fontSize:18,lineHeight:1}}>›</span>);
+            const _chev = (<span aria-hidden="true" style={{color:'rgba(228,216,191,.3)',fontSize:18,lineHeight:1}}>›</span>);
             const _lc = lang==='zhTW' ? 'ZH-TW' : String(lang).toUpperCase();
             return (
               <div className="pf-st-sheet pf-st-mm" onClick={()=>setNavMenuOpen(false)} style={{position:'fixed',inset:0,zIndex:100001,display:'flex'}}>
@@ -21294,7 +21294,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                   <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:9,paddingTop:4}}>
                     {tiles.map(r=>{ const face = r.k==='favs' ? (_mineFace || '/guide/heart.webp') : r.k==='guide' ? '/guide/painters.webp' : r.k==='concept' ? '/guide/concept.webp' : null;   /* each wears a picture, as the Guide's tiles do */
                       const sub = r.k==='favs' ? _stT('mmMine') : r.k==='guide' ? String(_stT('mmGuide')).replace('{n}', Math.min(4, pfStepEff)) : r.k==='concept' ? ((GUIDE_I18N[lang]||GUIDE_I18N.EN).ui.conceptSub) : _stT('mmBook');
-                      return (<button key={r.k} type="button" role="menuitem" className="pf-st-row" onClick={r.go} style={{position:'relative',height:'calc(min(var(--pf-read-scale,1),1.25) * 104px)',borderRadius:20,overflow:'hidden',border:0,padding:0,background:r.k==='book' ? 'radial-gradient(120% 90% at 70% 30%,#5a3c1e,#1c120a)' : '#1d1a26',color:'#f2eee8',fontFamily:'inherit',textAlign:'left',cursor:r.off?'default':'pointer',opacity:r.off?.4:1,minWidth:0,transition:'transform .12s',WebkitTapHighlightColor:'transparent'}}>
+                      return (<button key={r.k} type="button" role="menuitem" className="pf-st-row" onClick={r.go} style={{position:'relative',height:'calc(min(var(--pf-read-scale,1),1.25) * 104px)',borderRadius:20,overflow:'hidden',border:0,padding:0,background:r.k==='book' ? 'radial-gradient(120% 90% at 70% 30%,#5a3c1e,#1c120a)' : '#1d1a26',color:'#e4d8bf',fontFamily:'inherit',textAlign:'left',cursor:r.off?'default':'pointer',opacity:r.off?.4:1,minWidth:0,transition:'transform .12s',WebkitTapHighlightColor:'transparent'}}>
                         {face && (<img aria-hidden="true" alt="" src={face} style={{position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'cover'}}/>)}
                         {r.k==='book' && (<img aria-hidden="true" alt="" src={'/guide/book-'+(lang||'EN')+'.webp'} onError={(e)=>{ e.currentTarget.onerror=null; e.currentTarget.src='/guide/book-EN.webp'; }} style={{position:'absolute',right:16,top:12,height:'78%',borderRadius:3,boxShadow:'0 8px 18px rgba(0,0,0,.6)',transform:'rotate(4deg)'}}/>)}
                         <span aria-hidden="true" style={{position:'absolute',inset:0,background:'linear-gradient(180deg,rgba(7,6,12,0) 25%,rgba(7,6,12,.86))'}}/>
@@ -21302,7 +21302,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                         {r.n>0 && (<span style={{position:'absolute',top:9,left:10,height:24,minWidth:24,padding:'0 8px',boxSizing:'border-box',borderRadius:12,background:'#fff',color:'#d83a6a',fontSize:12,fontWeight:800,display:'flex',alignItems:'center',gap:3,fontVariantNumeric:'tabular-nums'}}>♥ {r.n}</span>)}
                         <span style={{position:'absolute',left:12,right:10,bottom:10}}>
                           <b style={{display:'block',fontSize:'calc(min(var(--pf-read-scale,1),1.25) * 17px)',fontWeight:800,letterSpacing:'-.01em',lineHeight:1.1,textShadow:'0 1px 6px rgba(0,0,0,.5)',whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'}}>{_sent(r.label)}</b>
-                          <span style={{marginTop:2,fontSize:'calc(min(var(--pf-read-scale,1),1.25) * 12px)',lineHeight:1.25,color:'rgba(242,238,232,.82)',overflow:'hidden',display:'-webkit-box',WebkitLineClamp:2,WebkitBoxOrient:'vertical'}}>{sub}</span>
+                          <span style={{marginTop:2,fontSize:'calc(min(var(--pf-read-scale,1),1.25) * 12px)',lineHeight:1.25,color:'rgba(228,216,191,.82)',overflow:'hidden',display:'-webkit-box',WebkitLineClamp:2,WebkitBoxOrient:'vertical'}}>{sub}</span>
                           {r.k==='guide' && (<span aria-hidden="true" style={{display:'flex',gap:3,marginTop:5}}>{[0,1,2,3].map(i=>(<i key={i} style={{flex:1,height:4,borderRadius:2,background:i<pfStepEff ? 'linear-gradient(90deg,#f0d78a,#c9a84c)' : 'rgba(255,255,255,.25)'}}/>))}</span>)}
                         </span>
                       </button>); })}
@@ -21315,14 +21315,14 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                       <span style={{position:'relative',display:'flex'}}>{_ri('linear-gradient(135deg,#f0d78a,#b8892f)', (<span style={{color:'#1a1408',fontSize:17,fontWeight:700}}>✦</span>))}</span>
                       <span style={{position:'relative',flex:1,minWidth:0}}>
                         <span style={{display:'block',fontSize:'calc(var(--pf-read-scale,1) * 14.5px)',fontWeight:700}}>{_pro.t}</span>
-                        <span style={{display:'block',marginTop:2,fontSize:'calc(var(--pf-read-scale,1) * 12px)',color:'rgba(242,238,232,.72)'}}>{_pro.s}</span>
+                        <span style={{display:'block',marginTop:2,fontSize:'calc(var(--pf-read-scale,1) * 12px)',color:'rgba(228,216,191,.72)'}}>{_pro.s}</span>
                       </span><span style={{position:'relative'}}>{_chev}</span>
                     </button>)}
                   <div style={{borderRadius:18,background:'rgba(255,255,255,.045)',border:'1px solid rgba(255,255,255,.07)',overflow:'hidden'}}>
                     <button type="button" role="menuitem" onClick={_go(()=>setLangOpen(true))} style={_row}>
                       {_ri('radial-gradient(circle at 35% 30%, rgba(154,210,255,.34), rgba(63,123,255,.2) 60%, #15111d)', _sv(<><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></>, 17))}
                       <span style={{flex:1,fontSize:'calc(var(--pf-read-scale,1) * 14.5px)',fontWeight:600}}>{_stT('lang')}</span>
-                      <span style={{fontSize:'calc(var(--pf-read-scale,1) * 12.5px)',color:'rgba(242,238,232,.55)',fontWeight:600}}>{_lc}</span>{_chev}
+                      <span style={{fontSize:'calc(var(--pf-read-scale,1) * 12.5px)',color:'rgba(228,216,191,.55)',fontWeight:600}}>{_lc}</span>{_chev}
                     </button>
                     <button type="button" role="menuitem" onClick={_go(()=>{ setSetupReturnTo(null); setShowSetupModal(true); })} style={{..._row,borderTop:'1px solid rgba(255,255,255,.07)'}}>
                       {_ri('radial-gradient(circle at 35% 30%, rgba(143,214,164,.34), rgba(63,179,122,.2) 60%, #15111d)', _sv(<><circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/><path d="M12 2a10 10 0 0 0 0 20c.9 0 1.6-.7 1.6-1.6 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H16a6 6 0 0 0 6-6c0-4.9-4.5-8.6-10-8.6z"/></>, 17))}
@@ -21333,13 +21333,13 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                       <span style={{flex:1,fontSize:'calc(var(--pf-read-scale,1) * 14.5px)',fontWeight:600}}>{_cap(t('fsLabel'))}</span>
                       <span role="group" aria-label={t('fsLabel')} style={{display:'flex',gap:3,padding:3,borderRadius:16,background:'rgba(255,255,255,.07)'}}>
                         {[[1,12],[1.25,15],[1.5,18]].map(([v,z])=>{ const on=readScale===v; return (
-                          <button key={v} type="button" aria-pressed={on} onClick={()=>setReadScale(v)} style={{width:34,height:28,borderRadius:13,border:0,padding:0,cursor:'pointer',fontFamily:"'Cormorant Garamond',Georgia,serif",fontWeight:600,fontSize:z,lineHeight:1,background:on?'linear-gradient(135deg,#f0d78a,#c9a84c)':'transparent',color:on?'#1a1408':'rgba(242,238,232,.75)'}}>A</button>); })}
+                          <button key={v} type="button" aria-pressed={on} onClick={()=>setReadScale(v)} style={{width:34,height:28,borderRadius:13,border:0,padding:0,cursor:'pointer',fontFamily:"'Cormorant Garamond',Georgia,serif",fontWeight:600,fontSize:z,lineHeight:1,background:on?'linear-gradient(135deg,#f0d78a,#c9a84c)':'transparent',color:on?'#1a1408':'rgba(228,216,191,.75)'}}>A</button>); })}
                       </span>
                     </div>
                   </div>
                   <div style={{display:'flex',flexWrap:'wrap',justifyContent:'center',gap:'2px 16px',paddingTop:2}}>
                     <button type="button" onClick={_go(()=>resetAll())} style={{background:'none',border:0,padding:'4px 0',fontFamily:'inherit',fontSize:'calc(var(--pf-read-scale,1) * 11px)',color:'rgba(255,150,150,.7)',cursor:'pointer'}}>{ts('resetLabel',({EN:'Reset',SK:'Reset',DE:'Zurücksetzen',FR:'Réinitialiser',ES:'Restablecer',PT:'Redefinir',zh:'重置',zhTW:'重置',ja:'リセット'})[lang]||'Reset')}</button>
-                    {_pfLegalTabs().map(k=>(<button key={k} type="button" onClick={()=>{ setNavMenuOpen(false); setLegalDoc(k); }} style={{background:'none',border:0,padding:'4px 0',fontFamily:'inherit',fontSize:'calc(var(--pf-read-scale,1) * 11px)',color:'rgba(242,238,232,.62)',cursor:'pointer'}}>{t('legal'+k[0].toUpperCase()+k.slice(1))}</button>))}
+                    {_pfLegalTabs().map(k=>(<button key={k} type="button" onClick={()=>{ setNavMenuOpen(false); setLegalDoc(k); }} style={{background:'none',border:0,padding:'4px 0',fontFamily:'inherit',fontSize:'calc(var(--pf-read-scale,1) * 11px)',color:'rgba(228,216,191,.62)',cursor:'pointer'}}>{t('legal'+k[0].toUpperCase()+k.slice(1))}</button>))}
                   </div>
                 </div>
               </div>);
@@ -21354,9 +21354,9 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
             </div>
           </div>)}
           {_stGuideOk && !btlDrag && (()=>{ let r=null; try{ r=canvasWrapRef.current && canvasWrapRef.current.getBoundingClientRect(); }catch(_){ r=null; } if(!r || r.width<40) return null;
-            const box={position:'fixed',left:r.left,top:r.top,width:r.width,height:r.height,zIndex:100000,borderRadius:16,overflow:'hidden',fontFamily:"'Outfit',system-ui,sans-serif",color:'#f2eee8',textAlign:'center'};
+            const box={position:'fixed',left:r.left,top:r.top,width:r.width,height:r.height,zIndex:100000,borderRadius:16,overflow:'hidden',fontFamily:"'Outfit',system-ui,sans-serif",color:'#e4d8bf',textAlign:'center'};
             const skip=(<button type="button" data-k="obSkip" onClick={()=>_stGuideEnd(false)} style={{position:'absolute',right:6,top:6,padding:'8px 10px',border:0,background:'none',color:'#d9d5cc',fontFamily:'inherit',fontSize:12,textShadow:'0 1px 6px #000',cursor:'pointer',pointerEvents:'auto'}}>{_stT('obSkip')}</button>);
-            const dots=(<span aria-hidden="true" style={{position:'absolute',left:0,right:0,bottom:14,display:'flex',justifyContent:'center',gap:6}}>{[1,2,3].map(n=>(<i key={n} style={{width:6,height:6,borderRadius:'50%',background:n===stGuide ? '#f2d27a' : 'rgba(242,238,232,.35)'}}/>))}</span>);
+            const dots=(<span aria-hidden="true" style={{position:'absolute',left:0,right:0,bottom:14,display:'flex',justifyContent:'center',gap:6}}>{[1,2,3].map(n=>(<i key={n} style={{width:6,height:6,borderRadius:'50%',background:n===stGuide ? '#f2d27a' : 'rgba(228,216,191,.35)'}}/>))}</span>);
             const line=(a, b, top)=>(<span style={{position:'absolute',left:18,right:18,top,fontSize:20,fontWeight:600,lineHeight:1.25,textShadow:'0 2px 12px #000, 0 0 2px #000'}}>{a}<small style={{display:'block',marginTop:6,fontSize:13.5,fontWeight:400,color:'#e6e2d8'}}>{b}</small></span>);
             if(stGuide===1){ if(stGuideImg===null) return null;
               return (<div data-k="obLand" role="button" tabIndex={0} aria-label={_stT('obLandSub')} onClick={_stGuideGo} style={{...box,cursor:'pointer',background:'#05050c'}}>
@@ -21371,12 +21371,12 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
           {btlDrag && (<>
             <div aria-hidden="true" style={{position:'fixed',inset:0,zIndex:100006,background:'rgba(4,4,10,.45)',pointerEvents:'none'}}/>
             <div aria-hidden="true" className={'pf-btl-drop'+(btlDrag.over ? ' over' : '')}>{_stT('btlDrop')}</div>
-            <img alt="" src={btlDrag.img} style={{position:'fixed',left:btlDrag.x,top:btlDrag.y,zIndex:100008,width:132,transform:'translate(-50%,-62%) scale('+(btlDrag.go ? .12 : (btlDrag.over ? .78 : 1))+') rotate('+(btlDrag.go ? 0 : -3)+'deg)',opacity:btlDrag.go ? 0 : 1,borderRadius:10,boxShadow:'0 18px 40px rgba(0,0,0,.65), 0 0 0 '+(btlDrag.over ? '2.5px #f2d27a' : '1px rgba(242,238,232,.3)'),pointerEvents:'none',transition:btlDrag.go ? 'left .24s ease-in, top .24s ease-in, transform .24s ease-in, opacity .24s ease-in' : 'transform .14s ease, box-shadow .14s ease'}}/>
+            <img alt="" src={btlDrag.img} style={{position:'fixed',left:btlDrag.x,top:btlDrag.y,zIndex:100008,width:132,transform:'translate(-50%,-62%) scale('+(btlDrag.go ? .12 : (btlDrag.over ? .78 : 1))+') rotate('+(btlDrag.go ? 0 : -3)+'deg)',opacity:btlDrag.go ? 0 : 1,borderRadius:10,boxShadow:'0 18px 40px rgba(0,0,0,.65), 0 0 0 '+(btlDrag.over ? '2.5px #f2d27a' : '1px rgba(228,216,191,.3)'),pointerEvents:'none',transition:btlDrag.go ? 'left .24s ease-in, top .24s ease-in, transform .24s ease-in, opacity .24s ease-in' : 'transform .14s ease, box-shadow .14s ease'}}/>
           </>)}
           {btlShow && !btlDrag && (<div aria-hidden="true" data-k="btlShow" style={{position:'fixed',inset:0,zIndex:100006,pointerEvents:'none','--dx':btlShow.dx+'px','--dy':btlShow.dy+'px'}}>
             <img alt="" src={btlShow.img} className="pf-btl-show-card" style={{position:'fixed',left:btlShow.x0,top:btlShow.y0,width:132}}/>
             <span className="pf-btl-show-fin" style={{position:'fixed',left:btlShow.x0,top:btlShow.y0}}/></div>)}
-          {btlMsg && (<div role="status" data-k="btlMsg" style={{position:'fixed',left:'50%',top:'calc(env(safe-area-inset-top, 0px) + 76px)',transform:'translateX(-50%)',zIndex:100009,maxWidth:'90vw',display:'flex',alignItems:'center',gap:12,padding:'9px 16px',borderRadius:20,background:'rgba(10,8,18,.94)',border:'1px solid rgba(242,210,122,.5)',color:'#f2eee8',fontFamily:"'Outfit',system-ui,sans-serif",fontSize:14,textAlign:'center'}}>{btlMsg.t}{btlMsg.undo && (<button type="button" data-k="btlUndo" onClick={()=>_btlUndo(btlMsg.undo)} style={{border:0,background:'none',padding:'4px 2px',color:'#f2d27a',fontFamily:'inherit',fontSize:14,fontWeight:700,cursor:'pointer',whiteSpace:'nowrap'}}>{_stT('btlUndo')}</button>)}</div>)}
+          {btlMsg && (<div role="status" data-k="btlMsg" style={{position:'fixed',left:'50%',top:'calc(env(safe-area-inset-top, 0px) + 76px)',transform:'translateX(-50%)',zIndex:100009,maxWidth:'90vw',display:'flex',alignItems:'center',gap:12,padding:'9px 16px',borderRadius:20,background:'rgba(10,8,18,.94)',border:'1px solid rgba(242,210,122,.5)',color:'#e4d8bf',fontFamily:"'Outfit',system-ui,sans-serif",fontSize:14,textAlign:'center'}}>{btlMsg.t}{btlMsg.undo && (<button type="button" data-k="btlUndo" onClick={()=>_btlUndo(btlMsg.undo)} style={{border:0,background:'none',padding:'4px 2px',color:'#f2d27a',fontFamily:'inherit',fontSize:14,fontWeight:700,cursor:'pointer',whiteSpace:'nowrap'}}>{_stT('btlUndo')}</button>)}</div>)}
           </div>); })(), document.body)}
           {hidOpen && studioOn && (()=>{   /* hidden tools: a code the first time on this device, then the switches */
             const _sw = (on, fn, ic, bg, tl, sb)=>(<button type="button" className="pf-hid-r" onClick={fn} aria-pressed={on}>
@@ -21401,7 +21401,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                     <div className="pf-hid-r" data-k="hidStep" style={{cursor:'default'}}>   {/* the step, by hand — for testing (the readiness starts again) */}
                       <span className="pf-hid-ic" style={{background:'radial-gradient(circle at 35% 30%, rgba(205,178,255,.34), rgba(140,92,255,.2) 60%, #15111d)'}}>↗</span>
                       <span style={{flex:1,minWidth:0}}><b>{_stT('hidStep')+' · '+_stT('stp'+pfStepEff)}</b><small>{_stT('hidStepS')}</small>
-                        <span style={{display:'flex',flexWrap:'wrap',gap:5,marginTop:7}}>{[0,1,2,3].map(n=>(<button key={n} type="button" onClick={()=>_stepPick(n)} style={{flex:'1 1 auto',minWidth:0,padding:'6px 7px',border:0,borderRadius:9,fontFamily:'inherit',fontSize:11.5,fontWeight:700,cursor:'pointer',whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis',background:pfStepEff===n?'linear-gradient(135deg,#f0d78a,#c9a84c)':'rgba(255,255,255,.1)',color:pfStepEff===n?'#1a1408':'rgba(242,238,232,.8)'}}>{_stT('stp'+n)}</button>))}</span></span></div>
+                        <span style={{display:'flex',flexWrap:'wrap',gap:5,marginTop:7}}>{[0,1,2,3].map(n=>(<button key={n} type="button" onClick={()=>_stepPick(n)} style={{flex:'1 1 auto',minWidth:0,padding:'6px 7px',border:0,borderRadius:9,fontFamily:'inherit',fontSize:11.5,fontWeight:700,cursor:'pointer',whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis',background:pfStepEff===n?'linear-gradient(135deg,#f0d78a,#c9a84c)':'rgba(255,255,255,.1)',color:pfStepEff===n?'#1a1408':'rgba(228,216,191,.8)'}}>{_stT('stp'+n)}</button>))}</span></span></div>
                     <div className="pf-hid-r" data-k="hidBtl3" style={{cursor:'default',boxSizing:'border-box'}}>   {/* where Battle's switch stands; it is switched only in the Battle web app (battle.paintiano.app) */}
                       <span className="pf-hid-ic" style={{background:'linear-gradient(135deg,#f2d27a,#c9a84c)'}}>⚔</span>
                       <span style={{flex:1,minWidth:0}}><b>{_stT('hidBtl')}{btlMode ? ' · '+btlMode.toUpperCase() : ''}</b><small>{(btlMode==='on' ? 'paintiano.app + dev + iOS/Android' : btlMode==='web' ? 'paintiano.app + dev' : btlMode==='test' ? 'dev + TestFlight' : btlMode==='off' ? '—' : '…')+' · '+_stT('hidBtlS')}</small></span></div>
@@ -21500,8 +21500,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
             display:'inline-flex',alignItems:'center',justifyContent:'center',
             minWidth: code.length>2 ? 38 : 26, height:20,
             padding:'0 6px', borderRadius:4,
-            background: active ? 'rgba(201,168,76,.18)' : 'rgba(242,238,232,.08)',
-            border: active ? '1px solid rgba(201,168,76,.45)' : '1px solid rgba(242,238,232,.12)',
+            background: active ? 'rgba(201,168,76,.18)' : 'rgba(228,216,191,.08)',
+            border: active ? '1px solid rgba(201,168,76,.45)' : '1px solid rgba(228,216,191,.12)',
             color: active ? 'rgba(220,180,90,.95)' : 'rgba(207,197,168,.78)',
             fontSize:(.58*effScale)+'rem', fontWeight:600, letterSpacing:'.08em', fontFamily:'inherit',
           });
@@ -21543,7 +21543,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                         <div key={l} role="button" tabIndex={0}
                           onClick={()=>{changeLang(l);setLangOpen(false);}}
                           onKeyDown={(e)=>{if(e.key==='Enter'||e.key==='\u0020'){e.preventDefault();changeLang(l);setLangOpen(false);}}}
-                          style={{padding:'8px 14px',cursor:'pointer',display:'flex',alignItems:'center',gap:11,fontSize:(.72*effScale)+'rem',color:active?'rgba(220,180,90,.95)':'rgba(242,238,232,.85)',background:active?'rgba(201,168,76,.06)':'transparent',fontWeight:active?500:400,letterSpacing:'.02em'}}>
+                          style={{padding:'8px 14px',cursor:'pointer',display:'flex',alignItems:'center',gap:11,fontSize:(.72*effScale)+'rem',color:active?'rgba(220,180,90,.95)':'rgba(228,216,191,.85)',background:active?'rgba(201,168,76,.06)':'transparent',fontWeight:active?500:400,letterSpacing:'.02em'}}>
                           <span style={pill(m.code,active)}>{m.code}</span>
                           <span style={{flex:1}}>{m.name}</span>
                           {active && <span style={{color:'rgba(201,168,76,.9)',fontSize:(.7*effScale)+'rem'}}>✓</span>}
@@ -21627,9 +21627,9 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         const frameW = 'min(calc(100vw - 24px), calc((100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 210px) * '+ratio+'))';
         const dotN = Math.min(N, 9), d0 = Math.max(0, Math.min(i-4, N-dotN));
         const _heartSv = (<svg width="20" height="20" viewBox="0 0 24 24" fill={gone?'none':'currentColor'} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>);
-        const _ic = (x)=>({width:48,height:48,borderRadius:'50%',display:'flex',alignItems:'center',justifyContent:'center',background:'rgba(10,8,18,.62)',border:'1px solid rgba(242,238,232,.18)',color:'#f2eee8',backdropFilter:'blur(8px)',WebkitBackdropFilter:'blur(8px)',...(x||{})});
-        const _it = {display:'flex',flexDirection:'column',alignItems:'center',gap:4,background:'none',border:0,padding:0,cursor:'pointer',fontFamily:'inherit',color:'rgba(242,238,232,.92)',fontSize:9,fontWeight:600,letterSpacing:'.12em',textTransform:'uppercase',textShadow:'0 1px 6px rgba(0,0,0,.85)',WebkitTapHighlightColor:'transparent'};
-        const _rd = {width:40,height:40,padding:0,borderRadius:'50%',border:'1px solid rgba(242,238,232,.18)',background:'rgba(10,8,18,.55)',color:'#f2eee8',display:'flex',alignItems:'center',justifyContent:'center',cursor:'pointer',flexShrink:0,WebkitTapHighlightColor:'transparent'};
+        const _ic = (x)=>({width:48,height:48,borderRadius:'50%',display:'flex',alignItems:'center',justifyContent:'center',background:'rgba(10,8,18,.62)',border:'1px solid rgba(228,216,191,.18)',color:'#e4d8bf',backdropFilter:'blur(8px)',WebkitBackdropFilter:'blur(8px)',...(x||{})});
+        const _it = {display:'flex',flexDirection:'column',alignItems:'center',gap:4,background:'none',border:0,padding:0,cursor:'pointer',fontFamily:'inherit',color:'rgba(228,216,191,.92)',fontSize:9,fontWeight:600,letterSpacing:'.12em',textTransform:'uppercase',textShadow:'0 1px 6px rgba(0,0,0,.85)',WebkitTapHighlightColor:'transparent'};
+        const _rd = {width:40,height:40,padding:0,borderRadius:'50%',border:'1px solid rgba(228,216,191,.18)',background:'rgba(10,8,18,.55)',color:'#e4d8bf',display:'flex',alignItems:'center',justifyContent:'center',cursor:'pointer',flexShrink:0,WebkitTapHighlightColor:'transparent'};
         const _end = (e)=>{
           const st=favSwipeRef.current; favSwipeRef.current=null; if(!st) return;
           const tt=e.changedTouches && e.changedTouches[0]; if(!tt || Date.now()-st.t>800) return;
@@ -21645,40 +21645,40 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         return (
         <div className="pf-st-fav" role="dialog" aria-label={_favT('label')} onTouchStart={_favTouchStart} onTouchEnd={_end}
           style={{position:'fixed',inset:0,zIndex:10000,background:'radial-gradient(120% 60% at 50% 0%,rgba(201,168,76,.10),rgba(7,6,12,0) 60%),#07060c',touchAction:'none',display:'flex',flexDirection:'column',overflow:'hidden'}}>
-          <style>{STUDIO_FX_CSS+`.pf-st-fav .pf-sf-meta{animation:pfSfIn .32s ease both}.pf-st-fav .pf-st-acts{margin-top:2px}.pf-sf-clr{width:40px;height:40px;padding:0;border-radius:50%;border:1px solid rgba(242,238,232,.18);background:rgba(10,8,18,.55);color:rgba(242,238,232,.75);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}.pf-sf-clr.on{background:rgba(220,70,90,.92);border-color:transparent;color:#fff}@keyframes pfSfIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}`}</style>
+          <style>{STUDIO_FX_CSS+`.pf-st-fav .pf-sf-meta{animation:pfSfIn .32s ease both}.pf-st-fav .pf-st-acts{margin-top:2px}.pf-sf-clr{width:40px;height:40px;padding:0;border-radius:50%;border:1px solid rgba(228,216,191,.18);background:rgba(10,8,18,.55);color:rgba(228,216,191,.75);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}.pf-sf-clr.on{background:rgba(220,70,90,.92);border-color:transparent;color:#fff}@keyframes pfSfIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}`}</style>
           {/* the top: ✕ · ♥ Favorites, where you are · clear all */}
           <div style={{flexShrink:0,display:'flex',alignItems:'center',justifyContent:'space-between',gap:10,padding:'calc(env(safe-area-inset-top, 0px) + 10px) max(12px, env(safe-area-inset-right, 0px)) 6px max(12px, env(safe-area-inset-left, 0px))'}}>
             <button type="button" className="pf-st-min" style={{position:'static'}} onClick={(e)=>{ e.stopPropagation(); const bk=favFromMineRef.current; favFromMineRef.current=null; _favClose(); if(bk) _mineOpen(bk); }} aria-label={_favT('close')} title={_favT('close')}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
             <div style={{flex:1,minWidth:0,textAlign:'center',lineHeight:1.35}}>
               {favClearArmed ? (<div role="status" style={{fontSize:(.56*effScale)+'rem',fontWeight:700,letterSpacing:'.04em',color:'#ff8a9a',whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'}}>{_favT('clearAllQ').replace('{n}', left)}</div>) : (<>
               <div style={{fontSize:(.54*effScale)+'rem',fontWeight:600,letterSpacing:'.26em',textTransform:'uppercase',color:'#f0c040'}}>♥ {_favT('label')}</div>
-              {N>0 && (<div style={{fontSize:(.5*effScale)+'rem',letterSpacing:'.1em',color:'rgba(242,238,232,.55)',fontVariantNumeric:'tabular-nums'}}>{Math.min(i+1,N)} / {N}</div>)}</>)}
+              {N>0 && (<div style={{fontSize:(.5*effScale)+'rem',letterSpacing:'.1em',color:'rgba(228,216,191,.55)',fontVariantNumeric:'tabular-nums'}}>{Math.min(i+1,N)} / {N}</div>)}</>)}
             </div>
             {left>0 ? (<button type="button" className={'pf-sf-clr'+(favClearArmed?' on':'')} onClick={(e)=>{ e.stopPropagation(); _favClearAll(); }} aria-label={_favT('clearAll')} title={_favT('clearAll')}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v6M14 11v6"/></svg></button>) : (<span style={{width:40,flexShrink:0}}/>)}
           </div>
           {N===0 ? (
             <div style={{flex:1,display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',gap:14,padding:'0 36px',textAlign:'center'}}>
               <div aria-hidden="true" style={{width:84,height:84,borderRadius:'50%',display:'flex',alignItems:'center',justifyContent:'center',border:'1px solid rgba(201,168,76,.35)',color:'rgba(240,192,64,.85)',fontSize:34,lineHeight:1}}>♡</div>
-              <div style={{maxWidth:300,fontSize:(.64*effScale)+'rem',lineHeight:1.6,color:'rgba(242,238,232,.7)'}}>{_stT('favE')}</div>
+              <div style={{maxWidth:300,fontSize:(.64*effScale)+'rem',lineHeight:1.6,color:'rgba(228,216,191,.7)'}}>{_stT('favE')}</div>
               {favToast && (<div style={{position:'relative',width:'100%',height:56}}>{_favToastEl()}</div>)}
             </div>
           ) : (<>
             {/* the painting */}
             <div style={{flex:1,minHeight:0,display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',gap:14,padding:'4px 12px calc(env(safe-area-inset-bottom, 0px) + 18px)'}}>
-              <div style={{position:'relative',width:frameW,lineHeight:0,borderRadius:18,overflow:'hidden',boxShadow:'0 24px 60px rgba(0,0,0,.7)',border:'1px solid rgba(242,238,232,.08)',background:'#04040a'}}>
+              <div style={{position:'relative',width:frameW,lineHeight:0,borderRadius:18,overflow:'hidden',boxShadow:'0 24px 60px rgba(0,0,0,.7)',border:'1px solid rgba(228,216,191,.08)',background:'#04040a'}}>
                 <canvas ref={favCanvasRef} role="img" aria-label={f ? (_favTitle(f)+' — '+_favWho(f)) : ''} style={{display:isImgFav?'none':'block',width:'100%',height:'auto',aspectRatio:dim ? (dim.CW+' / '+dim.CH) : '0.72',background:'#04040a'}}/>
                 {isImgFav && favImg && favImg.id===f.id && (<img src={favImg.src} alt={_favTitle(f)+' — '+_favWho(f)} draggable={false} style={{display:'block',width:'100%',height:'auto',userSelect:'none',WebkitUserSelect:'none'}}/>)}
                 {isImgFav && !(favImg && favImg.id===f.id) && (<div style={{width:'100%',aspectRatio:'0.72'}}/>)}
                 {gone && (<div aria-hidden="true" style={{position:'absolute',inset:0,background:'rgba(7,6,12,.45)'}}/>)}
-                {favBad && (<div style={{position:'absolute',inset:0,display:'flex',alignItems:'center',justifyContent:'center',padding:24,textAlign:'center',lineHeight:1.5,color:'rgba(242,238,232,.75)',fontSize:(.62*effScale)+'rem'}}>{_favT('lost')}</div>)}
+                {favBad && (<div style={{position:'absolute',inset:0,display:'flex',alignItems:'center',justifyContent:'center',padding:24,textAlign:'center',lineHeight:1.5,color:'rgba(228,216,191,.75)',fontSize:(.62*effScale)+'rem'}}>{_favT('lost')}</div>)}
                 {_favToastEl()}
               </div>
             {/* what it is */}
             {f && (
               <div key={f.id} className="pf-sf-meta" style={{flexShrink:0,width:'100%',boxSizing:'border-box',textAlign:'center',padding:'0 24px',lineHeight:1.45}}>
-                <div style={{fontFamily:"'Cormorant Garamond',Georgia,serif",fontWeight:600,fontSize:(.92*effScale)+'rem',lineHeight:1.1,color:'#f2eee8',whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'}}>{_favTitle(f) || _favT('label')}</div>
+                <div style={{fontFamily:"'Cormorant Garamond',Georgia,serif",fontWeight:600,fontSize:(.92*effScale)+'rem',lineHeight:1.1,color:'#e4d8bf',whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'}}>{_favTitle(f) || _favT('label')}</div>
                 <div style={{marginTop:5,fontSize:(.56*effScale)+'rem',letterSpacing:'.04em',color:'#f0d78a',whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'}}>{(()=>{ const w=String(_favWho(f)||''); return w.charAt(0).toUpperCase()+w.slice(1); })()}</div>
-                <div style={{marginTop:2,fontSize:(.5*effScale)+'rem',letterSpacing:'.05em',color:'rgba(242,238,232,.62)',whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'}}>{_favMeta(f)}</div>
+                <div style={{marginTop:2,fontSize:(.5*effScale)+'rem',letterSpacing:'.05em',color:'rgba(228,216,191,.62)',whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'}}>{_favMeta(f)}</div>
               </div>
             )}
             {f && (<div className="pf-st-acts" onTouchStart={(e)=>e.stopPropagation()} onTouchEnd={(e)=>e.stopPropagation()}>
@@ -21691,13 +21691,13 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
             {/* where you are: the dots down the left (swipe ↑ ↓) */}
             {N>1 && (
               <div aria-hidden="true" style={{position:'fixed',left:'max(8px, env(safe-area-inset-left, 0px))',top:'50%',transform:'translateY(-50%)',display:'flex',flexDirection:'column',gap:5,zIndex:2}}>
-                {Array.from({length:dotN},(_,k)=>{ const on=(d0+k)===i; return (<span key={k} style={{width:4,height:on?16:4,borderRadius:2,background:on?'#f0c040':'rgba(242,238,232,.28)',transition:'height .2s ease'}}/>); })}
+                {Array.from({length:dotN},(_,k)=>{ const on=(d0+k)===i; return (<span key={k} style={{width:4,height:on?16:4,borderRadius:2,background:on?'#f0c040':'rgba(228,216,191,.28)',transition:'height .2s ease'}}/>); })}
               </div>)}
           </>)}
           {stFavShare && (<>
             <div onClick={()=>setStFavShare(false)} onTouchEnd={(e)=>{ e.preventDefault(); e.stopPropagation(); setStFavShare(false); }} style={{position:'fixed',inset:0,zIndex:10006,background:'rgba(4,4,10,.55)'}}/>
-            <div role="dialog" data-pf-sheet="" aria-label={_stT('share')} onTouchStart={(e)=>e.stopPropagation()} onTouchEnd={(e)=>e.stopPropagation()} style={{position:'fixed',left:0,right:0,bottom:0,zIndex:10007,background:'rgb(14,11,22)',borderRadius:'22px 22px 0 0',borderTop:'1px solid rgba(242,238,232,.12)',padding:'10px max(16px, env(safe-area-inset-right, 0px)) calc(16px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px))',boxShadow:'0 -18px 50px rgba(0,0,0,.6)',display:'flex',flexDirection:'column',gap:10}}>
-              <div aria-hidden="true" style={{width:40,height:4,borderRadius:2,background:'rgba(242,238,232,.25)',margin:'0 auto 4px'}}/>
+            <div role="dialog" data-pf-sheet="" aria-label={_stT('share')} onTouchStart={(e)=>e.stopPropagation()} onTouchEnd={(e)=>e.stopPropagation()} style={{position:'fixed',left:0,right:0,bottom:0,zIndex:10007,background:'rgb(14,11,22)',borderRadius:'22px 22px 0 0',borderTop:'1px solid rgba(228,216,191,.12)',padding:'10px max(16px, env(safe-area-inset-right, 0px)) calc(16px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px))',boxShadow:'0 -18px 50px rgba(0,0,0,.6)',display:'flex',flexDirection:'column',gap:10}}>
+              <div aria-hidden="true" style={{width:40,height:4,borderRadius:2,background:'rgba(228,216,191,.25)',margin:'0 auto 4px'}}/>
               <div className="pf-shr-h"><b style={{fontSize:(17*effScale)+'px'}}>{_stT('share')}</b></div>
               <div className="pf-shr" role="group" aria-label={_stT('share')}>
                 {rows.map(r=>{ const d=String(_stT(r.k+'S')), d1=d.charAt(0).toUpperCase()+d.slice(1); return (<PfHoldBtn key={r.k} up label={_stT(r.k)+' — '+d} tip={d1} className="pf-shr-b" data-k={r.k} onClick={r.go}><i style={{background:r.bg}}>{r.ic}</i><span>{_stT(r.k+'B')}</span></PfHoldBtn>); })}
@@ -21723,19 +21723,19 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         return (
         <div className="pf-fav-stage" style={{width:'100%',maxWidth:560,boxSizing:'border-box',display:'flex',flexDirection:'column',alignItems:'stretch',paddingBottom:'calc(92px + env(safe-area-inset-bottom))'}}>
           <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:10,marginBottom:14}}>
-            <button onClick={_favClose} className="pf-lift" style={{...pill,cursor:'pointer',background:'transparent',border:'1px solid rgba(242,238,232,.2)',color:'rgba(242,238,232,.78)'}}>✕ {_favT('close')}</button>
+            <button onClick={_favClose} className="pf-lift" style={{...pill,cursor:'pointer',background:'transparent',border:'1px solid rgba(228,216,191,.2)',color:'rgba(228,216,191,.78)'}}>✕ {_favT('close')}</button>
             <div role="heading" aria-level="2" style={{display:'inline-flex',alignItems:'baseline',gap:10,fontSize:(.62*effScale)+'rem',fontWeight:600,letterSpacing:'.18em',textTransform:'uppercase',whiteSpace:'nowrap',color:'#f0c040'}}>♥ {_favT('label')}{count}</div>
           </div>
           <div aria-disabled="true" style={{textAlign:'center',fontSize:(.5*effScale)+'rem',letterSpacing:'.26em',textTransform:'uppercase',color:'rgba(201,168,76,.3)',marginBottom:10,userSelect:'none'}}>{isImgFav ? ts('pickLookImg','Pick a sound') : ts('pickLook','Pick a look')} ▾</div>
-          {N>1 && (<div aria-hidden="true" style={{display:'flex',justifyContent:'center',gap:5,marginBottom:14}}>{Array.from({length:dotN},(_,k)=>{ const on=(d0+k)===i; return (<span key={k} style={{width:on?14:5,height:5,borderRadius:3,background:on?'#f0c040':'rgba(242,238,232,.22)',transition:'width .2s ease'}}/>); })}
+          {N>1 && (<div aria-hidden="true" style={{display:'flex',justifyContent:'center',gap:5,marginBottom:14}}>{Array.from({length:dotN},(_,k)=>{ const on=(d0+k)===i; return (<span key={k} style={{width:on?14:5,height:5,borderRadius:3,background:on?'#f0c040':'rgba(228,216,191,.22)',transition:'width .2s ease'}}/>); })}
           </div>)}
           {N===0 ? (
-            <div style={{textAlign:'center',padding:'56px 28px',color:'rgba(242,238,232,.62)',fontSize:(.7*effScale)+'rem',lineHeight:1.6}}>
+            <div style={{textAlign:'center',padding:'56px 28px',color:'rgba(228,216,191,.62)',fontSize:(.7*effScale)+'rem',lineHeight:1.6}}>
               <div aria-hidden="true" style={{fontSize:'2.2rem',color:'rgba(201,168,76,.6)',marginBottom:10,lineHeight:1}}>♡</div>{_favT('empty')}
               {favToast && (<div style={{position:'relative',height:52,marginTop:22}}>{_favToastEl()}</div>)}
             </div>
           ) : (<>
-            <div style={{width:'100%',maxWidth:frameW,margin:'0 auto 4px',fontSize:(.57*effScale)+'rem',color:'rgba(242,238,232,.52)',whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'}}>{f ? _favTitle(f) : ''}</div>
+            <div style={{width:'100%',maxWidth:frameW,margin:'0 auto 4px',fontSize:(.57*effScale)+'rem',color:'rgba(228,216,191,.52)',whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'}}>{f ? _favTitle(f) : ''}</div>
             <div aria-hidden="true" style={{width:'100%',maxWidth:frameW,height:5,margin:'0 auto 8px',borderRadius:3,background:'rgba(201,168,76,.32)'}}/>
             <div onTouchStart={_favTouchStart} onTouchEnd={_favTouchEnd} style={favFs ? {position:'fixed',inset:0,zIndex:10000,background:'#06060c',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',touchAction:'none'} : {position:'relative',touchAction:'pan-y'}}>
               {favFs && (
@@ -21768,20 +21768,20 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                   </button>
                 )}
                 {arrow(-1)}{arrow(1)}
-                {favBad && (<div style={{position:'absolute',inset:0,display:'flex',alignItems:'center',justifyContent:'center',padding:24,textAlign:'center',lineHeight:1.5,color:'rgba(242,238,232,.7)',fontSize:(.62*effScale)+'rem'}}>{_favT('lost')}</div>)}
+                {favBad && (<div style={{position:'absolute',inset:0,display:'flex',alignItems:'center',justifyContent:'center',padding:24,textAlign:'center',lineHeight:1.5,color:'rgba(228,216,191,.7)',fontSize:(.62*effScale)+'rem'}}>{_favT('lost')}</div>)}
                 {_favToastEl()}
               </div>
               {favFs && f && (
                 <div style={{marginTop:14,padding:'0 16px',textAlign:'center',lineHeight:1.6}}>
                   <div style={{fontStyle:'italic',color:'rgba(201,168,76,.82)',fontSize:(.62*effScale)+'rem',letterSpacing:'.04em'}}>{_favTitle(f)}</div>
-                  <div style={{color:'rgba(242,238,232,.62)',fontSize:(.52*effScale)+'rem',letterSpacing:'.05em'}}>{who} · {_favMeta(f).split(' · ').slice(0,1)}</div>
+                  <div style={{color:'rgba(228,216,191,.62)',fontSize:(.52*effScale)+'rem',letterSpacing:'.05em'}}>{who} · {_favMeta(f).split(' · ').slice(0,1)}</div>
                 </div>
               )}
             </div>
             {f && (
               <div style={{textAlign:'center',marginTop:10,lineHeight:1.6,padding:'0 8px'}}>
                 <div style={{fontStyle:'italic',letterSpacing:'.08em',color:'rgba(201,168,76,.75)',fontSize:(.56*effScale)+'rem'}}>{who}</div>
-                <div style={{color:'rgba(242,238,232,.62)',fontSize:(.5*effScale)+'rem',letterSpacing:'.06em'}}>{_favMeta(f)}</div>
+                <div style={{color:'rgba(228,216,191,.62)',fontSize:(.5*effScale)+'rem',letterSpacing:'.06em'}}>{_favMeta(f)}</div>
               </div>
             )}
           </>)}
@@ -21940,7 +21940,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         homePlayRef.current = ()=>{ if(!_acRunning()){ try{ unlockAudio(); }catch(_){} } _fBtn(); };
         feedUpRef.current = ()=>{ if(FC) return; _feedUp({u:H.u, t:ttl, l:line}); };
         return (
-          <div className="pf-st-home" style={{position:'fixed',inset:0,zIndex:900,touchAction:'none',overscrollBehavior:'none',background:'#07060c',overflow:'hidden',display:'flex',flexDirection:'column',alignItems:'center',paddingTop:'calc(env(safe-area-inset-top, 0px) + 66px)',paddingBottom:'calc(env(safe-area-inset-bottom, 0px) + 12px)',paddingLeft:'max(14px, env(safe-area-inset-left, 0px))',paddingRight:'max(14px, env(safe-area-inset-right, 0px))',boxSizing:'border-box',fontFamily:"'Outfit','Helvetica Neue',Arial,sans-serif",color:'#f2eee8'}}>
+          <div className="pf-st-home" style={{position:'fixed',inset:0,zIndex:900,touchAction:'none',overscrollBehavior:'none',background:'#07060c',overflow:'hidden',display:'flex',flexDirection:'column',alignItems:'center',paddingTop:'calc(env(safe-area-inset-top, 0px) + 66px)',paddingBottom:'calc(env(safe-area-inset-bottom, 0px) + 12px)',paddingLeft:'max(14px, env(safe-area-inset-left, 0px))',paddingRight:'max(14px, env(safe-area-inset-right, 0px))',boxSizing:'border-box',fontFamily:"'Outfit','Helvetica Neue',Arial,sans-serif",color:'#e4d8bf'}}>
             <style>{STUDIO_HOME_CSS + STUDIO_SRC_CSS + STUDIO_FX_CSS}</style>
             {feedClean && feedCleanHint>0 && (<div key={feedCleanHint} className="pf-fy-cleanhint" aria-hidden="true">{_stT('cleanBack')}</div>)}   {/* the painting alone, the first time: how to get everything back */}
             {/* the feed's piece paints here (off screen) — the card mirrors it; full screen takes over the real stage */}
@@ -22065,7 +22065,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
 
         {/* ── MAIN PANEL ── mood · source (color/style/scan live in the canvas
             attributes strip, shown contextually after a source is picked) ── */}
-        <div className="pf-setup-create-import-wrap" style={{background:PF.card,border:'1px solid rgba(242,238,232,.07)',borderRadius:20,padding:isDesktop?14:20,display:'flex',flexDirection:'column',gap:isDesktop?12:18}}>
+        <div className="pf-setup-create-import-wrap" style={{background:PF.card,border:'1px solid rgba(228,216,191,.07)',borderRadius:20,padding:isDesktop?14:20,display:'flex',flexDirection:'column',gap:isDesktop?12:18}}>
 
           {/* ── LEFT column (desktop): CREATE from scratch — mood · compose · mic.
               On mobile this is just the first stacked group. ── */}
@@ -22074,7 +22074,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
           {/* CREATE — create-from-scratch sources under one header:
               mood (how do you feel?) · compose · mic. */}
           <div>
-            <div style={{fontSize:(.58*effScale)+'rem',fontWeight:500,letterSpacing:'.04em',color:'rgba(242,238,232,0.45)',marginBottom:10}}>{_sent(t('createLabel'))}</div>
+            <div style={{fontSize:(.58*effScale)+'rem',fontWeight:500,letterSpacing:'.04em',color:'rgba(228,216,191,0.45)',marginBottom:10}}>{_sent(t('createLabel'))}</div>
             <button onClick={()=>{ if(sourcePickerLocked)return; if(showMoodMenu){ setShowMoodMenu(false); return; } if(moodContext&&!moodFromImg&&chords.length>0){ setForceSetup(false); return; } if(hasMoodDraft){ restoreMode('mood'); setForceSetup(false); return; } setMoodEdit(''); setShowMoodMenu(true); }} disabled={sourcePickerLocked} className="pf-lift pf-moodtile" title={(t('moodDesc')!=='moodDesc' ? t('moodDesc') : 'describe a feeling — AI composes & paints')} style={{width:'100%',display:'inline-flex',alignItems:'center',justifyContent:'center',gap:8,padding:isNotPhone?'40px 24px':'13px',borderRadius:14,marginBottom:8,cursor:sourcePickerLocked?'default':'pointer',background:(moodContext&&!moodFromImg&&chords.length>0||hasMoodDraft)?'rgba(201,168,76,.20)':'transparent',border:'1px solid '+((moodContext&&!moodFromImg&&chords.length>0||hasMoodDraft)?'rgba(201,168,76,.75)':'rgba(201,168,76,.35)'),color:(moodContext&&!moodFromImg&&chords.length>0||hasMoodDraft)?'#eafff4':'rgba(220,180,90,.95)',fontFamily:'inherit',fontSize:(.78*effScale)+'rem',fontWeight:500,letterSpacing:0,opacity:sourcePickerLocked?0.4:1,position:'relative'}}>{(proStatus!=='pro_ai' && !modeExhausted('mood')) && (<span style={{position:'absolute',bottom:8,left:'50%',transform:'translateX(-50%)',fontSize:(.48*effScale)+'rem',fontWeight:600,letterSpacing:'.03em',whiteSpace:'nowrap',color:'rgba(220,180,90,.95)',background:'rgba(201,168,76,.12)',border:'1px solid rgba(201,168,76,.78)',borderRadius:10,padding:'2px 8px',pointerEvents:'none'}}>{ts('aiTrialBadge','1 free AI try')}</span>)}
               {(moodContext&&!moodFromImg&&chords.length>0||hasMoodDraft)&&<span style={{width:7,height:7,borderRadius:'50%',background:'#dcb45a',boxShadow:'0 0 6px #dcb45a',flexShrink:0}}/>}
               <span className="pf-chip-icon" style={{display:'inline-flex',alignItems:'center',justifyContent:'center',width:'1.2rem',height:'1.2rem'}}><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a4.5 4.5 0 0 1 8.5-1.5A4.5 4.5 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg></span>
@@ -22180,7 +22180,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
           {/* IMPORT — bring-your-own sources under one header:
               mood-from-image · music · image. */}
           <div>
-            <div style={{fontSize:(.58*effScale)+'rem',fontWeight:500,letterSpacing:'.04em',color:'rgba(242,238,232,0.45)',marginBottom:10}}>{_sent(t('importLabel'))}</div>
+            <div style={{fontSize:(.58*effScale)+'rem',fontWeight:500,letterSpacing:'.04em',color:'rgba(228,216,191,0.45)',marginBottom:10}}>{_sent(t('importLabel'))}</div>
             <button data-pf="mfi" onClick={()=>{ if(!imgAiBusy&&!sourcePickerLocked&&aiUsable){ if(moodFromImg&&chords.length>0){ setForceSetup(false); return; } if(hasMfiDraft){ restoreMode('mfi'); setForceSetup(false); return; } setPickMode(pickMode==='imgmood'?null:'imgmood'); } }} disabled={imgAiBusy||sourcePickerLocked||(!aiLocked&&!aiUsable)} className="pf-lift pf-mfitile" title={aiLocked?(t('aiLockedHint')||'AI is part of the Paintiano AI Pass'):(!aiUsable?(t('aiOfflineHint')||'AI features need a connection'):(t('mfiDesc')!=='mfiDesc' ? t('mfiDesc') : 'pick a picture — AI captures its mood, then paints'))} style={{width:'100%',display:'inline-flex',alignItems:'center',justifyContent:'center',gap:8,padding:isNotPhone?'40px 24px':'13px',borderRadius:14,marginBottom:8,cursor:(imgAiBusy||(!aiLocked&&!aiUsable))?'default':'pointer',background:(moodFromImg&&chords.length>0||hasMfiDraft)?'rgba(220,150,255,.20)':'transparent',border:'1px solid '+((moodFromImg&&chords.length>0||hasMfiDraft)?'rgba(220,150,255,.75)':'rgba(220,150,255,.35)'),color:aiLocked?'rgba(225,175,255,.75)':((imgAiBusy||!aiUsable)?'rgba(225,175,255,.5)':((moodFromImg&&chords.length>0||hasMfiDraft)?'#eafff4':'rgba(228,178,255,.95)')),fontFamily:'inherit',fontSize:(.78*effScale)+'rem',fontWeight:500,letterSpacing:0,opacity:aiLocked?.85:(!aiUsable?.5:1),position:'relative'}}>{(proStatus!=='pro_ai' && !modeExhausted('mfi')) && (<span style={{position:'absolute',bottom:8,left:'50%',transform:'translateX(-50%)',fontSize:(.48*effScale)+'rem',fontWeight:600,letterSpacing:'.03em',whiteSpace:'nowrap',color:'rgba(228,178,255,.95)',background:'rgba(220,150,255,.14)',border:'1px solid rgba(220,150,255,.5)',borderRadius:10,padding:'2px 8px',pointerEvents:'none'}}>{ts('aiTrialBadge','1 free AI try')}</span>)}
               {(moodFromImg&&chords.length>0||hasMfiDraft)&&<span style={{width:7,height:7,borderRadius:'50%',background:'#dc96ff',boxShadow:'0 0 6px #dc96ff',flexShrink:0}}/>}
               <span className="pf-chip-icon" style={{display:'inline-flex',alignItems:'center',justifyContent:'center',width:'1.2rem',height:'1.2rem'}}>{imgAiBusy?<span>⏳</span>:<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17l.7 1.5L21 19l-1.3.5L19 21l-.7-1.5L17 19l1.3-.5z"/><path d="M5 4l.6 1.2L7 6l-1.4.4L5 8l-.6-1.6L3 6l1.4-.4z"/></svg>}</span>
@@ -22346,7 +22346,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
             setShowMoodMenu(false);setShowMorphMenu(false);setShowComposeRecent(false);setShowMicRecent(false);setPickMode(null);
             // Back to setup = close any active AI recording window (no seal —
             // next Play after another Add/Recall reopens recording normally).
-            if(aiRecordingRef.current){ setAiRecording(false); }}} disabled={recording} className="pf-lift" title={recording?t('stopRecFirst'):t('backToSetup')} style={{display:'inline-flex',alignItems:'center',gap:6,padding:'7px 14px',background:'transparent',color:recording?'rgba(230,222,196,.2)':'rgba(230,222,196,.55)',border:'1px solid rgba(242,238,232,.1)',borderRadius:22,cursor:recording?'default':'pointer',fontFamily:'inherit',fontSize:(.55*effScale)+'rem',fontWeight:600,letterSpacing:'.1em',textTransform:'uppercase'}}>← {t('backToSetup')}</button>
+            if(aiRecordingRef.current){ setAiRecording(false); }}} disabled={recording} className="pf-lift" title={recording?t('stopRecFirst'):t('backToSetup')} style={{display:'inline-flex',alignItems:'center',gap:6,padding:'7px 14px',background:'transparent',color:recording?'rgba(230,222,196,.2)':'rgba(230,222,196,.55)',border:'1px solid rgba(228,216,191,.1)',borderRadius:22,cursor:recording?'default':'pointer',fontFamily:'inherit',fontSize:(.55*effScale)+'rem',fontWeight:600,letterSpacing:'.1em',textTransform:'uppercase'}}>← {t('backToSetup')}</button>
           {/* Hear image — bridge to Image scan: transfer the painted
               canvas into Image mode and let the user replay it through the
               image-scan pipeline (same painting, different voice). Visible
@@ -22412,7 +22412,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                   }
                 }, 'image/png');
               }catch(_){}
-            }} disabled={_dis} className="pf-lift" title={_paintingDone?(t('hearImage')||'Hear image'):(t('hearImageDis')||'Finish the painting first')} style={{display:'inline-flex',alignItems:'center',gap:6,padding:'7px 14px',marginLeft:'auto',marginRight:isMobilePortrait?6:0,background:'rgba(28,24,40,.5)',color:_dis?'rgba(230,222,196,.25)':'#ff9a5c',border:'1px solid '+(_dis?'rgba(242,238,232,.15)':'rgba(244,124,60,.6)'),borderRadius:22,cursor:_dis?'default':'pointer',fontFamily:'inherit',fontSize:(.55*effScale)+'rem',fontWeight:600,letterSpacing:'.1em',textTransform:'uppercase'}}>{t('hearImage')||'Hear image'}</button>
+            }} disabled={_dis} className="pf-lift" title={_paintingDone?(t('hearImage')||'Hear image'):(t('hearImageDis')||'Finish the painting first')} style={{display:'inline-flex',alignItems:'center',gap:6,padding:'7px 14px',marginLeft:'auto',marginRight:isMobilePortrait?6:0,background:'rgba(28,24,40,.5)',color:_dis?'rgba(230,222,196,.25)':'#ff9a5c',border:'1px solid '+(_dis?'rgba(228,216,191,.15)':'rgba(244,124,60,.6)'),borderRadius:22,cursor:_dis?'default':'pointer',fontFamily:'inherit',fontSize:(.55*effScale)+'rem',fontWeight:600,letterSpacing:'.1em',textTransform:'uppercase'}}>{t('hearImage')||'Hear image'}</button>
           ); })()}
           {/* See music — REVERSE bridge: take the chord array generated by
               the image scan and feed it back through the MIDI loader so the
@@ -22492,13 +22492,13 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                   loadMidi({ target: { files: fakeFiles, value: '' } });
                 }catch(__){}
               }
-            }} disabled={_dis} className="pf-lift" title={_paintingDone?(t('seeMusic')||'See music'):(t('seeMusicDis')||'Finish the painting first')} style={{display:'inline-flex',alignItems:'center',gap:6,padding:'7px 14px',marginLeft:'auto',marginRight:isMobilePortrait?6:0,background:'rgba(28,24,40,.5)',color:_dis?'rgba(230,222,196,.25)':'#7ab3ff',border:'1px solid '+(_dis?'rgba(242,238,232,.15)':'rgba(91,156,246,.6)'),borderRadius:22,cursor:_dis?'default':'pointer',fontFamily:'inherit',fontSize:(.55*effScale)+'rem',fontWeight:600,letterSpacing:'.1em',textTransform:'uppercase'}}>{t('seeMusic')||'See music'}</button>
+            }} disabled={_dis} className="pf-lift" title={_paintingDone?(t('seeMusic')||'See music'):(t('seeMusicDis')||'Finish the painting first')} style={{display:'inline-flex',alignItems:'center',gap:6,padding:'7px 14px',marginLeft:'auto',marginRight:isMobilePortrait?6:0,background:'rgba(28,24,40,.5)',color:_dis?'rgba(230,222,196,.25)':'#7ab3ff',border:'1px solid '+(_dis?'rgba(228,216,191,.15)':'rgba(91,156,246,.6)'),borderRadius:22,cursor:_dis?'default':'pointer',fontFamily:'inherit',fontSize:(.55*effScale)+'rem',fontWeight:600,letterSpacing:'.1em',textTransform:'uppercase'}}>{t('seeMusic')||'See music'}</button>
           ); })()}
           {/* New file of the SAME source type — load another file without
               leaving the canvas. Shows the current mode (e.g. "+ NEW IMAGE").
               Only for file sources; to switch TYPE, use ← Setup. */}
-          {(loadedSource || sourceContext) && !composeMode && !micActive && !moodContext && (()=>{ const srcBtn = loadedSource || sourceContext; const _isMusic=(srcBtn==='midi'||srcBtn==='audio'||srcBtn==='score'); const _mc = _isMusic?'#7ab3ff':(srcBtn==='image'?'#ff9a5c':'rgba(230,222,196,.7)'); const _mbd = _isMusic?'rgba(91,156,246,.6)':(srcBtn==='image'?'rgba(244,124,60,.6)':'rgba(242,238,232,.15)'); /* the tile's own colour, a shade lighter to read on the dark */ return (
-            <button onClick={()=>{if(recording||sourcePickerLocked)return;const _target=(srcBtn==='midi'||srcBtn==='audio'||srcBtn==='score')?'sound':srcBtn;if(pickMode===_target){setPickMode(null);return;}if(draftOwnerRef.current){stashDraft(draftOwnerRef.current);draftOwnerRef.current=null;}setPickMode(_target);}} disabled={recording||sourcePickerLocked} className="pf-lift" title={(()=>{ const isMusic=(srcBtn==='midi'||srcBtn==='audio'||srcBtn==='score'); const noun=isMusic?(t('music')!=='music'?t('music'):'music'):t(srcBtn).replace(/[^\p{L}]/gu,''); /* SK grammar: 'hudba' is feminine -> 'Nová hudba', not 'Nový hudba' */ const prefix=(lang==='SK'&&isMusic)?'Nová':((t('newBy')||{})[srcBtn]||t('newSource')); return prefix+' '+noun; })()} style={{display:'inline-flex',alignItems:'center',gap:6,padding:'7px 14px',background:'rgba(28,24,40,.5)',color:recording||sourcePickerLocked?'rgba(230,222,196,.25)':_mc,border:'1px solid '+(recording||sourcePickerLocked?'rgba(242,238,232,.15)':_mbd),borderRadius:22,cursor:recording||sourcePickerLocked?'default':'pointer',fontFamily:'inherit',fontSize:(.55*effScale)+'rem',fontWeight:600,letterSpacing:'.1em',textTransform:'uppercase'}}>+ {(()=>{ const isMusic=(srcBtn==='midi'||srcBtn==='audio'||srcBtn==='score'); const noun=isMusic?(t('music')!=='music'?t('music'):'music'):t(srcBtn).replace(/[^\p{L}]/gu,''); const prefix=(lang==='SK'&&isMusic)?'Nová':((t('newBy')||{})[srcBtn]||t('newSource')); return prefix+' '+noun; })()}</button>
+          {(loadedSource || sourceContext) && !composeMode && !micActive && !moodContext && (()=>{ const srcBtn = loadedSource || sourceContext; const _isMusic=(srcBtn==='midi'||srcBtn==='audio'||srcBtn==='score'); const _mc = _isMusic?'#7ab3ff':(srcBtn==='image'?'#ff9a5c':'rgba(230,222,196,.7)'); const _mbd = _isMusic?'rgba(91,156,246,.6)':(srcBtn==='image'?'rgba(244,124,60,.6)':'rgba(228,216,191,.15)'); /* the tile's own colour, a shade lighter to read on the dark */ return (
+            <button onClick={()=>{if(recording||sourcePickerLocked)return;const _target=(srcBtn==='midi'||srcBtn==='audio'||srcBtn==='score')?'sound':srcBtn;if(pickMode===_target){setPickMode(null);return;}if(draftOwnerRef.current){stashDraft(draftOwnerRef.current);draftOwnerRef.current=null;}setPickMode(_target);}} disabled={recording||sourcePickerLocked} className="pf-lift" title={(()=>{ const isMusic=(srcBtn==='midi'||srcBtn==='audio'||srcBtn==='score'); const noun=isMusic?(t('music')!=='music'?t('music'):'music'):t(srcBtn).replace(/[^\p{L}]/gu,''); /* SK grammar: 'hudba' is feminine -> 'Nová hudba', not 'Nový hudba' */ const prefix=(lang==='SK'&&isMusic)?'Nová':((t('newBy')||{})[srcBtn]||t('newSource')); return prefix+' '+noun; })()} style={{display:'inline-flex',alignItems:'center',gap:6,padding:'7px 14px',background:'rgba(28,24,40,.5)',color:recording||sourcePickerLocked?'rgba(230,222,196,.25)':_mc,border:'1px solid '+(recording||sourcePickerLocked?'rgba(228,216,191,.15)':_mbd),borderRadius:22,cursor:recording||sourcePickerLocked?'default':'pointer',fontFamily:'inherit',fontSize:(.55*effScale)+'rem',fontWeight:600,letterSpacing:'.1em',textTransform:'uppercase'}}>+ {(()=>{ const isMusic=(srcBtn==='midi'||srcBtn==='audio'||srcBtn==='score'); const noun=isMusic?(t('music')!=='music'?t('music'):'music'):t(srcBtn).replace(/[^\p{L}]/gu,''); const prefix=(lang==='SK'&&isMusic)?'Nová':((t('newBy')||{})[srcBtn]||t('newSource')); return prefix+' '+noun; })()}</button>
           ); })()}
           {/* New MOOD — opens an inline mood picker right over the canvas (no
               jump back to setup); picking one loads it immediately. Shown for the
@@ -22547,7 +22547,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
             moodFromImg ? (
             <button onClick={()=>{if(recording||sourcePickerLocked||!aiUsable)return;if(pickMode==='imgmood'){setPickMode(null);return;}if(draftOwnerRef.current){stashDraft(draftOwnerRef.current);draftOwnerRef.current=null;}setPickMode('imgmood');}} disabled={recording||sourcePickerLocked||!aiUsable} className="pf-lift" title={!aiUsable?(t('aiOfflineHint')||'AI features need a connection'):(((t('newBy')||{}).image||t('newSource'))+' '+(t('backToImage')||'image'))} style={{display:'inline-flex',alignItems:'center',gap:6,padding:'7px 14px',background:'rgba(28,24,40,.5)',color:(recording||sourcePickerLocked||!aiUsable)?'rgba(230,222,196,.25)':'rgba(225,175,255,.85)',border:'1px solid rgba(220,150,255,.3)',borderRadius:22,cursor:(recording||sourcePickerLocked||!aiUsable)?'default':'pointer',fontFamily:'inherit',fontSize:(.55*effScale)+'rem',fontWeight:600,letterSpacing:'.1em',textTransform:'uppercase',opacity:!aiUsable?.5:1}}>+ {((t('newBy')||{}).image||t('newSource'))} {t('backToImage')||'image'}{!aiUsable&&<span style={{fontSize:(.5*effScale)+'rem',opacity:.8}}>· {t('aiOffline')||'offline'}</span>}</button>
             ) : (
-            <button onClick={()=>{if(recording)return;if(showMoodMenu){setShowMoodMenu(false);return;}setMoodEdit('');setShowMoodMenu(true);}} disabled={recording} className="pf-lift" title={((t('newBy')||{}).mood||t('newSource'))+' '+t('moodLabel')} style={{display:'inline-flex',alignItems:'center',gap:6,padding:'7px 14px',background:'rgba(28,24,40,.5)',color:recording?'rgba(230,222,196,.25)':'rgba(220,180,90,.92)',border:'1px solid '+(recording?'rgba(242,238,232,.15)':'rgba(201,168,76,.3)'),borderRadius:22,cursor:recording?'default':'pointer',fontFamily:'inherit',fontSize:(.55*effScale)+'rem',fontWeight:600,letterSpacing:'.1em',textTransform:'uppercase'}}>+ {((t('newBy')||{}).mood||t('newSource'))} {t('moodLabel')}</button>
+            <button onClick={()=>{if(recording)return;if(showMoodMenu){setShowMoodMenu(false);return;}setMoodEdit('');setShowMoodMenu(true);}} disabled={recording} className="pf-lift" title={((t('newBy')||{}).mood||t('newSource'))+' '+t('moodLabel')} style={{display:'inline-flex',alignItems:'center',gap:6,padding:'7px 14px',background:'rgba(28,24,40,.5)',color:recording?'rgba(230,222,196,.25)':'rgba(220,180,90,.92)',border:'1px solid '+(recording?'rgba(228,216,191,.15)':'rgba(201,168,76,.3)'),borderRadius:22,cursor:recording?'default':'pointer',fontFamily:'inherit',fontSize:(.55*effScale)+'rem',fontWeight:600,letterSpacing:'.1em',textTransform:'uppercase'}}>+ {((t('newBy')||{}).mood||t('newSource'))} {t('moodLabel')}</button>
             )
           )}
           {/* ← back to image — shown after an image→atmosphere jump, restores the photo */}
@@ -22557,7 +22557,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
           {/* ♪ Recently played — opens a picker of saved compose performances.
               Only visible in compose mode and only if any saved entries exist. */}
           {composeMode && composeRecent.length>0 && (
-            <button onClick={()=>{if(recording)return;setShowComposeRecent(v=>!v);}} disabled={recording} className="pf-lift" title={t('recentPlayed')||'recently played'} style={{display:'inline-flex',alignItems:'center',gap:6,padding:'7px 14px',background:'rgba(28,24,40,.5)',color:recording?'rgba(230,222,196,.25)':'rgba(230,222,196,.7)',border:'1px solid rgba(242,238,232,.15)',borderRadius:22,cursor:recording?'default':'pointer',fontFamily:'inherit',fontSize:(.65*effScale)+'rem',fontWeight:500,letterSpacing:0}}>{_sent(t('recentPlayed')||'recent')}</button>
+            <button onClick={()=>{if(recording)return;setShowComposeRecent(v=>!v);}} disabled={recording} className="pf-lift" title={t('recentPlayed')||'recently played'} style={{display:'inline-flex',alignItems:'center',gap:6,padding:'7px 14px',background:'rgba(28,24,40,.5)',color:recording?'rgba(230,222,196,.25)':'rgba(230,222,196,.7)',border:'1px solid rgba(228,216,191,.15)',borderRadius:22,cursor:recording?'default':'pointer',fontFamily:'inherit',fontSize:(.65*effScale)+'rem',fontWeight:500,letterSpacing:0}}>{_sent(t('recentPlayed')||'recent')}</button>
           )}
           {/* ♪ Recently played for Mic — preset-aware: voice store in voice mode,
               music store in music. Visible across the entire mic context window:
@@ -22566,7 +22566,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
               the user is still on the mic canvas). micContext stays true until
               Back/Clear, so the button does too. */}
           {(micActive || micArmed || micContext) && ((micPreset==='voice' && micVoiceRecent.length>0) || (micPreset==='music' && micMusicRecent.length>0)) && (
-            <button onClick={()=>{if(recording)return;setShowMicRecent(v=>!v);}} disabled={recording} className="pf-lift" title={t('recentPlayed')||'recently played'} style={{display:'inline-flex',alignItems:'center',gap:6,padding:'7px 14px',background:'rgba(28,24,40,.5)',color:recording?'rgba(230,222,196,.25)':'rgba(230,222,196,.7)',border:'1px solid rgba(242,238,232,.15)',borderRadius:22,cursor:recording?'default':'pointer',fontFamily:'inherit',fontSize:(.65*effScale)+'rem',fontWeight:500,letterSpacing:0}}>{_sent(t('recentPlayed')||'recent')}</button>
+            <button onClick={()=>{if(recording)return;setShowMicRecent(v=>!v);}} disabled={recording} className="pf-lift" title={t('recentPlayed')||'recently played'} style={{display:'inline-flex',alignItems:'center',gap:6,padding:'7px 14px',background:'rgba(28,24,40,.5)',color:recording?'rgba(230,222,196,.25)':'rgba(230,222,196,.7)',border:'1px solid rgba(228,216,191,.15)',borderRadius:22,cursor:recording?'default':'pointer',fontFamily:'inherit',fontSize:(.65*effScale)+'rem',fontWeight:500,letterSpacing:0}}>{_sent(t('recentPlayed')||'recent')}</button>
           )}
         </div>
         {!isDesktop && !basicMode && (<>
@@ -22583,7 +22583,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         {!stripOpen && _capLines()}
         </>)}
         {(isDesktop ? !deskFolded : stripOpen) && (
-        <div className={"pf-strip-grid"+((loadedSource==='image'&&!moodFromImg)?' pf-strip-imagescan':'')+(composeMode?' pf-strip-compose':'')+(studioFs?' pf-skin pf-tray':'')+((studioFs && (stPalEdit || stPalView))?' pf-paledit':'')+((studioFs && (viewMode==='image' ? crOn : jamOn))?' pf-fu':'')} ref={_trayRefCb} style={{display:'flex',flexDirection:'column',gap:12,paddingTop:8,background:PF.card,border:'1px solid rgba(242,238,232,.07)',borderRadius:16,padding:14,...(stLand?{position:'fixed',top:0,bottom:0,left:'auto',right:0,width:'var(--pf-side)',boxSizing:'border-box',zIndex:10005,maxHeight:'none',overflowY:'auto',overscrollBehavior:'contain',borderRadius:0,border:'none',borderLeft:'1px solid rgba(242,238,232,.1)',background:'rgba(12,10,19,.98)',padding:'calc(env(safe-area-inset-top, 0px) + 14px) max(14px, env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0px) 14px',boxShadow:'none',gap:10}:studioFs?{position:'fixed',top:'auto',bottom:0,left:0,right:0,zIndex:10005,maxHeight:'46dvh',overflowY:'auto',overscrollBehavior:'contain',borderRadius:'22px 22px 0 0',border:'none',borderTop:'1px solid rgba(242,238,232,.12)',background:'rgba(14,11,22,.97)',padding:'10px 14px calc(env(safe-area-inset-bottom, 0px) + 10px)',boxShadow:'0 -18px 50px rgba(0,0,0,.6)',gap:8}:{})}}
+        <div className={"pf-strip-grid"+((loadedSource==='image'&&!moodFromImg)?' pf-strip-imagescan':'')+(composeMode?' pf-strip-compose':'')+(studioFs?' pf-skin pf-tray':'')+((studioFs && (stPalEdit || stPalView))?' pf-paledit':'')+((studioFs && (viewMode==='image' ? crOn : jamOn))?' pf-fu':'')} ref={_trayRefCb} style={{display:'flex',flexDirection:'column',gap:12,paddingTop:8,background:PF.card,border:'1px solid rgba(228,216,191,.07)',borderRadius:16,padding:14,...(stLand?{position:'fixed',top:0,bottom:0,left:'auto',right:0,width:'var(--pf-side)',boxSizing:'border-box',zIndex:10005,maxHeight:'none',overflowY:'auto',overscrollBehavior:'contain',borderRadius:0,border:'none',borderLeft:'1px solid rgba(228,216,191,.1)',background:'rgba(12,10,19,.98)',padding:'calc(env(safe-area-inset-top, 0px) + 14px) max(14px, env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0px) 14px',boxShadow:'none',gap:10}:studioFs?{position:'fixed',top:'auto',bottom:0,left:0,right:0,zIndex:10005,maxHeight:'46dvh',overflowY:'auto',overscrollBehavior:'contain',borderRadius:'22px 22px 0 0',border:'none',borderTop:'1px solid rgba(228,216,191,.12)',background:'rgba(14,11,22,.97)',padding:'10px 14px calc(env(safe-area-inset-bottom, 0px) + 10px)',boxShadow:'0 -18px 50px rgba(0,0,0,.6)',gap:8}:{})}}
           data-pf-sheet={studioFs ? 'tray' : undefined}>   {/* pulled down it closes, as every sheet (see sheetCloseRef) */}
           {studioFs && (<style>{STUDIO_SKIN_CSS}</style>)}
           <div className="pf-colors-inner" style={{display:'flex',flexDirection:'column',gap:12}}>
@@ -22672,7 +22672,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                     if(canvasRef.current){canvasRef.current.style.opacity='0';}
                     kontraAutoRef.current=false;   // manual palette tap → kontra (if chosen) is now deliberate
                     setTimeout(()=>{setMode(m);if(canvasRef.current)canvasRef.current.style.opacity='1';},200);
-                  }} style={{padding:'8px 0',textAlign:'center',fontSize:(.6*effScale)+'rem',fontWeight:600,letterSpacing:'.06em',fontFamily:'inherit',textTransform:'uppercase',cursor:'pointer',borderRadius:10,transition:'color .18s, background .18s, box-shadow .18s, border-color .18s',opacity:(dis&&!cockpitEdit)?0.32:1,whiteSpace:'nowrap',overflow:'visible',...(_ghost?{background:'transparent',border:'1px dashed rgba(242,238,232,.22)',color:'rgba(230,222,196,.4)'}:((!cockpitEdit && mode===m) ? {background:PF.card2,border:'1px solid rgba(201,168,76,.4)',color:'rgba(220,180,90,.98)',boxShadow:'none'} : chipStyle(cockpitEdit ? _inSet : false)))}}>
+                  }} style={{padding:'8px 0',textAlign:'center',fontSize:(.6*effScale)+'rem',fontWeight:600,letterSpacing:'.06em',fontFamily:'inherit',textTransform:'uppercase',cursor:'pointer',borderRadius:10,transition:'color .18s, background .18s, box-shadow .18s, border-color .18s',opacity:(dis&&!cockpitEdit)?0.32:1,whiteSpace:'nowrap',overflow:'visible',...(_ghost?{background:'transparent',border:'1px dashed rgba(228,216,191,.22)',color:'rgba(230,222,196,.4)'}:((!cockpitEdit && mode===m) ? {background:PF.card2,border:'1px solid rgba(201,168,76,.4)',color:'rgba(220,180,90,.98)',boxShadow:'none'} : chipStyle(cockpitEdit ? _inSet : false)))}}>
                     {studioFs && _skinRing(m)}<span style={{display:'inline-flex',alignItems:'center',justifyContent:'center',gap:0}}>
                       <span>{armed?('✎ '+t('editShort')):((studioFs && m==='custom' && mode==='custom' && proStatus!=='free') ? '✎ '+t(m) : t(m))}</span>
                       {armed && isFree && <ProBadge t={t} readScale={effScale} size="sm" />}
@@ -22690,7 +22690,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                   (since Free can't edit; the swatches are the "preview" the user
                   gets on the third Custom tap). */}
               {showColorPalette && (mode!=='custom' || (proStatus==='free' && customArmed)) && (
-                <div style={{display:'grid',gridTemplateColumns:'repeat(6,1fr)',gap:5,padding:'8px',borderRadius:10,background:'rgba(20,18,30,.4)',border:'1px solid rgba(242,238,232,.06)'}}>
+                <div style={{display:'grid',gridTemplateColumns:'repeat(6,1fr)',gap:5,padding:'8px',borderRadius:10,background:'rgba(20,18,30,.4)',border:'1px solid rgba(228,216,191,.06)'}}>
                   {['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'].map((nm,pc)=>{
                     let r,g,b;
                     if(mode==='custom'){
@@ -22719,7 +22719,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                 <div className="pf-inspired-label" style={{textAlign:'center',fontSize:(.46*effScale)+'rem',letterSpacing:'.22em',textTransform:'uppercase',fontStyle:'italic',color:'rgba(201,168,76,.6)',userSelect:'none'}}>{ts('palettesTitle','palettes')}</div>
                 <div style={{position:'absolute',right:0,top:'50%',transform:'translateY(-50%)',display:'flex',gap:6}}>
                   <button onClick={()=>setSetupPalettes([...ALL_PALETTE_KEYS])} style={{padding:'2px 9px',borderRadius:11,fontSize:(.42*effScale)+'rem',fontFamily:'inherit',letterSpacing:'.04em',textTransform:'uppercase',cursor:'pointer',background:'transparent',border:'1px solid rgba(201,168,76,.4)',color:'rgba(201,168,76,.8)'}}>{ts('selAll','all')}</button>
-                  <button onClick={()=>setSetupPalettes(['harmony'])} style={{padding:'2px 9px',borderRadius:11,fontSize:(.42*effScale)+'rem',fontFamily:'inherit',letterSpacing:'.04em',textTransform:'uppercase',cursor:'pointer',background:'transparent',border:'1px solid rgba(242,238,232,.2)',color:'rgba(230,222,196,.5)'}}>{ts('selNone','none')}</button>
+                  <button onClick={()=>setSetupPalettes(['harmony'])} style={{padding:'2px 9px',borderRadius:11,fontSize:(.42*effScale)+'rem',fontFamily:'inherit',letterSpacing:'.04em',textTransform:'uppercase',cursor:'pointer',background:'transparent',border:'1px solid rgba(228,216,191,.2)',color:'rgba(230,222,196,.5)'}}>{ts('selNone','none')}</button>
                 </div>
               </div>
             )}
@@ -22788,7 +22788,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                 if(canvasRef.current){canvasRef.current.style.opacity='0';}
                 kontraAutoRef.current=false;   // manual palette choice → deliberate
                 setTimeout(()=>{setMode(m);if(canvasRef.current)canvasRef.current.style.opacity='1';},200);
-              }} style={{padding:'8px 0',textAlign:'center',fontSize:(.6*effScale)+'rem',fontWeight:600,letterSpacing:'.06em',fontFamily:'inherit',textTransform:'uppercase',cursor:'pointer',borderRadius:10,transition:'color .18s, background .18s, box-shadow .18s, border-color .18s',whiteSpace:'nowrap',overflow:'visible',...(_ghost?{background:'transparent',border:'1px dashed rgba(242,238,232,.22)',color:'rgba(230,222,196,.4)'}:((!cockpitEdit && mode===m) ? {background:PF.card2,border:'1px solid rgba(201,168,76,.4)',color:'rgba(220,180,90,.98)',boxShadow:'none'} : chipStyle(cockpitEdit ? _inSet : false)))}}>
+              }} style={{padding:'8px 0',textAlign:'center',fontSize:(.6*effScale)+'rem',fontWeight:600,letterSpacing:'.06em',fontFamily:'inherit',textTransform:'uppercase',cursor:'pointer',borderRadius:10,transition:'color .18s, background .18s, box-shadow .18s, border-color .18s',whiteSpace:'nowrap',overflow:'visible',...(_ghost?{background:'transparent',border:'1px dashed rgba(228,216,191,.22)',color:'rgba(230,222,196,.4)'}:((!cockpitEdit && mode===m) ? {background:PF.card2,border:'1px solid rgba(201,168,76,.4)',color:'rgba(220,180,90,.98)',boxShadow:'none'} : chipStyle(cockpitEdit ? _inSet : false)))}}>
                 {studioFs && _skinRing(m)}<span style={{display:'inline-flex',alignItems:'center',justifyContent:'center',gap:0}}>
                   <span>{armed?('✎ '+t('editShort')):((studioFs && m==='custom' && mode==='custom' && proStatus!=='free') ? '✎ '+t(m) : t(m))}</span>
                   {armed && isFree && <ProBadge t={t} readScale={effScale} size="sm" />}
@@ -22799,7 +22799,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
             </div>
             ); })()}
             {showColorPalette && (mode!=='custom' || (proStatus==='free' && customArmed)) && (
-              <div style={{display:'grid',gridTemplateColumns:'repeat(6,1fr)',gap:5,padding:'8px',borderRadius:10,background:'rgba(20,18,30,.4)',border:'1px solid rgba(242,238,232,.06)',marginTop:8}}>
+              <div style={{display:'grid',gridTemplateColumns:'repeat(6,1fr)',gap:5,padding:'8px',borderRadius:10,background:'rgba(20,18,30,.4)',border:'1px solid rgba(228,216,191,.06)',marginTop:8}}>
                 {['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'].map((nm,pc)=>{
                   let r,g,b;
                   if(mode==='custom'){
@@ -22840,7 +22840,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                   const _inSet = setupTones.includes(o.k);
                   const _ghost = cockpitEdit && !_inSet;
                   return (
-                  <button key={o.k} onClick={()=>{ if(cockpitEdit){ toggleToneSafe(o.k); return; } setTone(o.k); }} style={{padding:'8px 0',textAlign:'center',borderRadius:10,cursor:'pointer',fontFamily:'inherit',fontSize:(.56*effScale)+'rem',fontWeight:600,letterSpacing:'.06em',textTransform:'uppercase',transition:'all .18s',...(_ghost?{background:'transparent',border:'1px dashed rgba(242,238,232,.22)',color:'rgba(230,222,196,.4)'}:((!cockpitEdit && sel) ? {background:PF.card2,border:'1px solid rgba(201,168,76,.4)',color:'rgba(220,180,90,.98)',boxShadow:'none'} : chipStyle(cockpitEdit ? _inSet : false)))}}>{o.label}</button>
+                  <button key={o.k} onClick={()=>{ if(cockpitEdit){ toggleToneSafe(o.k); return; } setTone(o.k); }} style={{padding:'8px 0',textAlign:'center',borderRadius:10,cursor:'pointer',fontFamily:'inherit',fontSize:(.56*effScale)+'rem',fontWeight:600,letterSpacing:'.06em',textTransform:'uppercase',transition:'all .18s',...(_ghost?{background:'transparent',border:'1px dashed rgba(228,216,191,.22)',color:'rgba(230,222,196,.4)'}:((!cockpitEdit && sel) ? {background:PF.card2,border:'1px solid rgba(201,168,76,.4)',color:'rgba(220,180,90,.98)',boxShadow:'none'} : chipStyle(cockpitEdit ? _inSet : false)))}}>{o.label}</button>
                   );
                 })}
               </div>
@@ -22947,7 +22947,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                 {studioFs && (<button key="ai" type="button" disabled={busy||working} aria-pressed={_aiOn} title={aiLocked?(t('aiLockedHint')||'AI is part of the Paintiano AI Pass'):(t('imgCompositionHint')!=='imgCompositionHint'?t('imgCompositionHint'):'AI writes a piece from this image')}
                   onClick={()=>{ if(busy||working) return; if(aiLockedMode('compose')){ setPaywallReason('ai_trial'); return; } if(imgPlayMode!=='compose'){ stopAll(); imgComposeRef.current=false; setAtmoOn(false); setMelodyOn(false); setImgPlayMode('compose'); } }}
                   className={_aiOn?'pf-artist pf-artist-on pf-artist-ai':'pf-artist pf-artist-ai'}
-                  style={{..._chipBase,cursor:(busy||working)?'default':'pointer',opacity:(busy||working)?.5:1,...chipStyle(_aiOn)}}>{_skinGlyph('✦')}AI{aiLockedMode('compose') && (<span aria-hidden="true" style={{position:'absolute',top:0,right:'calc(50% - 30px)',width:20,height:20,borderRadius:'50%',background:'rgba(7,6,12,.82)',border:'1px solid rgba(242,238,232,.18)',display:'flex',alignItems:'center',justifyContent:'center',fontSize:11,lineHeight:1,zIndex:2}}>🔒</span>)}</button>)}
+                  style={{..._chipBase,cursor:(busy||working)?'default':'pointer',opacity:(busy||working)?.5:1,...chipStyle(_aiOn)}}>{_skinGlyph('✦')}AI{aiLockedMode('compose') && (<span aria-hidden="true" style={{position:'absolute',top:0,right:'calc(50% - 30px)',width:20,height:20,borderRadius:'50%',background:'rgba(7,6,12,.82)',border:'1px solid rgba(228,216,191,.18)',display:'flex',alignItems:'center',justifyContent:'center',fontSize:11,lineHeight:1,zIndex:2}}>🔒</span>)}</button>)}
                 {_cs.map(c=>{
                   const _crAll = crOn && composerDice;                 // Jam session + 🔀: chips pin / unpin
                   const _cIx = (crOn && (composerStage.length || _crAll)) ? [imgComposer,...composerStage].indexOf(c.k) : -1;
@@ -22971,7 +22971,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                         if(!_aiOn && imgComposer===c.k && !composerStage.length){ _toScan(); return; }   // the chosen one tapped again → back to SCAN (an artist → Mosaic)
                         _lastComposerRef.current=c.k; imgComposerRef.current=c.k; setImgComposer(c.k); }}
                       className={sel?'pf-artist pf-artist-on':'pf-artist'} data-long={String(c.n||'').length>10 ? 1 : undefined}
-                      data-fu={(studioFs && crOn && (sel || _cIx>=0)) ? 1 : undefined} style={{..._chipBase,order:(studioFs && crOn && (sel || _cIx>=0)) ? -100+Math.max(_cIx,0) : undefined,cursor:locked?'default':'pointer',opacity:locked?.5:(_aiOn?.4:1),...(sel?{background:PF.card2,border:'1px solid '+(_cPinned?'rgba(240,192,64,.8)':'rgba(201,168,76,.4)'),color:'rgba(220,180,90,.98)',boxShadow:_cPinned?'0 0 10px rgba(240,192,64,.18)':'none'}:chipStyle(false)),...((_cGuest || _cWhite)?{border:'1px solid rgba(242,238,232,.7)',boxShadow:'0 0 0 1px rgba(242,238,232,.25)'}:{})}}>{studioFs && _skinMono(c.k, _cGuest || _cWhite, cmpFaces[c.k])}{c.n}{composerIsLocked(c.k) && (<span aria-hidden="true" style={{position:'absolute',top:0,right:'calc(50% - 30px)',width:20,height:20,borderRadius:'50%',background:'rgba(7,6,12,.82)',border:'1px solid rgba(242,238,232,.18)',display:'flex',alignItems:'center',justifyContent:'center',fontSize:11,lineHeight:1,zIndex:2}}>🔒</span>)}{isDailyComposer(c.k) && (<span onClick={openDailyInfo} role="button" title={ts('dailyTitle','Artist of the day')} style={{position:'absolute',top:-7,left:'50%',transform:'translateX(-50%)',fontSize:(.36*effScale)+'rem',fontWeight:700,letterSpacing:'.12em',padding:'1px 6px',borderRadius:9,background:'linear-gradient(180deg,#f0d78a,#c9a84c)',color:'#1a1408',whiteSpace:'nowrap',lineHeight:1.3,cursor:'pointer'}}>✦ {ts('dailyBadge','today')}</span>)}{_inSigC && !isDailyComposer(c.k) && (<span title={_sigT('label')} aria-hidden="true" style={{position:'absolute',top:-7,left:'50%',transform:'translateX(-50%)',fontSize:(.36*effScale)+'rem',fontWeight:700,padding:'1px 7px',borderRadius:9,background:'linear-gradient(180deg,#f0d78a,#c9a84c)',color:'#1a1408',whiteSpace:'nowrap',lineHeight:1.3,pointerEvents:'none'}}>✦</span>)}{_stageBadge(_cIx, ['1','2','3','4','5'], _crAll ? (_cPinned ? 'pin' : 'guest') : undefined)}{proStatus==='free' && tasteCKey===c.k && !isDailyComposer(c.k) && (<span onClick={openTasteInfo('comp')} role="button" title={_stT('tasteT')} style={{position:'absolute',top:-7,left:'50%',transform:'translateX(-50%)',fontSize:(.36*effScale)+'rem',fontWeight:700,letterSpacing:'.12em',padding:'1px 6px',borderRadius:9,background:'linear-gradient(180deg,#f0d78a,#c9a84c)',color:'#1a1408',whiteSpace:'nowrap',lineHeight:1.3,cursor:'pointer',textTransform:'uppercase',zIndex:3}}>🔓 {_stT('tasteBadge')}</span>)}</button></Fragment>
+                      data-fu={(studioFs && crOn && (sel || _cIx>=0)) ? 1 : undefined} style={{..._chipBase,order:(studioFs && crOn && (sel || _cIx>=0)) ? -100+Math.max(_cIx,0) : undefined,cursor:locked?'default':'pointer',opacity:locked?.5:(_aiOn?.4:1),...(sel?{background:PF.card2,border:'1px solid '+(_cPinned?'rgba(240,192,64,.8)':'rgba(201,168,76,.4)'),color:'rgba(220,180,90,.98)',boxShadow:_cPinned?'0 0 10px rgba(240,192,64,.18)':'none'}:chipStyle(false)),...((_cGuest || _cWhite)?{border:'1px solid rgba(228,216,191,.7)',boxShadow:'0 0 0 1px rgba(228,216,191,.25)'}:{})}}>{studioFs && _skinMono(c.k, _cGuest || _cWhite, cmpFaces[c.k])}{c.n}{composerIsLocked(c.k) && (<span aria-hidden="true" style={{position:'absolute',top:0,right:'calc(50% - 30px)',width:20,height:20,borderRadius:'50%',background:'rgba(7,6,12,.82)',border:'1px solid rgba(228,216,191,.18)',display:'flex',alignItems:'center',justifyContent:'center',fontSize:11,lineHeight:1,zIndex:2}}>🔒</span>)}{isDailyComposer(c.k) && (<span onClick={openDailyInfo} role="button" title={ts('dailyTitle','Artist of the day')} style={{position:'absolute',top:-7,left:'50%',transform:'translateX(-50%)',fontSize:(.36*effScale)+'rem',fontWeight:700,letterSpacing:'.12em',padding:'1px 6px',borderRadius:9,background:'linear-gradient(180deg,#f0d78a,#c9a84c)',color:'#1a1408',whiteSpace:'nowrap',lineHeight:1.3,cursor:'pointer'}}>✦ {ts('dailyBadge','today')}</span>)}{_inSigC && !isDailyComposer(c.k) && (<span title={_sigT('label')} aria-hidden="true" style={{position:'absolute',top:-7,left:'50%',transform:'translateX(-50%)',fontSize:(.36*effScale)+'rem',fontWeight:700,padding:'1px 7px',borderRadius:9,background:'linear-gradient(180deg,#f0d78a,#c9a84c)',color:'#1a1408',whiteSpace:'nowrap',lineHeight:1.3,pointerEvents:'none'}}>✦</span>)}{_stageBadge(_cIx, ['1','2','3','4','5'], _crAll ? (_cPinned ? 'pin' : 'guest') : undefined)}{proStatus==='free' && tasteCKey===c.k && !isDailyComposer(c.k) && (<span onClick={openTasteInfo('comp')} role="button" title={_stT('tasteT')} style={{position:'absolute',top:-7,left:'50%',transform:'translateX(-50%)',fontSize:(.36*effScale)+'rem',fontWeight:700,letterSpacing:'.12em',padding:'1px 6px',borderRadius:9,background:'linear-gradient(180deg,#f0d78a,#c9a84c)',color:'#1a1408',whiteSpace:'nowrap',lineHeight:1.3,cursor:'pointer',textTransform:'uppercase',zIndex:3}}>🔓 {_stT('tasteBadge')}</span>)}</button></Fragment>
                   );
                 })}
               </div>
@@ -23037,7 +23037,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
             {cockpitEdit && (
               <div style={{position:'absolute',right:0,top:'50%',transform:'translateY(-50%)',display:'flex',gap:6}}>
                 <button onClick={()=>setSetupArtists([...ALL_ARTIST_KEYS])} style={{padding:'2px 9px',borderRadius:11,fontSize:(.42*effScale)+'rem',fontFamily:'inherit',letterSpacing:'.04em',textTransform:'uppercase',cursor:'pointer',background:'transparent',border:'1px solid rgba(201,168,76,.4)',color:'rgba(201,168,76,.8)'}}>{ts('selAll','all')}</button>
-                <button onClick={()=>setSetupArtists(['mosaicFamily'])} style={{padding:'2px 9px',borderRadius:11,fontSize:(.42*effScale)+'rem',fontFamily:'inherit',letterSpacing:'.04em',textTransform:'uppercase',cursor:'pointer',background:'transparent',border:'1px solid rgba(242,238,232,.2)',color:'rgba(230,222,196,.5)'}}>{ts('selNone','none')}</button>
+                <button onClick={()=>setSetupArtists(['mosaicFamily'])} style={{padding:'2px 9px',borderRadius:11,fontSize:(.42*effScale)+'rem',fontFamily:'inherit',letterSpacing:'.04em',textTransform:'uppercase',cursor:'pointer',background:'transparent',border:'1px solid rgba(228,216,191,.2)',color:'rgba(230,222,196,.5)'}}>{ts('selNone','none')}</button>
               </div>
             )}
             {!cockpitEdit && !studioFs && _modeBtn(_artMode===2 ? 2 : 0, _cycleArt, true)}{/* the Studio has no 🔀: ↑ = another painter, ← = the same one otherwise */}
@@ -23192,7 +23192,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                 if(!notesMode){ setNotesMode(true); }
                 else { setNotesMode(false); }
               }
-            }} className={(((cockpitEdit ? setupArtists.includes('mosaicFamily') : mosaicManual))?'pf-artist pf-artist-on':'pf-artist')+(randomMode && mosaicShuffleLock?' pf-art-lock':'')} title={cockpitEdit ? (setupArtists.includes('mosaicFamily')?'in your set — tap to remove':'tap to add to your set') : lockTip} data-fu={(studioFs && jamOn && !cockpitEdit && _jamStage().indexOf('mosaic')>=0) ? 1 : undefined} style={{order:(studioFs && jamOn && !cockpitEdit && _jamStage().indexOf('mosaic')>=0) ? -100+_jamStage().indexOf('mosaic') : undefined,width:'100%',padding:'8px 4px',borderRadius:20,fontSize:(.54*effScale)+'rem',fontWeight:600,letterSpacing:'.04em',fontFamily:'inherit',textTransform:'uppercase',cursor:'pointer',whiteSpace:'nowrap',transition:'all .18s',...(cockpitEdit&&!setupArtists.includes('mosaicFamily')?{background:'transparent',border:'1px dashed rgba(242,238,232,.22)',color:'rgba(230,222,196,.4)'}:chipStyle(cockpitEdit ? setupArtists.includes('mosaicFamily') : mosaicManual)),...(!cockpitEdit&&!mosaicManual&&inFamilyShuffle?{border:'1px solid rgba(242,238,232,.7)',boxShadow:'0 0 0 1px rgba(242,238,232,.25)'}:{}),opacity:(!cockpitEdit && _artMode===2 && !mosaicManual && !inFamilyShuffle && !studioFs)?0.55:1,position:'relative'}}>{studioFs && _skinFace('mosaic', inFamilyShuffle && !mosaicManual && !cockpitEdit)}{_mosIx>=0 ? t('mosaicStyle') : subLabel}{_stageBadge(_mosIx, [])}</button>
+            }} className={(((cockpitEdit ? setupArtists.includes('mosaicFamily') : mosaicManual))?'pf-artist pf-artist-on':'pf-artist')+(randomMode && mosaicShuffleLock?' pf-art-lock':'')} title={cockpitEdit ? (setupArtists.includes('mosaicFamily')?'in your set — tap to remove':'tap to add to your set') : lockTip} data-fu={(studioFs && jamOn && !cockpitEdit && _jamStage().indexOf('mosaic')>=0) ? 1 : undefined} style={{order:(studioFs && jamOn && !cockpitEdit && _jamStage().indexOf('mosaic')>=0) ? -100+_jamStage().indexOf('mosaic') : undefined,width:'100%',padding:'8px 4px',borderRadius:20,fontSize:(.54*effScale)+'rem',fontWeight:600,letterSpacing:'.04em',fontFamily:'inherit',textTransform:'uppercase',cursor:'pointer',whiteSpace:'nowrap',transition:'all .18s',...(cockpitEdit&&!setupArtists.includes('mosaicFamily')?{background:'transparent',border:'1px dashed rgba(228,216,191,.22)',color:'rgba(230,222,196,.4)'}:chipStyle(cockpitEdit ? setupArtists.includes('mosaicFamily') : mosaicManual)),...(!cockpitEdit&&!mosaicManual&&inFamilyShuffle?{border:'1px solid rgba(228,216,191,.7)',boxShadow:'0 0 0 1px rgba(228,216,191,.25)'}:{}),opacity:(!cockpitEdit && _artMode===2 && !mosaicManual && !inFamilyShuffle && !studioFs)?0.55:1,position:'relative'}}>{studioFs && _skinFace('mosaic', inFamilyShuffle && !mosaicManual && !cockpitEdit)}{_mosIx>=0 ? t('mosaicStyle') : subLabel}{_stageBadge(_mosIx, [])}</button>
             ); })()}
             {/* ── Per-artist chips (un-paired). Every artist is its own toggle.
                 Free tier: Pro-only artists show a small lock + are dimmed; tapping
@@ -23250,11 +23250,11 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                   onPointerCancel={_holdable ? ()=>{ const H=fuHoldRef.current; if(H.tm){ clearTimeout(H.tm); H.tm=null; } } : undefined}
                   onContextMenu={_holdable ? (e)=>{ e.preventDefault(); } : undefined}
                   title={cockpitEdit ? (inSet?ts('inYourSet','in your set — tap to remove'):ts('tapToAdd','tap to add to your set')) : (locked? (ts('proArtist','Inspired by {artist} · Pro').replace('{artist}',_full)) : (isOn?ts('tapToDeselect','tap to deselect'):_full))}
-                  data-fu={(studioFs && jamOn && !cockpitEdit && (isOn || _stIx>=0)) ? 1 : undefined} style={{order:(studioFs && jamOn && !cockpitEdit && (isOn || _stIx>=0)) ? -100+Math.max(_stIx,0) : undefined,position:'relative',width:'100%',padding:'8px 4px',borderRadius:20,fontSize:(.54*effScale)+'rem',fontWeight:600,letterSpacing:'.04em',fontFamily:'inherit',textTransform:'uppercase',cursor:'pointer',whiteSpace:'nowrap',transition:'all .18s',lineHeight:1.2,opacity:(locked&&cockpitEdit)?0.5:(jamOn&&jamAll&&!cockpitEdit)?(locked?0.35:1):(_artMode===2&&!shufHit&&!studioFs)?0.55:1,...(_ghost?{background:'transparent',border:'1px dashed rgba(242,238,232,.22)',color:'rgba(230,222,196,.4)'}:(isOn?{background:PF.card2,border:'1px solid '+(_pinned?'rgba(240,192,64,.8)':'rgba(201,168,76,.4)'),color:((jamAll && !_pinned) ? chipStyle(false).color : 'rgba(220,180,90,.98)'),boxShadow:_pinned?'0 0 10px rgba(240,192,64,.18)':'none'}:chipStyle(cockpitEdit ? inSet : false))),...(!cockpitEdit&&!isOn&&shufHit?{border:'1px solid rgba(242,238,232,.7)',boxShadow:'0 0 0 1px rgba(242,238,232,.25)'}:{})}}>
+                  data-fu={(studioFs && jamOn && !cockpitEdit && (isOn || _stIx>=0)) ? 1 : undefined} style={{order:(studioFs && jamOn && !cockpitEdit && (isOn || _stIx>=0)) ? -100+Math.max(_stIx,0) : undefined,position:'relative',width:'100%',padding:'8px 4px',borderRadius:20,fontSize:(.54*effScale)+'rem',fontWeight:600,letterSpacing:'.04em',fontFamily:'inherit',textTransform:'uppercase',cursor:'pointer',whiteSpace:'nowrap',transition:'all .18s',lineHeight:1.2,opacity:(locked&&cockpitEdit)?0.5:(jamOn&&jamAll&&!cockpitEdit)?(locked?0.35:1):(_artMode===2&&!shufHit&&!studioFs)?0.55:1,...(_ghost?{background:'transparent',border:'1px dashed rgba(228,216,191,.22)',color:'rgba(230,222,196,.4)'}:(isOn?{background:PF.card2,border:'1px solid '+(_pinned?'rgba(240,192,64,.8)':'rgba(201,168,76,.4)'),color:((jamAll && !_pinned) ? chipStyle(false).color : 'rgba(220,180,90,.98)'),boxShadow:_pinned?'0 0 10px rgba(240,192,64,.18)':'none'}:chipStyle(cockpitEdit ? inSet : false))),...(!cockpitEdit&&!isOn&&shufHit?{border:'1px solid rgba(228,216,191,.7)',boxShadow:'0 0 0 1px rgba(228,216,191,.25)'}:{})}}>
                   {studioFs && _skinFace(k, shufHit && !isOn)}
                   {label}
                   {locked && (
-                    <span aria-hidden="true" style={{position:'absolute',top:0,right:'calc(50% - 30px)',width:20,height:20,borderRadius:'50%',background:'rgba(7,6,12,.82)',border:'1px solid rgba(242,238,232,.18)',display:'flex',alignItems:'center',justifyContent:'center',fontSize:11,lineHeight:1,zIndex:2}}>🔒</span>
+                    <span aria-hidden="true" style={{position:'absolute',top:0,right:'calc(50% - 30px)',width:20,height:20,borderRadius:'50%',background:'rgba(7,6,12,.82)',border:'1px solid rgba(228,216,191,.18)',display:'flex',alignItems:'center',justifyContent:'center',fontSize:11,lineHeight:1,zIndex:2}}>🔒</span>
                   )}
                   {isDailyArtist(k) && (<span onClick={openDailyInfo} role="button" title={ts('dailyTitle','Artist of the day')} style={{position:'absolute',top:-7,left:'50%',transform:'translateX(-50%)',fontSize:(.36*effScale)+'rem',fontWeight:700,letterSpacing:'.12em',padding:'1px 6px',borderRadius:9,background:'linear-gradient(180deg,#f0d78a,#c9a84c)',color:'#1a1408',whiteSpace:'nowrap',lineHeight:1.3,cursor:'pointer'}}>✦ {ts('dailyBadge','today')}</span>)}
                   {proStatus==='free' && tastePreviewKey===k && !isDailyArtist(k) && (<span onClick={openTasteInfo('art')} role="button" title={_stT('tasteT')} style={{position:'absolute',top:-7,left:'50%',transform:'translateX(-50%)',fontSize:(.36*effScale)+'rem',fontWeight:700,letterSpacing:'.12em',padding:'1px 6px',borderRadius:9,background:'linear-gradient(180deg,#f0d78a,#c9a84c)',color:'#1a1408',whiteSpace:'nowrap',lineHeight:1.3,cursor:'pointer',textTransform:'uppercase',zIndex:3}}>🔓 {_stT('tasteBadge')}</span>)}
@@ -23333,7 +23333,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                   const _inSet = setupTones.includes(o.k);
                   const _ghost = cockpitEdit && !_inSet;
                   return (
-                  <button key={o.k} onClick={()=>{ if(cockpitEdit){ toggleToneSafe(o.k); return; } setTone(o.k); }} style={{padding:'8px 0',textAlign:'center',borderRadius:10,cursor:'pointer',fontFamily:'inherit',fontSize:(.56*effScale)+'rem',fontWeight:600,letterSpacing:'.06em',textTransform:'uppercase',transition:'all .18s',...(_ghost?{background:'transparent',border:'1px dashed rgba(242,238,232,.22)',color:'rgba(230,222,196,.4)'}:((!cockpitEdit && sel) ? {background:PF.card2,border:'1px solid rgba(201,168,76,.4)',color:'rgba(220,180,90,.98)',boxShadow:'none'} : chipStyle(cockpitEdit ? _inSet : false)))}}>{o.label}</button>
+                  <button key={o.k} onClick={()=>{ if(cockpitEdit){ toggleToneSafe(o.k); return; } setTone(o.k); }} style={{padding:'8px 0',textAlign:'center',borderRadius:10,cursor:'pointer',fontFamily:'inherit',fontSize:(.56*effScale)+'rem',fontWeight:600,letterSpacing:'.06em',textTransform:'uppercase',transition:'all .18s',...(_ghost?{background:'transparent',border:'1px dashed rgba(228,216,191,.22)',color:'rgba(230,222,196,.4)'}:((!cockpitEdit && sel) ? {background:PF.card2,border:'1px solid rgba(201,168,76,.4)',color:'rgba(220,180,90,.98)',boxShadow:'none'} : chipStyle(cockpitEdit ? _inSet : false)))}}>{o.label}</button>
                   );
                 })}
               </div>
@@ -23347,15 +23347,15 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
           {false && studioFs && (()=>{ const _img=(loadedSource==='image'&&!moodFromImg); const _ref=_img?seeBtnRef:hearBtnRef; const _dis=!_ref.current || _ref.current.disabled;
             return (<div style={{display:'flex',flexDirection:'column',alignItems:'center',gap:10,paddingTop:2}}>
               <button type="button" onClick={()=>{ if(_ref.current && !_ref.current.disabled){ setStripOpen(false); _ref.current.click(); } }} disabled={_dis}
-                style={{display:'flex',flexDirection:'column',alignItems:'center',gap:6,background:'none',border:0,padding:'4px 0 0',fontFamily:'inherit',color:'rgba(242,238,232,.92)',cursor:_dis?'default':'pointer',opacity:_dis?.45:1,WebkitTapHighlightColor:'transparent'}}>
+                style={{display:'flex',flexDirection:'column',alignItems:'center',gap:6,background:'none',border:0,padding:'4px 0 0',fontFamily:'inherit',color:'rgba(228,216,191,.92)',cursor:_dis?'default':'pointer',opacity:_dis?.45:1,WebkitTapHighlightColor:'transparent'}}>
                 <span style={{width:54,height:54,borderRadius:'50%',display:'flex',alignItems:'center',justifyContent:'center',color:'#fff',background:_img?'radial-gradient(circle at 35% 30%, rgba(122,179,255,.34), rgba(63,123,255,.2) 60%, #15111d)':'radial-gradient(circle at 35% 30%, rgba(255,176,138,.34), rgba(255,95,143,.2) 60%, #15111d)',boxShadow:_dis?'none':(_img?'0 0 22px rgba(90,150,255,.45)':'0 0 22px rgba(255,120,130,.45)')}}>
                   {_img ? (<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>)
                     : (<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 15v-3a9 9 0 0 1 18 0v3"/><rect x="2.5" y="14" width="5" height="7" rx="2"/><rect x="16.5" y="14" width="5" height="7" rx="2"/></svg>)}
                 </span>
                 <span style={{fontSize:9,fontWeight:600,letterSpacing:'.12em',textTransform:'uppercase'}}>{_img?(t('seeMusic')||'See music'):(t('hearImage')||'Hear image')}</span>
-                {_dis && (<span style={{fontSize:(.46*effScale)+'rem',color:'rgba(242,238,232,.55)'}}>{_img?(t('seeMusicDis')||'Finish the painting first'):(t('hearImageDis')||'Finish the painting first')}</span>)}
+                {_dis && (<span style={{fontSize:(.46*effScale)+'rem',color:'rgba(228,216,191,.55)'}}>{_img?(t('seeMusicDis')||'Finish the painting first'):(t('hearImageDis')||'Finish the painting first')}</span>)}
               </button>
-              <button type="button" onClick={()=>setStripOpen(false)} aria-label="close" style={{width:60,height:18,display:'flex',alignItems:'center',justifyContent:'center',background:'none',border:0,cursor:'pointer',padding:0}}><span style={{display:'block',width:40,height:4,borderRadius:2,background:'rgba(242,238,232,.3)'}}/></button>
+              <button type="button" onClick={()=>setStripOpen(false)} aria-label="close" style={{width:60,height:18,display:'flex',alignItems:'center',justifyContent:'center',background:'none',border:0,cursor:'pointer',padding:0}}><span style={{display:'block',width:40,height:4,borderRadius:2,background:'rgba(228,216,191,.3)'}}/></button>
             </div>); })()}
         </div>
         )}
@@ -23387,7 +23387,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
               <span style={{fontSize:11.5,color:tone||'rgba(230,222,196,.5)',whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'}}>{busy ? '' : (msg && msg.tone!=='wait' ? msg.text : (blob.size>1048576 ? (blob.size/1048576).toFixed(1)+' MB' : Math.max(1,Math.round(blob.size/1024))+' KB'))}</span>
             </span>
             {!busy && (<button type="button" onClick={isA ? shareRecording : shareScore} style={{height:40,padding:'0 18px',borderRadius:20,border:0,cursor:'pointer',fontFamily:'inherit',fontWeight:700,fontSize:14,color:'#1a1408',background:'linear-gradient(135deg,#e6c56a,#c9a84c)',flexShrink:0}}>↓ {svL}</button>)}
-            <button type="button" aria-label="close" onClick={close} style={{width:34,height:34,borderRadius:'50%',border:0,cursor:'pointer',background:'rgba(255,255,255,.07)',color:'rgba(242,238,232,.75)',fontSize:14,flexShrink:0,display:'flex',alignItems:'center',justifyContent:'center'}}>✕</button>
+            <button type="button" aria-label="close" onClick={close} style={{width:34,height:34,borderRadius:'50%',border:0,cursor:'pointer',background:'rgba(255,255,255,.07)',color:'rgba(228,216,191,.75)',fontSize:14,flexShrink:0,display:'flex',alignItems:'center',justifyContent:'center'}}>✕</button>
           </div>
         </div>);
       })()}
@@ -23403,24 +23403,24 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         const _sv = (d, z)=>(<svg width={z||18} height={z||18} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{d}</svg>);
         return (<>
           <div onClick={_prevBack} style={{position:'fixed',inset:0,zIndex:10011,background:'rgba(4,4,10,.62)'}}/>
-          <div role="dialog" aria-modal="true" data-pf-sheet="prev" aria-label={_ttl} style={{position:'fixed',left:0,right:0,bottom:0,top:'max(48px, calc(env(safe-area-inset-top, 0px) + 12px))',zIndex:10012,background:'rgb(14,11,22)',borderRadius:'22px 22px 0 0',borderTop:'1px solid rgba(242,238,232,.12)',padding:'10px max(16px, env(safe-area-inset-right, 0px)) calc(16px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px))',boxSizing:'border-box',display:'flex',flexDirection:'column',alignItems:'center',boxShadow:'0 -10px 40px rgba(0,0,0,.5)'}}>
-            <div aria-hidden="true" style={{width:40,height:4,borderRadius:2,background:'rgba(242,238,232,.25)',margin:'0 auto 6px',flexShrink:0}}/>
+          <div role="dialog" aria-modal="true" data-pf-sheet="prev" aria-label={_ttl} style={{position:'fixed',left:0,right:0,bottom:0,top:'max(48px, calc(env(safe-area-inset-top, 0px) + 12px))',zIndex:10012,background:'rgb(14,11,22)',borderRadius:'22px 22px 0 0',borderTop:'1px solid rgba(228,216,191,.12)',padding:'10px max(16px, env(safe-area-inset-right, 0px)) calc(16px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px))',boxSizing:'border-box',display:'flex',flexDirection:'column',alignItems:'center',boxShadow:'0 -10px 40px rgba(0,0,0,.5)'}}>
+            <div aria-hidden="true" style={{width:40,height:4,borderRadius:2,background:'rgba(228,216,191,.25)',margin:'0 auto 6px',flexShrink:0}}/>
             <div style={{position:'relative',width:'100%',height:36,display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0}}>
-              <button type="button" onClick={_prevBack} aria-label={_back || 'close'} style={{position:'absolute',left:0,top:1,height:34,padding:_back?'0 13px 0 8px':0,width:_back?undefined:34,borderRadius:17,border:0,background:'rgba(255,255,255,.07)',color:'rgba(242,238,232,.85)',fontFamily:'inherit',fontSize:13,display:'flex',alignItems:'center',justifyContent:'center',gap:3,cursor:'pointer'}}>{_back ? (<>{_sv(<path d="M15 18l-6-6 6-6"/>, 18)}{_back}</>) : '✕'}</button>
+              <button type="button" onClick={_prevBack} aria-label={_back || 'close'} style={{position:'absolute',left:0,top:1,height:34,padding:_back?'0 13px 0 8px':0,width:_back?undefined:34,borderRadius:17,border:0,background:'rgba(255,255,255,.07)',color:'rgba(228,216,191,.85)',fontFamily:'inherit',fontSize:13,display:'flex',alignItems:'center',justifyContent:'center',gap:3,cursor:'pointer'}}>{_back ? (<>{_sv(<path d="M15 18l-6-6 6-6"/>, 18)}{_back}</>) : '✕'}</button>
               <div style={{fontSize:(16*effScale)+'px',fontWeight:700,letterSpacing:'-.01em',color:'#fff'}}>{_ttl}</div>
             </div>
             <div style={{flex:1,minHeight:0,width:'100%',display:'flex',alignItems:'center',justifyContent:'center',marginTop:12}}>
               {/* a print is printed with sharp corners: so is its preview */}
               <img src={preview.url} alt={preview.filename} style={{maxWidth:'100%',maxHeight:'100%',display:'block',borderRadius:(_pr||_ga) ? 0 : 14,boxShadow:'0 10px 30px rgba(0,0,0,.55)',WebkitTouchCallout:'default',...(_tr ? {backgroundImage:'linear-gradient(45deg,rgba(255,255,255,.14) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.14) 75%),linear-gradient(45deg,rgba(255,255,255,.14) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.14) 75%)',backgroundSize:'20px 20px',backgroundPosition:'0 0,10px 10px',backgroundColor:'rgba(120,120,120,.25)'} : {})}}/>
             </div>
-            <div style={{marginTop:12,fontSize:12.5,color:'rgba(242,238,232,.62)',letterSpacing:'.02em',textAlign:'center',flexShrink:0}}>{preview.w} × {preview.h}{preview.dpi ? ' · '+preview.dpi+' dpi' : ''} · {_mb}</div>
-            <div style={{marginTop:3,fontSize:11,color:'rgba(242,238,232,.35)',textAlign:'center',wordBreak:'break-all',flexShrink:0}}>{preview.filename}</div>
+            <div style={{marginTop:12,fontSize:12.5,color:'rgba(228,216,191,.62)',letterSpacing:'.02em',textAlign:'center',flexShrink:0}}>{preview.w} × {preview.h}{preview.dpi ? ' · '+preview.dpi+' dpi' : ''} · {_mb}</div>
+            <div style={{marginTop:3,fontSize:11,color:'rgba(228,216,191,.35)',textAlign:'center',wordBreak:'break-all',flexShrink:0}}>{preview.filename}</div>
             {previewMsg && (<div style={{marginTop:8,fontSize:12,textAlign:'center',lineHeight:1.4,color:previewMsg.tone==='ok'?'rgba(140,255,180,.95)':previewMsg.tone==='wait'?'rgba(201,168,76,.9)':'rgba(255,140,120,.95)',flexShrink:0}}>{previewMsg.text}</div>)}
             <div style={{display:'flex',gap:10,width:'100%',marginTop:14,flexShrink:0}}>
               <button type="button" onClick={_prevSave} style={{flex:1.5,height:50,borderRadius:25,border:0,cursor:'pointer',fontFamily:'inherit',fontWeight:700,fontSize:16,color:'#1a1205',background:'linear-gradient(135deg,#f0d78a,#c9a84c)',display:'flex',alignItems:'center',justifyContent:'center',gap:8}}>{_sv(<><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V17"/></>, 19)}{_sent(t('save'))}</button>
               <button type="button" onClick={copyPreview} style={{flex:1,height:50,borderRadius:25,cursor:'pointer',fontFamily:'inherit',fontWeight:600,fontSize:15,color:'#fff',background:'rgba(255,255,255,.08)',border:'1px solid rgba(255,255,255,.14)',display:'flex',alignItems:'center',justifyContent:'center',gap:7}}>{_sv(<><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></>, 17)}{_stT('pvCopy')}</button>
             </div>
-            <div style={{marginTop:10,fontSize:11.5,color:'rgba(242,238,232,.62)',textAlign:'center',lineHeight:1.4,flexShrink:0}}>{_stT('pvHold')}</div>
+            <div style={{marginTop:10,fontSize:11.5,color:'rgba(228,216,191,.62)',textAlign:'center',lineHeight:1.4,flexShrink:0}}>{_stT('pvHold')}</div>
           </div>
         </>); })()}
       {preview && !studioOn && (
@@ -23656,7 +23656,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
               )}
               {pickMode==='imgmood' && mfiRecent.length>0 && (
                 <div style={{marginTop:8,display:'flex',flexDirection:'column',gap:6}}>
-                  <div style={{fontSize:(.58*effScale)+'rem',letterSpacing:'.12em',textTransform:'uppercase',color:'rgba(242,238,232,.4)',textAlign:'center',marginTop:4,marginBottom:2,fontWeight:500}}>
+                  <div style={{fontSize:(.58*effScale)+'rem',letterSpacing:'.12em',textTransform:'uppercase',color:'rgba(228,216,191,.4)',textAlign:'center',marginTop:4,marginBottom:2,fontWeight:500}}>
                     {t('recentAiGenerated')||'Recently AI generated'}
                   </div>
                   {mfiRecent.map((entry)=>(
@@ -23840,7 +23840,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
             style={{position:'relative',height:6,background:'rgba(255,255,255,0.06)',borderRadius:3,cursor:chords.length?'pointer':'default',marginTop:2,touchAction:'none',outline:focusedInput==='seek'?'2px solid rgba(201,168,76,.78)':'none',outlineOffset:3}}
             onFocus={()=>setFocusedInput('seek')}
             onBlur={()=>setFocusedInput(null)}>
-            <div style={{height:'100%',width:pct+'%',background:basicMode?'rgba(242,238,232,.7)':(playing?'rgba(90,190,110,.65)':'rgba(201,168,76,.45)'),borderRadius:3,transition:'none',pointerEvents:'none'}}/>
+            <div style={{height:'100%',width:pct+'%',background:basicMode?'rgba(228,216,191,.7)':(playing?'rgba(90,190,110,.65)':'rgba(201,168,76,.45)'),borderRadius:3,transition:'none',pointerEvents:'none'}}/>
           </div>
           )}
           {/* "Pick a look" + edit dial — desktop/tablet only, in the gap between the
@@ -24288,8 +24288,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
             <span style={{position:'relative',fontSize:(12*effScale)+'px',letterSpacing:'.22em',textTransform:'uppercase',color:'rgba(240,215,138,.9)'}}>{_stT(k)}</span>
             <span style={{position:'relative',width:180,height:2,borderRadius:2,background:'rgba(255,255,255,.12)',overflow:'hidden'}}><i style={{display:'block',height:'100%',width:Math.max(6,wPct|0)+'%',background:'linear-gradient(90deg,#f0d78a,#c9a84c)',transition:'width .4s'}}/></span>
           </div>); })()}
-        {stPeek && (<div aria-hidden="true" style={{position:'fixed',right:'calc(max(12px, env(safe-area-inset-right, 0px)) + 50px)',top:'calc(env(safe-area-inset-top, 0px) + 32px)',transform:'translateY(-50%)',zIndex:10003,display:'flex',alignItems:'center',gap:8,padding:'8px 14px',borderRadius:20,background:'rgba(10,8,18,.88)',border:'1px solid rgba(220,150,255,.5)',color:'#f2eee8',fontSize:(.56*effScale)+'rem',whiteSpace:'nowrap',maxWidth:'calc(100vw - 150px)',overflow:'hidden',textOverflow:'ellipsis',pointerEvents:'none'}}><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#dcb4ff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg><span>{_stT('fromImg')}</span></div>)}
-        {stToast && (<div role="status" style={{position:'fixed',left:'50%',top:'calc(env(safe-area-inset-top, 0px) + 76px)',transform:'translateX(-50%)',zIndex:10008,padding:'9px 16px',borderRadius:20,background:'rgba(10,8,18,.9)',border:'1px solid rgba(255,107,139,.45)',color:'#f2eee8',fontSize:(.56*effScale)+'rem',letterSpacing:'.03em',whiteSpace:'nowrap',pointerEvents:'none'}}>{pfIcons(stToast)}</div>)}
+        {stPeek && (<div aria-hidden="true" style={{position:'fixed',right:'calc(max(12px, env(safe-area-inset-right, 0px)) + 50px)',top:'calc(env(safe-area-inset-top, 0px) + 32px)',transform:'translateY(-50%)',zIndex:10003,display:'flex',alignItems:'center',gap:8,padding:'8px 14px',borderRadius:20,background:'rgba(10,8,18,.88)',border:'1px solid rgba(220,150,255,.5)',color:'#e4d8bf',fontSize:(.56*effScale)+'rem',whiteSpace:'nowrap',maxWidth:'calc(100vw - 150px)',overflow:'hidden',textOverflow:'ellipsis',pointerEvents:'none'}}><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#dcb4ff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg><span>{_stT('fromImg')}</span></div>)}
+        {stToast && (<div role="status" style={{position:'fixed',left:'50%',top:'calc(env(safe-area-inset-top, 0px) + 76px)',transform:'translateX(-50%)',zIndex:10008,padding:'9px 16px',borderRadius:20,background:'rgba(10,8,18,.9)',border:'1px solid rgba(255,107,139,.45)',color:'#e4d8bf',fontSize:(.56*effScale)+'rem',letterSpacing:'.03em',whiteSpace:'nowrap',pointerEvents:'none'}}>{pfIcons(stToast)}</div>)}
         {/* the progress, a thin line on the bottom edge — drag it to go anywhere in the piece */}
         {!studioLive && chords.length>0 && !stVidRec && !(viewMode==='image' && recording) && (()=>{
           const _p = Math.min(100, 100*disp/Math.max(1, chords.length));
@@ -24325,7 +24325,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                 <div style={{height:'100%',width:_p+'%',borderRadius:99,background:playing?'linear-gradient(90deg,#4de3a0,#2fc98a)':'linear-gradient(90deg,#c9a84c,#f0c040)',transition:stSeek?'none':'width .3s linear'}}/>
                 {stSeek && (<div style={{position:'absolute',top:'50%',left:_p+'%',width:16,height:16,borderRadius:'50%',background:'#fff',transform:'translate(-50%,-50%)',boxShadow:disp===0 ? '0 0 0 4px rgba(64,216,151,.55), 0 0 10px rgba(0,0,0,.55)' : '0 0 10px rgba(0,0,0,.55)',transition:'box-shadow .12s'}}/>)}
                 {/* while the finger slides: where it is — the time, or ⏮ from the start when it has come to 0:00 */}
-                {stSeek && (<div aria-hidden="true" style={{position:'absolute',bottom:24,left:'clamp(64px, '+_p+'%, calc(100% - 64px))',transform:'translateX(-50%)',display:'flex',alignItems:'center',gap:7,whiteSpace:'nowrap',padding:'7px 14px',borderRadius:99,background:'rgba(22,20,30,.92)',border:'1px solid rgba(255,255,255,.18)',boxShadow:'0 6px 18px rgba(0,0,0,.45)',color:'#f2eee8',fontSize:14,fontWeight:700,fontVariantNumeric:'tabular-nums',pointerEvents:'none'}}>
+                {stSeek && (<div aria-hidden="true" style={{position:'absolute',bottom:24,left:'clamp(64px, '+_p+'%, calc(100% - 64px))',transform:'translateX(-50%)',display:'flex',alignItems:'center',gap:7,whiteSpace:'nowrap',padding:'7px 14px',borderRadius:99,background:'rgba(22,20,30,.92)',border:'1px solid rgba(255,255,255,.18)',boxShadow:'0 6px 18px rgba(0,0,0,.45)',color:'#e4d8bf',fontSize:14,fontWeight:700,fontVariantNumeric:'tabular-nums',pointerEvents:'none'}}>
                   {disp===0 ? (<><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="3.4" height="16" rx="1" fill="#4de3a0"/><path d="M21 4.5v15L8.2 12z" fill="#4de3a0"/></svg>{_stT('fromStart')}</>) : (_mm(_ms(disp))+' / '+_mm(_tot))}
                 </div>)}
               </div>
@@ -24405,8 +24405,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
           ];
           return (<>
             <div onClick={()=>setStShare(false)} onTouchEnd={(e)=>{ e.preventDefault(); setStShare(false); }} style={{position:'fixed',inset:0,zIndex:10006,background:'rgba(4,4,10,.55)',touchAction:'none'}}/>
-            <div role="dialog" data-pf-sheet="" aria-label={_stT('share')} style={{position:'fixed',left:0,right:0,bottom:0,zIndex:10007,background:'rgb(14,11,22)',borderRadius:'22px 22px 0 0',borderTop:'1px solid rgba(242,238,232,.12)',padding:'10px max(16px, env(safe-area-inset-right, 0px)) calc(16px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px))',boxShadow:'0 -18px 50px rgba(0,0,0,.6)',display:'flex',flexDirection:'column',gap:10,maxHeight:'calc(100dvh - env(safe-area-inset-top, 0px) - 24px)',overflowY:'auto',overscrollBehavior:'contain'}}>
-              <div aria-hidden="true" style={{width:40,height:4,borderRadius:2,background:'rgba(242,238,232,.25)',margin:'0 auto 4px',flexShrink:0}}/>
+            <div role="dialog" data-pf-sheet="" aria-label={_stT('share')} style={{position:'fixed',left:0,right:0,bottom:0,zIndex:10007,background:'rgb(14,11,22)',borderRadius:'22px 22px 0 0',borderTop:'1px solid rgba(228,216,191,.12)',padding:'10px max(16px, env(safe-area-inset-right, 0px)) calc(16px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px))',boxShadow:'0 -18px 50px rgba(0,0,0,.6)',display:'flex',flexDirection:'column',gap:10,maxHeight:'calc(100dvh - env(safe-area-inset-top, 0px) - 24px)',overflowY:'auto',overscrollBehavior:'contain'}}>
+              <div aria-hidden="true" style={{width:40,height:4,borderRadius:2,background:'rgba(228,216,191,.25)',margin:'0 auto 4px',flexShrink:0}}/>
               {/* V3 (11 Dec 2026, his pick): the painting large with its two main ways (Video, Story), Together glowing under it, the rest small */}
               {(()=>{ const hv=rows.find(r=>r.k==='vid'), hp=rows.find(r=>r.k==='pic'), _sm=rows.filter(r=>r.k!=='vid' && r.k!=='pic');
                 const _tap=(r)=>()=>{ if(r.ok){ stShActRef.current=true; r.go(); } else setStShWhy(r.why ? r.k : null); };
@@ -24423,8 +24423,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                 </>); })()}
               {(()=>{ const w=rows.find(r=>r.k===stShWhy && !r.ok && r.why); return w ? (<div key={w.k} className="pf-shr-why" role="status">{String(w.why).charAt(0).toUpperCase()+String(w.why).slice(1)}</div>) : null; })()}
               {(()=>{ const a=rows.find(r=>r.k==='aud'); return (a && !!originalImgUrl) ? (
-                <button type="button" className="pf-st-chk" role="switch" aria-checked={stWithPic} disabled={!a.ok} onClick={()=>setStWithPic(v=>!v)} style={{display:'flex',alignItems:'center',alignSelf:'center',gap:10,margin:'2px 0 0',padding:'6px 10px',border:0,background:'transparent',color:stWithPic?'#f2eee8':'rgba(242,238,232,.62)',fontFamily:'inherit',fontSize:(12*effScale)+'px',textAlign:'left',cursor:a.ok?'pointer':'default',opacity:a.ok?1:.42}}>
-                  <span aria-hidden="true" style={{flexShrink:0,width:20,height:20,borderRadius:6,boxSizing:'border-box',border:'1.5px solid '+(stWithPic?'#e6c56a':'rgba(242,238,232,.35)'),background:stWithPic?'linear-gradient(135deg,#e6c56a,#c9a84c)':'transparent',color:'#1a1408',display:'flex',alignItems:'center',justifyContent:'center',fontSize:13,fontWeight:800,lineHeight:1}}>{stWithPic ? '✓' : ''}</span>
+                <button type="button" className="pf-st-chk" role="switch" aria-checked={stWithPic} disabled={!a.ok} onClick={()=>setStWithPic(v=>!v)} style={{display:'flex',alignItems:'center',alignSelf:'center',gap:10,margin:'2px 0 0',padding:'6px 10px',border:0,background:'transparent',color:stWithPic?'#e4d8bf':'rgba(228,216,191,.62)',fontFamily:'inherit',fontSize:(12*effScale)+'px',textAlign:'left',cursor:a.ok?'pointer':'default',opacity:a.ok?1:.42}}>
+                  <span aria-hidden="true" style={{flexShrink:0,width:20,height:20,borderRadius:6,boxSizing:'border-box',border:'1.5px solid '+(stWithPic?'#e6c56a':'rgba(228,216,191,.35)'),background:stWithPic?'linear-gradient(135deg,#e6c56a,#c9a84c)':'transparent',color:'#1a1408',display:'flex',alignItems:'center',justifyContent:'center',fontSize:13,fontWeight:800,lineHeight:1}}>{stWithPic ? '✓' : ''}</span>
                   <span>{_stT('withPic')}</span>
                 </button>) : null; })()}
             </div>
@@ -24445,12 +24445,12 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
           const col = voice ? '#ff8a8a' : '#8accff', rgb = voice ? '255,90,90' : '90,172,255';
           const take = !micActive && chords.length>0;
           const lv = Math.max(0, Math.min(1, +micVolLevel || 0));
-          const _seg = (on, v)=>{ const c = v==='voice' ? '255,120,120' : '100,180,255'; return {flex:1,padding:'9px 0',border:0,borderRadius:18,fontFamily:'inherit',fontSize:(.56*effScale)+'rem',fontWeight:700,letterSpacing:'.16em',textTransform:'uppercase',cursor:(on||recording)?'default':'pointer',background:on?'rgba('+c+',.16)':'transparent',color:on?(v==='voice'?'#ff9a9a':'#9ad2ff'):'rgba(242,238,232,.5)',boxShadow:on?'inset 0 0 0 1px rgba('+c+',.75)':'none'}; };
+          const _seg = (on, v)=>{ const c = v==='voice' ? '255,120,120' : '100,180,255'; return {flex:1,padding:'9px 0',border:0,borderRadius:18,fontFamily:'inherit',fontSize:(.56*effScale)+'rem',fontWeight:700,letterSpacing:'.16em',textTransform:'uppercase',cursor:(on||recording)?'default':'pointer',background:on?'rgba('+c+',.16)':'transparent',color:on?(v==='voice'?'#ff9a9a':'#9ad2ff'):'rgba(228,216,191,.5)',boxShadow:on?'inset 0 0 0 1px rgba('+c+',.75)':'none'}; };
           const _to = (v)=>{ if(micPreset===v || recording) return; if(micPresetBtnRef.current) micPresetBtnRef.current.click(); };
           const _rec = ()=>{ if(micActive){ if(micPainting) stopMicPainting(); if(micListening) stopMicListening(); setMicArmed(true); return; } /* armed stays on until the mic really listens (start clears it) — while iOS asks for the microphone the Mic stays on screen, not the empty Studio */ /* one Mic: it always listens to everything */ if(true) startMicListening(); else startMicPainting(); };
           const _pk = (sel)=>{ const el=document.querySelector(sel); if(el) el.click(); };
           const _orig = hasMicBlob && !micActive && !recording && (draftOwnerRef.current==='listen' || draftOwnerRef.current==='sing');
-          const _chip = {display:'inline-flex',alignItems:'center',gap:8,padding:'7px 16px',borderRadius:18,border:'1px solid rgba(242,238,232,.18)',background:'rgba(28,24,40,.6)',color:'rgba(242,238,232,.88)',fontFamily:'inherit',fontSize:(.56*effScale)+'rem',fontWeight:600,letterSpacing:'.12em',textTransform:'uppercase',cursor:'pointer'};
+          const _chip = {display:'inline-flex',alignItems:'center',gap:8,padding:'7px 16px',borderRadius:18,border:'1px solid rgba(228,216,191,.18)',background:'rgba(28,24,40,.6)',color:'rgba(228,216,191,.88)',fontFamily:'inherit',fontSize:(.56*effScale)+'rem',fontWeight:600,letterSpacing:'.12em',textTransform:'uppercase',cursor:'pointer'};
           const W = [.35,.6,.85,1,.75,.95,.6,.45,.3];
           return (<>
             {!chords.length && !working && (<>
@@ -24482,31 +24482,31 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                   <span className="pf-mic-lbl">{_stT('camT')}</span>
                 </div>)}
               </div>
-              {micSong && micSong.phase!=='reading' && (<div className="pf-mic-hint" style={{fontSize:(13*effScale)+'px',fontWeight:600,color:'rgba(242,238,232,.8)',textAlign:'center',maxWidth:360}}>{_stT('micPlay')}</div>)}
+              {micSong && micSong.phase!=='reading' && (<div className="pf-mic-hint" style={{fontSize:(13*effScale)+'px',fontWeight:600,color:'rgba(228,216,191,.8)',textAlign:'center',maxWidth:360}}>{_stT('micPlay')}</div>)}
             </div>
           </>);
         })()}
         {/* a video on the way: the screen is the take (no taps), one button stops it */}
         {stVidRec && (<div onClick={(e)=>e.stopPropagation()} onTouchStart={(e)=>e.stopPropagation()} onTouchEnd={(e)=>e.stopPropagation()} style={{position:'fixed',inset:0,zIndex:10002}}/>)}
         {(stVidRec || (recording && viewMode==='image')) && (
-          <div style={{position:'fixed',left:'50%',top:'calc(env(safe-area-inset-top, 0px) + 14px)',transform:'translateX(-50%)',zIndex:10003,display:'flex',alignItems:'center',gap:10,padding:'6px 6px 6px 14px',borderRadius:24,background:'rgba(10,8,18,.88)',border:'1px solid rgba(255,90,110,.55)',color:'#f2eee8',fontSize:(.58*effScale)+'rem',letterSpacing:'.08em',whiteSpace:'nowrap'}}>
+          <div style={{position:'fixed',left:'50%',top:'calc(env(safe-area-inset-top, 0px) + 14px)',transform:'translateX(-50%)',zIndex:10003,display:'flex',alignItems:'center',gap:10,padding:'6px 6px 6px 14px',borderRadius:24,background:'rgba(10,8,18,.88)',border:'1px solid rgba(255,90,110,.55)',color:'#e4d8bf',fontSize:(.58*effScale)+'rem',letterSpacing:'.08em',whiteSpace:'nowrap'}}>
             <span className="pf-st-dot" aria-hidden="true" style={{width:10,height:10,borderRadius:'50%',background:'#ff4d6a',boxShadow:'0 0 10px #ff4d6a'}}/>
             <span style={{textTransform:'uppercase',fontWeight:600}}>{_stT('vRec')}</span>
-            {stVidRec && (<span style={{fontVariantNumeric:'tabular-nums',color:'rgba(242,238,232,.75)'}}>{(()=>{ const mm=(v)=>Math.floor(v/60)+':'+String(v%60).padStart(2,'0'); const sec=Math.max(0, Math.floor((Date.now()-stVid.t0)/1000)) + 0*stVidTick; return stVid.total ? (mm(Math.min(sec, stVid.total))+' / '+mm(stVid.total)) : mm(sec); })()}</span>)}
+            {stVidRec && (<span style={{fontVariantNumeric:'tabular-nums',color:'rgba(228,216,191,.75)'}}>{(()=>{ const mm=(v)=>Math.floor(v/60)+':'+String(v%60).padStart(2,'0'); const sec=Math.max(0, Math.floor((Date.now()-stVid.t0)/1000)) + 0*stVidTick; return stVid.total ? (mm(Math.min(sec, stVid.total))+' / '+mm(stVid.total)) : mm(sec); })()}</span>)}
             <button type="button" onClick={(e)=>{ e.stopPropagation(); if(stVidRec) _vidStop(); else if(recording) stopRecord(); }} aria-label="stop" style={{width:44,height:44,borderRadius:'50%',border:0,background:'#ff4d6a',display:'flex',alignItems:'center',justifyContent:'center',cursor:'pointer',padding:0}}><span style={{width:12,height:12,borderRadius:2,background:'#fff'}}/></button>
           </div>
         )}
         {/* the finished video: watch it, share it, keep it */}
         {stVid && stVid.phase==='done' && (<>
           <div onClick={_vidClose} style={{position:'fixed',inset:0,zIndex:10006,background:'rgba(4,4,10,.72)'}}/>
-          <div role="dialog" data-pf-sheet="" aria-label={_stT('vDone')} style={{position:'fixed',left:0,right:0,bottom:0,zIndex:10007,background:'rgb(14,11,22)',borderRadius:'22px 22px 0 0',borderTop:'1px solid rgba(242,238,232,.12)',padding:'14px max(16px, env(safe-area-inset-right, 0px)) calc(16px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px))',display:'flex',flexDirection:'column',gap:12,alignItems:'center'}}>
+          <div role="dialog" data-pf-sheet="" aria-label={_stT('vDone')} style={{position:'fixed',left:0,right:0,bottom:0,zIndex:10007,background:'rgb(14,11,22)',borderRadius:'22px 22px 0 0',borderTop:'1px solid rgba(228,216,191,.12)',padding:'14px max(16px, env(safe-area-inset-right, 0px)) calc(16px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px))',display:'flex',flexDirection:'column',gap:12,alignItems:'center'}}>
             <div style={{fontSize:(17*effScale)+'px',fontWeight:700,letterSpacing:'-.01em',lineHeight:1.2,color:'#fff'}}>{_stT('vDone')}</div>
             <video src={stVid.url} playsInline autoPlay loop controls style={{display:'block',height:'min(54dvh, 480px)',aspectRatio:'9 / 16',maxWidth:'100%',borderRadius:14,background:'#000'}}/>
             <div style={{display:'flex',gap:10,width:'100%'}}>
               <button type="button" onClick={_vidShare} style={{flex:2,padding:'14px 12px',borderRadius:24,border:0,fontFamily:'inherit',fontSize:(.6*effScale)+'rem',fontWeight:700,letterSpacing:'.14em',textTransform:'uppercase',color:'#fff',background:'radial-gradient(circle at 35% 30%, rgba(255,95,143,.34), rgba(168,107,255,.2) 60%, #15111d)',cursor:'pointer'}}>{_stT('vShare')}</button>
-              <button type="button" onClick={_vidSave} style={{flex:1,padding:'14px 12px',borderRadius:24,border:'1px solid rgba(242,238,232,.25)',fontFamily:'inherit',fontSize:(.6*effScale)+'rem',fontWeight:600,letterSpacing:'.12em',textTransform:'uppercase',color:'#f2eee8',background:'transparent',cursor:'pointer'}}>{_stT('vSave')}</button>
+              <button type="button" onClick={_vidSave} style={{flex:1,padding:'14px 12px',borderRadius:24,border:'1px solid rgba(228,216,191,.25)',fontFamily:'inherit',fontSize:(.6*effScale)+'rem',fontWeight:600,letterSpacing:'.12em',textTransform:'uppercase',color:'#e4d8bf',background:'transparent',cursor:'pointer'}}>{_stT('vSave')}</button>
             </div>
-            <button type="button" onClick={_vidClose} style={{background:'none',border:0,color:'rgba(242,238,232,.55)',fontFamily:'inherit',fontSize:(.56*effScale)+'rem',letterSpacing:'.1em',cursor:'pointer',padding:4}}>{_stT('vClose')}</button>
+            <button type="button" onClick={_vidClose} style={{background:'none',border:0,color:'rgba(228,216,191,.55)',fontFamily:'inherit',fontSize:(.56*effScale)+'rem',letterSpacing:'.1em',cursor:'pointer',padding:4}}>{_stT('vClose')}</button>
           </div>
         </>)}
       </>)}
@@ -25452,15 +25452,15 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                     return (
                       <div aria-hidden="true" style={{position:'absolute',inset:0,borderRadius:8,overflow:'hidden',pointerEvents:'none',display:'flex',alignItems:'center'}}>
                         <div style={{display:'flex',whiteSpace:'nowrap',willChange:'transform',animation:'pfMarquee 22s linear infinite',paddingLeft:12}}>
-                          <span style={{color:'rgba(242,238,232,.4)',fontSize:(.62*effScale)+'rem',fontStyle:'italic'}}>{ribbon}</span>
-                          <span style={{color:'rgba(242,238,232,.4)',fontSize:(.62*effScale)+'rem',fontStyle:'italic',paddingLeft:'2.5em'}}>{ribbon}</span>
+                          <span style={{color:'rgba(228,216,191,.4)',fontSize:(.62*effScale)+'rem',fontStyle:'italic'}}>{ribbon}</span>
+                          <span style={{color:'rgba(228,216,191,.4)',fontSize:(.62*effScale)+'rem',fontStyle:'italic',paddingLeft:'2.5em'}}>{ribbon}</span>
                         </div>
                       </div>
                     );
                   })()}
                   {moodLocked && !moodEdit && (
                     <div aria-hidden="true" style={{position:'absolute',inset:0,borderRadius:8,overflow:'hidden',pointerEvents:'none',display:'inline-flex',alignItems:'center',paddingLeft:12,gap:6}}>
-                      <span style={{color:'rgba(242,238,232,.62)',fontSize:(.62*effScale)+'rem',fontStyle:'italic'}}>{t('moodChooseBelow')||'Choose a mood from the list below'}</span>
+                      <span style={{color:'rgba(228,216,191,.62)',fontSize:(.62*effScale)+'rem',fontStyle:'italic'}}>{t('moodChooseBelow')||'Choose a mood from the list below'}</span>
                       <ProBadge t={t} readScale={effScale} size="sm" tier="ai" />
                     </div>
                   )}
@@ -25570,7 +25570,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                 piece for free, no AI call. */}
             {aiComposeRecent.length>0 && (
               <div style={studioOn ? {display:'flex',flexWrap:'wrap',gap:8,flexShrink:0,marginTop:10} : {display:'flex',flexDirection:'column',gap:6,flexShrink:0,marginTop:10}}>
-                <div style={studioOn ? {width:'100%',fontSize:(13*effScale)+'px',fontWeight:700,color:'rgba(242,238,232,.8)',margin:'6px 2px 0'} : {fontSize:(.58*effScale)+'rem',letterSpacing:'.12em',textTransform:'uppercase',color:'rgba(242,238,232,.4)',textAlign:'center',marginBottom:4,fontWeight:500}}>
+                <div style={studioOn ? {width:'100%',fontSize:(13*effScale)+'px',fontWeight:700,color:'rgba(228,216,191,.8)',margin:'6px 2px 0'} : {fontSize:(.58*effScale)+'rem',letterSpacing:'.12em',textTransform:'uppercase',color:'rgba(228,216,191,.4)',textAlign:'center',marginBottom:4,fontWeight:500}}>
                   {t('recentAiGenerated')||'Recently AI generated'}
                 </div>
                 {aiComposeRecent.map((entry)=>(
@@ -25588,14 +25588,14 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         const _pill = {flex:1,fontFamily:'inherit',fontSize:(15*effScale)+'px',fontWeight:700,padding:'13px 16px',borderRadius:999,cursor:'pointer',border:0};
         return (
         <div onClick={()=>_viewInfoDone(false)} style={{position:'fixed',inset:0,zIndex:100002,background:'rgba(4,3,8,.55)',display:'flex',alignItems:'flex-end',justifyContent:'center'}}>
-          <div onClick={e=>e.stopPropagation()} role="dialog" data-pf-sheet="" data-pf-sheet-bd="parent" aria-modal="true" aria-label={t(_ai ? 'proAiWelcomeTitle' : 'proWelcomeTitle')} style={{width:'100%',maxWidth:560,boxSizing:'border-box',background:'#0c0a14',borderTop:'1px solid rgba(242,238,232,.12)',borderRadius:'24px 24px 0 0',padding:'22px max(18px, env(safe-area-inset-right, 0px)) calc(20px + env(safe-area-inset-bottom, 0px)) max(18px, env(safe-area-inset-left, 0px))',boxShadow:'0 -18px 50px rgba(0,0,0,.6)',animation:'pfStSheetUp .32s cubic-bezier(.2,.8,.2,1) both'}}>
+          <div onClick={e=>e.stopPropagation()} role="dialog" data-pf-sheet="" data-pf-sheet-bd="parent" aria-modal="true" aria-label={t(_ai ? 'proAiWelcomeTitle' : 'proWelcomeTitle')} style={{width:'100%',maxWidth:560,boxSizing:'border-box',background:'#0c0a14',borderTop:'1px solid rgba(228,216,191,.12)',borderRadius:'24px 24px 0 0',padding:'22px max(18px, env(safe-area-inset-right, 0px)) calc(20px + env(safe-area-inset-bottom, 0px)) max(18px, env(safe-area-inset-left, 0px))',boxShadow:'0 -18px 50px rgba(0,0,0,.6)',animation:'pfStSheetUp .32s cubic-bezier(.2,.8,.2,1) both'}}>
             <div style={{display:'flex',alignItems:'center',gap:14}}>
               <span aria-hidden="true" style={{flex:'0 0 auto',width:52,height:52,borderRadius:'50%',display:'flex',alignItems:'center',justifyContent:'center',color:'#1a1205',background:'linear-gradient(135deg,#f0d78a,#c9a84c)',boxShadow:'0 6px 18px rgba(201,168,76,.35)'}}>
                 <span style={{fontFamily:"'Cormorant Garamond',Georgia,serif",fontStyle:'italic',fontWeight:700,fontSize:30,lineHeight:1,marginTop:-2}}>φ</span>
               </span>
               <div style={{minWidth:0}}>
                 <div style={{fontSize:(20*effScale)+'px',fontWeight:800,color:'#fff',lineHeight:1.2}}>{t(_ai ? 'proAiWelcomeTitle' : 'proWelcomeTitle')}</div>
-                <div style={{fontSize:(13.5*effScale)+'px',color:'rgba(242,238,232,.66)',marginTop:4,lineHeight:1.4}}>{t(_ai ? 'proAiWelcomeBody' : 'proWelcomeBody')}</div>
+                <div style={{fontSize:(13.5*effScale)+'px',color:'rgba(228,216,191,.66)',marginTop:4,lineHeight:1.4}}>{t(_ai ? 'proAiWelcomeBody' : 'proWelcomeBody')}</div>
               </div>
             </div>
             <div style={{display:'flex',gap:10,marginTop:18}}>
@@ -25615,10 +25615,10 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                     <span>{_mh[0]}</span>
                     {(morphPoolLoading || morphPoolSource==='ai') && (<span style={{fontSize:(11*effScale)+'px',fontWeight:700,padding:'3px 8px',borderRadius:999,background:'radial-gradient(circle at 35% 30%, rgba(139,92,246,.34), rgba(236,72,153,.2) 60%, #15111d)',color:'#fff',opacity:morphPoolLoading?.6:1}}>{morphPoolLoading?'✦ …':'✦ AI'}</span>)}
                   </div>
-                  {_mh[1] && (<div style={{fontSize:(13*effScale)+'px',color:'rgba(242,238,232,.55)',marginTop:2,lineHeight:1.3}}>{_sent(_mh[1])}</div>)}
+                  {_mh[1] && (<div style={{fontSize:(13*effScale)+'px',color:'rgba(228,216,191,.55)',marginTop:2,lineHeight:1.3}}>{_sent(_mh[1])}</div>)}
                 </div>
-                <button type="button" aria-label="shuffle" onClick={()=>{setMorphPool([...morphSel, ...makeMorphPool(currentMood, morphSel)]);setMorphPoolSource('offline');setMorphPoolLoading(false);}} style={{flexShrink:0,width:40,height:40,borderRadius:'50%',display:'flex',alignItems:'center',justifyContent:'center',padding:0,background:'rgba(255,255,255,.07)',border:'1px solid rgba(255,255,255,.1)',color:'#f2eee8',cursor:'pointer',fontFamily:'inherit'}}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button>
-                <button type="button" aria-label={_sent(t('cancel'))} onClick={()=>{setShowMorphMenu(false);setMorphSel([]);}} style={{flexShrink:0,width:40,height:40,borderRadius:'50%',display:'flex',alignItems:'center',justifyContent:'center',padding:0,background:'rgba(255,255,255,.07)',border:'1px solid rgba(255,255,255,.1)',color:'#f2eee8',cursor:'pointer',fontFamily:'inherit'}}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+                <button type="button" aria-label="shuffle" onClick={()=>{setMorphPool([...morphSel, ...makeMorphPool(currentMood, morphSel)]);setMorphPoolSource('offline');setMorphPoolLoading(false);}} style={{flexShrink:0,width:40,height:40,borderRadius:'50%',display:'flex',alignItems:'center',justifyContent:'center',padding:0,background:'rgba(255,255,255,.07)',border:'1px solid rgba(255,255,255,.1)',color:'#e4d8bf',cursor:'pointer',fontFamily:'inherit'}}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button>
+                <button type="button" aria-label={_sent(t('cancel'))} onClick={()=>{setShowMorphMenu(false);setMorphSel([]);}} style={{flexShrink:0,width:40,height:40,borderRadius:'50%',display:'flex',alignItems:'center',justifyContent:'center',padding:0,background:'rgba(255,255,255,.07)',border:'1px solid rgba(255,255,255,.1)',color:'#e4d8bf',cursor:'pointer',fontFamily:'inherit'}}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
               </div>); })()}
             {!studioOn && (<div style={{textAlign:'center',marginBottom:4,letterSpacing:0,color:PF.cream,fontSize:(.78*effScale)+'rem',fontWeight:500}}>{_sent(t('morphTitle').replace('{mood}',(t('moodNames')||{})[currentMood]||currentMood||''))}</div>)}
             {!studioOn && (<div style={{textAlign:'center',marginBottom:12,fontSize:(.58*effScale)+'rem',letterSpacing:0,color:'rgba(230,222,196,.45)'}}>{t('morphHint')} · <span role="button" tabIndex={0} onClick={()=>{setMorphPool([...morphSel, ...makeMorphPool(currentMood, morphSel)]);setMorphPoolSource('offline');setMorphPoolLoading(false);}} title="shuffle / iné" style={{cursor:'pointer',color:'rgba(220,180,255,.85)',userSelect:'none'}}>↻</span> · <span style={{fontSize:(.5*effScale)+'rem',letterSpacing:'.06em',textTransform:'uppercase',color:morphPoolLoading?'rgba(220,180,255,.7)':morphPoolSource==='ai'?'rgba(220,170,255,.95)':'rgba(207,197,168,.5)'}}>{morphPoolLoading?'✦ …':morphPoolSource==='ai'?'✦ AI':'offline'}</span></div>)}
@@ -25629,13 +25629,13 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                 const _on=!!m, _start=i===0;
                 return (
                 <div key={i} style={{display:'flex',alignItems:'flex-start'}}>
-                  {i>0 && (<span aria-hidden="true" style={{marginTop:14,width:16,textAlign:'center',fontSize:(14*effScale)+'px',color:_on?'rgba(236,180,255,.9)':'rgba(242,238,232,.22)'}}>→</span>)}
+                  {i>0 && (<span aria-hidden="true" style={{marginTop:14,width:16,textAlign:'center',fontSize:(14*effScale)+'px',color:_on?'rgba(236,180,255,.9)':'rgba(228,216,191,.22)'}}>→</span>)}
                   <button type="button" disabled={_start||!_on} onClick={()=>{ if(_start||!_on) return; const _nx=morphSel.filter(x=>x!==m); setMorphSel(_nx); _morphApply(_nx, false); }} style={{display:'flex',flexDirection:'column',alignItems:'center',gap:6,width:64,padding:0,background:'none',border:'none',fontFamily:'inherit',color:'#fff',cursor:(!_start&&_on)?'pointer':'default'}}>
-                    <span style={{position:'relative',width:46,height:46,boxSizing:'border-box',borderRadius:'50%',display:'flex',alignItems:'center',justifyContent:'center',fontSize:22,background:_start?'rgba(255,255,255,.06)':_on?'radial-gradient(circle at 35% 30%, rgba(139,92,246,.34), rgba(236,72,153,.2) 60%, #15111d)':'transparent',border:_start?'2px solid #e2c477':_on?'none':'1.5px dashed rgba(242,238,232,.25)',boxShadow:(_on&&!_start)?'0 6px 18px rgba(200,90,255,.35)':'none',transition:'background .2s'}}>
-                      {_on ? (MOOD_EMOJI[m]||'✦') : (<span style={{color:'rgba(242,238,232,.35)',fontSize:18,lineHeight:1}}>+</span>)}
+                    <span style={{position:'relative',width:46,height:46,boxSizing:'border-box',borderRadius:'50%',display:'flex',alignItems:'center',justifyContent:'center',fontSize:22,background:_start?'rgba(255,255,255,.06)':_on?'radial-gradient(circle at 35% 30%, rgba(139,92,246,.34), rgba(236,72,153,.2) 60%, #15111d)':'transparent',border:_start?'2px solid #e2c477':_on?'none':'1.5px dashed rgba(228,216,191,.25)',boxShadow:(_on&&!_start)?'0 6px 18px rgba(200,90,255,.35)':'none',transition:'background .2s'}}>
+                      {_on ? (MOOD_EMOJI[m]||'✦') : (<span style={{color:'rgba(228,216,191,.35)',fontSize:18,lineHeight:1}}>+</span>)}
                       {(!_start && _on) && (<b style={{position:'absolute',top:-3,right:-3,width:18,height:18,borderRadius:'50%',background:'#fff',color:'#7c3aed',fontSize:11,lineHeight:'18px',textAlign:'center'}}>{i}</b>)}
                     </span>
-                    <span style={{maxWidth:64,fontSize:(11*effScale)+'px',lineHeight:1.2,color:_start?'#e2c477':'rgba(242,238,232,.85)',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap',visibility:_on?'visible':'hidden'}}>{_on ? _sent((t('moodNames')||{})[m]||m) : '·'}</span>
+                    <span style={{maxWidth:64,fontSize:(11*effScale)+'px',lineHeight:1.2,color:_start?'#e2c477':'rgba(228,216,191,.85)',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap',visibility:_on?'visible':'hidden'}}>{_on ? _sent((t('moodNames')||{})[m]||m) : '·'}</span>
                   </button>
                 </div>);
               })}
@@ -25740,7 +25740,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
           return chord
             ? <span>{[...active].sort((a,b)=>a-b).map(noteName).join(' · ')} <span style={{color:'rgba(201,168,76,.78)',fontSize:(.6*effScale)+'rem',letterSpacing:'.08em'}}>· {chord}</span></span>
             : sorted.map(noteName).join(' · ');
-        })():(composeMode&&chords.length>0&&studioFs&&(stChEdit==='sel'||stChEdit==='paint'))?(<span><b style={{color:'#f2eee8',fontWeight:700}}>{(selectedChordIdx==null ? 0 : selectedChordIdx)+1}</b> / {chords.length} {t('chordsOnly')}</span>):composeMode&&chords.length>0?((effectiveStyle&&effectiveStyle!=='notes')?`${chords.length} ${t('chordsOnly')}`:`${chords.length} ${t('chordsPlay')}`):'\u00a0'}   {/* nothing sounding: the line stays, empty (a lone dash read as a stray mark) */}
+        })():(composeMode&&chords.length>0&&studioFs&&(stChEdit==='sel'||stChEdit==='paint'))?(<span><b style={{color:'#e4d8bf',fontWeight:700}}>{(selectedChordIdx==null ? 0 : selectedChordIdx)+1}</b> / {chords.length} {t('chordsOnly')}</span>):composeMode&&chords.length>0?((effectiveStyle&&effectiveStyle!=='notes')?`${chords.length} ${t('chordsOnly')}`:`${chords.length} ${t('chordsPlay')}`):'\u00a0'}   {/* nothing sounding: the line stays, empty (a lone dash read as a stray mark) */}
       </div>
       {studioFs && composeMode && stChEdit==='paint' && chords.length>1 && (()=>{ const pct=Math.max(0, Math.min(100, (selectedChordIdx==null ? chords.length-1 : selectedChordIdx)/(chords.length-1)*100));
         return (<div className="pf-ch-seek" role="slider" aria-valuemin={1} aria-valuemax={chords.length} aria-valuenow={(selectedChordIdx==null ? 0 : selectedChordIdx)+1} {..._stChSeek}><div className="pf-ch-tr"><i style={{width:pct+'%'}}/><b style={{left:pct+'%'}}/></div></div>); })()}
@@ -26013,7 +26013,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         {composeMode &&(
           <button className="pf-lift pf-tx-undo" {..._stUndoHold} disabled={!chords.length||busy||recording} aria-label="remove last chord" title="remove last chord (Backspace)" style={{...txStyle('neutral',{effScale,icon:true,disabled:(!chords.length||busy||recording)})}}><TxIcon n="undo" s={14*effScale}/></button>
         )}
-        {studioFs && composeMode && (stChEdit==='sel' || stChEdit==='paint') && (<button type="button" className="pf-lift pf-tx-ed" onClick={_stChEnd} aria-label="✕" style={{...txStyle('neutral',{effScale,icon:true}),border:'1px solid rgba(255,255,255,.16)',color:'#f2eee8'}}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>)}
+        {studioFs && composeMode && (stChEdit==='sel' || stChEdit==='paint') && (<button type="button" className="pf-lift pf-tx-ed" onClick={_stChEnd} aria-label="✕" style={{...txStyle('neutral',{effScale,icon:true}),border:'1px solid rgba(255,255,255,.16)',color:'#e4d8bf'}}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>)}
       </div>
       {composeMode && !working && (
       <div ref={kbScrollRef} className="pf-piano-dock" style={{overflowX:'auto',maxWidth:'100%',marginTop:12,paddingBottom:4,touchAction:'pan-x',WebkitOverflowScrolling:'touch'}}>
@@ -26175,7 +26175,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
             }}>{t('helpTitle')!=='helpTitle' ? t('helpTitle') : 'What does what'}</h2>
             <p style={{
               textAlign:'center',
-              color:'rgba(242,238,232,.65)',
+              color:'rgba(228,216,191,.65)',
               fontFamily:'inherit',
               fontSize:(.78*effScale)+'rem', margin:'0 0 14px',
               letterSpacing:'.02em', lineHeight:1.35,
@@ -26208,12 +26208,12 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                       fontFamily:'inherit',
                       fontSize:(.7*effScale)+'rem', fontWeight:700,
                       letterSpacing:'.12em', textTransform:'uppercase',
-                      color:'#f2eee8', marginBottom:2, lineHeight:1.2,
+                      color:'#e4d8bf', marginBottom:2, lineHeight:1.2,
                     }}>{it.name}</div>
                     <div style={{
                       fontFamily:'inherit',
                       fontSize:(.82*effScale)+'rem',
-                      color:'rgba(242,238,232,.78)',
+                      color:'rgba(228,216,191,.78)',
                       lineHeight:1.35,
                       letterSpacing:'.005em',
                     }}>{desc}</div>
@@ -26239,7 +26239,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                   understands what "credits" apply to. */}
               <div style={{
                 textAlign:'center',marginBottom:14,
-                fontSize:(.66*effScale)+'rem',color:'rgba(242,238,232,.6)',
+                fontSize:(.66*effScale)+'rem',color:'rgba(228,216,191,.6)',
                 lineHeight:1.45,letterSpacing:'.01em',
                 padding:'0 4px',
               }}>
@@ -26253,8 +26253,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                 const PURPLE_BG='rgba(220,150,255,.07)';
                 const PURPLE_BG_HDR='rgba(220,150,255,.14)';
                 const PURPLE_FG='#dcb4ff';
-                const FREE_FG='rgba(242,238,232,.55)';
-                const CELL_TXT='rgba(242,238,232,.85)';
+                const FREE_FG='rgba(228,216,191,.55)';
+                const CELL_TXT='rgba(228,216,191,.85)';
                 const cellSty={
                   padding:'7px 6px',textAlign:'center',
                   fontSize:(.7*effScale)+'rem',
@@ -26262,7 +26262,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                   lineHeight:1.25,
                 };
                 const labelSty=Object.assign({},cellSty,{
-                  textAlign:'left',color:'rgba(242,238,232,.7)',
+                  textAlign:'left',color:'rgba(228,216,191,.7)',
                   fontSize:(.68*effScale)+'rem',paddingLeft:2,
                 });
                 const hdrBase={
@@ -26301,13 +26301,13 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                   <table style={{width:'100%',borderCollapse:'collapse',fontFamily:'inherit'}}>
                     <thead>
                       <tr>
-                        <th style={Object.assign({},hdrBase,{textAlign:'left',color:'rgba(242,238,232,.6)',paddingLeft:2})}></th>
+                        <th style={Object.assign({},hdrBase,{textAlign:'left',color:'rgba(228,216,191,.6)',paddingLeft:2})}></th>
                         <th style={Object.assign({},hdrBase,{color:FREE_FG})}>{free}</th>
                         <th style={Object.assign({},hdrBase,{color:GOLD_FG,background:GOLD_BG_HDR})}>{pro}</th>
                         <th style={Object.assign({},hdrBase,{color:PURPLE_FG,background:PURPLE_BG_HDR})}>{proAi}</th>
                       </tr>
                       <tr>
-                        <th style={Object.assign({},cellSty,{textAlign:'left',color:'rgba(242,238,232,.4)',fontSize:(.6*effScale)+'rem',paddingLeft:2,fontWeight:400,letterSpacing:'.04em'})}></th>
+                        <th style={Object.assign({},cellSty,{textAlign:'left',color:'rgba(228,216,191,.4)',fontSize:(.6*effScale)+'rem',paddingLeft:2,fontWeight:400,letterSpacing:'.04em'})}></th>
                         <th style={Object.assign({},cellSty,{color:FREE_FG,fontSize:(.62*effScale)+'rem',fontWeight:500})}>€0</th>
                         <th style={Object.assign({},cellSty,{color:GOLD_FG,fontSize:(.62*effScale)+'rem',fontWeight:600,background:GOLD_BG})}>{PRO_CFG.displayPricePro}</th>
                         <th style={Object.assign({},cellSty,{color:PURPLE_FG,fontSize:(.62*effScale)+'rem',fontWeight:600,background:PURPLE_BG})}>{PRO_CFG.displayPriceProAI}</th>
@@ -26329,7 +26329,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                   </table>
                 );
               })()}
-              <div style={{textAlign:'center',marginTop:10,fontSize:(.58*effScale)+'rem',color:'rgba(242,238,232,.4)',fontStyle:'italic',letterSpacing:'.04em',lineHeight:1.45}}>
+              <div style={{textAlign:'center',marginTop:10,fontSize:(.58*effScale)+'rem',color:'rgba(228,216,191,.4)',fontStyle:'italic',letterSpacing:'.04em',lineHeight:1.45}}>
                 {t('tierAiCreditsNote')||'One free try per AI mode: text mood · Mood-from-image · AI Compose · Atmosphere + Melody share two.'}
                 <br/>
                 {t('tierFootnote')||'One-time payment · Lifetime access'}
@@ -26433,15 +26433,15 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       {/* In the Studio: a sheet like the others (pulled down or a tap beside it closes it), the four docs as a row on top */}
       {legalDoc && studioOn && (<>
         <div onClick={()=>setLegalDoc(null)} style={{position:'fixed',inset:0,zIndex:100001,background:'rgba(4,4,10,.62)'}}/>
-        <div role="dialog" aria-modal="true" data-pf-sheet="" aria-label={t('legal'+legalDoc[0].toUpperCase()+legalDoc.slice(1))} style={{position:'fixed',left:0,right:0,bottom:0,top:'max(48px, calc(env(safe-area-inset-top, 0px) + 12px))',zIndex:100002,maxWidth:560,margin:'0 auto',background:'rgb(14,11,22)',borderRadius:'22px 22px 0 0',borderTop:'1px solid rgba(242,238,232,.12)',padding:'10px max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px))',boxSizing:'border-box',display:'flex',flexDirection:'column',color:'#f2eee8',fontFamily:'inherit',boxShadow:'0 -10px 40px rgba(0,0,0,.5)',animation:'pfStSheetUp .32s cubic-bezier(.2,.8,.2,1) both'}}>
+        <div role="dialog" aria-modal="true" data-pf-sheet="" aria-label={t('legal'+legalDoc[0].toUpperCase()+legalDoc.slice(1))} style={{position:'fixed',left:0,right:0,bottom:0,top:'max(48px, calc(env(safe-area-inset-top, 0px) + 12px))',zIndex:100002,maxWidth:560,margin:'0 auto',background:'rgb(14,11,22)',borderRadius:'22px 22px 0 0',borderTop:'1px solid rgba(228,216,191,.12)',padding:'10px max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px))',boxSizing:'border-box',display:'flex',flexDirection:'column',color:'#e4d8bf',fontFamily:'inherit',boxShadow:'0 -10px 40px rgba(0,0,0,.5)',animation:'pfStSheetUp .32s cubic-bezier(.2,.8,.2,1) both'}}>
           <div style={{position:'relative',height:30,flexShrink:0}}>
-            <div aria-hidden="true" style={{position:'absolute',left:'50%',top:0,transform:'translateX(-50%)',width:40,height:4,borderRadius:2,background:'rgba(242,238,232,.25)'}}/>
-            <button type="button" onClick={()=>setLegalDoc(null)} aria-label="close" style={{position:'absolute',right:0,top:-2,width:30,height:30,borderRadius:15,border:0,padding:0,background:'rgba(255,255,255,.07)',color:'rgba(242,238,232,.85)',fontSize:13,lineHeight:1,display:'flex',alignItems:'center',justifyContent:'center',cursor:'pointer'}}>✕</button>
+            <div aria-hidden="true" style={{position:'absolute',left:'50%',top:0,transform:'translateX(-50%)',width:40,height:4,borderRadius:2,background:'rgba(228,216,191,.25)'}}/>
+            <button type="button" onClick={()=>setLegalDoc(null)} aria-label="close" style={{position:'absolute',right:0,top:-2,width:30,height:30,borderRadius:15,border:0,padding:0,background:'rgba(255,255,255,.07)',color:'rgba(228,216,191,.85)',fontSize:13,lineHeight:1,display:'flex',alignItems:'center',justifyContent:'center',cursor:'pointer'}}>✕</button>
           </div>
           <div ref={legalTabsRef} role="tablist" style={{position:'relative',display:'flex',gap:6,overflowX:'auto',scrollbarWidth:'none',marginTop:2,flexShrink:0}}>
-            {_pfLegalTabs().map(k=>{ const on = k===legalDoc; return (<button key={k} type="button" role="tab" aria-selected={on} onClick={()=>setLegalDoc(k)} style={{flex:'1 0 auto',padding:'7px 10px',borderRadius:16,fontFamily:'inherit',fontSize:(12.5/16*effScale)+'rem',fontWeight:600,whiteSpace:'nowrap',cursor:'pointer',...(on ? {background:'rgba(201,168,76,.14)',border:'1px solid rgba(201,168,76,.78)',color:'#e0b95e'} : {background:'transparent',border:'1px solid rgba(255,255,255,.1)',color:'rgba(242,238,232,.6)'})}}>{t('legal'+k[0].toUpperCase()+k.slice(1))}</button>); })}
+            {_pfLegalTabs().map(k=>{ const on = k===legalDoc; return (<button key={k} type="button" role="tab" aria-selected={on} onClick={()=>setLegalDoc(k)} style={{flex:'1 0 auto',padding:'7px 10px',borderRadius:16,fontFamily:'inherit',fontSize:(12.5/16*effScale)+'rem',fontWeight:600,whiteSpace:'nowrap',cursor:'pointer',...(on ? {background:'rgba(201,168,76,.14)',border:'1px solid rgba(201,168,76,.78)',color:'#e0b95e'} : {background:'transparent',border:'1px solid rgba(255,255,255,.1)',color:'rgba(228,216,191,.6)'})}}>{t('legal'+k[0].toUpperCase()+k.slice(1))}</button>); })}
           </div>
-          <div onClick={onLegalClick} data-st="1" className="paintiano-legal-content" ref={legalHostCb} style={{flex:1,minHeight:0,overflowY:'auto',WebkitOverflowScrolling:'touch',overscrollBehavior:'contain',padding:'18px 2px calc(20px + env(safe-area-inset-bottom, 0px))',color:'#f2eee8',fontFamily:'inherit',fontSize:(15/16*effScale)+'rem',lineHeight:1.6}}/>
+          <div onClick={onLegalClick} data-st="1" className="paintiano-legal-content" ref={legalHostCb} style={{flex:1,minHeight:0,overflowY:'auto',WebkitOverflowScrolling:'touch',overscrollBehavior:'contain',padding:'18px 2px calc(20px + env(safe-area-inset-bottom, 0px))',color:'#e4d8bf',fontFamily:'inherit',fontSize:(15/16*effScale)+'rem',lineHeight:1.6}}/>
         </div>
       </>)}
       {legalDoc && !studioOn && (
@@ -26484,20 +26484,20 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         const toggleArt = (k)=> setSetupArtists(prev => prev.includes(k) ? prev.filter(x=>x!==k) : [...prev, k]);
         const okMin = setupPalettes.length>=1 && setupArtists.length>=1 && setupTones.length>=1;
         const _px = (n)=> ((n/16)*effScale)+'rem';
-        const _hStyle = {margin:0,fontFamily:'inherit',fontWeight:700,fontSize:_px(18),lineHeight:1.15,color:'#f2eee8'};
+        const _hStyle = {margin:0,fontFamily:'inherit',fontWeight:700,fontSize:_px(18),lineHeight:1.15,color:'#e4d8bf'};
         const _icoS = (kids, sz, bg)=>(<span aria-hidden="true" style={{flexShrink:0,width:32,height:32,borderRadius:'50%',display:'flex',alignItems:'center',justifyContent:'center',background:bg||'linear-gradient(135deg,#f0d78a,#c9a84c)'}}><svg width={sz||17} height={sz||17} viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">{kids}</svg></span>);
         const _kBrush = (<><path d="m9.06 11.9 8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08"/><path d="M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z"/></>);
         const _kNote = (<><circle cx="8" cy="18" r="4"/><path d="M12 18V2l7 4"/></>);
         const _kPalette = (<><circle cx="13.5" cy="6.5" r=".6" fill="#c9a84c"/><circle cx="17.5" cy="10.5" r=".6" fill="#c9a84c"/><circle cx="8.5" cy="7.5" r=".6" fill="#c9a84c"/><circle cx="6.5" cy="12.5" r=".6" fill="#c9a84c"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></>);
         const _kTone = (<><circle cx="12" cy="12" r="10"/><path d="M12 18a6 6 0 0 0 0-12v12z" fill="#c9a84c"/></>);
-        const _pillOn = {padding:'6px 13px',borderRadius:16,border:'1px solid rgba(255,255,255,.14)',background:'rgba(255,255,255,.08)',color:'#f2eee8',fontFamily:'inherit',fontSize:_px(12.5),fontWeight:600,cursor:'pointer'};
-        const _pillOff = {padding:'6px 13px',borderRadius:16,border:'1px solid rgba(255,255,255,.08)',background:'transparent',color:'rgba(242,238,232,.55)',fontFamily:'inherit',fontSize:_px(12.5),fontWeight:600,cursor:'pointer'};
+        const _pillOn = {padding:'6px 13px',borderRadius:16,border:'1px solid rgba(255,255,255,.14)',background:'rgba(255,255,255,.08)',color:'#e4d8bf',fontFamily:'inherit',fontSize:_px(12.5),fontWeight:600,cursor:'pointer'};
+        const _pillOff = {padding:'6px 13px',borderRadius:16,border:'1px solid rgba(255,255,255,.08)',background:'transparent',color:'rgba(228,216,191,.55)',fontFamily:'inherit',fontSize:_px(12.5),fontWeight:600,cursor:'pointer'};
         const _chipOn = {background:PF.card2,border:'1px solid rgba(201,168,76,.45)',color:'rgba(224,185,94,1)'};
-        const _chipOff = {background:'transparent',border:'1px dashed rgba(242,238,232,.24)',color:'rgba(230,222,196,.6)'};
+        const _chipOff = {background:'transparent',border:'1px dashed rgba(228,216,191,.24)',color:'rgba(230,222,196,.6)'};
         // Section head — icon, title, "n / total", and the All / None shortcuts (a multi-pick group)
         const _secHead = (ico, title, count, onAll, onNone)=>(
           <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:8,marginBottom:12}}>
-            {setupSub ? (<div style={{fontSize:_px(22),fontWeight:700,color:'#f2eee8',fontVariantNumeric:'tabular-nums',whiteSpace:'nowrap'}}>{String(count||'').replace(' / ', ' '+(({EN:'of',SK:'z',DE:'von',FR:'sur',ES:'de',PT:'de'})[lang]||'/')+' ')}</div>) : (<div style={{display:'flex',alignItems:'center',gap:8,minWidth:0}}>
+            {setupSub ? (<div style={{fontSize:_px(22),fontWeight:700,color:'#e4d8bf',fontVariantNumeric:'tabular-nums',whiteSpace:'nowrap'}}>{String(count||'').replace(' / ', ' '+(({EN:'of',SK:'z',DE:'von',FR:'sur',ES:'de',PT:'de'})[lang]||'/')+' ')}</div>) : (<div style={{display:'flex',alignItems:'center',gap:8,minWidth:0}}>
               {ico}
               <div role="heading" aria-level={2} style={{..._hStyle,whiteSpace:'nowrap'}}>{title}</div>
               {count!=null && (<span style={{fontSize:_px(12),color:'rgba(230,222,196,.62)',fontVariantNumeric:'tabular-nums',whiteSpace:'nowrap'}}>{count}</span>)}
@@ -26513,14 +26513,14 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         const _faceGrid = {display:'grid',gridTemplateColumns:'repeat(5,minmax(0,1fr))',gap:'14px 4px',paddingTop:8};
         const _faceBtn = (on)=>({display:'flex',flexDirection:'column',alignItems:'center',gap:6,minWidth:0,background:'none',border:0,padding:'4px 0',cursor:'pointer',fontFamily:'inherit',WebkitTapHighlightColor:'transparent'});
         const _faceWrap = (on, locked)=>({position:'relative',display:'block',borderRadius:'50%',opacity:on?1:(locked?.3:.45),filter:on?'none':'grayscale(1) brightness(.6)',boxShadow:'none',transition:'opacity .18s, box-shadow .18s'});
-        const _faceLbl = (on)=>({maxWidth:'calc(100% + 12px)',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap',fontSize:_px(11.5),fontWeight:600,letterSpacing:'-.02em',color:on?'#f2eee8':'rgba(242,238,232,.62)'});   // the palettes' case and size — whole names (Lichtenstein, Rachmaninov) fit
+        const _faceLbl = (on)=>({maxWidth:'calc(100% + 12px)',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap',fontSize:_px(11.5),fontWeight:600,letterSpacing:'-.02em',color:on?'#e4d8bf':'rgba(228,216,191,.62)'});   // the palettes' case and size — whole names (Lichtenstein, Rachmaninov) fit
         const _faceBadges = (on, locked, daily)=>(<>
           {false && on && (<span aria-hidden="true" style={{position:'absolute',right:-5,bottom:-5,width:20,height:20,borderRadius:'50%',background:'linear-gradient(135deg,#f0d78a,#c9a84c)',color:'#1a1408',display:'flex',alignItems:'center',justifyContent:'center',fontSize:11,fontWeight:800}}>✓</span>)}
           {locked && (<span aria-hidden="true" style={{position:'absolute',right:-4,bottom:-4,fontSize:13}}>🔒</span>)}
           {daily && (<span onClick={openDailyInfo} role="button" title={ts('dailyTitle','Artist of the day')} style={{position:'absolute',top:-9,left:'50%',transform:'translateX(-50%)',fontSize:(.36*effScale)+'rem',fontWeight:700,letterSpacing:'.12em',padding:'1px 6px',borderRadius:9,background:'linear-gradient(180deg,#f0d78a,#c9a84c)',color:'#1a1408',whiteSpace:'nowrap',lineHeight:1.3,cursor:'pointer'}}>✦ {ts('dailyBadge','today')}</span>)}
         </>);
         const _segWrap = (bg)=>({display:'grid',gridTemplateColumns:'repeat(3,minmax(0,1fr))',gap:4,padding:4,background:'rgba(255,255,255,.07)',border:0,borderRadius:18});
-        const _segBtn = (on)=>({minWidth:0,display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',gap:5,padding:'9px 2px',minHeight:40,borderRadius:14,border:0,background:on?'linear-gradient(135deg,#f0d78a,#c9a84c)':'transparent',color:on?'#1a1408':'rgba(242,238,232,.7)',fontFamily:'inherit',fontSize:_px(13.5),fontWeight:700,lineHeight:1.15,cursor:'pointer',textAlign:'center'});
+        const _segBtn = (on)=>({minWidth:0,display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',gap:5,padding:'9px 2px',minHeight:40,borderRadius:14,border:0,background:on?'linear-gradient(135deg,#f0d78a,#c9a84c)':'transparent',color:on?'#1a1408':'rgba(228,216,191,.7)',fontFamily:'inherit',fontSize:_px(13.5),fontWeight:700,lineHeight:1.15,cursor:'pointer',textAlign:'center'});
         // Fusion style glyphs: turns (two hands alternating) · one new painter (two hues merged) · random (a die)
         const _glyph = (v)=> (v==='A' || v==='E')
           ? (<FsGlyph v={v}/>)
@@ -26530,7 +26530,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
           <div onClick={e=>e.stopPropagation()} role="dialog" aria-modal="true" aria-label="setup" className="pf-setup-dialog" style={{position:'relative',width:'100%',maxWidth:980,height:'100%',display:'flex',flexDirection:'column',color:'rgba(247,243,236,.92)',fontFamily:'inherit',borderLeft:'1px solid rgba(201,168,76,.08)',borderRight:'1px solid rgba(201,168,76,.08)',background:'rgba(8,6,14,0.35)'}}>
             <div style={{flexShrink:0,padding:'calc(14px + env(safe-area-inset-top, 0px)) 16px 8px',display:'flex',alignItems:'center',gap:10,position:'relative',zIndex:2}}>
               {setupSub ? (<button type="button" onClick={()=>setSetupSub(null)} aria-label="back" style={{background:'rgba(255,255,255,.08)',border:'1px solid rgba(255,255,255,.1)',color:'rgba(247,243,236,.85)',width:34,height:34,borderRadius:'50%',cursor:'pointer',fontSize:'1.2rem',display:'inline-flex',alignItems:'center',justifyContent:'center',padding:0,fontFamily:'inherit'}}>‹</button>) : (<div style={{width:34,height:34}} aria-hidden="true" />)}
-              <div style={{flex:1,textAlign:'center',color:'#f2eee8',fontSize:_px(17),fontWeight:700}}>{setupSub==='art' ? _ensT('painters') : setupSub==='cmp' ? _ensT('composers') : setupSub==='pal' ? ts('setupPalettesTitle','Palettes') : ts('setupPickerLabel','Setup')}</div>
+              <div style={{flex:1,textAlign:'center',color:'#e4d8bf',fontSize:_px(17),fontWeight:700}}>{setupSub==='art' ? _ensT('painters') : setupSub==='cmp' ? _ensT('composers') : setupSub==='pal' ? ts('setupPalettesTitle','Palettes') : ts('setupPickerLabel','Setup')}</div>
               <button onClick={()=>{ if(okMin) closeSetup(); }} disabled={!okMin} aria-label="close" title="close" style={{background:'rgba(255,255,255,.08)',border:'1px solid rgba(255,255,255,.1)',color:okMin?'rgba(247,243,236,.85)':'rgba(247,243,236,.25)',width:34,height:34,borderRadius:'50%',cursor:okMin?'pointer':'default',fontSize:'1.1rem',display:'inline-flex',alignItems:'center',justifyContent:'center',padding:0,fontFamily:'inherit'}}>×</button>
             </div>
             <div className="pf-setup-body" style={{flex:1,overflowY:'auto',padding:'10px 20px calc(18px + env(safe-area-inset-bottom, 0px))',display:'flex',flexDirection:'column',gap:28}}>
@@ -26553,18 +26553,18 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                 </div>
                 <div role="group" style={{display:'flex',gap:4,marginTop:12,padding:4,borderRadius:18,background:'rgba(255,255,255,.07)'}}>
                   {['studio','classic'].map(v=>{ const on=viewPref===v; return (
-                    <button key={v} type="button" aria-pressed={on} onClick={()=>_setView(v)} style={{flex:1,padding:'9px 12px',border:0,borderRadius:14,fontFamily:'inherit',fontSize:_px(14),fontWeight:700,cursor:'pointer',background:on?'linear-gradient(135deg,#f0d78a,#c9a84c)':'transparent',color:on?'#1a1408':'rgba(242,238,232,.7)'}}>{_stT(v)}</button>); })}
+                    <button key={v} type="button" aria-pressed={on} onClick={()=>_setView(v)} style={{flex:1,padding:'9px 12px',border:0,borderRadius:14,fontFamily:'inherit',fontSize:_px(14),fontWeight:700,cursor:'pointer',background:on?'linear-gradient(135deg,#f0d78a,#c9a84c)':'transparent',color:on?'#1a1408':'rgba(228,216,191,.7)'}}>{_stT(v)}</button>); })}
                 </div>
-                <div style={{marginTop:10,fontSize:_px(12.5),lineHeight:1.45,color:'rgba(242,238,232,.6)'}}>{_stT('sub')}</div>
+                <div style={{marginTop:10,fontSize:_px(12.5),lineHeight:1.45,color:'rgba(228,216,191,.6)'}}>{_stT('sub')}</div>
               </div>
               )}
               {!setupSub && (()=>{
                 // the overview (17 Dec 2026, his pick): one row per set — count and a few faces, › opens its grid; Tone; Ensemble; Battle
                 const _rowS = {display:'flex',alignItems:'center',gap:12,width:'100%',padding:'14px 2px',border:0,borderBottom:'1px solid rgba(255,255,255,.06)',background:'transparent',color:'inherit',fontFamily:'inherit',textAlign:'left',cursor:'pointer',WebkitTapHighlightColor:'transparent'};
-                const _ttl = {display:'block',fontSize:_px(16),fontWeight:700,color:'#f2eee8'};
-                const _sub = {display:'block',marginTop:2,fontSize:_px(12.5),color:'rgba(242,238,232,.55)'};
+                const _ttl = {display:'block',fontSize:_px(16),fontWeight:700,color:'#e4d8bf'};
+                const _sub = {display:'block',marginTop:2,fontSize:_px(12.5),color:'rgba(228,216,191,.55)'};
                 const _inSt = (n,m)=> (({EN:'{n} of {m} in the Studio',SK:'{n} z {m} v Štúdiu',DE:'{n} von {m} im Studio',FR:'{n} sur {m} dans le Studio',ES:'{n} de {m} en el Estudio',PT:'{n} de {m} no Estúdio',zh:'工作室中 {n} / {m}',zhTW:'工作室中 {n} / {m}',ja:'スタジオに {n} / {m}'})[lang]||'{n} of {m} in the Studio').replace('{n}',n).replace('{m}',m);
-                const _chev = (<span aria-hidden="true" style={{flex:'0 0 auto',color:'rgba(242,238,232,.35)',fontSize:22,lineHeight:1,marginLeft:2}}>›</span>);
+                const _chev = (<span aria-hidden="true" style={{flex:'0 0 auto',color:'rgba(228,216,191,.35)',fontSize:22,lineHeight:1,marginLeft:2}}>›</span>);
                 const _gate = (lv)=> (studioOn && !_stepAt(lv) ? {style:{opacity:.4}, onClickCapture:(e)=>{ e.preventDefault(); e.stopPropagation(); _stepSet(lv); }} : {});
                 const _cmpL = ['glass','satie','chopin','vine','gershwin','yiruma','bach','beethoven','debussy','rachmaninov','einaudi','hisaishi','mozart','schubert','tchaikovsky'];
                 const _tnOpt = [['pure',({EN:'Pure',SK:'Čisté',DE:'Pur',FR:'Pur',ES:'Puro',PT:'Puro',zh:'纯净',zhTW:'純淨',ja:'ピュア'})[lang]||'Pure','none'],['real',({EN:'Vivid',SK:'Živé',DE:'Lebendig',FR:'Vif',ES:'Vivo',PT:'Vivo',zh:'鲜活',zhTW:'鮮活',ja:'ビビッド'})[lang]||'Vivid','saturate(.7) brightness(1.05)'],['pastel',({EN:'Pastel',SK:'Pastel',DE:'Pastell',FR:'Pastel',ES:'Pastel',PT:'Pastel',zh:'柔和',zhTW:'柔和',ja:'パステル'})[lang]||'Pastel','saturate(.38) brightness(1.3)']];
@@ -26572,7 +26572,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                 const _tnCells = ['#e8212b','#f4c20d','#1f6fe0','#14a85a','#ff7a1a','#8a2be2','#00b8c8','#e0207a','#f4c20d','#1f6fe0','#e8212b','#14a85a','#8a2be2','#ff7a1a','#e0207a','#00b8c8'];   // Tone as a bit of a painting (his "1"): not a palette's disc
                 const _tnSoft = [0,1,0,1,0,0,1,0,1,0,1,0,0,1,0,1];
                 const _circ = (on)=>({position:'relative',width:44,height:44,borderRadius:'50%',boxShadow:on?'0 0 0 2px #07060c, 0 0 0 4px #d8b35a':'none'});
-                const _optL = (on)=>({fontSize:_px(12),fontWeight:on?600:500,color:on?'#e2bd5e':'rgba(242,238,232,.6)'});
+                const _optL = (on)=>({fontSize:_px(12),fontWeight:on?600:500,color:on?'#e2bd5e':'rgba(228,216,191,.6)'});
                 const _optB = {display:'flex',flexDirection:'column',alignItems:'center',gap:6,background:'none',border:0,padding:0,cursor:'pointer',fontFamily:'inherit',WebkitTapHighlightColor:'transparent'};
                 return (<div className="pf-setup-overview" style={{display:'flex',flexDirection:'column',marginTop:-14}}>
                   <button type="button" className="pf-setup-artists" onClick={()=>setSetupSub('art')} style={_rowS} {..._gate(2)}>
@@ -26610,7 +26610,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                   right below (palettes, tone), then the music side (composers), then Ensemble — which joins both. */}
               {setupSub==='art' && (<div className="pf-setup-artists" {...(studioOn && !_stepAt(2) ? {style:{position:'relative',opacity:.4}, onClickCapture:(e)=>{ e.preventDefault(); e.stopPropagation(); _stepSet(2); }} : {})}>
                 {_secHead(_icoS(_kBrush, 0, 'radial-gradient(circle at 35% 30%, rgba(205,178,255,.34), rgba(140,92,255,.2) 60%, #15111d)'), ts('setupArtistsTitle',({EN:'Inspired by',SK:'Inšpirované',DE:'Inspiriert von',FR:'Inspiré par',ES:'Inspirado por',PT:'Inspirado por',zh:'灵感来源',zhTW:'靈感來源',ja:'インスパイア'})[lang]||'Inspired by'), setupArtists.length+' / '+ALL_ARTIST_KEYS.length, ()=>setSetupArtists(ALL_ARTIST_KEYS.slice()), ()=>setSetupArtists([]))}
-                {proStatus==='free' && !tasteUsedRef.current && (<div style={{fontSize:_px(12.5),lineHeight:1.4,color:'rgba(242,238,232,.6)',marginBottom:12}}>{ts('tasteHint',({EN:'Tap your favourite locked \uD83D\uDD12 artist — it unlocks for you to try.',SK:'\u0164ukni na svojho ob\u013E\u00FAben\u00E9ho zamknut\u00E9ho \uD83D\uDD12 umelca \u2014 odomkne sa ti na vysk\u00FA\u0161anie.',DE:'Tippe deinen liebsten gesperrten \uD83D\uDD12 K\u00FCnstler an \u2014 er wird f\u00FCr dich freigeschaltet.',FR:'Touche ton artiste verrouill\u00E9 \uD83D\uDD12 pr\u00E9f\u00E9r\u00E9 \u2014 il se d\u00E9verrouille pour toi.',ES:'Toca tu artista bloqueado \uD83D\uDD12 favorito \u2014 se desbloquea para que lo pruebes.',PT:'Toca no teu artista bloqueado \uD83D\uDD12 favorito \u2014 desbloqueia para experimentares.',zh:'\u70B9\u4E00\u4E0B\u4F60\u6700\u559C\u6B22\u7684\u9501\u5B9A\uD83D\uDD12\u827A\u672F\u5BB6\u2014\u2014\u4F1A\u4E3A\u4F60\u89E3\u9501\u8BD5\u7528\u3002',zhTW:'\u9EDE\u4E00\u4E0B\u4F60\u6700\u559C\u6B61\u7684\u9396\u5B9A\uD83D\uDD12\u85DD\u8853\u5BB6\u2014\u2014\u6703\u70BA\u4F60\u89E3\u9396\u8A66\u7528\u3002',ja:'\u597D\u304D\u306A\u30ED\u30C3\u30AF\u3055\u308C\u305F\uD83D\uDD12\u30A2\u30FC\u30C6\u30A3\u30B9\u30C8\u3092\u30BF\u30C3\u30D7\u2014\u3042\u306A\u305F\u306E\u305F\u3081\u306B\u89E3\u9664\u3055\u308C\u307E\u3059\u3002'})[lang]||'Tap your favourite locked artist — it unlocks for you to try.')}</div>)}
+                {proStatus==='free' && !tasteUsedRef.current && (<div style={{fontSize:_px(12.5),lineHeight:1.4,color:'rgba(228,216,191,.6)',marginBottom:12}}>{ts('tasteHint',({EN:'Tap your favourite locked \uD83D\uDD12 artist — it unlocks for you to try.',SK:'\u0164ukni na svojho ob\u013E\u00FAben\u00E9ho zamknut\u00E9ho \uD83D\uDD12 umelca \u2014 odomkne sa ti na vysk\u00FA\u0161anie.',DE:'Tippe deinen liebsten gesperrten \uD83D\uDD12 K\u00FCnstler an \u2014 er wird f\u00FCr dich freigeschaltet.',FR:'Touche ton artiste verrouill\u00E9 \uD83D\uDD12 pr\u00E9f\u00E9r\u00E9 \u2014 il se d\u00E9verrouille pour toi.',ES:'Toca tu artista bloqueado \uD83D\uDD12 favorito \u2014 se desbloquea para que lo pruebes.',PT:'Toca no teu artista bloqueado \uD83D\uDD12 favorito \u2014 desbloqueia para experimentares.',zh:'\u70B9\u4E00\u4E0B\u4F60\u6700\u559C\u6B22\u7684\u9501\u5B9A\uD83D\uDD12\u827A\u672F\u5BB6\u2014\u2014\u4F1A\u4E3A\u4F60\u89E3\u9501\u8BD5\u7528\u3002',zhTW:'\u9EDE\u4E00\u4E0B\u4F60\u6700\u559C\u6B61\u7684\u9396\u5B9A\uD83D\uDD12\u85DD\u8853\u5BB6\u2014\u2014\u6703\u70BA\u4F60\u89E3\u9396\u8A66\u7528\u3002',ja:'\u597D\u304D\u306A\u30ED\u30C3\u30AF\u3055\u308C\u305F\uD83D\uDD12\u30A2\u30FC\u30C6\u30A3\u30B9\u30C8\u3092\u30BF\u30C3\u30D7\u2014\u3042\u306A\u305F\u306E\u305F\u3081\u306B\u89E3\u9664\u3055\u308C\u307E\u3059\u3002'})[lang]||'Tap your favourite locked artist — it unlocks for you to try.')}</div>)}
                 <div style={_faceGrid}>
                   {ALL_ARTIST_KEYS.map(k=>{
                     const on = setupArtists.includes(k);
@@ -26627,7 +26627,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                     // RafFel keeps only the ✦ star in its label — chip styling matches
                     // every other artist (the gold chip read as pre-selected).
                     const chipStyleOn = {background:'radial-gradient(circle at 35% 30%, rgba(205,178,255,.34), rgba(140,92,255,.2) 60%, #15111d)',border:'1px solid transparent',color:'#fff'};
-                    const chipStyleOff = {background:'rgba(255,255,255,.06)',border:'1px solid rgba(255,255,255,.1)',color:'rgba(242,238,232,.6)'};
+                    const chipStyleOff = {background:'rgba(255,255,255,.06)',border:'1px solid rgba(255,255,255,.1)',color:'rgba(228,216,191,.6)'};
                     return (
                     <button key={k} type="button" onClick={()=>{ if(locked){ setShowSetupModal(false); _lockTap(k); return; } toggleArt(k); }} aria-pressed={on} title={locked ? (ts('proArtist','Inspired by {artist} · Pro').replace('{artist}', _fullName)) : undefined} style={_faceBtn(on)}><span style={_faceWrap(on, locked)}>{_skinFace(k==='mosaicFamily' ? 'mosaic' : k)}{_faceBadges(on, locked, isDailyArtist(k))}</span><span style={_faceLbl(on)}>{_label}</span></button>
                     );
@@ -26641,7 +26641,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                   {ALL_PALETTE_KEYS.map(k=>{
                     const on = setupPalettes.includes(k);
                     return (
-                    <button key={k} type="button" onClick={()=>togglePal(k)} aria-pressed={on} style={{display:'flex',flexDirection:'column',alignItems:'center',gap:8,minWidth:0,background:'none',border:0,padding:'4px 0',cursor:'pointer',fontFamily:'inherit',fontSize:_px(12.5),fontWeight:600,color:on?'#f2eee8':'rgba(242,238,232,.62)',WebkitTapHighlightColor:'transparent'}}>
+                    <button key={k} type="button" onClick={()=>togglePal(k)} aria-pressed={on} style={{display:'flex',flexDirection:'column',alignItems:'center',gap:8,minWidth:0,background:'none',border:0,padding:'4px 0',cursor:'pointer',fontFamily:'inherit',fontSize:_px(12.5),fontWeight:600,color:on?'#e4d8bf':'rgba(228,216,191,.62)',WebkitTapHighlightColor:'transparent'}}>
                       <span style={{position:'relative',width:50,height:50,borderRadius:'50%',background:_palWheelBg(k),opacity:on?1:.45,filter:on?'none':'grayscale(1) brightness(.6)',boxShadow:'none',transition:'opacity .18s, box-shadow .18s'}}>
                         <span aria-hidden="true" style={{position:'absolute',inset:4,borderRadius:'50%',border:'3px solid #0e0b16'}}/>
                         {false && on && (<span aria-hidden="true" style={{position:'absolute',right:-5,bottom:-5,width:20,height:20,borderRadius:'50%',background:'linear-gradient(135deg,#f0d78a,#c9a84c)',color:'#1a1408',display:'flex',alignItems:'center',justifyContent:'center',fontSize:11,fontWeight:800}}>✓</span>)}
@@ -26692,7 +26692,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                   {['A','E','G'].map(v=>{ const on=fuPick.indexOf(v)>=0, th=fsThumbs[v]; return (
                     <button key={v} type="button" aria-pressed={on} disabled={!ensembleActive} onClick={()=>_toggleFuPick(v)} style={{display:'flex',flexDirection:'column',alignItems:'center',gap:6,background:'none',border:0,padding:0,cursor:ensembleActive?'pointer':'default',fontFamily:'inherit',WebkitTapHighlightColor:'transparent'}}>
                       <span style={{width:44,height:44,borderRadius:'50%',background:'#15121c'+(th ? ' url('+th+') center/cover no-repeat' : ''),boxShadow:on?'0 0 0 2px #07060c, 0 0 0 4px #d8b35a':'none',filter:on?'none':'grayscale(1) brightness(.6)'}}/>
-                      <span style={{fontSize:_px(12),fontWeight:on?600:500,color:on?'#e2bd5e':'rgba(242,238,232,.6)'}}>{_ensT(v==='A' ? 'fsTurns' : v==='E' ? 'fsNew' : 'fsGen')}</span>
+                      <span style={{fontSize:_px(12),fontWeight:on?600:500,color:on?'#e2bd5e':'rgba(228,216,191,.6)'}}>{_ensT(v==='A' ? 'fsTurns' : v==='E' ? 'fsNew' : 'fsGen')}</span>
                     </button>); })}
                 </div>
               </div>
@@ -26727,7 +26727,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
           My song opens the file picker straight away (no intermediate tile).
           Shown whenever Basic is active and the intro has cleared. */}
       {basicMode && !showIntro && !favView && (()=>{
-        const btn = {flex:1,display:'inline-flex',alignItems:'center',justifyContent:'center',gap:6,padding:'13px 8px',borderRadius:14,cursor:'pointer',fontFamily:'inherit',fontSize:(.72*effScale)+'rem',fontWeight:600,letterSpacing:'.02em',border:'1px solid rgba(242,238,232,.16)',background:'rgba(37,32,48,.92)',color:'rgba(232,228,220,.95)',whiteSpace:'nowrap',WebkitTapHighlightColor:'transparent'};
+        const btn = {flex:1,display:'inline-flex',alignItems:'center',justifyContent:'center',gap:6,padding:'13px 8px',borderRadius:14,cursor:'pointer',fontFamily:'inherit',fontSize:(.72*effScale)+'rem',fontWeight:600,letterSpacing:'.02em',border:'1px solid rgba(228,216,191,.16)',background:'rgba(37,32,48,.92)',color:'rgba(232,228,220,.95)',whiteSpace:'nowrap',WebkitTapHighlightColor:'transparent'};
         const primary = {...btn,background:'rgba(220,180,90,.95)',color:'#0b0b0f',border:'1px solid rgba(220,180,90,.95)'};
         // Secondary accent — "Use my song" is the main next-step once a painting
         // is done, so it reads louder than the quiet Save/Pause btn but quieter
@@ -26999,9 +26999,9 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
               <div style={{position:'fixed',inset:0,zIndex:100050,pointerEvents:'none'}}>
                 <div style={{position:'absolute',left:14,right:14,bottom:'calc(18px + env(safe-area-inset-bottom,0px))',pointerEvents:'auto',background:'linear-gradient(180deg,#171220,#0f0b16)',border:'1px solid rgba(201,168,76,.78)',borderRadius:18,padding:20,boxShadow:'0 20px 60px rgba(0,0,0,.6)',maxWidth:402,margin:'0 auto'}}>
                   <div style={{fontWeight:600,color:'#e8c96a',fontSize:(1.05*effScale)+'rem',marginBottom:6}}>{ts('tourWelcomeTitle','Vitaj v plnom Paintiane')}</div>
-                  <div style={{fontSize:(.84*effScale)+'rem',lineHeight:1.45,color:'rgba(242,238,232,.75)',marginBottom:16}}>{ts('tourWelcomeBody','Tvoja skladba je tu \u2014 teraz ju vie\u0161 vidie\u0165 24 sp\u00f4sobmi. Chcem ti r\u00fdchlo uk\u00e1za\u0165, ako?')}</div>
+                  <div style={{fontSize:(.84*effScale)+'rem',lineHeight:1.45,color:'rgba(228,216,191,.75)',marginBottom:16}}>{ts('tourWelcomeBody','Tvoja skladba je tu \u2014 teraz ju vie\u0161 vidie\u0165 24 sp\u00f4sobmi. Chcem ti r\u00fdchlo uk\u00e1za\u0165, ako?')}</div>
                   <div style={{display:'flex',gap:10}}>
-                    <button onClick={()=>endTour(false)} style={{flex:1,padding:12,borderRadius:11,fontSize:(.8*effScale)+'rem',fontWeight:600,cursor:'pointer',background:'transparent',border:'1px solid rgba(242,238,232,.2)',color:'rgba(242,238,232,.55)'}}>{ts('tourSkip','Presko\u010d\u00edm')}</button>
+                    <button onClick={()=>endTour(false)} style={{flex:1,padding:12,borderRadius:11,fontSize:(.8*effScale)+'rem',fontWeight:600,cursor:'pointer',background:'transparent',border:'1px solid rgba(228,216,191,.2)',color:'rgba(228,216,191,.55)'}}>{ts('tourSkip','Presko\u010d\u00edm')}</button>
                     <button onClick={startTour} style={{flex:1,padding:12,borderRadius:11,fontSize:(.8*effScale)+'rem',fontWeight:600,cursor:'pointer',background:'rgba(201,168,76,.16)',border:'1px solid rgba(201,168,76,.7)',color:'#e8c96a'}}>{ts('tourYes','\u00c1no, uk\u00e1\u017e mi \u2193')}</button>
                   </div>
                 </div>
@@ -27021,13 +27021,13 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
               <div style={{position:'fixed',left:14,right:14,...(_pin?{bottom:'calc(14px + env(safe-area-inset-bottom,0px))'}:below?{top:(r?(r.top+r.height+pad+14):120)+'px'}:{bottom:(window.innerHeight-(r?r.top:0)+pad+14)+'px'}),maxWidth:402,margin:'0 auto',background:'linear-gradient(180deg,#171220,#0f0b16)',border:'1px solid rgba(201,168,76,.78)',borderRadius:16,padding:'16px 18px',boxShadow:'0 16px 46px rgba(0,0,0,.6)'}}>
                 <div style={{fontSize:(.56*effScale)+'rem',letterSpacing:'.16em',textTransform:'uppercase',color:'rgba(201,168,76,.6)',marginBottom:5}}>{ts('tourStep','Krok')} {tourStep+1} / {TOUR.length}</div>
                 <div style={{fontSize:(.96*effScale)+'rem',color:'#e8c96a',fontWeight:600,marginBottom:5}}>{st.title}</div>
-                <div style={{fontSize:(.8*effScale)+'rem',lineHeight:1.4,color:'rgba(242,238,232,.75)',marginBottom:14}}>{pfIcons(st.body)}</div>
+                <div style={{fontSize:(.8*effScale)+'rem',lineHeight:1.4,color:'rgba(228,216,191,.75)',marginBottom:14}}>{pfIcons(st.body)}</div>
                 <div style={{display:'flex',alignItems:'center',justifyContent:'space-between'}}>
                   <div style={{display:'flex',gap:5}}>
-                    {TOUR.map((_,k)=>(<div key={k} style={{width:6,height:6,borderRadius:'50%',background:k===tourStep?'#c9a84c':'rgba(242,238,232,.25)'}} />))}
+                    {TOUR.map((_,k)=>(<div key={k} style={{width:6,height:6,borderRadius:'50%',background:k===tourStep?'#c9a84c':'rgba(228,216,191,.25)'}} />))}
                   </div>
                   <div style={{display:'flex',gap:8}}>
-                    <button onClick={()=>endTour(false)} style={{padding:'7px 15px',borderRadius:9,fontSize:(.72*effScale)+'rem',fontWeight:600,cursor:'pointer',background:'transparent',border:'none',color:'rgba(242,238,232,.4)'}}>{ts('tourSkipShort','Presko\u010di\u0165')}</button>
+                    <button onClick={()=>endTour(false)} style={{padding:'7px 15px',borderRadius:9,fontSize:(.72*effScale)+'rem',fontWeight:600,cursor:'pointer',background:'transparent',border:'none',color:'rgba(228,216,191,.4)'}}>{ts('tourSkipShort','Presko\u010di\u0165')}</button>
                     <button onClick={()=>goStep(tourStep+1)} style={{padding:'7px 15px',borderRadius:9,fontSize:(.72*effScale)+'rem',fontWeight:600,cursor:'pointer',background:'rgba(201,168,76,.16)',border:'1px solid rgba(201,168,76,.7)',color:'#e8c96a'}}>{tourStep===TOUR.length-1?ts('tourDone','Hotovo \u2713'):ts('tourNext','\u010ealej \u2192')}</button>
                   </div>
                 </div>
