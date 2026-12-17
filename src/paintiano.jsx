@@ -40273,6 +40273,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   // stays untouched; always false now.
   const [compositionName, setCompositionName] = useState('');
   const loopModeRef = useRef(false);
+  const loopSeamRef = useRef(false);   // Loop: the next round starts on the next beat and the last notes ring on into it, no cut (his word, 17 Dec 2026)
   const [varySource, setVarySource] = useState(null);
 
   const [originalImgUrl, setOriginalImgUrl] = useState(null);
@@ -42565,7 +42566,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     clearTimeout(kbTimer.current);
     if(pendingRef.current.length){pendingRef.current=[];setPending([]);}
     pressInfo.current={};
-    try{if(samplerOk.current&&samplerRef.current)samplerRef.current.releaseAll();}catch(_){}
+    if(!loopSeamRef.current){ try{if(samplerOk.current&&samplerRef.current)samplerRef.current.releaseAll();}catch(_){} } loopSeamRef.current=false;   // a Loop's next round: the last notes ring on
     try{if(audioElRef.current){audioElRef.current.pause();}}catch(_){}
     try{if(audioSourceRef.current){audioSourceRef.current.stop();audioSourceRef.current.disconnect();audioSourceRef.current=null;}}catch(_){}
     try{if(originalSourceRef.current){originalSourceRef.current.stop();originalSourceRef.current.disconnect();originalSourceRef.current=null;}}catch(_){}
@@ -46852,10 +46853,12 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       const _gapTo=(k)=>{ const hasT=info||chords[k-1].recorded||useRecorded; const raw=hasT?Math.max(0,(chords[k].startMs||0)-(chords[k-1].startMs||0)):350; return useRecorded?Math.min(raw,1500):raw; };
       const _finish=()=>{
         const last=chords[chords.length-1];
-        const tail=Math.round((last?.n?.reduce((mx,nn)=>Math.max(mx,nn.durMs||0),0)||500)/playbackSpeedRef.current)+300;
+        const _lp=loopModeRef.current && !composedModeRef.current;
+        // Loop: the next round comes on the next beat (the piece's last gap), not after the last notes have died away + 300 ms (the cut he heard, 17 Dec 2026)
+        const tail=_lp ? Math.max(0, Math.round((chords.length>1 ? _gapTo(chords.length-1) : 500)/playbackSpeedRef.current)-AHEAD) : Math.round((last?.n?.reduce((mx,nn)=>Math.max(mx,nn.durMs||0),0)||500)/playbackSpeedRef.current)+300;
         timers.current.push(setTimeout(()=>{
           if(aiRecordingRef.current){ setAiRecording(false); setAiSealed(true); }
-          if(loopModeRef.current && !composedModeRef.current){ resumeFromRef.current=0; startPlay(); }
+          if(loopModeRef.current && !composedModeRef.current){ resumeFromRef.current=0; loopSeamRef.current=true; startPlay(); setTimeout(()=>{ loopSeamRef.current=false; }, 2500); }
           else{
             try{if(audioElRef.current)audioElRef.current.pause();}catch(_){}
             try{if(audioSourceRef.current){audioSourceRef.current.stop();audioSourceRef.current=null;}}catch(_){}
@@ -50525,7 +50528,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       if(evts.length){ setMidiBlob(new Blob([encodeMidi(evts, varySource.tempo||100)],{type:'audio/midi'})); setMidiName(String(varySource.title||'Paintiano').replace(/[^\w\s]/g,'').replace(/\s+/g,'_')+'_var.mid'); }
     }catch(_){}
     setVaryFlash(true);setTimeout(()=>setVaryFlash(false),350);
-    resumeFromRef.current=0; setTimeout(()=>{ startPlayRef.current?.(); }, 60); void wasPlaying;   // stopped or ended: it plays the Variation too
+    stTrayKeepRef.current=Date.now();   // the panel stays open: key after key until he closes it (his word, 17 Dec 2026)
+    resumeFromRef.current=0; setTimeout(()=>{ stTrayKeepRef.current=Date.now(); startPlayRef.current?.(); }, 60); void wasPlaying;   // stopped or ended: it plays the Variation too
   };
 
   // the caption under a folded look panel (and on top in the studio): palette · the painters / composers · ✦
