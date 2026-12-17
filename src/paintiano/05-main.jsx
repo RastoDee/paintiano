@@ -2973,6 +2973,9 @@ const _pfBubClr = (sel) => { try { document.querySelectorAll(sel).forEach(b=>{ _
 // Earthy controls (his pick 1, 17 Dec 2026: "zemité všade" — the controls stop shouting, the painting carries the colour): a control's
 // two colours become a dark disc with a soft tint of them, as the instruments already were. Paintings, palettes and pictures keep their colours.
 const _pfRgb = (c) => { c=String(c||'').trim(); const h=c.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i); if(h){ let x=h[1]; if(x.length===3) x=x.split('').map(v=>v+v).join(''); return [0,2,4].map(i=>parseInt(x.substr(i,2),16)).join(','); } const m=c.match(/\d+(\.\d+)?/g); return m ? m.slice(0,3).join(',') : '128,128,128'; };
+const _PF_MOOD_HUE = {furious:0,angry:4,enraged:2,aggressive:8,fierce:10,epic:16,passionate:350,love:338,romantic:332,tender:346,devoted:326,warm:24,nostalgic:30,wistful:34,hopeful:40,joyful:46,happy:50,summery:44,radiant:52,calm:200,serene:186,relaxed:170,peaceful:176,quiet:196,dreamy:272,ethereal:262,mystical:282,mysterious:258,magical:290,sad:220,melancholic:228,lonely:232,gloomy:236,tense:12,anxious:300,excited:310,euphoric:316,playful:96,funny:84,fresh:140,triumphant:42,heroic:20,majestic:48,spooky:278,terrifying:356,stormy:214};
+const _pfMoodHue = (m)=>{ if(_PF_MOOD_HUE[m]!=null) return _PF_MOOD_HUE[m]; let h=7; for(const c of String(m)) h=(h*31+c.charCodeAt(0))%360; return h; };
+const _pfMoodBg = (m)=>{ const h=_pfMoodHue(m); return 'radial-gradient(circle at 35% 30%, hsla('+h+',58%,52%,.42), hsla('+h+',58%,40%,.22) 60%, #15111d)'; };   // a mood as an earthy disc, the app's own controls (his pick A, 17 Dec 2026): Morph and How do you feel? alike
 const _pfEarth = (g) => { const cs=String(g||'').match(/#[0-9a-f]{3,8}|rgba?\x28[^\x29]*\x29/gi)||[]; const a=cs[0]||'#888', b=cs[cs.length-1]||a; return 'radial-gradient(circle at 35% 30%, rgba('+_pfRgb(a)+',.34), rgba('+_pfRgb(b)+',.2) 60%, #15111d)'; };
 const _pfBubGeo = () => { const m=document.querySelector('.pf-st-meta.pf-st-tt'), r=m && m.getBoundingClientRect(), H=window.innerHeight, W=window.innerWidth; return {cy:((r && r.top>80) ? r.top : H-110)-14, cx:W/2, k:Math.min(1, W/390)}; };
 // the guard zone round the painters' and palettes' arcs (his word, 17 Dec 2026: turning the arc must not throw you out): a finger there turns or misses, never closes
@@ -4163,6 +4166,14 @@ const STUDIO_SHEET_CSS = `
 .pf-sm-t{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:0;height:76px;padding:0 3px;border-radius:16px;border:1px solid rgba(228,216,191,.1);background:rgba(255,255,255,.04);font-family:inherit;color:#e4d8bf;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s}
 .pf-sm-t>i{font-style:normal;font-size:27px;line-height:1}
 .pf-sm-md.all{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pf-md-g{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));row-gap:12px;column-gap:2px;align-content:start;padding:4px 0 10px}.pf-sm-md:has(.pf-md-d){grid-template-columns:repeat(4,minmax(0,1fr));row-gap:12px;column-gap:4px}.pf-sm-md.all:has(.pf-md-d){grid-template-columns:repeat(4,minmax(0,1fr))}
+.pf-md-d{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;padding:3px 0 0;border:0;background:none;font-family:inherit;color:rgba(228,216,191,.85);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pf-md-d>i{position:relative;flex:none;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:21px;line-height:1;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.18)}
+.pf-md-d>span{max-width:100%;font-size:calc(min(var(--pf-read-scale,1),1.15) * 10.5px);font-weight:600;line-height:1.15;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pf-md-d.on>i{outline:2px solid #e8c36a;outline-offset:2px}.pf-md-d.on>span{color:#f3d58a}
+.pf-md-d>i>b{position:absolute;top:-4px;right:-4px;width:17px;height:17px;border-radius:50%;background:#e8c36a;color:#1a1408;font-size:10px;font-weight:800;line-height:17px;text-align:center}
+.pf-md-d.d>i{background:none;border:1.5px dashed rgba(228,216,191,.3);box-shadow:none}.pf-md-d.pf-sm-all>i{color:#f0d78a}
+.pf-md-lab,.pf-st-mood .pf-sm-lab{margin:4px 2px 6px;font-size:calc(var(--pf-read-scale,1) * 10px);font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(228,216,191,.5)}   /* Morph and How do you feel?: moods as the app's own discs (his pick A, 17 Dec 2026) */
 .pf-sm-t{container-type:inline-size}
 .pf-sm-t>span{--fs:calc(min(var(--pf-read-scale,1),1.15) * 12px);max-width:100%;font-size:var(--fs);font-weight:600;line-height:1.1;text-align:center;text-wrap:balance;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
 @supports (width:1cqw){.pf-sm-t>span{font-size:max(9.5px,min(var(--fs),calc((100cqw - 1px) / (var(--n,1) * .58))))}}
@@ -25526,10 +25537,10 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                   </div>)}
                   {!_q && (<div className="pf-sm-lab">{_stT(_words.length>0 ? 'mPick' : 'mMoods')}</div>)}
                   <div className={'pf-sm-md'+((_q || stMoodAll) ? ' all' : '')} style={(_q || stMoodAll) ? {maxHeight:(stMoodAll && !_q)?'min(46dvh, 380px)':'min(30dvh, 250px)',overflowY:'auto',flexShrink:1} : undefined}>
-                    {!_q && (<button type="button" className="pf-sm-t d" onClick={_rnd}><i aria-hidden="true">🎲</i><span style={_wn(_stT('rnd'))}>{_stT('rnd')}</span></button>)}
-                    {!_q && stMoodAll && (<button type="button" className="pf-sm-t d pf-sm-all" onClick={()=>setStMoodAll(false)}><i aria-hidden="true">‹</i><span style={_wn(_stT('mLess'))}>{_stT('mLess')}</span></button>)}
-                    {_pre.map(m=>{ const on=(m===currentMood && !imgMoodThumb); return (<button key={m} type="button" className="pf-sm-t" aria-pressed={on} onClick={()=>submitFree(m)} style={_tile(_hue(m), on)}><i aria-hidden="true">{MOOD_EMOJI[m]||'✦'}</i><span style={_wn(_names[m]||m)}>{_sent(_names[m]||m)}</span></button>); })}
-                    {!_q && !stMoodAll && (<button type="button" className="pf-sm-t d pf-sm-all" onClick={()=>setStMoodAll(true)}><i aria-hidden="true">✨</i><span style={_wn(_stT('mAll'))}>{String(_stT('mAll')).replace('{n}', MOODS.length)}</span></button>)}
+                    {!_q && (<button type="button" className="pf-md-d d" onClick={_rnd}><i aria-hidden="true">🎲</i><span>{_stT('rnd')}</span></button>)}
+                    {!_q && stMoodAll && (<button type="button" className="pf-md-d d pf-sm-all" onClick={()=>setStMoodAll(false)}><i aria-hidden="true">‹</i><span>{_stT('mLess')}</span></button>)}
+                    {_pre.map(m=>{ const on=(m===currentMood && !imgMoodThumb); return (<button key={m} type="button" className={'pf-md-d'+(on?' on':'')} aria-pressed={on} onClick={()=>submitFree(m)}><i aria-hidden="true" style={{background:_pfMoodBg(m)}}>{MOOD_EMOJI[m]||'✦'}</i><span>{_sent(_names[m]||m)}</span></button>); })}
+                    {!_q && !stMoodAll && (<button type="button" className="pf-md-d d pf-sm-all" onClick={()=>setStMoodAll(true)}><i aria-hidden="true">✨</i><span>{String(_stT('mAll')).replace('{n}', MOODS.length)}</span></button>)}
                   </div>
                 </>);
               })()}
@@ -25640,15 +25651,14 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
             {studioOn && (()=>{ const _mh=String(_stT('h_morph')||'').split(' — ');
               return (
               <div style={{display:'flex',alignItems:'center',gap:12,marginBottom:16}}>
-                <span aria-hidden="true" style={{flexShrink:0,width:44,height:44,borderRadius:'50%',display:'flex',alignItems:'center',justifyContent:'center',background:'radial-gradient(circle at 35% 30%, rgba(139,92,246,.34), rgba(236,72,153,.2) 60%, #15111d)',color:'#fff',boxShadow:'0 6px 18px rgba(200,90,255,.35)'}}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9"><circle cx="9" cy="12" r="5.5"/><circle cx="15" cy="12" r="5.5"/></svg></span>
-                <div style={{flex:1,minWidth:0}}>
-                  <div style={{display:'flex',alignItems:'center',gap:8,fontSize:(18*effScale)+'px',fontWeight:800,color:'#fff',lineHeight:1.2}}>
+                <div style={{flex:1,minWidth:0,textAlign:'center'}}>   {/* his pick A (17 Dec 2026): the title in the middle, Shuffle left, ✕ right */}
+                  <div style={{display:'flex',alignItems:'center',justifyContent:'center',gap:8,fontSize:(17*effScale)+'px',fontWeight:700,color:'#e4d8bf',lineHeight:1.2}}>
                     <span>{_mh[0]}</span>
                     {(morphPoolLoading || morphPoolSource==='ai') && (<span style={{fontSize:(11*effScale)+'px',fontWeight:700,padding:'3px 8px',borderRadius:999,background:'radial-gradient(circle at 35% 30%, rgba(139,92,246,.34), rgba(236,72,153,.2) 60%, #15111d)',color:'#fff',opacity:morphPoolLoading?.6:1}}>{morphPoolLoading?'✦ …':'✦ AI'}</span>)}
                   </div>
-                  {_mh[1] && (<div style={{fontSize:(13*effScale)+'px',color:'rgba(228,216,191,.55)',marginTop:2,lineHeight:1.3}}>{_sent(_mh[1])}</div>)}
+                  {_mh[1] && (<div style={{fontSize:(12*effScale)+'px',color:'rgba(228,216,191,.55)',marginTop:3,lineHeight:1.3}}>{_sent(_mh[1])}</div>)}
                 </div>
-                <button type="button" aria-label="shuffle" onClick={()=>{setMorphPool([...morphSel, ...makeMorphPool(currentMood, morphSel)]);setMorphPoolSource('offline');setMorphPoolLoading(false);}} style={{flexShrink:0,width:40,height:40,borderRadius:'50%',display:'flex',alignItems:'center',justifyContent:'center',padding:0,background:'rgba(255,255,255,.07)',border:'1px solid rgba(255,255,255,.1)',color:'#e4d8bf',cursor:'pointer',fontFamily:'inherit'}}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button>
+                <button type="button" aria-label="shuffle" onClick={()=>{setMorphPool([...morphSel, ...makeMorphPool(currentMood, morphSel)]);setMorphPoolSource('offline');setMorphPoolLoading(false);}} style={{order:-1,flexShrink:0,width:40,height:40,borderRadius:'50%',display:'flex',alignItems:'center',justifyContent:'center',padding:0,background:'rgba(255,255,255,.07)',border:'1px solid rgba(255,255,255,.1)',color:'#e4d8bf',cursor:'pointer',fontFamily:'inherit'}}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button>
                 <button type="button" aria-label={_sent(t('cancel'))} onClick={()=>{setShowMorphMenu(false);setMorphSel([]);}} style={{flexShrink:0,width:40,height:40,borderRadius:'50%',display:'flex',alignItems:'center',justifyContent:'center',padding:0,background:'rgba(255,255,255,.07)',border:'1px solid rgba(255,255,255,.1)',color:'#e4d8bf',cursor:'pointer',fontFamily:'inherit'}}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
               </div>); })()}
             {!studioOn && (<div style={{textAlign:'center',marginBottom:4,letterSpacing:0,color:PF.cream,fontSize:(.78*effScale)+'rem',fontWeight:500}}>{_sent(t('morphTitle').replace('{mood}',(t('moodNames')||{})[currentMood]||currentMood||''))}</div>)}
@@ -25660,11 +25670,11 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                 const _on=!!m, _start=i===0;
                 return (
                 <div key={i} style={{display:'flex',alignItems:'flex-start'}}>
-                  {i>0 && (<span aria-hidden="true" style={{marginTop:14,width:16,textAlign:'center',fontSize:(14*effScale)+'px',color:_on?'rgba(236,180,255,.9)':'rgba(228,216,191,.22)'}}>→</span>)}
+                  {i>0 && (<span aria-hidden="true" style={{marginTop:14,width:16,textAlign:'center',fontSize:(14*effScale)+'px',color:_on?'rgba(232,195,106,.85)':'rgba(228,216,191,.22)'}}>→</span>)}
                   <button type="button" disabled={_start||!_on} onClick={()=>{ if(_start||!_on) return; const _nx=morphSel.filter(x=>x!==m); setMorphSel(_nx); _morphApply(_nx, false); }} style={{display:'flex',flexDirection:'column',alignItems:'center',gap:6,width:64,padding:0,background:'none',border:'none',fontFamily:'inherit',color:'#fff',cursor:(!_start&&_on)?'pointer':'default'}}>
-                    <span style={{position:'relative',width:46,height:46,boxSizing:'border-box',borderRadius:'50%',display:'flex',alignItems:'center',justifyContent:'center',fontSize:22,background:_start?'rgba(255,255,255,.06)':_on?'radial-gradient(circle at 35% 30%, rgba(139,92,246,.34), rgba(236,72,153,.2) 60%, #15111d)':'transparent',border:_start?'2px solid #e2c477':_on?'none':'1.5px dashed rgba(228,216,191,.25)',boxShadow:(_on&&!_start)?'0 6px 18px rgba(200,90,255,.35)':'none',transition:'background .2s'}}>
+                    <span style={{position:'relative',width:46,height:46,boxSizing:'border-box',borderRadius:'50%',display:'flex',alignItems:'center',justifyContent:'center',fontSize:22,background:_on?_pfMoodBg(m):'transparent',border:_on?'none':'1.5px dashed rgba(228,216,191,.3)',outline:_start?'2px solid #e8c36a':'none',outlineOffset:2,boxShadow:_on?'inset 0 0 0 1.5px rgba(255,255,255,.18)':'none',transition:'background .2s'}}>
                       {_on ? (MOOD_EMOJI[m]||'✦') : (<span style={{color:'rgba(228,216,191,.35)',fontSize:18,lineHeight:1}}>+</span>)}
-                      {(!_start && _on) && (<b style={{position:'absolute',top:-3,right:-3,width:18,height:18,borderRadius:'50%',background:'#fff',color:'#7c3aed',fontSize:11,lineHeight:'18px',textAlign:'center'}}>{i}</b>)}
+                      {(!_start && _on) && (<b style={{position:'absolute',top:-4,right:-4,width:17,height:17,borderRadius:'50%',background:'#e8c36a',color:'#1a1408',fontSize:10,fontWeight:800,lineHeight:'17px',textAlign:'center'}}>{i}</b>)}
                     </span>
                     <span style={{maxWidth:64,fontSize:(11*effScale)+'px',lineHeight:1.2,color:_start?'#e2c477':'rgba(228,216,191,.85)',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap',visibility:_on?'visible':'hidden'}}>{_on ? _sent((t('moodNames')||{})[m]||m) : '·'}</span>
                   </button>
@@ -25676,7 +25686,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
               {[(t('moodNames')||{})[currentMood]||currentMood, ...morphSel.map(m=>(t('moodNames')||{})[m]||m)].join(' → ')}
             </div>
             )}
-            <div style={{display:studioOn?'flex':'grid',flexWrap:'wrap',alignContent:'flex-start',gridTemplateColumns:'repeat(3,1fr)',gap:studioOn?8:6,maxHeight:'46vh',overflowY:'auto',...(studioOn?{padding:'4px 8px 10px',margin:'-4px -8px 0'}:{paddingRight:2})}}>
+            {studioOn && (<div className="pf-md-lab">{_stT('mMoods')}</div>)}
+            <div className={studioOn ? 'pf-md-g' : undefined} style={studioOn ? {maxHeight:'46vh',overflowY:'auto'} : {display:'grid',alignContent:'flex-start',gridTemplateColumns:'repeat(3,1fr)',gap:6,maxHeight:'46vh',overflowY:'auto',paddingRight:2}}>
               {morphPool.map(m=>{
                 const selIdx = morphSel.indexOf(m);
                 const isSel = selIdx>=0;
@@ -25691,10 +25702,10 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                     if(prev.length>=3) return prev;          // cap at 3
                     return [...prev, m];                     // add to end of chain
                   });
-                }} style={studioOn ? {display:'inline-flex',alignItems:'center',gap:7,padding:isSel?'8px 14px 8px 8px':'9px 14px 9px 12px',borderRadius:999,border:'1px solid '+(isSel?'transparent':'rgba(255,255,255,.1)'),background:isSel?'radial-gradient(circle at 35% 30%, rgba(139,92,246,.34), rgba(236,72,153,.2) 60%, #15111d)':'rgba(255,255,255,.06)',color:'#fff',fontFamily:'inherit',fontSize:(14*effScale)+'px',fontWeight:isSel?700:500,lineHeight:1.2,whiteSpace:'nowrap',cursor:full?'default':'pointer',opacity:full?.35:1,boxShadow:isSel?'0 4px 14px rgba(200,90,255,.3)':'none',transition:'opacity .18s'} : {position:'relative',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',gap:4,padding:'10px 4px',background:isSel?'rgba(220,150,255,.22)':'rgba(220,150,255,.06)',color:isSel?'#fff':(full?'rgba(220,180,255,.3)':PF.cream),border:'1px solid '+(isSel?'rgba(220,150,255,.8)':'rgba(220,150,255,.25)'),borderRadius:12,cursor:full?'default':'pointer',fontFamily:'inherit',opacity:full?.5:1,transition:'all .18s'}}>
+                }} className={studioOn ? 'pf-md-d'+(isSel?' on':'') : undefined} aria-pressed={studioOn ? isSel : undefined} style={studioOn ? {opacity:full?.35:1} : {position:'relative',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',gap:4,padding:'10px 4px',background:isSel?'rgba(220,150,255,.22)':'rgba(220,150,255,.06)',color:isSel?'#fff':(full?'rgba(220,180,255,.3)':PF.cream),border:'1px solid '+(isSel?'rgba(220,150,255,.8)':'rgba(220,150,255,.25)'),borderRadius:12,cursor:full?'default':'pointer',fontFamily:'inherit',opacity:full?.5:1,transition:'all .18s'}}>
                   {studioOn ? (<>
-                    {isSel && (<b style={{display:'inline-block',width:20,height:20,borderRadius:'50%',background:'#fff',color:'#7c3aed',fontSize:(11*effScale)+'px',lineHeight:'20px',textAlign:'center',flexShrink:0}}>{selIdx+1}</b>)}
-                    {MOOD_EMOJI[m]||'✦'} {_sent((t('moodNames')||{})[m]||m)}
+                    <i aria-hidden="true" style={{background:_pfMoodBg(m)}}>{MOOD_EMOJI[m]||'✦'}{isSel && (<b>{selIdx+1}</b>)}</i>
+                    <span>{_sent((t('moodNames')||{})[m]||m)}</span>
                   </>) : (<>
                   {isSel && <span style={{position:'absolute',top:3,right:4,fontSize:(.5*effScale)+'rem',fontWeight:700,color:'#e9c8ff'}}>{selIdx+1}</span>}
                   <span style={{fontSize:'1.1rem',lineHeight:1}}>{MOOD_EMOJI[m]||'✦'}</span>
