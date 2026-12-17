@@ -311,3 +311,4 @@ Superseded rules are left out. When he decides something new, change the line he
 - 17 Dec 2026 (his pick 1): Pro, ↑ on a ✦ fusion keeps its painters — the first ↑ a new fusion of the same cast, then new colours; never a new painter, also after Fusion was on before ✦. Free unchanged (colours only).
 - Free: after a ✦ fusion that stayed, picking another piece and switching its ✦ off returns the first painter alone.
 - The test helpers should move from the PC archive into `tests/` (with Poistky), so every chat has them.
+- 17 Dec 2026 (his pick): the first tap on Clear only asks once more at the bin; "Clear all unfinished" lives at the bottom of Mine (two taps). Compose: the synth and Rhodes voices start ≥80 ms ahead (live keys were silent / popped on an iPhone in their own sound). Mic Stop is a clear warm red.
