@@ -307,5 +307,7 @@ Superseded rules are left out. When he decides something new, change the line he
 - PostHog: it was not checked on live data that `pf_internal` events are really left out; the insights and dashboards
   made before 6 Dec 2026 do not have the internal-traffic filter switched on (his yes is needed to change them).
 - The old "✦'s painters one by one" tour (`sigTourRef`) can no longer be reached. Removing it needs his yes.
+- 17 Dec 2026 (his words, bubbles): labels lean away from the next disc; the mode that plays (Music / Picture) has a fine gold ring inside its icon; Sound arc = 3 + 3 with a gap in the middle, the playing instrument just left of it, no tick (also no tick in the panel); Cancel in a picker opened from a bubble goes back to that arc; swipes work with any arc open (on the Painters / Palette arc a sideways move turns it); Fusion guests sit in the middle with the gold; a tap may wander 10 px; painter names on the painting keep one size (as with four, also two and Solo); with an arc open they sit above it.
+- 17 Dec 2026 (his pick 1): Pro, ↑ on a ✦ fusion keeps its painters — the first ↑ a new fusion of the same cast, then new colours; never a new painter, also after Fusion was on before ✦. Free unchanged (colours only).
 - Free: after a ✦ fusion that stayed, picking another piece and switching its ✦ off returns the first painter alone.
 - The test helpers should move from the PC archive into `tests/` (with Poistky), so every chat has them.
