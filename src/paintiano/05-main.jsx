@@ -18552,7 +18552,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   // Painter (his C2 mockup, exactly): Signature · Solo · Fusion on a small arc, the painters on the big arc over them; a finger along the arc turns it
   // as on the Platter (the painters glide along it, the one at the end fades) — a tap still picks, a hold still does what it did
   const bubWhoOffRef = useRef(null);
-  useEffect(()=>{ if(stBub!=='who'){ bubWhoOffRef.current=null; return; } let raf=0, dead=false; const STEP=34, R=205, A0=206, A1=334;
+  useEffect(()=>{ if(stBub!=='who'){ bubWhoOffRef.current=null; return; } let raf=0, dead=false; const STEP=24, R=205, A0=222, A1=318;   // five on the arc, neat, none over another (his word, 17 Dec)
     const _pts=()=>{ const tr=trayRef.current; return tr ? [...tr.querySelectorAll('.pf-art-grid > *')] : []; };
     const _clamp=(o,n)=>Math.min(270, Math.max(270-(n-1)*STEP, o));
     const place=()=>{ if(dead) return; const tr=trayRef.current, pts=_pts(); if(!tr || !pts.length){ raf=requestAnimationFrame(place); return; }
