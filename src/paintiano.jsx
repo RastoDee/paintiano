@@ -36223,7 +36223,7 @@ html body .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid{--d
 .pf-bub-b>span{font-size:calc(var(--pf-read-scale,1) * 11px);font-weight:600;line-height:1.15;text-align:center;text-shadow:0 0 4px #000,0 1px 2px #000;max-width:78px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pf-bub-b.on>i{outline:2.5px solid #e8c36a;outline-offset:2px}.pf-bub-b.on>span{color:#f3d58a}
 .pf-bub-b:disabled{opacity:.4;cursor:default}
-.pf-bub-b .sw{width:26px;height:26px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff}.pf-bub-b .sw svg{width:16px;height:16px}
+.pf-bub-b .sw{width:100%;height:100%;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.22)}.pf-bub-b .sw svg{width:22px;height:22px}
 .pf-bub-b .pal{width:72%;height:72%;border-radius:50%;background:conic-gradient(#ff4d4d,#ffb03a,#ffe34d,#5ee07a,#3ad0ff,#4d6bff,#b05cff,#ff4dc4,#ff4d4d);-webkit-mask:radial-gradient(circle,transparent 0 30%,#000 31%);mask:radial-gradient(circle,transparent 0 30%,#000 31%)}
 .pf-bub-b .dots{display:flex;gap:4px}.pf-bub-b .dots i{width:4.5px;height:4.5px;border-radius:50%;background:#f2eee8}
 .pf-bub-b.face>i>i{position:absolute;inset:0;border-radius:50%;overflow:hidden;display:block}.pf-bub-b.face .pf-sk-face{position:absolute;inset:0;width:100%!important;height:100%!important;border-radius:50%!important;border:0!important;background-size:cover!important;background-position:center!important;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:#fff}
