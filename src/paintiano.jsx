@@ -27400,6 +27400,542 @@ async function _fetchSampleDataUrl(url){
 
 
 // ─────────────────────────────────────────────────────────────────────────────
+
+// "What Paintiano can do" — the tour in the menu (17 Dec 2026). h/s: the landing's own texts for its screens 1–8 (s shortened where
+// the stories show less), ck/q/cp: its concept, title/sub: the menu row, pro: the button into the paywall, askQ/ask: the mood typed on the AI story.
+const PF_TOUR_TX = {
+ "EN": {
+  "h": [
+   [
+    "Every song has its own painting.",
+    "What’s yours?"
+   ],
+   [
+    "One song.",
+    "24 painters."
+   ],
+   [
+    "Fuse painters.",
+    "A new one is born."
+   ],
+   [
+    "Play a photo",
+    "like music."
+   ],
+   [
+    "Play the keys.",
+    "Watch it paint."
+   ],
+   [
+    "Name a mood.",
+    "AI composes the music."
+   ],
+   [
+    "Give it a picture.",
+    "AI composes its music."
+   ],
+   [
+    "Share it.",
+    "It paints itself."
+   ],
+   [
+    "Hang a song",
+    "on your wall."
+   ]
+  ],
+  "s": [
+   "Play the music and watch it paint. Every song has its ✦ Signature, the same for everyone.",
+   "Tap a painter. Same notes, a new painting.",
+   "Up to four painters on one canvas.",
+   "Upload a photo or a painting and one of 15 composers plays it. In a Jam session, up to four at once.",
+   "Play your own tune or sing into the mic. Every note has its colour.",
+   "Write how you feel, in any language, slang too. The AI composes a piece in exactly that mood and Paintiano paints it.",
+   "A photo or a painting: the AI reads its mood, composes a piece for it and Paintiano paints it.",
+   "A 9:16 video that paints itself to the music, for TikTok, Reels and Stories. Or send a link that opens exactly your painting.",
+   "A3 print with the song’s name and its colours, with no watermark in Pro."
+  ],
+  "ck": "The concept",
+  "q": "“Music always had colour. We just forgot.”",
+  "cp": "Neighbours in harmony are neighbours in colour — so a chord you can hear is a harmony you can see.",
+  "title": "What Paintiano can do",
+  "sub": "a tour of everything the app can do",
+  "pro": "Unlock Pro",
+  "askQ": "How do you feel?",
+  "ask": "a rainy evening in Tokyo"
+ },
+ "SK": {
+  "h": [
+   [
+    "Každá pieseň má svoj obraz.",
+    "Aký má tá tvoja?"
+   ],
+   [
+    "Jedna pieseň.",
+    "24 maliarov."
+   ],
+   [
+    "Spoj maliarov.",
+    "Vznikne nový."
+   ],
+   [
+    "Zahraj si fotku",
+    "ako hudbu."
+   ],
+   [
+    "Hraj na klávesy.",
+    "Pozeraj, ako maľuje."
+   ],
+   [
+    "Napíš náladu.",
+    "AI zloží hudbu."
+   ],
+   [
+    "Daj obrázok.",
+    "AI zloží jeho hudbu."
+   ],
+   [
+    "Zdieľaj.",
+    "Namaľuje sa sama."
+   ],
+   [
+    "Zaves si pieseň",
+    "na stenu."
+   ]
+  ],
+  "s": [
+   "Pusti hudbu a pozeraj, ako sa maľuje. Každá pieseň má svoju ✦ Signatúru, rovnakú pre každého.",
+   "Ťukni na maliara. Tie isté noty, nový obraz.",
+   "Až štyria maliari na jednom obraze.",
+   "Nahraj fotku alebo obraz a zahrá ho jeden z 15 skladateľov. V Jam session až štyria naraz.",
+   "Zahraj vlastnú melódiu alebo spievaj do mikrofónu. Každý tón má svoju farbu.",
+   "Napíš, ako sa cítiš, v hocijakom jazyku, aj v slangu. AI zloží skladbu presne v tej nálade a Paintiano ju namaľuje.",
+   "Fotka alebo obraz: AI prečíta jeho náladu, zloží k nemu skladbu a Paintiano ju namaľuje.",
+   "Video 9:16, ktoré sa maľuje do hudby, na TikTok, Reels aj Stories. Alebo pošli odkaz, ktorý otvorí presne tvoju maľbu.",
+   "Tlač A3 s názvom skladby a jej farbami, s Pro bez vodoznaku."
+  ],
+  "ck": "Koncept",
+  "q": "„Hudba mala vždy farbu. Len sme zabudli.“",
+  "cp": "Susedia v harmónii sú susedmi vo farbe — takže akord, ktorý počuješ, je harmónia, ktorú vidíš.",
+  "title": "Čo Paintiano vie",
+  "sub": "prehliadka všetkého, čo appka dokáže",
+  "pro": "Odomknúť Pro",
+  "askQ": "Ako sa cítiš?",
+  "ask": "dažďivý večer v Tokiu"
+ },
+ "DE": {
+  "h": [
+   [
+    "Jedes Lied hat sein eigenes Bild.",
+    "Welches hat deins?"
+   ],
+   [
+    "Ein Lied.",
+    "24 Maler."
+   ],
+   [
+    "Verbinde Maler.",
+    "Ein neuer entsteht."
+   ],
+   [
+    "Spiel ein Foto",
+    "als Musik."
+   ],
+   [
+    "Spiel auf den Tasten.",
+    "Sieh zu, wie es malt."
+   ],
+   [
+    "Schreib eine Stimmung.",
+    "Die KI komponiert."
+   ],
+   [
+    "Gib ihr ein Bild.",
+    "Die KI komponiert seine Musik."
+   ],
+   [
+    "Teile es.",
+    "Es malt sich selbst."
+   ],
+   [
+    "Häng dir ein Lied",
+    "an die Wand."
+   ]
+  ],
+  "s": [
+   "Spiel die Musik ab und sieh zu, wie es malt. Jedes Lied hat seine ✦ Signatur, für alle dieselbe.",
+   "Tipp auf einen Maler. Dieselben Noten, ein neues Bild.",
+   "Bis zu vier Maler auf einer Leinwand.",
+   "Lade ein Foto oder Bild hoch, und einer von 15 Komponisten spielt es. In der Jam session bis zu vier zugleich.",
+   "Spiel deine eigene Melodie oder sing ins Mikrofon. Jeder Ton hat seine Farbe.",
+   "Schreib, wie du dich fühlst, in jeder Sprache, auch im Slang. Die KI komponiert ein Stück genau in dieser Stimmung, und Paintiano malt es.",
+   "Ein Foto oder ein Gemälde: Die KI liest seine Stimmung, komponiert ein Stück dazu, und Paintiano malt es.",
+   "Ein 9:16-Video, das sich zur Musik malt, für TikTok, Reels und Stories. Oder schick einen Link, der genau dein Bild öffnet.",
+   "A3-Druck mit dem Namen des Stücks und seinen Farben, mit Pro ohne Wasserzeichen."
+  ],
+  "ck": "Das Konzept",
+  "q": "„Musik hatte schon immer Farbe. Wir haben es nur vergessen.“",
+  "cp": "Nachbarn in der Harmonie sind Nachbarn in der Farbe — ein Akkord, den du hörst, ist eine Harmonie, die du siehst.",
+  "title": "Was Paintiano kann",
+  "sub": "eine Tour durch alles, was die App kann",
+  "pro": "Pro freischalten",
+  "askQ": "Wie fühlst du dich?",
+  "ask": "ein verregneter Abend in Tokio"
+ },
+ "FR": {
+  "h": [
+   [
+    "Chaque chanson a sa propre peinture.",
+    "Quelle est la tienne ?"
+   ],
+   [
+    "Une chanson.",
+    "24 peintres."
+   ],
+   [
+    "Fusionne des peintres.",
+    "Un nouveau naît."
+   ],
+   [
+    "Joue une photo",
+    "comme une musique."
+   ],
+   [
+    "Joue au clavier.",
+    "Regarde-le peindre."
+   ],
+   [
+    "Écris une humeur.",
+    "L’IA compose la musique."
+   ],
+   [
+    "Donne-lui une image.",
+    "L’IA compose sa musique."
+   ],
+   [
+    "Partage-la.",
+    "Elle se peint toute seule."
+   ],
+   [
+    "Accroche une chanson",
+    "au mur."
+   ]
+  ],
+  "s": [
+   "Lance la musique et regarde la peinture naître. Chaque chanson a sa ✦ Signature, la même pour tout le monde.",
+   "Touche un peintre. Les mêmes notes, un nouveau tableau.",
+   "Jusqu’à quatre peintres sur une toile.",
+   "Ajoute une photo ou un tableau : l’un des 15 compositeurs le joue. En Jam session, jusqu’à quatre à la fois.",
+   "Joue ta propre mélodie ou chante dans le micro. Chaque note a sa couleur.",
+   "Écris ce que tu ressens, dans n’importe quelle langue, même en argot. L’IA compose un morceau exactement dans cette humeur et Paintiano le peint.",
+   "Une photo ou un tableau : l’IA lit son humeur, compose un morceau pour lui et Paintiano le peint.",
+   "Une vidéo 9:16 qui se peint en musique, pour TikTok, Reels et Stories. Ou envoie un lien qui ouvre exactement ta peinture.",
+   "Impression A3 avec le nom du morceau et ses couleurs, sans filigrane avec Pro."
+  ],
+  "ck": "Le concept",
+  "q": "« La musique a toujours eu des couleurs. Nous l'avions simplement oublié. »",
+  "cp": "Voisines en harmonie, voisines en couleur — un accord que tu entends est une harmonie que tu vois.",
+  "title": "Ce que Paintiano sait faire",
+  "sub": "la visite de tout ce que fait l’app",
+  "pro": "Débloquer Pro",
+  "askQ": "Comment tu te sens ?",
+  "ask": "un soir de pluie à Tokyo"
+ },
+ "ES": {
+  "h": [
+   [
+    "Cada canción tiene su propia pintura.",
+    "¿Cuál es la tuya?"
+   ],
+   [
+    "Una canción.",
+    "24 pintores."
+   ],
+   [
+    "Une pintores.",
+    "Nace uno nuevo."
+   ],
+   [
+    "Toca una foto",
+    "como música."
+   ],
+   [
+    "Toca el teclado.",
+    "Mira cómo pinta."
+   ],
+   [
+    "Escribe un estado de ánimo.",
+    "La IA compone la música."
+   ],
+   [
+    "Dale una imagen.",
+    "La IA compone su música."
+   ],
+   [
+    "Compártela.",
+    "Se pinta sola."
+   ],
+   [
+    "Cuelga una canción",
+    "en la pared."
+   ]
+  ],
+  "s": [
+   "Pon la música y mira cómo se pinta. Cada canción tiene su ✦ Firma, la misma para todos.",
+   "Toca un pintor. Las mismas notas, un cuadro nuevo.",
+   "Hasta cuatro pintores en un lienzo.",
+   "Sube una foto o un cuadro y uno de 15 compositores lo toca. En una Jam session, hasta cuatro a la vez.",
+   "Toca tu propia melodía o canta al micrófono. Cada nota tiene su color.",
+   "Escribe cómo te sientes, en cualquier idioma, también en jerga. La IA compone una pieza justo en ese estado de ánimo y Paintiano la pinta.",
+   "Una foto o un cuadro: la IA lee su ambiente, compone una pieza para él y Paintiano la pinta.",
+   "Un vídeo 9:16 que se pinta con la música, para TikTok, Reels y Stories. O envía un enlace que abre exactamente tu pintura.",
+   "Impresión A3 con el nombre de la pieza y sus colores, sin marca de agua con Pro."
+  ],
+  "ck": "El concepto",
+  "q": "«La música siempre tuvo color. Solo lo olvidamos.»",
+  "cp": "Vecinas en armonía, vecinas en color — un acorde que oyes es una armonía que ves.",
+  "title": "Lo que Paintiano sabe hacer",
+  "sub": "un recorrido por todo lo que hace la app",
+  "pro": "Desbloquear Pro",
+  "askQ": "¿Cómo te sientes?",
+  "ask": "una tarde lluviosa en Tokio"
+ },
+ "PT": {
+  "h": [
+   [
+    "Cada música tem a sua própria pintura.",
+    "Qual é a tua?"
+   ],
+   [
+    "Uma música.",
+    "24 pintores."
+   ],
+   [
+    "Junta pintores.",
+    "Nasce um novo."
+   ],
+   [
+    "Toca uma foto",
+    "como música."
+   ],
+   [
+    "Toca no teclado.",
+    "Vê como pinta."
+   ],
+   [
+    "Escreve um estado de espírito.",
+    "A IA compõe a música."
+   ],
+   [
+    "Dá-lhe uma imagem.",
+    "A IA compõe a sua música."
+   ],
+   [
+    "Partilha.",
+    "Pinta-se sozinha."
+   ],
+   [
+    "Pendura uma música",
+    "na parede."
+   ]
+  ],
+  "s": [
+   "Liga a música e vê como se pinta. Cada música tem a sua ✦ Assinatura, a mesma para toda a gente.",
+   "Toca num pintor. As mesmas notas, uma pintura nova.",
+   "Até quatro pintores numa tela.",
+   "Carrega uma foto ou uma pintura e um de 15 compositores toca-a. Numa Jam session, até quatro ao mesmo tempo.",
+   "Toca a tua própria melodia ou canta para o microfone. Cada nota tem a sua cor.",
+   "Escreve como te sentes, em qualquer língua, até em calão. A IA compõe uma peça exatamente nesse estado de espírito e o Paintiano pinta-a.",
+   "Uma foto ou uma pintura: a IA lê o seu ambiente, compõe uma peça para ela e o Paintiano pinta-a.",
+   "Um vídeo 9:16 que se pinta ao som da música, para TikTok, Reels e Stories. Ou envia uma ligação que abre exatamente a tua pintura.",
+   "Impressão A3 com o nome da peça e as suas cores, sem marca d'água com o Pro."
+  ],
+  "ck": "O conceito",
+  "q": "«A música sempre teve cor. Só nos esquecemos.»",
+  "cp": "Vizinhas em harmonia, vizinhas em cor — um acorde que ouves é uma harmonia que vês.",
+  "title": "O que o Paintiano faz",
+  "sub": "uma visita a tudo o que a app faz",
+  "pro": "Desbloquear o Pro",
+  "askQ": "Como te sentes?",
+  "ask": "uma noite de chuva em Tóquio"
+ },
+ "zh": {
+  "h": [
+   [
+    "每首歌都有自己的画。",
+    "你的歌是哪一幅？"
+   ],
+   [
+    "一首歌，",
+    "24 位画家。"
+   ],
+   [
+    "融合画家，",
+    "诞生新的画家。"
+   ],
+   [
+    "把照片",
+    "弹成音乐。"
+   ],
+   [
+    "弹琴键，",
+    "看它作画。"
+   ],
+   [
+    "写下一种心情，",
+    "AI 为你作曲。"
+   ],
+   [
+    "给它一张图，",
+    "AI 为它作曲。"
+   ],
+   [
+    "分享出去，",
+    "它会自己画出来。"
+   ],
+   [
+    "把一首歌",
+    "挂上墙。"
+   ]
+  ],
+  "s": [
+   "播放音乐，看它一笔笔画出来。每首歌都有自己的 ✦ 签名，对每个人都一样。",
+   "点一位画家。同样的音符，一幅新画。",
+   "一张画布上最多四位画家。",
+   "上传照片或画作，15 位作曲家中的一位来演奏它。在 Jam session 里最多四位一起。",
+   "弹你自己的旋律，或对着麦克风唱。每个音都有自己的颜色。",
+   "用任何语言写下你的感受，俚语也行。AI 会按这个心情作一首曲子，Paintiano 再把它画出来。",
+   "照片或画作都行：AI 读出它的情绪，为它作一首曲子，Paintiano 再把它画出来。",
+   "9:16 视频随音乐画出来，适合 TikTok、Reels 和 Stories。或者发一个链接，打开的正是你的这幅画。",
+   "A3 打印，附曲名和它的颜色，Pro 无水印。"
+  ],
+  "ck": "概念",
+  "q": "“音乐一直都有颜色。只是我们忘了。”",
+  "cp": "和声上的邻居，也是颜色上的邻居——你听到的和弦，就是你看到的和谐。",
+  "title": "Paintiano 能做什么",
+  "sub": "带你看遍这个应用能做的一切",
+  "pro": "解锁 Pro",
+  "askQ": "你现在感觉如何？",
+  "ask": "东京的雨夜"
+ },
+ "zhTW": {
+  "h": [
+   [
+    "每首歌都有自己的畫。",
+    "你的歌是哪一幅？"
+   ],
+   [
+    "一首歌，",
+    "24 位畫家。"
+   ],
+   [
+    "融合畫家，",
+    "誕生新的畫家。"
+   ],
+   [
+    "把照片",
+    "彈成音樂。"
+   ],
+   [
+    "彈琴鍵，",
+    "看它作畫。"
+   ],
+   [
+    "寫下一種心情，",
+    "AI 為你作曲。"
+   ],
+   [
+    "給它一張圖，",
+    "AI 為它作曲。"
+   ],
+   [
+    "分享出去，",
+    "它會自己畫出來。"
+   ],
+   [
+    "把一首歌",
+    "掛上牆。"
+   ]
+  ],
+  "s": [
+   "播放音樂，看它一筆筆畫出來。每首歌都有自己的 ✦ 簽名，對每個人都一樣。",
+   "點一位畫家。同樣的音符，一幅新畫。",
+   "一張畫布上最多四位畫家。",
+   "上傳照片或畫作，15 位作曲家中的一位來演奏它。在 Jam session 裡最多四位一起。",
+   "彈你自己的旋律，或對著麥克風唱。每個音都有自己的顏色。",
+   "用任何語言寫下你的感受，俚語也行。AI 會按這個心情作一首曲子，Paintiano 再把它畫出來。",
+   "照片或畫作都行：AI 讀出它的情緒，為它作一首曲子，Paintiano 再把它畫出來。",
+   "9:16 影片隨音樂畫出來，適合 TikTok、Reels 和 Stories。或者傳一個連結，打開的正是你的這幅畫。",
+   "A3 列印，附曲名和它的顏色，Pro 無浮水印。"
+  ],
+  "ck": "概念",
+  "q": "「音樂一直都有顏色。只是我們忘了。」",
+  "cp": "和聲上的鄰居，也是顏色上的鄰居——你聽到的和弦，就是你看到的和諧。",
+  "title": "Paintiano 能做什麼",
+  "sub": "帶你看遍這個 App 能做的一切",
+  "pro": "解鎖 Pro",
+  "askQ": "你現在感覺如何？",
+  "ask": "東京的雨夜"
+ },
+ "ja": {
+  "h": [
+   [
+    "どの曲にも、その曲だけの絵がある。",
+    "あなたの曲は？"
+   ],
+   [
+    "一曲に、",
+    "24人の画家。"
+   ],
+   [
+    "画家を融合。",
+    "新しい画家が生まれる。"
+   ],
+   [
+    "写真を",
+    "音楽として奏でる。"
+   ],
+   [
+    "鍵盤を弾けば、",
+    "絵が描かれる。"
+   ],
+   [
+    "気分を書けば、",
+    "AIが作曲する。"
+   ],
+   [
+    "画像を渡せば、",
+    "AIがその音楽を作る。"
+   ],
+   [
+    "シェアすれば、",
+    "ひとりでに描かれる。"
+   ],
+   [
+    "曲を",
+    "壁に飾ろう。"
+   ]
+  ],
+  "s": [
+   "音楽を再生して、描かれていく様子を見てください。どの曲にも ✦ 署名があり、誰にとっても同じ一枚です。",
+   "画家をタップ。同じ音符から、新しい絵。",
+   "1枚のキャンバスに最大4人の画家。",
+   "写真や絵をアップすると、15人の作曲家のひとりが演奏します。Jam sessionなら最大4人で。",
+   "自分のメロディを弾いても、マイクに向かって歌っても。どの音にも色があります。",
+   "今の気分を、どんな言語でも、スラングでも書いてください。AIがその気分どおりの曲を作り、Paintianoが描きます。",
+   "写真でも絵でも。AIがその雰囲気を読み取って曲を作り、Paintianoが描きます。",
+   "音楽に合わせて描かれる9:16の動画を、TikTok・Reels・ストーリーに。リンクを送れば、あなたの絵そのものが開きます。",
+   "曲名と色を添えたA3印刷。"
+  ],
+  "ck": "コンセプト",
+  "q": "「音楽には、ずっと色があった。私たちが忘れていただけ。」",
+  "cp": "ハーモニーで隣り合う音は、色でも隣り合う——耳で聴く和音は、目で見る調和なのです。",
+  "title": "Paintianoでできること",
+  "sub": "アプリでできることをひと通り紹介",
+  "pro": "Proを解放",
+  "askQ": "今の気分は？",
+  "ask": "雨の東京の夜"
+ }
+};
 // §5  BUILT-IN SONG DATA (SONG_LIBRARY / MOODS)
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -28355,7 +28891,7 @@ const GUIDE_I18N = {
     st_sound:{t:`Sound`, b:`Tap the title ✦ → Vibe, the bottom row. The same painting, another sound: pick an instrument and fine-tune it with one finger.`, m:`[[icon:♪]] Instrument — Piano, Rhodes (a real electric piano), Analog (a classic analog synth), Organ B3 (an electric organ with a rotating speaker), Organ (a real pipe organ) or Vibraphone (a real one too). ◆ [[icon:🔒]] Pro — Organ B3, Organ, Vibraphone and fine-tuning the sound are in Pro. ◆ [[icon:✥]] Drag the dot — Hold the instrument and the surface opens under it; hold it again and it closes. Left: lo-fi, like an old tape. Right: brighter. Up: a bigger room, up to a cathedral. Down: dry. ◆ [[icon:◎]] Hold the dot — The rings grow and so does the echo. After the most it starts again from none. Let go when you like it. ◆ [[icon:↺]] Its own sound — With the surface open, tap the gold instrument again. Closed, a tap keeps your sound. The piano’s own sound is the piano as it always played. ◆ [[icon:✓]] Everywhere — The sound stays for all of Paintiano, video and audio too, until you change it. ◆ [[icon:◯]] Full screen — The Sound bubble: six instruments on an arc.`},
     st_share:{t:`♥ and sharing`, b:`Double tap and the painting is in ♥. Share it as a video or a Story.`, m:`[[hero:share:head..save]] ◆ [[crop:share#i_clip~round]] Clip 15 s — Share stops the piece. The clip takes 15 seconds from there, with an end card. ◆ [[crop:share#i_story~round]] Story — A 9:16 picture, with the title and who painted it. ◆ [[crop:share#i_sp]] Together — Send the painting to a friend. They add their painter and you get one painting from both. With a picture they add their composer. ◆ [[crop:share#i_link~round]] Link — Opens exactly this painting. Only with a built-in piece. ◆ [[crop:share#i_save~round]] Save — Story, Web and Print A3. ◆ [[gi:hold]] Hold a button — It shows what it does. ◆ [[icon:©]] Watermark — Save has it in Free, Pro removes it. Story and video carry only a small footer with the title. ◆ § With a picture ◆ [[icon:♪]] Story + sound · Audio · Score — The picture with its music, a recording (with the original picture too), MusicXML. ◆ [[icon:●]] No recording yet — It plays once from the start and records; stop it any time. Rename it before ↓ Save. ◆ § Mine ◆ [[crop:panel#bottom]] My Music · My Images — Save your file or picture with their icon in the panel (tap the title ✦). Free has 1 place each, Pro 5. ◆ [[gi:hold]] Delete — In Mine hold a tile or tap Edit. Clear all: tap twice, Undo brings it back. ◆ [[gi:carry]] Battle — While a round runs, hold the painting and carry it onto the Battle tab.`},
     battle:{t:`Battle`, b:`Your painting against everyone's. Two paintings, a double tap, no names — the better one wins.`, m:`[[crop:studio#tabs]] Where — While a round runs, Battle sits on top next to For You and Studio. No round, no tab. ◆ [[gi:carry]] Send yours — In the Studio hold the painting and carry it onto the Battle tab. Any music counts: your piece, Compose, Mic. ◆ [[n:5]] At most 5 a round — Undo right after sending takes it back; later you swap it in Battle. ◆ [[icon:•]] The gold dot — By the Battle tab: the painting on screen already competes. ◆ [[icon:⧉]] Taken — Someone sent the very same painting before you? Change the painter, variant or palette. ◆ § Vote ◆ [[g:tap]] Tap — Switches between the two paintings. ◆ [[g:dtap]] Double tap — Your vote. Then you see how many % voted like you. ◆ [[g:up]] Up — The next pair. ◆ [[g:down]] Down — Back; a vote can be changed. ◆ [[g:pinch]] Two fingers — Just the paintings. Names only on the leaderboard. ◆ § The round ◆ [[icon:🏆]] Leaderboard — By the share of battles won. The top 20 go to the final, where the board goes dark until the winner is revealed. ◆ [[icon:★]] Hall of Fame — Every winner stays there. ◆ [[icon:◎]] Your round — Your numbers and a title: Judge, Talent scout, Rebel, Voice of the people or Marathoner. ◆ [[icon:@]] Sign in once — A nickname and a password, no e-mail. Only the nickname is public; your guest votes stay. The nickname is for good. ◆ [[icon:⚖]] Fair play — No voting for yourself, not even with another nickname. Something off? Hold the painting → report or block. ◆ [[icon:🔇]] Silence — Battle plays no music. Your painting in the Studio pauses and plays on when you return. ◆ [[icon:⚙]] Not your thing? — Settings → Battle: switch it off and the tab is gone. Back on any time.`},
-    st_menu:{t:`Menu`, b:`Tap Paintiano ⌄ at the top of For You while a painting plays.`, m:`[[hero:menu:tiles..legal]] ◆ [[crop:menu@31,682,34,34~round]] Settings — Painters, composers, palettes, the colour tone, Ensemble and Battle. ◆ [[crop:menu@31,623,34,34~round]] Language — Nine languages. ◆ [[icon:📄]] At the bottom — Reset (start over), Terms, Privacy, Refunds.`},
+    st_menu:{t:`Menu`, b:`Tap Paintiano ⌄ at the top of For You while a painting plays.`, m:`[[hero:menu:tiles..legal]] ◆ [[crop:menu@31,682,34,34~round]] Settings — Painters, composers, palettes, the colour tone, Ensemble and Battle. ◆ [[crop:menu@31,564,34,34~round]] Language — Nine languages. ◆ [[crop:menu@31,623,34,34~round]] What Paintiano can do — Everything the app can do, as short stories. Tap right = next, left = back, hold = pause. ◆ [[icon:📄]] At the bottom — Reset (start over), Terms, Privacy, Refunds.`},
     overview:{t:`Music ⇄ painting`, b:`One colour wheel, both ways: music becomes a painting, a picture becomes music.`, m:`[[crop:panelM#song]] Music → painting — A mood, piano, voice, MIDI, MP3 or sheet music. The canvas fills as it plays. ◆ [[crop:panelI#picture]] Picture → music — Played by Scan or a composer. ◆ [[icon:=]] Always the same — Same piece, same painting. ↑ = another painter. ◆ [[icon:⬇]] Take both home — Save the painting, record the music.`},
     appmodes:{t:`Studio and Atelier`, b:`Free paints in the Studio. Pro chooses the Studio or the Atelier — Lite or Advanced.`, m:`[[crop:studio@0,0,390,844~tall]] Studio — The painting full screen, gestures. On a computer in the middle, shaped like a phone. ◆ [[icon:↔]] Phone sideways — The painting on the left, Vibe stays open on the right. ◆ [[icon:▦]] Atelier — Every tool in sight, with Pro: Lite or Advanced. ◆ [[icon:◧]] Advanced — Mood, Compose, Mic, Music, Image, five palettes, every painter. ◆ [[icon:↻]] Lite — Paints by itself: the piece as Mosaic, then ✦ Signature and painters through ↻ Surprise me. ◆ [[icon:⇄]] The switch — Pro: Settings → View. Lite / Advanced with the chip next to the menu. ◆ [[gi:up]] Lite full screen — ↑ a new surprise, tap the controls, hold: who painted it.`},
     daily:{t:`Artist of the day`, b:`24 painters and 15 composers. Nine are always yours — and every day one more painter and one more composer.`, m:`[[badge:✦ TODAY]] Where — ✦ today by the name in the painters' or composers' row. A tap on it says who it is today. ◆ [[icon:☾]] Midnight — The pair changes at midnight and that day it is the same for everyone in the world. ◆ [[icon:▣]] In full — They come with every variant, not as a sample. ◆ [[icon:⚡]] All of them, always — That is Paintiano Pro.`},
@@ -28395,7 +28931,7 @@ const GUIDE_I18N = {
     st_sound:{t:`Zvuk`, b:`Ťuk na názov ✦ → Vibe, spodný rad. Tá istá maľba, iný zvuk: vyber nástroj a jedným prstom ho dolaď.`, m:`[[icon:♪]] Nástroj — Klavír, Rhodes (skutočné elektrické piano), Analog (klasický analógový syntetizátor), Organ B3 (elektrický organ s rotačným reproduktorom), Organ (skutočný píšťalový organ) alebo Vibrafón (tiež skutočný). ◆ [[icon:🔒]] Pro — Organ B3, Organ, Vibrafón a doladenie zvuku sú v Pro. ◆ [[icon:✥]] Ťahaj bod — Podrž nástroj a pod ním sa otvorí plocha; znova podrž a zavrie sa. Doľava: lo-fi, ako stará kazeta. Doprava: jasnejší. Hore: väčší priestor, až katedrála. Dole: suchý zvuk. ◆ [[icon:◎]] Podrž bod — Krúžky rastú a s nimi ozvena. Po maxime začne znova od nuly. Pusti, keď sa ti páči. ◆ [[icon:↺]] Pôvodný zvuk — Pri otvorenej ploche znova ťukni na zlatý nástroj. Keď je zavretá, ťuk tvoj zvuk nechá. Pôvodný klavír hrá presne ako doteraz. ◆ [[icon:✓]] Všade — Zvuk ostáva v celom Paintiane, aj vo videu a v audiu, kým ho nezmeníš. ◆ [[icon:◯]] Na celom displeji — Bublina Zvuk: šesť nástrojov na oblúku.`},
     st_share:{t:`♥ a zdieľanie`, b:`Dvakrát ťukni a maľba je v ♥. Zdieľaj ju ako video alebo Story.`, m:`[[hero:share:head..save]] ◆ [[crop:share#i_clip~round]] Klip 15 s — Zdieľať skladbu zastaví. Klip ide 15 sekúnd odtiaľ, so záverečnou kartou. ◆ [[crop:share#i_story~round]] Story — Obrázok 9:16, s názvom a kto ho namaľoval. ◆ [[crop:share#i_sp]] Spolu — Pošli maľbu kamošovi. Pridá svojho maliara a vznikne jedna maľba od oboch. Pri obrázku pridá skladateľa. ◆ [[crop:share#i_link~round]] Odkaz — Otvorí presne túto maľbu. Len pri vstavanej skladbe. ◆ [[crop:share#i_save~round]] Uložiť — Story, Web a Tlač A3. ◆ [[gi:hold]] Podrž tlačidlo — Ukáže, čo robí. ◆ [[icon:©]] Vodoznak — Uložiť ho vo Free má, Pro ho odstráni. Story a video nesú len malú pätku s názvom. ◆ § Pri obrázku ◆ [[icon:♪]] Story + zvuk · Audio · Noty — Obrázok s jeho hudbou, nahrávka (aj s pôvodným obrázkom), MusicXML. ◆ [[icon:●]] Bez nahrávky — Raz sa zahrá od začiatku a nahrá; zastavíš ju kedykoľvek. Pred ↓ Uložiť ho premenuješ. ◆ § Moje ◆ [[crop:panel#bottom]] Moja hudba · Moje obrazy — Tvoj súbor či obrázok uložíš ich ikonou v paneli (ťuk na názov ✦). Free má po 1 mieste, Pro 5. ◆ [[gi:hold]] Zmazať — V Moje podrž dlaždicu alebo ťukni Upraviť. Vymazať všetko: dvakrát ťuk, Späť to vráti. ◆ [[gi:carry]] Battle — Kým beží kolo, podrž maľbu a nes ju na kartu Battle.`},
     battle:{t:`Battle`, b:`Tvoja maľba proti všetkým. Dve maľby, dvojťuk, žiadne mená — vyhrá tá lepšia.`, m:`[[crop:studio#tabs]] Kde — Kým beží kolo, Battle je hore vedľa Pre teba a Štúdia. Žiadne kolo, žiadna karta. ◆ [[gi:carry]] Pošli svoju — V Štúdiu podrž maľbu a nes ju na kartu Battle. Platí akákoľvek hudba: tvoja skladba, Komponovať, Mikro. ◆ [[n:5]] Najviac 5 v kole — Vrátiť hneď po poslaní ju vezme späť; neskôr ju vymeníš v Battle. ◆ [[icon:•]] Zlatá bodka — Pri karte Battle: maľba na obrazovke už súťaží. ◆ [[icon:⧉]] Obsadené — Rovnakú maľbu už poslal niekto pred tebou? Zmeň maliara, variant alebo paletu. ◆ § Hlasuj ◆ [[g:tap]] Ťuk — Prepne medzi dvoma maľbami. ◆ [[g:dtap]] Dvakrát ťuk — Hlas. Potom uvidíš, koľko % volilo ako ty. ◆ [[g:up]] Hore — Ďalšia dvojica. ◆ [[g:down]] Dole — Späť; hlas sa dá zmeniť. ◆ [[g:pinch]] Dva prsty — Len maľby. Mená sú len v rebríčku. ◆ § Kolo ◆ [[icon:🏆]] Rebríček — Podľa podielu vyhratých battlov. Top 20 ide do finále, rebríček zhasne až do odhalenia víťaza. ◆ [[icon:★]] Sieň slávy — Každý víťaz tam ostane. ◆ [[icon:◎]] Tvoje kolo — Tvoje čísla a titul: Porotca, Lovec talentov, Rebel, Hlas ľudu alebo Maratónec. ◆ [[icon:@]] Prihlás sa raz — Prezývka a heslo, žiadny e-mail. Verejná je len prezývka; hlasy hosťa ti ostanú. Prezývka je navždy. ◆ [[icon:⚖]] Fér hra — Za seba hlasovať nejde, ani cez ďalšiu prezývku. Niečo mimo? Podrž maľbu → nahlás alebo zablokuj. ◆ [[icon:🔇]] Ticho — Battle nehrá hudbu. Tvoja maľba v Štúdiu sa pozastaví a pri návrate hrá ďalej. ◆ [[icon:⚙]] Nie je to pre teba? — Nastavenia → Battle: vypni a karta zmizne. Zapneš kedykoľvek.`},
-    st_menu:{t:`Menu`, b:`Ťukni na Paintiano ⌄ hore v Pre teba, keď maľba hrá.`, m:`[[hero:menu:tiles..legal]] ◆ [[crop:menu@31,682,34,34~round]] Nastavenia — Maliari, skladatelia, palety, tón farieb, Ensemble a Battle. ◆ [[crop:menu@31,623,34,34~round]] Jazyk — Deväť jazykov. ◆ [[icon:📄]] Dole — Reset (začneš odznova), Podmienky, Súkromie, Vrátenie platby.`},
+    st_menu:{t:`Menu`, b:`Ťukni na Paintiano ⌄ hore v Pre teba, keď maľba hrá.`, m:`[[hero:menu:tiles..legal]] ◆ [[crop:menu@31,682,34,34~round]] Nastavenia — Maliari, skladatelia, palety, tón farieb, Ensemble a Battle. ◆ [[crop:menu@31,564,34,34~round]] Jazyk — Deväť jazykov. ◆ [[crop:menu@31,623,34,34~round]] Čo Paintiano vie — Všetko, čo appka vie, v krátkych príbehoch. Ťuk vpravo = ďalej, vľavo = späť, podrž = pauza. ◆ [[icon:📄]] Dole — Reset (začneš odznova), Podmienky, Súkromie, Vrátenie platby.`},
     overview:{t:`Hudba ⇄ maľba`, b:`To isté farebné koleso, oboma smermi: z hudby maľba, z obrázka hudba.`, m:`[[crop:panelM#song]] Hudba → maľba — Nálada, klavír, spev, MIDI, MP3 či noty. Plátno sa plní, ako hrá. ◆ [[crop:panelI#picture]] Obrázok → hudba — Zahrá ho Sken alebo skladateľ. ◆ [[icon:=]] Vždy rovnako — Tá istá skladba, tá istá maľba. ↑ = iný maliar. ◆ [[icon:⬇]] Odnes si oboje — Maľbu ulož, hudbu nahraj.`},
     appmodes:{t:`Štúdio a Ateliér`, b:`Free maľuje v Štúdiu. Pro si vyberie Štúdio alebo Ateliér — Lite či Rozšírený.`, m:`[[crop:studio@0,0,390,844~tall]] Štúdio — Maľba na celú obrazovku, ovládanie gestami. Na počítači v strede, v tvare telefónu. ◆ [[icon:↔]] Telefón na šírku — Maľba vľavo, Vibe ostáva otvorený vpravo. ◆ [[icon:▦]] Ateliér — Všetko náradie na očiach, s Pro: Lite alebo Rozšírený. ◆ [[icon:◧]] Rozšírený — Nálada, Komponovať, Mikro, Hudba, Obraz, päť paliet, každý maliar. ◆ [[icon:↻]] Lite — Maľuje sám: skladba ako Mozaika, potom ✦ Signatúra a maliari cez ↻ Prekvap ma. ◆ [[icon:⇄]] Prepínač — Pro: Nastavenia → Zobrazenie. Lite / Rozšírený čipom vedľa menu. ◆ [[gi:up]] Lite na celej obrazovke — ↑ nové prekvapenie, ťuk ovládanie, podrž: kto maľoval.`},
     daily:{t:`Umelec dňa`, b:`24 maliarov a 15 skladateľov. Deväť máš vždy — a každý deň pribudne jeden maliar a jeden skladateľ.`, m:`[[badge:✦ DNES]] Kde — ✦ dnes pri mene v rade maliarov či skladateľov. Ťuk naň povie, kto je dnes. ◆ [[icon:☾]] Polnoc — Pár sa mení o polnoci a v ten deň je rovnaký pre všetkých na svete. ◆ [[icon:▣]] Celí — Prídu so všetkými variantmi, nie ako ukážka. ◆ [[icon:⚡]] Všetci, vždy — To je Paintiano Pro.`},
@@ -28435,7 +28971,7 @@ const GUIDE_I18N = {
     st_sound:{t:`Klang`, b:`Titel ✦ antippen → Vibe, die unterste Reihe. Dasselbe Bild, ein anderer Klang: wähle ein Instrument und stimme es mit einem Finger ab.`, m:`[[icon:♪]] Instrument — Klavier, Rhodes (ein echtes E-Piano), Analog (ein klassischer Analog-Synth), Orgel B3 (eine elektrische Orgel mit rotierendem Lautsprecher), Orgel (eine echte Pfeifenorgel) oder Vibrafon (auch echt). ◆ [[icon:🔒]] Pro — Orgel B3, Orgel, Vibrafon und das Abstimmen des Klangs sind in Pro. ◆ [[icon:✥]] Punkt ziehen — Halte das Instrument, darunter öffnet sich die Fläche; nochmal halten und sie schließt sich. Links: Lo-fi, wie eine alte Kassette. Rechts: heller. Oben: ein größerer Raum, bis zur Kathedrale. Unten: trocken. ◆ [[icon:◎]] Punkt halten — Die Ringe wachsen und mit ihnen das Echo. Nach dem Maximum beginnt es wieder bei null. Lass los, wenn es dir gefällt. ◆ [[icon:↺]] Eigener Klang — Bei offener Fläche tippe nochmal auf das goldene Instrument. Ist sie zu, bleibt dein Klang. Das Klavier klingt dann genau wie bisher. ◆ [[icon:✓]] Überall — Der Klang gilt für ganz Paintiano, auch für Video und Audio, bis du ihn änderst. ◆ [[icon:◯]] Vollbild — Die Blase Klang: sechs Instrumente auf einem Bogen.`},
     st_share:{t:`♥ und Teilen`, b:`Doppelt tippen, und das Bild ist in ♥. Teile es als Video oder Story.`, m:`[[hero:share:head..save]] ◆ [[crop:share#i_clip~round]] Clip 15 s — Teilen hält das Stück an. Der Clip nimmt 15 Sekunden ab dort, mit Abspann. ◆ [[crop:share#i_story~round]] Story — Ein Bild 9:16, mit dem Titel und wer es gemalt hat. ◆ [[crop:share#i_sp]] Zusammen — Schick das Bild einem Freund. Er fügt seinen Maler hinzu, und ihr bekommt ein Bild von euch beiden. Bei einem Bild fügt er seinen Komponisten hinzu. ◆ [[crop:share#i_link~round]] Link — Öffnet genau dieses Bild. Nur bei einem eingebauten Stück. ◆ [[crop:share#i_save~round]] Sichern — Story, Web und Druck A3. ◆ [[gi:hold]] Taste halten — Zeigt, was sie macht. ◆ [[icon:©]] Wasserzeichen — Sichern hat es in Free, Pro entfernt es. Story und Video tragen nur eine kleine Fußzeile mit dem Titel. ◆ § Mit einem Bild ◆ [[icon:♪]] Story + Ton · Audio · Noten — Das Bild mit seiner Musik, eine Aufnahme (auch mit dem Originalbild), MusicXML. ◆ [[icon:●]] Noch keine Aufnahme — Es spielt einmal von vorn und nimmt auf; stopp es jederzeit. Benenne es vor ↓ Speichern um. ◆ § Meins ◆ [[crop:panel#bottom]] Meine Musik · Meine Bilder — Sichere deine Datei oder dein Bild mit ihrem Symbol im Panel (Titel ✦ antippen). Free hat je 1 Platz, Pro 5. ◆ [[gi:hold]] Löschen — Halte in Meins eine Kachel gedrückt oder tippe auf Bearbeiten. Alle löschen: zweimal tippen, Zurück holt sie wieder. ◆ [[gi:carry]] Battle — Solange eine Runde läuft, halte das Bild und trag es auf den Tab Battle.`},
     battle:{t:`Battle`, b:`Dein Bild gegen alle. Zwei Bilder, doppelt tippen, keine Namen — das bessere gewinnt.`, m:`[[crop:studio#tabs]] Wo — Solange eine Runde läuft, steht Battle oben neben Für dich und Studio. Keine Runde, kein Tab. ◆ [[gi:carry]] Schick deins — Halte im Studio das Bild und trag es auf den Tab Battle. Jede Musik zählt: dein Song, Komponieren, Mikro. ◆ [[n:5]] Höchstens 5 pro Runde — Zurück direkt nach dem Senden holt es zurück; später tauschst du es in Battle aus. ◆ [[icon:•]] Der goldene Punkt — Am Tab Battle: Das Bild auf dem Bildschirm tritt schon an. ◆ [[icon:⧉]] Vergeben — Jemand hat genau dasselbe Bild vor dir geschickt? Ändere Maler, Variante oder Palette. ◆ § Abstimmen ◆ [[g:tap]] Tippen — Wechselt zwischen den zwei Bildern. ◆ [[g:dtap]] Doppelt tippen — Deine Stimme. Danach siehst du, wie viel % so gestimmt haben wie du. ◆ [[g:up]] Nach oben — Das nächste Paar. ◆ [[g:down]] Nach unten — Zurück; eine Stimme lässt sich ändern. ◆ [[g:pinch]] Zwei Finger — Nur die Bilder. Namen nur in der Rangliste. ◆ § Die Runde ◆ [[icon:🏆]] Rangliste — Nach dem Anteil gewonnener Battles. Die besten 20 kommen ins Finale; dort wird die Rangliste dunkel, bis der Sieger enthüllt wird. ◆ [[icon:★]] Hall of Fame — Jeder Sieger bleibt dort. ◆ [[icon:◎]] Deine Runde — Deine Zahlen und ein Titel: Juror, Talentscout, Rebell, Stimme der Menge oder Marathonläufer. ◆ [[icon:@]] Einmal anmelden — Ein Spitzname und ein Passwort, keine E-Mail. Nur der Spitzname ist öffentlich; deine Gaststimmen bleiben. Der Spitzname gilt für immer. ◆ [[icon:⚖]] Fair Play — Keine Stimme für dich selbst, auch nicht mit einem anderen Spitznamen. Stimmt etwas nicht? Halte das Bild → melden oder blockieren. ◆ [[icon:🔇]] Still — Battle spielt keine Musik. Dein Bild im Studio pausiert und spielt weiter, wenn du zurückkommst. ◆ [[icon:⚙]] Nicht dein Ding? — Einstellungen → Battle: ausschalten, und der Tab ist weg. Jederzeit wieder an.`},
-    st_menu:{t:`Menü`, b:`Tippe oben in Für dich auf Paintiano ⌄, während ein Bild spielt.`, m:`[[hero:menu:tiles..legal]] ◆ [[crop:menu@31,682,34,34~round]] Einstellungen — Maler, Komponisten, Paletten, die Farbtönung, Ensemble und Battle. ◆ [[crop:menu@31,623,34,34~round]] Sprache — Neun Sprachen. ◆ [[icon:📄]] Ganz unten — Zurücksetzen (neu anfangen), Bedingungen, Datenschutz, Erstattungen.`},
+    st_menu:{t:`Menü`, b:`Tippe oben in Für dich auf Paintiano ⌄, während ein Bild spielt.`, m:`[[hero:menu:tiles..legal]] ◆ [[crop:menu@31,665,34,34~round]] Einstellungen — Maler, Komponisten, Paletten, die Farbtönung, Ensemble und Battle. ◆ [[crop:menu@31,547,34,34~round]] Sprache — Neun Sprachen. ◆ [[crop:menu@31,606,34,34~round]] Was Paintiano kann — Alles, was die App kann, als kurze Stories. Rechts tippen = weiter, links = zurück, halten = Pause. ◆ [[icon:📄]] Ganz unten — Zurücksetzen (neu anfangen), Bedingungen, Datenschutz, Erstattungen.`},
     overview:{t:`Musik ⇄ Malerei`, b:`Ein Farbkreis, in beide Richtungen: Musik wird zum Bild, ein Foto wird zu Musik.`, m:`[[crop:panelM#song]] Musik → Bild — Eine Stimmung, Klavier, Stimme, MIDI, MP3 oder Noten. Die Leinwand füllt sich, während es spielt. ◆ [[crop:panelI#picture]] Foto → Musik — Gespielt von Scan oder einem Komponisten. ◆ [[icon:=]] Immer gleich — Dasselbe Stück, dasselbe Bild. ↑ = ein anderer Maler. ◆ [[icon:⬇]] Nimm beides mit — Sichere das Bild, nimm die Musik auf.`},
     appmodes:{t:`Studio und Atelier`, b:`Free malt im Studio. Pro wählt Studio oder Atelier — Lite oder Advanced.`, m:`[[crop:studio@0,0,390,844~tall]] Studio — Das Bild im Vollbild, Gesten. Am Computer in der Mitte, geformt wie ein Handy. ◆ [[icon:↔]] Handy quer — Das Bild links, Vibe bleibt rechts offen. ◆ [[icon:▦]] Atelier — Jedes Werkzeug im Blick, mit Pro: Lite oder Advanced. ◆ [[icon:◧]] Advanced — Stimmung, Komponieren, Mikro, Musik, Bild, fünf Paletten, alle Maler. ◆ [[icon:↻]] Lite — Malt von selbst: das Stück als Mosaik, dann ✦ Signatur und Maler über ↻ Überrasch mich. ◆ [[icon:⇄]] Der Umschalter — Pro: Einstellungen → Ansicht. Lite / Advanced mit dem Chip neben dem Menü. ◆ [[gi:up]] Lite im Vollbild — ↑ eine neue Überraschung, Tippen die Steuerung, Halten: wer es gemalt hat.`},
     daily:{t:`Künstler des Tages`, b:`24 Maler und 15 Komponisten. Neun gehören immer dir — und jeden Tag ein Maler und ein Komponist mehr.`, m:`[[badge:✦ HEUTE]] Wo — ✦ heute beim Namen in der Reihe der Maler oder Komponisten. Ein Tippen darauf sagt, wer es heute ist. ◆ [[icon:☾]] Mitternacht — Das Paar wechselt um Mitternacht und ist an dem Tag für alle auf der Welt gleich. ◆ [[icon:▣]] Komplett — Sie kommen mit allen Varianten, nicht als Kostprobe. ◆ [[icon:⚡]] Alle, immer — Das ist Paintiano Pro.`},
@@ -28475,7 +29011,7 @@ const GUIDE_I18N = {
     st_sound:{t:`Son`, b:`Touche le titre ✦ → Vibe, la rangée du bas. La même peinture, un autre son : choisis un instrument et règle-le d’un doigt.`, m:`[[icon:♪]] Instrument — Piano, Rhodes (un vrai piano électrique), Analogique (un synthé analogique classique), Orgue B3 (un orgue électrique avec haut-parleur tournant), Orgue (un vrai orgue à tuyaux) ou Vibraphone (un vrai aussi). ◆ [[icon:🔒]] Pro — L’orgue B3, l’orgue, le vibraphone et le réglage du son sont dans Pro. ◆ [[icon:✥]] Glisse le point — Maintiens l’instrument : la surface s’ouvre dessous ; maintiens-le encore et elle se ferme. À gauche : lo-fi, comme une vieille cassette. À droite : plus brillant. En haut : un plus grand espace, jusqu’à la cathédrale. En bas : sec. ◆ [[icon:◎]] Maintiens le point — Les cercles grandissent, l’écho aussi. Après le maximum, il repart de zéro. Lâche quand ça te plaît. ◆ [[icon:↺]] Son d’origine — Surface ouverte, retouche l’instrument doré. Fermée, un toucher garde ton son. Le piano sonne alors exactement comme avant. ◆ [[icon:✓]] Partout — Le son reste pour tout Paintiano, vidéo et audio compris, jusqu’à ce que tu le changes. ◆ [[icon:◯]] Plein écran — La bulle Son : six instruments sur un arc.`},
     st_share:{t:`♥ et partage`, b:`Touche deux fois et la peinture est dans ♥. Partage-la en vidéo ou en Story.`, m:`[[hero:share:head..save]] ◆ [[crop:share#i_clip~round]] Clip 15 s — Partager met le morceau en pause. Le clip prend 15 secondes à partir de là, avec un écran de fin. ◆ [[crop:share#i_story~round]] Story — Une image 9:16, avec le titre et qui l’a peinte. ◆ [[crop:share#i_sp]] Ensemble — Envoie la peinture à un ami. Il ajoute son peintre et vous obtenez une peinture de vous deux. Avec une image, il ajoute son compositeur. ◆ [[crop:share#i_link~round]] Lien — Ouvre exactement cette peinture. Seulement avec un morceau intégré. ◆ [[crop:share#i_save~round]] Exporter — Story, Web et Impression A3. ◆ [[gi:hold]] Maintiens un bouton — Il montre ce qu’il fait. ◆ [[icon:©]] Filigrane — Exporter l’a en Free, Pro l’enlève. La Story et la vidéo ne portent qu’un petit pied de page avec le titre. ◆ § Avec une image ◆ [[icon:♪]] Story + son · Audio · Partition — L’image avec sa musique, un enregistrement (aussi avec l’image d’origine), MusicXML. ◆ [[icon:●]] Pas encore d’enregistrement — Elle joue une fois depuis le début et s’enregistre ; arrête quand tu veux. Renomme-la avant ↓ Enregistrer. ◆ § À moi ◆ [[crop:panel#bottom]] Ma musique · Mes images — Garde ton fichier ou ton image avec leur icône dans le panneau (touche le titre ✦). Free a 1 place chacun, Pro 5. ◆ [[gi:hold]] Supprimer — Dans À moi, maintiens une tuile ou touche Modifier. Tout effacer : touche deux fois, Annuler les ramène. ◆ [[gi:carry]] Battle — Tant qu’une manche est en cours, maintiens la peinture et porte-la sur l’onglet Battle.`},
     battle:{t:`Battle`, b:`Ta peinture contre celles de tous. Deux peintures, deux touchers, pas de noms — la meilleure gagne.`, m:`[[crop:studio#tabs]] Où — Tant qu’une manche est en cours, Battle est en haut à côté de Pour toi et Studio. Pas de manche, pas d’onglet. ◆ [[gi:carry]] Envoie la tienne — Dans le Studio, maintiens la peinture et porte-la sur l’onglet Battle. Toute musique compte : ton morceau, Composer, Micro. ◆ [[n:5]] 5 au plus par manche — Annuler juste après l’envoi la reprend ; plus tard, tu l’échanges dans Battle. ◆ [[icon:•]] Le point doré — Près de l’onglet Battle : la peinture à l’écran concourt déjà. ◆ [[icon:⧉]] Déjà prise — Quelqu’un a envoyé exactement la même peinture avant toi ? Change de peintre, de variante ou de palette. ◆ § Vote ◆ [[g:tap]] Toucher — Passe d’une peinture à l’autre. ◆ [[g:dtap]] Toucher deux fois — Ton vote. Ensuite tu vois combien de % ont voté comme toi. ◆ [[g:up]] Vers le haut — La paire suivante. ◆ [[g:down]] Vers le bas — Retour ; un vote peut se changer. ◆ [[g:pinch]] Deux doigts — Rien que les peintures. Les noms seulement au classement. ◆ § La manche ◆ [[icon:🏆]] Classement — Selon la part de battles gagnés. Les 20 meilleures vont en finale, où le classement s’éteint jusqu’à la révélation du gagnant. ◆ [[icon:★]] Hall of Fame — Chaque gagnant y reste. ◆ [[icon:◎]] Ta manche — Tes chiffres et un titre : Juge, Dénicheur de talents, Rebelle, Voix de la foule ou Marathonien. ◆ [[icon:@]] Connecte-toi une fois — Un pseudo et un mot de passe, pas d’e-mail. Seul le pseudo est public ; tes votes d’invité restent. Le pseudo est définitif. ◆ [[icon:⚖]] Fair-play — Pas de vote pour toi-même, pas même avec un autre pseudo. Quelque chose cloche ? Maintiens la peinture → signaler ou bloquer. ◆ [[icon:🔇]] Silence — Battle ne joue pas de musique. Ta peinture dans le Studio se met en pause et reprend à ton retour. ◆ [[icon:⚙]] Pas ton truc ? — Réglages → Battle : désactive-le et l’onglet disparaît. Réactivable à tout moment.`},
-    st_menu:{t:`Menu`, b:`Touche Paintiano ⌄ en haut de Pour toi pendant qu’une peinture joue.`, m:`[[hero:menu:tiles..legal]] ◆ [[crop:menu@31,682,34,34~round]] Réglages — Peintres, compositeurs, palettes, la tonalité des couleurs, Ensemble et Battle. ◆ [[crop:menu@31,623,34,34~round]] Langue — Neuf langues. ◆ [[icon:📄]] Tout en bas — Réinitialiser (tout recommencer), Conditions, Confidentialité, Remboursements.`},
+    st_menu:{t:`Menu`, b:`Touche Paintiano ⌄ en haut de Pour toi pendant qu’une peinture joue.`, m:`[[hero:menu:tiles..legal]] ◆ [[crop:menu@31,665,34,34~round]] Réglages — Peintres, compositeurs, palettes, la tonalité des couleurs, Ensemble et Battle. ◆ [[crop:menu@31,547,34,34~round]] Langue — Neuf langues. ◆ [[crop:menu@31,606,34,34~round]] Ce que Paintiano sait faire — Tout ce que fait l’app, en courtes stories. Touche à droite = suivant, à gauche = retour, maintiens = pause. ◆ [[icon:📄]] Tout en bas — Réinitialiser (tout recommencer), Conditions, Confidentialité, Remboursements.`},
     overview:{t:`Musique ⇄ peinture`, b:`Un seul cercle de couleurs, dans les deux sens : la musique devient peinture, une image devient musique.`, m:`[[crop:panelM#song]] Musique → peinture — Une humeur, un piano, une voix, MIDI, MP3 ou une partition. La toile se remplit pendant la lecture. ◆ [[crop:panelI#picture]] Image → musique — Jouée par Scan ou par un compositeur. ◆ [[icon:=]] Toujours pareil — Même morceau, même peinture. ↑ = un autre peintre. ◆ [[icon:⬇]] Garde les deux — Enregistre la peinture, enregistre la musique.`},
     appmodes:{t:`Studio et Atelier`, b:`Free peint dans le Studio. Pro choisit le Studio ou l’Atelier — Lite ou Avancé.`, m:`[[crop:studio@0,0,390,844~tall]] Studio — La peinture en plein écran, des gestes. Sur ordinateur au centre, en forme de téléphone. ◆ [[icon:↔]] Téléphone à l’horizontale — La peinture à gauche, Vibe reste ouvert à droite. ◆ [[icon:▦]] Atelier — Tous les outils sous les yeux, avec Pro : Lite ou Avancé. ◆ [[icon:◧]] Avancé — Humeur, Composer, Micro, Musique, Image, cinq palettes, tous les peintres. ◆ [[icon:↻]] Lite — Peint tout seul : le morceau en Mosaïque, puis ✦ Signature et des peintres via ↻ Surprends-moi. ◆ [[icon:⇄]] La bascule — Pro : Réglages → Affichage. Lite / Avancé avec la puce à côté du menu. ◆ [[gi:up]] Lite en plein écran — ↑ une nouvelle surprise, toucher les commandes, maintenir : qui l’a peinte.`},
     daily:{t:`Artiste du jour`, b:`24 peintres et 15 compositeurs. Neuf sont toujours à toi — et chaque jour un peintre et un compositeur de plus.`, m:`[[badge:✦ AUJOURD’HUI]] Où — ✦ aujourd’hui près du nom, dans la rangée des peintres ou des compositeurs. Un toucher dessus dit qui c’est aujourd’hui. ◆ [[icon:☾]] Minuit — Le duo change à minuit, et ce jour-là il est le même pour tout le monde. ◆ [[icon:▣]] En entier — Ils viennent avec toutes leurs variantes, pas en échantillon. ◆ [[icon:⚡]] Tous, toujours — C’est Paintiano Pro.`},
@@ -28515,7 +29051,7 @@ const GUIDE_I18N = {
     st_sound:{t:`Sonido`, b:`Toca el título ✦ → Vibe, la fila de abajo. La misma pintura, otro sonido: elige un instrumento y afínalo con un dedo.`, m:`[[icon:♪]] Instrumento — Piano, Rhodes (un piano eléctrico real), Analógico (un sintetizador analógico clásico), Órgano B3 (un órgano eléctrico con altavoz giratorio), Órgano (un órgano de tubos real) o Vibráfono (también real). ◆ [[icon:🔒]] Pro — El órgano B3, el órgano, el vibráfono y el ajuste del sonido están en Pro. ◆ [[icon:✥]] Arrastra el punto — Mantén el instrumento y debajo se abre la superficie; mantenlo otra vez y se cierra. Izquierda: lo-fi, como una cinta vieja. Derecha: más brillante. Arriba: un espacio más grande, hasta una catedral. Abajo: seco. ◆ [[icon:◎]] Mantén el punto — Los círculos crecen y el eco también. Tras el máximo vuelve a empezar desde cero. Suelta cuando te guste. ◆ [[icon:↺]] Su sonido original — Con la superficie abierta, toca otra vez el instrumento dorado. Cerrada, un toque mantiene tu sonido. El piano suena entonces igual que siempre. ◆ [[icon:✓]] En todo — El sonido se queda en todo Paintiano, también en vídeo y audio, hasta que lo cambies. ◆ [[icon:◯]] Pantalla completa — La burbuja Sonido: seis instrumentos en un arco.`},
     st_share:{t:`♥ y compartir`, b:`Toca dos veces y la pintura está en ♥. Compártela como vídeo o Story.`, m:`[[hero:share:head..save]] ◆ [[crop:share#i_clip~round]] Clip 15 s — Compartir detiene la pieza. El clip toma 15 segundos desde ahí, con una tarjeta final. ◆ [[crop:share#i_story~round]] Story — Una imagen 9:16, con el título y quién la pintó. ◆ [[crop:share#i_sp]] Juntos — Manda la pintura a un amigo. Añade su pintor y sale una pintura de los dos. Con una imagen añade su compositor. ◆ [[crop:share#i_link~round]] Enlace — Abre exactamente esta pintura. Solo con una pieza integrada. ◆ [[crop:share#i_save~round]] Guardar — Story, Web e Impresión A3. ◆ [[gi:hold]] Mantén un botón — Muestra qué hace. ◆ [[icon:©]] Marca de agua — Guardar la lleva en Free, Pro la quita. La Story y el vídeo solo llevan un pequeño pie con el título. ◆ § Con una imagen ◆ [[icon:♪]] Story + sonido · Audio · Partitura — La imagen con su música, una grabación (también con la imagen original), MusicXML. ◆ [[icon:●]] Aún sin grabación — Suena una vez desde el principio y se graba; detenla cuando quieras. Ponle nombre antes de ↓ Guardar. ◆ § Lo mío ◆ [[crop:panel#bottom]] Mi música · Mis imágenes — Guarda tu archivo o tu imagen con su icono en el panel (toca el título ✦). Free tiene 1 hueco de cada, Pro 5. ◆ [[gi:hold]] Borrar — En Lo mío, mantén pulsada una ficha o toca Editar. Borrar todo: toca dos veces, Deshacer lo recupera. ◆ [[gi:carry]] Battle — Mientras hay una ronda, mantén la pintura y llévala a la pestaña Battle.`},
     battle:{t:`Battle`, b:`Tu pintura contra las de todos. Dos pinturas, dos toques, sin nombres: gana la mejor.`, m:`[[crop:studio#tabs]] Dónde — Mientras hay una ronda, Battle está arriba junto a Para ti y Estudio. Sin ronda, no hay pestaña. ◆ [[gi:carry]] Envía la tuya — En el Estudio mantén la pintura y llévala a la pestaña Battle. Vale cualquier música: tu canción, Componer, Micro. ◆ [[n:5]] Como mucho 5 por ronda — Deshacer justo después de enviarla la retira; más tarde la cambias en Battle. ◆ [[icon:•]] El punto dorado — Junto a la pestaña Battle: la pintura de la pantalla ya compite. ◆ [[icon:⧉]] Ocupada — ¿Alguien envió exactamente la misma pintura antes que tú? Cambia de pintor, variante o paleta. ◆ § Vota ◆ [[g:tap]] Toca — Pasa de una pintura a la otra. ◆ [[g:dtap]] Toca dos veces — Tu voto. Después ves qué % votó como tú. ◆ [[g:up]] Arriba — La siguiente pareja. ◆ [[g:down]] Abajo — Atrás; un voto se puede cambiar. ◆ [[g:pinch]] Dos dedos — Solo las pinturas. Los nombres, solo en la clasificación. ◆ § La ronda ◆ [[icon:🏆]] Clasificación — Según la parte de battles ganados. Las 20 mejores pasan a la final, donde la clasificación se apaga hasta revelar al ganador. ◆ [[icon:★]] Salón de la Fama — Cada ganador se queda allí. ◆ [[icon:◎]] Tu ronda — Tus números y un título: Juez, Cazatalentos, Rebelde, Voz del público o Maratonista. ◆ [[icon:@]] Inicia sesión una vez — Un apodo y una contraseña, sin e-mail. Solo el apodo es público; tus votos de invitado se quedan. El apodo es para siempre. ◆ [[icon:⚖]] Juego limpio — Nada de votarte a ti mismo, ni con otro apodo. ¿Algo raro? Mantén la pintura → denunciar o bloquear. ◆ [[icon:🔇]] Silencio — Battle no reproduce música. Tu pintura del Estudio se pausa y sigue cuando vuelves. ◆ [[icon:⚙]] ¿No es lo tuyo? — Ajustes → Battle: desactívalo y la pestaña desaparece. Vuelve a activarlo cuando quieras.`},
-    st_menu:{t:`Menú`, b:`Toca Paintiano ⌄ arriba en Para ti mientras suena una pintura.`, m:`[[hero:menu:tiles..legal]] ◆ [[crop:menu@31,682,34,34~round]] Ajustes — Pintores, compositores, paletas, el tono de los colores, Ensemble y Battle. ◆ [[crop:menu@31,623,34,34~round]] Idioma — Nueve idiomas. ◆ [[icon:📄]] Abajo del todo — Restablecer (empezar de cero), Términos, Privacidad, Reembolsos.`},
+    st_menu:{t:`Menú`, b:`Toca Paintiano ⌄ arriba en Para ti mientras suena una pintura.`, m:`[[hero:menu:tiles..legal]] ◆ [[crop:menu@31,682,34,34~round]] Ajustes — Pintores, compositores, paletas, el tono de los colores, Ensemble y Battle. ◆ [[crop:menu@31,564,34,34~round]] Idioma — Nueve idiomas. ◆ [[crop:menu@31,623,34,34~round]] Lo que Paintiano sabe hacer — Todo lo que hace la app, en historias cortas. Toca a la derecha = siguiente, a la izquierda = atrás, mantén = pausa. ◆ [[icon:📄]] Abajo del todo — Restablecer (empezar de cero), Términos, Privacidad, Reembolsos.`},
     overview:{t:`Música ⇄ pintura`, b:`Una sola rueda de color, en los dos sentidos: la música se vuelve pintura, una imagen se vuelve música.`, m:`[[crop:panelM#song]] Música → pintura — Un ánimo, piano, voz, MIDI, MP3 o partitura. El lienzo se llena mientras suena. ◆ [[crop:panelI#picture]] Imagen → música — La toca Lectura o un compositor. ◆ [[icon:=]] Siempre igual — Misma pieza, misma pintura. ↑ = otro pintor. ◆ [[icon:⬇]] Llévate las dos — Guarda la pintura, graba la música.`},
     appmodes:{t:`Estudio y Taller`, b:`Free pinta en el Estudio. Pro elige el Estudio o el Taller: Lite o Avanzado.`, m:`[[crop:studio@0,0,390,844~tall]] Estudio — La pintura a pantalla completa, gestos. En el ordenador, en el centro y con forma de móvil. ◆ [[icon:↔]] Móvil en horizontal — La pintura a la izquierda, Vibe queda abierto a la derecha. ◆ [[icon:▦]] Taller — Todas las herramientas a la vista, con Pro: Lite o Avanzado. ◆ [[icon:◧]] Avanzado — Ánimo, Componer, Micro, Música, Imagen, cinco paletas, todos los pintores. ◆ [[icon:↻]] Lite — Pinta solo: la pieza como Mosaico, luego ✦ Firma y pintores con ↻ Sorpréndeme. ◆ [[icon:⇄]] El interruptor — Pro: Ajustes → Vista. Lite / Avanzado con la etiqueta junto al menú. ◆ [[gi:up]] Lite a pantalla completa — ↑ una nueva sorpresa, toca los controles, mantén: quién la pintó.`},
     daily:{t:`Artista del día`, b:`24 pintores y 15 compositores. Nueve son siempre tuyos, y cada día un pintor y un compositor más.`, m:`[[badge:✦ HOY]] Dónde — ✦ hoy junto al nombre en la fila de pintores o compositores. Un toque dice quién es hoy. ◆ [[icon:☾]] Medianoche — La pareja cambia a medianoche y ese día es la misma para todo el mundo. ◆ [[icon:▣]] Completos — Llegan con todas sus variantes, no como muestra. ◆ [[icon:⚡]] Todos, siempre — Eso es Paintiano Pro.`},
@@ -28555,7 +29091,7 @@ const GUIDE_I18N = {
     st_sound:{t:`Som`, b:`Toca no título ✦ → Vibe, a fila de baixo. A mesma pintura, outro som: escolhe um instrumento e afina-o com um dedo.`, m:`[[icon:♪]] Instrumento — Piano, Rhodes (um piano elétrico verdadeiro), Analógico (um sintetizador analógico clássico), Órgão B3 (um órgão elétrico com altifalante rotativo), Órgão (um órgão de tubos verdadeiro) ou Vibrafone (também verdadeiro). ◆ [[icon:🔒]] Pro — O órgão B3, o órgão, o vibrafone e o ajuste do som estão no Pro. ◆ [[icon:✥]] Arrasta o ponto — Mantém o instrumento e por baixo abre-se a superfície; mantém outra vez e fecha-se. Esquerda: lo-fi, como uma cassete antiga. Direita: mais brilhante. Cima: um espaço maior, até uma catedral. Baixo: seco. ◆ [[icon:◎]] Mantém o ponto — Os círculos crescem e o eco também. Depois do máximo recomeça do zero. Larga quando gostares. ◆ [[icon:↺]] Som original — Com a superfície aberta, toca outra vez no instrumento dourado. Fechada, um toque mantém o teu som. O piano soa então como sempre. ◆ [[icon:✓]] Em tudo — O som fica em todo o Paintiano, vídeo e áudio incluídos, até o mudares. ◆ [[icon:◯]] Ecrã inteiro — A bolha Som: seis instrumentos num arco.`},
     st_share:{t:`♥ e partilhar`, b:`Toca duas vezes e a pintura está em ♥. Partilha-a em vídeo ou Story.`, m:`[[hero:share:head..save]] ◆ [[crop:share#i_clip~round]] Clip 15 s — Partilhar pára a peça. O clip leva 15 segundos a partir daí, com um cartão final. ◆ [[crop:share#i_story~round]] Story — Uma imagem 9:16, com o título e quem a pintou. ◆ [[crop:share#i_sp]] Juntos — Envia a pintura a um amigo. Ele junta o seu pintor e sai uma pintura dos dois. Com uma imagem junta o seu compositor. ◆ [[crop:share#i_link~round]] Ligação — Abre exatamente esta pintura. Só com uma peça incluída. ◆ [[crop:share#i_save~round]] Guardar — Story, Web e Imprimir A3. ◆ [[gi:hold]] Mantém um botão — Mostra o que faz. ◆ [[icon:©]] Marca d'água — Guardar tem-na em Free, o Pro tira-a. A Story e o vídeo só levam um pequeno rodapé com o título. ◆ § Com uma imagem ◆ [[icon:♪]] Story + som · Áudio · Partitura — A imagem com a sua música, uma gravação (também com a imagem original), MusicXML. ◆ [[icon:●]] Ainda sem gravação — Toca uma vez desde o início e grava; para quando quiseres. Muda-lhe o nome antes de ↓ Guardar. ◆ § O meu ◆ [[crop:panel#bottom]] A minha música · As minhas imagens — Guarda o teu ficheiro ou a tua imagem com o ícone deles no painel (toca no título ✦). O Free tem 1 lugar de cada, o Pro 5. ◆ [[gi:hold]] Apagar — Em O meu, mantém um mosaico premido ou toca em Editar. Apagar tudo: toca duas vezes, Anular recupera. ◆ [[gi:carry]] Battle — Enquanto decorre uma ronda, mantém a pintura e leva-a para o separador Battle.`},
     battle:{t:`Battle`, b:`A tua pintura contra as de todos. Duas pinturas, dois toques, sem nomes — ganha a melhor.`, m:`[[crop:studio#tabs]] Onde — Enquanto decorre uma ronda, Battle está em cima ao lado de Para ti e Estúdio. Sem ronda, não há separador. ◆ [[gi:carry]] Envia a tua — No Estúdio, mantém a pintura e leva-a para o separador Battle. Conta qualquer música: a tua música, Compor, Micro. ◆ [[n:5]] No máximo 5 por ronda — Anular logo após o envio retira-a; mais tarde trocas-la em Battle. ◆ [[icon:•]] O ponto dourado — Junto ao separador Battle: a pintura no ecrã já está a competir. ◆ [[icon:⧉]] Ocupada — Alguém enviou exatamente a mesma pintura antes de ti? Muda o pintor, a variante ou a paleta. ◆ § Vota ◆ [[g:tap]] Toca — Alterna entre as duas pinturas. ◆ [[g:dtap]] Toca duas vezes — O teu voto. Depois vês que % votou como tu. ◆ [[g:up]] Para cima — O par seguinte. ◆ [[g:down]] Para baixo — Para trás; um voto pode mudar-se. ◆ [[g:pinch]] Dois dedos — Só as pinturas. Os nomes, só na classificação. ◆ § A ronda ◆ [[icon:🏆]] Classificação — Pela parte de battles ganhas. As 20 melhores vão à final, onde a classificação se apaga até o vencedor ser revelado. ◆ [[icon:★]] Hall da Fama — Cada vencedor fica lá. ◆ [[icon:◎]] A tua ronda — Os teus números e um título: Juiz, Caça-talentos, Rebelde, Voz do público ou Maratonista. ◆ [[icon:@]] Inicia sessão uma vez — Uma alcunha e uma palavra-passe, sem e-mail. Só a alcunha é pública; os teus votos de convidado ficam. A alcunha é para sempre. ◆ [[icon:⚖]] Fair play — Nada de votar em ti, nem com outra alcunha. Algo errado? Mantém a pintura → denunciar ou bloquear. ◆ [[icon:🔇]] Silêncio — Battle não toca música. A tua pintura no Estúdio fica em pausa e continua quando voltas. ◆ [[icon:⚙]] Não é a tua cena? — Definições → Battle: desliga e o separador desaparece. Volta a ligar quando quiseres.`},
-    st_menu:{t:`Menu`, b:`Toca em Paintiano ⌄ no topo de Para ti enquanto uma pintura está a tocar.`, m:`[[hero:menu:tiles..legal]] ◆ [[crop:menu@31,682,34,34~round]] Definições — Pintores, compositores, paletas, o tom das cores, Ensemble e Battle. ◆ [[crop:menu@31,623,34,34~round]] Idioma — Nove idiomas. ◆ [[icon:📄]] Lá em baixo — Redefinir (começar de novo), Termos, Privacidade, Reembolsos.`},
+    st_menu:{t:`Menu`, b:`Toca em Paintiano ⌄ no topo de Para ti enquanto uma pintura está a tocar.`, m:`[[hero:menu:tiles..legal]] ◆ [[crop:menu@31,682,34,34~round]] Definições — Pintores, compositores, paletas, o tom das cores, Ensemble e Battle. ◆ [[crop:menu@31,564,34,34~round]] Idioma — Nove idiomas. ◆ [[crop:menu@31,623,34,34~round]] O que o Paintiano faz — Tudo o que a app faz, em histórias curtas. Toca à direita = seguinte, à esquerda = voltar, mantém = pausa. ◆ [[icon:📄]] Lá em baixo — Redefinir (começar de novo), Termos, Privacidade, Reembolsos.`},
     overview:{t:`Música ⇄ pintura`, b:`Uma só roda de cores, nos dois sentidos: a música torna-se pintura, uma imagem torna-se música.`, m:`[[crop:panelM#song]] Música → pintura — Um humor, piano, voz, MIDI, MP3 ou partitura. A tela enche-se enquanto toca. ◆ [[crop:panelI#picture]] Imagem → música — Tocada por Digitalizar ou por um compositor. ◆ [[icon:=]] Sempre igual — A mesma peça, a mesma pintura. ↑ = outro pintor. ◆ [[icon:⬇]] Leva as duas — Guarda a pintura, grava a música.`},
     appmodes:{t:`Estúdio e Atelier`, b:`O Free pinta no Estúdio. O Pro escolhe o Estúdio ou o Atelier — Lite ou Avançado.`, m:`[[crop:studio@0,0,390,844~tall]] Estúdio — A pintura em ecrã inteiro, gestos. No computador ao centro, com forma de telemóvel. ◆ [[icon:↔]] Telemóvel na horizontal — A pintura à esquerda, Vibe fica aberto à direita. ◆ [[icon:▦]] Atelier — Todas as ferramentas à vista, com Pro: Lite ou Avançado. ◆ [[icon:◧]] Avançado — Humor, Compor, Micro, Música, Imagem, cinco paletas, todos os pintores. ◆ [[icon:↻]] Lite — Pinta sozinho: a peça como Mosaico, depois ✦ Assinatura e pintores com ↻ Surpreende-me. ◆ [[icon:⇄]] Alternar — Pro: Definições → Vista. Lite / Avançado com a etiqueta ao lado do menu. ◆ [[gi:up]] Lite em ecrã inteiro — ↑ uma nova surpresa, toca nos controlos, mantém: quem a pintou.`},
     daily:{t:`Artista do dia`, b:`24 pintores e 15 compositores. Nove são sempre teus — e todos os dias mais um pintor e mais um compositor.`, m:`[[badge:✦ HOJE]] Onde — ✦ hoje junto ao nome, na fila dos pintores ou dos compositores. Um toque diz quem é hoje. ◆ [[icon:☾]] Meia-noite — O par muda à meia-noite e nesse dia é o mesmo para todos no mundo. ◆ [[icon:▣]] Completos — Chegam com todas as variantes, não como amostra. ◆ [[icon:⚡]] Todos, sempre — Isso é o Paintiano Pro.`},
@@ -28595,7 +29131,7 @@ const GUIDE_I18N = {
     st_sound:{t:`声音`, b:`点标题 ✦ → Vibe，最下面一排。同一幅画，换个声音：选一种乐器，再用一根手指调整。`, m:`[[icon:♪]] 乐器 — 钢琴、Rhodes（真实的电钢琴）、模拟合成器（经典模拟合成器）、B3 风琴（带旋转音箱的电风琴）、管风琴（真实的管风琴）或颤音琴（也是真实录音）。 ◆ [[icon:🔒]] Pro — B3 风琴、管风琴、颤音琴和细调声音在 Pro 里。 ◆ [[icon:✥]] 拖动圆点 — 按住乐器，下面会打开调节面板；再按住就关闭。向左：Lo-fi，像旧磁带。向右：更明亮。向上：空间更大，直到大教堂。向下：干声。 ◆ [[icon:◎]] 按住圆点 — 圆圈变大，回声也变多。到最大后从零重新开始。觉得好听就松开。 ◆ [[icon:↺]] 原本的声音 — 调音面打开时，再点一次金色的乐器。关着时点它会保留你的声音。钢琴就和以前一模一样。 ◆ [[icon:✓]] 处处有效 — 在你再改之前，整个 Paintiano 都用这个声音，视频和音频也一样。 ◆ [[icon:◯]] 全屏时 — 声音气泡：六种乐器排在一道弧线上。`},
     st_share:{t:`♥ 与分享`, b:`双击，画就进了 ♥。用视频或快拍分享出去。`, m:`[[hero:share:head..save]] ◆ [[crop:share#i_clip~round]] 片段 15 秒 — 点分享，曲子就停下。片段从那里起录 15 秒，带片尾卡。 ◆ [[crop:share#i_story~round]] 快拍 — 9:16 图片，带标题和画家。 ◆ [[crop:share#i_sp]] 一起 — 把画发给朋友。朋友加上自己的画家，就成了你们俩的一幅画。用图片时，朋友加上自己的作曲家。 ◆ [[crop:share#i_link~round]] 链接 — 打开的正好是这一幅画。只有内置曲子可用。 ◆ [[crop:share#i_save~round]] 保存 — 快拍、网络和打印 A3。 ◆ [[gi:hold]] 长按按钮 — 显示它的作用。 ◆ [[icon:©]] 水印 — Free 的保存带水印，Pro 去掉。快拍和视频只有带标题的小页脚。 ◆ § 用图片时 ◆ [[icon:♪]] 快拍 + 声音 · 音频 · 乐谱 — 图片配上它的音乐、一段录音（也可带原图）、MusicXML。 ◆ [[icon:●]] 还没有录音 — 会从头播放一遍并录下来；随时可以停。↓ 保存前先重命名。 ◆ § 我的 ◆ [[crop:panel#bottom]] 我的音乐 · 我的图片 — 在面板里（点标题 ✦）用它们的图标保存你的文件或图片。Free 各 1 个位置，Pro 5 个。 ◆ [[gi:hold]] 删除 — 在我的里长按卡片，或点编辑。全部清除：点两次，撤回可恢复。 ◆ [[gi:carry]] Battle — 本轮进行期间，长按画作，把它拖到 Battle 标签。`},
     battle:{t:`Battle`, b:`你的画对上所有人的画。两幅画，双击投票，不显示名字——好的那幅赢。`, m:`[[crop:studio#tabs]] 在哪里 — 本轮进行期间，Battle 在顶部，挨着推荐和工作室。没有比赛就没有这个标签。 ◆ [[gi:carry]] 送出你的画 — 在工作室长按画作，把它拖到 Battle 标签。任何音乐都算：你的曲子、作曲、麦克风。 ◆ [[n:5]] 每轮最多 5 幅 — 送出后马上撤回就能收回；之后可以在 Battle 里替换。 ◆ [[icon:•]] 金色小圆点 — 在 Battle 标签旁：屏幕上的这幅画已经在参赛了。 ◆ [[icon:⧉]] 已被占用 — 有人比你先送出了一模一样的画？换个画家、变体或调色板。 ◆ § 投票 ◆ [[g:tap]] 轻点 — 在两幅画之间切换。 ◆ [[g:dtap]] 双击 — 投出你的一票。随后能看到多少 % 的人和你选得一样。 ◆ [[g:up]] 上滑 — 下一组。 ◆ [[g:down]] 下滑 — 返回；投票可以改。 ◆ [[g:pinch]] 两指 — 只看画。名字只在排行榜上。 ◆ § 这一轮 ◆ [[icon:🏆]] 排行榜 — 按获胜 battle 的比例排名。前 20 名进入决赛，决赛期间排行榜隐藏，直到揭晓冠军。 ◆ [[icon:★]] 名人堂 — 每位冠军都会留在那里。 ◆ [[icon:◎]] 你的这一轮 — 你的数据和一个称号：评委、星探、叛逆者、大众之声或马拉松选手。 ◆ [[icon:@]] 登录一次 — 一个昵称加一个密码，不用邮箱。只有昵称公开；你作为访客投的票会保留。昵称一经设定不能更改。 ◆ [[icon:⚖]] 公平竞赛 — 不能给自己投票，换个昵称也不行。发现问题？长按画作 → 举报或屏蔽。 ◆ [[icon:🔇]] 安静 — Battle 不播放音乐。你在工作室的画会暂停，回来后接着播放。 ◆ [[icon:⚙]] 不感兴趣？ — 设置 → Battle：关掉后标签就消失。随时可以再打开。`},
-    st_menu:{t:`菜单`, b:`画作播放时，点推荐顶部的 Paintiano ⌄。`, m:`[[hero:menu:tiles..legal]] ◆ [[crop:menu@31,677,34,34~round]] 设置 — 画家、作曲家、调色板、颜色的色调、合奏和 Battle。 ◆ [[crop:menu@31,618,34,34~round]] 语言 — 九种语言。 ◆ [[icon:📄]] 最下面 — 重置（从头开始）、条款、隐私、退款。`},
+    st_menu:{t:`菜单`, b:`画作播放时，点推荐顶部的 Paintiano ⌄。`, m:`[[hero:menu:tiles..legal]] ◆ [[crop:menu@31,706,34,34~round]] 设置 — 画家、作曲家、调色板、颜色的色调、合奏和 Battle。 ◆ [[crop:menu@31,581,34,34~round]] 语言 — 九种语言。 ◆ [[crop:menu@31,644,34,34~round]] Paintiano 能做什么 — 用简短的故事看遍所有功能。点右边 = 下一个，点左边 = 上一个，按住 = 暂停。 ◆ [[icon:📄]] 最下面 — 重置（从头开始）、条款、隐私、退款。`},
     overview:{t:`音乐 ⇄ 绘画`, b:`一个色轮，双向使用：音乐变成画，图片变成音乐。`, m:`[[crop:panelM#song]] 音乐 → 绘画 — 一种心情、钢琴、人声、MIDI、MP3 或乐谱。边播放边填满画布。 ◆ [[crop:panelI#picture]] 图片 → 音乐 — 由扫描或一位作曲家来演奏。 ◆ [[icon:=]] 始终如一 — 同一首曲子，同一幅画。↑ = 另一位画家。 ◆ [[icon:⬇]] 两样都带走 — 保存画作，录下音乐。`},
     appmodes:{t:`工作室与画室`, b:`Free 在工作室里画。Pro 可选工作室或画室——Lite 或高级。`, m:`[[crop:studio@0,0,390,844~tall]] 工作室 — 画作全屏，用手势操作。在电脑上居中显示，像一部手机。 ◆ [[icon:↔]] 手机横放 — 画作在左边，Vibe 在右边一直打开。 ◆ [[icon:▦]] 画室 — 所有工具一目了然，需要 Pro：Lite 或高级。 ◆ [[icon:◧]] 高级 — 心情、作曲、麦克风、音乐、图像、五种调色板、所有画家。 ◆ [[icon:↻]] Lite — 自己会画：先把曲子画成马赛克，再通过 ↻ 给我惊喜 带来 ✦ 签名和画家。 ◆ [[icon:⇄]] 切换 — Pro：设置 → 显示。Lite / 高级用菜单旁的标签切换。 ◆ [[gi:up]] Lite 全屏 — ↑ 新的惊喜，轻点显示控制，长按：看是谁画的。`},
     daily:{t:`今日艺术家`, b:`24 位画家和 15 位作曲家。九位永远属于你——每天再多一位画家和一位作曲家。`, m:`[[badge:✦ 今日]] 在哪里 — 画家或作曲家那一排里，名字旁的 ✦ 今日。点它会告诉你今天是谁。 ◆ [[icon:☾]] 午夜 — 这一对在午夜更换，当天全世界的人都一样。 ◆ [[icon:▣]] 完整版 — 带着所有变体，不是试听版。 ◆ [[icon:⚡]] 全部，永远 — 那就是 Paintiano Pro。`},
@@ -28635,7 +29171,7 @@ const GUIDE_I18N = {
     st_sound:{t:`聲音`, b:`點標題 ✦ → Vibe，最下面一排。同一幅畫，換個聲音：選一種樂器，再用一根手指調整。`, m:`[[icon:♪]] 樂器 — 鋼琴、Rhodes（真實的電鋼琴）、類比合成器（經典類比合成器）、B3 風琴（帶旋轉音箱的電風琴）、管風琴（真實的管風琴）或顫音琴（也是真實錄音）。 ◆ [[icon:🔒]] Pro — B3 風琴、管風琴、顫音琴和細調聲音在 Pro 裡。 ◆ [[icon:✥]] 拖動圓點 — 按住樂器，下面會打開調節面板；再按住就關閉。向左：Lo-fi，像舊錄音帶。向右：更明亮。向上：空間更大，直到大教堂。向下：乾聲。 ◆ [[icon:◎]] 按住圓點 — 圓圈變大，回聲也變多。到最大後從零重新開始。覺得好聽就放開。 ◆ [[icon:↺]] 原本的聲音 — 調音面打開時，再點一次金色的樂器。關著時點它會保留你的聲音。鋼琴就和以前一模一樣。 ◆ [[icon:✓]] 處處有效 — 在你再改之前，整個 Paintiano 都用這個聲音，影片和音訊也一樣。 ◆ [[icon:◯]] 全螢幕時 — 聲音泡泡：六種樂器排在一道弧線上。`},
     st_share:{t:`♥ 與分享`, b:`點兩下，畫就進了 ♥。用影片或限動分享出去。`, m:`[[hero:share:head..save]] ◆ [[crop:share#i_clip~round]] 片段 15 秒 — 點分享，曲子就停下。片段從那裡起錄 15 秒，附片尾卡。 ◆ [[crop:share#i_story~round]] 限動 — 9:16 圖片，附標題和畫家。 ◆ [[crop:share#i_sp]] 一起 — 把畫傳給朋友。朋友加上自己的畫家，就成了你們倆的一幅畫。用圖片時，朋友加上自己的作曲家。 ◆ [[crop:share#i_link~round]] 連結 — 開啟的正好是這一幅畫。只有內建曲子可用。 ◆ [[crop:share#i_save~round]] 儲存 — 限動、網路和列印 A3。 ◆ [[gi:hold]] 長按按鈕 — 顯示它的作用。 ◆ [[icon:©]] 浮水印 — Free 的儲存有浮水印，Pro 會去掉。限動和影片只有附標題的小頁尾。 ◆ § 用圖片時 ◆ [[icon:♪]] 限動 + 聲音 · 音訊 · 樂譜 — 圖片配上它的音樂、一段錄音（也可附原圖）、MusicXML。 ◆ [[icon:●]] 還沒有錄音 — 會從頭播放一遍並錄下來；隨時可以停。↓ 儲存前先重新命名。 ◆ § 我的 ◆ [[crop:panel#bottom]] 我的音樂 · 我的圖片 — 在面板裡（點標題 ✦）用它們的圖示儲存你的檔案或圖片。Free 各 1 個位置，Pro 5 個。 ◆ [[gi:hold]] 刪除 — 在我的裡長按卡片，或點編輯。全部清除：點兩次，撤回可還原。 ◆ [[gi:carry]] Battle — 本回合進行期間，長按畫作，把它拖到 Battle 分頁。`},
     battle:{t:`Battle`, b:`你的畫對上所有人的畫。兩幅畫，點兩下投票，不顯示名字——好的那幅贏。`, m:`[[crop:studio#tabs]] 在哪裡 — 本回合進行期間，Battle 在頂部，挨著推薦和工作室。沒有比賽就沒有這個分頁。 ◆ [[gi:carry]] 送出你的畫 — 在工作室長按畫作，把它拖到 Battle 分頁。任何音樂都算：你的曲子、作曲、麥克風。 ◆ [[n:5]] 每回合最多 5 幅 — 送出後馬上撤回就能收回；之後可以在 Battle 裡替換。 ◆ [[icon:•]] 金色小圓點 — 在 Battle 分頁旁：螢幕上的這幅畫已經在參賽了。 ◆ [[icon:⧉]] 已被佔用 — 有人比你先送出了一模一樣的畫？換個畫家、變體或調色盤。 ◆ § 投票 ◆ [[g:tap]] 輕點 — 在兩幅畫之間切換。 ◆ [[g:dtap]] 雙擊 — 投出你的一票。接著能看到多少 % 的人和你選得一樣。 ◆ [[g:up]] 上滑 — 下一組。 ◆ [[g:down]] 下滑 — 返回；投票可以改。 ◆ [[g:pinch]] 兩指 — 只看畫。名字只在排行榜上。 ◆ § 這一回合 ◆ [[icon:🏆]] 排行榜 — 依獲勝 battle 的比例排名。前 20 名進入決賽，決賽期間排行榜隱藏，直到揭曉冠軍。 ◆ [[icon:★]] 名人堂 — 每位冠軍都會留在那裡。 ◆ [[icon:◎]] 你的這一回合 — 你的數據和一個稱號：評審、星探、叛逆者、大眾之聲或馬拉松選手。 ◆ [[icon:@]] 登入一次 — 一個暱稱加一組密碼，不用電子郵件。只有暱稱公開；你以訪客身分投的票會保留。暱稱一經設定不能更改。 ◆ [[icon:⚖]] 公平競賽 — 不能投給自己，換個暱稱也不行。發現問題？長按畫作 → 檢舉或封鎖。 ◆ [[icon:🔇]] 安靜 — Battle 不播放音樂。你在工作室的畫會暫停，回來後接著播放。 ◆ [[icon:⚙]] 沒興趣？ — 設定 → Battle：關掉後分頁就消失。隨時可以再開啟。`},
-    st_menu:{t:`選單`, b:`畫作播放時，點推薦頂部的 Paintiano ⌄。`, m:`[[hero:menu:tiles..legal]] ◆ [[crop:menu@31,677,34,34~round]] 設定 — 畫家、作曲家、調色盤、顏色的色調、合奏和 Battle。 ◆ [[crop:menu@31,618,34,34~round]] 語言 — 九種語言。 ◆ [[icon:📄]] 最下面 — 重置（從頭開始）、條款、隱私、退款。`},
+    st_menu:{t:`選單`, b:`畫作播放時，點推薦頂部的 Paintiano ⌄。`, m:`[[hero:menu:tiles..legal]] ◆ [[crop:menu@31,706,34,34~round]] 設定 — 畫家、作曲家、調色盤、顏色的色調、合奏和 Battle。 ◆ [[crop:menu@31,581,34,34~round]] 語言 — 九種語言。 ◆ [[crop:menu@31,644,34,34~round]] Paintiano 能做什麼 — 用簡短的故事看遍所有功能。點右邊 = 下一個，點左邊 = 上一個，按住 = 暫停。 ◆ [[icon:📄]] 最下面 — 重置（從頭開始）、條款、隱私、退款。`},
     overview:{t:`音樂 ⇄ 繪畫`, b:`一個色輪，雙向使用：音樂變成畫，圖片變成音樂。`, m:`[[crop:panelM#song]] 音樂 → 繪畫 — 一種心情、鋼琴、人聲、MIDI、MP3 或樂譜。邊播放邊填滿畫布。 ◆ [[crop:panelI#picture]] 圖片 → 音樂 — 由掃描或一位作曲家來演奏。 ◆ [[icon:=]] 始終如一 — 同一首曲子，同一幅畫。↑ = 另一位畫家。 ◆ [[icon:⬇]] 兩樣都帶走 — 儲存畫作，錄下音樂。`},
     appmodes:{t:`工作室與畫室`, b:`Free 在工作室裡畫。Pro 可選工作室或畫室——Lite 或進階。`, m:`[[crop:studio@0,0,390,844~tall]] 工作室 — 畫作全螢幕，用手勢操作。在電腦上置中顯示，像一支手機。 ◆ [[icon:↔]] 手機橫放 — 畫作在左邊，Vibe 在右邊一直開著。 ◆ [[icon:▦]] 畫室 — 所有工具一目了然，需要 Pro：Lite 或進階。 ◆ [[icon:◧]] 進階 — 心情、作曲、麥克風、音樂、圖像、五種調色盤、所有畫家。 ◆ [[icon:↻]] Lite — 自己會畫：先把曲子畫成馬賽克，再透過 ↻ 給我驚喜 帶來 ✦ 簽名和畫家。 ◆ [[icon:⇄]] 切換 — Pro：設定 → 顯示。Lite / 進階用選單旁的標籤切換。 ◆ [[gi:up]] Lite 全螢幕 — ↑ 新的驚喜，輕點顯示控制，長按：看是誰畫的。`},
     daily:{t:`今日藝術家`, b:`24 位畫家和 15 位作曲家。九位永遠屬於你——每天再多一位畫家和一位作曲家。`, m:`[[badge:✦ 今日]] 在哪裡 — 畫家或作曲家那一排裡，名字旁的 ✦ 今日。點它會告訴你今天是誰。 ◆ [[icon:☾]] 午夜 — 這一對在午夜更換，當天全世界的人都一樣。 ◆ [[icon:▣]] 完整版 — 帶著所有變體，不是試聽版。 ◆ [[icon:⚡]] 全部，永遠 — 那就是 Paintiano Pro。`},
@@ -28675,7 +29211,7 @@ const GUIDE_I18N = {
     st_sound:{t:`サウンド`, b:`タイトル ✦ をタップ → Vibe、いちばん下の列。同じ絵を別の音で：楽器を選んで、指一本で音を整える。`, m:`[[icon:♪]] 楽器 — ピアノ、ローズ（本物のエレピ）、アナログ（クラシックなアナログシンセ）、B3 オルガン（回転スピーカー付きの電気オルガン）、オルガン（本物のパイプオルガン）、ビブラフォン（これも本物）。 ◆ [[icon:🔒]] Pro — B3 オルガン、オルガン、ビブラフォン、音の調整は Pro で使えます。 ◆ [[icon:✥]] 点をドラッグ — 楽器を長押しすると、下にパッドが開く。もう一度長押しで閉じる。左：Lo-fi、古いカセットのように。右：明るく。上：広い空間、大聖堂まで。下：ドライ。 ◆ [[icon:◎]] 点を長押し — 輪が広がり、エコーも増える。最大のあとはゼロから始まる。気に入ったら指を離す。 ◆ [[icon:↺]] 元の音 — 調整面が開いているときに金色の楽器をもう一度タップ。閉じているときは音はそのまま。ピアノは今までとまったく同じ音に戻る。 ◆ [[icon:✓]] どこでも — 変えるまで、Paintiano 全体で同じ音。動画とオーディオも。 ◆ [[icon:◯]] 全画面のとき — サウンドのバブル：6 つの楽器が弧の上に。`},
     st_share:{t:`♥ とシェア`, b:`ダブルタップで絵は ♥ に。動画やストーリーでシェア。`, m:`[[hero:share:head..save]] ◆ [[crop:share#i_clip~round]] クリップ 15 秒 — シェアを押すと曲が止まる。そこから 15 秒、エンドカードつき。 ◆ [[crop:share#i_story~round]] ストーリー — 9:16 の画像。タイトルと描いた画家つき。 ◆ [[crop:share#i_sp]] いっしょに — 絵を友だちに送る。友だちが自分の画家を加えると、ふたりの絵がひとつできる。画像のときは作曲家を加える。 ◆ [[crop:share#i_link~round]] リンク — まさにこの絵が開く。内蔵の曲のときだけ。 ◆ [[crop:share#i_save~round]] 保存 — ストーリー、Web、印刷 A3。 ◆ [[gi:hold]] ボタンを長押し — 何をするか表示。 ◆ [[icon:©]] ウォーターマーク — Free の保存にはつく。Pro で消える。ストーリーと動画はタイトル入りの小さなフッターだけ。 ◆ § 画像のとき ◆ [[icon:♪]] ストーリー + 音 · オーディオ · 楽譜 — 画像とその音楽、録音（元の画像つきも）、MusicXML。 ◆ [[icon:●]] まだ録音がない — 最初から一度流して録音する。いつでも止められる。↓ 保存の前に名前を変更。 ◆ § マイ ◆ [[crop:panel#bottom]] マイミュージック · マイ画像 — パネル（タイトル ✦ をタップ）でそれぞれのアイコンからファイルや画像を保存。Free は各 1 枠、Pro は 5 枠。 ◆ [[gi:hold]] 削除 — マイでタイルを長押しするか編集をタップ。すべて削除：2 回タップ、取り消すで戻る。 ◆ [[gi:carry]] Battle — ラウンド中、絵を長押しして Battle タブへ運ぶ。`},
     battle:{t:`Battle`, b:`あなたの絵 vs みんなの絵。2 枚の絵、ダブルタップ、名前なし——いいほうが勝つ。`, m:`[[crop:studio#tabs]] どこに — ラウンド中は、上のおすすめとスタジオの隣に Battle。ラウンドがなければタブもない。 ◆ [[gi:carry]] 自分の絵を送る — スタジオで絵を長押しして Battle タブへ運ぶ。どんな音楽でも OK：あなたの曲、作曲、マイク。 ◆ [[n:5]] 1 ラウンド最大 5 枚 — 送った直後の取り消すで戻せる。あとからは Battle で入れ替え。 ◆ [[icon:•]] 金の点 — Battle タブの横：画面の絵はもう勝負に出ている。 ◆ [[icon:⧉]] 先を越された — まったく同じ絵を誰かが先に送った？画家、バリアント、パレットを変えて。 ◆ § 投票 ◆ [[g:tap]] タップ — 2 枚の絵を切り替える。 ◆ [[g:dtap]] ダブルタップ — あなたの一票。そのあと、何 % があなたと同じ票だったかが見える。 ◆ [[g:up]] 上へ — 次のペア。 ◆ [[g:down]] 下へ — 戻る。票は変えられる。 ◆ [[g:pinch]] 2本指 — 絵だけ。名前はランキングだけ。 ◆ § ラウンド ◆ [[icon:🏆]] ランキング — 勝ったバトルの割合で並ぶ。上位 20 枚が決勝へ。決勝中はランキングが隠れ、勝者の発表を待つ。 ◆ [[icon:★]] 殿堂 — 勝者はみんなそこに残る。 ◆ [[icon:◎]] あなたのラウンド — あなたの数字と称号：審査員、スカウト、反逆者、みんなの声、マラソンランナー。 ◆ [[icon:@]] ログインは一度だけ — ニックネームとパスワード、メールは不要。公開されるのはニックネームだけ。ゲストでの票は残る。ニックネームは変えられない。 ◆ [[icon:⚖]] フェアプレー — 自分には投票できない。別のニックネームでも。おかしい？絵を長押し → 報告またはブロック。 ◆ [[icon:🔇]] 静か — Battle では音楽は流れない。スタジオの絵は一時停止し、戻ると続きから。 ◆ [[icon:⚙]] 興味がない？ — 設定 → Battle：オフにするとタブが消える。いつでもまたオンに。`},
-    st_menu:{t:`メニュー`, b:`絵が流れている間、おすすめの上の Paintiano ⌄ をタップ。`, m:`[[hero:menu:tiles..legal]] ◆ [[crop:menu@31,677,34,34~round]] 設定 — 画家、作曲家、パレット、色のトーン、アンサンブル、Battle。 ◆ [[crop:menu@31,618,34,34~round]] 言語 — 9 つの言語。 ◆ [[icon:📄]] いちばん下 — リセット（最初から）、利用規約、プライバシー、返金。`},
+    st_menu:{t:`メニュー`, b:`絵が流れている間、おすすめの上の Paintiano ⌄ をタップ。`, m:`[[hero:menu:tiles..legal]] ◆ [[crop:menu@31,706,34,34~round]] 設定 — 画家、作曲家、パレット、色のトーン、アンサンブル、Battle。 ◆ [[crop:menu@31,581,34,34~round]] 言語 — 9 つの言語。 ◆ [[crop:menu@31,644,34,34~round]] Paintianoでできること — アプリの機能を短いストーリーで紹介。右をタップ = 次へ、左 = 戻る、長押し = 一時停止。 ◆ [[icon:📄]] いちばん下 — リセット（最初から）、利用規約、プライバシー、返金。`},
     overview:{t:`音楽 ⇄ 絵画`, b:`ひとつの色の輪を、両方向に：音楽が絵になり、画像が音楽になる。`, m:`[[crop:panelM#song]] 音楽 → 絵画 — ムード、ピアノ、声、MIDI、MP3、楽譜。流れるあいだにキャンバスが埋まっていく。 ◆ [[crop:panelI#picture]] 画像 → 音楽 — スキャンか作曲家が演奏する。 ◆ [[icon:=]] いつも同じ — 同じ曲なら同じ絵。↑ = 別の画家。 ◆ [[icon:⬇]] 両方持ち帰る — 絵を保存し、音楽を録音。`},
     appmodes:{t:`スタジオとアトリエ`, b:`Free はスタジオで描く。Pro はスタジオかアトリエを選べる——Lite かアドバンス。`, m:`[[crop:studio@0,0,390,844~tall]] スタジオ — 絵を全画面で、ジェスチャーで。パソコンでは中央に、スマホの形で。 ◆ [[icon:↔]] スマホを横に — 絵は左、Vibe は右に開いたまま。 ◆ [[icon:▦]] アトリエ — すべての道具が見える。Pro で：Lite かアドバンス。 ◆ [[icon:◧]] アドバンス — ムード、作曲、マイク、音楽、画像、5 つのパレット、すべての画家。 ◆ [[icon:↻]] Lite — ひとりでに描く：まず曲をモザイクで、それから ↻ おまかせ で ✦ 署名と画家たち。 ◆ [[icon:⇄]] 切替 — Pro：設定 → 表示。Lite / アドバンスはメニュー横のチップで。 ◆ [[gi:up]] Lite 全画面 — ↑ で新しいサプライズ、タップで操作、長押し：誰が描いたか。`},
     daily:{t:`今日のアーティスト`, b:`24 人の画家と 15 人の作曲家。9 人はいつでもあなたのもの——そして毎日、画家と作曲家がひとりずつ増える。`, m:`[[badge:✦ 今日]] どこに — 画家や作曲家の列で、名前の横に ✦ 今日。タップすると今日は誰かがわかる。 ◆ [[icon:☾]] 深夜0時 — 0 時にペアが入れ替わり、その日は世界中で同じ。 ◆ [[icon:▣]] まるごと — すべてのバリアントつきで。お試し版ではない。 ◆ [[icon:⚡]] 全員をいつでも — それが Paintiano Pro。`},
@@ -35245,6 +35781,104 @@ function PfCapLine({ k, cls, pal, pre, mark, names, short, sig, tail }){
 // Clear's icon: a bin (28 Nov 2026 — it was ✕, which reads as "close" on a panel; two taps on it cleared the painting)
 const _icBin = (s)=>(<svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4.5h6V7"/><path d="M6.5 7l.9 12.5h9.2L17.5 7"/><path d="M10 11v5M14 11v5"/></svg>);
 // a round button with an icon only: held, it shows its name above it (the tap that ends a hold does nothing more)
+// "What Paintiano can do" (17 Dec 2026, his pick "2 Stories"): the landing's content inside the store apps, as full-screen stories
+// one after another — no prices, no web purchase, no store badges. At the bottom only a way into the app's own paywall (Free: Pro,
+// Pro: AI Pass, Pro + AI: nothing). The media are the landing's own recordings: on the web from this site, in the store apps from
+// paintiano.app (the app bundle leaves /landing out). Texts: the landing's own, nine languages, in PF_TOUR_TX (03-i18n.jsx).
+const PF_TOUR_ST = [
+  {v:'bb-sig', t:34, a:'n/bumblebee', at:34},
+  {v:'bb-klimt4', t:40, a:'n/bumblebee', at:40, cyc:[['klimt4','Klimt'],['miro3','Miró'],['pollock1','Pollock'],['kandinsky5','Kandinsky'],['haring5','Haring']]},
+  {v:'bb-fu-hp', t:36, a:'n/bumblebee', at:36, fu:1},
+  {img:'n/scream.webp', scan:1, a:'scream', at:0},
+  {v:'keys', t:8},
+  {v:'ai-tokyo', t:10, a:'n/ai-tokyo', at:10, ai:1, ask:1},
+  {v:'ai-pearl', t:14, a:'n/ai-pearl', at:14, ai:1},
+  {v:'cl-sig', t:150, a:'n/clairdelune', at:150, phone:1},
+  {img:'trio-1-room.webp', kb:1},
+  {wheel:1},
+];
+const PF_TOUR_MS = 4600;
+const _pfTourAt = (m, t)=>{ if(!m) return; const go=()=>{ try{ m.currentTime=t||0; }catch(_){} const p=m.play(); if(p && p.catch) p.catch(()=>{}); };   // seek once the file's length is known (Safari ignores it before)
+  if(m.readyState>=1) go(); else m.addEventListener('loadedmetadata', go, { once:true }); };
+function PfTour({ lang, cta, onCta, onClose, closeLabel }){
+  const T = PF_TOUR_TX[lang] || PF_TOUR_TX.EN;
+  const base = (()=>{ try{ return _pfIosApp() ? 'https://paintiano.app/landing/' : '/landing/'; }catch(_){ return '/landing/'; } })();
+  const [i, setI] = useState(0);
+  const [cy, setCy] = useState(0);
+  const [lbl, setLbl] = useState('');   // the painter's name on story 2, changed when his film is there
+  const [typed, setTyped] = useState('');
+  const vids = useRef({}), aud = useRef(null), paused = useRef(false), downAt = useRef(0), bar = useRef(null), tm = useRef(0), left = useRef(PF_TOUR_MS), started = useRef(0);
+  const N = PF_TOUR_ST.length, S = PF_TOUR_ST[i];
+  const go = (n)=>{ if(n<0) n=0; if(n>=N){ setI(N-1); return; } setI(n); };
+  const arm = (ms)=>{ clearTimeout(tm.current); started.current=Date.now(); left.current=ms; if(i<N-1) tm.current=setTimeout(()=>setI(x=>Math.min(N-1,x+1)), ms); };
+  useEffect(()=>{   // a new story: its film and its music from the start, the bar fills in PF_TOUR_MS
+    setCy(0); setTyped(''); setLbl(S.cyc ? S.cyc[0][1] : ''); paused.current=false;
+    _pfTourAt(vids.current[i], S.t);
+    const a=aud.current; if(a){ if(S.a){ const src=base+S.a+'.mp3'; if(a.getAttribute('src')!==src) a.setAttribute('src', src); _pfTourAt(a, S.at); } else { try{ a.pause(); }catch(_){} } }
+    const b=bar.current; if(b){ b.style.transition='none'; b.style.width='0%'; void b.offsetWidth; b.style.transition='width '+PF_TOUR_MS+'ms linear'; b.style.width='100%'; }
+    arm(PF_TOUR_MS);
+    let c=null, w=null;
+    if(S.cyc) c=setInterval(()=>setCy(k=>Math.min(S.cyc.length-1,k+1)), 900);
+    if(S.ask){ const word=String(T.ask||''); let k=0; w=setInterval(()=>{ k++; setTyped(word.slice(0,k)); if(k>=word.length) clearInterval(w); }, 70); }
+    return ()=>{ clearTimeout(tm.current); if(c) clearInterval(c); if(w) clearInterval(w); try{ const v2=vids.current[i]; if(v2) v2.pause(); }catch(_){} };
+  }, [i]);
+  useEffect(()=>{ if(!S.cyc || !cy) return; const v=vids.current[i]; if(!v) return; const nm=S.cyc[cy][1]; v.addEventListener('seeked', ()=>setLbl(nm), { once:true }); _pfTourAt(v, S.t); }, [cy]);
+  useEffect(()=>()=>{ try{ if(aud.current){ aud.current.pause(); aud.current.removeAttribute('src'); } }catch(_){} }, []);
+  const hold = (on)=>{ if(on){ if(paused.current) return; paused.current=true; clearTimeout(tm.current); left.current=Math.max(300, left.current-(Date.now()-started.current));
+      const b=bar.current; if(b){ const w=b.getBoundingClientRect().width, pw=b.parentNode.getBoundingClientRect().width; b.style.transition='none'; b.style.width=(pw ? w/pw*100 : 0)+'%'; }
+      try{ const v=vids.current[i]; if(v) v.pause(); if(aud.current) aud.current.pause(); }catch(_){} }
+    else { if(!paused.current) return; paused.current=false; const b=bar.current; if(b){ b.style.transition='width '+left.current+'ms linear'; b.style.width='100%'; } arm(left.current);
+      try{ const v=vids.current[i]; if(v){ const p=v.play(); if(p && p.catch) p.catch(()=>{}); } if(aud.current && S.a){ const p=aud.current.play(); if(p && p.catch) p.catch(()=>{}); } }catch(_){} } };
+  const tap = (e)=>{ const long = Date.now()-downAt.current > 320; hold(false); if(long) return; const x = e.clientX!=null ? e.clientX : 0; if(x < window.innerWidth/3) go(i-1); else go(i+1); };
+  const h = i < 9 ? T.h[i] : null, sub = i < 9 ? T.s[i] : null;
+  const wheel = (()=>{ const N12=['C','G','D','A','E','B','F♯','D♭','A♭','E♭','B♭','F'], r1=160, r0=74, c=170, seg=[];
+    for(let k=0;k<12;k++){ const a0=(k*30-105)*Math.PI/180, a1=(k*30-75)*Math.PI/180, gap=.012;
+      const p=(r,a)=>[c+r*Math.cos(a), c+r*Math.sin(a)], A=p(r1,a0+gap), B=p(r1,a1-gap), C=p(r0,a1-gap), D=p(r0,a0+gap), m=p((r1+r0)/2+18,(a0+a1)/2);
+      seg.push(<g key={k}><path d={'M'+A+' A'+r1+' '+r1+' 0 0 1 '+B+' L'+C+' A'+r0+' '+r0+' 0 0 0 '+D+'Z'} fill={'hsl('+(k*30)+',88%,52%)'}/><text x={m[0]} y={m[1]+5} textAnchor="middle" fontSize="15" fontWeight="600" fill="rgba(10,8,18,.78)" fontFamily="Outfit,system-ui">{N12[k]}</text></g>); }
+    return (<svg viewBox="0 0 340 340" style={{width:'min(84vw,340px)',height:'auto',display:'block'}} aria-hidden="true">{seg}<circle cx={c} cy={c} r={r0-6} fill="#0d0b14" stroke="rgba(233,196,106,.35)"/><text x={c} y={c+16} textAnchor="middle" fontSize="48" fill="#e9c46a" fontFamily="'Cormorant Garamond',Georgia,serif">φ</text></svg>); })();
+  const cover = {position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'cover'};
+  const media = (S.v ? (<>
+      {S.phone && (<video key={'b'+i} muted playsInline preload="auto" src={base+'n/'+S.v+'.mp4'} ref={(el)=>{ if(el && !el._pf){ el._pf=1; _pfTourAt(el, S.t); } }} style={{...cover,filter:'blur(28px) brightness(.45)',transform:'scale(1.2)'}}/>)}
+      <video key={'v'+i} ref={(el)=>{ vids.current[i]=el; }} muted playsInline preload="auto" poster={base+'n/'+S.v+'.webp'} src={base+'n/'+(S.cyc ? 'bb-'+S.cyc[cy][0] : S.v)+'.mp4'}
+        style={S.phone ? {position:'absolute',left:'50%',top:'calc(env(safe-area-inset-top, 0px) + 86px)',width:'52vw',maxWidth:220,aspectRatio:'1/2',transform:'translateX(-50%)',objectFit:'cover',borderRadius:26,border:'2px solid rgba(255,255,255,.25)',boxShadow:'0 20px 60px rgba(0,0,0,.6)'} : cover}/>
+    </>)
+    : S.img ? (<img key={'i'+i} alt="" src={base+S.img} className={S.kb ? 'pf-tour-kb' : undefined} style={{...cover, objectPosition:S.kb ? '60% 50%' : '50% 50%'}}/>)
+    : (<div style={{position:'absolute',left:0,right:0,top:'calc(env(safe-area-inset-top, 0px) + 70px)',display:'flex',justifyContent:'center'}}>{wheel}</div>));
+  return createPortal((
+    <div className="pf-tour" role="dialog" aria-modal="true" aria-label={T.title}
+      onPointerDown={(e)=>{ downAt.current=Date.now(); setTimeout(()=>{ if(downAt.current && Date.now()-downAt.current>=300) hold(true); }, 320); }}
+      onPointerUp={(e)=>{ tap(e); downAt.current=0; }} onPointerCancel={()=>{ downAt.current=0; hold(false); }} onContextMenu={(e)=>e.preventDefault()}
+      style={{position:'fixed',inset:0,zIndex:2147482000,background:'#07070d',color:'#f4efe6',fontFamily:"'Outfit',system-ui,sans-serif",overflow:'hidden',userSelect:'none',WebkitUserSelect:'none',touchAction:'none'}}>
+      <style>{`.pf-tour-kb{animation:pfTourKb 6s linear forwards}@keyframes pfTourKb{from{transform:scale(1)}to{transform:scale(1.12)}}.pf-tour-scan{animation:pfTourScan ${PF_TOUR_MS}ms linear forwards}@keyframes pfTourScan{from{left:0}to{left:100%}}.pf-tour-tx{animation:pfTourTx .8s .2s ease both}@keyframes pfTourTx{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}`}</style>
+      <audio ref={aud} preload="auto"/>
+      {media}
+      {S.scan && (<div key={'s'+i} className="pf-tour-scan" style={{position:'absolute',top:0,bottom:0,width:3,background:'#e9c46a',boxShadow:'0 0 24px 6px rgba(233,196,106,.6)'}}/>)}
+      {S.cyc && (<div style={{position:'absolute',top:'calc(env(safe-area-inset-top, 0px) + 74px)',left:22,fontFamily:"'Cormorant Garamond',Georgia,serif",fontStyle:'italic',fontWeight:600,fontSize:26,color:'#fff',textShadow:'0 2px 12px rgba(0,0,0,.5)'}}>{lbl}</div>)}
+      {S.ask && (<div style={{position:'absolute',top:'calc(env(safe-area-inset-top, 0px) + 84px)',left:18,right:18,height:54,borderRadius:16,background:'rgba(20,18,30,.82)',border:'1px solid rgba(255,255,255,.12)',display:'flex',alignItems:'center',padding:'0 16px',fontSize:17,fontWeight:500}}><small style={{position:'absolute',top:-9,left:12,fontSize:10,fontWeight:600,background:'#2a2340',padding:'2px 7px',borderRadius:6,color:'#cbbcff'}}>{T.askQ}</small>{typed}</div>)}
+      <div style={{position:'absolute',left:0,right:0,bottom:0,height:S.wheel ? '64%' : '58%',background:'linear-gradient(180deg,rgba(7,7,13,0),rgba(7,7,13,.78) 45%,rgba(7,7,13,.96))',pointerEvents:'none'}}/>
+      <div key={'t'+i} className="pf-tour-tx" style={{position:'absolute',left:22,right:22,bottom:cta ? 'calc(env(safe-area-inset-bottom, 0px) + 112px)' : 'calc(env(safe-area-inset-bottom, 0px) + 44px)'}}>
+        {S.ai && (<span style={{display:'inline-block',marginBottom:10,fontSize:11,fontWeight:600,letterSpacing:'.14em',color:'#e9c46a',textTransform:'uppercase'}}>✦ AI Pass</span>)}
+        {S.wheel ? (<>
+          <span style={{display:'inline-block',marginBottom:10,fontSize:11,fontWeight:600,letterSpacing:'.14em',color:'#e9c46a',textTransform:'uppercase'}}>{T.ck}</span>
+          <div style={{fontFamily:"'Cormorant Garamond',Georgia,serif",fontStyle:'italic',fontWeight:600,fontSize:30,lineHeight:1.12,color:'#e9c46a'}}>{T.q}</div>
+          <p style={{margin:'12px 0 0',fontSize:15.5,lineHeight:1.45,color:'rgba(244,239,230,.82)'}}>{T.cp}</p>
+        </>) : (<>
+          <div style={{fontSize:34,fontWeight:800,lineHeight:1.05,letterSpacing:'-.01em'}}>{h[0]}<em style={{display:'block',fontFamily:"'Cormorant Garamond',Georgia,serif",fontStyle:'italic',fontWeight:600,fontSize:34,lineHeight:1.1,color:'#e9c46a'}}>{h[1]}</em></div>
+          {S.fu && (<div style={{display:'flex',alignItems:'center',gap:8,marginTop:14,fontSize:14,fontWeight:500}}><img alt="" src={base+'n/t-hokusai1.webp'} style={{width:34,height:34,borderRadius:'50%',objectFit:'cover',border:'1.5px solid rgba(255,255,255,.5)'}}/>Hokusai<i style={{color:'#e9c46a',fontStyle:'normal',fontSize:18}}>+</i><img alt="" src={base+'n/t-pollock1.webp'} style={{width:34,height:34,borderRadius:'50%',objectFit:'cover',border:'1.5px solid rgba(255,255,255,.5)'}}/>Pollock</div>)}
+          <p style={{margin:'12px 0 0',fontSize:15.5,lineHeight:1.45,color:'rgba(244,239,230,.82)'}}>{sub}</p>
+        </>)}
+      </div>
+      <div style={{position:'absolute',top:0,left:0,right:0,padding:'calc(env(safe-area-inset-top, 0px) + 10px) 12px 22px',background:'linear-gradient(180deg,rgba(7,7,13,.75),rgba(7,7,13,0))'}}>
+        <div style={{display:'flex',gap:4}}>{PF_TOUR_ST.map((_,k)=>(<i key={k} style={{flex:1,height:3,borderRadius:2,background:'rgba(255,255,255,.28)',overflow:'hidden'}}><b ref={k===i ? bar : undefined} style={{display:'block',height:'100%',width:k<i ? '100%' : '0%',background:'#fff'}}/></i>))}</div>
+        <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginTop:10}}>
+          <span style={{fontSize:14,fontWeight:500,color:'rgba(255,255,255,.85)'}}>{T.title}</span>
+          <button type="button" aria-label={closeLabel||'Close'} onPointerDown={(e)=>e.stopPropagation()} onPointerUp={(e)=>e.stopPropagation()} onClick={(e)=>{ e.stopPropagation(); onClose(); }} style={{width:34,height:34,borderRadius:'50%',border:0,background:'rgba(255,255,255,.14)',color:'#fff',fontSize:17,display:'grid',placeItems:'center',cursor:'pointer',padding:0}}>✕</button>
+        </div>
+      </div>
+      {cta && (<button type="button" onPointerDown={(e)=>e.stopPropagation()} onPointerUp={(e)=>e.stopPropagation()} onClick={(e)=>{ e.stopPropagation(); onCta(); }}
+        style={{position:'absolute',left:16,right:16,bottom:'calc(env(safe-area-inset-bottom, 0px) + 30px)',height:56,borderRadius:999,border:0,background:'linear-gradient(180deg,#f3d98d,#c9a43a)',color:'#1a1305',display:'flex',alignItems:'center',justifyContent:'center',fontFamily:'inherit',fontSize:18,fontWeight:600,boxShadow:'0 10px 30px rgba(233,196,106,.22)',cursor:'pointer'}}><span aria-hidden="true" style={{marginRight:8,color:'#5a4410'}}>✦</span>{cta}</button>)}
+    </div>), document.body);
+}
 function PfHoldBtn({ label, tip, up: tipUp, onClick, onPointerDown, onPointerUp, onPointerLeave, className, children, ...rest }){
   const [sh,setSh]=useState(false); const tm=useRef(0), off=useRef(0), held=useRef(false);
   const up=()=>{ clearTimeout(tm.current); if(held.current){ clearTimeout(off.current); off.current=setTimeout(()=>setSh(false), tipUp ? 1900 : 1100); } };
@@ -39652,6 +40286,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   const demoReelRef = useRef({timers:[], parade:null, vary:null, type:null, active:false});
   // Inline "concept" modal: explains Harmony/Spectral and image transcription.
   const [showAbout, setShowAbout] = useState(false);
+  const [showTour, setShowTour] = useState(false);   // "What Paintiano can do", the stories from the menu (PfTour)
   // Stable callback for AboutModal — without useCallback the modal's React.memo
   // would never hit because every parent render would pass a fresh () => …
   // function. Identity is stable since setShowAbout is a useState setter.
@@ -53710,6 +54345,10 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                       <span style={{flex:1,fontSize:'calc(var(--pf-read-scale,1) * 14.5px)',fontWeight:600}}>{_stT('lang')}</span>
                       <span style={{fontSize:'calc(var(--pf-read-scale,1) * 12.5px)',color:'rgba(228,216,191,.55)',fontWeight:600}}>{_lc}</span>{_chev}
                     </button>
+                    <button type="button" role="menuitem" onClick={_go(()=>{ try{ if(playing && handlePauseClickRef.current) handlePauseClickRef.current(); }catch(_){} try{ window.posthog && window.posthog.capture('tour_open'); }catch(_){} setShowTour(true); })} style={{..._row,borderTop:'1px solid rgba(255,255,255,.07)'}}>
+                      {_ri('radial-gradient(circle at 35% 30%, rgba(240,215,138,.34), rgba(201,168,76,.2) 60%, #15111d)', (<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" style={{marginLeft:2}}><path d="M7 4l13 8-13 8z" fill="#e9c46a"/></svg>))}
+                      <span style={{flex:1,minWidth:0}}><span style={{display:'block',fontSize:'calc(var(--pf-read-scale,1) * 14.5px)',fontWeight:600}}>{(PF_TOUR_TX[lang]||PF_TOUR_TX.EN).title}</span><span style={{display:'block',marginTop:1,fontSize:'calc(var(--pf-read-scale,1) * 11.5px)',color:'rgba(228,216,191,.55)'}}>{(PF_TOUR_TX[lang]||PF_TOUR_TX.EN).sub}</span></span>{_chev}
+                    </button>
                     <button type="button" role="menuitem" onClick={_go(()=>{ setSetupReturnTo(null); setShowSetupModal(true); })} style={{..._row,borderTop:'1px solid rgba(255,255,255,.07)'}}>
                       {_ri('radial-gradient(circle at 35% 30%, rgba(143,214,164,.34), rgba(63,179,122,.2) 60%, #15111d)', _sv(<><circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/><path d="M12 2a10 10 0 0 0 0 20c.9 0 1.6-.7 1.6-1.6 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H16a6 6 0 0 0 6-6c0-4.9-4.5-8.6-10-8.6z"/></>, 17))}
                       <span style={{flex:1,fontSize:'calc(var(--pf-read-scale,1) * 14.5px)',fontWeight:600}}>{ts('setupPickerLabel','Settings')}</span>{_chev}
@@ -57687,6 +58326,9 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         <DailyInfoPopover onClose={()=>setShowDailyInfo(false)} onPro={()=>{ setShowSetupModal(false); setPaywallReason('settings'); }} ts={ts} artistName={STYLE_INSPIRED[artistOfDay]||artistOfDay} composerName={COMPOSER_INSPIRED[composerOfDay]||composerOfDay} readScale={effScale} studio={studioOn} />
       )}
       {showReader && (proStatus==='pro' || proStatus==='pro_ai' || !!bookCode) && (<BookReader lang={lang} onClose={closeReader} ts={ts} lic={(proStatus==='pro' || proStatus==='pro_ai') ? _licKeyRf : null} code={bookCode} onDenied={onBookDenied}/>)}
+      {showTour && (<PfTour lang={lang} closeLabel={_stT('vClose')} onClose={()=>setShowTour(false)}
+        cta={!isPro ? (PF_TOUR_TX[lang]||PF_TOUR_TX.EN).pro : !isProAI ? 'AI Pass' : null}
+        onCta={()=>{ setShowTour(false); try{ window.posthog && window.posthog.capture('tour_paywall'); }catch(_){} setPaywallReason('settings'); }}/>)}
       {showBook && (
         <GuideModal
           pro={proStatus==='pro' || proStatus==='pro_ai'}
