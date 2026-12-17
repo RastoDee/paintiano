@@ -3916,7 +3916,7 @@ html body .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid{--d
 .pf-bub-b{position:fixed;z-index:10008;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px;width:78px;padding:0;margin:0;border:0;background:none;color:#e4d8bf;font-family:'Outfit','Helvetica Neue',Arial,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;animation:pfBubIn .28s cubic-bezier(.2,.8,.2,1) both}
 .pf-bub-b>i{position:relative;width:var(--s,48px);height:var(--s,48px);flex:0 0 auto;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;background:rgba(22,18,30,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 0 0 2px rgba(10,8,16,.35),0 3px 14px rgba(0,0,0,.55);transition:transform .15s ease}
 .pf-bub-b:active>i{transform:scale(.92)}
-.pf-bub-b>span{font-size:calc(var(--pf-read-scale,1) * 11px);font-weight:600;line-height:1.15;text-align:center;text-shadow:0 0 4px #000,0 1px 2px #000;max-width:78px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pf-bub-b>span{font-size:calc(var(--pf-read-scale,1) * 11px);font-weight:600;line-height:1.15;text-align:center;text-shadow:0 0 4px #000,0 1px 2px #000;max-width:78px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transform:translateX(var(--lx,0px))}
 .pf-bub-b.on>i{outline:2.5px solid #e8c36a;outline-offset:2px}.pf-bub-b.on>span{color:#f3d58a}
 .pf-bub-b:disabled{opacity:.4;cursor:default}
 .pf-bub-b .sw{width:100%;height:100%;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#e4d8bf;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.22)}.pf-bub-b .sw svg{width:22px;height:22px}
@@ -24109,10 +24109,10 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
             if(stBub){   // ON THE PAINTING (17 Dec 2026, his C2): see stBub
               const _mtE=document.querySelector('.pf-st-meta.pf-st-tt'), _mr=_mtE && _mtE.getBoundingClientRect();
               const _W=window.innerWidth, _H=window.innerHeight, cy=Math.round(((_mr && _mr.top>80) ? _mr.top : _H-110) - 14), cx=Math.round(_W/2), _rr=Math.min(1, _W/390);
-              const _pos=(n,i,r,a0,a1)=>{ const a=(n>1 ? a0+(a1-a0)*i/(n-1) : 270)*Math.PI/180; return {left:Math.round(cx+r*_rr*Math.cos(a)), top:Math.round(cy+r*Math.sin(a))}; };
+              const _pos=(n,i,r,a0,a1)=>{ const a=(n>1 ? a0+(a1-a0)*i/(n-1) : 270)*Math.PI/180; return {left:Math.round(cx+r*_rr*Math.cos(a)), top:Math.round(cy+r*Math.sin(a)), lx:Math.round(-Math.cos(a)*9)}; };   // lx: the label leans away from the lower neighbour, so a long name (Skladatelia) does not run into its disc
               const _close=()=>{ if(stBub==='who' || stBub==='pal'){ setStripOpen(false); setStChg(null); } setStBub(null); };
               const _to=(k)=>{ if(k==='who' || k==='pal'){ setStBub(k); setStChg('paint'); return; } if(stBub==='who' || stBub==='pal'){ setStripOpen(false); setStChg(null); } setStBub(k); };
-              const B=(o,p,s)=>(<button key={o.k} type="button" className={'pf-bub-b'+(o.on?' on':'')+(o.cls?' '+o.cls:'')} style={{left:p.left+'px', top:p.top+'px', '--s':(s||48)+'px'}} disabled={o.ok===false} aria-pressed={o.on===undefined ? undefined : !!o.on}
+              const B=(o,p,s)=>(<button key={o.k} type="button" className={'pf-bub-b'+(o.on?' on':'')+(o.cls?' '+o.cls:'')} style={{left:p.left+'px', top:p.top+'px', '--s':(s||48)+'px', '--lx':(p.lx||0)+'px'}} disabled={o.ok===false} aria-pressed={o.on===undefined ? undefined : !!o.on}
                 onClick={(e)=>{ e.stopPropagation(); if(o.ok!==false && o.go) o.go(); }} {...(o.ev||{})}><i style={o.bg ? {background:o.bg} : undefined}>{o.ic}{o.ck && (<b className="ck" aria-hidden="true">✓</b>)}{o.lk && (<em aria-hidden="true">🔒</em>)}{o.say && (<span className="say" role="status">{o.say}</span>)}</i><span>{o.l}</span></button>);
               const _sw=(g, ic)=>(<b className="sw" style={{background:_pfEarth(g)}}>{ic}</b>);
               const _palIc=(<b className="pal" aria-hidden="true" style={{background:_palWheelBg(mode)}}/>);   // the palette that plays (his pick 1, 17 Dec 2026), as the Sound bubble shows its instrument
