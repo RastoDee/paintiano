@@ -3699,7 +3699,7 @@ const STUDIO_FX_CSS = `
 .pf-pnl-acts::-webkit-scrollbar{display:none}
 .pf-pnl-ibs{display:flex;gap:6px;margin-left:auto;flex:none}
 .pf-pnl-acts+.pf-pnl-ibs{padding-left:8px;border-left:1px solid rgba(228,216,191,.12)}
-.pf-pnl-bar:has(.pf-pnl-acts){flex-wrap:wrap;justify-content:center;row-gap:10px}.pf-pnl-bar:has(.pf-pnl-acts) .pf-pnl-acts{flex:none;overflow:visible;margin:-5px 0 0}.pf-pnl-bar:has(.pf-pnl-acts) .pf-pnl-ibs{margin-left:0}   /* ••• open with this painting's own actions: one centred line, it wraps rather than squeezes (his word, 17 Dec 2026) */
+.pf-pnl-bar:has(.pf-pnl-acts){flex-wrap:nowrap;justify-content:center;gap:5px}.pf-pnl-bar:has(.pf-pnl-acts) .pf-pnl-acts{flex:none;overflow:visible;margin:-5px 0 0;gap:1px}.pf-pnl-bar:has(.pf-pnl-acts) .pf-pnl-a{min-width:44px;max-width:50px;padding:0;letter-spacing:.03em;overflow-wrap:anywhere}.pf-pnl-bar:has(.pf-pnl-acts) .pf-pnl-ibs{margin-left:0;gap:4px;padding-left:5px}   /* ••• open with this painting's own actions: all eight in ONE centred line, the actions' discs as small as the buttons (his word, 17 Dec 2026) */
 .pf-pnl-a{position:relative;flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:54px;max-width:78px;padding:0 2px;border:0;background:none;color:rgba(228,216,191,.72);font-family:inherit;font-size:calc(var(--pf-read-scale,1) * 9px);font-weight:600;letter-spacing:.08em;text-transform:uppercase;line-height:1.15;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;white-space:normal}
 .pf-pnl-a>i{flex:none;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-style:normal}
 .pf-pnl-a>i svg{width:18px;height:18px}
@@ -24164,8 +24164,10 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                 }
                 const n=items.length, two=n>6 && stBub!=='sound', cut=(stBub==='more' && moreSvc>0 && moreSvc<n) ? moreSvc : Math.ceil(n/2), a=two ? items.slice(0, cut) : items, b=two ? items.slice(cut) : [];
                 if(stBub==='sound') items.forEach((o,i)=>{ const an=(270+(i-2.5)*24)*Math.PI/180, r=162;   /* 3 + 3, a gap in the middle, the one that plays just left of it (his word: an even count stays centred) */ els.push(B(o, {left:Math.round(cx+r*_rr*Math.cos(an)), top:Math.round(cy+r*Math.sin(an)), lx:Math.round(-Math.sign(Math.cos(an))*Math.min(14, Math.abs(Math.cos(an))*28))}, i===2 ? 54 : 48)); });
-                else a.forEach((o,i)=>els.push(B(o, _pos(a.length,i,two?225:160,a.length>2?212:240,a.length>2?328:300), 48)));
-                b.forEach((o,i)=>els.push(B(o, _pos(b.length,i,138,b.length>2?218:242,b.length>2?322:298), 46)));
+                else if(stBub==='more' && two){ const _st=(r,m,st)=>{ const h=st*(m-1)/2; return [270-h, 270+h]; }, ga=_st(212,a.length,18), gb=_st(122,b.length,30);   /* as tight as Signature · Solo · Fusion, the outer arc to match (his word, 17 Dec 2026) */
+                  a.forEach((o,i)=>els.push(B(o, _pos(a.length,i,212,ga[0],ga[1]), 48))); b.forEach((o,i)=>els.push(B(o, _pos(b.length,i,122,gb[0],gb[1]), 48))); }
+                else { a.forEach((o,i)=>els.push(B(o, _pos(a.length,i,two?225:160,a.length>2?212:240,a.length>2?328:300), 48)));
+                b.forEach((o,i)=>els.push(B(o, _pos(b.length,i,138,b.length>2?218:242,b.length>2?322:298), 46))); }
                 if(stBub==='who' || stBub==='pal'){ try{ document.body.style.setProperty('--bub-b', Math.max(120, _H-(cy-(stBub==='pal' ? 205 : 80)))+'px'); }catch(_){} }   // Palette: the arc is the palettes, its hint and Tone's surface above it
               }
               return createPortal(<>
