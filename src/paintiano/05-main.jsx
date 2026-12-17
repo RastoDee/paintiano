@@ -2926,6 +2926,104 @@ function PfCapLine({ k, cls, pal, pre, mark, names, short, sig, tail }){
 // Clear's icon: a bin (28 Nov 2026 — it was ✕, which reads as "close" on a panel; two taps on it cleared the painting)
 const _icBin = (s)=>(<svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4.5h6V7"/><path d="M6.5 7l.9 12.5h9.2L17.5 7"/><path d="M10 11v5M14 11v5"/></svg>);
 // a round button with an icon only: held, it shows its name above it (the tap that ends a hold does nothing more)
+// "What Paintiano can do" (17 Dec 2026, his pick "2 Stories"): the landing's content inside the store apps, as full-screen stories
+// one after another — no prices, no web purchase, no store badges. At the bottom only a way into the app's own paywall (Free: Pro,
+// Pro: AI Pass, Pro + AI: nothing). The media are the landing's own recordings: on the web from this site, in the store apps from
+// paintiano.app (the app bundle leaves /landing out). Texts: the landing's own, nine languages, in PF_TOUR_TX (03-i18n.jsx).
+const PF_TOUR_ST = [
+  {v:'bb-sig', t:34, a:'n/bumblebee', at:34},
+  {v:'bb-klimt4', t:40, a:'n/bumblebee', at:40, cyc:[['klimt4','Klimt'],['miro3','Miró'],['pollock1','Pollock'],['kandinsky5','Kandinsky'],['haring5','Haring']]},
+  {v:'bb-fu-hp', t:36, a:'n/bumblebee', at:36, fu:1},
+  {img:'n/scream.webp', scan:1, a:'scream', at:0},
+  {v:'keys', t:8},
+  {v:'ai-tokyo', t:10, a:'n/ai-tokyo', at:10, ai:1, ask:1},
+  {v:'ai-pearl', t:14, a:'n/ai-pearl', at:14, ai:1},
+  {v:'cl-sig', t:150, a:'n/clairdelune', at:150, phone:1},
+  {img:'trio-1-room.webp', kb:1},
+  {wheel:1},
+];
+const PF_TOUR_MS = 4600;
+const _pfTourAt = (m, t)=>{ if(!m) return; const go=()=>{ try{ m.currentTime=t||0; }catch(_){} const p=m.play(); if(p && p.catch) p.catch(()=>{}); };   // seek once the file's length is known (Safari ignores it before)
+  if(m.readyState>=1) go(); else m.addEventListener('loadedmetadata', go, { once:true }); };
+function PfTour({ lang, cta, onCta, onClose, closeLabel }){
+  const T = PF_TOUR_TX[lang] || PF_TOUR_TX.EN;
+  const base = (()=>{ try{ return _pfIosApp() ? 'https://paintiano.app/landing/' : '/landing/'; }catch(_){ return '/landing/'; } })();
+  const [i, setI] = useState(0);
+  const [cy, setCy] = useState(0);
+  const [lbl, setLbl] = useState('');   // the painter's name on story 2, changed when his film is there
+  const [typed, setTyped] = useState('');
+  const vids = useRef({}), aud = useRef(null), paused = useRef(false), downAt = useRef(0), bar = useRef(null), tm = useRef(0), left = useRef(PF_TOUR_MS), started = useRef(0);
+  const N = PF_TOUR_ST.length, S = PF_TOUR_ST[i];
+  const go = (n)=>{ if(n<0) n=0; if(n>=N){ setI(N-1); return; } setI(n); };
+  const arm = (ms)=>{ clearTimeout(tm.current); started.current=Date.now(); left.current=ms; if(i<N-1) tm.current=setTimeout(()=>setI(x=>Math.min(N-1,x+1)), ms); };
+  useEffect(()=>{   // a new story: its film and its music from the start, the bar fills in PF_TOUR_MS
+    setCy(0); setTyped(''); setLbl(S.cyc ? S.cyc[0][1] : ''); paused.current=false;
+    _pfTourAt(vids.current[i], S.t);
+    const a=aud.current; if(a){ if(S.a){ const src=base+S.a+'.mp3'; if(a.getAttribute('src')!==src) a.setAttribute('src', src); _pfTourAt(a, S.at); } else { try{ a.pause(); }catch(_){} } }
+    const b=bar.current; if(b){ b.style.transition='none'; b.style.width='0%'; void b.offsetWidth; b.style.transition='width '+PF_TOUR_MS+'ms linear'; b.style.width='100%'; }
+    arm(PF_TOUR_MS);
+    let c=null, w=null;
+    if(S.cyc) c=setInterval(()=>setCy(k=>Math.min(S.cyc.length-1,k+1)), 900);
+    if(S.ask){ const word=String(T.ask||''); let k=0; w=setInterval(()=>{ k++; setTyped(word.slice(0,k)); if(k>=word.length) clearInterval(w); }, 70); }
+    return ()=>{ clearTimeout(tm.current); if(c) clearInterval(c); if(w) clearInterval(w); try{ const v2=vids.current[i]; if(v2) v2.pause(); }catch(_){} };
+  }, [i]);
+  useEffect(()=>{ if(!S.cyc || !cy) return; const v=vids.current[i]; if(!v) return; const nm=S.cyc[cy][1]; v.addEventListener('seeked', ()=>setLbl(nm), { once:true }); _pfTourAt(v, S.t); }, [cy]);
+  useEffect(()=>()=>{ try{ if(aud.current){ aud.current.pause(); aud.current.removeAttribute('src'); } }catch(_){} }, []);
+  const hold = (on)=>{ if(on){ if(paused.current) return; paused.current=true; clearTimeout(tm.current); left.current=Math.max(300, left.current-(Date.now()-started.current));
+      const b=bar.current; if(b){ const w=b.getBoundingClientRect().width, pw=b.parentNode.getBoundingClientRect().width; b.style.transition='none'; b.style.width=(pw ? w/pw*100 : 0)+'%'; }
+      try{ const v=vids.current[i]; if(v) v.pause(); if(aud.current) aud.current.pause(); }catch(_){} }
+    else { if(!paused.current) return; paused.current=false; const b=bar.current; if(b){ b.style.transition='width '+left.current+'ms linear'; b.style.width='100%'; } arm(left.current);
+      try{ const v=vids.current[i]; if(v){ const p=v.play(); if(p && p.catch) p.catch(()=>{}); } if(aud.current && S.a){ const p=aud.current.play(); if(p && p.catch) p.catch(()=>{}); } }catch(_){} } };
+  const tap = (e)=>{ const long = Date.now()-downAt.current > 320; hold(false); if(long) return; const x = e.clientX!=null ? e.clientX : 0; if(x < window.innerWidth/3) go(i-1); else go(i+1); };
+  const h = i < 9 ? T.h[i] : null, sub = i < 9 ? T.s[i] : null;
+  const wheel = (()=>{ const N12=['C','G','D','A','E','B','F♯','D♭','A♭','E♭','B♭','F'], r1=160, r0=74, c=170, seg=[];
+    for(let k=0;k<12;k++){ const a0=(k*30-105)*Math.PI/180, a1=(k*30-75)*Math.PI/180, gap=.012;
+      const p=(r,a)=>[c+r*Math.cos(a), c+r*Math.sin(a)], A=p(r1,a0+gap), B=p(r1,a1-gap), C=p(r0,a1-gap), D=p(r0,a0+gap), m=p((r1+r0)/2+18,(a0+a1)/2);
+      seg.push(<g key={k}><path d={'M'+A+' A'+r1+' '+r1+' 0 0 1 '+B+' L'+C+' A'+r0+' '+r0+' 0 0 0 '+D+'Z'} fill={'hsl('+(k*30)+',88%,52%)'}/><text x={m[0]} y={m[1]+5} textAnchor="middle" fontSize="15" fontWeight="600" fill="rgba(10,8,18,.78)" fontFamily="Outfit,system-ui">{N12[k]}</text></g>); }
+    return (<svg viewBox="0 0 340 340" style={{width:'min(84vw,340px)',height:'auto',display:'block'}} aria-hidden="true">{seg}<circle cx={c} cy={c} r={r0-6} fill="#0d0b14" stroke="rgba(233,196,106,.35)"/><text x={c} y={c+16} textAnchor="middle" fontSize="48" fill="#e9c46a" fontFamily="'Cormorant Garamond',Georgia,serif">φ</text></svg>); })();
+  const cover = {position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'cover'};
+  const media = (S.v ? (<>
+      {S.phone && (<video key={'b'+i} muted playsInline preload="auto" src={base+'n/'+S.v+'.mp4'} ref={(el)=>{ if(el && !el._pf){ el._pf=1; _pfTourAt(el, S.t); } }} style={{...cover,filter:'blur(28px) brightness(.45)',transform:'scale(1.2)'}}/>)}
+      <video key={'v'+i} ref={(el)=>{ vids.current[i]=el; }} muted playsInline preload="auto" poster={base+'n/'+S.v+'.webp'} src={base+'n/'+(S.cyc ? 'bb-'+S.cyc[cy][0] : S.v)+'.mp4'}
+        style={S.phone ? {position:'absolute',left:'50%',top:'calc(env(safe-area-inset-top, 0px) + 86px)',width:'52vw',maxWidth:220,aspectRatio:'1/2',transform:'translateX(-50%)',objectFit:'cover',borderRadius:26,border:'2px solid rgba(255,255,255,.25)',boxShadow:'0 20px 60px rgba(0,0,0,.6)'} : cover}/>
+    </>)
+    : S.img ? (<img key={'i'+i} alt="" src={base+S.img} className={S.kb ? 'pf-tour-kb' : undefined} style={{...cover, objectPosition:S.kb ? '60% 50%' : '50% 50%'}}/>)
+    : (<div style={{position:'absolute',left:0,right:0,top:'calc(env(safe-area-inset-top, 0px) + 70px)',display:'flex',justifyContent:'center'}}>{wheel}</div>));
+  return createPortal((
+    <div className="pf-tour" role="dialog" aria-modal="true" aria-label={T.title}
+      onPointerDown={(e)=>{ downAt.current=Date.now(); setTimeout(()=>{ if(downAt.current && Date.now()-downAt.current>=300) hold(true); }, 320); }}
+      onPointerUp={(e)=>{ tap(e); downAt.current=0; }} onPointerCancel={()=>{ downAt.current=0; hold(false); }} onContextMenu={(e)=>e.preventDefault()}
+      style={{position:'fixed',inset:0,zIndex:2147482000,background:'#07070d',color:'#f4efe6',fontFamily:"'Outfit',system-ui,sans-serif",overflow:'hidden',userSelect:'none',WebkitUserSelect:'none',touchAction:'none'}}>
+      <style>{`.pf-tour-kb{animation:pfTourKb 6s linear forwards}@keyframes pfTourKb{from{transform:scale(1)}to{transform:scale(1.12)}}.pf-tour-scan{animation:pfTourScan ${PF_TOUR_MS}ms linear forwards}@keyframes pfTourScan{from{left:0}to{left:100%}}.pf-tour-tx{animation:pfTourTx .8s .2s ease both}@keyframes pfTourTx{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}`}</style>
+      <audio ref={aud} preload="auto"/>
+      {media}
+      {S.scan && (<div key={'s'+i} className="pf-tour-scan" style={{position:'absolute',top:0,bottom:0,width:3,background:'#e9c46a',boxShadow:'0 0 24px 6px rgba(233,196,106,.6)'}}/>)}
+      {S.cyc && (<div style={{position:'absolute',top:'calc(env(safe-area-inset-top, 0px) + 74px)',left:22,fontFamily:"'Cormorant Garamond',Georgia,serif",fontStyle:'italic',fontWeight:600,fontSize:26,color:'#fff',textShadow:'0 2px 12px rgba(0,0,0,.5)'}}>{lbl}</div>)}
+      {S.ask && (<div style={{position:'absolute',top:'calc(env(safe-area-inset-top, 0px) + 84px)',left:18,right:18,height:54,borderRadius:16,background:'rgba(20,18,30,.82)',border:'1px solid rgba(255,255,255,.12)',display:'flex',alignItems:'center',padding:'0 16px',fontSize:17,fontWeight:500}}><small style={{position:'absolute',top:-9,left:12,fontSize:10,fontWeight:600,background:'#2a2340',padding:'2px 7px',borderRadius:6,color:'#cbbcff'}}>{T.askQ}</small>{typed}</div>)}
+      <div style={{position:'absolute',left:0,right:0,bottom:0,height:S.wheel ? '64%' : '58%',background:'linear-gradient(180deg,rgba(7,7,13,0),rgba(7,7,13,.78) 45%,rgba(7,7,13,.96))',pointerEvents:'none'}}/>
+      <div key={'t'+i} className="pf-tour-tx" style={{position:'absolute',left:22,right:22,bottom:cta ? 'calc(env(safe-area-inset-bottom, 0px) + 112px)' : 'calc(env(safe-area-inset-bottom, 0px) + 44px)'}}>
+        {S.ai && (<span style={{display:'inline-block',marginBottom:10,fontSize:11,fontWeight:600,letterSpacing:'.14em',color:'#e9c46a',textTransform:'uppercase'}}>✦ AI Pass</span>)}
+        {S.wheel ? (<>
+          <span style={{display:'inline-block',marginBottom:10,fontSize:11,fontWeight:600,letterSpacing:'.14em',color:'#e9c46a',textTransform:'uppercase'}}>{T.ck}</span>
+          <div style={{fontFamily:"'Cormorant Garamond',Georgia,serif",fontStyle:'italic',fontWeight:600,fontSize:30,lineHeight:1.12,color:'#e9c46a'}}>{T.q}</div>
+          <p style={{margin:'12px 0 0',fontSize:15.5,lineHeight:1.45,color:'rgba(244,239,230,.82)'}}>{T.cp}</p>
+        </>) : (<>
+          <div style={{fontSize:34,fontWeight:800,lineHeight:1.05,letterSpacing:'-.01em'}}>{h[0]}<em style={{display:'block',fontFamily:"'Cormorant Garamond',Georgia,serif",fontStyle:'italic',fontWeight:600,fontSize:34,lineHeight:1.1,color:'#e9c46a'}}>{h[1]}</em></div>
+          {S.fu && (<div style={{display:'flex',alignItems:'center',gap:8,marginTop:14,fontSize:14,fontWeight:500}}><img alt="" src={base+'n/t-hokusai1.webp'} style={{width:34,height:34,borderRadius:'50%',objectFit:'cover',border:'1.5px solid rgba(255,255,255,.5)'}}/>Hokusai<i style={{color:'#e9c46a',fontStyle:'normal',fontSize:18}}>+</i><img alt="" src={base+'n/t-pollock1.webp'} style={{width:34,height:34,borderRadius:'50%',objectFit:'cover',border:'1.5px solid rgba(255,255,255,.5)'}}/>Pollock</div>)}
+          <p style={{margin:'12px 0 0',fontSize:15.5,lineHeight:1.45,color:'rgba(244,239,230,.82)'}}>{sub}</p>
+        </>)}
+      </div>
+      <div style={{position:'absolute',top:0,left:0,right:0,padding:'calc(env(safe-area-inset-top, 0px) + 10px) 12px 22px',background:'linear-gradient(180deg,rgba(7,7,13,.75),rgba(7,7,13,0))'}}>
+        <div style={{display:'flex',gap:4}}>{PF_TOUR_ST.map((_,k)=>(<i key={k} style={{flex:1,height:3,borderRadius:2,background:'rgba(255,255,255,.28)',overflow:'hidden'}}><b ref={k===i ? bar : undefined} style={{display:'block',height:'100%',width:k<i ? '100%' : '0%',background:'#fff'}}/></i>))}</div>
+        <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginTop:10}}>
+          <span style={{fontSize:14,fontWeight:500,color:'rgba(255,255,255,.85)'}}>{T.title}</span>
+          <button type="button" aria-label={closeLabel||'Close'} onPointerDown={(e)=>e.stopPropagation()} onPointerUp={(e)=>e.stopPropagation()} onClick={(e)=>{ e.stopPropagation(); onClose(); }} style={{width:34,height:34,borderRadius:'50%',border:0,background:'rgba(255,255,255,.14)',color:'#fff',fontSize:17,display:'grid',placeItems:'center',cursor:'pointer',padding:0}}>✕</button>
+        </div>
+      </div>
+      {cta && (<button type="button" onPointerDown={(e)=>e.stopPropagation()} onPointerUp={(e)=>e.stopPropagation()} onClick={(e)=>{ e.stopPropagation(); onCta(); }}
+        style={{position:'absolute',left:16,right:16,bottom:'calc(env(safe-area-inset-bottom, 0px) + 30px)',height:56,borderRadius:999,border:0,background:'linear-gradient(180deg,#f3d98d,#c9a43a)',color:'#1a1305',display:'flex',alignItems:'center',justifyContent:'center',fontFamily:'inherit',fontSize:18,fontWeight:600,boxShadow:'0 10px 30px rgba(233,196,106,.22)',cursor:'pointer'}}><span aria-hidden="true" style={{marginRight:8,color:'#5a4410'}}>✦</span>{cta}</button>)}
+    </div>), document.body);
+}
 function PfHoldBtn({ label, tip, up: tipUp, onClick, onPointerDown, onPointerUp, onPointerLeave, className, children, ...rest }){
   const [sh,setSh]=useState(false); const tm=useRef(0), off=useRef(0), held=useRef(false);
   const up=()=>{ clearTimeout(tm.current); if(held.current){ clearTimeout(off.current); off.current=setTimeout(()=>setSh(false), tipUp ? 1900 : 1100); } };
@@ -7333,6 +7431,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   const demoReelRef = useRef({timers:[], parade:null, vary:null, type:null, active:false});
   // Inline "concept" modal: explains Harmony/Spectral and image transcription.
   const [showAbout, setShowAbout] = useState(false);
+  const [showTour, setShowTour] = useState(false);   // "What Paintiano can do", the stories from the menu (PfTour)
   // Stable callback for AboutModal — without useCallback the modal's React.memo
   // would never hit because every parent render would pass a fresh () => …
   // function. Identity is stable since setShowAbout is a useState setter.
@@ -21391,6 +21490,10 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                       <span style={{flex:1,fontSize:'calc(var(--pf-read-scale,1) * 14.5px)',fontWeight:600}}>{_stT('lang')}</span>
                       <span style={{fontSize:'calc(var(--pf-read-scale,1) * 12.5px)',color:'rgba(228,216,191,.55)',fontWeight:600}}>{_lc}</span>{_chev}
                     </button>
+                    <button type="button" role="menuitem" onClick={_go(()=>{ try{ if(playing && handlePauseClickRef.current) handlePauseClickRef.current(); }catch(_){} try{ window.posthog && window.posthog.capture('tour_open'); }catch(_){} setShowTour(true); })} style={{..._row,borderTop:'1px solid rgba(255,255,255,.07)'}}>
+                      {_ri('radial-gradient(circle at 35% 30%, rgba(240,215,138,.34), rgba(201,168,76,.2) 60%, #15111d)', (<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" style={{marginLeft:2}}><path d="M7 4l13 8-13 8z" fill="#e9c46a"/></svg>))}
+                      <span style={{flex:1,minWidth:0}}><span style={{display:'block',fontSize:'calc(var(--pf-read-scale,1) * 14.5px)',fontWeight:600}}>{(PF_TOUR_TX[lang]||PF_TOUR_TX.EN).title}</span><span style={{display:'block',marginTop:1,fontSize:'calc(var(--pf-read-scale,1) * 11.5px)',color:'rgba(228,216,191,.55)'}}>{(PF_TOUR_TX[lang]||PF_TOUR_TX.EN).sub}</span></span>{_chev}
+                    </button>
                     <button type="button" role="menuitem" onClick={_go(()=>{ setSetupReturnTo(null); setShowSetupModal(true); })} style={{..._row,borderTop:'1px solid rgba(255,255,255,.07)'}}>
                       {_ri('radial-gradient(circle at 35% 30%, rgba(143,214,164,.34), rgba(63,179,122,.2) 60%, #15111d)', _sv(<><circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/><path d="M12 2a10 10 0 0 0 0 20c.9 0 1.6-.7 1.6-1.6 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H16a6 6 0 0 0 6-6c0-4.9-4.5-8.6-10-8.6z"/></>, 17))}
                       <span style={{flex:1,fontSize:'calc(var(--pf-read-scale,1) * 14.5px)',fontWeight:600}}>{ts('setupPickerLabel','Settings')}</span>{_chev}
@@ -25368,6 +25471,9 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         <DailyInfoPopover onClose={()=>setShowDailyInfo(false)} onPro={()=>{ setShowSetupModal(false); setPaywallReason('settings'); }} ts={ts} artistName={STYLE_INSPIRED[artistOfDay]||artistOfDay} composerName={COMPOSER_INSPIRED[composerOfDay]||composerOfDay} readScale={effScale} studio={studioOn} />
       )}
       {showReader && (proStatus==='pro' || proStatus==='pro_ai' || !!bookCode) && (<BookReader lang={lang} onClose={closeReader} ts={ts} lic={(proStatus==='pro' || proStatus==='pro_ai') ? _licKeyRf : null} code={bookCode} onDenied={onBookDenied}/>)}
+      {showTour && (<PfTour lang={lang} closeLabel={_stT('vClose')} onClose={()=>setShowTour(false)}
+        cta={!isPro ? (PF_TOUR_TX[lang]||PF_TOUR_TX.EN).pro : !isProAI ? 'AI Pass' : null}
+        onCta={()=>{ setShowTour(false); try{ window.posthog && window.posthog.capture('tour_paywall'); }catch(_){} setPaywallReason('settings'); }}/>)}
       {showBook && (
         <GuideModal
           pro={proStatus==='pro' || proStatus==='pro_ai'}
