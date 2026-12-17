@@ -56460,7 +56460,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                 <div className="pf-bub-dim" aria-hidden="true"/>
                 {!(stBub==='who' || stBub==='pal') && (<div className="pf-bub-bd" onClick={_close} onTouchEnd={(e)=>{ e.preventDefault(); _close(); }}/>)}
                 <div role="dialog" aria-label={_stT('chT')} className="pf-bub">{els}</div>
-                {stBub==='sound' && bubPad && !_sxFree && (()=>{ const g=_pfBubGeo(), D=Math.round(Math.min(260, window.innerWidth-60)), top=Math.max(90, Math.round(g.cy-190-D-26)); return (<>
+                {stBub==='sound' && bubPad && !_sxFree && (()=>{ const g=_pfBubGeo(), D=Math.round(Math.min(260, window.innerWidth-60)), top=Math.max(90, Math.round(g.cy-190-D-50)); return (<>
                   <div className="pf-sx-rd-bd" aria-hidden="true" onClick={()=>setBubPad(false)} onTouchEnd={(e)=>{ e.preventDefault(); setBubPad(false); }}/>
                   <div className="pf-sx-rd" style={{top, width:D}}><b>{_stT('sx_'+sndPick)}</b><PfSoundPad key={sndPick+'.'+sndRev} inst={sndPick} T={_stT} onTry={_sxTry} round/></div>
                 </>); })()}   {/* a tap beside it: back to the arc */}
