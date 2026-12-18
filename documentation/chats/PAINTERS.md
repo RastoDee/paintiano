@@ -109,6 +109,13 @@ each agreed with him; from the painters' originals, our own Paintiano versions, 
 - Delaunay (18 Dec 2026): 0 Listens, 1 Rythme sans fin, 2 Formes circulaires, 3 Windows, 4 Rhythm, 5 Blériot, 6 Prismes,
   7 Tower, 8 Circles in oil, 9 Premier Disque (`_dlnNew` for the new ones; the kept old ones get oil brush marks,
   `_pmBrushFinish`). Candidates 4, 8 and 13 of his sheet retired (code kept).
+- **His rule (18 Dec 2026, angry): Paintiano translates tones into colours.** Pieces must differ above all in colour (every
+  surface and shape takes the colour of the tones sounding), not in the number of figures or the pose of the same figure
+  in the same colours. Show every proposal on several pieces, and always with pictures next to the names.
+- Matisse (18 Dec 2026): 0 Listens, 1 Polynesia, 2 Beasts of the Sea, 3 Icarus, 4 the Lagoon (each band's edge is the
+  melody), 5 Harmony in Red, 6 the frames (tone mosaic), 7 Goldfish, 8 Vence, 9 La Gerbe (`_mtnNew` for 3, 4, 5, 7: the
+  key gives the ground, every shape the chord sounding). Retired (code kept): the Snail, the Great Seaweed, Ivy in Flower,
+  Blue Nude and the Dance (his figures "gymnastics", "golems").
 
 **Single painters**
 - Pollock: variant 1 (Classic drip) never changes in structure or density. His strength is being dense and colourful; no more
