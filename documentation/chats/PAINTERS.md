@@ -336,3 +336,10 @@ Changed only where a gene was weak (audit of 55 pairs):
   no other painter's form or composition. Light grounds mute the colour; glow only on the dark.
 - Not used (infantile): stem (pins), leaf (fish), star, eye, heart, the arch (Delaunay's). `_FU_RV_NOW` 9, the `&r=` clamp 9 in `05-main.jsx`.
 - Rules 1–8 repaint exactly as before.
+- The Synthesis (rules 5 engine, `_fuSynth5`) had its own variant genes from October (`_FU0_VAR`, six to eight a painter, in the
+  old order, with hearts, stars, eyes, stems). Under rules 9 it reads `_FU0_VAR9`: ten a painter, slot for slot with today's pictures;
+  a picture that stayed keeps its October entry. Rules 5–8 unchanged (38 of 38 Synthesis checks pixel-identical under rules 8).
+- How the Synthesis is made (for the audit): every member is cut to a dozen genes (marks, size, layout, edge, alpha, density, tone)
+  of his variant; they are crossed with equal weight into ONE hand that paints the whole song on black in the song's own colours,
+  each chord's mark taken in turn from a member's vocabulary. The Collage cuts the members' real paintings; the Genesis deals each
+  gene (form, hand, composition, colour) to one member.

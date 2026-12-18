@@ -26615,14 +26615,126 @@ const _FU0_VAR = {
   ],
 };
 const _FU0_VN = {raffel:7,picasso:6,matisse:8,pollock:7,bloom:7,kusama:6,miro:6,mondrian:8,bauhaus:7,kandinsky:8,gold:8,rothko:8,bulge:6,wave:8,spiral:6,arcs:6,pop:7,mitchell:6,monet:6,hokusai:6,lichtenstein:6,klee:6,delaunay:6,thomas:7,oneM:1,mosaic:1,notes:1};
-function _fu0DnaOf(k, ph){ const b=_FU0_DNA[k]; const V=_FU0_VAR[k]; if(!b||!V||!V.length) return b; const n=Math.min(V.length, _FU0_VN[k]||V.length); const v=V[((ph|0)%n+n)%n]; return Object.assign({}, b, v); }
+// RULES 9 for the Synthesis (19 Dec 2026, his idea: every variant brings its own genes). The table above is October's: six to eight
+// variants a painter, in the order his pictures had then — today each has ten new ones, and a member's variant lent the genes of another
+// picture or wrapped round to the first. Under rules 9 every painter has ten, slot for slot with his pictures of today; a picture that
+// stayed keeps October's entry (_FV), a new one has its own. No hearts, stars, eyes, stems or petals (his word: nothing infantile).
+// Rules 5–8 read the table above, as before.
+const _FV=_FU0_VAR;
+const _FU0_VAR9={
+  raffel:[_FV.raffel[0], {mark:{phiarc:.6,ring:.4},size:[.15,.4],layout:{radial:.5,scatter:.5},density:.1}, _FV.raffel[1],
+    {mark:{dot:.7,ring:.3},size:[.02,.08],layout:{radial:1},density:.5}, {mark:{ring:.5,rays:.5},size:[.2,.5],layout:{radial:1},density:.15},
+    {mark:{tri:.7,dot:.3},size:[.04,.12],layout:{grid:1},density:.5}, {mark:{dotline:.6,dot:.4},size:[.05,.2],layout:{radial:.5,grid:.5},density:.4},
+    {mark:{diamond:.6,tri:.4},size:[.05,.15],layout:{radial:.5,grid:.5},density:.4}, {mark:{phiarc:.5,spiral:.5},size:[.2,.5],layout:{radial:1},density:.1},
+    {mark:{bar:.7,beam:.3},size:[.03,.3],layout:{grid:1},density:.35,lines:0}],
+  picasso:[_FV.picasso[0], {mark:{neon:1},size:[.1,.3],edge:.5,layout:{flow:1},density:.15},
+    {ground:'#1b2a6b',mark:{facet:.6,poly:.4},size:[.06,.2],edge:0,alpha:.9,layout:{scatter:1},density:.4,outline:.5,tone:'dark'},
+    {ground:'#3a3048',mark:{diamond:1},size:[.04,.1],edge:0,alpha:1,layout:{grid:1},density:.9,outline:.5},
+    {ground:'#6b5a3a',mark:{facet:.7,hatch:.3},size:[.05,.18],edge:0,alpha:.8,layout:{grid:.6,scatter:.4},outline:.6,density:.7},
+    {ground:'#9a8a6a',mark:{panel:.6,poly:.4},size:[.08,.25],edge:0,alpha:.85,layout:{scatter:1},outline:.4,density:.4},
+    {ground:'#5a4a3a',mark:{panel:.5,poly:.5},size:[.08,.3],edge:0,alpha:.9,layout:{grid:.6,scatter:.4},outline:.6,density:.4}, _FV.picasso[5],
+    {ground:'#8a7a5a',mark:{panel:.5,stripes:.3,arc:.2},size:[.08,.3],edge:0,alpha:.85,layout:{stack:.5,scatter:.5},outline:.4,density:.35},
+    {ground:'#4a5a4a',mark:{poly:.5,dot:.3,panel:.2},size:[.06,.22],edge:0,alpha:.85,layout:{grid:.5,scatter:.5},outline:.5,density:.45}],
+  matisse:[_FV.matisse[0], {ground:'#3fbf9a',mark:{cutout:.7,panel:.3},size:[.12,.35],layout:{scatter:1},density:.12}, _FV.matisse[2],
+    {ground:'#1a1a3a',mark:{cutout:1},size:[.12,.35],layout:{scatter:1},density:.12,tone:'dark'}, _FV.matisse[4], _FV.matisse[5], _FV.matisse[6], _FV.matisse[7],
+    {ground:'#e8e2cc',mark:{cutout:.6,panel:.4},size:[.06,.2],layout:{grid:1},density:.4}, {ground:'#e8e2cc',mark:{cutout:1},size:[.08,.3],layout:{radial:1},density:.25}],
+  pollock:[_FV.pollock[0], {mark:{drip:.7,splat:.3},size:[.004,.03],layout:{flow:1},density:1,layers:3},
+    {ground:'#d9c9a8',mark:{drip:.8,splat:.2},size:[.004,.03],layout:{flow:1},density:.8,layers:2,tone:'dark'},
+    {ground:'#2a3a30',mark:{drip:.6,splat:.4},size:[.006,.04],layout:{flow:1},density:1,layers:4,tone:'dark'}, _FV.pollock[5],
+    {mark:{drip:.5,splat:.5},size:[.006,.05],layout:{flow:.6,scatter:.4},density:1,layers:4},
+    {ground:'#e8dcc0',mark:{dab:.6,drip:.4},size:[.01,.03],alpha:.8,layout:{scatter:1},density:1,layers:2,tone:'pastel'}, _FV.pollock[4],
+    {ground:'#e8e0cc',mark:{drip:.8,blob:.2},size:[.006,.05],layout:{flow:1},density:.7,layers:2,tone:'mono'}, _FV.pollock[2]],
+  bloom:[_FV.bloom[0], {mark:{cloud:.8,dot:.2},size:[.04,.1],edge:.8,alpha:.65,layout:{grid:1},density:.9},
+    {ground:'#f8f8f4',mark:{cloud:.7,disc:.3},size:[.08,.22],edge:.6,alpha:.6,layout:{scatter:1},density:.3},
+    {ground:'#f8f8f4',mark:{cloud:1},size:[.05,.15],edge:.7,alpha:.6,layout:{field:1},density:.4},
+    {mark:{cloud:.8,dot:.2},size:[.08,.25],edge:.8,alpha:.7,layout:{scatter:1},density:.6}, _FV.bloom[5],
+    {ground:'#f8f8f4',mark:{cloud:.6,rect:.4},size:[.04,.1],edge:.5,alpha:.6,layout:{grid:1},density:.6},
+    {ground:'#f8f8f4',mark:{cloud:.7,ring:.3},size:[.05,.15],edge:.6,alpha:.6,layout:{radial:1},density:.4}, _FV.bloom[4], _FV.bloom[6]],
+  kusama:[{ground:'#050408',mark:{dot:.7,sphere:.3},size:[.005,.03],layout:{scatter:1},density:.7,tone:'pure'},
+    {mark:{dot:.6,ring:.4},size:[.01,.05],layout:{radial:1},density:.8,tone:'pure'}, {ground:'#1e5a48',mark:{scallop:1},size:[.03,.06],layout:{grid:1},density:1},
+    _FV.kusama[0], _FV.kusama[3], _FV.kusama[1], {ground:'#f0c020',mark:{dot:.7,sphere:.3},size:[.01,.06],layout:{scatter:1},density:.6,tone:'pure'},
+    {ground:'#6a5aa8',mark:{dotcluster:.6,dot:.4},size:[.1,.3],layout:{scatter:1},density:.3,tone:'pure'},
+    {ground:'#1a1410',mark:{dotcluster:.5,dot:.5},size:[.05,.2],layout:{stack:1},density:.5,tone:'pure'},
+    {ground:'#e4d6c0',mark:{dotcluster:.5,dot:.5},size:[.05,.2],layout:{stack:.6,scatter:.4},density:.5,tone:'pure'}],
+  miro:[{ground:'#1b1812',mark:{miroblob:.4,dot:.3,tri:.3},size:[.02,.07],layout:{scatter:1},density:.2,outline:.2},
+    {ground:'#f5f2e8',mark:{miroblob:.5,dot:.3,arc:.2},size:[.03,.1],layout:{scatter:1},density:.2,lines:.4,outline:.5},
+    {ground:'#f5f2e8',mark:{brush:.6,dot:.4},size:[.05,.2],layout:{scatter:1},density:.12,outline:.8},
+    {ground:'#1f3a8a',mark:{dot:.7,wavyline:.3},size:[.03,.08],layout:{scatter:1},density:.15,tone:'primary'},
+    {ground:'#f0e8d0',mark:{disc:.6,miroblob:.4},size:[.06,.2],layout:{scatter:1},density:.12,tone:'primary'},
+    {ground:'#9a8a6a',mark:{miroblob:.7,dot:.3},size:[.05,.15],layout:{scatter:1},density:.3,outline:.5}, _FV.miro[4],
+    {ground:'#f8f6ee',mark:{brush:.7,splat:.3},size:[.04,.15],layout:{scatter:1},density:.2},
+    {ground:'#1b1812',mark:{dot:.5,miroblob:.3,arc:.2},size:[.02,.06],layout:{scatter:1},density:.3,lines:.5},
+    {ground:'#f8f6ee',mark:{splat:.6,dot:.4},size:[.02,.08],layout:{scatter:1},density:.3}],
+  mondrian:[_FV.mondrian[0], {ground:'#f3efe6',mark:{gridrect:.6,rect:.4},size:[.03,.1],layout:{diagonal:1},density:.7}, _FV.mondrian[1], _FV.mondrian[2], _FV.mondrian[3], _FV.mondrian[4],
+    {ground:'#e8e4da',mark:{gridline:.6,rect:.4},size:[.05,.15],layout:{radial:1},density:.4,tone:'pastel'}, _FV.mondrian[5],
+    {ground:'#f3efe6',mark:{gridrect:.7,gridline:.3},size:[.1,.4],layout:{grid:1},density:.3}, {ground:'#f8f8f4',mark:{rect:1},size:[.03,.06],layout:{grid:1},density:1,outline:0,lines:0}],
+  bauhaus:[_FV.bauhaus[0], {mark:{disc:.35,tri:.35,panel:.3},size:[.1,.3],layout:{scatter:1},density:.4}, _FV.bauhaus[1], _FV.bauhaus[3], _FV.bauhaus[4],
+    {mark:{nest:1},size:[.15,.4],layout:{grid:1},density:.3}, {mark:{stripes:.6,checker:.4},size:[.05,.15],layout:{grid:1},density:.6}, _FV.bauhaus[6],
+    {mark:{tri:.6,rays:.4},size:[.1,.35],layout:{radial:1},density:.3}, {mark:{facet:.6,beam:.4},size:[.08,.3],alpha:.7,layout:{scatter:1},density:.4,tone:'dark'}],
+  kandinsky:[_FV.kandinsky[0], _FV.kandinsky[1], _FV.kandinsky[3], _FV.kandinsky[2], _FV.kandinsky[6], _FV.kandinsky[5],
+    {mark:{brush:.5,disc:.3,beam:.2},size:[.04,.18],edge:.4,alpha:.8,layout:{scatter:1},density:.4},
+    {ground:'#f4f2ec',mark:{tri:.4,bar:.3,beam:.3},size:[.04,.14],layout:{scatter:1},density:.3},
+    {ground:'#e0d4b0',mark:{panel:.5,tri:.3,disc:.2},size:[.05,.16],layout:{stack:.6,scatter:.4},density:.5},
+    {ground:'#d8c8b8',mark:{arc:.4,disc:.3,tri:.3},size:[.05,.2],layout:{scatter:1},density:.3}],
+  gold:[_FV.gold[0], {mark:{target:.5,rect:.5},size:[.03,.08],layout:{grid:1},density:.8}, _FV.gold[1], _FV.gold[2],
+    {mark:{rect:.5,target:.5},size:[.04,.12],layout:{stack:1},density:.7}, {mark:{goldspiral:1},size:[.08,.3],layout:{radial:1},density:.3,lines:.5}, _FV.gold[4],
+    {ground:'#5a6a6a',mark:{dab:.7,dot:.3},size:[.01,.03],layout:{field:1},density:.9,tone:'pastel'}, {mark:{disc:.6,dot:.4},size:[.02,.06],layout:{scatter:1},density:.8},
+    {mark:{wave:.5,diamond:.5},size:[.03,.1],layout:{flow:1},density:.6}],
+  rothko:_FV.rothko.slice(0,10),
+  bulge:[{mark:{bulge:.5,disc:.5},size:[.02,.05],layout:{grid:1},density:1}, {mark:{disc:.4,diamond:.3,tile:.3},size:[.02,.05],layout:{grid:1},density:1},
+    {ground:'#1a1428',mark:{nest:1},size:[.03,.08],layout:{grid:1},density:.8}, {mark:{bulge:.7,checker:.3},size:[.02,.05],layout:{grid:1},density:1},
+    _FV.bulge[5], _FV.bulge[0], _FV.bulge[1], {ground:'#0e0e14',mark:{nest:1},size:[.05,.15],layout:{radial:1},density:.5},
+    {mark:{disc:.6,rect:.4},size:[.02,.05],layout:{grid:1},density:1}, {ground:'#16161a',mark:{diamond:.7,stripes:.3},size:[.05,.12],layout:{grid:1},density:.6}],
+  wave:[_FV.wave[0], _FV.wave[3], _FV.wave[1], _FV.wave[2], _FV.wave[4], {ground:'#f4f4ec',mark:{wavyline:1},size:[.03,.08],layout:{stack:1},density:.6},
+    {mark:{wave:.6,wavyline:.4},size:[.04,.12],layout:{flow:1},density:.5}, {ground:'#f4f4f0',mark:{checker:1},size:[.02,.05],layout:{grid:1},density:1,tone:'mono'},
+    {ground:'#f4f4ec',mark:{diamond:1},size:[.03,.08],layout:{grid:1},density:1}, {ground:'#f4f4ec',mark:{disc:1},size:[.04,.1],layout:{grid:1},density:.8,tone:'mono'}],
+  spiral:[{mark:{target:.5,goldspiral:.5},size:[.06,.25],layout:{radial:.6,scatter:.4},density:.4}, {mark:{disc:.6,ring:.4},size:[.08,.25],layout:{radial:1},density:.3,tone:'mono'},
+    {ground:'#e8d48c',mark:{disc:.4,goldspiral:.3,ring:.3},size:[.08,.3],layout:{scatter:1},density:.3,tone:'pastel'},
+    {ground:'#1a1418',mark:{tri:.4,ring:.4,rays:.2},size:[.15,.4],layout:{radial:1},density:.15}, {ground:'#f0ece0',mark:{disc:.5,ring:.5},size:[.1,.3],layout:{radial:1},density:.2},
+    {ground:'#e8d6be',mark:{goldspiral:.6,disc:.4},size:[.04,.12],layout:{radial:.6,scatter:.4},density:.3}, {ground:'#1c3a52',mark:{goldspiral:.6,ring:.4},size:[.03,.12],layout:{radial:1},density:.3,tone:'pastel'},
+    {ground:'#e8e2cc',mark:{disc:.5,goldspiral:.3,dot:.2},size:[.03,.1],layout:{scatter:1},density:.4}, {ground:'#d8c0cc',mark:{disc:.5,goldspiral:.5},size:[.1,.35],layout:{scatter:1},density:.2,tone:'pastel'},
+    {ground:'#e8dcc4',mark:{goldspiral:.5,beam:.5},size:[.08,.3],layout:{flow:1},density:.2}],
+  arcs:[{mark:{nestpoly:.7,nest:.3},size:[.1,.4],layout:{radial:.5,grid:.5},density:.3}, _FV.arcs[2], _FV.arcs[1], {ground:'#0e0c14',mark:{nest:1},size:[.2,.5],layout:{grid:1},density:.2,tone:'mono'},
+    {mark:{nest:.6,stripes:.4},size:[.15,.4],layout:{grid:1},density:.25}, _FV.arcs[4], _FV.arcs[5], _FV.arcs[3], _FV.arcs[7], {mark:{poly:.6,step:.4},size:[.1,.35],layout:{scatter:1},density:.3}],
+  pop:[{mark:{figure:.5,radiant:.5},size:[.05,.15],layout:{grid:1},density:.5}, {ground:'#1a1a1a',mark:{figure:.7,radiant:.3},size:[.06,.15],layout:{scatter:1},density:.3},
+    {mark:{figure:1},size:[.08,.2],layout:{stack:1},density:.3}, _FV.pop[5], _FV.pop[1], {ground:'#c83a6a',mark:{figure:1},size:[.2,.4],layout:{scatter:1},density:.1},
+    {ground:'#1a1a2a',mark:{tvbox:.5,figure:.5},size:[.03,.08],layout:{grid:1},density:.7}, {ground:'#2a5ac8',mark:{radiant:.6,figure:.4},size:[.06,.18],layout:{radial:1},density:.4},
+    {ground:'#f4f0e6',mark:{zigzag:.6,figure:.4},size:[.05,.15],layout:{grid:1},density:.5}, {ground:'#f0ece0',mark:{arrow:.4,radiant:.3,tvbox:.3},size:[.04,.12],layout:{scatter:1},density:.5}],
+  mitchell:[_FV.mitchell[0], _FV.mitchell[1], _FV.mitchell[2], {mark:{brush:1},size:[.04,.12],layout:{grid:.5,scatter:.5},density:.5}, _FV.mitchell[3], _FV.mitchell[4], _FV.mitchell[5],
+    {mark:{brush:.6,field:.4},size:[.08,.25],layout:{stack:1},density:.4}, {mark:{brush:1},size:[.04,.14],layout:{stack:.5,scatter:.5},density:.45}, {mark:{brush:1},size:[.04,.14],layout:{radial:1},density:.5}],
+  monet:[_FV.monet[0], {ground:'#3a5a5a',mark:{mdab:.6,disc:.4},size:[.02,.08],edge:.6,alpha:.6,layout:{field:1},density:.8},
+    {ground:'#3a4a5a',mark:{mdab:.7,field:.3},size:[.01,.08],edge:.7,alpha:.55,layout:{stack:1},density:.8,tone:'pastel'},
+    {ground:'#4a3a4a',mark:{field:.6,mdab:.4},size:[.05,.2],edge:.8,alpha:.5,layout:{stack:1},density:.7,tone:'dark'}, _FV.monet[3],
+    {ground:'#c8d8c8',mark:{bar:.7,mdab:.3},size:[.01,.05],edge:.2,alpha:.8,layout:{grid:1},density:.9,tone:'pastel'}, _FV.monet[5], _FV.monet[4],
+    {ground:'#c8a8b8',mark:{field:.5,mdab:.5},size:[.02,.1],edge:.7,alpha:.55,layout:{stack:.6,field:.4},density:.9,tone:'pastel'},
+    {ground:'#d8c8b0',mark:{mdab:.6,dot:.4},size:[.01,.06],edge:.5,alpha:.7,layout:{field:1},density:.9}],
+  hokusai:[_FV.hokusai[0], _FV.hokusai[1], {ground:'#e6e0d0',mark:{tri:.6,cloud:.4},size:[.1,.3],layout:{stack:1},density:.2}, _FV.hokusai[3],
+    {ground:'#1b3a5b',mark:{vdrip:.6,beam:.4},size:[.03,.25],layout:{grid:1},density:.4}, {ground:'#d8dee0',mark:{tri:.5,wave:.5},size:[.08,.25],layout:{stack:1},density:.25},
+    {ground:'#1e3f6e',mark:{crest:.5,arc:.5},size:[.04,.12],layout:{flow:1},density:.35}, _FV.hokusai[2],
+    {ground:'#e6e0d0',mark:{ring:.6,tri:.4},size:[.1,.3],layout:{radial:1},density:.2}, {ground:'#dfe3d2',mark:{bar:.7,beam:.3},size:[.02,.3],layout:{grid:1},density:.4}],
+  lichtenstein:[_FV.lichtenstein[0], _FV.lichtenstein[5], {ground:'#f8f8f4',mark:{poly:.6,benday:.4},size:[.08,.25],layout:{scatter:1},density:.3,outline:1},
+    {ground:'#e8e8f4',mark:{disc:.5,benday:.5},size:[.15,.35],layout:{stack:1},density:.15,outline:1}, {ground:'#f8f8f4',mark:{brush:.8,benday:.2},size:[.08,.25],layout:{flow:1},density:.3,outline:1},
+    _FV.lichtenstein[1], _FV.lichtenstein[2], {ground:'#f8f8f4',mark:{stripes:.6,wavyline:.4},size:[.04,.12],layout:{flow:1},density:.4,outline:1},
+    {ground:'#f4e8e8',mark:{rect:.6,benday:.4},size:[.05,.14],layout:{stack:1},density:.45,outline:1}, {ground:'#e8f0f4',mark:{disc:.6,benday:.4},size:[.05,.15],layout:{scatter:1},density:.35,outline:1}],
+  klee:[_FV.klee[0], {ground:'#efe6d2',mark:{tile:.5,step:.3,dot:.2},size:[.03,.1],layout:{grid:.5,scatter:.5},density:.4,tone:'pastel'}, _FV.klee[1], _FV.klee[2],
+    {ground:'#141420',mark:{dot:.5,disc:.3,rect:.2},size:[.04,.14],layout:{flow:.6,scatter:.4},density:.35,edge:0,tone:'pastel'},
+    {ground:'#d8c8a8',mark:{stripe:.6,tile:.4},size:[.05,.2],layout:{stack:1},density:.6,edge:0}, {ground:'#1a1622',mark:{rect:.4,tri:.3,disc:.3},size:[.03,.1],layout:{scatter:1},density:.5,edge:0,tone:'pastel'},
+    {ground:'#e6dcc8',mark:{rect:.6,tri:.2,gridline:.2},size:[.04,.14],layout:{grid:1},density:.6,edge:0}, _FV.klee[4], {ground:'#2a3040',mark:{tile:.6,disc:.4},size:[.04,.12],layout:{grid:.6,scatter:.4},density:.6,edge:0}],
+  delaunay:[_FV.delaunay[0], {mark:{orphic:.7,disc:.3},size:[.1,.3],layout:{flow:1},density:.3}, _FV.delaunay[1], {mark:{facet:.6,orphic:.4},size:[.06,.2],alpha:.85,layout:{grid:1},density:.5},
+    _FV.delaunay[6], _FV.delaunay[2], _FV.delaunay[3], {mark:{tri:.5,facet:.5},size:[.06,.25],layout:{stack:1},density:.4}, {mark:{orphic:.6,ring:.4},size:[.08,.25],layout:{scatter:1},density:.4},
+    {mark:{orphic:1},size:[.3,.6],layout:{radial:1},density:.08}],
+  thomas:[_FV.thomas[0], _FV.thomas[1], _FV.thomas[2], Object.assign({}, _FV.thomas[3], {ground:'#0f1a4a'}), _FV.thomas[4], _FV.thomas[5], _FV.thomas[6],
+    {mark:{dab:1},size:[.01,.025],layout:{grid:1},density:.8}, {mark:{dab:.85,disc:.15},size:[.012,.03],layout:{grid:.6,field:.4},density:.85,tone:'pastel'},
+    {mark:{dab:1},size:[.016,.04],layout:{stack:.6,scatter:.4},density:.6}]
+};
+function _fu0DnaOf(k, ph, rv){ const b=_FU0_DNA[k]; const V9=((rv|0)>=9 && _FU0_VAR9[k]) || null, V=V9 || _FU0_VAR[k]; if(!b||!V||!V.length) return b; const n=V9 ? _capN(Math.min(V.length, ARTIST_VARIANT_N[k]||V.length)) : Math.min(V.length, _FU0_VN[k]||V.length); const v=V[((ph|0)%n+n)%n]; return Object.assign({}, b, v); }
 const _FU0_PRIM = [[227,36,43],[29,78,216],[242,199,0],[17,17,17],[250,250,250]];
 function _fu0Hex(h){ return [parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]; }
-function _fu0Fuse(keys, phs0){
+function _fu0Fuse(keys, phs0, rv){
   const pr=(keys||[]).map((k,i)=>[k||'mosaic', (phs0 && phs0[i])|0]).filter(p=>_FU0_DNA[p[0]]);
   const ks=pr.map(p=>p[0]), phs=pr.map(p=>p[1]);
   if(!ks.length) return null;
-  const ws=ks.map((k,i)=>[_fu0DnaOf(k,phs[i]), 1/ks.length]);
+  const ws=ks.map((k,i)=>[_fu0DnaOf(k,phs[i],rv), 1/ks.length]);
   const T=ws.reduce((s,[,w])=>s+w,0);
   const num=(g)=>ws.reduce((s,[d,w])=>s+d[g]*w,0)/T;
   const dict=(g)=>{ const o={}; ws.forEach(([d,w])=>{ for(const k in d[g]) o[k]=(o[k]||0)+d[g][k]*w; }); const t=Object.values(o).reduce((a,b)=>a+b,0)||1; for(const k in o) o[k]/=t; return o; };
@@ -26630,7 +26742,7 @@ function _fu0Fuse(keys, phs0){
   { const l=_fu0Hex(ws[0][0].ground); gr=[ (l[0]*.8+gr[0]/T*.2)*T, (l[1]*.8+gr[1]/T*.2)*T, (l[2]*.8+gr[2]/T*.2)*T ]; }
   const tones={}; ws.forEach(([d,w])=>{ tones[d.tone]=(tones[d.tone]||0)+w/T; });
   return _fu0Music({
-    keys:ks, phs, ground:`rgb(${gr[0]/T|0},${gr[1]/T|0},${gr[2]/T|0})`, groundLum:(gr[0]*.299+gr[1]*.587+gr[2]*.114)/T,
+    keys:ks, phs, rv:rv|0, ground:`rgb(${gr[0]/T|0},${gr[1]/T|0},${gr[2]/T|0})`, groundLum:(gr[0]*.299+gr[1]*.587+gr[2]*.114)/T,
     mark:dict('mark'), layout:dict('layout'),
     size:[ws.reduce((s,[d,w])=>s+d.size[0]*w,0)/T, ws.reduce((s,[d,w])=>s+d.size[1]*w,0)/T],
     edge:num('edge'), alpha:num('alpha'), outline:num('outline'), wobble:num('wobble'), lines:num('lines'),
@@ -26876,7 +26988,7 @@ function _fu0Layer(g, K, layer, i0, i1, more, grow, pos, rec){
       const note=ns[j]; const m=note.m!==undefined?note.m:(typeof note==='number'?note:60), v=note.v!==undefined?note.v:80;
       // this chord's painter — a fair round-robin, so a duo really is 50/50;
       // the painter keeps its own vocabulary and size, the hand stays fused
-      const PD=_fu0DnaOf(F.keys[(i+layer)%F.keys.length], F.phs[(i+layer)%F.keys.length]);
+      const PD=_fu0DnaOf(F.keys[(i+layer)%F.keys.length], F.phs[(i+layer)%F.keys.length], F.rv);
       if(/^(mosaic|notes)$/.test(F.keys[(i+layer)%F.keys.length])){   // the Mosaic (17 Dec 2026)
         break; }   // its chords paint no mark: the Mosaic itself lies under the hand as the ground (_fuSynth5)
       let kind=_fu0Pick(PD.mark,R());
@@ -26929,10 +27041,10 @@ function _fu0Read(K, more, grow){
 // noGround: skip the ground fill (transparent export).
 function _fuSynth5(ctx, CW, CH, chords, lim, gc, ss, mode, F0, noGround){
   if(!chords || !chords.length) return;
-  const F = _fu0Fuse(F0.keys, F0.phs); if(!F) return;
+  const F = _fu0Fuse(F0.keys, F0.phs, F0.rv); if(!F) return;
   const tr=(ctx.getTransform ? ctx.getTransform() : null), sx=Math.min(3,Math.max(1,tr ? Math.hypot(tr.a,tr.b) : 1)), sy=Math.min(3,Math.max(1,tr ? Math.hypot(tr.c,tr.d) : 1));
   let pk=''; { const e0=_curE; try{ _setCurE(0.5); for(let q=60;q<72;q++) pk+=String(gc(q,100))+';'; }catch(_){} _setCurE(e0); }   // the palette's twelve colours: another palette or tone is another painting
-  const key=['S5',F.keys.join(','),F.phs.join(','),ss|0,CW,CH,mode,chords.length,sx.toFixed(3),sy.toFixed(3),pk,JSON.stringify([F.density,F.size,F.edge,F.alpha,F.outline,F.wobble,F.lines,F.layers,F.tilt,F.layout]),'t'+_softAmt.toFixed(3)+'/'+_mixOn.toFixed(3)].join('|');
+  const key=['S5',F.keys.join(','),F.phs.join(',')+((F.rv|0)>=9 ? '/r9/'+(_variantCap==null?'':_variantCap) : ''),ss|0,CW,CH,mode,chords.length,sx.toFixed(3),sy.toFixed(3),pk,JSON.stringify([F.density,F.size,F.edge,F.alpha,F.outline,F.wobble,F.lines,F.layers,F.tilt,F.layout]),'t'+_softAmt.toFixed(3)+'/'+_mixOn.toFixed(3)].join('|');
   let K=_FU5_KEEP.find(q=>q.key===key && q.chords===chords);
   if(!K){
     const S=Math.min(CW,CH), n=chords.length;
