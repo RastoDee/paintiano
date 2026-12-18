@@ -9524,7 +9524,7 @@ function _frBuild(ctx,CW,CH,chords,lim,gc,ss,mode,spec,draw){
 
 // thinned acrylic as it lies in the canvas: the piece's colour held to a pigment (cerulean, ultramarine, cadmium red and
 // yellow, his greens), luminous but never neon
-function _frWetN(rgb){ const mx=Math.max(rgb[0],rgb[1],rgb[2]), mn=Math.min(rgb[0],rgb[1],rgb[2]); if(mx-mn<20) return [118,116,120]; return _bhxPigment(rgb,0.72,0.9,0.38,0.6,0,0.6,null); }
+function _frWetN(rgb){ const mx=Math.max(rgb[0],rgb[1],rgb[2]), mn=Math.min(rgb[0],rgb[1],rgb[2]); if(mx-mn<20) return [118,116,120]; const c=_bhxPigment(rgb,0.72,0.9,0.38,0.6,0,0.6,null); const h=_frHue(c); return (h>80&&h<155)?_frMix(c,[44,138,76],0.3):c; }   // his green is a full viridian, not a lime that glows (18 Dec 2026)
 // a stain: the colour soaked into the raw canvas, paler in the middle, its pigment gathered toward the rim; washes laid
 // over one another deepen where they cross (multiply), as thinned paint does
 function _frDrawCellN(ctx,cell,D){
@@ -9725,14 +9725,18 @@ function francisPhaseField(ctx,CW,CH,chords,lim,gc,ss,mode){
 // explosive spatter, drips; the blue bends toward the song's colour, and the small
 // cells thrown off beside them glint in the chords' own colours as his red and
 // yellow did.
+// Blue Balls stay blue, but which blue is the tone's: its hue turns the ball toward turquoise or toward violet, its
+// lightness sets a cobalt or a deep ultramarine (18 Dec 2026, the owner: "combine the blues, but they must stay blue balls")
+function _frBlueOf(c,u){ const h=_frHue(c)*Math.PI/180, H=(228+24*Math.sin(h)+(u-0.5)*10)/360, lum=(c[0]*0.3+c[1]*0.59+c[2]*0.11)/255, L=0.3+0.22*lum+0.06*Math.cos(h), Sx=0.78;
+  const q=L<0.5?L*(1+Sx):L+Sx-L*Sx, p2=2*L-q, f=(t)=>{ t=(t%1+1)%1; return t<1/6?p2+(q-p2)*6*t:t<0.5?q:t<2/3?p2+(q-p2)*(2/3-t)*6:p2; }; return [f(H+1/3)*255,f(H)*255,f(H-1/3)*255]; }
 function francisPhaseBlueBalls(ctx,CW,CH,chords,lim,gc,ss,mode){
   _frGround(ctx,CW,CH,mode==='bw');
   const _tint = (mode!=='bw' && typeof _songTint === 'function') ? _songTint(chords, gc) : null;
   const base = (typeof _tintBaseline === 'function') ? _tintBaseline([20,50,190], _tint, 0.15) : [20,50,190];
   _frBuild(ctx,CW,CH,chords,lim,gc,ss,mode,(S,D,CW,CH)=>{ const list=[]; const n=Math.round((12+S.density*14)*_dW(S.density)); let id=0; const b0=S.isBW?[60,60,64]:_frWet(base);
-    for(let i=0;i<n;i++){ const r=_frR(83000+i,ss); r(); const t=i/n; const x=CW*(0.08+r()*0.84), y=CH*(0.06+r()*0.88); const c=S.col(t); const col=S.isBW?c:_frMix(b0,c,0.08);
+    for(let i=0;i<n;i++){ const r=_frR(83000+i,ss); r(); const t=i/n; const x=CW*(0.08+r()*0.84), y=CH*(0.06+r()*0.88); const c=S.col(t); const col=S.isBW?c:_frBlueOf(c,r());
       const big=r()<0.35; list.push({id:id++,t,x,y,r:D*(big?0.08+r()*0.07:0.035+r()*0.04),sx:0.8+r()*0.5,sy:0.8+r()*0.5,col,alpha:0.6+r()*0.3,drip:0.6,dripLen:1.3,spat:0.95,spatN:1.6,spatR:1.3,edge:1,bleed:0.5});
-      if(r()<0.6){ list.push({id:id++,t:t+0.5/n,x:x+(r()-.5)*D*0.22,y:y+(r()-.5)*D*0.22,r:D*(0.012+r()*0.022),col:r()<0.45?c:col,alpha:0.6+r()*0.3,drip:0.3,spat:0.6,edge:1}); } }
+      if(r()<0.6){ list.push({id:id++,t:t+0.5/n,x:x+(r()-.5)*D*0.22,y:y+(r()-.5)*D*0.22,r:D*(0.012+r()*0.022),col:r()<0.6?c:col,alpha:0.6+r()*0.3,drip:0.3,spat:0.6,edge:1}); } }
     return list; });
 }
 // ── Sam Francis 2: Edge painting (1960s — Sail, Mako) — colour only at the four
