@@ -1,6 +1,6 @@
 Novinky vo verzii 1.6
 • Štúdio: ovládanie sa ukáže ako bubliny priamo na maľbe. Maliari, palety a nástroje sú na oblúkoch.
 • Vibe: maliari, palety a nástroje spolu na jednej karte. Tón pre celú appku je v Nastaveniach.
-• Potiahni hore: zlatý maliar so zlatou paletou namaľuje ďalší variant, pripnutá fúzia ďalší typ fúzie. Mozaika sa pridá aj do fúzie.
+• Swipy: doľava sa mení len tvar, hore farby. Zlatá paleta pri zlatom maliarovi dá hore ďalší variant, pri pripnutej fúzii ďalší typ fúzie.
 • Čo Paintiano vie: krátke ukážky v menu Paintiano.
 • Nový tlmený vzhľad ovládania a Mitchell v Syntéze s ťahmi plného štetca.

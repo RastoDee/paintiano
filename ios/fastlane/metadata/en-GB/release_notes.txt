@@ -1,6 +1,6 @@
 New in 1.6
 • Studio: controls as bubbles right on the painting, painters, palettes and instruments on arcs.
 • Vibe: painters, palettes and instruments on one card. Tone for the whole app is in Settings.
-• Swipe up: a gold painter with a gold palette paints another variant, a pinned fusion the next fusion type. The Mosaic can join a fusion.
+• Swipes: left changes only the shape, up the colours. With a gold palette, up gives a gold painter another variant and a pinned fusion the next fusion type.
 • What Paintiano can do: short previews in the menu.
 • A muted new look, and Mitchell in Synthesis paints with a loaded brush.
