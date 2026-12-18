@@ -124,6 +124,13 @@ each agreed with him; from the painters' originals, our own Paintiano versions, 
   Spheres, 5 Infinity Dots, 6 Pumpkin, 7 Flowers That Bloom, 8 Life (tentacles), 9 Tulips (`_kunNew` kinds 1–3). Free
   0, 1, 2. The Dot field retired (one colour on every piece). Her flowers are few, big, flat and dotted: a field of small
   flowers on a dark ground read as Klimt's meadow to him. The Obliteration Room was not taken (kind 0, code kept).
+- Alma Thomas (18 Dec 2026, the second thread, working from the end of the list): 0 Listens (her Sonata), 1 Resurrection,
+  2 Concerto, 3 Starry Night, 4 Snoopy, 5 Eclipse, 6 Red Azaleas (order unchanged, so old addresses hold), 7 Air View of a
+  Spring Nursery, 8 Snow Reflections on Pond, 9 her watercolours (`_thnNew` kinds 0, 3, 5). Free 0, 1, 2. Every dab is now
+  painted with the brush (`_thnDab`: pooled rim, hairs, a dry end, primed canvas and pencil lines between), colours muted
+  pigments, no neon. Not taken (code kept): Hydrangeas ("pompoms"), White Dogwood (blotchy white), Music Series (he:
+  "like Mitchell"). His remark: soft bleeding blots read as Sam Francis, so the watercolour keeps clear brush marks in rows.
+  Fusion genes of slots 7–9 not written yet (they borrow 0–2) until the fusion round.
 - **His rule (18 Dec 2026): a picture grows with the piece, never painted at once.** As the piece flows, the painting
   is painted. Check every new picture at 15, 40, 70 and 100 % (`window.__pfFull(S, lim)` with the poster tool).
 
@@ -178,3 +185,9 @@ See "State today".
 - Miró: no round discs and no amoeba blobs. Burst (9) = a small splash with drops, approved as it is. Brush (7) = short coloured brush strokes with drops flung past the end, as plastic as the black strokes. The red, the sun and the stroke on blue take the piece's colour.
 - Delaunay: the simultaneous partner of a colour is the piece's own farthest colour family (`_DL_FAM`, set only while a solo Delaunay is painted), not the wheel's complement, so pieces no longer all show the whole rainbow; dark grounds lean to the piece; Rythme (4) is muted.
 - Matisse: Vence (8) cuts each leaf in the colour of its own tone; La Gerbe (9) uses only the piece's own papers. The frames (6) were left as they are.
+
+## Picasso: ten pictures (18 Dec 2026)
+
+- The eight he had stay as they were (the owner: Analytic cubism and the Light line stay "for sure"), in the same slots 0–7; new are 8 Violin and sheet music (papier collé of 1912) and 9 The card table (Avignon 1914: planes dotted note by note, the ace, the glass, the pipe) — `_pcnViolin`, `_pcnCards`, on the engine of Bottle and glass.
+- Turned down, do not propose again for any painter: naive figures — little hands, birds, faces, flowers, animals ("infantile, awful"). New pictures must be grown-up and as close to the painter as possible; he asks "which of these is most Picasso?" and wants that kind.
+- Open idea, not agreed: the Light line could end in one of his motifs (he drew centaurs, bulls, figures with light), not an abstract loop.
