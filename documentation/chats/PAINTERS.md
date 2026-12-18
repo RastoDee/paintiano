@@ -324,3 +324,15 @@ Changed only where a gene was weak (audit of 55 pairs):
 ## Bauhaus, What it heard (18 Dec 2026)
 
 - A filled form that would lie on the great form in the great form's own colour is drawn as an outline: on Silent Night red squares ran together with the great red square into one shapeless block.
+
+## Genesis rules 9: genes by variant (19 Dec 2026, his word, overnight; not on dev until his yes)
+
+- His idea (00:13): every one of a painter's ten pictures has genes of its own; a painter comes into a fusion with his variant, and a
+  swipe up deals the next variant with its genes. The variant is the one the fusion already deals every member (`F.phs`, the same the
+  Collage cuts from), counted as his own overlay counts it (`_capN`, Free sees three).
+- `_FG9[key][slot]` in `02-draw.jsx`: f = forms, h = hand, g = ground (night, deep, tonic, pale, paper, ochre — in the piece's key),
+  l = how the composition is set (big, fine, mirror always; gather, spread, low, high, tilt, ring, edge, split, refl only where the
+  composition builds nothing under its forms). Slot 0 keeps the rules 8 genes. Only the painter's own pictures are read: no motif,
+  no other painter's form or composition. Light grounds mute the colour; glow only on the dark.
+- Not used (infantile): stem (pins), leaf (fish), star, eye, heart, the arch (Delaunay's). `_FU_RV_NOW` 9, the `&r=` clamp 9 in `05-main.jsx`.
+- Rules 1–8 repaint exactly as before.
