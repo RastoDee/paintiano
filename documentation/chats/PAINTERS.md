@@ -33,7 +33,7 @@ seed (a hash of its notes — the same piece always gives the same painting). Ne
 table). **The "listens" variant** ("What it heard") is as a rule variant 0 — read the painter's `VARIANT` comment, do not
 assume. `_capN` is how Free gets fewer variants.
 
-**The number of variants** is `ARTIST_VARIANT_N` (7 or 8 per painter; Klee 10 since 18 Dec 2026, his pick). It must match the painter's own `_capN(n)`; the
+**The number of variants** is `ARTIST_VARIANT_N` (10 per painter as each is reworked in the round of 18 Dec 2026; the others still 7 or 8). It must match the painter's own `_capN(n)`; the
 paintings guard, the poster links and the fusions all read it.
 
 **Fusions.** `ARTIST_DNA` reduces every painter to about twelve genes (ground, marks, size, edge, opacity, layout, outline,
@@ -99,6 +99,11 @@ each agreed with him; from the painters' originals, our own Paintiano versions, 
   signs, Moonshine) and Castle and Polyphony reworked on the new material. He took ten: 0 Listens, 1 Klee's world,
   2 Polyphony, 3 Castle, 4 fish garden, 5–9 the new ones. Arrows, Ad Parnassum and the old Signs retired (code kept).
   Fusion genes of slots 5–7 still the old ones until the fusion round.
+- From now on every painter gets 10 variants: he is shown 13 candidates (old and new, numbered, one piece) with our tips
+  (artistic, quality, Gen Z) and picks ten. Free paints the first three of every painter (`FREE_VARIANTS`).
+- Miró (18 Dec 2026): 0 Listens, 1 Figures, 2 Blue field, 3 late canvases (colours no longer neon), 4 Sun, 5 Peinture 1933,
+  6 Femme et oiseaux, 7 Brush, 8 Night, 9 Burst (`_mrnNew` for the new ones; `_pmFinish` gives 0, 3, 5, 6 paper or canvas).
+  Miró's world, the Gold of the Azure and the Biomorphs retired (code kept).
 
 **Single painters**
 - Pollock: variant 1 (Classic drip) never changes in structure or density. His strength is being dense and colourful; no more
