@@ -10269,6 +10269,104 @@ function _hk2Paint(pick,ctx,CW,CH,chords,lim,gc,ss,mode){
 // and the painting stood still while you kept playing. Music and shorter takes
 // keep their exact mapping.
 function _ornIdx(chords, i, n, cn){ return (chords && chords[0] && chords[0].recorded && cn > n && n > 0) ? Math.min(cn-1, Math.floor(i*cn/n)) : i; }
+// === KMNEW BEGIN ===
+let _KM_MUTE=0;
+// KLIMT, THREE WITHOUT THE GOLD GROUND (the quality round, 18 Dec 2026):
+// 0 On the Attersee (1900): a still pearl-grey lake under mist with sparse flat wavelets; the far shore is ours, drawn by the piece (a version, not a copy).
+//   His wavelets are turquoise; ours take each passage's colour, far (the start) to near (the end).
+// 1 Apple Tree I (1912): the crown fills the square of the canvas, leaf by leaf; the apples are the piece's accents.
+// 2 Water Serpents (1904–07) without the figures: long bodies of scales drifting through dark water, gold hair between them.
+function _kmnNew(ctx,CW,CH,chords,lim,gc,ss,mode,kind){
+  if(!lim||!chords||!chords.length) return;
+  const isBW=mode==='bw', cn=chords.length, played=Math.max(1,Math.min(cn,lim)), reveal=played/cn, D=Math.min(CW,CH), R=_pmR((ss^(0x4b10+kind*613))>>>0); R();
+  const mix=_kmMix, css=_kmCss, GOLD=isBW?[190,190,186]:[206,166,62];
+  const tone=(t)=>{ const c=_picChord(chords,Math.max(0,Math.min(cn-1,Math.floor(t*cn))),gc,isBW).rgb; return isBW?c:_bhxPigment(c,0.35,0.72,0.3,0.62,0.05,0.3,null); };
+  const loud=(t)=>{ const c=chords[Math.max(0,Math.min(cn-1,Math.floor(t*cn)))], n=(c&&(c.n||c.notes))||[]; let v=0; for(const q of n){ const vv=q.v!==undefined?q.v:80; if(vv>v) v=vv; } return Math.min(1,v/110); };
+  const dab=(x,y,w,h,ang,c,a)=>{ ctx.save(); ctx.translate(x,y); ctx.rotate(ang); ctx.fillStyle=css(c,a); ctx.beginPath(); ctx.ellipse(0,0,w/2,h/2,0,0,6.2832); ctx.fill(); ctx.strokeStyle=css(mix(c,[250,246,230],0.3),a*0.5); ctx.lineWidth=Math.max(0.6,h*0.22); ctx.lineCap='round'; ctx.beginPath(); ctx.moveTo(-w*0.3,-h*0.12); ctx.lineTo(w*0.25,-h*0.12); ctx.stroke(); ctx.restore(); };
+  if(kind===0){
+    // (rebuilt 18 Dec 2026 after the picture the owner sent — a version, not a copy: his word) A still, pearl-grey lake under mist; on it, sparse flat wavelets of
+    // one colour — none in the far haze, more and larger toward us. His are turquoise; ours take each passage's colour, far
+    // (the start) to near (the end). No brush hairs, no rows: flat touches with soft, uneven edges.
+    const lead=tone(0.5), pearl=isBW?[188,188,186]:mix([184,190,194],lead,0.1), haze=isBW?[160,160,164]:mix([152,160,196],lead,0.12), skyc=isBW?[200,200,198]:[198,196,198];
+    const g=ctx.createLinearGradient(0,0,0,CH); g.addColorStop(0,css(skyc)); g.addColorStop(0.08,css(mix(skyc,haze,0.4))); g.addColorStop(0.22,css(haze)); g.addColorStop(0.34,css(mix(haze,pearl,0.7))); g.addColorStop(1,css(mix(pearl,isBW?[170,170,168]:[176,186,178],0.6))); ctx.fillStyle=g; ctx.fillRect(0,0,CW,CH);
+    // the breath of the surface: long faint drifts of lighter and cooler grey
+    for(let k=0;k<90;k++){ const y=CH*(0.2+0.8*R()), x=R()*CW, L=CW*(0.2+0.5*R()); ctx.strokeStyle=css(R()<0.5?[226,224,226]:haze,0.05+0.07*R()); ctx.lineWidth=D*(0.004+0.012*R()); ctx.lineCap='round'; ctx.beginPath(); ctx.moveTo(x,y); ctx.quadraticCurveTo(x+L/2,y+(R()-.5)*D*0.02,x+L,y+(R()-.5)*D*0.02); ctx.stroke(); }
+    // the far shore — ours, not his island: where the horizon lies is the piece's height, the land comes in from the side the
+    // piece opens on, and its skyline is the opening's melody
+    const A=_kd2Analyze(chords,gc,mode), regA=A.ch?A.ch.register:0.5, hz=0.1+0.14*(1-regA), fromL=(A.ev.find(e=>e)||{top:60}).top%2===0;
+    { const E0=_kd2Events(A,Math.max(12,Math.min(40,Math.round(cn/12)))).slice(0,9), reach=CW*(0.3+0.3*(A.ch?A.ch.density:0.4)), P=[[fromL?-CW*0.04:CW*1.04,CH*hz]];
+      E0.forEach((e,k)=>{ const u=k/Math.max(1,E0.length-1), x=fromL?-CW*0.04+u*reach:CW*1.04-u*reach; P.push([x,CH*(hz-(0.012+0.075*A.reg(e.top))*(1-u*0.75))]); }); P.push([fromL?reach:CW-reach,CH*hz]);
+      ctx.save(); ctx.filter='blur('+Math.max(1,D*0.004).toFixed(1)+'px)'; ctx.beginPath(); P.forEach((q,k)=>k?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])); ctx.closePath(); ctx.fillStyle=css(isBW?[60,60,64]:mix([46,50,70],lead,0.18)); ctx.fill(); ctx.restore();
+      // its faint twin on the other side, far off in the haze
+      ctx.fillStyle=css(mix(haze,[120,124,140],0.3),0.4); ctx.beginPath(); const x0=fromL?CW*1.04:-CW*0.04, d=fromL?-1:1; ctx.moveTo(x0,CH*(hz-0.05)); ctx.quadraticCurveTo(x0+d*CW*0.25,CH*(hz-0.055),x0+d*CW*0.5,CH*hz); ctx.lineTo(x0,CH*hz); ctx.closePath(); ctx.fill(); }
+    // one colour for a whole stretch of the piece (he used one for the whole lake): six stretches, each melting into the next
+    const G=_kd2Phrases(A,6), gcol=G.map(q=>{ const c=_picChord(chords,Math.floor((q.a+q.b)/2),gc,isBW).rgb; if(isBW) return c; const p=_bhxPigment(c,0.4,0.66,0.4,0.56,0.05,0.3,null), gx=Math.max(0,Math.min(1,(p[1]-Math.max(p[0],p[2]))/70)); /* a loud green is his turquoise-green of the lake, not neon */ return mix(p,[78,142,120],0.55*gx); }), wcol=(f)=>{ const x=f*(gcol.length-1), i=Math.min(gcol.length-2,Math.floor(x)), q=x-i, e=q<0.3?0:q>0.7?1:(q-0.3)/0.4; return gcol.length<2?gcol[0]:mix(gcol[i],gcol[i+1],e); };
+    const rows=52, list=[];
+    for(let j=0;j<rows;j++){ const f=j/(rows-1), y=CH*(hz+0.06+(0.94-hz)*Math.pow(f,1.2)), sz=D*(0.011+0.03*f), n=Math.round(CW/(sz*2.5))+2, lv=loud(f), dn=Math.min(1,Math.max(0,(f-0.06)/0.3))*(0.34+0.4*lv)*(f>0.86?1-(f-0.86)*3:1);
+      for(let i=0;i<n;i++){ const x=(i+R())*sz*2.5-sz, k=R(); if(k>dn){ if(R()<0.12&&f>0.2) list.push({t:f*0.97,pale:1,x,y:y+(R()-.5)*sz*1.4,w:sz*(1.2+1.5*R()),h:sz*0.16,sd:(R()*1e9)|0}); continue; }
+        const c0=wcol(Math.max(0,Math.min(1,f+(R()-.5)*0.06))), c=isBW?c0:mix(mix(c0,[236,240,236],R()*0.16),[40,60,70],R()*0.1);
+        list.push({t:f*0.97+R()*0.02,x,y:y+(R()-.5)*sz*1.5,w:sz*(1.3+2.2*R()*R()+0.9*lv),h:sz*(0.3+0.26*R()),c,a:0.45+0.5*Math.min(1,f*2.2),sd:(R()*1e9)|0}); } }
+    list.sort((a,b)=>a.t-b.t);
+    for(const d of list){ if(d.t>reveal) break; const r=_pmR(d.sd);
+      if(d.pale){ ctx.strokeStyle=css([236,230,232],0.35+0.3*r()); ctx.lineWidth=Math.max(0.8,d.h); ctx.lineCap='round'; ctx.beginPath(); ctx.moveTo(d.x,d.y); ctx.quadraticCurveTo(d.x+d.w/2,d.y-d.h*2*r(),d.x+d.w,d.y); ctx.stroke(); continue; }
+      // a wavelet: pointed at both ends, a rounded back, a flatter belly, never quite the same
+      const n=7, P=[], sk=(r()-.5)*0.5; for(let i=0;i<=n;i++){ const u=i/n; P.push([d.x+d.w*(u-0.5), d.y-d.h*Math.pow(Math.sin(Math.PI*u),0.7)*(0.7+0.6*r())+d.h*sk*(u-0.5)]); } for(let i=n-1;i>=1;i--){ const u=i/n; P.push([d.x+d.w*(u-0.5)+(r()-.5)*d.w*0.06, d.y+d.h*0.4*Math.sin(Math.PI*u)*(0.4+1.1*r())+d.h*sk*(u-0.5)]); }
+      _pmSmooth(ctx,P); ctx.fillStyle=css(d.c,d.a); ctx.fill(); }
+    _pmFinish(ctx,CW,CH,'canvas',ss); return; }
+  if(kind===1){
+    const leaf=isBW?[70,74,70]:[44,92,58], dk=isBW?[30,30,30]:[18,44,34];
+    ctx.fillStyle=css(mix(tone(0.5),dk,0.8)); ctx.fillRect(0,0,CW,CH);
+    // the sky in the two upper corners, the meadow below
+    const sky=mix(tone(0.03),[214,222,214],0.7); const list=[];
+    const cx=CW*0.5, cy=CH*0.44, rx=CW*0.56, ry=CH*0.4;
+    for(let k=0;k<300;k++){ const x=R()*CW, y=R()*CH*0.3, d=Math.hypot((x-cx)/rx,(y-cy)/ry); if(d<1.02) continue; list.push({t:R()*0.1,brush:1,sd:(R()*1e9)|0,x,y,w:D*(0.07+0.05*R()),h:D*(0.02+0.012*R()),ang:(R()<0.5?0:Math.PI)+(R()-.5)*0.25,c:mix(sky,R()<0.5?[250,250,240]:tone(0.03),R()*0.3),a:0.92}); }
+    for(let k=0;k<700;k++){ const x=R()*CW, y=CH*(0.84+0.16*R()), t=0.05+R()*0.15, g=mix(tone(0.9+0.1*R()),isBW?[90,94,90]:[70,130,70],0.6); list.push({t,x,y,w:D*0.012,h:D*0.04,ang:(R()-.5)*0.5,c:mix(g,dk,R()*0.4),a:0.9}); }
+    // the crown: leaves from the heart outward, each in its moment's colour sunk into green
+    const N=2600; for(let k=0;k<N;k++){ const u=k/N, a=R()*6.2832, q=Math.sqrt(u)*(0.86+0.2*R()), x=cx+Math.cos(a)*q*rx, y=cy+Math.sin(a)*q*ry*(Math.sin(a)>0?0.92:1), s=D*(0.03+0.022*R()), l=R();
+      const c=l<0.25?mix(mix(tone(u),leaf,0.5),dk,0.35+0.3*R()):l>0.86?mix(tone(u),[236,232,170],0.35):mix(tone(u),leaf,0.42+0.2*R());
+      list.push({t:0.08+0.9*u,x,y,w:s*(1.1+0.5*R()),h:s*(0.6+0.25*R()),ang:R()*3.14,c,a:0.92}); }
+    // the trunk
+    list.push({t:0.07,trunk:1});
+    // the apples: one for an accent, in the accent's own colour, gold-rimmed
+    const A=_kd2Analyze(chords,gc,mode), E=_kd2Events(A,Math.round(30+50*(A.ch?A.ch.density:0.4)));
+    for(const e of E){ const a=R()*6.2832, q=Math.sqrt(R())*0.9, x=cx+Math.cos(a)*q*rx, y=cy+Math.sin(a)*q*ry*0.92; list.push({t:Math.max(0.1,e.t),apple:1,x,y,r:D*(0.016+0.016*e.v),c:isBW?[200,200,200]:_bhxPigment(_picChord(chords,e.i,gc,false).rgb,0.6,0.9,0.42,0.6,0.02,0.2,null)}); }
+    // flowers in the grass
+    for(let k=0;k<70;k++){ const t=0.25+0.7*R(); list.push({t,apple:2,x:R()*CW,y:CH*(0.87+0.12*R()),r:D*(0.006+0.006*R()),c:mix(tone(t),[250,244,220],0.35)}); }
+    list.forEach((d,i)=>d.id=i); list.sort((a,b)=>(a.t-b.t)||(a.id-b.id));
+    for(const d of list){ if(d.t>reveal) break;
+      if(d.trunk){ ctx.strokeStyle=css(isBW?[40,40,40]:[44,34,30]); ctx.lineCap='round'; ctx.lineWidth=D*0.03; ctx.beginPath(); ctx.moveTo(cx+D*0.01,CH*0.98); ctx.quadraticCurveTo(cx-D*0.03,CH*0.86,cx,CH*0.74); ctx.stroke(); }
+      else if(d.apple===1){ ctx.beginPath(); ctx.arc(d.x,d.y,d.r,0,6.2832); ctx.fillStyle=css(d.c); ctx.fill(); ctx.strokeStyle=css(mix(d.c,dk,0.55),0.8); ctx.lineWidth=Math.max(1,d.r*0.16); ctx.stroke(); ctx.beginPath(); ctx.arc(d.x-d.r*0.3,d.y-d.r*0.3,d.r*0.3,0,6.2832); ctx.fillStyle=css(mix(d.c,[255,250,230],0.5),0.7); ctx.fill(); }
+      else if(d.apple===2){ ctx.beginPath(); ctx.arc(d.x,d.y,d.r,0,6.2832); ctx.fillStyle=css(d.c); ctx.fill(); }
+      else if(d.brush) _thnDab(ctx,d.x,d.y,d.w,d.h,d.ang,d.c,_pmR(d.sd),d.a);
+      else dab(d.x,d.y,d.w,d.h,d.ang,d.c,d.a); }
+    _pmFinish(ctx,CW,CH,'canvas',ss); return; }
+  // WATER SERPENTS
+  { const water=isBW?[44,48,48]:mix(tone(0.5),[20,56,62],0.78); const g0=ctx.createLinearGradient(0,0,0,CH); g0.addColorStop(0,css(mix(water,[10,20,30],0.35))); g0.addColorStop(1,css(mix(water,[60,110,90],0.25))); ctx.fillStyle=g0; ctx.fillRect(0,0,CW,CH);
+    const A=_kd2Analyze(chords,gc,mode), dens=A.ch?A.ch.density:0.4, nB=Math.max(2,Math.min(4,Math.round(2+2.5*dens))), list=[];
+    // the water: fine gold dust and weed, from the start
+    for(let k=0;k<260;k++) list.push({t:R()*0.15,dot:1,x:R()*CW,y:R()*CH,r:D*(0.002+0.004*R()),c:mix(GOLD,water,R()*0.6),a:0.5+0.4*R()});
+    for(let b=0;b<nB;b++){ const y0=CH*((b+0.6)/(nB+0.2))+(R()-.5)*CH*0.05, amp=CH*(0.035+0.045*R()), ph=R()*6.28, fr=0.55+0.55*R(), wd=CH*(0.1+0.07*R()), t0=b/nB*0.25, dir=b%2, yAt=(u)=>y0+Math.sin(u*fr*6.2832+ph)*amp+Math.sin(u*1.3+ph*2)*amp*0.6, wAt=(u)=>wd*Math.pow(Math.sin(Math.PI*Math.min(1,Math.max(0,u*0.84+0.13))),0.8)*(1-0.55*u);
+      // one long body: a continuous band that swells behind the head and thins to the tail, gold along both edges
+      const steps=70, xs=(u)=>CW*(dir?1.06-u*1.12:-0.06+u*1.12);
+      for(let i=0;i<steps;i++){ const u0=i/steps, u1=(i+1.3)/steps, tt=t0+(1-t0)*u0*0.97, skin=mix(tone(tt),[226,206,170],0.55);
+        list.push({t:tt,seg:1,x0:xs(u0),x1:xs(u1),y0:yAt(u0),y1:yAt(u1),w0:wAt(u0),w1:wAt(u1),c:skin});
+        // its scales: rows of overlapping arcs, each row a shade of the moment's colour, some of gold
+        const w=wAt(u0+0.5/steps), sc=CW*1.12/steps, rowsN=Math.max(1,Math.round(w/(sc*0.95)));
+        for(let j=0;j<rowsN;j++){ const k=R(), c=tone(Math.min(1,Math.max(0,tt+(j/rowsN-0.5)*0.05))); list.push({t:tt+0.004,arc:1,x:xs(u0+0.5/steps)+(j%2?sc*0.5:0)*(dir?-1:1),y:yAt(u0+0.5/steps)-w/2+(j+0.5)*w/rowsN,r:Math.min(sc,w/rowsN)*0.62,dir:dir?1:-1,c:k<0.16?GOLD:k<0.34?mix(c,[16,22,30],0.5):k>0.86?mix(c,[250,244,224],0.4):c}); } }
+      // gold hair streaming off its back
+      for(let h=0;h<9;h++){ const u0=0.05+0.5*R(), L=0.25+0.3*R(), off=(R()-.5)*wd*1.3, sd=R()*6.28; list.push({t:t0+(1-t0)*(u0+L)*0.97,hair:1,pts:Array.from({length:24},(_,q)=>{ const u=u0+L*q/23; return [xs(u), yAt(u)+off*(1+q/23)+Math.sin(q*0.5+sd)*wd*0.16]; }),w:Math.max(1,D*(0.0018+0.0026*R()))}); } }
+    // rings and spirals adrift at the accents
+    const E=_kd2Events(A,Math.round(18+26*dens)); for(const e of E) list.push({t:e.t,ring:1,x:R()*CW,y:R()*CH,r:D*(0.012+0.02*e.v),c:isBW?[200,200,200]:_bhxPigment(_picChord(chords,e.i,gc,false).rgb,0.5,0.85,0.4,0.6,0.03,0.2,null)});
+    list.forEach((d,i)=>d.id=i); list.sort((a,b)=>(a.t-b.t)||(a.id-b.id));
+    for(const d of list){ if(d.t>reveal) break;
+      if(d.dot){ ctx.beginPath(); ctx.arc(d.x,d.y,d.r,0,6.2832); ctx.fillStyle=css(d.c,d.a); ctx.fill(); }
+      else if(d.seg){ ctx.beginPath(); ctx.moveTo(d.x0,d.y0-d.w0/2); ctx.lineTo(d.x1,d.y1-d.w1/2); ctx.lineTo(d.x1,d.y1+d.w1/2); ctx.lineTo(d.x0,d.y0+d.w0/2); ctx.closePath(); ctx.fillStyle=css(d.c); ctx.fill(); ctx.strokeStyle=css(GOLD,0.95); ctx.lineWidth=Math.max(1.2,D*0.005); ctx.lineCap='round'; ctx.beginPath(); ctx.moveTo(d.x0,d.y0-d.w0/2); ctx.lineTo(d.x1,d.y1-d.w1/2); ctx.moveTo(d.x0,d.y0+d.w0/2); ctx.lineTo(d.x1,d.y1+d.w1/2); ctx.stroke(); }
+      else if(d.arc){ const a0=d.dir>0?-Math.PI/2:Math.PI/2; ctx.beginPath(); ctx.arc(d.x,d.y,d.r,a0,a0+Math.PI); ctx.closePath(); ctx.fillStyle=css(d.c,0.92); ctx.fill(); ctx.strokeStyle=css(GOLD,0.7); ctx.lineWidth=Math.max(0.6,d.r*0.12); ctx.beginPath(); ctx.arc(d.x,d.y,d.r,a0,a0+Math.PI); ctx.stroke(); }
+      else if(d.hair){ ctx.strokeStyle=css(GOLD,0.8); ctx.lineWidth=d.w; ctx.lineCap='round'; ctx.beginPath(); d.pts.forEach((p,k)=>k?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])); ctx.stroke(); }
+      else if(d.ring){ ctx.beginPath(); ctx.arc(d.x,d.y,d.r,0,6.2832); ctx.strokeStyle=css(GOLD,0.9); ctx.lineWidth=Math.max(1,d.r*0.22); ctx.stroke(); ctx.beginPath(); ctx.arc(d.x,d.y,d.r*0.5,0,6.2832); ctx.fillStyle=css(d.c); ctx.fill(); } }
+    _pmFinish(ctx,CW,CH,'canvas',ss); }
+}
+// === KMNEW END ===
 function drawGoldOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
   if(!lim || !chords || !chords.length) return;
   const ss = sessionSeed | 0;
@@ -10306,12 +10404,16 @@ function drawGoldOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseI
   //  abstract spiral field is the strongest decorative contrast.
   {
     // VARIANT: 0 What he heard (_kmListen, generative) · 1 The ornament dress (Nov 2026, was the Ornament grid; the grid code below stays, unused) · 2 The golden vine (Nov 2026, was the Spiral Field) · 3 The golden rain (Nov 2026: Danaë without her figure) · 4 The Kiss (Nov 2026: his low notes, her high notes on one mantle) · 5 Tree of Life (Nov 2026: gold bands, chord inlays, the frieze's mosaic) · 6 Farm Garden (Nov 2026: the bed a carpet of blooms, painted sunflowers; the Mosaic Field and the Birch Forest retired). Free: 0 and 1.
-    const _pn=_capN(7); const _gpick=((phaseIndex|0)%_pn+_pn)%_pn;
-    if(_gpick===0){ _kmListen(ctx,CW,CH,chords,lim,gc,ss,mode); return; }
-    if(_gpick===1){ klimtPhasePatchwork(ctx,CW,CH,chords,lim,gc,ss,mode); return; }
+    // 7 Attersee · 8 Apple Tree · 9 Water Serpents (_kmnNew, 18 Dec 2026): the three without the gold ground. In 0, 1 and 4 the rings and
+    // inlays take the piece's colours as enamel pigment, not neon (_KM_MUTE).
+    const _pn=_capN(10); const _gpick=((phaseIndex|0)%_pn+_pn)%_pn;
+    if(_gpick>=7){ _kmnNew(ctx,CW,CH,chords,lim,gc,ss,mode,_gpick-7); return; }
+    _KM_MUTE=(_gpick===0||_gpick===1||_gpick===4)?1:0;
+    if(_gpick===0){ try{ _kmListen(ctx,CW,CH,chords,lim,gc,ss,mode); } finally { _KM_MUTE=0; } return; }
+    if(_gpick===1){ try{ klimtPhasePatchwork(ctx,CW,CH,chords,lim,gc,ss,mode); } finally { _KM_MUTE=0; } return; }
     if(_gpick===2){ klimtPhaseSpiralField(ctx,CW,CH,chords,lim,gc,ss,mode); return; }
     if(_gpick===3){ klimtPhaseDanae(ctx,CW,CH,chords,lim,gc,ss,mode); return; }
-    if(_gpick===4){ klimtPhaseMeadow(ctx,CW,CH,chords,lim,gc,ss,mode); return; }
+    if(_gpick===4){ try{ klimtPhaseMeadow(ctx,CW,CH,chords,lim,gc,ss,mode); } finally { _KM_MUTE=0; } return; }
     if(_gpick===5){ klimtPhaseSerpents(ctx,CW,CH,chords,lim,gc,ss,mode); return; }
     if(_gpick===6){ klimtPhaseGarden(ctx,CW,CH,chords,lim,gc,ss,mode); return; }
     // Slot 0 is the ornament body below (tile grid); its frieze-band layout is
@@ -10501,7 +10603,7 @@ const _kmCss=(c,a)=>`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a==null?1:a})`;
 const _kmMix=(a,b,t)=>[a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t, a[2]+(b[2]-a[2])*t];
 const _KM_GOLD=[214,170,62], _KM_DGOLD=[150,110,30], _KM_BLK=[24,20,18], _KM_WHT=[244,238,222];
 // a chord colour as Klimt's enamel inlay: chroma kept, pulled a little toward gold
-function _kmJewel(rgb,isBW){ if(isBW){ const l=rgb[0]*0.299+rgb[1]*0.587+rgb[2]*0.114; return [l,l,l]; } const g=(rgb[0]+rgb[1]+rgb[2])/3; const c=rgb.map(v=>Math.max(0,Math.min(255,g+(v-g)*1.5))); return _kmMix(c,_KM_GOLD,0.18); }
+function _kmJewel(rgb,isBW){ if(isBW){ const l=rgb[0]*0.299+rgb[1]*0.587+rgb[2]*0.114; return [l,l,l]; } if(_KM_MUTE) return _kmMix(_bhxPigment(rgb,0.45,0.8,0.3,0.6,0.04,0.3,null),_KM_GOLD,0.14); const g=(rgb[0]+rgb[1]+rgb[2])/3; const c=rgb.map(v=>Math.max(0,Math.min(255,g+(v-g)*1.5))); return _kmMix(c,_KM_GOLD,0.18); }
 // the Klimt curl: a spiral line with a jewel at its eye
 function _kmCurl(ctx,x,y,r,turns,dir,col,lw,jewel){ ctx.strokeStyle=_kmCss(col); ctx.lineWidth=lw; ctx.lineCap='round'; ctx.beginPath(); const N=Math.max(48,Math.round(turns*64));
   for(let i=0;i<=N;i++){ const t=i/N, a=dir*t*turns*6.2832, rr=r*(1-t*0.92); const px=x+Math.cos(a)*rr, py=y+Math.sin(a)*rr; i?ctx.lineTo(px,py):ctx.moveTo(px,py); } ctx.stroke();
@@ -10532,13 +10634,13 @@ function _kmListen(ctx,CW,CH,chords,lim,gc,sessionSeed,mode){
   const r0=_seedRnd(98,ss,0,29); r0(); const rr=(k)=>{ const f=_seedRnd(k,ss,0,0); f(); return f; };
   const ground = (!major && pace<0.62) ? 'bronze' : (regular>0.72 && loud<0.6 && pace<0.7) ? 'cream' : 'gold';
   try{ globalThis.__KM_LISTEN={ground,pace,loud,regular,leaps,poly,energy,reg,tens,trend,major,dens}; }catch(_){}
-  const ops=[]; const push=(t,f)=>ops.push([t,f]);
+  const ops=[]; const push=(t,f)=>ops.push([t,f]); const leaf=[];
   // ── the gold leaf: small squares, each its own tone, seams between; laid in the piece's time, left to right
   { const base = ground==='bronze' ? (isBW?[64,60,54]:[94,70,30]) : ground==='cream' ? (isBW?[222,218,208]:[236,220,176]) : (isBW?[150,146,136]:[190,146,52]);
     ctx.fillStyle=_kmCss(_kmMix(base,BLK,0.25)); ctx.fillRect(0,0,CW,CH);
     const nx=Math.round(CW/(D*0.052)), ny=Math.round(CH/(D*0.052)); const sw=CW/nx, sh=CH/ny;
     for(let i=0;i<nx;i++) for(let j=0;j<ny;j++){ const r=rr(50000+i*131+j); const t=(i+0.5)/nx; const k=r(); const tone=_kmMix(_kmMix(base,isBW?[210,206,196]:(ground==='bronze'?[150,112,46]:ground==='cream'?[250,242,214]:[236,196,92]),k*0.8), isBW?[90,86,80]:(ground==='cream'?[214,190,130]:[120,84,24]), r()*0.35);
-      push(t*0.9,()=>{ ctx.fillStyle=_kmCss(tone); ctx.fillRect(i*sw+0.6,j*sh+0.6,sw-0.6,sh-0.6); if(r()<0.18){ ctx.fillStyle=_kmCss(WHT,0.08+0.1*r()); ctx.fillRect(i*sw+sw*0.2,j*sh+sh*0.2,sw*0.6,sh*0.6); } }); }
+      leaf.push([i*sw,(i+1)*sw,t*0.9,()=>{ ctx.fillStyle=_kmCss(tone); ctx.fillRect(i*sw+0.6,j*sh+0.6,sw-0.6,sh-0.6); if(r()<0.18){ ctx.fillStyle=_kmCss(WHT,0.08+0.1*r()); ctx.fillRect(i*sw+sw*0.2,j*sh+sh*0.2,sw*0.6,sh*0.6); } }]); }
     push(0.001,()=>{}); }
   // ── the passages and their ornament
   const nB=Math.max(4,Math.min(Math.round(7+6*dens),Math.round(A.phrases.length/2.4))); const G=_kd2Phrases(A,nB);
@@ -10552,7 +10654,11 @@ function _kmListen(ctx,CW,CH,chords,lim,gc,sessionSeed,mode){
     for(let k=0;k<=nP;k++){ const u=k/nP; const a0=Math.floor(q.a+(q.b-q.a)*Math.max(0,u-0.06)), b0=Math.ceil(q.a+(q.b-q.a)*Math.min(1,u+0.06)); let sum=0,m=0; for(let j=a0;j<=b0 && j<cn;j++){ const e=A.ev[j]; if(e){ sum+=A.reg(e.top); m++; } } rgs.push(m?sum/m:0.5); }
     for(let pass=0;pass<3;pass++) for(let k=1;k<nP;k++) rgs[k]=(rgs[k-1]+rgs[k]*2+rgs[k+1])/4;   // the melody's line, smoothed to a gentle sway
     const amp=CW*(0.16+0.1*leaps)/Math.max(1,bands.length/5); for(let k=0;k<=nP;k++){ const u=k/nP; const sway=(rgs[k]-0.5)*2*amp; P.push([cx+sway*(0.6+0.4*Math.sin(u*3.14159)), CH*(-0.03+1.06*u)]); }
-    const w=Math.min(CW*0.46/bands.length, D*(0.05+0.1*q.v))*(0.85+0.3*r()); const dark = b.kind==='loz' || (r()<0.25 && ground!=='bronze'); return {b,q,P,w,dark,i}; });
+    const w=Math.max(0, Math.min(CW*0.46/bands.length, D*(0.05+0.1*q.v))*(0.85+0.3*r())); const dark = b.kind==='loz' || (r()<0.25 && ground!=='bronze'); return {b,q,P,w,dark,i}; });
+  // the leaf is laid before the ribbon that lies on it: a column of leaf laid after its ribbon had begun painted the ribbon over
+  // (Silent Night lost its left third, Dec 2026)
+  { const ext=ribbons.map(R=>{ let a=1e9,b=-1e9; for(const q of R.P){ if(q[0]<a) a=q[0]; if(q[0]>b) b=q[0]; } return [a-R.w*1.1,b+R.w*1.1,R.q.t0]; });
+    leaf.forEach(([x0,x1,t,f])=>{ let tm=t; for(const e of ext) if(x1>e[0] && x0<e[1]) tm=Math.min(tm,e[2]*0.9-1e-4); ops.push([tm,f]); }); }
   const ribbonPath=(R,wk)=>{ const P=R.P, w=R.w*(wk||1); const L=[],Rr=[]; for(let i=0;i<P.length;i++){ const p0=P[Math.max(0,i-1)], p1=P[Math.min(P.length-1,i+1)]; let dx=p1[0]-p0[0], dy=p1[1]-p0[1]; const dl=Math.hypot(dx,dy)||1; dx/=dl; dy/=dl; const ww=w*(0.75+0.25*Math.sin(i/P.length*3.14159)); L.push([P[i][0]-dy*ww,P[i][1]+dx*ww]); Rr.push([P[i][0]+dy*ww,P[i][1]-dx*ww]); }
     ctx.beginPath(); const smooth=(Q,rev)=>{ const S=rev?Q.slice().reverse():Q; for(let i=0;i<S.length-1;i++){ const p0=S[i-1]||S[i], p1=S[i], p2=S[i+1], p3=S[i+2]||p2; if(i===0 && !rev) ctx.moveTo(p1[0],p1[1]); else if(i===0) ctx.lineTo(p1[0],p1[1]); ctx.bezierCurveTo(p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6,p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6,p2[0],p2[1]); } };
     smooth(L,false); smooth(Rr,true); ctx.closePath(); };
@@ -21496,7 +21602,7 @@ const ARTIST_VARIANTS = {
     {ground:'#2c3458',mark:{panel:.5,field:.3,tri:.2},size:[.12,.4],layout:{stack:1},density:.6,outline:0,lines:0},   // Murnau (1909): a village and a mountain built of colour patches
     {ground:'#d6c69c',mark:{arc:.5,disc:.3,panel:.2},size:[.06,.4],layout:{radial:.7,scatter:.3},density:.35,outline:.6,lines:.3},   // Dominant Curve (1936)
   ],
-  gold: [   // slot order = solo variants: What he heard, the ornament dress, the golden vine, the golden rain, the Kiss, Tree of Life, Farm Garden
+  gold: [   // slot order = solo variants: What he heard, the ornament dress, the golden vine, the golden rain, the Kiss, Tree of Life, Farm Garden, Attersee, Apple Tree, Water Serpents
     {ground:'#b8913a',mark:{tile:.35,goldspiral:.25,target:.2,eye:.2},size:[.03,.1],layout:{flow:.5,field:.5},density:.6,tone:'gold'},   // What he heard: gold mosaic, dark ribbons, spirals and eyes
     {ground:'#3a2a14',mark:{panel:.3,goldspiral:.3,target:.2,dot:.2},size:[.03,.1],layout:{grid:1},density:.7,tone:'gold'},   // the ornament dress: gold panels of spirals, dots and targets
     {ground:'#b8913a',mark:{goldspiral:.55,stem:.25,tile:.2},size:[.04,.14],layout:{flow:.6,field:.4},density:.4,lines:.5,tone:'gold'},   // the golden vine: a vine of spirals over the gold
@@ -21504,6 +21610,9 @@ const ARTIST_VARIANTS = {
     {ground:'#5a4826',mark:{rect:.35,target:.3,arch:.2,goldspiral:.15},size:[.02,.07],layout:{field:.6,scatter:.4},density:.8,tone:'gold'},   // The Kiss: one mantle, his rectangles, her circles
     {ground:'#efe2bc',mark:{goldspiral:.6,eye:.25,tri:.15},size:[.04,.12],layout:{radial:.5,scatter:.5},density:.4,tone:'gold'},    // Tree of Life
     {ground:'#2c4628',mark:{dot:.5,petal:.3,disc:.2},size:[.02,.06],layout:{field:1},density:1},   // Farm Garden: a carpet of blooms, sunflowers
+    {ground:'#c4c8cc',mark:{brush:.6,wavyline:.4},size:[.02,.06],alpha:.85,layout:{field:1},density:.5},   // Attersee: a still pearl lake, sparse flat wavelets
+    {ground:'#33502c',mark:{dot:.5,disc:.3,brush:.2},size:[.015,.05],layout:{field:1},density:1},   // Apple Tree: a crown of leaf touches, apples among them
+    {ground:'#1e2c34',mark:{wavyline:.5,goldspiral:.3,ring:.2},size:[.04,.14],layout:{flow:1},density:.5,lines:.5,tone:'gold'},   // Water Serpents: long scaled bands edged in gold, dark water
   ],
   rothko: [   // slot order = solo variants: Chapel (What he heard), No. 61, No. 14, Orange and Yellow, White Center, Four Darks in Red, Seagram, Multiform, on paper, No. 10
     {ground:'#2a1c22',mark:{field:.65,rect:.35},size:[.3,.6],edge:.6,alpha:.85,layout:{stack:.5,grid:.5},density:.3,tone:'dark'},   // What he heard: the Chapel, one dark field and the black form the piece lays in it
@@ -21642,7 +21751,7 @@ const ARTIST_VARIANTS = {
 // the artist's genes for a given variant (phase) — base + that variant's overrides
 // how many variants each engine really has (its own _capN) — the fusion must
 // land on the SAME variant the solo painting is showing for this phaseIndex
-const ARTIST_VARIANT_N = {raffel:7,picasso:10,matisse:10,pollock:10,bloom:10,kusama:10,miro:10,mondrian:10,bauhaus:10,kandinsky:10,gold:7,rothko:10,bulge:8,wave:8,spiral:10,arcs:10,pop:10,mitchell:10,monet:10,hokusai:10,lichtenstein:10,klee:10,delaunay:10,thomas:10,mosaic:1,notes:1};
+const ARTIST_VARIANT_N = {raffel:7,picasso:10,matisse:10,pollock:10,bloom:10,kusama:10,miro:10,mondrian:10,bauhaus:10,kandinsky:10,gold:10,rothko:10,bulge:8,wave:8,spiral:10,arcs:10,pop:10,mitchell:10,monet:10,hokusai:10,lichtenstein:10,klee:10,delaunay:10,thomas:10,mosaic:1,notes:1};
 function _dnaOf(k, ph, rv){ const b=ARTIST_DNA[k]; const V=ARTIST_VARIANTS[k]; if(!b||!V||!V.length) return b; const n=Math.min(V.length, ARTIST_VARIANT_N[k]||V.length); const ix=((ph|0)%n+n)%n, v=V[ix]; const o=Object.assign({}, b, v);
   if((rv|0)>=3){ const p=ARTIST_VARIANTS_R3[k]; if(p && p[ix]) Object.assign(o, p[ix]); }   // rules 3: the genes it lends a crossing now (see RULES 3)
   return o; }
@@ -24651,14 +24760,17 @@ function _bhListen(ctx,CW,CH,chords,lim,gc,ss,mode){
   try{ globalThis.__BH_LISTEN={great,black,pace,loud,regular,leaps,poly,major,tens,trend,reg,dens}; }catch(_){}
   ctx.fillStyle=_bhCss(black?_BH_BLK:_BH_WHT); ctx.fillRect(0,0,CW,CH); const INK=black?_BH_WHT:_BH_BLK;
   const items=[]; const push=(t,draw)=>items.push({t,draw});
+  // a filled form that would lie on the great form in the great form's own colour is drawn as an outline instead: red squares on the great red
+  // square ran together into one shapeless block (Silent Night, Dec 2026)
+  const laid=[]; const onOwn=(x,y,s,col)=>laid.some(q=>q[3][0]===col[0]&&q[3][1]===col[1]&&q[3][2]===col[2]&&Math.abs(q[0]-x)<(q[2]+s)*0.5&&Math.abs(q[1]-y)<(q[2]+s)*0.5);
   // the rules
   if(regular>0.7){ const nR=2+Math.round(regular*2); for(let k=0;k<nR;k++){ const y=CH*(0.1+0.8*(k+0.5)/nR); push(0.02+k*0.01,()=>{ ctx.fillStyle=_bhCss(INK); ctx.fillRect(CW*0.06,y,CW*0.88,Math.max(2,D*0.006)); }); } }
   if(trend>0.55){ push(0.05,()=>{ ctx.save(); ctx.translate(CW/2,CH/2); ctx.rotate(-0.78); ctx.fillStyle=_bhCss(INK); ctx.fillRect(-D*0.7,-D*0.006,D*1.4,D*0.012); ctx.restore(); }); }
   // the great form, where the climax falls
-  { const col=great==='tri'?_BH_PRIM[1]:great==='circle'?_BH_PRIM[2]:_BH_PRIM[0]; const s=D*(0.32+0.3*loud); const x=CW*(0.3+0.4*c.t), y=CH*(0.3+0.4*(1-A.reg(c.top))); push(c.t0,()=>_bhForm(ctx,great,x,y,s,isBW?[170,170,170]:col,great==='tri'&&trend<0.45?Math.PI:0)); }
+  { const col=great==='tri'?_BH_PRIM[1]:great==='circle'?_BH_PRIM[2]:_BH_PRIM[0]; const s=D*(0.32+0.3*loud); const x=CW*(0.3+0.4*c.t), y=CH*(0.3+0.4*(1-A.reg(c.top))); laid.push([x,y,s,isBW?[170,170,170]:col]); push(c.t0,()=>_bhForm(ctx,great,x,y,s,isBW?[170,170,170]:col,great==='tri'&&trend<0.45?Math.PI:0)); }
   // a form per passage
-  const G=_kd2Phrases(A,Math.min(Math.round(8+22*dens),Math.max(4,Math.round(A.phrases.length/(3-1.4*dens))))); G.forEach((g,k)=>{   /* a dense piece: more Bauhaus forms, not more dots */ if(g===c) return; const rgb=_picChord(chords,Math.min(cn-1,Math.floor(g.t*cn)),gc,isBW).rgb; const kind=_bhFormOf(rgb); const col=_bhSnap(rgb,isBW); const s=D*(0.05+0.12*g.v); const x=CW*(0.1+0.8*g.t)+(r()-.5)*CW*0.08, y=CH*(0.1+0.8*((1-A.reg(g.top))*0.4+((k*0.618+0.2)%1)*0.6)); const outline=g.v<0.45;
-    push(g.t0,()=>{ if(outline){ ctx.strokeStyle=_bhCss(INK); ctx.lineWidth=Math.max(1.5,D*0.004); ctx.beginPath(); if(kind==='circle') ctx.arc(x,y,s/2,0,6.2832); else if(kind==='tri'){ ctx.moveTo(x,y-s*0.58); ctx.lineTo(x+s*0.5,y+s*0.29); ctx.lineTo(x-s*0.5,y+s*0.29); ctx.closePath(); } else ctx.rect(x-s/2,y-s/2,s,s); ctx.stroke(); } else _bhForm(ctx,kind,x,y,s,col,kind==='tri'&&r()<0.3?Math.PI:0); }); });
+  const G=_kd2Phrases(A,Math.min(Math.round(8+22*dens),Math.max(4,Math.round(A.phrases.length/(3-1.4*dens))))); G.forEach((g,k)=>{   /* a dense piece: more Bauhaus forms, not more dots */ if(g===c) return; const rgb=_picChord(chords,Math.min(cn-1,Math.floor(g.t*cn)),gc,isBW).rgb; const kind=_bhFormOf(rgb); const col=_bhSnap(rgb,isBW); const s=D*(0.05+0.12*g.v); const x=CW*(0.1+0.8*g.t)+(r()-.5)*CW*0.08, y=CH*(0.1+0.8*((1-A.reg(g.top))*0.4+((k*0.618+0.2)%1)*0.6)); const own=g.v>=0.45 && onOwn(x,y,s,col), outline=g.v<0.45 || own;
+    push(g.t0,()=>{ if(outline){ if(own&&kind==='tri') r();   /* keeps the dice of the forms after it */ ctx.strokeStyle=_bhCss(INK); ctx.lineWidth=Math.max(1.5,D*0.004); ctx.beginPath(); if(kind==='circle') ctx.arc(x,y,s/2,0,6.2832); else if(kind==='tri'){ ctx.moveTo(x,y-s*0.58); ctx.lineTo(x+s*0.5,y+s*0.29); ctx.lineTo(x-s*0.5,y+s*0.29); ctx.closePath(); } else ctx.rect(x-s/2,y-s/2,s,s); ctx.stroke(); } else _bhForm(ctx,kind,x,y,s,col,kind==='tri'&&r()<0.3?Math.PI:0); }); });
   // the accents as small black discs
   const E=_kd2Events(A,Math.round((6+dens*8)*_dW(dens))).filter(e=>e.acc).slice(0,8); E.forEach(e=>{ const x=CW*(0.08+0.84*e.t), y=CH*(0.08+0.84*r()); push(e.t,()=>{ ctx.fillStyle=_bhCss(INK); ctx.beginPath(); ctx.arc(x,y,D*(0.008+0.012*e.v),0,6.2832); ctx.fill(); }); });
   items.sort((a,b)=>a.t-b.t); const vis=Math.ceil(items.length*reveal); for(let i=0;i<vis;i++) items[i].draw();
