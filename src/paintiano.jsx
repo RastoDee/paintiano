@@ -15241,6 +15241,7 @@ function _wvWood(ctx,W,H,ss){ if(_noBg) return; const R=_pmR((ss^0x51f3)>>>0), D
   // the fibres of the paper
   ctx.globalCompositeOperation='source-over'; for(let k=0;k<160;k++){ const x=W*R(), y=H*R(), a=R()*6.28, l=D*(0.01+0.03*R()); ctx.strokeStyle=R()<0.6?`rgba(250,244,226,${0.1+0.12*R()})`:`rgba(70,56,44,${0.05+0.06*R()})`; ctx.lineWidth=Math.max(0.5,D*0.001); ctx.beginPath(); ctx.moveTo(x,y); ctx.quadraticCurveTo(x+Math.cos(a)*l*0.5+(R()-0.5)*l*0.4,y+Math.sin(a)*l*0.5+(R()-0.5)*l*0.4,x+Math.cos(a)*l,y+Math.sin(a)*l); ctx.stroke(); }
   ctx.restore(); _pmMottle(ctx,0,0,W,H,0.2,ss+71,12); _pmGrain(ctx,0,0,W,H,0.13,ss+72); }
+function _wvInk2(S,gc){ const A=S.A; let p2=(A.tonic+7)%12, b2=-1; for(let p=0;p<12;p++) if(p!==A.tonic && A.pcW[p]>b2){ b2=A.pcW[p]; p2=p; } const f=(sat,val)=>{ if(S.bw){ const v=255*val; return [v,v,v]; } const q=gc(60+p2,100), hs=_lcHsv(q); return _lcFromH(hs[0],Math.min(hs[1],sat),val); }; return {sky2:f(0.3,0.86),deep2:f(0.5,0.5)}; }
 function _wvnNew(kind,ctx,CW,CH,chords,lim,gc,ss,mode){
   const S=_wvSetup(chords,lim,gc,mode); const {css,mix,paper,D,M,L,Acc,sumi,r,win}=S; const rnd=_seedRnd(83001+kind*19,ss,0,0); rnd(); const W=CW,H=CH, Dm=Math.min(W,H), A=S.A, cn=S.cn, N=Math.max(1,Math.min(cn,lim));
   const X=_wvHear(S), c=S.climax(), lw=Math.max(1,Dm*0.003);
@@ -15301,6 +15302,25 @@ function _wvnNew(kind,ctx,CW,CH,chords,lim,gc,ss,mode){
     // the butterfly comes at the climax
     if(r>=c.t){ const bx=W*(0.2+0.6*rnd()), by=H*(0.08+0.2*rnd()), s=Dm*0.07; ctx.save(); ctx.translate(bx,by); ctx.rotate(-0.5+wind); for(const sd of [-1,1]){ ctx.fillStyle=css(sd<0?white:mix(white,Acc,0.35)); ctx.beginPath(); ctx.ellipse(sd*s*0.55,-s*0.25,s*0.6,s*0.42,sd*0.5,0,6.2832); ctx.fill(); ctx.strokeStyle=css(sumi); ctx.lineWidth=lw; ctx.stroke(); ctx.beginPath(); ctx.ellipse(sd*s*0.4,s*0.3,s*0.36,s*0.28,-sd*0.4,0,6.2832); ctx.fill(); ctx.stroke(); } ctx.fillStyle=css(sumi); ctx.beginPath(); ctx.ellipse(0,0,s*0.07,s*0.42,0,0,6.2832); ctx.fill(); ctx.restore(); }
   }
+  else if(kind===5){ // ── KIRIFURI WATERFALL: the water comes down the rock as he drew it, one stream that parts like roots; it parts where the piece's passages turn, each arm as wide as its passage is loud
+    _wvBok(ctx,S,0,0,W,H,S.bw?mix(D,paper,0.15):mix(D,deep2,0.3),S.bw?mix(D,paper,0.4):mix(M,deep2,0.25),8);
+    // the wooded brow of the rock against a strip of sky
+    ctx.fillStyle=css(mix(sky2,paper,0.3)); ctx.fillRect(0,0,W,H*0.09); for(let k=0;k<9;k++){ ctx.fillStyle=css(mix(deep2,D,0.4+0.3*rnd())); ctx.beginPath(); ctx.ellipse(W*(k+0.5)/9+(rnd()-0.5)*W*0.05,H*0.1,W*0.09,H*(0.025+0.03*rnd()),0,Math.PI,0); ctx.fill(); }
+    for(let k=0;k<14;k++){ ctx.fillStyle=css(mix(D,sumi,0.35),0.35); ctx.beginPath(); ctx.ellipse(W*rnd(),H*(0.15+0.65*rnd()),W*(0.08+0.12*rnd()),H*(0.008+0.012*rnd()),(rnd()-0.5)*0.3,0,6.2832); ctx.fill(); }
+    const G=S.groups(Math.round(5+4*X.pace)), nL=G.length, y0=H*0.09, y1=H*0.84, water=mix(white,L,0.12); let Br=[{x:W*(0.3+0.4*X.trend),w:W*(0.16+0.1*X.loud)}];
+    for(let k=0;k<nL;k++){ const g=G[k]; if(g.t0>r) break; const ya=y0+(y1-y0)*k/nL, yb=y0+(y1-y0)*(k+1)/nL, grow=win(r,g.t0,g.t1), next=[];
+      Br.sort((a,b)=>b.w-a.w); const split=(g.vmax>=A.vHi*0.9||k%2===0)&&Br.length<9, split2=g.vmax>=A.vHi&&Br.length>1&&Br.length<8;
+      Br.forEach((b,j)=>{ const sh=(g.reg-0.5)*W*0.07*(j%2?-1:1)+(rnd()-0.5)*W*0.03, un=0.4+0.25*rnd(); const outs=((split&&j===0)||(split2&&j===1))?[{x:b.x-b.w*(0.45+0.3*rnd())+sh,w:b.w*un},{x:b.x+b.w*(0.45+0.3*rnd())+sh,w:b.w*(1.02-un)}]:[{x:b.x+sh,w:b.w*(0.86+0.22*g.v)}];
+        for(const o of outs){ o.x=Math.max(W*0.06,Math.min(W*0.94,o.x)); const ye=ya+(yb-ya)*grow, xe=b.x+(o.x-b.x)*grow, we=b.w+(o.w-b.w)*grow;
+          ctx.fillStyle=css(water); ctx.beginPath(); ctx.moveTo(b.x-b.w/2,ya); ctx.bezierCurveTo(b.x-b.w/2,ya+(ye-ya)*0.5,xe-we/2,ya+(ye-ya)*0.5,xe-we/2,ye); ctx.lineTo(xe+we/2,ye); ctx.bezierCurveTo(xe+we/2,ya+(ye-ya)*0.5,b.x+b.w/2,ya+(ye-ya)*0.5,b.x+b.w/2,ya); ctx.closePath(); ctx.fill();
+          // the strands of the water: fine lines of the ink running with it
+          ctx.strokeStyle=css(mix(D,voice(g.a),0.35),0.55); ctx.lineWidth=lw; const ns=Math.max(2,Math.round(we/(Dm*0.012))); for(let q=1;q<ns;q++){ const f=q/ns-0.5; ctx.beginPath(); ctx.moveTo(b.x+b.w*f,ya); ctx.bezierCurveTo(b.x+b.w*f,ya+(ye-ya)*0.5,xe+we*f,ya+(ye-ya)*0.5,xe+we*f,ye); ctx.stroke(); }
+          next.push(o); } });
+      Br=next; }
+    // the pool and its mist, when the water has reached it, and the pilgrims looking up
+    if(r>0.8){ const a=win(r,0.8,1); ctx.fillStyle=css(mix(L,sky2,0.4)); ctx.fillRect(0,y1,W,H-y1); for(const b of Br){ for(let q=0;q<4;q++){ ctx.fillStyle=css(white,0.75*a); ctx.beginPath(); ctx.ellipse(b.x+(rnd()-0.5)*b.w*1.6,y1+(rnd()-0.3)*H*0.03,b.w*(0.5+0.5*rnd()),H*0.018,0,0,6.2832); ctx.fill(); } }
+      const np=3+Math.round(3*X.pace); for(let k=0;k<np;k++){ const px=W*(0.12+0.76*(k+0.5)/np)+(rnd()-0.5)*W*0.05, py=H*(0.93+0.03*rnd()), s=Dm*0.03; ctx.strokeStyle=css(sumi); ctx.lineWidth=s*0.3; ctx.beginPath(); ctx.moveTo(px,py); ctx.lineTo(px+s*0.1,py-s); ctx.stroke(); ctx.fillStyle=css(mix(voice(k*7),paper,0.3)); ctx.beginPath(); ctx.moveTo(px-s*0.5,py-s); ctx.lineTo(px+s*0.1,py-s*1.5); ctx.lineTo(px+s*0.7,py-s); ctx.closePath(); ctx.fill(); } }
+  }
   else { // ── FUJI AND ITS REFLECTION IN THE LAKE: the mountain of the piece above, and in the still water another one, with snow; the shore's hills are the passages
     const hz=H*(0.44+0.1*(1-S.regAll)); _wvBok(ctx,S,0,0,W,hz,mix(sky2,deep2,0.3),paper,8); _wvBok(ctx,S,0,hz,W,H-hz,mix(L,sky2,0.5),mix(M,deep2,0.4),8);
     const sx=W*(0.3+0.4*X.trend), sy=hz-H*(0.2+0.14*X.loud), body=S.bw?mix(D,paper,0.25):mix(M,Acc,0.35);
@@ -15319,12 +15339,14 @@ function _wvnNew(kind,ctx,CW,CH,chords,lim,gc,ss,mode){
 function drawHokusaiOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
   if(!lim || !chords || !chords.length) return;
   const ss = sessionSeed | 0;
-  const _hq=(typeof location!=='undefined')?new URLSearchParams(location.search):null; if(_hq&&_hq.get('hn')!=null){ _wvnNew(+_hq.get('hn'),ctx,CW,CH,chords,lim,gc,ss,mode); _wvWood(ctx,CW,CH,ss); return; }
-  const _pn = _capN(8);
+  const _pn = _capN(10);
   const _fpick = ((phaseIndex|0) % _pn + _pn) % _pn;
-  // VARIANT: 0 What he heard (_wvListen) · 1 The Great Wave · 2 Red Fuji · 3 Thunderstorm beneath the Summit · 4 Kirifuri Waterfall · 5 The Bridge in the Rain · 6 Carp · 7 Weeping Cherry. Free: 0 and 1.
-  _wvPaint([8,0,1,2,9,10,11,7][_fpick], ctx, CW, CH, chords, lim, gc, ss, mode);   // _wvPaint keeps its own print numbers (Kajikazawa 3, the Masculine Wave 4, Poppies 5 and Ejiri 6 retired; 9–11 the new prints)
-  if(_hq&&_hq.get('hm')==='1') _wvWood(ctx,CW,CH,ss);
+  // VARIANT: 0 What he heard (_wvListen) · 1 The Great Wave · 2 Red Fuji · 3 Thunderstorm beneath the Summit · 4 Kirifuri Waterfall (the water parting like roots, _wvnNew 5) · 5 Fuji and its reflection in the lake (_wvnNew 4) · 6 Carp · 7 Weeping Cherry · 8 Fuji through the cooper's barrel (_wvnNew 0) · 9 Fuji behind the bamboo (_wvnNew 1). Free: 0, 1 and 2.
+  // (18 Dec 2026) Retired, code kept: the Bridge in the Rain (his word: the motif is Hiroshige's), the first Waterfall (_wvPrint 'waterfall': the same build on every piece), and of _wvnNew the Cranes (2, a caricature) and the Large flowers (3, too modern).
+  const _nw=[-1,-1,-1,-1,5,4,-1,-1,0,1][_fpick];
+  if(_nw>=0) _wvnNew(_nw, ctx, CW, CH, chords, lim, gc, ss, mode);
+  else _wvPaint([8,0,1,2,9,10,11,7][_fpick], ctx, CW, CH, chords, lim, gc, ss, mode);   // _wvPaint keeps its own print numbers (Kajikazawa 3, the Masculine Wave 4, Poppies 5 and Ejiri 6 retired; 9–11 the prints of Nov 2026)
+  _wvWood(ctx, CW, CH, ss);   // the print as a print: washi, the block's grain
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -15344,8 +15366,8 @@ function _wvSetup(chords,lim,gc,mode){ const I=_hokusaiInk(chords,lim,gc); const
   // the melody contour over chords a..b, n samples of register 0..1 (low-passed)
   const contour=(a,b,n)=>{ const out=[]; const w=Math.max(1,Math.round((b-a)/n)); for(let i=0;i<n;i++){ const c=a+(b-a)*i/Math.max(1,n-1); let s=0,k=0; for(let j=Math.max(0,Math.round(c-w));j<=Math.min(cn-1,Math.round(c+w));j++){ const e=A.ev[j]; if(e){ s+=e.top; k++; } } out.push(k?A.reg(s/k):0.5); } return out; };
   return {I,A,cn,r,bw,mix,css,paper,D:I.D,M:I.M,L:I.L,Acc:I.A,sumi:I.sumi,groups,climax,regAll,density,energy:I.energy,dyn:A.ch?A.ch.dynRange:0.5,accents,contour,win:_hkWin,chords}; }
-// bokashi: a stepped gradient of flat bands (a woodblock has no gradients), c0 at y → c1 at y+h
-function _wvBok(ctx,S,x,y,w,h,c0,c1,n){ if(typeof location!=='undefined'&&/[?&]h[nm]=/.test(location.search)){ const g=ctx.createLinearGradient(0,y,0,y+h); g.addColorStop(0,S.css(c0)); g.addColorStop(1,S.css(c1)); ctx.fillStyle=g; ctx.fillRect(x,y,w,h+1); return; } for(let i=0;i<n;i++){ ctx.fillStyle=S.css(S.mix(c0,c1,i/(n-1))); ctx.fillRect(x,y+h*i/n,w,h/n+1); } }
+// bokashi: the printer's wiped gradation, c0 at y → c1 at y+h
+function _wvBok(ctx,S,x,y,w,h,c0,c1,n){ const g=ctx.createLinearGradient(0,y,0,y+h); g.addColorStop(0,S.css(c0)); g.addColorStop(1,S.css(c1)); ctx.fillStyle=g; ctx.fillRect(x,y,w,h+1); }   // (18 Dec 2026) wiped smooth, as a printer's bokashi is; until then n flat bands
 // a smooth path through points (Catmull-Rom as beziers); close=true closes it
 function _wvPath(ctx,P,close){ ctx.beginPath(); ctx.moveTo(P[0][0],P[0][1]); for(let i=0;i<P.length-1;i++){ const p0=P[i-1]||P[i], p1=P[i], p2=P[i+1], p3=P[i+2]||p2; ctx.bezierCurveTo(p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6,p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6,p2[0],p2[1]); } if(close) ctx.closePath(); }
 // a foam claw hanging from the lip at p, pointing along (dx,dy), length len
@@ -15408,15 +15430,15 @@ function _wvPaint(pick,ctx,CW,CH,chords,lim,gc,ss,mode){
       G.slice(0,4).forEach((g,i)=>{ if(r<g.t0+0.02) return; const y=H*(0.04+Math.max(0,sy2-H*0.1)/H*(1-g.reg)), x0c=W*(0.1+0.5*g.t0), len=W*Math.max(0.25,Math.min(0.8,g.dur*2.2+0.15)); const h=H*(0.009+0.008*g.v); _wv2Cloud(ctx,x0c,y,len,h,rr,css(paper),css(mix(D,paper,0.5),0.6)); });
       break; }
     case 2: { // Thunderstorm beneath the Summit — the black mountain under the clouds; the summit alone in the light; the lightning is the melody of the loudest phrase
-      _wvBok(ctx,S,0,0,W,H*0.5,S.bw?mix(D,sumi,0.4):mix(D,[50,80,150],0.4),mix(D,paper,0.7),6);
-      const sy=H*(0.12+0.18*(1-S.regAll)), sx=W*0.56; const rise=win(r,0,0.45); const sy2=H*0.95-(H*0.95-sy)*Math.max(0.03,rise);
+      const _i2=_wvInk2(S,gc), _X=_wvHear(S); _wvBok(ctx,S,0,0,W,H*0.6,S.bw?mix(D,sumi,0.4):mix(_i2.deep2,D,0.35),S.bw?mix(D,paper,0.7):mix(_i2.sky2,paper,0.35),6);
+      const sy=H*(0.12+0.18*(1-S.regAll)), sx=W*(0.36+0.34*_X.trend); const rise=win(r,0,0.45); const sy2=H*0.95-(H*0.95-sy)*Math.max(0.03,rise);
       const x0=-W*0.4, y0=H*1.14, x1=W*1.44, y1=H*1.08; const body=mix(sumi,D,0.25);
-      ctx.save(); _wv2FujiPath(ctx,sx,sy2,x0,y0,x1,y1,false); ctx.closePath(); ctx.clip(); _wvBok(ctx,S,0,sy2,W,H*1.02-sy2,mix(body,D,0.35),body,6); ctx.restore();
+      ctx.save(); _wv2FujiPath(ctx,sx,sy2,x0,y0,x1,y1,false); ctx.closePath(); ctx.clip(); ctx.fillStyle=css(body); ctx.fillRect(0,sy2,W,H*1.02-sy2); _wvBok(ctx,S,0,sy2,W,(H*0.95-sy2)*0.6,S.bw?mix(body,D,0.35):mix(mix(Acc,[176,70,50],0.35),sumi,0.25),body,6); ctx.restore();
       // a soft light on the upper slopes: the summit stands in the clear above the storm
       ctx.save(); _wv2FujiPath(ctx,sx,sy2,x0,y0,x1,y1,false); ctx.closePath(); ctx.clip(); ctx.fillStyle=css(mix(paper,D,0.3),0.25); ctx.beginPath(); ctx.moveTo(sx-(x1-x0)*0.2,sy2+(H*0.95-sy2)*0.35); ctx.quadraticCurveTo(sx,sy2-H*0.05,sx+(x1-x0)*0.22,sy2+(H*0.95-sy2)*0.35); ctx.closePath(); ctx.fill(); ctx.restore();
       if(r>0.45){ ctx.save(); _wv2FujiPath(ctx,sx,sy2,x0,y0,x1,y1,false); ctx.closePath(); ctx.clip(); _wv2Snow(ctx,sx,sy2,x0,y0,x1,y1,(H*0.95-sy2)*0.18,7+Math.min(5,S.accents(c.a,c.b)),rnd,css(mix(paper,D,0.08))); ctx.restore(); }
       // the storm clouds below: a dark bank with lobed top, rising with the energy
-      const cy=H*(0.72-0.14*S.energy); const CP=[[-W*0.04,cy+H*0.05]]; for(let i=0;i<=14;i++){ const u=i/14; CP.push([-W*0.04+W*1.08*u, cy+H*0.05*Math.sin(u*9+2)+H*0.03*Math.sin(u*23)-H*0.03*(i%2)]); } CP.push([W*1.04,cy+H*0.05]);
+      const cy=H*(0.72-0.14*S.energy); const CP=[[-W*0.04,cy+H*0.05]]; for(let i=0;i<=14;i++){ const u=i/14; CP.push([-W*0.04+W*1.08*u, cy+H*0.05*Math.sin(u*(5+9*_X.pace)+2+(ss%5))+H*0.03*Math.sin(u*23)-H*0.03*(i%2)]); } CP.push([W*1.04,cy+H*0.05]);
       ctx.fillStyle=css(mix(sumi,D,0.15)); _wv2Path(ctx,CP,false,4); ctx.lineTo(W*1.04,H*1.02); ctx.lineTo(-W*0.04,H*1.02); ctx.closePath(); ctx.fill();
       ctx.fillStyle=css(mix(sumi,[90,60,40],0.35),0.6); _wv2Path(ctx,CP.map((p,i)=>[p[0],p[1]+H*0.07+H*0.02*Math.sin(i*2.1)]),false,4); ctx.lineTo(W*1.04,H*1.02); ctx.lineTo(-W*0.04,H*1.02); ctx.closePath(); ctx.fill();
       // the lightning — the one angular line of the print — the melody of the climax, branching at its leaps
@@ -23605,7 +23627,7 @@ const ARTIST_VARIANTS = {
 // the artist's genes for a given variant (phase) — base + that variant's overrides
 // how many variants each engine really has (its own _capN) — the fusion must
 // land on the SAME variant the solo painting is showing for this phaseIndex
-const ARTIST_VARIANT_N = {raffel:7,picasso:10,matisse:10,pollock:8,bloom:8,kusama:10,miro:10,mondrian:8,bauhaus:8,kandinsky:8,gold:7,rothko:10,bulge:8,wave:8,spiral:8,arcs:8,pop:8,mitchell:7,monet:7,hokusai:8,lichtenstein:10,klee:10,delaunay:10,thomas:10,mosaic:1,notes:1};
+const ARTIST_VARIANT_N = {raffel:7,picasso:10,matisse:10,pollock:8,bloom:8,kusama:10,miro:10,mondrian:8,bauhaus:8,kandinsky:8,gold:7,rothko:10,bulge:8,wave:8,spiral:8,arcs:8,pop:8,mitchell:7,monet:7,hokusai:10,lichtenstein:10,klee:10,delaunay:10,thomas:10,mosaic:1,notes:1};
 function _dnaOf(k, ph, rv){ const b=ARTIST_DNA[k]; const V=ARTIST_VARIANTS[k]; if(!b||!V||!V.length) return b; const n=Math.min(V.length, ARTIST_VARIANT_N[k]||V.length); const ix=((ph|0)%n+n)%n, v=V[ix]; const o=Object.assign({}, b, v);
   if((rv|0)>=3){ const p=ARTIST_VARIANTS_R3[k]; if(p && p[ix]) Object.assign(o, p[ix]); }   // rules 3: the genes it lends a crossing now (see RULES 3)
   return o; }
