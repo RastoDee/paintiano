@@ -7693,13 +7693,17 @@ function _lcnNew(ctx,CW,CH,chords,lim,gc,ss,mode,kind){
     frame();
   }
   else if(kind===2){ // ── STILL LIFE: a bowl on a striped cloth before a dotted wall; the fruit are the passages, one after another, each in the ink of its tone
-    const hz=CH*0.6, wall=S.col(0.15); ctx.fillStyle=_lcCss(wall); ctx.fillRect(0,0,CW,hz);
-    const cl=flat(0.6); ctx.fillStyle=WHT; ctx.fillRect(0,hz,CW,CH-hz); ctx.fillStyle=_lcCss(cl); const sw=CW/9; for(let k=0;k<9;k+=2) ctx.fillRect(k*sw,hz,sw,CH-hz); ctx.strokeStyle=BLK; ctx.lineWidth=lw; ctx.beginPath(); ctx.moveTo(0,hz); ctx.lineTo(CW,hz); ctx.stroke();
+    // the piece's own colours: its largest family of tones is the wall, the family farthest from it the cloth, the rest the fruit
+    const fam=Array.from({length:12},()=>[0,0,0,0,[]]); for(let k=0;k<Math.min(cn,120);k++){ const c=_picChord(chords,Math.floor(k*cn/Math.min(cn,120)),gc,isBW).rgb, hs=_lcHsv(c), q=fam[Math.floor(((hs[0]%360)+360)%360/30)%12], w=0.2+hs[1]; q[0]+=c[0]*w; q[1]+=c[1]*w; q[2]+=c[2]*w; q[3]+=w; q[4].push(c); }
+    const fo=fam.map((q,h)=>({h,w:q[3],c:q[4].length?q[4].slice().sort((a,b)=>(a[0]+a[1]+a[2])-(b[0]+b[1]+b[2]))[q[4].length>>1]:[128,128,128]})).filter(q=>q.w>0).sort((a,b)=>b.w-a.w), hd=(a,b)=>Math.min(Math.abs(a-b),12-Math.abs(a-b));
+    const f0=fo[0], f1=fo.slice(1).sort((a,b)=>b.w*(1+hd(b.h,f0.h))-a.w*(1+hd(a.h,f0.h)))[0]||f0;
+    const hz=CH*(0.56+0.08*r()), wall=_lcInk(f0.c,isBW); ctx.fillStyle=_lcCss(wall); ctx.fillRect(0,0,CW,hz);
+    const cl=_lcOther(wall,_lcInk(f1.c,isBW),isBW); ctx.fillStyle=WHT; ctx.fillRect(0,hz,CW,CH-hz); ctx.fillStyle=_lcCss(cl); const sw=CW/9; for(let k=0;k<9;k+=2) ctx.fillRect(k*sw,hz,sw,CH-hz); ctx.strokeStyle=BLK; ctx.lineWidth=lw; ctx.beginPath(); ctx.moveTo(0,hz); ctx.lineTo(CW,hz); ctx.stroke();
     // the window's light: a slanted band of bare paper on the wall
-    ctx.save(); ctx.beginPath(); ctx.rect(0,0,CW,hz); ctx.clip(); _lcPoly(ctx,[[CW*0.62,0],[CW*0.8,0],[CW*0.5,hz],[CW*0.32,hz]]); ctx.fillStyle=WHT; ctx.fill(); ctx.restore();
-    const cx=CW*0.5, by=CH*0.7, bw=CW*0.36, bh=CH*0.13;
+    ctx.save(); ctx.beginPath(); ctx.rect(0,0,CW,hz); ctx.clip(); const wx=CW*(0.2+0.5*r()), wsl=(r()<0.5?-1:1)*CW*0.3; _lcPoly(ctx,[[wx+wsl,0],[wx+wsl+CW*0.18,0],[wx+CW*0.18,hz],[wx,hz]]); ctx.fillStyle=WHT; ctx.fill(); ctx.restore();
+    const cx=CW*(0.42+0.16*r()), by=CH*0.7, bw=CW*0.36, bh=CH*0.13;
     // the fruit, back to front
-    const nF=Math.max(5,Math.min(9,Math.round(5+X.pace*3))); for(let k=0;k<nF;k++){ if(reveal<(k+0.5)/nF) break; const t=(k+0.5)/nF, col=_lcFlatOn(S.col(t),wall,isBW), fx=cx+(k/(nF-1)-0.5)*bw*1.5+(r()-0.5)*bw*0.1, fy=by-bh*0.35-(k%2)*bh*0.55-r()*bh*0.2, fr=D*(0.07+0.035*ev(Math.floor(t*cn)).v);
+    const nF=Math.max(5,Math.min(9,Math.round(5+X.pace*3))); for(let k=0;k<nF;k++){ if(reveal<(k+0.5)/nF) break; const t=(k+0.5)/nF, col=(k%2)?_lcOther(wall,S.col(t),isBW):_lcFlatOn(S.col(t),wall,isBW), fx=cx+(k/(nF-1)-0.5)*bw*1.5+(r()-0.5)*bw*0.1, fy=by-bh*0.35-(k%2)*bh*0.55-r()*bh*0.2, fr=D*(0.07+0.035*ev(Math.floor(t*cn)).v);
       ctx.beginPath(); if(k%3===2) ctx.ellipse(fx,fy,fr*1.35,fr*0.85,(r()-0.5)*0.8,0,6.2832); else ctx.arc(fx,fy,fr,0,6.2832); ctx.fillStyle=_lcCss(col); ctx.fill(); ctx.strokeStyle=BLK; ctx.lineWidth=lw; ctx.stroke();
       ctx.save(); ctx.clip(); ctx.fillStyle=WHT; ctx.beginPath(); ctx.ellipse(fx-fr*0.35,fy-fr*0.35,fr*0.28,fr*0.14,-0.7,0,6.2832); ctx.fill(); ctx.restore(); }
     // the bowl: white with his shading of dots and a black line
