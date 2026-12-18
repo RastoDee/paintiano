@@ -12070,9 +12070,9 @@ function _jmnStroke(ctx,x0,y0,x1,y1,bend,w,c,c2,R,thin){
   const rib=(ox,oy,s0,s1)=>{ ctx.beginPath(); for(let k=0;k<=K;k++){ const p=P[k], n=N[k], h=p[2]*s0; k?ctx.lineTo(p[0]+ox+n[0]*h,p[1]+oy+n[1]*h):ctx.moveTo(p[0]+ox+n[0]*h,p[1]+oy+n[1]*h); } for(let k=K;k>=0;k--){ const p=P[k], n=N[k], h=p[2]*s1; ctx.lineTo(p[0]+ox+n[0]*h,p[1]+oy+n[1]*h); } ctx.closePath(); ctx.fill(); };
   if(!thin){ ctx.fillStyle=_pmCss(_pmMix(c,[24,18,26],0.55),0.3); rib(w*0.05,w*0.09,-0.5,0.5); }
   ctx.fillStyle=_pmCss(c,thin?0.5:0.95); rib(0,0,-0.5,0.5);
-  const nb=Math.max(4,Math.min(11,Math.round(w/2.6))); ctx.lineCap='round'; ctx.lineJoin='round';
+  const big=w>30, nb=Math.max(4,Math.min(big?22:11,Math.round(w/2.6))); ctx.lineCap='round'; ctx.lineJoin='round';
   for(let b=0;b<nb;b++){ const off=(b+0.5)/nb-0.5, q=R(), tint=q<0.4?_pmMix(c,[252,247,234],0.14+0.2*R()):q<0.75?_pmMix(c,c2||c,0.5+0.4*R()):_pmMix(c,[22,16,26],0.12+0.2*R());
-    const k0=Math.floor(R()*3), k1=Math.min(K,Math.round(K*(0.5+0.6*R()))); ctx.strokeStyle=_pmCss(tint,thin?0.3:0.55); ctx.lineWidth=Math.max(0.7,w/nb*0.85); ctx.beginPath();
+    const k0=Math.floor(R()*3), k1=Math.min(K,Math.round(K*(0.5+0.6*R()))); ctx.strokeStyle=_pmCss(tint,thin?0.3:big?0.3:0.55); ctx.lineWidth=Math.max(0.7,w/nb*0.85); ctx.beginPath();
     for(let k=k0;k<=k1;k++){ const p=P[k], n=N[k], h=p[2]*off; k===k0?ctx.moveTo(p[0]+n[0]*h,p[1]+n[1]*h):ctx.lineTo(p[0]+n[0]*h,p[1]+n[1]*h); } ctx.stroke(); }
   if(!thin){ ctx.fillStyle=_pmCss(_pmMix(c,[255,252,240],0.5),0.32); rib(0,0,-0.5,-0.3); }
 }
@@ -12135,6 +12135,23 @@ function _jmnNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,kind){
       if(g.vmax>0.5) drip(g.t1,kx+jr()*sp,ky+sp*0.5,0.05+0.12*R(),0.003,gcol(g,0.5,0.45)); });
     at(2,()=>ctx.restore());
   }
+  else if(kind===6){ // ── DIPTYCH: two canvases side by side, the first half of the piece on the left, the second on the right. The louder half is worked all over with crossing strokes; the quieter one keeps its white, a few tall strokes and long drips
+    const half=cn>>1, vol=(a,b)=>{ let v=0,n=0; for(let i=a;i<b;i++){ const e=A.ev[i]; if(e){ v+=e.v; n++; } } return n?v/n:0; }, loudL=vol(0,half)>=vol(half,cn);
+    for(const tg of [-1,1.6]) at(tg,()=>{ ctx.fillStyle=_pmCss(isBW?[120,118,112]:mix([150,140,124],pg(cH,0.5,0.2),0.4)); ctx.fillRect(CW*0.5-D*0.008,0,D*0.016,CH); ctx.fillStyle='rgba(30,22,20,0.18)'; ctx.fillRect(CW*0.5+D*0.008,0,D*0.008,CH); });
+    for(let p2=0;p2<2;p2++){ const a=p2?half:0, b=p2?cn:half, dense=(p2===0)===loudL, x0=p2?0.53:0.03, x1=p2?0.97:0.47, fam=pg(col(a+((b-a)>>1)),0.5,0.6);
+      if(dense){ const n=Math.round(70+90*X.pace), dir=(p2?-1:1)*(0.6+0.5*R()); for(let s2=0;s2<n;s2++){ const u=R(), i=a+Math.floor(u*(b-a)), e=A.ev[Math.min(cn-1,i)]||{v:0.6,top:60}, x=x0+(x1-x0)*R(), y=0.92-0.84*A.reg(e.top)+jr()*0.36, ang=(R()<0.6?dir:-dir)+jr()*0.5, len=0.05+0.09*e.v*(0.5+R()), q=R();
+          stroke((p2?0.5:0)+u*0.5,x-Math.cos(ang)*len,y-Math.sin(ang)*len*CW/CH,x+Math.cos(ang)*len,y+Math.sin(ang)*len*CW/CH,jr()*0.04,0.014+0.02*R(),q<0.14?WH:q<0.24?DK:pg(col(i),0.3+0.4*R(),0.62),fam,R()<0.15); } }
+      else { const n=Math.round(10+14*X.pace); for(let s2=0;s2<n;s2++){ const u=R(), i=a+Math.floor(u*(b-a)), e=A.ev[Math.min(cn-1,i)]||{v:0.6,top:60}, x=x0+0.04+(x1-x0-0.08)*R(), y=0.2+0.4*R(), len=0.08+0.14*R(), c=R()<0.2?DK:pg(col(i),0.5+0.3*R(),0.55);
+          stroke((p2?0.5:0)+u*0.5,x+jr()*0.03,y-len*D/CH,x+jr()*0.03,y+len*D/CH,jr()*0.03,0.018+0.02*R(),c,fam,R()<0.5); if(R()<0.6) drip((p2?0.5:0)+u*0.5,x,y+len*D/CH,0.1+0.3*R(),0.003+0.002*R(),c); } }
+    }
+  }
+  else if(kind===7){ // ── LATE WHITE: her last canvases, in a very wide brush. Two to four places on the white where a few great strokes cross, a place a stretch of the piece; the white between them is the picture
+    const K=2+Math.round(X.pace*2), per=Math.ceil(nG/K); for(let z=0;z<K;z++){ const g=G[Math.min(nG-1,z*per)], g2=G[Math.min(nG-1,z*per+Math.max(1,per-1))], cx=(z%2?0.64:0.36)+jr()*0.16, cy=0.16+0.68*((z+0.5)/K)+jr()*0.06, n=4+Math.round(4*g.vmax), dir=jr()*3, sp=0.1+0.08*g.vmax;
+      for(let s2=0;s2<n;s2++){ const ang=dir+(s2%2?1.3:0)+jr()*0.7, x=cx+jr()*sp*1.6, y=cy+jr()*sp, len=0.09+0.12*R(), q=R(), c=q<0.14?DK:s2%3===2?gcol(g2,R(),0.4+0.3*R()):gcol(g,s2/n,0.36+0.36*R());
+        stroke(g.t0+(g2.t1-g.t0)*(s2/n),x-Math.cos(ang)*len,y-Math.sin(ang)*len*CW/CH,x+Math.cos(ang)*len,y+Math.sin(ang)*len*CW/CH,jr()*0.06,0.04+0.035*R(),c,gcol(g2,R(),0.6),s2<2);
+        if(R()<0.35) drip(g.t0+(g2.t1-g.t0)*(s2/n),x,y+0.02,0.1+0.25*R(),0.004,c); }
+      for(let s2=0;s2<3;s2++){ const a2=jr()*3, x=cx+jr()*sp*2.4, y=cy+jr()*sp*1.6, len=0.02+0.03*R(); stroke(g2.t1,x-Math.cos(a2)*len,y-Math.sin(a2)*len,x+Math.cos(a2)*len,y+Math.sin(a2)*len,jr()*0.02,0.01+0.008*R(),R()<0.5?WH:gcol(g,R(),0.5,0.8),null,false); } }
+  }
   else { // ── ICI: her last pictures. A few great loops of a wide brush on white, a loop a passage, two of the piece's colours wound together
     const nL=Math.min(nG,3+Math.round(X.pace*3)); for(let k=0;k<nL;k++){ const g=G[Math.floor(k*nG/nL)], g2=G[Math.min(nG-1,Math.floor(k*nG/nL)+1)], cx=0.24+0.52*R(), cy=0.14+0.72*((k+0.5)/nL)+jr()*0.08, rad=0.17+0.2*g.vmax, n=3+Math.round(R()*2), a0=R()*6.28, sw=(2.4+2*R())*(R()<0.5?1:-1), sq=0.55+0.5*R(), tl=jr()*1.6;
       for(let s=0;s<n;s++){ const a=a0+sw*s/n, b=a0+sw*(s+1.5)/n, rr=rad*(0.85+0.3*R()), c=s%3===2?gcol(g2,R(),0.4+0.3*R()):gcol(g,s/n,0.34+0.4*R());
@@ -12143,7 +12160,7 @@ function _jmnNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,kind){
         if(R()<0.3) drip(g.t0+(g.t1-g.t0)*(s/n),pb[0],pb[1],0.06+0.16*R(),0.004,c); }
       for(let s=0;s<3;s++){ const a=jr()*3, x=cx+jr()*rad*2, y=cy+jr()*rad*1.4, len=0.03+0.04*R(); stroke(g.t1,x-Math.cos(a)*len,y-Math.sin(a)*len,x+Math.cos(a)*len,y+Math.sin(a)*len,jr()*0.02,0.012+0.01*R(),R()<0.5?WH:DK,null,false); } }
   }
-  ops.sort((a,b)=>(a[0]-b[0])||(a[1]-b[1])); for(const o of ops){ if(o[0]<=reveal||o[0]>=2) o[2](); }
+  ops.sort((a,b)=>(a[0]-b[0])||(a[1]-b[1])); for(const o of ops){ if(o[0]<=reveal||o[0]>=1.5) o[2](); }
   _pmFinish(ctx,CW,CH,'canvas',ss); _setCurE(0.5);
 }
 function drawMitchellOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
