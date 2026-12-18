@@ -10683,7 +10683,7 @@ function _klGarden(ctx,CW,CH,H,N,P,fam,R,J,S,ss,isBW){ const cn=H.cn;
   xs.forEach((fx,p)=>{ const i0=Math.floor(p*cn/nP), i1=Math.max(i0+1,Math.floor((p+1)*cn/nP)); if(i0>=N) return; let tp=0,vl=0; for(let i=i0;i<i1;i++){ tp+=H.ev[i].top; vl+=H.ev[i].vel; } tp/=(i1-i0); vl/=(i1-i0);
     const x=CW*fx, grow=Math.min(1,(N-i0)/Math.max(1,i1-i0)), kind=[0,2,1,2,0,1,2][(p+(ss&3))%7];
     if(kind===0){ // a pale lancet leaf
-      const h=CH*(0.45+0.35*tp)*grow, w=S*(0.05+0.03*vl), lean=(R()-0.5)*CW*0.12, c=isBW?[220,220,220]:_pmMix(P(H.tone(i0),0.4,0.65,0.7),[226,226,226],0.18);   /* the leaf glows in its passage's colour, not white */
+      const h=CH*(0.45+0.35*tp)*grow, w=S*(0.05+0.03*vl), lean=(R()-0.5)*CW*0.12, c=isBW?[220,220,220]:_pmMix(P(H.tone(i0),0.1,0.25,0.8),[220,224,232],0.6);   /* the blades stay white (owner's word, 18 Dec 2026): the night carries the piece's colour */
       ctx.beginPath(); ctx.moveTo(x,groundY); ctx.quadraticCurveTo(x-w*1.4+lean*0.4,groundY-h*0.5,x+lean,groundY-h); ctx.quadraticCurveTo(x+w*0.3+lean*0.4,groundY-h*0.45,x+w*0.6,groundY); ctx.closePath(); ctx.fillStyle=_pmCss(c,0.92); ctx.fill();
       ctx.save(); ctx.clip(); _pmMottle(ctx,x-w*2,groundY-h,w*4+Math.abs(lean),h,0.8,ss+p,5); _pmGrain(ctx,x-w*2,groundY-h,w*4+Math.abs(lean),h,0.35,ss+p); ctx.restore(); }
     else if(kind===1){ // a fern: a stalk with fine leaves
@@ -16247,7 +16247,7 @@ function _mrnBlue(ctx,CW,CH,H,N,P,fam,R,S,ss,isBW,warm,cool){ const cn=H.cn, ink
   _pmMottle(ctx,0,0,CW,CH,0.7,ss,9); _pmMottle(ctx,0,0,CW,CH,0.4,ss+1,28);
   // the red stroke (arrives with the piece's first loud chord)
   let li=0; for(let k=0;k<cn;k++) if(H.ev[k].vel>0.75){ li=k; break; }
-  if(li<N){ const x=CW*(0.15+0.7*R()), y0=CH*(0.12+0.15*R()), L=CH*(0.22+0.15*R()), red=isBW?[40,40,40]:_pmMix(P(warm,0.75,0.92,0.47),[214,40,30],0.45);
+  if(li<N){ const x=CW*(0.15+0.7*R()), y0=CH*(0.12+0.15*R()), L=CH*(0.22+0.15*R()), red=isBW?[40,40,40]:(()=>{ const hf=_mzHue(F); let best=warm, bd=-1; for(const c of [warm,fam(0),fam(1),fam(2),fam(3),H.tone(li)]){ const h=_mzHue(c), d=Math.min(Math.abs(h-hf),360-Math.abs(h-hf)); if(d>bd){ bd=d; best=c; } } return _pmMix(P(best,0.62,0.8,0.5),[214,40,30],bd<50?0.6:0.15); })();   /* the stroke: the piece's colour farthest from the field (it was red on every piece) */
     _pmBrush(ctx,_pmCurve(x,y0,x+(R()-0.5)*S*0.08,y0+L,S*0.06,R,24),S*0.11,red,R,0.96); }
   // the line of black dots, one per accent, along a slow meander across the field
   const acc=[]; for(let k=0;k<cn;k++) if(H.ev[k].vel>0.5 || k%Math.max(2,Math.round(cn/28))===0) acc.push(k);
@@ -16285,17 +16285,17 @@ function _mrnFigures(ctx,CW,CH,H,N,P,fam,R,S,ss,isBW,warm,cool){ const cn=H.cn, 
   _pmGrain(ctx,0,0,CW,CH,0.2,ss+3);
 }
 function _mrnBrushes(ctx,CW,CH,H,N,P,fam,R,S,ss,isBW,warm,cool){ const cn=H.cn, ink=[16,14,13];
-  const G=isBW?[222,222,222]:_pmMix(P(fam(0),0.08,0.2,0.85),[226,224,216],0.7); ctx.fillStyle=_pmCss(G); ctx.fillRect(0,0,CW,CH);
-  for(let i=0;i<24;i++){ const x=CW*R(), y=CH*R(), r=S*(0.06+0.22*R()), c=_pmMix(G,[90,90,96],0.14+0.12*R()), g=ctx.createRadialGradient(x,y,0,x,y,r); g.addColorStop(0,_pmCss(c,0.45)); g.addColorStop(1,_pmCss(c,0)); ctx.fillStyle=g; ctx.fillRect(x-r,y-r,r*2,r*2); }
+  const G=isBW?[222,222,222]:_pmMix(P(fam(0),0.3,0.5,0.82),[230,226,216],0.3); ctx.fillStyle=_pmCss(G); ctx.fillRect(0,0,CW,CH);   /* the canvas stained in the piece's colour (Dec 2026: it was grey on every piece) */
+  for(let i=0;i<24;i++){ const x=CW*R(), y=CH*R(), r=S*(0.06+0.22*R()), c=isBW?_pmMix(G,[90,90,96],0.2):_pmMix(G,P(fam(i%4),0.4,0.6,0.62),0.3+0.2*R()), g=ctx.createRadialGradient(x,y,0,x,y,r); g.addColorStop(0,_pmCss(c,0.45)); g.addColorStop(1,_pmCss(c,0)); ctx.fillStyle=g; ctx.fillRect(x-r,y-r,r*2,r*2); }
   _pmMottle(ctx,0,0,CW,CH,0.6,ss,11);
-  const cols=[P(warm,0.75,0.92,0.47),P(fam(1),0.7,0.9,0.5),P(cool,0.7,0.9,0.42),P(fam(2),0.75,0.92,0.52)];
+  const cols=[P(fam(0),0.48,0.68,0.46),P(fam(1),0.48,0.68,0.5),P(fam(2),0.48,0.68,0.44),P(fam(3),0.48,0.68,0.5)];   /* pigment, never neon */
   // the strokes: one per phrase, as long and thick as the phrase is loud
   const nS=3+(R()*3|0);
   for(let s=0;s<nS;s++){ const i0=Math.floor(s*cn/nS), i1=Math.max(i0+1,Math.floor((s+1)*cn/nS)); if(i0>=N) break; let v=0,t=0; for(let i=i0;i<i1;i++){ v+=H.ev[i].vel; t+=H.ev[i].top; } v/=(i1-i0); t/=(i1-i0);
     const grow=Math.min(1,(N-i0)/(i1-i0)), x0=CW*(0.1+0.8*R()), y0=CH*(0.1+0.8*(1-t)*0.9), ang=(R()-0.5)*Math.PI*1.2+(s%2?Math.PI/2:0), L=S*(0.3+0.4*v)*grow;
     const pts=_pmCurve(x0,y0,x0+Math.cos(ang)*L,y0+Math.sin(ang)*L,S*0.45,R,36), w=S*(0.045+0.06*v);
     // the patch of colour beside the stroke (his flat colour, cut by the black)
-    if(grow>0.6 && R()<0.8){ const m=pts[(pts.length*(0.3+0.4*R()))|0], pr=S*(0.04+0.05*R()), pp=_pmBlob(m[0]+(R()-0.5)*w*2,m[1]+(R()-0.5)*w*2,pr,R,2,0.25,1.2,0.8); _pmSmooth(ctx,pp); ctx.fillStyle=_pmCss(cols[s%cols.length],0.95); ctx.fill(); }
+    if(grow>0.6){ const m=pts[(pts.length*(0.3+0.4*R()))|0], pr=S*(0.07+0.07*R()), pp=_pmBlob(m[0]+(R()-0.5)*w*2,m[1]+(R()-0.5)*w*2,pr,R,2,0.25,1.2,0.8); _pmSmooth(ctx,pp); ctx.fillStyle=_pmCss(cols[s%cols.length],0.95); ctx.fill(); }
     _pmBrush(ctx,pts,w,ink,R,0.92);
     // spatter where the brush hit hardest
     const e=pts[pts.length-1]; ctx.fillStyle=_pmCss(ink,0.85); for(let k=0;k<Math.round(6+12*v);k++){ const a=R()*7, d=w*(0.6+3*R()*R()); ctx.beginPath(); ctx.arc(e[0]+Math.cos(a)*d,e[1]+Math.sin(a)*d,Math.max(1,w*0.08*R()),0,7); ctx.fill(); } }
@@ -16330,7 +16330,7 @@ function _mrnNight(ctx,CW,CH,H,N,P,fam,R,S,ss,isBW,warm,cool){ const cn=H.cn, in
 // around it flat shapes of his primaries cut by thick black lines, on white
 function _mrnSun(ctx,CW,CH,H,N,P,fam,R,S,ss,isBW,warm,cool){ const cn=H.cn, ink='#121010';
   const G=isBW?[236,236,236]:[240,236,226]; ctx.fillStyle=_pmCss(G); ctx.fillRect(0,0,CW,CH); _pmMottle(ctx,0,0,CW,CH,0.45,ss,10);
-  const cols=[P(cool,0.7,0.9,0.42),P(fam(2),0.75,0.92,0.52),P(fam(1),0.75,0.92,0.5),P(fam(3),0.7,0.9,0.48)];
+  const cols=[P(cool,0.55,0.74,0.42),P(fam(2),0.55,0.74,0.5),P(fam(1),0.55,0.74,0.48),P(fam(3),0.55,0.74,0.46)];   /* pigment, never neon */
   // the field of shapes: the canvas cut by a few black lines into areas; some areas take colour (one per phrase)
   const nL=5+(R()*3|0), lines=[]; for(let l=0;l<nL;l++){ const a=R()*Math.PI, cx=CW*R(), cy=CH*R(); lines.push([cx,cy,Math.cos(a),Math.sin(a)]); }
   const nA=Math.max(5,Math.min(10,Math.round(cn/14)));
@@ -16339,7 +16339,7 @@ function _mrnSun(ctx,CW,CH,H,N,P,fam,R,S,ss,isBW,warm,cool){ const cn=H.cn, ink=
   ctx.strokeStyle=ink; ctx.lineCap='round'; for(const [x,y,dx,dy] of lines.slice(0,Math.max(2,Math.round(nL*Math.min(1,N/cn))))){ ctx.lineWidth=S*(0.008+0.01*R()); ctx.beginPath(); ctx.moveTo(x-dx*S*2,y-dy*S*2); ctx.quadraticCurveTo(x+dy*S*0.2,y-dx*S*0.2,x+dx*S*2,y+dy*S*2); ctx.stroke(); }
   // the sun
   let li=0; for(let q=0;q<cn;q++) if(H.ev[q].vel>H.ev[li].vel) li=q;
-  if(li<N){ const sx=CW*(0.3+0.4*R()), sy=CH*(0.3+0.25*R()), sr=S*(0.17+0.05*H.ev[li].vel), sun=isBW?[60,60,60]:_pmMix(P(warm,0.8,0.95,0.48),[220,44,32],0.5);
+  if(li<N){ const sx=CW*(0.3+0.4*R()), sy=CH*(0.3+0.25*R()), sr=S*(0.17+0.05*H.ev[li].vel), sun=isBW?[60,60,60]:_pmMix(P(H.tone(li),0.62,0.8,0.5),[220,44,32],0.18);
     ctx.lineWidth=Math.max(1.5,S*0.003); ctx.strokeStyle=ink; for(let k=0;k<12;k++){ const a=k/12*Math.PI*2+R()*0.2, L=sr*(1.25+0.35*R()); ctx.beginPath(); ctx.moveTo(sx+Math.cos(a)*sr*1.08,sy+Math.sin(a)*sr*1.08); ctx.lineTo(sx+Math.cos(a)*L,sy+Math.sin(a)*L); ctx.stroke(); ctx.beginPath(); ctx.arc(sx+Math.cos(a)*L,sy+Math.sin(a)*L,S*0.007,0,7); ctx.fillStyle=ink; ctx.fill(); }
     ctx.beginPath(); ctx.arc(sx,sy,sr,0,7); ctx.fillStyle=_pmCss(sun); ctx.fill(); ctx.lineWidth=S*0.016; ctx.strokeStyle=ink; ctx.stroke(); ctx.save(); ctx.beginPath(); ctx.arc(sx,sy,sr,0,7); ctx.clip(); _pmMottle(ctx,sx-sr,sy-sr,sr*2,sr*2,0.5,ss+6,6); ctx.restore(); }
   _pmGrain(ctx,0,0,CW,CH,0.18,ss+6);
@@ -16347,19 +16347,19 @@ function _mrnSun(ctx,CW,CH,H,N,P,fam,R,S,ss,isBW,warm,cool){ const cn=H.cn, ink=
 // BURST (18 Dec 2026): his late fireworks — black splashes thrown at the canvas, runs of paint, spots of pure colour
 // caught in the splash, a white field that stays white
 function _mrnBurst(ctx,CW,CH,H,N,P,fam,R,S,ss,isBW,warm,cool){ const cn=H.cn, ink=[14,12,12];
-  const G=isBW?[236,236,236]:[238,234,224]; ctx.fillStyle=_pmCss(G); ctx.fillRect(0,0,CW,CH); _pmMottle(ctx,0,0,CW,CH,0.4,ss,12);
-  const cols=[P(warm,0.8,0.95,0.48),P(fam(1),0.75,0.92,0.52),P(cool,0.7,0.9,0.42),P(fam(2),0.75,0.92,0.52)];
+  const G=isBW?[236,236,236]:_pmMix(P(fam(0),0.2,0.35,0.88),[238,234,224],0.55); ctx.fillStyle=_pmCss(G); ctx.fillRect(0,0,CW,CH); _pmMottle(ctx,0,0,CW,CH,0.4,ss,12);
+  const cols=[P(fam(0),0.5,0.7,0.47),P(fam(1),0.5,0.7,0.5),P(fam(2),0.5,0.7,0.44),P(fam(3),0.5,0.7,0.5)];   /* pigment, never neon */
   const nB=3+(R()*3|0);
   for(let b=0;b<nB;b++){ const i0=Math.floor(b*cn/nB), i1=Math.max(i0+1,Math.floor((b+1)*cn/nB)); if(i0>=N) break; let v=0; for(let i=i0;i<i1;i++) v+=H.ev[i].vel; v/=(i1-i0);
     const cx=CW*(0.15+0.7*R()), cy=CH*(0.12+0.76*(b+0.5)/nB), r=S*(0.06+0.08*v), col=cols[b%cols.length];
     // the colour first, then the black thrown over it
-    if(R()<0.85){ ctx.beginPath(); ctx.arc(cx+(R()-0.5)*r,cy+(R()-0.5)*r,r*(0.7+0.4*R()),0,7); ctx.fillStyle=_pmCss(col,0.96); ctx.fill(); }
+    { /* the colour thrown first: a splash of its own with drops flung from it, not a flat patch (he did not like big patches) */ const ox=cx+(R()-0.5)*r*1.0, oy=cy+(R()-0.5)*r*1.0, pp=_pmBlob(ox,oy,r*(1.1+0.25*R()),R,2,0.07,1,1); _pmSmooth(ctx,pp);   /* a round spot, a little larger than the splash's core; not an amoeba (his word) */ ctx.fillStyle=_pmCss(col,0.95); ctx.fill(); for(let k=0;k<26;k++){ const a=R()*7, d=r*(0.9+3.2*R()*R()); ctx.beginPath(); ctx.arc(ox+Math.cos(a)*d,oy+Math.sin(a)*d,Math.max(1.2,r*(0.03+0.1*R()*R())),0,7); ctx.fill(); } }
     const core=_pmBlob(cx,cy,r*0.9,R,5,0.55,1,1); _pmSmooth(ctx,core); ctx.fillStyle=_pmCss(ink,0.95); ctx.fill();
     // arms of the splash and the drops at their ends
     const nArm=4+Math.round(7*v), a0=R()*7; for(let k=0;k<nArm;k++){ const a=a0+(R()-0.5)*2.2+(k%2)*Math.PI*(0.6+0.3*R()), L=r*(1.2+2.4*R()*R()), w=r*(0.05+0.12*R()), ex=cx+Math.cos(a)*L, ey=cy+Math.sin(a)*L, nx=-Math.sin(a)*w, ny=Math.cos(a)*w; ctx.fillStyle=_pmCss(ink,0.92); ctx.beginPath(); ctx.moveTo(cx+nx*2,cy+ny*2); ctx.quadraticCurveTo((cx+ex)/2+nx*0.5+(R()-0.5)*r*0.3,(cy+ey)/2+ny*0.5,ex,ey); ctx.quadraticCurveTo((cx+ex)/2-nx*0.5,(cy+ey)/2-ny*0.5,cx-nx*2,cy-ny*2); ctx.fill(); if(R()<0.6){ ctx.beginPath(); ctx.arc(cx+Math.cos(a)*(L+w*2.5),cy+Math.sin(a)*(L+w*2.5),w*0.8,0,7); ctx.fill(); } }
     // a run downward where the paint was thick
     if(v>0.55){ const x=cx+(R()-0.5)*r, L=r*(1.5+2*R()); ctx.lineWidth=r*0.12; ctx.beginPath(); ctx.moveTo(x,cy); ctx.lineTo(x+(R()-0.5)*r*0.1,cy+L); ctx.stroke(); ctx.beginPath(); ctx.arc(x,cy+L,r*0.1,0,7); ctx.fill(); }
-    ctx.strokeStyle=_pmCss(ink,0.9); for(let k=0;k<30;k++){ const a=R()*7, d=r*(1+4*R()*R()); ctx.beginPath(); ctx.arc(cx+Math.cos(a)*d,cy+Math.sin(a)*d,Math.max(1,r*0.04*R()),0,7); ctx.fillStyle=_pmCss(R()<0.8?ink:col,0.9); ctx.fill(); } }
+    ctx.strokeStyle=_pmCss(ink,0.9); for(let k=0;k<30;k++){ const a=R()*7, d=r*(1+4*R()*R()); ctx.beginPath(); ctx.arc(cx+Math.cos(a)*d,cy+Math.sin(a)*d,Math.max(1,r*0.04*R()),0,7); ctx.fillStyle=_pmCss(R()<0.6?ink:col,0.9); ctx.fill(); } }
   _pmGrain(ctx,0,0,CW,CH,0.2,ss+7);
 }
 // === MRNEW END ===
