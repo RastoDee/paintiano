@@ -3005,6 +3005,8 @@ function matissePhaseMemoryOceania(ctx,CW,CH,chords,lim,gc,sessionSeed,mode){
 // spidery / loop-back) + dense bead chain + heavy splatter cloud + occasional
 // fat blob where paint pooled.
 // === PKNEW BEGIN ===
+// the piece's hue as an enamel off the shelf, a little quieter than pure (Blue Poles, Convergence): never neon
+function _pkMute(c){ return _pmMix(_pmPig(c,0.42,0.66,0.46),[150,136,120],0.12); }
 // POLLOCK, FOUR MORE OF HIS OWN (the quality round, on the skein engine): Full Fathom Five (1947), Summertime (1948),
 // Galaxy (1947) and Out of the Web (1949). Our pictures, not copies: the colour thrown is the piece's, quietened to enamel
 // (never neon); every skein is a passage flung on its melody, as the piece plays.
@@ -3022,10 +3024,10 @@ function _pknNew(ctx,CW,CH,chords,lim,gc,ss,mode,kind){
   }
   else if(kind===1){ // ── SUMMERTIME: the frieze — a black line dancing along the canvas on the melody, loop after loop, grey threads beside it, and flat fields of the piece's colours set into the loops, a field for each passage
     _polGround(ctx,CW,CH,bw?[226,222,212]:[224,212,186]);
-    _pol2Build(ctx,CW,CH,chords,lim,gc,ss,mode,(S,D,CW,CH)=>{ const list=[]; let id=0; const rows=CH>CW*1.2?3:1, G=S.spans(_polClamp(Math.round(S.cn/16),24,48)); const n=G.length, per=Math.ceil(n/rows);
-      G.forEach((g,i)=>{ const r=_polR(99600+i,ss); r(); const row=Math.min(rows-1,(i/per)|0), u=(i-row*per+0.5)/per, yc=CH*(row+0.5)/rows, band=CH/rows*0.42, x0=CW*(u-0.5/per), len=CW/per*4.5;
-        if(!bw){ const c=P0[i%3], fx=CW*u+(r()-.5)*CW*0.04, fy=yc+(0.5-g.reg)*band*1.2, fr=D*(0.04+0.05*g.vmax), a0=r()*3.14; list.push({id:id++,t:g.t,layer:0,f:(ctx)=>{ ctx.fillStyle=_polCss(c,0.96); ctx.beginPath(); for(let k=0;k<5;k++){ const a=a0+k/5*6.2832, rr=fr*(0.7+0.6*(((k*7+i)%5)/4)); k?ctx.lineTo(fx+Math.cos(a)*rr*1.3,fy+Math.sin(a)*rr):ctx.moveTo(fx+Math.cos(a)*rr*1.3,fy+Math.sin(a)*rr); } ctx.closePath(); ctx.fill(); }}); }
-        list.push({id:id++,t:g.t,layer:1,x:x0,y:yc+(r()-.5)*band,ang:(r()-.5)*0.6,len,col:S.ink,alpha:0.95,endPool:false,o:{speed:1.2+S.tempo*0.4,w:0.008+0.005*g.vmax,loopy:1.6,wob:1.0,endPool:false,guide:_pol2Guide(S,g,x0,yc,0,CW/per*1.6,band*2.4,8,false),follow:0.14}});
+    _pol2Build(ctx,CW,CH,chords,lim,gc,ss,mode,(S,D,CW,CH)=>{ const list=[]; let id=0; const rows=1, G=S.spans(_polClamp(Math.round(S.cn/24),14,22)); const n=G.length, per=Math.ceil(n/rows);
+      G.forEach((g,i)=>{ const r=_polR(99600+i,ss); r(); const row=Math.min(rows-1,(i/per)|0), u=(i-row*per+0.5)/per, yc=CH*0.5, band=Math.min(CH*0.22,CW*0.42), x0=CW*(u-0.5/per), len=CW/per*4.5;
+        if(!bw && i%2===0){ const c=P0[(i>>1)%3], fx=CW*u+(r()-.5)*CW*0.04, fy=yc+(0.5-g.reg)*band*1.2, fr=D*(0.06+0.07*g.vmax), a0=r()*3.14; list.push({id:id++,t:g.t,layer:0,f:(ctx)=>{ ctx.fillStyle=_polCss(c,0.96); ctx.beginPath(); for(let k=0;k<5;k++){ const a=a0+k/5*6.2832, rr=fr*(0.7+0.6*(((k*7+i)%5)/4)); k?ctx.lineTo(fx+Math.cos(a)*rr*1.3,fy+Math.sin(a)*rr):ctx.moveTo(fx+Math.cos(a)*rr*1.3,fy+Math.sin(a)*rr); } ctx.closePath(); ctx.fill(); }}); }
+        list.push({id:id++,t:g.t,layer:1,x:x0,y:yc+(r()-.5)*band,ang:(r()-.5)*0.6,len,col:S.ink,alpha:0.95,endPool:false,o:{speed:1.2+S.tempo*0.4,w:0.011+0.007*g.vmax,loopy:1.6,wob:1.0,endPool:false,guide:_pol2Guide(S,g,x0,yc,0,CW/per*1.6,band*2.4,8,false),follow:0.14}});
         if(r()<0.6) list.push({id:id++,t:g.t+0.002,layer:2,x:x0,y:yc+(r()-.5)*band*1.6,ang:(r()-.5)*0.8,len:len*0.8,col:r()<0.5?S.silver:_polMix(S.ink,[224,212,186],0.5),alpha:0.8,o:{speed:1.3,w:0.005,loopy:0.8,wob:1.2}}); });
       return list; });
   }
@@ -3035,6 +3037,37 @@ function _pknNew(ctx,CW,CH,chords,lim,gc,ss,mode,kind){
       G.forEach((g,i)=>{ const r=_polR(99800+i,ss); r(); const li=r(); const layer=li<0.5?0:li<0.85?1:2; const col=layer===0?S.silver:layer===1?S.white:(bw?S.silver:_polMix(P0[i%3],[240,236,226],0.35)); const ang=r()*6.2832, len=D*(1.0+1.5*Math.min(1.5,g.dur*n)), x0=CW*r(), y0=CH*r();
         list.push({id:id++,t:g.t,layer,x:x0,y:y0,ang,len,col,alpha:layer===0?0.8:0.92,o:{speed:1.3+S.tempo*0.5,w:layer===2?0.01:0.006+0.004*g.vmax,loopy:0.6,wob:1.0,guide:_pol2Guide(S,g,x0,y0,ang,len,D*0.35,8,false),follow:0.18}});
         const c=bw?S.white:_polMix(P0[(i+1)%3],[250,246,236],0.2), sx=CW*r(), sy=CH*r(), ns=Math.round(3+10*g.vmax*g.vmax); list.push({id:id++,t:g.t+0.001,layer:3,f:(ctx)=>{ const q=_polR(99900+i,ss); ctx.fillStyle=_polCss(c,0.95); for(let k=0;k<ns;k++){ const a=q()*6.2832, d=D*0.09*q()*q(); ctx.beginPath(); ctx.arc(sx+Math.cos(a)*d,sy+Math.sin(a)*d,D*(0.002+0.006*q()*g.vmax),0,6.2832); ctx.fill(); } }}); });
+      return list; });
+  }
+  else if(kind===4){ // ── YELLOW ISLANDS (1952): black enamel poured on raw canvas and soaked into it, a mass for every phrase, a run of black down the canvas at the loudest — and in the black the islands: the piece's own colours, poured thick, one where a passage peaks
+    const raw=bw?[214,210,200]:[216,200,170]; _polGround(ctx,CW,CH,raw);
+    _pol2Build(ctx,CW,CH,chords,lim,gc,ss,mode,(S,D,CW,CH)=>{ const list=[]; let id=0; const G=S.groups(_polClamp(Math.round(S.A.phrases.length/3),7,Math.round(10+12*S.density))); const n=G.length;
+      G.forEach((g,i)=>{ const r=_polR(97100+i,ss); r(); const ang=(r()-.5)*1.4+(r()<0.5?0:Math.PI), len=D*(1.5+1.8*Math.min(1.5,g.dur*n)), x0=CW*(0.12+0.76*r()), y0=CH*(0.1+0.8*(0.6*(1-g.reg)+0.4*r()));
+        list.push({id:id++,t:g.t,layer:0,x:x0,y:y0,ang,len,col:S.ink,alpha:0.9,soft:true,o:{speed:0.7+S.tempo*0.3,w:0.02+0.02*g.vmax,loopy:0.45,wob:1.0,endPool:false,guide:_pol2Guide(S,g,x0,y0,ang,len,D*0.5,8,true),follow:0.2}});
+        list.push({id:id++,t:g.t+0.004,layer:1,x:x0+D*(r()-.5)*0.3,y:y0+D*(r()-.5)*0.3,ang:r()*6.2832,len:len*0.9,col:S.ink,alpha:0.85,soft:true,o:{speed:1.3,w:0.007,loopy:0.5,wob:1.3}});
+        if(g.vmax>=S.A.vHi*0.97 && r()<0.5){ const x=x0+D*(r()-.5)*0.2; list.push({id:id++,t:g.t1,layer:1,x,y:y0,ang:1.5708+(r()-.5)*0.06,len:CH*(0.3+0.4*r()),col:S.ink,alpha:0.9,o:{speed:1,w:0.006+0.004*g.vmax,loopy:0,wob:0.15,straight:true,noBounce:true,endPool:false}}); }
+        if(!bw && (g.vmax>=S.A.vHi*0.9 || r()<0.4)){ const c=P0[i%3], x=x0+Math.cos(ang)*len*0.2*r(), y=y0+Math.sin(ang)*len*0.2*r(); list.push({id:id++,t:g.t+0.008,layer:2,x,y,ang:r()*6.2832,len:D*(0.14+0.2*g.vmax),col:c,alpha:0.96,o:{speed:0.6,w:0.014+0.012*g.vmax,loopy:1.3,wob:1.5,endPool:false}}); } });
+      return list; });
+  }
+  else if(kind===5){ // ── EASTER AND THE TOTEM (1953): his late canvas — broad brushed planes of thin colour standing upright, a plane for every phrase in the piece's own colours, white and grey between them, and the black drawing over it: upright lines that walk on the melody
+    _polGround(ctx,CW,CH,bw?[232,230,224]:[236,230,216]);
+    _pol2Build(ctx,CW,CH,chords,lim,gc,ss,mode,(S,D,CW,CH)=>{ const list=[]; let id=0; const G=S.groups(_polClamp(Math.round(S.A.phrases.length/3),8,14)); const n=G.length; const wht=[244,240,230], gry=bw?[150,150,148]:_polMix(P0[1],[150,150,146],0.7);
+      G.forEach((g,i)=>{ const R=_pmR((ss^Math.imul(i+11,0x9E3779B1))>>>0); R(); const k=i%5; const c=k===3?wht:k===1&&i%2?gry:P0[(i+((i/3)|0))%3];
+        const x=CW*(0.1+0.8*((i*0.618+R()*0.12)%1)), h=CH*(0.22+0.3*Math.min(1.4,g.dur*n)), yc=CH*(0.2+0.6*(1-g.reg)*0.8+0.12*R()), w=D*(0.16+0.16*g.vmax), lean=(R()-.5)*CW*0.14;
+        list.push({id:id++,t:g.t,layer:0,f:(ctx)=>{ const Q=_pmR((ss^Math.imul(i+71,0x85EBCA6B))>>>0); _pmBrush(ctx,_pmCurve(x-lean,yc-h/2,x+lean,yc+h/2,D*0.12,Q,12),w,c,Q,0.93); if(g.vmax>0.6) _pmBrush(ctx,_pmCurve(x-lean+w*0.5,yc-h*0.3,x+lean+w*0.55,yc+h*0.35,D*0.08,Q,10),w*0.55,_polMix(c,wht,0.3),Q,0.85); }});
+        const T=S.trace(g.a,g.b,9), bx=x+(R()-.5)*w*1.4, by0=yc-h*(0.55+0.2*R()), by1=yc+h*(0.55+0.2*R()), bw2=D*(0.01+0.012*g.vmax), amp=D*0.2;
+        list.push({id:id++,t:g.t+0.006,layer:1,f:(ctx)=>{ const Q=_pmR((ss^Math.imul(i+131,0xC2B2AE35))>>>0); _pmBrush(ctx,T.map((q,j)=>[bx+(q[0]-0.5)*amp, by0+(by1-by0)*j/8]),bw2,S.ink,Q,0.95); }});
+        if(g.vmax>=S.A.vHi*0.95){ const ax=bx+(R()-.5)*D*0.2, ay=yc+(R()-.5)*h*0.6, al=D*(0.12+0.14*R()); list.push({id:id++,t:g.t1,layer:2,f:(ctx)=>{ const Q=_pmR((ss^Math.imul(i+191,0x27D4EB2F))>>>0); _pmBrush(ctx,_pmCurve(ax-al,ay,ax+al,ay+(Q()-.5)*al,al*1.6,Q,10),bw2*0.9,S.ink,Q,0.95); }}); } });
+      return list; });
+  }
+  else if(kind===6){ // ── GREYED RAINBOW (1953): a storm of black, white and grey thrown thick over the whole canvas — and along the bottom the colour coming through it: every passage leaves its own tone there, from left to right as the piece plays
+    _polGround(ctx,CW,CH,[24,23,26]);
+    _pol2Build(ctx,CW,CH,chords,lim,gc,ss,mode,(S,D,CW,CH)=>{ const list=[]; let id=0; const G=S.spans(_polClamp(Math.round(S.cn/10),52,92)); const n=G.length; const grey=[128,128,126];
+      G.forEach((g,i)=>{ const r=_polR(97600+i,ss); r(); const li=r(); const layer=li<0.34?1:li<0.7?2:3; const col=layer===1?grey:layer===2?S.white:(r()<0.5?S.silver:[40,38,42]); const ang=r()*6.2832, len=D*(1.0+1.5*Math.min(1.5,g.dur*n)), x0=CW*r(), y0=CH*r();
+        list.push({id:id++,t:g.t,layer,x:x0,y:y0,ang,len,col,alpha:0.93,o:{speed:0.9+S.tempo*0.4,w:0.008+0.008*g.vmax,loopy:0.8,wob:1.4,endPool:false,guide:_pol2Guide(S,g,x0,y0,ang,len,D*0.3,7,false),follow:0.16}});
+        if(!bw){ const pc=_picChord(chords,Math.min(S.cn-1,g.a+((g.b-g.a)>>1)),gc,false).rgb, c=mute(pc), u=(i+0.5)/n, x=CW*(u+(r()-.5)*0.08), y=CH*(0.7+0.26*r()-0.12*g.reg);
+          list.push({id:id++,t:g.t+0.001,layer:4,x,y,ang:(r()-.5)*1.2,len:D*(0.3+0.4*g.vmax),col:c,alpha:0.95,o:{speed:0.8,w:0.008+0.008*g.vmax,loopy:1.0,wob:1.4,endPool:false}});
+          if(r()<0.5) list.push({id:id++,t:g.t+0.003,layer:5,x:x+D*(r()-.5)*0.1,y:y+D*(r()-.5)*0.08,ang:r()*6.2832,len:D*0.35,col:r()<0.5?S.white:grey,alpha:0.8,o:{speed:1.2,w:0.006,loopy:1.0,wob:1.4}}); } });
       return list; });
   }
   else { // ── OUT OF THE WEB: the dense web of the whole piece, and then shapes cut clean out of it down to the bare board — a shape for each of its strongest accents, in a row across the web
@@ -3585,7 +3618,7 @@ function _pol2Hand(ctx,x,y,s,ang,col,alpha){ ctx.save(); ctx.translate(x,y); ctx
 // as the passages are loud, the black web through them on the melody, white thrown last; no pools, every colour a line
 function _polConverge(ctx,CW,CH,chords,lim,gc,ss,mode){
   const bw=mode==='bw'; _polGround(ctx,CW,CH,bw?[232,230,224]:[236,232,222]);
-  _pol2Build(ctx,CW,CH,chords,lim,gc,ss,mode,(S,D,CW,CH)=>{ const list=[]; let id=0; const G=S.spans(_polClamp(Math.round(S.cn/14),30,60)); const n=G.length;
+  _pol2Build(ctx,CW,CH,chords,lim,gc,ss,mode,(S,D,CW,CH)=>{ if(!bw) S.pal=S.pal.map(_pkMute); const list=[]; let id=0; const G=S.spans(_polClamp(Math.round(S.cn/14),30,60)); const n=G.length;
     G.forEach((g,i)=>{ const r=_polR(96000+i,ss); r();
       const col=bw?S.silver:S.pal[i%3], a0=r()*6.2832, l0=D*(1.4+1.6*Math.min(1.5,g.dur*n)), xa=CW*r(), ya=CH*r();
       list.push({id:id++,t:g.t,layer:0,x:xa,y:ya,ang:a0,len:l0,col,alpha:0.95,o:{speed:1+S.tempo*0.5,w:0.015+0.012*g.vmax,loopy:0.6,wob:1.0,guide:_pol2Guide(S,g,xa,ya,a0,l0,D*0.4,8,false),follow:0.2}});
@@ -3616,7 +3649,7 @@ function _pol2Paint(pick,ctx,CW,CH,chords,lim,gc,ss,mode){
       break; }
     case 3: { // Blue Poles — the coloured web of the phrases, then the poles: one for each of the strongest accents, leaning with the register
       _polGround(ctx,CW,CH,bw?[224,220,210]:[226,214,186]);
-      _pol2Build(ctx,CW,CH,chords,lim,gc,ss,mode,(S,D,CW,CH)=>{ const list=[]; let id=0; const G=S.spans(_polClamp(Math.round(S.cn/14),44,80)); const n=G.length; const blue=bw?[30,30,34]:[28,40,120];
+      _pol2Build(ctx,CW,CH,chords,lim,gc,ss,mode,(S,D,CW,CH)=>{ if(!bw) S.pal=S.pal.map(_pkMute); const list=[]; let id=0; const G=S.spans(_polClamp(Math.round(S.cn/14),44,80)); const n=G.length; const blue=bw?[30,30,34]:[28,40,120];
         G.forEach((g,i)=>{ const r=_polR(95000+i,ss); r(); const li=r(); const layer=li<0.3?0:li<0.7?1:2; const col=layer===0?S.ink:layer===1?S.pal[Math.floor(r()*3)]:(r()<0.6?S.white:_polMix(S.pal[2],[240,200,60],0.5)); const ang=r()*6.2832; const len=D*(1.4+1.8*Math.min(1.5,g.dur*n)); const x0=CW*r(), y0=CH*r();
           list.push({id:id++,t:g.t*0.9,layer,x:x0,y:y0,ang,len,col,alpha:0.95,o:{speed:1+S.tempo*0.6,w:0.012,loopy:0.4,guide:_pol2Guide(S,g,x0,y0,ang,len,D*0.4,8,layer===0),follow:0.2}}); });
         const E=_kd2Events(S.A,40).filter(e=>e.acc).sort((a,b)=>b.v-a.v).slice(0,8).sort((a,b)=>a.t-b.t); const np=E.length||1;
