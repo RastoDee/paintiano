@@ -1,6 +1,9 @@
 Novidades da 1.6
-• Estúdio: controlos como bolhas por cima da pintura, pintores, paletas e instrumentos em arcos.
-• Vibe: pintores, paletas e instrumentos num cartão. O tom de toda a app está nas Definições.
-• Deslizar: à esquerda muda só a forma, para cima as cores. Com paleta dourada, para cima dá outra variante ao pintor dourado e o tipo seguinte a uma fusão afixada.
-• O que o Paintiano sabe fazer: pequenas apresentações no menu.
-• Visual mais sóbrio; Mitchell pinta com pincel carregado.
+• Início: peças e quadros de hoje, o que guardaste, Juntos e o menu.
+• Estúdio: controlos como bolhas sobre a pintura.
+• Vibe: pintores, paletas e instrumentos num cartão.
+• Definições: escolhe os teus instrumentos, como as paletas.
+• Deslizar: esquerda a forma, cima as cores (paleta dourada: variante ou fusão).
+• Sir GawAIn: um compositor IA entre os compositores.
+• O que o Paintiano sabe fazer: vídeos curtos no menu.
+• Visual sóbrio e Mitchell em Síntese.
