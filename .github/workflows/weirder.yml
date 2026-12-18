@@ -27,6 +27,31 @@ jobs:
           if echo "$MSG" | grep -q "\[testers\]"; then python3 weirder/asc_testers.py; fi
           python3 weirder/asc_bundle.py
 
+  store:
+    if: ${{ contains(github.event.head_commit.message, '[store') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: RastoDee/weirder
+          ref: main
+          path: weirder-app
+          sparse-checkout: |
+            documentation/obchody
+            assets/store
+      - name: Texty, snímky a nastavenia v App Store Connect (na review nič neposiela)
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          MSG: ${{ github.event.head_commit.message }}
+        run: |
+          pip install --quiet pyjwt cryptography
+          if echo "$MSG" | grep -q "\[store-probe\]"; then python3 weirder/asc_probe.py; fi
+          if echo "$MSG" | grep -q "\[store-upload\]"; then python3 weirder/asc_store.py weirder-app; fi
+
   testflight:
     if: ${{ contains(github.event.head_commit.message, '[testflight]') }}
     runs-on: xcode-27
