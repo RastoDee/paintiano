@@ -5930,13 +5930,14 @@ function _vsPartner(c){ const l=c[0]*0.299+c[1]*0.587+c[2]*0.114; const q=[255-c
 //   the value        the field darkens where the piece is quiet and lightens where it is loud, so the dynamics read
 //                    across the whole surface
 // ═══════════════════════════════════════════════════════════════════════════
+var _vsSoft=false;   // 18 Dec 2026: Listens in matte pigment, a calmer swell, the inner form the light of its own cell (was its neon complement)
 function _vsListen(ctx,CW,CH,chords,lim,gc,ss,mode){
   const S=_vsSetup(chords,gc,mode); const cn=S.cn; const reveal=Math.max(1,Math.min(cn,lim))/cn; const A=_kd2Analyze(chords,gc,mode); const D=Math.min(CW,CH);
   const X=_hear(chords,A); const {pace,loud,regular,leaps,poly,major,tens,trend}=X; const reg=A.ch?A.ch.register:0.5, dens=A.ch?A.ch.density:0.3;
   const r0=_vsR(83000,ss); r0();
   const N=Math.max(8,Math.min(18,Math.round((9+dens*10)*_dW(dens)))); const M=Math.max(8,Math.round(N*CH/CW)); const cw=CW/N, chh=CH/M;
   const G=_kd2Phrases(A,Math.min(9,Math.max(3,Math.round(A.phrases.length/4))));
-  const press=G.map(q=>({x:CW*(0.08+0.84*q.t), y:CH*(0.12+0.76*(1-A.reg(q.top))), a:(q.v-0.5)*1.7*(0.5+0.5*loud), s:D*(0.16+0.18*(q.t1-q.t0)*G.length/3)}));
+  const press=G.map(q=>({x:CW*(0.08+0.84*q.t), y:CH*(0.12+0.76*(1-A.reg(q.top))), a:(q.v-0.5)*(_vsSoft?0.95:1.7)*(0.5+0.5*loud), s:D*((_vsSoft?0.24:0.16)+0.18*(q.t1-q.t0)*G.length/3)}));
   const shear=(trend-0.5)*0.5;
   try{ globalThis.__VS_LISTEN={N,M,press:press.length,shear,pace,loud,regular,leaps,poly,major,tens,trend,reg,dens}; }catch(_){}
   // the displacement of a lattice point, and the local scale
@@ -5949,7 +5950,7 @@ function _vsListen(ctx,CW,CH,chords,lim,gc,ss,mode){
   for(let q=0;q<visN;q++){ const i=q%N, j=Math.floor(q/N); { const r=_vsR(83100+i*64+j,ss); r();
       const x0=i*cw, y0=j*chh; const P=[warp(x0,y0),warp(x0+cw,y0),warp(x0+cw,y0+chh),warp(x0,y0+chh)]; const [cx,cy,sc]=warp(x0+cw/2,y0+chh/2);
       const ci=cellChord(i,j); const t=(ci+0.5)/cn; const base=S.col(t); const lv=loudAt(t); const val=0.38+0.62*lv;   // the value follows the dynamics
-      const cell=_vsMix(base,[0,0,0],1-val); const partner=_vsPartner(cell);
+      const cell=(_vsSoft&&!S.isBW)?_bhxPigment(base,0.36,0.66,0.2+0.22*lv,0.2+0.22*lv,0.04,0.3,0.2+0.22*lv):_vsMix(base,[0,0,0],1-val); const partner=(_vsSoft&&!S.isBW)?_bhxPigment(S.col(Math.min(1,t+0.5/(N*M))),0.34,0.6,0.62+0.14*lv,0.62+0.14*lv,0.04,0.3,0.62+0.14*lv):_vsPartner(cell);
       ctx.fillStyle=_vsCss(cell); ctx.beginPath(); P.forEach((p,k)=>k?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])); ctx.closePath(); ctx.fill(); ctx.strokeStyle=_vsCss(_vsMix(cell,[0,0,0],0.25)); ctx.lineWidth=Math.max(0.6,D*0.0012); ctx.stroke();
       const ev=A.ev[ci]; const nn=ev?ev.nn:2; const kind = regular>0.85 ? 'hex' : (leaps>0.55 && (i+j)%2) ? 'lozenge' : nn>=3.2 ? 'square' : 'disc';
       const fr=Math.min(cw,chh)*0.5*sc*(0.4+0.42*(ev?ev.v:0.6)); const rx=(P[1][0]-P[0][0])/cw, ry=(P[3][1]-P[0][1])/chh;
@@ -6058,7 +6059,6 @@ function vasarelyPhaseTunnel(ctx,CW,CH,chords,lim,gc,ss,mode){
   if(played>=cn){ ctx.strokeStyle=_vsCss(mix(hue[T-1],[255,252,244],0.9)); ctx.lineWidth=lw*1.8; ctx.strokeRect(e[0],e[1],e[2]-e[0],e[3]-e[1]); }   // a sharp edge of light
 }
 
-/*VSNBEGIN*/
 // ═══════════════════════════════════════════════════════════════════════════
 // VASARELY, the Paintiano set (18 Dec 2026, the quality round): 0 Tridim (the great cubes of the Gestalt years, each face
 // in bands from light to dark, some cubes turned inside out) · 1 Vega-Nor (circles in squares, the grid swelling and
@@ -6107,7 +6107,10 @@ function _vsnNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,kind){
   _pmFinish(ctx,CW,CH,'canvas',ss);
 }
 function drawBulgeOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
-  /*VSNHOOK*/ { let _q=null; try{ _q=new URLSearchParams(location.search); }catch(_){} if(_q&&_q.get('vn')!=null){ _vsnNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,+_q.get('vn')); return; } if(_q&&_q.get('vm')&&!drawBulgeOverlay._in){ drawBulgeOverlay._in=1; try{ const gm=(m,v)=>{ const c=gc(m,v); return mode==='bw'?c:_bhxPigment(c,0.3,0.68,0.28,0.76,0.04,0.3); }; drawBulgeOverlay(ctx,CW,CH,chords,lim,gm,sessionSeed,mode,phaseIndex); } finally { drawBulgeOverlay._in=0; } _pmFinish(ctx,CW,CH,'canvas',sessionSeed|0); return; } }
+  // 18 Dec 2026, the quality round: ten variants. 5 Tridim, 8 Vega-Nor, 9 Riu-Kiu are _vsnNew; the old ones are painted in flat matte
+  // paint (the song colours muted, no neon). The small hexagon cubes of slot 5 are retired, their code stays.
+  if(!drawBulgeOverlay._in){ const _pn=_capN(10), _pk=((phaseIndex|0)%_pn+_pn)%_pn; if(_pk===5||_pk>=8){ _vsnNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,_pk===5?0:_pk===8?1:2); return; }
+    drawBulgeOverlay._in=1; try{ const gm=(m,v)=>{ const c=gc(m,v); return mode==='bw'?c:_bhxPigment(c,0.3,0.68,0.28,0.76,0.04,0.3); }; drawBulgeOverlay(ctx,CW,CH,chords,lim,gm,sessionSeed,mode,_pk); } finally { drawBulgeOverlay._in=0; } _pmFinish(ctx,CW,CH,'canvas',sessionSeed|0); return; }
   if(!lim || !chords || !chords.length) return;
   const ss = sessionSeed | 0;
   const cn = chords.length;
@@ -6125,7 +6128,7 @@ function drawBulgeOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phase
   {
     // VARIANT: 0 What he heard (_vsListen, generative) · 1 Folklore · 2 Vonal · 3 Vega · 4 Supernovae · 5 Hexagon cubes · 6 Zebra · 7 Vonal tunnel. Free: 0 and 1.
     const _pn=_capN(8); const _vpick0=((phaseIndex|0)%_pn+_pn)%_pn;
-    if(_vpick0===0){ _vsListen(ctx,CW,CH,chords,lim,gc,ss,mode); return; }
+    if(_vpick0===0){ _vsSoft=true; try{ _vsListen(ctx,CW,CH,chords,lim,gc,ss,mode); } finally { _vsSoft=false; } return; }
     const _vpick=_vpick0-1;
     if(_vpick===0){ vasarelyPhaseFolklore(ctx,CW,CH,chords,lim,gc,ss,mode); return; }
     if(_vpick===1){ vasarelyPhaseVonal(ctx,CW,CH,chords,lim,gc,ss,mode); return; }
@@ -21851,7 +21854,7 @@ const ARTIST_VARIANTS = {
 // the artist's genes for a given variant (phase) — base + that variant's overrides
 // how many variants each engine really has (its own _capN) — the fusion must
 // land on the SAME variant the solo painting is showing for this phaseIndex
-const ARTIST_VARIANT_N = {raffel:7,picasso:10,matisse:10,pollock:10,bloom:10,kusama:10,miro:10,mondrian:10,bauhaus:10,kandinsky:10,gold:10,rothko:10,bulge:8,wave:10,spiral:10,arcs:10,pop:10,mitchell:10,monet:10,hokusai:10,lichtenstein:10,klee:10,delaunay:10,thomas:10,mosaic:1,notes:1};
+const ARTIST_VARIANT_N = {raffel:7,picasso:10,matisse:10,pollock:10,bloom:10,kusama:10,miro:10,mondrian:10,bauhaus:10,kandinsky:10,gold:10,rothko:10,bulge:10,wave:10,spiral:10,arcs:10,pop:10,mitchell:10,monet:10,hokusai:10,lichtenstein:10,klee:10,delaunay:10,thomas:10,mosaic:1,notes:1};
 function _dnaOf(k, ph, rv){ const b=ARTIST_DNA[k]; const V=ARTIST_VARIANTS[k]; if(!b||!V||!V.length) return b; const n=Math.min(V.length, ARTIST_VARIANT_N[k]||V.length); const ix=((ph|0)%n+n)%n, v=V[ix]; const o=Object.assign({}, b, v);
   if((rv|0)>=3){ const p=ARTIST_VARIANTS_R3[k]; if(p && p[ix]) Object.assign(o, p[ix]); }   // rules 3: the genes it lends a crossing now (see RULES 3)
   return o; }

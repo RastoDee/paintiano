@@ -184,6 +184,12 @@ each agreed with him; from the painters' originals, our own Paintiano versions, 
   (new, `_rynNew` 0), 9 the folding discs (Hesitate, new, `_rynNew` 2; his word: one tone only, the home tone, or the strongest
   other tone when home is red, deep at the edges and pale at the fold). The other new ones use the piece's five strongest tones as
   flat paint. The Triangles of slot 6 are retired (code stays). Refused by him: the Curves of the 2000s.
+- Victor Vasarely (`bulge`, 18 Dec 2026, his word "6 out"): ten variants. The old ones are painted in flat matte paint (the song
+  colours muted in `drawBulgeOverlay`, `_pmFinish` canvas). Slots: 0 Listens, 1 Folklore, 2 Vonal, 3 Vega, 4 Supernovae,
+  5 Tridim (new, `_vsnNew` 0: great cubes, each face in tonal bands, some turned inside out), 6 Zebra, 7 Vonal tunnel,
+  8 Vega-Nor (new, `_vsnNew` 1: circles in squares, the grid swells where the piece is loud), 9 Riu-Kiu (new, `_vsnNew` 2:
+  great lozenges ruled with stripes). The small hexagon cubes of slot 5 are retired (code stays). Tried and dropped by the
+  thread: the Belle-Isle pebbles (read as potatoes). Open: Listens is still loud in colour; offered to him, not asked for.
 - **His rule (18 Dec 2026): a picture grows with the piece, never painted at once.** As the piece flows, the painting
   is painted. Check every new picture at 15, 40, 70 and 100 % (`window.__pfFull(S, lim)` with the poster tool).
 
