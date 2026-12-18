@@ -26390,7 +26390,9 @@ function _g8Translate(ctx,CW,CH,chords,lim,gc,ss,mode,F,ph,noGround,seed){
     const k=o.k||(1.2-0.45*E.pace);
     const SKEL_NO={picasso:[1,2,4],rothko:[5,6],pollock:[6],hokusai:[3]}, ph0=(SKEL_NO[ks[0]]&&SKEL_NO[ks[0]].includes(F.phs[0]|0)) ? (o.v0!=null?o.v0:0) : F.phs[0];
     let formPath=null, K0cross=0; const S=noSkel ? _g8Under(E,CW,CH,chords,gc,ss,p,mode,o) : _g8Src(ks[0],CW,CH,chords,gc,seed,mode,ph0); const items=[];
-    const add=(t,f,x,y,r)=>{ const rr=_pmR(((ss|0)+items.length*7919)>>>0); let c=S.avg(x,y,r); c=_g8Pig(c,0.46,0.66,Math.max(0.16,Math.min(0.78,_g8Lum(c))),0.05); items.push({t:Math.min(1,t),f,c,rr}); }; S.R=R;
+    const fcx=CW*(0.22+0.56*E.climax), fcy=CH*(0.3+0.4*(1-E.register)), fR=D*(0.42+0.22*E.energy+0.12*E.dyn), calm=o.calm!=null?o.calm:(0.55+0.3*(1-E.loud)), FOC={x:fcx,y:fcy,r:fR};
+    const quiet=(x,y)=>{ const d=Math.hypot(x-fcx,(y-fcy)*0.85)/fR; return d<0.7?0:Math.min(1,(d-0.7)/1.1); };
+    const add=(t,f,x,y,r)=>{ const rr=_pmR(((ss|0)+items.length*7919)>>>0); const qq=quiet(x,y)*calm; if(qq>0.15 && rr()<(qq-0.15)*1.25) return; let c=S.avg(x,y,r); c=_g8Pig(c,0.46,0.66,Math.max(0.16,Math.min(0.78,_g8Lum(c))),0.05); if(qq>0) c=_pmMix(c,[236,228,212],qq*0.4); items.push({t:Math.min(1,t),f,c,rr}); }; S.R=R;
     const FK={matisse:'leaf',delaunay:'disc',rothko:'field',klee:'arch',miro:'moon',picasso:'facet',hokusai:'crest',kusama:'sphere',lichtenstein:'mirror'};
     const formBy=(F.fs==='G') ? (o.formBy||(()=>{ for(let q=0;q<ks.length;q++){ const kk=ks[((noSkel?1:2)+q)%ks.length]; if(FK[kk] && kk!==handBy) return kk; } for(const kk of ks) if(FK[kk]) return kk; return null; })()) : null;
     if(formBy){ const born=!o.motif; let form=born?(o.wrap?_g8Born:_g8Ribbon):_G8FORM[o.form||FK[formBy]], n=1+Math.round(E.energy*1.5+E.contrast*1.5), Z=[]; const GP=born?_g8Groups(E,Math.max(n,4)).map(gp=>({gp,v:E.A.phrases.filter(p=>p.a>=gp.a&&p.a<gp.b).reduce((m,p)=>Math.max(m,p.vmax),0)})).sort((a,b)=>b.v-a.v):null;
@@ -26404,10 +26406,11 @@ function _g8Translate(ctx,CW,CH,chords,lim,gc,ss,mode,F,ph,noGround,seed){
       if(born && !o.ribbon && !o.wrap){ const ed=o.edge||_G8EDGE[formBy]||'round'; Z.length=0; const Rc=_pmR(((ss|0)^0xc0ffee)>>>0);
         if(ed==='broken'){ let polys=[[[0,0],[CW,0],[CW,CH],[0,CH]]]; const nt=6+Math.round(E.poly*3+E.energy*3); let gd=0; while(polys.length<nt && gd++<80){ polys.sort((a,b)=>_g8Area(b)-_g8Area(a)); const P=polys[0], c=_g8Cen(P), a=Rc()*3.1416; const sp=_lcSplit(P,c[0]+(Rc()-0.5)*CW*0.1,c[1]+(Rc()-0.5)*CH*0.1,Math.cos(a),Math.sin(a)); if(sp[0]&&sp[1]){ polys.shift(); polys.push(sp[0],sp[1]); } }
           polys.sort((a,b)=>{ const p=_g8Cen(a), q=_g8Cen(b); return (p[1]+p[0]*0.3)-(q[1]+q[0]*0.3); }); polys.forEach((P,j)=>{ if(j%2) return; const c=_g8Cen(P); Z.push({poly:P,cx:c[0],cy:c[1],sz:Math.sqrt(_g8Area(P)),seed:j}); }); }
-        else if(ed==='round'){ const cx=CW*(0.25+0.5*E.climax), cy=CH*(0.3+0.4*Rc()), Rm=Math.hypot(CW,CH)*0.75, nr=5+Math.round(E.pace*5); for(let j=0;j<nr;j++){ if(j%2) continue; const r0=Rm*j/nr, r1=Rm*(j+1)/nr; Z.push({ring:[cx,cy,r0,r1],cx:cx+(r0+r1)/2*0.7,cy:cy+(r0+r1)/2*0.7,sz:r1-r0,seed:j}); } }
+        else if(ed==='round'){ const cx=CW*(0.25+0.5*E.climax), cy=CH*(0.3+0.4*Rc()), Rm=o.all?Math.hypot(CW,CH)*0.75:D*(0.42+0.22*E.energy+0.12*E.dyn), nr=o.all?5+Math.round(E.pace*5):4+Math.round(E.pace*3); for(let j=0;j<nr;j++){ if(j%2) continue; const r0=Rm*j/nr, r1=Rm*(j+1)/nr; Z.push({ring:[cx,cy,r0,r1],cx:cx+(r0+r1)/2*0.7,cy:cy+(r0+r1)/2*0.7,sz:r1-r0,seed:j}); } }
         else if(ed==='ripple'){ const nb=6+Math.round(E.pace*6), a=0.5+(E.trend-0.5)*0.8+(Rc()-0.5)*0.4, am=D*(0.04+0.08*E.leaps), fr=2+Math.round(E.energy*3); const L=Math.hypot(CW,CH), ca=Math.cos(a), sa=Math.sin(a);
           for(let j=0;j<nb;j+=2){ const o0=-L/2+L*j/nb, o1=-L/2+L*(j+1)/nb, P=[], Q=[]; for(let k=0;k<=30;k++){ const u=-L/2+L*k/30, w=Math.sin(u/L*6.28*fr+j)*am; P.push([CW/2+u*ca-(o0+w)*sa, CH/2+u*sa+(o0+w)*ca]); Q.push([CW/2+u*ca-(o1+w)*sa, CH/2+u*sa+(o1+w)*ca]); } const poly=P.concat(Q.reverse()), m=P[15], m2=Q[15]; Z.push({poly,cx:(m[0]+m2[0])/2,cy:(m[1]+m2[1])/2,sz:Math.abs(o1-o0),seed:j}); } }
         else { const ns=3+Math.round(E.energy*2+E.contrast); for(let j=0;j<ns;j++){ const a=(Rc()-0.5)*1.4+(j%2?1.57:0), L=Math.hypot(CW,CH)*1.1, w=D*(0.08+0.1*Rc()), cx=CW*(0.15+0.7*Rc()), cy=CH*(0.1+0.8*Rc()), ca=Math.cos(a), sa=Math.sin(a), T=(u,v)=>[cx+u*ca-v*sa, cy+u*sa+v*ca], b=(Rc()-0.5)*w*2; const P=[]; for(let k=0;k<=16;k++){ const u=-L/2+L*k/16, f=Math.sin(Math.PI*k/16); P.push(T(u,b*f-w*(0.55+0.45*Math.sin(k*1.3+j))/2)); } for(let k=16;k>=0;k--){ const u=-L/2+L*k/16, f=Math.sin(Math.PI*k/16); P.push(T(u,b*f+w*(0.55+0.45*Math.cos(k*1.1+j))/2)); } Z.push({poly:P,cx,cy,sz:w,seed:j}); } }
+        if(!o.all){ for(let j=Z.length-1;j>=0;j--){ const z=Z[j]; if(z.ring) continue; if(Math.hypot(z.cx-fcx,z.cy-fcy)>fR*1.05) Z.splice(j,1); } Z.forEach(z=>{ if(z.ring){ z.ring[0]=fcx; z.ring[1]=fcy; } }); for(let j=Z.length-1;j>=0;j--){ if(Z[j].ring && Z[j].ring[2]>fR*0.95) Z.splice(j,1); } if(!Z.length) Z.push({ring:[fcx,fcy,fR*0.3,fR*0.6],cx:fcx,cy:fcy,sz:fR*0.3,seed:1}); }
         form=(g,z)=>{ if(z.ring){ const [x,y,r0,r1]=z.ring; g.moveTo(x+r1,y); g.arc(x,y,r1,0,6.2832); if(r0>1){ g.moveTo(x+r0,y); g.arc(x,y,r0,6.2832,0,true); } return; } z.poly.forEach((p,k)=>k?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])); g.closePath(); };
         K0cross=1; }
       const path=(g)=>{ g.beginPath(); for(const z of Z){ const rr=_pmR(z.seed); form(g,z,rr); } };
@@ -26437,9 +26440,47 @@ function _g8Translate(ctx,CW,CH,chords,lim,gc,ss,mode,F,ph,noGround,seed){
   if(!noGround) _pmFinish(ctx,CW,CH,'canvas',ss|0); _setCurE(0.5);
 }
 
+
+// ── Genofond 8, round 5 (21:20 his word: the current Genesis has a composition, the new tries had none) ──
+// The composition stays Genesis's own (_fgLayout: the comp gene lays every chord as an item along the piece's figure).
+// What is new are the genes that paint each item: the approved painters' vocabulary and hand, in their pigments, never neon.
+const _G8V={
+  delaunay:(g,s,c,c2,R)=>{ const n=3; for(let k=0;k<n;k++){ const r1=s*(1-k/n), r0=s*(1-(k+1)/n); const a0=R()*6.28; _pmSector(g,0,0,r0,r1,a0,a0+3.1416,k&1?c2:c,R,0.95,0.5); _pmSector(g,0,0,r0,r1,a0+3.1416,a0+6.2832,k&1?c:c2,R,0.95,0.5); } },
+  kusama:(g,s,c,c2,R)=>{ g.fillStyle=_pmCss(c); g.beginPath(); g.arc(0,0,s,0,6.2832); g.fill(); g.save(); g.clip(); const st=s*0.32; g.fillStyle=_pmCss(c2); for(let y=-s;y<=s;y+=st*0.87) for(let x=-s+((Math.round(y/st/0.87))&1)*st/2;x<=s;x+=st){ g.beginPath(); g.arc(x,y,st*0.26,0,6.2832); g.fill(); } g.restore(); },
+  matisse:(g,s,c,c2,R)=>{ const kinds=['leaf','algue','coral'], kd=kinds[(R()*3)|0], polys=_mtXf(_MAT_SHAPES[kd](R),0,0,s*2,0,R()<0.5?-1:1); g.fillStyle=_pmCss(c); g.beginPath(); for(const P of polys){ P.forEach((p,k)=>k?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])); g.closePath(); } g.fill(); },
+  picasso:(g,s,c,c2,R)=>{ const P=[[-s,-s*(0.3+0.5*R())],[s*(0.2+0.6*R()),-s],[s,s*(0.2+0.5*R())],[-s*(0.1+0.6*R()),s]]; g.fillStyle=_pmCss(c); g.beginPath(); P.forEach((p,k)=>k?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])); g.closePath(); g.fill(); g.fillStyle=_pmCss(c2,0.85); g.beginPath(); g.moveTo(P[0][0],P[0][1]); g.lineTo(P[1][0],P[1][1]); g.lineTo(0,0); g.closePath(); g.fill(); g.strokeStyle='rgba(22,18,16,0.85)'; g.lineWidth=Math.max(1,s*0.05); g.beginPath(); P.forEach((p,k)=>k?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])); g.closePath(); g.stroke(); },
+  klee:(g,s,c,c2,R)=>{ const P=[[-s,-s],[s,-s],[s,s],[-s,s]].map(([x,y])=>[x+(R()-0.5)*s*0.12,y+(R()-0.5)*s*0.12]); _pmWash(g,P,c,R,0.8,s*0.05,0.3,null); if(R()<0.4){ const Q=P.map(([x,y])=>[x*0.5,y*0.5]); _pmWash(g,Q,c2,R,0.7,s*0.04,0.3,null); } },
+  rothko:(g,s,c,c2,R)=>{ const w=s*1.8, h=s*1.1; for(let k=0;k<5;k++){ g.fillStyle=_pmCss(k<2?c:c2,0.22); g.fillRect(-w/2+(R()-0.5)*s*0.1,-h/2+(R()-0.5)*s*0.1,w,h); } _pmScumble(g,-w/2,-h/2,w,h,c,R,8,(R()-0.5)*0.1,Math.max(2,s*0.1),0.25); },
+  thomas:(g,s,c,c2,R)=>{ const n=3+((R()*3)|0); for(let k=0;k<n;k++) _thnDab(g,(k-(n-1)/2)*s*0.55,(R()-0.5)*s*0.3,s*0.42,s*1.5,1.57+(R()-0.5)*0.2,k&1?c2:c,R,0.95); },
+  hokusai:(g,s,c,c2,R)=>{ const gg=g.createLinearGradient(0,-s,0,s); gg.addColorStop(0,_pmCss(c)); gg.addColorStop(1,_pmCss(c2,0.15)); g.fillStyle=gg; g.beginPath(); g.moveTo(-s,s*0.6); g.quadraticCurveTo(-s*0.2,-s*1.3,s,-s*0.2); g.quadraticCurveTo(s*0.2,-s*0.3,s*0.1,s*0.6); g.closePath(); g.fill(); g.strokeStyle='rgba(28,30,42,0.8)'; g.lineWidth=Math.max(0.8,s*0.04); g.stroke(); },
+  lichtenstein:(g,s,c,c2,R)=>{ g.save(); g.beginPath(); g.arc(0,0,s,0,6.2832); g.clip(); g.fillStyle=_pmCss([246,242,230]); g.fillRect(-s,-s,2*s,2*s); _lcBenday(g,-s,-s,2*s,2*s,Math.max(3,s*0.22),c,()=>1); g.restore(); g.strokeStyle='rgba(18,16,16,0.95)'; g.lineWidth=Math.max(1.2,s*0.07); g.beginPath(); g.arc(0,0,s,0,6.2832); g.stroke(); },
+  miro:(g,s,c,c2,R)=>{ g.fillStyle=_pmCss(c); g.beginPath(); g.arc(0,0,s*0.8,0,6.2832); g.fill(); g.strokeStyle='rgba(18,16,16,0.9)'; g.lineWidth=Math.max(1,s*0.06); g.stroke(); },
+  pollock:(g,s,c,c2,R)=>{ for(let k=0;k<4;k++){ g.strokeStyle=_pmCss(k===3?[24,20,20]:k&1?c2:c,0.9); g.lineWidth=Math.max(0.8,s*(0.04+0.06*R())); g.beginPath(); g.moveTo((R()-0.5)*2*s,(R()-0.5)*2*s); for(let j=0;j<3;j++) g.bezierCurveTo((R()-0.5)*2.4*s,(R()-0.5)*2.4*s,(R()-0.5)*2.4*s,(R()-0.5)*2.4*s,(R()-0.5)*2*s,(R()-0.5)*2*s); g.stroke(); } },
+};
+const _G8FG_KEEP=[];
+function _g8FG(ctx,CW,CH,chords,lim,gc,ss,mode,F,ph,noGround){
+  const o=globalThis.__PF_G8||{}, key=[F.keys.join(','),ph,ss|0,CW,CH,chords.length,JSON.stringify(o)].join('|');
+  let K=_G8FG_KEEP.find(q=>q.key===key && q.chords===chords);
+  if(!K){ const keys=F.keys, D=Math.min(CW,CH), A=_kd2Analyze(chords,gc,mode); if(!A.cn) return; A.hr=_hear(chords,A); const E=_g8Ear(chords,gc,mode);
+    const deal=_fgDeal(keys,ph,true), gene=(i)=>_fgGene(keys[i],true,true,false); const form=deal.form>=0?gene(deal.form).form:null, comp=gene(deal.comp).comp, Fm=Object.assign({},F,{edge:0,alpha:1,layers:1,fs:'A',tr:null,_S:D});
+    const L=_fgLayout(comp,A,CW,CH,D,_fgRng((ss|0)^0x5f3759df),true,_fgFill(form,Fm,true),true), items=L.items.slice().sort((a,b)=>(a.t-b.t)||(a.k-b.k));
+    // vocabulary: the form parent's (o.vocab pins); colour: the piece's tones, a second voice from the family farthest away
+    const vk=o.vocab||(_G8V[keys[deal.form]]?keys[deal.form]:(keys.find(k=>_G8V[k])||'delaunay')), V=_G8V[vk];
+    const gr=_g8Pig(E.FF.length?E.FF[0].col:[150,140,130],0.12,0.22,E.major?0.9:0.82);
+    const col=(pc,r)=>{ const c=A.pcCol(pc,60); return _g8Pig(c,0.46,0.66,0.32+0.3*r(),0.05); };
+    K={key,chords,A,D,items,L,V,vk,gr,col,n:0,deal:{vocab:vk,comp:keys[deal.comp]+':'+comp}}; _G8FG_KEEP.unshift(K); if(_G8FG_KEEP.length>3) _G8FG_KEEP.pop(); }
+  try{ globalThis.__G8={deal:K.deal}; }catch(_){}
+  const cn=K.A.cn, reveal=Math.max(1,Math.min(cn,lim|0))/cn; let want=0; while(want<K.items.length && K.items[want].t<=reveal+1e-9) want++;
+  if(!noGround){ ctx.fillStyle=_pmCss(K.gr); ctx.fillRect(0,0,CW,CH); const PAL={ground:K.gr,ink:[30,26,24],paper:K.gr,c:(c,q)=>_g8Pig(c,0.3,0.45,0.7,0.1)}; ctx.save(); ctx.globalAlpha=0.55; for(const u of (K.L.under||[])){ try{ u(ctx,PAL); }catch(e){} } ctx.restore(); }
+  for(let i=0;i<want;i++){ const it=K.items[i], r=_pmR(((ss|0)*31+it.k*7919+1013)>>>0); r(); const s=Math.max(3,it.s), c=K.col(it.pc,r), c2=K.col(it.pc2,r);
+    if(it.wire){ ctx.strokeStyle='rgba(30,26,24,0.8)'; ctx.lineWidth=Math.max(0.8,K.D*0.002); ctx.beginPath(); ctx.moveTo(it.wire[0],it.wire[1]); ctx.lineTo(it.x,it.y); ctx.stroke(); }
+    ctx.save(); ctx.translate(it.x,it.y); ctx.rotate(it.rot||0); if(it.flip) ctx.scale(-1,1); try{ K.V(ctx,s,c,c2,r); }catch(e){} ctx.restore(); }
+  if(!noGround) _pmFinish(ctx,CW,CH,'paper',ss|0); _setCurE(0.5);
+}
 /*G8END*/
 function drawFusionOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex, keys, noGround){
   const F = fuseDNA(keys, phaseIndex); if(!F || !chords || !chords.length) return;
+  /*G8HOOK*/ if(typeof globalThis!=='undefined' && globalThis.__PF_G8 && globalThis.__PF_G8.fg && F.fs==='G'){ try{ _g8FG(ctx,CW,CH,chords,lim,gc,(sessionSeed|0)^((phaseIndex|0)*7919),mode,F,phaseIndex|0,!!noGround); }catch(e){ console.log('G8ERR '+(e&&e.stack)); } return; }
   /*G8HOOK*/ if(typeof globalThis!=='undefined' && globalThis.__PF_G8 && globalThis.__PF_G8.tr && (F.fs==='G'||F.fs==='E')){ try{ _g8Translate(ctx,CW,CH,chords,lim,gc,(sessionSeed|0)^((phaseIndex|0)*7919),mode,F,phaseIndex|0,!!noGround,sessionSeed); }catch(e){ console.log('G8ERR '+e.message+' '+(e.stack||'').slice(0,300)); } return; }
   /*G8HOOK*/ if(typeof globalThis!=='undefined' && globalThis.__PF_G8 && (F.fs==='G'||F.fs==='E')){ _g8Paint(ctx,CW,CH,chords,lim,gc,(sessionSeed|0)^((phaseIndex|0)*7919),mode,F,phaseIndex|0,!!noGround); return; }
   const _E = F.fs==='E';   // one painter (see FUSION STYLE · A / E)
