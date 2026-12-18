@@ -1,5 +1,6 @@
-Novinky vo verzii 1.5.3
-• Zvuk: nová karta v Štúdiu. Hraj na Klavír, Rhodes alebo Analog, s Pro aj na Organ B3, Organ a Vibrafón.
-• Pro: podrž nástroj a dolaď zvuk prstom, od lo-fi po jasný a od suchého po katedrálu. Podržaním pridáš ozvenu.
-• Tón: ťukni na Tón pri paletách a prstom nastav farby celej maľby od sýtych po pastelové.
-• Nastavenia: skladatelia majú namiesto iniciál platne, rovnaké ako vo Vzhľade.
+Novinky vo verzii 1.6
+• Štúdio: ovládanie sa ukáže ako bubliny priamo na maľbe. Maliari, palety a nástroje sú na oblúkoch.
+• Vibe: maliari, palety a nástroje spolu na jednej karte. Tón pre celú appku je v Nastaveniach.
+• Potiahni hore: zlatý maliar so zlatou paletou namaľuje ďalší variant, pripnutá fúzia ďalší typ fúzie. Mozaika sa pridá aj do fúzie.
+• Čo Paintiano vie: krátke ukážky v menu Paintiano.
+• Nový tlmený vzhľad ovládania a Mitchell v Syntéze s ťahmi plného štetca.
