@@ -11272,7 +11272,8 @@ const _hrR=(a,ss)=>_seedRnd(a,ss,0,0);
 const _hrClamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const _hrCss=(c)=>`rgb(${c[0]|0},${c[1]|0},${c[2]|0})`;
 const _HR_BLK=[18,16,18];
-function _hrFlat(rgb,isBW){ if(isBW){ const l=rgb[0]*0.299+rgb[1]*0.587+rgb[2]*0.114; return [l,l,l]; } const g=(rgb[0]+rgb[1]+rgb[2])/3; const c=rgb.map(v=>_hrClamp(g+(v-g)*1.8,0,255)); const m=Math.max(c[0],c[1],c[2])||1; return c.map(v=>_hrClamp(v*Math.min(1.4,240/m),0,255)); }
+var _hrSoft=false;
+function _hrFlat(rgb,isBW){ if(isBW){ const l=rgb[0]*0.299+rgb[1]*0.587+rgb[2]*0.114; return [l,l,l]; } const g=(rgb[0]+rgb[1]+rgb[2])/3; const c=rgb.map(v=>_hrClamp(g+(v-g)*(_hrSoft?1.3:1.8),0,255)); const m=Math.max(c[0],c[1],c[2])||1; return c.map(v=>_hrClamp(v*Math.min(1.4,(_hrSoft?218:240)/m),0,255)); }
 function _hrSetup(chords,gc,mode){ const isBW=mode==='bw'; const cn=chords.length; const ch=(typeof computeSongCharacter==='function')?computeSongCharacter(chords):null;
   return {cn,isBW,energy:ch?ch.energy:0.5,density:ch?ch.density:0.4,col:(t)=>_hrFlat(_picChord(chords,_hrClamp(Math.floor(t*cn),0,cn-1),gc,isBW).rgb,isBW)}; }
 // ── the cast: each returns {lines:[{p:[[x,y]..],w}], heads:[[x,y,r]], fills:[[pts]], glow:[cx,cy,r0,r1,n,a0,span]}
@@ -11416,7 +11417,49 @@ function haringPhaseDoodle(ctx,CW,CH,chords,lim,gc,ss,mode){
   figs.forEach((f,k)=>{ if(reveal<(k+0.5)/nf*0.9) return; const r=_hrR(78900+k,ss); r(); _hrCreature(ctx,_HR_CAST[f.kind](f.x,f.y,u,r,S.energy,f.dir),f.c,u,r,_hrFar(S.col(0.95),f.c)); });
 }
 
+// ═══════════════════════════════════════════════════════════════════════════
+// HARING, two pictures without a cast (18 Dec 2026, the quality round): 0 the Labyrinth — his all-over line: the wall
+// filled edge to edge with bands that turn and hook round one another, a band a stretch of the piece, drawn in its
+// order · 1 the Pyramid on the tarp — one great sign: a stepped pyramid, a tier a passage, radiant, on a tarpaulin.
+// ═══════════════════════════════════════════════════════════════════════════
+function _hrnNew(ctx,CW,CH,chords,lim,gc,ss,mode,kind){
+  if(!lim||!chords||!chords.length) return;
+  const isBW=mode==='bw', cn=chords.length, N=Math.max(1,Math.min(cn,lim)), reveal=N/cn, D=Math.min(CW,CH), R=_mtR(98000+kind*37,ss|0);
+  const A=_kd2Analyze(chords,gc,mode), X=_hear(chords,A), G=_kd2Phrases(A,Math.round(5+5*X.pace)), nG=G.length, BLK=_HR_BLK;
+  const fl=(rgb)=>{ if(isBW){ const l=rgb[0]*0.299+rgb[1]*0.587+rgb[2]*0.114; return [l,l,l]; } const g=(rgb[0]+rgb[1]+rgb[2])/3, c=rgb.map(v=>_hrClamp(g+(v-g)*0.82,0,255)), m=Math.max(c[0],c[1],c[2])||1; return c.map((v,i)=>_hrClamp(v*Math.min(1.25,214/m),0,255)*0.9+[150,138,120][i]*0.1); };
+  const col=(i)=>fl(_picChord(chords,_hrClamp(i|0,0,cn-1),gc,isBW).rgb), home=fl(A.pcCol(A.tonic,60)), far=(c,ag)=>(typeof _hrFar==='function')?_hrFar(c,ag):c;
+  const lum=(c)=>(c[0]*0.299+c[1]*0.587+c[2]*0.114)/255;
+  if(kind===0){
+    ctx.fillStyle=_hrCss(home); ctx.fillRect(0,0,CW,CH);
+    const cols=Math.round(7+5*X.pace), cs=CW/cols, rows=Math.ceil(CH/cs), used=new Uint8Array(cols*rows), paths=[], order=[...Array(cols*rows).keys()];
+    for(let i=order.length-1;i>0;i--){ const j=(R()*(i+1))|0; const t=order[i]; order[i]=order[j]; order[j]=t; }
+    const maxL=Math.round(4+9*(1-X.leaps));
+    for(const s of order){ if(used[s]) continue; let x=s%cols, y=(s/cols)|0, dir=(R()*4)|0; const P=[[x,y]]; used[s]=1;
+      for(let k=0;k<maxL;k++){ const opts=[]; for(let d=0;d<4;d++){ const nx=x+[1,0,-1,0][d], ny=y+[0,1,0,-1][d]; if(nx>=0&&ny>=0&&nx<cols&&ny<rows&&!used[ny*cols+nx]) opts.push(d); }
+        if(!opts.length) break; const keep=opts.includes(dir)&&R()<0.45+0.4*X.regular; if(!keep) dir=opts[(R()*opts.length)|0]; x+=[1,0,-1,0][dir]; y+=[0,1,0,-1][dir]; used[y*cols+x]=1; P.push([x,y]); }
+      paths.push(P); }
+    paths.sort((a,b)=>(a[0][1]*cols+a[0][0])-(b[0][1]*cols+b[0][0])); const nP=paths.length, w=cs*0.5;
+    ctx.lineCap='round'; ctx.lineJoin='round';
+    paths.forEach((P,k)=>{ const t=k/nP; if(t>reveal) return; let c=col(t*cn); if(Math.abs(lum(c)-lum(home))<0.12&&Math.abs(c[0]-home[0])+Math.abs(c[1]-home[1])+Math.abs(c[2]-home[2])<110) c=far(col(t*cn+cn*0.37),home);
+      const q=(p)=>[(p[0]+0.5)*cs,(p[1]+0.5)*cs]; const tr=()=>{ ctx.beginPath(); if(P.length===1){ const a=q(P[0]); ctx.arc(a[0],a[1],0.01,0,6.2832); } else P.forEach((p,i)=>{ const a=q(p); i?ctx.lineTo(a[0],a[1]):ctx.moveTo(a[0],a[1]); }); };
+      ctx.strokeStyle=_hrCss(BLK); ctx.lineWidth=w+cs*0.2; tr(); ctx.stroke(); ctx.strokeStyle=_hrCss(c); ctx.lineWidth=w; tr(); ctx.stroke();
+      const e=A.ev[Math.min(cn-1,Math.floor(t*cn))]; if(e&&e.v>=A.vHi&&P.length>2){ ctx.strokeStyle=_hrCss(BLK); ctx.lineWidth=cs*0.07; for(let i=1;i<P.length-1;i++){ const a=q(P[i]), b=q(P[i+1]), dx=b[0]-a[0], dy=b[1]-a[1]; ctx.beginPath(); ctx.moveTo(a[0]-dy*0.16,a[1]+dx*0.16); ctx.lineTo(a[0]+dy*0.16,a[1]-dx*0.16); ctx.stroke(); } } });
+  } else {
+    const gnd=isBW?[214,210,200]:far(home,[255,255,255]); const tarp=fl(A.pcCol(A.tonic,60)).map((v,i)=>v*0.82+[236,226,196][i]*0.18);
+    ctx.fillStyle=_hrCss(tarp); ctx.fillRect(0,0,CW,CH);
+    ctx.fillStyle=_hrCss(BLK); const gm=D*0.045, nx=5, ny=8; for(let i=0;i<=nx;i++) for(const y of [gm,CH-gm]){ ctx.beginPath(); ctx.arc(gm+(CW-2*gm)*i/nx,y,D*0.011,0,6.2832); ctx.fill(); } for(let j=1;j<ny;j++) for(const x of [gm,CW-gm]){ ctx.beginPath(); ctx.arc(x,gm+(CH-2*gm)*j/ny,D*0.011,0,6.2832); ctx.fill(); }
+    const tiers=Math.min(nG,4+Math.round(X.pace*5)), cx=CW*(0.5+(X.trend-0.5)*0.12), base=CH*0.82, top=CH*(0.3-0.08*X.loud), bw=CW*0.78, th=(base-top)/tiers, O=Math.max(3,D*0.014);
+    ctx.lineJoin='round'; ctx.lineCap='round';
+    for(let k=0;k<tiers;k++){ const g=G[Math.floor(k*nG/tiers)]; if(g.t0>reveal) continue; const y1=base-k*th, y0=y1-th, w1=bw*(1-k/tiers), w0=bw*(1-(k+1)/tiers)+ (k===tiers-1?0:0); let c=col(g.a+((g.b-g.a)>>1)); if(Math.abs(lum(c)-lum(tarp))<0.1) c=far(col(g.a+cn*0.4),tarp);
+      ctx.beginPath(); ctx.moveTo(cx-w1/2,y1); ctx.lineTo(cx+w1/2,y1); ctx.lineTo(cx+Math.max(w0,0)/2,y0); ctx.lineTo(cx-Math.max(w0,0)/2,y0); ctx.closePath(); ctx.fillStyle=_hrCss(c); ctx.fill(); ctx.strokeStyle=_hrCss(BLK); ctx.lineWidth=O; ctx.stroke();
+      const n=Math.max(2,Math.min(g.b-g.a,Math.round(w1/(O*3.2)))), vis=Math.max(0,Math.min(n,Math.floor((reveal-g.t0)/Math.max(1e-6,g.t1-g.t0)*n))); ctx.lineWidth=O*0.55; for(let i=0;i<vis;i++){ const u=(i+0.5)/n, wy=(w1+(Math.max(w0,0)-w1)*0.5), x=cx-wy/2+wy*u; const e=A.ev[g.a+Math.floor(i*(g.b-g.a)/n)]||{v:0.5}; ctx.beginPath(); ctx.moveTo(x,y1-th*0.2); ctx.lineTo(x+(e.v>=A.vHi?th*0.18:0),y1-th*(0.45+0.35*e.v)); ctx.stroke(); } }
+    if(reveal>0.3){ const n=9+Math.round(X.loud*8), vis=Math.round(n*Math.min(1,(reveal-0.3)/0.6)); ctx.strokeStyle=_hrCss(BLK); ctx.lineWidth=O; for(let i=0;i<vis;i++){ const a=-Math.PI*(0.08+0.84*(i+0.5)/n), r0=D*0.1, r1=D*(0.17+0.05*(i%2)); ctx.beginPath(); ctx.moveTo(cx+Math.cos(a)*r0,top+Math.sin(a)*r0); ctx.lineTo(cx+Math.cos(a)*r1,top+Math.sin(a)*r1); ctx.stroke(); } }
+    ctx.strokeStyle=_hrCss(BLK); ctx.lineWidth=O; ctx.beginPath(); ctx.moveTo(CW*0.06,base+O*2.2); ctx.lineTo(CW*0.06+CW*0.88*Math.min(1,reveal*1.4),base+O*2.2); ctx.stroke();
+    const nm=Math.round(18+30*X.pace); ctx.lineWidth=O*0.6; for(let i=0;i<nm;i++){ const t=i/nm; const x=CW*(0.08+0.84*R()), y=CH*(0.08+0.84*R()), a=R()*3.14, l=D*0.018; if(t>reveal) continue; const inP=y>top&&y<base&&Math.abs(x-cx)<bw/2*(base-y)/(base-top)+D*0.03; if(inP||Math.hypot(x-cx,y-top)<D*0.24) continue; ctx.strokeStyle=_hrCss(R()<0.5?BLK:col(t*cn)); ctx.beginPath(); ctx.moveTo(x-Math.cos(a)*l,y-Math.sin(a)*l); ctx.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l); ctx.stroke(); }
+  }
+}
 function drawPopOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
+  { const _q=(typeof location!=='undefined')?new URLSearchParams(location.search):null, _mq=_q&&_q.get('pn'); if(_mq!=null){ _hrnNew(ctx,CW,CH,chords,lim,gc,sessionSeed|0,mode,+_mq); return; } _hrSoft=!!(_q&&_q.get('pm')); }
   if(!lim || !chords || !chords.length) return;
   const ss = sessionSeed | 0;
   // ── VARIANT (chosen by vote from every version we had): 0 Haring listens (the party, the parade along the snake, or the
