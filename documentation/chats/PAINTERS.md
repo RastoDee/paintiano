@@ -189,7 +189,7 @@ each agreed with him; from the painters' originals, our own Paintiano versions, 
   5 Tridim (new, `_vsnNew` 0: great cubes, each face in tonal bands, some turned inside out), 6 Zebra, 7 Vonal tunnel,
   8 Vega-Nor (new, `_vsnNew` 1: circles in squares, the grid swells where the piece is loud), 9 Riu-Kiu (new, `_vsnNew` 2:
   great lozenges ruled with stripes). The small hexagon cubes of slot 5 are retired (code stays). Tried and dropped by the
-  thread: the Belle-Isle pebbles (read as potatoes). Open: Listens is still loud in colour; offered to him, not asked for.
+  thread: the Belle-Isle pebbles (read as potatoes). Listens (his yes): matte pigment, the inner form the light of its own cell instead of its complement, a calmer swell (`_vsSoft`).
 - **His rule (18 Dec 2026): a picture grows with the piece, never painted at once.** As the piece flows, the painting
   is painted. Check every new picture at 15, 40, 70 and 100 % (`window.__pfFull(S, lim)` with the poster tool).
 
