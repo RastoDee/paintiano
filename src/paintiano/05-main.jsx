@@ -3265,7 +3265,7 @@ const STUDIO_SKIN_CSS = `
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist-on::after{border-radius:0 0 19px 19px}
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist>span:not(.pf-sk-face){top:7px!important;left:8px!important;right:auto!important;transform:none!important;font-size:10.5px!important;line-height:1.3!important}
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-sk-glyph{font-size:28px}
-.pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist-ai .pf-sk-glyph{background:linear-gradient(150deg,#5b3fb0,#1d1830)!important;color:#e9dcff!important}
+.pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist-ai .pf-sk-glyph{background:radial-gradient(circle at 35% 30%, rgba(255,154,216,.34), rgba(192,58,154,.2) 60%, #15111d)!important;color:#ffc4e6!important}   /* AI is pink, earthy like the AI tile (his word, 18 Dec 2026) */
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist[data-long]{font-size:9px!important;letter-spacing:0!important}
 /* who plays a picture (Scan, ✦ AI, the composers): round discs with the name under them — the painters keep their canvas cards (29 Nov 2026) */
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid:has(.pf-artist-ai){--d:min(84px,calc((100vw - 58px) / 4))}
@@ -3283,6 +3283,7 @@ const STUDIO_SKIN_CSS = `
 /* palettes: one row — the wheels with their names under them, the chosen name white or gold as its ring; ◐ Tone last (15 Dec 2026, his design) */
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-color-tabs{position:relative;justify-content:space-between!important;align-items:flex-start!important;gap:0!important;min-height:44px}
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-color-tabs .pf-tab{position:static!important;flex:0 0 auto!important;width:50px!important;gap:5px!important}
+.pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-color-tabs:not(:has(>.pf-tab:nth-of-type(5))){justify-content:center!important;gap:calc((100% - 250px) / 4)!important}   /* fewer than five palettes stand together in the middle, as far apart as five do (18 Dec 2026, his A) */
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-color-tabs .pf-tab>span:last-child{display:block!important;position:static!important;transform:none!important;max-width:none!important;font-size:calc(min(var(--pf-read-scale,1),1.15) * 10.5px)!important;font-weight:400!important;letter-spacing:.04em!important;text-transform:lowercase!important;white-space:nowrap!important;color:rgba(228,216,191,.62)!important}
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-color-tabs .pf-tab.pf-tab-on>span:last-child{color:#e9c25a!important;font-weight:700!important}   /* a gold ring (your choice): its name is gold too */
 .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-color-tabs .pf-tab.pf-tab-on.pf-tab-w>span:last-child{color:#e4d8bf!important}
@@ -3923,6 +3924,8 @@ html body .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-color-tabs .
 .pf-hub-l{margin-bottom:5px;font-size:calc(var(--pf-read-scale,1) * 11.5px);font-weight:500;color:#a89a82;white-space:nowrap}
 .pf-hub-l span{overflow:visible}
 .pf-hub-g .pf-hub-c{width:100%;height:auto;aspect-ratio:1;border-radius:9px}
+.pf-hub-g.g3,.pf-hub-l.g3{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pf-hub-g.g3 .pf-hub-c{border-radius:13px}
 .pf-hub-row.sm{gap:8px}
 .pf-hub-row.sm .pf-hub-c{flex:0 0 calc((100% - 40px) / 6);height:auto;aspect-ratio:1;border-radius:9px}
 .pf-hub-h .xm{display:inline-block;margin-left:7px;color:#e8c36a;font-size:.8em}
@@ -9419,7 +9422,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   // the Favorites' faces: each one painted from its address, small, one at a time while Mine is open (kept for the session)
   useEffect(()=>{
     if(!showMine && !navMenuOpen && !homeHub) return;
-    const pool = showMine ? favs : favs.filter(f=>f.id!==favGone).sort((a,b)=>(b.at||0)-(a.at||0)).slice(0, homeHub ? 3 : 1);   // Home shows the newest three   // the menu's Mine tile wears the newest one
+    const pool = showMine ? favs : favs.filter(f=>f.id!==favGone).sort((a,b)=>(b.at||0)-(a.at||0)).slice(0, homeHub ? 60 : 1);   // Home's Mine row shows them all (its tiles were three before, 18 Dec 2026)
     const todo=pool.filter(f=>!mineThumbRef.current.has(f.id)).slice(0, 48);
     if(!todo.length) return;
     let dead=false;
@@ -11663,6 +11666,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     try{ ['paintiano_home_art_by','paintiano_feed_arc','paintiano_swiped_up','paintiano_swiped_side','paintiano_tip_up','paintiano_tip_chg','paintiano_tip_fav','paintiano_tip_studio','paintiano_tip_up_n','paintiano_tip_chg_n','paintiano_tip_fav_n','paintiano_tip_studio_n','paintiano_fu_intro3_n','paintiano_mosaic_intro_n','paintiano_img_intro_n','paintiano_sig_intro_n','paintiano_isig_intro_n','paintiano_painter_intro_n'].forEach(k=>localStorage.removeItem(k)); }catch(_){}
     fuIntroDoneRef.current = false;   // the first Fusion after the ✦ Signature says what it is again, like the arc's own lines
     mosaicIntroDoneRef.current = false; imgIntroDoneRef.current = false; sigIntroDoneRef.current = false; isigIntroDoneRef.current = false; painterIntroDoneRef.current = false; introSessRef.current = {}; tipSessRef.current = {}; feedPlayAccRef.current = 0;   // every explaining line comes again after Reset (the Studio bubble too), as for someone new
+    // Domov and the menu close too (18 Dec 2026, his test of TestFlight 1113: Reset left Home open over the first screen)
+    try{ setHomeHub(null); setNavMenuOpen(false); }catch(_){}
     // Force back to Setup screen even if the caller was mid-flow.
     setForceSetup(false);
     setPickMode(null);
@@ -18484,7 +18489,9 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   const _spIsImg = ()=>{ try{ return !!new URLSearchParams(window.location.search).get('img'); }catch(_){ return false; } };
   const _spAddr = ()=>{ if(viewMode==='image') return _imgAddr(); const a=_paintAddr(); return (a && a.indexOf('&artist=')>=0) ? a : null; };   // a built-in piece with a painter on it
   const _spT = (k, img)=> _stT((img===undefined ? viewMode==='image' : img) ? k+'C' : k);   // the picture's words: composers play it
+  const spInvRef = useRef(null);
   const _spInvite = ()=>{ const a=_spAddr(); if(!a) return; _spWithName((nm)=>_spSend(a+'&sp=1&ns='+encodeURIComponent(String(nm||'').replace(/,/g,' ')), _spT('spMsg'), 'invite')); };
+  spInvRef.current = _spInvite;
   const _spKeysOn = ()=>{ try{ const u=new URLSearchParams(window.location.search); if(u.get('img')) return String(u.get('c')||'').split(',').filter(Boolean); return [u.get('artist')].concat(String(u.get('with')||'').split(',').map(x=>x.split('.')[0])).filter(Boolean); }catch(_){ return []; } };
   // the cast on the link: painters [{k, v}] (the first is ?artist=&v=, the rest ?with=k.v) or the picture's composers [{k}] (?c=)
   const _spCast = ()=>{ try{ const u=new URLSearchParams(window.location.search); if(u.get('img')) return String(u.get('c')||'').split(',').filter(Boolean).map(k=>({k}));
@@ -18818,6 +18825,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     try{ const m=document.querySelector('.pf-st-meta .pf-mq') || document.querySelector('.pf-mq'); t=String((m && m.textContent) || '').replace(/✦/g, '').trim(); }catch(_){}
     return {th, t}; };
   const _hubOpen = ()=>{ if(recording || demoReelOn) return; setNavMenuOpen(false); setStChg(null); setStShare(false); setStripOpen(false); setBtlTab(null); setHomeHub(Object.assign({from: studioHome ? 'fy' : 'st'}, _hubSnap(true))); };
+  const hubOpenRef = useRef(null); hubOpenRef.current = _hubOpen;   // a ♥ opened from Home's Mine row goes back to Home on ✕
   const _hubToFy = ()=>{ setHomeHub(null); if(!studioHome) _stForYou(); };
   const _hubToSt = ()=>{ setHomeHub(null); if(studioHome && feedAt>=0 && feedCards[feedAt]) _feedTake(); };
   const _hubLoad = (fn)=>{ setHomeHub(null); if(studioHome && feedAt>=0){ _feedStop(); _feedRest(); setFeedAt(-1); setFeedCards([]); feedStepsRef.current=[]; }   // For You gives way: the pick opens in the Studio
@@ -21451,7 +21459,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
           {homeHub && studioOn && !showMine && !showGuide && !showSetupModal && !paywallReason && !showTour && !langOpen && !btlTab && !showAbout && !showBook && !showReader && !legalDoc && (()=>{
             const _pc = PF_PICK_PIECES(lang).map((x,i)=>({k:'p'+i, i, u:'/studio/p'+i+'.webp', n:x.n, go:()=>_hubLoad(()=>loadSampleMidi(i))})).filter(x=>x.i<PF_CORE_PIECES && dayPieces.includes(x.i));
             const _im = PF_PICK_IMGS(lang).map((x,i)=>({k:'i'+i, i, u:'/studio/c'+i+'.webp', n:x.n, go:()=>_hubLoad(()=>loadSampleImage(i))})).filter(x=>x.i<PF_CORE_IMGS && dayImages.includes(x.i));
-            const _mc=[]; myMusicSlots.concat(myImgSlots).forEach((r,j)=>{ if(r && !r.empty && r.thumb) _mc.push([r.addedAt||0, r.thumb, 'r'+j]); }); favs.forEach(f=>{ if(f.id!==favGone && mineThumbs[f.id]) _mc.push([f.at||0, mineThumbs[f.id], 'f'+f.id]); }); _mc.sort((x,y)=>y[0]-x[0]);
+            const _mc=[]; myMusicSlots.forEach(r=>{ if(r && !r.empty && r.thumb) _mc.push([r.addedAt||0, r.thumb, 'm'+r.id, ()=>_hubLoad(()=>loadFromMyMusic(r))]); }); myImgSlots.forEach(r=>{ if(r && !r.empty && r.thumb) _mc.push([r.addedAt||0, r.thumb, 'i'+r.id, ()=>_hubLoad(()=>loadFromMyImg(r))]); });
+            favs.forEach((f,fi)=>{ if(f.id!==favGone && mineThumbs[f.id]) _mc.push([f.at||0, mineThumbs[f.id], 'f'+f.id, ()=>{ setHomeHub(null); try{ if(studioHome && (feedAt>=0 || feedLoaded!==null)) _feedExit(); }catch(_){} _favOpen(); favFromMineRef.current='hub'; setFavView({i:fi}); }]); });   // a tile opens that very thing (18 Dec 2026, his word): a song or a picture in the Studio, a ♥ painting itself _mc.sort((x,y)=>y[0]-x[0]);
             const _mn = favs.length-(favGone!=null?1:0) + myMusicSlots.filter(r=>!r.empty).length + myImgSlots.filter(r=>!r.empty).length;
             const _bn = (btlMine && btlMine.count)|0, _sp = !!_spAddr();
             const _xs = pfXmasSeason(), _pn = PF_PICK_PIECES(lang), _in = PF_PICK_IMGS(lang);
@@ -21462,20 +21471,24 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
               <div className="pf-st-tabs2 hb"><button type="button" className="on" aria-current="page" tabIndex={-1}>{_stT('home')}</button><button type="button" onClick={_hubToFy}>{_stT('sup')}</button><button type="button" onClick={_hubToSt}>{_stT('studio')}</button></div>
               <div className="pf-hub-sc">
                 <div className="pf-hub-h"><b>{_stT('hbToday')}</b><span>{String(_stT('hbTodayN')).replace('{m}', _pc.length).replace('{i}', _im.length)}</span></div>
-                <div className="pf-hub-l"><span>{_stT('hbPc')}</span><span style={{gridColumn:Math.max(1, _pc.length)+1}}>{_stT('hbIm')}</span></div>
-                <div className="pf-hub-g">{_pc.concat(_im).map(_cb)}</div>   {/* one row of six (his word, 18 Dec 2026): the pieces, then the pictures, each three under its own word */}
+                {_xs ? (<><div className="pf-hub-l"><span>{_stT('hbPc')}</span><span style={{gridColumn:Math.max(1, _pc.length)+1}}>{_stT('hbIm')}</span></div>
+                <div className="pf-hub-g">{_pc.concat(_im).map(_cb)}</div></>)
+                : (<><div className="pf-hub-l g3"><span>{_stT('hbPc')}</span></div>
+                <div className="pf-hub-g g3">{_pc.map(_cb)}</div>
+                <div className="pf-hub-l g3"><span>{_stT('hbIm')}</span></div>
+                <div className="pf-hub-g g3">{_im.map(_cb)}</div></>)}   {/* after Christmas (from 27 Dec) the pieces and the pictures stand three and three under each other, bigger, filling the place (his word, 18 Dec 2026) */}   {/* one row of six (his word, 18 Dec 2026): the pieces, then the pictures, each three under its own word */}
                 {_xs && (<><div className="pf-hub-h"><b>{_stT('hbXm')}<span className="xm" aria-hidden="true">❄</span></b><span>{_stT('hbXmT')}</span></div>
                 <div className="pf-hub-l"><span>{_stT('hbCar')}</span></div>
                 <div className="pf-hub-g">{_xc.map(_cb)}</div>
                 <div className="pf-hub-l"><span>{_stT('hbXmIm')}</span></div>
                 <div className="pf-hub-g">{_xi.map(_cb)}</div></>)}   {/* Christmas: the six carols and the six Christmas paintings, only while the season lasts */}
                 <div className="pf-hub-h"><b>{_stT('mine')}</b>{_mn>0 && (<button type="button" onClick={()=>_mineOpen('all')}>♥ {_mn} ›</button>)}</div>
-                {_mc.length ? (<div className="pf-hub-row sm">{_mc.slice(0, 60).map(m=>(<button key={m[2]} type="button" className="pf-hub-c" style={{backgroundImage:'url('+m[1]+')'}} onClick={()=>_mineOpen('all')}/>))}</div>)
+                {_mc.length ? (<div className="pf-hub-row sm">{_mc.slice(0, 60).map(m=>(<button key={m[2]} type="button" className="pf-hub-c" style={{backgroundImage:'url('+m[1]+')'}} onClick={m[3]}/>))}</div>)
                   : (<button type="button" className="pf-hub-e" onClick={()=>_mineOpen('all')}>{_stT('hbEmpty')}</button>)}
                 <div className="pf-hub-h"><b>{_stT('hbOthers')}</b></div>
                 <div className="pf-hub-two">
                   {_btlOn() && (<button type="button" className="pf-hub-t btl" style={{backgroundImage:'url(/og/bumblebee-kusama.jpg)'}} onClick={()=>{ setHomeHub(null); _btlTabOpen(); }}><b>Battle</b><small>{_bn>0 ? String(_stT('hbBtlN')).replace('{n}', _bn) : _stT('hbBtl0')}</small></button>)}
-                  <button type="button" className={'pf-hub-t sp'+(_sp ? '' : ' off')} onClick={()=>{ if(_sp){ setHomeHub(null); _spInvite(); } else _stToastShow(_stT('spWhy')); }}><span className="av" aria-hidden="true"><i/><i/></span><b>{_stT('spB')}</b><small>{_stT('hbSp')}</small></button>
+                  <button type="button" className={'pf-hub-t sp'+(_sp ? '' : ' off')} onClick={()=>{ if(!_sp){ _stToastShow(_stT('spWhy')); return; } setHomeHub(null); if(studioHome && feedAt>=0 && feedCards[feedAt]){ _feedTake(); setTimeout(()=>{ try{ spInvRef.current && spInvRef.current(); }catch(_){} }, 900); } else _spInvite(); }}><span className="av" aria-hidden="true"><i/><i/></span><b>{_stT('spB')}</b><small>{_stT('hbSp')}</small></button>   {/* from For You the painting first moves into the Studio, where the invitation is made (18 Dec 2026: it fell back to the first screen) */}
                 </div>
                 <button type="button" className="pf-hub-mn" onClick={()=>setNavMenuOpen(true)}><i aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e4d8bf" strokeWidth="2" strokeLinecap="round"><line x1="5" y1="7" x2="19" y2="7"/><line x1="5" y1="12" x2="19" y2="12"/><line x1="5" y1="17" x2="19" y2="17"/></svg></i><span><b>{_stT('hbMenu')}</b><small>{_stT('hbMenuS')}</small></span><em aria-hidden="true">›</em></button>   {/* the menu lives here now (18 Dec 2026): no handle at the top any more */}
               </div>
@@ -21873,7 +21886,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
           <style>{STUDIO_FX_CSS+`.pf-st-fav .pf-sf-meta{animation:pfSfIn .32s ease both}.pf-st-fav .pf-st-acts{margin-top:2px}.pf-sf-clr{width:40px;height:40px;padding:0;border-radius:50%;border:1px solid rgba(228,216,191,.18);background:rgba(10,8,18,.55);color:rgba(228,216,191,.75);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}.pf-sf-clr.on{background:rgba(220,70,90,.92);border-color:transparent;color:#fff}@keyframes pfSfIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}`}</style>
           {/* the top: ✕ · ♥ Favorites, where you are · clear all */}
           <div style={{flexShrink:0,display:'flex',alignItems:'center',justifyContent:'space-between',gap:10,padding:'calc(env(safe-area-inset-top, 0px) + 10px) max(12px, env(safe-area-inset-right, 0px)) 6px max(12px, env(safe-area-inset-left, 0px))'}}>
-            <button type="button" className="pf-st-min" style={{position:'static'}} onClick={(e)=>{ e.stopPropagation(); const bk=favFromMineRef.current; favFromMineRef.current=null; _favClose(); if(bk) _mineOpen(bk); }} aria-label={_favT('close')} title={_favT('close')}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+            <button type="button" className="pf-st-min" style={{position:'static'}} onClick={(e)=>{ e.stopPropagation(); const bk=favFromMineRef.current; favFromMineRef.current=null; _favClose(); if(bk==='hub') setTimeout(()=>{ try{ hubOpenRef.current && hubOpenRef.current(); }catch(_){} }, 60); else if(bk) _mineOpen(bk); }} aria-label={_favT('close')} title={_favT('close')}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
             <div style={{flex:1,minWidth:0,textAlign:'center',lineHeight:1.35}}>
               {favClearArmed ? (<div role="status" style={{fontSize:(.56*effScale)+'rem',fontWeight:700,letterSpacing:'.04em',color:'#ff8a9a',whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'}}>{_favT('clearAllQ').replace('{n}', left)}</div>) : (<>
               <div style={{fontSize:(.54*effScale)+'rem',fontWeight:600,letterSpacing:'.26em',textTransform:'uppercase',color:'#f0c040'}}>♥ {_favT('label')}</div>
@@ -22836,7 +22849,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
               const _shown = _baseShown;
               // Single palette shown → render the name as plain text (same font,
               // cream), not a chip — nothing to switch between.
-              if(_shown.length===1){
+              if(_shown.length===1 && !studioFs){   // the Studio shows the one palette's disk too (his word, 18 Dec 2026)
                 return (
                   <div style={{textAlign:'center',padding:'8px 0',fontSize:(.6*effScale)+'rem',fontWeight:600,letterSpacing:'.08em',fontFamily:'inherit',textTransform:'uppercase',color:'rgba(220,180,90,.95)',userSelect:'none'}}>{t(_shown[0])}</div>
                 );
@@ -22956,7 +22969,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
             const _shown = cockpitEdit ? _allTabs : _baseShown;
             // Single palette enabled in Setup → nothing to switch between, so show
             // the palette NAME as plain text (same font, cream) instead of a chip.
-            if(_shown.length===1 && !cockpitEdit){
+            if(_shown.length===1 && !cockpitEdit && !studioFs){   // the Studio shows the one palette's disk too, in the middle (his word, 18 Dec 2026)
               return (
                 <div style={{textAlign:'center',padding:'8px 0',fontSize:(.6*effScale)+'rem',fontWeight:600,letterSpacing:'.08em',fontFamily:'inherit',textTransform:'uppercase',color:'rgba(220,180,90,.95)',userSelect:'none'}}>{t(_shown[0])}</div>
               );
@@ -23172,7 +23185,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                 {studioFs && (<button key="ai" type="button" disabled={busy||working} aria-pressed={_aiOn} title={aiLocked?(t('aiLockedHint')||'AI is part of the Paintiano AI Pass'):(t('imgCompositionHint')!=='imgCompositionHint'?t('imgCompositionHint'):'AI writes a piece from this image')}
                   onClick={()=>{ if(busy||working) return; if(aiLockedMode('compose')){ setPaywallReason('ai_trial'); return; } if(imgPlayMode!=='compose'){ stopAll(); imgComposeRef.current=false; setAtmoOn(false); setMelodyOn(false); setImgPlayMode('compose'); } }}
                   className={_aiOn?'pf-artist pf-artist-on pf-artist-ai':'pf-artist pf-artist-ai'}
-                  style={{..._chipBase,cursor:(busy||working)?'default':'pointer',opacity:(busy||working)?.5:1,...chipStyle(_aiOn)}}>{_skinGlyph('✦')}AI{aiLockedMode('compose') && (<span aria-hidden="true" style={{position:'absolute',top:0,right:'calc(50% - 30px)',width:20,height:20,borderRadius:'50%',background:'rgba(7,6,12,.82)',border:'1px solid rgba(228,216,191,.18)',display:'flex',alignItems:'center',justifyContent:'center',fontSize:11,lineHeight:1,zIndex:2}}>🔒</span>)}</button>)}
+                  style={{..._chipBase,cursor:(busy||working)?'default':'pointer',opacity:(busy||working)?.5:1,...chipStyle(_aiOn)}}>{_skinGlyph('✦')}Sir GawAIn{aiLockedMode('compose') && (<span aria-hidden="true" style={{position:'absolute',top:0,right:'calc(50% - 30px)',width:20,height:20,borderRadius:'50%',background:'rgba(7,6,12,.82)',border:'1px solid rgba(228,216,191,.18)',display:'flex',alignItems:'center',justifyContent:'center',fontSize:11,lineHeight:1,zIndex:2}}>🔒</span>)}</button>)}
                 {_cs.map(c=>{
                   const _crAll = crOn && composerDice;                 // Jam session + 🔀: chips pin / unpin
                   const _cIx = (crOn && (composerStage.length || _crAll)) ? [imgComposer,...composerStage].indexOf(c.k) : -1;
@@ -23355,7 +23368,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
             const _cols = studioFs ? Math.min(5, Math.max(1, _chipCount)) : _baseCols;
             // Single chip in non-edit → show the name as plain text (no chip),
             // exactly like a single palette. Nothing to switch between.
-            if(_chipCount===1 && !cockpitEdit){
+            if(_chipCount===1 && !cockpitEdit && !studioFs){   // the Studio shows the one painter's disk too (his word, 18 Dec 2026)
               const _soloKey = _visibleArtists.length===1 ? _visibleArtists[0] : 'mosaicFamily';
               const _soloName = _soloKey==='mosaicFamily'
                 ? t('mosaicStyle')
@@ -24573,7 +24586,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
           const free=IM ? all.filter(k=>!composerIsLocked(k)) : (typeof PW_FREE!=='undefined' ? PW_FREE : []);
           const own=(isPro || IM) ? all.filter(k=>isPro || free.indexOf(k)>=0) : all.filter(k=>free.indexOf(k)>=0), lk=isPro ? [] : all.filter(k=>free.indexOf(k)<0);
           const full=on.length>=STAGE_MAX, nms=(spQ.ns||[]).filter(Boolean);
-          const _th=(k)=> IM ? { className:'c', children:(NM[k]||k).replace(/^Carl /,'').charAt(0) } : { style: spThumbs[k] ? {backgroundImage:'url('+spThumbs[k]+')'} : undefined };
+          const _th=(k)=> IM ? (cmpFaces[k] ? { style:{backgroundImage:'url('+cmpFaces[k]+')'} } : { className:'c', children:(NM[k]||k).replace(/^Carl /,'').charAt(0) }) : { style: spThumbs[k] ? {backgroundImage:'url('+spThumbs[k]+')'} : undefined };   // a composer wears his record, as in Settings (initials only until it is drawn)
           return (<div className="pf-sp-card" role="dialog" aria-label={_stT('sp')}>
             <button type="button" className="x" aria-label="✕" onClick={()=>setSpOff(true)}>✕</button>
             <div className="k">{_stT('spRound').replace('{n}', String(spQ.st+1))}</div>
