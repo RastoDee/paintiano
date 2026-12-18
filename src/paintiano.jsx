@@ -3982,6 +3982,7 @@ function drawRothkoOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phas
   // 3 Four Darks in Red · 4 Black on Maroon (Seagram) · 5 Multiform No. 9 · 6 What he heard (generative) ·
   // 7 Black on Grey (1969–70; the Chapel became the Listens). Shown as 0 What he heard (the Chapel, with Feldman's music) · 1 No. 61 · 2 Orange and Yellow · 3 White Center · 4 Four Darks · 5 Seagram · 6 Multiform · 7 Black on Grey. Free: 0 and 1.
   const _pn=_capN(8); const pick=[6,0,1,2,3,4,5,7][((phaseIndex|0)%_pn+_pn)%_pn];
+  { let _kn=null; try{ _kn=new URLSearchParams(location.search).get('kn'); }catch(_){} if(_kn!=null){ _rk2Paint(_kn|0,ctx,CW,CH,chords,lim,gc,ss,mode); if(_kn!=null && new URLSearchParams(location.search).get('fin')) { _pmMottle(ctx,0,0,CW,CH,0.35,ss,10); _pmFinish(ctx,CW,CH,'canvas',ss); } return; } }
   _rk2Paint(pick,ctx,CW,CH,chords,lim,gc,ss,mode);
 }
 
@@ -4171,6 +4172,17 @@ function _rk2Paint(pick,ctx,CW,CH,chords,lim,gc,ss,mode){
       _rk2Field(list,S,x,y,w,h,g2,0.06,{D,ss,feather:D*0.015,K:8,core:0,streaks:0,pull:[[8,6,10],bw?0:0.45],halo:false});
       list.push({id:list.length,t:0.99,x:mx*1.5,y:my*0.6,w:CW-3*mx,h:CH*0.08,col:bw?[200,200,200]:[255,236,200],a:0.06,feather:D*0.06,k:0.2,ss});
       break; }
+    case 8: { // No. 14 (1960) — a great field of light over a low dark one, on a deep ground; the seam where the music peaks
+      const tc=_rkClamp(S.climax().t,0.35,0.75); const G=[S.span(0,tc),S.span(tc,1)];
+      _rkGround(ctx,CW,CH,_rkTone(_rkMix(S.avg(0,1),S.tonicCol,0.5),0.18,bw),ss);
+      _rk2Stack(list,S,CW,CH,ss,G,[0.62+0.12*G[0].vmax,0.16+0.08*G[1].v],{weights:[0.64,0.36],feather:0.03,K:12,core:3,gap:0.04,streaks:2}); break; }
+    case 9: { // Untitled, on paper (1969) — the late acrylics on paper: two fields of the piece's colours, no ground but the white margin
+      const tc=_rkClamp(S.climax().t,0.35,0.7); const G=[S.span(0,tc),S.span(tc,1)];
+      ctx.fillStyle=bw?'#f2f0ec':'#f3eee4'; ctx.fillRect(0,0,CW,CH);
+      _rk2Stack(list,S,CW,CH,ss,G,[0.46+0.18*G[0].vmax,0.3+0.2*G[1].v],{mx:0.075,top:0.05,bot:0.05,weights:[0.55,0.45],feather:0.012,K:9,core:2,gap:0.012,streaks:2,halo:false}); break; }
+    case 10: { // No. 10 (1950) — three fields: a thin dark one above, the great light one, a pale one below; light against dark
+      const G=S.groups(3); _rkGround(ctx,CW,CH,_rkTone(S.avg(0,1),0.45,bw),ss);
+      _rk2Stack(list,S,CW,CH,ss,G,[0.28,0.78+0.1*G[1].vmax,0.88],{weights:[0.2,0.56,0.24],feather:0.035,K:10,core:2,gap:0.03,streaks:1}); break; }
     default: { // No. 61 (Rust and Blue) — the canonical stack, read from the passages
       const G=S.groups(nP<3?2:2+(nP>=25?1:0)+(S.energy>0.6?1:0)); const keys=_rk2Keys(G,0.3,0.42+0.3*S.dyn);
       _rkGround(ctx,CW,CH,_rkTone(_rkMix(S.avg(0,1),S.tonicCol,0.4),0.16,bw),ss);
