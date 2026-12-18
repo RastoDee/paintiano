@@ -23864,6 +23864,8 @@ const ARTIST_VARIANTS = {
     {mark:{nest:1},size:[.2,.45],layout:{scatter:1},density:.1},   // Homage to the Square (Josef Albers)
     {ground:'#ece4d4',mark:{panel:.5,zigzag:.2,stripes:.2,checker:.1},size:[.08,.2],layout:{grid:1},density:.5},   // Colour weaving (Stölzl)
     {ground:'#eae5da',mark:{beam:.5,disc:.3,bar:.2},size:[.12,.4],alpha:.55,layout:{scatter:1},density:.25},   // Construction (Moholy-Nagy)
+    {ground:'#e4dfd2',mark:{rays:.6,tri:.4},size:[.1,.4],layout:{radial:1},density:.5},   // Itten's colour star: twelve rays for the twelve tones, pale at the heart, dark at the points
+    {ground:'#c8c4b4',mark:{facet:.6,beam:.4},size:[.15,.5],alpha:.7,layout:{stack:.6,diagonal:.4},density:.35},   // Feininger: tall crystal shards and beams of light, glaze over glaze
   ],
   kandinsky: [
     {mark:{rect:.3,tri:.2,disc:.2,beam:.3},size:[.02,.3],layout:{stack:.5,flow:.5},density:.5},   // What he heard
@@ -24021,7 +24023,7 @@ const ARTIST_VARIANTS = {
 // the artist's genes for a given variant (phase) — base + that variant's overrides
 // how many variants each engine really has (its own _capN) — the fusion must
 // land on the SAME variant the solo painting is showing for this phaseIndex
-const ARTIST_VARIANT_N = {raffel:7,picasso:10,matisse:10,pollock:10,bloom:10,kusama:10,miro:10,mondrian:10,bauhaus:8,kandinsky:8,gold:7,rothko:10,bulge:8,wave:8,spiral:8,arcs:8,pop:8,mitchell:10,monet:10,hokusai:10,lichtenstein:10,klee:10,delaunay:10,thomas:10,mosaic:1,notes:1};
+const ARTIST_VARIANT_N = {raffel:7,picasso:10,matisse:10,pollock:10,bloom:10,kusama:10,miro:10,mondrian:10,bauhaus:10,kandinsky:8,gold:7,rothko:10,bulge:8,wave:8,spiral:8,arcs:8,pop:8,mitchell:10,monet:10,hokusai:10,lichtenstein:10,klee:10,delaunay:10,thomas:10,mosaic:1,notes:1};
 function _dnaOf(k, ph, rv){ const b=ARTIST_DNA[k]; const V=ARTIST_VARIANTS[k]; if(!b||!V||!V.length) return b; const n=Math.min(V.length, ARTIST_VARIANT_N[k]||V.length); const ix=((ph|0)%n+n)%n, v=V[ix]; const o=Object.assign({}, b, v);
   if((rv|0)>=3){ const p=ARTIST_VARIANTS_R3[k]; if(p && p[ix]) Object.assign(o, p[ix]); }   // rules 3: the genes it lends a crossing now (see RULES 3)
   return o; }
@@ -26800,7 +26802,6 @@ function _bhnNew(ctx,CW,CH,chords,lim,gc,ss,mode,kind){
 function drawBauhausOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
   if(!lim || !chords || !chords.length) return;
   const ss = sessionSeed | 0;
-  if(typeof location!=='undefined'){ const m=/[?&]kn=(\d)/.exec(location.search); if(m) return _bhnNew(ctx,CW,CH,chords,lim,gc,ss,mode,+m[1]); }   /*KNHOOK*/
   const cn = chords.length;
 
   // Colour for chord i (averaged note colours), optional brightness multiplier.
@@ -26825,8 +26826,9 @@ function drawBauhausOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, pha
   // Reveal fraction so the painting builds up with playback.
   const revealFrac = Math.max(0, Math.min(1, lim / cn));
 
-  // VARIANT: 0 What it heard (_bhListen, generative) · 1 Vorkurs forms · 2 Albers' Fugue (glass picture; the Schlemmer face retired, code kept) · 3 Bayer poster · 4 Arches · 5 Homage to the Square · 6 Weave (Stölzl) · 7 Construction (Moholy-Nagy). Retired, approved: the old Grid, the Hanging, the old Ausstellung, Lines. Free: 0 and 1.
-  const _pn=_capN(8); const pick=[-1,10,2,11,4,5,7,8][((phaseIndex|0)%_pn+_pn)%_pn];
+  // VARIANT: 0 What it heard (_bhListen, generative) · 1 Vorkurs forms · 2 Albers' Fugue (glass picture; the Schlemmer face retired, code kept) · 3 Bayer poster · 4 Arches · 5 Homage to the Square · 6 Weave (Stölzl) · 7 Construction (Moholy-Nagy) · 8 Itten's colour star · 9 Feininger's shards (_bhnNew, 18 Dec 2026). Retired, approved: the old Grid, the Hanging, the old Ausstellung, Lines. Free: 0 and 1.
+  const _pn=_capN(10); const pick=[-1,10,2,11,4,5,7,8,20,21][((phaseIndex|0)%_pn+_pn)%_pn];
+  if(pick>=20){ _bhnNew(ctx,CW,CH,chords,lim,gc,ss,mode,pick-20); return; }
   if(pick===-1){ _bhListen(ctx,CW,CH,chords,lim,gc,ss,mode); return; }
   if(pick===10){ bauhausPhaseForms(ctx,CW,CH,chords,lim,gc,ss,mode); return; }
   if(pick===11){ bauhausPhaseBayer(ctx,CW,CH,chords,lim,gc,ss,mode); return; }
@@ -27107,7 +27109,7 @@ function bauhausPhaseHanging(ctx,CW,CH,chords,lim,gc,ss,mode){
 // 7 · Colour weaving (Gunta Stölzl, 1927–28) — wool colours from the piece on a pale warp; most blocks plain, some carrying the workshop's patterns: weft stripes, a zigzag band, small checks, a row of triangles
 function bauhausPhaseWeave(ctx,CW,CH,chords,lim,gc,ss,mode){
   const S=_bhxSetup(chords,gc,mode); const reveal=Math.max(1,Math.min(S.cn,lim))/S.cn;
-  const wool=(t)=>{ const c=S.raw(t); if(S.isBW) return c; const g=_bhxLum(c); return _pmMix(_pmPig(c,0.3,0.5,0.46),[150,132,112],0.28); };   // dyed wool, never a neon thread (18 Dec 2026)
+  const wool=(t)=>{ const c=S.raw(t); if(S.isBW) return c; return _pmMix(_pmPig(c,0.3,0.5,0.46),[150,132,112],0.28); };   // dyed wool: the tone's colour as a muted pigment, never a bright one (the owner, 18 Dec 2026)
   const ground=S.isBW?[230,228,222]:_bhxMix(_bhxAvg(S,0,1,16),[236,228,212],0.78);
   const cols=Math.round((4+S.density*2)*_dW(S.density)); const items=_bhxLoom(CW,CH,ss,92000,cols);
   ctx.save(); ctx.fillStyle=_bhxCss(ground); ctx.fillRect(0,0,CW,CH);
