@@ -15096,12 +15096,14 @@ function _monN(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,kind){
   _pmFinish(ctx,CW,CH,'canvas',ss); _setCurE(0.5);
 }
 function drawMonetOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
-  { const _mq=(typeof location!=='undefined')?new URLSearchParams(location.search).get('mn'):null; if(_mq!=null){ _monN(arguments[0],arguments[1],arguments[2],arguments[3],arguments[4],arguments[5],arguments[6],arguments[7],+_mq); return; } }
   if(!lim || !chords || !chords.length) return;
   const ss = sessionSeed | 0;
-  // VARIANT: 0 What he heard (_monListen, generative) · 1 Nymphéas · 2 Impression · 3 Rouen · 4 Meules · 5 Peupliers · 6 Pont japonais. Free: 0 and 1.
-  const _pn = _capN(7);
+  // VARIANT: 0 What he heard (_monListen, generative) · 2 Impression (both as they were). The rest is the Paintiano set (_monN, 18 Dec 2026, his pick of ten):
+  // 1 Nymphéas · 3 the Parliament in the fog · 4 Meules · 5 Peupliers · 6 Le pont japonais · 7 Coquelicots · 8 San Giorgio at dusk · 9 the rose path.
+  // Retired with his yes (code kept): the old Nymphéas, Rouen, Meules, Peupliers and Pont. Free: 0, 1, 2.
+  const _pn = _capN(10);
   const _fpick = ((phaseIndex|0) % _pn + _pn) % _pn;
+  { const _k=[-1,0,-1,6,3,4,5,7,10,11][_fpick]; if(_k>=0){ _monN(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, _k); return; } }
   _monObj = (chords._objFirst && _fpick>=2) ? _picChord(chords, 0, gc, mode==='bw').rgb : null;
   [_monListen,monetPhaseNympheas,monetPhaseImpression,monetPhaseRouen,monetPhaseMeules,monetPhasePeupliers,monetPhasePont][_fpick](ctx, CW, CH, chords, lim, gc, ss, mode);
   _monObj = null;
@@ -23829,7 +23831,7 @@ const ARTIST_VARIANTS = {
 // the artist's genes for a given variant (phase) — base + that variant's overrides
 // how many variants each engine really has (its own _capN) — the fusion must
 // land on the SAME variant the solo painting is showing for this phaseIndex
-const ARTIST_VARIANT_N = {raffel:7,picasso:10,matisse:10,pollock:10,bloom:8,kusama:10,miro:10,mondrian:8,bauhaus:8,kandinsky:8,gold:7,rothko:10,bulge:8,wave:8,spiral:8,arcs:8,pop:8,mitchell:7,monet:7,hokusai:10,lichtenstein:10,klee:10,delaunay:10,thomas:10,mosaic:1,notes:1};
+const ARTIST_VARIANT_N = {raffel:7,picasso:10,matisse:10,pollock:10,bloom:8,kusama:10,miro:10,mondrian:8,bauhaus:8,kandinsky:8,gold:7,rothko:10,bulge:8,wave:8,spiral:8,arcs:8,pop:8,mitchell:7,monet:10,hokusai:10,lichtenstein:10,klee:10,delaunay:10,thomas:10,mosaic:1,notes:1};
 function _dnaOf(k, ph, rv){ const b=ARTIST_DNA[k]; const V=ARTIST_VARIANTS[k]; if(!b||!V||!V.length) return b; const n=Math.min(V.length, ARTIST_VARIANT_N[k]||V.length); const ix=((ph|0)%n+n)%n, v=V[ix]; const o=Object.assign({}, b, v);
   if((rv|0)>=3){ const p=ARTIST_VARIANTS_R3[k]; if(p && p[ix]) Object.assign(o, p[ix]); }   // rules 3: the genes it lends a crossing now (see RULES 3)
   return o; }
