@@ -139,6 +139,15 @@ each agreed with him; from the painters' originals, our own Paintiano versions, 
   only the colour changes, while the Mirrors also change their number. A fixed composition loses against one the piece
   rebuilds. He also watches that a new picture does not read as another painter of the app (Thomas: Mitchell, Sam Francis).
   Fusion genes of slots 7–9 not written yet.
+- Hokusai (18 Dec 2026): 0 Listens, 1 the Great Wave, 2 Red Fuji, 3 Thunderstorm, 4 Kirifuri Waterfall, 5 Fuji and its
+  reflection in the lake, 6 Carp, 7 Weeping Cherry, 8 Fuji through the cooper's barrel, 9 Fuji behind the bamboo
+  (`_wvnNew` kinds 5, 4, 0, 1). Free 0, 1, 2. Every print is now a print: washi fibres and the block's grain (`_wvWood`),
+  bokashi wiped smooth (`_wvBok`, no more flat bands). The new prints and the Thunderstorm take a second ink, the piece's
+  second tone (`_wvInk2`); the Thunderstorm's sky, summit and cloud bank now follow the piece; the Waterfall was rebuilt
+  (the water parts like roots where the passages turn). He asked for the candidates ranked "from most Hokusai to least"
+  and dropped the bottom three: the Cranes (a caricature), the Bridge in the Rain (Hiroshige's motif, not Hokusai's) and
+  the Large flowers (read as modern decoration). **A candidate is judged first by how much it is the painter.**
+  Fusion genes of slots 8–9 not written yet; slots 4 and 5 keep the genes of the old waterfall and bridge.
 - **His rule (18 Dec 2026): a picture grows with the piece, never painted at once.** As the piece flows, the painting
   is painted. Check every new picture at 15, 40, 70 and 100 % (`window.__pfFull(S, lim)` with the poster tool).
 
