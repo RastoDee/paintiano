@@ -6800,9 +6800,43 @@ function stellaPhaseInterlock(ctx,CW,CH,chords,lim,gc,sessionSeed,mode){
 //  7 Mandala          (1970s): a ring of cells around the white void, one a passage
 //  Free (cap=2) sees Cellular field + Blue Balls — many small coloured cells vs
 //  a few big blue ones is the strongest contrast in Sam Francis's catalogue.
+// === FRNEW BEGIN ===
+// SAM FRANCIS, FOUR MORE OF HIS OWN (the quality round), each from another decade so that no two read alike:
+// 0 Deep Orange and Black (1954–55) · 1 the trail (the snaking paintings of the 1980s) · 2 the thrown canvases of the
+// 1980s, all over · 3 the cascade (the Basel mural, Shining Back, 1958). Our pictures, not copies: a cell is a passage, its
+// colour the tone's own, and the picture grows as the piece plays.
+function _frnNew(ctx,CW,CH,chords,lim,gc,ss,mode,kind){
+  if(!lim||!chords||!chords.length) return;
+  _frGround(ctx,CW,CH,mode==='bw');
+  _frBuild(ctx,CW,CH,chords,lim,gc,ss,mode,(S,D,CW,CH)=>{ const list=[]; let id=0; const mz=!S.isBW, FF=mz?_mzFams(chords,gc):null, colT=(t)=>mz?_frWet(_mzTone(chords,Math.min(S.cn-1,Math.floor(t*S.cn)),gc,FF)):S.col(t), dom=mz?_frWet(_mzLead(chords,gc)):S.pal[0]; const ink=[22,20,26];
+    const vel=(t)=>{ const c=chords[Math.min(S.cn-1,Math.floor(t*S.cn))], n=(c&&(c.n||c.notes))||[]; let v=0; for(const q of n) v=Math.max(v,q.v||80); return _frClamp((v||80)/127,0.2,1); };
+    if(kind===0){ // DEEP ORANGE AND BLACK: the canvas filled from the top down with cells of the piece's main colour, black cells woven through them where it is loud, the other tones as sparks, the last of the white at the foot
+      const n=Math.round((70+S.density*50)*_dW(S.density));
+      for(let i=0;i<n;i++){ const r=_frR(88100+i,ss); r(); const t=i/n, v=vel(t); const x=CW*(r()*1.04-0.02), y=CH*(-0.02+0.9*Math.pow(t,0.85)+(r()-.5)*0.14);
+        const k=r(); const col=k<0.06+0.1*v?(S.isBW?[40,40,44]:ink):k<0.42?colT(t):_frMix(dom,colT(t),0.18);
+        list.push({id:id++,t,x,y,r:D*(0.04+r()*0.05+0.02*v),sx:0.85+r()*0.4,sy:0.85+r()*0.5,col,alpha:col===ink?0.6:0.3+r()*0.22,drip:t>0.75?0.6:0.2,dripLen:1.6,spat:0.25,spatR:1.3,edge:0.8,bleed:0.5}); } }
+    else if(kind===1){ // THE TRAIL: one track of colour wandering down the white canvas, turn after turn — it swings as wide as the melody climbs, each cell on it the tone of its moment; spatter thrown off the turns
+      const n=Math.round((40+S.density*32)*_dW(S.density)), turns=3+Math.round(S.tempo*2);
+      for(let i=0;i<n;i++){ const r=_frR(88400+i,ss); r(); const t=i/n, v=vel(t), ph=t*turns*Math.PI; const c0=chords[Math.min(S.cn-1,Math.floor(t*S.cn))], nn=(c0&&(c0.n||c0.notes))||[]; let top=60; for(const q of nn) if(q.m>top) top=q.m; const reg=_frClamp((top-48)/40,0,1);
+        const x=CW*(0.5+Math.sin(ph)*(0.2+0.2*reg))+(r()-.5)*D*0.05, y=CH*(0.06+0.86*t)+Math.cos(ph)*CH*0.03+(r()-.5)*D*0.04;
+        list.push({id:id++,t,x,y,r:D*(0.03+0.04*v+r()*0.02),sx:0.9+r()*0.5,sy:0.8+r()*0.4,col:colT(t),alpha:0.36+r()*0.24,drip:0.25,dripLen:1.2,spat:Math.abs(Math.cos(ph))<0.3?0.9:0.3,spatN:1.5,spatR:1.6,edge:1,bleed:0.5});
+        if(r()<0.3) list.push({id:id++,t:t+0.3/n,x:x+(r()-.5)*D*0.12,y:y+(r()-.5)*D*0.1,r:D*(0.012+r()*0.02),col:r()<0.3?(S.isBW?[40,40,44]:ink):colT(t),alpha:0.7,drip:0.2,spat:0.5,edge:1}); } }
+    else if(kind===2){ // THE THROWN CANVAS: paint flung over the whole sheet — many small splashes, each a note in its own tone, a few great pools where the piece is loudest, dark flecks between; the white only breathes through
+      const n=Math.round((190+S.density*150)*_dW(S.density));
+      for(let i=0;i<n;i++){ const r=_frR(88700+i,ss); r(); const t=i/n, v=vel(t); const x=CW*r(), y=CH*r(); const big=v>0.82&&r()<0.25, dark=r()<0.08;
+        list.push({id:id++,t,x,y,r:D*(big?0.07+r()*0.05:0.012+r()*0.028),sx:0.7+r()*0.8,sy:0.7+r()*0.8,col:dark?(S.isBW?[40,40,44]:ink):colT(t),alpha:dark?0.75:0.5+r()*0.35,drip:big?0.5:0.12,dripLen:1.2,spat:0.9,spatN:big?2.2:1.2,spatR:big?2.2:1.5,edge:1,bleed:big?0.5:0.2}); } }
+    else { // THE CASCADE: the colour comes down one side of the canvas and spills across its foot, great cells above and smaller as they fall; the rest stays an open white
+      const n=Math.round((55+S.density*40)*_dW(S.density)), left=((ss>>>3)&1)===0;
+      for(let i=0;i<n;i++){ const r=_frR(89000+i,ss); r(); const t=i/n, v=vel(t); const fall=t<0.7; const u=fall?t/0.7:(t-0.7)/0.3;
+        const sp=0.1+0.26*t; let x=CW*(0.08+0.78*Math.pow(t,1.3)+(r()-.5)*sp), y=CH*(0.04+0.88*t+(r()-.5)*0.1); if(!left) x=CW-x;
+        list.push({id:id++,t,x,y,r:D*(0.07-0.035*t+r()*0.03+0.02*v),sx:0.85+r()*0.5,sy:0.85+r()*0.5,col:r()<0.75?colT(t):_frMix(dom,colT(t),0.3),alpha:0.34+r()*0.24,drip:0.45,dripLen:1.8,spat:0.5,spatR:1.8,edge:0.9,bleed:0.5}); } }
+    return list; });
+}
+// === FRNEW END ===
 function drawBloomOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
   if(!lim || !chords || !chords.length) return;
   const ss = sessionSeed | 0;
+  if(typeof location!=='undefined'){ const m=/[?&]kn=(\d)/.exec(location.search); if(m) return _frnNew(ctx,CW,CH,chords,lim,gc,ss,mode,+m[1]); }   /*KNHOOK*/
   const _pn=_capN(8); const _fpick=((phaseIndex|0)%_pn+_pn)%_pn;
   const _ph=[_frListen,francisPhaseField,francisPhaseBlueBalls,francisPhaseEdge,francisPhaseBigRed,francisPhaseHanging,francisPhaseMatrix,francisPhaseMandala];   // Disappearance retired
   _ph[_fpick](ctx,CW,CH,chords,lim,gc,ss,mode);
