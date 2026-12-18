@@ -172,6 +172,12 @@ each agreed with him; from the painters' originals, our own Paintiano versions, 
   unchanged; fusions that borrow his genes are not touched). Ten with 8 Harran (the Protractor fans woven through one
   another, `_stnNew` 0) and 9 the Relief (French curves with scribble, standing off the wall, `_stnNew` 2). Tried and
   dropped by me: the metallic Running V (dull). Free: 0, 1, 2.
+- Hilma af Klint (`spiral`, 18 Dec 2026, his yes): ten variants. The old ones are painted in tempera pigment on paper (the song
+  colours muted in `drawSpiralOverlay`, `_pmFinish` paper). Slots: 0 Listens, 1 Evolution (new, `_hknNew` 1: a light and a dark
+  half, mirrored shells), 2 The Ten Largest, 3 Altarpiece, 4 The Swan, 5 Tree of Knowledge, 6 Primordial Chaos, 7 Botanical,
+  8 Adulthood (new, `_hknNew` 0), 9 the Key (new, `_hknNew` 2: slanting bands and the great black and white snail). The old
+  Spiral of slot 1 (a crowd of flowers and targets) is retired, its code stays. Refused by him: a late watercolour, wet in wet
+  ("blurred like Francis") — do not propose blurred or wet techniques. Tried and dropped by the thread: the Seven-Pointed Star.
 - **His rule (18 Dec 2026): a picture grows with the piece, never painted at once.** As the piece flows, the painting
   is painted. Check every new picture at 15, 40, 70 and 100 % (`window.__pfFull(S, lim)` with the poster tool).
 
