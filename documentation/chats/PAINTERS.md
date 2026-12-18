@@ -155,6 +155,13 @@ each agreed with him; from the painters' originals, our own Paintiano versions, 
   one), 7 Coquelicots, 8 San Giorgio at dusk, 9 the rose path. Retired with his yes, code kept: the old Nymphéas, Rouen,
   Meules, Peupliers, Pont. Scenes of `_monN` not taken: Impression (1), Rouen (2), Étretat (8), La Pie (9), Reflets (12).
   Free: 0, 1, 2. Fusion genes of the new slots not written yet.
+- Joan Mitchell (18 Dec 2026, his pick of ten): 0 What she heard, 1 Garden, 2 Bursts, 4 Dark Central Mass, 5 Sunflower stay
+  as they were. He found Garden, Diptych and Late White "one picture" (knots on white): the strongest (Garden) stays, the
+  other two were rebuilt in the new oil stroke `_jmnStroke`: 3 Diptych = two separate canvases, the louder half of the
+  piece worked all over, the quieter one left white with tall strokes and drips (`_jmnNew` 6); 6 Late White = a few wide
+  strokes on white (`_jmnNew` 7). New: 7 the Fields of the 1970s (blocks of thinned colour, `_jmnNew` 0), 8 Two Pianos
+  (upright strokes: across is time, up is pitch, 2), 9 Tondo (the round canvas, 4). Not taken: Tilleul (1), Hemlock (3),
+  Ici (5). The old Diptych and Late White are kept in code. Free: 0, 1, 2. Fusion genes of the new slots not written yet.
 - **His rule (18 Dec 2026): a picture grows with the piece, never painted at once.** As the piece flows, the painting
   is painted. Check every new picture at 15, 40, 70 and 100 % (`window.__pfFull(S, lim)` with the poster tool).
 
