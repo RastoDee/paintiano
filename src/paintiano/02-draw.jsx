@@ -14994,9 +14994,11 @@ function _thListen(ctx,CW,CH,chords,lim,gc,sessionSeed,mode){
       const fill=0.5+0.42*f, dw=cw*fill*(0.92+0.16*r()), dh=Math.max(2,h*(0.55+0.35*f)), dx=x0+(cw-dw)/2+(r()-0.5)*cw*0.08, dy=y+(h-dh)/2;
       const col=acc?climax:mix(home,paint(_picChord(chords,i,gc,isBW).rgb,0.5),0.12);
       // a hand-cut dab: four corners each a little off
+      if(globalThis.__TH_PM){ _thnDab(ctx,dx+dw/2,dy+dh/2,dh,dw,Math.PI/2,col,r); y+=h; continue; }
       const j1=()=>(r()-0.5)*cw*0.12; ctx.fillStyle=css(col); ctx.beginPath(); ctx.moveTo(dx+j1(),dy+j1()); ctx.lineTo(dx+dw+j1(),dy+j1()); ctx.lineTo(dx+dw+j1(),dy+dh+j1()); ctx.lineTo(dx+j1(),dy+dh+j1()); ctx.closePath(); ctx.fill();
       y+=h; } }
   try{ globalThis.__TH_LISTEN={v:'sonata',cols:nCol}; }catch(_){}
+  if(globalThis.__TH_PM) _pmFinish(ctx,CW,CH,'canvas',ss);
   _setCurE(0.5);
 }
 // ═══════════════════════════════════════════════════════════════════════════
@@ -15057,8 +15059,106 @@ function _thListenOld(ctx,CW,CH,chords,lim,gc,sessionSeed,mode){
     const q=[]; for(let k=0;k<8;k++) q.push(R()-.5); _setCurE(chords[cI]&&chords[cI]._E); ctx.fillStyle=css(cc); _thDab(ctx,x,y,sl*0.78,p*(0.62+0.2*v),ang,q,jit); }
   _setCurE(0.5);
 }
+// ═══════════════════════════════════════════════════════════════════════════
+// ALMA THOMAS, the Paintiano set (18 Dec 2026, his request: "o 2 triedy kvalitnejšie", from her own pictures) —
+// her dab as paint, not a cut tile: a loaded brush pressed down and lifted, thick at the start, dry at the end, the
+// primed canvas and her pencil lines showing between. The piece gives every dab its colour (as a muted pigment, never neon).
+// ═══════════════════════════════════════════════════════════════════════════
+const _thnPig=(c,isBW)=>{ if(isBW){ const l=c[0]*0.299+c[1]*0.587+c[2]*0.114; return [l,l,l]; } return _bhxPigment(c,0.3,0.62,0.26,0.72,0.06,0.4,null); };
+function _thnDab(ctx,x,y,len,th,ang,c,R,a){
+  const cs=Math.cos(ang), sn=Math.sin(ang), hl=len/2, ht=th/2, J=Math.min(len,th)*0.16;
+  // the outline: a pressed start (left, squarer), a lifted end (right, ragged)
+  const P=[[-hl,-ht],[-hl*0.2,-ht*1.02],[hl*0.55,-ht*0.98],[hl,-ht*0.7],[hl*1.04,0],[hl,ht*0.75],[hl*0.5,ht],[-hl*0.25,ht*1.03],[-hl,ht],[-hl*1.03,0]];
+  const T=(u,v)=>[x+u*cs-v*sn, y+u*sn+v*cs];
+  ctx.beginPath(); P.forEach((p,k)=>{ const q=T(p[0]+(R()-0.5)*J*2, p[1]+(R()-0.5)*J*1.4); k?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]); }); ctx.closePath();
+  ctx.fillStyle=_pmCss(c,a==null?0.93:a); ctx.fill();
+  // the body of the paint: a darker rim where it pooled, hairs of lighter and darker paint along the stroke
+  ctx.save(); ctx.clip(); ctx.lineCap='round';
+  ctx.strokeStyle=_pmCss(_pmMix(c,[30,20,24],0.28),0.32); ctx.lineWidth=Math.max(1,th*0.16); ctx.stroke();
+  const nh=3+((R()*3)|0); for(let h=0;h<nh;h++){ const v=(R()-0.5)*th*0.8, u0=-hl*(0.9-0.5*R()), u1=hl*(0.3+0.75*R()), lt=R()<0.55;
+    ctx.strokeStyle=_pmCss(lt?_pmMix(c,[250,244,230],0.22+0.18*R()):_pmMix(c,[20,14,18],0.18+0.15*R()),0.28+0.25*R()); ctx.lineWidth=Math.max(0.8,th*(0.05+0.09*R()));
+    const a0=T(u0,v), a1=T(u1,v+(R()-0.5)*th*0.15); ctx.beginPath(); ctx.moveTo(a0[0],a0[1]); ctx.lineTo(a1[0],a1[1]); ctx.stroke(); }
+  // the dry end: a few streaks of canvas where the brush ran out
+  if(len>4){ ctx.globalCompositeOperation='destination-out'; const nd=1+((R()*3)|0); for(let h=0;h<nd;h++){ const v=(R()-0.5)*th*0.9, u0=hl*(0.35+0.4*R()); const a0=T(u0,v), a1=T(hl*1.1,v+(R()-0.5)*th*0.1);
+    ctx.strokeStyle='rgba(0,0,0,0.7)'; ctx.lineWidth=Math.max(0.7,th*0.06); ctx.beginPath(); ctx.moveTo(a0[0],a0[1]); ctx.lineTo(a1[0],a1[1]); ctx.stroke(); } }
+  ctx.restore(); }
+// her primed canvas, and the pencil lines she drew before painting
+function _thnGround(ctx,CW,CH,ss,isBW,tint){ const g=isBW?[242,241,238]:(tint||[243,238,226]); ctx.fillStyle=_pmCss(g); ctx.fillRect(0,0,CW,CH); _pmMottle(ctx,0,0,CW,CH,0.12,ss+11,10); return g; }
+function _thnPencil(ctx,lines,D){ ctx.save(); ctx.strokeStyle='rgba(90,84,78,0.28)'; ctx.lineWidth=Math.max(0.8,D*0.0016); for(const L of lines){ ctx.beginPath(); L.forEach((p,k)=>k?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])); ctx.stroke(); } ctx.restore(); }
+function _thnNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,kind){
+  if(!lim||!chords||!chords.length) return;
+  const ss=sessionSeed|0, isBW=mode==='bw', cn=chords.length, N=Math.max(1,Math.min(cn,lim)), D=Math.min(CW,CH);
+  const A=_kd2Analyze(chords,gc,mode), X=_hear(chords,A), R=_mtR(93000+kind*41,ss);
+  const ev=(i)=>A.ev[Math.max(0,Math.min(cn-1,i|0))]||{top:60,v:0.6,dur:1,nn:1};
+  const col=(i)=>_thnPig(_picChord(chords,Math.max(0,Math.min(cn-1,i|0)),gc,isBW).rgb,isBW);
+  const pcC=(pc)=>_thnPig(A.pcCol(pc,60),isBW);
+  const vs=A.ev.filter(Boolean).map(e=>e.v).sort((a,b)=>a-b), vLo=vs[Math.floor(vs.length*0.05)]||0, vHi=vs[Math.floor(vs.length*0.95)]||1;
+  const loud=(i)=>Math.max(0,Math.min(1,(ev(i).v-vLo)/Math.max(0.02,vHi-vLo)));
+  const PH=A.phrases.length?A.phrases:[{a:0,b:cn,pc:A.tonic,pc2:(A.tonic+7)%12,vmax:0.7,top:60,v:0.6}];
+  const lit=(c,f)=>_pmMix(c,f>0?[250,246,236]:[18,14,20],Math.abs(f));
+  if(kind===0){ // ── AIR VIEW OF A SPRING NURSERY: fields seen from above, each a passage; its rows of dabs one chord each
+    _thnGround(ctx,CW,CH,ss,isBW);
+    const nF=Math.max(6,Math.min(14,Math.round(6+A.phrases.length*0.25+X.pace*3)));
+    let rects=[[0,0,CW,CH]]; while(rects.length<nF){ rects.sort((a,b)=>b[2]*b[3]-a[2]*a[3]); const r=rects.shift(), t=0.35+0.3*R(); if(r[2]>r[3]*0.8){ const w=r[2]*t; rects.push([r[0],r[1],w,r[3]],[r[0]+w,r[1],r[2]-w,r[3]]); } else { const h=r[3]*t; rects.push([r[0],r[1],r[2],h],[r[0],r[1]+h,r[2],r[3]-h]); } }
+    rects.sort((a,b)=>(a[1]-b[1])||(a[0]-b[0])); const gap=D*0.018;
+    _thnPencil(ctx,rects.map(r=>[[r[0],r[1]],[r[0]+r[2],r[1]],[r[0]+r[2],r[1]+r[3]],[r[0],r[1]+r[3]],[r[0],r[1]]]),D);
+    for(let f=0;f<rects.length;f++){ const a=Math.floor(f*cn/rects.length), b=Math.floor((f+1)*cn/rects.length); if(a>=N) break; const r=rects[f];
+      const x0=r[0]+gap, y0=r[1]+gap, w=r[2]-gap*2, h=r[3]-gap*2; if(w<4||h<4) continue; const fc=col(Math.floor((a+b)/2)); const hor=R()<0.55, st=D*(0.026+0.012*R()); const along=hor?w:h, across=hor?h:w;
+      const nr=Math.max(1,Math.floor(across/st)), per=Math.max(1,Math.floor(along/(st*1.35))), tot=nr*per;
+      for(let k=0;k<tot;k++){ const i=a+Math.floor(k*(b-a)/tot); if(i>=N) break; const rr=Math.floor(k/per), cc=k%per, l=loud(i); const c=lit(_pmMix(fc,col(i),0.3),0.1*(R()-0.5));
+        const u=(cc+0.5)*along/per, v=(rr+0.5)*across/nr; const x=hor?x0+u:x0+v, y=hor?y0+v:y0+u;
+        _thnDab(ctx,x,y,along/per*(0.62+0.25*l),st*(0.55+0.25*l),hor?0:Math.PI/2,c,R); } }
+    _pmFinish(ctx,CW,CH,'canvas',ss);
+  }
+  else if(kind===1){ // ── HYDRANGEAS SPRING SONG: heads of blossom, each a passage, every chord a ring of small dabs round its eye
+    const g=_thnGround(ctx,CW,CH,ss,isBW);
+    // the leaves: long dabs in the key's colour, darkened, in loose diagonal rows behind
+    const leaf=lit(pcC(A.tonic),-0.4);
+    const nH=Math.max(4,Math.min(8,Math.round(4+X.pace*2+X.leaps*3))); const pos=[];
+    for(let h=0;h<nH;h++){ const a=Math.floor(h*cn/nH), b=Math.floor((h+1)*cn/nH); if(a>=N) break; let vmax=0; for(let i=a;i<b;i++) vmax=Math.max(vmax,loud(i));
+      const r=D*(0.13+0.08*vmax)*(0.85+0.3*R()); let bx=0,by=0,bd=-1e9; for(let t=0;t<50;t++){ const x=CW*(0.14+0.72*R()), y=CH*(0.1+0.8*R()); let d=1e9; for(const q of pos) d=Math.min(d,Math.hypot(q[0]-x,q[1]-y)-(q[2]+r)*0.8); if(d>bd){ bd=d; bx=x; by=y; } if(d>0) break; } pos.push([bx,by,r]);
+      const n=b-a, per=Math.max(14,Math.round(170/Math.max(1,n))), hc=col(Math.floor((a+b)/2));
+      for(let q=0;q<7;q++){ const an=0.9+R()*1.4, rr=r*(0.8+0.3*R()); _thnDab(ctx,bx+Math.cos(an)*rr,by+Math.sin(an)*rr,r*0.5,r*0.26,an+1.2+(R()-0.5)*0.6,lit(leaf,0.2*(R()-0.5)),R,0.92); }
+      for(let i=a;i<b&&i<N;i++){ const c=col(i), l=loud(i); for(let q=0;q<per;q++){ const an=R()*6.2832, rr=r*Math.sqrt(R()); const px=bx+Math.cos(an)*rr, py=by+Math.sin(an)*rr; _thnDab(ctx,px,py,r*(0.13+0.05*l),r*(0.1+0.04*l),R()*3.14,lit(_pmMix(hc,c,0.35),0.28*(by-py)/r+0.1*(R()-0.5)),R); } } }
+    _pmFinish(ctx,CW,CH,'canvas',ss);
+  }
+  else if(kind===2){ // ── ARBORETUM PRESENTS WHITE DOGWOOD: rows of the passages' colours, and the white blossoms over them where the melody climbs
+    _thnGround(ctx,CW,CH,ss,isBW); const nr=Math.round(26+10*X.pace), rh=CH/nr, per=Math.max(6,Math.round(cn/nr)), cw=CW/Math.max(8,Math.min(16,per));
+    _thnPencil(ctx,Array.from({length:nr+1},(_,k)=>[[0,k*rh],[CW,k*rh]]),D);
+    let i=0; for(let r=0;r<nr&&i<N;r++){ const n=Math.max(1,Math.round(CW/cw)); for(let k=0;k<n&&i<N;k++,i=Math.min(cn-1,i+Math.max(1,Math.round(cn/(nr*n))))){ const c=lit(col(i),-0.12), l=loud(i); _thnDab(ctx,(k+0.5)*cw+(R()-0.5)*cw*0.1,(r+0.5)*rh,cw*(0.7+0.2*l),rh*(0.62+0.2*l),(R()-0.5)*0.08,c,R); } if(i>=cn-1) break; }
+    // the blossom: chords above their neighbours, in drifts that follow the melody
+    const W=[248,246,240]; for(let i=0;i<N;i++){ const e=ev(i); let lo=0,nn=0; for(let q=Math.max(0,i-8);q<=Math.min(cn-1,i+8);q++){ if(q===i) continue; nn++; if(ev(q).top<e.top) lo++; } if(!nn||lo<nn*0.8) continue;
+      const cx=CW*(0.08+0.84*(i/cn)), cy=CH*(1-A.reg(e.top))*0.9+CH*0.05; const m=1+((R()*2)|0); for(let q=0;q<m;q++){ const gx=Math.floor((cx+(R()-0.5)*cw*5)/cw), gy=Math.floor((cy+(R()-0.5)*rh*9)/rh); _thnDab(ctx,(gx+0.5)*cw,(gy+0.5)*rh,cw*0.82,rh*0.74,(R()-0.5)*0.1,_pmMix(W,col(i),0.06),R,0.97); } }
+    _pmFinish(ctx,CW,CH,'canvas',ss);
+  }
+  else if(kind===3){ // ── SNOW REFLECTIONS ON POND: the bank in columns of dabs above, the pond below reflects it, broken by ripples
+    _thnGround(ctx,CW,CH,ss,isBW); const hz=CH*(0.46+0.08*R()), nc=Math.round(16+6*X.pace), cw=CW/nc, per=Math.max(2,Math.ceil(cn/nc)), rows=Math.max(8,Math.round(hz/(cw*0.8)));
+    _thnPencil(ctx,[[[0,hz],[CW,hz]]],D);
+    for(let k=0;k<nc;k++){ for(let j=0;j<rows;j++){ const i=Math.min(cn-1,k*per+Math.floor(j*per/rows)); if(i>=N) break; const c=col(i), l=loud(i), y=hz-(j+0.5)*hz/rows, x=(k+0.5)*cw+(R()-0.5)*cw*0.08;
+      _thnDab(ctx,x,y,hz/rows*(0.7+0.2*l),cw*(0.6+0.25*l),Math.PI/2+(R()-0.5)*0.06,c,R);
+      // the reflection: paler and cooler, cut into horizontal ripples
+      const ry=hz+(j+0.5)*hz/rows*1.05; if(ry<CH){ const rc=_pmMix(c,isBW?[230,230,230]:[214,224,236],0.42); for(let s=0;s<2;s++) _thnDab(ctx,x+(R()-0.5)*cw*0.25,ry-hz/rows*0.22+s*hz/rows*0.44,cw*(0.75+0.2*R()),hz/rows*0.3,(R()-0.5)*0.05,rc,R,0.85); } } }
+    _pmFinish(ctx,CW,CH,'canvas',ss);
+  }
+  else if(kind===4){ // ── MUSIC SERIES (her early abstract pictures, painted to music): loose clumps of broad strokes, a passage each
+    _thnGround(ctx,CW,CH,ss,isBW,[240,234,220]); const n=PH.length;
+    for(let p=0;p<n;p++){ const ph=PH[p]; if(ph.a>=N) break; const cx=CW*(0.12+0.76*R()), cy=CH*(0.08+0.84*((p+0.5)/n))+(0.5-A.reg(ph.top))*CH*0.12; const m=Math.max(3,Math.min(9,ph.b-ph.a)); const ang=-1.2+(R()-0.5)*1.4;
+      for(let q=0;q<m;q++){ const i=ph.a+Math.floor(q*(ph.b-ph.a)/m); if(i>=N) break; const c=col(i), l=loud(i), L=D*(0.1+0.14*l), w=D*(0.03+0.04*l), a2=ang+(R()-0.5)*0.7, x=cx+(R()-0.5)*D*0.18, y=cy+(R()-0.5)*D*0.18;
+        _pmBrush(ctx,_pmCurve(x-Math.cos(a2)*L/2,y-Math.sin(a2)*L/2,x+Math.cos(a2)*L/2,y+Math.sin(a2)*L/2,L*0.25,R,16),w,c,R,0.9); } }
+    _pmFinish(ctx,CW,CH,'canvas',ss);
+  }
+  else { // ── ATMOSPHERIC EFFECTS (her watercolours): soft dabs of watercolour in loose rows, bleeding into each other on paper
+    _thnGround(ctx,CW,CH,ss,isBW,[246,243,236]); const nr=Math.round(16+8*X.pace), rh=CH/nr, per=Math.max(1,Math.ceil(cn/nr)), nPer=Math.max(7,Math.min(14,per)), cw=CW/nPer;
+    for(let r=0;r<nr;r++){ for(let k=0;k<nPer;k++){ const i=Math.min(cn-1,r*per+Math.floor(k*per/nPer)); if(i>=N) break; const c=col(i), l=loud(i), x=(k+0.5)*cw+(R()-0.5)*cw*0.3, y=(r+0.5)*rh+(R()-0.5)*rh*0.3;
+      _pmWash(ctx,_pmBlob(x,y,Math.min(cw,rh)*(0.46+0.16*l),R,2,0.3,1.3,0.85),c,R,0.6,D*0.004,0.25,ss+i); } }
+    _pmFinish(ctx,CW,CH,'paper',ss);
+  }
+  _setCurE(0.5);
+}
 function drawThomasOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
   if(!lim || !chords || !chords.length) return;
+  const _tnq=(typeof location!=='undefined')?new URLSearchParams(location.search).get('tn'):null; if(_tnq!=null){ _thnNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,+_tnq); return; }
+  const _thPM=(typeof location!=='undefined')&&new URLSearchParams(location.search).get('tm')==='1'; globalThis.__TH_PM=_thPM; const _thR=_mtR(94000,sessionSeed|0);
   // VARIANT: 0 What she heard (_thListen: her Sonata, one colour over the others; the first, a chooser of her paths, retired as _thListenOld, code kept) · 1 Resurrection · 2 Concerto · 3 Starry Night · 4 Snoopy · 5 Eclipse · 6 Red Azaleas. Free: 0 and 1.
   const _pn=_capN(7); const pick0=((phaseIndex|0)%_pn+_pn)%_pn;
   if(pick0===0){ _thListen(ctx,CW,CH,chords,lim,gc,sessionSeed,mode); return; }
@@ -15130,16 +15230,17 @@ function drawThomasOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phas
       if(pick===2 && star[d.c]) c=isBW ? [236,236,236] : mix(c,[236,241,255],0.82);
       else if(_thNew && pick===2 && !astro[d.c] && !isBW) c=mix(c,[22,40,118],0.66);
     }
-    if(_thNew && !isBW && !(pick===2 && star[d.c])) c=_bhxPigment(c,0.35,0.72,0.2,0.8,0.05,0.4,null);
+    if(_thNew && !isBW && !(pick===2 && star[d.c])) c=_thPM?_bhxPigment(c,0.3,0.6,0.22,0.74,0.06,0.4,null):_bhxPigment(c,0.35,0.72,0.2,0.8,0.05,0.4,null);
     c=lift(c, 1+d.lt*0.08);      // no two dabs quite the same
     _setCurE(chords[d.c] && chords[d.c]._E);
     ctx.fillStyle=css(c);
-    _thDab(ctx, d.x, d.y, d.len, d.pl*(0.62+0.2*v), d.ang, d.q, jit);
+    if(_thPM) _thnDab(ctx, d.x, d.y, d.len*1.02, d.pl*(0.66+0.2*v), d.ang, c, _thR); else _thDab(ctx, d.x, d.y, d.len, d.pl*(0.62+0.2*v), d.ang, d.q, jit);
   }
   // the Eclipse: the dark sun in the eye of the rings
   if(pick===4){ const [cx,cy]=_thCtr(P, CW, CH), r=L.p*1.2; const c0=chordCol(0);
     ctx.fillStyle=isBW ? 'rgb(28,28,30)' : css(mix(lift(c0,0.25),[12,16,48],0.6));
     ctx.beginPath(); for(let k=0;k<16;k++){ const a=k/16*6.2832, q=r*(0.96+0.08*Math.sin(k*2.3+ss)); k?ctx.lineTo(cx+Math.cos(a)*q,cy+Math.sin(a)*q):ctx.moveTo(cx+Math.cos(a)*q,cy+Math.sin(a)*q); } ctx.closePath(); ctx.fill(); }
+  if(_thPM) _pmFinish(ctx,CW,CH,'canvas',ss);
   _setCurE(0.5);
 }
 
