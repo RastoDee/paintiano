@@ -22602,7 +22602,7 @@ const _FG3={ picasso:{form:{pcfacet:.5,diamond:.3,pcpaper:.2}}, klee:{form:{rect
 //   Miró: no stars and eyes: his blobs alone, on the wire of the piece
 //   Rothko's hand: the veil without the burning glow (it turned every colour neon on the dark)
 //   Kusama's hand: her polka dots over the form instead of a glow; her order: one great body of dots (a sunflower of forms), not a wallpaper
-const _FG8={ klee:{form:{rect:.65,tri:.2,disc:.15}}, miro:{form:{miroblob:1}}, bauhaus:{form:{tri:.3,disc:.2,target:.25,rect:.25}}, pop:{form:{hgfig:.65,hgpair:.35}}, monet:{hand:'touches8'} };   // rules 8: Klee's Castle and Sun — the walls (rectangles), the roofs (triangles), now and then the sun; 'arch' is Delaunay's rainbow half-disc and painted his Rythme into every Klee
+const _FG8={ arcs:{form:{nestpoly:.6,protractor8:.4}}, klee:{form:{rect:.65,tri:.2,disc:.15}}, miro:{form:{miroblob:1}}, bauhaus:{form:{tri:.3,disc:.2,target:.25,rect:.25}}, pop:{form:{hgfig:.65,hgpair:.35}}, monet:{hand:'touches8'} };   // rules 8: Klee's Castle and Sun — the walls (rectangles), the roofs (triangles), now and then the sun; 'arch' is Delaunay's rainbow half-disc and painted his Rythme into every Klee
 const _FG7={ bauhaus:{form:{tri:.25,disc:.15,target:.25,rect:.15,arch:.2}} };   // rules 7: the Bauhaus's target among its plain forms (a form with a drawing of its own; bare circles, squares and triangles were a scatter of flat shapes)
 // rules 1–3 (what version 1.4 and the ones before it saved and shared): Klimt's form gene is the curl and the robe, as it was then — a Genesis
 // kept under those rules paints as it did (30 Nov 2026: his ornaments had replaced the robe for every rules number, old paintings too)
@@ -22610,6 +22610,9 @@ const _FG_OLD3={};   // was { gold:{form:{klcurl:.55,klrobe:.45}} } — rules 1�
 const _fgGene=(k,v3,v7,o3,v8)=>{ const g0=_FG[k]||_FG.raffel, g=(o3 && _FG_OLD3[k]) ? Object.assign({}, g0, _FG_OLD3[k]) : g0, a=(v3 && _FG3[k]) ? Object.assign({}, g, _FG3[k]) : g, b=(v7 && _FG7[k]) ? Object.assign({}, a, _FG7[k]) : a; return (v8 && _FG8[k]) ? Object.assign({}, b, _FG8[k]) : b; };
 // forms of the gene engine's own, where the mark vocabulary has none: Klimt's Tree of Life curl and his two ornaments (panel, roundel)
 const _FG_FORM={
+  // rules 8: Stella's protractor whole, as in Harran II — a half-disc of touching bands in two colours, the raw canvas showing as a thin line between them (the thin quarter-arcs with gaps read as a wifi sign)
+  protractor8:(g,s,cA,cB,R)=>{ const r0=s*1.05, n=4+(R()*2|0), mask=(cA===cB); g.beginPath(); g.moveTo(-r0,s*0.3); g.arc(0,s*0.3,r0,3.1416,0); g.closePath(); g.fill(); if(mask) return;
+    for(let q=n;q>=1;q--){ const r=r0*q/n; g.fillStyle=(q%2)?cA:cB; g.beginPath(); g.moveTo(-r,s*0.3); g.arc(0,s*0.3,r,3.1416,0); g.closePath(); g.fill(); g.strokeStyle='rgba(244,238,226,0.85)'; g.lineWidth=Math.max(0.6,s*0.018); g.beginPath(); g.arc(0,s*0.3,r,3.1416,0); g.stroke(); } },
   klcurl:(g,s,cA,cB,R)=>{ const T=2.3*6.2832, N=90, L=[], Rr=[]; for(let i=0;i<=N;i++){ const u=i/N, th=u*T, r=s*(0.08+0.92*Math.pow(u,1.15)), w=s*(0.05+0.13*u), x=Math.cos(th)*r, y=Math.sin(th)*r, nx=Math.cos(th), ny=Math.sin(th); L.push([x+nx*w/2,y+ny*w/2]); Rr.push([x-nx*w/2,y-ny*w/2]); }
     g.fillStyle=cA; g.beginPath(); L.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])); for(let i=Rr.length-1;i>=0;i--) g.lineTo(Rr[i][0],Rr[i][1]); g.closePath(); g.fill();
     g.beginPath(); g.arc(0,0,s*0.1,0,6.2832); g.fill(); g.fillStyle=cB; for(let i=6;i<N;i+=7){ const u=i/N, th=u*T, r=s*(0.08+0.92*Math.pow(u,1.15)); g.beginPath(); g.arc(Math.cos(th)*r,Math.sin(th)*r,s*(0.02+0.035*u),0,6.2832); g.fill(); } },
