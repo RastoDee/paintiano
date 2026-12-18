@@ -11700,7 +11700,61 @@ function haringPhaseDance(ctx,CW,CH,chords,lim,gc,sessionSeed,mode){
 // alternating colours pulled from chords via gc(); the wave parameters are
 // modulated by the music so louder/higher passages ripple harder. Reveals
 // progressively top-to-bottom as lim advances.
+/*RYNBEGIN*/
+// ═══════════════════════════════════════════════════════════════════════════
+// RILEY, the Paintiano set (18 Dec 2026, the quality round): 0 the Rhomboids of the 1990s (verticals cut by one diagonal,
+// a lozenge a chord) · 1 the Curves of the 2000s (slanting bands cut by arcs into leaves) · 2 the discs that fold
+// (Hesitate, Pause) · 3 the twisted ribbons (Zing, Late Morning). Flat matte paint, a handful of the piece's own tones.
+// ═══════════════════════════════════════════════════════════════════════════
+function _rynNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,kind){
+  if(!lim||!chords||!chords.length) return;
+  const ss=sessionSeed|0, isBW=mode==='bw', cn=chords.length, N=Math.max(1,Math.min(cn,lim)), reveal=N/cn, D=Math.min(CW,CH), R=_mtR(96000+kind*37,ss), sm=(x)=>x<=0?0:x>=1?1:x*x*(3-2*x);
+  const A=_kd2Analyze(chords,gc,mode), X=_hear(chords,A);
+  const pg=(c,l,s)=>{ if(isBW){ const v=255*l; return [v,v,v]; } return _bhxPigment(c,s*0.6,s,l,l,0.04,0.3,l); };
+  const lumOf=(c)=>(c[0]*0.299+c[1]*0.587+c[2]*0.114)/255;
+  // her handful of colours: the piece's five strongest tones, each one flat paint; a chord is painted in the tone of its top note
+  const top=[...Array(12).keys()].sort((a,b)=>A.pcW[b]-A.pcW[a]).slice(0,5), LV=[0.5,0.66,0.36,0.58,0.44];
+  const PAL=top.map((pc,k)=>{ const c=A.pcCol(pc,60); return pg(c,isBW?LV[k]:Math.max(0.32,Math.min(0.7,lumOf(c)*0.5+LV[k]*0.5)),0.6); });
+  const tone=(i)=>{ const e=A.ev[Math.max(0,Math.min(cn-1,i|0))]; if(!e) return PAL[0]; const pc=((Math.round(e.top)%12)+12)%12; let k=top.indexOf(pc); if(k<0){ let best=99; for(let q=0;q<top.length;q++){ const d=Math.min((pc-top[q]+12)%12,(top[q]-pc+12)%12); if(d<best){ best=d; k=q; } } } return PAL[k]; };
+  const WHITE=isBW?[240,240,236]:[242,239,230];
+  ctx.fillStyle=_pmCss(WHITE); ctx.fillRect(0,0,CW,CH);
+  const poly=(P,c)=>{ ctx.fillStyle=_pmCss(c); ctx.beginPath(); P.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])); ctx.closePath(); ctx.fill(); ctx.strokeStyle=_pmCss(c); ctx.lineWidth=0.7; ctx.stroke(); };
+  if(kind===0){
+    const nC=Math.round(6+6*X.pace), w=CW/nC, dir=X.major?-1:1, sl=dir*(0.55+0.5*X.leaps), h=w*(1.5-0.5*X.pace), nR=Math.ceil((CH+Math.abs(sl)*CW)/h)+1, tot=nC*nR, y00=sl>0?-sl*CW:0;
+    for(let r=0;r<nR;r++) for(let c=0;c<nC;c++){ const t=(r*nC+(r%2?nC-1-c:c))/tot; if(t>reveal) continue; const x0=c*w, x1=x0+w, ya=y00+r*h+sl*x0, yb=y00+r*h+sl*x1;
+      // two neighbours of one tone run together into her larger shapes; every third lozenge stays a rest of white where the piece rests
+      const i=Math.floor(t*cn), e=A.ev[i]; const col=(!e&&((r+c)%3===0))?WHITE:tone(i);
+      poly([[x0,ya],[x1,yb],[x1,yb+h],[x0,ya+h]],col); }
+  }
+  else if(kind===1){
+    const th=(X.major?-1:1)*(0.55+0.3*R()), cs=Math.cos(th), sn=Math.sin(th), nB=Math.round(7+5*X.pace), far=Math.hypot(CW,CH), b=far/nB, tot=nB, G=_kd2Phrases(A,24);
+    const map=(u,v)=>[CW/2+u*cs-v*sn, CH/2+u*sn+v*cs];
+    for(let j=0;j<nB;j++){ const v0=-far/2+j*b, t0=j/tot, t1=(j+1)/tot; if(reveal<t0) break; const nK=Math.max(3,Math.round(3+5*X.pace+2*R())), cuts=[]; let u=-far/2-b; cuts.push(u); while(u<far/2+b){ u+=b*(0.9+1.3*R()); cuts.push(u); }
+      const m=cuts.length-1; for(let k=0;k<m;k++){ const tt=t0+(t1-t0)*k/m; if(tt>reveal) break; const bl=(q)=>((j+q)%2?1:-1)*b*0.5, P=[]; for(let s=0;s<=14;s++){ const f=s/14; P.push(map(cuts[k]+bl(k)*Math.sin(Math.PI*f), v0+b*f)); } for(let s=14;s>=0;s--){ const f=s/14; P.push(map(cuts[k+1]+bl(k+1)*Math.sin(Math.PI*f), v0+b*f)); }
+        poly(P,tone(Math.floor(tt*cn))); } }
+  }
+  else if(kind===2){
+    const nC=Math.round(8+6*X.pace); let clx=A.phrases[0]||{t:0.5}; for(const q of A.phrases) if(q.vmax>clx.vmax) clx=q; const fold=0.2+0.6*clx.t;
+    // the columns narrow toward the fold: where the piece is loudest
+    const ws=[]; let s0=0; for(let c=0;c<nC;c++){ const u=(c+0.5)/nC, w=0.22+Math.min(1,Math.abs(u-fold)*2.6); ws.push(w); s0+=w; } const pitch=CW*0.94/nC*1.0, rowH=CW*0.94/s0*1.0*Math.max(...ws)*0.98, nR=Math.floor(CH*0.96/rowH), y0=(CH-nR*rowH)/2, tot=nC*nR; let x=CW*0.03;
+    const xs=ws.map(w=>{ const ww=w/s0*CW*0.94, o=[x,ww]; x+=ww; return o; });
+    for(let r=0;r<nR;r++) for(let c=0;c<nC;c++){ const t=(r*nC+c)/tot; if(t>reveal) continue; const i=Math.floor(t*cn), e=A.ev[i], [xx,ww]=xs[c]; const base=tone(i), v=e?e.v:0.3, col=_pmMix(WHITE,base,0.35+0.65*sm(v*1.2));
+      ctx.fillStyle=_pmCss(col); ctx.beginPath(); ctx.ellipse(xx+ww/2,y0+(r+0.5)*rowH,ww*0.43,rowH*0.43,0,0,6.2832); ctx.fill(); }
+  }
+  else {
+    const nS=Math.round(7+6*X.pace), w=CW/nS, G=_kd2Phrases(A,nS), zone=CH*(0.1+0.1*X.leaps);
+    let lo=1,hi=0; for(const p of G){ const v=A.reg(p.top); lo=Math.min(lo,v); hi=Math.max(hi,v); } const span=Math.max(0.05,hi-lo);
+    for(let s=0;s<nS;s++){ const p=G[Math.min(G.length-1,Math.floor(s*G.length/nS))], t0=s/nS*0.88, k=sm((reveal-t0)/0.12); if(k<=0) continue; const x0=s*w, mid=Math.floor((p.a+p.b)/2), ca=tone(mid), cb=tone(p.a+Math.floor((p.b-p.a)*0.85)), cB=(cb===ca)?PAL[(PAL.indexOf(ca)+2)%PAL.length]:cb, S3=[ca,WHITE,cB];
+      const nT=1+Math.round(1.6*X.pace+R()), tw=[]; for(let q=0;q<nT;q++) tw.push(CH*((q+0.5)/nT)+(0.5-(A.reg(p.top)-lo)/span)*CH*0.5/nT+ (R()-0.5)*CH*0.04);
+      // the place of strand m at height y: it crosses to the other side in every twist
+      const posAt=(m,y)=>{ let f=0; for(const ty of tw){ f+=sm((y-(ty-zone/2))/zone); } const a=m, bq=2-m, ph=f%2, mix=ph<=1?ph:2-ph; return a+(bq-a)*mix; };
+      const yEnd=CH*k, st=Math.max(24,Math.round(CH/10));
+      for(const m of [1,0,2]){ const L=[], Rr=[]; for(let q=0;q<=st;q++){ const y=yEnd*q/st, pp=posAt(m,y), xa=x0+w*pp/3; L.push([xa,y]); Rr.push([xa+w/3,y]); } poly(L.concat(Rr.reverse()),S3[m]); } }
+  }
+  _pmFinish(ctx,CW,CH,'canvas',ss);
+}
 function drawWaveOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
+  /*RYNHOOK*/ { let _q=null; try{ _q=new URLSearchParams(location.search); }catch(_){} if(_q&&_q.get('rn')!=null){ _rynNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,+_q.get('rn')); return; } if(_q&&_q.get('rm')&&!drawWaveOverlay._in){ drawWaveOverlay._in=1; try{ const gm=(m,v)=>{ const c=gc(m,v); return mode==='bw'?c:_bhxPigment(c,0.3,0.68,0.3,0.74,0.04,0.3); }; drawWaveOverlay(ctx,CW,CH,chords,lim,gm,sessionSeed,mode,phaseIndex); } finally { drawWaveOverlay._in=0; } _pmFinish(ctx,CW,CH,'canvas',sessionSeed|0); return; } }
   if(!lim || !chords || !chords.length) return;
   const ss = sessionSeed | 0;
   const cn = chords.length;
