@@ -124,6 +124,13 @@ each agreed with him; from the painters' originals, our own Paintiano versions, 
   Spheres, 5 Infinity Dots, 6 Pumpkin, 7 Flowers That Bloom, 8 Life (tentacles), 9 Tulips (`_kunNew` kinds 1–3). Free
   0, 1, 2. The Dot field retired (one colour on every piece). Her flowers are few, big, flat and dotted: a field of small
   flowers on a dark ground read as Klimt's meadow to him. The Obliteration Room was not taken (kind 0, code kept).
+- Alma Thomas (18 Dec 2026, the second thread, working from the end of the list): 0 Listens (her Sonata), 1 Resurrection,
+  2 Concerto, 3 Starry Night, 4 Snoopy, 5 Eclipse, 6 Red Azaleas (order unchanged, so old addresses hold), 7 Air View of a
+  Spring Nursery, 8 Snow Reflections on Pond, 9 her watercolours (`_thnNew` kinds 0, 3, 5). Free 0, 1, 2. Every dab is now
+  painted with the brush (`_thnDab`: pooled rim, hairs, a dry end, primed canvas and pencil lines between), colours muted
+  pigments, no neon. Not taken (code kept): Hydrangeas ("pompoms"), White Dogwood (blotchy white), Music Series (he:
+  "like Mitchell"). His remark: soft bleeding blots read as Sam Francis, so the watercolour keeps clear brush marks in rows.
+  Fusion genes of slots 7–9 not written yet (they borrow 0–2) until the fusion round.
 - **His rule (18 Dec 2026): a picture grows with the piece, never painted at once.** As the piece flows, the painting
   is painted. Check every new picture at 15, 40, 70 and 100 % (`window.__pfFull(S, lim)` with the poster tool).
 

@@ -17641,11 +17641,11 @@ function _thListen(ctx,CW,CH,chords,lim,gc,sessionSeed,mode){
       const fill=0.5+0.42*f, dw=cw*fill*(0.92+0.16*r()), dh=Math.max(2,h*(0.55+0.35*f)), dx=x0+(cw-dw)/2+(r()-0.5)*cw*0.08, dy=y+(h-dh)/2;
       const col=acc?climax:mix(home,paint(_picChord(chords,i,gc,isBW).rgb,0.5),0.12);
       // a hand-cut dab: four corners each a little off
-      if(globalThis.__TH_PM){ _thnDab(ctx,dx+dw/2,dy+dh/2,dh,dw,Math.PI/2,col,r); y+=h; continue; }
+      if(true){ _thnDab(ctx,dx+dw/2,dy+dh/2,dh,dw,Math.PI/2,col,r); y+=h; continue; }
       const j1=()=>(r()-0.5)*cw*0.12; ctx.fillStyle=css(col); ctx.beginPath(); ctx.moveTo(dx+j1(),dy+j1()); ctx.lineTo(dx+dw+j1(),dy+j1()); ctx.lineTo(dx+dw+j1(),dy+dh+j1()); ctx.lineTo(dx+j1(),dy+dh+j1()); ctx.closePath(); ctx.fill();
       y+=h; } }
   try{ globalThis.__TH_LISTEN={v:'sonata',cols:nCol}; }catch(_){}
-  if(globalThis.__TH_PM) _pmFinish(ctx,CW,CH,'canvas',ss);
+  _pmFinish(ctx,CW,CH,'canvas',ss);
   _setCurE(0.5);
 }
 // ═══════════════════════════════════════════════════════════════════════════
@@ -17794,21 +17794,22 @@ function _thnNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,kind){
         _pmBrush(ctx,_pmCurve(x-Math.cos(a2)*L/2,y-Math.sin(a2)*L/2,x+Math.cos(a2)*L/2,y+Math.sin(a2)*L/2,L*0.25,R,16),w,c,R,0.9); } }
     _pmFinish(ctx,CW,CH,'canvas',ss);
   }
-  else { // ── ATMOSPHERIC EFFECTS (her watercolours): soft dabs of watercolour in loose rows, bleeding into each other on paper
-    _thnGround(ctx,CW,CH,ss,isBW,[246,243,236]); const nr=Math.round(16+8*X.pace), rh=CH/nr, per=Math.max(1,Math.ceil(cn/nr)), nPer=Math.max(7,Math.min(14,per)), cw=CW/nPer;
-    for(let r=0;r<nr;r++){ for(let k=0;k<nPer;k++){ const i=Math.min(cn-1,r*per+Math.floor(k*per/nPer)); if(i>=N) break; const c=col(i), l=loud(i), x=(k+0.5)*cw+(R()-0.5)*cw*0.3, y=(r+0.5)*rh+(R()-0.5)*rh*0.3;
-      _pmWash(ctx,_pmBlob(x,y,Math.min(cw,rh)*(0.46+0.16*l),R,2,0.3,1.3,0.85),c,R,0.6,D*0.004,0.25,ss+i); } }
+  else { // ── ATMOSPHERIC EFFECTS (her watercolours): her dab in watercolour, a clear brush mark with pigment at its edge, in rows on paper
+    _thnGround(ctx,CW,CH,ss,isBW,[246,243,236]); const nr=Math.round(18+8*X.pace), rh=CH/nr, per=Math.max(1,Math.ceil(cn/nr)), nPer=Math.max(6,Math.min(9,per)), cw=CW/nPer;
+    for(let r=0;r<nr;r++){ for(let k=0;k<nPer;k++){ const i=Math.min(cn-1,r*per+Math.floor(k*per/nPer)); if(i>=N) break; const c=col(i), l=loud(i), x=(k+0.5)*cw+(R()-0.5)*cw*0.08, y=(r+0.5)*rh+(R()-0.5)*rh*0.08;
+      const hw=cw*(0.4+0.1*l), hh=rh*(0.3+0.08*l), t=(R()-0.5)*0.14, T=(u,v)=>[x+u*Math.cos(t)-v*Math.sin(t), y+u*Math.sin(t)+v*Math.cos(t)];
+      _pmWash(ctx,[T(-hw*0.86,-hh),T(-hw*0.3,-hh*1.08),T(hw*0.4,-hh*0.98),T(hw*0.82,-hh*0.8),T(hw*1.05,-hh*0.1),T(hw*0.86,hh*0.7),T(hw*0.35,hh*1.02),T(-hw*0.4,hh*1.06),T(-hw*0.88,hh*0.85),T(-hw*1.04,0)],c,R,0.72,D*0.007,0.26,ss+i); } }
     _pmFinish(ctx,CW,CH,'paper',ss);
   }
   _setCurE(0.5);
 }
 function drawThomasOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
   if(!lim || !chords || !chords.length) return;
-  const _tnq=(typeof location!=='undefined')?new URLSearchParams(location.search).get('tn'):null; if(_tnq!=null){ _thnNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,+_tnq); return; }
-  const _thPM=(typeof location!=='undefined')&&new URLSearchParams(location.search).get('tm')==='1'; globalThis.__TH_PM=_thPM; const _thR=_mtR(94000,sessionSeed|0);
-  // VARIANT: 0 What she heard (_thListen: her Sonata, one colour over the others; the first, a chooser of her paths, retired as _thListenOld, code kept) · 1 Resurrection · 2 Concerto · 3 Starry Night · 4 Snoopy · 5 Eclipse · 6 Red Azaleas. Free: 0 and 1.
-  const _pn=_capN(7); const pick0=((phaseIndex|0)%_pn+_pn)%_pn;
+  const _thPM=true, _thR=_mtR(94000,sessionSeed|0);   // (18 Dec 2026) every dab painted with the brush (_thnDab), the old cut tile (_thDab) kept in the code
+  // VARIANT: 0 What she heard (_thListen: her Sonata, one colour over the others; the first, a chooser of her paths, retired as _thListenOld, code kept) · 1 Resurrection · 2 Concerto · 3 Starry Night · 4 Snoopy · 5 Eclipse · 6 Red Azaleas · 7 Air View of a Spring Nursery · 8 Snow Reflections on Pond · 9 her watercolours (_thnNew kinds 0, 3, 5; its kinds 1 Hydrangeas, 2 White Dogwood, 4 Music Series not taken, code kept). Free: 0, 1 and 2.
+  const _pn=_capN(10); const pick0=((phaseIndex|0)%_pn+_pn)%_pn;
   if(pick0===0){ _thListen(ctx,CW,CH,chords,lim,gc,sessionSeed,mode); return; }
+  if(pick0>=7){ _thnNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,[0,3,5][pick0-7]); return; }
   const pick=pick0-1;
   const isBW=mode==='bw', cn=chords.length, ss=sessionSeed|0;
   const L=_thLayout(CW, CH, chords, ss, pick), P=L.P;
@@ -23342,7 +23343,7 @@ const ARTIST_VARIANTS = {
 // the artist's genes for a given variant (phase) — base + that variant's overrides
 // how many variants each engine really has (its own _capN) — the fusion must
 // land on the SAME variant the solo painting is showing for this phaseIndex
-const ARTIST_VARIANT_N = {raffel:7,picasso:8,matisse:10,pollock:8,bloom:8,kusama:10,miro:10,mondrian:8,bauhaus:8,kandinsky:8,gold:7,rothko:10,bulge:8,wave:8,spiral:8,arcs:8,pop:8,mitchell:7,monet:7,hokusai:8,lichtenstein:7,klee:10,delaunay:10,thomas:7,mosaic:1,notes:1};
+const ARTIST_VARIANT_N = {raffel:7,picasso:8,matisse:10,pollock:8,bloom:8,kusama:10,miro:10,mondrian:8,bauhaus:8,kandinsky:8,gold:7,rothko:10,bulge:8,wave:8,spiral:8,arcs:8,pop:8,mitchell:7,monet:7,hokusai:8,lichtenstein:7,klee:10,delaunay:10,thomas:10,mosaic:1,notes:1};
 function _dnaOf(k, ph, rv){ const b=ARTIST_DNA[k]; const V=ARTIST_VARIANTS[k]; if(!b||!V||!V.length) return b; const n=Math.min(V.length, ARTIST_VARIANT_N[k]||V.length); const ix=((ph|0)%n+n)%n, v=V[ix]; const o=Object.assign({}, b, v);
   if((rv|0)>=3){ const p=ARTIST_VARIANTS_R3[k]; if(p && p[ix]) Object.assign(o, p[ix]); }   // rules 3: the genes it lends a crossing now (see RULES 3)
   return o; }
