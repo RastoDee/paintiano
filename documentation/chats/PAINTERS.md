@@ -279,3 +279,16 @@ Changed only where a gene was weak (audit of 55 pairs):
 - The Improvisation stays soft (his choice over a hard-edged rework): it got the trace of a brush inside its masses, the canvas, and room to use the whole height.
 - Murnau: the village round a tower under the mountain is his; the fields take the piece's colours stretch by stretch and the mountain is as high as the piece climbs. Dominant Curve: the curve, the circles above and the steps below are his; the curve takes the piece's colours as it goes and is wide where the piece is loud.
 - Tried and not taken: a hard-edged Improvisation, Composition VII, Succession (signs on stems read as childish). Thirty (1937) was not built: it is black and white and would be the same for every piece.
+
+## Klimt: ten pictures (18 Dec 2026)
+
+- Order: 0 What he heard · 1 The ornament dress · 2 The golden vine · 3 The golden rain · 4 The Kiss · 5 Tree of Life · 6 Farm Garden — the seven he had, in their slots — · 7 On the Attersee (1900) · 8 Apple Tree I (1912) · 9 Water Serpents (1904–07, without the figures). The three new ones are `_kmnNew`, his pictures without the gold ground.
+- Attersee is a version, not a copy (the owner's word after he sent the original): his are the still pearl surface in mist and the sparse flat wavelets; ours are the far shore (its skyline is the opening's melody, the horizon as high as the piece lies, the side by its first note) and the colours, one per stretch of the piece. A loud green is pulled to his lake green.
+- Brush marks are never ellipses ("pills") and never long stripes; a new picture must not read as Monet or Mitchell. Three attempts at the lake from memory missed: get the original before coding a picture after one specific work.
+- `_KM_MUTE`: in What he heard, the ornament dress and The Kiss the rings and inlays take the piece's colours as enamel pigment, not neon.
+- What he heard: the gold leaf is laid before the ribbon that lies on it. Before, a column of leaf laid after its ribbon had begun painted the ribbon over, and Silent Night lost its left third.
+- Retired earlier and not offered again: Birch Forest, Mosaic Field.
+
+## Bauhaus, What it heard (18 Dec 2026)
+
+- A filled form that would lie on the great form in the great form's own colour is drawn as an outline: on Silent Night red squares ran together with the great red square into one shapeless block.

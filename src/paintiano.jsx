@@ -12817,7 +12817,7 @@ function _ornIdx(chords, i, n, cn){ return (chords && chords[0] && chords[0].rec
 // === KMNEW BEGIN ===
 let _KM_MUTE=0;
 // KLIMT, THREE WITHOUT THE GOLD GROUND (the quality round, 18 Dec 2026):
-// 0 On the Attersee (1900): a still pearl-grey lake under mist with sparse flat wavelets, the dark island in the far corner.
+// 0 On the Attersee (1900): a still pearl-grey lake under mist with sparse flat wavelets; the far shore is ours, drawn by the piece (a version, not a copy).
 //   His wavelets are turquoise; ours take each passage's colour, far (the start) to near (the end).
 // 1 Apple Tree I (1912): the crown fills the square of the canvas, leaf by leaf; the apples are the piece's accents.
 // 2 Water Serpents (1904–07) without the figures: long bodies of scales drifting through dark water, gold hair between them.
@@ -12949,9 +12949,11 @@ function drawGoldOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseI
   //  abstract spiral field is the strongest decorative contrast.
   {
     // VARIANT: 0 What he heard (_kmListen, generative) · 1 The ornament dress (Nov 2026, was the Ornament grid; the grid code below stays, unused) · 2 The golden vine (Nov 2026, was the Spiral Field) · 3 The golden rain (Nov 2026: Danaë without her figure) · 4 The Kiss (Nov 2026: his low notes, her high notes on one mantle) · 5 Tree of Life (Nov 2026: gold bands, chord inlays, the frieze's mosaic) · 6 Farm Garden (Nov 2026: the bed a carpet of blooms, painted sunflowers; the Mosaic Field and the Birch Forest retired). Free: 0 and 1.
-    if(typeof location!=='undefined'){ const m=/[?&]kn=(\d)/.exec(location.search); if(m){ _kmnNew(ctx,CW,CH,chords,lim,gc,ss,mode,+m[1]); return; } }   /*KNHOOK*/
-    const _pn=_capN(7); const _gpick=((phaseIndex|0)%_pn+_pn)%_pn;
-    _KM_MUTE=(typeof location!=='undefined'&&/[?&]km=1/.test(location.search)&&(_gpick===0||_gpick===1||_gpick===4))?1:0;   /*KNHOOK*/
+    // 7 Attersee · 8 Apple Tree · 9 Water Serpents (_kmnNew, 18 Dec 2026): the three without the gold ground. In 0, 1 and 4 the rings and
+    // inlays take the piece's colours as enamel pigment, not neon (_KM_MUTE).
+    const _pn=_capN(10); const _gpick=((phaseIndex|0)%_pn+_pn)%_pn;
+    if(_gpick>=7){ _kmnNew(ctx,CW,CH,chords,lim,gc,ss,mode,_gpick-7); return; }
+    _KM_MUTE=(_gpick===0||_gpick===1||_gpick===4)?1:0;
     if(_gpick===0){ try{ _kmListen(ctx,CW,CH,chords,lim,gc,ss,mode); } finally { _KM_MUTE=0; } return; }
     if(_gpick===1){ try{ klimtPhasePatchwork(ctx,CW,CH,chords,lim,gc,ss,mode); } finally { _KM_MUTE=0; } return; }
     if(_gpick===2){ klimtPhaseSpiralField(ctx,CW,CH,chords,lim,gc,ss,mode); return; }
@@ -24145,7 +24147,7 @@ const ARTIST_VARIANTS = {
     {ground:'#2c3458',mark:{panel:.5,field:.3,tri:.2},size:[.12,.4],layout:{stack:1},density:.6,outline:0,lines:0},   // Murnau (1909): a village and a mountain built of colour patches
     {ground:'#d6c69c',mark:{arc:.5,disc:.3,panel:.2},size:[.06,.4],layout:{radial:.7,scatter:.3},density:.35,outline:.6,lines:.3},   // Dominant Curve (1936)
   ],
-  gold: [   // slot order = solo variants: What he heard, the ornament dress, the golden vine, the golden rain, the Kiss, Tree of Life, Farm Garden
+  gold: [   // slot order = solo variants: What he heard, the ornament dress, the golden vine, the golden rain, the Kiss, Tree of Life, Farm Garden, Attersee, Apple Tree, Water Serpents
     {ground:'#b8913a',mark:{tile:.35,goldspiral:.25,target:.2,eye:.2},size:[.03,.1],layout:{flow:.5,field:.5},density:.6,tone:'gold'},   // What he heard: gold mosaic, dark ribbons, spirals and eyes
     {ground:'#3a2a14',mark:{panel:.3,goldspiral:.3,target:.2,dot:.2},size:[.03,.1],layout:{grid:1},density:.7,tone:'gold'},   // the ornament dress: gold panels of spirals, dots and targets
     {ground:'#b8913a',mark:{goldspiral:.55,stem:.25,tile:.2},size:[.04,.14],layout:{flow:.6,field:.4},density:.4,lines:.5,tone:'gold'},   // the golden vine: a vine of spirals over the gold
@@ -24153,6 +24155,9 @@ const ARTIST_VARIANTS = {
     {ground:'#5a4826',mark:{rect:.35,target:.3,arch:.2,goldspiral:.15},size:[.02,.07],layout:{field:.6,scatter:.4},density:.8,tone:'gold'},   // The Kiss: one mantle, his rectangles, her circles
     {ground:'#efe2bc',mark:{goldspiral:.6,eye:.25,tri:.15},size:[.04,.12],layout:{radial:.5,scatter:.5},density:.4,tone:'gold'},    // Tree of Life
     {ground:'#2c4628',mark:{dot:.5,petal:.3,disc:.2},size:[.02,.06],layout:{field:1},density:1},   // Farm Garden: a carpet of blooms, sunflowers
+    {ground:'#c4c8cc',mark:{brush:.6,wavyline:.4},size:[.02,.06],alpha:.85,layout:{field:1},density:.5},   // Attersee: a still pearl lake, sparse flat wavelets
+    {ground:'#33502c',mark:{dot:.5,disc:.3,brush:.2},size:[.015,.05],layout:{field:1},density:1},   // Apple Tree: a crown of leaf touches, apples among them
+    {ground:'#1e2c34',mark:{wavyline:.5,goldspiral:.3,ring:.2},size:[.04,.14],layout:{flow:1},density:.5,lines:.5,tone:'gold'},   // Water Serpents: long scaled bands edged in gold, dark water
   ],
   rothko: [   // slot order = solo variants: Chapel (What he heard), No. 61, No. 14, Orange and Yellow, White Center, Four Darks in Red, Seagram, Multiform, on paper, No. 10
     {ground:'#2a1c22',mark:{field:.65,rect:.35},size:[.3,.6],edge:.6,alpha:.85,layout:{stack:.5,grid:.5},density:.3,tone:'dark'},   // What he heard: the Chapel, one dark field and the black form the piece lays in it
@@ -24291,7 +24296,7 @@ const ARTIST_VARIANTS = {
 // the artist's genes for a given variant (phase) — base + that variant's overrides
 // how many variants each engine really has (its own _capN) — the fusion must
 // land on the SAME variant the solo painting is showing for this phaseIndex
-const ARTIST_VARIANT_N = {raffel:7,picasso:10,matisse:10,pollock:10,bloom:10,kusama:10,miro:10,mondrian:10,bauhaus:10,kandinsky:10,gold:7,rothko:10,bulge:8,wave:8,spiral:8,arcs:10,pop:10,mitchell:10,monet:10,hokusai:10,lichtenstein:10,klee:10,delaunay:10,thomas:10,mosaic:1,notes:1};
+const ARTIST_VARIANT_N = {raffel:7,picasso:10,matisse:10,pollock:10,bloom:10,kusama:10,miro:10,mondrian:10,bauhaus:10,kandinsky:10,gold:10,rothko:10,bulge:8,wave:8,spiral:8,arcs:10,pop:10,mitchell:10,monet:10,hokusai:10,lichtenstein:10,klee:10,delaunay:10,thomas:10,mosaic:1,notes:1};
 function _dnaOf(k, ph, rv){ const b=ARTIST_DNA[k]; const V=ARTIST_VARIANTS[k]; if(!b||!V||!V.length) return b; const n=Math.min(V.length, ARTIST_VARIANT_N[k]||V.length); const ix=((ph|0)%n+n)%n, v=V[ix]; const o=Object.assign({}, b, v);
   if((rv|0)>=3){ const p=ARTIST_VARIANTS_R3[k]; if(p && p[ix]) Object.assign(o, p[ix]); }   // rules 3: the genes it lends a crossing now (see RULES 3)
   return o; }
@@ -27284,14 +27289,17 @@ function _bhListen(ctx,CW,CH,chords,lim,gc,ss,mode){
   try{ globalThis.__BH_LISTEN={great,black,pace,loud,regular,leaps,poly,major,tens,trend,reg,dens}; }catch(_){}
   ctx.fillStyle=_bhCss(black?_BH_BLK:_BH_WHT); ctx.fillRect(0,0,CW,CH); const INK=black?_BH_WHT:_BH_BLK;
   const items=[]; const push=(t,draw)=>items.push({t,draw});
+  // a filled form that would lie on the great form in the great form's own colour is drawn as an outline instead: red squares on the great red
+  // square ran together into one shapeless block (Silent Night, Dec 2026)
+  const laid=[]; const onOwn=(x,y,s,col)=>laid.some(q=>q[3][0]===col[0]&&q[3][1]===col[1]&&q[3][2]===col[2]&&Math.abs(q[0]-x)<(q[2]+s)*0.5&&Math.abs(q[1]-y)<(q[2]+s)*0.5);
   // the rules
   if(regular>0.7){ const nR=2+Math.round(regular*2); for(let k=0;k<nR;k++){ const y=CH*(0.1+0.8*(k+0.5)/nR); push(0.02+k*0.01,()=>{ ctx.fillStyle=_bhCss(INK); ctx.fillRect(CW*0.06,y,CW*0.88,Math.max(2,D*0.006)); }); } }
   if(trend>0.55){ push(0.05,()=>{ ctx.save(); ctx.translate(CW/2,CH/2); ctx.rotate(-0.78); ctx.fillStyle=_bhCss(INK); ctx.fillRect(-D*0.7,-D*0.006,D*1.4,D*0.012); ctx.restore(); }); }
   // the great form, where the climax falls
-  { const col=great==='tri'?_BH_PRIM[1]:great==='circle'?_BH_PRIM[2]:_BH_PRIM[0]; const s=D*(0.32+0.3*loud); const x=CW*(0.3+0.4*c.t), y=CH*(0.3+0.4*(1-A.reg(c.top))); push(c.t0,()=>_bhForm(ctx,great,x,y,s,isBW?[170,170,170]:col,great==='tri'&&trend<0.45?Math.PI:0)); }
+  { const col=great==='tri'?_BH_PRIM[1]:great==='circle'?_BH_PRIM[2]:_BH_PRIM[0]; const s=D*(0.32+0.3*loud); const x=CW*(0.3+0.4*c.t), y=CH*(0.3+0.4*(1-A.reg(c.top))); laid.push([x,y,s,isBW?[170,170,170]:col]); push(c.t0,()=>_bhForm(ctx,great,x,y,s,isBW?[170,170,170]:col,great==='tri'&&trend<0.45?Math.PI:0)); }
   // a form per passage
-  const G=_kd2Phrases(A,Math.min(Math.round(8+22*dens),Math.max(4,Math.round(A.phrases.length/(3-1.4*dens))))); G.forEach((g,k)=>{   /* a dense piece: more Bauhaus forms, not more dots */ if(g===c) return; const rgb=_picChord(chords,Math.min(cn-1,Math.floor(g.t*cn)),gc,isBW).rgb; const kind=_bhFormOf(rgb); const col=_bhSnap(rgb,isBW); const s=D*(0.05+0.12*g.v); const x=CW*(0.1+0.8*g.t)+(r()-.5)*CW*0.08, y=CH*(0.1+0.8*((1-A.reg(g.top))*0.4+((k*0.618+0.2)%1)*0.6)); const outline=g.v<0.45;
-    push(g.t0,()=>{ if(outline){ ctx.strokeStyle=_bhCss(INK); ctx.lineWidth=Math.max(1.5,D*0.004); ctx.beginPath(); if(kind==='circle') ctx.arc(x,y,s/2,0,6.2832); else if(kind==='tri'){ ctx.moveTo(x,y-s*0.58); ctx.lineTo(x+s*0.5,y+s*0.29); ctx.lineTo(x-s*0.5,y+s*0.29); ctx.closePath(); } else ctx.rect(x-s/2,y-s/2,s,s); ctx.stroke(); } else _bhForm(ctx,kind,x,y,s,col,kind==='tri'&&r()<0.3?Math.PI:0); }); });
+  const G=_kd2Phrases(A,Math.min(Math.round(8+22*dens),Math.max(4,Math.round(A.phrases.length/(3-1.4*dens))))); G.forEach((g,k)=>{   /* a dense piece: more Bauhaus forms, not more dots */ if(g===c) return; const rgb=_picChord(chords,Math.min(cn-1,Math.floor(g.t*cn)),gc,isBW).rgb; const kind=_bhFormOf(rgb); const col=_bhSnap(rgb,isBW); const s=D*(0.05+0.12*g.v); const x=CW*(0.1+0.8*g.t)+(r()-.5)*CW*0.08, y=CH*(0.1+0.8*((1-A.reg(g.top))*0.4+((k*0.618+0.2)%1)*0.6)); const own=g.v>=0.45 && onOwn(x,y,s,col), outline=g.v<0.45 || own;
+    push(g.t0,()=>{ if(outline){ if(own&&kind==='tri') r();   /* keeps the dice of the forms after it */ ctx.strokeStyle=_bhCss(INK); ctx.lineWidth=Math.max(1.5,D*0.004); ctx.beginPath(); if(kind==='circle') ctx.arc(x,y,s/2,0,6.2832); else if(kind==='tri'){ ctx.moveTo(x,y-s*0.58); ctx.lineTo(x+s*0.5,y+s*0.29); ctx.lineTo(x-s*0.5,y+s*0.29); ctx.closePath(); } else ctx.rect(x-s/2,y-s/2,s,s); ctx.stroke(); } else _bhForm(ctx,kind,x,y,s,col,kind==='tri'&&r()<0.3?Math.PI:0); }); });
   // the accents as small black discs
   const E=_kd2Events(A,Math.round((6+dens*8)*_dW(dens))).filter(e=>e.acc).slice(0,8); E.forEach(e=>{ const x=CW*(0.08+0.84*e.t), y=CH*(0.08+0.84*r()); push(e.t,()=>{ ctx.fillStyle=_bhCss(INK); ctx.beginPath(); ctx.arc(x,y,D*(0.008+0.012*e.v),0,6.2832); ctx.fill(); }); });
   items.sort((a,b)=>a.t-b.t); const vis=Math.ceil(items.length*reveal); for(let i=0;i<vis;i++) items[i].draw();
