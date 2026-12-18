@@ -116,6 +116,8 @@ each agreed with him; from the painters' originals, our own Paintiano versions, 
   melody), 5 Harmony in Red, 6 the frames (tone mosaic), 7 Goldfish, 8 Vence, 9 La Gerbe (`_mtnNew` for 3, 4, 5, 7: the
   key gives the ground, every shape the chord sounding). Retired (code kept): the Snail, the Great Seaweed, Ivy in Flower,
   Blue Nude and the Dance (his figures "gymnastics", "golems").
+- **His rule (18 Dec 2026): a picture grows with the piece, never painted at once.** As the piece flows, the painting
+  is painted. Check every new picture at 15, 40, 70 and 100 % (`window.__pfFull(S, lim)` with the poster tool).
 
 **Single painters**
 - Pollock: variant 1 (Classic drip) never changes in structure or density. His strength is being dense and colourful; no more
