@@ -1,0 +1,12 @@
+{
+  "name": "paintiano-tests",
+  "private": true,
+  "type": "module",
+  "description": "Automatic checks of the built app. Kept apart from the app's own package.json so the app's install and the Vercel build stay untouched.",
+  "scripts": {
+    "smoke": "node smoke.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.49.1"
+  }
+}

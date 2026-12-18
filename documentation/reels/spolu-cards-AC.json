@@ -1,0 +1,10 @@
+[{"id":"A1","a":"Mia. Tokyo.","b":"She picks Delaunay.","p":"inspired by <b>Robert Delaunay</b>"},
+{"id":"A2","a":"Kenji. Lisbon.","b":"He adds Miró.","sc":"A2","p":"inspired by <b>Delaunay × Miró</b>"},
+{"id":"A3","a":"Lola. New York.","b":"She adds Mitchell.","sc":"A3","p":"inspired by <b>Delaunay × Miró × Joan Mitchell</b>"},
+{"id":"A4","a":"Sam. Cape Town.","b":"He adds Klimt.","sc":"A4","p":"inspired by <b>Delaunay × Miró × Mitchell × Klimt</b>"},
+{"id":"A5","a":"Four cities.","b":"One painting.","p":"inspired by <b>Delaunay × Miró × Mitchell × Klimt</b>"},
+{"id":"AE","end":"Who gets your link? 👇","e1":"Send a painting.","e2":"Get it back new."},
+{"id":"C2","a":"Kenji opens it.","b":"Adds Kusama.","sc":"C2","p":"inspired by <b>Monet × Kusama</b>"},
+{"id":"C3","a":"Round 3.","b":"I add Kandinsky.","sc":"C3","p":"inspired by <b>Monet × Kusama × Kandinsky</b>"},
+{"id":"C4","a":"Round 4.","b":"Lichtenstein joins.","sc":"C4","p":"inspired by <b>Monet × Kusama × Kandinsky × Lichtenstein</b>"},
+{"id":"CE","end":"Send it to your person 👇","e1":"One link.","e2":"No account."}]

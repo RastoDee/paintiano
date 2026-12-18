@@ -1,0 +1,7 @@
+[{"id":"B1","a":"Mia picked","b":"Alma Thomas.","p":"inspired by <b>Alma Thomas</b>"},
+{"id":"B2","a":"Kenji added","b":"Picasso.","sc":"B2","p":"inspired by <b>Alma Thomas × Picasso</b>"},
+{"id":"B3","a":"Mia took","b":"Picasso out.","sc":"B3a","tap":2,"p":"inspired by <b>Alma Thomas × Picasso</b>"},
+{"id":"B4","a":"And put in","b":"Bridget Riley.","sc":"B3b","p":"inspired by <b>Alma Thomas × Bridget Riley</b>"},
+{"id":"B5","a":"Kenji put him back.","b":"Plus Kusama.","sc":"B4","p":"inspired by <b>Thomas × Riley × Picasso × Kusama</b>"},
+{"id":"B6","a":"Round 9.","b":"Still not done."},
+{"id":"BE","end":"Who would you paint with? 👇","e1":"Paint it","e2":"with a friend."}]

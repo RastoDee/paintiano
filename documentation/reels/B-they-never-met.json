@@ -1,0 +1,7 @@
+{"segs":[
+ {"kind":"build","src":"b1","dur":4.2,"card":"B1"},
+ {"kind":"build","src":"b2","dur":4.2,"card":"B2"},
+ {"kind":"duo","src":["b1","b2"],"dur":3.4,"card":"B3"},
+ {"kind":"build","src":"b3","bdur":1.5,"dur":8.2,"card":"B4"},
+ {"kind":"end","dur":3.2,"card":"BE"}],
+"audio":[{"file":"aud/promenade.wav","at":0,"len":22.2,"fout":1.2}]}

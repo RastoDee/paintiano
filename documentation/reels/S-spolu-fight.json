@@ -1,0 +1,10 @@
+{"segs":[
+ {"kind":"build","src":"b1","dur":3.0,"bdur":1.6,"zm":0.12,"card":"B1"},
+ {"kind":"build","src":"b2","dur":3.6,"bdur":1.6,"zm":0.22,"fx":0.4,"fy":0.3,"card":"B2"},
+ {"kind":"still","src":"b2","dur":1.7,"zm":0.05,"card":"B3"},
+ {"kind":"build","src":"b3","dur":3.2,"bdur":1.4,"zm":0.22,"fx":0.5,"fy":0.28,"card":"B4"},
+ {"kind":"build","src":"b4","dur":4.0,"bdur":1.8,"zm":0.25,"fx":0.75,"fy":0.35,"card":"B5"},
+ {"kind":"still","src":"b4","dur":2.2,"zm":0.1,"fx":0.6,"fy":0.6,"card":"B6"},
+ {"kind":"end","dur":3.0,"card":"BE"}],
+"tr":["circleopen","fade","wipeleft","circleopen","fade","fade"],
+"audio":[{"file":"aud/toccata.wav","at":0,"len":19.2,"fout":1.2}]}
