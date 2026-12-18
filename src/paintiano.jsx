@@ -10261,8 +10261,220 @@ function _klListenOld(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,world){
   list.sort((a,b)=>(a.t-b.t)||(a.id-b.id)); const n=Math.ceil(list.length*Math.max(0,Math.min(1,reveal))); for(let i=0;i<n;i++){ const f=list[i]; const r=_seedRnd(5300+f.id,ss,0,0); r(); f.draw(ctx,r); }
   _setCurE(0.5);
 }
+// === KLNEW BEGIN ===
+// ═══════════════════════════════════════════════════════════════════════════
+// PAINTIANO MATERIAL (18 Dec 2026) — the hand and the surface a real painting has, shared by the painters:
+// pigment grain, the cloudy unevenness of a wash, a watercolour edge, dry-brush scumble. Every painter that uses it
+// stays deterministic (its own small generator, never the shared _rnd).
+// ═══════════════════════════════════════════════════════════════════════════
+function _pmR(s){ let a=(s>>>0)||1; return ()=>{ a=(a+0x6D2B79F5)>>>0; let t=a; t=Math.imul(t^(t>>>15),t|1); t^=t+Math.imul(t^(t>>>7),t|61); return ((t^(t>>>14))>>>0)/4294967296; }; }
+const _PM_NZ={};
+function _pmCan(w,h){ const c=(typeof document!=='undefined')?document.createElement('canvas'):new OffscreenCanvas(w,h); c.width=w; c.height=h; return c; }
+function _pmNoise(n,seed){ const k=n+':'+seed; if(_PM_NZ[k]) return _PM_NZ[k]; const c=_pmCan(n,n), x=c.getContext('2d'), d=x.createImageData(n,n), R=_pmR(seed*7919+n*31+1);
+  for(let i=0;i<n*n;i++){ const v=(R()*0.6+R()*0.4)*255|0; d.data[i*4]=d.data[i*4+1]=d.data[i*4+2]=v; d.data[i*4+3]=255; } x.putImageData(d,0,0); _PM_NZ[k]=c; return c; }
+const _pmCss=(c,a)=>`rgba(${Math.max(0,Math.min(255,c[0]))|0},${Math.max(0,Math.min(255,c[1]))|0},${Math.max(0,Math.min(255,c[2]))|0},${a==null?1:a})`;
+const _pmMix=(a,b,t)=>[a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t, a[2]+(b[2]-a[2])*t];
+// fine pigment grain over a region (overlay of seeded noise; 128 grey = no change)
+function _pmGrain(ctx,x,y,w,h,amt,seed){ if(amt<=0) return; ctx.save(); ctx.globalCompositeOperation='overlay'; ctx.globalAlpha=amt; const p=ctx.createPattern(_pmNoise(128,seed|0),'repeat'); ctx.fillStyle=p; ctx.fillRect(x,y,w,h); ctx.restore(); }
+// the cloudy unevenness of a wash: low-frequency noise stretched over the region
+function _pmMottle(ctx,x,y,w,h,amt,seed,cells){ if(amt<=0) return; ctx.save(); ctx.globalCompositeOperation='soft-light'; ctx.globalAlpha=amt; ctx.imageSmoothingEnabled=true; try{ ctx.imageSmoothingQuality='high'; }catch(_){}
+  const n=cells||16, nz=_pmNoise(n,(seed|0)+n); ctx.drawImage(nz,0,0,n,n,x-w*0.05,y-h*0.05,w*1.1,h*1.1); ctx.restore(); }
+// a path from points, every vertex a little off (the hand), corners not quite sharp
+function _pmPath(ctx,pts,R,j){ ctx.beginPath(); pts.forEach((p,i)=>{ const x=p[0]+(R()-0.5)*j, y=p[1]+(R()-0.5)*j; i?ctx.lineTo(x,y):ctx.moveTo(x,y); }); ctx.closePath(); }
+// a watercolour wash: three thin layers that do not quite agree, pigment pooling at the edge, the cloud inside
+function _pmWash(ctx,pts,c,R,a,j,edge,seed){ for(let k=0;k<3;k++){ _pmPath(ctx,pts,R,j); ctx.fillStyle=_pmCss(c,a*(k?0.38:0.62)); ctx.fill(); }
+  if(edge>0){ _pmPath(ctx,pts,R,j*0.5); ctx.strokeStyle=_pmCss(_pmMix(c,[20,14,24],0.45),edge); ctx.lineWidth=Math.max(1,j*0.55); ctx.lineJoin='round'; ctx.stroke(); }
+  if(seed!=null){ let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9; for(const p of pts){ x0=Math.min(x0,p[0]); y0=Math.min(y0,p[1]); x1=Math.max(x1,p[0]); y1=Math.max(y1,p[1]); }
+    ctx.save(); _pmPath(ctx,pts,R,0); ctx.clip(); _pmMottle(ctx,x0,y0,x1-x0,y1-y0,0.55,seed,8); ctx.restore(); } }
+// dry brush: short strokes of a lighter and a darker tone dragged over a region in one direction
+function _pmScumble(ctx,x,y,w,h,c,R,n,ang,lw,a){ ctx.save(); ctx.beginPath(); ctx.rect(x,y,w,h); ctx.clip(); ctx.lineCap='round';
+  for(let i=0;i<n;i++){ const px=x+R()*w, py=y+R()*h, L=Math.max(w,h)*(0.15+0.45*R()), t=ang+(R()-0.5)*0.35;
+    ctx.strokeStyle=_pmCss(R()<0.5?_pmMix(c,[250,240,220],0.18+0.2*R()):_pmMix(c,[0,0,0],0.2+0.2*R()),a*(0.5+R()*0.5)); ctx.lineWidth=lw*(0.4+R());
+    ctx.beginPath(); ctx.moveTo(px,py); ctx.lineTo(px+Math.cos(t)*L,py+Math.sin(t)*L); ctx.stroke(); } ctx.restore(); }
+// the piece as a painter of this kind hears it: per chord its tone (from the Mosaic's families), loudness, height, length
+function _pmHear(chords,gc){ const cn=chords.length, FF=_mzFams(chords,gc), ev=[];
+  for(let i=0;i<cn;i++){ const ch=chords[i], n=(ch&&(ch.n||ch.notes))||[]; let s=0,v=0,d=0,c=0,lo=127,hi=0;
+    for(const q of n){ const m=q.m!==undefined?q.m:q; if(typeof m!=='number'||isNaN(m)) continue; s+=m; v+=(q.v!==undefined?q.v:80); d+=(q.durMs||400); c++; lo=Math.min(lo,m); hi=Math.max(hi,m); }
+    ev.push({ top:c?Math.max(0,Math.min(1,(s/c-36)/60)):0.5, vel:c?Math.min(1,v/c/110):0.6, dur:c?Math.min(1.6,d/c/900):0.5, span:c?(hi-lo)/24:0, n:c }); }
+  const tone=(i)=>_mzTone(chords,i,gc,FF); return {cn,FF,ev,tone,chords,gc}; }
+// a colour as a pigment of given strength and lightness (hue kept from the piece)
+function _pmPig(c,s0,s1,l){ return _bhxPigment(c,s0,s1,l,l,0.04,0.3,l); }
+
+// ═══════════════════════════════════════════════════════════════════════════
+// KLEE, the Paintiano set (18 Dec 2026, his request: "o 2 triedy kvalitnejšie", from Klee's own pictures) —
+// five pictures in his hands, not copies of his canvases: the piece gives every plane, band and sign.
+//   0 BANDS      watercolour columns of graded bands (his "Harbinger" and the polyphonic stripes), a lit window with the
+//                piece's sun, a pale crescent cut by a column
+//   1 MOONSHINE  chalky luminous planes over each other, prisms of light, dark accents from the low notes, a moon
+//   2 CONSTRUCT  a built figure of oil blocks on a dark scraped ground, an arc, a dome and a sun on top
+//   3 SIGNS      a mottled pastel landscape with his black signs: ladders, firs, spirals, dots, crosses, combs
+//   4 GARDEN     the night garden: pale lancet leaves, coral fronds, ferns, a moon, under a band of night clouds
+// ═══════════════════════════════════════════════════════════════════════════
+function _klNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,kind){
+  const ss=sessionSeed|0, H=_pmHear(chords,gc), cn=H.cn, N=Math.max(1,Math.min(cn,lim)), S=Math.min(CW,CH), isBW=mode==='bw';
+  const grey=(c)=>{ const l=c[0]*0.299+c[1]*0.587+c[2]*0.114; return [l,l,l]; };
+  const P=(c,s0,s1,l)=>{ let o=_pmPig(c,s0,s1,l); if(isBW) return grey(o); const warm=o[0]>=o[2]; return _pmMix(o,warm?[132,86,46]:[46,54,98],0.16); };
+  const fam=(k)=>H.FF.length?H.FF[Math.min(H.FF.length-1,k)%Math.max(1,H.FF.length)].col:[140,120,100];
+  const R=_pmR((ss^(0x4b1*(kind+3)))>>>0), J=S*0.004;
+  if(kind===0) _klBands(ctx,CW,CH,H,N,P,fam,R,J,S,ss,isBW);
+  else if(kind===1) _klMoon(ctx,CW,CH,H,N,P,fam,R,J,S,ss,isBW);
+  else if(kind===2) _klConstruct(ctx,CW,CH,H,N,P,fam,R,J,S,ss,isBW);
+  else if(kind===3) _klSignsLand(ctx,CW,CH,H,N,P,fam,R,J,S,ss,isBW);
+  else _klGarden(ctx,CW,CH,H,N,P,fam,R,J,S,ss,isBW);
+  _setCurE(0.5);
+}
+function _klBands(ctx,CW,CH,H,N,P,fam,R,J,S,ss,isBW){ const cn=H.cn;
+  ctx.fillStyle=isBW?'#e6e6e6':'#ebe4d4'; ctx.fillRect(0,0,CW,CH);
+  const nP=4+(R()*3|0), wv=[]; for(let i=0;i<nP;i++) wv.push(0.6+R()*1.0); const tw=wv.reduce((a,b)=>a+b,0), X=[0]; wv.forEach(w=>X.push(X[X.length-1]+CW*w/tw));
+  // which panel holds the window: the one with the loudest passage; the crescent: the quietest
+  const pv=new Array(nP).fill(0); for(let i=0;i<cn;i++){ const p=Math.min(nP-1,(i*nP/cn)|0); pv[p]+=H.ev[i].vel; }
+  let pW=0,pQ=0; for(let p=1;p<nP;p++){ if(pv[p]>pv[pW]) pW=p; if(pv[p]<pv[pQ]) pQ=p; } if(pQ===pW) pQ=(pW+2)%nP;
+  for(let p=0;p<nP;p++){ const i0=Math.floor(p*cn/nP), i1=Math.max(i0+1,Math.floor((p+1)*cn/nP)); if(i0>=N) break;
+    const I=[]; for(let i=i0;i<i1;i++) I.push(i); const base=_pmMix(_mzSpan(H.chords,H.gc,I,H.FF),fam(p),0.5);
+    const nb=Math.max(7,Math.min(16,Math.round(7+(i1-i0)/Math.max(1,cn/nP)*6+R()*4))), hv=[]; for(let b=0;b<nb;b++) hv.push(0.5+R()*1.1); const th=hv.reduce((a,b)=>a+b,0);
+    const down=(p%2===0)!==(R()<0.25), x0=X[p]+(p?(R()-0.5)*J*2:0), x1=X[p+1]+(p<nP-1?(R()-0.5)*J*2:0); let y=-J*2;
+    for(let b=0;b<nb;b++){ const i=Math.min(i1-1,i0+Math.floor(b*(i1-i0)/nb)); const h=hv[b]/th*(CH+J*4); if(i>=N) break; const e=H.ev[i];
+      const t=down?b/(nb-1):1-b/(nb-1), L=0.1+0.74*Math.pow(t,1.15)+0.06*(e.vel-0.5), c=P(_pmMix(base,H.tone(i),0.3),0.22,0.5,Math.max(0.08,Math.min(0.88,L)));
+      const sk=(R()-0.5)*J*3; _pmWash(ctx,[[x0,y],[x1,y+sk],[x1,y+h+J+sk],[x0,y+h+J]],c,R,0.95,J,0.14,null); y+=h; }
+    ctx.save(); ctx.beginPath(); ctx.rect(x0,0,x1-x0,CH); ctx.clip(); _pmMottle(ctx,x0,0,x1-x0,CH,0.5,ss+p*13,10); ctx.restore();
+    // the window with the piece's sun (once that passage has sounded)
+    if(p===pW){ const w=(x1-x0)*0.86, wx=x0+(x1-x0-w)/2+(R()-0.5)*J, top=Math.max(0.12,Math.min(0.6,1-H.ev[i0].top-0.15)), wy=CH*top, wh=Math.min(CH*0.3,w*1.15);
+      _pmWash(ctx,[[wx,wy],[wx+w,wy],[wx+w,wy+wh],[wx,wy+wh]],isBW?[240,240,240]:[245,240,228],R,1,J*0.6,0.05,null);
+      let li=i0; for(let i=i0;i<i1;i++) if(H.ev[i].vel>H.ev[li].vel) li=i; let sun=H.tone(li); if(!isBW){ const sp=_pmPig(sun,0.6,0.85,0.55); sun=_pmMix(sp,[232,128,40],0.35); } else sun=[110,110,110];
+      const r=w*0.32, cx=wx+w/2, cy=wy+wh*0.42; for(let k=0;k<3;k++){ ctx.beginPath(); ctx.ellipse(cx+(R()-0.5)*J,cy+(R()-0.5)*J,r*(0.95+R()*0.06),r*1.16*(0.95+R()*0.06),0,0,7); ctx.fillStyle=_pmCss(sun,k?0.4:0.7); ctx.fill(); }
+      ctx.save(); ctx.beginPath(); ctx.ellipse(cx,cy,r,r*1.16,0,0,7); ctx.clip(); _pmMottle(ctx,cx-r,cy-r*1.2,r*2,r*2.4,0.8,ss+77,7); ctx.restore();
+      ctx.strokeStyle=_pmCss([30,22,20],0.85); ctx.lineWidth=Math.max(2,w*0.05); ctx.beginPath(); ctx.moveTo(cx,cy+r*1.12); ctx.lineTo(cx+(R()-0.5)*J,wy+wh+J*3); ctx.stroke(); }
+    if(p===pQ && i1-1<N){ const r=Math.min((x1-x0)*0.7,CW*0.12), cx=(R()<0.5)?x0:x1, cy=CH*(0.35+0.3*R()); ctx.save(); ctx.beginPath(); ctx.rect(x0,0,x1-x0,CH); ctx.clip();
+      const mc=isBW?[225,225,225]:_pmMix(P(fam(1),0.25,0.4,0.78),[236,246,240],0.35); ctx.beginPath(); ctx.ellipse(cx,cy,r*0.8,r*1.35,0,0,7); ctx.fillStyle=_pmCss(mc,0.88); ctx.fill(); _pmMottle(ctx,cx-r,cy-r*1.4,r*2,r*2.8,0.5,ss+5,6); ctx.restore(); }
+  }
+  _pmGrain(ctx,0,0,CW,CH,0.16,ss);
+}
+function _klMoon(ctx,CW,CH,H,N,P,fam,R,J,S,ss,isBW){ const cn=H.cn;
+  const g=ctx.createLinearGradient(0,0,0,CH); g.addColorStop(0,_pmCss(P(fam(0),0.35,0.55,0.4))); g.addColorStop(1,_pmCss(P(fam(1),0.35,0.55,0.32))); ctx.fillStyle=g; ctx.fillRect(0,0,CW,CH);
+  _pmMottle(ctx,0,0,CW,CH,0.7,ss,9);
+  // columns of planes, each passage a column of luminous cells
+  const nC=5+(R()*3|0), cw=[]; for(let i=0;i<nC;i++) cw.push(0.6+R()*0.9); const tw=cw.reduce((a,b)=>a+b,0), X=[0]; cw.forEach(w=>X.push(X[X.length-1]+CW*w/tw));
+  const per=Math.max(1,Math.ceil(cn/(nC*6)));
+  let i=0; const cells=[];
+  for(let c=0;c<nC;c++){ let y=0; const nR=4+(R()*4|0); for(let r=0;r<nR;r++){ const h=CH/nR*(0.6+R()*0.8); cells.push({c,x0:X[c],x1:X[c+1],y,h}); y+=h; if(y>CH) break; } }
+  cells.sort((a,b)=>a.c-b.c||a.y-b.y);
+  cells.forEach((q,k)=>{ const ci=Math.min(cn-1,Math.floor(k*cn/cells.length)); if(ci>=N) return; const e=H.ev[ci];
+    const L=0.3+0.45*e.top+0.1*e.vel, c=P(H.tone(ci),0.3,0.6,Math.min(0.78,L)); const ox=(R()-0.5)*(q.x1-q.x0)*0.15;
+    _pmWash(ctx,[[q.x0+ox,q.y],[q.x1+ox,q.y],[q.x1+ox,q.y+q.h],[q.x0+ox,q.y+q.h]],c,R,0.7,J*1.5,0.1,null);
+    if(e.top<0.32 && R()<0.6){ const w=(q.x1-q.x0)*(0.3+0.3*R()), h=q.h*(0.3+0.4*R()), x=q.x0+R()*((q.x1-q.x0)-w), y=q.y+R()*(q.h-h); _pmWash(ctx,[[x,y],[x+w,y],[x+w,y+h],[x,y+h]],P(H.tone(ci),0.3,0.5,0.12),R,0.9,J,0.1,null); } });
+  // the prisms: two or three great veils of light and shade, apex up or down, from the piece's leaps
+  const nV=2+(R()*2|0); for(let v=0;v<nV;v++){ const ci=Math.floor((v+0.5)*cn/nV); if(ci>=N) break; const ax=CW*(0.15+0.7*R()), up=H.ev[ci].top>0.45, w=CW*(0.35+0.35*R()), ay=up?CH*(0.25+0.2*R()):CH*(0.55+0.2*R()), by=up?CH*(0.75+0.2*R()):CH*(0.05+0.2*R());
+    const light=v%2===0; ctx.save(); ctx.globalCompositeOperation=light?'screen':'multiply'; _pmWash(ctx,[[ax,ay],[ax+w/2,by],[ax-w/2,by]],light?[90,84,100]:[170,160,186],R,0.35,J*2,0,null); ctx.restore(); }
+  // the moon (the loudest chord's colour, lifted toward his yellow)
+  let li=0; for(let k=0;k<Math.min(N,cn);k++) if(H.ev[k].vel>H.ev[li].vel) li=k;
+  if(li<N){ const m=isBW?[235,235,235]:_pmMix(P(H.tone(li),0.6,0.85,0.6),[240,200,60],0.45), r=S*(0.07+0.03*H.ev[li].vel), cx=CW*(0.2+0.6*R()), cy=CH*(0.1+0.18*R());
+    ctx.save(); ctx.shadowColor=_pmCss(m,0.5); ctx.shadowBlur=r*0.8; ctx.beginPath(); ctx.arc(cx,cy,r,0,7); ctx.fillStyle=_pmCss(m,0.95); ctx.fill(); ctx.restore();
+    ctx.save(); ctx.beginPath(); ctx.arc(cx,cy,r,0,7); ctx.clip(); _pmMottle(ctx,cx-r,cy-r,r*2,r*2,0.9,ss+9,6); _pmGrain(ctx,cx-r,cy-r,r*2,r*2,0.4,ss+3); ctx.restore(); }
+  // a few white firs, drawn in chalk, from the highest chords
+  const hi=[]; for(let k=0;k<Math.min(N,cn);k++) hi.push([H.ev[k].top,k]); hi.sort((a,b)=>b[0]-a[0]);
+  hi.slice(0,2+(R()*2|0)).forEach(([t,k])=>{ const x=CW*(0.08+0.84*((k*0.618+ss*0.001)%1)), y=CH*(0.35+0.45*R()), h=S*(0.12+0.06*R()); ctx.strokeStyle='rgba(240,236,250,.85)'; ctx.lineWidth=Math.max(1.5,S*0.003); ctx.lineCap='round';
+    ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x,y-h); const nb=4+(R()*2|0); for(let b=0;b<nb;b++){ const yy=y-h*(0.15+0.8*b/nb), w=h*0.32*(1-b/nb*0.6); ctx.moveTo(x,yy-w*0.3); ctx.quadraticCurveTo(x-w*0.6,yy,x-w,yy+w*0.15); ctx.moveTo(x,yy-w*0.3); ctx.quadraticCurveTo(x+w*0.6,yy,x+w,yy+w*0.15); } ctx.stroke(); });
+  _pmMottle(ctx,0,0,CW,CH,0.55,ss+8,14); _pmGrain(ctx,0,0,CW,CH,0.45,ss+1);
+}
+function _klConstruct(ctx,CW,CH,H,N,P,fam,R,J,S,ss,isBW){ const cn=H.cn;
+  const G=isBW?[22,22,22]:[30,24,20]; ctx.fillStyle=_pmCss(G); ctx.fillRect(0,0,CW,CH);
+  for(let q=0;q<3;q++) _pmScumble(ctx,0,0,CW,CH,isBW?[50,50,50]:[[58,44,34],[40,40,52],[66,48,30]][q],R,90,R()*Math.PI,S*0.012,0.16); _pmMottle(ctx,0,0,CW,CH,0.6,ss,10);
+  // a unit grid; blocks gather round a vertical axis (the figure), fewer and darker toward the edges
+  const U=S/11, cols=Math.ceil(CW/U), rows=Math.ceil(CH/U), ax=cols*(0.38+0.24*R()), used=new Set(), blocks=[];
+  const order=[]; for(let r=0;r<rows;r++) for(let c=0;c<cols;c++) order.push([r,c]); order.sort(()=>R()-0.5);
+  for(const [r,c] of order){ if(used.has(r*cols+c)) continue; const d=Math.abs(c+0.5-ax)/cols; if(R()<d*2.8-0.08||R()<0.22) continue;
+    const w=1+(R()*(d<0.2?2.4:3)|0), h=1+(R()*2.4|0); let ok=true; for(let y=r;y<r+h&&ok;y++) for(let x=c;x<c+w;x++){ if(x>=cols||y>=rows||used.has(y*cols+x)){ ok=false; break; } } if(!ok) continue;
+    for(let y=r;y<r+h;y++) for(let x=c;x<c+w;x++) used.add(y*cols+x); blocks.push({c,r,w,h,d}); }
+  blocks.sort((a,b)=>(b.r-a.r)||(a.d-b.d));   // built from the ground up
+  const EARTH=[150,98,48], IND=[52,64,96];
+  blocks.forEach((q,k)=>{ const ci=Math.min(cn-1,Math.floor(k*cn/blocks.length)); if(ci>=N) return; const e=H.ev[ci];
+    const L=0.18+0.34*(1-q.d*1.6)*(0.6+0.6*e.vel); let c=P(H.tone(ci),0.25,0.55,Math.max(0.12,Math.min(0.6,L))); if(!isBW) c=_pmMix(c,k%3===0?EARTH:IND,0.34);
+    const x=q.c*U+(R()-0.5)*J, y=q.r*U+(R()-0.5)*J, w=q.w*U-J*0.6, h=q.h*U-J*0.6;
+    ctx.fillStyle=_pmCss(c,0.92); ctx.fillRect(x,y,w,h); _pmScumble(ctx,x,y,w,h,c,R,8+q.w*q.h*3,(R()<0.5?0:Math.PI/2)+(R()-0.5)*0.3,U*0.05,0.4);
+    ctx.strokeStyle=_pmCss(_pmMix(c,[0,0,0],0.5),0.35); ctx.lineWidth=Math.max(1,J*0.4); ctx.strokeRect(x,y,w,h); });
+  // the arc, the dome and the sun on the axis (they arrive with the piece's last third)
+  const X0=ax*U, top=CH*(0.18+0.1*R()); let li=0; for(let k=0;k<cn;k++) if(H.ev[k].vel>H.ev[li].vel) li=k;
+  const warm=isBW?[200,200,200]:_pmMix(P(fam(0),0.55,0.8,0.55),[226,140,52],0.5), hot=isBW?[230,230,230]:_pmMix(P(H.tone(li),0.7,0.9,0.52),[236,72,36],0.55);
+  if(N>cn*0.55){ const r=U*2.2; ctx.lineWidth=U*0.55; ctx.strokeStyle=_pmCss(warm,0.92); ctx.lineCap='butt'; ctx.beginPath(); ctx.arc(X0,top+U*2.4,r,0.05,Math.PI-0.05,false); ctx.stroke();
+    _pmScumble(ctx,X0-r-U*0.3,top+U*2.4,r*2+U*0.6,r+U*0.4,warm,R,30,0.6,U*0.05,0.25); }
+  if(N>cn*0.7){ const r=U*1.5, y=top+U*5.6; ctx.beginPath(); ctx.arc(X0,y,r,Math.PI,0); ctx.lineTo(X0+r,y+U*1.2); ctx.lineTo(X0-r,y+U*1.2); ctx.closePath(); ctx.fillStyle=_pmCss(isBW?[150,150,150]:_pmMix(P(fam(1),0.3,0.5,0.5),[196,160,110],0.4),0.9); ctx.fill(); }
+  if(N>cn*0.85){ const r=U*0.85; ctx.beginPath(); ctx.arc(X0+(R()-0.5)*U*0.6,top,r,0,7); ctx.fillStyle=_pmCss(hot); ctx.fill(); ctx.save(); ctx.clip(); _pmMottle(ctx,X0-r*1.5,top-r,r*3,r*2,0.8,ss+21,5); ctx.restore();
+    ctx.beginPath(); ctx.arc(X0-U*0.8,top+U*0.8,r*0.6,0,7); ctx.fillStyle=_pmCss(isBW?[70,70,70]:[48,58,92],0.9); ctx.fill(); }
+  _pmGrain(ctx,0,0,CW,CH,0.28,ss+2);
+}
+function _klSignsLand(ctx,CW,CH,H,N,P,fam,R,J,S,ss,isBW){ const cn=H.cn;
+  ctx.fillStyle=isBW?'#cfcfcf':_pmCss(_pmMix(P(fam(0),0.3,0.45,0.66),[214,190,170],0.5)); ctx.fillRect(0,0,CW,CH);
+  // the mottled patches: one per chord group, soft round washes in the piece's families
+  const nB=Math.min(70,Math.max(26,cn)); for(let b=0;b<nB;b++){ const ci=Math.min(cn-1,Math.floor(b*cn/nB)); if(ci>=N) break; const e=H.ev[ci];
+    const c=P(H.tone(ci),0.32,0.55,0.3+0.36*e.top), x=CW*R(), y=CH*R(), r=S*(0.08+0.12*R()); const gg=ctx.createRadialGradient(x,y,r*0.1,x,y,r); gg.addColorStop(0,_pmCss(c,0.75)); gg.addColorStop(0.7,_pmCss(c,0.45)); gg.addColorStop(1,_pmCss(c,0));
+    ctx.fillStyle=gg; ctx.beginPath(); ctx.ellipse(x,y,r*(1+R()*0.6),r*(0.7+R()*0.5),R()*3,0,7); ctx.fill(); }
+  _pmMottle(ctx,0,0,CW,CH,0.6,ss,12);
+  // the granulation of his pastel: light and dark specks
+  ctx.save(); ctx.globalCompositeOperation='overlay'; ctx.globalAlpha=0.55; ctx.fillStyle=ctx.createPattern(_pmNoise(64,ss+4),'repeat'); ctx.scale(2,2); ctx.fillRect(0,0,CW/2,CH/2); ctx.restore();
+  // the scratched hills: pale lines through the colour
+  ctx.strokeStyle='rgba(246,236,222,.55)'; ctx.lineWidth=Math.max(1.2,S*0.0028); for(let h=0;h<5;h++){ const y0=CH*(0.2+0.15*h)+(R()-0.5)*CH*0.05; ctx.beginPath(); ctx.moveTo(-10,y0); for(let x=0;x<=CW+20;x+=CW/8){ ctx.quadraticCurveTo(x+CW/16,y0-(R()*0.12)*CH,x+CW/8,y0+(R()-0.5)*CH*0.04); } ctx.stroke(); }
+  // the signs: one per accent, chosen by the chord's height and length
+  const ink=isBW?'#111':'#17120f'; const acc=[]; for(let k=0;k<cn;k++) if(H.ev[k].vel>0.55||k%Math.max(2,Math.round(cn/34))===0) acc.push(k);
+  const pts=[]; acc.slice(0,22).forEach((k,j)=>{ if(k>=N) return; let x,y,t=0; do{ x=CW*(0.06+0.88*R()); y=CH*(0.06+0.88*R()); t++; }while(t<12 && pts.some(p=>Math.hypot(p[0]-x,p[1]-y)<S*0.16)); pts.push([x,y]);
+    const e=H.ev[k], s=S*(0.04+0.06*e.vel)*(0.7+0.6*R()), kind=Math.floor(R()*9);
+    ctx.strokeStyle=ink; ctx.fillStyle=ink; ctx.lineCap='round'; ctx.lineJoin='round'; ctx.lineWidth=Math.max(1.6,s*0.09);
+    _klSign(ctx,kind,x,y,s,R); });
+  _pmGrain(ctx,0,0,CW,CH,0.25,ss+5);
+}
+function _klSign(ctx,kind,x,y,s,R){ ctx.beginPath();
+  if(kind===0){ // ladder
+    const a=-1.2+R()*0.5, L=s*2, dx=Math.cos(a)*L, dy=Math.sin(a)*L, w=s*0.35, nx=-Math.sin(a)*w, ny=Math.cos(a)*w; ctx.moveTo(x,y); ctx.lineTo(x+dx,y+dy); ctx.moveTo(x+nx,y+ny); ctx.lineTo(x+nx+dx,y+ny+dy); for(let i=1;i<6;i++){ const t=i/6; ctx.moveTo(x+dx*t,y+dy*t); ctx.lineTo(x+nx+dx*t,y+ny+dy*t); } ctx.stroke(); }
+  else if(kind===1){ // fir
+    ctx.moveTo(x,y+s); ctx.lineTo(x,y-s); for(let i=0;i<5;i++){ const yy=y-s*0.8+i*s*0.38, w=s*(0.25+i*0.13); ctx.moveTo(x,yy); ctx.lineTo(x-w,yy+w*0.6); ctx.moveTo(x,yy); ctx.lineTo(x+w,yy+w*0.6); } ctx.stroke(); }
+  else if(kind===2){ // spiral
+    for(let t=0;t<14;t+=0.2){ const r=s*0.07*t, px=x+Math.cos(t)*r, py=y+Math.sin(t)*r; t?ctx.lineTo(px,py):ctx.moveTo(px,py); } ctx.stroke(); }
+  else if(kind===3){ // dots on a stem
+    ctx.moveTo(x,y+s); ctx.quadraticCurveTo(x+s*0.4,y,x,y-s); ctx.stroke(); for(let i=0;i<4;i++){ ctx.beginPath(); ctx.arc(x+(R()-0.5)*s*0.8,y-s+i*s*0.6,s*0.12,0,7); ctx.fill(); } }
+  else if(kind===4){ // the cross on a mound
+    ctx.moveTo(x,y-s); ctx.lineTo(x,y+s*0.4); ctx.moveTo(x-s*0.4,y-s*0.5); ctx.lineTo(x+s*0.4,y-s*0.5); ctx.stroke(); ctx.beginPath(); ctx.arc(x,y+s*0.9,s*0.5,Math.PI,0); ctx.fill(); }
+  else if(kind===5){ // the comb / bush
+    ctx.moveTo(x-s*0.7,y+s*0.2); ctx.quadraticCurveTo(x,y+s*0.9,x+s*0.7,y+s*0.2); for(let i=0;i<6;i++){ const t=i/5, px=x-s*0.6+t*s*1.2; ctx.moveTo(px,y+s*0.4); ctx.lineTo(px+(t-0.5)*s*0.5,y-s*0.6); } ctx.stroke(); }
+  else if(kind===7){ // a lattice tower
+    const w=s*0.8, h=s*1.6; for(let i=0;i<=3;i++){ ctx.moveTo(x-w/2+i*w/3,y-h/2); ctx.lineTo(x-w/2+i*w/3,y+h/2); } for(let i=0;i<=4;i++){ ctx.moveTo(x-w/2,y-h/2+i*h/4); ctx.lineTo(x+w/2,y-h/2+i*h/4); } ctx.moveTo(x-w*0.65,y-h/2); ctx.lineTo(x,y-h*0.8); ctx.lineTo(x+w*0.65,y-h/2); ctx.stroke(); }
+  else if(kind===8){ // a bare tree
+    ctx.moveTo(x,y+s); ctx.lineTo(x,y-s*0.2); for(let i=0;i<5;i++){ const a=-Math.PI/2+(i-2)*0.45; ctx.moveTo(x,y-s*0.2); ctx.lineTo(x+Math.cos(a)*s*0.9,y-s*0.2+Math.sin(a)*s*0.9); } ctx.stroke(); }
+  else { // his heavy angle and a dot
+    ctx.lineWidth*=2.6; ctx.moveTo(x-s*0.5,y-s*0.7); ctx.lineTo(x+s*0.3,y-s*0.7); ctx.lineTo(x+s*0.2,y+s*0.8); ctx.stroke(); ctx.beginPath(); ctx.arc(x-s*0.5,y+s*0.4,s*0.18,0,7); ctx.fill(); }
+}
+function _klGarden(ctx,CW,CH,H,N,P,fam,R,J,S,ss,isBW){ const cn=H.cn;
+  const night=isBW?[18,18,18]:_pmMix(P(fam(0),0.3,0.5,0.1),[16,18,30],0.6); ctx.fillStyle=_pmCss(night); ctx.fillRect(0,0,CW,CH);
+  _pmMottle(ctx,0,0,CW,CH,0.5,ss,8);
+  // the band of night clouds at the top: long grey-blue strokes
+  const cl=isBW?[120,120,120]:_pmMix(P(fam(1),0.2,0.35,0.45),[110,122,150],0.6); for(let i=0;i<26;i++){ const y=CH*(0.01+0.09*R()), x=CW*(R()*1.1-0.1), w=CW*(0.2+0.35*R()), h=CH*(0.008+0.014*R()); ctx.fillStyle=_pmCss(cl,0.35+0.3*R()); ctx.beginPath(); ctx.ellipse(x+w/2,y,w/2,h,0,0,7); ctx.fill(); }
+  // the moon
+  const mc=isBW?[210,210,210]:_pmMix(P(fam(0),0.1,0.25,0.75),[214,210,190],0.6), mr=S*0.055, mx=CW*(0.3+0.4*R()), my=CH*(0.32+0.12*R()); ctx.beginPath(); ctx.arc(mx,my,mr,0,7); ctx.fillStyle=_pmCss(mc); ctx.fill(); ctx.save(); ctx.clip(); _pmMottle(ctx,mx-mr,my-mr,mr*2,mr*2,0.9,ss+3,5); ctx.restore();
+  // the plants: one per passage, from the ground; the passage's height and colour decide what grows
+  const nP=Math.max(7,Math.min(16,Math.round(cn/8))), xs=[]; for(let p=0;p<nP;p++) xs.push((p+0.5)/nP+(R()-0.5)*0.05);
+  const groundY=CH*0.93;
+  xs.forEach((fx,p)=>{ const i0=Math.floor(p*cn/nP), i1=Math.max(i0+1,Math.floor((p+1)*cn/nP)); if(i0>=N) return; let tp=0,vl=0; for(let i=i0;i<i1;i++){ tp+=H.ev[i].top; vl+=H.ev[i].vel; } tp/=(i1-i0); vl/=(i1-i0);
+    const x=CW*fx, grow=Math.min(1,(N-i0)/Math.max(1,i1-i0)), kind=[0,2,1,2,0,1,2][(p+(ss&3))%7];
+    if(kind===0){ // a pale lancet leaf
+      const h=CH*(0.45+0.35*tp)*grow, w=S*(0.05+0.03*vl), lean=(R()-0.5)*CW*0.12, c=isBW?[220,220,220]:_pmMix(P(H.tone(i0),0.1,0.25,0.8),[220,224,232],0.6);
+      ctx.beginPath(); ctx.moveTo(x,groundY); ctx.quadraticCurveTo(x-w*1.4+lean*0.4,groundY-h*0.5,x+lean,groundY-h); ctx.quadraticCurveTo(x+w*0.3+lean*0.4,groundY-h*0.45,x+w*0.6,groundY); ctx.closePath(); ctx.fillStyle=_pmCss(c,0.92); ctx.fill();
+      ctx.save(); ctx.clip(); _pmMottle(ctx,x-w*2,groundY-h,w*4+Math.abs(lean),h,0.8,ss+p,5); _pmGrain(ctx,x-w*2,groundY-h,w*4+Math.abs(lean),h,0.35,ss+p); ctx.restore(); }
+    else if(kind===1){ // a fern: a stalk with fine leaves
+      const h=CH*(0.3+0.3*tp)*grow, c=P(H.tone(i0),0.3,0.5,0.4); ctx.strokeStyle=_pmCss(c,0.95); ctx.lineWidth=Math.max(2,S*0.012); ctx.beginPath(); ctx.moveTo(x,groundY); ctx.lineTo(x,groundY-h); ctx.stroke();
+      ctx.lineWidth=Math.max(1,S*0.002); ctx.beginPath(); for(let y=groundY-h*0.1;y>groundY-h;y-=S*0.009){ const w=S*0.03*(1-(groundY-y)/h*0.6); ctx.moveTo(x,y); ctx.lineTo(x-w,y-w*0.4); ctx.moveTo(x,y); ctx.lineTo(x+w,y-w*0.4); } ctx.stroke(); }
+    else { // coral fronds: branches ending in soft lobes
+      const c=isBW?[120,120,120]:_pmMix(P(H.tone(i0),0.35,0.6,0.42),[150,60,56],0.3); const br=(bx,by,a,L,d)=>{ const ex=bx+Math.cos(a)*L, ey=by+Math.sin(a)*L; ctx.strokeStyle=_pmCss(c,0.9); ctx.lineWidth=Math.max(2,S*0.016*(1-d*0.2)); ctx.beginPath(); ctx.moveTo(bx,by); ctx.lineTo(ex,ey); ctx.stroke();
+        if(d>=2||L<S*0.02){ ctx.beginPath(); ctx.ellipse(ex,ey,S*0.032,S*0.05,a+Math.PI/2,0,7); ctx.fillStyle=_pmCss(c,0.9); ctx.fill(); return; } br(ex,ey,a-0.5-R()*0.3,L*0.72,d+1); br(ex,ey,a+0.4+R()*0.3,L*0.68,d+1); };
+      br(x,groundY,-Math.PI/2+(R()-0.5)*0.3,CH*(0.11+0.09*tp)*grow,0); }
+    // small fruits/dots on loud passages
+    if(vl>0.86){ const c=isBW?[200,200,200]:_pmMix(P(H.tone(i0),0.6,0.85,0.5),[224,90,60],0.4); ctx.beginPath(); ctx.arc(x+S*0.05,groundY-CH*(0.2+0.4*R()),S*0.02,0,7); ctx.fillStyle=_pmCss(c,0.9); ctx.fill(); }
+  });
+  // the earth band
+  ctx.fillStyle=_pmCss(isBW?[40,40,40]:_pmMix(night,[70,40,70],0.5),0.95); ctx.beginPath(); ctx.moveTo(0,groundY); for(let x=0;x<=CW;x+=CW/10) ctx.lineTo(x,groundY+(R()-0.3)*CH*0.012); ctx.lineTo(CW,CH); ctx.lineTo(0,CH); ctx.fill();
+  _pmGrain(ctx,0,0,CW,CH,0.3,ss+6);
+}
+// === KLNEW END ===
 function drawKleeOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
   if(!lim || !chords || !chords.length) return;
+  { const _kn=(typeof location!=='undefined')?new URLSearchParams(location.search).get('kn'):null; if(_kn!=null){ _klNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,+_kn); return; } }   // PROTOTYPE
   const ss=sessionSeed|0, rnd=_seedRnd(40, ss, 0, 0);
   const {col, meta, css, shade, cn}=_trioChordTools(chords, gc);
   const N=Math.max(1,Math.min(lim,cn)), S=Math.min(CW,CH);
