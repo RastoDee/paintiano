@@ -5646,6 +5646,56 @@ function matissePhaseMemoryOceania(ctx,CW,CH,chords,lim,gc,sessionSeed,mode){
 // Per pass: a long curving drip line (style varies — thick smooth / thin
 // spidery / loop-back) + dense bead chain + heavy splatter cloud + occasional
 // fat blob where paint pooled.
+// === PKNEW BEGIN ===
+// the piece's hue as an enamel off the shelf, a little quieter than pure (Blue Poles, Convergence): never neon
+function _pkMute(c){ return _pmMix(_pmPig(c,0.42,0.66,0.46),[150,136,120],0.12); }
+// POLLOCK, FOUR MORE OF HIS OWN (the quality round, on the skein engine), from four different years so that no two read alike:
+// 0 Full Fathom Five (1947), 2 Galaxy (1947), 4 the black pourings with islands of colour (1951–52), 6 Greyed Rainbow (1953).
+// Our pictures, not copies: the colour thrown is the piece's, quietened to enamel (never neon); every skein is a passage
+// flung on its melody, as the piece plays.
+function _pknNew(ctx,CW,CH,chords,lim,gc,ss,mode,kind){
+  if(!lim||!chords||!chords.length) return;
+  const bw=mode==='bw'; const mute=(c)=>bw?c:_pmMix(_pmPig(c,0.4,0.62,0.46),[150,136,120],0.14);   // the piece's hue as an enamel off the shelf, never neon
+  const P0=_polSetup(chords,gc,mode).pal.map(c=>mute(c));
+  if(kind===0){ // ── FULL FATHOM FIVE: a dark sea-green deep in the piece's key, crusted with short thick skeins — aluminium, white, black — and the piece's colours caught in it like small things sunk in the paint
+    _polGround(ctx,CW,CH,bw?[30,32,32]:_polMix(P0[0],[16,30,30],0.78));
+    _pol2Build(ctx,CW,CH,chords,lim,gc,ss,mode,(S,D,CW,CH)=>{ const list=[]; let id=0; const G=S.spans(_polClamp(Math.round(S.cn/8),70,130)); const n=G.length; const deep=bw?[60,62,62]:_polMix(P0[0],[30,60,56],0.6);
+      G.forEach((g,i)=>{ const r=_polR(99100+i,ss); r(); const li=r(); const layer=li<0.3?0:li<0.55?1:li<0.8?2:3; const col=layer===0?deep:layer===1?S.silver:layer===2?S.white:S.ink; const ang=r()*6.2832, len=D*(0.5+0.9*Math.min(1.5,g.dur*n)), x0=CW*r(), y0=CH*r();
+        list.push({id:id++,t:g.t,layer,x:x0,y:y0,ang,len,col,alpha:0.92,relief:layer===2&&g.vmax>0.7,o:{speed:0.8+S.tempo*0.4,w:0.009+0.008*g.vmax,loopy:1.4,wob:1.5,guide:_pol2Guide(S,g,x0,y0,ang,len,D*0.25,6,false),follow:0.16}});
+        if(!bw && (r()<0.5||g.vmax>=S.A.vHi)){ const c=P0[i%3], x=CW*r(), y=CH*r(), rad=D*(0.006+0.014*g.vmax); list.push({id:id++,t:g.t+0.001,layer:4,f:(ctx)=>{ const q=_polR(99400+i,ss); for(let k=0;k<5;k++){ ctx.fillStyle=_polCss(_polMix(c,[255,250,240],0.12*q()),0.95); ctx.beginPath(); ctx.arc(x+(q()-.5)*D*0.06,y+(q()-.5)*D*0.06,rad*(0.4+q()),0,6.2832); ctx.fill(); } }}); } });
+      return list; });
+  }
+  else if(kind===2){ // ── GALAXY: a night in the piece's key, a web of aluminium and white thrown across it, and the notes scattered through it as stars of the piece's colours — a cluster where a passage is loud
+    _polGround(ctx,CW,CH,bw?[22,22,26]:_polMix(P0[0],[14,16,30],0.82));
+    _pol2Build(ctx,CW,CH,chords,lim,gc,ss,mode,(S,D,CW,CH)=>{ const list=[]; let id=0; const G=S.spans(_polClamp(Math.round(S.cn/10),56,100)); const n=G.length;
+      G.forEach((g,i)=>{ const r=_polR(99800+i,ss); r(); const li=r(); const layer=li<0.5?0:li<0.85?1:2; const col=layer===0?S.silver:layer===1?S.white:(bw?S.silver:_polMix(P0[i%3],[240,236,226],0.35)); const ang=r()*6.2832, len=D*(1.0+1.5*Math.min(1.5,g.dur*n)), x0=CW*r(), y0=CH*r();
+        list.push({id:id++,t:g.t,layer,x:x0,y:y0,ang,len,col,alpha:layer===0?0.8:0.92,o:{speed:1.3+S.tempo*0.5,w:layer===2?0.01:0.006+0.004*g.vmax,loopy:0.6,wob:1.0,guide:_pol2Guide(S,g,x0,y0,ang,len,D*0.35,8,false),follow:0.18}});
+        const c=bw?S.white:_polMix(P0[(i+1)%3],[250,246,236],0.2), sx=CW*r(), sy=CH*r(), ns=Math.round(3+10*g.vmax*g.vmax); list.push({id:id++,t:g.t+0.001,layer:3,f:(ctx)=>{ const q=_polR(99900+i,ss); ctx.fillStyle=_polCss(c,0.95); for(let k=0;k<ns;k++){ const a=q()*6.2832, d=D*0.09*q()*q(); ctx.beginPath(); ctx.arc(sx+Math.cos(a)*d,sy+Math.sin(a)*d,D*(0.002+0.006*q()*g.vmax),0,6.2832); ctx.fill(); } }}); });
+      return list; });
+  }
+  else if(kind===4){ // ── YELLOW ISLANDS (1952): black enamel poured on raw canvas and soaked into it, a mass for every phrase, a run of black down the canvas at the loudest — and in the black the islands: the piece's own colours, poured thick, one where a passage peaks
+    const raw=bw?[214,210,200]:[216,200,170]; _polGround(ctx,CW,CH,raw);
+    _pol2Build(ctx,CW,CH,chords,lim,gc,ss,mode,(S,D,CW,CH)=>{ const list=[]; let id=0; const G=S.groups(_polClamp(Math.round(S.A.phrases.length/3),7,Math.round(10+12*S.density))); const n=G.length;
+      G.forEach((g,i)=>{ const r=_polR(97100+i,ss); r(); const ang=(r()-.5)*1.4+(r()<0.5?0:Math.PI), len=D*(1.5+1.8*Math.min(1.5,g.dur*n)), x0=CW*(0.12+0.76*r()), y0=CH*(0.1+0.8*(0.6*(1-g.reg)+0.4*r()));
+        list.push({id:id++,t:g.t,layer:0,x:x0,y:y0,ang,len,col:S.ink,alpha:0.9,soft:true,o:{speed:0.7+S.tempo*0.3,w:0.02+0.02*g.vmax,loopy:0.45,wob:1.0,endPool:false,guide:_pol2Guide(S,g,x0,y0,ang,len,D*0.5,8,true),follow:0.2}});
+        list.push({id:id++,t:g.t+0.004,layer:1,x:x0+D*(r()-.5)*0.3,y:y0+D*(r()-.5)*0.3,ang:r()*6.2832,len:len*0.9,col:S.ink,alpha:0.85,soft:true,o:{speed:1.3,w:0.007,loopy:0.5,wob:1.3}});
+        if(g.vmax>=S.A.vHi*0.97 && r()<0.5){ const x=x0+D*(r()-.5)*0.2; list.push({id:id++,t:g.t1,layer:1,x,y:y0,ang:1.5708+(r()-.5)*0.06,len:CH*(0.3+0.4*r()),col:S.ink,alpha:0.9,o:{speed:1,w:0.006+0.004*g.vmax,loopy:0,wob:0.15,straight:true,noBounce:true,endPool:false}}); }
+        if(!bw && (g.vmax>=S.A.vHi*0.9 || r()<0.4)){ const c=P0[i%3], x=x0+Math.cos(ang)*len*0.2*r(), y=y0+Math.sin(ang)*len*0.2*r(); list.push({id:id++,t:g.t+0.008,layer:2,x,y,ang:r()*6.2832,len:D*(0.14+0.2*g.vmax),col:c,alpha:0.96,o:{speed:0.6,w:0.014+0.012*g.vmax,loopy:1.3,wob:1.5,endPool:false}}); } });
+      return list; });
+  }
+  else { // ── GREYED RAINBOW (1953): a storm of black, white and grey thrown thick over the whole canvas — and along the bottom the colour coming through it: every passage leaves its own tone there, from left to right as the piece plays
+    _polGround(ctx,CW,CH,[24,23,26]);
+    _pol2Build(ctx,CW,CH,chords,lim,gc,ss,mode,(S,D,CW,CH)=>{ const list=[]; let id=0; const G=S.spans(_polClamp(Math.round(S.cn/10),52,92)); const n=G.length; const grey=[128,128,126];
+      G.forEach((g,i)=>{ const r=_polR(97600+i,ss); r(); const li=r(); const layer=li<0.34?1:li<0.7?2:3; const col=layer===1?grey:layer===2?S.white:(r()<0.5?S.silver:[40,38,42]); const ang=r()*6.2832, len=D*(1.0+1.5*Math.min(1.5,g.dur*n)), x0=CW*r(), y0=CH*r();
+        list.push({id:id++,t:g.t,layer,x:x0,y:y0,ang,len,col,alpha:0.93,o:{speed:0.9+S.tempo*0.4,w:0.008+0.008*g.vmax,loopy:0.8,wob:1.4,endPool:false,guide:_pol2Guide(S,g,x0,y0,ang,len,D*0.3,7,false),follow:0.16}});
+        if(!bw){ const pc=_picChord(chords,Math.min(S.cn-1,g.a+((g.b-g.a)>>1)),gc,false).rgb, c=mute(pc), u=(i+0.5)/n, x=CW*(u+(r()-.5)*0.08), y=CH*(0.7+0.26*r()-0.12*g.reg);
+          list.push({id:id++,t:g.t+0.001,layer:4,x,y,ang:(r()-.5)*1.2,len:D*(0.3+0.4*g.vmax),col:c,alpha:0.95,o:{speed:0.8,w:0.008+0.008*g.vmax,loopy:1.0,wob:1.4,endPool:false}});
+          if(r()<0.5) list.push({id:id++,t:g.t+0.003,layer:5,x:x+D*(r()-.5)*0.1,y:y+D*(r()-.5)*0.08,ang:r()*6.2832,len:D*0.35,col:r()<0.5?S.white:grey,alpha:0.8,o:{speed:1.2,w:0.006,loopy:1.0,wob:1.4}}); } });
+      return list; });
+  }
+  _setCurE(0.5);
+}
+// === PKNEW END ===
 function drawPollockOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
   if(lim === 0 || !chords || chords.length === 0) return;
   const ss = sessionSeed|0;
@@ -5658,9 +5708,10 @@ function drawPollockOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, pha
   // from the music · 6 Sparse (the open web below) · 7 White Light. Free: 0 and 1.
   {
     // VARIANT: 0 What he heard (_pkListen, generative) · 1 Classic drip · 2 Autumn Rhythm · 3 The Deep (Nov 2026; Lavender Mist retired, code kept) · 4 Blue Poles · 5 Convergence · 6 Shimmering Substance (Nov 2026; Number 14 retired, code kept) · 7 White Light (Sparse retired, approved). Free: 0 and 1.
-    const _pn=_capN(8); const _ppick0=((phaseIndex|0)%_pn+_pn)%_pn;
+    // TEN (18 Dec 2026, the owner's pick): 0 What he heard · 1 Classic drip · 2 Autumn Rhythm · 3 Full Fathom Five · 4 Blue Poles · 5 Convergence · 6 Shimmering Substance · 7 Galaxy · 8 the black pouring with islands · 9 Greyed Rainbow. The Deep and White Light retired (code kept).
+    const _pn=_capN(10); const _ppick0=((phaseIndex|0)%_pn+_pn)%_pn;
     if(_ppick0===0){ _pkListen(ctx,CW,CH,chords,lim,gc,ss,mode); return; }
-    if(_ppick0===3){ pollockDeep(ctx,CW,CH,chords,lim,gc,ss,mode); return; }   // The Deep (Nov 2026; Lavender Mist retired, code kept)
+    if(_ppick0===3||_ppick0>=7){ _pknNew(ctx,CW,CH,chords,lim,gc,ss,mode,_ppick0===3?0:_ppick0===7?2:_ppick0===8?4:6); return; }
     if(_ppick0===6){ _pkShimmer(ctx,CW,CH,chords,lim,gc,ss,mode); return; }   // Shimmering Substance (Nov 2026; Number 14 retired, code kept)
     const _ppick=[0,1,2,3,4,5,7][_ppick0-1];
     if(_ppick>=1&&_ppick<=5){ _pol2Paint(_ppick,ctx,CW,CH,chords,lim,gc,ss,mode); return; }
@@ -6180,7 +6231,7 @@ function _pol2Hand(ctx,x,y,s,ang,col,alpha){ ctx.save(); ctx.translate(x,y); ctx
 // as the passages are loud, the black web through them on the melody, white thrown last; no pools, every colour a line
 function _polConverge(ctx,CW,CH,chords,lim,gc,ss,mode){
   const bw=mode==='bw'; _polGround(ctx,CW,CH,bw?[232,230,224]:[236,232,222]);
-  _pol2Build(ctx,CW,CH,chords,lim,gc,ss,mode,(S,D,CW,CH)=>{ const list=[]; let id=0; const G=S.spans(_polClamp(Math.round(S.cn/14),30,60)); const n=G.length;
+  _pol2Build(ctx,CW,CH,chords,lim,gc,ss,mode,(S,D,CW,CH)=>{ if(!bw) S.pal=S.pal.map(_pkMute); const list=[]; let id=0; const G=S.spans(_polClamp(Math.round(S.cn/14),30,60)); const n=G.length;
     G.forEach((g,i)=>{ const r=_polR(96000+i,ss); r();
       const col=bw?S.silver:S.pal[i%3], a0=r()*6.2832, l0=D*(1.4+1.6*Math.min(1.5,g.dur*n)), xa=CW*r(), ya=CH*r();
       list.push({id:id++,t:g.t,layer:0,x:xa,y:ya,ang:a0,len:l0,col,alpha:0.95,o:{speed:1+S.tempo*0.5,w:0.015+0.012*g.vmax,loopy:0.6,wob:1.0,guide:_pol2Guide(S,g,xa,ya,a0,l0,D*0.4,8,false),follow:0.2}});
@@ -6211,7 +6262,7 @@ function _pol2Paint(pick,ctx,CW,CH,chords,lim,gc,ss,mode){
       break; }
     case 3: { // Blue Poles — the coloured web of the phrases, then the poles: one for each of the strongest accents, leaning with the register
       _polGround(ctx,CW,CH,bw?[224,220,210]:[226,214,186]);
-      _pol2Build(ctx,CW,CH,chords,lim,gc,ss,mode,(S,D,CW,CH)=>{ const list=[]; let id=0; const G=S.spans(_polClamp(Math.round(S.cn/14),44,80)); const n=G.length; const blue=bw?[30,30,34]:[28,40,120];
+      _pol2Build(ctx,CW,CH,chords,lim,gc,ss,mode,(S,D,CW,CH)=>{ if(!bw) S.pal=S.pal.map(_pkMute); const list=[]; let id=0; const G=S.spans(_polClamp(Math.round(S.cn/14),44,80)); const n=G.length; const blue=bw?[30,30,34]:[28,40,120];
         G.forEach((g,i)=>{ const r=_polR(95000+i,ss); r(); const li=r(); const layer=li<0.3?0:li<0.7?1:2; const col=layer===0?S.ink:layer===1?S.pal[Math.floor(r()*3)]:(r()<0.6?S.white:_polMix(S.pal[2],[240,200,60],0.5)); const ang=r()*6.2832; const len=D*(1.4+1.8*Math.min(1.5,g.dur*n)); const x0=CW*r(), y0=CH*r();
           list.push({id:id++,t:g.t*0.9,layer,x:x0,y:y0,ang,len,col,alpha:0.95,o:{speed:1+S.tempo*0.6,w:0.012,loopy:0.4,guide:_pol2Guide(S,g,x0,y0,ang,len,D*0.4,8,layer===0),follow:0.2}}); });
         const E=_kd2Events(S.A,40).filter(e=>e.acc).sort((a,b)=>b.v-a.v).slice(0,8).sort((a,b)=>a.t-b.t); const np=E.length||1;
@@ -23407,15 +23458,17 @@ const ARTIST_VARIANTS = {
     {ground:'#f0ece2',mark:{mtleaf:.45,arch:.3,mtsheet:.25},size:[.07,.22],layout:{grid:.6,stack:.4},density:.4},   // Vence: tall windows, each its own glass, leaves in them
     {ground:'#e8e2cc',mark:{mtleaf:1},size:[.08,.3],layout:{radial:1},density:.25},   // La Gerbe: a sheaf of leaves
   ],
-  pollock: [   // slot order = solo variants: Classic drip, Autumn Rhythm, Lavender Mist, Blue Poles, Convergence, Number 14 black, Sparse, White Light
+  pollock: [   // slot order = solo variants: What he heard, Classic drip, Autumn Rhythm, Full Fathom Five, Blue Poles, Convergence, Shimmering Substance, Galaxy, the black pouring, Greyed Rainbow
     {ground:'#e2d2ac',mark:{vband:.4,arc:.35,drip:.25},size:[.03,.12],layout:{stack:.6,grid:.4},density:.6},   // What he heard: his Mural, black figures rising through friezes over swathes of colour
     {mark:{drip:.75,splat:.25},size:[.006,.03],layout:{flow:.8,scatter:.2},density:.6,layers:2},
     {ground:'#e2d6ba',mark:{drip:.8,splat:.2},size:[.006,.03],layout:{flow:.8,scatter:.2},density:.7,layers:2},
-    {ground:'#c8c6c2',mark:{brush:.85,vband:.15},size:[.03,.1],layout:{scatter:1},density:.8,tone:'pastel'},   // The Deep: white knifed over grey, a black chasm down the middle
+    {ground:'#1e2e2c',mark:{drip:.8,splat:.2},size:[.008,.04],layout:{scatter:1},density:.9,layers:2},   // Full Fathom Five: a dark sea-green deep crusted with short thick skeins
     {ground:'#e2d6ba',mark:{drip:.7,vband:.15,splat:.15},size:[.006,.04],layout:{flow:.7,scatter:.3},density:.6,layers:2},
     {ground:'#ece8de',mark:{drip:.85,splat:.15},size:[.008,.04],layout:{flow:.7,scatter:.3},density:.8,layers:2},   // Convergence: an all-over web of thick colour skeins, black through them, white last
     {ground:'#ece4cc',mark:{arc:.8,dot:.2},size:[.01,.04],layout:{scatter:1},density:.9,tone:'pastel'},   // Shimmering Substance: small loops of tube paint all over, whites and yellows
-    {ground:'#2a2420',mark:{drip:1},size:[.006,.03],layout:{flow:1},density:.6,layers:2,tone:'pastel'},
+    {ground:'#1c1a2a',mark:{drip:.8,dot:.2},size:[.005,.03],layout:{flow:.6,scatter:.4},density:.7,layers:2,tone:'pastel'},   // Galaxy: a night in the piece's key, a silver and white web, the notes as stars
+    {ground:'#d8c8aa',mark:{drip:.85,splat:.15},size:[.012,.06],layout:{flow:.7,scatter:.3},density:.5},   // the black pouring: black soaked into raw canvas, islands of the piece's colour
+    {ground:'#18171a',mark:{drip:.9,splat:.1},size:[.008,.04],layout:{scatter:1},density:.9,layers:2,tone:'pastel'},   // Greyed Rainbow: a storm of black, white and grey, the colour coming through along the bottom
   ],
   bloom: [   // slot order = solo phases: What he heard, field, Blue Balls, edge, Big Red, Hanging, Matrix, Mandala
     {mark:{cell:.9,dot:.1},size:[.03,.1],edge:.3,alpha:.6,layout:{flow:.7,field:.3},density:.7},   // What he heard: In Lovely Blueness, a membrane of cells in the piece's one colour along its course
@@ -23627,7 +23680,7 @@ const ARTIST_VARIANTS = {
 // the artist's genes for a given variant (phase) — base + that variant's overrides
 // how many variants each engine really has (its own _capN) — the fusion must
 // land on the SAME variant the solo painting is showing for this phaseIndex
-const ARTIST_VARIANT_N = {raffel:7,picasso:10,matisse:10,pollock:8,bloom:8,kusama:10,miro:10,mondrian:8,bauhaus:8,kandinsky:8,gold:7,rothko:10,bulge:8,wave:8,spiral:8,arcs:8,pop:8,mitchell:7,monet:7,hokusai:10,lichtenstein:10,klee:10,delaunay:10,thomas:10,mosaic:1,notes:1};
+const ARTIST_VARIANT_N = {raffel:7,picasso:10,matisse:10,pollock:10,bloom:8,kusama:10,miro:10,mondrian:8,bauhaus:8,kandinsky:8,gold:7,rothko:10,bulge:8,wave:8,spiral:8,arcs:8,pop:8,mitchell:7,monet:7,hokusai:10,lichtenstein:10,klee:10,delaunay:10,thomas:10,mosaic:1,notes:1};
 function _dnaOf(k, ph, rv){ const b=ARTIST_DNA[k]; const V=ARTIST_VARIANTS[k]; if(!b||!V||!V.length) return b; const n=Math.min(V.length, ARTIST_VARIANT_N[k]||V.length); const ix=((ph|0)%n+n)%n, v=V[ix]; const o=Object.assign({}, b, v);
   if((rv|0)>=3){ const p=ARTIST_VARIANTS_R3[k]; if(p && p[ix]) Object.assign(o, p[ix]); }   // rules 3: the genes it lends a crossing now (see RULES 3)
   return o; }
