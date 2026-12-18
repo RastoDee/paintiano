@@ -1,6 +1,6 @@
 Paintiano turns music into a painting: each piece of music produces its own picture. Painting needs no account or sign-in.
 
-To see every feature at once: Paintiano opens step by step for newcomers, so on a fresh install some parts appear a little later. To show everything right away: tap "Paintiano" at the top > Guide > "Show me everything now".
+To see every feature at once: Paintiano opens step by step for newcomers, so on a fresh install some parts appear later. To show everything right away: tap "Paintiano" at the top > Guide > "Show me everything now".
 
 Battle: Battle is a monthly game for paintings made in Paintiano (two paintings are shown and a double tap votes for one). It is part of the app but is switched off for now: its first round opens on March 1, 2027, and until then the Battle tab is not shown in the app. Battle was reviewed in versions 1.1 to 1.3. If you would like to see it, tell us and we will switch it on for the review; the demo account from the sign-in fields still works.
 When Battle is on: voting needs no account; only sending your own painting to compete needs a Battle account (a nickname and a password, made inside Battle - no e-mail, no third-party sign-in). Content from other people is only paintings made in Paintiano and nicknames (no chat, no free text, no photos):
@@ -13,7 +13,7 @@ When Battle is on: voting needs no account; only sending your own painting to co
 In-app purchases (StoreKit):
 - Paintiano Pro (non-consumable): unlocks all painter styles, composers, the instruments Organ B3, Organ and Vibraphone, fine-tuning the sound, custom palette and watermark-free export.
 - AI pass 12 months (non-renewing subscription): AI composition from a mood or a photo for 12 months. It does not renew. It is offered to Pro owners.
-To see the purchase screen: tap "Paintiano" at the top > Paintiano Pro. (Tapping a locked painter also opens it - except the first one, which is a free try.) Right after Pro is bought, the same screen offers the AI pass; a Pro owner also finds it at "Paintiano" at the top > Paintiano AI Pass. "Restore purchases" is at the top of that screen.
+To see the purchase screen: tap "Paintiano" at the top > Paintiano Pro. Right after Pro is bought, the same screen offers the AI pass; a Pro owner also finds it at "Paintiano" at the top > Paintiano AI Pass. "Restore purchases" is at the top of that screen.
 
 The book (tap "Paintiano" at the top > Book): a summary of The Book of Golden Music is free for everyone. The whole book can be read in the app by owners of Paintiano Pro - it is part of that in-app purchase. The book is not sold separately in the app and there is no code field for it.
 
@@ -27,4 +27,4 @@ Microphone: used only when the user chooses to play or hum a melody; the audio i
 
 New in 1.6: while a piece plays in the Studio, its controls appear as bubbles on arcs right on the painting (tap the painting); the panel below has Music, Image, Vibe and More. Menu "Paintiano" at the top > "What Paintiano can do" plays a short silent video of the features. Settings now sit on one screen.
 
-Sound (since 1.5.3): six instruments, in the Studio panel > Vibe, and as the Sound bubble on the painting. Piano, Rhodes and Analog are free. Organ B3, Organ and Vibraphone, and fine-tuning the sound (hold an instrument: a surface opens, drag a finger; hold the finger still for echo), are part of Paintiano Pro. Tone: Studio > Look, tap the round Tone button at the end of the palettes row. The Rhodes sound uses recordings by Jeff Learman (CC BY 4.0); the pipe organ and the vibraphone come from the Versilian Community Sample Library (CC0). Both are credited in the Terms.
+Sound (since 1.5.3): six instruments, in the Studio panel > Vibe, and as the Sound bubble on the painting. Piano, Rhodes and Analog are free. Organ B3, Organ and Vibraphone, and fine-tuning the sound (hold an instrument: a surface opens, drag a finger; hold the finger still for echo), are part of Paintiano Pro. Tone of the whole app: Settings. The Rhodes sound uses recordings by Jeff Learman (CC BY 4.0); the pipe organ and the vibraphone come from the Versilian Community Sample Library (CC0). Credited in the Terms.
