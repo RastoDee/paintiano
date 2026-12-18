@@ -162,6 +162,11 @@ each agreed with him; from the painters' originals, our own Paintiano versions, 
   strokes on white (`_jmnNew` 7). New: 7 the Fields of the 1970s (blocks of thinned colour, `_jmnNew` 0), 8 Two Pianos
   (upright strokes: across is time, up is pitch, 2), 9 Tondo (the round canvas, 4). Not taken: Tilleul (1), Hemlock (3),
   Ici (5). The old Diptych and Late White are kept in code. Free: 0, 1, 2. Fusion genes of the new slots not written yet.
+- Keith Haring (18 Dec 2026): the eight he once chose by vote stay untouched (0–7). Ten with 8 the Labyrinth (`_hrnNew`:
+  his all-over line, bands that turn round one another, a band a stretch of the piece) and 9 the Signs (the retired
+  Doodle brought back with his yes: without the heart, never more than four figures, the wall one of the piece's own
+  tones so that two pieces do not share a wall). Tried and refused: a pyramid on a tarp ("somebody already has one"),
+  echo lines round a burst (read as a 1960s flower, not Haring). New pictures for him without extra little figures.
 - **His rule (18 Dec 2026): a picture grows with the piece, never painted at once.** As the piece flows, the painting
   is painted. Check every new picture at 15, 40, 70 and 100 % (`window.__pfFull(S, lim)` with the poster tool).
 
@@ -242,3 +247,11 @@ See "State today".
 - Order (his: the three pale ones apart from each other): 0 What he heard · 1 Victory Boogie Woogie · 2 Composition with Red, Yellow and Blue · 3 Composition in Colour A (1917) · 4 New York City · 5 Broadway Boogie Woogie · 6 Composition in Oval (1914, new) · 7 Lozenge (left as it is, his word) · 8 Tableau I (1921, new: lines that stop short of the edge, grey and blue-grey planes beside the primaries) · 9 Checkerboard (1919). New ones are `_mdnNew` (0 oval, 1 tableau).
 - His colours only: "those pastel colours are not Mondrian" was said of an oval in the pale of every tone (green, violet, pink). Pale is fine as long as it keeps to red, yellow and blue — the old pale ones (Colour A, Checkerboard) stay for that reason, and the oval now takes a faded rose-red, an ochre or a grey-blue, whichever its tone snaps to.
 - Not to be proposed again: the Gray Tree and Pier and Ocean (retired earlier, code kept).
+
+## Bauhaus: ten pictures (18 Dec 2026)
+
+- Order: 0 What it heard · 1 Vorkurs forms · 2 Albers' Fugue · 3 Bayer poster · 4 Arches · 5 Homage to the Square · 6 Weave (Stölzl) · 7 Construction (Moholy-Nagy) — the eight it had, in their slots — · 8 Itten's colour star (new) · 9 Feininger's shards (new). Both new ones are `_bhnNew`.
+- Itten's star: the shape and the seven steps from white to black are his; that the piece fills it is ours — a tone lights the next step of its own ray each time it sounds, so the rays of tones the piece never plays stay pale.
+- Feininger: a shard for every phrase in its own tone, as high as the phrase climbs, with a beam of light and a dark facet beside it.
+- The Weave is dyed wool: the tone's colour as a muted pigment, never a bright thread (his "mute 7").
+- The black bar across the Bayer poster is the poster's own, not an empty strip.

@@ -11397,8 +11397,11 @@ function haringPhaseMosaic(ctx,CW,CH,chords,lim,gc,ss,mode){
 // 1 · Doodle — a black all-over doodle on one bright flat colour, with a few large figures caught in it: a jumper, a dancer, a runner, two figures holding up a heart
 function haringPhaseDoodle(ctx,CW,CH,chords,lim,gc,ss,mode){
   const S=_hrSetup(chords,gc,mode); const reveal=Math.max(1,Math.min(S.cn,lim))/S.cn; const D=Math.min(CW,CH);
-  const r0=_hrR(78000,ss); r0(); const ground=S.col(0.1); ctx.fillStyle=_hrCss(ground); ctx.fillRect(0,0,CW,CH);
-  const cast=['jumper','pairHeart','dancer','runner']; const start=(r0()*cast.length)|0; const nf=Math.round((2+S.density*1.5)*_dW(S.density)); const u=D*0.042, figs=[];
+  const r0=_hrR(78000,ss); r0();
+  // the wall is one of the piece's own tones (18 Dec 2026, his word: two pieces must not share a wall): its home tone, or, where the home tone is the red most pieces share, the strongest of its other tones
+  const _A=_kd2Analyze(chords,gc,mode), _top=[...Array(12).keys()].sort((a,b)=>_A.pcW[b]-_A.pcW[a]).slice(0,4), _hue=(pc)=>_lcHsv(_A.pcCol(pc,60))[0]; let _pc=_A.tonic; { const h=_hue(_pc); if(h<20||h>340){ const o=_top.find(q=>{ const g=_hue(q); return q!==_pc&&g>=20&&g<=340; }); if(o!==undefined) _pc=o; } }
+  const ground=_hrFlat(_A.pcCol(_pc,60),S.isBW); ctx.fillStyle=_hrCss(ground); ctx.fillRect(0,0,CW,CH);
+  const cast=['jumper','waver','dancer','runner']; const start=(r0()*cast.length)|0; const nf=Math.max(2,Math.min(4,Math.round((2+S.density*1.5)*_dW(S.density)))); const u=D*0.042, figs=[];
   const slots=nf===2?[[0.3,0.36],[0.68,0.72]]:nf===3?[[0.28,0.3],[0.72,0.45],[0.35,0.78]]:[[0.27,0.28],[0.73,0.3],[0.27,0.72],[0.73,0.76]];
   for(let k=0;k<nf;k++){ const kind=cast[(start+k)%cast.length]; const [sx,sy]=slots[k]; figs.push({kind,x:CW*sx+(r0()-.5)*CW*0.05,y:CH*sy+(r0()-.5)*CH*0.04+(kind==='pairHeart'?u*2:0),c:_hrFar(S.col(0.3+k/nf*0.6),ground),dir:r0()<0.5?1:-1}); }
   const busy=(x,y)=>figs.some(f=>{ const w=f.kind==='pairHeart'?6.5:f.kind==='dog'?5.2:4.8; const h=f.kind==='pairHeart'?7.5:5; return Math.abs(x-f.x)<u*w && Math.abs(y-(f.y-(f.kind==='pairHeart'?3.2*u:(f.kind==='baby'||f.kind==='dog')?0:1.2*u)))<u*h; });
@@ -11416,16 +11419,47 @@ function haringPhaseDoodle(ctx,CW,CH,chords,lim,gc,ss,mode){
   figs.forEach((f,k)=>{ if(reveal<(k+0.5)/nf*0.9) return; const r=_hrR(78900+k,ss); r(); _hrCreature(ctx,_HR_CAST[f.kind](f.x,f.y,u,r,S.energy,f.dir),f.c,u,r,_hrFar(S.col(0.95),f.c)); });
 }
 
+// ═══════════════════════════════════════════════════════════════════════════
+// HARING, a picture without a cast (18 Dec 2026, the quality round): 0 the Labyrinth — his all-over line: the wall
+// filled edge to edge with bands that turn and hook round one another, a band a stretch of the piece, drawn in its
+// order.
+// ═══════════════════════════════════════════════════════════════════════════
+function _hrnNew(ctx,CW,CH,chords,lim,gc,ss,mode,kind){
+  if(!lim||!chords||!chords.length) return;
+  const isBW=mode==='bw', cn=chords.length, N=Math.max(1,Math.min(cn,lim)), reveal=N/cn, D=Math.min(CW,CH), R=_mtR(98000+kind*37,ss|0);
+  const A=_kd2Analyze(chords,gc,mode), X=_hear(chords,A), G=_kd2Phrases(A,Math.round(5+5*X.pace)), nG=G.length, BLK=_HR_BLK;
+  const fl=(rgb)=>{ if(isBW){ const l=rgb[0]*0.299+rgb[1]*0.587+rgb[2]*0.114; return [l,l,l]; } const g=(rgb[0]+rgb[1]+rgb[2])/3, c=rgb.map(v=>_hrClamp(g+(v-g)*0.82,0,255)), m=Math.max(c[0],c[1],c[2])||1; return c.map((v,i)=>_hrClamp(v*Math.min(1.25,214/m),0,255)*0.9+[150,138,120][i]*0.1); };
+  const col=(i)=>fl(_picChord(chords,_hrClamp(i|0,0,cn-1),gc,isBW).rgb), home=fl(A.pcCol(A.tonic,60)), far=(c,ag)=>(typeof _hrFar==='function')?_hrFar(c,ag):c;
+  const lum=(c)=>(c[0]*0.299+c[1]*0.587+c[2]*0.114)/255;
+  if(kind===0){
+    ctx.fillStyle=_hrCss(home); ctx.fillRect(0,0,CW,CH);
+    const cols=Math.round(7+5*X.pace), cs=CW/cols, rows=Math.ceil(CH/cs), used=new Uint8Array(cols*rows), paths=[], order=[...Array(cols*rows).keys()];
+    for(let i=order.length-1;i>0;i--){ const j=(R()*(i+1))|0; const t=order[i]; order[i]=order[j]; order[j]=t; }
+    const maxL=Math.round(4+9*(1-X.leaps));
+    for(const s of order){ if(used[s]) continue; let x=s%cols, y=(s/cols)|0, dir=(R()*4)|0; const P=[[x,y]]; used[s]=1;
+      for(let k=0;k<maxL;k++){ const opts=[]; for(let d=0;d<4;d++){ const nx=x+[1,0,-1,0][d], ny=y+[0,1,0,-1][d]; if(nx>=0&&ny>=0&&nx<cols&&ny<rows&&!used[ny*cols+nx]) opts.push(d); }
+        if(!opts.length) break; const keep=opts.includes(dir)&&R()<0.45+0.4*X.regular; if(!keep) dir=opts[(R()*opts.length)|0]; x+=[1,0,-1,0][dir]; y+=[0,1,0,-1][dir]; used[y*cols+x]=1; P.push([x,y]); }
+      paths.push(P); }
+    paths.sort((a,b)=>(a[0][1]*cols+a[0][0])-(b[0][1]*cols+b[0][0])); const nP=paths.length, w=cs*0.5;
+    ctx.lineCap='round'; ctx.lineJoin='round';
+    paths.forEach((P,k)=>{ const t=k/nP; if(t>reveal) return; let c=col(t*cn); if(Math.abs(lum(c)-lum(home))<0.12&&Math.abs(c[0]-home[0])+Math.abs(c[1]-home[1])+Math.abs(c[2]-home[2])<110) c=far(col(t*cn+cn*0.37),home);
+      const q=(p)=>[(p[0]+0.5)*cs,(p[1]+0.5)*cs]; const tr=()=>{ ctx.beginPath(); if(P.length===1){ const a=q(P[0]); ctx.arc(a[0],a[1],0.01,0,6.2832); } else P.forEach((p,i)=>{ const a=q(p); i?ctx.lineTo(a[0],a[1]):ctx.moveTo(a[0],a[1]); }); };
+      ctx.strokeStyle=_hrCss(BLK); ctx.lineWidth=w+cs*0.2; tr(); ctx.stroke(); ctx.strokeStyle=_hrCss(c); ctx.lineWidth=w; tr(); ctx.stroke();
+      const e=A.ev[Math.min(cn-1,Math.floor(t*cn))]; if(e&&e.v>=A.vHi&&P.length>2){ ctx.strokeStyle=_hrCss(BLK); ctx.lineWidth=cs*0.07; for(let i=1;i<P.length-1;i++){ const a=q(P[i]), b=q(P[i+1]), dx=b[0]-a[0], dy=b[1]-a[1]; ctx.beginPath(); ctx.moveTo(a[0]-dy*0.16,a[1]+dx*0.16); ctx.lineTo(a[0]+dy*0.16,a[1]-dx*0.16); ctx.stroke(); } } });
+  }
+}
 function drawPopOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
   if(!lim || !chords || !chords.length) return;
   const ss = sessionSeed | 0;
   // ── VARIANT (chosen by vote from every version we had): 0 Haring listens (the party, the parade along the snake, or the
   // pair under the heart, as the piece asks) · 1 The Subway (white chalk figures, the piece's colours in the accents) ·
   // 2 The Acrobats (the tower in motion) · 3 The Crowd (his murals: the snake and everyone) · 4 The Poster (one figure, the
-  // Pop Shop sheet) · 5 The Giant · 6 Mosaic (the first one) · 7 The Heart. Retired (code kept): the first Listens, the
-  // Story, Mural, the coloured-chalk Subway, Doodle, Dancing crowd, Figures, the Snake.
-  const _pn=_capN(8); const _hpick=((phaseIndex|0)%_pn+_pn)%_pn;
-  const _ph=[haringListen,haringSubwayAccent,haringAcrobats,haringCrowd,haringPoster,haringGiant,haringPhaseMosaic,haringHeart];
+  // Pop Shop sheet) · 5 The Giant · 6 Mosaic (the first one) · 7 The Heart · 8 The Labyrinth (_hrnNew, 18 Dec 2026) ·
+  // 9 The Signs (the Doodle brought back with his yes, without the heart). Retired (code kept): the first Listens, the
+  // Story, Mural, the coloured-chalk Subway, Dancing crowd, Figures, the Snake.
+  const _pn=_capN(10); const _hpick=((phaseIndex|0)%_pn+_pn)%_pn;
+  if(_hpick===8){ _hrnNew(ctx,CW,CH,chords,lim,gc,ss,mode,0); return; }
+  const _ph=[haringListen,haringSubwayAccent,haringAcrobats,haringCrowd,haringPoster,haringGiant,haringPhaseMosaic,haringHeart,null,haringPhaseDoodle];
   _ph[_hpick](ctx,CW,CH,chords,lim,gc,ss,mode);
 }
 
@@ -21222,6 +21256,8 @@ const ARTIST_VARIANTS = {
     {mark:{nest:1},size:[.2,.45],layout:{scatter:1},density:.1},   // Homage to the Square (Josef Albers)
     {ground:'#ece4d4',mark:{panel:.5,zigzag:.2,stripes:.2,checker:.1},size:[.08,.2],layout:{grid:1},density:.5},   // Colour weaving (Stölzl)
     {ground:'#eae5da',mark:{beam:.5,disc:.3,bar:.2},size:[.12,.4],alpha:.55,layout:{scatter:1},density:.25},   // Construction (Moholy-Nagy)
+    {ground:'#e4dfd2',mark:{rays:.6,tri:.4},size:[.1,.4],layout:{radial:1},density:.5},   // Itten's colour star: twelve rays for the twelve tones, pale at the heart, dark at the points
+    {ground:'#c8c4b4',mark:{facet:.6,beam:.4},size:[.15,.5],alpha:.7,layout:{stack:.6,diagonal:.4},density:.35},   // Feininger: tall crystal shards and beams of light, glaze over glaze
   ],
   kandinsky: [
     {mark:{rect:.3,tri:.2,disc:.2,beam:.3},size:[.02,.3],layout:{stack:.5,flow:.5},density:.5},   // What he heard
@@ -21379,7 +21415,7 @@ const ARTIST_VARIANTS = {
 // the artist's genes for a given variant (phase) — base + that variant's overrides
 // how many variants each engine really has (its own _capN) — the fusion must
 // land on the SAME variant the solo painting is showing for this phaseIndex
-const ARTIST_VARIANT_N = {raffel:7,picasso:10,matisse:10,pollock:10,bloom:10,kusama:10,miro:10,mondrian:10,bauhaus:8,kandinsky:8,gold:7,rothko:10,bulge:8,wave:8,spiral:8,arcs:8,pop:8,mitchell:10,monet:10,hokusai:10,lichtenstein:10,klee:10,delaunay:10,thomas:10,mosaic:1,notes:1};
+const ARTIST_VARIANT_N = {raffel:7,picasso:10,matisse:10,pollock:10,bloom:10,kusama:10,miro:10,mondrian:10,bauhaus:10,kandinsky:8,gold:7,rothko:10,bulge:8,wave:8,spiral:8,arcs:8,pop:10,mitchell:10,monet:10,hokusai:10,lichtenstein:10,klee:10,delaunay:10,thomas:10,mosaic:1,notes:1};
 function _dnaOf(k, ph, rv){ const b=ARTIST_DNA[k]; const V=ARTIST_VARIANTS[k]; if(!b||!V||!V.length) return b; const n=Math.min(V.length, ARTIST_VARIANT_N[k]||V.length); const ix=((ph|0)%n+n)%n, v=V[ix]; const o=Object.assign({}, b, v);
   if((rv|0)>=3){ const p=ARTIST_VARIANTS_R3[k]; if(p && p[ix]) Object.assign(o, p[ix]); }   // rules 3: the genes it lends a crossing now (see RULES 3)
   return o; }
@@ -24121,6 +24157,58 @@ function bakeImageChords(src){
 //   7 = Colour weaving    (Gunta Stölzl: wool colours, stripes, zigzags, checks)
 //   8 = Construction      (Moholy-Nagy: transparent planes, bars and discs)
 // ───────────────────────────────────────────────────────────────────────────
+// === BHNEW BEGIN ===
+// BAUHAUS, TWO MORE FROM THE SCHOOL (the quality round):
+// 0 Itten's colour star (Farbenkugel, 1921): twelve rays for the twelve tones, seven steps each from white at the heart to
+//   black at the points. His star is complete; ours is filled by the piece — a tone lights the next step of its own ray
+//   each time it sounds, so a piece in few tones leaves most rays pale and drives its own to the tips.
+// 1 Feininger (Gelmeroda, Bird Cloud): the picture broken into tall crystal shards and beams of light, glaze over glaze,
+//   ruled lines along their edges; a shard for every phrase in its own tone, as high as the phrase climbs.
+function _bhnNew(ctx,CW,CH,chords,lim,gc,ss,mode,kind){
+  if(!lim||!chords||!chords.length) return;
+  const isBW=mode==='bw', cn=chords.length, played=Math.max(1,Math.min(cn,lim)), D=Math.min(CW,CH), R=_pmR((ss^0x1b4a)>>>0); R();
+  const css=(c,a)=>`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a==null?1:a})`, mix=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];
+  if(kind===0){
+    ctx.fillStyle=isBW?'#dedcd6':'#e4dfd2'; ctx.fillRect(0,0,CW,CH);
+    const cx=CW/2, cy=CH/2, Rm=Math.min(CW*0.47,CH*0.47), steps=7, fill=new Array(12).fill(0), seen=new Array(12).fill(0);
+    // the tones as they sound: each chord's loudest note lights the next step of its ray
+    const per=Math.max(1,cn/60);
+    for(let i=0;i<played;i++){ const c=chords[i], n=(c&&(c.n||c.notes))||[]; let bm=-1,bv=-1; for(const q of n){ const m=q.m!==undefined?q.m:q, v=q.v!==undefined?q.v:80; if(v>bv){ bv=v; bm=m; } } if(bm<0) continue; const pc=((bm%12)+12)%12; seen[pc]++; }
+    const mx=Math.max(1,...(()=>{ const all=new Array(12).fill(0); for(let i=0;i<cn;i++){ const c=chords[i], n=(c&&(c.n||c.notes))||[]; let bm=-1,bv=-1; for(const q of n){ const m=q.m!==undefined?q.m:q, v=q.v!==undefined?q.v:80; if(v>bv){ bv=v; bm=m; } } if(bm>=0) all[((bm%12)+12)%12]++; } return all; })());
+    for(let p=0;p<12;p++) fill[p]=Math.min(steps,Math.ceil(steps*Math.pow(seen[p]/mx,0.6)-1e-9));
+    const hue=(p)=>{ const g=gc(60+p,100); return isBW?[g[0],g[1],g[2]]:_pmPig([g[0],g[1],g[2]],0.55,0.82,0.5); };
+    const ringR=(k)=>Rm*(0.1+0.5*k/5);   // five rings of the disc, then two steps of the point
+    const a0=-Math.PI/2-Math.PI/12;
+    for(let p=0;p<12;p++){ const A0=a0+p*Math.PI/6, A1=A0+Math.PI/6, Am=(A0+A1)/2, h=hue(p);
+      for(let k=0;k<steps;k++){ const on=k<fill[p]; const tone=k<3?mix([250,246,236],h,(k+1)/4):k===3?h:mix(h,[14,12,16],(k-3)/4.2); const col=on?tone:mix(isBW?[222,220,214]:[228,223,210],tone,0.07);
+        ctx.beginPath();
+        if(k<5){ const r0=ringR(k), r1=ringR(k+1); ctx.arc(cx,cy,r1,A0,A1); ctx.arc(cx,cy,r0,A1,A0,true); }
+        else { const r0=ringR(5), tip=Rm, rm=r0+(tip-r0)*0.5; const P=(r,a)=>[cx+Math.cos(a)*r,cy+Math.sin(a)*r]; const hw=(r)=>Math.PI/12*(1-(r-r0)/(tip-r0));
+          if(k===5){ const a=P(r0,A0),b=P(r0,A1),c=P(rm,Am+hw(rm)),d=P(rm,Am-hw(rm)); ctx.moveTo(a[0],a[1]); ctx.arc(cx,cy,r0,A0,A1); ctx.lineTo(c[0],c[1]); ctx.lineTo(d[0],d[1]); }
+          else { const c=P(rm,Am+hw(rm)),d=P(rm,Am-hw(rm)),t=P(tip,Am); ctx.moveTo(d[0],d[1]); ctx.lineTo(c[0],c[1]); ctx.lineTo(t[0],t[1]); } }
+        ctx.closePath(); ctx.fillStyle=css(col); ctx.fill(); ctx.strokeStyle=css(isBW?[90,90,90]:[70,62,54],on?0.55:0.22); ctx.lineWidth=Math.max(1,D*0.0022); ctx.stroke(); } }
+    ctx.beginPath(); ctx.arc(cx,cy,ringR(0),0,6.2832); ctx.fillStyle='#f8f5ee'; ctx.fill(); ctx.strokeStyle='rgba(70,62,54,0.5)'; ctx.stroke();
+    return;
+  }
+  // FEININGER
+  const A=_kd2Analyze(chords,gc,mode), G=_kd2Phrases(A,Math.max(7,Math.min(14,Math.round(A.phrases.length/3)))), n=G.length, reveal=played/cn;
+  const lead=isBW?[120,120,124]:_pmPig(_picChord(chords,Math.floor(cn*0.5),gc,false).rgb,0.3,0.5,0.4);
+  const sky0=isBW?[70,72,78]:mix(lead,[30,40,70],0.7), sky1=isBW?[200,200,196]:mix(lead,[236,226,200],0.75);
+  const g0=ctx.createLinearGradient(0,0,CW*0.3,CH); g0.addColorStop(0,css(sky0)); g0.addColorStop(1,css(sky1)); ctx.fillStyle=g0; ctx.fillRect(0,0,CW,CH);
+  const shards=[];
+  G.forEach((g,i)=>{ const col=isBW?_picChord(chords,Math.min(cn-1,Math.floor(g.t*cn)),gc,true).rgb:_pmPig(_picChord(chords,Math.min(cn-1,Math.floor(g.t*cn)),gc,false).rgb,0.4,0.66,0.5); const reg=A.reg(g.top), x=CW*(0.08+0.84*((i*0.618+0.2)%1)), w=CW*(0.12+0.2*g.vmax), apexY=CH*(0.06+0.5*(1-reg)), baseY=CH*(0.72+0.26*R()), lean=(R()-.5)*CW*0.3;
+    shards.push({t:g.t0,kind:0,col,P:[[x+lean,apexY],[x+w*0.6,baseY],[x-w*0.6,baseY]]});
+    // a beam of light off its flank, and the dark facet beside it
+    shards.push({t:g.t0+0.3*(g.t1-g.t0),kind:1,col:mix(col,[250,244,224],0.6),P:[[x+lean,apexY],[x+lean+CW*(0.3+0.4*R())*(i%2?1:-1),0],[x+lean+CW*(0.12+0.2*R())*(i%2?1:-1),0]]});
+    shards.push({t:g.t0+0.6*(g.t1-g.t0),kind:2,col:mix(col,[16,20,40],0.6),P:[[x+lean,apexY],[x+w*0.6,baseY],[x+w*(0.9+0.6*R()),baseY+CH*0.05],[x+lean+w*0.5,apexY+CH*0.12]]}); });
+  shards.sort((a,b)=>a.t-b.t);
+  for(const s of shards){ if(s.t>reveal) break; const tri=()=>{ ctx.beginPath(); s.P.forEach((p,k)=>k?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])); ctx.closePath(); };
+    ctx.save(); tri(); ctx.clip(); const b=s.P[0], e=s.P[1]; const gr=ctx.createLinearGradient(b[0],b[1],e[0],e[1]); gr.addColorStop(0,css(s.col,s.kind===1?0.5:0.82)); gr.addColorStop(1,css(s.col,s.kind===1?0.04:0.42)); ctx.fillStyle=gr; ctx.fillRect(0,0,CW,CH); ctx.restore();
+    ctx.strokeStyle=css(s.kind===1?[250,246,232]:[20,22,36],s.kind===1?0.35:0.5); ctx.lineWidth=Math.max(1,D*0.0025); tri(); ctx.stroke(); }
+  // the ground line, low, where the shards stand
+  if(reveal>0.15){ ctx.fillStyle=css(isBW?[40,40,44]:mix(lead,[18,20,34],0.75),0.85); ctx.beginPath(); ctx.moveTo(0,CH); ctx.lineTo(0,CH*0.93); ctx.lineTo(CW*Math.min(1,reveal*1.2),CH*(0.93+0.03*Math.sin(reveal*3))); ctx.lineTo(CW*Math.min(1,reveal*1.2),CH); ctx.closePath(); ctx.fill(); }
+}
+// === BHNEW END ===
 function drawBauhausOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
   if(!lim || !chords || !chords.length) return;
   const ss = sessionSeed | 0;
@@ -24148,8 +24236,9 @@ function drawBauhausOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, pha
   // Reveal fraction so the painting builds up with playback.
   const revealFrac = Math.max(0, Math.min(1, lim / cn));
 
-  // VARIANT: 0 What it heard (_bhListen, generative) · 1 Vorkurs forms · 2 Albers' Fugue (glass picture; the Schlemmer face retired, code kept) · 3 Bayer poster · 4 Arches · 5 Homage to the Square · 6 Weave (Stölzl) · 7 Construction (Moholy-Nagy). Retired, approved: the old Grid, the Hanging, the old Ausstellung, Lines. Free: 0 and 1.
-  const _pn=_capN(8); const pick=[-1,10,2,11,4,5,7,8][((phaseIndex|0)%_pn+_pn)%_pn];
+  // VARIANT: 0 What it heard (_bhListen, generative) · 1 Vorkurs forms · 2 Albers' Fugue (glass picture; the Schlemmer face retired, code kept) · 3 Bayer poster · 4 Arches · 5 Homage to the Square · 6 Weave (Stölzl) · 7 Construction (Moholy-Nagy) · 8 Itten's colour star · 9 Feininger's shards (_bhnNew, 18 Dec 2026). Retired, approved: the old Grid, the Hanging, the old Ausstellung, Lines. Free: 0 and 1.
+  const _pn=_capN(10); const pick=[-1,10,2,11,4,5,7,8,20,21][((phaseIndex|0)%_pn+_pn)%_pn];
+  if(pick>=20){ _bhnNew(ctx,CW,CH,chords,lim,gc,ss,mode,pick-20); return; }
   if(pick===-1){ _bhListen(ctx,CW,CH,chords,lim,gc,ss,mode); return; }
   if(pick===10){ bauhausPhaseForms(ctx,CW,CH,chords,lim,gc,ss,mode); return; }
   if(pick===11){ bauhausPhaseBayer(ctx,CW,CH,chords,lim,gc,ss,mode); return; }
@@ -24430,7 +24519,7 @@ function bauhausPhaseHanging(ctx,CW,CH,chords,lim,gc,ss,mode){
 // 7 · Colour weaving (Gunta Stölzl, 1927–28) — wool colours from the piece on a pale warp; most blocks plain, some carrying the workshop's patterns: weft stripes, a zigzag band, small checks, a row of triangles
 function bauhausPhaseWeave(ctx,CW,CH,chords,lim,gc,ss,mode){
   const S=_bhxSetup(chords,gc,mode); const reveal=Math.max(1,Math.min(S.cn,lim))/S.cn;
-  const wool=(t)=>{ const c=S.raw(t); if(S.isBW) return c; const g=_bhxLum(c); const q=c.map(v=>_bhxClamp(g+(v-g)*0.85,0,255)); return _bhxMix(q,[120,104,90],0.22); };
+  const wool=(t)=>{ const c=S.raw(t); if(S.isBW) return c; return _pmMix(_pmPig(c,0.3,0.5,0.46),[150,132,112],0.28); };   // dyed wool: the tone's colour as a muted pigment, never a bright one (the owner, 18 Dec 2026)
   const ground=S.isBW?[230,228,222]:_bhxMix(_bhxAvg(S,0,1,16),[236,228,212],0.78);
   const cols=Math.round((4+S.density*2)*_dW(S.density)); const items=_bhxLoom(CW,CH,ss,92000,cols);
   ctx.save(); ctx.fillStyle=_bhxCss(ground); ctx.fillRect(0,0,CW,CH);
