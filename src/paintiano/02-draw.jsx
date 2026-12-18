@@ -7964,8 +7964,8 @@ function _klMoon(ctx,CW,CH,H,N,P,fam,R,J,S,ss,isBW){ const cn=H.cn;
   _pmMottle(ctx,0,0,CW,CH,0.55,ss+8,14); _pmGrain(ctx,0,0,CW,CH,0.45,ss+1);
 }
 function _klConstruct(ctx,CW,CH,H,N,P,fam,R,J,S,ss,isBW){ const cn=H.cn;
-  const G=isBW?[22,22,22]:[30,24,20]; ctx.fillStyle=_pmCss(G); ctx.fillRect(0,0,CW,CH);
-  for(let q=0;q<3;q++) _pmScumble(ctx,0,0,CW,CH,isBW?[50,50,50]:[[58,44,34],[40,40,52],[66,48,30]][q],R,90,R()*Math.PI,S*0.012,0.16); _pmMottle(ctx,0,0,CW,CH,0.6,ss,10);
+  const G=isBW?[22,22,22]:_pmMix(P(fam(0),0.5,0.75,0.15),[30,24,20],0.25); ctx.fillStyle=_pmCss(G); ctx.fillRect(0,0,CW,CH);   /* the ground is the piece's colour, deep (Dec 2026: it was the same black-brown on every piece) */
+  for(let q=0;q<3;q++) _pmScumble(ctx,0,0,CW,CH,isBW?[50,50,50]:_pmMix(G,[[98,74,54],[60,60,82],[106,78,50]][q],0.5),R,90,R()*Math.PI,S*0.012,0.16); _pmMottle(ctx,0,0,CW,CH,0.6,ss,10);
   // a unit grid; blocks gather round a vertical axis (the figure), fewer and darker toward the edges
   const U=S/11, cols=Math.ceil(CW/U), rows=Math.ceil(CH/U), ax=cols*(0.38+0.24*R()), used=new Set(), blocks=[];
   const order=[]; for(let r=0;r<rows;r++) for(let c=0;c<cols;c++) order.push([r,c]); for(let i=order.length-1;i>0;i--){ const j=Math.floor(R()*(i+1)); const t=order[i]; order[i]=order[j]; order[j]=t; }   // a shuffle that does not depend on the browser's sort
@@ -7975,13 +7975,13 @@ function _klConstruct(ctx,CW,CH,H,N,P,fam,R,J,S,ss,isBW){ const cn=H.cn;
   blocks.sort((a,b)=>(b.r-a.r)||(a.d-b.d));   // built from the ground up
   const EARTH=[150,98,48], IND=[52,64,96];
   blocks.forEach((q,k)=>{ const ci=Math.min(cn-1,Math.floor(k*cn/blocks.length)); if(ci>=N) return; const e=H.ev[ci];
-    const L=0.18+0.34*(1-q.d*1.6)*(0.6+0.6*e.vel); let c=P(H.tone(ci),0.25,0.55,Math.max(0.12,Math.min(0.6,L))); if(!isBW) c=_pmMix(c,k%3===0?EARTH:IND,0.34);
+    const L=0.18+0.34*(1-q.d*1.6)*(0.6+0.6*e.vel); let c=P(H.tone(ci),0.36,0.6,Math.max(0.18,Math.min(0.56,L+0.04))); if(!isBW) c=_pmMix(c,k%3===0?EARTH:IND,0.16);   /* the piece's colours, but oil on burlap, never neon (owner's word) */
     const x=q.c*U+(R()-0.5)*J, y=q.r*U+(R()-0.5)*J, w=q.w*U-J*0.6, h=q.h*U-J*0.6;
     ctx.fillStyle=_pmCss(c,0.92); ctx.fillRect(x,y,w,h); _pmScumble(ctx,x,y,w,h,c,R,8+q.w*q.h*3,(R()<0.5?0:Math.PI/2)+(R()-0.5)*0.3,U*0.05,0.4);
     ctx.strokeStyle=_pmCss(_pmMix(c,[0,0,0],0.5),0.35); ctx.lineWidth=Math.max(1,J*0.4); ctx.strokeRect(x,y,w,h); });
   // the arc, the dome and the sun on the axis (they arrive with the piece's last third)
   const X0=ax*U, top=CH*(0.18+0.1*R()); let li=0; for(let k=0;k<cn;k++) if(H.ev[k].vel>H.ev[li].vel) li=k;
-  const warm=isBW?[200,200,200]:_pmMix(P(fam(0),0.55,0.8,0.55),[226,140,52],0.5), hot=isBW?[230,230,230]:_pmMix(P(H.tone(li),0.7,0.9,0.52),[236,72,36],0.55);
+  const warm=isBW?[200,200,200]:_pmMix(P(fam(1),0.5,0.7,0.56),[226,140,52],0.2), hot=isBW?[230,230,230]:_pmMix(P(H.tone(li),0.6,0.82,0.54),[236,72,36],0.2);
   if(N>cn*0.55){ const r=U*2.2; ctx.lineWidth=U*0.55; ctx.strokeStyle=_pmCss(warm,0.92); ctx.lineCap='butt'; ctx.beginPath(); ctx.arc(X0,top+U*2.4,r,0.05,Math.PI-0.05,false); ctx.stroke();
     _pmScumble(ctx,X0-r-U*0.3,top+U*2.4,r*2+U*0.6,r+U*0.4,warm,R,30,0.6,U*0.05,0.25); }
   if(N>cn*0.7){ const r=U*1.5, y=top+U*5.6; ctx.beginPath(); ctx.arc(X0,y,r,Math.PI,0); ctx.lineTo(X0+r,y+U*1.2); ctx.lineTo(X0-r,y+U*1.2); ctx.closePath(); ctx.fillStyle=_pmCss(isBW?[150,150,150]:_pmMix(P(fam(1),0.3,0.5,0.5),[196,160,110],0.4),0.9); ctx.fill(); }
@@ -8029,7 +8029,7 @@ function _klSign(ctx,kind,x,y,s,R){ ctx.beginPath();
     ctx.lineWidth*=2.6; ctx.moveTo(x-s*0.5,y-s*0.7); ctx.lineTo(x+s*0.3,y-s*0.7); ctx.lineTo(x+s*0.2,y+s*0.8); ctx.stroke(); ctx.beginPath(); ctx.arc(x-s*0.5,y+s*0.4,s*0.18,0,7); ctx.fill(); }
 }
 function _klGarden(ctx,CW,CH,H,N,P,fam,R,J,S,ss,isBW){ const cn=H.cn;
-  const night=isBW?[18,18,18]:_pmMix(P(fam(0),0.3,0.5,0.1),[16,18,30],0.6); ctx.fillStyle=_pmCss(night); ctx.fillRect(0,0,CW,CH);
+  const night=isBW?[18,18,18]:_pmMix(P(fam(0),0.5,0.75,0.17),[16,18,30],0.2);   /* the night is the piece's own colour, deep (Dec 2026: it was near-black on every piece) */ ctx.fillStyle=_pmCss(night); ctx.fillRect(0,0,CW,CH);
   _pmMottle(ctx,0,0,CW,CH,0.5,ss,8);
   // the band of night clouds at the top: long grey-blue strokes
   const cl=isBW?[120,120,120]:_pmMix(P(fam(1),0.2,0.35,0.45),[110,122,150],0.6); for(let i=0;i<26;i++){ const y=CH*(0.01+0.09*R()), x=CW*(R()*1.1-0.1), w=CW*(0.2+0.35*R()), h=CH*(0.008+0.014*R()); ctx.fillStyle=_pmCss(cl,0.35+0.3*R()); ctx.beginPath(); ctx.ellipse(x+w/2,y,w/2,h,0,0,7); ctx.fill(); }
@@ -8041,14 +8041,14 @@ function _klGarden(ctx,CW,CH,H,N,P,fam,R,J,S,ss,isBW){ const cn=H.cn;
   xs.forEach((fx,p)=>{ const i0=Math.floor(p*cn/nP), i1=Math.max(i0+1,Math.floor((p+1)*cn/nP)); if(i0>=N) return; let tp=0,vl=0; for(let i=i0;i<i1;i++){ tp+=H.ev[i].top; vl+=H.ev[i].vel; } tp/=(i1-i0); vl/=(i1-i0);
     const x=CW*fx, grow=Math.min(1,(N-i0)/Math.max(1,i1-i0)), kind=[0,2,1,2,0,1,2][(p+(ss&3))%7];
     if(kind===0){ // a pale lancet leaf
-      const h=CH*(0.45+0.35*tp)*grow, w=S*(0.05+0.03*vl), lean=(R()-0.5)*CW*0.12, c=isBW?[220,220,220]:_pmMix(P(H.tone(i0),0.1,0.25,0.8),[220,224,232],0.6);
+      const h=CH*(0.45+0.35*tp)*grow, w=S*(0.05+0.03*vl), lean=(R()-0.5)*CW*0.12, c=isBW?[220,220,220]:_pmMix(P(H.tone(i0),0.4,0.65,0.7),[226,226,226],0.18);   /* the leaf glows in its passage's colour, not white */
       ctx.beginPath(); ctx.moveTo(x,groundY); ctx.quadraticCurveTo(x-w*1.4+lean*0.4,groundY-h*0.5,x+lean,groundY-h); ctx.quadraticCurveTo(x+w*0.3+lean*0.4,groundY-h*0.45,x+w*0.6,groundY); ctx.closePath(); ctx.fillStyle=_pmCss(c,0.92); ctx.fill();
       ctx.save(); ctx.clip(); _pmMottle(ctx,x-w*2,groundY-h,w*4+Math.abs(lean),h,0.8,ss+p,5); _pmGrain(ctx,x-w*2,groundY-h,w*4+Math.abs(lean),h,0.35,ss+p); ctx.restore(); }
     else if(kind===1){ // a fern: a stalk with fine leaves
-      const h=CH*(0.3+0.3*tp)*grow, c=P(H.tone(i0),0.3,0.5,0.4); ctx.strokeStyle=_pmCss(c,0.95); ctx.lineWidth=Math.max(2,S*0.012); ctx.beginPath(); ctx.moveTo(x,groundY); ctx.lineTo(x,groundY-h); ctx.stroke();
+      const h=CH*(0.3+0.3*tp)*grow, c=P(H.tone(i0),0.45,0.7,0.48); ctx.strokeStyle=_pmCss(c,0.95); ctx.lineWidth=Math.max(2,S*0.012); ctx.beginPath(); ctx.moveTo(x,groundY); ctx.lineTo(x,groundY-h); ctx.stroke();
       ctx.lineWidth=Math.max(1,S*0.002); ctx.beginPath(); for(let y=groundY-h*0.1;y>groundY-h;y-=S*0.009){ const w=S*0.03*(1-(groundY-y)/h*0.6); ctx.moveTo(x,y); ctx.lineTo(x-w,y-w*0.4); ctx.moveTo(x,y); ctx.lineTo(x+w,y-w*0.4); } ctx.stroke(); }
     else { // coral fronds: branches ending in soft lobes
-      const c=isBW?[120,120,120]:_pmMix(P(H.tone(i0),0.35,0.6,0.42),[150,60,56],0.3); const br=(bx,by,a,L,d)=>{ const ex=bx+Math.cos(a)*L, ey=by+Math.sin(a)*L; ctx.strokeStyle=_pmCss(c,0.9); ctx.lineWidth=Math.max(2,S*0.016*(1-d*0.2)); ctx.beginPath(); ctx.moveTo(bx,by); ctx.lineTo(ex,ey); ctx.stroke();
+      const c=isBW?[120,120,120]:_pmMix(P(H.tone(i0),0.45,0.7,0.46),[150,60,56],0.1); const br=(bx,by,a,L,d)=>{ const ex=bx+Math.cos(a)*L, ey=by+Math.sin(a)*L; ctx.strokeStyle=_pmCss(c,0.9); ctx.lineWidth=Math.max(2,S*0.016*(1-d*0.2)); ctx.beginPath(); ctx.moveTo(bx,by); ctx.lineTo(ex,ey); ctx.stroke();
         if(d>=2||L<S*0.02){ ctx.beginPath(); ctx.ellipse(ex,ey,S*0.032,S*0.05,a+Math.PI/2,0,7); ctx.fillStyle=_pmCss(c,0.9); ctx.fill(); return; } br(ex,ey,a-0.5-R()*0.3,L*0.72,d+1); br(ex,ey,a+0.4+R()*0.3,L*0.68,d+1); };
       br(x,groundY,-Math.PI/2+(R()-0.5)*0.3,CH*(0.11+0.09*tp)*grow,0); }
     // small fruits/dots on loud passages
