@@ -16295,7 +16295,7 @@ function _mrnBrushes(ctx,CW,CH,H,N,P,fam,R,S,ss,isBW,warm,cool){ const cn=H.cn, 
     const grow=Math.min(1,(N-i0)/(i1-i0)), x0=CW*(0.1+0.8*R()), y0=CH*(0.1+0.8*(1-t)*0.9), ang=(R()-0.5)*Math.PI*1.2+(s%2?Math.PI/2:0), L=S*(0.3+0.4*v)*grow;
     const pts=_pmCurve(x0,y0,x0+Math.cos(ang)*L,y0+Math.sin(ang)*L,S*0.45,R,36), w=S*(0.045+0.06*v);
     // the patch of colour beside the stroke (his flat colour, cut by the black)
-    if(grow>0.6){ const m=pts[(pts.length*(0.3+0.4*R()))|0], pr=S*(0.07+0.07*R()), pp=_pmBlob(m[0]+(R()-0.5)*w*2,m[1]+(R()-0.5)*w*2,pr,R,2,0.25,1.2,0.8); _pmSmooth(ctx,pp); ctx.fillStyle=_pmCss(cols[s%cols.length],0.95); ctx.fill(); }
+    if(grow>0.6){ const m=pts[(pts.length*(0.3+0.4*R()))|0], pr=S*(0.07+0.07*R()), pp=_pmBlob(m[0]+(R()-0.5)*w*2,m[1]+(R()-0.5)*w*2,pr,R,2,0.07,1,1); _pmSmooth(ctx,pp);   /* a round spot, not an amoeba (his word) */ ctx.fillStyle=_pmCss(cols[s%cols.length],0.95); ctx.fill(); }
     _pmBrush(ctx,pts,w,ink,R,0.92);
     // spatter where the brush hit hardest
     const e=pts[pts.length-1]; ctx.fillStyle=_pmCss(ink,0.85); for(let k=0;k<Math.round(6+12*v);k++){ const a=R()*7, d=w*(0.6+3*R()*R()); ctx.beginPath(); ctx.arc(e[0]+Math.cos(a)*d,e[1]+Math.sin(a)*d,Math.max(1,w*0.08*R()),0,7); ctx.fill(); } }
