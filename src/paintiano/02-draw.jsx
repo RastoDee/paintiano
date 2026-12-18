@@ -8248,13 +8248,124 @@ function _dlListen(ctx,CW,CH,chords,lim,gc,ss,mode){
   if(regular>0.7){ items.push({t:0.03,z:11,f:(ctx)=>{ ctx.strokeStyle=_dlCss(dark,0.35); ctx.lineWidth=Math.max(1,D*0.0025); for(let k=1;k<nR;k++){ ctx.beginPath(); ctx.arc(x,y,core+(R-core)*k/nR,0,6.2832); ctx.stroke(); } }}); }
   _dl2Draw(ctx,items,reveal); _setCurE(0.5);
 }
+// === DLNEW BEGIN ===
+// a ring sector painted with an oil brush: the base, then short strokes along the arc in lighter and darker tones
+function _pmSector(ctx,cx,cy,r0,r1,a0,a1,c,R,a,dens){ ctx.beginPath(); ctx.arc(cx,cy,r1,a0,a1); ctx.arc(cx,cy,Math.max(0.1,r0),a1,a0,true); ctx.closePath(); ctx.fillStyle=_pmCss(c,a); ctx.fill();
+  const n=Math.round((dens||1)*Math.min(60,6+(r1-r0)*(a1-a0)*(r0+r1)/2/220)); ctx.lineCap='round';
+  for(let i=0;i<n;i++){ const rr=r0+(r1-r0)*(0.1+0.8*R()), aa=a0+(a1-a0)*R(), L=Math.min((a1-a0)*0.6,0.5*(r1-r0)/Math.max(rr,1)+0.08+R()*0.2), t=R()<0.5;
+    ctx.strokeStyle=_pmCss(_pmMix(c,t?[255,248,232]:[20,14,24],0.12+0.18*R()),a*0.45); ctx.lineWidth=Math.max(1.2,(r1-r0)*(0.12+0.25*R())); ctx.beginPath(); ctx.arc(cx,cy,rr,aa,Math.min(a1,aa+L)); ctx.stroke(); } }
+
+// ═══════════════════════════════════════════════════════════════════════════
+// DELAUNAY, the Paintiano set (18 Dec 2026): six new pictures in his hand, painted, not flat.
+//   0 WINDOWS    simultaneous windows: overlapping prisms of transparent colour, complementary pairs, a faint tower in the light
+//   1 TOWER      the tower broken by light: red girders falling among tilted houses and round clouds
+//   2 CIRCLES    circular forms in oil: discs and half discs of brushed sectors, each sector its own colour pair
+//   3 RHYTHM     his last rhythms: great interlocking circles with bands, black and white stripes, on a dark ground
+//   4 SUN MOON   the sky: a sun of hot halos, a moon of cool ones, the light between them broken into planes
+//   5 CITY       the city through the curtain: blocks of dotted colour, a curtain's arcs at the sides
+// ═══════════════════════════════════════════════════════════════════════════
+function _dlnNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,kind){
+  const ss=sessionSeed|0, H=_pmHear(chords,gc), cn=H.cn, N=Math.max(1,Math.min(cn,lim)), S=Math.min(CW,CH), isBW=mode==='bw';
+  const grey=(c)=>{ const l=c[0]*0.299+c[1]*0.587+c[2]*0.114; return [l,l,l]; };
+  const P=(c,s0,s1,l)=>{ const o=_pmPig(c,s0,s1,l); return isBW?grey(o):o; };
+  const fam=(k)=>H.FF.length?H.FF[k%H.FF.length].col:[140,120,100];
+  // his simultaneous contrast: every colour has its complement beside it (the piece's colour turned half the wheel)
+  const comp=(c)=>{ const m=Math.max(c[0],c[1],c[2])+Math.min(c[0],c[1],c[2]); return [m-c[0],m-c[1],m-c[2]]; };
+  const R=_pmR((ss^(0x5d1*(kind+7)))>>>0);
+  const T={cn,N,S,isBW,P,fam,comp,R,H,ss};
+  if(kind===0) _dlnWindows(ctx,CW,CH,T); else if(kind===1) _dlnTower(ctx,CW,CH,T); else if(kind===2) _dlnCircles(ctx,CW,CH,T);
+  else if(kind===3) _dlnRhythm(ctx,CW,CH,T); else if(kind===4) _dlnSunMoon(ctx,CW,CH,T); else _dlnCity(ctx,CW,CH,T);
+  _setCurE(0.5);
+}
+function _dlnWindows(ctx,CW,CH,T){ const {cn,N,S,P,fam,comp,R,H,ss,isBW}=T;
+  // the window divided by the light: straight lines and a few circles cut the picture into facets; every facet takes a
+  // colour (pairs of complements side by side), painted at a quarter size and laid over soft, like light through glass
+  const q=2, w=Math.ceil(CW/q), h=Math.ceil(CH/q), cv=_pmCan(w,h), x=cv.getContext('2d'), img=x.createImageData(w,h), d=img.data;
+  const L=[]; const nL=7+(R()*4|0); for(let k=0;k<nL;k++){ const a=(R()<0.5?Math.PI/2:0)+(R()-0.5)*1.2, px=w*R(), py=h*R(); L.push([Math.cos(a),Math.sin(a),-(Math.cos(a)*px+Math.sin(a)*py)]); }
+  const C=[]; for(let k=0;k<3;k++) C.push([w*R(),h*R(),Math.min(w,h)*(0.3+0.5*R())]);
+  const nCol=Math.max(8,Math.min(24,Math.round(cn/6))), cols=[]; for(let k=0;k<nCol;k++){ const i=Math.floor(k*cn/nCol), c0=_pmMix(P(H.tone(i),0.42,0.6,0.3+0.4*H.ev[i].top),[140,124,110],0.1); cols.push({c:k%2?_pmMix(P(comp(c0),0.36,0.54,0.48),[140,124,110],0.1):c0,i}); }
+  const ground=P(fam(0),0.3,0.45,0.6);
+  for(let yy=0;yy<h;yy++) for(let xx=0;xx<w;xx++){ let hsh=0; for(let k=0;k<L.length;k++){ if(L[k][0]*xx+L[k][1]*yy+L[k][2]>0) hsh|=1<<k; } for(let k=0;k<C.length;k++){ const dx=xx-C[k][0], dy=yy-C[k][1]; if(dx*dx+dy*dy<C[k][2]*C[k][2]) hsh^=(0x9e37<<k)>>>0; }
+    hsh=Math.imul(hsh^0x5bd1e995,0x27d4eb2d)>>>0; const cc=cols[hsh%nCol], col=cc.i<N?cc.c:ground, o=(yy*w+xx)*4; d[o]=col[0]; d[o+1]=col[1]; d[o+2]=col[2]; d[o+3]=255; }
+  x.putImageData(img,0,0); ctx.save(); ctx.imageSmoothingEnabled=true; try{ ctx.imageSmoothingQuality='high'; }catch(_){} ctx.drawImage(cv,0,0,w,h,0,0,CW,CH); ctx.restore();
+  // the brush in every facet and the light's lines
+  _pmScumble(ctx,0,0,CW,CH,[128,128,128],R,260,R()*Math.PI,S*0.01,0.12); _pmMottle(ctx,0,0,CW,CH,0.5,ss,12);
+  ctx.strokeStyle='rgba(250,246,236,.18)'; ctx.lineWidth=Math.max(1,S*0.003); for(const l of L){ ctx.beginPath(); if(Math.abs(l[1])>0.3){ ctx.moveTo(0,-l[2]*q/l[1]); ctx.lineTo(CW,-(l[0]*w+l[2])*q/l[1]); } else { ctx.moveTo(-l[2]*q/l[0],0); ctx.lineTo(-(l[1]*h+l[2])*q/l[0],CH); } ctx.stroke(); }
+  // the tower, faint and green, in the light
+  if(N>cn*0.5){ const tx=CW*(0.42+0.16*R()), top=CH*0.22, bot=CH*0.8, tw=S*0.08, tc=isBW?[90,90,90]:_pmMix(P(fam(1),0.3,0.5,0.35),[50,110,70],0.5); ctx.fillStyle=_pmCss(tc,0.45); ctx.beginPath(); ctx.moveTo(tx,top); ctx.lineTo(tx+tw*0.25,CH*0.52); ctx.lineTo(tx+tw,bot); ctx.lineTo(tx+tw*0.35,bot); ctx.quadraticCurveTo(tx,CH*0.7,tx-tw*0.35,bot); ctx.lineTo(tx-tw,bot); ctx.lineTo(tx-tw*0.25,CH*0.52); ctx.closePath(); ctx.fill(); }
+  _pmGrain(ctx,0,0,CW,CH,0.25,ss+1);
+}
+function _dlnTower(ctx,CW,CH,T){ const {cn,N,S,P,fam,comp,R,H,ss,isBW}=T;
+  const sky=P(fam(1),0.3,0.45,0.7); ctx.fillStyle=_pmCss(sky); ctx.fillRect(0,0,CW,CH); _pmMottle(ctx,0,0,CW,CH,0.55,ss,9);
+  // round clouds of light
+  for(let k=0;k<5;k++){ const x=CW*R(), y=CH*(0.05+0.4*R()), r=S*(0.08+0.12*R()); ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.fillStyle=_pmCss(_pmMix(sky,[250,248,240],0.55),0.7); ctx.fill(); }
+  // the houses: tilted blocks with windows, from the low notes, falling inward toward the tower
+  const nH=Math.max(8,Math.min(20,Math.round(cn/9)));
+  for(let k=0;k<nH;k++){ const i=Math.floor(k*cn/nH); if(i>=N) break; const left=k%2===0, x=left?CW*(0.02+0.3*R()):CW*(0.68+0.3*R()), y=CH*(0.4+0.55*R()), w=S*(0.1+0.12*R()), h=S*(0.12+0.18*R()), a=(left?1:-1)*(0.1+0.25*R()), c=P(H.tone(i),0.35,0.6,0.35+0.35*H.ev[i].top);
+    ctx.save(); ctx.translate(x,y); ctx.rotate(a); ctx.fillStyle=_pmCss(c,0.95); ctx.fillRect(-w/2,-h/2,w,h); ctx.fillStyle=_pmCss(_pmMix(c,[20,16,20],0.5),0.8); for(let r=0;r<3;r++) for(let q=0;q<2;q++) ctx.fillRect(-w/2+w*(0.18+q*0.42),-h/2+h*(0.15+r*0.27),w*0.22,h*0.14); _pmScumble(ctx,-w/2,-h/2,w,h,c,R,8,Math.PI/2,w*0.05,0.3); ctx.restore(); }
+  // the tower, broken: segments of red girder, each a little off the last, as the piece climbs
+  const red=isBW?[60,60,60]:_pmMix(P(comp(fam(1)),0.6,0.8,0.45),[196,54,40],0.6), x0=CW*0.5, bot=CH*0.98, top=CH*0.06, nSeg=8;
+  for(let g=0;g<nSeg;g++){ if(g/nSeg>N/cn) break; const t0=g/nSeg, t1=(g+1)/nSeg, y0=bot-(bot-top)*t0, y1=bot-(bot-top)*t1, w0=S*0.2*(1-t0)**1.6+S*0.015, w1=S*0.2*(1-t1)**1.6+S*0.015, dx=(R()-0.5)*S*0.06, ang=(R()-0.5)*0.12;
+    ctx.save(); ctx.translate(x0+dx,(y0+y1)/2); ctx.rotate(ang); const hh=(y0-y1)/2; ctx.beginPath(); ctx.moveTo(-w0,hh); ctx.lineTo(-w1,-hh); ctx.lineTo(w1,-hh); ctx.lineTo(w0,hh); ctx.closePath(); ctx.fillStyle=_pmCss(red,0.95); ctx.fill();
+    ctx.strokeStyle=_pmCss(_pmMix(red,[30,10,10],0.5),0.8); ctx.lineWidth=Math.max(1.2,S*0.003); ctx.beginPath(); ctx.moveTo(-w0,hh); ctx.lineTo(w1,-hh); ctx.moveTo(w0,hh); ctx.lineTo(-w1,-hh); ctx.stroke(); ctx.restore(); }
+  _pmGrain(ctx,0,0,CW,CH,0.25,ss+2);
+}
+function _dlnCircles(ctx,CW,CH,T){ const {cn,N,S,P,fam,comp,R,H,ss,isBW}=T;
+  ctx.fillStyle=_pmCss(P(fam(0),0.2,0.35,0.2)); ctx.fillRect(0,0,CW,CH); _pmMottle(ctx,0,0,CW,CH,0.5,ss,9);
+  const nD=3+(R()*3|0);
+  for(let d=0;d<nD;d++){ const i0=Math.floor(d*cn/nD), i1=Math.max(i0+1,Math.floor((d+1)*cn/nD)); if(i0>=N) break; const cx=CW*(0.2+0.6*R()), cy=CH*(0.12+0.76*(d+0.5)/nD), Rr=S*(0.22+0.2*R()), rings=4+(R()*3|0), half=R()<0.35;
+    for(let r=0;r<rings;r++){ const r0=Rr*r/rings, r1=Rr*(r+1)/rings, segs=r?4:2, off=R()*Math.PI*2; for(let q=0;q<segs;q++){ const i=Math.min(cn-1,i0+Math.floor((r*segs+q)*(i1-i0)/(rings*segs))); if(i>=N) continue; const c0=_pmMix(P(H.tone(i),0.4,0.58,0.38+0.28*H.ev[i].top),[150,130,110],0.12), c=(r+q)%2?_pmMix(P(comp(c0),0.34,0.5,0.5),[150,130,110],0.12):c0;
+      const a0=off+q*Math.PI*2/segs, a1=a0+Math.PI*2/segs; if(half && Math.cos((a0+a1)/2)>0) continue; _pmSector(ctx,cx,cy,r0,r1,a0,a1,c,R,0.95,1); } } }
+  _pmGrain(ctx,0,0,CW,CH,0.25,ss+3);
+}
+function _dlnRhythm(ctx,CW,CH,T){ const {cn,N,S,P,fam,comp,R,H,ss,isBW}=T;
+  ctx.fillStyle=_pmCss(isBW?[30,30,30]:[34,30,36]); ctx.fillRect(0,0,CW,CH); _pmMottle(ctx,0,0,CW,CH,0.5,ss,9);
+  // great circles on one vertical axis, interlocking; each ring a colour, every other ring black and white stripes
+  const nC=3+(R()*2|0), ax=CW*(0.4+0.2*R());
+  for(let k=0;k<nC;k++){ const i0=Math.floor(k*cn/nC); if(i0>=N) break; const cy=CH*(0.15+0.7*k/(nC-1||1)), cx=ax+(k%2?1:-1)*CW*0.12, Rr=S*(0.25+0.1*R()), rings=5;
+    for(let r=rings-1;r>=0;r--){ const r1=Rr*(r+1)/rings, r0=Rr*r/rings, i=Math.min(cn-1,i0+r*3); if(i>=N) continue;
+      if(r%2===1){ const n=24; for(let q=0;q<n;q++){ _pmSector(ctx,cx,cy,r0,r1,q/n*Math.PI*2,(q+1)/n*Math.PI*2,q%2?[236,232,222]:[18,16,18],R,0.95,0.3); } }
+      else { const c0=P(H.tone(i),0.6,0.82,0.45), c=k%2?P(comp(c0),0.55,0.8,0.5):c0; _pmSector(ctx,cx,cy,r0,r1,0,Math.PI,c,R,0.95,1); _pmSector(ctx,cx,cy,r0,r1,Math.PI,Math.PI*2,P(comp(c),0.55,0.8,0.48),R,0.95,1); } } }
+  // the chevrons of the dance between them
+  ctx.strokeStyle='rgba(236,232,222,.85)'; ctx.lineWidth=S*0.01; for(let k=0;k<6;k++){ const y=CH*(0.1+0.8*R()), x=CW*(0.05+0.9*R()), w=S*0.06; ctx.beginPath(); ctx.moveTo(x-w,y); ctx.lineTo(x,y-w*0.6); ctx.lineTo(x+w,y); ctx.stroke(); }
+  _pmGrain(ctx,0,0,CW,CH,0.22,ss+4);
+}
+function _dlnSunMoon(ctx,CW,CH,T){ const {cn,N,S,P,fam,comp,R,H,ss,isBW}=T;
+  const g=ctx.createLinearGradient(0,0,0,CH); g.addColorStop(0,_pmCss(P(fam(0),0.4,0.6,0.55))); g.addColorStop(1,_pmCss(P(fam(1),0.4,0.6,0.35))); ctx.fillStyle=g; ctx.fillRect(0,0,CW,CH); _pmMottle(ctx,0,0,CW,CH,0.55,ss,9);
+  // the sun: hot halos; the moon: cool ones; each halo a passage
+  const half=Math.floor(cn/2), bodies=[{cx:CW*(0.3+0.15*R()),cy:CH*(0.28+0.08*R()),i0:0,i1:half,warm:true},{cx:CW*(0.62+0.15*R()),cy:CH*(0.68+0.1*R()),i0:half,i1:cn,warm:false}];
+  for(const b of bodies){ if(b.i0>=N) continue; const rings=7, Rr=S*(b.warm?0.42:0.32);
+    for(let r=rings-1;r>=0;r--){ const i=Math.min(cn-1,b.i0+Math.floor(r*(b.i1-b.i0)/rings)); if(i>=N) continue; const base=b.warm?_pmMix(P(H.tone(i),0.6,0.85,0.55),[236,150,40],0.35):_pmMix(P(H.tone(i),0.4,0.65,0.5),[90,140,200],0.35), c=r%2?P(comp(base),0.45,0.7,0.5):base;
+      const segs=r<2?1:4, off=R()*6; for(let q=0;q<segs;q++) _pmSector(ctx,b.cx,b.cy,Rr*r/rings,Rr*(r+1)/rings,off+q*Math.PI*2/segs,off+(q+1)*Math.PI*2/segs,q%2&&segs>1?_pmMix(c,[255,250,240],0.2):c,R,0.85,1); } }
+  _pmGrain(ctx,0,0,CW,CH,0.22,ss+5);
+}
+function _dlnCity(ctx,CW,CH,T){ const {cn,N,S,P,fam,comp,R,H,ss,isBW}=T;
+  ctx.fillStyle=_pmCss(P(fam(0),0.2,0.35,0.78)); ctx.fillRect(0,0,CW,CH);
+  // the blocks of the city: rectangles and roofs of dotted colour (his pointillist city), the piece's chords in order
+  const nB=Math.max(10,Math.min(26,Math.round(cn/6)));
+  for(let k=0;k<nB;k++){ const i=Math.floor(k*cn/nB); if(i>=N) break; const e=H.ev[i], c0=P(H.tone(i),0.45,0.7,0.35+0.35*e.top), c=k%3===1?P(comp(c0),0.45,0.7,0.5):c0;
+    const x=CW*(0.12+0.76*R()), y=CH*(0.2+0.75*R()), w=S*(0.08+0.14*R()), h=S*(0.1+0.2*R()); ctx.fillStyle=_pmCss(c,0.55); ctx.fillRect(x-w/2,y-h/2,w,h);
+    const st=S*0.012; for(let yy=y-h/2+st/2;yy<y+h/2;yy+=st) for(let xx=x-w/2+st/2+((yy/st|0)%2)*st/2;xx<x+w/2;xx+=st){ ctx.beginPath(); ctx.arc(xx,yy,st*0.36,0,7); ctx.fillStyle=_pmCss(_pmMix(c,R()<0.5?[255,250,236]:[20,16,24],0.15+0.2*R()),0.9); ctx.fill(); } }
+  // the curtain: great arcs of dotted green and ochre at both sides
+  for(const side of [0,1]){ const cx=side?CW*1.15:-CW*0.15, c=side?P(fam(1),0.4,0.6,0.45):P(fam(2),0.4,0.6,0.5);
+    for(let r=0;r<3;r++){ ctx.strokeStyle=_pmCss(c,0.75); ctx.lineWidth=S*0.05; ctx.setLineDash([S*0.008,S*0.01]); ctx.beginPath(); ctx.arc(cx,CH*0.5,CW*(0.32+0.07*r),0,7); ctx.stroke(); } }
+  ctx.setLineDash([]);
+  _pmGrain(ctx,0,0,CW,CH,0.2,ss+6);
+}
+// the marks of a brush over flat colour (overlay: light and dark strokes, the colour itself kept) — for his older flat pictures
+function _pmBrushFinish(ctx,CW,CH,ss){ if(_noBg) return; const R=_pmR((ss^0x2b7)>>>0), S=Math.min(CW,CH); ctx.save(); ctx.globalCompositeOperation='overlay';
+  for(let i=0;i<420;i++){ const x=CW*R(), y=CH*R(), a=R()*Math.PI, L=S*(0.03+0.07*R()); ctx.strokeStyle=R()<0.5?'rgba(255,255,255,.16)':'rgba(0,0,0,.16)'; ctx.lineWidth=S*(0.006+0.012*R()); ctx.lineCap='round'; ctx.beginPath(); ctx.moveTo(x,y); ctx.quadraticCurveTo(x+Math.cos(a)*L*0.5+(R()-0.5)*L*0.3,y+Math.sin(a)*L*0.5,x+Math.cos(a)*L,y+Math.sin(a)*L); ctx.stroke(); }
+  ctx.restore(); _pmFinish(ctx,CW,CH,'canvas',ss); }
+// === DLNEW END ===
 function drawDelaunayOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
   if(!lim || !chords || !chords.length) return;
   const ss=sessionSeed|0;
-  const _pn=_capN(8); const pick0=((phaseIndex|0)%_pn+_pn)%_pn;
-  if(pick0===0){ _dlListen(ctx,CW,CH,chords,lim,gc,ss,mode); return; }
-  const pick=[0,1,3,4,5,6,7][pick0-1];   // Rythme n° 1 retired
-  _dl2Paint(pick,ctx,CW,CH,chords,lim,gc,ss,mode);
+  // 18 Dec 2026, his pick of ten (Free gets attractive ones but not the most): 0 What he heard · 1 Rythme sans fin · 2 Formes circulaires · 3 Windows · 4 Rhythm · 5 Blériot · 6 Prismes électriques · 7 Tower · 8 Circular forms in oil · 9 Premier Disque (1, 2, 7, 8 the Paintiano set, _dlnNew; the old ones get the marks of the brush). Soleil Lune and Bal Bullier retired (code kept). Free: 0, 1, 2.
+  const _pn=_capN(10); const pick0=((phaseIndex|0)%_pn+_pn)%_pn;
+  { const _K=[null,null,null,0,3,null,null,1,2,null][pick0]; if(_K!=null){ _dlnNew(ctx,CW,CH,chords,lim,gc,ss,mode,_K); return; } }
+  if(pick0===0){ _dlListen(ctx,CW,CH,chords,lim,gc,ss,mode); _pmBrushFinish(ctx,CW,CH,ss); return; }
+  const pick=[null,1,4,null,null,5,6,null,null,0][pick0];   // Rythme n° 1, Soleil Lune and Bal Bullier retired
+  _dl2Paint(pick,ctx,CW,CH,chords,lim,gc,ss,mode); _pmBrushFinish(ctx,CW,CH,ss);
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -13298,13 +13409,13 @@ function drawMiroOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseI
   //  apart so the two-variant preview actually shows different paintings
   //  (A vs B alone read as the same dense composition).
   {
-    // VARIANT (18 Dec 2026, his pick of ten): 0 What he heard (_mrListen: the Constellations as he painted them, to music) · 1 Figures · 2 Blue field · 3 his late canvases (miroPhaseLate, colours no longer neon) · 4 Sun · 5 Peinture 1933 (miroPhaseCarnival) · 6 Femme et oiseaux (miroPhaseSigns) · 7 Brush · 8 Night · 9 Burst (1, 2, 4, 7, 8, 9: the Paintiano set, _mrnNew). Miró's world, the Gold of the Azure and the Biomorphs retired (code kept). 0, 3, 5, 6 get the material too. Free: 0, 1, 2.
+    // VARIANT (18 Dec 2026, his pick of ten; Free gets attractive ones but not the most, his order): 0 What he heard (_mrListen: the Constellations as he painted them, to music) · 1 Femme et oiseaux (miroPhaseSigns) · 2 his late canvases (miroPhaseLate, colours no longer neon) · 3 Blue field · 4 Sun · 5 Peinture 1933 (miroPhaseCarnival) · 6 Figures · 7 Brush · 8 Night · 9 Burst (1, 2, 4, 7, 8, 9: the Paintiano set, _mrnNew). Miró's world, the Gold of the Azure and the Biomorphs retired (code kept). 0, 3, 5, 6 get the material too. Free: 0, 1, 2.
     const _pn=_capN(10); const pick=((phaseIndex|0)%_pn+_pn)%_pn;
-    { const _K=[null,1,0,null,4,null,null,2,3,5][pick]; if(_K!=null){ _mrnNew(ctx,CW,CH,chords,lim,gc,ss,mode,_K); return; } }
+    { const _K=[null,null,null,0,4,null,1,2,3,5][pick]; if(_K!=null){ _mrnNew(ctx,CW,CH,chords,lim,gc,ss,mode,_K); return; } }
     if(pick===0){ _mrListen(ctx,CW,CH,chords,lim,gc,ss,mode); _pmFinish(ctx,CW,CH,'paper',ss); return; }
-    if(pick===3){ miroPhaseLate(ctx,CW,CH,chords,lim,gc,ss,mode); _pmFinish(ctx,CW,CH,'paper',ss); return; }
+    if(pick===2){ miroPhaseLate(ctx,CW,CH,chords,lim,gc,ss,mode); _pmFinish(ctx,CW,CH,'paper',ss); return; }
     if(pick===5){ miroPhaseCarnival(ctx,CW,CH,chords,lim,gc,ss,mode); _pmFinish(ctx,CW,CH,'canvas',ss); return; }
-    if(pick===6){ miroPhaseSigns(ctx,CW,CH,chords,lim,gc,ss,mode); _pmFinish(ctx,CW,CH,'paper',ss); return; }
+    if(pick===1){ miroPhaseSigns(ctx,CW,CH,chords,lim,gc,ss,mode); _pmFinish(ctx,CW,CH,'paper',ss); return; }
     if(pick===1){ _mrListenOld(ctx,CW,CH,chords,lim,gc,ss,mode,true); return; }   // Miró's world (the old Constellations below retired, code kept)
     if(pick===2){ miroPhaseAzure(ctx,CW,CH,chords,lim,gc,ss,mode); return; }   // The Gold of the Azure (Bright sparse, miroPhaseB, retired, code kept)
     if(pick===3){ miroPhaseLate(ctx,CW,CH,chords,lim,gc,ss,mode); return; }   // his late canvases (the Blue triptych, miroPhaseBlue, retired, code kept)
@@ -19962,14 +20073,14 @@ const ARTIST_VARIANTS = {
     {ground:'#e8a020',mark:{dot:1},size:[.008,.04],layout:{grid:.6,radial:.4},density:.9,lines:0,tone:'pure'},   // Dot chains
     {ground:'#f0c020',mark:{dot:.7,sphere:.3},size:[.01,.06],layout:{scatter:1},density:.6,tone:'pure'},   // Pumpkin
   ],
-  miro: [
+  miro: [   // slot order = solo variants (18 Dec 2026): What he heard, Femme et oiseaux, late canvases, Blue field, Sun, Peinture 1933, Figures, Brush, Night, Burst
     {ground:'#dcd6e2',mark:{star:.2,dot:.2,miroblob:.2,eye:.15,ring:.15,tri:.1},size:[.02,.07],layout:{field:.6,scatter:.4},density:.5,lines:.7,outline:.9,tone:'primary'},   // What he heard: his Constellations, a sign for every chord, joined into constellations
-    {ground:'#f2ece0',mark:{blob:.4,star:.3,dot:.3},size:[.04,.12],layout:{scatter:1},density:.2,outline:.9,tone:'primary'},   // Miró's world (the first Listens)
-    {ground:'#d8f4ee',mark:{cross:.5,rays:.3,dot:.2},size:[.02,.06],layout:{scatter:1},density:.08},
-    {ground:'#1f3a8a',mark:{dot:.6,star:.2,wavyline:.2},size:[.03,.08],layout:{scatter:1},density:.15,tone:'primary'},
-    {ground:'#f5f2e8',mark:{miroblob:.6,dot:.2,star:.2},size:[.03,.1],layout:{scatter:1},density:.2,lines:.4,outline:.5},
-    {ground:'#8a6a48',mark:{blob:.6,disc:.2,dot:.2},size:[.06,.16],layout:{scatter:1},density:.2,outline:.5},                 // Peinture 1933
     {ground:'#f2ece0',mark:{blob:.4,star:.3,dot:.3},size:[.04,.1],layout:{scatter:1},density:.2,outline:.9,tone:'primary'},     // Femme et oiseaux
+    {ground:'#1f3a8a',mark:{dot:.6,star:.2,wavyline:.2},size:[.03,.08],layout:{scatter:1},density:.15,tone:'primary'},   // his late canvases
+    {ground:'#2a4a9a',mark:{dot:.7,stroke:.3},size:[.02,.07],layout:{flow:1},density:.2,outline:0,tone:'primary'},   // Blue field (18 Dec 2026)
+    {ground:'#f0ece2',mark:{disc:.5,blob:.3,dot:.2},size:[.06,.2],layout:{radial:.5,scatter:.5},density:.2,outline:.9,tone:'primary'},   // Sun (18 Dec 2026)
+    {ground:'#8a6a48',mark:{blob:.6,disc:.2,dot:.2},size:[.06,.16],layout:{scatter:1},density:.2,outline:.5},                 // Peinture 1933
+    {ground:'#ece6da',mark:{miroblob:.6,star:.2,eye:.2},size:[.08,.2],layout:{scatter:1},density:.2,outline:.9,tone:'primary'},   // Figures (18 Dec 2026)
     {ground:'#e4e2dc',mark:{stroke:.6,dot:.25,star:.15},size:[.05,.14],layout:{scatter:1},density:.2,outline:0,tone:'primary'},   // Brush (18 Dec 2026)
     {ground:'#16203a',mark:{blob:.4,star:.3,dot:.3},size:[.04,.1],layout:{scatter:1},density:.25,outline:.9,tone:'primary'},   // Night (18 Dec 2026)
     {ground:'#eeeae0',mark:{dot:.5,blob:.3,star:.2},size:[.03,.12],layout:{scatter:1},density:.25,outline:0,tone:'primary'},   // Burst (18 Dec 2026)
@@ -20122,15 +20233,17 @@ const ARTIST_VARIANTS = {
     {ground:'#cdb8a6',mark:{panel:.35,zigzag:.25,arc:.2,dot:.2},size:[.05,.16],layout:{scatter:1},density:.55,edge:0,tone:'pastel',outline:0},   // Landscape of signs (18 Dec 2026)
     {ground:'#4c5a6e',mark:{rect:.7,tile:.3},size:[.06,.16],alpha:.65,layout:{grid:.6,scatter:.4},density:.6,edge:0},   // Moonshine (18 Dec 2026)
   ],
-  delaunay: [   // slot order = solo variants: What he heard, Premier Disque, Rythme sans fin, Soleil Lune, Formes circulaires, Blériot, Prismes électriques, Bal Bullier
+  delaunay: [   // slot order = solo variants (18 Dec 2026): What he heard, Rythme sans fin, Formes circulaires, Windows, Rhythm, Blériot, Prismes électriques, Tower, Circular forms in oil, Premier Disque
     {ground:'#e8e0cc',mark:{orphic:1},size:[.3,.6],layout:{radial:1},density:.15,tone:'pure'},   // What he heard: the simultaneous disc
-    {ground:'#343040',mark:{orphic:1},size:[.4,.7],layout:{radial:1},density:.1},
     {ground:'#161422',mark:{arch:.7,orphic:.3},size:[.12,.28],layout:{stack:1},density:.25},
-    {ground:'#e6dcc8',mark:{fan:.5,orphic:.3,arch:.2},size:[.15,.4],layout:{radial:1},density:.2},
     {mark:{orphic:1},size:[.14,.36],layout:{scatter:1},density:.25},
+    {ground:'#cfc6b0',mark:{rect:.6,tri:.2,arc:.2},size:[.12,.3],alpha:.7,layout:{scatter:1},density:.35},   // Windows
+    {ground:'#221e24',mark:{orphic:.7,stripe:.3},size:[.2,.4],layout:{stack:1},density:.15},   // Rhythm
     {mark:{orphic:.8,disc:.2},size:[.05,.16],layout:{radial:.6,scatter:.4},density:.5},
     {ground:'#282434',mark:{fan:1},size:[.3,.6],layout:{scatter:.55,radial:.45},density:.1},
-    {ground:'#161422',mark:{blob:.7,disc:.3},size:[.05,.12],layout:{stack:.6,grid:.4},density:.45},
+    {ground:'#d8c8e0',mark:{rect:.6,disc:.4},size:[.06,.16],layout:{scatter:1},density:.35},   // Tower
+    {ground:'#2a2a20',mark:{orphic:1},size:[.2,.4],layout:{scatter:1},density:.2},   // Circular forms in oil
+    {ground:'#343040',mark:{orphic:1},size:[.4,.7],layout:{radial:1},density:.1},   // Premier Disque
   ],
   thomas: [   // slot order = solo variants: What she heard (her Sonata), Resurrection, Concerto, Starry Night, Snoopy, Eclipse, Red Azaleas
     {ground:'#f5f1e6',mark:{dab:.85,vband:.15},size:[.015,.04],layout:{grid:.7,stack:.3},density:1,tone:'pure'},   // What she heard: her Sonata, columns of dabs in one colour over upright bands of the others
@@ -20146,7 +20259,7 @@ const ARTIST_VARIANTS = {
 // the artist's genes for a given variant (phase) — base + that variant's overrides
 // how many variants each engine really has (its own _capN) — the fusion must
 // land on the SAME variant the solo painting is showing for this phaseIndex
-const ARTIST_VARIANT_N = {raffel:7,picasso:8,matisse:8,pollock:8,bloom:8,kusama:8,miro:10,mondrian:8,bauhaus:8,kandinsky:8,gold:7,rothko:8,bulge:8,wave:8,spiral:8,arcs:8,pop:8,mitchell:7,monet:7,hokusai:8,lichtenstein:7,klee:10,delaunay:8,thomas:7,mosaic:1,notes:1};
+const ARTIST_VARIANT_N = {raffel:7,picasso:8,matisse:8,pollock:8,bloom:8,kusama:8,miro:10,mondrian:8,bauhaus:8,kandinsky:8,gold:7,rothko:8,bulge:8,wave:8,spiral:8,arcs:8,pop:8,mitchell:7,monet:7,hokusai:8,lichtenstein:7,klee:10,delaunay:10,thomas:7,mosaic:1,notes:1};
 function _dnaOf(k, ph, rv){ const b=ARTIST_DNA[k]; const V=ARTIST_VARIANTS[k]; if(!b||!V||!V.length) return b; const n=Math.min(V.length, ARTIST_VARIANT_N[k]||V.length); const ix=((ph|0)%n+n)%n, v=V[ix]; const o=Object.assign({}, b, v);
   if((rv|0)>=3){ const p=ARTIST_VARIANTS_R3[k]; if(p && p[ix]) Object.assign(o, p[ix]); }   // rules 3: the genes it lends a crossing now (see RULES 3)
   return o; }

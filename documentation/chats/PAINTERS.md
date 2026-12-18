@@ -101,9 +101,14 @@ each agreed with him; from the painters' originals, our own Paintiano versions, 
   Fusion genes of slots 5–7 still the old ones until the fusion round.
 - From now on every painter gets 10 variants: he is shown 13 candidates (old and new, numbered, one piece) with our tips
   (artistic, quality, Gen Z) and picks ten. Free paints the first three of every painter (`FREE_VARIANTS`).
-- Miró (18 Dec 2026): 0 Listens, 1 Figures, 2 Blue field, 3 late canvases (colours no longer neon), 4 Sun, 5 Peinture 1933,
-  6 Femme et oiseaux, 7 Brush, 8 Night, 9 Burst (`_mrnNew` for the new ones; `_pmFinish` gives 0, 3, 5, 6 paper or canvas).
-  Miró's world, the Gold of the Azure and the Biomorphs retired (code kept).
+- Free variants (his rule): 1 and 2 must be attractive, but not the most attractive ones; the best stay for Pro, so Free
+  makes people want Pro.
+- Miró (18 Dec 2026): 0 Listens, 1 Femme et oiseaux, 2 late canvases (colours no longer neon), 3 Blue field, 4 Sun,
+  5 Peinture 1933, 6 Figures, 7 Brush, 8 Night, 9 Burst (`_mrnNew` for the new ones; `_pmFinish` gives the old ones paper
+  or canvas). Miró's world, the Gold of the Azure and the Biomorphs retired (code kept).
+- Delaunay (18 Dec 2026): 0 Listens, 1 Rythme sans fin, 2 Formes circulaires, 3 Windows, 4 Rhythm, 5 Blériot, 6 Prismes,
+  7 Tower, 8 Circles in oil, 9 Premier Disque (`_dlnNew` for the new ones; the kept old ones get oil brush marks,
+  `_pmBrushFinish`). Candidates 4, 8 and 13 of his sheet retired (code kept).
 
 **Single painters**
 - Pollock: variant 1 (Classic drip) never changes in structure or density. His strength is being dense and colourful; no more
