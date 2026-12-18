@@ -1,4 +1,6 @@
-Nouveautés de la 1.5.3
-• Son : un nouvel onglet dans le Studio. Joue au Piano, au Rhodes ou à l’Analogique, et avec Pro aussi à l’Orgue B3, à l’Orgue et au Vibraphone.
-• Pro : maintiens un instrument et règle son son du doigt, du lo-fi au brillant et du sec à la cathédrale. Garde le doigt immobile pour ajouter de l’écho.
-• Tonalité : touche Tonalité à côté des palettes et règle les couleurs de tout le tableau du doigt, des vives au pastel.
+Nouveautés de la 1.6
+• Studio : les commandes en bulles sur le tableau, peintres, palettes et instruments sur des arcs.
+• Vibe : peintres, palettes et instruments sur une carte. La tonalité de l’app est dans les Réglages.
+• Glisse vers le haut : peintre doré et palette dorée donnent une autre variante, une fusion épinglée le type suivant. La Mosaïque peut rejoindre une fusion.
+• Ce que Paintiano sait faire : aperçus dans le menu.
+• Un look sobre, et Mitchell peint au pinceau chargé.
