@@ -178,6 +178,11 @@ each agreed with him; from the painters' originals, our own Paintiano versions, 
   8 Adulthood (new, `_hknNew` 0), 9 the Key (new, `_hknNew` 2: slanting bands and the great black and white snail). The old
   Spiral of slot 1 (a crowd of flowers and targets) is retired, its code stays. Refused by him: a late watercolour, wet in wet
   ("blurred like Francis") — do not propose blurred or wet techniques. Tried and dropped by the thread: the Seven-Pointed Star.
+- Bridget Riley (`wave`, 18 Dec 2026, his word "out 10 and 7"): ten variants. The old ones are painted in flat matte paint (the
+  song colours muted in `drawWaveOverlay`, `_pmFinish` canvas). Slots: 0 Listens, 1 Fall, 2 Late Morning stripes, 3 Blaze,
+  4 Cataract, 5 Crest, 6 the twisted ribbons (Zing, new, `_rynNew` 3), 7 Movement in Squares, 8 the Rhomboids of the 1990s
+  (new, `_rynNew` 0), 9 the folding discs (Hesitate, new, `_rynNew` 2). The new ones use the piece's five strongest tones as
+  flat paint. The Triangles of slot 6 are retired (code stays). Refused by him: the Curves of the 2000s.
 - **His rule (18 Dec 2026): a picture grows with the piece, never painted at once.** As the piece flows, the painting
   is painted. Check every new picture at 15, 40, 70 and 100 % (`window.__pfFull(S, lim)` with the poster tool).
 

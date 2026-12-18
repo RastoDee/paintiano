@@ -11700,10 +11700,9 @@ function haringPhaseDance(ctx,CW,CH,chords,lim,gc,sessionSeed,mode){
 // alternating colours pulled from chords via gc(); the wave parameters are
 // modulated by the music so louder/higher passages ripple harder. Reveals
 // progressively top-to-bottom as lim advances.
-/*RYNBEGIN*/
 // ═══════════════════════════════════════════════════════════════════════════
 // RILEY, the Paintiano set (18 Dec 2026, the quality round): 0 the Rhomboids of the 1990s (verticals cut by one diagonal,
-// a lozenge a chord) · 1 the Curves of the 2000s (slanting bands cut by arcs into leaves) · 2 the discs that fold
+// a lozenge a chord) · 2 the discs that fold
 // (Hesitate, Pause) · 3 the twisted ribbons (Zing, Late Morning). Flat matte paint, a handful of the piece's own tones.
 // ═══════════════════════════════════════════════════════════════════════════
 function _rynNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,kind){
@@ -11726,13 +11725,6 @@ function _rynNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,kind){
       const i=Math.floor(t*cn), e=A.ev[i]; const col=(!e&&((r+c)%3===0))?WHITE:tone(i);
       poly([[x0,ya],[x1,yb],[x1,yb+h],[x0,ya+h]],col); }
   }
-  else if(kind===1){
-    const th=(X.major?-1:1)*(0.55+0.3*R()), cs=Math.cos(th), sn=Math.sin(th), nB=Math.round(7+5*X.pace), far=Math.hypot(CW,CH), b=far/nB, tot=nB, G=_kd2Phrases(A,24);
-    const map=(u,v)=>[CW/2+u*cs-v*sn, CH/2+u*sn+v*cs];
-    for(let j=0;j<nB;j++){ const v0=-far/2+j*b, t0=j/tot, t1=(j+1)/tot; if(reveal<t0) break; const nK=Math.max(3,Math.round(3+5*X.pace+2*R())), cuts=[]; let u=-far/2-b; cuts.push(u); while(u<far/2+b){ u+=b*(0.9+1.3*R()); cuts.push(u); }
-      const m=cuts.length-1; for(let k=0;k<m;k++){ const tt=t0+(t1-t0)*k/m; if(tt>reveal) break; const bl=(q)=>((j+q)%2?1:-1)*b*0.5, P=[]; for(let s=0;s<=14;s++){ const f=s/14; P.push(map(cuts[k]+bl(k)*Math.sin(Math.PI*f), v0+b*f)); } for(let s=14;s>=0;s--){ const f=s/14; P.push(map(cuts[k+1]+bl(k+1)*Math.sin(Math.PI*f), v0+b*f)); }
-        poly(P,tone(Math.floor(tt*cn))); } }
-  }
   else if(kind===2){
     const nC=Math.round(8+6*X.pace); let clx=A.phrases[0]||{t:0.5}; for(const q of A.phrases) if(q.vmax>clx.vmax) clx=q; const fold=0.2+0.6*clx.t;
     // the columns narrow toward the fold: where the piece is loudest
@@ -11754,7 +11746,10 @@ function _rynNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,kind){
   _pmFinish(ctx,CW,CH,'canvas',ss);
 }
 function drawWaveOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
-  /*RYNHOOK*/ { let _q=null; try{ _q=new URLSearchParams(location.search); }catch(_){} if(_q&&_q.get('rn')!=null){ _rynNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,+_q.get('rn')); return; } if(_q&&_q.get('rm')&&!drawWaveOverlay._in){ drawWaveOverlay._in=1; try{ const gm=(m,v)=>{ const c=gc(m,v); return mode==='bw'?c:_bhxPigment(c,0.3,0.68,0.3,0.74,0.04,0.3); }; drawWaveOverlay(ctx,CW,CH,chords,lim,gm,sessionSeed,mode,phaseIndex); } finally { drawWaveOverlay._in=0; } _pmFinish(ctx,CW,CH,'canvas',sessionSeed|0); return; } }
+  // 18 Dec 2026, the quality round: ten variants. 6 the twisted ribbons, 8 the Rhomboids, 9 the folding discs are _rynNew; the old
+  // ones are painted in flat matte paint (the song colours muted, no neon). The Triangles of slot 6 are retired, their code stays.
+  if(!drawWaveOverlay._in){ const _pn=_capN(10), _pk=((phaseIndex|0)%_pn+_pn)%_pn; if(_pk===6||_pk>=8){ _rynNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,_pk===6?3:_pk===8?0:2); return; }
+    drawWaveOverlay._in=1; try{ const gm=(m,v)=>{ const c=gc(m,v); return mode==='bw'?c:_bhxPigment(c,0.3,0.68,0.3,0.74,0.04,0.3); }; drawWaveOverlay(ctx,CW,CH,chords,lim,gm,sessionSeed,mode,_pk); } finally { drawWaveOverlay._in=0; } _pmFinish(ctx,CW,CH,'canvas',sessionSeed|0); return; }
   if(!lim || !chords || !chords.length) return;
   const ss = sessionSeed | 0;
   const cn = chords.length;
@@ -21696,7 +21691,7 @@ const ARTIST_VARIANTS = {
 // the artist's genes for a given variant (phase) — base + that variant's overrides
 // how many variants each engine really has (its own _capN) — the fusion must
 // land on the SAME variant the solo painting is showing for this phaseIndex
-const ARTIST_VARIANT_N = {raffel:7,picasso:10,matisse:10,pollock:10,bloom:10,kusama:10,miro:10,mondrian:10,bauhaus:10,kandinsky:10,gold:7,rothko:10,bulge:8,wave:8,spiral:10,arcs:10,pop:10,mitchell:10,monet:10,hokusai:10,lichtenstein:10,klee:10,delaunay:10,thomas:10,mosaic:1,notes:1};
+const ARTIST_VARIANT_N = {raffel:7,picasso:10,matisse:10,pollock:10,bloom:10,kusama:10,miro:10,mondrian:10,bauhaus:10,kandinsky:10,gold:7,rothko:10,bulge:8,wave:10,spiral:10,arcs:10,pop:10,mitchell:10,monet:10,hokusai:10,lichtenstein:10,klee:10,delaunay:10,thomas:10,mosaic:1,notes:1};
 function _dnaOf(k, ph, rv){ const b=ARTIST_DNA[k]; const V=ARTIST_VARIANTS[k]; if(!b||!V||!V.length) return b; const n=Math.min(V.length, ARTIST_VARIANT_N[k]||V.length); const ix=((ph|0)%n+n)%n, v=V[ix]; const o=Object.assign({}, b, v);
   if((rv|0)>=3){ const p=ARTIST_VARIANTS_R3[k]; if(p && p[ix]) Object.assign(o, p[ix]); }   // rules 3: the genes it lends a crossing now (see RULES 3)
   return o; }
