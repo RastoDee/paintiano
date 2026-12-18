@@ -15024,10 +15024,13 @@ function _monN(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,kind){
   else if(kind===5){ // ── LE PONT JAPONAIS: the arch of the bridge over the lily pond, the garden a wall of leaves behind it
     const cy=0.4+0.1*R(), rise=0.1+0.08*X.loud, arch=(px,o)=>cy+o-rise*(1-Math.pow((px-0.5)/0.56,2)), hz=0.6;
     const rafts=G.map((g,k)=>({x:0.1+0.8*R(),y:hz+0.06+0.32*((k+0.5)/nG),rx:0.09+0.1*g.vmax,ry:0.016+0.02*g.vmax,g}));
-    scene=(px,py,u)=>{ const a0=arch(px,0), a1=arch(px,-0.075); if(Math.abs(py-a0)<0.013||Math.abs(py-a1)<0.007) return S(mix(P.shadeL,P.third,0.35),Math.atan2((arch(px+0.02,0)-arch(px-0.02,0))*CH,0.04*CW)+jr()*0.1,0.045,0.012,3,0.15,0.3);
-      if(py>a1&&py<a0&&Math.abs(((px*9)%1)-0.5)<0.07) return S(mix(P.shadeL,P.third,0.35),H+jr()*0.1,0.03,0.009,3,0.15,0.3);
+    const wis=G.map((g,k)=>({x:0.06+0.88*((k+0.3+0.4*R())/nG),y:0.01+0.05*R(),l:0.1+0.16*g.vmax+0.04*R(),w:0.02+0.014*R(),g}));
+    scene=(px,py,u)=>{ const a0=arch(px,0), a1=arch(px,-0.075); const ba=Math.atan2((arch(px+0.02,0)-arch(px-0.02,0))*CH,0.04*CW); if(py-a0>0.012&&py-a0<0.024) return S(mix(P.dark,P.shade,0.4),ba+jr()*0.1,0.045,0.011,3,0.2,0.3);
+      if(Math.abs(py-a0)<0.013||Math.abs(py-a1)<0.008) return S(mix(P.snow,P.shadeL,0.45),ba+jr()*0.1,0.05,0.012,4,0.2,0.3);
+      for(const w of wis){ const dy=(py-w.y)/w.l; if(dy>0&&dy<1&&Math.abs(px-w.x-0.012*Math.sin(py*40+w.x*50))<w.w*(1-dy*0.8)){ const i=w.g.a+Math.floor(u*(w.g.b-w.g.a)); return S(pg(col(i),0.74,0.42),H+jr()*0.5,0.022,0.014,3,0.2,w.g.t0*0.8); } }
+      if(py>a1&&py<a0&&Math.abs(((px*11)%1)-0.5)<0.06) return S(mix(P.snow,P.shadeL,0.55),H+jr()*0.1,0.03,0.009,4,0.2,0.3);
       for(const f of rafts){ const q=E(px,py,f.x,f.y,f.rx,f.ry); if(q<1){ const i=f.g.a+Math.floor(u*(f.g.b-f.g.a)); return q<0.1&&u>0.6?S(pg(col(i),0.86,0.4),jr()*2,0.02,0.015,3,0.1,f.g.t0):S(pg(col(i),0.5,0.48),jr()*0.3,0.04,0.014,2,0.25,f.g.t0); } }
-      if(py<hz){ const f=0.5+0.5*Math.sin(px*13+py*5+ss), w=Math.sin(px*7.3+ss)+Math.sin(py*9.1+px*4+ss*0.7)>0.9+jr()*0.5; return S(w?mix(P.shade,P.dark,0.3+0.3*py):mix(mix(P.deep,P.third,f),P.sun,0.25*(1-py)*f),w?H+jr()*0.25:jr()*3,w?0.055:0.03,0.015,0,0.35); }
+      if(py<hz){ const f=0.5+0.5*Math.sin(px*13+py*5+ss), w=Math.sin(px*7.3+ss)+Math.sin(py*9.1+px*4+ss*0.7)>0.9+jr()*0.5; return S(w?mix(P.shade,P.dark,0.3+0.3*py):mix(mix(mix(P.deep,P.third,f),P.shade,0.3),P.sun,0.2*(1-py)*f),w?H+jr()*0.25:jr()*3,w?0.055:0.03,0.015,0,0.35); }
       return water(py,hz,mix(P.deep,P.third,0.4)); };
   }
   else if(kind===6){ // ── THE PARLIAMENT IN THE FOG: the towers a soft shadow, the sun a hot coin in the mist and its fire on the river
