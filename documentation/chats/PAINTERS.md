@@ -242,3 +242,11 @@ See "State today".
 - Order (his: the three pale ones apart from each other): 0 What he heard · 1 Victory Boogie Woogie · 2 Composition with Red, Yellow and Blue · 3 Composition in Colour A (1917) · 4 New York City · 5 Broadway Boogie Woogie · 6 Composition in Oval (1914, new) · 7 Lozenge (left as it is, his word) · 8 Tableau I (1921, new: lines that stop short of the edge, grey and blue-grey planes beside the primaries) · 9 Checkerboard (1919). New ones are `_mdnNew` (0 oval, 1 tableau).
 - His colours only: "those pastel colours are not Mondrian" was said of an oval in the pale of every tone (green, violet, pink). Pale is fine as long as it keeps to red, yellow and blue — the old pale ones (Colour A, Checkerboard) stay for that reason, and the oval now takes a faded rose-red, an ochre or a grey-blue, whichever its tone snaps to.
 - Not to be proposed again: the Gray Tree and Pier and Ocean (retired earlier, code kept).
+
+## Bauhaus: ten pictures (18 Dec 2026)
+
+- Order: 0 What it heard · 1 Vorkurs forms · 2 Albers' Fugue · 3 Bayer poster · 4 Arches · 5 Homage to the Square · 6 Weave (Stölzl) · 7 Construction (Moholy-Nagy) — the eight it had, in their slots — · 8 Itten's colour star (new) · 9 Feininger's shards (new). Both new ones are `_bhnNew`.
+- Itten's star: the shape and the seven steps from white to black are his; that the piece fills it is ours — a tone lights the next step of its own ray each time it sounds, so the rays of tones the piece never plays stay pale.
+- Feininger: a shard for every phrase in its own tone, as high as the phrase climbs, with a beam of light and a dark facet beside it.
+- The Weave is dyed wool: the tone's colour as a muted pigment, never a bright thread (his "mute 7").
+- The black bar across the Bayer poster is the poster's own, not an empty strip.
