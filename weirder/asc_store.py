@@ -17,17 +17,7 @@ st, j = call('GET', f'/v1/apps/{A}/appInfos?include=ageRatingDeclaration')
 info = [d for d in j['data'] if (d['attributes'].get('state') or d['attributes'].get('appStoreState')) not in ('READY_FOR_DISTRIBUTION', 'READY_FOR_SALE')][0]
 IID = info['id']
 st, j2 = call('PATCH', f'/v1/appInfos/{IID}', {'data': {'type': 'appInfos', 'id': IID, 'relationships': {'primaryCategory': {'data': {'type': 'appCategories', 'id': S['category']}}}}}); ok('category', st, j2)
-age = [d for d in j.get('included', []) if d['type'] == 'ageRatingDeclarations']
-if age:
-    AID = age[0]['id']
-    for k, v in age[0]['attributes'].items():
-        if k in ('ageRatingOverride', 'ageRatingOverrideV2', 'koreaAgeRatingOverride', 'kidsAgeBand', 'gracRatingClassificationNumber', 'developerAgeRatingInfoUrl'): continue
-        done = False
-        for val in ('NONE', False):
-            st, jj = call('PATCH', f'/v1/ageRatingDeclarations/{AID}', {'data': {'type': 'ageRatingDeclarations', 'id': AID, 'attributes': {k: val}}})
-            if st == 200: done = True; break
-        print('OK' if done else 'FAIL', 'age.' + k, '' if done else errs(jj))
-        if not done: bad.append('age.' + k)
+# vekové hodnotenie: asc_age.py (spúšťa sa hneď po tomto skripte)
 st, j = call('GET', f'/v1/appInfos/{IID}/appInfoLocalizations')
 have = {d['attributes']['locale']: d['id'] for d in j.get('data', [])}
 for loc, L in S['locales'].items():
