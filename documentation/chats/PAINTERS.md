@@ -167,6 +167,11 @@ each agreed with him; from the painters' originals, our own Paintiano versions, 
   Doodle brought back with his yes: without the heart, never more than four figures, the wall one of the piece's own
   tones so that two pieces do not share a wall). Tried and refused: a pyramid on a tarp ("somebody already has one"),
   echo lines round a burst (read as a 1960s flower, not Haring). New pictures for him without extra little figures.
+- Frank Stella (18 Dec 2026, his yes): the old eight were neon and flat; all of Stella is now painted in pigment on canvas
+  (inside `drawArcsOverlay` the painter runs with `_stSoft` and a wrapped `gc`, then `_pmFinish`; shapes and structure
+  unchanged; fusions that borrow his genes are not touched). Ten with 8 Harran (the Protractor fans woven through one
+  another, `_stnNew` 0) and 9 the Relief (French curves with scribble, standing off the wall, `_stnNew` 2). Tried and
+  dropped by me: the metallic Running V (dull). Free: 0, 1, 2.
 - **His rule (18 Dec 2026): a picture grows with the piece, never painted at once.** As the piece flows, the painting
   is painted. Check every new picture at 15, 40, 70 and 100 % (`window.__pfFull(S, lim)` with the poster tool).
 

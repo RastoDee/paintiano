@@ -9106,10 +9106,9 @@ function vasarelyPhaseBanya(ctx,CW,CH,chords,lim,gc,sessionSeed,mode){
 // Each colour band/ring is pulled from a chord via gc(), so the painting is a
 // direct reading of the music; rings/bands reveal progressively as lim advances.
 // ═══════════════════════════════════════════════════════════════════════════
-// STELLA, the Paintiano set (18 Dec 2026, the quality round): 0 Protractor (Harran II: the fans of a protractor woven
-// through one another in square units, a band a stretch of the piece, raw canvas between the bands) · 1 Running V (the
-// metallic stripes on a notched canvas: a V for every passage, pointing the way the passage goes) · 2 the Reliefs of the
-// 1970s (French curves cut out, scribbled over and stood off the wall, a curve a passage).
+// STELLA, the Paintiano set (18 Dec 2026, the quality round): 0 Harran (the Protractor series: the fans of a protractor
+// woven through one another in square units, a band a stretch of the piece, raw canvas between the bands) · 2 the Reliefs
+// of the 1970s (French curves cut out, scribbled over and stood off the wall, a curve a passage).
 // ═══════════════════════════════════════════════════════════════════════════
 function _stnNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,kind){
   if(!lim||!chords||!chords.length) return;
@@ -9132,21 +9131,6 @@ function _stnNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,kind){
       const tf=idx/total; idx++; if(tf<=reveal){ ctx.strokeStyle=_pmCss(RAW); ctx.lineWidth=bw*1.1; ctx.strokeRect(ux+bw*0.5,uy+bw*0.5,s-bw,s-bw); ctx.strokeStyle=_pmCss(pig(tf*cn,0.6)); ctx.lineWidth=bw*0.84; ctx.strokeRect(ux+bw*0.5,uy+bw*0.5,s-bw,s-bw); }
       ctx.restore(); }
   }
-  else if(kind===1){
-    ctx.fillStyle=_pmCss(wall); ctx.fillRect(0,0,CW,CH); _pmMottle(ctx,0,0,CW,CH,0.1,ss+4,14);
-    const nS=Math.max(2,Math.min(5,Math.round(2+3*X.pace))), x0=CW*0.1, x1=CW*0.9, cx=(x0+x1)/2, top=CH*0.1, bot=CH*0.9, dip=(x1-x0)*0.42, hS=(bot-top-dip)/nS, nSt=Math.round(5+4*X.loud), sw=hS/nSt;
-    const dirs=[...Array(nS)].map((_,k)=>{ const a=G[Math.floor(k*nG/nS)], b=G[Math.min(nG-1,Math.floor((k+1)*nG/nS))]; return b.top>=a.top?-1:1; });   // a rising stretch points up
-    const yOf=(k,j,x)=>{ const d=dirs[k], base=top+dip/2+k*hS+j*sw; return base+d*dip*(0.5-Math.abs(x-cx)/(x1-x0)); };
-    const sil=()=>{ ctx.beginPath(); ctx.moveTo(x0,yOf(0,0,x0)); ctx.lineTo(cx,yOf(0,0,cx)); ctx.lineTo(x1,yOf(0,0,x1)); ctx.lineTo(x1,yOf(nS-1,nSt,x1)); ctx.lineTo(cx,yOf(nS-1,nSt,cx)); ctx.lineTo(x0,yOf(nS-1,nSt,x0)); ctx.closePath(); };
-    ctx.save(); ctx.translate(D*0.012,D*0.018); ctx.fillStyle='rgba(30,24,20,0.25)'; sil(); ctx.fill(); ctx.restore();
-    const metal=isBW?[150,150,150]:mix([168,160,146],pg(A.pcCol(A.tonic,60),0.5,0.4),0.35); ctx.fillStyle=_pmCss(mix(metal,[40,34,30],0.55)); sil(); ctx.fill();
-    ctx.save(); sil(); ctx.clip(); ctx.lineJoin='miter'; ctx.lineCap='butt';
-    for(let k=0;k<nS;k++) for(let j=0;j<nSt;j++){ const t=(k*nSt+j)/(nS*nSt); if(t>reveal) continue; const c=mix(pig(t*cn,0.6),metal,0.42), y=(x)=>yOf(k,j+0.5,x);
-      // where two sections of opposite direction meet the stripes are cut by the seam, as on his canvases
-      ctx.save(); ctx.beginPath(); ctx.moveTo(x0-9,yOf(k,0,x0)); ctx.lineTo(cx,yOf(k,0,cx)); ctx.lineTo(x1+9,yOf(k,0,x1)); ctx.lineTo(x1+9,yOf(k,nSt,x1)); ctx.lineTo(cx,yOf(k,nSt,cx)); ctx.lineTo(x0-9,yOf(k,nSt,x0)); ctx.closePath(); ctx.clip();
-      ctx.strokeStyle=_pmCss(c); ctx.lineWidth=sw*0.86; ctx.beginPath(); ctx.moveTo(x0-9,y(x0-9)); ctx.lineTo(cx,y(cx)); ctx.lineTo(x1+9,y(x1+9)); ctx.stroke(); ctx.restore(); }
-    const g=ctx.createLinearGradient(x0,0,x1,0); g.addColorStop(0,'rgba(255,250,235,0)'); g.addColorStop(0.3+0.3*R(),'rgba(255,250,235,0.2)'); g.addColorStop(1,'rgba(20,16,12,0.12)'); ctx.fillStyle=g; ctx.fillRect(0,0,CW,CH); ctx.restore();
-  }
   else {
     ctx.fillStyle=_pmCss(wall); ctx.fillRect(0,0,CW,CH); _pmMottle(ctx,0,0,CW,CH,0.1,ss+4,14);
     const curve=(x,y,sz,rot,fat,hook)=>{ const P=[], n=26; for(let i=0;i<=n;i++){ const u=i/n, a=rot+hook*u*u*3.2, r=sz*u, w=sz*fat*(0.25+0.9*Math.sin(Math.min(1,u*1.15)*3.14159)); P.push([x+Math.cos(a)*r, y+Math.sin(a)*r, a+hook*u*3.2+1.5708, w]); }
@@ -9165,8 +9149,11 @@ function _stnNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,kind){
 }
 function drawArcsOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
   if(!lim || !chords || !chords.length) return;
-  { const _q=(typeof location!=='undefined')?new URLSearchParams(location.search):null, _mq=_q&&_q.get('sn'); if(_mq!=null){ _stnNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,+_mq); return; }
-    if(_q&&_q.get('sm')&&!drawArcsOverlay._in){ drawArcsOverlay._in=1; _stSoft=true; try{ const gm=(m,v)=>{ const c=gc(m,v); return mode==='bw'?c:_bhxPigment(c,0.3,0.66,0.3,0.74,0.05,0.35); }; drawArcsOverlay(ctx,CW,CH,chords,lim,gm,sessionSeed,mode,phaseIndex); } finally { drawArcsOverlay._in=0; _stSoft=false; } _pmFinish(ctx,CW,CH,'canvas',sessionSeed|0); return; } }
+  // 18 Dec 2026, his yes: Stella is painted in pigment on canvas, not in neon. The whole painter runs once more inside itself with
+  // the colours taken down to pigment (_stSoft, and gc wrapped), and gets the weave of the canvas over it. Variants 8 and 9
+  // are the Paintiano set (_stnNew): 8 Harran, 9 the Relief. Fusions that borrow his genes are not touched by this.
+  if(!drawArcsOverlay._in){ const _pn=_capN(10), _pk=((phaseIndex|0)%_pn+_pn)%_pn; if(_pk>=8){ _stnNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,_pk===8?0:2); return; }
+    drawArcsOverlay._in=1; _stSoft=true; try{ const gm=(m,v)=>{ const c=gc(m,v); return mode==='bw'?c:_bhxPigment(c,0.3,0.66,0.3,0.74,0.05,0.35); }; drawArcsOverlay(ctx,CW,CH,chords,lim,gm,sessionSeed,mode,_pk); } finally { drawArcsOverlay._in=0; _stSoft=false; } _pmFinish(ctx,CW,CH,'canvas',sessionSeed|0); return; }
   const ss = sessionSeed | 0;
   const cn = chords.length;
   // Colour for chord i, optional brightness multiplier.
@@ -24118,7 +24105,7 @@ const ARTIST_VARIANTS = {
 // the artist's genes for a given variant (phase) — base + that variant's overrides
 // how many variants each engine really has (its own _capN) — the fusion must
 // land on the SAME variant the solo painting is showing for this phaseIndex
-const ARTIST_VARIANT_N = {raffel:7,picasso:10,matisse:10,pollock:10,bloom:10,kusama:10,miro:10,mondrian:10,bauhaus:10,kandinsky:8,gold:7,rothko:10,bulge:8,wave:8,spiral:8,arcs:8,pop:10,mitchell:10,monet:10,hokusai:10,lichtenstein:10,klee:10,delaunay:10,thomas:10,mosaic:1,notes:1};
+const ARTIST_VARIANT_N = {raffel:7,picasso:10,matisse:10,pollock:10,bloom:10,kusama:10,miro:10,mondrian:10,bauhaus:10,kandinsky:8,gold:7,rothko:10,bulge:8,wave:8,spiral:8,arcs:10,pop:10,mitchell:10,monet:10,hokusai:10,lichtenstein:10,klee:10,delaunay:10,thomas:10,mosaic:1,notes:1};
 function _dnaOf(k, ph, rv){ const b=ARTIST_DNA[k]; const V=ARTIST_VARIANTS[k]; if(!b||!V||!V.length) return b; const n=Math.min(V.length, ARTIST_VARIANT_N[k]||V.length); const ix=((ph|0)%n+n)%n, v=V[ix]; const o=Object.assign({}, b, v);
   if((rv|0)>=3){ const p=ARTIST_VARIANTS_R3[k]; if(p && p[ix]) Object.assign(o, p[ix]); }   // rules 3: the genes it lends a crossing now (see RULES 3)
   return o; }
