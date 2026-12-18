@@ -260,3 +260,13 @@ See "State today".
 - Feininger: a shard for every phrase in its own tone, as high as the phrase climbs, with a beam of light and a dark facet beside it.
 - The Weave is dyed wool: the tone's colour as a muted pigment, never a bright thread (his "mute 7").
 - The black bar across the Bayer poster is the poster's own, not an empty strip.
+
+## Genesis rules 8: the weak genes mended (18 Dec 2026, his word)
+New fusions paint under rules 8 (`_FU_RV_NOW=8`, `&r=` up to 8); rules 1–7 paint exactly as before (55 pairs checked pixel for pixel).
+The composition of today's Genesis stays (`_fgLayout`): he liked it, new engines without it were "tapety", "počmárané zemiaky".
+Changed only where a gene was weak (audit of 55 pairs):
+- Klee: forms of Castle and Sun (rectangles, roofs, now and then the sun) in place of fish and Delaunay's rainbow half-discs; his magic squares as the ground (`squares` v8).
+- Miró: his blob only (no stars or eyes — infantile).
+- Kusama: the infinity net as a sunflower body (`infinity` v8), not dots scattered like wallpaper.
+- Kusama's hand: on a night ground the glow (slow piece) or glowing dots (lively piece); on a light ground her dots. He likes the neon glow on the night.
+- **One gene per piece, never two at once** (21:53: "buď jeden alebo druhý, ale použiť"): a painter with two strong ways paints one of them, the piece decides which, so each is used. Miró: thin line, or in a loud dense piece the heavy black of the late canvases. Pollock: coloured skeins, or in a minor piece the black pourings of 1951.

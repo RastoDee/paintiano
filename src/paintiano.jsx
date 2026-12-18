@@ -24201,7 +24201,7 @@ const _FU_SYN_TRAIT={pop:{outline:1,ticks:.3,pack:1},hokusai:{outline:.7,taper:1
 //    guitar; Kandinsky paints with his halo
 //  · Collage: translucent veils never pile into mud; the Mural lends its black
 //    figures and pours, not bands; Alma Thomas lays her dabs in columns
-const _FU_RV_NOW=7;   // 7: Genesis tuned (see GENESIS · RULES 7, above _fgPal7); 6: the Collage is cut from the members' own paintings (see RULES 6, above drawFusionOverlay); 5: the Synthesis is the first hand again (RULES 5); Genesis as under rules 3
+const _FU_RV_NOW=8;   // 8: Genesis's four weak genes renewed (see GENESIS · RULES 8, at _FG8); 7: Genesis tuned (see GENESIS · RULES 7, above _fgPal7); 6: the Collage is cut from the members' own paintings (see RULES 6, above drawFusionOverlay); 5: the Synthesis is the first hand again (RULES 5); Genesis as under rules 3
 // the genes a variant lends a crossing under rules 3, where they differ (slot → overrides)
 const ARTIST_VARIANTS_R3={
   pollock:{0:{mark:{arc:.45,drip:.35,splat:.2}}},   // the Mural: black figures curling, poured colour — its bands read as stripes beside a partner
@@ -25059,11 +25059,18 @@ const _FG_LINE=/^(goldspiral|wavyline|chain|phiarc|rays|rflissa|rfsand)$/;
 // Lichtenstein keeps his mirror and his explosion (a strong gene of his own, from his comic panels); Klee's his own Castle-and-Sun forms and
 // the fish garden's fish (cutout is Matisse's seaweed); Kandinsky paints with the halo of his Several Circles
 const _FG3={ picasso:{form:{pcfacet:.5,diamond:.3,pcpaper:.2}}, klee:{form:{rect:.3,arch:.25,tri:.2,petal:.25}}, kandinsky:{hand:'halo'} };
+// GENESIS · RULES 8 (18 Dec 2026, his word after the 55-pair review: thirty of them weak, for four genes; the strong ones stay as they are).
+// Only these genes change; every pair without them paints exactly as under rules 7, and old addresses keep their rules.
+//   Klee: no fish and half-moons on a pale sticker grid: his magic squares at their full earth colours, one arch or block standing in each square
+//   Miró: no stars and eyes: his blobs alone, on the wire of the piece
+//   Rothko's hand: the veil without the burning glow (it turned every colour neon on the dark)
+//   Kusama's hand: her polka dots over the form instead of a glow; her order: one great body of dots (a sunflower of forms), not a wallpaper
+const _FG8={ klee:{form:{rect:.65,tri:.2,disc:.15}}, miro:{form:{miroblob:1}} };   // rules 8: Klee's Castle and Sun — the walls (rectangles), the roofs (triangles), now and then the sun; 'arch' is Delaunay's rainbow half-disc and painted his Rythme into every Klee
 const _FG7={ bauhaus:{form:{tri:.25,disc:.15,target:.25,rect:.15,arch:.2}} };   // rules 7: the Bauhaus's target among its plain forms (a form with a drawing of its own; bare circles, squares and triangles were a scatter of flat shapes)
 // rules 1–3 (what version 1.4 and the ones before it saved and shared): Klimt's form gene is the curl and the robe, as it was then — a Genesis
 // kept under those rules paints as it did (30 Nov 2026: his ornaments had replaced the robe for every rules number, old paintings too)
 const _FG_OLD3={};   // was { gold:{form:{klcurl:.55,klrobe:.45}} } — rules 1–3 kept Klimt's robe; out everywhere since 9 Dec 2026 (the owner's word)
-const _fgGene=(k,v3,v7,o3)=>{ const g0=_FG[k]||_FG.raffel, g=(o3 && _FG_OLD3[k]) ? Object.assign({}, g0, _FG_OLD3[k]) : g0, a=(v3 && _FG3[k]) ? Object.assign({}, g, _FG3[k]) : g; return (v7 && _FG7[k]) ? Object.assign({}, a, _FG7[k]) : a; };
+const _fgGene=(k,v3,v7,o3,v8)=>{ const g0=_FG[k]||_FG.raffel, g=(o3 && _FG_OLD3[k]) ? Object.assign({}, g0, _FG_OLD3[k]) : g0, a=(v3 && _FG3[k]) ? Object.assign({}, g, _FG3[k]) : g, b=(v7 && _FG7[k]) ? Object.assign({}, a, _FG7[k]) : a; return (v8 && _FG8[k]) ? Object.assign({}, b, _FG8[k]) : b; };
 // forms of the gene engine's own, where the mark vocabulary has none: Klimt's Tree of Life curl and his two ornaments (panel, roundel)
 const _FG_FORM={
   klcurl:(g,s,cA,cB,R)=>{ const T=2.3*6.2832, N=90, L=[], Rr=[]; for(let i=0;i<=N;i++){ const u=i/N, th=u*T, r=s*(0.08+0.92*Math.pow(u,1.15)), w=s*(0.05+0.13*u), x=Math.cos(th)*r, y=Math.sin(th)*r, nx=Math.cos(th), ny=Math.sin(th); L.push([x+nx*w/2,y+ny*w/2]); Rr.push([x-nx*w/2,y-ny*w/2]); }
@@ -25245,9 +25252,12 @@ const _FG_HAND={
     ring:(s)=>[[214,180,96], Math.max(0.9,s*0.016)]},
   // Rothko: the form laid as veils, its edges soft and burning
   veil:{veil:true},
+  veil8:{multiply:true, shadow:true},   // rules 8: Rothko's veil laid as a thin glaze, no burning halo (the halo turned every colour neon on the dark)
   // Kusama: the form as light on the dark
   // Kandinsky (rules 3): the form ringed by a halo of its second colour, as in Several Circles, a fine ink edge
   halo:{tex:(t,W,h,s,c,c2)=>{ const g=t.createRadialGradient(h,h,0,h,h,s*1.05); g.addColorStop(0,_fgCss(c2,0.32)); g.addColorStop(0.55,_fgCss(c2,0)); t.fillStyle=g; t.fillRect(0,0,W,W); }, halo:true, ring:(s,P)=>[P.ink, Math.max(0.9,s*0.016)]},
+  glow8:{tex:(t,W,h,s,c,c2)=>{ const st=Math.max(3,s*0.28), lt=(c[0]*0.3+c[1]*0.59+c[2]*0.11)>140; t.fillStyle=lt?'rgba(24,18,22,0.85)':'rgba(246,240,228,0.9)'; t.beginPath(); for(let y=st*0.5,j=0;y<W;y+=st*0.87,j++) for(let x=(j&1)*st/2+st*0.25;x<W;x+=st){ const rr=st*0.24; t.moveTo(x+rr,y); t.arc(x,y,rr,0,6.2832); } t.fill(); }, shadow:true},   // rules 8: Kusama's own polka dots over the form (her glow turned every colour neon on the dark)
+  glowdots8:{tex:(t,W,h,s,c,c2)=>{ const st=Math.max(3,s*0.3); const g=t.createRadialGradient(h-s*0.3,h-s*0.3,0,h,h,s); g.addColorStop(0,_fgCss([255,255,255],0.4)); g.addColorStop(1,_fgCss([255,255,255],0)); t.fillStyle=g; t.fillRect(0,0,W,W); t.fillStyle='rgba(255,250,236,0.92)'; t.beginPath(); for(let y=st*0.5,j=0;y<W;y+=st*0.87,j++) for(let x=(j&1)*st/2+st*0.25;x<W;x+=st){ const rr=st*0.2; t.moveTo(x+rr,y); t.arc(x,y,rr,0,6.2832); } t.fill(); }, glow:true},   // rules 8: her mirror room: the glow, and her dots lit in it
   glow:{tex:(t,W,h,s)=>{ const g=t.createRadialGradient(h-s*0.3,h-s*0.3,0,h,h,s); g.addColorStop(0,_fgCss([255,255,255],0.55)); g.addColorStop(1,_fgCss([255,255,255],0)); t.fillStyle=g; t.fillRect(0,0,W,W); }, glow:true},
   // Matisse: gouache-painted paper, cut and laid, its shadow on the sheet
   paper:{tex:(t,W,h,s,c,c2,P,R)=>{ t.globalAlpha=0.1; for(let k=0;k<7;k++){ t.fillStyle=_fgCss(k%2?[255,255,255]:[0,0,0]); t.fillRect(0,R()*W,W,s*0.1); } t.globalAlpha=1; }, shadow:true},
@@ -25280,10 +25290,11 @@ const _FG_HAND={
     after:(ctx,it,s,P,R,c,D)=>{ if(D && s<D*0.06) return; for(let k=0;k<2;k++){ const a=R()*6.2832, pts=[]; for(let i=0;i<=10;i++){ const u=i/10, r=s*(0.6+1.1*u); pts.push([it.x+Math.cos(a+u*1.2)*r, it.y+Math.sin(a+u*1.2)*r, 1]); } _pkRibbon(ctx,pts,s*0.045,[24,20,20],0.9); } }},
   bands:{tex:(t,W,h,s,c,c2,P)=>{ const L=[c,P.light,c2,P.light]; let k=0; t.globalAlpha=0.92; for(let r=s*1.9;r>s*0.1;r-=s*0.16){ t.fillStyle=_fgCss(L[k++%4]); t.beginPath(); t.arc(h,h,r,0,6.2832); t.fill(); } t.globalAlpha=1; }}
 };
+_FG_HAND.skeinblack8={pat:true, over:(ctx,it,s,c,c2,P,R,D)=>_FG_HAND.skein7.over(ctx,it,s,[24,20,20],c,P,R,D), after:_FG_HAND.skein7.after};   // rules 8: Pollock's black pourings (1951) — the skeins in black with the form's colour in one of them
 
 // ── COMPOSITION genes: where the forms stand, how large, and what is built under them ──
 const _FG_ROWED=0.6;   // how steady a piece must be (share of onsets on its typical step) for rows: the Entertainer, Für Elise, Gymnopédie, the carols in rows; Liebestraum, the Toccata, the Fantaisie, the Promenade free
-function _fgLayout(comp, A, CW, CH, D, R, v3, ff, v7){
+function _fgLayout(comp, A, CW, CH, D, R, v3, ff, v7, v8){
   const cn=A.cn, clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), PHI=0.6180339887;
   const rowed=!v7 || !A.hr || A.hr.regular>=_FG_ROWED;   // rules 7: a frieze or a dance stands in rows only in a steady piece (rules before 7 keep their rows)
   let nM={water:22,wave:64,constellation:24,dance:21,axis:12,stripes:36,frieze:60,bands:64,concentric:30,golden:34,grid:16,infinity:110,fields:15,air:12,masses:30,membrane:34,columns:24,diagonal:16,cubist:26,circles:22,panel:12,squares:20,bulge:30,construct:12}[comp]||12;
@@ -25365,6 +25376,8 @@ function _fgLayout(comp, A, CW, CH, D, R, v3, ff, v7){
       const cols=4, rows=Math.round(cols*CH/CW); under.push((ctx,P)=>{ ctx.strokeStyle=_fgCss(P.ink); ctx.lineWidth=Math.max(2,D*0.012); for(let c=1;c<cols;c++){ ctx.beginPath(); ctx.moveTo(CW*c/cols,0); ctx.lineTo(CW*c/cols,CH); ctx.stroke(); } for(let r=1;r<rows;r++){ ctx.beginPath(); ctx.moveTo(0,CH*r/rows); ctx.lineTo(CW,CH*r/rows); ctx.stroke(); } });
       items.forEach((it,j)=>{ const cell=Math.floor(clamp(it.u,0,0.9999)*cols*rows); it.x=CW*((cell%cols)+0.5)/cols; it.y=CH*(Math.floor(cell/cols)+0.5)/rows; it.s=Math.min(CW/cols,CH/rows)*(it.main?0.34:0.16); it.rot=0; }); break; }
     case 'infinity': {   // Kusama: the forms all over, evenly, without end
+      if(v8){ const cx=CW*(0.42+0.16*R()), cy=CH*(0.45+0.1*R()), Rm=Math.min(CW,CH*0.8)*0.47, srt=items.slice().sort((a,b)=>(b.main-a.main)||(b.rk-a.rk)), n=srt.length;   // rules 8: one great body of dots, the loudest at its heart (a sunflower), the canvas open round it
+        srt.forEach((it,j)=>{ const rr=Rm*Math.sqrt((j+0.5)/n), a=j*2.39996; it.x=cx+Math.cos(a)*rr; it.y=cy+Math.sin(a)*rr*1.12; it.s=D*(0.06-0.038*Math.sqrt(j/n))*(0.85+0.3*R()); if(j%3===2 && !it.main) it.s*=0.4; }); break; }
       items.forEach((it,j)=>{ it.x=CW*((0.5+j*0.7548776662)%1); it.y=CH*((0.5+j*0.5698402910)%1); it.s=size(it,0.045); }); break; }
     case 'fields': {   // Rothko: stacked fields, the forms within them
       under.push((ctx,P)=>{ const r=_fgRng(4410); for(let b=0;b<3;b++){ const c=_fgMix(P.c(A.pcCol((A.tonic+[0,7,4][b])%12,60),r()),P.ground,v7 ? 0.16 : 0.3);   /* rules 7: the fields at nearly their full colour */ ctx.save(); ctx.shadowColor=_fgCss(c,0.9); ctx.shadowBlur=D*0.05; ctx.fillStyle=_fgCss(c,0.92); ctx.fillRect(CW*0.08,CH*(0.06+b*0.3),CW*0.84,CH*0.26); ctx.restore(); } });
@@ -25398,6 +25411,8 @@ function _fgLayout(comp, A, CW, CH, D, R, v3, ff, v7){
     case 'squares': {   // Klee: a ground of magic squares in his earths, the forms set on them
       const cols=5, rows=Math.round(cols*CH/CW), cw=CW/cols, ch=CH/rows;
       under.push((ctx,P)=>{ const r=_fgRng(9177); for(let y=0;y<rows;y++) for(let x=0;x<cols;x++){ ctx.fillStyle=_fgCss(_fgMix(P.c(A.pcCol(((x*7+y*5)%12),60),r()),P.ground,v7 ? 0.74+0.16*r() : 0.55+0.25*r())); ctx.fillRect(x*cw,y*ch,cw+1,ch+1); } });   /* rules 7: the squares stay a ground (the forms stood on colours as strong as their own) */
+      if(v8){ under.length=0; under.push((ctx,P)=>{ const r=_fgRng(9177); for(let y=0;y<rows;y++) for(let x=0;x<cols;x++){ ctx.fillStyle=_fgCss(_fgMix(P.c(A.pcCol(((x*7+y*5)%12),60),r()),P.ground,0.48+0.18*r())); ctx.fillRect(x*cw,y*ch,cw+1,ch+1); } });   // rules 8: the magic squares in his earths, a few forms standing over them (the loud ones), the rest left to the squares
+        const used=new Set(); items.forEach(it=>{ let cell=Math.floor(clamp(it.u,0,0.9999)*cols*rows); for(let q=0;q<cols*rows && used.has(cell);q++) cell=(cell+1)%(cols*rows); const free=!used.has(cell); used.add(cell); it.x=cw*((cell%cols)+0.5); it.y=ch*(Math.floor(cell/cols)+0.5)+ch*0.06; it.s=Math.min(cw,ch)*((free && it.main && it.rk>0.35)?0.55+0.35*it.rk:0.07); it.rot=0; }); break; }
       items.forEach(it=>{ const cell=Math.floor(clamp(it.u,0,0.9999)*cols*rows); it.x=cw*((cell%cols)+0.5)+(R()-0.5)*cw*0.2; it.y=ch*(Math.floor(cell/cols)+0.5)+(R()-0.5)*ch*0.2; it.s=Math.min(cw,ch)*(it.main?0.3+0.12*it.rk:0.16); }); break; }
     case 'bulge': {   // Vasarely: a regular grid, every form in its cell, swelling toward the middle as if the canvas breathed out
       const cols=6, rows=Math.round(cols*CH/CW), cw=CW/cols, ch=CH/rows, cx=CW/2, cy=CH*0.48, mx=Math.hypot(CW/2,CH/2);
@@ -25445,12 +25460,15 @@ function _fgPaint(ctx,CW,CH,chords,lim,gc,ss,mode,F,ph,noGround){
   let K=_FG_KEEP.find(q=>q.key===key && q.chords===chords);
   if(!K){
     const keys=F.keys, D=Math.min(CW,CH), bw=mode==='bw', A=_kd2Analyze(chords,gc,mode); if(!A.cn) return; A.hr=_hear(chords,A);   // what the piece is like: its steadiness decides whether a frieze stands in rows
-    const v3=(F.rv|0)>=3, v7=(F.rv|0)>=7, deal=_fgDeal(keys,ph,v3), gene=(i)=>_fgGene(keys[i],v3,v7,(F.rv|0)<4), hof=(n)=>_FG_HAND[(v7 && _FG_HAND[n+'7']) ? n+'7' : n];   // rules 7: the tuned hands (see GENESIS · RULES 7)
+    const v3=(F.rv|0)>=3, v7=(F.rv|0)>=7, v8=(F.rv|0)>=8, deal=_fgDeal(keys,ph,v3), gene=(i)=>_fgGene(keys[i],v3,v7,(F.rv|0)<4,v8), hof=(n)=>_FG_HAND[(v8 && _FG_HAND[n+'8']) ? n+'8' : (v7 && _FG_HAND[n+'7']) ? n+'7' : n];   // rules 7: the tuned hands (see GENESIS · RULES 7)
     let form=deal.form>=0 ? gene(deal.form).form : null, hand2=null; const hand=hof(gene(deal.hand).hand)||_FG_HAND.flat, comp=gene(deal.comp).comp, PAL=((P0)=> (v7 && !bw) ? _fgPal7(P0) : v3 ? Object.assign({}, P0, {ground:_fuPig3(P0.ground), c:(c,q)=>_fuPig3(P0.c(c,q))}) : P0)(_fgColour(gene(deal.col).col,A,bw,v7));   // rules 3: pigment, not screen light · rules 7: the palette's two rules (_fgPal7)
     if(deal.x2>=0){ const g2=gene(deal.x2); if(form && g2.form){ const f={}; for(const [k,w] of Object.entries(form)) f[k]=(f[k]||0)+w/2; for(const [k,w] of Object.entries(g2.form)) f[k]=(f[k]||0)+w/2; form=f; } else hand2=hof(g2.hand)||null; }
-    const L=_fgLayout(comp,A,CW,CH,D,_fgRng((ss|0)^0x5f3759df),v3,v3 ? _fgFill(form, Object.assign({},F,{edge:0,alpha:1,layers:1,fs:'A',tr:null,_S:D}), v7) : 0, v7), items=L.items.slice().sort((a,b)=>(a.t-b.t)||(a.k-b.k));
+    const L=_fgLayout(comp,A,CW,CH,D,_fgRng((ss|0)^0x5f3759df),v3,v3 ? _fgFill(form, Object.assign({},F,{edge:0,alpha:1,layers:1,fs:'A',tr:null,_S:D}), v7) : 0, v7, v8), items=L.items.slice().sort((a,b)=>(a.t-b.t)||(a.k-b.k));
     const big=CW*sx*CH*sy>4.2e6;   // a poster: drawn straight, not kept
     K={key, chords, A, D, form, hand, hand2, PAL, L, items, v7, Fm:Object.assign({},F,{edge:0,alpha:1,layers:1,fs:'A',tr:null,_S:D}), n:0, can:null, cx:null, big, deal:{form:keys[deal.form]||'-',hand:keys[deal.hand],comp:keys[deal.comp],col:keys[deal.col],x2:deal.x2>=0 ? keys[deal.x2] : null}};
+    if(v8 && (PAL.ground[0]+PAL.ground[1]+PAL.ground[2])<300){ const lively=A.hr && A.hr.pace>0.5; for(const [n8,n0] of [['glow8',lively?'glowdots8':'glow'],['veil8','veil']]){ if(K.hand===_FG_HAND[n8]) K.hand=_FG_HAND[n0]; if(K.hand2===_FG_HAND[n8]) K.hand2=_FG_HAND[n0]; } }   // rules 8: Kusama's hand has three genes (his word, 21:49–21:50: the glow of her mirror rooms and her dots both): on a night ground a slow piece keeps the glow, a lively one lights her dots in it (the mirror room); on a light ground her dots. Rothko's burning veil stays on the night too
+    if(v8){ const H=A.hr||{}, two={ line:(H.energy>0.8)?'outline':'line', skein7:H.major?'skein7':'skeinblack8' };   // rules 8 (his word, 21:53): a painter with two strong ways paints ONE of them in a piece, never both at once, and the piece decides which, so that each is used — Miró's thin line of the constellations, or in a loud dense piece the heavy black of his late canvases; Pollock's coloured skeins, or in a minor piece his black pourings of 1951
+      for(const q of ['hand','hand2']){ const k=K[q] ? Object.keys(two).find(n=>_FG_HAND[n]===K[q]) : null; if(k) K[q]=_FG_HAND[two[k]]; } }
     if(!big){ _FG_KEEP.unshift(K); if(_FG_KEEP.length>3) _FG_KEEP.pop(); }
   }
   try{ globalThis.__FG={deal:K.deal}; }catch(_){}
@@ -42300,7 +42318,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         const _ws=_qw.split(',').slice(0,4).map(x=>{ const a=String(x).split('.'); return {k:a[0], n:parseInt(a[1],10)}; })
           .filter(o=> o.k && ((typeof ALL_ARTIST_KEYS!=='undefined' && ALL_ARTIST_KEYS.includes(o.k) && o.k!=='mosaicFamily') || o.k==='mosaic')
                       && typeof ARTIST_DNA!=='undefined' && ARTIST_DNA[o.k] && Number.isInteger(o.n) && o.n>=0 && o.n<_vN(o.k));
-        if(_ws.length) qrStageRef.current={ keys:_ws.map(o=>o.k), vs:_ws.map(o=>o.n), fs:_fsNorm(_u.get('fs')), rv:Math.max(1, Math.min(7, parseInt(_u.get('r'),10)||1)), ...((q)=>(Number.isFinite(q) && q>=0) ? {sd:q>>>0} : {})(parseInt(_u.get('sd'),10)) };   // &sd= — the seed of a hung Signature   // &fs=E — the poster's fusion style; &r=2 — its shape rules
+        if(_ws.length) qrStageRef.current={ keys:_ws.map(o=>o.k), vs:_ws.map(o=>o.n), fs:_fsNorm(_u.get('fs')), rv:Math.max(1, Math.min(8, parseInt(_u.get('r'),10)||1)), ...((q)=>(Number.isFinite(q) && q>=0) ? {sd:q>>>0} : {})(parseInt(_u.get('sd'),10)) };   // &sd= — the seed of a hung Signature   // &fs=E — the poster's fusion style; &r=2 — its shape rules
       }
       // ?p= palette and ?t= tone — the rest of the painting's address. Without
       // them a poster made in e.g. spectral/pastel would repaint in the scanner's
