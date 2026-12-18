@@ -9717,7 +9717,6 @@ function drawRaffelOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phas
 
 }
 
-/*HKNBEGIN*/
 // ═══════════════════════════════════════════════════════════════════════════
 // AF KLINT, the Paintiano set (18 Dec 2026, the quality round): 0 Adulthood (The Ten Largest, No. 7: the great lobed form,
 // the snails and her looping script, as large as the canvas) · 1 Evolution (Group VI: the light half and the dark half,
@@ -9812,7 +9811,10 @@ function _hknNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,kind){
   }
 }
 function drawSpiralOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
-  /*HKNHOOK*/ { let _q=null; try{ _q=new URLSearchParams(location.search); }catch(_){} if(_q&&_q.get('hn')!=null){ _hknNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,+_q.get('hn')); return; } if(_q&&_q.get('hm')&&!drawSpiralOverlay._in){ drawSpiralOverlay._in=1; try{ const gm=(m,v)=>{ const c=gc(m,v); return mode==='bw'?c:_bhxPigment(c,0.3,0.62,0.3,0.76,0.05,0.35); }; drawSpiralOverlay(ctx,CW,CH,chords,lim,gm,sessionSeed,mode,phaseIndex); } finally { drawSpiralOverlay._in=0; } _pmFinish(ctx,CW,CH,'paper',sessionSeed|0); return; } }
+  // 18 Dec 2026, the quality round: ten variants. 1 Evolution, 8 Adulthood, 9 the Key are _hknNew; the old ones are painted in
+  // tempera pigment on paper (the song colours muted, no neon). The old Spiral of slot 1 is retired, its code stays below.
+  if(!drawSpiralOverlay._in){ const _pn=_capN(10), _pk=((phaseIndex|0)%_pn+_pn)%_pn; if(_pk===1||_pk>=8){ _hknNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,_pk===1?1:_pk===8?0:2); return; }
+    drawSpiralOverlay._in=1; try{ const gm=(m,v)=>{ const c=gc(m,v); return mode==='bw'?c:_bhxPigment(c,0.3,0.62,0.3,0.76,0.05,0.35); }; drawSpiralOverlay(ctx,CW,CH,chords,lim,gm,sessionSeed,mode,_pk); } finally { drawSpiralOverlay._in=0; } _pmFinish(ctx,CW,CH,'paper',sessionSeed|0); return; }
   if(!lim || !chords || !chords.length) return;
   const ss = sessionSeed | 0;
   const cn = chords.length;
@@ -21640,7 +21642,7 @@ const ARTIST_VARIANTS = {
 // the artist's genes for a given variant (phase) — base + that variant's overrides
 // how many variants each engine really has (its own _capN) — the fusion must
 // land on the SAME variant the solo painting is showing for this phaseIndex
-const ARTIST_VARIANT_N = {raffel:7,picasso:10,matisse:10,pollock:10,bloom:10,kusama:10,miro:10,mondrian:10,bauhaus:10,kandinsky:10,gold:7,rothko:10,bulge:8,wave:8,spiral:8,arcs:10,pop:10,mitchell:10,monet:10,hokusai:10,lichtenstein:10,klee:10,delaunay:10,thomas:10,mosaic:1,notes:1};
+const ARTIST_VARIANT_N = {raffel:7,picasso:10,matisse:10,pollock:10,bloom:10,kusama:10,miro:10,mondrian:10,bauhaus:10,kandinsky:10,gold:7,rothko:10,bulge:8,wave:8,spiral:10,arcs:10,pop:10,mitchell:10,monet:10,hokusai:10,lichtenstein:10,klee:10,delaunay:10,thomas:10,mosaic:1,notes:1};
 function _dnaOf(k, ph, rv){ const b=ARTIST_DNA[k]; const V=ARTIST_VARIANTS[k]; if(!b||!V||!V.length) return b; const n=Math.min(V.length, ARTIST_VARIANT_N[k]||V.length); const ix=((ph|0)%n+n)%n, v=V[ix]; const o=Object.assign({}, b, v);
   if((rv|0)>=3){ const p=ARTIST_VARIANTS_R3[k]; if(p && p[ix]) Object.assign(o, p[ix]); }   // rules 3: the genes it lends a crossing now (see RULES 3)
   return o; }
