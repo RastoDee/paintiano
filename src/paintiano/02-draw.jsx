@@ -11420,7 +11420,7 @@ function haringPhaseDoodle(ctx,CW,CH,chords,lim,gc,ss,mode){
 // ═══════════════════════════════════════════════════════════════════════════
 // HARING, two pictures without a cast (18 Dec 2026, the quality round): 0 the Labyrinth — his all-over line: the wall
 // filled edge to edge with bands that turn and hook round one another, a band a stretch of the piece, drawn in its
-// order · 1 the Pyramid on the tarp — one great sign: a stepped pyramid, a tier a passage, radiant, on a tarpaulin.
+// order · 2 the Radiance — his echo lines round one burst, band after band from the centre out.
 // ═══════════════════════════════════════════════════════════════════════════
 function _hrnNew(ctx,CW,CH,chords,lim,gc,ss,mode,kind){
   if(!lim||!chords||!chords.length) return;
@@ -11444,22 +11444,20 @@ function _hrnNew(ctx,CW,CH,chords,lim,gc,ss,mode,kind){
       const q=(p)=>[(p[0]+0.5)*cs,(p[1]+0.5)*cs]; const tr=()=>{ ctx.beginPath(); if(P.length===1){ const a=q(P[0]); ctx.arc(a[0],a[1],0.01,0,6.2832); } else P.forEach((p,i)=>{ const a=q(p); i?ctx.lineTo(a[0],a[1]):ctx.moveTo(a[0],a[1]); }); };
       ctx.strokeStyle=_hrCss(BLK); ctx.lineWidth=w+cs*0.2; tr(); ctx.stroke(); ctx.strokeStyle=_hrCss(c); ctx.lineWidth=w; tr(); ctx.stroke();
       const e=A.ev[Math.min(cn-1,Math.floor(t*cn))]; if(e&&e.v>=A.vHi&&P.length>2){ ctx.strokeStyle=_hrCss(BLK); ctx.lineWidth=cs*0.07; for(let i=1;i<P.length-1;i++){ const a=q(P[i]), b=q(P[i+1]), dx=b[0]-a[0], dy=b[1]-a[1]; ctx.beginPath(); ctx.moveTo(a[0]-dy*0.16,a[1]+dx*0.16); ctx.lineTo(a[0]+dy*0.16,a[1]-dx*0.16); ctx.stroke(); } } });
-  } else {
-    const gnd=isBW?[214,210,200]:far(home,[255,255,255]); const tarp=fl(A.pcCol(A.tonic,60)).map((v,i)=>v*0.82+[236,226,196][i]*0.18);
-    ctx.fillStyle=_hrCss(tarp); ctx.fillRect(0,0,CW,CH);
-    ctx.fillStyle=_hrCss(BLK); const gm=D*0.045, nx=5, ny=8; for(let i=0;i<=nx;i++) for(const y of [gm,CH-gm]){ ctx.beginPath(); ctx.arc(gm+(CW-2*gm)*i/nx,y,D*0.011,0,6.2832); ctx.fill(); } for(let j=1;j<ny;j++) for(const x of [gm,CW-gm]){ ctx.beginPath(); ctx.arc(x,gm+(CH-2*gm)*j/ny,D*0.011,0,6.2832); ctx.fill(); }
-    const tiers=Math.min(nG,4+Math.round(X.pace*5)), cx=CW*(0.5+(X.trend-0.5)*0.12), base=CH*0.82, top=CH*(0.3-0.08*X.loud), bw=CW*0.78, th=(base-top)/tiers, O=Math.max(3,D*0.014);
-    ctx.lineJoin='round'; ctx.lineCap='round';
-    for(let k=0;k<tiers;k++){ const g=G[Math.floor(k*nG/tiers)]; if(g.t0>reveal) continue; const y1=base-k*th, y0=y1-th, w1=bw*(1-k/tiers), w0=bw*(1-(k+1)/tiers)+ (k===tiers-1?0:0); let c=col(g.a+((g.b-g.a)>>1)); if(Math.abs(lum(c)-lum(tarp))<0.1) c=far(col(g.a+cn*0.4),tarp);
-      ctx.beginPath(); ctx.moveTo(cx-w1/2,y1); ctx.lineTo(cx+w1/2,y1); ctx.lineTo(cx+Math.max(w0,0)/2,y0); ctx.lineTo(cx-Math.max(w0,0)/2,y0); ctx.closePath(); ctx.fillStyle=_hrCss(c); ctx.fill(); ctx.strokeStyle=_hrCss(BLK); ctx.lineWidth=O; ctx.stroke();
-      const n=Math.max(2,Math.min(g.b-g.a,Math.round(w1/(O*3.2)))), vis=Math.max(0,Math.min(n,Math.floor((reveal-g.t0)/Math.max(1e-6,g.t1-g.t0)*n))); ctx.lineWidth=O*0.55; for(let i=0;i<vis;i++){ const u=(i+0.5)/n, wy=(w1+(Math.max(w0,0)-w1)*0.5), x=cx-wy/2+wy*u; const e=A.ev[g.a+Math.floor(i*(g.b-g.a)/n)]||{v:0.5}; ctx.beginPath(); ctx.moveTo(x,y1-th*0.2); ctx.lineTo(x+(e.v>=A.vHi?th*0.18:0),y1-th*(0.45+0.35*e.v)); ctx.stroke(); } }
-    if(reveal>0.3){ const n=9+Math.round(X.loud*8), vis=Math.round(n*Math.min(1,(reveal-0.3)/0.6)); ctx.strokeStyle=_hrCss(BLK); ctx.lineWidth=O; for(let i=0;i<vis;i++){ const a=-Math.PI*(0.08+0.84*(i+0.5)/n), r0=D*0.1, r1=D*(0.17+0.05*(i%2)); ctx.beginPath(); ctx.moveTo(cx+Math.cos(a)*r0,top+Math.sin(a)*r0); ctx.lineTo(cx+Math.cos(a)*r1,top+Math.sin(a)*r1); ctx.stroke(); } }
-    ctx.strokeStyle=_hrCss(BLK); ctx.lineWidth=O; ctx.beginPath(); ctx.moveTo(CW*0.06,base+O*2.2); ctx.lineTo(CW*0.06+CW*0.88*Math.min(1,reveal*1.4),base+O*2.2); ctx.stroke();
-    const nm=Math.round(18+30*X.pace); ctx.lineWidth=O*0.6; for(let i=0;i<nm;i++){ const t=i/nm; const x=CW*(0.08+0.84*R()), y=CH*(0.08+0.84*R()), a=R()*3.14, l=D*0.018; if(t>reveal) continue; const inP=y>top&&y<base&&Math.abs(x-cx)<bw/2*(base-y)/(base-top)+D*0.03; if(inP||Math.hypot(x-cx,y-top)<D*0.24) continue; ctx.strokeStyle=_hrCss(R()<0.5?BLK:col(t*cn)); ctx.beginPath(); ctx.moveTo(x-Math.cos(a)*l,y-Math.sin(a)*l); ctx.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l); ctx.stroke(); }
+  } else if(kind===2){
+    // the Radiance: his echo lines. One burst in the middle, a point for every passage (long where it is loud), and band after band of outline echoing it outward until the wall is full; a band a stretch of the piece, from the centre out
+    ctx.fillStyle=_hrCss(home); ctx.fillRect(0,0,CW,CH);
+    const cx=CW*(0.5+(X.trend-0.5)*0.3), cy=CH*(0.5+(0.5-X.loud)*0.2), nS=Math.max(3,Math.min(9,nG)), ph=R()*6.28, lobes=[...Array(nS)].map((_,k)=>0.55+0.9*G[Math.floor(k*nG/nS)].vmax*(0.6+0.4*R()));
+    const rad=(th)=>{ const f=((th-ph)/6.2832%1+1)%1*nS, i=Math.floor(f), u=f-i, a=lobes[i%nS], b=lobes[(i+1)%nS], w=0.5-0.5*Math.cos(u*3.14159); const peak=Math.pow(Math.abs(Math.cos(u*3.14159)),1.6); return 0.45+(a*(1-w)+b*w)*peak; };
+    const K=Math.round(9+8*X.pace), far2=Math.hypot(Math.max(cx,CW-cx),Math.max(cy,CH-cy)), step=far2/(K-1.5), O=Math.max(3,D*0.013), vis=Math.max(1,Math.ceil(K*reveal)), tw=(X.major?1:-1)*0.09;
+    ctx.lineJoin='round';
+    for(let k=vis-1;k>=0;k--){ const t=k/K, base=step*(k+0.6), sharp=Math.max(0.12,1-k/(K*0.9)); let c=col(t*cn); const prev=k+1<vis?col((k+1)/K*cn):home; if(Math.abs(c[0]-prev[0])+Math.abs(c[1]-prev[1])+Math.abs(c[2]-prev[2])<70) c=c.map((v,i)=>_hrClamp(v*(k%2?0.72:1.18)+(k%2?0:18),0,255));
+      ctx.beginPath(); for(let i=0;i<=120;i++){ const th=i/120*6.2832, r=base*(1-sharp*0.45+sharp*0.45*rad(th-tw*k)/1.0), x=cx+Math.cos(th)*r, y=cy+Math.sin(th)*r; i?ctx.lineTo(x,y):ctx.moveTo(x,y); } ctx.closePath(); ctx.fillStyle=_hrCss(c); ctx.fill(); ctx.strokeStyle=_hrCss(BLK); ctx.lineWidth=O; ctx.stroke();
+      const e=A.ev[Math.min(cn-1,Math.floor(t*cn))]; if(e&&e.v>=A.vHi&&k>0){ ctx.lineWidth=O*0.6; ctx.lineCap='round'; const n=6+k*3; for(let i=0;i<n;i++){ const th=(i+0.5)/n*6.2832, r=base*(1-sharp*0.45+sharp*0.45*rad(th-tw*k)), r0=r-step*0.62, r1=r-step*0.3; ctx.beginPath(); ctx.moveTo(cx+Math.cos(th)*r0,cy+Math.sin(th)*r0); ctx.lineTo(cx+Math.cos(th)*r1,cy+Math.sin(th)*r1); ctx.stroke(); } } }
   }
 }
 function drawPopOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
-  { const _q=(typeof location!=='undefined')?new URLSearchParams(location.search):null, _mq=_q&&_q.get('pn'); if(_mq!=null){ _hrnNew(ctx,CW,CH,chords,lim,gc,sessionSeed|0,mode,+_mq); return; } _hrSoft=!!(_q&&_q.get('pm')); }
+  { const _q=(typeof location!=='undefined')?new URLSearchParams(location.search):null, _mq=_q&&_q.get('pn'); if(_mq!=null){ _hrnNew(ctx,CW,CH,chords,lim,gc,sessionSeed|0,mode,+_mq); return; } _hrSoft=!!(_q&&_q.get('pm'));  const _ro=_q&&_q.get('ph'); if(_ro!=null){ [haringPhaseDoodle,haringSnakeWall,haringSubwayChalk,haringPhaseMural,haringPhaseFigures,haringPhaseDance,_hrListen][+_ro](ctx,CW,CH,chords,lim,gc,sessionSeed|0,mode); return; } }
   if(!lim || !chords || !chords.length) return;
   const ss = sessionSeed | 0;
   // ── VARIANT (chosen by vote from every version we had): 0 Haring listens (the party, the parade along the snake, or the
