@@ -1356,6 +1356,10 @@ const _rkClamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const _rkMix=(a,b,t)=>[a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t, a[2]+(b[2]-a[2])*t];
 const _rkCss=(c,a)=>`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a==null?1:a})`;
 // deepen: Rothko's pigment — chroma kept, value pulled toward a chosen key (0 dark .. 1 light)
+// a dark that keeps the music's hue: the chroma pushed up as the value goes down, so a deep field is plum, bottle green or indigo, never always brown
+function _rkDark(rgb,key,isBW){ if(isBW) return _rkTone(rgb,key,isBW); const g=(rgb[0]+rgb[1]+rgb[2])/3; const c=rgb.map(v=>_rkClamp(g+(v-g)*1.35,0,255)); const want=40+key*180; const have=(c[0]*0.299+c[1]*0.587+c[2]*0.114)||1; const k=want/have; return c.map(v=>_rkClamp(v*k,0,255)); }
+// the piece's own hue for a dark painting: the most saturated of its passages' colours, so each piece darkens toward its own colour
+function _rkKeyHue(S){ let best=S.tonicCol, bs=-1; for(let k=0;k<12;k++){ const c=S.avg(k/12,(k+1)/12); const sat=Math.max(c[0],c[1],c[2])-Math.min(c[0],c[1],c[2]); if(sat>bs){ bs=sat; best=c; } } return _rkMix(best,S.tonicCol,0.25); }
 function _rkTone(rgb,key,isBW){ const l=(rgb[0]*0.299+rgb[1]*0.587+rgb[2]*0.114); if(isBW){ const v=_rkClamp(l*0.5+key*140,10,245); return [v,v,v]; }
   const g=(rgb[0]+rgb[1]+rgb[2])/3; let c=rgb.map(v=>_rkClamp(g+(v-g)*1.0,0,255)); const earth=[132,92,66]; c=c.map((v,i)=>v+(earth[i]-v)*0.22);   // his pigments: the chroma held back, every colour pulled toward the underpainting's earth
   const want=40+key*180; const have=(c[0]*0.299+c[1]*0.587+c[2]*0.114)||1; const k=want/have; return c.map(v=>_rkClamp(v*k,0,255)); }
@@ -1429,8 +1433,8 @@ function _rk2Stack(list,S,CW,CH,ss,G,keys,o){ o=o||{}; const D=Math.min(CW,CH); 
 // ═══════════════════════════════════════════════════════════════════════════
 function _rkChapel(ctx,CW,CH,chords,lim,gc,ss,mode){
   const S=_rk2Setup(chords,gc,mode), cn=S.cn, bw=S.isBW, D=Math.min(CW,CH), reveal=Math.max(1,Math.min(cn,lim))/cn, list=[];
-  const deep=_rkMix(S.avg(0,1),_pieceCols(chords,gc,bw,1)[0],0.5), ground=bw?[30,30,30]:_rkMix(_rkTone(deep,0.12,bw),[70,16,30],0.3); _rkGround(ctx,CW,CH,ground,ss);
-  const field=bw?[70,70,70]:_rkMix(_bhxPigment(deep,0.42,0.66,0.2,0.3,0,0.5,null),[112,28,50],0.25), whole=S.span(0,1);   // deep, but his pigment, never mud
+  const deep=_rkKeyHue(S), ground=bw?[30,30,30]:_rkDark(deep,0.1,bw); _rkGround(ctx,CW,CH,ground,ss);
+  const field=bw?[70,70,70]:_rkMix(_bhxPigment(deep,0.42,0.66,0.2,0.3,0,0.5,null),_rkDark(deep,0.3,bw),0.55), whole=S.span(0,1);   // deep, but his pigment, never mud
   const mx=CW*0.06, my=CH*0.05, fw=CW-2*mx, fh=CH-2*my;
   list.push({id:list.length,t:0,x:mx,y:my,w:fw,h:fh,col:field,a:0.9,feather:D*0.012,k:0.6,ss});   // the field laid in
   _rk2Field(list,S,mx,my,fw,fh,whole,0.22+0.06*S.energy,{D,ss,feather:D*0.03,K:10,core:1,streaks:3,pull:[field,0.8],haloK:0.14,alpha:0.6});
@@ -1496,12 +1500,12 @@ function _rk2Paint(pick,ctx,CW,CH,chords,lim,gc,ss,mode){
     case 3: { // Four Darks in Red — dark bands on a red ground: forte is black, piano barely darker than the ground
       const G=S.groups(_rkClamp(Math.round(nP/12),2,5)); let lo=9,hi=0; for(const g of G){ if(g.v<lo)lo=g.v; if(g.v>hi)hi=g.v; }
       // the ground: the piece's own colour, deep and warmed toward his red (the music's hue, not a fixed one)
-      const ground=_rkMix(_rkTone(_rkMix(S.avg(0,1),_pieceCols(chords,gc,bw,1)[0],0.65),0.34,bw),[128,22,28],bw?0:0.15); _rkGround(ctx,CW,CH,ground,ss);
+      const ground=_rkDark(_rkKeyHue(S),0.34,bw); _rkGround(ctx,CW,CH,ground,ss);
       const keys=G.map(g=>0.26-0.16*((g.v-lo)/Math.max(0.05,hi-lo)));
       _rk2Stack(list,S,CW,CH,ss,G,keys,{mx:0.09,gap:0.035,feather:0.022,K:8,core:1,streaks:1,pulls:G.map(()=>[ground,0.45])}); break; }
     case 4: { // Black on Maroon (Seagram) — one or two portals: the frame heavier the louder, taller the higher the music
       const G=nP>=40?[S.span(0,0.5),S.span(0.5,1)]:[S.span(0,1)];
-      const ground=_rkMix(_rkTone(_rkMix(S.avg(0,1),_pieceCols(chords,gc,bw,1)[0],0.65),0.3,bw),[96,20,36],bw?0:0.15); _rkGround(ctx,CW,CH,ground,ss);   // the maroon is the piece's colour, deepened
+      const ground=_rkDark(_rkKeyHue(S),0.3,bw); _rkGround(ctx,CW,CH,ground,ss);   // the maroon is the piece's colour, deepened
       const n=G.length, mx=CW*0.08, gap=CW*0.06, pw=(CW-2*mx-gap*(n-1))/n;
       G.forEach((g,i)=>{ const ph=CH*(0.56+0.3*g.reg), py=(CH-ph)/2, px=mx+i*(pw+gap); const th=pw*(0.1+0.12*g.v);
         _rk2Field(list,S,px,py,pw,ph,g,0.09,{D,ss,feather:D*0.02,K:8,core:0,streaks:1,pull:[ground,0.4]});
@@ -12988,6 +12992,94 @@ function _kuListenOld(ctx,CW,CH,chords,lim,gc,sessionSeed,only){
   list.sort((a,b)=>(a.t-b.t)||(a.id-b.id)); const n=Math.ceil(list.length*Math.max(0,Math.min(1,reveal))); for(let i=0;i<n;i++){ const f=list[i]; const r=_seedRnd(6100+f.id,ss,0,0); r(); f.draw(ctx,r); }
   _setCurE(0.5);
 }
+// === KUNEW BEGIN ===
+// ═══════════════════════════════════════════════════════════════════════════
+// KUSAMA, FOUR MORE OF HER OWN (the quality round): The Obliteration Room (2002–), Flower Obsession (2017), Life
+// (Repetitive Vision) and her tentacles, Hymn of Life: Tulips. Our versions, not copies: every dot, flower, tentacle and
+// tulip takes the colour of the tones sounding when it is laid, so each piece covers the world in its own colours.
+// ═══════════════════════════════════════════════════════════════════════════
+const _kunCss=(c,a)=>`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a==null?1:a})`;
+const _kunMix=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];
+const _kunLum=(c)=>(0.299*c[0]+0.587*c[1]+0.114*c[2])/255;
+function _kunSat(c,k){ const g=(c[0]+c[1]+c[2])/3; return c.map(v=>Math.max(0,Math.min(255,g+(v-g)*k))); }
+function _kunDot(ctx,x,y,r,c){ ctx.fillStyle=_kunCss(c); ctx.beginPath(); ctx.arc(x,y,r,0,6.2832); ctx.fill(); }
+function _kunFlower(ctx,x,y,r,c,ctr,rot){ ctx.fillStyle=_kunCss(c); for(let k=0;k<5;k++){ const a=rot+k/5*6.2832; ctx.beginPath(); ctx.ellipse(x+Math.cos(a)*r*0.55,y+Math.sin(a)*r*0.55,r*0.5,r*0.36,a,0,6.2832); ctx.fill(); }
+  _kunDot(ctx,x,y,r*0.3,ctr); }
+function _kunNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,kind){
+  if(!lim||!chords||!chords.length) return;
+  const ss=sessionSeed|0, isBW=mode==='bw', cn=chords.length, N=Math.max(1,Math.min(cn,lim)), D=Math.min(CW,CH);
+  const A=_kd2Analyze(chords,gc,mode), X=_hear(chords,A); const R=_mtR(91000+kind*37,ss);
+  const col=(i)=>_kunSat(_picChord(chords,Math.max(0,Math.min(cn-1,i|0)),gc,isBW).rgb,isBW?1:1.15);
+  const ev=(i)=>A.ev[Math.max(0,Math.min(cn-1,i|0))]||{top:60,v:0.6,dur:1,nn:1};
+  const INK=[16,12,16], WH=[250,248,242];
+  // the key's colour: what the whole piece leans to (a ground she would choose)
+  const key=(()=>{ const n=Math.min(cn,90); let r=0,g=0,b=0; for(let k=0;k<n;k++){ const c=col(Math.floor(k*cn/n)); r+=c[0]; g+=c[1]; b+=c[2]; } return [r/n,g/n,b/n]; })();
+  if(kind===0){ // ── THE OBLITERATION ROOM: a white room, its table, chairs and sofa, and the stickers of every tone until white is gone
+    const wall=[246,244,238], floorC=[236,233,226], line=[168,162,152], hz=CH*0.58;
+    ctx.fillStyle=_kunCss(wall); ctx.fillRect(0,0,CW,CH); ctx.fillStyle=_kunCss(floorC); ctx.fillRect(0,hz,CW,CH-hz);
+    ctx.strokeStyle=_kunCss(line); ctx.lineWidth=Math.max(1,D*0.003); ctx.beginPath(); ctx.moveTo(0,hz); ctx.lineTo(CW,hz); ctx.stroke();
+    // the furniture, white on white: a table, two chairs, a sofa, a lamp
+    const fur=[]; const box=(x,y,w,h)=>{ fur.push([x,y,w,h]); ctx.fillStyle=_kunCss(WH); ctx.fillRect(x,y,w,h); ctx.strokeRect(x,y,w,h); };
+    box(CW*0.3,CH*0.6,CW*0.4,CH*0.04); box(CW*0.33,CH*0.64,CW*0.03,CH*0.14); box(CW*0.64,CH*0.64,CW*0.03,CH*0.14);
+    box(CW*0.12,CH*0.56,CW*0.12,CH*0.03); box(CW*0.12,CH*0.46,CW*0.03,CH*0.1); box(CW*0.13,CH*0.59,CW*0.02,CH*0.12); box(CW*0.22,CH*0.59,CW*0.02,CH*0.12);
+    box(CW*0.76,CH*0.56,CW*0.12,CH*0.03); box(CW*0.85,CH*0.46,CW*0.03,CH*0.1); box(CW*0.77,CH*0.59,CW*0.02,CH*0.12); box(CW*0.86,CH*0.59,CW*0.02,CH*0.12);
+    box(CW*0.08,CH*0.8,CW*0.84,CH*0.07); box(CW*0.08,CH*0.72,CW*0.84,CH*0.08); box(CW*0.06,CH*0.74,CW*0.05,CH*0.13); box(CW*0.89,CH*0.74,CW*0.05,CH*0.13);
+    box(CW*0.47,CH*0.2,CW*0.06,CH*0.04); ctx.beginPath(); ctx.moveTo(CW*0.5,0); ctx.lineTo(CW*0.5,CH*0.2); ctx.stroke();
+    // the stickers: every chord gives a few, as many as its notes, as big as it is loud; they gather where she pressed them
+    const nS=Math.min(520,Math.max(170,Math.round(cn*1.2)));
+    for(let k=0;k<nS;k++){ const i=Math.floor(k*cn/nS); if(i>=N) break; const e=ev(i); const c=col(i); const r=D*(0.006+0.02*e.v*e.v)*(0.6+0.7*R());
+      let x=CW*R(), y=CH*R(); if(R()<0.5 && fur.length){ const f=fur[(R()*fur.length)|0]; x=f[0]+f[2]*R(); y=f[1]+f[3]*R(); }
+      _kunDot(ctx,x,y,r,c); }
+    _pmGrain(ctx,0,0,CW,CH,0.12,ss+3);
+  }
+  else if(kind===1){ // ── FLOWER OBSESSION: flowers of every colour pressed on a dark room, gathering into a field; the loud ones open wide
+    const g=_kunMix(key,[10,8,14],0.78); ctx.fillStyle=_kunCss(g); ctx.fillRect(0,0,CW,CH); _pmMottle(ctx,0,0,CW,CH,0.4,ss,9);
+    const nF=Math.min(900,Math.max(180,cn*2)); const cx=CW*(0.3+0.4*R()), cy=CH*(0.35+0.3*R());
+    for(let k=0;k<nF;k++){ const i=Math.floor(k*cn/nF); if(i>=N) break; const e=ev(i); const c=col(i);
+      const t=k/nF, a=R()*6.2832, rr=Math.pow(R(),0.6)*Math.max(CW,CH)*(0.2+0.75*t); const x=cx+Math.cos(a)*rr, y=cy+Math.sin(a)*rr*1.1;
+      const r=D*(0.012+0.045*e.v*e.v)*(0.6+0.7*R()); const ctr=_kunLum(c)>0.55?INK:[248,230,120]; _kunFlower(ctx,x,y,r,c,ctr,R()*6.28); }
+    _pmGrain(ctx,0,0,CW,CH,0.14,ss+3);
+  }
+  else if(kind===2){ // ── LIFE (Repetitive Vision): soft tentacles rising from the floor, each a passage, each covered in polka dots
+    const g=_kunMix(key,[250,246,238],0.82); ctx.fillStyle=_kunCss(g); ctx.fillRect(0,0,CW,CH);
+    const PH=A.phrases.length?A.phrases:[{a:0,b:cn,top:60,vmax:0.7}]; const nT=Math.max(4,Math.min(9,Math.round(3+X.pace*5+X.leaps*2)));
+    for(let k=0;k<nT;k++){ const a=Math.floor(k*cn/nT), b=Math.floor((k+1)*cn/nT); if(a>=N) break; const grow=Math.min(1,(N-a)/Math.max(1,b-a));
+      const e=ev(Math.floor((a+b)/2)); let vmax=0,top=0,n=0; for(let i=a;i<b;i++){ const q=A.ev[i]; if(!q) continue; vmax=Math.max(vmax,q.v); top+=q.top; n++; } top=n?top/n:60;
+      const body=col(Math.floor((a+b)/2)), dotC=_kunLum(body)>0.5?INK:WH; const x0=CW*((k+0.5)/nT)+(R()-0.5)*CW*0.06; const H=CH*(0.35+0.5*A.reg(top))*grow, W=D*(0.05+0.06*vmax);
+      const bend=(R()-0.5)*1.6, ph=R()*6.28; const S=[]; const M=40; for(let q=0;q<=M;q++){ const u=q/M; S.push([x0+Math.sin(u*2.4+ph)*W*0.9*u+bend*W*u*u*2, CH*1.02-H*u, W*(1-0.85*u)]); }
+      // the body: a soft tube, shaded round
+      ctx.save(); ctx.beginPath(); for(let q=0;q<=M;q++){ const [x,y,w]=S[q]; q?ctx.lineTo(x-w,y):ctx.moveTo(x-w,y); } for(let q=M;q>=0;q--){ const [x,y,w]=S[q]; ctx.lineTo(x+w,y); } ctx.closePath();
+      const gr=ctx.createLinearGradient(x0-W,0,x0+W,0); gr.addColorStop(0,_kunCss(_kunMix(body,INK,0.25))); gr.addColorStop(0.45,_kunCss(_kunMix(body,WH,0.12))); gr.addColorStop(1,_kunCss(_kunMix(body,INK,0.3)));
+      ctx.fillStyle=gr; ctx.fill(); ctx.clip();
+      // the dots: every note of the passage, the higher up the tube the smaller
+      for(let i=a;i<Math.min(b,N);i++){ const q=(i-a)/Math.max(1,b-a); const s=S[Math.min(M,Math.floor(q*M*grow+R()*3))]; if(!s) continue; for(let z=0;z<2;z++){ _kunDot(ctx,s[0]+(R()-0.5)*s[2]*1.8,s[1]+(R()-0.5)*D*0.03,Math.max(1.2,s[2]*(0.18+0.12*R())),dotC); } }
+      ctx.restore(); }
+    // the floor dotted too
+    for(let i=0;i<Math.min(N,cn);i+=Math.max(1,Math.round(cn/120))) _kunDot(ctx,CW*R(),CH*(0.9+0.1*R()),D*(0.006+0.01*ev(i).v),col(i));
+    _pmGrain(ctx,0,0,CW,CH,0.12,ss+3);
+  }
+  else { // ── HYMN OF LIFE: TULIPS: great tulips on a dotted ground, petals and ground covered in dots of the tones
+    const g=_kunMix(key,[250,246,238],0.7); ctx.fillStyle=_kunCss(g); ctx.fillRect(0,0,CW,CH);
+    // the ground's dots, small, in the colours of the whole piece, laid as it plays
+    const nG=Math.min(700,Math.max(200,cn*2)); for(let k=0;k<nG;k++){ const i=Math.floor(k*cn/nG); if(i>=N) break; _kunDot(ctx,CW*R(),CH*R(),D*(0.006+0.006*R()),_kunMix(col(i),g,0.35)); }
+    const nT=X.poly>2.6?4:3; const PH=A.phrases.length?A.phrases:[{a:0,b:cn,top:60,vmax:0.7}];
+    for(let k=0;k<nT;k++){ const a=Math.floor(k*cn/nT), b=Math.floor((k+1)*cn/nT); if(a>=N) break; const grow=Math.min(1,(N-a)/Math.max(1,b-a)); const mid=Math.floor((a+b)/2);
+      const petal=col(mid), stemC=_kunMix(col(b-1),[40,120,60],0.4), dotC=_kunLum(petal)>0.5?INK:WH;
+      const x=CW*((k+0.5)/nT)+(R()-0.5)*CW*0.05, by=CH*(0.98), ty=CH*(0.5-0.25*A.reg(ev(mid).top))+(R()-0.5)*CH*0.05; const top=by-(by-ty)*grow; const w=CW*(0.19+0.04*R())/(nT/3);
+      // stem and two leaves
+      ctx.strokeStyle=_kunCss(stemC); ctx.lineWidth=w*0.11; ctx.lineCap='round'; ctx.beginPath(); ctx.moveTo(x,by); ctx.quadraticCurveTo(x+(R()-0.5)*w*0.6,(by+top)/2,x,top+w*0.6); ctx.stroke();
+      if(grow>0.3){ for(const sd of [-1,1]){ ctx.fillStyle=_kunCss(stemC); ctx.beginPath(); const ly=by-(by-top)*0.25; ctx.moveTo(x,ly); ctx.quadraticCurveTo(x+sd*w*0.9,ly-w*0.4,x+sd*w*0.5,ly-w*1.6); ctx.quadraticCurveTo(x+sd*w*0.25,ly-w*0.6,x,ly); ctx.fill(); } }
+      if(grow<0.55) continue;
+      // the cup: three petals, then the dots of the passage on it
+      ctx.save(); ctx.beginPath(); const cy=top+w*0.2; ctx.moveTo(x-w*0.62,cy-w*0.9); ctx.quadraticCurveTo(x-w*0.3,cy-w*0.5,x,cy-w*1.05); ctx.quadraticCurveTo(x+w*0.3,cy-w*0.5,x+w*0.62,cy-w*0.9);
+      ctx.bezierCurveTo(x+w*0.75,cy+w*0.1,x+w*0.35,cy+w*0.55,x,cy+w*0.55); ctx.bezierCurveTo(x-w*0.35,cy+w*0.55,x-w*0.75,cy+w*0.1,x-w*0.62,cy-w*0.9); ctx.closePath();
+      ctx.fillStyle=_kunCss(petal); ctx.fill(); ctx.clip(); const nd=Math.min(80,Math.max(20,(b-a)*2)); for(let q=0;q<nd*Math.min(1,(grow-0.55)/0.45);q++){ _kunDot(ctx,x+(R()-0.5)*w*1.5,cy+(R()-0.65)*w*1.7,w*(0.04+0.06*R()),dotC); }
+      ctx.strokeStyle=_kunCss(_kunMix(petal,INK,0.35)); ctx.lineWidth=Math.max(1,w*0.02); ctx.beginPath(); ctx.moveTo(x,cy+w*0.55); ctx.quadraticCurveTo(x-w*0.1,cy-w*0.2,x,cy-w*1.05); ctx.stroke(); ctx.restore(); }
+    _pmGrain(ctx,0,0,CW,CH,0.12,ss+3);
+  }
+  _setCurE(0.5);
+}
+// === KUNEW END ===
 function drawKusamaOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, phaseIndex){
   if(!lim||!chords||!chords.length) return;
   const ss=sessionSeed|0;
@@ -12999,6 +13091,7 @@ function drawKusamaOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, phaseIndex
   //  E = Iconic Infinity Dots (saturated ground + black dots + chord accents).
   //  F = Tendril nets (light on colour).
   // VARIANT: 0 What she heard (_kuListen: her Infinity Mirrored Room) · 1 Wall of canvases · 2 Dot field · 3 Infinity Net (from the first Listens; the scalloped nets retired, code kept) · 4 Dotted Spheres · 5 Infinity Dots · 6 Dot chains (Nov 2026; the Tendril nets retired, code kept) · 7 Pumpkin (from the first Listens). Free: 0 and 1.
+  { let _kn=null; try{ _kn=new URLSearchParams(location.search).get('kn'); }catch(_){} if(_kn!=null){ _kunNew(ctx,CW,CH,chords,lim,gc,ss,undefined,_kn|0); return; } }
   const _pn=_capN(8); const pick0=((phaseIndex|0)%_pn+_pn)%_pn;
   if(pick0===0){ _kuListen(ctx,CW,CH,chords,lim,gc,ss); return; }
   if(pick0===7){ _kuListenOld(ctx,CW,CH,chords,lim,gc,ss,'pumpkin'); return; }   // the pumpkin
