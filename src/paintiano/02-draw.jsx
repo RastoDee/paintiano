@@ -11726,12 +11726,14 @@ function _rynNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,kind){
       poly([[x0,ya],[x1,yb],[x1,yb+h],[x0,ya+h]],col); }
   }
   else if(kind===2){
-    const nC=Math.round(8+6*X.pace); let clx=A.phrases[0]||{t:0.5}; for(const q of A.phrases) if(q.vmax>clx.vmax) clx=q; const fold=0.2+0.6*clx.t;
-    // the columns narrow toward the fold: where the piece is loudest
-    const ws=[]; let s0=0; for(let c=0;c<nC;c++){ const u=(c+0.5)/nC, w=0.22+Math.min(1,Math.abs(u-fold)*2.6); ws.push(w); s0+=w; } const pitch=CW*0.94/nC*1.0, rowH=CW*0.94/s0*1.0*Math.max(...ws)*0.98, nR=Math.floor(CH*0.96/rowH), y0=(CH-nR*rowH)/2, tot=nC*nR; let x=CW*0.03;
-    const xs=ws.map(w=>{ const ww=w/s0*CW*0.94, o=[x,ww]; x+=ww; return o; });
-    for(let r=0;r<nR;r++) for(let c=0;c<nC;c++){ const t=(r*nC+c)/tot; if(t>reveal) continue; const i=Math.floor(t*cn), e=A.ev[i], [xx,ww]=xs[c]; const base=tone(i), v=e?e.v:0.3, col=_pmMix(WHITE,base,0.35+0.65*sm(v*1.2));
-      ctx.fillStyle=_pmCss(col); ctx.beginPath(); ctx.ellipse(xx+ww/2,y0+(r+0.5)*rowH,ww*0.43,rowH*0.43,0,0,6.2832); ctx.fill(); }
+    // Hesitate: one colour only, the home tone of the piece. Rows of discs; toward the fold (where the piece is loudest) the rows
+    // flatten into ellipses and pale; a loud chord prints a shade deeper, a rest a shade paler
+    const nC=Math.round(8+5*X.pace); let clx=A.phrases[0]||{t:0.5}; for(const q of A.phrases) if(q.vmax>clx.vmax) clx=q; const fold=0.22+0.56*clx.t;
+    const pitch=CW*0.94/nC, hs=[]; let y=0; while(y<CH*0.95&&hs.length<80){ const u=y/CH, d=Math.min(1,Math.abs(u-fold)*3.2), h=pitch*(0.16+0.84*sm(d)); hs.push([y,h,d]); y+=h; }
+    const nR=hs.length, y0=(CH-y)/2, tot=nC*nR, hue=(pc)=>_lcHsv(A.pcCol(pc,60))[0], hcPc=(()=>{ const h=hue(A.tonic); if(h<20||h>340){ const o=top.find(q=>{ const g=hue(q); return !(g<20||g>340); }); if(o!=null) return o; } return A.tonic; })(), hc=A.pcCol(hcPc,60), deep=pg(hc,0.2,0.75), mid=pg(hc,0.5,0.6);
+    for(let r=0;r<nR;r++) for(let c=0;c<nC;c++){ const t=(r*nC+c)/tot; if(t>reveal) continue; const e=A.ev[Math.floor(t*cn)], [yy,h,d]=hs[r], v=e?e.v:0, k=Math.max(0.1,Math.min(1,0.1+0.9*sm(d*1.15)+(e?(v-0.55)*0.3:-0.12)));
+      const col=k>0.5?_pmMix(mid,deep,(k-0.5)*2):_pmMix(WHITE,mid,k*2);
+      ctx.fillStyle=_pmCss(col); ctx.beginPath(); ctx.ellipse(CW*0.03+(c+0.5)*pitch,y0+yy+h/2,pitch*0.43,h*0.43,0,0,6.2832); ctx.fill(); }
   }
   else {
     const nS=Math.round(7+6*X.pace), w=CW/nS, G=_kd2Phrases(A,nS), zone=CH*(0.1+0.1*X.leaps);
