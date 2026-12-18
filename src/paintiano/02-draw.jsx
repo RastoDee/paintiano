@@ -23425,8 +23425,226 @@ function _fuCollage6(ctx,CW,CH,chords,lim,gc,ss,mode,F,noGround,seed){
     if(K.boom.can && b.born<L) ctx.drawImage(K.boom.can, b.x-K.boom.W/2, b.y-K.boom.W/2, K.boom.W, K.boom.W); }
   _setCurE(0.5);
 }
+/*G8BEGIN*/
+// ═══════════════════════════════════════════════════════════════════════════
+// GENOFOND 8 (prototype, 18 Dec 2026) — the gene pool for Synthesis and Genesis,
+// written anew from the painters approved in the quality round (10 variants each).
+// A painter lends GENES in five kinds: GROUND (the material), ORDER (the composition),
+// HAND (the mark), FORM (a shape of his, Genesis only) and COLOUR (how the piece's
+// tones become his paint). The piece is heard by _g8Ear (twenty-odd measures) and
+// the ear picks which of a painter's genes is used and how it is set.
+// Synthesis = ground + order + hand + colour, no shapes. Genesis = one painter's
+// forms, painted in another's hand, composed by a third, coloured by a fourth.
+// ═══════════════════════════════════════════════════════════════════════════
+const _g8C=(x)=>x<0?0:x>1?1:x;
+function _g8Ear(chords,gc,mode){
+  const A=_kd2Analyze(chords,gc,mode), H=_hear(chords,A), P=_pmHear(chords,gc), ev=A.ev.filter(Boolean), cn=A.cn;
+  const srt=(a)=>a.slice().sort((x,y)=>x-y), q=(a,f)=>a.length?a[Math.min(a.length-1,Math.floor(a.length*f))]:0, mean=(a)=>a.length?a.reduce((s,x)=>s+x,0)/a.length:0;
+  const vs=srt(ev.map(e=>e.v)), tops=srt(ev.map(e=>e.top));
+  let st=0, sn=0, bm=0; for(let i=1;i<ev.length;i++){ const d=Math.abs(ev[i].top-ev[i-1].top); if(d<=2) st++; sn++; bm+=Math.abs(ev[i].bass-ev[i-1].bass); }
+  const scale=H.major?[0,2,4,5,7,9,11]:[0,2,3,5,7,8,10,11]; let inS=0, tot=0; for(let p=0;p<12;p++){ tot+=A.pcW[p]; if(scale.includes(((p-A.tonic)%12+12)%12)) inS+=A.pcW[p]; }
+  let cl=0, cv=-1; for(const ph of A.phrases){ const s=ph.vmax+0.4*_g8C((ph.top-48)/40); if(s>cv){ cv=s; cl=ph.t; } }
+  let rp=0; for(let i=1;i<A.phrases.length;i++){ const a=A.phrases[i-1], b=A.phrases[i]; rp+=(a.pc===b.pc?0.6:0)+(a.pc2===b.pc2?0.4:0); }
+  const half=(f)=>{ const s=ev.filter(e=>f?e.t>=0.5:e.t<0.5); return [mean(s.map(e=>e.v)), mean(s.map(e=>e.top))]; }, h0=half(0), h1=half(1);
+  const FF=P.FF; let warm=0; for(const f of FF){ const h=f.h; if(h<70||h>320) warm+=f.area; }
+  const E={ A, P, FF, cn, pace:H.pace, loud:H.loud, regular:H.regular, leaps:H.leaps, poly:_g8C((H.poly-1)/4), energy:H.energy, major:H.major, tens:_g8C(H.tens*2), trend:H.trend,
+    dyn:_g8C((q(vs,0.9)-q(vs,0.1))/0.4), register:_g8C((mean(tops)-48)/36), span:_g8C((q(tops,0.95)-q(tops,0.05))/36), step:sn?st/sn:0.5, bass:_g8C(sn?bm/sn/7:0.3),
+    legato:_g8C(mean(P.ev.map(e=>e.dur))/1.1), chroma:_g8C((1-(tot?inS/tot:1))*3), climax:cl, repeat:_g8C(A.phrases.length>1?rp/(A.phrases.length-1):0), contrast:_g8C(Math.abs(h0[0]-h1[0])*3+Math.abs(h0[1]-h1[1])/12),
+    fams:Math.min(6,FF.length), warm, nph:A.phrases.length };
+  try{ globalThis.__G8EAR=Object.fromEntries(Object.entries(E).filter(([k,v])=>typeof v!=='object')); }catch(_){}
+  return E;
+}
+// ── colour genes: how a tone of the piece becomes this painter's paint (pigment, never neon) ──
+const _g8Lum=(c)=>(c[0]*0.299+c[1]*0.587+c[2]*0.114)/255;
+const _g8Grey=(c)=>{ const l=c[0]*0.299+c[1]*0.587+c[2]*0.114; return [l,l,l]; };
+const _g8Pig=(c,s0,s1,l,grey)=>{ const h=_g8Hue(c), cool=(h>200&&h<300)?0.75:(h>75&&h<170)?0.72:1; return _bhxPigment(c,s0*0.85*cool,s1*0.82*cool,l,l,grey==null?0.12:grey,0.35,l); };
+function _g8Far(FF,c){ if(!FF.length) return null; const h0=_g8Hue(c); let b=null, bd=-1; for(const g of FF){ const d=Math.min(Math.abs(g.h-h0),360-Math.abs(g.h-h0)); if(d>bd){ bd=d; b=g; } } return bd>50 ? b.col : null; }
+function _g8Hue(c){ const r=c[0]/255,g=c[1]/255,b=c[2]/255, mx=Math.max(r,g,b), mn=Math.min(r,g,b), d=mx-mn; if(d<1e-6) return 0; let h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4; h*=60; return h<0?h+360:h; }
+const _G8COL={
+  thomas:{ ground:(E,k)=>_pmMix([243,238,226],k,0.05), c:(t,E,R)=>_g8Pig(t,0.3,0.5,0.52+0.14*(R()-0.5)) },
+  klee:{ ground:(E,k)=>_pmMix([224,212,184],k,0.08), c:(t,E,R)=>_g8Pig(_pmMix(t,[150,128,96],0.18),0.2,0.4,0.46+0.2*R(),0.14) },
+  delaunay:{ ground:(E,k)=>_pmMix([236,228,212],k,0.05), c:(t,E,R,alt)=>{ if(alt){ const f=_g8Far(E.FF,t); if(f) t=f; } return _g8Pig(t,0.36,0.52,0.42+0.18*R()); } },
+  matisse:{ ground:(E,k)=>E.major ? [242,238,228] : _g8Pig(k,0.3,0.42,0.78), c:(t,E,R)=>_g8Pig(t,0.42,0.56,0.46,0.06) },
+  rothko:{ ground:(E,k)=>_g8Pig(k,0.3,0.42,E.major?0.26:0.16,0.12), c:(t,E,R)=>_g8Pig(t,0.38,0.52,0.4+0.16*R()), dark:true },
+  kusama:{ ground:(E,k)=>[236,230,218], c:(t,E,R)=>_g8Pig(t,0.42,0.56,0.44,0.06) },
+  picasso:{ ground:(E,k)=>_pmMix([200,180,146],k,0.06), c:(t,E,R)=>R()<0.3?_pmMix(_g8Pig(t,0.16,0.3,0.5),[164,136,100],0.45):_g8Pig(t,0.26,0.44,0.36+0.26*R(),0.14) },
+  pollock:{ ground:(E,k)=>_pmMix([230,222,204],k,0.04), c:(t,E,R)=>_g8Pig(t,0.32,0.5,0.46+0.1*R()) },
+  lichtenstein:{ ground:(E,k)=>[250,246,234], c:(t,E,R)=>{ const L=_lcInk(t,false); return (L&&L.dot)?L.dot:_g8Pig(t,0.5,0.62,0.5); } },
+  hokusai:{ ground:(E,k)=>[236,228,208], c:(t,E,R)=>_g8Pig(t,0.28,0.46,0.3+0.3*R(),0.08) },
+  miro:{ ground:(E,k)=>_pmMix([236,226,204],k,0.05), c:(t,E,R)=>_g8Pig(t,0.44,0.58,0.46,0.06) },
+};
+// ── order genes: where every phrase and chord goes. Each returns zones (one per phrase group) and slots (one per chord) ──
+// slot: {i,t,x,y,ang,len,th,z}  zone: {x,y,w,h,t,ang,shape,cx,cy,r}
+function _g8Groups(E,n){ const P=E.A.phrases, k=Math.max(1,Math.min(n,P.length)), out=[]; for(let j=0;j<k;j++){ const a=P[Math.floor(j*P.length/k)].a, b=P[Math.min(P.length,Math.floor((j+1)*P.length/k))-1].b; out.push({a,b}); } return out; }
+const _G8ORD={
+  // Rothko: two to four stacked fields, their heights by the passages' length, the loudest the largest
+  stack:(E,W,H,D,R)=>{ const n=2+Math.round(E.contrast*1.2+E.dyn*0.8), G=_g8Groups(E,n), m=W*0.07, gap=H*0.025, tot=G.reduce((s,g)=>s+(g.b-g.a),0)||1; let y=H*0.06; const usable=H*0.88-gap*(G.length-1);
+    const zones=G.map((g,j)=>{ const h=usable*(g.b-g.a)/tot; const z={x:m,y,w:W-2*m,h,t:g.a/E.cn,a:g.a,b:g.b,shape:'rect'}; y+=h+gap; return z; });
+    return {zones, slot:(i,z,R)=>{ const u=(i-z.a)/Math.max(1,z.b-z.a); return {x:z.x+z.w*(0.08+0.84*R()),y:z.y+z.h*(0.15+0.7*u+0.1*(R()-0.5)),ang:(R()-0.5)*0.2,len:z.w*(0.18+0.25*R()),th:z.h*0.12}; }}; },
+  // Klee: magic squares — an uneven grid, read like a page; each cell a little group of chords
+  squares:(E,W,H,D,R)=>{ const cols=3+Math.round(E.regular*2+E.poly), cw=W/cols, rows=Math.max(3,Math.round(H/cw)), rh=H/rows, N=cols*rows, zones=[];
+    for(let r=0;r<rows;r++) for(let c=0;c<cols;c++){ const k=r*cols+c, a=Math.floor(k*E.cn/N), b=Math.floor((k+1)*E.cn/N); const jx=cw*0.08*(R()-0.5), jy=rh*0.08*(R()-0.5); zones.push({x:c*cw+jx,y:r*rh+jy,w:cw*(1+0.06*(R()-0.5)),h:rh*(1+0.06*(R()-0.5)),t:a/E.cn,a,b,shape:'rect'}); }
+    return {zones, slot:(i,z,R)=>({x:z.x+z.w*(0.2+0.6*R()),y:z.y+z.h*(0.2+0.6*R()),ang:(R()-0.5)*0.5,len:z.w*0.5,th:z.h*0.3})}; },
+  // Delaunay: circular rhythm — one to three centres, every passage a ring, every chord a sector
+  circles:(E,W,H,D,R)=>{ const nc=1+Math.round(E.contrast+E.leaps), C=[]; for(let k=0;k<nc;k++) C.push([W*(nc===1?0.5:0.28+0.44*R()),H*(nc===1?0.5:(k+0.5)/nc+0.06*(R()-0.5)),D*(nc===1?0.5:0.36+0.08*R())]);
+    const G=_g8Groups(E,Math.max(nc*3,6)), zones=G.map((g,j)=>{ const c=C[j%nc], ring=Math.floor(j/nc), nr=Math.ceil(G.length/nc), r1=c[2]*(1-ring/nr), r0=c[2]*(1-(ring+1)/nr); return {cx:c[0],cy:c[1],r0,r1,t:g.a/E.cn,a:g.a,b:g.b,shape:'ring',x:c[0]-r1,y:c[1]-r1,w:2*r1,h:2*r1}; });
+    return {zones, slot:(i,z,R)=>{ const u=(i-z.a)/Math.max(1,z.b-z.a), a=-1.57+u*6.2832, rr=(z.r0+z.r1)/2; return {x:z.cx+Math.cos(a)*rr,y:z.cy+Math.sin(a)*rr,ang:a+1.57,len:(z.r1-z.r0)*1.4,th:(z.r1-z.r0)*0.8,a0:a,a1:a+6.2832/Math.max(1,z.b-z.a)}; }}; },
+  // Miró: a constellation — time across, pitch up, the accents as stars, joined by a thread
+  constellation:(E,W,H,D,R)=>{ const G=_g8Groups(E,Math.min(9,E.nph)), zones=G.map((g,j)=>{ const t=(g.a+g.b)/2/E.cn; return {x:W*(0.08+0.84*((j+0.5)/G.length))-W*0.08,y:H*0.1,w:W*0.16,h:H*0.8,t:g.a/E.cn,a:g.a,b:g.b,shape:'free'}; });
+    return {zones, slot:(i,z,R)=>{ const e=E.A.ev[i]; const y=e?H*(0.88-0.76*E.A.reg(e.top)):H/2; return {x:z.x+z.w*R(),y:y+(R()-0.5)*H*0.06,ang:R()*6.28,len:D*0.05,th:D*0.02}; }}; },
+  // Pollock: all-over — every passage one long path that wanders the whole canvas with its melody
+  flow:(E,W,H,D,R)=>{ const G=_g8Groups(E,Math.min(14,E.nph)), zones=G.map((g)=>({x:0,y:0,w:W,h:H,t:g.a/E.cn,a:g.a,b:g.b,shape:'all',x0:W*R(),y0:H*R(),dir:R()*6.28}));
+    return {zones, slot:(i,z,R)=>{ const u=(i-z.a)/Math.max(1,z.b-z.a), e=E.A.ev[i]; const turn=(e?E.A.reg(e.top)-0.5:0)*2.4; z.dir+=turn*0.35+(R()-0.5)*0.6; const step=D*(0.04+0.05*E.leaps); z.x0=Math.max(-W*0.05,Math.min(W*1.05,z.x0+Math.cos(z.dir)*step)); z.y0=Math.max(-H*0.05,Math.min(H*1.05,z.y0+Math.sin(z.dir)*step)); if(z.x0<=0||z.x0>=W) z.dir=3.14-z.dir; if(z.y0<=0||z.y0>=H) z.dir=-z.dir; return {x:z.x0,y:z.y0,ang:z.dir,len:step*1.3,th:D*0.008}; }}; },
+  // Thomas: columns of dabs, one column per passage, read left to right; a steady piece stands straight, a free one sways
+  columns:(E,W,H,D,R)=>{ const G=_g8Groups(E,Math.max(7,Math.min(16,E.nph))), cw=W/G.length, zones=G.map((g,j)=>({x:j*cw,y:0,w:cw,h:H,t:g.a/E.cn,a:g.a,b:g.b,shape:'col',sw:(1-E.regular)*cw*0.4,ph:R()*6}));
+    return {zones, slot:(i,z,R)=>{ const u=(i-z.a)/Math.max(1,z.b-z.a), y=H*(0.03+0.94*u); return {x:z.x+z.w*0.5+Math.sin(u*6+z.ph)*z.sw,y,ang:1.57+(R()-0.5)*0.15,len:z.w*0.85,th:Math.max(D*0.012,H*0.94/Math.max(1,z.b-z.a)*0.8)}; }}; },
+  // Thomas's rings: concentric bands of dabs around a heart set off the centre
+  rings:(E,W,H,D,R)=>{ const cx=W*(0.4+0.2*R()), cy=H*(0.42+0.16*R()), G=_g8Groups(E,Math.max(6,Math.min(12,E.nph))), Rm=Math.hypot(W,H)*0.55, zones=G.map((g,j)=>({cx,cy,r0:Rm*j/G.length,r1:Rm*(j+1)/G.length,t:g.a/E.cn,a:g.a,b:g.b,shape:'ring',x:0,y:0,w:W,h:H}));
+    return {zones, slot:(i,z,R)=>{ const u=(i-z.a)/Math.max(1,z.b-z.a), a=u*6.2832+z.r0*0.01, rr=(z.r0+z.r1)/2; return {x:z.cx+Math.cos(a)*rr,y:z.cy+Math.sin(a)*rr,ang:a+1.57,len:Math.max(D*0.03,6.2832*rr/Math.max(1,z.b-z.a)*0.9),th:(z.r1-z.r0)*0.7}; }}; },
+  // Matisse: the air — a few large shapes floating, balanced around the canvas, each a passage
+  air:(E,W,H,D,R)=>{ const n=Math.max(4,Math.min(9,Math.round(4+E.pace*4))), G=_g8Groups(E,n), pts=[]; for(const g of G){ let best=null, bd=-1; for(let k=0;k<14;k++){ const p=[W*(0.12+0.76*R()),H*(0.1+0.8*R())]; let d=1e9; for(const q of pts) d=Math.min(d,Math.hypot(p[0]-q[0],p[1]-q[1])); if(d>bd){ bd=d; best=p; } } pts.push(best); }
+    const zones=G.map((g,j)=>{ const s=D*(0.17+0.12*R())*(1.1-0.3*E.pace); return {x:pts[j][0]-s,y:pts[j][1]-s,w:2*s,h:2*s,cx:pts[j][0],cy:pts[j][1],r:s,t:g.a/E.cn,a:g.a,b:g.b,shape:'free',ang:(R()-0.5)*1.2}; });
+    return {zones, slot:(i,z,R)=>({x:z.cx+(R()-0.5)*z.r*1.2,y:z.cy+(R()-0.5)*z.r*1.2,ang:z.ang+(R()-0.5)*0.6,len:z.r*0.5,th:z.r*0.2})}; },
+  // Hokusai: the great curve — the passages laid along one swell that rises to the climax and breaks
+  wave:(E,W,H,D,R)=>{ const G=_g8Groups(E,Math.max(6,Math.min(12,E.nph))), cxp=0.25+0.5*E.climax, curve=(u)=>[W*(-0.05+1.1*u), H*(0.78-0.5*Math.exp(-Math.pow((u-cxp)/0.22,2))-0.08*Math.sin(u*9))];
+    const zones=G.map((g,j)=>{ const u0=j/G.length, u1=(j+1)/G.length; const p=curve((u0+u1)/2); return {x:p[0]-W*0.1,y:p[1]-H*0.1,w:W*0.2,h:H*0.2,u0,u1,t:g.a/E.cn,a:g.a,b:g.b,shape:'band'}; });
+    return {zones, curve, slot:(i,z,R)=>{ const u=z.u0+(z.u1-z.u0)*(i-z.a)/Math.max(1,z.b-z.a), p=curve(u), q=curve(u+0.01), ang=Math.atan2(q[1]-p[1],q[0]-p[0]); const off=(R()-0.3)*H*0.12; return {x:p[0]-Math.sin(ang)*off,y:p[1]+Math.cos(ang)*off,ang,len:W*0.08,th:H*0.03}; }}; },
+  // Picasso: facets — the canvas cut into planes around a pyramid armature, every passage a plane
+  facets:(E,W,H,D,R)=>{ const n=Math.max(6,Math.min(14,E.nph)), G=_g8Groups(E,n), cx=W*(0.42+0.16*R()); const zones=G.map((g,j)=>{ const u=(j+0.5)/G.length, y=H*(0.12+0.78*u), half=W*(0.12+0.34*u); const x=cx+(j%2?1:-1)*half*0.45*R(); const w=W*(0.2+0.18*R()), h=H*(0.1+0.1*R()); return {x:x-w/2,y:y-h/2,w,h,t:g.a/E.cn,a:g.a,b:g.b,shape:'facet',ang:(R()-0.5)*0.7}; });
+    return {zones, slot:(i,z,R)=>({x:z.x+z.w*(0.15+0.7*R()),y:z.y+z.h*(0.15+0.7*R()),ang:z.ang+(R()<0.5?0:1.57),len:z.w*0.4,th:z.h*0.3})}; },
+  // Lichtenstein: panels — two or three frames with a gutter, each a passage group
+  panels:(E,W,H,D,R)=>{ const n=2+Math.round(E.contrast+E.energy), G=_g8Groups(E,n), g=D*0.025, zones=[]; let y=g; const tot=G.reduce((s,q)=>s+(q.b-q.a),0)||1;
+    G.forEach((q)=>{ const h=(H-g*(G.length+1))*(q.b-q.a)/tot; zones.push({x:g,y,w:W-2*g,h,t:q.a/E.cn,a:q.a,b:q.b,shape:'rect'}); y+=h+g; });
+    return {zones, slot:(i,z,R)=>({x:z.x+z.w*(0.1+0.8*R()),y:z.y+z.h*(0.15+0.7*R()),ang:(R()-0.5)*0.8,len:z.w*0.3,th:z.h*0.25})}; },
+  // Kusama: the net all over — a regular lattice, the piece fills it in reading order
+  net:(E,W,H,D,R)=>{ const G=_g8Groups(E,6), zones=G.map((g,j)=>({x:0,y:H*j/G.length,w:W,h:H/G.length,t:g.a/E.cn,a:g.a,b:g.b,shape:'rect'}));
+    return {zones, slot:(i,z,R)=>{ const u=(i-z.a)/Math.max(1,z.b-z.a); const cols=Math.max(4,Math.round(Math.sqrt((z.b-z.a)*z.w/z.h))), rows=Math.ceil((z.b-z.a)/cols), k=i-z.a; return {x:z.x+z.w*((k%cols)+0.5)/cols,y:z.y+z.h*(Math.floor(k/cols)+0.5)/Math.max(1,rows),ang:0,len:z.w/cols,th:z.h/Math.max(1,rows)}; }}; },
+};
+// ── ground genes: the material ──
+const _G8GND={
+  canvas:(ctx,W,H,g,ss)=>{ ctx.fillStyle=_pmCss(g); ctx.fillRect(0,0,W,H); _pmMottle(ctx,0,0,W,H,0.2,ss+3,10); },
+  paper:(ctx,W,H,g,ss)=>{ ctx.fillStyle=_pmCss(g); ctx.fillRect(0,0,W,H); _pmMottle(ctx,0,0,W,H,0.3,ss+5,14); },
+  washi:(ctx,W,H,g,ss)=>{ ctx.fillStyle=_pmCss(g); ctx.fillRect(0,0,W,H); },
+  veil:(ctx,W,H,g,ss)=>{ ctx.fillStyle=_pmCss(g); ctx.fillRect(0,0,W,H); _pmMottle(ctx,0,0,W,H,0.45,ss+7,8); },
+};
+const _G8FIN={ canvas:(ctx,W,H,ss)=>_pmFinish(ctx,W,H,'canvas',ss), paper:(ctx,W,H,ss)=>_pmFinish(ctx,W,H,'paper',ss), washi:(ctx,W,H,ss)=>_wvWood(ctx,W,H,ss), veil:(ctx,W,H,ss)=>_pmFinish(ctx,W,H,'canvas',ss) };
+// ── form genes (Genesis): a painter's own silhouette, set in a zone (path only) ──
+const _G8FORM={
+  leaf:(g,z,R)=>{ const n=5+((R()*3)|0), r=Math.min(z.w,z.h)/2, cx=z.x+z.w/2, cy=z.y+z.h/2, P=[]; for(let i=0;i<n*2;i++){ const a=i/(n*2)*6.2832+(z.ang||0), rr=r*(i%2?0.38+0.14*R():0.86+0.14*R()); P.push([cx+Math.cos(a)*rr*0.72,cy+Math.sin(a)*rr]); } _pmSmooth(g,P); },   // Matisse's cut leaf
+  disc:(g,z,R)=>{ g.beginPath(); g.arc(z.x+z.w/2,z.y+z.h/2,Math.min(z.w,z.h)*0.48,0,6.2832); },   // Delaunay's disc
+  field:(g,z,R)=>{ const j=Math.min(z.w,z.h)*0.04; g.beginPath(); g.moveTo(z.x+j,z.y); g.lineTo(z.x+z.w-j,z.y+j*0.4); g.lineTo(z.x+z.w,z.y+z.h-j); g.lineTo(z.x+j*0.4,z.y+z.h); g.closePath(); },   // Rothko's field
+  arch:(g,z,R)=>{ const s=Math.min(z.w,z.h*0.8), x=z.x+(z.w-s)/2, y=z.y+z.h*0.05, h=z.h*0.9; g.beginPath(); g.moveTo(x,y+h); g.lineTo(x,y+s/2); g.arc(x+s/2,y+s/2,s/2,3.1416,0); g.lineTo(x+s,y+h); g.closePath(); },   // Klee's arch
+  moon:(g,z,R)=>{ const cx=z.x+z.w/2, cy=z.y+z.h/2, r=Math.min(z.w,z.h)*0.46; g.beginPath(); g.arc(cx,cy,r,0.5,5.8); g.arc(cx+r*0.42,cy-r*0.12,r*0.78,5.5,0.8,true); g.closePath(); },   // Miró's crescent
+  facet:(g,z,R)=>{ const cx=z.x+z.w/2, cy=z.y+z.h/2, a=R()*0.3; g.beginPath(); g.moveTo(cx-z.w*0.5,cy-z.h*(0.2+a)); g.lineTo(cx+z.w*(0.1+a),cy-z.h*0.5); g.lineTo(cx+z.w*0.5,cy+z.h*0.2); g.lineTo(cx-z.w*0.1,cy+z.h*0.5); g.closePath(); },   // Picasso's plane
+  crest:(g,z,R)=>{ const x=z.x, y=z.y+z.h, w=z.w, h=z.h; g.beginPath(); g.moveTo(x,y); g.bezierCurveTo(x+w*0.15,y-h*0.9,x+w*0.7,y-h*1.05,x+w*0.86,y-h*0.6); g.bezierCurveTo(x+w*0.72,y-h*0.72,x+w*0.56,y-h*0.55,x+w*0.64,y-h*0.28); g.quadraticCurveTo(x+w*0.82,y-h*0.1,x+w,y); g.closePath(); },   // Hokusai's crest
+  sphere:(g,z,R)=>{ g.beginPath(); g.arc(z.x+z.w/2,z.y+z.h/2,Math.min(z.w,z.h)*0.44,0,6.2832); },   // Kusama's sphere
+  mirror:(g,z,R)=>{ g.beginPath(); g.ellipse(z.x+z.w/2,z.y+z.h/2,z.w*0.4,z.h*0.47,0,0,6.2832); },   // Lichtenstein's mirror
+};
+// the zone's own outline when no form is dealt (Synthesis): what the order lays
+function _g8ZPath(g,z,R){ const sh=z.shape;
+  if(sh==='ring'){ g.beginPath(); g.arc(z.cx,z.cy,z.r1,0,6.2832); if(z.r0>1) g.arc(z.cx,z.cy,z.r0,6.2832,0,true); return; }
+  if(sh==='band' && z.curve){ const P=[], Q=[]; for(let k=0;k<=12;k++){ const u=z.u0+(z.u1-z.u0+0.02)*k/12, p=z.curve(u); P.push([p[0],p[1]-z.h*0.35]); Q.push([p[0],p[1]+z.h*0.9]); } g.beginPath(); P.forEach((p,k)=>k?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])); for(let k=Q.length-1;k>=0;k--) g.lineTo(Q[k][0],Q[k][1]); g.closePath(); return; }
+  if(sh==='free' || sh==='all'){ const P=_pmBlob(z.x+z.w/2,z.y+z.h/2,Math.min(z.w,z.h)*0.42,R,2+((R()*3)|0),0.25,z.w>z.h?1.2:1,z.h>z.w?1.2:1); _pmSmooth(g,P); return; }
+  if(sh==='facet'){ _G8FORM.facet(g,z,R); return; }
+  const j=Math.min(z.w,z.h)*0.03; g.beginPath(); g.moveTo(z.x+(R()-0.5)*j,z.y+(R()-0.5)*j); g.lineTo(z.x+z.w+(R()-0.5)*j,z.y+(R()-0.5)*j); g.lineTo(z.x+z.w+(R()-0.5)*j,z.y+z.h+(R()-0.5)*j); g.lineTo(z.x+(R()-0.5)*j,z.y+z.h+(R()-0.5)*j); g.closePath(); }
+// ── field genes: how a whole passage is laid as an area (the large scale) ──
+// path(g) builds the area's outline; c its colour; gr the ground
+const _G8FLD={
+  veil:(g,path,z,c,gr,R,D)=>{ g.save(); path(g); g.clip(); const bx=z.x-D*0.05, by=z.y-D*0.05, bw=z.w+D*0.1, bh=z.h+D*0.1; for(let k=0;k<6;k++){ g.fillStyle=_pmCss(c,0.17); const j=D*0.015; g.beginPath(); g.rect(bx+(R()-0.5)*j,by+(R()-0.5)*j,bw,bh); g.fill(); } _pmScumble(g,bx,by,bw,bh,c,R,18,(R()-0.5)*0.2,Math.max(2,D*0.012),0.22); _pmMottle(g,bx,by,bw,bh,0.4,(R()*1e5)|0,6); g.restore(); },   // Rothko: thin layers, the edge breathing
+  wash:(g,path,z,c,gr,R,D)=>{ for(let k=0;k<3;k++){ g.save(); g.translate((R()-0.5)*D*0.006,(R()-0.5)*D*0.006); path(g); g.fillStyle=_pmCss(c,k?0.3:0.55); g.fill(); g.restore(); } g.save(); path(g); g.strokeStyle=_pmCss(_pmMix(c,[30,20,26],0.4),0.35); g.lineWidth=Math.max(1,D*0.003); g.stroke(); g.clip(); _pmMottle(g,z.x,z.y,z.w,z.h,0.5,(R()*1e5)|0,8); g.restore(); },   // Klee: watercolour, pooled edge
+  flat:(g,path,z,c,gr,R,D)=>{ g.save(); path(g); g.fillStyle=_pmCss(c); g.fill(); g.clip(); _pmMottle(g,z.x,z.y,z.w,z.h,0.18,(R()*1e5)|0,10); g.restore(); },   // Matisse: gouache, one even coat
+  brushed:(g,path,z,c,gr,R,D)=>{ g.save(); path(g); g.fillStyle=_pmCss(c,0.92); g.fill(); g.clip(); _pmScumble(g,z.x,z.y,z.w,z.h,c,R,40,R()*6.28,Math.max(2,D*0.01),0.5); g.restore(); },   // Delaunay: oil, the brush showing
+  bokashi:(g,path,z,c,gr,R,D)=>{ g.save(); path(g); const gr2=g.createLinearGradient(0,z.y,0,z.y+z.h); gr2.addColorStop(0,_pmCss(c,0.95)); gr2.addColorStop(0.7,_pmCss(_pmMix(c,gr,0.6),0.6)); gr2.addColorStop(1,_pmCss(gr,0)); g.fillStyle=gr2; g.fill(); g.strokeStyle='rgba(30,34,48,0.8)'; g.lineWidth=Math.max(1,D*0.0028); g.stroke(); g.restore(); },   // Hokusai: wiped gradation, the key block's line
+  benday:(g,path,z,c,gr,R,D)=>{ g.save(); path(g); g.clip(); _lcBenday(g,z.x,z.y,z.w,z.h,Math.max(4,D*0.016),c,()=>1); g.restore(); g.save(); path(g); g.strokeStyle='rgba(18,16,16,0.95)'; g.lineWidth=Math.max(1.5,D*0.005); g.stroke(); g.restore(); },   // Lichtenstein: the dot screen, the black line
+  plane:(g,path,z,c,gr,R,D)=>{ g.save(); path(g); g.fillStyle=_pmCss(c,0.94); g.fill(); g.clip(); g.strokeStyle=_pmCss(_pmMix(c,[20,16,12],0.35),0.35); g.lineWidth=Math.max(1,D*0.002); const st=D*0.012, a=R()*3.14; for(let k=-40;k<40;k++){ const o=k*st; g.beginPath(); g.moveTo(z.x+z.w/2+Math.cos(a)*o-Math.sin(a)*D,z.y+z.h/2+Math.sin(a)*o+Math.cos(a)*D); g.lineTo(z.x+z.w/2+Math.cos(a)*o+Math.sin(a)*D,z.y+z.h/2+Math.sin(a)*o-Math.cos(a)*D); if(R()<0.45) g.stroke(); } g.restore(); g.save(); path(g); g.strokeStyle='rgba(20,18,16,0.9)'; g.lineWidth=Math.max(1.5,D*0.004); g.stroke(); g.restore(); },   // Picasso: a plane, its shading, the black edge
+  dotfield:(g,path,z,c,gr,R,D)=>{ g.save(); path(g); g.fillStyle=_pmCss(c); g.fill(); g.clip(); const st=D*0.022; g.fillStyle=_pmCss(gr,0.95); g.beginPath(); for(let y=z.y;y<z.y+z.h+st;y+=st*0.87) for(let x=z.x+((Math.round((y-z.y)/st/0.87))%2)*st/2;x<z.x+z.w+st;x+=st){ const r=st*(0.2+0.12*R()); g.moveTo(x+r,y); g.arc(x,y,r,0,6.2832); } g.fill(); g.restore(); },   // Kusama: the polka surface
+};
+// ── mid genes: one chord laid as a mark (the middle scale) ──
+const _G8MID={
+  dab:(g,s,c,R,D)=>_thnDab(g,s.x,s.y,Math.max(D*0.02,Math.min(s.len,D*0.06)),Math.max(D*0.012,Math.min(s.th,D*0.028)),s.ang,c,R,0.94),
+  wash:(g,s,c,R,D)=>{ const w=Math.max(D*0.03,Math.min(s.len,D*0.09)), h=Math.max(D*0.025,Math.min(s.th,D*0.07)); const cs=Math.cos(s.ang), sn=Math.sin(s.ang); const P=[[-w/2,-h/2],[w/2,-h/2],[w/2,h/2],[-w/2,h/2]].map(([u,v])=>[s.x+u*cs-v*sn,s.y+u*sn+v*cs]); _pmWash(g,P,c,R,0.75,D*0.006,0.3,null); },
+  cut:(g,s,c,R,D)=>{ const L=Math.max(D*0.05,Math.min(s.len,D*0.13)), w=L*(0.12+0.1*R()), b=(R()-0.5)*L*0.6, cs=Math.cos(s.ang), sn=Math.sin(s.ang), T=(u,v)=>[s.x+u*cs-v*sn,s.y+u*sn+v*cs]; const P=[]; for(let k=0;k<=10;k++){ const u=-L/2+L*k/10, f=Math.sin(Math.PI*k/10); P.push(T(u,b*f*f-w*(0.3+0.7*f))); } for(let k=10;k>=0;k--){ const u=-L/2+L*k/10, f=Math.sin(Math.PI*k/10); P.push(T(u,b*f*f+w*(0.3+0.7*f)*(0.8+0.3*Math.sin(k)))); } g.fillStyle=_pmCss(c); g.beginPath(); P.forEach((p,k)=>k?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])); g.closePath(); g.fill(); },   // a strip cut freely with scissors
+  ring:(g,s,c,R,D)=>{ const r1=Math.max(D*0.025,Math.min(s.len*0.6,D*0.07)); _pmSector(g,s.x,s.y,r1*0.5,r1,s.ang,s.ang+3.1416*(0.5+0.9*R()),c,R,0.92,0.6); },
+  plane:(g,s,c,R,D)=>{ const w=Math.max(D*0.03,Math.min(s.len,D*0.1)), h=Math.max(D*0.02,Math.min(s.th,D*0.07)); const cs=Math.cos(s.ang), sn=Math.sin(s.ang); const P=[[-w/2,-h/2],[w/2,-h/2+(R()-0.5)*h*0.6],[w/2,h/2],[-w/2+(R()-0.5)*w*0.4,h/2]].map(([u,v])=>[s.x+u*cs-v*sn,s.y+u*sn+v*cs]); g.fillStyle=_pmCss(c,0.92); g.beginPath(); P.forEach((p,k)=>k?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])); g.closePath(); g.fill(); g.strokeStyle='rgba(20,18,16,0.8)'; g.lineWidth=Math.max(1,D*0.0025); g.beginPath(); g.moveTo(P[0][0],P[0][1]); g.lineTo(P[1][0],P[1][1]); g.lineTo(P[2][0],P[2][1]); g.stroke(); },
+  print:(g,s,c,R,D)=>{ const w=Math.max(D*0.03,Math.min(s.len,D*0.1)), h=Math.max(D*0.012,Math.min(s.th,D*0.035)); g.save(); g.translate(s.x,s.y); g.rotate(s.ang); const gg=g.createLinearGradient(0,-h,0,h*0.4); gg.addColorStop(0,_pmCss(c,0.95)); gg.addColorStop(1,_pmCss(c,0)); g.fillStyle=gg; g.beginPath(); g.moveTo(-w/2,0); g.quadraticCurveTo(0,-h*1.6,w/2,0); g.quadraticCurveTo(0,h*0.5,-w/2,0); g.fill(); g.strokeStyle='rgba(28,30,40,0.8)'; g.lineWidth=Math.max(0.8,D*0.002); g.beginPath(); g.moveTo(-w/2,0); g.quadraticCurveTo(0,-h*1.6,w/2,0); g.stroke(); g.restore(); },
+  dot:(g,s,c,R,D)=>{ const r=Math.max(D*0.006,Math.min(s.th,s.len,D*0.05)*0.3); g.fillStyle=_pmCss(c); g.beginPath(); g.arc(s.x,s.y,r,0,6.2832); g.fill(); },
+  bar:(g,s,c,R,D)=>{ const w=Math.max(D*0.06,Math.min(s.len*1.4,D*0.3)), h=Math.max(D*0.012,Math.min(s.th*0.6,D*0.03)); _pmScumble(g,s.x-w/2,s.y-h/2,w,h,c,R,5,(R()-0.5)*0.08,Math.max(1.5,h*0.5),0.18); },   // Rothko's horizontal breath inside a field
+};
+// ── fine genes: the accents (forte, after a rest, a phrase's start) as the finest scale ──
+const _G8FINE={
+  thread:(g,s,c,R,D,pv)=>{ g.strokeStyle='rgba(18,16,16,0.9)'; g.lineWidth=Math.max(1,D*0.0022); g.lineCap='round'; if(pv && Math.hypot(pv.x-s.x,pv.y-s.y)<D*0.3){ g.beginPath(); g.moveTo(pv.x,pv.y); g.bezierCurveTo(pv.x+(R()-0.5)*D*0.12,pv.y-D*0.06,s.x+(R()-0.5)*D*0.12,s.y+D*0.06,s.x,s.y); g.stroke(); } const r=D*(0.006+0.012*R()); g.fillStyle=R()<0.5?'rgba(18,16,16,0.95)':_pmCss(c); g.beginPath(); g.arc(s.x,s.y,r,0,6.2832); g.fill(); },   // Miró: the thread and its dot
+  skein:(g,s,c,R,D,pv)=>{ if(!pv || Math.hypot(pv.x-s.x,pv.y-s.y)>D*0.45) return; const enamel=R()<0.55?[20,18,18]:R()<0.5?[238,232,220]:c; g.strokeStyle=_pmCss(enamel,0.9); g.lineCap='round'; const w=Math.max(0.8,D*(0.001+0.004*R()*R())); g.lineWidth=w; g.beginPath(); g.moveTo(pv.x,pv.y); g.bezierCurveTo(pv.x+(R()-0.5)*D*0.2,pv.y+(R()-0.5)*D*0.2,s.x+(R()-0.5)*D*0.2,s.y+(R()-0.5)*D*0.2,s.x,s.y); g.stroke(); if(R()<0.35){ g.fillStyle=_pmCss(enamel,0.9); for(let k=0;k<5;k++){ g.beginPath(); g.arc(s.x+(R()-0.5)*D*0.05,s.y+(R()-0.5)*D*0.05,w*(0.4+1.4*R()),0,6.2832); g.fill(); } } },   // Pollock: enamel poured from above
+  chain:(g,s,c,R,D,pv)=>{ if(!pv) return; const n=Math.max(2,Math.round(Math.hypot(s.x-pv.x,s.y-pv.y)/(D*0.016))); g.fillStyle=_pmCss(_pmMix(c,[20,16,18],0.3)); for(let k=0;k<n;k++){ const u=k/n; g.beginPath(); g.arc(pv.x+(s.x-pv.x)*u,pv.y+(s.y-pv.y)*u,D*0.0045,0,6.2832); g.fill(); } },   // Kusama: a chain of dots
+  sumi:(g,s,c,R,D,pv)=>{ if(!pv) return; g.strokeStyle='rgba(28,30,42,0.85)'; g.lineWidth=Math.max(0.8,D*0.0018); g.lineCap='round'; const mx=(pv.x+s.x)/2, my=Math.min(pv.y,s.y)-D*0.04; g.beginPath(); g.moveTo(pv.x,pv.y); g.quadraticCurveTo(mx,my,s.x,s.y); g.stroke(); for(let k=0;k<3;k++){ const a=-1.2+R()*0.8, l=D*(0.012+0.02*R()); g.beginPath(); g.moveTo(s.x,s.y); g.quadraticCurveTo(s.x+Math.cos(a)*l,s.y+Math.sin(a)*l-l*0.6,s.x+Math.cos(a)*l*1.3,s.y+Math.sin(a)*l*0.2); g.stroke(); } },   // Hokusai: the ink line and the claw of foam
+  pen:(g,s,c,R,D,pv)=>{ g.strokeStyle='rgba(40,32,30,0.75)'; g.lineWidth=Math.max(0.8,D*0.0016); g.lineCap='round'; const l=D*(0.02+0.03*R()), a=R()<0.5?0:1.5708; g.beginPath(); g.moveTo(s.x-Math.cos(a)*l,s.y-Math.sin(a)*l); g.lineTo(s.x+Math.cos(a)*l,s.y+Math.sin(a)*l); g.stroke(); if(R()<0.4){ g.beginPath(); g.arc(s.x,s.y+(a?0:-l*0.5),l*0.3,0,6.2832); g.stroke(); } },   // Klee: a line taken for a walk, a small sign
+  contour:(g,s,c,R,D,pv)=>{ if(!pv) return; g.strokeStyle='rgba(20,18,16,0.85)'; g.lineWidth=Math.max(1,D*0.003); g.beginPath(); g.moveTo(pv.x,pv.y); g.lineTo(s.x,s.y); g.stroke(); },   // Picasso: the black drawing over the planes
+  ring:(g,s,c,R,D,pv)=>{ g.strokeStyle=_pmCss(_pmMix(c,[20,16,18],0.25),0.85); g.lineWidth=Math.max(1,D*0.003); g.beginPath(); g.arc(s.x,s.y,D*(0.012+0.02*R()),0,6.2832); g.stroke(); },   // Delaunay: a ring of light
+  benday:(g,s,c,R,D,pv)=>{ const r=D*(0.02+0.02*R()); g.save(); g.beginPath(); g.arc(s.x,s.y,r,0,6.2832); g.clip(); _lcBenday(g,s.x-r,s.y-r,2*r,2*r,Math.max(3,D*0.01),[18,16,16],()=>0.7); g.restore(); },
+};
+// ── every approved painter's card: his genes, and which the piece asks for (the ear decides between his options) ──
+const _G8={
+  klee:        { gnd:'paper',  ord:(E)=>'squares',                        fld:'wash',     mid:(E)=>'wash',  fine:'pen',     form:['arch','moon'], col:'klee' },
+  miro:        { gnd:'paper',  ord:(E)=>'constellation',                  fld:'flat',     mid:(E)=>'dot',   fine:'thread',  form:['moon'],        col:'miro' },
+  delaunay:    { gnd:'canvas', ord:(E)=>'circles',                        fld:'brushed',  mid:(E)=>'ring',  fine:'ring',    form:['disc'],        col:'delaunay' },
+  matisse:     { gnd:'paper',  ord:(E)=>'air',                            fld:'flat',     mid:(E)=>'cut',   fine:null,      form:['leaf'],        col:'matisse' },
+  rothko:      { gnd:'veil',   ord:(E)=>'stack',                          fld:'veil',     mid:(E)=>'bar',   fine:null,      form:['field'],       col:'rothko' },
+  kusama:      { gnd:'canvas', ord:(E)=>'net',                            fld:'dotfield', mid:(E)=>'dot',   fine:'chain',   form:['sphere'],      col:'kusama' },
+  picasso:     { gnd:'paper',  ord:(E)=>'facets',                         fld:'plane',    mid:(E)=>'plane', fine:'contour', form:['facet'],       col:'picasso' },
+  pollock:     { gnd:'canvas', ord:(E)=>'flow',                           fld:null,       mid:(E)=>'dot',   fine:'skein',   form:null,            col:'pollock' },
+  thomas:      { gnd:'canvas', ord:(E)=>E.regular>0.55?'columns':'rings', fld:null,       mid:(E)=>'dab',   fine:null,      form:null,            col:'thomas' },
+  lichtenstein:{ gnd:'paper',  ord:(E)=>'panels',                         fld:'benday',   mid:(E)=>'dot',   fine:'benday',  form:['mirror'],      col:'lichtenstein' },
+  hokusai:     { gnd:'washi',  ord:(E)=>'wave',                           fld:'bokashi',  mid:(E)=>'print', fine:'sumi',    form:['crest'],       col:'hokusai' },
+};
+// the deal: seven genes shared out so every parent gives some; Next deals again (ph); globalThis.__PF_G8 can pin any gene (sheets)
+function _g8Deal(keys,ph,E,genesis){
+  const ks=keys.filter(k=>_G8[k]); if(!ks.length) return null; const n=ks.length, p=ph|0, at=(j)=>ks[(j+p)%n];
+  const pick=(j,want)=>{ for(let q=0;q<n;q++){ const k=at(j+q); if(_G8[k][want]) return k; } return null; };
+  const fk=genesis ? ks.filter(k=>_G8[k].form) : []; const formBy=fk.length ? fk[p%fk.length] : null;
+  const d={ form:formBy, fld:pick(formBy?1:0,'fld'), mid:at(formBy?2:1), ord:at(2), col:at(3), fine:pick(4,'fine'), gnd:at(5) };
+  const o=(typeof globalThis!=='undefined' && globalThis.__PF_G8)||{}, G=(k)=>_G8[k];
+  const res={ form:d.form?G(d.form).form[(p>>1)%G(d.form).form.length]:null, fld:d.fld?G(d.fld).fld:null, mid:G(d.mid).mid(E), ord:G(d.ord).ord(E), col:G(d.col).col, fine:d.fine?G(d.fine).fine:null, gnd:G(d.gnd).gnd, by:d };
+  for(const q in o) res[q]=o[q]; return res;
+}
+const _G8_KEEP=[];
+function _g8Paint(ctx,CW,CH,chords,lim,gc,ss,mode,F,ph,noGround){
+  const genesis=F.fs==='G'; const key=[F.keys.join(','),(F.phs||[]).join(','),ph,ss|0,CW,CH,mode,chords.length,genesis?'G':'E',JSON.stringify(globalThis.__PF_G8||0)].join('|');
+  let K=_G8_KEEP.find(q=>q.key===key && q.chords===chords);
+  if(!K){
+    const E=_g8Ear(chords,gc,mode); if(!E.cn) return; const dl=_g8Deal(F.keys,ph,E,genesis); if(!dl) return;
+    const R=_pmR(((ss|0)^0x9e3779b9)>>>0), D=Math.min(CW,CH), bw=mode==='bw';
+    const COL=_G8COL[dl.col]||_G8COL.thomas, keyc=E.FF.length?E.FF[0].col:[150,140,130], gq=(c)=>bw?_g8Grey(c):c;
+    const ground=gq(COL.ground(E,keyc));
+    const ORD=(_G8ORD[dl.ord]||_G8ORD.columns)(E,CW,CH,D,R), FLD=dl.fld?_G8FLD[dl.fld]:null, MID=_G8MID[dl.mid]||_G8MID.dot, FINE=dl.fine?_G8FINE[dl.fine]:null, FORM=dl.form?_G8FORM[dl.form]:null;
+    const items=[];
+    // 1 the large scale: every passage an area (Genesis: in the form's outline; Synthesis: in the order's own)
+    ORD.zones.forEach((z,j)=>{ const zr=_pmR(((ss|0)+j*977)>>>0); const I=[]; for(let i=z.a;i<z.b;i++) I.push(i); z.col=gq(COL.c(_mzSpan(chords,gc,I,E.FF),E,zr,j&1)); z.seed=((ss|0)+j*131)>>>0;
+      z.path=(g)=>{ const rr=_pmR(z.seed); if(FORM) FORM(g,z,rr); else _g8ZPath(g,z,rr); };
+      if(FLD || FORM) items.push({t:z.t,k:-1e6+j,f:(g)=>(FLD||_G8FLD.flat)(g,z.path,z,z.col,ground,_pmR(z.seed+7),D)}); });
+    // 2 the middle scale: a mark per chord (a long piece paints every k-th chord, so it breathes)
+    const stride=Math.max(1,Math.ceil(E.cn/(dl.mid==='dab'?(FLD||FORM?260:900):(FLD||FORM)?160:420)));
+    const vHi=E.A.vHi||0.78, acc=[];
+    for(const z of ORD.zones){ for(let i=z.a;i<z.b;i++){ const e=E.A.ev[i]; const isAcc=e && (e.v>=vHi || (E.A.gapHi>0 && e.gap>E.A.gapHi) || i===z.a); if(isAcc) acc.push([i,z]); if((i-z.a)%stride) continue;
+        const r=_pmR(((ss|0)*31+i*7919+11)>>>0); r(); const s=ORD.slot(i,z,r); let c=gq(COL.c(_mzTone(chords,i,gc,E.FF),E,r,(i>>1)&1));
+        if(FORM||FLD){ const own=e && e.v>=vHi; c=gq(own ? c : _pmMix(z.col,c,0.4)); if(!own) c=_pmMix(c, _g8Lum(z.col)>0.5?[40,30,30]:[246,240,226], 0.18+0.14*r()); }
+        items.push({t:i/E.cn,k:i,f:(g)=>MID(g,s,c,r,D)}); } }
+    // 3 the fine scale: the accents, joined by the fine gene
+    if(FINE){ let pv=null; const cap=Math.max(1,Math.ceil(acc.length/160)); acc.forEach(([i,z],m)=>{ if(m%cap) return; const r=_pmR(((ss|0)*17+i*104729+3)>>>0); r(); const s=ORD.slot(i,z,r); const c=gq(COL.c(_mzTone(chords,i,gc,E.FF),E,r,0)); const p0=pv; items.push({t:i/E.cn,k:1e6+i,f:(g)=>FINE(g,s,c,r,D,p0)}); pv=s; }); }
+    items.sort((a,b)=>(a.t-b.t)||(a.k-b.k));
+    K={key,chords,E,dl,ground,items,n:0,can:null,cx:null};
+    _G8_KEEP.unshift(K); if(_G8_KEEP.length>3) _G8_KEEP.pop();
+  }
+  try{ globalThis.__G8={deal:K.dl}; }catch(_){}
+  const reveal=Math.max(1,Math.min(K.E.cn,lim|0))/K.E.cn; let want=0; while(want<K.items.length && K.items[want].t<=reveal+1e-9) want++;
+  const start=(g)=>{ if(!noGround){ (_G8GND[K.dl.gnd]||_G8GND.canvas)(g,CW,CH,K.ground,ss|0); } };
+  const tr=(ctx.getTransform?ctx.getTransform():null), sx=Math.min(3,Math.max(1,tr?Math.hypot(tr.a,tr.b):1));
+  if(!K.can || want<K.n || K.sx!==sx){ K.can=K.can||((typeof document!=='undefined')?document.createElement('canvas'):new OffscreenCanvas(1,1)); K.can.width=Math.ceil(CW*sx); K.can.height=Math.ceil(CH*sx); K.cx=K.can.getContext('2d'); K.cx.setTransform(sx,0,0,sx,0,0); K.sx=sx; start(K.cx); K.n=0; }
+  for(let i=K.n;i<want;i++){ K.cx.save(); K.items[i].f(K.cx); K.cx.restore(); } K.n=want;
+  ctx.drawImage(K.can,0,0,CW,CH); if(!noGround) (_G8FIN[K.dl.gnd]||_G8FIN.canvas)(ctx,CW,CH,ss|0); _setCurE(0.5);
+}
+/*G8END*/
 function drawFusionOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex, keys, noGround){
   const F = fuseDNA(keys, phaseIndex); if(!F || !chords || !chords.length) return;
+  /*G8HOOK*/ if(typeof globalThis!=='undefined' && globalThis.__PF_G8 && (F.fs==='G'||F.fs==='E')){ _g8Paint(ctx,CW,CH,chords,lim,gc,(sessionSeed|0)^((phaseIndex|0)*7919),mode,F,phaseIndex|0,!!noGround); return; }
   const _E = F.fs==='E';   // one painter (see FUSION STYLE · A / E)
   const ss = (sessionSeed|0) ^ ((phaseIndex|0)*7919);
   if(F.fs==='G'){ _fgPaint(ctx,CW,CH,chords,lim,gc,ss,mode,F,phaseIndex|0,!!noGround); return; }   // Genesis: a new painter of the parents' best genes (see GENESIS)
