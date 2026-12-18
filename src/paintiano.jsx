@@ -10387,7 +10387,7 @@ function _lcnNew(ctx,CW,CH,chords,lim,gc,ss,mode,kind){
     const nP=3+Math.round(X.pace*2), sl=CW*0.35*(r()<0.5?1:-1);
     for(let k=0;k<nP;k++){ if(reveal<k/nP*0.9) break; const y0=CH*k/nP, y1=CH*(k+1)/nP; _lcPoly(ctx,[[0,y0+sl*0.5],[CW,y0-sl*0.5],[CW,y1-sl*0.5],[0,y1+sl*0.5]]); ctx.fillStyle=_lcCss(S.col((k+0.5)/nP)); ctx.fill(); ctx.strokeStyle=BLK; ctx.lineWidth=lw; ctx.stroke(); }
     ctx.fillStyle=WHT; ctx.fillRect(0,-CH,CW,CH); 
-    const M=14, P=prof(0,cn,M), wd=D*0.24, pt=(u)=>{ const f=u*M, i=Math.min(M-1,Math.floor(f)), t=f-i, v=P[i]+(P[i+1]-P[i])*t; const w=v*v*(3-2*v); return [CW*(-0.06+1.12*u), CH*(0.86-0.72*u)+(0.5-w)*CH*0.2]; };
+    const M=14, P=prof(0,cn,M); for(let q=0;q<3;q++) for(let i=1;i<M;i++) P[i]=(P[i-1]+P[i]+P[i+1])/3; const wd=D*0.24, pt=(u)=>{ const f=u*M, i=Math.min(M-1,Math.floor(f)), t0=f-i, t=t0*t0*(3-2*t0), v=P[i]+(P[i+1]-P[i])*t; const w=v; return [CW*(-0.06+1.12*u), CH*(0.86-0.72*u)+(0.5-w)*CH*0.15]; };
     const nrm=(u)=>{ const a=pt(Math.max(0,u-0.04)), b=pt(Math.min(1,u+0.04)), ex=b[0]-a[0], ey=b[1]-a[1], l=Math.hypot(ex,ey)||1; return [-ey/l,ex/l]; };
     const uEnd=reveal, nS=Math.max(4,Math.round(90*uEnd)); const side=(f)=>{ const out=[]; for(let i=0;i<=nS;i++){ const u=uEnd*i/nS, p=pt(u), n=nrm(u); out.push([p[0]+n[0]*wd*f,p[1]+n[1]*wd*f]); } return out; };
     const up=side(-0.5), dn=side(0.5); ctx.beginPath(); up.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])); for(let i=dn.length-1;i>=0;i--) ctx.lineTo(dn[i][0],dn[i][1]); ctx.closePath(); ctx.fillStyle=WHT; ctx.fill(); ctx.strokeStyle=BLK; ctx.lineWidth=lw*1.3; ctx.lineJoin='round'; ctx.stroke();
@@ -10478,10 +10478,10 @@ function drawLichtensteinOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode
   _lcStepPx=Math.max(5,Math.round(S*0.014));   // the size of his screen on this canvas: fine enough for the eye to mix the two inks
   const _pc=(i)=>_lcInk(_picChord(chords,Math.min(cn-1,Math.max(0,i)),gc,mode==='bw').rgb,mode==='bw'), NEWC=true;
   const fillC=(i)=>{ const c=col(i); return NEWC?_lcCss(_pc(i)):css(flat(c)); }, dotC=(i)=>{ const c=col(i); return NEWC?_lcCss(_pc(i).dot):css(flat(c)); };   // the piece's colours, printed in his inks
-  // VARIANT: 0 What he heard (_lcListen, generative) · 1 Mosaic · 2 Perfect and Imperfect Paintings (replaces the ray burst) · 3 Mirrors (replaces the Entablatures, which replaced the close-up curves) · 4 Brushstrokes (the passages as strokes in the series' language) · 5 Modern Painting with Clef (replaces the mirrors) · 6 Landscape (the melody draws the ridges; replaces Sunrise). Free: 0 and 1.
-  const _lnq=(typeof location!=='undefined')?new URLSearchParams(location.search).get('ln'):null; if(_lnq!=null){ _lcnNew(ctx,CW,CH,chords,lim,gc,ss,mode,+_lnq); return; }
-  const _pn=_capN(7); const pick0=((phaseIndex|0)%_pn+_pn)%_pn;
+  // VARIANT: 0 What he heard (_lcListen, generative) · 1 Mosaic · 2 Perfect and Imperfect Paintings (replaces the ray burst) · 3 Mirrors (replaces the Entablatures, which replaced the close-up curves) · 4 Brushstrokes (the passages as strokes in the series' language) · 5 Modern Painting with Clef (replaces the mirrors) · 6 Landscape in the Chinese style · 7 Composition (the staff as a ribbon) · 8 Haystacks · 9 Water lilies with reflections (_lcnNew kinds 1, 0, 3, 4; 18 Dec 2026. The old Landscape with outlined ridges retired from slot 6, and _lcnNew's Still life (kind 2: "the same bowl on every piece") and Magnifying glass (kind 5) not taken — code kept). Free: 0, 1 and 2.
+  const _pn=_capN(10); const pick0=((phaseIndex|0)%_pn+_pn)%_pn;
   if(pick0===0){ _lcListen(ctx,CW,CH,chords,lim,gc,ss,mode); return; }
+  if(pick0>=6){ _lcnNew(ctx,CW,CH,chords,lim,gc,ss,mode,[1,0,3,4][pick0-6]); return; }
   const pick=pick0-1;
 
   if(pick===0){ lichtensteinPhaseMosaic(ctx,CW,CH,chords,lim,gc,ss,mode); return; }
@@ -23515,7 +23515,7 @@ const ARTIST_VARIANTS = {
 // the artist's genes for a given variant (phase) — base + that variant's overrides
 // how many variants each engine really has (its own _capN) — the fusion must
 // land on the SAME variant the solo painting is showing for this phaseIndex
-const ARTIST_VARIANT_N = {raffel:7,picasso:10,matisse:10,pollock:8,bloom:8,kusama:10,miro:10,mondrian:8,bauhaus:8,kandinsky:8,gold:7,rothko:10,bulge:8,wave:8,spiral:8,arcs:8,pop:8,mitchell:7,monet:7,hokusai:8,lichtenstein:7,klee:10,delaunay:10,thomas:10,mosaic:1,notes:1};
+const ARTIST_VARIANT_N = {raffel:7,picasso:10,matisse:10,pollock:8,bloom:8,kusama:10,miro:10,mondrian:8,bauhaus:8,kandinsky:8,gold:7,rothko:10,bulge:8,wave:8,spiral:8,arcs:8,pop:8,mitchell:7,monet:7,hokusai:8,lichtenstein:10,klee:10,delaunay:10,thomas:10,mosaic:1,notes:1};
 function _dnaOf(k, ph, rv){ const b=ARTIST_DNA[k]; const V=ARTIST_VARIANTS[k]; if(!b||!V||!V.length) return b; const n=Math.min(V.length, ARTIST_VARIANT_N[k]||V.length); const ix=((ph|0)%n+n)%n, v=V[ix]; const o=Object.assign({}, b, v);
   if((rv|0)>=3){ const p=ARTIST_VARIANTS_R3[k]; if(p && p[ix]) Object.assign(o, p[ix]); }   // rules 3: the genes it lends a crossing now (see RULES 3)
   return o; }

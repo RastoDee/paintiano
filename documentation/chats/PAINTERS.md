@@ -131,6 +131,14 @@ each agreed with him; from the painters' originals, our own Paintiano versions, 
   pigments, no neon. Not taken (code kept): Hydrangeas ("pompoms"), White Dogwood (blotchy white), Music Series (he:
   "like Mitchell"). His remark: soft bleeding blots read as Sam Francis, so the watercolour keeps clear brush marks in rows.
   Fusion genes of slots 7–9 not written yet (they borrow 0–2) until the fusion round.
+- Lichtenstein (18 Dec 2026): 0 Listens, 1 Mosaic, 2 Perfect and Imperfect, 3 Mirrors, 4 Brushstrokes, 5 Modern Painting
+  with Clef (0–5 untouched), 6 Landscape in the Chinese style (graded dots, no outline; takes the old Landscape's slot),
+  7 Composition (the staff as a flying ribbon, the piece's own notes on it), 8 Haystacks (two dot screens), 9 Water lilies
+  with reflections (`_lcnNew` kinds 1, 0, 3, 4). Free 0, 1, 2. Retired (code kept): the old outlined Landscape ("the Chinese
+  one does it better"), and not taken: the Magnifying glass, the Still life — his reason: the same bowl on every piece,
+  only the colour changes, while the Mirrors also change their number. A fixed composition loses against one the piece
+  rebuilds. He also watches that a new picture does not read as another painter of the app (Thomas: Mitchell, Sam Francis).
+  Fusion genes of slots 7–9 not written yet.
 - **His rule (18 Dec 2026): a picture grows with the piece, never painted at once.** As the piece flows, the painting
   is painted. Check every new picture at 15, 40, 70 and 100 % (`window.__pfFull(S, lim)` with the poster tool).
 
