@@ -1,6 +1,6 @@
 Novedades de la 1.6
 • Estudio: controles como burbujas sobre la pintura, pintores, paletas e instrumentos en arcos.
 • Vibe: pintores, paletas e instrumentos en una tarjeta. El tono de toda la app está en Ajustes.
-• Desliza hacia arriba: pintor dorado con paleta dorada pinta otra variante, una fusión fijada el siguiente tipo. El Mosaico puede unirse a una fusión.
+• Deslizar: a la izquierda cambia solo la forma, arriba los colores. Con paleta dorada, arriba da otra variante al pintor dorado y el siguiente tipo a una fusión fijada.
 • Lo que Paintiano sabe hacer: vistas cortas en el menú.
-• Un aspecto más sobrio, y Mitchell pinta con pincel cargado en Síntesis.
+• Aspecto más sobrio; Mitchell pinta con pincel cargado.

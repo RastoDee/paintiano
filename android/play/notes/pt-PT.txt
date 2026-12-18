@@ -1,6 +1,6 @@
 Novidades da 1.6
 • Estúdio: controlos como bolhas por cima da pintura, pintores, paletas e instrumentos em arcos.
 • Vibe: pintores, paletas e instrumentos num cartão. O tom de toda a app está nas Definições.
-• Desliza para cima: pintor dourado com paleta dourada pinta outra variante, uma fusão afixada o tipo seguinte. O Mosaico pode entrar numa fusão.
+• Deslizar: à esquerda muda só a forma, para cima as cores. Com paleta dourada, para cima dá outra variante ao pintor dourado e o tipo seguinte a uma fusão afixada.
 • O que o Paintiano sabe fazer: pequenas apresentações no menu.
-• Um visual mais sóbrio, e Mitchell pinta com pincel carregado na Síntese.
+• Visual mais sóbrio; Mitchell pinta com pincel carregado.

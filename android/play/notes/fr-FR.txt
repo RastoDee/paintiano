@@ -1,6 +1,6 @@
 Nouveautés de la 1.6
-• Studio : les commandes en bulles sur le tableau, peintres, palettes et instruments sur des arcs.
+• Studio : commandes en bulles sur le tableau, peintres, palettes et instruments en arcs.
 • Vibe : peintres, palettes et instruments sur une carte. La tonalité de l’app est dans les Réglages.
-• Glisse vers le haut : peintre doré et palette dorée donnent une autre variante, une fusion épinglée le type suivant. La Mosaïque peut rejoindre une fusion.
+• Glisser : à gauche, seule la forme change ; en haut, les couleurs. Avec une palette dorée, le haut donne une variante au peintre doré, le type suivant à une fusion épinglée.
 • Ce que Paintiano sait faire : aperçus dans le menu.
 • Un look sobre, et Mitchell peint au pinceau chargé.
