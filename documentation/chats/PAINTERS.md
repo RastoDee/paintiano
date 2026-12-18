@@ -229,3 +229,10 @@ See "State today".
 - Blue Poles and Convergence throw the piece's colours a little quieter (`_pkMute`): the pure enamel read as neon.
 - The owner on the first sheet: "all of one kind" — seven of twelve were dense webs of 1947–50. Rule for every painter: the ten must differ from each other at first sight, so take them from different years and techniques of the painter, not ten takes on his best-known one.
 - Stay true to the build of the original: Summertime was shown in three rows to fill a tall canvas, he asked "did he really paint it in rows?" — he did not (one long band), and as one band it is too thin on a tall canvas, so it is out. Also out: Out of the Web, and a try at the late colour planes (Easter and the Totem) that did not read as Pollock.
+
+## Bloom (the Sam Francis engine): ten pictures (18 Dec 2026)
+
+- Slots 0–7 as they were (What he heard, Cells, Blue Balls, Edge, Big Red, Hanging, Matrix, Mandala); new are 8 the thrown canvas of the 1980s (small splashes all over, each in the tone of its note) and 9 the cascade (1958: the colour falls aslant, the corners stay white) — `_frnNew` kinds 2 and 3.
+- Blue Balls stay blue ("they are blue balls"), but which blue is the tone's (`_frBlueOf`: toward turquoise or violet, cobalt or ultramarine), with a few small spots in the piece's own colour.
+- His bright colours stay: the owner — "if he painted neon, leave it". Quieten a colour only where the painter himself did not use it. Only the lime green was drawn a touch toward viridian.
+- Left out: a field with black cells (one more cloud, like slots 0 and 4) and a zigzag trail — the owner asked "is that pure Francis?" and it was not: his bands of the 1980s cross and knot, the tidy zigzag was ours. Say for every new candidate what is the painter's own build and what is our adaptation, before he has to ask.
