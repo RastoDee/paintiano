@@ -12586,13 +12586,103 @@ function monetPhasePont(ctx,CW,CH,chords,lim,gc,ss,mode){
 // tonal centre (_hokusaiInk). Every variant is a print from the Thirty-six Views
 // or the flower-and-bird series, painted by _wvPaint below and read from the
 // music: the print is composed once from the whole piece and grows with it.
+// ═══════════════════════════════════════════════════════════════════════════
+// HOKUSAI, the Paintiano set (18 Dec 2026, the quality round) — the print as a print: washi with its fibres, the grain of the
+// block in the flat colours, bokashi wiped smooth (_wvWood), and five more prints from his own subjects, not copies:
+// 0 Fuji through the cooper's barrel · 1 Fuji behind the bamboo · 2 Cranes on a snowy pine · 3 Large flowers and a butterfly ·
+// 4 Fuji and its reflection in the lake. In each the piece changes the build as well as the inks, and a second ink (the
+// piece's second tone) joins his one.
+// ═══════════════════════════════════════════════════════════════════════════
+function _wvWood(ctx,W,H,ss){ if(_noBg) return; const R=_pmR((ss^0x51f3)>>>0), D=Math.min(W,H); ctx.save();
+  // the grain of the cherry block: long fine lines that wander, printed a little darker
+  ctx.globalCompositeOperation='multiply'; ctx.lineWidth=Math.max(0.6,D*0.0012); for(let k=0;k<70;k++){ const y=H*R(), ph=R()*7, am=D*(0.004+0.012*R()); ctx.strokeStyle=`rgba(96,78,60,${0.05+0.07*R()})`; ctx.beginPath(); for(let x=-10;x<=W+10;x+=W/24){ const yy=y+Math.sin(x/W*(2+3*R())+ph)*am; x<0?ctx.moveTo(x,yy):ctx.lineTo(x,yy); } ctx.stroke(); }
+  // the fibres of the paper
+  ctx.globalCompositeOperation='source-over'; for(let k=0;k<160;k++){ const x=W*R(), y=H*R(), a=R()*6.28, l=D*(0.01+0.03*R()); ctx.strokeStyle=R()<0.6?`rgba(250,244,226,${0.1+0.12*R()})`:`rgba(70,56,44,${0.05+0.06*R()})`; ctx.lineWidth=Math.max(0.5,D*0.001); ctx.beginPath(); ctx.moveTo(x,y); ctx.quadraticCurveTo(x+Math.cos(a)*l*0.5+(R()-0.5)*l*0.4,y+Math.sin(a)*l*0.5+(R()-0.5)*l*0.4,x+Math.cos(a)*l,y+Math.sin(a)*l); ctx.stroke(); }
+  ctx.restore(); _pmMottle(ctx,0,0,W,H,0.2,ss+71,12); _pmGrain(ctx,0,0,W,H,0.13,ss+72); }
+function _wvnNew(kind,ctx,CW,CH,chords,lim,gc,ss,mode){
+  const S=_wvSetup(chords,lim,gc,mode); const {css,mix,paper,D,M,L,Acc,sumi,r,win}=S; const rnd=_seedRnd(83001+kind*19,ss,0,0); rnd(); const W=CW,H=CH, Dm=Math.min(W,H), A=S.A, cn=S.cn, N=Math.max(1,Math.min(cn,lim));
+  const X=_wvHear(S), c=S.climax(), lw=Math.max(1,Dm*0.003);
+  // the second ink: the piece's second tone, as a soft sky colour and as a deep one
+  let p2=(A.tonic+7)%12, b2=-1; for(let p=0;p<12;p++) if(p!==A.tonic && A.pcW[p]>b2){ b2=A.pcW[p]; p2=p; }
+  const ink2=(sat,val)=>{ if(S.bw){ const v=255*val; return [v,v,v]; } const q=gc(60+p2,100), hs=_lcHsv(q); return _lcFromH(hs[0],Math.min(hs[1],sat),val); };
+  const sky2=ink2(0.3,0.86), deep2=ink2(0.5,0.5), voice=(i)=>S.bw?mix(D,paper,0.4):S.I.voice(i), white=[246,242,230];
+  ctx.fillStyle=css(paper); ctx.fillRect(0,0,W,H); ctx.lineCap='round'; ctx.lineJoin='round';
+  const fuji=(sx,sy,wd,by,body,snowD)=>{ const x0=sx-wd*0.5, x1=sx+wd*0.56; ctx.save(); _wv2FujiPath(ctx,sx,sy,x0,by,x1,by,false); ctx.closePath(); ctx.fillStyle=css(body); ctx.fill(); ctx.clip(); _wvBok(ctx,S,x0,sy,x1-x0,by-sy,mix(body,sumi,0.18),mix(body,paper,0.5),6); ctx.restore(); _wv2Snow(ctx,sx,sy,x0,by,x1,by,snowD,7,rnd,css(white)); };
+  if(kind===0){ // ── FUJI THROUGH THE COOPER'S BARREL: the great hoop of an unfinished tub on the rice fields, and far inside it, the mountain
+    const hz=H*(0.62+0.1*S.regAll); _wvBok(ctx,S,0,0,W,hz,mix(sky2,deep2,0.35),paper,8);
+    // the fields: a row for every passage, in its own ink, running away to the horizon
+    const G=S.groups(Math.round(6+6*X.pace)); G.forEach((g,k)=>{ if(g.t0>r) return; const y0=hz+(H-hz)*Math.pow(k/G.length,1.5), y1=hz+(H-hz)*Math.pow((k+1)/G.length,1.5); ctx.fillStyle=css(mix(mix(voice(g.a),k%2?L:M,0.55),paper,0.3-0.15*g.v)); ctx.fillRect(0,y0,W*win(r,g.t0,g.t1),y1-y0+1); ctx.strokeStyle=css(sumi,0.35); ctx.lineWidth=lw; ctx.beginPath(); ctx.moveTo(0,y0); ctx.lineTo(W*win(r,g.t0,g.t1),y0); ctx.stroke(); });
+    const cx=W*(0.3+0.4*(X.trend>0.5?0.75:0.25))+(rnd()-0.5)*W*0.08, R0=Dm*(0.36+0.1*X.loud), cy=Math.min(H-R0*0.75,hz+R0*0.15), th=R0*0.2;
+    // inside the hoop: the far mountain, small, as high as the piece sings
+    ctx.save(); ctx.beginPath(); ctx.arc(cx,cy,R0-th,0,6.2832); ctx.clip(); if(r>c.t0*0.6){ fuji(cx+R0*0.15*(rnd()-0.5),hz-R0*(0.25+0.3*S.regAll),R0*0.9,hz,S.bw?mix(D,paper,0.3):mix(M,deep2,0.4),R0*0.12); } ctx.restore();
+    // the hoop: staves on end, the bamboo bands, drawn round as the piece plays
+    const a1=-Math.PI/2+6.2832*win(r,0,0.85), nSt=Math.round(26+10*X.pace); for(let k=0;k<nSt;k++){ const a=-Math.PI/2+6.2832*k/nSt, b=-Math.PI/2+6.2832*(k+1)/nSt; if(b>a1) break; ctx.beginPath(); ctx.arc(cx,cy,R0,a,b); ctx.arc(cx,cy,R0-th,b,a,true); ctx.closePath(); ctx.fillStyle=css(mix(k%2?L:mix(L,paper,0.35),Acc,0.12)); ctx.fill(); ctx.strokeStyle=css(sumi,0.7); ctx.lineWidth=lw; ctx.stroke(); }
+    ctx.strokeStyle=css(D); ctx.lineWidth=th*0.13; for(const f of [0.25,0.75]){ ctx.beginPath(); ctx.arc(cx,cy,R0-th*f,-Math.PI/2,a1); ctx.stroke(); }
+  }
+  else if(kind===1){ // ── FUJI BEHIND THE BAMBOO: a stalk for every passage, a joint for every chord, leaves at the accents; the mountain pale behind
+    _wvBok(ctx,S,0,0,W,H,mix(sky2,paper,0.2),mix(paper,sky2,0.5),8);
+    if(r>0.15) fuji(W*(0.35+0.3*X.trend),H*(0.3+0.2*(1-S.regAll)),W*1.3,H*1.02,S.bw?mix(L,paper,0.5):mix(mix(L,sky2,0.5),paper,0.35),H*0.07);
+    const G=S.groups(Math.round(5+8*X.pace)); G.forEach((g,k)=>{ if(g.t0>r) return; const rr=_seedRnd(83100+k,ss,0,0); rr(); const x=W*(0.06+0.88*((k*0.618+rr()*0.25)%1)), wd=Dm*(0.018+0.04*g.vmax), lean=(rr()-0.5)*W*0.12, top=H*(0.02+0.25*(1-g.reg)), grow=win(r,g.t0,g.t1);
+      const col=k%3===0?D:(k%3===1?M:mix(M,deep2,0.5)); const n=Math.max(3,Math.min(9,g.n)); let y=H*1.02; const seg=(H*1.02-top)/n;
+      for(let q=0;q<Math.ceil(n*grow);q++){ const y1=y-seg, xa=x+lean*(1-(y-top)/(H-top)), xb=x+lean*(1-(y1-top)/(H-top)); ctx.fillStyle=css(mix(col,paper,0.08*(q%2))); ctx.beginPath(); ctx.moveTo(xa-wd/2,y); ctx.lineTo(xb-wd/2*0.94,y1+wd*0.1); ctx.lineTo(xb+wd/2*0.94,y1+wd*0.1); ctx.lineTo(xa+wd/2,y); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle=css(mix(col,paper,0.45)); ctx.lineWidth=Math.max(1,wd*0.12); ctx.beginPath(); ctx.moveTo(xa-wd*0.2,y-seg*0.1); ctx.lineTo(xb-wd*0.2,y1+seg*0.15); ctx.stroke();
+        // leaves where the passage has its accents
+        const i=g.a+Math.floor(q*(g.b-g.a)/n), e=A.ev[i]; if(e&&e.v>=A.vHi*0.96&&q>1){ const lc=voice(i); for(let z=0;z<3;z++){ const an=(rr()<0.5?Math.PI:0)+(rr()-0.5)*1.1+0.5, ll=Dm*(0.07+0.05*rr()); ctx.fillStyle=css(mix(lc,D,0.5)); ctx.beginPath(); ctx.moveTo(xb,y1); ctx.quadraticCurveTo(xb+Math.cos(an)*ll*0.5-Math.sin(an)*ll*0.14,y1+Math.sin(an)*ll*0.5+Math.cos(an)*ll*0.14,xb+Math.cos(an)*ll,y1+Math.sin(an)*ll); ctx.quadraticCurveTo(xb+Math.cos(an)*ll*0.5+Math.sin(an)*ll*0.14,y1+Math.sin(an)*ll*0.5-Math.cos(an)*ll*0.14,xb,y1); ctx.fill(); } }
+        y=y1; } });
+  }
+  else if(kind===2){ // ── CRANES ON A SNOWY PINE: the bough is the melody, the snow lies on it, a crane for every great passage, the flakes are the chords
+    _wvBok(ctx,S,0,0,W,H,S.bw?mix(D,paper,0.2):mix(D,deep2,0.35),S.bw?mix(D,paper,0.55):mix(M,sky2,0.5),9);
+    const n=14, ct=S.contour(0,cn,n), flip=X.trend<0.5, P=ct.map((v,i)=>[W*(flip?1.05-1.1*i/(n-1):-0.05+1.1*i/(n-1)), H*(0.78-0.3*i/(n-1))-(v-0.5)*H*0.16]); const upto=Math.max(2,Math.ceil(n*win(r,0,0.8))), Q=P.slice(0,upto);
+    ctx.strokeStyle=css(mix(sumi,D,0.3)); ctx.lineWidth=Dm*0.05; _wvPath(ctx,Q,false); ctx.stroke();
+    // needles: fans of dark strokes under the bough, and the snow in pads on top of it
+    Q.forEach((p,i)=>{ if(!(i%2)) return; ctx.strokeStyle=css(S.bw?sumi:mix(D,[30,70,50],0.5)); ctx.lineWidth=lw*1.2; for(let z=0;z<11;z++){ const an=0.3+2.5*z/10; ctx.beginPath(); ctx.moveTo(p[0],p[1]+Dm*0.02); ctx.lineTo(p[0]+Math.cos(an)*Dm*0.09,p[1]+Dm*0.02+Math.sin(an)*Dm*0.07); ctx.stroke(); } });
+    Q.forEach((p,i)=>{ ctx.fillStyle=css(white); ctx.beginPath(); ctx.ellipse(p[0],p[1]-Dm*0.03,Dm*(0.06+0.02*(i%3)),Dm*0.024,0,0,6.2832); ctx.fill(); });
+    const G=S.groups(Math.round(2+3*X.pace)); G.forEach((g,k)=>{ if(g.t>r) return; const u=(k+0.5)/G.length, f=u*(n-1), i=Math.min(n-2,Math.floor(f)), bx=P[i][0]+(P[i+1][0]-P[i][0])*(f-i), by=P[i][1]+(P[i+1][1]-P[i][1])*(f-i)-Dm*0.05, s=Dm*(0.13+0.08*g.vmax), dir=(k%2?1:-1);
+      // legs, body, tail, neck, crown, beak
+      ctx.strokeStyle=css(sumi); ctx.lineWidth=lw*1.4; for(const d of [-0.12,0.1]){ ctx.beginPath(); ctx.moveTo(bx+s*d,by-s*0.5); ctx.lineTo(bx+s*d*1.2,by); ctx.stroke(); }
+      ctx.fillStyle=css(white); ctx.beginPath(); ctx.ellipse(bx,by-s*0.75,s*0.5,s*0.3,-0.25*dir,0,6.2832); ctx.fill(); ctx.fillStyle=css(sumi); ctx.beginPath(); ctx.ellipse(bx-dir*s*0.42,by-s*0.62,s*0.26,s*0.13,0.5*dir,0,6.2832); ctx.fill();
+      const hx=bx+dir*s*(0.5+0.25*g.reg), hy=by-s*(1.5+0.4*g.reg); ctx.strokeStyle=css(white); ctx.lineWidth=s*0.11; ctx.beginPath(); ctx.moveTo(bx+dir*s*0.38,by-s*0.9); ctx.quadraticCurveTo(bx+dir*s*0.75,by-s*1.25,hx,hy); ctx.stroke(); ctx.strokeStyle=css(sumi); ctx.lineWidth=s*0.07; ctx.beginPath(); ctx.moveTo(bx+dir*s*0.62,by-s*1.2); ctx.quadraticCurveTo(bx+dir*s*0.72,by-s*1.3,hx,hy); ctx.stroke();
+      ctx.fillStyle=css(S.bw?sumi:mix(Acc,[200,40,40],0.6)); ctx.beginPath(); ctx.arc(hx,hy-s*0.03,s*0.06,0,6.2832); ctx.fill(); ctx.strokeStyle=css(mix(L,paper,0.3)); ctx.lineWidth=s*0.04; ctx.beginPath(); ctx.moveTo(hx,hy); ctx.lineTo(hx+dir*s*0.28,hy+s*0.06); ctx.stroke(); });
+    const nF=Math.min(cn,220); for(let k=0;k<nF;k++){ const i=Math.floor(k*cn/nF); if(i>=N) break; const e=A.ev[i]; if(!e) continue; ctx.fillStyle=css(mix(white,voice(i),0.25),0.9); ctx.beginPath(); ctx.arc(W*rnd(),H*(1-A.reg(e.top))*0.9+H*0.1*rnd(),Dm*(0.004+0.007*e.v),0,6.2832); ctx.fill(); }
+  }
+  else if(kind===3){ // ── LARGE FLOWERS AND A BUTTERFLY: on a flat ground of the second ink, a bloom for every passage, a petal for every chord in its own ink
+    ctx.fillStyle=css(S.bw?mix(paper,D,0.12):mix(sky2,paper,0.25)); ctx.fillRect(0,0,W,H);
+    const G=S.groups(Math.round(3+3*X.pace+2*X.leaps)), pos=[]; const wind=(X.trend-0.5)*1.2;
+    G.forEach((g,k)=>{ const rr=_seedRnd(83300+k,ss,0,0); rr(); const R0=Dm*(0.15+0.1*g.vmax); let bx=0,by=0,bd=-1e9; for(let t=0;t<40;t++){ const x=W*(0.15+0.7*rr()), y=H*(0.1+0.65*rr()); let d=1e9; for(const q of pos) d=Math.min(d,Math.hypot(q[0]-x,q[1]-y)-(q[2]+R0)*0.9); if(d>bd){ bd=d; bx=x; by=y; } if(d>0) break; } pos.push([bx,by,R0]); if(g.t0>r) return;
+      // the stem and two leaves, bent by the wind
+      const fx=bx-wind*H*0.2, fy=H*1.03; ctx.strokeStyle=css(mix(D,sumi,0.3)); ctx.lineWidth=Dm*0.012; ctx.beginPath(); ctx.moveTo(fx,fy); ctx.quadraticCurveTo(bx-wind*H*0.05,(by+fy)/2,bx,by); ctx.stroke();
+      for(const sd of [-1,1]){ const lx=bx-wind*H*0.06, ly=by+(fy-by)*(0.4+0.15*sd), ll=R0*1.1; ctx.fillStyle=css(sd<0?D:mix(D,M,0.5)); ctx.beginPath(); ctx.moveTo(lx,ly); ctx.quadraticCurveTo(lx+sd*ll*0.5,ly-ll*0.55,lx+sd*ll,ly-ll*0.1); ctx.quadraticCurveTo(lx+sd*ll*0.5,ly+ll*0.2,lx,ly); ctx.fill(); }
+      // the petals: rings from the outside in, one petal a chord
+      const n=Math.max(8,Math.min(22,g.n)), grow=win(r,g.t0,g.t1); for(let q=0;q<Math.ceil(n*grow);q++){ const i=g.a+Math.floor(q*(g.b-g.a)/n), ring=q<n*0.5?0:(q<n*0.82?1:2), per=ring===0?n*0.5:ring===1?n*0.32:n*0.18, an=q/per*6.2832+ring*0.5+rr(), pr=R0*(ring===0?1:ring===1?0.68:0.38), pc=mix(mix(voice(g.a+((g.b-g.a)>>1)),voice(i),0.3),paper,0.06+0.2*ring);
+        ctx.save(); ctx.translate(bx,by); ctx.rotate(an); ctx.beginPath(); ctx.moveTo(0,0); ctx.bezierCurveTo(pr*0.35,-pr*0.42,pr*0.95,-pr*0.4,pr,0); ctx.bezierCurveTo(pr*0.95,pr*0.4,pr*0.35,pr*0.42,0,0); ctx.fillStyle=css(pc); ctx.fill(); ctx.strokeStyle=css(mix(pc,sumi,0.45),0.7); ctx.lineWidth=lw; ctx.stroke(); ctx.restore(); }
+      if(grow>0.9){ ctx.fillStyle=css(mix(Acc,[230,190,70],0.5)); ctx.beginPath(); ctx.arc(bx,by,R0*0.1,0,6.2832); ctx.fill(); } });
+    // the butterfly comes at the climax
+    if(r>=c.t){ const bx=W*(0.2+0.6*rnd()), by=H*(0.08+0.2*rnd()), s=Dm*0.07; ctx.save(); ctx.translate(bx,by); ctx.rotate(-0.5+wind); for(const sd of [-1,1]){ ctx.fillStyle=css(sd<0?white:mix(white,Acc,0.35)); ctx.beginPath(); ctx.ellipse(sd*s*0.55,-s*0.25,s*0.6,s*0.42,sd*0.5,0,6.2832); ctx.fill(); ctx.strokeStyle=css(sumi); ctx.lineWidth=lw; ctx.stroke(); ctx.beginPath(); ctx.ellipse(sd*s*0.4,s*0.3,s*0.36,s*0.28,-sd*0.4,0,6.2832); ctx.fill(); ctx.stroke(); } ctx.fillStyle=css(sumi); ctx.beginPath(); ctx.ellipse(0,0,s*0.07,s*0.42,0,0,6.2832); ctx.fill(); ctx.restore(); }
+  }
+  else { // ── FUJI AND ITS REFLECTION IN THE LAKE: the mountain of the piece above, and in the still water another one, with snow; the shore's hills are the passages
+    const hz=H*(0.44+0.1*(1-S.regAll)); _wvBok(ctx,S,0,0,W,hz,mix(sky2,deep2,0.3),paper,8); _wvBok(ctx,S,0,hz,W,H-hz,mix(L,sky2,0.5),mix(M,deep2,0.4),8);
+    const sx=W*(0.3+0.4*X.trend), sy=hz-H*(0.2+0.14*X.loud), body=S.bw?mix(D,paper,0.25):mix(M,Acc,0.35);
+    if(r>0.1) fuji(sx,hz-(hz-sy)*win(r,0.1,0.5),W*1.1,hz,body,0);
+    // the reflection, upside down, moved aside and wearing snow, as in his print
+    if(r>0.45){ ctx.save(); ctx.beginPath(); ctx.rect(0,hz,W,H-hz); ctx.clip(); ctx.translate(0,hz*2); ctx.scale(1,-1); ctx.globalAlpha=0.85*win(r,0.45,0.75); fuji(sx-W*0.12,sy+H*0.02,W*1.0,hz,mix(body,D,0.35),H*0.06); ctx.restore(); }
+    // the far shore: low wooded hills, a hump for every passage, in the inks of its chords
+    const G=S.groups(Math.round(7+7*X.pace)); G.forEach((g,k)=>{ if(g.t0>r) return; const x=W*(k+0.5)/G.length, wd=W/G.length*(1.2+0.8*g.v), hh=H*(0.02+0.05*g.reg)*win(r,g.t0,g.t1); ctx.fillStyle=css(mix(voice(g.a),D,0.55)); ctx.beginPath(); ctx.ellipse(x,hz,wd,hh,0,Math.PI,0); ctx.fill(); });
+    ctx.strokeStyle=css(sumi,0.5); ctx.lineWidth=lw; ctx.beginPath(); ctx.moveTo(0,hz); ctx.lineTo(W,hz); ctx.stroke();
+    // ripples: a short white line for every chord, and the boat at the climax
+    const nR=Math.min(cn,150); for(let k=0;k<nR;k++){ const i=Math.floor(k*cn/nR); if(i>=N) break; const e=A.ev[i]; if(!e) continue; const y=hz+(H-hz)*(0.08+0.9*rnd()), x=W*rnd(), l=W*(0.03+0.07*e.v); ctx.strokeStyle=css(white,0.5); ctx.lineWidth=lw; ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x+l,y); ctx.stroke(); }
+    if(r>=c.t) _wv2Boat(ctx,W*(0.2+0.6*rnd()),hz+(H-hz)*0.45,Dm*0.16,0,css(sumi),2);
+  }
+  _setCurE(0.5);
+}
 function drawHokusaiOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
   if(!lim || !chords || !chords.length) return;
   const ss = sessionSeed | 0;
+  const _hq=(typeof location!=='undefined')?new URLSearchParams(location.search):null; if(_hq&&_hq.get('hn')!=null){ _wvnNew(+_hq.get('hn'),ctx,CW,CH,chords,lim,gc,ss,mode); _wvWood(ctx,CW,CH,ss); return; }
   const _pn = _capN(8);
   const _fpick = ((phaseIndex|0) % _pn + _pn) % _pn;
   // VARIANT: 0 What he heard (_wvListen) · 1 The Great Wave · 2 Red Fuji · 3 Thunderstorm beneath the Summit · 4 Kirifuri Waterfall · 5 The Bridge in the Rain · 6 Carp · 7 Weeping Cherry. Free: 0 and 1.
   _wvPaint([8,0,1,2,9,10,11,7][_fpick], ctx, CW, CH, chords, lim, gc, ss, mode);   // _wvPaint keeps its own print numbers (Kajikazawa 3, the Masculine Wave 4, Poppies 5 and Ejiri 6 retired; 9–11 the new prints)
+  if(_hq&&_hq.get('hm')==='1') _wvWood(ctx,CW,CH,ss);
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -12613,7 +12703,7 @@ function _wvSetup(chords,lim,gc,mode){ const I=_hokusaiInk(chords,lim,gc); const
   const contour=(a,b,n)=>{ const out=[]; const w=Math.max(1,Math.round((b-a)/n)); for(let i=0;i<n;i++){ const c=a+(b-a)*i/Math.max(1,n-1); let s=0,k=0; for(let j=Math.max(0,Math.round(c-w));j<=Math.min(cn-1,Math.round(c+w));j++){ const e=A.ev[j]; if(e){ s+=e.top; k++; } } out.push(k?A.reg(s/k):0.5); } return out; };
   return {I,A,cn,r,bw,mix,css,paper,D:I.D,M:I.M,L:I.L,Acc:I.A,sumi:I.sumi,groups,climax,regAll,density,energy:I.energy,dyn:A.ch?A.ch.dynRange:0.5,accents,contour,win:_hkWin,chords}; }
 // bokashi: a stepped gradient of flat bands (a woodblock has no gradients), c0 at y → c1 at y+h
-function _wvBok(ctx,S,x,y,w,h,c0,c1,n){ for(let i=0;i<n;i++){ ctx.fillStyle=S.css(S.mix(c0,c1,i/(n-1))); ctx.fillRect(x,y+h*i/n,w,h/n+1); } }
+function _wvBok(ctx,S,x,y,w,h,c0,c1,n){ if(typeof location!=='undefined'&&/[?&]h[nm]=/.test(location.search)){ const g=ctx.createLinearGradient(0,y,0,y+h); g.addColorStop(0,S.css(c0)); g.addColorStop(1,S.css(c1)); ctx.fillStyle=g; ctx.fillRect(x,y,w,h+1); return; } for(let i=0;i<n;i++){ ctx.fillStyle=S.css(S.mix(c0,c1,i/(n-1))); ctx.fillRect(x,y+h*i/n,w,h/n+1); } }
 // a smooth path through points (Catmull-Rom as beziers); close=true closes it
 function _wvPath(ctx,P,close){ ctx.beginPath(); ctx.moveTo(P[0][0],P[0][1]); for(let i=0;i<P.length-1;i++){ const p0=P[i-1]||P[i], p1=P[i], p2=P[i+1], p3=P[i+2]||p2; ctx.bezierCurveTo(p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6,p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6,p2[0],p2[1]); } if(close) ctx.closePath(); }
 // a foam claw hanging from the lip at p, pointing along (dx,dy), length len
