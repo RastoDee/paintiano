@@ -5369,7 +5369,6 @@ function _mdnNew(ctx,CW,CH,chords,lim,gc,ss,mode,kind){
 function drawMondrianOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
   if(!lim||!chords||!chords.length) return;
   const ss=sessionSeed|0;
-  if(typeof location!=='undefined'){ const m=/[?&]kn=(\d)/.exec(location.search); if(m) return _mdnNew(ctx,CW,CH,chords,lim,gc,ss,mode,+m[1]); }   /*KNHOOK*/
   const cn=chords.length;
   const isBW=mode==='bw';
   const cream=isBW?'#ece9e2':'#f4f1e8';
@@ -5424,9 +5423,11 @@ function drawMondrianOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, ph
   //  G = Composition in Colour A, 1917 (floating planes in his four colours of that year, short black bars; the Tree retired, code kept)
   //  H = Pier & Ocean (scattered plus/minus marks forming a mesh)
   // VARIANT: 0 What he heard (his late line rhythm, Place de la Concorde / Trafalgar Square; the old grid _mdListen retired, code kept) · 1 Victory Boogie Woogie · 2 Composition with Red, Yellow and Blue · 3 New York City · 4 Broadway Boogie Woogie · 5 Lozenge · 6 Composition in Colour A (1917) · 7 Checkerboard 1919 (the Boogie-Woogie tracks, the old sparse grid, Pier & Ocean and the Gray Tree retired, approved). Free: 0 and 1.
-  const PHASES = ['L','A','K','D','E','F','G','H'];
-  const _mpn = _capN(8);
+  // TEN (18 Dec 2026, the owner's order — the three pale ones apart from each other): 0 What he heard · 1 Victory Boogie Woogie · 2 Composition with Red, Yellow and Blue · 3 Composition in Colour A (1917) · 4 New York City · 5 Broadway Boogie Woogie · 6 Composition in Oval (1914) · 7 Lozenge · 8 Tableau I (1921) · 9 Checkerboard (1919)
+  const PHASES = ['L','A','K','G','D','E','O','F','T','H'];
+  const _mpn = _capN(10);
   const phase = PHASES[((phaseIndex|0)%_mpn+_mpn)%_mpn];
+  if(phase==='O'||phase==='T'){ _mdnNew(ctx,CW,CH,chords,lim,gc,ss,mode,phase==='O'?0:1); return; }
   if(phase==='L'){ mondrianPhaseConcorde(ctx,CW,CH,chords,lim,gc,ss,mode); return; }   // What he heard: the rhythm of his late lines (the old listening grid _mdListen retired, code kept)
   if(phase==='K'){ mondrianPhaseClassic(ctx,CW,CH,chords,lim,gc,ss,mode); return; }
   if(phase==='H'){ mondrianPhaseCheckerboard(ctx,CW,CH,chords,lim,gc,ss,mode); return; }
@@ -21094,10 +21095,12 @@ const ARTIST_VARIANTS = {
     {ground:'#f6f3ec',mark:{gridline:.75,rect:.25},size:[.03,.1],layout:{grid:1},density:.4,outline:0,lines:0,tone:'primary'},   // What he heard: his late lines gathering at the edges, short colour between them (Place de la Concorde)
     {ground:'#f4f1e8',mark:{rect:.7,gridrect:.3},size:[.04,.12],layout:{grid:1},density:.6,lines:0,tone:'primary'},   // Victory Boogie Woogie
     {ground:'#f6f3ec',mark:{gridrect:1},size:[.15,.5],layout:{grid:1},density:.2,tone:'primary'},   // Composition with Red, Yellow and Blue
+    {ground:'#f1eee6',mark:{rect:1},size:[.05,.1],layout:{scatter:1},density:.35,outline:0,lines:0,tone:'primary'},   // Composition in Colour A (1917; the Gray Tree retired)
     {ground:'#f8f8f4',mark:{gridline:1},size:[.1,.3],layout:{grid:1},density:.2,outline:0,lines:0,tone:'primary'},   // New York City: lines of colour
     {ground:'#f2efe6',mark:{gridline:.7,rect:.3},size:[.02,.05],layout:{grid:1},density:1,outline:0,lines:0,tone:'gold'},   // Broadway Boogie Woogie
+    {ground:'#d4ccbc',mark:{gridline:.6,rect:.4},size:[.04,.09],layout:{radial:.6,grid:.4},density:.6,outline:0,tone:'primary'},   // Composition in Oval (1914): a scaffold of short black lines thinning to the rim, faded planes of his three colours
     {ground:'#e6e2da',mark:{gridrect:1},size:[.15,.45],layout:{diagonal:1},density:.2,tone:'primary'},   // Lozenge (his, on a light wall)
-    {ground:'#f1eee6',mark:{rect:1},size:[.05,.1],layout:{scatter:1},density:.35,outline:0,lines:0,tone:'primary'},   // Composition in Colour A (1917; the Gray Tree retired)
+    {ground:'#f2efe6',mark:{gridrect:1},size:[.12,.4],layout:{grid:1},density:.45,tone:'primary'},   // Tableau I (1921): heavy lines that stop short of the edge, primaries beside grey and blue-grey planes
     {ground:'#e4dfd2',mark:{checker:.7,rect:.3},size:[.06,.08],layout:{grid:1},density:1,tone:'primary'},   // Checkerboard (1919, his light or dark board)
   ],
   bauhaus: [
@@ -21266,7 +21269,7 @@ const ARTIST_VARIANTS = {
 // the artist's genes for a given variant (phase) — base + that variant's overrides
 // how many variants each engine really has (its own _capN) — the fusion must
 // land on the SAME variant the solo painting is showing for this phaseIndex
-const ARTIST_VARIANT_N = {raffel:7,picasso:10,matisse:10,pollock:10,bloom:10,kusama:10,miro:10,mondrian:8,bauhaus:8,kandinsky:8,gold:7,rothko:10,bulge:8,wave:8,spiral:8,arcs:8,pop:8,mitchell:7,monet:10,hokusai:10,lichtenstein:10,klee:10,delaunay:10,thomas:10,mosaic:1,notes:1};
+const ARTIST_VARIANT_N = {raffel:7,picasso:10,matisse:10,pollock:10,bloom:10,kusama:10,miro:10,mondrian:10,bauhaus:8,kandinsky:8,gold:7,rothko:10,bulge:8,wave:8,spiral:8,arcs:8,pop:8,mitchell:7,monet:10,hokusai:10,lichtenstein:10,klee:10,delaunay:10,thomas:10,mosaic:1,notes:1};
 function _dnaOf(k, ph, rv){ const b=ARTIST_DNA[k]; const V=ARTIST_VARIANTS[k]; if(!b||!V||!V.length) return b; const n=Math.min(V.length, ARTIST_VARIANT_N[k]||V.length); const ix=((ph|0)%n+n)%n, v=V[ix]; const o=Object.assign({}, b, v);
   if((rv|0)>=3){ const p=ARTIST_VARIANTS_R3[k]; if(p && p[ix]) Object.assign(o, p[ix]); }   // rules 3: the genes it lends a crossing now (see RULES 3)
   return o; }
