@@ -10369,6 +10369,100 @@ function lichtensteinMirrors(ctx,CW,CH,chords,lim,gc,ss0,mode){   // Nov 2026: t
 // Phases: 0 mosaic (a page of comic panels) · 1 Perfect and Imperfect Paintings · 2 Mirrors
 // · 3 brushstrokes · 4 Modern Painting with Clef · 5 Landscape. Song character: density → raster tightness, energy → contour
 // weight and shape sizes.
+// ═══════════════════════════════════════════════════════════════════════════
+// LICHTENSTEIN, the Paintiano set (18 Dec 2026, the quality round) — six more pictures in his printing (his flat inks, the black
+// line, the Ben-Day screen), not copies of his canvases: 0 Composition (his late pictures of music: the piece's own melody on a
+// staff that flies as a ribbon) · 1 Landscape in the Chinese style (peaks in graded dots, no outline) · 2 Still life ·
+// 3 Haystacks (two screens of dots, nothing else) · 4 Water lilies with reflections · 5 Magnifying glass (the screen itself).
+// ═══════════════════════════════════════════════════════════════════════════
+function _lcnNew(ctx,CW,CH,chords,lim,gc,ss,mode,kind){
+  const S=_lcSetup(chords,gc,mode), cn=S.cn, isBW=S.isBW, N=Math.max(1,Math.min(cn,lim)), reveal=N/cn, D=Math.min(CW,CH), lw=Math.max(2.5,D*0.01);
+  const A=_kd2Analyze(chords,gc,mode), X=_hear(chords,A), r=_lcR(71000+kind*13,ss); r();
+  const BLK=_lcCss(_LC_BLK), WHT=_lcCss(_LC_WHT), flat=(t)=>_lcFlat(S.col(t)), ev=(i)=>A.ev[Math.max(0,Math.min(cn-1,i|0))]||{top:60,v:0.6,dur:1};
+  const frame=()=>{ ctx.strokeStyle=BLK; ctx.lineWidth=lw*1.6; ctx.strokeRect(lw*0.8,lw*0.8,CW-lw*1.6,CH-lw*1.6); };
+  // the melody's height over a stretch of the piece, smoothed, 0..1
+  const prof=(a,b,M)=>{ const out=[]; for(let i=0;i<=M;i++){ const cc=a+(b-a)*i/M; let s=0,k=0; for(let j=Math.max(a,Math.round(cc-(b-a)/M));j<=Math.min(b-1,Math.round(cc+(b-a)/M));j++){ const e=A.ev[j]; if(e){ s+=e.top; k++; } } out.push(k?A.reg(s/k):0.5); } for(let q=0;q<2;q++) for(let i=1;i<M;i++) out[i]=(out[i-1]+out[i]+out[i+1])/3; const mn=Math.min(...out), mx=Math.max(...out); return out.map(v=>mx>mn+0.02?(v-mn)/(mx-mn):0.5); };
+  ctx.fillStyle=WHT; ctx.fillRect(0,0,CW,CH);
+  if(kind===0){ // ── COMPOSITION: grounds of the piece's passages cut on the slant, and over them the staff as a flying ribbon with the piece's own notes
+    const nP=3+Math.round(X.pace*2), sl=CW*0.35*(r()<0.5?1:-1);
+    for(let k=0;k<nP;k++){ if(reveal<k/nP*0.9) break; const y0=CH*k/nP, y1=CH*(k+1)/nP; _lcPoly(ctx,[[0,y0+sl*0.5],[CW,y0-sl*0.5],[CW,y1-sl*0.5],[0,y1+sl*0.5]]); ctx.fillStyle=_lcCss(S.col((k+0.5)/nP)); ctx.fill(); ctx.strokeStyle=BLK; ctx.lineWidth=lw; ctx.stroke(); }
+    ctx.fillStyle=WHT; ctx.fillRect(0,-CH,CW,CH); 
+    const M=14, P=prof(0,cn,M); for(let q=0;q<3;q++) for(let i=1;i<M;i++) P[i]=(P[i-1]+P[i]+P[i+1])/3; const wd=D*0.24, pt=(u)=>{ const f=u*M, i=Math.min(M-1,Math.floor(f)), t0=f-i, t=t0*t0*(3-2*t0), v=P[i]+(P[i+1]-P[i])*t; const w=v; return [CW*(-0.06+1.12*u), CH*(0.86-0.72*u)+(0.5-w)*CH*0.15]; };
+    const nrm=(u)=>{ const a=pt(Math.max(0,u-0.04)), b=pt(Math.min(1,u+0.04)), ex=b[0]-a[0], ey=b[1]-a[1], l=Math.hypot(ex,ey)||1; return [-ey/l,ex/l]; };
+    const uEnd=reveal, nS=Math.max(4,Math.round(90*uEnd)); const side=(f)=>{ const out=[]; for(let i=0;i<=nS;i++){ const u=uEnd*i/nS, p=pt(u), n=nrm(u); out.push([p[0]+n[0]*wd*f,p[1]+n[1]*wd*f]); } return out; };
+    const up=side(-0.5), dn=side(0.5); ctx.beginPath(); up.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])); for(let i=dn.length-1;i>=0;i--) ctx.lineTo(dn[i][0],dn[i][1]); ctx.closePath(); ctx.fillStyle=WHT; ctx.fill(); ctx.strokeStyle=BLK; ctx.lineWidth=lw*1.3; ctx.lineJoin='round'; ctx.stroke();
+    ctx.lineWidth=lw*0.55; for(let q=0;q<5;q++){ const L=side(-0.3+0.15*q); ctx.beginPath(); L.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])); ctx.stroke(); }
+    // the notes: the melody itself, a head per chord at its own height on the staff, in the ink of its tone; loud ones with a stem
+    const nN=Math.min(cn,30); for(let k=0;k<nN;k++){ const i=Math.floor(k*cn/nN); if(i>=N) break; const u=(k+0.5)/nN, e=ev(i), p=pt(u), n=nrm(u), h=(A.reg(e.top)-0.5)*-0.7, x=p[0]+n[0]*wd*h*-1, y=p[1]+n[1]*wd*h*-1, rr=wd*0.075;
+      ctx.save(); ctx.translate(x,y); ctx.rotate(Math.atan2(n[1],n[0])+1.2); ctx.beginPath(); ctx.ellipse(0,0,rr*1.3,rr,0,0,6.2832); ctx.fillStyle=_lcCss(flat(i/cn)); ctx.fill(); ctx.strokeStyle=BLK; ctx.lineWidth=lw*0.7; ctx.stroke(); ctx.restore();
+      if(e.v>A.vHi*0.92){ ctx.strokeStyle=BLK; ctx.lineWidth=lw*0.8; ctx.beginPath(); ctx.moveTo(x+rr*1.1,y); ctx.lineTo(x+rr*1.1-n[0]*wd*0.42,y-Math.abs(n[1])*wd*0.42); ctx.stroke(); } }
+    frame();
+  }
+  else if(kind===1){ // ── LANDSCAPE IN THE CHINESE STYLE: peaks of graded dots rising out of the mist, no line round them; the melody is their skyline
+    const sky=S.col(0.5); ctx.save(); _lcBenday(ctx,0,0,CW,CH,D*0.02,sky,(x,y)=>_lcClamp(0.5-0.5*y/(CH*0.7),0,0.5)); ctx.restore();
+    const nL=4; for(let k=0;k<nL;k++){ const a=Math.floor(k*cn/nL), b=Math.floor((k+1)*cn/nL); if(a>=N) break; const M=28, p=prof(a,Math.max(a+2,b),M), base=CH*(0.42+0.17*k), amp=CH*(0.34-0.05*k), col=S.col((a+b)/2/cn), grow=Math.min(1,(N-a)/Math.max(1,b-a));
+      const yAt=(x)=>{ const f=x/CW*M, i=Math.max(0,Math.min(M-1,Math.floor(f))), t=f-i, v=p[i]+(p[i+1]-p[i])*t; return base-amp*Math.pow(v,1.6)*(0.55+0.45*Math.sin(x/CW*3.1+k*1.7)**2); };
+      ctx.save(); ctx.beginPath(); ctx.moveTo(0,CH); for(let x=0;x<=CW*grow;x+=CW/90) ctx.lineTo(x,yAt(x)); ctx.lineTo(CW*grow,CH); ctx.closePath(); ctx.fillStyle=WHT; ctx.fill(); ctx.clip();
+      _lcBenday(ctx,0,base-amp,CW,CH-(base-amp),D*(0.017+0.003*k),col,(x,y)=>{ const d=(y-yAt(x))/(CH*0.2); return _lcClamp(1-d,0.08,1)*(0.55+0.45*k/nL); }); ctx.restore(); }
+    // the small flat things he set in them: the sun, a boat on the mist
+    if(reveal>0.3){ ctx.fillStyle=_lcCss(flat(0.3)); ctx.beginPath(); ctx.arc(CW*(0.2+0.6*r()),CH*0.12,D*0.06,0,6.2832); ctx.fill(); }
+    if(reveal>0.7){ const bx=CW*(0.25+0.5*r()), by=CH*0.9; ctx.fillStyle=BLK; ctx.beginPath(); ctx.moveTo(bx-D*0.05,by); ctx.quadraticCurveTo(bx,by+D*0.025,bx+D*0.05,by); ctx.closePath(); ctx.fill(); ctx.fillRect(bx-D*0.002,by-D*0.045,D*0.004,D*0.045); }
+    frame();
+  }
+  else if(kind===2){ // ── STILL LIFE: a bowl on a striped cloth before a dotted wall; the fruit are the passages, one after another, each in the ink of its tone
+    // the piece's own colours: its largest family of tones is the wall, the family farthest from it the cloth, the rest the fruit
+    const fam=Array.from({length:12},()=>[0,0,0,0,[]]); for(let k=0;k<Math.min(cn,120);k++){ const c=_picChord(chords,Math.floor(k*cn/Math.min(cn,120)),gc,isBW).rgb, hs=_lcHsv(c), q=fam[Math.floor(((hs[0]%360)+360)%360/30)%12], w=0.2+hs[1]; q[0]+=c[0]*w; q[1]+=c[1]*w; q[2]+=c[2]*w; q[3]+=w; q[4].push(c); }
+    const fo=fam.map((q,h)=>({h,w:q[3],c:q[4].length?q[4].slice().sort((a,b)=>(a[0]+a[1]+a[2])-(b[0]+b[1]+b[2]))[q[4].length>>1]:[128,128,128]})).filter(q=>q.w>0).sort((a,b)=>b.w-a.w), hd=(a,b)=>Math.min(Math.abs(a-b),12-Math.abs(a-b));
+    const f0=fo[0], f1=fo.slice(1).sort((a,b)=>b.w*(1+hd(b.h,f0.h))-a.w*(1+hd(a.h,f0.h)))[0]||f0;
+    const hz=CH*(0.56+0.08*r()), wall=_lcInk(f0.c,isBW); ctx.fillStyle=_lcCss(wall); ctx.fillRect(0,0,CW,hz);
+    const cl=_lcOther(wall,_lcInk(f1.c,isBW),isBW); ctx.fillStyle=WHT; ctx.fillRect(0,hz,CW,CH-hz); ctx.fillStyle=_lcCss(cl); const sw=CW/9; for(let k=0;k<9;k+=2) ctx.fillRect(k*sw,hz,sw,CH-hz); ctx.strokeStyle=BLK; ctx.lineWidth=lw; ctx.beginPath(); ctx.moveTo(0,hz); ctx.lineTo(CW,hz); ctx.stroke();
+    // the window's light: a slanted band of bare paper on the wall
+    ctx.save(); ctx.beginPath(); ctx.rect(0,0,CW,hz); ctx.clip(); const wx=CW*(0.2+0.5*r()), wsl=(r()<0.5?-1:1)*CW*0.3; _lcPoly(ctx,[[wx+wsl,0],[wx+wsl+CW*0.18,0],[wx+CW*0.18,hz],[wx,hz]]); ctx.fillStyle=WHT; ctx.fill(); ctx.restore();
+    const cx=CW*(0.42+0.16*r()), by=CH*0.7, bw=CW*0.36, bh=CH*0.13;
+    // the fruit, back to front
+    const nF=Math.max(5,Math.min(9,Math.round(5+X.pace*3))); for(let k=0;k<nF;k++){ if(reveal<(k+0.5)/nF) break; const t=(k+0.5)/nF, col=(k%2)?_lcOther(wall,S.col(t),isBW):_lcFlatOn(S.col(t),wall,isBW), fx=cx+(k/(nF-1)-0.5)*bw*1.5+(r()-0.5)*bw*0.1, fy=by-bh*0.35-(k%2)*bh*0.55-r()*bh*0.2, fr=D*(0.07+0.035*ev(Math.floor(t*cn)).v);
+      ctx.beginPath(); if(k%3===2) ctx.ellipse(fx,fy,fr*1.35,fr*0.85,(r()-0.5)*0.8,0,6.2832); else ctx.arc(fx,fy,fr,0,6.2832); ctx.fillStyle=_lcCss(col); ctx.fill(); ctx.strokeStyle=BLK; ctx.lineWidth=lw; ctx.stroke();
+      ctx.save(); ctx.clip(); ctx.fillStyle=WHT; ctx.beginPath(); ctx.ellipse(fx-fr*0.35,fy-fr*0.35,fr*0.28,fr*0.14,-0.7,0,6.2832); ctx.fill(); ctx.restore(); }
+    // the bowl: white with his shading of dots and a black line
+    ctx.beginPath(); ctx.moveTo(cx-bw,by); ctx.bezierCurveTo(cx-bw*0.9,by+bh*1.5,cx+bw*0.9,by+bh*1.5,cx+bw,by); ctx.closePath(); ctx.fillStyle=WHT; ctx.fill(); ctx.save(); ctx.clip(); _lcBenday(ctx,cx-bw,by,bw*2,bh*1.3,D*0.02,isBW?_LC_GREY[0]:_LC_PRIM[2],(x,y)=>_lcClamp((x-cx)/bw*0.9,0,0.9)); ctx.restore();
+    ctx.beginPath(); ctx.moveTo(cx-bw,by); ctx.bezierCurveTo(cx-bw*0.9,by+bh*1.5,cx+bw*0.9,by+bh*1.5,cx+bw,by); ctx.closePath(); ctx.strokeStyle=BLK; ctx.lineWidth=lw*1.3; ctx.stroke(); ctx.fillStyle=BLK; ctx.fillRect(cx-bw*0.35,by+bh*1.08,bw*0.7,lw*2.2);
+    frame();
+  }
+  else if(kind===3){ // ── HAYSTACKS: nothing but two screens of dots, the light's and the shadow's, in two colours of the piece; the stacks come one by one
+    const a=S.col(0.25), b=_lcOther(a,S.col(0.75),isBW), hz=CH*0.62, st=D*0.022;
+    ctx.fillStyle=_lcCss(_lcFlat(a)); ctx.globalAlpha=0.16; ctx.fillRect(0,0,CW,CH); ctx.globalAlpha=1;
+    _lcBenday(ctx,0,0,CW,hz,st,a,(x,y)=>0.3+0.35*y/hz); _lcBenday(ctx,0,hz,CW,CH-hz,st,b,(x,y)=>0.75-0.35*(y-hz)/(CH-hz));
+    const nH=X.pace>0.55?3:2; for(let k=0;k<nH;k++){ if(reveal<(k+0.3)/nH) break; const w=CW*(0.5-0.1*k), h=CH*(0.36-0.07*k), x0=CW*(0.08+0.36*k)+(r()-0.5)*CW*0.06, y0=hz+CH*(0.12-0.04*k);
+      const path=()=>{ ctx.beginPath(); ctx.moveTo(x0,y0); ctx.lineTo(x0+w*0.04,y0-h*0.5); ctx.quadraticCurveTo(x0+w*0.5,y0-h*1.25,x0+w*0.96,y0-h*0.5); ctx.lineTo(x0+w,y0); ctx.closePath(); };
+      ctx.save(); path(); ctx.fillStyle=WHT; ctx.fill(); ctx.clip(); const ca=S.col((k+0.5)/nH), cb=_lcOther(ca,b,isBW);
+      _lcBenday(ctx,x0,y0-h*1.3,w,h*1.3,st,ca,(x,y)=>_lcClamp(0.25+0.75*(x-x0)/w,0.2,1)); _lcBenday(ctx,x0+st/2,y0-h*1.3,w,h*1.3,st,cb,(x,y)=>_lcClamp(0.9-1.3*(x-x0)/w,0,0.8)*(y>y0-h*0.5?1:0.6)); ctx.restore();
+      // the cast shadow: the second screen alone on the field
+      ctx.save(); ctx.beginPath(); ctx.ellipse(x0+w*0.3,y0+h*0.04,w*0.62,h*0.09,0,0,6.2832); ctx.clip(); _lcBenday(ctx,x0-w*0.4,y0-h*0.1,w*1.4,h*0.3,st,cb,()=>0.95); ctx.restore(); }
+  }
+  else if(kind===4){ // ── WATER LILIES WITH REFLECTIONS: flat pads and flowers on the dotted pond, and the slanted bands of light of a pane of glass across them
+    const pond=S.col(0.5); ctx.fillStyle=_lcCss(pond); ctx.fillRect(0,0,CW,CH);
+    const nP=Math.max(7,Math.min(13,Math.round(7+X.pace*5))), pos=[]; for(let k=0;k<nP;k++){ if(reveal<(k+0.4)/nP) break; const t=(k+0.5)/nP, e=ev(Math.floor(t*cn)); const rr=D*(0.08+0.07*e.v)*(0.8+0.4*r()); let bx=0,by=0,bd=-1e9; for(let q=0;q<40;q++){ const x=CW*(0.08+0.84*r()), y=CH*(0.06+0.88*r()); let d=1e9; for(const o of pos) d=Math.min(d,Math.hypot(o[0]-x,o[1]-y)-(o[2]+rr)*0.85); if(d>bd){ bd=d; bx=x; by=y; } if(d>0) break; } pos.push([bx,by,rr]);
+      const col=_lcFlatOn(S.col(t),pond,isBW), a0=r()*6.28; ctx.beginPath(); ctx.moveTo(bx,by); ctx.ellipse(bx,by,rr*1.25,rr*0.8,0,a0+0.35,a0+6.2832); ctx.closePath(); ctx.fillStyle=_lcCss(col); ctx.fill(); ctx.strokeStyle=BLK; ctx.lineWidth=lw; ctx.lineJoin='round'; ctx.stroke();
+      // a flower on every third pad: white petals with the black line, a heart in the next tone
+      if(k%3===1){ const fr=rr*0.5; ctx.fillStyle=WHT; for(let q=0;q<7;q++){ const an=q/7*6.2832; ctx.beginPath(); ctx.ellipse(bx+Math.cos(an)*fr*0.6,by-rr*0.1+Math.sin(an)*fr*0.4,fr*0.55,fr*0.22,an,0,6.2832); ctx.fill(); ctx.lineWidth=lw*0.7; ctx.stroke(); } ctx.fillStyle=_lcCss(_lcFlatOn(S.col(t+0.3>1?t-0.3:t+0.3),col,isBW)); ctx.beginPath(); ctx.arc(bx,by-rr*0.1,fr*0.22,0,6.2832); ctx.fill(); ctx.stroke(); } }
+    // the reflections: slanted bands, bare paper and thin black stripes, as the piece has passed its half
+    const nB=reveal>0.5?(reveal>0.8?3:2):0; for(let k=0;k<nB;k++){ const x=CW*(0.1+0.32*k+0.1*r()), w=CW*(0.07+0.05*r()); ctx.save(); _lcPoly(ctx,[[x+CH*0.3,0],[x+w+CH*0.3,0],[x+w-CH*0.3,CH],[x-CH*0.3,CH]]); ctx.clip(); ctx.fillStyle=WHT; ctx.globalAlpha=k%2?1:0.0; ctx.fillRect(0,0,CW,CH); ctx.globalAlpha=1;
+      if(!(k%2)){ ctx.strokeStyle=BLK; ctx.lineWidth=lw*0.6; for(let y=-CW;y<CH+CW;y+=D*0.022){ ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(CW,y+CW*0.6); ctx.stroke(); } } ctx.restore(); }
+    frame();
+  }
+  else { // ── MAGNIFYING GLASS: the screen itself. A sheet of dots, a dot a chord in the ink of its tone, and the glass that shows them large
+    const st=D*0.034, rows=Math.ceil(CH/(st*0.5))+2, cols=Math.ceil(CW/st)+2, tot=rows*cols; const gx=CW*(0.4+0.2*r()), gy=CH*(0.36+0.12*r()), gr=D*0.33;
+    const dot=(x,y,rr,k)=>{ const i=Math.floor(k/tot*cn); if(i>=N) return; ctx.fillStyle=_lcCss(flat(i/cn)); ctx.beginPath(); ctx.arc(x,y,rr*(0.6+0.5*ev(i).v),0,6.2832); ctx.fill(); };
+    for(let j=0;j<rows;j++) for(let i=0;i<cols;i++) dot(i*st+((j%2)?st/2:0),j*st*0.5,st*0.24,j*cols+i);
+    // the handle and the rim
+    const ha=0.9; ctx.strokeStyle=BLK; ctx.lineCap='round'; ctx.lineWidth=D*0.075; ctx.beginPath(); ctx.moveTo(gx+Math.cos(ha)*gr*1.05,gy+Math.sin(ha)*gr*1.05); ctx.lineTo(gx+Math.cos(ha)*gr*2.1,gy+Math.sin(ha)*gr*2.1); ctx.stroke(); ctx.lineCap='butt';
+    ctx.save(); ctx.beginPath(); ctx.arc(gx,gy,gr,0,6.2832); ctx.fillStyle=WHT; ctx.fill(); ctx.clip(); const z=2.7;
+    for(let j=0;j<rows;j++) for(let i=0;i<cols;i++){ const x0=i*st+((j%2)?st/2:0), y0=j*st*0.5, x=gx+(x0-gx)*z, y=gy+(y0-gy)*z; if(Math.hypot(x-gx,y-gy)>gr+st*z) continue; dot(x,y,st*0.24*z,j*cols+i); } ctx.restore();
+    ctx.beginPath(); ctx.arc(gx,gy,gr,0,6.2832); ctx.strokeStyle=BLK; ctx.lineWidth=lw*2.6; ctx.stroke(); ctx.beginPath(); ctx.arc(gx,gy,gr*0.9,3.6,4.5); ctx.strokeStyle=WHT; ctx.lineWidth=lw*1.2; ctx.stroke();
+    frame();
+  }
+  _setCurE(0.5);
+}
 function drawLichtensteinOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
   if(!lim || !chords || !chords.length) return;
   const ss=sessionSeed|0, rnd=_seedRnd(23, ss, 0, 0);
@@ -10384,9 +10478,10 @@ function drawLichtensteinOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode
   _lcStepPx=Math.max(5,Math.round(S*0.014));   // the size of his screen on this canvas: fine enough for the eye to mix the two inks
   const _pc=(i)=>_lcInk(_picChord(chords,Math.min(cn-1,Math.max(0,i)),gc,mode==='bw').rgb,mode==='bw'), NEWC=true;
   const fillC=(i)=>{ const c=col(i); return NEWC?_lcCss(_pc(i)):css(flat(c)); }, dotC=(i)=>{ const c=col(i); return NEWC?_lcCss(_pc(i).dot):css(flat(c)); };   // the piece's colours, printed in his inks
-  // VARIANT: 0 What he heard (_lcListen, generative) · 1 Mosaic · 2 Perfect and Imperfect Paintings (replaces the ray burst) · 3 Mirrors (replaces the Entablatures, which replaced the close-up curves) · 4 Brushstrokes (the passages as strokes in the series' language) · 5 Modern Painting with Clef (replaces the mirrors) · 6 Landscape (the melody draws the ridges; replaces Sunrise). Free: 0 and 1.
-  const _pn=_capN(7); const pick0=((phaseIndex|0)%_pn+_pn)%_pn;
+  // VARIANT: 0 What he heard (_lcListen, generative) · 1 Mosaic · 2 Perfect and Imperfect Paintings (replaces the ray burst) · 3 Mirrors (replaces the Entablatures, which replaced the close-up curves) · 4 Brushstrokes (the passages as strokes in the series' language) · 5 Modern Painting with Clef (replaces the mirrors) · 6 Landscape in the Chinese style · 7 Composition (the staff as a ribbon) · 8 Haystacks · 9 Water lilies with reflections (_lcnNew kinds 1, 0, 3, 4; 18 Dec 2026. The old Landscape with outlined ridges retired from slot 6, and _lcnNew's Still life (kind 2: "the same bowl on every piece") and Magnifying glass (kind 5) not taken — code kept). Free: 0, 1 and 2.
+  const _pn=_capN(10); const pick0=((phaseIndex|0)%_pn+_pn)%_pn;
   if(pick0===0){ _lcListen(ctx,CW,CH,chords,lim,gc,ss,mode); return; }
+  if(pick0>=6){ _lcnNew(ctx,CW,CH,chords,lim,gc,ss,mode,[1,0,3,4][pick0-6]); return; }
   const pick=pick0-1;
 
   if(pick===0){ lichtensteinPhaseMosaic(ctx,CW,CH,chords,lim,gc,ss,mode); return; }
@@ -23420,7 +23515,7 @@ const ARTIST_VARIANTS = {
 // the artist's genes for a given variant (phase) — base + that variant's overrides
 // how many variants each engine really has (its own _capN) — the fusion must
 // land on the SAME variant the solo painting is showing for this phaseIndex
-const ARTIST_VARIANT_N = {raffel:7,picasso:10,matisse:10,pollock:8,bloom:8,kusama:10,miro:10,mondrian:8,bauhaus:8,kandinsky:8,gold:7,rothko:10,bulge:8,wave:8,spiral:8,arcs:8,pop:8,mitchell:7,monet:7,hokusai:8,lichtenstein:7,klee:10,delaunay:10,thomas:10,mosaic:1,notes:1};
+const ARTIST_VARIANT_N = {raffel:7,picasso:10,matisse:10,pollock:8,bloom:8,kusama:10,miro:10,mondrian:8,bauhaus:8,kandinsky:8,gold:7,rothko:10,bulge:8,wave:8,spiral:8,arcs:8,pop:8,mitchell:7,monet:7,hokusai:8,lichtenstein:10,klee:10,delaunay:10,thomas:10,mosaic:1,notes:1};
 function _dnaOf(k, ph, rv){ const b=ARTIST_DNA[k]; const V=ARTIST_VARIANTS[k]; if(!b||!V||!V.length) return b; const n=Math.min(V.length, ARTIST_VARIANT_N[k]||V.length); const ix=((ph|0)%n+n)%n, v=V[ix]; const o=Object.assign({}, b, v);
   if((rv|0)>=3){ const p=ARTIST_VARIANTS_R3[k]; if(p && p[ix]) Object.assign(o, p[ix]); }   // rules 3: the genes it lends a crossing now (see RULES 3)
   return o; }
