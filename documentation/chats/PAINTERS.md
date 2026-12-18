@@ -198,4 +198,11 @@ See "State today".
 
 - The eight he had stay as they were (the owner: Analytic cubism and the Light line stay "for sure"), in the same slots 0–7; new are 8 Violin and sheet music (papier collé of 1912) and 9 The card table (Avignon 1914: planes dotted note by note, the ace, the glass, the pipe) — `_pcnViolin`, `_pcnCards`, on the engine of Bottle and glass.
 - Turned down, do not propose again for any painter: naive figures — little hands, birds, faces, flowers, animals ("infantile, awful"). New pictures must be grown-up and as close to the painter as possible; he asks "which of these is most Picasso?" and wants that kind.
-- Open idea, not agreed: the Light line could end in one of his motifs (he drew centaurs, bulls, figures with light), not an abstract loop.
+- Decided (18 Dec): the Light line stays abstract. A motif at its end (a head, a guitar, a bull) was tried and turned down — "we would be going into something we do not fully master".
+
+## Pollock: ten pictures (18 Dec 2026)
+
+- Slots: 0 What he heard (Mural) · 1 Classic drip (never changed) · 2 Autumn Rhythm · 3 Full Fathom Five · 4 Blue Poles · 5 Convergence · 6 Shimmering Substance (left as it is, his word) · 7 Galaxy · 8 the black pouring with islands of the piece's colour (1951–52) · 9 Greyed Rainbow (1953). New ones are `_pknNew` (kinds 0, 2, 4, 6). The Deep and White Light are retired (code kept).
+- Blue Poles and Convergence throw the piece's colours a little quieter (`_pkMute`): the pure enamel read as neon.
+- The owner on the first sheet: "all of one kind" — seven of twelve were dense webs of 1947–50. Rule for every painter: the ten must differ from each other at first sight, so take them from different years and techniques of the painter, not ten takes on his best-known one.
+- Stay true to the build of the original: Summertime was shown in three rows to fill a tall canvas, he asked "did he really paint it in rows?" — he did not (one long band), and as one band it is too thin on a tall canvas, so it is out. Also out: Out of the Web, and a try at the late colour planes (Easter and the Totem) that did not read as Pollock.
