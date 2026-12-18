@@ -10189,11 +10189,11 @@ function _kmnNew(ctx,CW,CH,chords,lim,gc,ss,mode,kind){
   if(kind===0){
     const sea=isBW?[150,152,150]:[84,160,152], deep=isBW?[70,72,72]:[30,84,96];
     ctx.fillStyle=css(mix(tone(0.5),deep,0.75)); ctx.fillRect(0,0,CW,CH);
-    const rows=64, list=[];
-    for(let j=0;j<rows;j++){ const f=j/(rows-1), y=CH*(0.035+0.965*Math.pow(f,1.25)), sz=D*(0.012+0.05*f), n=Math.round(CW/(sz*1.25))+2, base=mix(tone(f),sea,0.45), lv=loud(f);
+    const rows=58, list=[];
+    for(let j=0;j<rows;j++){ const f=j/(rows-1), y=CH*(0.035+0.965*Math.pow(f,1.25)), sz=D*(0.014+0.04*f), n=Math.round(CW/(sz*1.5))+2, base=mix(tone(f),sea,0.45), lv=loud(f);
       for(let i=0;i<n;i++){ const k=R(), c=k<0.2?mix(base,[236,244,236],0.3+0.4*R()):k<0.45?mix(base,deep,0.3+0.3*R()):k>0.93?mix(tone(Math.min(1,f+0.05)),[250,240,200],0.2):mix(base,sea,R()*0.3);
-        list.push({t:f*0.96+R()*0.03,x:(i+R())*sz*1.25-sz,y:y+(R()-.5)*sz*0.5,w:sz*(1.5+1.6*R()+0.9*lv),h:sz*(0.3+0.16*R()),ang:(R()<0.5?0:Math.PI)+(R()-.5)*0.12,c,a:0.82+0.16*R()}); } }
-    // each mark a stroke of the brush: pressed at the start, lifted ragged at the end, the hairs showing (not an oval)
+        list.push({t:f*0.96+R()*0.03,x:(i+(j%2?0.5:0)+(R()-.5)*0.5)*sz*1.5-sz,y:y+(R()-.5)*sz*0.9,w:sz*(1.25+0.7*R()+0.4*lv),h:sz*(0.62+0.26*R()),ang:(R()<0.5?0:Math.PI)+(R()-.5)*0.7,c,a:0.9+0.1*R()}); } }
+    // each mark a short touch of a loaded brush — pressed at the start, lifted ragged at the end, the hairs showing — set close and at slightly different angles, as he laid the lake (not ovals, not long stripes)
     list.forEach((d,i)=>{ d.sd=(i*2654435761)>>>0; }); list.sort((a,b)=>a.t-b.t); for(const d of list){ if(d.t>reveal) break; _thnDab(ctx,d.x,d.y,d.w,d.h,d.ang,d.c,_pmR(d.sd),d.a); }
     // the far shore: a dark tongue of land and the thin sky over it — there from the start
     const sk=mix(tone(0.02),[226,226,214],0.7); ctx.fillStyle=css(sk); ctx.fillRect(0,0,CW,CH*0.03);
@@ -10215,13 +10215,13 @@ function _kmnNew(ctx,CW,CH,chords,lim,gc,ss,mode,kind){
     list.push({t:0.07,trunk:1});
     // the apples: one for an accent, in the accent's own colour, gold-rimmed
     const A=_kd2Analyze(chords,gc,mode), E=_kd2Events(A,Math.round(30+50*(A.ch?A.ch.density:0.4)));
-    for(const e of E){ const a=R()*6.2832, q=Math.sqrt(R())*0.9, x=cx+Math.cos(a)*q*rx, y=cy+Math.sin(a)*q*ry*0.92; list.push({t:Math.max(0.1,e.t),apple:1,x,y,r:D*(0.016+0.016*e.v),c:isBW?[200,200,200]:_bhxPigment(_picChord(chords,e.i,gc,false).rgb,0.5,0.8,0.36,0.56,0.04,0.3,null)}); }
+    for(const e of E){ const a=R()*6.2832, q=Math.sqrt(R())*0.9, x=cx+Math.cos(a)*q*rx, y=cy+Math.sin(a)*q*ry*0.92; list.push({t:Math.max(0.1,e.t),apple:1,x,y,r:D*(0.016+0.016*e.v),c:isBW?[200,200,200]:_bhxPigment(_picChord(chords,e.i,gc,false).rgb,0.6,0.9,0.42,0.6,0.02,0.2,null)}); }
     // flowers in the grass
     for(let k=0;k<70;k++){ const t=0.25+0.7*R(); list.push({t,apple:2,x:R()*CW,y:CH*(0.87+0.12*R()),r:D*(0.006+0.006*R()),c:mix(tone(t),[250,244,220],0.35)}); }
     list.forEach((d,i)=>d.id=i); list.sort((a,b)=>(a.t-b.t)||(a.id-b.id));
     for(const d of list){ if(d.t>reveal) break;
       if(d.trunk){ ctx.strokeStyle=css(isBW?[40,40,40]:[44,34,30]); ctx.lineCap='round'; ctx.lineWidth=D*0.03; ctx.beginPath(); ctx.moveTo(cx+D*0.01,CH*0.98); ctx.quadraticCurveTo(cx-D*0.03,CH*0.86,cx,CH*0.74); ctx.stroke(); }
-      else if(d.apple===1){ ctx.beginPath(); ctx.arc(d.x,d.y,d.r,0,6.2832); ctx.fillStyle=css(d.c); ctx.fill(); ctx.strokeStyle=css(mix(d.c,dk,0.55),0.8); ctx.lineWidth=Math.max(1,d.r*0.16); ctx.stroke(); }
+      else if(d.apple===1){ ctx.beginPath(); ctx.arc(d.x,d.y,d.r,0,6.2832); ctx.fillStyle=css(d.c); ctx.fill(); ctx.strokeStyle=css(mix(d.c,dk,0.55),0.8); ctx.lineWidth=Math.max(1,d.r*0.16); ctx.stroke(); ctx.beginPath(); ctx.arc(d.x-d.r*0.3,d.y-d.r*0.3,d.r*0.3,0,6.2832); ctx.fillStyle=css(mix(d.c,[255,250,230],0.5),0.7); ctx.fill(); }
       else if(d.apple===2){ ctx.beginPath(); ctx.arc(d.x,d.y,d.r,0,6.2832); ctx.fillStyle=css(d.c); ctx.fill(); }
       else if(d.brush) _thnDab(ctx,d.x,d.y,d.w,d.h,d.ang,d.c,_pmR(d.sd),d.a);
       else dab(d.x,d.y,d.w,d.h,d.ang,d.c,d.a); }
