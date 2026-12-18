@@ -236,3 +236,9 @@ See "State today".
 - Blue Balls stay blue ("they are blue balls"), but which blue is the tone's (`_frBlueOf`: toward turquoise or violet, cobalt or ultramarine), with a few small spots in the piece's own colour.
 - His bright colours stay: the owner — "if he painted neon, leave it". Quieten a colour only where the painter himself did not use it. Only the lime green was drawn a touch toward viridian.
 - Left out: a field with black cells (one more cloud, like slots 0 and 4) and a zigzag trail — the owner asked "is that pure Francis?" and it was not: his bands of the 1980s cross and knot, the tidy zigzag was ours. Say for every new candidate what is the painter's own build and what is our adaptation, before he has to ask.
+
+## Mondrian: ten pictures (18 Dec 2026)
+
+- Order (his: the three pale ones apart from each other): 0 What he heard · 1 Victory Boogie Woogie · 2 Composition with Red, Yellow and Blue · 3 Composition in Colour A (1917) · 4 New York City · 5 Broadway Boogie Woogie · 6 Composition in Oval (1914, new) · 7 Lozenge (left as it is, his word) · 8 Tableau I (1921, new: lines that stop short of the edge, grey and blue-grey planes beside the primaries) · 9 Checkerboard (1919). New ones are `_mdnNew` (0 oval, 1 tableau).
+- His colours only: "those pastel colours are not Mondrian" was said of an oval in the pale of every tone (green, violet, pink). Pale is fine as long as it keeps to red, yellow and blue — the old pale ones (Colour A, Checkerboard) stay for that reason, and the oval now takes a faded rose-red, an ochre or a grey-blue, whichever its tone snaps to.
+- Not to be proposed again: the Gray Tree and Pier and Ocean (retired earlier, code kept).
