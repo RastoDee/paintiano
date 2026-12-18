@@ -16295,7 +16295,10 @@ function _mrnBrushes(ctx,CW,CH,H,N,P,fam,R,S,ss,isBW,warm,cool){ const cn=H.cn, 
     const grow=Math.min(1,(N-i0)/(i1-i0)), x0=CW*(0.1+0.8*R()), y0=CH*(0.1+0.8*(1-t)*0.9), ang=(R()-0.5)*Math.PI*1.2+(s%2?Math.PI/2:0), L=S*(0.3+0.4*v)*grow;
     const pts=_pmCurve(x0,y0,x0+Math.cos(ang)*L,y0+Math.sin(ang)*L,S*0.45,R,36), w=S*(0.045+0.06*v);
     // the patch of colour beside the stroke (his flat colour, cut by the black)
-    if(grow>0.6){ const m=pts[(pts.length*(0.3+0.4*R()))|0], pr=S*(0.07+0.07*R()), ox=m[0]+(R()-0.5)*w*2, oy=m[1]+(R()-0.5)*w*2, pp=_pmBlob(ox,oy,pr*0.8,R,5,0.5,1,1); _pmSmooth(ctx,pp);   /* a small splash with drops flung from it, as in the Burst he approved; no round discs */ ctx.fillStyle=_pmCss(cols[s%cols.length],0.95); ctx.fill(); for(let k=0;k<22;k++){ const a=R()*7, d=pr*(0.8+3*R()*R()); ctx.beginPath(); ctx.arc(ox+Math.cos(a)*d,oy+Math.sin(a)*d,Math.max(1.2,pr*(0.03+0.1*R()*R())),0,7); ctx.fill(); } }
+    if(grow>0.6){ const m=pts[(pts.length*(0.3+0.4*R()))|0], pr=S*(0.07+0.07*R()), ox=m[0]+(R()-0.5)*w*2, oy=m[1]+(R()-0.5)*w*2, ca=R()*7, cl=pr*(1.6+1.4*R()), col=cols[s%cols.length];
+      /* the colour is thrown with the brush too (his word, 18 Dec 2026): a short loaded stroke as plastic as the black ones, drops flung past its end; no regular star, no disc */
+      _pmBrush(ctx,_pmCurve(ox-Math.cos(ca)*cl*0.5,oy-Math.sin(ca)*cl*0.5,ox+Math.cos(ca)*cl*0.5,oy+Math.sin(ca)*cl*0.5,pr*0.9,R,18),pr*(0.9+0.5*R()),col,R,0.94);
+      ctx.fillStyle=_pmCss(col,0.92); const ex=ox+Math.cos(ca)*cl*0.5, ey=oy+Math.sin(ca)*cl*0.5; for(let k=0;k<20;k++){ const a=ca+(R()-0.5)*1.6, d=pr*(0.4+3.2*R()*R()); ctx.beginPath(); ctx.arc(ex+Math.cos(a)*d,ey+Math.sin(a)*d,Math.max(1.2,pr*(0.03+0.11*R()*R())),0,7); ctx.fill(); } }
     _pmBrush(ctx,pts,w,ink,R,0.92);
     // spatter where the brush hit hardest
     const e=pts[pts.length-1]; ctx.fillStyle=_pmCss(ink,0.85); for(let k=0;k<Math.round(6+12*v);k++){ const a=R()*7, d=w*(0.6+3*R()*R()); ctx.beginPath(); ctx.arc(e[0]+Math.cos(a)*d,e[1]+Math.sin(a)*d,Math.max(1,w*0.08*R()),0,7); ctx.fill(); } }
