@@ -5317,9 +5317,59 @@ function mondrianPhaseVictory(ctx,CW,CH,chords,lim,gc,sessionSeed,mode){
 // partition (regions stay large no matter the song length): cream ground, big
 // rectangles, ~40% filled with bold chord colors (rest cream, a few black),
 // thick black grid lines between every region. Reveals progressively with lim.
+// === MDNEW BEGIN ===
+// MONDRIAN, TWO MORE OF HIS OWN (the quality round), from years the eight did not have:
+// 0 Composition in Oval with Colour Planes (1914): his cubist scaffold — short black lines, upright and level, a few bent —
+//   thinning toward the rim of an oval, with planes of pale rose, blue and ochre in it; here each plane is a passage in
+//   the pale of its own tone. 1 Tableau I (1921): the first true grids — heavy lines that stop short of the edge, planes
+//   of the three primaries beside planes of grey, blue-grey and black; the piece decides which primary and how much.
+function _mdnNew(ctx,CW,CH,chords,lim,gc,ss,mode,kind){
+  if(!lim||!chords||!chords.length) return;
+  const isBW=mode==='bw', cn=chords.length, played=Math.max(1,Math.min(cn,lim)), reveal=played/cn, D=Math.min(CW,CH), R=_pmR((ss^0x4d0e)>>>0); R();
+  const tone=(i)=>{ const c=chords[Math.max(0,Math.min(cn-1,i|0))], n=(c&&(c.n||c.notes))||[]; let best=[150,140,130], bs=-1, v=0; for(const q of n){ const m=q.m!==undefined?q.m:q, vv=q.v!==undefined?q.v:80; const g=gc(m,vv), s=Math.max(g[0],g[1],g[2])-Math.min(g[0],g[1],g[2]); if(s>bs){ bs=s; best=g; } if(vv>v) v=vv; } return {c:best.slice(0,3),v:(v||80)/127}; };
+  const css=(c,a)=>`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a==null?1:a})`, mix=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];
+  if(kind===0){
+    const ground=isBW?[214,212,206]:[212,204,188]; ctx.fillStyle=css(ground); ctx.fillRect(0,0,CW,CH);
+    const cx=CW/2, cy=CH/2, rx=CW*0.46, ry=CH*0.46, cols=11, rows=Math.round(cols*CH/CW*1.15), cw=2*rx/cols, chh=2*ry/rows, cells=[];
+    const jx=[], jy=[]; for(let i=0;i<=cols;i++) jx.push(cx-rx+i*cw+(R()-.5)*cw*0.45); for(let j=0;j<=rows;j++) jy.push(cy-ry+j*chh+(R()-.5)*chh*0.45);
+    for(let j=0;j<rows;j++) for(let i=0;i<cols;i++){ const mx=(jx[i]+jx[i+1])/2, my=(jy[j]+jy[j+1])/2, d=Math.hypot((mx-cx)/rx,(my-cy)/ry); if(d>0.98) continue; cells.push({i,j,d,k:R(),a:R(),b:R(),c:R(),e:R()}); }
+    // the order: it is built from the middle outward, as the piece goes on, each ring a little out of step
+    cells.sort((p,q)=>(p.d+p.k*0.35)-(q.d+q.k*0.35)); const n=Math.ceil(cells.length*reveal), lw=Math.max(1.5,D*0.0045);
+    ctx.lineCap='butt';
+    for(let q=0;q<n;q++){ const c=cells[q], t=q/cells.length, T=tone(t*cn), x0=jx[c.i], x1=jx[c.i+1], y0=jy[c.j], y1=jy[c.j+1], fade=1-c.d*0.55;
+      if(c.a<0.5*fade+0.12*T.v){ const pale=isBW?mix(T.c,[236,234,228],0.5):mix(_pmPig(T.c,0.3,0.5,0.66),[236,226,206],0.3); ctx.fillStyle=css(pale,0.92*fade+0.08); const ix=(x1-x0)*0.06, iy=(y1-y0)*0.06; ctx.fillRect(x0+ix,y0+iy,x1-x0-2*ix,y1-y0-2*iy); }
+      ctx.strokeStyle=css(isBW?[40,40,42]:[36,32,30],0.55+0.4*fade); ctx.lineWidth=lw*(0.7+0.8*T.v);
+      if(c.b<0.72){ ctx.beginPath(); ctx.moveTo(x0-(c.e<0.3?cw*0.3:0),y0); ctx.lineTo(x1+(c.e>0.7?cw*0.3:0),y0); ctx.stroke(); }
+      if(c.c<0.66){ ctx.beginPath(); ctx.moveTo(x0,y0-(c.e<0.5?chh*0.25:0)); ctx.lineTo(x0,y1); ctx.stroke(); }
+      if(c.e>0.9){ ctx.beginPath(); ctx.arc(x0,y1,Math.min(x1-x0,y1-y0)*0.9,-Math.PI/2,0); ctx.stroke(); } }
+    return;
+  }
+  // TABLEAU I
+  ctx.fillStyle=isBW?'#efefed':'#f2efe6'; ctx.fillRect(0,0,CW,CH);
+  const A=_kd2Analyze(chords,gc,mode), nS=Math.max(3,Math.min(5,Math.round(3+2*(A.ch?A.ch.density:0.4)))), m=D*0.035;
+  // cut the field: uprights where the piece's sections fall, levels where its phrases sit, then a few cells halved again
+  const G=_kd2Phrases(A,nS), xs=[m], ys=[m]; G.slice(0,-1).forEach(g=>xs.push(m+(CW-2*m)*(0.12+0.76*g.t1))); xs.push(CW-m);
+  const nR=nS+1; for(let j=1;j<nR;j++) ys.push(m+(CH-2*m)*(j/nR+(R()-.5)*0.5/nR)); ys.push(CH-m); xs.sort((a,b)=>a-b);
+  let rects=[]; for(let j=0;j<ys.length-1;j++) for(let i=0;i<xs.length-1;i++) rects.push({x:xs[i],y:ys[j],w:xs[i+1]-xs[i],h:ys[j+1]-ys[j]});
+  // merge some neighbours into the great planes (he never left an even checker)
+  const out=[]; const used=new Set(); const cols=xs.length-1;
+  rects.forEach((r,k)=>{ if(used.has(k)) return; const rr=R(); if(rr<0.3&&(k%cols)<cols-1&&!used.has(k+1)){ used.add(k+1); out.push({x:r.x,y:r.y,w:r.w+rects[k+1].w,h:r.h}); } else if(rr<0.55&&k+cols<rects.length&&!used.has(k+cols)){ used.add(k+cols); out.push({x:r.x,y:r.y,w:r.w,h:r.h+rects[k+cols].h}); } else out.push(r); used.add(k); });
+  rects=out; rects.forEach(r=>{ r.t=(r.x+r.w/2)/CW*0.6+(r.y+r.h/2)/CH*0.4; r.k=R(); }); rects.sort((a,b)=>a.t-b.t);
+  const n=Math.ceil(rects.length*reveal), lw=Math.max(4,Math.round(D*0.02)), grey=isBW?[190,190,188]:[196,198,196], bgrey=isBW?[160,160,160]:[170,184,198], blk=[24,22,24];
+  const nCol=Math.max(3,Math.round(rects.length*0.42));
+  for(let q=0;q<n;q++){ const r=rects[q], T=tone(q/rects.length*cn); let c=null; const slot=q%Math.max(1,Math.round(rects.length/nCol));
+    if(r.k<0.4) c=_mdSnap(T.c,isBW); else if(r.k<0.56) c=grey; else if(r.k<0.7) c=bgrey; else if(r.k<0.76&&r.w*r.h<CW*CH*0.05) c=blk;
+    if(c){ ctx.fillStyle=css(c); ctx.fillRect(r.x,r.y,r.w,r.h); }
+    ctx.strokeStyle=css(blk); ctx.lineWidth=lw; ctx.lineCap='butt';
+    // the lines stop short of the edge of the canvas
+    const e=(v,lo,hi)=>v<=lo+1?lo+m*0.9:v>=hi-1?hi-m*0.9:v;
+    ctx.beginPath(); if(r.y>m+1){ ctx.moveTo(r.x<=m+1?r.x-m*0.1:r.x-lw/2,r.y); ctx.lineTo(r.x+r.w>=CW-m-1?r.x+r.w+m*0.1:r.x+r.w+lw/2,r.y); } if(r.x>m+1){ ctx.moveTo(r.x,r.y<=m+1?r.y-m*0.1:r.y-lw/2); ctx.lineTo(r.x,r.y+r.h>=CH-m-1?r.y+r.h+m*0.1:r.y+r.h+lw/2); } ctx.stroke(); }
+}
+// === MDNEW END ===
 function drawMondrianOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
   if(!lim||!chords||!chords.length) return;
   const ss=sessionSeed|0;
+  if(typeof location!=='undefined'){ const m=/[?&]kn=(\d)/.exec(location.search); if(m) return _mdnNew(ctx,CW,CH,chords,lim,gc,ss,mode,+m[1]); }   /*KNHOOK*/
   const cn=chords.length;
   const isBW=mode==='bw';
   const cream=isBW?'#ece9e2':'#f4f1e8';
