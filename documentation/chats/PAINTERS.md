@@ -280,6 +280,7 @@ Changed only where a gene was weak (audit of 55 pairs):
 - Francis × Hokusai keeps the woodblock look, the cells not soaked (22:40 his word: the old one was better, too soft now).
 - Stella (23:01, his Y): his protractor whole (`protractor8`, Harran II: a half-disc of touching bands, a thin line of raw canvas between them) in place of thin quarter-arcs with gaps that read as a wifi sign. Kandinsky reviewed and strong: unchanged.
 - af Klint (23:22, his Y): her petals read as little fish — in their place her disc in two halves of two colours (`klhalf8`, the Ten Largest, the Swan series); targets were tried and dropped (they read as Kandinsky).
+- Klimt (23:35, his Y): his forms edged in gold leaf whatever gives the colour (without gold his curl was a snail line, like af Klint's); gold mixed into the colour turned muddy and was dropped.
 
 ## Kandinsky: ten pictures (18 Dec 2026)
 

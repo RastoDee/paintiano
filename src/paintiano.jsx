@@ -25802,6 +25802,7 @@ function _fgItem(ctx,K,it,ss,k){
   ctx.restore();
   if(hand.over && !(line || /^kl/.test(kind))){ ctx.save(); hand.over(ctx,it,s,c,c2,PAL,r,D); ctx.restore(); }   // rules 7: a hand that paints over the form, past its edge (Pollock)
   if(hand.ring && !(K.v8 && kind==='cell' && !hand.wood)){ const [rc,rd,ra]=hand.ring(s,PAL,c); ctx.drawImage(_fgRing(M,Wp,rc,rd*k,ra),x0,y0,W,W); }
+  if(K.v8 && /^kl(curl|panel|round)$/.test(kind)) ctx.drawImage(_fgRing(M,Wp,[214,172,76],Math.max(1.2,s*0.045)*k,0.95),x0,y0,W,W);   // rules 8: Klimt's forms edged in gold leaf whoever gives the colour (without it his curl was a snail line, af Klint's); the colour itself stays the piece's (gold mixed into it turned muddy)
   if(hand.after){ ctx.save(); hand.after(ctx,it,s,PAL,r,c,D); ctx.restore(); }
   if(it.refl){ ctx.save(); ctx.globalAlpha=0.24; ctx.translate(it.x,it.y+s*1.7); ctx.scale(1,-0.55); ctx.drawImage(T,-half,-half,W,W); ctx.restore(); }
 }
