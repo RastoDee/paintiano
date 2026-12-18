@@ -12817,8 +12817,8 @@ function _ornIdx(chords, i, n, cn){ return (chords && chords[0] && chords[0].rec
 // === KMNEW BEGIN ===
 let _KM_MUTE=0;
 // KLIMT, THREE WITHOUT THE GOLD GROUND (the quality round, 18 Dec 2026):
-// 0 On the Attersee (1900): nothing but the lake — short strokes of water to the top of the canvas, a dark tongue of shore
-//   in the far corner. The water takes each passage's colour into its turquoise, far (the start) to near (the end).
+// 0 On the Attersee (1900): a still pearl-grey lake under mist with sparse flat wavelets, the dark island in the far corner.
+//   His wavelets are turquoise; ours take each passage's colour, far (the start) to near (the end).
 // 1 Apple Tree I (1912): the crown fills the square of the canvas, leaf by leaf; the apples are the piece's accents.
 // 2 Water Serpents (1904–07) without the figures: long bodies of scales drifting through dark water, gold hair between them.
 function _kmnNew(ctx,CW,CH,chords,lim,gc,ss,mode,kind){
@@ -12829,17 +12829,29 @@ function _kmnNew(ctx,CW,CH,chords,lim,gc,ss,mode,kind){
   const loud=(t)=>{ const c=chords[Math.max(0,Math.min(cn-1,Math.floor(t*cn)))], n=(c&&(c.n||c.notes))||[]; let v=0; for(const q of n){ const vv=q.v!==undefined?q.v:80; if(vv>v) v=vv; } return Math.min(1,v/110); };
   const dab=(x,y,w,h,ang,c,a)=>{ ctx.save(); ctx.translate(x,y); ctx.rotate(ang); ctx.fillStyle=css(c,a); ctx.beginPath(); ctx.ellipse(0,0,w/2,h/2,0,0,6.2832); ctx.fill(); ctx.strokeStyle=css(mix(c,[250,246,230],0.3),a*0.5); ctx.lineWidth=Math.max(0.6,h*0.22); ctx.lineCap='round'; ctx.beginPath(); ctx.moveTo(-w*0.3,-h*0.12); ctx.lineTo(w*0.25,-h*0.12); ctx.stroke(); ctx.restore(); };
   if(kind===0){
-    const sea=isBW?[150,152,150]:[84,160,152], deep=isBW?[70,72,72]:[30,84,96];
-    ctx.fillStyle=css(mix(tone(0.5),deep,0.75)); ctx.fillRect(0,0,CW,CH);
-    const rows=58, list=[];
-    for(let j=0;j<rows;j++){ const f=j/(rows-1), y=CH*(0.035+0.965*Math.pow(f,1.25)), sz=D*(0.014+0.04*f), n=Math.round(CW/(sz*1.5))+2, base=mix(tone(f),sea,0.45), lv=loud(f);
-      for(let i=0;i<n;i++){ const k=R(), c=k<0.2?mix(base,[236,244,236],0.3+0.4*R()):k<0.45?mix(base,deep,0.3+0.3*R()):k>0.93?mix(tone(Math.min(1,f+0.05)),[250,240,200],0.2):mix(base,sea,R()*0.3);
-        list.push({t:f*0.96+R()*0.03,x:(i+(j%2?0.5:0)+(R()-.5)*0.5)*sz*1.5-sz,y:y+(R()-.5)*sz*0.9,w:sz*(1.25+0.7*R()+0.4*lv),h:sz*(0.62+0.26*R()),ang:(R()<0.5?0:Math.PI)+(R()-.5)*0.7,c,a:0.9+0.1*R()}); } }
-    // each mark a short touch of a loaded brush — pressed at the start, lifted ragged at the end, the hairs showing — set close and at slightly different angles, as he laid the lake (not ovals, not long stripes)
-    list.forEach((d,i)=>{ d.sd=(i*2654435761)>>>0; }); list.sort((a,b)=>a.t-b.t); for(const d of list){ if(d.t>reveal) break; _thnDab(ctx,d.x,d.y,d.w,d.h,d.ang,d.c,_pmR(d.sd),d.a); }
-    // the far shore: a dark tongue of land and the thin sky over it — there from the start
-    const sk=mix(tone(0.02),[226,226,214],0.7); ctx.fillStyle=css(sk); ctx.fillRect(0,0,CW,CH*0.03);
-    ctx.fillStyle=css(mix(tone(0.05),isBW?[40,40,40]:[30,50,56],0.8)); ctx.beginPath(); ctx.moveTo(CW,CH*0.028); ctx.lineTo(CW*0.52,CH*0.03); ctx.quadraticCurveTo(CW*0.7,CH*0.012,CW*0.86,CH*0.006); ctx.lineTo(CW,CH*0.004); ctx.closePath(); ctx.fill();
+    // (rebuilt 18 Dec 2026 from the picture the owner sent) A still, pearl-grey lake under mist; on it, sparse flat wavelets of
+    // one colour — none in the far haze, more and larger toward us. His are turquoise; ours take each passage's colour, far
+    // (the start) to near (the end). No brush hairs, no rows: flat touches with soft, uneven edges.
+    const lead=tone(0.5), pearl=isBW?[188,188,186]:mix([184,190,194],lead,0.1), haze=isBW?[160,160,164]:mix([152,160,196],lead,0.12), skyc=isBW?[200,200,198]:[198,196,198];
+    const g=ctx.createLinearGradient(0,0,0,CH); g.addColorStop(0,css(skyc)); g.addColorStop(0.1,css(mix(skyc,haze,0.4))); g.addColorStop(0.2,css(haze)); g.addColorStop(0.3,css(mix(haze,pearl,0.7))); g.addColorStop(1,css(mix(pearl,isBW?[170,170,168]:[176,186,178],0.6))); ctx.fillStyle=g; ctx.fillRect(0,0,CW,CH);
+    // the breath of the surface: long faint drifts of lighter and cooler grey
+    for(let k=0;k<90;k++){ const y=CH*(0.2+0.8*R()), x=R()*CW, L=CW*(0.2+0.5*R()); ctx.strokeStyle=css(R()<0.5?[226,224,226]:haze,0.05+0.07*R()); ctx.lineWidth=D*(0.004+0.012*R()); ctx.lineCap='round'; ctx.beginPath(); ctx.moveTo(x,y); ctx.quadraticCurveTo(x+L/2,y+(R()-.5)*D*0.02,x+L,y+(R()-.5)*D*0.02); ctx.stroke(); }
+    // the far shore in the mist and the dark island at the top right
+    ctx.fillStyle=css(mix(haze,[120,124,140],0.3),0.5); ctx.beginPath(); ctx.moveTo(0,CH*0.035); ctx.quadraticCurveTo(CW*0.2,CH*0.03,CW*0.42,CH*0.115); ctx.lineTo(0,CH*0.125); ctx.closePath(); ctx.fill();
+    { const P=[[CW*0.78,CH*0.128],[CW*0.795,CH*0.085],[CW*0.83,CH*0.062],[CW*0.875,CH*0.07],[CW*0.9,CH*0.092],[CW*0.93,CH*0.05],[CW*0.98,CH*0.028],[CW*1.04,CH*0.02],[CW*1.04,CH*0.14],[CW*0.9,CH*0.14]]; ctx.save(); ctx.filter='blur('+Math.max(1,D*0.004).toFixed(1)+'px)'; _pmSmooth(ctx,P); ctx.fillStyle=css(isBW?[60,60,64]:mix([46,50,70],lead,0.12)); ctx.fill(); ctx.restore(); }
+    // one colour for a whole stretch of the piece (he used one for the whole lake): six stretches, each melting into the next
+    const A=_kd2Analyze(chords,gc,mode), G=_kd2Phrases(A,6), gcol=G.map(q=>{ const c=_picChord(chords,Math.floor((q.a+q.b)/2),gc,isBW).rgb; return isBW?c:_bhxPigment(c,0.4,0.66,0.4,0.56,0.05,0.3,null); }), wcol=(f)=>{ const x=f*(gcol.length-1), i=Math.min(gcol.length-2,Math.floor(x)), q=x-i, e=q<0.3?0:q>0.7?1:(q-0.3)/0.4; return gcol.length<2?gcol[0]:mix(gcol[i],gcol[i+1],e); };
+    const rows=52, list=[];
+    for(let j=0;j<rows;j++){ const f=j/(rows-1), y=CH*(0.2+0.8*Math.pow(f,1.2)), sz=D*(0.011+0.03*f), n=Math.round(CW/(sz*2.5))+2, lv=loud(f), dn=Math.min(1,Math.max(0,(f-0.06)/0.3))*(0.34+0.4*lv)*(f>0.86?1-(f-0.86)*3:1);
+      for(let i=0;i<n;i++){ const x=(i+R())*sz*2.5-sz, k=R(); if(k>dn){ if(R()<0.12&&f>0.2) list.push({t:f*0.97,pale:1,x,y:y+(R()-.5)*sz*1.4,w:sz*(1.2+1.5*R()),h:sz*0.16,sd:(R()*1e9)|0}); continue; }
+        const c0=wcol(Math.max(0,Math.min(1,f+(R()-.5)*0.06))), c=isBW?c0:mix(mix(c0,[236,240,236],R()*0.16),[40,60,70],R()*0.1);
+        list.push({t:f*0.97+R()*0.02,x,y:y+(R()-.5)*sz*1.5,w:sz*(1.3+2.2*R()*R()+0.9*lv),h:sz*(0.3+0.26*R()),c,a:0.45+0.5*Math.min(1,f*2.2),sd:(R()*1e9)|0}); } }
+    list.sort((a,b)=>a.t-b.t);
+    for(const d of list){ if(d.t>reveal) break; const r=_pmR(d.sd);
+      if(d.pale){ ctx.strokeStyle=css([236,230,232],0.35+0.3*r()); ctx.lineWidth=Math.max(0.8,d.h); ctx.lineCap='round'; ctx.beginPath(); ctx.moveTo(d.x,d.y); ctx.quadraticCurveTo(d.x+d.w/2,d.y-d.h*2*r(),d.x+d.w,d.y); ctx.stroke(); continue; }
+      // a wavelet: pointed at both ends, a rounded back, a flatter belly, never quite the same
+      const n=7, P=[], sk=(r()-.5)*0.5; for(let i=0;i<=n;i++){ const u=i/n; P.push([d.x+d.w*(u-0.5), d.y-d.h*Math.pow(Math.sin(Math.PI*u),0.7)*(0.7+0.6*r())+d.h*sk*(u-0.5)]); } for(let i=n-1;i>=1;i--){ const u=i/n; P.push([d.x+d.w*(u-0.5)+(r()-.5)*d.w*0.06, d.y+d.h*0.4*Math.sin(Math.PI*u)*(0.4+1.1*r())+d.h*sk*(u-0.5)]); }
+      _pmSmooth(ctx,P); ctx.fillStyle=css(d.c,d.a); ctx.fill(); }
     _pmFinish(ctx,CW,CH,'canvas',ss); return; }
   if(kind===1){
     const leaf=isBW?[70,74,70]:[44,92,58], dk=isBW?[30,30,30]:[18,44,34];
