@@ -22531,7 +22531,7 @@ const _FG_HAND={
   touches:{pat:true, tex:(t,W,h,s,c,c2,P,R)=>{ const N=Math.min(320,Math.round(W*W/(s*s)*15));
       for(let i=0;i<N;i++){ const k=R(), q=k<0.4?c:k<0.6?_fgMix(c,[255,255,255],0.32):k<0.76?_fgMix(c,[0,0,0],0.2):k<0.9?c2:P.light; _monDab(t,R()*W,R()*W,s*(0.2+0.2*R()),s*(0.07+0.05*R()),(R()-0.5)*0.5,q,0.85,R,false); } }},
   // Hokusai: the woodblock — the colour graded from light (bokashi), the grain of the block, a line of Prussian blue round it
-  woodblock:{tex:(t,W,h,s,c)=>{ const g=t.createLinearGradient(0,h-s,0,h+s); g.addColorStop(0,_fgCss([255,255,255],0.45)); g.addColorStop(0.6,_fgCss([255,255,255],0)); t.fillStyle=g; t.fillRect(0,0,W,W);
+  woodblock:{wood:true, tex:(t,W,h,s,c)=>{ const g=t.createLinearGradient(0,h-s,0,h+s); g.addColorStop(0,_fgCss([255,255,255],0.45)); g.addColorStop(0.6,_fgCss([255,255,255],0)); t.fillStyle=g; t.fillRect(0,0,W,W);
       t.strokeStyle=_fgCss(_fgMix(c,[0,0,0],0.3),0.35); t.lineWidth=Math.max(0.7,s*0.016); for(let y=h-s*1.2;y<h+s*1.2;y+=s*0.15){ t.beginPath(); t.moveTo(0,y); t.bezierCurveTo(W*0.3,y-s*0.06,W*0.6,y+s*0.06,W,y); t.stroke(); } },
     ring:(s,P)=>[P.ink, Math.max(1.4,s*0.05)]},
   // Miró: the form held by a thin black line, a few ink dots beside it
@@ -22812,11 +22812,11 @@ function _fgItem(ctx,K,it,ss,k){
   if(hand.veil){ const off=10000; ctx.shadowColor=_fgCss(c,0.7); ctx.shadowBlur=s*0.35*k; ctx.shadowOffsetX=off*k; ctx.drawImage(T,x0-off,y0,W,W); ctx.shadowBlur=s*0.12*k; ctx.globalAlpha=0.75; ctx.drawImage(T,x0-off,y0,W,W); ctx.shadowColor='rgba(0,0,0,0)'; ctx.shadowOffsetX=0; ctx.globalAlpha=(K.v7 && (PAL.ground[0]+PAL.ground[1]+PAL.ground[2])>=300) ? 0.72 : 0.35; ctx.drawImage(T,x0,y0,W,W); }   // rules 7: on paper a veiled form keeps a body (it was a blur)
   else if(hand.halo){ ctx.shadowColor=_fgCss(c2,0.85); ctx.shadowBlur=s*0.6*k; ctx.drawImage(T,x0,y0,W,W); ctx.shadowBlur=0; ctx.drawImage(T,x0,y0,W,W); }
   else if(hand.glow){ ctx.globalCompositeOperation=(PAL.ground[0]+PAL.ground[1]+PAL.ground[2])<300 ? 'lighter' : 'source-over'; ctx.shadowColor=_fgCss(c,0.9); ctx.shadowBlur=s*0.8*k; ctx.drawImage(T,x0,y0,W,W); ctx.shadowBlur=0; ctx.globalCompositeOperation='source-over'; ctx.drawImage(T,x0,y0,W,W); }
-  else if(K.v8 && kind==='cell'){ const off=10000; ctx.shadowColor=_fgCss(c,0.8); ctx.shadowBlur=s*0.16*k; ctx.shadowOffsetX=off*k; ctx.globalAlpha=0.9; ctx.drawImage(T,x0-off,y0,W,W); ctx.shadowColor='rgba(0,0,0,0)'; ctx.shadowOffsetX=0; ctx.globalAlpha=0.55; if((PAL.ground[0]+PAL.ground[1]+PAL.ground[2])>=300) ctx.globalCompositeOperation='multiply'; ctx.drawImage(T,x0,y0,W,W); }   // rules 8 (his Y, 22:27): Francis's cells soaked into the canvas, a soft edge, no line round them (outlined they were amoebas)
+  else if(K.v8 && kind==='cell' && !hand.wood){ const off=10000; ctx.shadowColor=_fgCss(c,0.8); ctx.shadowBlur=s*0.16*k; ctx.shadowOffsetX=off*k; ctx.globalAlpha=0.9; ctx.drawImage(T,x0-off,y0,W,W); ctx.shadowColor='rgba(0,0,0,0)'; ctx.shadowOffsetX=0; ctx.globalAlpha=0.55; if((PAL.ground[0]+PAL.ground[1]+PAL.ground[2])>=300) ctx.globalCompositeOperation='multiply'; ctx.drawImage(T,x0,y0,W,W); }   // rules 8 (his Y, 22:27): Francis's cells soaked into the canvas, a soft edge, no line round them (outlined they were amoebas); a hand with a line of its own (Hokusai's woodblock, 22:40 his word: Francis × Hokusai stays as it was) keeps the old way
   else { if(hand.shadow){ ctx.shadowColor='rgba(20,16,12,0.32)'; ctx.shadowBlur=s*0.1*k; ctx.shadowOffsetX=s*0.05*k; ctx.shadowOffsetY=s*0.06*k; } if(hand.multiply && !(K.v7 && (PAL.ground[0]+PAL.ground[1]+PAL.ground[2])<300)) ctx.globalCompositeOperation='multiply'; ctx.drawImage(T,x0,y0,W,W); }   // rules 7: a stain multiplies on paper only (on a dark ground it painted nothing at all)
   ctx.restore();
   if(hand.over && !(line || /^kl/.test(kind))){ ctx.save(); hand.over(ctx,it,s,c,c2,PAL,r,D); ctx.restore(); }   // rules 7: a hand that paints over the form, past its edge (Pollock)
-  if(hand.ring && !(K.v8 && kind==='cell')){ const [rc,rd,ra]=hand.ring(s,PAL,c); ctx.drawImage(_fgRing(M,Wp,rc,rd*k,ra),x0,y0,W,W); }
+  if(hand.ring && !(K.v8 && kind==='cell' && !hand.wood)){ const [rc,rd,ra]=hand.ring(s,PAL,c); ctx.drawImage(_fgRing(M,Wp,rc,rd*k,ra),x0,y0,W,W); }
   if(hand.after){ ctx.save(); hand.after(ctx,it,s,PAL,r,c,D); ctx.restore(); }
   if(it.refl){ ctx.save(); ctx.globalAlpha=0.24; ctx.translate(it.x,it.y+s*1.7); ctx.scale(1,-0.55); ctx.drawImage(T,-half,-half,W,W); ctx.restore(); }
 }
