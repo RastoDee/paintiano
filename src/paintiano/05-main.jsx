@@ -3834,6 +3834,10 @@ html body .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf
 html body .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist,html body .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-color-tabs .pf-tab>span:last-child,html body .pf-app-root .pf-vibe-sx .pf-sx-d>span{font-weight:600!important;letter-spacing:0!important;text-transform:none!important;color:rgba(228,216,191,.78)!important}
 html body .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist.pf-artist-on,html body .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-color-tabs .pf-tab.pf-tab-on>span:last-child,html body .pf-app-root .pf-vibe-sx .pf-sx-d.on>span{color:#e8c36a!important;font-weight:700!important}
 html body .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-color-tabs .pf-tab.pf-tab-on.pf-tab-w>span:last-child{color:#e4d8bf!important}   /* the Vibe card: painters, palettes and instruments named alike — one size, cream, the chosen one gold (his Y, 17 Dec 2026) */
+html body .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid .pf-artist.pf-artist-on .pf-sk-face{border-color:transparent!important;box-shadow:0 0 0 3px #0e0b16,0 0 0 5px #e9c25a!important}
+html body .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-color-tabs .pf-tab.pf-tab-on .pf-sk-ring{border-color:transparent!important;background-clip:padding-box!important;outline:2px solid #e9c25a!important;outline-offset:2px!important}
+html body .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-color-tabs .pf-tab.pf-tab-on.pf-tab-w .pf-sk-ring{outline-color:#e4d8bf!important}
+html body .pf-app-root .pf-sx-d.on>i{border-color:transparent!important;box-shadow:0 0 0 3px #0e0b16,0 0 0 5px #e2bf62!important}   /* the chosen painter, palette and instrument: one ring, a little apart, as on the arc (his word, 18 Dec 2026) */
 .pf-sx-d>i>em.pf-sx-lk{position:absolute;top:-5px;right:-5px;font-size:15px;font-style:normal;line-height:1;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
 /* the sources under Music and Image are tiles, two by two (28 Nov 2026; before: four cards one under another, each with a grey line of words — the sheet took half the screen and the painting shrank to half its size) */
 .pf-chg.pnl .pf-chg-rows.src{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
@@ -4016,7 +4020,7 @@ html body .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-color-tabs .
 .pf-bub-b>i{position:relative;width:var(--s,48px);height:var(--s,48px);flex:0 0 auto;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;background:rgba(22,18,30,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 0 0 2px rgba(10,8,16,.35),0 3px 14px rgba(0,0,0,.55);transition:transform .15s ease}
 .pf-bub-b:active>i{transform:scale(.92)}
 .pf-bub-b>span{font-size:calc(var(--pf-read-scale,1) * 11px);font-weight:600;line-height:1.15;text-align:center;text-shadow:0 0 4px #000,0 1px 2px #000;max-width:78px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transform:translateX(var(--lx,0px))}
-.pf-bub-b.on>i{outline:2.5px solid #e8c36a;outline-offset:2px}.pf-bub-b.on>span{color:#f3d58a}
+.pf-bub-b.on>i{outline:2px solid #e8c36a;outline-offset:3px}.pf-bub-b.on>span{color:#f3d58a}
 .pf-bub-b:disabled{opacity:.4;cursor:default}
 .pf-bub-b .sw{width:100%;height:100%;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#e4d8bf;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.22)}.pf-bub-b .sw svg{width:22px;height:22px}
 .pf-bub-b .pal{width:100%;height:100%;border-radius:50%;background:conic-gradient(#ff4d4d,#ffb03a,#ffe34d,#5ee07a,#3ad0ff,#4d6bff,#b05cff,#ff4dc4,#ff4d4d);-webkit-mask:radial-gradient(circle,transparent 0 30%,#000 31%);mask:radial-gradient(circle,transparent 0 30%,#000 31%)}
