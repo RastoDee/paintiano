@@ -10320,7 +10320,9 @@ function _klNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,kind){
   else if(kind===1) _klMoon(ctx,CW,CH,H,N,P,fam,R,J,S,ss,isBW);
   else if(kind===2) _klConstruct(ctx,CW,CH,H,N,P,fam,R,J,S,ss,isBW);
   else if(kind===3) _klSignsLand(ctx,CW,CH,H,N,P,fam,R,J,S,ss,isBW);
-  else _klGarden(ctx,CW,CH,H,N,P,fam,R,J,S,ss,isBW);
+  else if(kind===4) _klGarden(ctx,CW,CH,H,N,P,fam,R,J,S,ss,isBW);
+  else if(kind===5) _klCastle(ctx,CW,CH,H,N,P,fam,R,J,S,ss,isBW);
+  else _klPoly(ctx,CW,CH,H,N,P,fam,R,J,S,ss,isBW);
   _setCurE(0.5);
 }
 function _klBands(ctx,CW,CH,H,N,P,fam,R,J,S,ss,isBW){ const cn=H.cn;
@@ -10471,19 +10473,59 @@ function _klGarden(ctx,CW,CH,H,N,P,fam,R,J,S,ss,isBW){ const cn=H.cn;
   ctx.fillStyle=_pmCss(isBW?[40,40,40]:_pmMix(night,[70,40,70],0.5),0.95); ctx.beginPath(); ctx.moveTo(0,groundY); for(let x=0;x<=CW;x+=CW/10) ctx.lineTo(x,groundY+(R()-0.3)*CH*0.012); ctx.lineTo(CW,CH); ctx.lineTo(0,CH); ctx.fill();
   _pmGrain(ctx,0,0,CW,CH,0.3,ss+6);
 }
+// CASTLE AND SUN, reworked (18 Dec 2026): towers of oil tiles graded upward on a dark ground, some tiles cut in two tones,
+// roofs, domes and dark arches; the piece's loudest chord as the sun. One tower per passage, as high as it goes.
+function _klCastle(ctx,CW,CH,H,N,P,fam,R,J,S,ss,isBW){ const cn=H.cn;
+  ctx.fillStyle=isBW?'#1a1a1a':'#1d1713'; ctx.fillRect(0,0,CW,CH);
+  for(let q=0;q<2;q++) _pmScumble(ctx,0,0,CW*0.5+q*CW*0.5-CW*0.0,CH,isBW?[46,46,46]:[[54,40,30],[34,36,50]][q],R,60,R()*Math.PI,S*0.014,0.1); _pmMottle(ctx,0,0,CW,CH,0.6,ss,9);
+  const U=CW/(11+(R()*3|0)), cols=Math.ceil(CW/U), base=CH*0.96, EARTH=[150,96,50], IND=[50,60,96];
+  const hs=[]; for(let c=0;c<cols;c++){ const i0=Math.floor(c*cn/cols), i1=Math.max(i0+1,Math.floor((c+1)*cn/cols)); let t=0; for(let i=i0;i<i1;i++) t+=H.ev[i].top; t/=(i1-i0);
+    const mid=1-Math.abs((c+0.5)/cols-0.5)*1.3; hs.push({i0,i1,rows:Math.max(3,Math.round((0.35+0.5*mid+0.45*t)*CH*0.55/U))}); }
+  let k=0; const tot=hs.reduce((a,h)=>a+h.rows,0);
+  hs.forEach((h,c)=>{ const x=c*U; for(let r=0;r<h.rows;r++){ const ci=Math.min(cn-1,Math.floor(k*cn/tot)); k++; if(ci>=N) return; const e=H.ev[ci];
+    const y=base-(r+1)*U*0.86, up=r/Math.max(1,h.rows-1), L=0.22+0.38*up+0.08*e.vel; let c1=P(H.tone(ci),0.3,0.6,Math.min(0.7,L)); if(!isBW) c1=_pmMix(c1,(c+r)%3?EARTH:IND,0.2);
+    const w=U-J*0.7, hh=U*0.86-J*0.7, x0=x+(R()-0.5)*J*0.6, y0=y+(R()-0.5)*J*0.6;
+    ctx.fillStyle=_pmCss(c1,0.94); ctx.fillRect(x0,y0,w,hh);
+    if(R()<0.3){ const c2=P(H.tone(Math.min(cn-1,ci+1)),0.3,0.6,Math.min(0.75,L+0.12)); ctx.beginPath(); if(R()<0.5){ ctx.moveTo(x0,y0); ctx.lineTo(x0+w,y0); ctx.lineTo(x0+w,y0+hh); } else { ctx.moveTo(x0,y0+hh); ctx.lineTo(x0+w,y0); ctx.lineTo(x0+w,y0+hh); } ctx.closePath(); ctx.fillStyle=_pmCss(c2,0.9); ctx.fill(); }
+    _pmScumble(ctx,x0,y0,w,hh,c1,R,7,(R()<0.5?0:Math.PI/2),U*0.05,0.35);
+    if(r<h.rows-2 && R()<0.16){ const aw=w*0.36, ah=hh*0.6, ax=x0+(w-aw)/2, ay=y0+hh-ah; ctx.beginPath(); ctx.moveTo(ax,y0+hh); ctx.lineTo(ax,ay+aw/2); ctx.arc(ax+aw/2,ay+aw/2,aw/2,Math.PI,0); ctx.lineTo(ax+aw,y0+hh); ctx.closePath(); ctx.fillStyle=_pmCss(_pmMix(c1,[10,8,8],0.6),0.85); ctx.fill(); }
+    if(r===h.rows-1){ const rc=P(fam(c%3),0.4,0.65,0.42); ctx.beginPath(); if(R()<0.62){ ctx.moveTo(x0-J*0.2,y0); ctx.lineTo(x0+w/2,y0-U*(0.6+0.5*R())); ctx.lineTo(x0+w+J*0.2,y0); } else { ctx.arc(x0+w/2,y0,w/2,Math.PI,0); } ctx.closePath(); ctx.fillStyle=_pmCss(rc,0.92); ctx.fill(); }
+  } });
+  let li=0; for(let q=0;q<cn;q++) if(H.ev[q].vel>H.ev[li].vel) li=q;
+  if(li<N){ const sun=isBW?[220,220,220]:_pmMix(P(H.tone(li),0.65,0.9,0.55),[228,96,44],0.5), r=S*0.075, cx=CW*(0.22+0.56*R()), cy=CH*(0.1+0.12*R());
+    ctx.save(); ctx.shadowColor=_pmCss(sun,0.45); ctx.shadowBlur=r; ctx.beginPath(); ctx.arc(cx,cy,r,0,7); ctx.fillStyle=_pmCss(sun); ctx.fill(); ctx.restore(); ctx.save(); ctx.beginPath(); ctx.arc(cx,cy,r,0,7); ctx.clip(); _pmMottle(ctx,cx-r,cy-r,r*2,r*2,0.8,ss+4,5); ctx.restore(); }
+  _pmGrain(ctx,0,0,CW,CH,0.3,ss+7);
+}
+// POLYPHONY, reworked (18 Dec 2026): his polyphonic layering — the voices as graded nests of transparent squares, each
+// lighter toward its centre, over each other on warm paper, and over all of it his screen of small bright dots.
+function _klPoly(ctx,CW,CH,H,N,P,fam,R,J,S,ss,isBW){ const cn=H.cn;
+  ctx.fillStyle=isBW?'#d8d8d8':_pmCss(_pmMix(P(fam(0),0.15,0.3,0.8),[236,226,206],0.5)); ctx.fillRect(0,0,CW,CH); _pmMottle(ctx,0,0,CW,CH,0.45,ss,10);
+  const nV=Math.max(6,Math.min(14,Math.round(cn/10)));
+  for(let v=0;v<nV;v++){ const ci=Math.min(cn-1,Math.floor(v*cn/nV)); if(ci>=N) break; const e=H.ev[ci];
+    const w=CW*(0.28+0.3*R()), h=w*(0.8+0.6*R()), x=CW*((v*0.618+R()*0.2)%1)*0.9-w*0.25, y=CH*((v+0.5)/nV)*0.7+CH*0.3*(1-e.top)-h*0.5+(R()-0.5)*CH*0.08, rings=3+(R()*3|0);
+    for(let g=0;g<rings;g++){ const t=g/rings, L=0.34+0.42*t+0.08*e.vel, c=P(H.tone(ci),0.45,0.72,Math.min(0.85,L)), ix=w*t*0.42, iy=h*t*0.42;
+      _pmWash(ctx,[[x+ix,y+iy],[x+w-ix,y+iy],[x+w-ix,y+h-iy],[x+ix,y+h-iy]],c,R,g?0.3:0.5,J*1.2,0.1,null); } }
+  _pmMottle(ctx,0,0,CW,CH,0.45,ss+3,14);
+  // his screen of dots: a regular raster, each dot a light tone of the colour beneath it
+  const st=S*0.015, dr=st*0.2; let img=null; try{ img=ctx.getImageData(0,0,CW,CH).data; }catch(_){}
+  const upto=CH*Math.min(1,N/Math.max(1,cn))*1.02;
+  for(let y=st/2;y<Math.min(CH,upto);y+=st) for(let x=st/2+((y/st|0)%2)*st/2;x<CW;x+=st){ let c=[240,232,210]; if(img){ const o=((y|0)*CW+(x|0))*4; c=_pmMix([img[o],img[o+1],img[o+2]],[255,250,236],0.45); }
+    ctx.beginPath(); ctx.arc(x+(R()-0.5)*st*0.3,y+(R()-0.5)*st*0.3,dr*(0.7+0.6*R()),0,7); ctx.fillStyle=_pmCss(c,0.7); ctx.fill(); }
+  _pmGrain(ctx,0,0,CW,CH,0.22,ss+8);
+}
 // === KLNEW END ===
 function drawKleeOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
   if(!lim || !chords || !chords.length) return;
-  { const _kn=(typeof location!=='undefined')?new URLSearchParams(location.search).get('kn'):null; if(_kn!=null){ _klNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,+_kn); return; } }   // PROTOTYPE
   const ss=sessionSeed|0, rnd=_seedRnd(40, ss, 0, 0);
   const {col, meta, css, shade, cn}=_trioChordTools(chords, gc);
   const N=Math.max(1,Math.min(lim,cn)), S=Math.min(CW,CH);
   const _ch=(typeof computeSongCharacter==='function')?computeSongCharacter(chords):null;
   const dnaE=_ch?_ch.energy:0.5, dnaR=_ch?_ch.register:0.5;
   const PHI=(1+Math.sqrt(5))/2, GA=Math.PI*2*(1-1/PHI);
-  // VARIANT: 0 What he heard (_klListen: his Ancient Sound — squares on black glowing toward the middle; until 26 Nov 2026 his Fugue in Red) · 1 Klee's world (the first Listens, with only its own compositions; the old magic squares retired, code kept) · 2 polyphony · 3 Castle and Sun · 4 fish garden · 5 arrows · 6 Ad Parnassum · 7 Signs (his last years: black signs over pastel patches, Nov 2026). Free: 0 and 1.
-  const _pn=_capN(8); const pick0=((phaseIndex|0)%_pn+_pn)%_pn;
+  // VARIANT: 0 What he heard (_klListen: his Ancient Sound — squares on black glowing toward the middle; until 26 Nov 2026 his Fugue in Red) · 1 Klee's world (the first Listens, with only its own compositions; the old magic squares retired, code kept) · 2 Polyphony (_klPoly, reworked 18 Dec 2026) · 3 Castle and Sun (_klCastle, reworked 18 Dec 2026) · 4 fish garden · 5 Bands · 6 Night garden · 7 Construction · 8 Landscape of signs · 9 Moonshine (5–9 the Paintiano set of 18 Dec 2026, _klNew; his pick of ten, the arrows, Ad Parnassum and the old Signs retired — code kept). Free: 0 and 1.
+  const _pn=_capN(10); const pick0=((phaseIndex|0)%_pn+_pn)%_pn;
   if(pick0===0){ _klListen(ctx,CW,CH,chords,lim,gc,ss,mode); return; }
+  { const _K=[null,null,6,5,null,0,4,2,3,1][pick0]; if(_K!=null){ _klNew(ctx,CW,CH,chords,lim,gc,ss,mode,_K); return; } }
   if(pick0===7){ _klSigns(ctx,CW,CH,chords,lim,gc,ss,mode); return; }
   if(pick0===1){ _klListenOld(ctx,CW,CH,chords,lim,gc,ss,mode,true); return; }   // Klee's world (the old magic squares below retired, code kept)
   const pick=pick0-1;
@@ -22530,6 +22572,8 @@ const ARTIST_VARIANTS = {
     {ground:'#c8b84a',mark:{field:.7,arrow:.3},size:[.2,.5],layout:{stack:1},density:.4,edge:0},
     {ground:'#a8844e',mark:{tile:.85,tri:.15},size:[.01,.03],layout:{grid:1},density:1,edge:0},                       // Ad Parnassum
     {ground:'#e6d8c4',mark:{panel:.4,zigzag:.25,arc:.2,dot:.15},size:[.06,.18],layout:{grid:.5,scatter:.5},density:.5,edge:0,tone:'pastel',outline:0},   // Signs: black signs over pastel patches (his last years)
+    {ground:'#cdb8a6',mark:{panel:.35,zigzag:.25,arc:.2,dot:.2},size:[.05,.16],layout:{scatter:1},density:.55,edge:0,tone:'pastel',outline:0},   // Landscape of signs (18 Dec 2026)
+    {ground:'#4c5a6e',mark:{rect:.7,tile:.3},size:[.06,.16],alpha:.65,layout:{grid:.6,scatter:.4},density:.6,edge:0},   // Moonshine (18 Dec 2026)
   ],
   delaunay: [   // slot order = solo variants: What he heard, Premier Disque, Rythme sans fin, Soleil Lune, Formes circulaires, Blériot, Prismes électriques, Bal Bullier
     {ground:'#e8e0cc',mark:{orphic:1},size:[.3,.6],layout:{radial:1},density:.15,tone:'pure'},   // What he heard: the simultaneous disc
@@ -22555,7 +22599,7 @@ const ARTIST_VARIANTS = {
 // the artist's genes for a given variant (phase) — base + that variant's overrides
 // how many variants each engine really has (its own _capN) — the fusion must
 // land on the SAME variant the solo painting is showing for this phaseIndex
-const ARTIST_VARIANT_N = {raffel:7,picasso:8,matisse:8,pollock:8,bloom:8,kusama:8,miro:7,mondrian:8,bauhaus:8,kandinsky:8,gold:7,rothko:8,bulge:8,wave:8,spiral:8,arcs:8,pop:8,mitchell:7,monet:7,hokusai:8,lichtenstein:7,klee:8,delaunay:8,thomas:7,mosaic:1,notes:1};
+const ARTIST_VARIANT_N = {raffel:7,picasso:8,matisse:8,pollock:8,bloom:8,kusama:8,miro:7,mondrian:8,bauhaus:8,kandinsky:8,gold:7,rothko:8,bulge:8,wave:8,spiral:8,arcs:8,pop:8,mitchell:7,monet:7,hokusai:8,lichtenstein:7,klee:10,delaunay:8,thomas:7,mosaic:1,notes:1};
 function _dnaOf(k, ph, rv){ const b=ARTIST_DNA[k]; const V=ARTIST_VARIANTS[k]; if(!b||!V||!V.length) return b; const n=Math.min(V.length, ARTIST_VARIANT_N[k]||V.length); const ix=((ph|0)%n+n)%n, v=V[ix]; const o=Object.assign({}, b, v);
   if((rv|0)>=3){ const p=ARTIST_VARIANTS_R3[k]; if(p && p[ix]) Object.assign(o, p[ix]); }   // rules 3: the genes it lends a crossing now (see RULES 3)
   return o; }

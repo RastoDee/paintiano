@@ -33,7 +33,7 @@ seed (a hash of its notes — the same piece always gives the same painting). Ne
 table). **The "listens" variant** ("What it heard") is as a rule variant 0 — read the painter's `VARIANT` comment, do not
 assume. `_capN` is how Free gets fewer variants.
 
-**The number of variants** is `ARTIST_VARIANT_N` (7 or 8 per painter). It must match the painter's own `_capN(n)`; the
+**The number of variants** is `ARTIST_VARIANT_N` (7 or 8 per painter; Klee 10 since 18 Dec 2026, his pick). It must match the painter's own `_capN(n)`; the
 paintings guard, the poster links and the fusions all read it.
 
 **Fusions.** `ARTIST_DNA` reduces every painter to about twelve genes (ground, marks, size, edge, opacity, layout, outline,
@@ -91,6 +91,14 @@ from the app at its address and saved as WebP (the eleven: 264 × 352) — never
   families, at a middle strength — not neon). Only Mondrian, Lichtenstein, Bauhaus, Klimt, Hokusai and Picasso keep their own.
 - Mondrian is strict: only his colours, the piece decides which go where. Lichtenstein shows the piece's colours only as the
   optical effect of his inks through Ben-Day dots. Bauhaus primaries sheets keep to the primaries.
+
+**The quality round of 18 Dec 2026** (his words: "o 2 triedy kvalitnejšie", all painters and fusions, painter by painter,
+each agreed with him; from the painters' originals, our own Paintiano versions, not copies)
+- Shared painting material `_pm*` in `02-draw.jsx` (pigment grain, uneven wash, watercolour edge, dry brush), deterministic.
+- Klee first: from his own pictures (his screenshots) five new ones (`_klNew`: Bands, Night garden, Construction, Landscape of
+  signs, Moonshine) and Castle and Polyphony reworked on the new material. He took ten: 0 Listens, 1 Klee's world,
+  2 Polyphony, 3 Castle, 4 fish garden, 5–9 the new ones. Arrows, Ad Parnassum and the old Signs retired (code kept).
+  Fusion genes of slots 5–7 still the old ones until the fusion round.
 
 **Single painters**
 - Pollock: variant 1 (Classic drip) never changes in structure or density. His strength is being dense and colourful; no more
