@@ -2695,6 +2695,8 @@ function _resetCtxState(ctx){
 // the set the chooser picks from, so Free's painting is stable across Vary
 // within those 2 variants, and Pro sees the full library on the same key.
 let _variantCap = null;
+// How many of a painter's variants Free paints (3 since 18 Dec 2026, his pick: "free 0 1 2"; until then 2)
+const FREE_VARIANTS = 3;
 function _setVariantCap(n){ _variantCap = (n != null && n > 0) ? (n|0) : null; }
 // Transparent-export flag — when ON, per-cell substrate styles (Pollock cream,
 // Picasso / Miró dark grounds) skip their opaque base coat so „Gallery ·
@@ -10261,6 +10263,259 @@ function _klListenOld(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,world){
   list.sort((a,b)=>(a.t-b.t)||(a.id-b.id)); const n=Math.ceil(list.length*Math.max(0,Math.min(1,reveal))); for(let i=0;i<n;i++){ const f=list[i]; const r=_seedRnd(5300+f.id,ss,0,0); r(); f.draw(ctx,r); }
   _setCurE(0.5);
 }
+// === KLNEW BEGIN ===
+// ═══════════════════════════════════════════════════════════════════════════
+// PAINTIANO MATERIAL (18 Dec 2026) — the hand and the surface a real painting has, shared by the painters:
+// pigment grain, the cloudy unevenness of a wash, a watercolour edge, dry-brush scumble. Every painter that uses it
+// stays deterministic (its own small generator, never the shared _rnd).
+// ═══════════════════════════════════════════════════════════════════════════
+function _pmR(s){ let a=(s>>>0)||1; return ()=>{ a=(a+0x6D2B79F5)>>>0; let t=a; t=Math.imul(t^(t>>>15),t|1); t^=t+Math.imul(t^(t>>>7),t|61); return ((t^(t>>>14))>>>0)/4294967296; }; }
+const _PM_NZ={};
+function _pmCan(w,h){ const c=(typeof document!=='undefined')?document.createElement('canvas'):new OffscreenCanvas(w,h); c.width=w; c.height=h; return c; }
+function _pmNoise(n,seed){ const k=n+':'+seed; if(_PM_NZ[k]) return _PM_NZ[k]; const c=_pmCan(n,n), x=c.getContext('2d'), d=x.createImageData(n,n), R=_pmR(seed*7919+n*31+1);
+  for(let i=0;i<n*n;i++){ const v=(R()*0.6+R()*0.4)*255|0; d.data[i*4]=d.data[i*4+1]=d.data[i*4+2]=v; d.data[i*4+3]=255; } x.putImageData(d,0,0); _PM_NZ[k]=c; return c; }
+const _pmCss=(c,a)=>`rgba(${Math.max(0,Math.min(255,c[0]))|0},${Math.max(0,Math.min(255,c[1]))|0},${Math.max(0,Math.min(255,c[2]))|0},${a==null?1:a})`;
+const _pmMix=(a,b,t)=>[a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t, a[2]+(b[2]-a[2])*t];
+// fine pigment grain over a region (overlay of seeded noise; 128 grey = no change)
+function _pmGrain(ctx,x,y,w,h,amt,seed){ if(amt<=0) return; ctx.save(); ctx.globalCompositeOperation='overlay'; ctx.globalAlpha=amt; const p=ctx.createPattern(_pmNoise(128,seed|0),'repeat'); ctx.fillStyle=p; ctx.fillRect(x,y,w,h); ctx.restore(); }
+// the cloudy unevenness of a wash: low-frequency noise stretched over the region
+function _pmMottle(ctx,x,y,w,h,amt,seed,cells){ if(amt<=0) return; ctx.save(); ctx.globalCompositeOperation='soft-light'; ctx.globalAlpha=amt; ctx.imageSmoothingEnabled=true; try{ ctx.imageSmoothingQuality='high'; }catch(_){}
+  const n=cells||16, nz=_pmNoise(n,(seed|0)+n); ctx.drawImage(nz,0,0,n,n,x-w*0.05,y-h*0.05,w*1.1,h*1.1); ctx.restore(); }
+// a path from points, every vertex a little off (the hand), corners not quite sharp
+function _pmPath(ctx,pts,R,j){ ctx.beginPath(); pts.forEach((p,i)=>{ const x=p[0]+(R()-0.5)*j, y=p[1]+(R()-0.5)*j; i?ctx.lineTo(x,y):ctx.moveTo(x,y); }); ctx.closePath(); }
+// a watercolour wash: three thin layers that do not quite agree, pigment pooling at the edge, the cloud inside
+function _pmWash(ctx,pts,c,R,a,j,edge,seed){ for(let k=0;k<3;k++){ _pmPath(ctx,pts,R,j); ctx.fillStyle=_pmCss(c,a*(k?0.38:0.62)); ctx.fill(); }
+  if(edge>0){ _pmPath(ctx,pts,R,j*0.5); ctx.strokeStyle=_pmCss(_pmMix(c,[20,14,24],0.45),edge); ctx.lineWidth=Math.max(1,j*0.55); ctx.lineJoin='round'; ctx.stroke(); }
+  if(seed!=null){ let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9; for(const p of pts){ x0=Math.min(x0,p[0]); y0=Math.min(y0,p[1]); x1=Math.max(x1,p[0]); y1=Math.max(y1,p[1]); }
+    ctx.save(); _pmPath(ctx,pts,R,0); ctx.clip(); _pmMottle(ctx,x0,y0,x1-x0,y1-y0,0.55,seed,8); ctx.restore(); } }
+// dry brush: short strokes of a lighter and a darker tone dragged over a region in one direction
+function _pmScumble(ctx,x,y,w,h,c,R,n,ang,lw,a){ ctx.save(); ctx.beginPath(); ctx.rect(x,y,w,h); ctx.clip(); ctx.lineCap='round';
+  for(let i=0;i<n;i++){ const px=x+R()*w, py=y+R()*h, L=Math.max(w,h)*(0.15+0.45*R()), t=ang+(R()-0.5)*0.35;
+    ctx.strokeStyle=_pmCss(R()<0.5?_pmMix(c,[250,240,220],0.18+0.2*R()):_pmMix(c,[0,0,0],0.2+0.2*R()),a*(0.5+R()*0.5)); ctx.lineWidth=lw*(0.4+R());
+    ctx.beginPath(); ctx.moveTo(px,py); ctx.lineTo(px+Math.cos(t)*L,py+Math.sin(t)*L); ctx.stroke(); } ctx.restore(); }
+// the piece as a painter of this kind hears it: per chord its tone (from the Mosaic's families), loudness, height, length
+function _pmHear(chords,gc){ const cn=chords.length, FF=_mzFams(chords,gc), ev=[];
+  for(let i=0;i<cn;i++){ const ch=chords[i], n=(ch&&(ch.n||ch.notes))||[]; let s=0,v=0,d=0,c=0,lo=127,hi=0;
+    for(const q of n){ const m=q.m!==undefined?q.m:q; if(typeof m!=='number'||isNaN(m)) continue; s+=m; v+=(q.v!==undefined?q.v:80); d+=(q.durMs||400); c++; lo=Math.min(lo,m); hi=Math.max(hi,m); }
+    ev.push({ top:c?Math.max(0,Math.min(1,(s/c-36)/60)):0.5, vel:c?Math.min(1,v/c/110):0.6, dur:c?Math.min(1.6,d/c/900):0.5, span:c?(hi-lo)/24:0, n:c }); }
+  const tone=(i)=>_mzTone(chords,i,gc,FF); return {cn,FF,ev,tone,chords,gc}; }
+// a colour as a pigment of given strength and lightness (hue kept from the piece)
+function _pmPig(c,s0,s1,l){ return _bhxPigment(c,s0,s1,l,l,0.04,0.3,l); }
+
+// ═══════════════════════════════════════════════════════════════════════════
+// KLEE, the Paintiano set (18 Dec 2026, his request: "o 2 triedy kvalitnejšie", from Klee's own pictures) —
+// five pictures in his hands, not copies of his canvases: the piece gives every plane, band and sign.
+//   0 BANDS      watercolour columns of graded bands (his "Harbinger" and the polyphonic stripes), a lit window with the
+//                piece's sun, a pale crescent cut by a column
+//   1 MOONSHINE  chalky luminous planes over each other, prisms of light, dark accents from the low notes, a moon
+//   2 CONSTRUCT  a built figure of oil blocks on a dark scraped ground, an arc, a dome and a sun on top
+//   3 SIGNS      a mottled pastel landscape with his black signs: ladders, firs, spirals, dots, crosses, combs
+//   4 GARDEN     the night garden: pale lancet leaves, coral fronds, ferns, a moon, under a band of night clouds
+// ═══════════════════════════════════════════════════════════════════════════
+function _klNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,kind){
+  const ss=sessionSeed|0, H=_pmHear(chords,gc), cn=H.cn, N=Math.max(1,Math.min(cn,lim)), S=Math.min(CW,CH), isBW=mode==='bw';
+  const grey=(c)=>{ const l=c[0]*0.299+c[1]*0.587+c[2]*0.114; return [l,l,l]; };
+  const P=(c,s0,s1,l)=>{ let o=_pmPig(c,s0,s1,l); if(isBW) return grey(o); const warm=o[0]>=o[2]; return _pmMix(o,warm?[132,86,46]:[46,54,98],0.16); };
+  const fam=(k)=>H.FF.length?H.FF[Math.min(H.FF.length-1,k)%Math.max(1,H.FF.length)].col:[140,120,100];
+  const R=_pmR((ss^(0x4b1*(kind+3)))>>>0), J=S*0.004;
+  if(kind===0) _klBands(ctx,CW,CH,H,N,P,fam,R,J,S,ss,isBW);
+  else if(kind===1) _klMoon(ctx,CW,CH,H,N,P,fam,R,J,S,ss,isBW);
+  else if(kind===2) _klConstruct(ctx,CW,CH,H,N,P,fam,R,J,S,ss,isBW);
+  else if(kind===3) _klSignsLand(ctx,CW,CH,H,N,P,fam,R,J,S,ss,isBW);
+  else if(kind===4) _klGarden(ctx,CW,CH,H,N,P,fam,R,J,S,ss,isBW);
+  else if(kind===5) _klCastle(ctx,CW,CH,H,N,P,fam,R,J,S,ss,isBW);
+  else _klPoly(ctx,CW,CH,H,N,P,fam,R,J,S,ss,isBW);
+  _setCurE(0.5);
+}
+function _klBands(ctx,CW,CH,H,N,P,fam,R,J,S,ss,isBW){ const cn=H.cn;
+  ctx.fillStyle=isBW?'#e6e6e6':'#ebe4d4'; ctx.fillRect(0,0,CW,CH);
+  const nP=4+(R()*3|0), wv=[]; for(let i=0;i<nP;i++) wv.push(0.6+R()*1.0); const tw=wv.reduce((a,b)=>a+b,0), X=[0]; wv.forEach(w=>X.push(X[X.length-1]+CW*w/tw));
+  // which panel holds the window: the one with the loudest passage; the crescent: the quietest
+  const pv=new Array(nP).fill(0); for(let i=0;i<cn;i++){ const p=Math.min(nP-1,(i*nP/cn)|0); pv[p]+=H.ev[i].vel; }
+  let pW=0,pQ=0; for(let p=1;p<nP;p++){ if(pv[p]>pv[pW]) pW=p; if(pv[p]<pv[pQ]) pQ=p; } if(pQ===pW) pQ=(pW+2)%nP;
+  for(let p=0;p<nP;p++){ const i0=Math.floor(p*cn/nP), i1=Math.max(i0+1,Math.floor((p+1)*cn/nP)); if(i0>=N) break;
+    const I=[]; for(let i=i0;i<i1;i++) I.push(i); const base=_pmMix(_mzSpan(H.chords,H.gc,I,H.FF),fam(p),0.5);
+    const nb=Math.max(7,Math.min(16,Math.round(7+(i1-i0)/Math.max(1,cn/nP)*6+R()*4))), hv=[]; for(let b=0;b<nb;b++) hv.push(0.5+R()*1.1); const th=hv.reduce((a,b)=>a+b,0);
+    const down=(p%2===0)!==(R()<0.25), x0=X[p]+(p?(R()-0.5)*J*2:0), x1=X[p+1]+(p<nP-1?(R()-0.5)*J*2:0); let y=-J*2;
+    for(let b=0;b<nb;b++){ const i=Math.min(i1-1,i0+Math.floor(b*(i1-i0)/nb)); const h=hv[b]/th*(CH+J*4); if(i>=N) break; const e=H.ev[i];
+      const t=down?b/(nb-1):1-b/(nb-1), L=0.1+0.74*Math.pow(t,1.15)+0.06*(e.vel-0.5), c=P(_pmMix(base,H.tone(i),0.3),0.22,0.5,Math.max(0.08,Math.min(0.88,L)));
+      const sk=(R()-0.5)*J*3; _pmWash(ctx,[[x0,y],[x1,y+sk],[x1,y+h+J+sk],[x0,y+h+J]],c,R,0.95,J,0.14,null); y+=h; }
+    ctx.save(); ctx.beginPath(); ctx.rect(x0,0,x1-x0,CH); ctx.clip(); _pmMottle(ctx,x0,0,x1-x0,CH,0.5,ss+p*13,10); ctx.restore();
+    // the window with the piece's sun (once that passage has sounded)
+    if(p===pW){ const w=(x1-x0)*0.86, wx=x0+(x1-x0-w)/2+(R()-0.5)*J, top=Math.max(0.12,Math.min(0.6,1-H.ev[i0].top-0.15)), wy=CH*top, wh=Math.min(CH*0.3,w*1.15);
+      _pmWash(ctx,[[wx,wy],[wx+w,wy],[wx+w,wy+wh],[wx,wy+wh]],isBW?[240,240,240]:[245,240,228],R,1,J*0.6,0.05,null);
+      let li=i0; for(let i=i0;i<i1;i++) if(H.ev[i].vel>H.ev[li].vel) li=i; let sun=H.tone(li); if(!isBW){ const sp=_pmPig(sun,0.6,0.85,0.55); sun=_pmMix(sp,[232,128,40],0.35); } else sun=[110,110,110];
+      const r=w*0.32, cx=wx+w/2, cy=wy+wh*0.42; for(let k=0;k<3;k++){ ctx.beginPath(); ctx.ellipse(cx+(R()-0.5)*J,cy+(R()-0.5)*J,r*(0.95+R()*0.06),r*1.16*(0.95+R()*0.06),0,0,7); ctx.fillStyle=_pmCss(sun,k?0.4:0.7); ctx.fill(); }
+      ctx.save(); ctx.beginPath(); ctx.ellipse(cx,cy,r,r*1.16,0,0,7); ctx.clip(); _pmMottle(ctx,cx-r,cy-r*1.2,r*2,r*2.4,0.8,ss+77,7); ctx.restore();
+      ctx.strokeStyle=_pmCss([30,22,20],0.85); ctx.lineWidth=Math.max(2,w*0.05); ctx.beginPath(); ctx.moveTo(cx,cy+r*1.12); ctx.lineTo(cx+(R()-0.5)*J,wy+wh+J*3); ctx.stroke(); }
+    if(p===pQ && i1-1<N){ const r=Math.min((x1-x0)*0.7,CW*0.12), cx=(R()<0.5)?x0:x1, cy=CH*(0.35+0.3*R()); ctx.save(); ctx.beginPath(); ctx.rect(x0,0,x1-x0,CH); ctx.clip();
+      const mc=isBW?[225,225,225]:_pmMix(P(fam(1),0.25,0.4,0.78),[236,246,240],0.35); ctx.beginPath(); ctx.ellipse(cx,cy,r*0.8,r*1.35,0,0,7); ctx.fillStyle=_pmCss(mc,0.88); ctx.fill(); _pmMottle(ctx,cx-r,cy-r*1.4,r*2,r*2.8,0.5,ss+5,6); ctx.restore(); }
+  }
+  _pmGrain(ctx,0,0,CW,CH,0.16,ss);
+}
+function _klMoon(ctx,CW,CH,H,N,P,fam,R,J,S,ss,isBW){ const cn=H.cn;
+  const g=ctx.createLinearGradient(0,0,0,CH); g.addColorStop(0,_pmCss(P(fam(0),0.35,0.55,0.4))); g.addColorStop(1,_pmCss(P(fam(1),0.35,0.55,0.32))); ctx.fillStyle=g; ctx.fillRect(0,0,CW,CH);
+  _pmMottle(ctx,0,0,CW,CH,0.7,ss,9);
+  // columns of planes, each passage a column of luminous cells
+  const nC=5+(R()*3|0), cw=[]; for(let i=0;i<nC;i++) cw.push(0.6+R()*0.9); const tw=cw.reduce((a,b)=>a+b,0), X=[0]; cw.forEach(w=>X.push(X[X.length-1]+CW*w/tw));
+  const per=Math.max(1,Math.ceil(cn/(nC*6)));
+  let i=0; const cells=[];
+  for(let c=0;c<nC;c++){ let y=0; const nR=4+(R()*4|0); for(let r=0;r<nR;r++){ const h=CH/nR*(0.6+R()*0.8); cells.push({c,x0:X[c],x1:X[c+1],y,h}); y+=h; if(y>CH) break; } }
+  cells.sort((a,b)=>a.c-b.c||a.y-b.y);
+  cells.forEach((q,k)=>{ const ci=Math.min(cn-1,Math.floor(k*cn/cells.length)); if(ci>=N) return; const e=H.ev[ci];
+    const L=0.3+0.45*e.top+0.1*e.vel, c=P(H.tone(ci),0.3,0.6,Math.min(0.78,L)); const ox=(R()-0.5)*(q.x1-q.x0)*0.15;
+    _pmWash(ctx,[[q.x0+ox,q.y],[q.x1+ox,q.y],[q.x1+ox,q.y+q.h],[q.x0+ox,q.y+q.h]],c,R,0.7,J*1.5,0.1,null);
+    if(e.top<0.32 && R()<0.6){ const w=(q.x1-q.x0)*(0.3+0.3*R()), h=q.h*(0.3+0.4*R()), x=q.x0+R()*((q.x1-q.x0)-w), y=q.y+R()*(q.h-h); _pmWash(ctx,[[x,y],[x+w,y],[x+w,y+h],[x,y+h]],P(H.tone(ci),0.3,0.5,0.12),R,0.9,J,0.1,null); } });
+  // the prisms: two or three great veils of light and shade, apex up or down, from the piece's leaps
+  const nV=2+(R()*2|0); for(let v=0;v<nV;v++){ const ci=Math.floor((v+0.5)*cn/nV); if(ci>=N) break; const ax=CW*(0.15+0.7*R()), up=H.ev[ci].top>0.45, w=CW*(0.35+0.35*R()), ay=up?CH*(0.25+0.2*R()):CH*(0.55+0.2*R()), by=up?CH*(0.75+0.2*R()):CH*(0.05+0.2*R());
+    const light=v%2===0; ctx.save(); ctx.globalCompositeOperation=light?'screen':'multiply'; _pmWash(ctx,[[ax,ay],[ax+w/2,by],[ax-w/2,by]],light?[90,84,100]:[170,160,186],R,0.35,J*2,0,null); ctx.restore(); }
+  // the moon (the loudest chord's colour, lifted toward his yellow)
+  let li=0; for(let k=0;k<Math.min(N,cn);k++) if(H.ev[k].vel>H.ev[li].vel) li=k;
+  if(li<N){ const m=isBW?[235,235,235]:_pmMix(P(H.tone(li),0.6,0.85,0.6),[240,200,60],0.45), r=S*(0.07+0.03*H.ev[li].vel), cx=CW*(0.2+0.6*R()), cy=CH*(0.1+0.18*R());
+    ctx.save(); ctx.shadowColor=_pmCss(m,0.5); ctx.shadowBlur=r*0.8; ctx.beginPath(); ctx.arc(cx,cy,r,0,7); ctx.fillStyle=_pmCss(m,0.95); ctx.fill(); ctx.restore();
+    ctx.save(); ctx.beginPath(); ctx.arc(cx,cy,r,0,7); ctx.clip(); _pmMottle(ctx,cx-r,cy-r,r*2,r*2,0.9,ss+9,6); _pmGrain(ctx,cx-r,cy-r,r*2,r*2,0.4,ss+3); ctx.restore(); }
+  // a few white firs, drawn in chalk, from the highest chords
+  const hi=[]; for(let k=0;k<Math.min(N,cn);k++) hi.push([H.ev[k].top,k]); hi.sort((a,b)=>b[0]-a[0]);
+  hi.slice(0,2+(R()*2|0)).forEach(([t,k])=>{ const x=CW*(0.08+0.84*((k*0.618+ss*0.001)%1)), y=CH*(0.35+0.45*R()), h=S*(0.12+0.06*R()); ctx.strokeStyle='rgba(240,236,250,.85)'; ctx.lineWidth=Math.max(1.5,S*0.003); ctx.lineCap='round';
+    ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x,y-h); const nb=4+(R()*2|0); for(let b=0;b<nb;b++){ const yy=y-h*(0.15+0.8*b/nb), w=h*0.32*(1-b/nb*0.6); ctx.moveTo(x,yy-w*0.3); ctx.quadraticCurveTo(x-w*0.6,yy,x-w,yy+w*0.15); ctx.moveTo(x,yy-w*0.3); ctx.quadraticCurveTo(x+w*0.6,yy,x+w,yy+w*0.15); } ctx.stroke(); });
+  _pmMottle(ctx,0,0,CW,CH,0.55,ss+8,14); _pmGrain(ctx,0,0,CW,CH,0.45,ss+1);
+}
+function _klConstruct(ctx,CW,CH,H,N,P,fam,R,J,S,ss,isBW){ const cn=H.cn;
+  const G=isBW?[22,22,22]:[30,24,20]; ctx.fillStyle=_pmCss(G); ctx.fillRect(0,0,CW,CH);
+  for(let q=0;q<3;q++) _pmScumble(ctx,0,0,CW,CH,isBW?[50,50,50]:[[58,44,34],[40,40,52],[66,48,30]][q],R,90,R()*Math.PI,S*0.012,0.16); _pmMottle(ctx,0,0,CW,CH,0.6,ss,10);
+  // a unit grid; blocks gather round a vertical axis (the figure), fewer and darker toward the edges
+  const U=S/11, cols=Math.ceil(CW/U), rows=Math.ceil(CH/U), ax=cols*(0.38+0.24*R()), used=new Set(), blocks=[];
+  const order=[]; for(let r=0;r<rows;r++) for(let c=0;c<cols;c++) order.push([r,c]); for(let i=order.length-1;i>0;i--){ const j=Math.floor(R()*(i+1)); const t=order[i]; order[i]=order[j]; order[j]=t; }   // a shuffle that does not depend on the browser's sort
+  for(const [r,c] of order){ if(used.has(r*cols+c)) continue; const d=Math.abs(c+0.5-ax)/cols; if(R()<d*2.8-0.08||R()<0.22) continue;
+    const w=1+(R()*(d<0.2?2.4:3)|0), h=1+(R()*2.4|0); let ok=true; for(let y=r;y<r+h&&ok;y++) for(let x=c;x<c+w;x++){ if(x>=cols||y>=rows||used.has(y*cols+x)){ ok=false; break; } } if(!ok) continue;
+    for(let y=r;y<r+h;y++) for(let x=c;x<c+w;x++) used.add(y*cols+x); blocks.push({c,r,w,h,d}); }
+  blocks.sort((a,b)=>(b.r-a.r)||(a.d-b.d));   // built from the ground up
+  const EARTH=[150,98,48], IND=[52,64,96];
+  blocks.forEach((q,k)=>{ const ci=Math.min(cn-1,Math.floor(k*cn/blocks.length)); if(ci>=N) return; const e=H.ev[ci];
+    const L=0.18+0.34*(1-q.d*1.6)*(0.6+0.6*e.vel); let c=P(H.tone(ci),0.25,0.55,Math.max(0.12,Math.min(0.6,L))); if(!isBW) c=_pmMix(c,k%3===0?EARTH:IND,0.34);
+    const x=q.c*U+(R()-0.5)*J, y=q.r*U+(R()-0.5)*J, w=q.w*U-J*0.6, h=q.h*U-J*0.6;
+    ctx.fillStyle=_pmCss(c,0.92); ctx.fillRect(x,y,w,h); _pmScumble(ctx,x,y,w,h,c,R,8+q.w*q.h*3,(R()<0.5?0:Math.PI/2)+(R()-0.5)*0.3,U*0.05,0.4);
+    ctx.strokeStyle=_pmCss(_pmMix(c,[0,0,0],0.5),0.35); ctx.lineWidth=Math.max(1,J*0.4); ctx.strokeRect(x,y,w,h); });
+  // the arc, the dome and the sun on the axis (they arrive with the piece's last third)
+  const X0=ax*U, top=CH*(0.18+0.1*R()); let li=0; for(let k=0;k<cn;k++) if(H.ev[k].vel>H.ev[li].vel) li=k;
+  const warm=isBW?[200,200,200]:_pmMix(P(fam(0),0.55,0.8,0.55),[226,140,52],0.5), hot=isBW?[230,230,230]:_pmMix(P(H.tone(li),0.7,0.9,0.52),[236,72,36],0.55);
+  if(N>cn*0.55){ const r=U*2.2; ctx.lineWidth=U*0.55; ctx.strokeStyle=_pmCss(warm,0.92); ctx.lineCap='butt'; ctx.beginPath(); ctx.arc(X0,top+U*2.4,r,0.05,Math.PI-0.05,false); ctx.stroke();
+    _pmScumble(ctx,X0-r-U*0.3,top+U*2.4,r*2+U*0.6,r+U*0.4,warm,R,30,0.6,U*0.05,0.25); }
+  if(N>cn*0.7){ const r=U*1.5, y=top+U*5.6; ctx.beginPath(); ctx.arc(X0,y,r,Math.PI,0); ctx.lineTo(X0+r,y+U*1.2); ctx.lineTo(X0-r,y+U*1.2); ctx.closePath(); ctx.fillStyle=_pmCss(isBW?[150,150,150]:_pmMix(P(fam(1),0.3,0.5,0.5),[196,160,110],0.4),0.9); ctx.fill(); }
+  if(N>cn*0.85){ const r=U*0.85; ctx.beginPath(); ctx.arc(X0+(R()-0.5)*U*0.6,top,r,0,7); ctx.fillStyle=_pmCss(hot); ctx.fill(); ctx.save(); ctx.clip(); _pmMottle(ctx,X0-r*1.5,top-r,r*3,r*2,0.8,ss+21,5); ctx.restore();
+    ctx.beginPath(); ctx.arc(X0-U*0.8,top+U*0.8,r*0.6,0,7); ctx.fillStyle=_pmCss(isBW?[70,70,70]:[48,58,92],0.9); ctx.fill(); }
+  _pmGrain(ctx,0,0,CW,CH,0.28,ss+2);
+}
+function _klSignsLand(ctx,CW,CH,H,N,P,fam,R,J,S,ss,isBW){ const cn=H.cn;
+  ctx.fillStyle=isBW?'#cfcfcf':_pmCss(_pmMix(P(fam(0),0.3,0.45,0.66),[214,190,170],0.5)); ctx.fillRect(0,0,CW,CH);
+  // the mottled patches: one per chord group, soft round washes in the piece's families
+  const nB=Math.min(70,Math.max(26,cn)); for(let b=0;b<nB;b++){ const ci=Math.min(cn-1,Math.floor(b*cn/nB)); if(ci>=N) break; const e=H.ev[ci];
+    const c=P(H.tone(ci),0.32,0.55,0.3+0.36*e.top), x=CW*R(), y=CH*R(), r=S*(0.08+0.12*R()); const gg=ctx.createRadialGradient(x,y,r*0.1,x,y,r); gg.addColorStop(0,_pmCss(c,0.75)); gg.addColorStop(0.7,_pmCss(c,0.45)); gg.addColorStop(1,_pmCss(c,0));
+    ctx.fillStyle=gg; ctx.beginPath(); ctx.ellipse(x,y,r*(1+R()*0.6),r*(0.7+R()*0.5),R()*3,0,7); ctx.fill(); }
+  _pmMottle(ctx,0,0,CW,CH,0.6,ss,12);
+  // the granulation of his pastel: light and dark specks
+  ctx.save(); ctx.globalCompositeOperation='overlay'; ctx.globalAlpha=0.55; ctx.fillStyle=ctx.createPattern(_pmNoise(64,ss+4),'repeat'); ctx.scale(2,2); ctx.fillRect(0,0,CW/2,CH/2); ctx.restore();
+  // the scratched hills: pale lines through the colour
+  ctx.strokeStyle='rgba(246,236,222,.55)'; ctx.lineWidth=Math.max(1.2,S*0.0028); for(let h=0;h<5;h++){ const y0=CH*(0.2+0.15*h)+(R()-0.5)*CH*0.05; ctx.beginPath(); ctx.moveTo(-10,y0); for(let x=0;x<=CW+20;x+=CW/8){ ctx.quadraticCurveTo(x+CW/16,y0-(R()*0.12)*CH,x+CW/8,y0+(R()-0.5)*CH*0.04); } ctx.stroke(); }
+  // the signs: one per accent, chosen by the chord's height and length
+  const ink=isBW?'#111':'#17120f'; const acc=[]; for(let k=0;k<cn;k++) if(H.ev[k].vel>0.55||k%Math.max(2,Math.round(cn/34))===0) acc.push(k);
+  const pts=[]; acc.slice(0,22).forEach((k,j)=>{ if(k>=N) return; let x,y,t=0; do{ x=CW*(0.06+0.88*R()); y=CH*(0.06+0.88*R()); t++; }while(t<12 && pts.some(p=>Math.hypot(p[0]-x,p[1]-y)<S*0.16)); pts.push([x,y]);
+    const e=H.ev[k], s=S*(0.04+0.06*e.vel)*(0.7+0.6*R()), kind=Math.floor(R()*9);
+    ctx.strokeStyle=ink; ctx.fillStyle=ink; ctx.lineCap='round'; ctx.lineJoin='round'; ctx.lineWidth=Math.max(1.6,s*0.09);
+    _klSign(ctx,kind,x,y,s,R); });
+  _pmGrain(ctx,0,0,CW,CH,0.25,ss+5);
+}
+function _klSign(ctx,kind,x,y,s,R){ ctx.beginPath();
+  if(kind===0){ // ladder
+    const a=-1.2+R()*0.5, L=s*2, dx=Math.cos(a)*L, dy=Math.sin(a)*L, w=s*0.35, nx=-Math.sin(a)*w, ny=Math.cos(a)*w; ctx.moveTo(x,y); ctx.lineTo(x+dx,y+dy); ctx.moveTo(x+nx,y+ny); ctx.lineTo(x+nx+dx,y+ny+dy); for(let i=1;i<6;i++){ const t=i/6; ctx.moveTo(x+dx*t,y+dy*t); ctx.lineTo(x+nx+dx*t,y+ny+dy*t); } ctx.stroke(); }
+  else if(kind===1){ // fir
+    ctx.moveTo(x,y+s); ctx.lineTo(x,y-s); for(let i=0;i<5;i++){ const yy=y-s*0.8+i*s*0.38, w=s*(0.25+i*0.13); ctx.moveTo(x,yy); ctx.lineTo(x-w,yy+w*0.6); ctx.moveTo(x,yy); ctx.lineTo(x+w,yy+w*0.6); } ctx.stroke(); }
+  else if(kind===2){ // spiral
+    for(let t=0;t<14;t+=0.2){ const r=s*0.07*t, px=x+Math.cos(t)*r, py=y+Math.sin(t)*r; t?ctx.lineTo(px,py):ctx.moveTo(px,py); } ctx.stroke(); }
+  else if(kind===3){ // dots on a stem
+    ctx.moveTo(x,y+s); ctx.quadraticCurveTo(x+s*0.4,y,x,y-s); ctx.stroke(); for(let i=0;i<4;i++){ ctx.beginPath(); ctx.arc(x+(R()-0.5)*s*0.8,y-s+i*s*0.6,s*0.12,0,7); ctx.fill(); } }
+  else if(kind===4){ // the cross on a mound
+    ctx.moveTo(x,y-s); ctx.lineTo(x,y+s*0.4); ctx.moveTo(x-s*0.4,y-s*0.5); ctx.lineTo(x+s*0.4,y-s*0.5); ctx.stroke(); ctx.beginPath(); ctx.arc(x,y+s*0.9,s*0.5,Math.PI,0); ctx.fill(); }
+  else if(kind===5){ // the comb / bush
+    ctx.moveTo(x-s*0.7,y+s*0.2); ctx.quadraticCurveTo(x,y+s*0.9,x+s*0.7,y+s*0.2); for(let i=0;i<6;i++){ const t=i/5, px=x-s*0.6+t*s*1.2; ctx.moveTo(px,y+s*0.4); ctx.lineTo(px+(t-0.5)*s*0.5,y-s*0.6); } ctx.stroke(); }
+  else if(kind===7){ // a lattice tower
+    const w=s*0.8, h=s*1.6; for(let i=0;i<=3;i++){ ctx.moveTo(x-w/2+i*w/3,y-h/2); ctx.lineTo(x-w/2+i*w/3,y+h/2); } for(let i=0;i<=4;i++){ ctx.moveTo(x-w/2,y-h/2+i*h/4); ctx.lineTo(x+w/2,y-h/2+i*h/4); } ctx.moveTo(x-w*0.65,y-h/2); ctx.lineTo(x,y-h*0.8); ctx.lineTo(x+w*0.65,y-h/2); ctx.stroke(); }
+  else if(kind===8){ // a bare tree
+    ctx.moveTo(x,y+s); ctx.lineTo(x,y-s*0.2); for(let i=0;i<5;i++){ const a=-Math.PI/2+(i-2)*0.45; ctx.moveTo(x,y-s*0.2); ctx.lineTo(x+Math.cos(a)*s*0.9,y-s*0.2+Math.sin(a)*s*0.9); } ctx.stroke(); }
+  else { // his heavy angle and a dot
+    ctx.lineWidth*=2.6; ctx.moveTo(x-s*0.5,y-s*0.7); ctx.lineTo(x+s*0.3,y-s*0.7); ctx.lineTo(x+s*0.2,y+s*0.8); ctx.stroke(); ctx.beginPath(); ctx.arc(x-s*0.5,y+s*0.4,s*0.18,0,7); ctx.fill(); }
+}
+function _klGarden(ctx,CW,CH,H,N,P,fam,R,J,S,ss,isBW){ const cn=H.cn;
+  const night=isBW?[18,18,18]:_pmMix(P(fam(0),0.3,0.5,0.1),[16,18,30],0.6); ctx.fillStyle=_pmCss(night); ctx.fillRect(0,0,CW,CH);
+  _pmMottle(ctx,0,0,CW,CH,0.5,ss,8);
+  // the band of night clouds at the top: long grey-blue strokes
+  const cl=isBW?[120,120,120]:_pmMix(P(fam(1),0.2,0.35,0.45),[110,122,150],0.6); for(let i=0;i<26;i++){ const y=CH*(0.01+0.09*R()), x=CW*(R()*1.1-0.1), w=CW*(0.2+0.35*R()), h=CH*(0.008+0.014*R()); ctx.fillStyle=_pmCss(cl,0.35+0.3*R()); ctx.beginPath(); ctx.ellipse(x+w/2,y,w/2,h,0,0,7); ctx.fill(); }
+  // the moon
+  const mc=isBW?[210,210,210]:_pmMix(P(fam(0),0.1,0.25,0.75),[214,210,190],0.6), mr=S*0.055, mx=CW*(0.3+0.4*R()), my=CH*(0.32+0.12*R()); ctx.beginPath(); ctx.arc(mx,my,mr,0,7); ctx.fillStyle=_pmCss(mc); ctx.fill(); ctx.save(); ctx.clip(); _pmMottle(ctx,mx-mr,my-mr,mr*2,mr*2,0.9,ss+3,5); ctx.restore();
+  // the plants: one per passage, from the ground; the passage's height and colour decide what grows
+  const nP=Math.max(7,Math.min(16,Math.round(cn/8))), xs=[]; for(let p=0;p<nP;p++) xs.push((p+0.5)/nP+(R()-0.5)*0.05);
+  const groundY=CH*0.93;
+  xs.forEach((fx,p)=>{ const i0=Math.floor(p*cn/nP), i1=Math.max(i0+1,Math.floor((p+1)*cn/nP)); if(i0>=N) return; let tp=0,vl=0; for(let i=i0;i<i1;i++){ tp+=H.ev[i].top; vl+=H.ev[i].vel; } tp/=(i1-i0); vl/=(i1-i0);
+    const x=CW*fx, grow=Math.min(1,(N-i0)/Math.max(1,i1-i0)), kind=[0,2,1,2,0,1,2][(p+(ss&3))%7];
+    if(kind===0){ // a pale lancet leaf
+      const h=CH*(0.45+0.35*tp)*grow, w=S*(0.05+0.03*vl), lean=(R()-0.5)*CW*0.12, c=isBW?[220,220,220]:_pmMix(P(H.tone(i0),0.1,0.25,0.8),[220,224,232],0.6);
+      ctx.beginPath(); ctx.moveTo(x,groundY); ctx.quadraticCurveTo(x-w*1.4+lean*0.4,groundY-h*0.5,x+lean,groundY-h); ctx.quadraticCurveTo(x+w*0.3+lean*0.4,groundY-h*0.45,x+w*0.6,groundY); ctx.closePath(); ctx.fillStyle=_pmCss(c,0.92); ctx.fill();
+      ctx.save(); ctx.clip(); _pmMottle(ctx,x-w*2,groundY-h,w*4+Math.abs(lean),h,0.8,ss+p,5); _pmGrain(ctx,x-w*2,groundY-h,w*4+Math.abs(lean),h,0.35,ss+p); ctx.restore(); }
+    else if(kind===1){ // a fern: a stalk with fine leaves
+      const h=CH*(0.3+0.3*tp)*grow, c=P(H.tone(i0),0.3,0.5,0.4); ctx.strokeStyle=_pmCss(c,0.95); ctx.lineWidth=Math.max(2,S*0.012); ctx.beginPath(); ctx.moveTo(x,groundY); ctx.lineTo(x,groundY-h); ctx.stroke();
+      ctx.lineWidth=Math.max(1,S*0.002); ctx.beginPath(); for(let y=groundY-h*0.1;y>groundY-h;y-=S*0.009){ const w=S*0.03*(1-(groundY-y)/h*0.6); ctx.moveTo(x,y); ctx.lineTo(x-w,y-w*0.4); ctx.moveTo(x,y); ctx.lineTo(x+w,y-w*0.4); } ctx.stroke(); }
+    else { // coral fronds: branches ending in soft lobes
+      const c=isBW?[120,120,120]:_pmMix(P(H.tone(i0),0.35,0.6,0.42),[150,60,56],0.3); const br=(bx,by,a,L,d)=>{ const ex=bx+Math.cos(a)*L, ey=by+Math.sin(a)*L; ctx.strokeStyle=_pmCss(c,0.9); ctx.lineWidth=Math.max(2,S*0.016*(1-d*0.2)); ctx.beginPath(); ctx.moveTo(bx,by); ctx.lineTo(ex,ey); ctx.stroke();
+        if(d>=2||L<S*0.02){ ctx.beginPath(); ctx.ellipse(ex,ey,S*0.032,S*0.05,a+Math.PI/2,0,7); ctx.fillStyle=_pmCss(c,0.9); ctx.fill(); return; } br(ex,ey,a-0.5-R()*0.3,L*0.72,d+1); br(ex,ey,a+0.4+R()*0.3,L*0.68,d+1); };
+      br(x,groundY,-Math.PI/2+(R()-0.5)*0.3,CH*(0.11+0.09*tp)*grow,0); }
+    // small fruits/dots on loud passages
+    if(vl>0.86){ const c=isBW?[200,200,200]:_pmMix(P(H.tone(i0),0.6,0.85,0.5),[224,90,60],0.4); ctx.beginPath(); ctx.arc(x+S*0.05,groundY-CH*(0.2+0.4*R()),S*0.02,0,7); ctx.fillStyle=_pmCss(c,0.9); ctx.fill(); }
+  });
+  // the earth band
+  ctx.fillStyle=_pmCss(isBW?[40,40,40]:_pmMix(night,[70,40,70],0.5),0.95); ctx.beginPath(); ctx.moveTo(0,groundY); for(let x=0;x<=CW;x+=CW/10) ctx.lineTo(x,groundY+(R()-0.3)*CH*0.012); ctx.lineTo(CW,CH); ctx.lineTo(0,CH); ctx.fill();
+  _pmGrain(ctx,0,0,CW,CH,0.3,ss+6);
+}
+// CASTLE AND SUN, reworked (18 Dec 2026): towers of oil tiles graded upward on a dark ground, some tiles cut in two tones,
+// roofs, domes and dark arches; the piece's loudest chord as the sun. One tower per passage, as high as it goes.
+function _klCastle(ctx,CW,CH,H,N,P,fam,R,J,S,ss,isBW){ const cn=H.cn;
+  ctx.fillStyle=isBW?'#1a1a1a':'#1d1713'; ctx.fillRect(0,0,CW,CH);
+  for(let q=0;q<2;q++) _pmScumble(ctx,0,0,CW*0.5+q*CW*0.5-CW*0.0,CH,isBW?[46,46,46]:[[54,40,30],[34,36,50]][q],R,60,R()*Math.PI,S*0.014,0.1); _pmMottle(ctx,0,0,CW,CH,0.6,ss,9);
+  const U=CW/(11+(R()*3|0)), cols=Math.ceil(CW/U), base=CH*0.96, EARTH=[150,96,50], IND=[50,60,96];
+  const hs=[]; for(let c=0;c<cols;c++){ const i0=Math.floor(c*cn/cols), i1=Math.max(i0+1,Math.floor((c+1)*cn/cols)); let t=0; for(let i=i0;i<i1;i++) t+=H.ev[i].top; t/=(i1-i0);
+    const mid=1-Math.abs((c+0.5)/cols-0.5)*1.3; hs.push({i0,i1,rows:Math.max(3,Math.round((0.35+0.5*mid+0.45*t)*CH*0.55/U))}); }
+  let k=0; const tot=hs.reduce((a,h)=>a+h.rows,0);
+  hs.forEach((h,c)=>{ const x=c*U; for(let r=0;r<h.rows;r++){ const ci=Math.min(cn-1,Math.floor(k*cn/tot)); k++; if(ci>=N) return; const e=H.ev[ci];
+    const y=base-(r+1)*U*0.86, up=r/Math.max(1,h.rows-1), L=0.22+0.38*up+0.08*e.vel; let c1=P(H.tone(ci),0.3,0.6,Math.min(0.7,L)); if(!isBW) c1=_pmMix(c1,(c+r)%3?EARTH:IND,0.2);
+    const w=U-J*0.7, hh=U*0.86-J*0.7, x0=x+(R()-0.5)*J*0.6, y0=y+(R()-0.5)*J*0.6;
+    ctx.fillStyle=_pmCss(c1,0.94); ctx.fillRect(x0,y0,w,hh);
+    if(R()<0.3){ const c2=P(H.tone(Math.min(cn-1,ci+1)),0.3,0.6,Math.min(0.75,L+0.12)); ctx.beginPath(); if(R()<0.5){ ctx.moveTo(x0,y0); ctx.lineTo(x0+w,y0); ctx.lineTo(x0+w,y0+hh); } else { ctx.moveTo(x0,y0+hh); ctx.lineTo(x0+w,y0); ctx.lineTo(x0+w,y0+hh); } ctx.closePath(); ctx.fillStyle=_pmCss(c2,0.9); ctx.fill(); }
+    _pmScumble(ctx,x0,y0,w,hh,c1,R,7,(R()<0.5?0:Math.PI/2),U*0.05,0.35);
+    if(r<h.rows-2 && R()<0.16){ const aw=w*0.36, ah=hh*0.6, ax=x0+(w-aw)/2, ay=y0+hh-ah; ctx.beginPath(); ctx.moveTo(ax,y0+hh); ctx.lineTo(ax,ay+aw/2); ctx.arc(ax+aw/2,ay+aw/2,aw/2,Math.PI,0); ctx.lineTo(ax+aw,y0+hh); ctx.closePath(); ctx.fillStyle=_pmCss(_pmMix(c1,[10,8,8],0.6),0.85); ctx.fill(); }
+    if(r===h.rows-1){ const rc=P(fam(c%3),0.4,0.65,0.42); ctx.beginPath(); if(R()<0.62){ ctx.moveTo(x0-J*0.2,y0); ctx.lineTo(x0+w/2,y0-U*(0.6+0.5*R())); ctx.lineTo(x0+w+J*0.2,y0); } else { ctx.arc(x0+w/2,y0,w/2,Math.PI,0); } ctx.closePath(); ctx.fillStyle=_pmCss(rc,0.92); ctx.fill(); }
+  } });
+  let li=0; for(let q=0;q<cn;q++) if(H.ev[q].vel>H.ev[li].vel) li=q;
+  if(li<N){ const sun=isBW?[220,220,220]:_pmMix(P(H.tone(li),0.65,0.9,0.55),[228,96,44],0.5), r=S*0.075, cx=CW*(0.22+0.56*R()), cy=CH*(0.1+0.12*R());
+    ctx.save(); ctx.shadowColor=_pmCss(sun,0.45); ctx.shadowBlur=r; ctx.beginPath(); ctx.arc(cx,cy,r,0,7); ctx.fillStyle=_pmCss(sun); ctx.fill(); ctx.restore(); ctx.save(); ctx.beginPath(); ctx.arc(cx,cy,r,0,7); ctx.clip(); _pmMottle(ctx,cx-r,cy-r,r*2,r*2,0.8,ss+4,5); ctx.restore(); }
+  _pmGrain(ctx,0,0,CW,CH,0.3,ss+7);
+}
+// POLYPHONY, reworked (18 Dec 2026): his polyphonic layering — the voices as graded nests of transparent squares, each
+// lighter toward its centre, over each other on warm paper, and over all of it his screen of small bright dots.
+function _klPoly(ctx,CW,CH,H,N,P,fam,R,J,S,ss,isBW){ const cn=H.cn;
+  ctx.fillStyle=isBW?'#d8d8d8':_pmCss(_pmMix(P(fam(0),0.15,0.3,0.8),[236,226,206],0.5)); ctx.fillRect(0,0,CW,CH); _pmMottle(ctx,0,0,CW,CH,0.45,ss,10);
+  const nV=Math.max(6,Math.min(14,Math.round(cn/10)));
+  for(let v=0;v<nV;v++){ const ci=Math.min(cn-1,Math.floor(v*cn/nV)); if(ci>=N) break; const e=H.ev[ci];
+    const w=CW*(0.28+0.3*R()), h=w*(0.8+0.6*R()), x=CW*((v*0.618+R()*0.2)%1)*0.9-w*0.25, y=CH*((v+0.5)/nV)*0.7+CH*0.3*(1-e.top)-h*0.5+(R()-0.5)*CH*0.08, rings=3+(R()*3|0);
+    for(let g=0;g<rings;g++){ const t=g/rings, L=0.34+0.42*t+0.08*e.vel, c=P(H.tone(ci),0.45,0.72,Math.min(0.85,L)), ix=w*t*0.42, iy=h*t*0.42;
+      _pmWash(ctx,[[x+ix,y+iy],[x+w-ix,y+iy],[x+w-ix,y+h-iy],[x+ix,y+h-iy]],c,R,g?0.3:0.5,J*1.2,0.1,null); } }
+  _pmMottle(ctx,0,0,CW,CH,0.45,ss+3,14);
+  // his screen of dots: a regular raster, each dot a light tone of the colour beneath it
+  const st=S*0.015, dr=st*0.2; let img=null; try{ img=ctx.getImageData(0,0,CW,CH).data; }catch(_){}
+  const upto=CH*Math.min(1,N/Math.max(1,cn))*1.02;
+  for(let y=st/2;y<Math.min(CH,upto);y+=st) for(let x=st/2+((y/st|0)%2)*st/2;x<CW;x+=st){ let c=[240,232,210]; if(img){ const o=((y|0)*CW+(x|0))*4; c=_pmMix([img[o],img[o+1],img[o+2]],[255,250,236],0.45); }
+    ctx.beginPath(); ctx.arc(x+(R()-0.5)*st*0.3,y+(R()-0.5)*st*0.3,dr*(0.7+0.6*R()),0,7); ctx.fillStyle=_pmCss(c,0.7); ctx.fill(); }
+  _pmGrain(ctx,0,0,CW,CH,0.22,ss+8);
+}
+// === KLNEW END ===
 function drawKleeOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
   if(!lim || !chords || !chords.length) return;
   const ss=sessionSeed|0, rnd=_seedRnd(40, ss, 0, 0);
@@ -10269,9 +10524,10 @@ function drawKleeOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseI
   const _ch=(typeof computeSongCharacter==='function')?computeSongCharacter(chords):null;
   const dnaE=_ch?_ch.energy:0.5, dnaR=_ch?_ch.register:0.5;
   const PHI=(1+Math.sqrt(5))/2, GA=Math.PI*2*(1-1/PHI);
-  // VARIANT: 0 What he heard (_klListen: his Ancient Sound — squares on black glowing toward the middle; until 26 Nov 2026 his Fugue in Red) · 1 Klee's world (the first Listens, with only its own compositions; the old magic squares retired, code kept) · 2 polyphony · 3 Castle and Sun · 4 fish garden · 5 arrows · 6 Ad Parnassum · 7 Signs (his last years: black signs over pastel patches, Nov 2026). Free: 0 and 1.
-  const _pn=_capN(8); const pick0=((phaseIndex|0)%_pn+_pn)%_pn;
+  // VARIANT: 0 What he heard (_klListen: his Ancient Sound — squares on black glowing toward the middle; until 26 Nov 2026 his Fugue in Red) · 1 Klee's world (the first Listens, with only its own compositions; the old magic squares retired, code kept) · 2 Polyphony (_klPoly, reworked 18 Dec 2026) · 3 Castle and Sun (_klCastle, reworked 18 Dec 2026) · 4 fish garden · 5 Bands · 6 Night garden · 7 Construction · 8 Landscape of signs · 9 Moonshine (5–9 the Paintiano set of 18 Dec 2026, _klNew; his pick of ten, the arrows, Ad Parnassum and the old Signs retired — code kept). Free: 0 and 1.
+  const _pn=_capN(10); const pick0=((phaseIndex|0)%_pn+_pn)%_pn;
   if(pick0===0){ _klListen(ctx,CW,CH,chords,lim,gc,ss,mode); return; }
+  { const _K=[null,null,6,5,null,0,4,2,3,1][pick0]; if(_K!=null){ _klNew(ctx,CW,CH,chords,lim,gc,ss,mode,_K); return; } }
   if(pick0===7){ _klSigns(ctx,CW,CH,chords,lim,gc,ss,mode); return; }
   if(pick0===1){ _klListenOld(ctx,CW,CH,chords,lim,gc,ss,mode,true); return; }   // Klee's world (the old magic squares below retired, code kept)
   const pick=pick0-1;
@@ -22318,6 +22574,8 @@ const ARTIST_VARIANTS = {
     {ground:'#c8b84a',mark:{field:.7,arrow:.3},size:[.2,.5],layout:{stack:1},density:.4,edge:0},
     {ground:'#a8844e',mark:{tile:.85,tri:.15},size:[.01,.03],layout:{grid:1},density:1,edge:0},                       // Ad Parnassum
     {ground:'#e6d8c4',mark:{panel:.4,zigzag:.25,arc:.2,dot:.15},size:[.06,.18],layout:{grid:.5,scatter:.5},density:.5,edge:0,tone:'pastel',outline:0},   // Signs: black signs over pastel patches (his last years)
+    {ground:'#cdb8a6',mark:{panel:.35,zigzag:.25,arc:.2,dot:.2},size:[.05,.16],layout:{scatter:1},density:.55,edge:0,tone:'pastel',outline:0},   // Landscape of signs (18 Dec 2026)
+    {ground:'#4c5a6e',mark:{rect:.7,tile:.3},size:[.06,.16],alpha:.65,layout:{grid:.6,scatter:.4},density:.6,edge:0},   // Moonshine (18 Dec 2026)
   ],
   delaunay: [   // slot order = solo variants: What he heard, Premier Disque, Rythme sans fin, Soleil Lune, Formes circulaires, Blériot, Prismes électriques, Bal Bullier
     {ground:'#e8e0cc',mark:{orphic:1},size:[.3,.6],layout:{radial:1},density:.15,tone:'pure'},   // What he heard: the simultaneous disc
@@ -22343,7 +22601,7 @@ const ARTIST_VARIANTS = {
 // the artist's genes for a given variant (phase) — base + that variant's overrides
 // how many variants each engine really has (its own _capN) — the fusion must
 // land on the SAME variant the solo painting is showing for this phaseIndex
-const ARTIST_VARIANT_N = {raffel:7,picasso:8,matisse:8,pollock:8,bloom:8,kusama:8,miro:7,mondrian:8,bauhaus:8,kandinsky:8,gold:7,rothko:8,bulge:8,wave:8,spiral:8,arcs:8,pop:8,mitchell:7,monet:7,hokusai:8,lichtenstein:7,klee:8,delaunay:8,thomas:7,mosaic:1,notes:1};
+const ARTIST_VARIANT_N = {raffel:7,picasso:8,matisse:8,pollock:8,bloom:8,kusama:8,miro:7,mondrian:8,bauhaus:8,kandinsky:8,gold:7,rothko:8,bulge:8,wave:8,spiral:8,arcs:8,pop:8,mitchell:7,monet:7,hokusai:8,lichtenstein:7,klee:10,delaunay:8,thomas:7,mosaic:1,notes:1};
 function _dnaOf(k, ph, rv){ const b=ARTIST_DNA[k]; const V=ARTIST_VARIANTS[k]; if(!b||!V||!V.length) return b; const n=Math.min(V.length, ARTIST_VARIANT_N[k]||V.length); const ix=((ph|0)%n+n)%n, v=V[ix]; const o=Object.assign({}, b, v);
   if((rv|0)>=3){ const p=ARTIST_VARIANTS_R3[k]; if(p && p[ix]) Object.assign(o, p[ix]); }   // rules 3: the genes it lends a crossing now (see RULES 3)
   return o; }
@@ -25699,7 +25957,7 @@ const I18N = {
     proTierTitle:'Paintiano Pro',
     proTierPrice:'€9.99 · once, yours for life',
     proValueArtists:'Every style & artist \u2014 24 in all (free has 9)',proValueComposers:'All 15 composers \u2014 picture recomposition (free has 3)',proTeaser:'this song in 24 styles',proTeaserTaste:'loved it? unlock all 24',liteBridge:'discover the full Paintiano \u2192',
-    proValueTypes:'6–9 paint types per artist (free has 2)',
+    proValueTypes:'7–10 paint types per artist (free has 3)',
     proValuePalette:'Your own palette \u2014 set all 12 colours',
     proValueDpi:'Print-ready for the wall \u2014 A3, no watermark',
     proValueLife:'Yours for life \u2014 pay once',
@@ -25871,7 +26129,7 @@ const I18N = {
     proTierTitle:'Paintiano Pro',
     proTierPrice:'9,99 € · einmalig, für immer',
     proValueArtists:'Jeder Stil & K\u00fcnstler \u2014 24 insgesamt (Free hat 9)',proValueComposers:'Alle 15 Komponisten \u2014 Bild-Rekomposition (Free hat 3)',proTeaser:'dieser Song in 24 Stilen',proTeaserTaste:'gef\u00e4llt? alle 24 freischalten',liteBridge:'entdecke das ganze Paintiano \u2192',
-    proValueTypes:'6–9 Mal-Typen pro Künstler (Free hat 2)',
+    proValueTypes:'7–10 Mal-Typen pro Künstler (Free hat 3)',
     proValuePalette:'Deine eigene Palette \u2014 alle 12 Farben',
     proValueDpi:'Druckfertig f\u00fcr die Wand \u2014 A3, kein Wasserzeichen',
     proValueLife:'F\u00fcr immer deins \u2014 einmal zahlen',
@@ -26042,7 +26300,7 @@ const I18N = {
     proTierTitle:'Paintiano Pro',
     proTierPrice:'9,99 € · une fois, à vie',
     proValueArtists:'Tous les styles & artistes \u2014 24 en tout (Free en a 9)',proValueComposers:'Les 15 compositeurs \u2014 recomposition d\u2019image (Free en a 3)',proTeaser:'ce morceau en 24 styles',proTeaserTaste:'\u00e7a te pla\u00eet ? d\u00e9bloque les 24',liteBridge:'d\u00e9couvre tout Paintiano \u2192',
-    proValueTypes:'6 à 9 types de peinture par artiste (Free en a 2)',
+    proValueTypes:'7 à 10 types de peinture par artiste (Free en a 3)',
     proValuePalette:'Votre propre palette \u2014 vos 12 couleurs',
     proValueDpi:'Pr\u00eat \u00e0 imprimer pour le mur \u2014 A3, sans filigrane',
     proValueLife:'\u00c0 vous pour la vie \u2014 un seul paiement',
@@ -26213,7 +26471,7 @@ const I18N = {
     proTierTitle:'Paintiano Pro',
     proTierPrice:'9,99 € · pago único, para siempre',
     proValueArtists:'Todos los estilos y artistas \u2014 24 en total (Free tiene 9)',proValueComposers:'Los 15 compositores \u2014 recomposici\u00f3n de imagen (Free tiene 3)',proTeaser:'esta canci\u00f3n en 24 estilos',proTeaserTaste:'\u00bfte gusta? desbloquea los 24',liteBridge:'descubre todo Paintiano \u2192',
-    proValueTypes:'De 6 a 9 tipos de pintura por artista (Free tiene 2)',
+    proValueTypes:'De 7 a 10 tipos de pintura por artista (Free tiene 3)',
     proValuePalette:'Tu propia paleta \u2014 tus 12 colores',
     proValueDpi:'Listo para imprimir y enmarcar \u2014 A3, sin marca de agua',
     proValueLife:'Tuyo de por vida \u2014 pago \u00fanico',
@@ -26383,7 +26641,7 @@ const I18N = {
     proTierTitle:'Paintiano Pro',
     proTierPrice:'9,99 € · jednorazovo, navždy',
     proValueArtists:'Ka\u017ed\u00fd \u0161t\u00fdl a umelec \u2014 24 spolu (Free m\u00e1 9)',proValueComposers:'V\u0161etk\u00fdch 15 skladate\u013eov \u2014 prekomponovanie obrazu (Free m\u00e1 3)',proTeaser:'t\u00e1to skladba v 24 \u0161t\u00fdloch',proTeaserTaste:'p\u00e1\u010di sa? odomkni v\u0161etk\u00fdch 24',liteBridge:'objav cel\u00e9 Paintiano \u2192',
-    proValueTypes:'6–9 typov maľby na umelca (Free má 2)',
+    proValueTypes:'7–10 typov maľby na umelca (Free má 3)',
     proValuePalette:'Vlastn\u00e1 paleta \u2014 v\u0161etk\u00fdch 12 farieb',
     proValueDpi:'Pripraven\u00e9 na stenu \u2014 A3, bez vodoznaku',
     proValueLife:'Nav\u017edy tvoje \u2014 zaplat\u00ed\u0161 raz',
@@ -26553,7 +26811,7 @@ const I18N = {
     proTierTitle:'Paintiano Pro',
     proTierPrice:'€9.99 · 一次付费，终身拥有',
     proValueArtists:'\u6bcf\u79cd\u98ce\u683c\u4e0e\u827a\u672f\u5bb6 \u2014 \u5171 24 \u4f4d\uff08\u514d\u8d39\u7248 9 \u4f4d\uff09',proValueComposers:'\u5168\u90e8 15 \u4f4d\u4f5c\u66f2\u5bb6\uff0c\u56fe\u50cf\u91cd\u8c31\uff08\u514d\u8d39\u7248 3 \u4f4d\uff09',proTeaser:'\u8fd9\u9996\u66f2\u5b50\u7684 24 \u79cd\u98ce\u683c',proTeaserTaste:'\u559c\u6b22\u5417\uff1f\u89e3\u9501\u5168\u90e8 24 \u79cd',liteBridge:'\u63a2\u7d22\u5b8c\u6574\u7248 Paintiano \u2192',
-    proValueTypes:'每位艺术家 6–9 种画法(免费版 2 种)',
+    proValueTypes:'每位艺术家 7–10 种画法(免费版 3 种)',
     proValuePalette:'\u4f60\u81ea\u5df1\u7684\u8c03\u8272\u677f \u2014 \u5168\u90e8 12 \u79cd\u989c\u8272',
     proValueDpi:'\u53ef\u6253\u5370\u4e0a\u5899 \u2014 A3\uff0c\u65e0\u6c34\u5370',
     proValueLife:'\u7ec8\u8eab\u5f52\u4f60 \u2014 \u4e00\u6b21\u4ed8\u6b3e',
@@ -26717,7 +26975,7 @@ const I18N = {
     proTierTitle:'Paintiano Pro',
     proTierPrice:'€9.99 · 一次付費，終身擁有',
     proValueArtists:'\u6bcf\u7a2e\u98a8\u683c\u8207\u85dd\u8853\u5bb6 \u2014 \u5171 24 \u4f4d\uff08\u514d\u8cbb\u7248 9 \u4f4d\uff09',proValueComposers:'\u5168\u90e8 15 \u4f4d\u4f5c\u66f2\u5bb6\uff0c\u5716\u50cf\u91cd\u8b5c\uff08\u514d\u8cbb\u7248 3 \u4f4d\uff09',proTeaser:'\u9019\u9996\u66f2\u5b50\u7684 24 \u7a2e\u98a8\u683c',proTeaserTaste:'\u559c\u6b61\u55ce\uff1f\u89e3\u9396\u5168\u90e8 24 \u7a2e',liteBridge:'\u63a2\u7d22\u5b8c\u6574\u7248 Paintiano \u2192',
-    proValueTypes:'每位藝術家 6–9 種畫法（免費版 2 種）',
+    proValueTypes:'每位藝術家 7–10 種畫法（免費版 3 種）',
     proValuePalette:'\u4f60\u81ea\u5df1\u7684\u8abf\u8272\u76e4 \u2014 \u5168\u90e8 12 \u7a2e\u984f\u8272',
     proValueDpi:'\u53ef\u5217\u5370\u4e0a\u7246 \u2014 A3\uff0c\u7121\u6d6e\u6c34\u5370',
     proValueLife:'\u7d42\u8eab\u6b78\u4f60 \u2014 \u4e00\u6b21\u4ed8\u6b3e',
@@ -26892,7 +27150,7 @@ const I18N = {
     proTierTitle:'Paintiano Pro',
     proTierPrice:'€9.99 · pagamento único, para sempre',
     proValueArtists:'Todos os estilos e artistas \u2014 24 no total (Free tem 9)',proValueComposers:'Os 15 compositores \u2014 recomposi\u00e7\u00e3o de imagem (Free tem 3)',proTeaser:'esta m\u00fasica em 24 estilos',proTeaserTaste:'gostou? desbloqueie os 24',liteBridge:'descubra o Paintiano completo \u2192',
-    proValueTypes:'De 6 a 9 tipos de pintura por artista (Free tem 2)',
+    proValueTypes:'De 7 a 10 tipos de pintura por artista (Free tem 3)',
     proValuePalette:'A sua pr\u00f3pria paleta \u2014 as 12 cores',
     proValueDpi:'Pronto para imprimir e emoldurar \u2014 A3, sem marca de \u00e1gua',
     proValueLife:'Seu para sempre \u2014 pague uma vez',
@@ -27062,7 +27320,7 @@ const I18N = {
     proTierTitle:'Paintiano Pro',
     proTierPrice:'€9.99 · 一度の支払いで永久に',
     proValueArtists:'\u3059\u3079\u3066\u306e\u30b9\u30bf\u30a4\u30eb\u3068\u30a2\u30fc\u30c6\u30a3\u30b9\u30c8 \u2014 \u5168 24 \u4eba\uff08Free \u306f 9 \u4eba\uff09',proValueComposers:'15\u4eba\u306e\u4f5c\u66f2\u5bb6\u3059\u3079\u3066 \u2014 \u753b\u50cf\u306e\u518d\u4f5c\u66f2\uff08Free \u306f 3\u4eba\uff09',proTeaser:'\u3053\u306e\u66f2\u3092 24 \u30b9\u30bf\u30a4\u30eb\u3067',proTeaserTaste:'\u6c17\u306b\u5165\u3063\u305f\uff1f24 \u4eba\u3059\u3079\u3066\u89e3\u9664',liteBridge:'Paintiano \u306e\u5168\u6a5f\u80fd\u3092\u898b\u308b \u2192',
-    proValueTypes:'各アーティスト 6〜9 種類の描き方(Free は 2 種類)',
+    proValueTypes:'各アーティスト 7〜10 種類の描き方(Free は 3 種類)',
     proValuePalette:'\u81ea\u5206\u3060\u3051\u306e\u30d1\u30ec\u30c3\u30c8 \u2014 12 \u8272\u3059\u3079\u3066',
     proValueDpi:'\u58c1\u306b\u3082\u5370\u5237\u3067\u304d\u308b \u2014 A3\u3001\u30a6\u30a9\u30fc\u30bf\u30fc\u30de\u30fc\u30af\u306a\u3057',
     proValueLife:'\u4e00\u751f\u3042\u306a\u305f\u306e\u3082\u306e \u2014 \u4e00\u5ea6\u306e\u652f\u6255\u3044',
@@ -36767,8 +37025,8 @@ html body .pf-app-root .pf-sx-d.on>i{border-color:transparent!important;box-shad
 .pf-st-tabs2 button:not(.on):active{opacity:.55}
 .pf-st-tabs2 button:disabled{opacity:.4;pointer-events:none}
 .pf-st-tabs2 button.pf-fy-tg{pointer-events:auto}.pf-st-tabs2 button.pf-fy-tg.dim{opacity:.4}.pf-st-tabs2 button.pf-fy-tg.on:active{opacity:.55}
-.pf-st-tabs2.fy{position:absolute;left:50%;top:calc(50% + 16px);transform:translateX(-50%)}
-.pf-st-tabs2.fy.low{top:calc(50% + 22px)}
+.pf-st-tabs2.fy,.pf-st-tabs2.fy.low{position:fixed;left:50%;top:calc(env(safe-area-inset-top, 0px) + 14px);transform:translateX(-50%)}   /* For You's tabs stand exactly where Home's and the Studio's do (his word, 18 Dec 2026: one height in every state) */
+*:has(>.pf-st-tabs2.fy)>.pf-st-daily{position:fixed;top:calc(env(safe-area-inset-top, 0px) + 74px)}   /* the free painter-of-the-day chip goes under the tabs (its centre; it keeps its own translate) */
 .pf-st-tabs2 button:not(.on):not(:disabled){color:rgba(255,255,255,.86)}
 .pf-st-tabs2 button.lit{color:#fff;animation:pfStTabLit 1.6s ease-in-out 3}
 .pf-st-tabs2-w>button{transition:opacity .15s,color .45s ease,text-shadow .45s ease}
@@ -39132,7 +39390,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   // Exception: during a taste preview the tasted artist shows its FULL
   // variant range (the whole point of the teaser), read via ref so stale
   // closures can't pin it to 2.
-  const _effVariants = () => ((proStatus==='free' && style!==artistOfDay && !(tastePreviewKeyRef.current && style===tastePreviewKeyRef.current)) ? 2 : ((typeof ARTIST_VARIANT_N!=='undefined' && ARTIST_VARIANT_N[style]>1) ? ARTIST_VARIANT_N[style] : 6));
+  const _effVariants = () => ((proStatus==='free' && style!==artistOfDay && !(tastePreviewKeyRef.current && style===tastePreviewKeyRef.current)) ? FREE_VARIANTS : ((typeof ARTIST_VARIANT_N!=='undefined' && ARTIST_VARIANT_N[style]>1) ? ARTIST_VARIANT_N[style] : 6));
   // Dice roll for Next/Play. The roll only CHOOSES the next address — the
   // painting at that address is still a pure function of (seed, artist,
   // variant), so re-landing on the same address looks identical.
@@ -39467,7 +39725,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     const cur=_fusionAddr(ks, (phaseIndexRef.current|0)); const curS=cur ? cur.phs.join(',') : '';
     let phs=null;
     for(let t=0;t<8;t++){
-      phs=ks.map(k=>{ if(keep && keep[k]!=null) return keep[k]|0; const n=Math.max(1,(typeof ARTIST_VARIANT_N!=='undefined' && ARTIST_VARIANT_N[k])||1); return (Math.random()*(free?Math.min(2,n):n))|0; });
+      phs=ks.map(k=>{ if(keep && keep[k]!=null) return keep[k]|0; const n=Math.max(1,(typeof ARTIST_VARIANT_N!=='undefined' && ARTIST_VARIANT_N[k])||1); return (Math.random()*(free?Math.min(FREE_VARIANTS,n):n))|0; });
       if(phs.join(',')!==curS) break;
     }
     setPhaseIndex(phs[0]); _setFuRoll({ keys:ks, phs });
@@ -39853,7 +40111,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       if(k==='notes'){ const ix = mosaicShuffleLock ? (shuffleArtistIndex|0)+1 : _shuffleIndexFor('mosaic'); if(ix<0) return false;
         _artQuiet(''); setShuffleArtistIndex(ix); setNotesMode(false); return true; }
       const nt=!notesMode; _artQuiet(nt ? 'notes' : ''); setNotesMode(nt); return true; }
-    const N = (proStatus==='free' && k!==artistOfDay && !(tastePreviewKeyRef.current && k===tastePreviewKeyRef.current)) ? 2 : ((typeof ARTIST_VARIANT_N!=='undefined' && ARTIST_VARIANT_N[k]>1) ? ARTIST_VARIANT_N[k] : 6);
+    const N = (proStatus==='free' && k!==artistOfDay && !(tastePreviewKeyRef.current && k===tastePreviewKeyRef.current)) ? FREE_VARIANTS : ((typeof ARTIST_VARIANT_N!=='undefined' && ARTIST_VARIANT_N[k]>1) ? ARTIST_VARIANT_N[k] : 6);
     if(N<2) return false;
     const cur = (style ? phaseIndex : shufVariant)|0;
     // IN ORDER (30 Nov 2026, his word: "no chance needed there"): ← goes 1, 2, 3 … N and round again — never a random jump. Free: his two,
@@ -41605,7 +41863,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     _setArtistSeed(pollockSessionSeed);
     // Variant cap (free tier: 2 of N per artist; paid: full N). Updated every
     // paint so a tier change while the app is open takes effect immediately.
-    _setVariantCap((proStatus==='free' && !sigActiveRef.current && !(fuRollRef.current && fuRollRef.current.sig) && !feedFirstRef.current && (style||shuffleStyle)!==artistOfDay && !(tastePreviewKeyRef.current && style===tastePreviewKeyRef.current)) ? 2 : null);
+    _setVariantCap((proStatus==='free' && !sigActiveRef.current && !(fuRollRef.current && fuRollRef.current.sig) && !feedFirstRef.current && (style||shuffleStyle)!==artistOfDay && !(tastePreviewKeyRef.current && style===tastePreviewKeyRef.current)) ? FREE_VARIANTS : null);
     // See music paints what plays. A piece that came from a picture (Image → See
     // music) is painted like any other music: every tone of a chord in its own
     // colour, its lightness from the tone. Neither the source picture's colour nor
@@ -41739,7 +41997,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       lastOverlayPaintRef.current = nowMs;
       if(_jamKeys && lim>0){
         _setArtistSeed(pollockSessionSeed);
-        _setVariantCap((proStatus==='free' && !sigActiveRef.current && !(fuRollRef.current && fuRollRef.current.sig) && !feedFirstRef.current && (style||shuffleStyle)!==artistOfDay && !(tastePreviewKeyRef.current && style===tastePreviewKeyRef.current)) ? 2 : null);
+        _setVariantCap((proStatus==='free' && !sigActiveRef.current && !(fuRollRef.current && fuRollRef.current.sig) && !feedFirstRef.current && (style||shuffleStyle)!==artistOfDay && !(tastePreviewKeyRef.current && style===tastePreviewKeyRef.current)) ? FREE_VARIANTS : null);
         _ensureEnergies(chords, _liveE);
         ctx.clearRect(0,0,CW,CH);
         { const _jg=_takeGrid('ensemble', chords) || grid;
@@ -41792,7 +42050,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         // alone owns the canvas.
         const fullCanvasOverlay = style==='raffel'||style==='lichtenstein'||style==='klee'||style==='delaunay'||style==='mondrian'||style==='bauhaus'||style==='rothko'||style==='matisse'||style==='kusama'||style==='bulge'||style==='arcs'||style==='bloom'||style==='spiral'||style==='gold'||style==='pop'||style==='wave'||style==='mitchell'||style==='monet'||style==='hokusai'||style==='thomas';
         _setArtistSeed(pollockSessionSeed);
-        _setVariantCap((proStatus==='free' && !sigActiveRef.current && !(fuRollRef.current && fuRollRef.current.sig) && !feedFirstRef.current && (style||shuffleStyle)!==artistOfDay && !(tastePreviewKeyRef.current && style===tastePreviewKeyRef.current)) ? 2 : null);
+        _setVariantCap((proStatus==='free' && !sigActiveRef.current && !(fuRollRef.current && fuRollRef.current.sig) && !feedFirstRef.current && (style||shuffleStyle)!==artistOfDay && !(tastePreviewKeyRef.current && style===tastePreviewKeyRef.current)) ? FREE_VARIANTS : null);
         _ensureEnergies(chords, _liveE);
         if(!fullCanvasOverlay){
           for(let i=sub.builtTo;i<lim;i++){
@@ -42001,7 +42259,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     const keys=(a.length>=2 && viewMode!=='image') ? a : null;
     return { pk:_favPk, style:effectiveStyle||null, keys: keys ? keys.slice() : null, fa: keys ? _fusionAddr(keys, paintPhase) : null,
              phase:paintPhase|0, seed:pollockSessionSeed>>>0,
-             cap:(proStatus==='free' && !sigActiveRef.current && !(fuRollRef.current && fuRollRef.current.sig) && !feedFirstRef.current && (style||shuffleStyle)!==artistOfDay && !(tastePreviewKeyRef.current && style===tastePreviewKeyRef.current)) ? 2 : null,
+             cap:(proStatus==='free' && !sigActiveRef.current && !(fuRollRef.current && fuRollRef.current.sig) && !feedFirstRef.current && (style||shuffleStyle)!==artistOfDay && !(tastePreviewKeyRef.current && style===tastePreviewKeyRef.current)) ? FREE_VARIANTS : null,
              mode, tone, pal: mode==='custom' ? JSON.parse(JSON.stringify(activePalette||null)) : null, ...(keyShift ? {ks:keyShift} : {}) };
   };
   const _favCurAddr = favReady ? _favAddrNow() : null;
@@ -47898,8 +48156,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     if(proStatus==='free' && guestKey && !_allowedArtists.includes(guestKey)) _allowedArtists.push(guestKey);   // and the guest (30 Nov 2026)   // the painter being tried is in the draw too (29 Nov 2026)
     const artists = _allowedArtists.length ? _allowedArtists : ['pollock'];
     const _familyAllowed = setupArtists.includes('mosaicFamily');
-    // Free = 2 variants, except the artist of the day (full range, like Pro).
-    const variantsFor = (k)=> ((proStatus==='free' && k!==artistOfDay && k!==tastePreviewKey) ? 2 : ((typeof ARTIST_VARIANT_N!=='undefined' && ARTIST_VARIANT_N[k]>1) ? ARTIST_VARIANT_N[k] : 6));
+    // Free = FREE_VARIANTS (3) variants, except the artist of the day (full range, like Pro).
+    const variantsFor = (k)=> ((proStatus==='free' && k!==artistOfDay && k!==tastePreviewKey) ? FREE_VARIANTS : ((typeof ARTIST_VARIANT_N!=='undefined' && ARTIST_VARIANT_N[k]>1) ? ARTIST_VARIANT_N[k] : 6));
     // The shuffle pool of "artists" includes the two Mosaic-family stops
     // (Mosaic / Notes) as their own entries, so each bare-grid look
     // shows about as often as any single painter.
@@ -49674,7 +49932,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       }else{
         _setArtistSeed(pollockSessionSeed);
         _setNoBg(noBg);
-        _setVariantCap(X.cap!==undefined ? X.cap : ((proStatus==='free' && !sigActiveRef.current && !(fuRollRef.current && fuRollRef.current.sig) && !feedFirstRef.current && (style||shuffleStyle)!==artistOfDay && !(tastePreviewKeyRef.current && style===tastePreviewKeyRef.current)) ? 2 : null));
+        _setVariantCap(X.cap!==undefined ? X.cap : ((proStatus==='free' && !sigActiveRef.current && !(fuRollRef.current && fuRollRef.current.sig) && !feedFirstRef.current && (style||shuffleStyle)!==artistOfDay && !(tastePreviewKeyRef.current && style===tastePreviewKeyRef.current)) ? FREE_VARIANTS : null));
         _ensureEnergies(chords, _liveE);
         // ── overlay pass as a function — called twice in transparent mode:
         // once into a throwaway probe ctx to DETECT whether this style/variant
@@ -50810,7 +51068,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         let se = 0.5;
         if(!seLive){ const sc=_songEnergyCacheRef.current; if(sc && sc.src===cs) se=sc.e; else { try{ const c=computeSongCharacter(cs); se=c ? c.energy : 0.5; }catch(_){} } }
         const fv = { style:st, keys:null, fa:null, phase:0, seed:pollockSessionSeed>>>0,
-          cap:(proStatus==='free' && st!==artistOfDay) ? 2 : null, mode, tone, pal: mode==='custom' ? activePalette : null, ks:keyShift,
+          cap:(proStatus==='free' && st!==artistOfDay) ? FREE_VARIANTS : null, mode, tone, pal: mode==='custom' ? activePalette : null, ks:keyShift,
           se, dna: globalThis.__PAINT_MUSIC_DNA || null, skip, liveE:seLive, compose: own==='compose', own };
         const lay = _favLayout(fv, cs);
         const cv = document.createElement('canvas');
@@ -51164,7 +51422,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     const seLive=!!(_takeInfo(chords) && !_takeSkip(st)); let se=0.5;
     if(!seLive){ const sc=_songEnergyCacheRef.current; if(sc && sc.src===chords && sc.live===seLive) se=sc.e; else { const m=_fvSeRef.current; if(m && m.src===chords) se=m.e; else { try{ const c=computeSongCharacter(chords); se=c ? c.energy : 0.5; }catch(_){} _fvSeRef.current={src:chords, e:se}; } } }
     const fv={ style:st||null, keys, fa: keys ? _fusionAddr(keys, paintPhase) : null, phase:paintPhase|0, seed:pollockSessionSeed>>>0, ks:keyShift,
-      cap:(proStatus==='free' && !sigActiveRef.current && !(fuRollRef.current && fuRollRef.current.sig) && !feedFirstRef.current && (style||shuffleStyle)!==artistOfDay && !(tastePreviewKeyRef.current && style===tastePreviewKeyRef.current)) ? 2 : null,
+      cap:(proStatus==='free' && !sigActiveRef.current && !(fuRollRef.current && fuRollRef.current.sig) && !feedFirstRef.current && (style||shuffleStyle)!==artistOfDay && !(tastePreviewKeyRef.current && style===tastePreviewKeyRef.current)) ? FREE_VARIANTS : null,
       mode, tone, pal: mode==='custom' ? JSON.parse(JSON.stringify(activePalette||null)) : null, se, own: own||null, mf: _isMicOwn(own) ? 1 : 0,
       dna: globalThis.__PAINT_MUSIC_DNA ? JSON.parse(JSON.stringify(globalThis.__PAINT_MUSIC_DNA)) : null, skip:_takeSkip(st), liveE:seLive, compose: own==='compose', sig: !!sigActive };
     return fv; };
@@ -51948,7 +52206,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   // anyone else after it; with a gold palette ↑ did nothing at all.) {key: the piece, q: still to come, last: the one of the cast on screen}
   const sigTourRef = useRef({key:'', q:[], last:null});
   const _stWhite = (k)=>{ const _ix=_shuffleIndexFor(k); if(_ix<0) return false;   // painter k alone and drawn (white): the next ↑ draws on
-    const _N = (proStatus==='free' && k!==artistOfDay && k!==tastePreviewKey) ? 2 : ((typeof ARTIST_VARIANT_N!=='undefined' && ARTIST_VARIANT_N[k]>1) ? ARTIST_VARIANT_N[k] : 6);
+    const _N = (proStatus==='free' && k!==artistOfDay && k!==tastePreviewKey) ? FREE_VARIANTS : ((typeof ARTIST_VARIANT_N!=='undefined' && ARTIST_VARIANT_N[k]>1) ? ARTIST_VARIANT_N[k] : 6);
     randomModeRef.current=true; setRandomMode(true); setMosaicShuffleLock(false); setNotesMode(false); setPainterStage([]); _setFuRoll(null);
     nextRollInProgressRef.current = true; setTimeout(()=>{ nextRollInProgressRef.current = false; }, 600);
     setStyle(null); setShuffleArtistIndex(_ix); setShufVariant((Math.random()*_N)|0); return true; };
@@ -52077,7 +52335,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
           if(sigActiveRef.current){ sigPrevRef.current=null; _sigOff(); }
           const _cur = style || shuffleStyle, _pool = SHUFFLE_POOL.filter(k=>(setupArtists.includes(k) || (proStatus==='free' && (k===artistOfDay || k===tastePreviewKey || k===guestKey))) && k!==_cur && !painterStage.includes(k));
           const _k = _pool.length ? _pool[(Math.random()*_pool.length)|0] : null;
-          if(_k){ const _N = (proStatus==='free' && _k!==artistOfDay && _k!==tastePreviewKey) ? 2 : ((typeof ARTIST_VARIANT_N!=='undefined' && ARTIST_VARIANT_N[_k]>1) ? ARTIST_VARIANT_N[_k] : 6), _ix=_shuffleIndexFor(_k);
+          if(_k){ const _N = (proStatus==='free' && _k!==artistOfDay && _k!==tastePreviewKey) ? FREE_VARIANTS : ((typeof ARTIST_VARIANT_N!=='undefined' && ARTIST_VARIANT_N[_k]>1) ? ARTIST_VARIANT_N[_k] : 6), _ix=_shuffleIndexFor(_k);
             randomModeRef.current=true; setRandomMode(true); setMosaicShuffleLock(false); setNotesMode(false); setPainterStage([]); _setFuRoll(null);
             nextRollInProgressRef.current = true; setTimeout(()=>{ nextRollInProgressRef.current = false; }, 600);
             setStyle(null); if(_ix>=0) setShuffleArtistIndex(_ix); setShufVariant((Math.random()*_N)|0); rolled = true; }
