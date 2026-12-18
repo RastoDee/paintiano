@@ -1336,12 +1336,11 @@ function _rectChordColor(chords, pIdx, MAX_RECTS, gc){
 function drawRothkoOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
   if(!lim||!chords||!chords.length) return;
   const ss=sessionSeed|0;
-  // ── VARIANT: 0 No. 61 (Rust and Blue) · 1 Orange and Yellow · 2 White Center ·
-  // 3 Four Darks in Red · 4 Black on Maroon (Seagram) · 5 Multiform No. 9 · 6 What he heard (generative) ·
-  // 7 Black on Grey (1969–70; the Chapel became the Listens). Shown as 0 What he heard (the Chapel, with Feldman's music) · 1 No. 61 · 2 Orange and Yellow · 3 White Center · 4 Four Darks · 5 Seagram · 6 Multiform · 7 Black on Grey. Free: 0 and 1.
-  const _pn=_capN(8); const pick=[6,0,1,2,3,4,5,7][((phaseIndex|0)%_pn+_pn)%_pn];
-  { let _kn=null; try{ _kn=new URLSearchParams(location.search).get('kn'); }catch(_){} if(_kn!=null){ _rk2Paint(_kn|0,ctx,CW,CH,chords,lim,gc,ss,mode); if(_kn!=null && new URLSearchParams(location.search).get('fin')) { _pmMottle(ctx,0,0,CW,CH,0.35,ss,10); _pmFinish(ctx,CW,CH,'canvas',ss); } return; } }
+  // ── VARIANT (Dec 2026, ten): 0 What he heard (the Chapel) · 1 No. 61 (Rust and Blue) · 2 No. 14 (1960) · 3 Orange and Yellow · 4 White Center ·
+  // 5 Four Darks in Red · 6 Black on Maroon (Seagram) · 7 Multiform No. 9 · 8 Untitled, on paper (1969) · 9 No. 10. Free: 0, 1, 2. Black on Grey retired (code kept, case 7).
+  const _pn=_capN(10); const pick=[6,0,8,1,2,3,4,5,9,10][((phaseIndex|0)%_pn+_pn)%_pn];
   _rk2Paint(pick,ctx,CW,CH,chords,lim,gc,ss,mode);
+  _pmMottle(ctx,0,0,CW,CH,0.35,ss,10); _pmFinish(ctx,CW,CH,'canvas',ss);   // the canvas under the veils, soft (no brush scratches)
 }
 
 // ── Rothko veil engine ───────────────────────────────────────────────────────
@@ -1505,7 +1504,7 @@ function _rk2Paint(pick,ctx,CW,CH,chords,lim,gc,ss,mode){
       _rk2Stack(list,S,CW,CH,ss,G,keys,{mx:0.09,gap:0.035,feather:0.022,K:8,core:1,streaks:1,pulls:G.map(()=>[ground,0.45])}); break; }
     case 4: { // Black on Maroon (Seagram) — one or two portals: the frame heavier the louder, taller the higher the music
       const G=nP>=40?[S.span(0,0.5),S.span(0.5,1)]:[S.span(0,1)];
-      const ground=_rkDark(_rkKeyHue(S),0.3,bw); _rkGround(ctx,CW,CH,ground,ss);   // the maroon is the piece's colour, deepened
+      const ground=_rkMix(_rkTone(_rkMix(S.avg(0,1),_pieceCols(chords,gc,bw,1)[0],0.65),0.3,bw),[96,20,36],bw?0:0.15); _rkGround(ctx,CW,CH,ground,ss);   // the maroon: his own brown-maroon (the one dark kept brown, owner's word), the piece only tints it is the piece's colour, deepened
       const n=G.length, mx=CW*0.08, gap=CW*0.06, pw=(CW-2*mx-gap*(n-1))/n;
       G.forEach((g,i)=>{ const ph=CH*(0.56+0.3*g.reg), py=(CH-ph)/2, px=mx+i*(pw+gap); const th=pw*(0.1+0.12*g.v);
         _rk2Field(list,S,px,py,pw,ph,g,0.09,{D,ss,feather:D*0.02,K:8,core:0,streaks:1,pull:[ground,0.4]});
@@ -13091,7 +13090,6 @@ function drawKusamaOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, phaseIndex
   //  E = Iconic Infinity Dots (saturated ground + black dots + chord accents).
   //  F = Tendril nets (light on colour).
   // VARIANT: 0 What she heard (_kuListen: her Infinity Mirrored Room) · 1 Wall of canvases · 2 Dot field · 3 Infinity Net (from the first Listens; the scalloped nets retired, code kept) · 4 Dotted Spheres · 5 Infinity Dots · 6 Dot chains (Nov 2026; the Tendril nets retired, code kept) · 7 Pumpkin (from the first Listens). Free: 0 and 1.
-  { let _kn=null; try{ _kn=new URLSearchParams(location.search).get('kn'); }catch(_){} if(_kn!=null){ _kunNew(ctx,CW,CH,chords,lim,gc,ss,undefined,_kn|0); return; } }
   const _pn=_capN(8); const pick0=((phaseIndex|0)%_pn+_pn)%_pn;
   if(pick0===0){ _kuListen(ctx,CW,CH,chords,lim,gc,ss); return; }
   if(pick0===7){ _kuListenOld(ctx,CW,CH,chords,lim,gc,ss,'pumpkin'); return; }   // the pumpkin
@@ -20441,15 +20439,17 @@ const ARTIST_VARIANTS = {
     {ground:'#efe2bc',mark:{goldspiral:.6,eye:.25,tri:.15},size:[.04,.12],layout:{radial:.5,scatter:.5},density:.4,tone:'gold'},    // Tree of Life
     {ground:'#2c4628',mark:{dot:.5,petal:.3,disc:.2},size:[.02,.06],layout:{field:1},density:1},   // Farm Garden: a carpet of blooms, sunflowers
   ],
-  rothko: [   // slot order = solo variants: No. 61, Orange and Yellow, White Center, Four Darks in Red, Seagram, Multiform, No. 10, Chapel
+  rothko: [   // slot order = solo variants: Chapel (What he heard), No. 61, No. 14, Orange and Yellow, White Center, Four Darks in Red, Seagram, Multiform, on paper, No. 10
     {ground:'#2a1c22',mark:{field:.65,rect:.35},size:[.3,.6],edge:.6,alpha:.85,layout:{stack:.5,grid:.5},density:.3,tone:'dark'},   // What he heard: the Chapel, one dark field and the black form the piece lays in it
     {mark:{field:1},size:[.3,.6],edge:.9,alpha:.75,layout:{stack:1},density:.5},
+    {ground:'#8a2a20',mark:{field:1},size:[.35,.65],edge:.7,alpha:.8,layout:{stack:1},density:.35},   // No. 14: a broad red over a deep blue
     {ground:'#e8d8a8',mark:{field:1},size:[.35,.6],edge:.6,alpha:.7,layout:{stack:1},density:.4,tone:'pastel'},
     {ground:'#d8b8b8',mark:{field:1},size:[.25,.5],edge:.6,alpha:.75,layout:{stack:1},density:.45,tone:'pastel'},
     {ground:'#6a1418',mark:{field:1},size:[.2,.45],edge:.8,alpha:.8,layout:{stack:1},density:.5,tone:'dark'},
     {ground:'#4a1a1a',mark:{nest:1},size:[.3,.6],edge:.5,alpha:.7,layout:{grid:1},density:.3,tone:'dark'},
     {ground:'#e4c89a',mark:{field:1},size:[.15,.35],edge:.3,alpha:.6,layout:{scatter:1},density:.5},
-    {ground:'#eeece6',mark:{field:1},size:[.4,.7],edge:.2,alpha:.85,layout:{stack:1},density:.25,tone:'dark'},   // Black on Grey: the dark above, the grey below, a white margin
+    {ground:'#efe8da',mark:{field:1},size:[.35,.6],edge:.5,alpha:.75,layout:{stack:1},density:.3,tone:'pastel'},   // on paper: two fields inside a cream margin
+    {mark:{field:1},size:[.2,.55],edge:.8,alpha:.8,layout:{stack:1},density:.4},   // No. 10: three fields, the middle one widest
   ],
   bulge: [   // slot order = solo phases: What he heard, Folklore, Vonal, Vega, Supernovae, Hexagon cubes, Zebra, Vonal tunnel
     {mark:{bulge:.5,disc:.25,diamond:.25},size:[.04,.1],layout:{grid:1},density:1,warp:.6},   // What he heard
@@ -20576,7 +20576,7 @@ const ARTIST_VARIANTS = {
 // the artist's genes for a given variant (phase) — base + that variant's overrides
 // how many variants each engine really has (its own _capN) — the fusion must
 // land on the SAME variant the solo painting is showing for this phaseIndex
-const ARTIST_VARIANT_N = {raffel:7,picasso:8,matisse:10,pollock:8,bloom:8,kusama:8,miro:10,mondrian:8,bauhaus:8,kandinsky:8,gold:7,rothko:8,bulge:8,wave:8,spiral:8,arcs:8,pop:8,mitchell:7,monet:7,hokusai:8,lichtenstein:7,klee:10,delaunay:10,thomas:7,mosaic:1,notes:1};
+const ARTIST_VARIANT_N = {raffel:7,picasso:8,matisse:10,pollock:8,bloom:8,kusama:8,miro:10,mondrian:8,bauhaus:8,kandinsky:8,gold:7,rothko:10,bulge:8,wave:8,spiral:8,arcs:8,pop:8,mitchell:7,monet:7,hokusai:8,lichtenstein:7,klee:10,delaunay:10,thomas:7,mosaic:1,notes:1};
 function _dnaOf(k, ph, rv){ const b=ARTIST_DNA[k]; const V=ARTIST_VARIANTS[k]; if(!b||!V||!V.length) return b; const n=Math.min(V.length, ARTIST_VARIANT_N[k]||V.length); const ix=((ph|0)%n+n)%n, v=V[ix]; const o=Object.assign({}, b, v);
   if((rv|0)>=3){ const p=ARTIST_VARIANTS_R3[k]; if(p && p[ix]) Object.assign(o, p[ix]); }   // rules 3: the genes it lends a crossing now (see RULES 3)
   return o; }
@@ -22234,12 +22234,14 @@ const _FU0_VAR = {
   rothko: [
     {mark:{field:1},size:[.3,.6],edge:.9,alpha:.75,layout:{stack:1},density:.5},
     {ground:'#e8e4d8',mark:{field:1},size:[.3,.6],edge:.5,alpha:.7,layout:{stack:1},density:.4,tone:'pastel'},
+    {ground:'#2a2440',mark:{field:1},size:[.35,.65],edge:.7,alpha:.8,layout:{stack:1},density:.35,tone:'dark'},
     {mark:{field:1},size:[.3,.6],edge:.9,alpha:.8,layout:{stack:1},density:.5},
     {ground:'#d8d4c0',mark:{field:1},size:[.25,.5],edge:.6,alpha:.75,layout:{stack:1},density:.4},
     {ground:'#b8963c',mark:{field:1},size:[.3,.6],edge:.3,alpha:.8,layout:{stack:1},density:.3,tone:'gold'},
     {ground:'#4a1a1a',mark:{nest:1},size:[.2,.45],edge:.4,alpha:.7,layout:{grid:1},density:.3,tone:'dark'},
     {ground:'#1a1418',mark:{field:1},size:[.3,.6],edge:.7,alpha:.5,layout:{stack:1},density:.4,tone:'dark'},
-    {ground:'#c84a1a',mark:{field:1},size:[.3,.6],edge:.2,alpha:.9,layout:{stack:1},density:.4},
+    {ground:'#efe8da',mark:{field:1},size:[.35,.6],edge:.5,alpha:.7,layout:{stack:1},density:.3},
+    {ground:'#3a1a1a',mark:{field:1},size:[.2,.55],edge:.8,alpha:.8,layout:{stack:1},density:.4,tone:'dark'},
   ],
   bulge: [
     {mark:{cube:1},size:[.02,.05],layout:{grid:1},density:1},

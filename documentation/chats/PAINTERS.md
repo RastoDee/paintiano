@@ -116,6 +116,10 @@ each agreed with him; from the painters' originals, our own Paintiano versions, 
   melody), 5 Harmony in Red, 6 the frames (tone mosaic), 7 Goldfish, 8 Vence, 9 La Gerbe (`_mtnNew` for 3, 4, 5, 7: the
   key gives the ground, every shape the chord sounding). Retired (code kept): the Snail, the Great Seaweed, Ivy in Flower,
   Blue Nude and the Dance (his figures "gymnastics", "golems").
+- Rothko (18 Dec 2026): 0 Listens (the Chapel), 1 No. 61, 2 No. 14, 3 Orange and Yellow, 4 White Center, 5 Four Darks,
+  6 Seagram, 7 Multiform, 8 Untitled on paper (cream margin), 9 No. 10. Free 0, 1, 2. Black on Grey retired ("almost
+  the same on every piece"). The dark ones take the piece's hue (`_rkDark`, `_rkKeyHue`); only Seagram stays
+  maroon-brown, tinted by the piece (his word). All Rothko get the soft canvas (`_pmMottle` + `_pmFinish`), no brush.
 - **His rule (18 Dec 2026): a picture grows with the piece, never painted at once.** As the piece flows, the painting
   is painted. Check every new picture at 15, 40, 70 and 100 % (`window.__pfFull(S, lim)` with the poster tool).
 
