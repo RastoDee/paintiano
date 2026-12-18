@@ -12363,8 +12363,8 @@ function drawRaffelOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phas
 // ═══════════════════════════════════════════════════════════════════════════
 // AF KLINT, the Paintiano set (18 Dec 2026, the quality round): 0 Adulthood (The Ten Largest, No. 7: the great lobed form,
 // the snails and her looping script, as large as the canvas) · 1 Evolution (Group VI: the light half and the dark half,
-// the two shells that mirror each other across the axis) · 2 the late watercolours (1922, wet in wet, mirrored on the
-// stem). Tempera on paper, no neon.
+// the two shells that mirror each other across the axis) · 2 the Key (the Large Figure Paintings, No. 5: slanting bands
+// and the great black and white snail). Tempera on paper, no neon.
 // ═══════════════════════════════════════════════════════════════════════════
 function _hknNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,kind){
   if(!lim||!chords||!chords.length) return;
@@ -12426,19 +12426,31 @@ function _hknNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,kind){
     _pmFinish(ctx,CW,CH,'paper',ss); return;
   }
   if(kind===2){
-    // ── the late watercolours: wet paper, the colours let run into one another, the same on both sides of the stem
-    ctx.fillStyle=_pmCss(PAPER); ctx.fillRect(0,0,CW,CH); const cx=CW*0.5;
-    const G=_kd2Phrases(A,Math.round(7+7*X.pace)), n=G.length; let lo=1,hi=0; for(const p of G){ const v=A.reg(p.top); lo=Math.min(lo,v); hi=Math.max(hi,v); } const span=Math.max(0.05,hi-lo);
-    ctx.save(); ctx.globalCompositeOperation='multiply';
-    const bloom=(x,y,r,c,a,sd)=>{ const Q=_mtR(sd,ss); for(let j=0;j<11;j++){ const ox=(Q()-0.5)*r*1.1, oy=(Q()-0.5)*r*1.3, rr=r*(0.4+0.6*Q()); const g=ctx.createRadialGradient(x+ox,y+oy,0,x+ox,y+oy,rr); g.addColorStop(0,_pmCss(c,a*0.17)); g.addColorStop(0.45,_pmCss(c,a*0.13)); g.addColorStop(0.8,_pmCss(c,a*0.05)); g.addColorStop(1,_pmCss(c,0)); ctx.fillStyle=g; ctx.beginPath(); ctx.arc(x+ox,y+oy,rr,0,6.2832); ctx.fill(); } };
-    for(let i=0;i<n;i++){ const p=G[i], k=sm((reveal-p.t0)/Math.max(0.05,p.t1-p.t0)); if(k<=0) continue; const u=(i+0.5)/n, rg=(A.reg(p.top)-lo)/span;
-      const y=CH*(0.9-0.8*u), off=CW*(0.05+0.34*rg*(0.6+0.4*Math.sin(u*Math.PI))), r=D*(0.07+0.13*(p.vmax||0.6))*(0.5+0.5*k);
-      const mid=Math.floor((p.a+p.b)/2), c=pig(mid,0.7,0.5,0.7), c2=pig(p.a+Math.floor((p.b-p.a)*0.8),0.7,0.44,0.62), a=0.8*k;
-      if(off<r*0.45){ bloom(cx,y,r*1.15,c,a,7000+i); bloom(cx,y,r*0.5,c2,a,7400+i); }
-      else for(const sd of [-1,1]){ bloom(cx+sd*off,y,r,c,a,7000+i); bloom(cx+sd*(off-r*0.45),y+r*0.1,r*0.5,c2,a,7400+i); } }
-    // the stem, a thin wash of the far tone, climbing with the piece
-    { const c=pg(far,0.4,0.5); const g=ctx.createLinearGradient(cx-D*0.012,0,cx+D*0.012,0); g.addColorStop(0,_pmCss(c,0)); g.addColorStop(0.5,_pmCss(c,0.5)); g.addColorStop(1,_pmCss(c,0)); ctx.fillStyle=g; const yT=CH*(0.94-0.86*reveal); ctx.fillRect(cx-D*0.012,yT,D*0.024,CH*0.94-yT); }
-    ctx.restore(); _pmFinish(ctx,CW,CH,'paper',ss); return;
+    // ── the Key (the Large Figure Paintings, No. 5): the ground in slanting bands, a band a passage; over it the great
+    //    snail, black on one side and white on the other; fine lines run out of it to the edges
+    const G=_kd2Phrases(A,Math.round(5+4*X.pace)), n=G.length, W=isBW?[246,244,238]:[247,241,225], K=isBW?[30,30,32]:[36,28,34];
+    ctx.fillStyle=_pmCss(PAPER); ctx.fillRect(0,0,CW,CH);
+    const th=(X.major?-1:1)*(0.5+0.45*R()), ux=Math.sin(th), uy=Math.cos(th), vx=uy, vy=-ux, proj=(x,y)=>x*ux+y*uy, c4=[proj(0,0),proj(CW,0),proj(0,CH),proj(CW,CH)], d0=Math.min(...c4), d1=Math.max(...c4), far2=Math.hypot(CW,CH);
+    let tot=0; const ws=G.map(p=>{ const w=0.5+(p.b-p.a)/cn*n; tot+=w; return w; }); let acc=0;
+    const edge=(d,ph,amp,fr)=>{ const P=[]; for(let s=-20;s<=20;s++){ const q=s/20*far2*0.75, o=Math.sin(q/D*fr+ph)*amp; P.push([CW/2+vx*q+ux*(d-proj(CW/2,CH/2)+o), CH/2+vy*q+uy*(d-proj(CW/2,CH/2)+o)]); } return P; };
+    const E=[edge(d0-D*0.1,0,0,1)]; for(let i=0;i<n;i++){ acc+=ws[i]; E.push(edge(d0+(d1-d0)*acc/tot+(i===n-1?D*0.1:0),R()*6.28,D*(0.012+0.03*X.leaps),2+3*R())); }
+    for(let i=0;i<n;i++){ const p=G[i]; if(reveal<p.t0) break; const k=sm((reveal-p.t0)/Math.max(0.04,(p.t1-p.t0)*0.6)); const c=mix(PAPER,pig(Math.floor((p.a+p.b)/2),0.42,0.5,0.76),k);
+      ctx.fillStyle=_pmCss(c); ctx.beginPath(); E[i].forEach((q,j)=>j?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])); for(let j=E[i+1].length-1;j>=0;j--) ctx.lineTo(E[i+1][j][0],E[i+1][j][1]); ctx.closePath(); ctx.fill();
+      if(i>0) line(E[i],D*0.0022,W,0.6*k); }
+    _pmMottle(ctx,0,0,CW,CH,0.2,ss+9,9);
+    // the snail: where the piece is loudest; as many turns as the piece is long and quick
+    let clx=G[0]; for(const p of G) if((p.vmax||0)>(clx.vmax||0)) clx=p;
+    const cx=CW*(0.34+0.32*R()), cy=CH*(0.3+0.4*clx.t), r=Math.min(Math.min(cx,CW-cx)*1.25,D*0.46), turns=2.6+2.2*X.pace, a0=R()*6.28, dir=X.trend>0.5?1:-1, m=Math.round(turns*40), bw=r/(turns+0.6)*0.56;
+    const sp=(u,o)=>{ const a=a0+dir*u*turns*6.2832, rr=r*u+o*bw*(0.3+0.7*u); return [cx+Math.cos(a)*rr, cy+Math.sin(a)*rr]; };
+    // the fine lines out of the snail, an accent a line, under it
+    { const Ev=_kd2Events(A,Math.round(10+22*X.pace)); Ev.forEach((e,j)=>{ if(e.t>reveal) return; const a=a0+j*2.399, L=r*1.05+D*(0.15+0.5*e.v), P=[]; for(let s=0;s<=16;s++){ const u=s/16, rr=r*0.9+(L-r*0.9)*u, aa=a+Math.sin(u*5+j)*0.05; P.push([cx+Math.cos(aa)*rr, cy+Math.sin(aa)*rr]); } line(P,D*0.002,j%2?W:K,0.55); }); }
+    const mk=Math.round(m*sm(reveal/0.92));
+    for(let q=0;q<mk;q++){ const u0=q/m, u1=(q+1.2)/m, a=a0+dir*u0*turns*6.2832, lightSide=Math.cos(a-th)>0; const P0=sp(u0,-0.5), P1=sp(u1,-0.5), P2=sp(u1,0.5), P3=sp(u0,0.5);
+      ctx.fillStyle=_pmCss(lightSide?W:K); ctx.beginPath(); ctx.moveTo(P0[0],P0[1]); ctx.lineTo(P1[0],P1[1]); ctx.lineTo(P2[0],P2[1]); ctx.lineTo(P3[0],P3[1]); ctx.closePath(); ctx.fill(); }
+    // the thread of the far tone inside the band, and the seed of the home tone at the heart
+    { const P=[]; for(let q=0;q<=mk;q++) P.push(sp(q/m,0)); line(P,Math.max(1,bw*0.14),pg(far,0.5,0.5),0.95); }
+    if(reveal>0.08){ const k=sm((reveal-0.08)/0.15), rr=bw*0.9*k; ctx.fillStyle=_pmCss(pg(home,0.46,0.72)); ctx.beginPath(); ctx.arc(cx,cy,rr,0,6.2832); ctx.fill(); ctx.strokeStyle=_pmCss(W); ctx.lineWidth=Math.max(1,D*0.003); ctx.stroke(); }
+    _pmFinish(ctx,CW,CH,'paper',ss); return;
   }
 }
 function drawSpiralOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
