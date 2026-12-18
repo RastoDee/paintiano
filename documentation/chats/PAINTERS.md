@@ -170,3 +170,11 @@ each agreed with him; from the painters' originals, our own Paintiano versions, 
 
 ## 6. Open
 See "State today".
+
+## Colour rules from the owner's critical review (18 Dec 2026)
+
+- Colours come from the piece's tones, but never neon: muted pigments, and with restraint ("not over-coloured"). Once he says OK to a picture, it is not changed again.
+- Klee: the Garden's night and the Construction's ground and blocks take the piece's colour; the Garden's blades stay white.
+- Miró: no round discs and no amoeba blobs. Burst (9) = a small splash with drops, approved as it is. Brush (7) = short coloured brush strokes with drops flung past the end, as plastic as the black strokes. The red, the sun and the stroke on blue take the piece's colour.
+- Delaunay: the simultaneous partner of a colour is the piece's own farthest colour family (`_DL_FAM`, set only while a solo Delaunay is painted), not the wheel's complement, so pieces no longer all show the whole rainbow; dark grounds lean to the piece; Rythme (4) is muted.
+- Matisse: Vence (8) cuts each leaf in the colour of its own tone; La Gerbe (9) uses only the piece's own papers. The frames (6) were left as they are.
