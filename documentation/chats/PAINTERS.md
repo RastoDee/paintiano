@@ -306,6 +306,14 @@ Changed only where a gene was weak (audit of 55 pairs):
 - What he heard: the gold leaf is laid before the ribbon that lies on it. Before, a column of leaf laid after its ribbon had begun painted the ribbon over, and Silent Night lost its left third.
 - Retired earlier and not offered again: Birch Forest, Mosaic Field.
 
+## RafFel: ten pictures (18 Dec 2026)
+
+- Order: 0 What it heard (Golden music) · 1 The Thread · 2 The Constellation · 3 The Sunflower · 4 Circle of fifths · 5 Tonnetz · 6 Chladni figures · 7 Penrose · 8 Harmonograph · 9 Strings. Free: 0, 1, 2 (unchanged).
+- 1, 2 and 3 painted again (`_rfnNew` 6, 7, 8): the Thread a ribbon as wide as the piece is loud filling the sheet (was a small wire knot), the Constellation a sky wheel of dust with a few sharp gold-rayed stars (was blurred clumps), the Sunflower real seeds pointing to the heart (was coloured ovals, "candy"). Chladni: finer sand, sharper figures.
+- New (`_rfnNew` 0, 1, 2, 4): Tonnetz (Euler's net: only the triangles the harmony passes through are lit, the other copies of a held triad half; the gold thread only between neighbouring triangles — his pick "something between" the full and the sparse version), Penrose (tiling laid outward from the heart, one colour per stretch), Harmonograph (two damped pendulums tuned to the piece's main interval), Strings (a monochord, one string per tone).
+- Colours: `_rfPig` gives his own paintings the piece's colours as pigment on his night, never neon; gold stays. Fusions sample his engine with `_RF_SAMPLING` on, so their colours stay as they were.
+- Retired (his word): the Fan (slot 5, a plain burst of rays). Tried and not taken: Epicycles, Surface (drops and rings).
+
 ## Bauhaus, What it heard (18 Dec 2026)
 
 - A filled form that would lie on the great form in the great form's own colour is drawn as an outline: on Silent Night red squares ran together with the great red square into one shapeless block.

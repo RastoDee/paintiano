@@ -43,7 +43,7 @@ const GUARDS = [
   { file: '05-main.jsx', label: 'the full-screen colour chip mirrors the canvas',
     must: ["appModeRef.current!=='bw'"], symptom: 'the chip shows colours while the painting is B/W' },
   { file: '02-draw.jsx', label: 'Riley / Kandinsky phase functions',
-    must: ['rileyPhaseBlaze', 'rileyPhaseFall', 'kandinskyPhaseA', '_capN(7)'], symptom: 'some painter variants are missing' },
+    must: ['rileyPhaseBlaze', 'rileyPhaseFall', 'kandinskyPhaseA', '_capN(10)'], symptom: 'some painter variants are missing' },
   { file: '05-main.jsx', label: 'Clear resets the image draft',
     must: [/imageStashRef\.current\s*=\s*null;\s*setHasImageDraft\(false\)/], symptom: 'after Clear the Image tile still glows as if a draft waited' },
   { file: '05-main.jsx', label: 'a locked painter: taste first, then the paywall',
