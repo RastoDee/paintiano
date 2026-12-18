@@ -25963,7 +25963,11 @@ function _fgLayout(comp, A, CW, CH, D, R, v3, ff, v7, v8){
       items.forEach(it=>{ const cell=Math.floor(clamp(it.u,0,0.9999)*cols*rows); it.x=cw*((cell%cols)+0.5)+(R()-0.5)*cw*0.2; it.y=ch*(Math.floor(cell/cols)+0.5)+(R()-0.5)*ch*0.2; it.s=Math.min(cw,ch)*(it.main?0.3+0.12*it.rk:0.16); }); break; }
     case 'bulge': {   // Vasarely: a regular grid, every form in its cell, swelling toward the middle as if the canvas breathed out
       const cols=6, rows=Math.round(cols*CH/CW), cw=CW/cols, ch=CH/rows, cx=CW/2, cy=CH*0.48, mx=Math.hypot(CW/2,CH/2);
-      under.push((ctx,P)=>{ for(let y=0;y<rows;y++) for(let x=0;x<cols;x++) if((x+y)%2){ ctx.fillStyle=_fgCss(_fgMix(P.ground,P.ink,0.1)); ctx.fillRect(x*cw,y*ch,cw,ch); } });
+      if(!v8) under.push((ctx,P)=>{ for(let y=0;y<rows;y++) for(let x=0;x<cols;x++) if((x+y)%2){ ctx.fillStyle=_fgCss(_fgMix(P.ground,P.ink,0.1)); ctx.fillRect(x*cw,y*ch,cw,ch); } });
+      if(v8){   // rules 8 (his Y, 23:59): Vega — the grid fills from the middle outward as the piece plays, one form in every cell, swelling toward the middle (scattered in a few cells it was dots on a chessboard); a later note in a cell already taken sits inside the first, smaller, as his discs in squares
+        under.push((ctx,P)=>{ for(let y=0;y<rows;y++) for(let x=0;x<cols;x++) if((x+y)%2){ ctx.fillStyle=_fgCss(_fgMix(P.ground,P.ink,0.14)); ctx.fillRect(x*cw,y*ch,cw,ch); } });
+        const C=[]; for(let y=0;y<rows;y++) for(let x=0;x<cols;x++){ const px=cw*(x+0.5), py=ch*(y+0.5); C.push([px,py,Math.hypot(px-cx,py-cy)/mx]); } C.sort((p,q)=>p[2]-q[2]);
+        const ord=items.slice().sort((p,q)=>(p.t-q.t)||(p.k-q.k)); ord.forEach((it,j)=>{ const c=C[j%C.length], lap=Math.floor(j/C.length); it.x=c[0]; it.y=c[1]; it.s=Math.min(cw,ch)*0.48*(0.32+0.78*Math.pow(1-c[2],1.4))*Math.pow(0.55,lap)*(it.main?1:0.86); it.rot=0; }); break; }
       items.forEach(it=>{ const cell=Math.floor(clamp(it.u,0,0.9999)*cols*rows), x=cw*((cell%cols)+0.5), y=ch*(Math.floor(cell/cols)+0.5), d=Math.hypot(x-cx,y-cy)/mx; it.x=x; it.y=y; it.s=Math.min(cw,ch)*0.46*(0.45+0.6*(1-d))*(it.main?1:0.6); it.rot=0; }); break; }
     case 'construct': {   // Bauhaus: the golden construction — its lines drawn, the loud forms where they cross, the others along them
       const X=[0.382,0.618], Y=[0.382,0.618];
