@@ -148,13 +148,20 @@ each agreed with him; from the painters' originals, our own Paintiano versions, 
   and dropped the bottom three: the Cranes (a caricature), the Bridge in the Rain (Hiroshige's motif, not Hokusai's) and
   the Large flowers (read as modern decoration). **A candidate is judged first by how much it is the painter.**
   Fusion genes of slots 8–9 not written yet; slots 4 and 5 keep the genes of the old waterfall and bridge.
+- Monet (18 Dec 2026, his pick of ten): 0 What he heard and 2 Impression stay as they were (the old Monet was liked as
+  impressionism). The other eight are the Paintiano set `_monN` (soft touches `_monTouch` over masses of light and shadow;
+  light = the piece's home tone, shadow = its farthest tone, hot note = its third): 1 Nymphéas, 3 the Parliament in the
+  fog, 4 Meules, 5 Peupliers, 6 Le pont japonais (he asked for the bridge drawn clearly, with wisteria, as in the old
+  one), 7 Coquelicots, 8 San Giorgio at dusk, 9 the rose path. Retired with his yes, code kept: the old Nymphéas, Rouen,
+  Meules, Peupliers, Pont. Scenes of `_monN` not taken: Impression (1), Rouen (2), Étretat (8), La Pie (9), Reflets (12).
+  Free: 0, 1, 2. Fusion genes of the new slots not written yet.
 - **His rule (18 Dec 2026): a picture grows with the piece, never painted at once.** As the piece flows, the painting
   is painted. Check every new picture at 15, 40, 70 and 100 % (`window.__pfFull(S, lim)` with the poster tool).
 
 **Single painters**
 - Pollock: variant 1 (Classic drip) never changes in structure or density. His strength is being dense and colourful; no more
   "scribbles". The Mural is his "listens".
-- Kandinsky stays as he is. Monet and Hokusai were not reworked.
+- Kandinsky stays as he is.
 - Haring: his name stays ("inspired by"); his protected characters do not appear, also not in fusions; pure Haring, colourful.
 - Lichtenstein's explosion stays as a gene in the fusions although it is no longer a solo variant.
 - Mitchell keeps the old impasto stroke in oil colours; dark for minor, heavy pieces, light for major.
@@ -215,3 +222,10 @@ See "State today".
 - Blue Poles and Convergence throw the piece's colours a little quieter (`_pkMute`): the pure enamel read as neon.
 - The owner on the first sheet: "all of one kind" — seven of twelve were dense webs of 1947–50. Rule for every painter: the ten must differ from each other at first sight, so take them from different years and techniques of the painter, not ten takes on his best-known one.
 - Stay true to the build of the original: Summertime was shown in three rows to fill a tall canvas, he asked "did he really paint it in rows?" — he did not (one long band), and as one band it is too thin on a tall canvas, so it is out. Also out: Out of the Web, and a try at the late colour planes (Easter and the Totem) that did not read as Pollock.
+
+## Bloom (the Sam Francis engine): ten pictures (18 Dec 2026)
+
+- Slots 0–7 as they were (What he heard, Cells, Blue Balls, Edge, Big Red, Hanging, Matrix, Mandala); new are 8 the thrown canvas of the 1980s (small splashes all over, each in the tone of its note) and 9 the cascade (1958: the colour falls aslant, the corners stay white) — `_frnNew` kinds 2 and 3.
+- Blue Balls stay blue ("they are blue balls"), but which blue is the tone's (`_frBlueOf`: toward turquoise or violet, cobalt or ultramarine), with a few small spots in the piece's own colour.
+- His bright colours stay: the owner — "if he painted neon, leave it". Quieten a colour only where the painter himself did not use it. Only the lime green was drawn a touch toward viridian.
+- Left out: a field with black cells (one more cloud, like slots 0 and 4) and a zigzag trail — the owner asked "is that pure Francis?" and it was not: his bands of the 1980s cross and knot, the tidy zigzag was ours. Say for every new candidate what is the painter's own build and what is our adaptation, before he has to ask.
