@@ -2482,7 +2482,7 @@ const PF_SHAPE_QS=['(min-width: 769px)','(min-height: 501px)','(orientation: lan
 // inside the iOS and the Android app (window.__PF_NATIVE, set by the app's own start page): the Studio is its only view — no Atelier, no Lite
 // The legal sheet's tabs. The iOS app has no Pricing tab: prices there are Apple's, shown in the purchase window.
 const _pfLegalTabs = ()=> _pfIosApp() ? ['terms','privacy','refunds'] : ['pricing','terms','privacy','refunds'];
-const PF_APP_VER = '1.5.3';   // the store version this web code goes out in: Obchody raises it with every new version for the App Store and Google Play (the round ↻ on the first screen asks for an update while the store has a newer one)
+const PF_APP_VER = '1.6';   // the store version this web code goes out in: Obchody raises it with every new version for the App Store and Google Play (the round ↻ on the first screen asks for an update while the store has a newer one)
 function pfVerNewer(a, b){ const x=String(a||'').split('.').map(n=>parseInt(n,10)||0), y=String(b||'').split('.').map(n=>parseInt(n,10)||0); for(let i=0;i<Math.max(x.length,y.length);i++){ const d=(x[i]||0)-(y[i]||0); if(d) return d>0; } return false; }
 const _pfIosApp = ()=>{ try{ return typeof window!=='undefined' && (window.__PF_NATIVE==='ios' || window.__PF_NATIVE==='android'); }catch(_){ return false; } };   // the store apps, iOS and Android alike
 const _pfOnlyStudio = ()=> PF_ONLY_STUDIO || _pfIosApp();   // the Studio is the only view: no Atelier, no Lite (the store apps, and the web since 18 Nov 2026)
@@ -7005,7 +7005,15 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       if(to.st){ globalThis.__JAM_STYLE_PIN={ sig:J.sig, h:J.h, style:to.st }; if(to.st!==curSt) globalThis.__COMP_JAM_STYLE={ ...J, style:to.st, roles:null }; }
       else globalThis.__JAM_STYLE_PIN=null;
       _palTo(to, pal); setJamFlipN(n=>n+1); return true; }catch(_){ return false; } };
-  const _variantNextRaw = (pal)=>{ if(viewMode==='image') return _jamVarStep(1, pal);
+  /* a pinned Jam 📌 with a gold palette: ↑ is the next jam style with a new variant, the same composers and colours (as _fuUpGold for a fusion; his pick 5, 18 Dec 2026) */
+  const _jamUpGold = ()=>{ try{ if(proStatus==='free') return false;
+      const J=globalThis.__COMP_JAM_STYLE, ks=[imgComposerRef.current, ...composerStageRef.current].filter(Boolean);
+      if(!J || J.h==null || ks.length<2 || J.sig!==ks.join()) return false;
+      const ns=_fsNext(_fsNorm(J.style),'comp'), nv=Math.max(1,J.nv|0), VV=globalThis.__JAM_VAR, cur=(VV && VV.sig===J.sig && (VV.h>>>0)===(J.h>>>0)) ? (VV.v|0) : (J.v|0);
+      let v=cur; if(nv>1){ v=(Math.random()*(nv-1))|0; if(v>=(cur%nv)) v++; }
+      globalThis.__JAM_VAR={ sig:J.sig, h:(J.h>>>0), v }; globalThis.__JAM_STYLE_PIN={ sig:J.sig, h:J.h, style:ns }; globalThis.__COMP_JAM_STYLE={ ...J, style:ns, roles:null };
+      setJamFlipN(n=>n+1); return true; }catch(_){ return false; } };
+  const _variantNextRaw = (pal)=>{ if(viewMode==='image') return _jamVarStep(1, false);   /* ← is the shape only: the colours change with ↑ alone (his pick 2, 18 Dec 2026) */
     const H=varHistRef.current, k=_varKey(); if(H.key!==k){ if(H.keep) H.key=k; else { H.key=k; H.st=[]; H.fw=[]; } } H.keep=false;
     const sig = viewMode!=='image' && !!sigActiveRef.current;
     const snap = sig ? {..._variantSnap(), look:_stLookNow()} : _variantSnap();
@@ -7013,8 +7021,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     if(!fdQuietRef.current && _varTease()) return false;   // Free: past his open variants, ← shows what Pro has (the painting stays)
     if(pal) stUpPalRef.current=Date.now();   // the Studio rolls the palette itself, once (the Fusion's own roll stands down)
     const ok=_variantRoll();
-    if(ok){ H.st.push(snap); if(H.st.length>30) H.st.shift(); if(sig) H.keep=true; if(pal && !palGoldRef.current) _fuRollPal(true); } return ok; };
-  const _variantBack = ()=>{ if(viewMode==='image') return _jamVarStep(-1, true);
+    if(ok){ H.st.push(snap); if(H.st.length>30) H.st.shift(); if(sig) H.keep=true; } return ok; };
+  const _variantBack = ()=>{ if(viewMode==='image') return _jamVarStep(-1, false);
     const H=varHistRef.current; if((H.key!==_varKey() && !H.keep) || !H.st.length) return false;
     const v=H.st.pop(); (H.fw || (H.fw=[])).push(v.look ? {..._variantSnap(), look:_stLookNow()} : _variantSnap()); if(H.fw.length>30) H.fw.shift();
     if(v.look){ H.keep=true; _variantLook(v.look); } else _variantPut(v); return true; };
@@ -19013,7 +19021,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
             if(!palGoldRef.current){ const _cm=[imgComposerRef.current].concat(composerStageRef.current).filter(k=>k && _cOk(k)).slice(0, STAGE_MAX);
               if(_cm.length>1){ crPinsRef.current=_cm; setCrPins(_cm); crFixedRef.current=true; setCrFixed(true); }
               rolled = _fuRollPal(true)===true; } }
-          else if(crOn && crFixedRef.current){ rolled = !palGoldRef.current && _fuRollPal(true)===true; }   // a pinned Jam: ↑ brings a new palette (← → its variants), as a pinned Fusion
+          else if(crOn && crFixedRef.current){ rolled = palGoldRef.current ? _jamUpGold() : _fuRollPal(true)===true; }   // a pinned Jam: ↑ brings a new palette (← → its variants), as a pinned Fusion
           else if(!crOn && imgSigActiveRef.current && composerStageRef.current.length){ rolled = !palGoldRef.current && _fuRollPal(true)===true; }   // a picture's ✦ Jam with no Jam session behind it (Free): its composers stay — ↑ brings its colours only (← → its variants), as a pinned Jam
           else if(!_soloKept){
             const _sigCast = imgSigActiveRef.current;
@@ -19034,7 +19042,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
               else rolled = _composerRoll()!==false; }   // the Classic composers' Next (a composer, or a new ensemble)
             if(rolled && !palGoldRef.current) _fuRollPal(true);   // … and a new palette, as on a painting
           }
-          else if(!palGoldRef.current){ rolled = _fuRollPal(true)===true; }   // a gold composer in Solo stays: ↑ = a new palette, as for a chosen painter
+          else if(!palGoldRef.current){ rolled = _fuRollPal(true)===true; }
+          else { rolled = _soloFormStep(1, false)===true; }   /* a gold composer with a gold palette: ↑ = his other form, the colours kept (his pick 4, 18 Dec 2026; as a gold painter) */   // a gold composer in Solo stays: ↑ = a new palette, as for a chosen painter
         }
       } else if((disp>0||playing||holdPaused||composeMode||_stPosterOn) && !anim && !working && !demoReelOn && !recording && !micActive){
         stUpPalRef.current = Date.now();
@@ -19088,7 +19097,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
           const pins=(_ja ? jamPinsRef.current : []).filter(k=>k && k!=='mosaic' && k!=='notes').slice(0,STAGE_MAX);   // only the gold on screen stay (pins are shown only with the draw on); white members are drawn anew
           jamPinsRef.current=pins; setJamPins(pins); if(!jamAll) setJamAll(true);
           // a locked fusion (📌) is held like a gold solo: ↑ brings colours only (below), ← → its variants (Nov 2026; before ↑ rolled the variants too)
-          if(!(jamFixedRef.current && _ja && pins.length>1)){ nextRollInProgressRef.current = true; setTimeout(()=>{ nextRollInProgressRef.current = false; }, 600); _jamAllRoll(); rolled = true; } }
+          const _full = _ja && pins.length>=STAGE_MAX && pins.every(k=>_jamStage().includes(k));   /* four gold: no room for guests — held as a pinned 📌 (his pick 1, 18 Dec 2026) */
+          if(!((jamFixedRef.current || _full) && _ja && pins.length>1)){ nextRollInProgressRef.current = true; setTimeout(()=>{ nextRollInProgressRef.current = false; }, 600); _jamAllRoll(); rolled = true; } }
         else if(style!==null && style!=='notes' && painterStage.length){   // a fusion with no Ensemble behind it (Free: the ✦ put it up, _sigCastUp): it stays — ↑ brings its colours only (below), ← → its variants, as a locked fusion in Pro
         }
         else if(stTakenRef.current){   // a surprise kept with ↓: its painter(s) were never chosen (white) — ↑ goes on as in the surprises: someone else from your set
@@ -19122,7 +19132,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         // a white palette: ↑ brings new colours too (also under a gold painter — then only the colours change); a gold one stays
         if(!palGoldRef.current && _fuRollPal(true)) rolled = true;
         // a pinned fusion 📌 with a gold palette: nothing left to draw — ↑ is the next fusion type (Collage → Synthesis → Genesis) with new variants, the same painters and colours; ← → stay its variants (his picks 1 and 1, 17 Dec 2026)
-        if(!rolled && palGoldRef.current && jamOn && jamFixedRef.current && _jamStage().length>1 && _fuUpGold()) rolled = true;
+        if(!rolled && palGoldRef.current && jamOn && (jamFixedRef.current || (jamAll && jamPinsRef.current.length>=STAGE_MAX)) && _jamStage().length>1 && _fuUpGold()) rolled = true;
         /* a gold painter alone (Solo) with a gold palette: nothing left to draw either — ↑ is another variant of the same painter, chosen at random, the colours kept; ← → stay its variants in order (his pick 1, 17 Dec 2026) */
         if(!rolled && palGoldRef.current && !jamOn && style && style!=='notes' && !painterStage.length && !sigActiveRef.current && !stTakenRef.current){ const _N=Math.max(1,_effVariants()|0), _cv=phaseIndexRef.current|0; if(_N>1){ let _v=(Math.random()*(_N-1))|0; if(_v>=_cv) _v++; setPhaseIndex(_v); rolled = true; } }
       }
@@ -19444,7 +19454,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   const _tipShown = (k)=>{ _tipCount(k); setStTip(x=> x===k ? null : x); };
   const _tipQuiet = !(studioFs || (studioHome && feedLoaded!==null)) || studioLive || !!stChg || stShare || stripOpen || !!showMine || !!favView || showMoodMenu || !!pickMode || working || recording || stVidRec || demoReelOn || _stGuideOn.current || sigIntroShow || isigIntroShow || fuIntroShow;   // … and while a caption speaks (the first ✦ Signature, the first Fusion): one voice at a time
   // ⌃ only where ↑ does something: a painter you chose (gold) stays — there the hint would be wrong
-  const _stUpWorks = ()=> viewMode==='image' ? (crOn || composerDice || !imgComposer || imgSigActive || !palGold) : (!palGold || !!stTakenRef.current || sigActive || _artMode===2 || (jamOn && !jamAll && _jamStage().length>0));   // a picture: a gold composer in Solo stays
+  const _stUpWorks = ()=> viewMode==='image' ? (crOn || composerDice || !imgComposer || imgSigActive || !palGold || proStatus!=='free') : (!palGold || !!stTakenRef.current || sigActive || _artMode===2 || (jamOn && !jamAll && _jamStage().length>0) || (!jamOn && !!style && style!=='notes'));   // a picture: a gold composer in Solo stays
   useEffect(()=>{ if(stTip || _tipQuiet || !playing || pfStepRef.current===0) return;
     let k=null; let up=false; try{ up=localStorage.getItem('paintiano_swiped_up')==='1'; }catch(_){}
     if(studioFs && !up && !_tipSeen('up') && !tipSessRef.current.up && _stUpWorks()) k='up'; else if(studioFs && !_tipSeen('chg') && !tipSessRef.current.chg) k='chg';   // at home ⌃ is the card's own cue
