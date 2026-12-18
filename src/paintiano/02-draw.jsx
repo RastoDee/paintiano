@@ -5320,8 +5320,8 @@ function mondrianPhaseVictory(ctx,CW,CH,chords,lim,gc,sessionSeed,mode){
 // === MDNEW BEGIN ===
 // MONDRIAN, TWO MORE OF HIS OWN (the quality round), from years the eight did not have:
 // 0 Composition in Oval with Colour Planes (1914): his cubist scaffold — short black lines, upright and level, a few bent —
-//   thinning toward the rim of an oval, with planes of pale rose, blue and ochre in it; here each plane is a passage in
-//   the pale of its own tone. 1 Tableau I (1921): the first true grids — heavy lines that stop short of the edge, planes
+//   thinning toward the rim of an oval, with planes of faded rose-red, ochre and grey-blue in it — his colours only (the
+//   owner: pastel is fine as long as it keeps to his colours); which of the three a plane takes, its tone decides. 1 Tableau I (1921): the first true grids — heavy lines that stop short of the edge, planes
 //   of the three primaries beside planes of grey, blue-grey and black; the piece decides which primary and how much.
 function _mdnNew(ctx,CW,CH,chords,lim,gc,ss,mode,kind){
   if(!lim||!chords||!chords.length) return;
@@ -5337,7 +5337,7 @@ function _mdnNew(ctx,CW,CH,chords,lim,gc,ss,mode,kind){
     cells.sort((p,q)=>(p.d+p.k*0.35)-(q.d+q.k*0.35)); const n=Math.ceil(cells.length*reveal), lw=Math.max(1.5,D*0.0045);
     ctx.lineCap='butt';
     for(let q=0;q<n;q++){ const c=cells[q], t=q/cells.length, T=tone(t*cn), x0=jx[c.i], x1=jx[c.i+1], y0=jy[c.j], y1=jy[c.j+1], fade=1-c.d*0.55;
-      if(c.a<0.5*fade+0.12*T.v){ const pale=isBW?mix(T.c,[236,234,228],0.5):mix(_pmPig(T.c,0.3,0.5,0.66),[236,226,206],0.3); ctx.fillStyle=css(pale,0.92*fade+0.08); const ix=(x1-x0)*0.06, iy=(y1-y0)*0.06; ctx.fillRect(x0+ix,y0+iy,x1-x0-2*ix,y1-y0-2*iy); }
+      if(c.a<0.5*fade+0.12*T.v){ const pale=isBW?mix(T.c,[236,234,228],0.5):[[206,128,112],[214,184,104],[112,138,178]][_mnvPrim(T.c)]; ctx.fillStyle=css(pale,0.92*fade+0.08); const ix=(x1-x0)*0.06, iy=(y1-y0)*0.06; ctx.fillRect(x0+ix,y0+iy,x1-x0-2*ix,y1-y0-2*iy); }
       ctx.strokeStyle=css(isBW?[40,40,42]:[36,32,30],0.55+0.4*fade); ctx.lineWidth=lw*(0.7+0.8*T.v);
       if(c.b<0.72){ ctx.beginPath(); ctx.moveTo(x0-(c.e<0.3?cw*0.3:0),y0); ctx.lineTo(x1+(c.e>0.7?cw*0.3:0),y0); ctx.stroke(); }
       if(c.c<0.66){ ctx.beginPath(); ctx.moveTo(x0,y0-(c.e<0.5?chh*0.25:0)); ctx.lineTo(x0,y1); ctx.stroke(); }
