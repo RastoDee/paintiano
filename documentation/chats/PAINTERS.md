@@ -279,6 +279,7 @@ Changed only where a gene was weak (audit of 55 pairs):
 - Second round (22:27, his Y): Bauhaus without Delaunay's rainbow half-discs; Haring without hearts, his colour gene on the black of the subway drawings; Francis's cells soaked into the canvas (soft edge, no outline); Monet's ground the light on water in the piece's key (it was lilac everywhere), his touches as the short strokes of his paintings (`touches8`, `_monTouch`).
 - Francis × Hokusai keeps the woodblock look, the cells not soaked (22:40 his word: the old one was better, too soft now).
 - Stella (23:01, his Y): his protractor whole (`protractor8`, Harran II: a half-disc of touching bands, a thin line of raw canvas between them) in place of thin quarter-arcs with gaps that read as a wifi sign. Kandinsky reviewed and strong: unchanged.
+- af Klint (23:22, his Y): her petals read as little fish — in their place her disc in two halves of two colours (`klhalf8`, the Ten Largest, the Swan series); targets were tried and dropped (they read as Kandinsky).
 
 ## Kandinsky: ten pictures (18 Dec 2026)
 
