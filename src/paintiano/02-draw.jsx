@@ -53,6 +53,8 @@ function _resetCtxState(ctx){
 // the set the chooser picks from, so Free's painting is stable across Vary
 // within those 2 variants, and Pro sees the full library on the same key.
 let _variantCap = null;
+// How many of a painter's variants Free paints (3 since 18 Dec 2026, his pick: "free 0 1 2"; until then 2)
+const FREE_VARIANTS = 3;
 function _setVariantCap(n){ _variantCap = (n != null && n > 0) ? (n|0) : null; }
 // Transparent-export flag — when ON, per-cell substrate styles (Pollock cream,
 // Picasso / Miró dark grounds) skip their opaque base coat so „Gallery ·

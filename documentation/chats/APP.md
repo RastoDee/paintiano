@@ -48,7 +48,7 @@ note from C to G and Haring's ground (the tonic's colour) went gold; its MIDI no
 Later on 12 Dec (his pick "only the 3 that differ"): Jingle Bells, We Wish You and Deck the Halls got new covers painted by the app at
 iPhone size — their originals were painted from the notes before the 6 Dec fix. Silent Night, O Tannenbaum, Joy to the World kept theirs.
 FREE + ✦ (12 Dec 2026, his word): ↑ (or a palette) from a piece's ✦ fusion changes the colours only — the painting stays the ✦'s (its
-address goes on as the fusion's own, `_setFuRoll(_sigPin(s))`, and the Free cap of 2 variants does not touch it), the ✦ mark goes.
+address goes on as the fusion's own, `_setFuRoll(_sigPin(s))`, and the Free cap of variants does not touch it), the ✦ mark goes.
 Before, the same painters came back as another painting (Free's 2-variant cap re-read their variants). Pro is unchanged.
 
 **The picture's ✦ latch — two traps that cost a day (5 Dec 2026).** (1) The latch lets go when composer, stage, form, palette
@@ -171,7 +171,7 @@ Superseded rules are left out. When he decides something new, change the line he
   painters plus white guests, ↑ adds guests. A Fusion or Jam has at most four.
 - A fusion's type (Collage · Synthesis · Genesis) is switched by a tap on the small mark under the Studio title; the panel
   has no style row. Settings › Ensemble says which types are drawn.
-- Free: two variants of a painter are open, the dots over the title show the Pro ones (the canvas must not shrink for
+- Free: three variants of a painter are open (`FREE_VARIANTS`, 3 since 18 Dec 2026, his pick; two before), the dots over the title show the Pro ones (the canvas must not shrink for
   them); a composer's first form is free, the second is Pro. Pro things are shown to Free with a lock; a tap opens the paywall.
 - Everything decided for painters holds for composers.
 

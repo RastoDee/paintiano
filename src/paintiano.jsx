@@ -2695,6 +2695,8 @@ function _resetCtxState(ctx){
 // the set the chooser picks from, so Free's painting is stable across Vary
 // within those 2 variants, and Pro sees the full library on the same key.
 let _variantCap = null;
+// How many of a painter's variants Free paints (3 since 18 Dec 2026, his pick: "free 0 1 2"; until then 2)
+const FREE_VARIANTS = 3;
 function _setVariantCap(n){ _variantCap = (n != null && n > 0) ? (n|0) : null; }
 // Transparent-export flag — when ON, per-cell substrate styles (Pollock cream,
 // Picasso / Miró dark grounds) skip their opaque base coat so „Gallery ·
@@ -25955,7 +25957,7 @@ const I18N = {
     proTierTitle:'Paintiano Pro',
     proTierPrice:'€9.99 · once, yours for life',
     proValueArtists:'Every style & artist \u2014 24 in all (free has 9)',proValueComposers:'All 15 composers \u2014 picture recomposition (free has 3)',proTeaser:'this song in 24 styles',proTeaserTaste:'loved it? unlock all 24',liteBridge:'discover the full Paintiano \u2192',
-    proValueTypes:'6–9 paint types per artist (free has 2)',
+    proValueTypes:'7–10 paint types per artist (free has 3)',
     proValuePalette:'Your own palette \u2014 set all 12 colours',
     proValueDpi:'Print-ready for the wall \u2014 A3, no watermark',
     proValueLife:'Yours for life \u2014 pay once',
@@ -26127,7 +26129,7 @@ const I18N = {
     proTierTitle:'Paintiano Pro',
     proTierPrice:'9,99 € · einmalig, für immer',
     proValueArtists:'Jeder Stil & K\u00fcnstler \u2014 24 insgesamt (Free hat 9)',proValueComposers:'Alle 15 Komponisten \u2014 Bild-Rekomposition (Free hat 3)',proTeaser:'dieser Song in 24 Stilen',proTeaserTaste:'gef\u00e4llt? alle 24 freischalten',liteBridge:'entdecke das ganze Paintiano \u2192',
-    proValueTypes:'6–9 Mal-Typen pro Künstler (Free hat 2)',
+    proValueTypes:'7–10 Mal-Typen pro Künstler (Free hat 3)',
     proValuePalette:'Deine eigene Palette \u2014 alle 12 Farben',
     proValueDpi:'Druckfertig f\u00fcr die Wand \u2014 A3, kein Wasserzeichen',
     proValueLife:'F\u00fcr immer deins \u2014 einmal zahlen',
@@ -26298,7 +26300,7 @@ const I18N = {
     proTierTitle:'Paintiano Pro',
     proTierPrice:'9,99 € · une fois, à vie',
     proValueArtists:'Tous les styles & artistes \u2014 24 en tout (Free en a 9)',proValueComposers:'Les 15 compositeurs \u2014 recomposition d\u2019image (Free en a 3)',proTeaser:'ce morceau en 24 styles',proTeaserTaste:'\u00e7a te pla\u00eet ? d\u00e9bloque les 24',liteBridge:'d\u00e9couvre tout Paintiano \u2192',
-    proValueTypes:'6 à 9 types de peinture par artiste (Free en a 2)',
+    proValueTypes:'7 à 10 types de peinture par artiste (Free en a 3)',
     proValuePalette:'Votre propre palette \u2014 vos 12 couleurs',
     proValueDpi:'Pr\u00eat \u00e0 imprimer pour le mur \u2014 A3, sans filigrane',
     proValueLife:'\u00c0 vous pour la vie \u2014 un seul paiement',
@@ -26469,7 +26471,7 @@ const I18N = {
     proTierTitle:'Paintiano Pro',
     proTierPrice:'9,99 € · pago único, para siempre',
     proValueArtists:'Todos los estilos y artistas \u2014 24 en total (Free tiene 9)',proValueComposers:'Los 15 compositores \u2014 recomposici\u00f3n de imagen (Free tiene 3)',proTeaser:'esta canci\u00f3n en 24 estilos',proTeaserTaste:'\u00bfte gusta? desbloquea los 24',liteBridge:'descubre todo Paintiano \u2192',
-    proValueTypes:'De 6 a 9 tipos de pintura por artista (Free tiene 2)',
+    proValueTypes:'De 7 a 10 tipos de pintura por artista (Free tiene 3)',
     proValuePalette:'Tu propia paleta \u2014 tus 12 colores',
     proValueDpi:'Listo para imprimir y enmarcar \u2014 A3, sin marca de agua',
     proValueLife:'Tuyo de por vida \u2014 pago \u00fanico',
@@ -26639,7 +26641,7 @@ const I18N = {
     proTierTitle:'Paintiano Pro',
     proTierPrice:'9,99 € · jednorazovo, navždy',
     proValueArtists:'Ka\u017ed\u00fd \u0161t\u00fdl a umelec \u2014 24 spolu (Free m\u00e1 9)',proValueComposers:'V\u0161etk\u00fdch 15 skladate\u013eov \u2014 prekomponovanie obrazu (Free m\u00e1 3)',proTeaser:'t\u00e1to skladba v 24 \u0161t\u00fdloch',proTeaserTaste:'p\u00e1\u010di sa? odomkni v\u0161etk\u00fdch 24',liteBridge:'objav cel\u00e9 Paintiano \u2192',
-    proValueTypes:'6–9 typov maľby na umelca (Free má 2)',
+    proValueTypes:'7–10 typov maľby na umelca (Free má 3)',
     proValuePalette:'Vlastn\u00e1 paleta \u2014 v\u0161etk\u00fdch 12 farieb',
     proValueDpi:'Pripraven\u00e9 na stenu \u2014 A3, bez vodoznaku',
     proValueLife:'Nav\u017edy tvoje \u2014 zaplat\u00ed\u0161 raz',
@@ -26809,7 +26811,7 @@ const I18N = {
     proTierTitle:'Paintiano Pro',
     proTierPrice:'€9.99 · 一次付费，终身拥有',
     proValueArtists:'\u6bcf\u79cd\u98ce\u683c\u4e0e\u827a\u672f\u5bb6 \u2014 \u5171 24 \u4f4d\uff08\u514d\u8d39\u7248 9 \u4f4d\uff09',proValueComposers:'\u5168\u90e8 15 \u4f4d\u4f5c\u66f2\u5bb6\uff0c\u56fe\u50cf\u91cd\u8c31\uff08\u514d\u8d39\u7248 3 \u4f4d\uff09',proTeaser:'\u8fd9\u9996\u66f2\u5b50\u7684 24 \u79cd\u98ce\u683c',proTeaserTaste:'\u559c\u6b22\u5417\uff1f\u89e3\u9501\u5168\u90e8 24 \u79cd',liteBridge:'\u63a2\u7d22\u5b8c\u6574\u7248 Paintiano \u2192',
-    proValueTypes:'每位艺术家 6–9 种画法(免费版 2 种)',
+    proValueTypes:'每位艺术家 7–10 种画法(免费版 3 种)',
     proValuePalette:'\u4f60\u81ea\u5df1\u7684\u8c03\u8272\u677f \u2014 \u5168\u90e8 12 \u79cd\u989c\u8272',
     proValueDpi:'\u53ef\u6253\u5370\u4e0a\u5899 \u2014 A3\uff0c\u65e0\u6c34\u5370',
     proValueLife:'\u7ec8\u8eab\u5f52\u4f60 \u2014 \u4e00\u6b21\u4ed8\u6b3e',
@@ -26973,7 +26975,7 @@ const I18N = {
     proTierTitle:'Paintiano Pro',
     proTierPrice:'€9.99 · 一次付費，終身擁有',
     proValueArtists:'\u6bcf\u7a2e\u98a8\u683c\u8207\u85dd\u8853\u5bb6 \u2014 \u5171 24 \u4f4d\uff08\u514d\u8cbb\u7248 9 \u4f4d\uff09',proValueComposers:'\u5168\u90e8 15 \u4f4d\u4f5c\u66f2\u5bb6\uff0c\u5716\u50cf\u91cd\u8b5c\uff08\u514d\u8cbb\u7248 3 \u4f4d\uff09',proTeaser:'\u9019\u9996\u66f2\u5b50\u7684 24 \u7a2e\u98a8\u683c',proTeaserTaste:'\u559c\u6b61\u55ce\uff1f\u89e3\u9396\u5168\u90e8 24 \u7a2e',liteBridge:'\u63a2\u7d22\u5b8c\u6574\u7248 Paintiano \u2192',
-    proValueTypes:'每位藝術家 6–9 種畫法（免費版 2 種）',
+    proValueTypes:'每位藝術家 7–10 種畫法（免費版 3 種）',
     proValuePalette:'\u4f60\u81ea\u5df1\u7684\u8abf\u8272\u76e4 \u2014 \u5168\u90e8 12 \u7a2e\u984f\u8272',
     proValueDpi:'\u53ef\u5217\u5370\u4e0a\u7246 \u2014 A3\uff0c\u7121\u6d6e\u6c34\u5370',
     proValueLife:'\u7d42\u8eab\u6b78\u4f60 \u2014 \u4e00\u6b21\u4ed8\u6b3e',
@@ -27148,7 +27150,7 @@ const I18N = {
     proTierTitle:'Paintiano Pro',
     proTierPrice:'€9.99 · pagamento único, para sempre',
     proValueArtists:'Todos os estilos e artistas \u2014 24 no total (Free tem 9)',proValueComposers:'Os 15 compositores \u2014 recomposi\u00e7\u00e3o de imagem (Free tem 3)',proTeaser:'esta m\u00fasica em 24 estilos',proTeaserTaste:'gostou? desbloqueie os 24',liteBridge:'descubra o Paintiano completo \u2192',
-    proValueTypes:'De 6 a 9 tipos de pintura por artista (Free tem 2)',
+    proValueTypes:'De 7 a 10 tipos de pintura por artista (Free tem 3)',
     proValuePalette:'A sua pr\u00f3pria paleta \u2014 as 12 cores',
     proValueDpi:'Pronto para imprimir e emoldurar \u2014 A3, sem marca de \u00e1gua',
     proValueLife:'Seu para sempre \u2014 pague uma vez',
@@ -27318,7 +27320,7 @@ const I18N = {
     proTierTitle:'Paintiano Pro',
     proTierPrice:'€9.99 · 一度の支払いで永久に',
     proValueArtists:'\u3059\u3079\u3066\u306e\u30b9\u30bf\u30a4\u30eb\u3068\u30a2\u30fc\u30c6\u30a3\u30b9\u30c8 \u2014 \u5168 24 \u4eba\uff08Free \u306f 9 \u4eba\uff09',proValueComposers:'15\u4eba\u306e\u4f5c\u66f2\u5bb6\u3059\u3079\u3066 \u2014 \u753b\u50cf\u306e\u518d\u4f5c\u66f2\uff08Free \u306f 3\u4eba\uff09',proTeaser:'\u3053\u306e\u66f2\u3092 24 \u30b9\u30bf\u30a4\u30eb\u3067',proTeaserTaste:'\u6c17\u306b\u5165\u3063\u305f\uff1f24 \u4eba\u3059\u3079\u3066\u89e3\u9664',liteBridge:'Paintiano \u306e\u5168\u6a5f\u80fd\u3092\u898b\u308b \u2192',
-    proValueTypes:'各アーティスト 6〜9 種類の描き方(Free は 2 種類)',
+    proValueTypes:'各アーティスト 7〜10 種類の描き方(Free は 3 種類)',
     proValuePalette:'\u81ea\u5206\u3060\u3051\u306e\u30d1\u30ec\u30c3\u30c8 \u2014 12 \u8272\u3059\u3079\u3066',
     proValueDpi:'\u58c1\u306b\u3082\u5370\u5237\u3067\u304d\u308b \u2014 A3\u3001\u30a6\u30a9\u30fc\u30bf\u30fc\u30de\u30fc\u30af\u306a\u3057',
     proValueLife:'\u4e00\u751f\u3042\u306a\u305f\u306e\u3082\u306e \u2014 \u4e00\u5ea6\u306e\u652f\u6255\u3044',
@@ -39388,7 +39390,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   // Exception: during a taste preview the tasted artist shows its FULL
   // variant range (the whole point of the teaser), read via ref so stale
   // closures can't pin it to 2.
-  const _effVariants = () => ((proStatus==='free' && style!==artistOfDay && !(tastePreviewKeyRef.current && style===tastePreviewKeyRef.current)) ? 2 : ((typeof ARTIST_VARIANT_N!=='undefined' && ARTIST_VARIANT_N[style]>1) ? ARTIST_VARIANT_N[style] : 6));
+  const _effVariants = () => ((proStatus==='free' && style!==artistOfDay && !(tastePreviewKeyRef.current && style===tastePreviewKeyRef.current)) ? FREE_VARIANTS : ((typeof ARTIST_VARIANT_N!=='undefined' && ARTIST_VARIANT_N[style]>1) ? ARTIST_VARIANT_N[style] : 6));
   // Dice roll for Next/Play. The roll only CHOOSES the next address — the
   // painting at that address is still a pure function of (seed, artist,
   // variant), so re-landing on the same address looks identical.
@@ -39723,7 +39725,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     const cur=_fusionAddr(ks, (phaseIndexRef.current|0)); const curS=cur ? cur.phs.join(',') : '';
     let phs=null;
     for(let t=0;t<8;t++){
-      phs=ks.map(k=>{ if(keep && keep[k]!=null) return keep[k]|0; const n=Math.max(1,(typeof ARTIST_VARIANT_N!=='undefined' && ARTIST_VARIANT_N[k])||1); return (Math.random()*(free?Math.min(2,n):n))|0; });
+      phs=ks.map(k=>{ if(keep && keep[k]!=null) return keep[k]|0; const n=Math.max(1,(typeof ARTIST_VARIANT_N!=='undefined' && ARTIST_VARIANT_N[k])||1); return (Math.random()*(free?Math.min(FREE_VARIANTS,n):n))|0; });
       if(phs.join(',')!==curS) break;
     }
     setPhaseIndex(phs[0]); _setFuRoll({ keys:ks, phs });
@@ -40109,7 +40111,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       if(k==='notes'){ const ix = mosaicShuffleLock ? (shuffleArtistIndex|0)+1 : _shuffleIndexFor('mosaic'); if(ix<0) return false;
         _artQuiet(''); setShuffleArtistIndex(ix); setNotesMode(false); return true; }
       const nt=!notesMode; _artQuiet(nt ? 'notes' : ''); setNotesMode(nt); return true; }
-    const N = (proStatus==='free' && k!==artistOfDay && !(tastePreviewKeyRef.current && k===tastePreviewKeyRef.current)) ? 2 : ((typeof ARTIST_VARIANT_N!=='undefined' && ARTIST_VARIANT_N[k]>1) ? ARTIST_VARIANT_N[k] : 6);
+    const N = (proStatus==='free' && k!==artistOfDay && !(tastePreviewKeyRef.current && k===tastePreviewKeyRef.current)) ? FREE_VARIANTS : ((typeof ARTIST_VARIANT_N!=='undefined' && ARTIST_VARIANT_N[k]>1) ? ARTIST_VARIANT_N[k] : 6);
     if(N<2) return false;
     const cur = (style ? phaseIndex : shufVariant)|0;
     // IN ORDER (30 Nov 2026, his word: "no chance needed there"): ← goes 1, 2, 3 … N and round again — never a random jump. Free: his two,
@@ -41861,7 +41863,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     _setArtistSeed(pollockSessionSeed);
     // Variant cap (free tier: 2 of N per artist; paid: full N). Updated every
     // paint so a tier change while the app is open takes effect immediately.
-    _setVariantCap((proStatus==='free' && !sigActiveRef.current && !(fuRollRef.current && fuRollRef.current.sig) && !feedFirstRef.current && (style||shuffleStyle)!==artistOfDay && !(tastePreviewKeyRef.current && style===tastePreviewKeyRef.current)) ? 2 : null);
+    _setVariantCap((proStatus==='free' && !sigActiveRef.current && !(fuRollRef.current && fuRollRef.current.sig) && !feedFirstRef.current && (style||shuffleStyle)!==artistOfDay && !(tastePreviewKeyRef.current && style===tastePreviewKeyRef.current)) ? FREE_VARIANTS : null);
     // See music paints what plays. A piece that came from a picture (Image → See
     // music) is painted like any other music: every tone of a chord in its own
     // colour, its lightness from the tone. Neither the source picture's colour nor
@@ -41995,7 +41997,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       lastOverlayPaintRef.current = nowMs;
       if(_jamKeys && lim>0){
         _setArtistSeed(pollockSessionSeed);
-        _setVariantCap((proStatus==='free' && !sigActiveRef.current && !(fuRollRef.current && fuRollRef.current.sig) && !feedFirstRef.current && (style||shuffleStyle)!==artistOfDay && !(tastePreviewKeyRef.current && style===tastePreviewKeyRef.current)) ? 2 : null);
+        _setVariantCap((proStatus==='free' && !sigActiveRef.current && !(fuRollRef.current && fuRollRef.current.sig) && !feedFirstRef.current && (style||shuffleStyle)!==artistOfDay && !(tastePreviewKeyRef.current && style===tastePreviewKeyRef.current)) ? FREE_VARIANTS : null);
         _ensureEnergies(chords, _liveE);
         ctx.clearRect(0,0,CW,CH);
         { const _jg=_takeGrid('ensemble', chords) || grid;
@@ -42048,7 +42050,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         // alone owns the canvas.
         const fullCanvasOverlay = style==='raffel'||style==='lichtenstein'||style==='klee'||style==='delaunay'||style==='mondrian'||style==='bauhaus'||style==='rothko'||style==='matisse'||style==='kusama'||style==='bulge'||style==='arcs'||style==='bloom'||style==='spiral'||style==='gold'||style==='pop'||style==='wave'||style==='mitchell'||style==='monet'||style==='hokusai'||style==='thomas';
         _setArtistSeed(pollockSessionSeed);
-        _setVariantCap((proStatus==='free' && !sigActiveRef.current && !(fuRollRef.current && fuRollRef.current.sig) && !feedFirstRef.current && (style||shuffleStyle)!==artistOfDay && !(tastePreviewKeyRef.current && style===tastePreviewKeyRef.current)) ? 2 : null);
+        _setVariantCap((proStatus==='free' && !sigActiveRef.current && !(fuRollRef.current && fuRollRef.current.sig) && !feedFirstRef.current && (style||shuffleStyle)!==artistOfDay && !(tastePreviewKeyRef.current && style===tastePreviewKeyRef.current)) ? FREE_VARIANTS : null);
         _ensureEnergies(chords, _liveE);
         if(!fullCanvasOverlay){
           for(let i=sub.builtTo;i<lim;i++){
@@ -42257,7 +42259,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     const keys=(a.length>=2 && viewMode!=='image') ? a : null;
     return { pk:_favPk, style:effectiveStyle||null, keys: keys ? keys.slice() : null, fa: keys ? _fusionAddr(keys, paintPhase) : null,
              phase:paintPhase|0, seed:pollockSessionSeed>>>0,
-             cap:(proStatus==='free' && !sigActiveRef.current && !(fuRollRef.current && fuRollRef.current.sig) && !feedFirstRef.current && (style||shuffleStyle)!==artistOfDay && !(tastePreviewKeyRef.current && style===tastePreviewKeyRef.current)) ? 2 : null,
+             cap:(proStatus==='free' && !sigActiveRef.current && !(fuRollRef.current && fuRollRef.current.sig) && !feedFirstRef.current && (style||shuffleStyle)!==artistOfDay && !(tastePreviewKeyRef.current && style===tastePreviewKeyRef.current)) ? FREE_VARIANTS : null,
              mode, tone, pal: mode==='custom' ? JSON.parse(JSON.stringify(activePalette||null)) : null, ...(keyShift ? {ks:keyShift} : {}) };
   };
   const _favCurAddr = favReady ? _favAddrNow() : null;
@@ -48154,8 +48156,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     if(proStatus==='free' && guestKey && !_allowedArtists.includes(guestKey)) _allowedArtists.push(guestKey);   // and the guest (30 Nov 2026)   // the painter being tried is in the draw too (29 Nov 2026)
     const artists = _allowedArtists.length ? _allowedArtists : ['pollock'];
     const _familyAllowed = setupArtists.includes('mosaicFamily');
-    // Free = 2 variants, except the artist of the day (full range, like Pro).
-    const variantsFor = (k)=> ((proStatus==='free' && k!==artistOfDay && k!==tastePreviewKey) ? 2 : ((typeof ARTIST_VARIANT_N!=='undefined' && ARTIST_VARIANT_N[k]>1) ? ARTIST_VARIANT_N[k] : 6));
+    // Free = FREE_VARIANTS (3) variants, except the artist of the day (full range, like Pro).
+    const variantsFor = (k)=> ((proStatus==='free' && k!==artistOfDay && k!==tastePreviewKey) ? FREE_VARIANTS : ((typeof ARTIST_VARIANT_N!=='undefined' && ARTIST_VARIANT_N[k]>1) ? ARTIST_VARIANT_N[k] : 6));
     // The shuffle pool of "artists" includes the two Mosaic-family stops
     // (Mosaic / Notes) as their own entries, so each bare-grid look
     // shows about as often as any single painter.
@@ -49930,7 +49932,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       }else{
         _setArtistSeed(pollockSessionSeed);
         _setNoBg(noBg);
-        _setVariantCap(X.cap!==undefined ? X.cap : ((proStatus==='free' && !sigActiveRef.current && !(fuRollRef.current && fuRollRef.current.sig) && !feedFirstRef.current && (style||shuffleStyle)!==artistOfDay && !(tastePreviewKeyRef.current && style===tastePreviewKeyRef.current)) ? 2 : null));
+        _setVariantCap(X.cap!==undefined ? X.cap : ((proStatus==='free' && !sigActiveRef.current && !(fuRollRef.current && fuRollRef.current.sig) && !feedFirstRef.current && (style||shuffleStyle)!==artistOfDay && !(tastePreviewKeyRef.current && style===tastePreviewKeyRef.current)) ? FREE_VARIANTS : null));
         _ensureEnergies(chords, _liveE);
         // ── overlay pass as a function — called twice in transparent mode:
         // once into a throwaway probe ctx to DETECT whether this style/variant
@@ -51066,7 +51068,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         let se = 0.5;
         if(!seLive){ const sc=_songEnergyCacheRef.current; if(sc && sc.src===cs) se=sc.e; else { try{ const c=computeSongCharacter(cs); se=c ? c.energy : 0.5; }catch(_){} } }
         const fv = { style:st, keys:null, fa:null, phase:0, seed:pollockSessionSeed>>>0,
-          cap:(proStatus==='free' && st!==artistOfDay) ? 2 : null, mode, tone, pal: mode==='custom' ? activePalette : null, ks:keyShift,
+          cap:(proStatus==='free' && st!==artistOfDay) ? FREE_VARIANTS : null, mode, tone, pal: mode==='custom' ? activePalette : null, ks:keyShift,
           se, dna: globalThis.__PAINT_MUSIC_DNA || null, skip, liveE:seLive, compose: own==='compose', own };
         const lay = _favLayout(fv, cs);
         const cv = document.createElement('canvas');
@@ -51420,7 +51422,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     const seLive=!!(_takeInfo(chords) && !_takeSkip(st)); let se=0.5;
     if(!seLive){ const sc=_songEnergyCacheRef.current; if(sc && sc.src===chords && sc.live===seLive) se=sc.e; else { const m=_fvSeRef.current; if(m && m.src===chords) se=m.e; else { try{ const c=computeSongCharacter(chords); se=c ? c.energy : 0.5; }catch(_){} _fvSeRef.current={src:chords, e:se}; } } }
     const fv={ style:st||null, keys, fa: keys ? _fusionAddr(keys, paintPhase) : null, phase:paintPhase|0, seed:pollockSessionSeed>>>0, ks:keyShift,
-      cap:(proStatus==='free' && !sigActiveRef.current && !(fuRollRef.current && fuRollRef.current.sig) && !feedFirstRef.current && (style||shuffleStyle)!==artistOfDay && !(tastePreviewKeyRef.current && style===tastePreviewKeyRef.current)) ? 2 : null,
+      cap:(proStatus==='free' && !sigActiveRef.current && !(fuRollRef.current && fuRollRef.current.sig) && !feedFirstRef.current && (style||shuffleStyle)!==artistOfDay && !(tastePreviewKeyRef.current && style===tastePreviewKeyRef.current)) ? FREE_VARIANTS : null,
       mode, tone, pal: mode==='custom' ? JSON.parse(JSON.stringify(activePalette||null)) : null, se, own: own||null, mf: _isMicOwn(own) ? 1 : 0,
       dna: globalThis.__PAINT_MUSIC_DNA ? JSON.parse(JSON.stringify(globalThis.__PAINT_MUSIC_DNA)) : null, skip:_takeSkip(st), liveE:seLive, compose: own==='compose', sig: !!sigActive };
     return fv; };
@@ -52204,7 +52206,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   // anyone else after it; with a gold palette ↑ did nothing at all.) {key: the piece, q: still to come, last: the one of the cast on screen}
   const sigTourRef = useRef({key:'', q:[], last:null});
   const _stWhite = (k)=>{ const _ix=_shuffleIndexFor(k); if(_ix<0) return false;   // painter k alone and drawn (white): the next ↑ draws on
-    const _N = (proStatus==='free' && k!==artistOfDay && k!==tastePreviewKey) ? 2 : ((typeof ARTIST_VARIANT_N!=='undefined' && ARTIST_VARIANT_N[k]>1) ? ARTIST_VARIANT_N[k] : 6);
+    const _N = (proStatus==='free' && k!==artistOfDay && k!==tastePreviewKey) ? FREE_VARIANTS : ((typeof ARTIST_VARIANT_N!=='undefined' && ARTIST_VARIANT_N[k]>1) ? ARTIST_VARIANT_N[k] : 6);
     randomModeRef.current=true; setRandomMode(true); setMosaicShuffleLock(false); setNotesMode(false); setPainterStage([]); _setFuRoll(null);
     nextRollInProgressRef.current = true; setTimeout(()=>{ nextRollInProgressRef.current = false; }, 600);
     setStyle(null); setShuffleArtistIndex(_ix); setShufVariant((Math.random()*_N)|0); return true; };
@@ -52333,7 +52335,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
           if(sigActiveRef.current){ sigPrevRef.current=null; _sigOff(); }
           const _cur = style || shuffleStyle, _pool = SHUFFLE_POOL.filter(k=>(setupArtists.includes(k) || (proStatus==='free' && (k===artistOfDay || k===tastePreviewKey || k===guestKey))) && k!==_cur && !painterStage.includes(k));
           const _k = _pool.length ? _pool[(Math.random()*_pool.length)|0] : null;
-          if(_k){ const _N = (proStatus==='free' && _k!==artistOfDay && _k!==tastePreviewKey) ? 2 : ((typeof ARTIST_VARIANT_N!=='undefined' && ARTIST_VARIANT_N[_k]>1) ? ARTIST_VARIANT_N[_k] : 6), _ix=_shuffleIndexFor(_k);
+          if(_k){ const _N = (proStatus==='free' && _k!==artistOfDay && _k!==tastePreviewKey) ? FREE_VARIANTS : ((typeof ARTIST_VARIANT_N!=='undefined' && ARTIST_VARIANT_N[_k]>1) ? ARTIST_VARIANT_N[_k] : 6), _ix=_shuffleIndexFor(_k);
             randomModeRef.current=true; setRandomMode(true); setMosaicShuffleLock(false); setNotesMode(false); setPainterStage([]); _setFuRoll(null);
             nextRollInProgressRef.current = true; setTimeout(()=>{ nextRollInProgressRef.current = false; }, 600);
             setStyle(null); if(_ix>=0) setShuffleArtistIndex(_ix); setShufVariant((Math.random()*_N)|0); rolled = true; }

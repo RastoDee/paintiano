@@ -6266,7 +6266,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   // Exception: during a taste preview the tasted artist shows its FULL
   // variant range (the whole point of the teaser), read via ref so stale
   // closures can't pin it to 2.
-  const _effVariants = () => ((proStatus==='free' && style!==artistOfDay && !(tastePreviewKeyRef.current && style===tastePreviewKeyRef.current)) ? 2 : ((typeof ARTIST_VARIANT_N!=='undefined' && ARTIST_VARIANT_N[style]>1) ? ARTIST_VARIANT_N[style] : 6));
+  const _effVariants = () => ((proStatus==='free' && style!==artistOfDay && !(tastePreviewKeyRef.current && style===tastePreviewKeyRef.current)) ? FREE_VARIANTS : ((typeof ARTIST_VARIANT_N!=='undefined' && ARTIST_VARIANT_N[style]>1) ? ARTIST_VARIANT_N[style] : 6));
   // Dice roll for Next/Play. The roll only CHOOSES the next address — the
   // painting at that address is still a pure function of (seed, artist,
   // variant), so re-landing on the same address looks identical.
@@ -6601,7 +6601,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     const cur=_fusionAddr(ks, (phaseIndexRef.current|0)); const curS=cur ? cur.phs.join(',') : '';
     let phs=null;
     for(let t=0;t<8;t++){
-      phs=ks.map(k=>{ if(keep && keep[k]!=null) return keep[k]|0; const n=Math.max(1,(typeof ARTIST_VARIANT_N!=='undefined' && ARTIST_VARIANT_N[k])||1); return (Math.random()*(free?Math.min(2,n):n))|0; });
+      phs=ks.map(k=>{ if(keep && keep[k]!=null) return keep[k]|0; const n=Math.max(1,(typeof ARTIST_VARIANT_N!=='undefined' && ARTIST_VARIANT_N[k])||1); return (Math.random()*(free?Math.min(FREE_VARIANTS,n):n))|0; });
       if(phs.join(',')!==curS) break;
     }
     setPhaseIndex(phs[0]); _setFuRoll({ keys:ks, phs });
@@ -6987,7 +6987,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       if(k==='notes'){ const ix = mosaicShuffleLock ? (shuffleArtistIndex|0)+1 : _shuffleIndexFor('mosaic'); if(ix<0) return false;
         _artQuiet(''); setShuffleArtistIndex(ix); setNotesMode(false); return true; }
       const nt=!notesMode; _artQuiet(nt ? 'notes' : ''); setNotesMode(nt); return true; }
-    const N = (proStatus==='free' && k!==artistOfDay && !(tastePreviewKeyRef.current && k===tastePreviewKeyRef.current)) ? 2 : ((typeof ARTIST_VARIANT_N!=='undefined' && ARTIST_VARIANT_N[k]>1) ? ARTIST_VARIANT_N[k] : 6);
+    const N = (proStatus==='free' && k!==artistOfDay && !(tastePreviewKeyRef.current && k===tastePreviewKeyRef.current)) ? FREE_VARIANTS : ((typeof ARTIST_VARIANT_N!=='undefined' && ARTIST_VARIANT_N[k]>1) ? ARTIST_VARIANT_N[k] : 6);
     if(N<2) return false;
     const cur = (style ? phaseIndex : shufVariant)|0;
     // IN ORDER (30 Nov 2026, his word: "no chance needed there"): ← goes 1, 2, 3 … N and round again — never a random jump. Free: his two,
@@ -8739,7 +8739,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     _setArtistSeed(pollockSessionSeed);
     // Variant cap (free tier: 2 of N per artist; paid: full N). Updated every
     // paint so a tier change while the app is open takes effect immediately.
-    _setVariantCap((proStatus==='free' && !sigActiveRef.current && !(fuRollRef.current && fuRollRef.current.sig) && !feedFirstRef.current && (style||shuffleStyle)!==artistOfDay && !(tastePreviewKeyRef.current && style===tastePreviewKeyRef.current)) ? 2 : null);
+    _setVariantCap((proStatus==='free' && !sigActiveRef.current && !(fuRollRef.current && fuRollRef.current.sig) && !feedFirstRef.current && (style||shuffleStyle)!==artistOfDay && !(tastePreviewKeyRef.current && style===tastePreviewKeyRef.current)) ? FREE_VARIANTS : null);
     // See music paints what plays. A piece that came from a picture (Image → See
     // music) is painted like any other music: every tone of a chord in its own
     // colour, its lightness from the tone. Neither the source picture's colour nor
@@ -8873,7 +8873,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       lastOverlayPaintRef.current = nowMs;
       if(_jamKeys && lim>0){
         _setArtistSeed(pollockSessionSeed);
-        _setVariantCap((proStatus==='free' && !sigActiveRef.current && !(fuRollRef.current && fuRollRef.current.sig) && !feedFirstRef.current && (style||shuffleStyle)!==artistOfDay && !(tastePreviewKeyRef.current && style===tastePreviewKeyRef.current)) ? 2 : null);
+        _setVariantCap((proStatus==='free' && !sigActiveRef.current && !(fuRollRef.current && fuRollRef.current.sig) && !feedFirstRef.current && (style||shuffleStyle)!==artistOfDay && !(tastePreviewKeyRef.current && style===tastePreviewKeyRef.current)) ? FREE_VARIANTS : null);
         _ensureEnergies(chords, _liveE);
         ctx.clearRect(0,0,CW,CH);
         { const _jg=_takeGrid('ensemble', chords) || grid;
@@ -8926,7 +8926,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         // alone owns the canvas.
         const fullCanvasOverlay = style==='raffel'||style==='lichtenstein'||style==='klee'||style==='delaunay'||style==='mondrian'||style==='bauhaus'||style==='rothko'||style==='matisse'||style==='kusama'||style==='bulge'||style==='arcs'||style==='bloom'||style==='spiral'||style==='gold'||style==='pop'||style==='wave'||style==='mitchell'||style==='monet'||style==='hokusai'||style==='thomas';
         _setArtistSeed(pollockSessionSeed);
-        _setVariantCap((proStatus==='free' && !sigActiveRef.current && !(fuRollRef.current && fuRollRef.current.sig) && !feedFirstRef.current && (style||shuffleStyle)!==artistOfDay && !(tastePreviewKeyRef.current && style===tastePreviewKeyRef.current)) ? 2 : null);
+        _setVariantCap((proStatus==='free' && !sigActiveRef.current && !(fuRollRef.current && fuRollRef.current.sig) && !feedFirstRef.current && (style||shuffleStyle)!==artistOfDay && !(tastePreviewKeyRef.current && style===tastePreviewKeyRef.current)) ? FREE_VARIANTS : null);
         _ensureEnergies(chords, _liveE);
         if(!fullCanvasOverlay){
           for(let i=sub.builtTo;i<lim;i++){
@@ -9135,7 +9135,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     const keys=(a.length>=2 && viewMode!=='image') ? a : null;
     return { pk:_favPk, style:effectiveStyle||null, keys: keys ? keys.slice() : null, fa: keys ? _fusionAddr(keys, paintPhase) : null,
              phase:paintPhase|0, seed:pollockSessionSeed>>>0,
-             cap:(proStatus==='free' && !sigActiveRef.current && !(fuRollRef.current && fuRollRef.current.sig) && !feedFirstRef.current && (style||shuffleStyle)!==artistOfDay && !(tastePreviewKeyRef.current && style===tastePreviewKeyRef.current)) ? 2 : null,
+             cap:(proStatus==='free' && !sigActiveRef.current && !(fuRollRef.current && fuRollRef.current.sig) && !feedFirstRef.current && (style||shuffleStyle)!==artistOfDay && !(tastePreviewKeyRef.current && style===tastePreviewKeyRef.current)) ? FREE_VARIANTS : null,
              mode, tone, pal: mode==='custom' ? JSON.parse(JSON.stringify(activePalette||null)) : null, ...(keyShift ? {ks:keyShift} : {}) };
   };
   const _favCurAddr = favReady ? _favAddrNow() : null;
@@ -15032,8 +15032,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     if(proStatus==='free' && guestKey && !_allowedArtists.includes(guestKey)) _allowedArtists.push(guestKey);   // and the guest (30 Nov 2026)   // the painter being tried is in the draw too (29 Nov 2026)
     const artists = _allowedArtists.length ? _allowedArtists : ['pollock'];
     const _familyAllowed = setupArtists.includes('mosaicFamily');
-    // Free = 2 variants, except the artist of the day (full range, like Pro).
-    const variantsFor = (k)=> ((proStatus==='free' && k!==artistOfDay && k!==tastePreviewKey) ? 2 : ((typeof ARTIST_VARIANT_N!=='undefined' && ARTIST_VARIANT_N[k]>1) ? ARTIST_VARIANT_N[k] : 6));
+    // Free = FREE_VARIANTS (3) variants, except the artist of the day (full range, like Pro).
+    const variantsFor = (k)=> ((proStatus==='free' && k!==artistOfDay && k!==tastePreviewKey) ? FREE_VARIANTS : ((typeof ARTIST_VARIANT_N!=='undefined' && ARTIST_VARIANT_N[k]>1) ? ARTIST_VARIANT_N[k] : 6));
     // The shuffle pool of "artists" includes the two Mosaic-family stops
     // (Mosaic / Notes) as their own entries, so each bare-grid look
     // shows about as often as any single painter.
@@ -16808,7 +16808,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       }else{
         _setArtistSeed(pollockSessionSeed);
         _setNoBg(noBg);
-        _setVariantCap(X.cap!==undefined ? X.cap : ((proStatus==='free' && !sigActiveRef.current && !(fuRollRef.current && fuRollRef.current.sig) && !feedFirstRef.current && (style||shuffleStyle)!==artistOfDay && !(tastePreviewKeyRef.current && style===tastePreviewKeyRef.current)) ? 2 : null));
+        _setVariantCap(X.cap!==undefined ? X.cap : ((proStatus==='free' && !sigActiveRef.current && !(fuRollRef.current && fuRollRef.current.sig) && !feedFirstRef.current && (style||shuffleStyle)!==artistOfDay && !(tastePreviewKeyRef.current && style===tastePreviewKeyRef.current)) ? FREE_VARIANTS : null));
         _ensureEnergies(chords, _liveE);
         // ── overlay pass as a function — called twice in transparent mode:
         // once into a throwaway probe ctx to DETECT whether this style/variant
@@ -17944,7 +17944,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         let se = 0.5;
         if(!seLive){ const sc=_songEnergyCacheRef.current; if(sc && sc.src===cs) se=sc.e; else { try{ const c=computeSongCharacter(cs); se=c ? c.energy : 0.5; }catch(_){} } }
         const fv = { style:st, keys:null, fa:null, phase:0, seed:pollockSessionSeed>>>0,
-          cap:(proStatus==='free' && st!==artistOfDay) ? 2 : null, mode, tone, pal: mode==='custom' ? activePalette : null, ks:keyShift,
+          cap:(proStatus==='free' && st!==artistOfDay) ? FREE_VARIANTS : null, mode, tone, pal: mode==='custom' ? activePalette : null, ks:keyShift,
           se, dna: globalThis.__PAINT_MUSIC_DNA || null, skip, liveE:seLive, compose: own==='compose', own };
         const lay = _favLayout(fv, cs);
         const cv = document.createElement('canvas');
@@ -18298,7 +18298,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     const seLive=!!(_takeInfo(chords) && !_takeSkip(st)); let se=0.5;
     if(!seLive){ const sc=_songEnergyCacheRef.current; if(sc && sc.src===chords && sc.live===seLive) se=sc.e; else { const m=_fvSeRef.current; if(m && m.src===chords) se=m.e; else { try{ const c=computeSongCharacter(chords); se=c ? c.energy : 0.5; }catch(_){} _fvSeRef.current={src:chords, e:se}; } } }
     const fv={ style:st||null, keys, fa: keys ? _fusionAddr(keys, paintPhase) : null, phase:paintPhase|0, seed:pollockSessionSeed>>>0, ks:keyShift,
-      cap:(proStatus==='free' && !sigActiveRef.current && !(fuRollRef.current && fuRollRef.current.sig) && !feedFirstRef.current && (style||shuffleStyle)!==artistOfDay && !(tastePreviewKeyRef.current && style===tastePreviewKeyRef.current)) ? 2 : null,
+      cap:(proStatus==='free' && !sigActiveRef.current && !(fuRollRef.current && fuRollRef.current.sig) && !feedFirstRef.current && (style||shuffleStyle)!==artistOfDay && !(tastePreviewKeyRef.current && style===tastePreviewKeyRef.current)) ? FREE_VARIANTS : null,
       mode, tone, pal: mode==='custom' ? JSON.parse(JSON.stringify(activePalette||null)) : null, se, own: own||null, mf: _isMicOwn(own) ? 1 : 0,
       dna: globalThis.__PAINT_MUSIC_DNA ? JSON.parse(JSON.stringify(globalThis.__PAINT_MUSIC_DNA)) : null, skip:_takeSkip(st), liveE:seLive, compose: own==='compose', sig: !!sigActive };
     return fv; };
@@ -19082,7 +19082,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   // anyone else after it; with a gold palette ↑ did nothing at all.) {key: the piece, q: still to come, last: the one of the cast on screen}
   const sigTourRef = useRef({key:'', q:[], last:null});
   const _stWhite = (k)=>{ const _ix=_shuffleIndexFor(k); if(_ix<0) return false;   // painter k alone and drawn (white): the next ↑ draws on
-    const _N = (proStatus==='free' && k!==artistOfDay && k!==tastePreviewKey) ? 2 : ((typeof ARTIST_VARIANT_N!=='undefined' && ARTIST_VARIANT_N[k]>1) ? ARTIST_VARIANT_N[k] : 6);
+    const _N = (proStatus==='free' && k!==artistOfDay && k!==tastePreviewKey) ? FREE_VARIANTS : ((typeof ARTIST_VARIANT_N!=='undefined' && ARTIST_VARIANT_N[k]>1) ? ARTIST_VARIANT_N[k] : 6);
     randomModeRef.current=true; setRandomMode(true); setMosaicShuffleLock(false); setNotesMode(false); setPainterStage([]); _setFuRoll(null);
     nextRollInProgressRef.current = true; setTimeout(()=>{ nextRollInProgressRef.current = false; }, 600);
     setStyle(null); setShuffleArtistIndex(_ix); setShufVariant((Math.random()*_N)|0); return true; };
@@ -19211,7 +19211,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
           if(sigActiveRef.current){ sigPrevRef.current=null; _sigOff(); }
           const _cur = style || shuffleStyle, _pool = SHUFFLE_POOL.filter(k=>(setupArtists.includes(k) || (proStatus==='free' && (k===artistOfDay || k===tastePreviewKey || k===guestKey))) && k!==_cur && !painterStage.includes(k));
           const _k = _pool.length ? _pool[(Math.random()*_pool.length)|0] : null;
-          if(_k){ const _N = (proStatus==='free' && _k!==artistOfDay && _k!==tastePreviewKey) ? 2 : ((typeof ARTIST_VARIANT_N!=='undefined' && ARTIST_VARIANT_N[_k]>1) ? ARTIST_VARIANT_N[_k] : 6), _ix=_shuffleIndexFor(_k);
+          if(_k){ const _N = (proStatus==='free' && _k!==artistOfDay && _k!==tastePreviewKey) ? FREE_VARIANTS : ((typeof ARTIST_VARIANT_N!=='undefined' && ARTIST_VARIANT_N[_k]>1) ? ARTIST_VARIANT_N[_k] : 6), _ix=_shuffleIndexFor(_k);
             randomModeRef.current=true; setRandomMode(true); setMosaicShuffleLock(false); setNotesMode(false); setPainterStage([]); _setFuRoll(null);
             nextRollInProgressRef.current = true; setTimeout(()=>{ nextRollInProgressRef.current = false; }, 600);
             setStyle(null); if(_ix>=0) setShuffleArtistIndex(_ix); setShufVariant((Math.random()*_N)|0); rolled = true; }
