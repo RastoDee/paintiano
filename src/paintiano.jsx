@@ -9442,10 +9442,32 @@ function stellaPhaseInterlock(ctx,CW,CH,chords,lim,gc,sessionSeed,mode){
 //  7 Mandala          (1970s): a ring of cells around the white void, one a passage
 //  Free (cap=2) sees Cellular field + Blue Balls — many small coloured cells vs
 //  a few big blue ones is the strongest contrast in Sam Francis's catalogue.
+// === FRNEW BEGIN ===
+// SAM FRANCIS, TWO MORE OF HIS OWN (the quality round): 2 the thrown canvases of the 1980s, all over · 3 the cascade
+// (the Basel mural, Shining Back, 1958). Our pictures, not copies: a cell is a passage, its colour the tone's own, and the
+// picture grows as the piece plays. (Tried and left out: a field with black cells — one more cloud; a zigzag trail — not his build.)
+function _frnNew(ctx,CW,CH,chords,lim,gc,ss,mode,kind){
+  if(!lim||!chords||!chords.length) return;
+  _frGround(ctx,CW,CH,mode==='bw');
+  _frBuild(ctx,CW,CH,chords,lim,gc,ss,mode,(S,D,CW,CH)=>{ const list=[]; let id=0; const mz=!S.isBW, FF=mz?_mzFams(chords,gc):null, colT=(t)=>mz?_frWet(_mzTone(chords,Math.min(S.cn-1,Math.floor(t*S.cn)),gc,FF)):S.col(t), dom=mz?_frWet(_mzLead(chords,gc)):S.pal[0]; const ink=[22,20,26];
+    const vel=(t)=>{ const c=chords[Math.min(S.cn-1,Math.floor(t*S.cn))], n=(c&&(c.n||c.notes))||[]; let v=0; for(const q of n) v=Math.max(v,q.v||80); return _frClamp((v||80)/127,0.2,1); };
+    if(kind===2){ // THE THROWN CANVAS: paint flung over the whole sheet — many small splashes, each a note in its own tone, a few great pools where the piece is loudest, dark flecks between; the white only breathes through
+      const n=Math.round((190+S.density*150)*_dW(S.density));
+      for(let i=0;i<n;i++){ const r=_frR(88700+i,ss); r(); const t=i/n, v=vel(t); const x=CW*r(), y=CH*r(); const big=v>0.82&&r()<0.25, dark=!big&&r()<0.08;
+        list.push({id:id++,t,x,y,r:D*(big?0.07+r()*0.05:0.012+r()*0.028),sx:0.7+r()*0.8,sy:0.7+r()*0.8,col:dark?(S.isBW?[40,40,44]:ink):colT(t),alpha:dark?0.75:0.5+r()*0.35,drip:big?0.5:0.12,dripLen:1.2,spat:0.9,spatN:big?2.2:1.2,spatR:big?2.2:1.5,edge:1,bleed:big?0.5:0.2}); } }
+    else { // THE CASCADE: the colour comes down one side of the canvas and spills across its foot, great cells above and smaller as they fall; the rest stays an open white
+      const n=Math.round((55+S.density*40)*_dW(S.density)), left=((ss>>>3)&1)===0;
+      for(let i=0;i<n;i++){ const r=_frR(89000+i,ss); r(); const t=i/n, v=vel(t); const fall=t<0.7; const u=fall?t/0.7:(t-0.7)/0.3;
+        const sp=0.1+0.26*t; let x=CW*(0.08+0.78*Math.pow(t,1.3)+(r()-.5)*sp), y=CH*(0.04+0.88*t+(r()-.5)*0.1); if(!left) x=CW-x;
+        list.push({id:id++,t,x,y,r:D*(0.07-0.035*t+r()*0.03+0.02*v),sx:0.85+r()*0.5,sy:0.85+r()*0.5,col:r()<0.75?colT(t):_frMix(dom,colT(t),0.3),alpha:0.34+r()*0.24,drip:0.45,dripLen:1.8,spat:0.5,spatR:1.8,edge:0.9,bleed:0.5}); } }
+    return list; });
+}
+// === FRNEW END ===
 function drawBloomOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
   if(!lim || !chords || !chords.length) return;
   const ss = sessionSeed | 0;
-  const _pn=_capN(8); const _fpick=((phaseIndex|0)%_pn+_pn)%_pn;
+  const _pn=_capN(10); const _fpick=((phaseIndex|0)%_pn+_pn)%_pn;
+  if(_fpick>=8){ _frnNew(ctx,CW,CH,chords,lim,gc,ss,mode,_fpick===8?2:3); return; }   // TEN (18 Dec 2026): 8 the thrown canvas · 9 the cascade
   const _ph=[_frListen,francisPhaseField,francisPhaseBlueBalls,francisPhaseEdge,francisPhaseBigRed,francisPhaseHanging,francisPhaseMatrix,francisPhaseMandala];   // Disappearance retired
   _ph[_fpick](ctx,CW,CH,chords,lim,gc,ss,mode);
 }
@@ -9524,7 +9546,7 @@ function _frBuild(ctx,CW,CH,chords,lim,gc,ss,mode,spec,draw){
 
 // thinned acrylic as it lies in the canvas: the piece's colour held to a pigment (cerulean, ultramarine, cadmium red and
 // yellow, his greens), luminous but never neon
-function _frWetN(rgb){ const mx=Math.max(rgb[0],rgb[1],rgb[2]), mn=Math.min(rgb[0],rgb[1],rgb[2]); if(mx-mn<20) return [118,116,120]; return _bhxPigment(rgb,0.72,0.9,0.38,0.6,0,0.6,null); }
+function _frWetN(rgb){ const mx=Math.max(rgb[0],rgb[1],rgb[2]), mn=Math.min(rgb[0],rgb[1],rgb[2]); if(mx-mn<20) return [118,116,120]; const c=_bhxPigment(rgb,0.72,0.9,0.38,0.6,0,0.6,null); const h=_frHue(c); return (h>80&&h<155)?_frMix(c,[44,138,76],0.3):c; }   // his green is a full viridian, not a lime that glows (18 Dec 2026)
 // a stain: the colour soaked into the raw canvas, paler in the middle, its pigment gathered toward the rim; washes laid
 // over one another deepen where they cross (multiply), as thinned paint does
 function _frDrawCellN(ctx,cell,D){
@@ -9725,14 +9747,18 @@ function francisPhaseField(ctx,CW,CH,chords,lim,gc,ss,mode){
 // explosive spatter, drips; the blue bends toward the song's colour, and the small
 // cells thrown off beside them glint in the chords' own colours as his red and
 // yellow did.
+// Blue Balls stay blue, but which blue is the tone's: its hue turns the ball toward turquoise or toward violet, its
+// lightness sets a cobalt or a deep ultramarine (18 Dec 2026, the owner: "combine the blues, but they must stay blue balls")
+function _frBlueOf(c,u){ const h=_frHue(c)*Math.PI/180, H=(228+24*Math.sin(h)+(u-0.5)*10)/360, lum=(c[0]*0.3+c[1]*0.59+c[2]*0.11)/255, L=0.3+0.22*lum+0.06*Math.cos(h), Sx=0.78;
+  const q=L<0.5?L*(1+Sx):L+Sx-L*Sx, p2=2*L-q, f=(t)=>{ t=(t%1+1)%1; return t<1/6?p2+(q-p2)*6*t:t<0.5?q:t<2/3?p2+(q-p2)*(2/3-t)*6:p2; }; return [f(H+1/3)*255,f(H)*255,f(H-1/3)*255]; }
 function francisPhaseBlueBalls(ctx,CW,CH,chords,lim,gc,ss,mode){
   _frGround(ctx,CW,CH,mode==='bw');
   const _tint = (mode!=='bw' && typeof _songTint === 'function') ? _songTint(chords, gc) : null;
   const base = (typeof _tintBaseline === 'function') ? _tintBaseline([20,50,190], _tint, 0.15) : [20,50,190];
   _frBuild(ctx,CW,CH,chords,lim,gc,ss,mode,(S,D,CW,CH)=>{ const list=[]; const n=Math.round((12+S.density*14)*_dW(S.density)); let id=0; const b0=S.isBW?[60,60,64]:_frWet(base);
-    for(let i=0;i<n;i++){ const r=_frR(83000+i,ss); r(); const t=i/n; const x=CW*(0.08+r()*0.84), y=CH*(0.06+r()*0.88); const c=S.col(t); const col=S.isBW?c:_frMix(b0,c,0.08);
+    for(let i=0;i<n;i++){ const r=_frR(83000+i,ss); r(); const t=i/n; const x=CW*(0.08+r()*0.84), y=CH*(0.06+r()*0.88); const c=S.col(t); const col=S.isBW?c:_frBlueOf(c,r());
       const big=r()<0.35; list.push({id:id++,t,x,y,r:D*(big?0.08+r()*0.07:0.035+r()*0.04),sx:0.8+r()*0.5,sy:0.8+r()*0.5,col,alpha:0.6+r()*0.3,drip:0.6,dripLen:1.3,spat:0.95,spatN:1.6,spatR:1.3,edge:1,bleed:0.5});
-      if(r()<0.6){ list.push({id:id++,t:t+0.5/n,x:x+(r()-.5)*D*0.22,y:y+(r()-.5)*D*0.22,r:D*(0.012+r()*0.022),col:r()<0.45?c:col,alpha:0.6+r()*0.3,drip:0.3,spat:0.6,edge:1}); } }
+      if(r()<0.6){ list.push({id:id++,t:t+0.5/n,x:x+(r()-.5)*D*0.22,y:y+(r()-.5)*D*0.22,r:D*(0.012+r()*0.022),col:r()<0.6?c:col,alpha:0.6+r()*0.3,drip:0.3,spat:0.6,edge:1}); } }
     return list; });
 }
 // ── Sam Francis 2: Edge painting (1960s — Sail, Mako) — colour only at the four
@@ -23629,7 +23655,8 @@ const ARTIST_VARIANTS = {
     {ground:'#f8f8f4',mark:{cell:.8,dot:.2},size:[.05,.16],edge:.3,alpha:.65,layout:{field:1},density:.7},
     {ground:'#f8f8f4',mark:{vdrip:.6,cell:.4},size:[.03,.1],edge:.2,alpha:.8,layout:{grid:1},density:.35},
     {ground:'#f8f8f4',mark:{band:.4,vband:.4,cell:.2},size:[.04,.1],edge:.2,alpha:.55,layout:{grid:1},density:.4},
-    {ground:'#f8f8f4',mark:{cell:.8,dot:.2},size:[.05,.12],edge:.3,alpha:.7,layout:{radial:1},density:.3},
+    {ground:'#f8f8f4',mark:{cell:.8,dot:.2},size:[.05,.12],edge:.3,alpha:.7,layout:{radial:1},density:.3},    {ground:'#f8f8f4',mark:{dot:.5,cell:.4,vdrip:.1},size:[.012,.07],edge:.3,alpha:.7,layout:{scatter:1},density:.9},   // The thrown canvas: small splashes all over, each a note in its own tone
+    {ground:'#f8f8f4',mark:{cell:.8,vdrip:.2},size:[.04,.12],edge:.3,alpha:.6,layout:{flow:1},density:.5},   // The cascade: the colour falls aslant across the canvas, the corners stay white
   ],
   kusama: [
     {ground:'#050408',mark:{dot:.7,sphere:.3},size:[.005,.03],edge:.5,alpha:.9,layout:{scatter:.5,stack:.5},density:.7,lines:0,tone:'pure'},   // What she heard: her Infinity Mirrored Room, a light for every chord in the dark
@@ -23831,7 +23858,7 @@ const ARTIST_VARIANTS = {
 // the artist's genes for a given variant (phase) — base + that variant's overrides
 // how many variants each engine really has (its own _capN) — the fusion must
 // land on the SAME variant the solo painting is showing for this phaseIndex
-const ARTIST_VARIANT_N = {raffel:7,picasso:10,matisse:10,pollock:10,bloom:8,kusama:10,miro:10,mondrian:8,bauhaus:8,kandinsky:8,gold:7,rothko:10,bulge:8,wave:8,spiral:8,arcs:8,pop:8,mitchell:7,monet:10,hokusai:10,lichtenstein:10,klee:10,delaunay:10,thomas:10,mosaic:1,notes:1};
+const ARTIST_VARIANT_N = {raffel:7,picasso:10,matisse:10,pollock:10,bloom:10,kusama:10,miro:10,mondrian:8,bauhaus:8,kandinsky:8,gold:7,rothko:10,bulge:8,wave:8,spiral:8,arcs:8,pop:8,mitchell:7,monet:10,hokusai:10,lichtenstein:10,klee:10,delaunay:10,thomas:10,mosaic:1,notes:1};
 function _dnaOf(k, ph, rv){ const b=ARTIST_DNA[k]; const V=ARTIST_VARIANTS[k]; if(!b||!V||!V.length) return b; const n=Math.min(V.length, ARTIST_VARIANT_N[k]||V.length); const ix=((ph|0)%n+n)%n, v=V[ix]; const o=Object.assign({}, b, v);
   if((rv|0)>=3){ const p=ARTIST_VARIANTS_R3[k]; if(p && p[ix]) Object.assign(o, p[ix]); }   // rules 3: the genes it lends a crossing now (see RULES 3)
   return o; }
