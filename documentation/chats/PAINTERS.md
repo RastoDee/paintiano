@@ -148,13 +148,20 @@ each agreed with him; from the painters' originals, our own Paintiano versions, 
   and dropped the bottom three: the Cranes (a caricature), the Bridge in the Rain (Hiroshige's motif, not Hokusai's) and
   the Large flowers (read as modern decoration). **A candidate is judged first by how much it is the painter.**
   Fusion genes of slots 8–9 not written yet; slots 4 and 5 keep the genes of the old waterfall and bridge.
+- Monet (18 Dec 2026, his pick of ten): 0 What he heard and 2 Impression stay as they were (the old Monet was liked as
+  impressionism). The other eight are the Paintiano set `_monN` (soft touches `_monTouch` over masses of light and shadow;
+  light = the piece's home tone, shadow = its farthest tone, hot note = its third): 1 Nymphéas, 3 the Parliament in the
+  fog, 4 Meules, 5 Peupliers, 6 Le pont japonais (he asked for the bridge drawn clearly, with wisteria, as in the old
+  one), 7 Coquelicots, 8 San Giorgio at dusk, 9 the rose path. Retired with his yes, code kept: the old Nymphéas, Rouen,
+  Meules, Peupliers, Pont. Scenes of `_monN` not taken: Impression (1), Rouen (2), Étretat (8), La Pie (9), Reflets (12).
+  Free: 0, 1, 2. Fusion genes of the new slots not written yet.
 - **His rule (18 Dec 2026): a picture grows with the piece, never painted at once.** As the piece flows, the painting
   is painted. Check every new picture at 15, 40, 70 and 100 % (`window.__pfFull(S, lim)` with the poster tool).
 
 **Single painters**
 - Pollock: variant 1 (Classic drip) never changes in structure or density. His strength is being dense and colourful; no more
   "scribbles". The Mural is his "listens".
-- Kandinsky stays as he is. Monet and Hokusai were not reworked.
+- Kandinsky stays as he is.
 - Haring: his name stays ("inspired by"); his protected characters do not appear, also not in fusions; pure Haring, colourful.
 - Lichtenstein's explosion stays as a gene in the fusions although it is no longer a solo variant.
 - Mitchell keeps the old impasto stroke in oil colours; dark for minor, heavy pieces, light for major.
