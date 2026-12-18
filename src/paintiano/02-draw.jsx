@@ -12146,9 +12146,9 @@ function _jmnNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,kind){
     }
   }
   else if(kind===7){ // ── LATE WHITE: her last canvases, in a very wide brush. Two to four places on the white where a few great strokes cross, a place a stretch of the piece; the white between them is the picture
-    const K=2+Math.round(X.pace*2), per=Math.ceil(nG/K); for(let z=0;z<K;z++){ const g=G[Math.min(nG-1,z*per)], g2=G[Math.min(nG-1,z*per+Math.max(1,per-1))], cx=(z%2?0.64:0.36)+jr()*0.16, cy=0.16+0.68*((z+0.5)/K)+jr()*0.06, n=4+Math.round(4*g.vmax), dir=jr()*3, sp=0.1+0.08*g.vmax;
-      for(let s2=0;s2<n;s2++){ const ang=dir+(s2%2?1.3:0)+jr()*0.7, x=cx+jr()*sp*1.6, y=cy+jr()*sp, len=0.09+0.12*R(), q=R(), c=q<0.14?DK:s2%3===2?gcol(g2,R(),0.4+0.3*R()):gcol(g,s2/n,0.36+0.36*R());
-        stroke(g.t0+(g2.t1-g.t0)*(s2/n),x-Math.cos(ang)*len,y-Math.sin(ang)*len*CW/CH,x+Math.cos(ang)*len,y+Math.sin(ang)*len*CW/CH,jr()*0.06,0.04+0.035*R(),c,gcol(g2,R(),0.6),s2<2);
+    const K=2+Math.round(X.pace*2), per=Math.ceil(nG/K); for(let z=0;z<K;z++){ const g=G[Math.min(nG-1,z*per)], g2=G[Math.min(nG-1,z*per+Math.max(1,per-1))], cx=(z%2?0.64:0.36)+jr()*0.16, cy=0.16+0.68*((z+0.5)/K)+jr()*0.06, n=6+Math.round(5*g.vmax), dir=jr()*3, sp=0.1+0.08*g.vmax;
+      for(let s2=0;s2<n;s2++){ const ang=dir+(s2%2?1.3:0)+jr()*0.7, x=cx+jr()*sp*1.6, y=cy+jr()*sp, len=0.1+0.15*R(), q=R(), c=q<0.12?DK:s2%3===2?gcol(g2,R(),0.4+0.3*R()):gcol(g,s2/n,0.36+0.36*R());
+        stroke(g.t0+(g2.t1-g.t0)*(s2/n),x-Math.cos(ang)*len,y-Math.sin(ang)*len*CW/CH,x+Math.cos(ang)*len,y+Math.sin(ang)*len*CW/CH,jr()*0.12,0.02+0.024*R(),c,gcol(g2,R(),0.6),s2<3);
         if(R()<0.35) drip(g.t0+(g2.t1-g.t0)*(s2/n),x,y+0.02,0.1+0.25*R(),0.004,c); }
       for(let s2=0;s2<3;s2++){ const a2=jr()*3, x=cx+jr()*sp*2.4, y=cy+jr()*sp*1.6, len=0.02+0.03*R(); stroke(g2.t1,x-Math.cos(a2)*len,y-Math.sin(a2)*len,x+Math.cos(a2)*len,y+Math.sin(a2)*len,jr()*0.02,0.01+0.008*R(),R()<0.5?WH:gcol(g,R(),0.5,0.8),null,false); } }
   }
@@ -12164,7 +12164,6 @@ function _jmnNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,kind){
   _pmFinish(ctx,CW,CH,'canvas',ss); _setCurE(0.5);
 }
 function drawMitchellOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
-  { const _mq=(typeof location!=='undefined')?new URLSearchParams(location.search).get('jn'):null; if(_mq!=null){ _jmnNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,+_mq); return; } }
   if(!lim || !chords || !chords.length) return;
   const ss = sessionSeed | 0;
   // 6-PHASE CHOOSER (Free cap=2 sees Gestural Garden + Color Bursts).
@@ -12174,8 +12173,11 @@ function drawMitchellOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, ph
   //  D = Dark Central Mass (60s "violent" period — dense central blob).
   //  E = Sunflower (Van Gogh hommage 1990-91, vertical stems + flower heads).
   //  F = Late Sparse White (1992 — white ground, 2-3 concentrated zones).
-  // VARIANT: 0 What she heard (_jmListen: her Grande Vallée, the valley she only heard of; the first, a chooser of her strokes, retired as _jmListenOld, code kept) · 1 Gestural Garden · 2 Color Bursts · 3 Diptych · 4 Dark Central Mass · 5 Sunflower · 6 Late White. Free: 0 and 1.
-  const _pn=_capN(7); const pick0=((phaseIndex|0)%_pn+_pn)%_pn;
+  // VARIANT: 0 What she heard (_jmListen: her Grande Vallée, the valley she only heard of; the first, a chooser of her strokes, retired as _jmListenOld, code kept) · 1 Gestural Garden · 2 Color Bursts · 3 Diptych · 4 Dark Central Mass · 5 Sunflower · 6 Late White.
+  // 18 Dec 2026, his pick of ten: 0–2, 4, 5 as they were; 3 the Diptych and 6 the Late White rebuilt in the new oil stroke (_jmnNew 6, 7; the old two kept in code),
+  // so that the three knot pictures are not one picture; new 7 the Fields · 8 Two Pianos · 9 Tondo. Free: 0, 1, 2.
+  const _pn=_capN(10); const pick0=((phaseIndex|0)%_pn+_pn)%_pn;
+  { const _k=[-1,-1,-1,6,-1,-1,7,0,2,4][pick0]; if(_k>=0){ _jmnNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,_k); return; } }
   if(pick0===0){ _jmListen(ctx,CW,CH,chords,lim,gc,ss,mode); return; }
   const pick=pick0-1;
   if(pick===1){ mitchellPhaseBursts(ctx,CW,CH,chords,lim,gc,ss,mode); return; }
@@ -21297,7 +21299,7 @@ const ARTIST_VARIANTS = {
 // the artist's genes for a given variant (phase) — base + that variant's overrides
 // how many variants each engine really has (its own _capN) — the fusion must
 // land on the SAME variant the solo painting is showing for this phaseIndex
-const ARTIST_VARIANT_N = {raffel:7,picasso:10,matisse:10,pollock:10,bloom:8,kusama:10,miro:10,mondrian:8,bauhaus:8,kandinsky:8,gold:7,rothko:10,bulge:8,wave:8,spiral:8,arcs:8,pop:8,mitchell:7,monet:10,hokusai:10,lichtenstein:10,klee:10,delaunay:10,thomas:10,mosaic:1,notes:1};
+const ARTIST_VARIANT_N = {raffel:7,picasso:10,matisse:10,pollock:10,bloom:8,kusama:10,miro:10,mondrian:8,bauhaus:8,kandinsky:8,gold:7,rothko:10,bulge:8,wave:8,spiral:8,arcs:8,pop:8,mitchell:10,monet:10,hokusai:10,lichtenstein:10,klee:10,delaunay:10,thomas:10,mosaic:1,notes:1};
 function _dnaOf(k, ph, rv){ const b=ARTIST_DNA[k]; const V=ARTIST_VARIANTS[k]; if(!b||!V||!V.length) return b; const n=Math.min(V.length, ARTIST_VARIANT_N[k]||V.length); const ix=((ph|0)%n+n)%n, v=V[ix]; const o=Object.assign({}, b, v);
   if((rv|0)>=3){ const p=ARTIST_VARIANTS_R3[k]; if(p && p[ix]) Object.assign(o, p[ix]); }   // rules 3: the genes it lends a crossing now (see RULES 3)
   return o; }
