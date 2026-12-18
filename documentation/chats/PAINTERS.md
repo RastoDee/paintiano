@@ -172,6 +172,12 @@ each agreed with him; from the painters' originals, our own Paintiano versions, 
   unchanged; fusions that borrow his genes are not touched). Ten with 8 Harran (the Protractor fans woven through one
   another, `_stnNew` 0) and 9 the Relief (French curves with scribble, standing off the wall, `_stnNew` 2). Tried and
   dropped by me: the metallic Running V (dull). Free: 0, 1, 2.
+- Hilma af Klint (`spiral`, 18 Dec 2026, his yes): ten variants. The old ones are painted in tempera pigment on paper (the song
+  colours muted in `drawSpiralOverlay`, `_pmFinish` paper). Slots: 0 Listens, 1 Evolution (new, `_hknNew` 1: a light and a dark
+  half, mirrored shells), 2 The Ten Largest, 3 Altarpiece, 4 The Swan, 5 Tree of Knowledge, 6 Primordial Chaos, 7 Botanical,
+  8 Adulthood (new, `_hknNew` 0), 9 the Key (new, `_hknNew` 2: slanting bands and the great black and white snail). The old
+  Spiral of slot 1 (a crowd of flowers and targets) is retired, its code stays. Refused by him: a late watercolour, wet in wet
+  ("blurred like Francis") — do not propose blurred or wet techniques. Tried and dropped by the thread: the Seven-Pointed Star.
 - **His rule (18 Dec 2026): a picture grows with the piece, never painted at once.** As the piece flows, the painting
   is painted. Check every new picture at 15, 40, 70 and 100 % (`window.__pfFull(S, lim)` with the poster tool).
 
@@ -270,6 +276,8 @@ Changed only where a gene was weak (audit of 55 pairs):
 - Kusama: the infinity net as a sunflower body (`infinity` v8), not dots scattered like wallpaper.
 - Kusama's hand: on a night ground the glow (slow piece) or glowing dots (lively piece); on a light ground her dots. He likes the neon glow on the night.
 - **One gene per piece, never two at once** (21:53: "buď jeden alebo druhý, ale použiť"): a painter with two strong ways paints one of them, the piece decides which, so each is used. Miró: thin line, or in a loud dense piece the heavy black of the late canvases. Pollock: coloured skeins, or in a minor piece the black pourings of 1951.
+- Second round (22:27, his Y): Bauhaus without Delaunay's rainbow half-discs; Haring without hearts, his colour gene on the black of the subway drawings; Francis's cells soaked into the canvas (soft edge, no outline); Monet's ground the light on water in the piece's key (it was lilac everywhere), his touches as the short strokes of his paintings (`touches8`, `_monTouch`).
+- Francis × Hokusai keeps the woodblock look, the cells not soaked (22:40 his word: the old one was better, too soft now).
 
 ## Kandinsky: ten pictures (18 Dec 2026)
 

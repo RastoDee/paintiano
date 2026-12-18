@@ -9717,7 +9717,104 @@ function drawRaffelOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phas
 
 }
 
+// ═══════════════════════════════════════════════════════════════════════════
+// AF KLINT, the Paintiano set (18 Dec 2026, the quality round): 0 Adulthood (The Ten Largest, No. 7: the great lobed form,
+// the snails and her looping script, as large as the canvas) · 1 Evolution (Group VI: the light half and the dark half,
+// the two shells that mirror each other across the axis) · 2 the Key (the Large Figure Paintings, No. 5: slanting bands
+// and the great black and white snail). Tempera on paper, no neon.
+// ═══════════════════════════════════════════════════════════════════════════
+function _hknNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,kind){
+  if(!lim||!chords||!chords.length) return;
+  const ss=sessionSeed|0, isBW=mode==='bw', cn=chords.length, N=Math.max(1,Math.min(cn,lim)), reveal=N/cn, D=Math.min(CW,CH), R=_mtR(97000+kind*31,ss), mix=_pmMix, jr=()=>R()-0.5, sm=(x)=>x<=0?0:x>=1?1:x*x*(3-2*x);
+  const A=_kd2Analyze(chords,gc,mode), X=_hear(chords,A);
+  const pg=(c,l,s)=>{ if(isBW){ const v=255*l; return [v,v,v]; } return _bhxPigment(c,s*0.55,s,l,l,0.05,0.35,l); };
+  const col=(i)=>_picChord(chords,Math.max(0,Math.min(cn-1,i|0)),gc,isBW).rgb, lumOf=(c)=>(c[0]*0.299+c[1]*0.587+c[2]*0.114)/255;
+  const pig=(i,s,lo,hi)=>{ const c=col(i); return pg(c,Math.max(lo==null?0.34:lo,Math.min(hi==null?0.7:hi,lumOf(c))),s||0.62); };
+  const top=[...Array(12).keys()].sort((a,b)=>A.pcW[b]-A.pcW[a]).slice(0,5), hueOf=(pc)=>_lcHsv(A.pcCol(pc,60))[0], hd=(a,b)=>{ const d=Math.abs(a-b)%360; return Math.min(d,360-d); };
+  let farPc=top[1]==null?A.tonic:top[1]; { let best=-1; for(const q of top){ const d=hd(hueOf(q),hueOf(A.tonic)); if(d>best){ best=d; farPc=q; } } }
+  const home=A.pcCol(A.tonic,60), far=A.pcCol(farPc,60), second=A.pcCol(top[0]===A.tonic?(top[1]==null?farPc:top[1]):top[0],60), PAPER=isBW?[236,234,226]:[240,232,214], INK=isBW?[40,40,42]:[52,40,44];
+  const line=(P,w,c,a)=>{ if(P.length<2) return; ctx.strokeStyle=_pmCss(c,a==null?1:a); ctx.lineWidth=Math.max(0.8,w); ctx.lineCap='round'; ctx.lineJoin='round'; ctx.beginPath(); ctx.moveTo(P[0][0],P[0][1]); for(let i=1;i<P.length-1;i++){ const mx=(P[i][0]+P[i+1][0])/2, my=(P[i][1]+P[i+1][1])/2; ctx.quadraticCurveTo(P[i][0],P[i][1],mx,my); } const L=P[P.length-1]; ctx.lineTo(L[0],L[1]); ctx.stroke(); };
+  const snail=(x,y,r,turns,dir,a0,k)=>{ const P=[], n=Math.round(turns*28); for(let i=0;i<=Math.round(n*k);i++){ const u=i/n, a=a0+dir*u*turns*6.2832; P.push([x+Math.cos(a)*r*u, y+Math.sin(a)*r*u]); } return P; };
+  // a petal from (x,y) along ang: length L, half-width w, k = how much of it is painted
+  const petal=(x,y,ang,L,w)=>{ const dx=Math.cos(ang), dy=Math.sin(ang), px=-dy, py=dx; ctx.beginPath(); ctx.moveTo(x,y); ctx.bezierCurveTo(x+dx*L*0.25+px*w,y+dy*L*0.25+py*w, x+dx*L*0.85+px*w*0.9,y+dy*L*0.85+py*w*0.9, x+dx*L,y+dy*L); ctx.bezierCurveTo(x+dx*L*0.85-px*w*0.9,y+dy*L*0.85-py*w*0.9, x+dx*L*0.25-px*w,y+dy*L*0.25-py*w, x,y); ctx.closePath(); };
+  if(kind===0){
+    // ── Adulthood: the ground a pale tempera of the home tone; from one point low in the sheet the great lobes open, a lobe a passage
+    const G=_kd2Phrases(A,Math.round(7+5*X.pace)), nG=G.length, clx=G.reduce((m,p)=>(p.vmax||0)>(m.vmax||0)?p:m,G[0]), g0=pg(mix(col(Math.floor((clx.a+clx.b)/2)),home,0.3),0.77,0.3);
+    ctx.fillStyle=_pmCss(g0); ctx.fillRect(0,0,CW,CH); _pmMottle(ctx,0,0,CW,CH,0.2,ss+3,9);
+    const nL=Math.max(3,Math.min(6,Math.round(nG*0.45))), cx=CW*(0.5+0.12*(X.trend-0.5)*2*(R()<0.5?1:-1)), cy=CH*(0.56+0.1*jr()), lean=(X.major?-1:1)*0.25*R()-Math.PI/2;
+    const inkc=pg(far,0.24,0.4), W=isBW?[246,244,238]:[248,242,226];
+    for(let i=0;i<nL;i++){ const p=G[i], t0=p.t0*0.9, k=sm((reveal-t0)/Math.max(0.05,(p.t1-p.t0)*1.2)); if(k<=0) continue;
+      const spread=1.9+0.5*X.leaps, ang=lean+(nL>1?(i/(nL-1)-0.5)*spread*2:0)*(i%2?1:1), L=Math.min(CH*0.5,D*(0.5+0.42*(p.vmax||0.6)))*k, w=L*(0.3+0.1*R());
+      const mid=Math.floor((p.a+p.b)/2), c1=pig(mid,0.5,0.56,0.74), c2=pig(p.a+Math.floor((p.b-p.a)*0.2),0.56,0.36,0.52), c3=pg(A.pcCol(p.pc2==null?farPc:p.pc2,60),0.8,0.4);
+      ctx.save(); ctx.globalAlpha=0.94; petal(cx,cy,ang,L,w); ctx.fillStyle=_pmCss(c1); ctx.fill(); ctx.restore(); petal(cx,cy,ang,L,w); ctx.strokeStyle=_pmCss(inkc,0.8); ctx.lineWidth=Math.max(1,D*0.0035); ctx.stroke();
+      if(k>0.5){ const k2=sm((k-0.5)*2); petal(cx+Math.cos(ang)*L*0.16,cy+Math.sin(ang)*L*0.16,ang,L*0.66*k2,w*0.56); ctx.fillStyle=_pmCss(c2,0.95); ctx.fill(); petal(cx+Math.cos(ang)*L*0.3,cy+Math.sin(ang)*L*0.3,ang,L*0.36*k2,w*0.26); ctx.fillStyle=_pmCss(c3,0.95); ctx.fill(); } }
+    // the snails: a great one for each later passage, where the melody stands; white or ink by turns
+    for(let i=nL;i<nG;i++){ const p=G[i], k=sm((reveal-p.t0)/Math.max(0.05,(p.t1-p.t0))); const u=(i-nL+0.5)/Math.max(1,nG-nL), side=i%2?1:-1; const x=CW*(0.5+side*(0.2+0.16*R())), y=CH*(0.1+0.8*(1-A.reg(p.top))*0.6+0.3*u), r=D*(0.07+0.13*(p.vmax||0.6)); if(k<=0){ R(); R(); continue; }
+      const c=pig(Math.floor((p.a+p.b)/2),0.52,0.46,0.68); ctx.fillStyle=_pmCss(c,0.92); ctx.beginPath(); ctx.arc(x,y,r*Math.min(1,k*1.6),0,6.2832); ctx.fill();
+      line(snail(x,y,r*0.92,2+Math.round(2*R()),side,R()*6.28,k),D*0.006,i%2?W:inkc,0.95);
+      if(k>=1){ ctx.strokeStyle=_pmCss(inkc,0.7); ctx.lineWidth=Math.max(1,D*0.003); ctx.beginPath(); ctx.arc(x,y,r,0,6.2832); ctx.stroke(); } }
+    // her script: the melody as one looping line over the whole sheet
+    { const nK=Math.round(7+6*X.pace), K=[]; for(let j=0;j<=nK;j++){ const a=Math.floor(cn*j/(nK+1)), b=Math.floor(cn*(j+1)/(nK+1)); let s1=0,q=0; for(let i=a;i<b;i++){ const e=A.ev[i]; if(e){ s1+=A.reg(e.top); q++; } } K.push(q?s1/q:0.5); }
+      let lo=Math.min(...K), hi=Math.max(...K); if(hi-lo<0.05){ lo-=0.05; hi+=0.05; }
+      const n=nK*22, P=[]; for(let s=0;s<=n;s++){ const t=s/n; if(t>reveal) break; const f=t*nK, j=Math.min(nK-1,Math.floor(f)), u=f-j, uu=u*u*(3-2*u), rg=((K[j]+(K[j+1]-K[j])*uu)-lo)/(hi-lo), lp=f*6.2832; P.push([CW*(0.07+0.86*t)-Math.sin(lp)*D*0.05, CH*(0.86-0.72*rg)+(Math.cos(lp)-1)*D*0.045]); }
+      line(P,D*0.0048,W,0.92); }
+    // the heart of the form: the home tone, halved
+    if(reveal>0.3){ const k=sm((reveal-0.3)/0.2), r=D*0.055*k; ctx.fillStyle=_pmCss(pg(home,0.4,0.7)); ctx.beginPath(); ctx.arc(cx,cy,r,lean,lean+Math.PI); ctx.fill(); ctx.fillStyle=_pmCss(pg(far,0.62,0.6)); ctx.beginPath(); ctx.arc(cx,cy,r,lean+Math.PI,lean+2*Math.PI); ctx.fill(); ctx.strokeStyle=_pmCss(inkc); ctx.lineWidth=Math.max(1,D*0.0035); ctx.beginPath(); ctx.arc(cx,cy,r,0,6.2832); ctx.stroke(); }
+    _pmFinish(ctx,CW,CH,'paper',ss); return;
+  }
+  if(kind===1){
+    // ── Evolution: the sheet in a light and a dark half; on the axis the pairs of shells, one the mirror of the other
+    const nP=Math.max(2,Math.min(3,Math.round(2+1.4*X.pace))), G=_kd2Phrases(A,nP), n=G.length, flip=!X.major, cx=CW*0.5;
+    const LIGHT=mix(PAPER,pg(second,0.8,0.4),0.5), DARK=pg(far,0.17,0.4);
+    ctx.fillStyle=_pmCss(flip?DARK:LIGHT); ctx.fillRect(0,0,cx,CH); ctx.fillStyle=_pmCss(flip?LIGHT:DARK); ctx.fillRect(cx,0,CW-cx,CH); _pmMottle(ctx,0,0,CW,CH,0.2,ss+5,10);
+    let wsum=0; const wts=G.map(p=>{ const w=0.6+0.8*(p.vmax||0.6); wsum+=w; return w; }); let y0=CH*0.05;
+    for(let i=0;i<n;i++){ const p=G[i], h=CH*0.9*wts[i]/wsum, cy=y0+h/2; y0+=h; const k=sm((reveal-p.t0)/Math.max(0.05,p.t1-p.t0)); const a0=R()*6.28, turns=2.2+1.4*R(), form=Math.floor(R()*2); if(k<=0) continue;
+      const r=Math.min(h*0.47,CW*0.235), m=Math.max(18,Math.round(70*turns/2.5)), seg=Math.max(5,Math.round(6+8*X.pace));
+      for(const side of [-1,1]){ const onDark=(side<0)===flip; const bw=r*0.24;
+        if(form<9){ // the shell: a band that coils out of the axis, a chord a piece of it
+          for(let q=0;q<Math.round(m*k);q++){ const u0=q/m, u1=(q+1.15)/m, ci=p.a+Math.floor((p.b-p.a)*Math.floor(u0*seg)/seg), c=onDark?pig(ci,0.42,0.62,0.8):pig(ci,0.6,0.26,0.48); const pt=(u,o)=>{ const a=a0+u*turns*6.2832, rr=(r-bw)*u+o*bw*(0.35+0.65*u); return [cx+side*(r*1.04+Math.cos(a)*rr), cy+Math.sin(a)*rr*(form?0.86:1)]; };
+            const P0=pt(u0,0), P1=pt(u1,0), P2=pt(u1,1), P3=pt(u0,1); ctx.fillStyle=_pmCss(c); ctx.beginPath(); ctx.moveTo(P0[0],P0[1]); ctx.lineTo(P1[0],P1[1]); ctx.lineTo(P2[0],P2[1]); ctx.lineTo(P3[0],P3[1]); ctx.closePath(); ctx.fill(); } }
+        else { // the fan: half rings opening from the axis, a ring a stretch of the passage
+          const nr=5; for(let q=nr-1;q>=0;q--){ if(q/nr>k) continue; const ci=p.a+Math.floor((p.b-p.a)*q/nr), c=onDark?pig(ci,0.5,0.62,0.82):pig(ci,0.7,0.26,0.5); ctx.fillStyle=_pmCss(c); ctx.beginPath(); ctx.moveTo(cx,cy); ctx.arc(cx,cy,r*(q+1)/nr,side<0?Math.PI/2:-Math.PI/2,side<0?Math.PI*1.5:Math.PI/2); ctx.closePath(); ctx.fill(); } }
+        // the thin bow that joins the pair to the next
+        if(k>0.8&&i+1<n){ const P=[]; for(let s=0;s<=14;s++){ const u=s/14; P.push([cx+side*CW*0.46*Math.sin(u*Math.PI), cy+u*h]); } line(P,D*0.0028,onDark?PAPER:INK,0.7); } }
+      if(k>=1){ ctx.fillStyle=_pmCss(pg(home,0.5,0.7)); ctx.beginPath(); ctx.arc(cx,y0,D*0.014,0,6.2832); ctx.fill(); } }
+    ctx.strokeStyle=_pmCss(isBW?[130,130,130]:mix(pg(home,0.5,0.5),[128,120,112],0.5)); ctx.lineWidth=Math.max(1,D*0.003); ctx.beginPath(); ctx.moveTo(cx,CH*0.02); ctx.lineTo(cx,CH*(0.02+0.96*reveal)); ctx.stroke();
+    _pmFinish(ctx,CW,CH,'paper',ss); return;
+  }
+  if(kind===2){
+    // ── the Key (the Large Figure Paintings, No. 5): the ground in slanting bands, a band a passage; over it the great
+    //    snail, black on one side and white on the other; fine lines run out of it to the edges
+    const G=_kd2Phrases(A,Math.round(5+4*X.pace)), n=G.length, W=isBW?[246,244,238]:[247,241,225], K=isBW?[30,30,32]:[36,28,34];
+    ctx.fillStyle=_pmCss(PAPER); ctx.fillRect(0,0,CW,CH);
+    const th=(X.major?-1:1)*(0.5+0.45*R()), ux=Math.sin(th), uy=Math.cos(th), vx=uy, vy=-ux, proj=(x,y)=>x*ux+y*uy, c4=[proj(0,0),proj(CW,0),proj(0,CH),proj(CW,CH)], d0=Math.min(...c4), d1=Math.max(...c4), far2=Math.hypot(CW,CH);
+    let tot=0; const ws=G.map(p=>{ const w=0.5+(p.b-p.a)/cn*n; tot+=w; return w; }); let acc=0;
+    const edge=(d,ph,amp,fr)=>{ const P=[]; for(let s=-20;s<=20;s++){ const q=s/20*far2*0.75, o=Math.sin(q/D*fr+ph)*amp; P.push([CW/2+vx*q+ux*(d-proj(CW/2,CH/2)+o), CH/2+vy*q+uy*(d-proj(CW/2,CH/2)+o)]); } return P; };
+    const E=[edge(d0-D*0.1,0,0,1)]; for(let i=0;i<n;i++){ acc+=ws[i]; E.push(edge(d0+(d1-d0)*acc/tot+(i===n-1?D*0.1:0),R()*6.28,D*(0.012+0.03*X.leaps),2+3*R())); }
+    for(let i=0;i<n;i++){ const p=G[i]; if(reveal<p.t0) break; const k=sm((reveal-p.t0)/Math.max(0.04,(p.t1-p.t0)*0.6)); const c=mix(PAPER,pig(Math.floor((p.a+p.b)/2),0.42,0.5,0.76),k);
+      ctx.fillStyle=_pmCss(c); ctx.beginPath(); E[i].forEach((q,j)=>j?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])); for(let j=E[i+1].length-1;j>=0;j--) ctx.lineTo(E[i+1][j][0],E[i+1][j][1]); ctx.closePath(); ctx.fill();
+      if(i>0) line(E[i],D*0.0022,W,0.6*k); }
+    _pmMottle(ctx,0,0,CW,CH,0.2,ss+9,9);
+    // the snail: where the piece is loudest; as many turns as the piece is long and quick
+    let clx=G[0]; for(const p of G) if((p.vmax||0)>(clx.vmax||0)) clx=p;
+    const cx=CW*(0.34+0.32*R()), cy=CH*(0.3+0.4*clx.t), r=Math.min(Math.min(cx,CW-cx)*1.25,D*0.46), turns=2.6+2.2*X.pace, a0=R()*6.28, dir=X.trend>0.5?1:-1, m=Math.round(turns*40), bw=r/(turns+0.6)*0.56;
+    const sp=(u,o)=>{ const a=a0+dir*u*turns*6.2832, rr=r*u+o*bw*(0.3+0.7*u); return [cx+Math.cos(a)*rr, cy+Math.sin(a)*rr]; };
+    // the fine lines out of the snail, an accent a line, under it
+    { const Ev=_kd2Events(A,Math.round(10+22*X.pace)); Ev.forEach((e,j)=>{ if(e.t>reveal) return; const a=a0+j*2.399, L=r*1.05+D*(0.15+0.5*e.v), P=[]; for(let s=0;s<=16;s++){ const u=s/16, rr=r*0.9+(L-r*0.9)*u, aa=a+Math.sin(u*5+j)*0.05; P.push([cx+Math.cos(aa)*rr, cy+Math.sin(aa)*rr]); } line(P,D*0.002,j%2?W:K,0.55); }); }
+    const mk=Math.round(m*sm(reveal/0.92));
+    for(let q=0;q<mk;q++){ const u0=q/m, u1=(q+1.2)/m, a=a0+dir*u0*turns*6.2832, lightSide=Math.cos(a-th)>0; const P0=sp(u0,-0.5), P1=sp(u1,-0.5), P2=sp(u1,0.5), P3=sp(u0,0.5);
+      ctx.fillStyle=_pmCss(lightSide?W:K); ctx.beginPath(); ctx.moveTo(P0[0],P0[1]); ctx.lineTo(P1[0],P1[1]); ctx.lineTo(P2[0],P2[1]); ctx.lineTo(P3[0],P3[1]); ctx.closePath(); ctx.fill(); }
+    // the thread of the far tone inside the band, and the seed of the home tone at the heart
+    { const P=[]; for(let q=0;q<=mk;q++) P.push(sp(q/m,0)); line(P,Math.max(1,bw*0.14),pg(far,0.5,0.5),0.95); }
+    if(reveal>0.08){ const k=sm((reveal-0.08)/0.15), rr=bw*0.9*k; ctx.fillStyle=_pmCss(pg(home,0.46,0.72)); ctx.beginPath(); ctx.arc(cx,cy,rr,0,6.2832); ctx.fill(); ctx.strokeStyle=_pmCss(W); ctx.lineWidth=Math.max(1,D*0.003); ctx.stroke(); }
+    _pmFinish(ctx,CW,CH,'paper',ss); return;
+  }
+}
 function drawSpiralOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
+  // 18 Dec 2026, the quality round: ten variants. 1 Evolution, 8 Adulthood, 9 the Key are _hknNew; the old ones are painted in
+  // tempera pigment on paper (the song colours muted, no neon). The old Spiral of slot 1 is retired, its code stays below.
+  if(!drawSpiralOverlay._in){ const _pn=_capN(10), _pk=((phaseIndex|0)%_pn+_pn)%_pn; if(_pk===1||_pk>=8){ _hknNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,_pk===1?1:_pk===8?0:2); return; }
+    drawSpiralOverlay._in=1; try{ const gm=(m,v)=>{ const c=gc(m,v); return mode==='bw'?c:_bhxPigment(c,0.3,0.62,0.3,0.76,0.05,0.35); }; drawSpiralOverlay(ctx,CW,CH,chords,lim,gm,sessionSeed,mode,_pk); } finally { drawSpiralOverlay._in=0; } _pmFinish(ctx,CW,CH,'paper',sessionSeed|0); return; }
   if(!lim || !chords || !chords.length) return;
   const ss = sessionSeed | 0;
   const cn = chords.length;
@@ -21654,7 +21751,7 @@ const ARTIST_VARIANTS = {
 // the artist's genes for a given variant (phase) — base + that variant's overrides
 // how many variants each engine really has (its own _capN) — the fusion must
 // land on the SAME variant the solo painting is showing for this phaseIndex
-const ARTIST_VARIANT_N = {raffel:7,picasso:10,matisse:10,pollock:10,bloom:10,kusama:10,miro:10,mondrian:10,bauhaus:10,kandinsky:10,gold:10,rothko:10,bulge:8,wave:8,spiral:8,arcs:10,pop:10,mitchell:10,monet:10,hokusai:10,lichtenstein:10,klee:10,delaunay:10,thomas:10,mosaic:1,notes:1};
+const ARTIST_VARIANT_N = {raffel:7,picasso:10,matisse:10,pollock:10,bloom:10,kusama:10,miro:10,mondrian:10,bauhaus:10,kandinsky:10,gold:10,rothko:10,bulge:8,wave:8,spiral:10,arcs:10,pop:10,mitchell:10,monet:10,hokusai:10,lichtenstein:10,klee:10,delaunay:10,thomas:10,mosaic:1,notes:1};
 function _dnaOf(k, ph, rv){ const b=ARTIST_DNA[k]; const V=ARTIST_VARIANTS[k]; if(!b||!V||!V.length) return b; const n=Math.min(V.length, ARTIST_VARIANT_N[k]||V.length); const ix=((ph|0)%n+n)%n, v=V[ix]; const o=Object.assign({}, b, v);
   if((rv|0)>=3){ const p=ARTIST_VARIANTS_R3[k]; if(p && p[ix]) Object.assign(o, p[ix]); }   // rules 3: the genes it lends a crossing now (see RULES 3)
   return o; }
@@ -22614,7 +22711,7 @@ const _FG3={ picasso:{form:{pcfacet:.5,diamond:.3,pcpaper:.2}}, klee:{form:{rect
 //   Miró: no stars and eyes: his blobs alone, on the wire of the piece
 //   Rothko's hand: the veil without the burning glow (it turned every colour neon on the dark)
 //   Kusama's hand: her polka dots over the form instead of a glow; her order: one great body of dots (a sunflower of forms), not a wallpaper
-const _FG8={ klee:{form:{rect:.65,tri:.2,disc:.15}}, miro:{form:{miroblob:1}} };   // rules 8: Klee's Castle and Sun — the walls (rectangles), the roofs (triangles), now and then the sun; 'arch' is Delaunay's rainbow half-disc and painted his Rythme into every Klee
+const _FG8={ klee:{form:{rect:.65,tri:.2,disc:.15}}, miro:{form:{miroblob:1}}, bauhaus:{form:{tri:.3,disc:.2,target:.25,rect:.25}}, pop:{form:{hgfig:.65,hgpair:.35}}, monet:{hand:'touches8'} };   // rules 8: Klee's Castle and Sun — the walls (rectangles), the roofs (triangles), now and then the sun; 'arch' is Delaunay's rainbow half-disc and painted his Rythme into every Klee
 const _FG7={ bauhaus:{form:{tri:.25,disc:.15,target:.25,rect:.15,arch:.2}} };   // rules 7: the Bauhaus's target among its plain forms (a form with a drawing of its own; bare circles, squares and triangles were a scatter of flat shapes)
 // rules 1–3 (what version 1.4 and the ones before it saved and shared): Klimt's form gene is the curl and the robe, as it was then — a Genesis
 // kept under those rules paints as it did (30 Nov 2026: his ornaments had replaced the robe for every rules number, old paintings too)
@@ -22682,7 +22779,7 @@ function _mzSnapG(c,sw,lim){ const h=_fgHue(c); if(h<0) return sw[0]; let b=sw[0
   let sl=0,ll=0; for(const s of sw){ const mx=Math.max(...s)/255, mn=Math.min(...s)/255; ll+=(mx+mn)/2; sl+=(mx-mn)/(1-Math.abs(mx+mn-1)||1); } sl/=sw.length; ll/=sw.length;
   return _bhxPigment(c,Math.max(0.3,sl-0.08),Math.min(0.95,sl+0.08),Math.max(0.3,ll-0.06),Math.min(0.75,ll+0.06),0.02,0.2,null); }
 function _fgSnap(c,sw){ const h=_fgHue(c); if(h<0) return sw[0]; let b=sw[0], bd=1e9; for(const s of sw){ const hs=_fgHue(s); const d=Math.min(Math.abs(h-hs),360-Math.abs(h-hs)); if(d<bd){ bd=d; b=s; } } return b; }
-function _fgColour(key,A,bw,v7){
+function _fgColour(key,A,bw,v7,v8){
   const pig=(c,s0,s1,l0,l1)=>_bhxPigment(c,s0,s1,l0,l1,0.03,0.4,null);
   const tonic=A.pcCol(A.tonic,60);
   let P={
@@ -22725,6 +22822,12 @@ function _fgColour(key,A,bw,v7){
       gold:{c:(c,r)=> r<0.3 ? _FG_SW.gold[(r*10)|0] : _fgMix(pig(c,0.5,0.8,0.3,0.46),[196,150,60],0.12)}   // more of the piece's colour set in the gold, less gold on gold
     }[key];
     if(O) P=Object.assign({}, P, O); }
+  if(v8){   // rules 8 (his Y, 22:27): Monet's ground was a lilac on every piece — now the light on water in the piece's own key, on his warm canvas; Haring's screaming blue ground is the black of his subway drawings
+    const O={
+      monet:{ground:_fgMix(pig(tonic,0.3,0.48,0.76,0.86),[240,232,214],0.55)},
+      pop:{ground:[20,18,22], ink:[246,242,232], c:(c)=>pig(c,0.62,0.85,0.5,0.62)}
+    }[key];
+    if(O) P=Object.assign({}, P, O); }
   if(bw){ const g=(c)=>{ const l=c[0]*0.299+c[1]*0.587+c[2]*0.114; return [l,l,l]; }; const c0=P.c; return {ground:g(P.ground), ink:g(P.ink), light:g(P.light), c:(c,r)=>g(c0(c,r))}; }
   // the Tone pad (16 Dec 2026, his iPhone: "no difference"): a gene re-pigments the piece's colours at its own strength, so pastel never reached a
   // Genesis or Synthesis painting. Pastel lifts every colour as the painters' own pastel does (Haring, Matisse); greys, black and white stay.
@@ -22764,7 +22867,7 @@ const _FG_HAND={
   touches:{pat:true, tex:(t,W,h,s,c,c2,P,R)=>{ const N=Math.min(320,Math.round(W*W/(s*s)*15));
       for(let i=0;i<N;i++){ const k=R(), q=k<0.4?c:k<0.6?_fgMix(c,[255,255,255],0.32):k<0.76?_fgMix(c,[0,0,0],0.2):k<0.9?c2:P.light; _monDab(t,R()*W,R()*W,s*(0.2+0.2*R()),s*(0.07+0.05*R()),(R()-0.5)*0.5,q,0.85,R,false); } }},
   // Hokusai: the woodblock — the colour graded from light (bokashi), the grain of the block, a line of Prussian blue round it
-  woodblock:{tex:(t,W,h,s,c)=>{ const g=t.createLinearGradient(0,h-s,0,h+s); g.addColorStop(0,_fgCss([255,255,255],0.45)); g.addColorStop(0.6,_fgCss([255,255,255],0)); t.fillStyle=g; t.fillRect(0,0,W,W);
+  woodblock:{wood:true, tex:(t,W,h,s,c)=>{ const g=t.createLinearGradient(0,h-s,0,h+s); g.addColorStop(0,_fgCss([255,255,255],0.45)); g.addColorStop(0.6,_fgCss([255,255,255],0)); t.fillStyle=g; t.fillRect(0,0,W,W);
       t.strokeStyle=_fgCss(_fgMix(c,[0,0,0],0.3),0.35); t.lineWidth=Math.max(0.7,s*0.016); for(let y=h-s*1.2;y<h+s*1.2;y+=s*0.15){ t.beginPath(); t.moveTo(0,y); t.bezierCurveTo(W*0.3,y-s*0.06,W*0.6,y+s*0.06,W,y); t.stroke(); } },
     ring:(s,P)=>[P.ink, Math.max(1.4,s*0.05)]},
   // Miró: the form held by a thin black line, a few ink dots beside it
@@ -22839,6 +22942,8 @@ const _FG_HAND={
     after:(ctx,it,s,P,R,c,D)=>{ if(D && s<D*0.06) return; for(let k=0;k<2;k++){ const a=R()*6.2832, pts=[]; for(let i=0;i<=10;i++){ const u=i/10, r=s*(0.6+1.1*u); pts.push([it.x+Math.cos(a+u*1.2)*r, it.y+Math.sin(a+u*1.2)*r, 1]); } _pkRibbon(ctx,pts,s*0.045,[24,20,20],0.9); } }},
   bands:{tex:(t,W,h,s,c,c2,P)=>{ const L=[c,P.light,c2,P.light]; let k=0; t.globalAlpha=0.92; for(let r=s*1.9;r>s*0.1;r-=s*0.16){ t.fillStyle=_fgCss(L[k++%4]); t.beginPath(); t.arc(h,h,r,0,6.2832); t.fill(); } t.globalAlpha=1; }}
 };
+_FG_HAND.touches8={pat:true, tex:(t,W,h,s,c,c2,P,R)=>{ const N=Math.min(700,Math.round(W*W/(s*s)*42)), a0=-0.18+(R()-0.5)*0.3;   // rules 8: Monet's touches as the short loaded strokes of his own paintings (_monTouch), lying with the water — the round dabs read as commas, little fish
+      for(let i=0;i<N;i++){ const k=R(), q=k<0.45?c:k<0.65?_fgMix(c,[255,255,255],0.2):k<0.82?_fgMix(c,[0,0,0],0.18):c2; _monTouch(t,R()*W,R()*W,s*(0.36+0.22*R()),s*(0.12+0.06*R()),a0+(R()-0.5)*0.5,q,R); } }};
 _FG_HAND.skeinblack8={pat:true, over:(ctx,it,s,c,c2,P,R,D)=>_FG_HAND.skein7.over(ctx,it,s,[24,20,20],c,P,R,D), after:_FG_HAND.skein7.after};   // rules 8: Pollock's black pourings (1951) — the skeins in black with the form's colour in one of them
 
 // ── COMPOSITION genes: where the forms stand, how large, and what is built under them ──
@@ -23010,11 +23115,11 @@ function _fgPaint(ctx,CW,CH,chords,lim,gc,ss,mode,F,ph,noGround){
   if(!K){
     const keys=F.keys, D=Math.min(CW,CH), bw=mode==='bw', A=_kd2Analyze(chords,gc,mode); if(!A.cn) return; A.hr=_hear(chords,A);   // what the piece is like: its steadiness decides whether a frieze stands in rows
     const v3=(F.rv|0)>=3, v7=(F.rv|0)>=7, v8=(F.rv|0)>=8, deal=_fgDeal(keys,ph,v3), gene=(i)=>_fgGene(keys[i],v3,v7,(F.rv|0)<4,v8), hof=(n)=>_FG_HAND[(v8 && _FG_HAND[n+'8']) ? n+'8' : (v7 && _FG_HAND[n+'7']) ? n+'7' : n];   // rules 7: the tuned hands (see GENESIS · RULES 7)
-    let form=deal.form>=0 ? gene(deal.form).form : null, hand2=null; const hand=hof(gene(deal.hand).hand)||_FG_HAND.flat, comp=gene(deal.comp).comp, PAL=((P0)=> (v7 && !bw) ? _fgPal7(P0) : v3 ? Object.assign({}, P0, {ground:_fuPig3(P0.ground), c:(c,q)=>_fuPig3(P0.c(c,q))}) : P0)(_fgColour(gene(deal.col).col,A,bw,v7));   // rules 3: pigment, not screen light · rules 7: the palette's two rules (_fgPal7)
+    let form=deal.form>=0 ? gene(deal.form).form : null, hand2=null; const hand=hof(gene(deal.hand).hand)||_FG_HAND.flat, comp=gene(deal.comp).comp, PAL=((P0)=> (v7 && !bw) ? _fgPal7(P0) : v3 ? Object.assign({}, P0, {ground:_fuPig3(P0.ground), c:(c,q)=>_fuPig3(P0.c(c,q))}) : P0)(_fgColour(gene(deal.col).col,A,bw,v7,v8));   // rules 3: pigment, not screen light · rules 7: the palette's two rules (_fgPal7)
     if(deal.x2>=0){ const g2=gene(deal.x2); if(form && g2.form){ const f={}; for(const [k,w] of Object.entries(form)) f[k]=(f[k]||0)+w/2; for(const [k,w] of Object.entries(g2.form)) f[k]=(f[k]||0)+w/2; form=f; } else hand2=hof(g2.hand)||null; }
     const L=_fgLayout(comp,A,CW,CH,D,_fgRng((ss|0)^0x5f3759df),v3,v3 ? _fgFill(form, Object.assign({},F,{edge:0,alpha:1,layers:1,fs:'A',tr:null,_S:D}), v7) : 0, v7, v8), items=L.items.slice().sort((a,b)=>(a.t-b.t)||(a.k-b.k));
     const big=CW*sx*CH*sy>4.2e6;   // a poster: drawn straight, not kept
-    K={key, chords, A, D, form, hand, hand2, PAL, L, items, v7, Fm:Object.assign({},F,{edge:0,alpha:1,layers:1,fs:'A',tr:null,_S:D}), n:0, can:null, cx:null, big, deal:{form:keys[deal.form]||'-',hand:keys[deal.hand],comp:keys[deal.comp],col:keys[deal.col],x2:deal.x2>=0 ? keys[deal.x2] : null}};
+    K={key, chords, A, D, form, hand, hand2, PAL, L, items, v7, v8, Fm:Object.assign({},F,{edge:0,alpha:1,layers:1,fs:'A',tr:null,_S:D}), n:0, can:null, cx:null, big, deal:{form:keys[deal.form]||'-',hand:keys[deal.hand],comp:keys[deal.comp],col:keys[deal.col],x2:deal.x2>=0 ? keys[deal.x2] : null}};
     if(v8 && (PAL.ground[0]+PAL.ground[1]+PAL.ground[2])<300){ const lively=A.hr && A.hr.pace>0.5; for(const [n8,n0] of [['glow8',lively?'glowdots8':'glow'],['veil8','veil']]){ if(K.hand===_FG_HAND[n8]) K.hand=_FG_HAND[n0]; if(K.hand2===_FG_HAND[n8]) K.hand2=_FG_HAND[n0]; } }   // rules 8: Kusama's hand has three genes (his word, 21:49–21:50: the glow of her mirror rooms and her dots both): on a night ground a slow piece keeps the glow, a lively one lights her dots in it (the mirror room); on a light ground her dots. Rothko's burning veil stays on the night too
     if(v8){ const H=A.hr||{}, two={ line:(H.energy>0.8)?'outline':'line', skein7:H.major?'skein7':'skeinblack8' };   // rules 8 (his word, 21:53): a painter with two strong ways paints ONE of them in a piece, never both at once, and the piece decides which, so that each is used — Miró's thin line of the constellations, or in a loud dense piece the heavy black of his late canvases; Pollock's coloured skeins, or in a minor piece his black pourings of 1951
       for(const q of ['hand','hand2']){ const k=K[q] ? Object.keys(two).find(n=>_FG_HAND[n]===K[q]) : null; if(k) K[q]=_FG_HAND[two[k]]; } }
@@ -23043,10 +23148,11 @@ function _fgItem(ctx,K,it,ss,k){
   if(hand.veil){ const off=10000; ctx.shadowColor=_fgCss(c,0.7); ctx.shadowBlur=s*0.35*k; ctx.shadowOffsetX=off*k; ctx.drawImage(T,x0-off,y0,W,W); ctx.shadowBlur=s*0.12*k; ctx.globalAlpha=0.75; ctx.drawImage(T,x0-off,y0,W,W); ctx.shadowColor='rgba(0,0,0,0)'; ctx.shadowOffsetX=0; ctx.globalAlpha=(K.v7 && (PAL.ground[0]+PAL.ground[1]+PAL.ground[2])>=300) ? 0.72 : 0.35; ctx.drawImage(T,x0,y0,W,W); }   // rules 7: on paper a veiled form keeps a body (it was a blur)
   else if(hand.halo){ ctx.shadowColor=_fgCss(c2,0.85); ctx.shadowBlur=s*0.6*k; ctx.drawImage(T,x0,y0,W,W); ctx.shadowBlur=0; ctx.drawImage(T,x0,y0,W,W); }
   else if(hand.glow){ ctx.globalCompositeOperation=(PAL.ground[0]+PAL.ground[1]+PAL.ground[2])<300 ? 'lighter' : 'source-over'; ctx.shadowColor=_fgCss(c,0.9); ctx.shadowBlur=s*0.8*k; ctx.drawImage(T,x0,y0,W,W); ctx.shadowBlur=0; ctx.globalCompositeOperation='source-over'; ctx.drawImage(T,x0,y0,W,W); }
+  else if(K.v8 && kind==='cell' && !hand.wood){ const off=10000; ctx.shadowColor=_fgCss(c,0.8); ctx.shadowBlur=s*0.16*k; ctx.shadowOffsetX=off*k; ctx.globalAlpha=0.9; ctx.drawImage(T,x0-off,y0,W,W); ctx.shadowColor='rgba(0,0,0,0)'; ctx.shadowOffsetX=0; ctx.globalAlpha=0.55; if((PAL.ground[0]+PAL.ground[1]+PAL.ground[2])>=300) ctx.globalCompositeOperation='multiply'; ctx.drawImage(T,x0,y0,W,W); }   // rules 8 (his Y, 22:27): Francis's cells soaked into the canvas, a soft edge, no line round them (outlined they were amoebas); a hand with a line of its own (Hokusai's woodblock, 22:40 his word: Francis × Hokusai stays as it was) keeps the old way
   else { if(hand.shadow){ ctx.shadowColor='rgba(20,16,12,0.32)'; ctx.shadowBlur=s*0.1*k; ctx.shadowOffsetX=s*0.05*k; ctx.shadowOffsetY=s*0.06*k; } if(hand.multiply && !(K.v7 && (PAL.ground[0]+PAL.ground[1]+PAL.ground[2])<300)) ctx.globalCompositeOperation='multiply'; ctx.drawImage(T,x0,y0,W,W); }   // rules 7: a stain multiplies on paper only (on a dark ground it painted nothing at all)
   ctx.restore();
   if(hand.over && !(line || /^kl/.test(kind))){ ctx.save(); hand.over(ctx,it,s,c,c2,PAL,r,D); ctx.restore(); }   // rules 7: a hand that paints over the form, past its edge (Pollock)
-  if(hand.ring){ const [rc,rd,ra]=hand.ring(s,PAL,c); ctx.drawImage(_fgRing(M,Wp,rc,rd*k,ra),x0,y0,W,W); }
+  if(hand.ring && !(K.v8 && kind==='cell' && !hand.wood)){ const [rc,rd,ra]=hand.ring(s,PAL,c); ctx.drawImage(_fgRing(M,Wp,rc,rd*k,ra),x0,y0,W,W); }
   if(hand.after){ ctx.save(); hand.after(ctx,it,s,PAL,r,c,D); ctx.restore(); }
   if(it.refl){ ctx.save(); ctx.globalAlpha=0.24; ctx.translate(it.x,it.y+s*1.7); ctx.scale(1,-0.55); ctx.drawImage(T,-half,-half,W,W); ctx.restore(); }
 }
