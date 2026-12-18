@@ -6463,8 +6463,68 @@ function vasarelyPhaseBanya(ctx,CW,CH,chords,lim,gc,sessionSeed,mode){
 //     (Stella's "Protractor" series).
 // Each colour band/ring is pulled from a chord via gc(), so the painting is a
 // direct reading of the music; rings/bands reveal progressively as lim advances.
+// ═══════════════════════════════════════════════════════════════════════════
+// STELLA, the Paintiano set (18 Dec 2026, the quality round): 0 Protractor (Harran II: the fans of a protractor woven
+// through one another in square units, a band a stretch of the piece, raw canvas between the bands) · 1 Running V (the
+// metallic stripes on a notched canvas: a V for every passage, pointing the way the passage goes) · 2 the Reliefs of the
+// 1970s (French curves cut out, scribbled over and stood off the wall, a curve a passage).
+// ═══════════════════════════════════════════════════════════════════════════
+function _stnNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,kind){
+  if(!lim||!chords||!chords.length) return;
+  const ss=sessionSeed|0, isBW=mode==='bw', cn=chords.length, N=Math.max(1,Math.min(cn,lim)), reveal=N/cn, D=Math.min(CW,CH), R=_mtR(99000+kind*29,ss), mix=_pmMix, jr=()=>R()-0.5;
+  const A=_kd2Analyze(chords,gc,mode), X=_hear(chords,A), G=_kd2Phrases(A,Math.round(5+5*X.pace)), nG=G.length;
+  const pg=(c,l,s)=>{ if(isBW){ const v=255*l; return [v,v,v]; } return _bhxPigment(c,s*0.55,s,l,l,0.05,0.35,l); };
+  const col=(i)=>_picChord(chords,Math.max(0,Math.min(cn-1,i|0)),gc,isBW).rgb, lumOf=(c)=>(c[0]*0.299+c[1]*0.587+c[2]*0.114)/255, pig=(i,s)=>{ const c=col(i); return pg(c,Math.max(0.3,Math.min(0.72,lumOf(c))),s||0.7); };
+  const RAW=isBW?[226,224,216]:[226,218,198], wall=isBW?[214,212,206]:[220,216,206];
+  if(kind===0){
+    ctx.fillStyle=_pmCss(RAW); ctx.fillRect(0,0,CW,CH);
+    const nU=CH/CW>1.3?2:1, s=Math.min(CW*0.94,CH*0.96/nU), x0=(CW-s)/2, y0=(CH-s*nU)/2, nB=Math.round(4+4*X.pace), bw=s/2/(nB+1.5), flip=X.trend>0.5;
+    const total=nU*(nB*3+1); let idx=0;
+    for(let u=0;u<nU;u++){ const ux=x0, uy=y0+u*s, up=(u%2===0)!==flip; ctx.save(); ctx.beginPath(); ctx.rect(ux,uy,s,s); ctx.clip();
+      const cxm=ux+s/2, cyb=up?uy+s:uy, cyt=up?uy:uy+s, a0=up?Math.PI:0, a1=up?2*Math.PI:Math.PI;
+      const band=(cx,cy,r,s0,s1,c)=>{ ctx.strokeStyle=_pmCss(RAW); ctx.lineWidth=bw; ctx.beginPath(); ctx.arc(cx,cy,r,s0,s1); ctx.stroke(); ctx.strokeStyle=_pmCss(c); ctx.lineWidth=bw*0.84; ctx.beginPath(); ctx.arc(cx,cy,r,s0,s1); ctx.stroke(); };
+      for(let k=0;k<nB;k++){ const r=s/2-bw*(k+1), i0=idx; idx+=3;
+        const t=(i0)/total; if(t>reveal) continue; const ci=Math.floor(t*cn), order=k%2===0;
+        const semi=()=>band(cxm,cyb,r,a0,a1,pig(ci,0.72)), q1=()=>band(ux,cyt,s-bw*(k+1),up?0:1.5*Math.PI,up?0.5*Math.PI:2*Math.PI,pig(ci+Math.round(cn/total),0.72)), q2=()=>band(ux+s,cyt,s-bw*(k+1),up?0.5*Math.PI:Math.PI,up?Math.PI:1.5*Math.PI,pig(ci+Math.round(2*cn/total),0.72));
+        if(order){ semi(); if((i0+1)/total<=reveal) q1(); if((i0+2)/total<=reveal) q2(); } else { if((i0+1)/total<=reveal) q1(); if((i0+2)/total<=reveal) q2(); semi(); } }
+      const tf=idx/total; idx++; if(tf<=reveal){ ctx.strokeStyle=_pmCss(RAW); ctx.lineWidth=bw*1.1; ctx.strokeRect(ux+bw*0.5,uy+bw*0.5,s-bw,s-bw); ctx.strokeStyle=_pmCss(pig(tf*cn,0.6)); ctx.lineWidth=bw*0.84; ctx.strokeRect(ux+bw*0.5,uy+bw*0.5,s-bw,s-bw); }
+      ctx.restore(); }
+  }
+  else if(kind===1){
+    ctx.fillStyle=_pmCss(wall); ctx.fillRect(0,0,CW,CH); _pmMottle(ctx,0,0,CW,CH,0.1,ss+4,14);
+    const nS=Math.max(2,Math.min(5,Math.round(2+3*X.pace))), x0=CW*0.1, x1=CW*0.9, cx=(x0+x1)/2, top=CH*0.1, bot=CH*0.9, dip=(x1-x0)*0.42, hS=(bot-top-dip)/nS, nSt=Math.round(5+4*X.loud), sw=hS/nSt;
+    const dirs=[...Array(nS)].map((_,k)=>{ const a=G[Math.floor(k*nG/nS)], b=G[Math.min(nG-1,Math.floor((k+1)*nG/nS))]; return b.top>=a.top?-1:1; });   // a rising stretch points up
+    const yOf=(k,j,x)=>{ const d=dirs[k], base=top+dip/2+k*hS+j*sw; return base+d*dip*(0.5-Math.abs(x-cx)/(x1-x0)); };
+    const sil=()=>{ ctx.beginPath(); ctx.moveTo(x0,yOf(0,0,x0)); ctx.lineTo(cx,yOf(0,0,cx)); ctx.lineTo(x1,yOf(0,0,x1)); ctx.lineTo(x1,yOf(nS-1,nSt,x1)); ctx.lineTo(cx,yOf(nS-1,nSt,cx)); ctx.lineTo(x0,yOf(nS-1,nSt,x0)); ctx.closePath(); };
+    ctx.save(); ctx.translate(D*0.012,D*0.018); ctx.fillStyle='rgba(30,24,20,0.25)'; sil(); ctx.fill(); ctx.restore();
+    const metal=isBW?[150,150,150]:mix([168,160,146],pg(A.pcCol(A.tonic,60),0.5,0.4),0.35); ctx.fillStyle=_pmCss(mix(metal,[40,34,30],0.55)); sil(); ctx.fill();
+    ctx.save(); sil(); ctx.clip(); ctx.lineJoin='miter'; ctx.lineCap='butt';
+    for(let k=0;k<nS;k++) for(let j=0;j<nSt;j++){ const t=(k*nSt+j)/(nS*nSt); if(t>reveal) continue; const c=mix(pig(t*cn,0.6),metal,0.42), y=(x)=>yOf(k,j+0.5,x);
+      // where two sections of opposite direction meet the stripes are cut by the seam, as on his canvases
+      ctx.save(); ctx.beginPath(); ctx.moveTo(x0-9,yOf(k,0,x0)); ctx.lineTo(cx,yOf(k,0,cx)); ctx.lineTo(x1+9,yOf(k,0,x1)); ctx.lineTo(x1+9,yOf(k,nSt,x1)); ctx.lineTo(cx,yOf(k,nSt,cx)); ctx.lineTo(x0-9,yOf(k,nSt,x0)); ctx.closePath(); ctx.clip();
+      ctx.strokeStyle=_pmCss(c); ctx.lineWidth=sw*0.86; ctx.beginPath(); ctx.moveTo(x0-9,y(x0-9)); ctx.lineTo(cx,y(cx)); ctx.lineTo(x1+9,y(x1+9)); ctx.stroke(); ctx.restore(); }
+    const g=ctx.createLinearGradient(x0,0,x1,0); g.addColorStop(0,'rgba(255,250,235,0)'); g.addColorStop(0.3+0.3*R(),'rgba(255,250,235,0.2)'); g.addColorStop(1,'rgba(20,16,12,0.12)'); ctx.fillStyle=g; ctx.fillRect(0,0,CW,CH); ctx.restore();
+  }
+  else {
+    ctx.fillStyle=_pmCss(wall); ctx.fillRect(0,0,CW,CH); _pmMottle(ctx,0,0,CW,CH,0.1,ss+4,14);
+    const curve=(x,y,sz,rot,fat,hook)=>{ const P=[], n=26; for(let i=0;i<=n;i++){ const u=i/n, a=rot+hook*u*u*3.2, r=sz*u, w=sz*fat*(0.25+0.9*Math.sin(Math.min(1,u*1.15)*3.14159)); P.push([x+Math.cos(a)*r, y+Math.sin(a)*r, a+hook*u*3.2+1.5708, w]); }
+      const L=P.map(p=>[p[0]+Math.cos(p[2])*p[3],p[1]+Math.sin(p[2])*p[3]]), Rr=P.map(p=>[p[0]-Math.cos(p[2])*p[3],p[1]-Math.sin(p[2])*p[3]]).reverse(); return L.concat(Rr); };
+    const path=(P,ox,oy)=>{ ctx.beginPath(); P.forEach((p,i)=>i?ctx.lineTo(p[0]+ox,p[1]+oy):ctx.moveTo(p[0]+ox,p[1]+oy)); ctx.closePath(); };
+    // the panel the curves stand on
+    { const q=[[0.08,0.1+0.05*R()],[0.9,0.06+0.05*R()],[0.94,0.9+0.04*R()],[0.05,0.93]].map(p=>[p[0]*CW,p[1]*CH]); ctx.fillStyle='rgba(30,24,20,0.22)'; path(q,D*0.014,D*0.02); ctx.fill(); ctx.fillStyle=_pmCss(isBW?[176,176,172]:mix([186,180,166],pg(A.pcCol(A.tonic,60),0.66,0.3),0.4)); path(q,0,0); ctx.fill(); }
+    G.forEach((g,k)=>{ if(g.t0>reveal) return; const f=(k+0.5)/nG, x=CW*(0.2+0.6*((k*0.618)%1)), y=CH*(0.16+0.68*f), sz=D*(0.26+0.3*g.vmax), rot=(k?(G[k].top-G[k-1].top)*0.08:0)+jr()*2.4, hook=(k%2?1:-1)*(0.5+0.5*R()), P=curve(x,y,sz,rot,0.16+0.1*R(),hook), c=pig(g.a+((g.b-g.a)>>1),0.72);
+      ctx.fillStyle='rgba(26,20,18,0.28)'; path(P,D*0.012,D*0.018); ctx.fill(); ctx.fillStyle=_pmCss(c); path(P,0,0); ctx.fill();
+      ctx.save(); path(P,0,0); ctx.clip(); const n=g.b-g.a, vis=Math.max(0,Math.min(n,Math.floor((reveal-g.t0)/Math.max(1e-6,g.t1-g.t0)*n))); ctx.lineCap='round'; ctx.lineJoin='round';
+      for(let i=0;i<vis;i++){ const e=A.ev[g.a+i]||{v:0.6}, u=(i+0.5)/n, a=rot+hook*u*u*3.2, px=x+Math.cos(a)*sz*u, py=y+Math.sin(a)*sz*u, c2=pig(g.a+i,0.8), l=sz*0.14*(0.6+e.v);
+        ctx.strokeStyle=_pmCss(lumOf(c2)>lumOf(c)?mix(c2,[250,246,232],0.3):mix(c2,[24,20,26],0.35),0.85); ctx.lineWidth=Math.max(1.2,D*0.006*(0.6+e.v)); ctx.beginPath(); for(let z=0;z<5;z++){ const zx=px+(z-2)*l*0.3+jr()*l*0.2, zy=py+(z%2?-1:1)*l*0.5+jr()*l*0.2; z?ctx.lineTo(zx,zy):ctx.moveTo(zx,zy); } ctx.stroke(); }
+      ctx.restore(); ctx.strokeStyle=_pmCss(mix(c,[255,250,236],0.5),0.6); ctx.lineWidth=Math.max(1,D*0.003); path(P,-D*0.002,-D*0.003); ctx.stroke(); });
+  }
+  _pmFinish(ctx,CW,CH,'canvas',ss); _setCurE(0.5);
+}
 function drawArcsOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
   if(!lim || !chords || !chords.length) return;
+  { const _q=(typeof location!=='undefined')?new URLSearchParams(location.search):null, _mq=_q&&_q.get('sn'); if(_mq!=null){ _stnNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,+_mq); return; }
+    if(_q&&_q.get('sm')&&!drawArcsOverlay._in){ drawArcsOverlay._in=1; _stSoft=true; try{ const gm=(m,v)=>{ const c=gc(m,v); return mode==='bw'?c:_bhxPigment(c,0.3,0.66,0.3,0.74,0.05,0.35); }; drawArcsOverlay(ctx,CW,CH,chords,lim,gm,sessionSeed,mode,phaseIndex); } finally { drawArcsOverlay._in=0; _stSoft=false; } _pmFinish(ctx,CW,CH,'canvas',sessionSeed|0); return; } }
   const ss = sessionSeed | 0;
   const cn = chords.length;
   // Colour for chord i, optional brightness multiplier.
@@ -6623,7 +6683,8 @@ function stellaPhaseBlack(ctx,CW,CH,chords,lim,gc,sessionSeed,mode){
 const _stxClamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const _stxCss=(c)=>`rgb(${c[0]|0},${c[1]|0},${c[2]|0})`;
 const _STX_CANVAS=[238,232,218];
-function _stxPaint(rgb,isBW){ const l=rgb[0]*0.299+rgb[1]*0.587+rgb[2]*0.114; if(isBW) return [l,l,l]; const g=(rgb[0]+rgb[1]+rgb[2])/3; const c=rgb.map(v=>_stxClamp(g+(v-g)*1.55,0,255)); const m=Math.max(c[0],c[1],c[2])||1; return c.map(v=>_stxClamp(v*Math.min(1.3,238/m),0,255)); }
+var _stSoft=false;
+function _stxPaint(rgb,isBW){ const l=rgb[0]*0.299+rgb[1]*0.587+rgb[2]*0.114; if(isBW) return [l,l,l]; if(_stSoft) return _bhxPigment(rgb,0.3,0.66,0.3,0.74,0.05,0.35); const g=(rgb[0]+rgb[1]+rgb[2])/3; const c=rgb.map(v=>_stxClamp(g+(v-g)*1.55,0,255)); const m=Math.max(c[0],c[1],c[2])||1; return c.map(v=>_stxClamp(v*Math.min(1.3,238/m),0,255)); }
 // a chord as the Concentric Squares paint it: its notes' colours mixed, as they come (not pushed to fluorescent)
 function _stxSoft(chords,gc,isBW){ const cn=chords.length; return (t)=>{ const ch=chords[Math.max(0,Math.min(cn-1,Math.floor(t*cn)))]; const ns=ch&&(ch.n||ch.notes); if(!ns||!ns.length) return [120,100,140];
   let R=0,G=0,B=0,c=0; for(const nt of ns){ const m=nt.m!==undefined?nt.m:nt, v=nt.v!==undefined?nt.v:80; const [r,g,b]=gc(m,v); R+=r; G+=g; B+=b; c++; } const o=[R/c,G/c,B/c]; if(isBW){ const l=o[0]*0.299+o[1]*0.587+o[2]*0.114; return [l,l,l]; } return o; }; }
@@ -6713,7 +6774,7 @@ function stellaPhaseNotched(ctx,CW,CH,chords,lim,gc,sessionSeed,mode){
 function stellaPhaseProtractor(ctx,CW,CH,chords,lim,gc,ss,mode){
   const isBW=mode==='bw',cn=chords.length,N=Math.max(1,Math.min(cn,lim)); const reveal=Math.max(0,Math.min(1,N/cn));
   const A=_kd2Analyze(chords,gc,mode); const G=_kd2Phrases(A,Math.max(1,Math.min(12,Math.max(7,Math.round(A.phrases.length/5))))); const n=G.length;
-  const col=(t)=>{ const {rgb}=_picChord(chords,Math.max(0,Math.min(cn-1,Math.floor(t*cn))),gc,isBW); const g=(rgb[0]+rgb[1]+rgb[2])/3; const c=rgb.map(v=>Math.max(0,Math.min(255,g+(v-g)*1.5))); return `rgb(${c[0]|0},${c[1]|0},${c[2]|0})`; };
+  const col=(t)=>{ const {rgb}=_picChord(chords,Math.max(0,Math.min(cn-1,Math.floor(t*cn))),gc,isBW); const g=(rgb[0]+rgb[1]+rgb[2])/3; const c=rgb.map(v=>Math.max(0,Math.min(255,g+(v-g)*(_stSoft?1:1.5)))); return `rgb(${c[0]|0},${c[1]|0},${c[2]|0})`; };
   const {rgb:bg}=_picChord(chords,0,gc,isBW); ctx.fillStyle=`rgb(${Math.min(255,bg[0]*0.3+170)|0},${Math.min(255,bg[1]*0.3+165)|0},${Math.min(255,bg[2]*0.3+155)|0})`; ctx.fillRect(0,0,CW,CH);
   const R=CW*0.5, gap=Math.max(1.5,R*0.012); const ws=G.map(g=>Math.max(0.5,g.n/cn*n)); const T=ws.reduce((a,b)=>a+b,0);
   const edges=[0]; for(let i=0;i<n;i++) edges.push(edges[i]+ws[i]/T);
