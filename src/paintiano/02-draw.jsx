@@ -9717,7 +9717,90 @@ function drawRaffelOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phas
 
 }
 
+/*HKNBEGIN*/
+// ═══════════════════════════════════════════════════════════════════════════
+// AF KLINT, the Paintiano set (18 Dec 2026, the quality round): 0 Adulthood (The Ten Largest, No. 7: the great lobed form,
+// the snails and her looping script, as large as the canvas) · 1 Evolution (Group VI: the light half and the dark half,
+// the two shells that mirror each other across the axis) · 2 the late watercolours (1922, wet in wet, mirrored on the
+// stem). Tempera on paper, no neon.
+// ═══════════════════════════════════════════════════════════════════════════
+function _hknNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,kind){
+  if(!lim||!chords||!chords.length) return;
+  const ss=sessionSeed|0, isBW=mode==='bw', cn=chords.length, N=Math.max(1,Math.min(cn,lim)), reveal=N/cn, D=Math.min(CW,CH), R=_mtR(97000+kind*31,ss), mix=_pmMix, jr=()=>R()-0.5, sm=(x)=>x<=0?0:x>=1?1:x*x*(3-2*x);
+  const A=_kd2Analyze(chords,gc,mode), X=_hear(chords,A);
+  const pg=(c,l,s)=>{ if(isBW){ const v=255*l; return [v,v,v]; } return _bhxPigment(c,s*0.55,s,l,l,0.05,0.35,l); };
+  const col=(i)=>_picChord(chords,Math.max(0,Math.min(cn-1,i|0)),gc,isBW).rgb, lumOf=(c)=>(c[0]*0.299+c[1]*0.587+c[2]*0.114)/255;
+  const pig=(i,s,lo,hi)=>{ const c=col(i); return pg(c,Math.max(lo==null?0.34:lo,Math.min(hi==null?0.7:hi,lumOf(c))),s||0.62); };
+  const top=[...Array(12).keys()].sort((a,b)=>A.pcW[b]-A.pcW[a]).slice(0,5), hueOf=(pc)=>_lcHsv(A.pcCol(pc,60))[0], hd=(a,b)=>{ const d=Math.abs(a-b)%360; return Math.min(d,360-d); };
+  let farPc=top[1]==null?A.tonic:top[1]; { let best=-1; for(const q of top){ const d=hd(hueOf(q),hueOf(A.tonic)); if(d>best){ best=d; farPc=q; } } }
+  const home=A.pcCol(A.tonic,60), far=A.pcCol(farPc,60), second=A.pcCol(top[0]===A.tonic?(top[1]==null?farPc:top[1]):top[0],60), PAPER=isBW?[236,234,226]:[240,232,214], INK=isBW?[40,40,42]:[52,40,44];
+  const line=(P,w,c,a)=>{ if(P.length<2) return; ctx.strokeStyle=_pmCss(c,a==null?1:a); ctx.lineWidth=Math.max(0.8,w); ctx.lineCap='round'; ctx.lineJoin='round'; ctx.beginPath(); ctx.moveTo(P[0][0],P[0][1]); for(let i=1;i<P.length-1;i++){ const mx=(P[i][0]+P[i+1][0])/2, my=(P[i][1]+P[i+1][1])/2; ctx.quadraticCurveTo(P[i][0],P[i][1],mx,my); } const L=P[P.length-1]; ctx.lineTo(L[0],L[1]); ctx.stroke(); };
+  const snail=(x,y,r,turns,dir,a0,k)=>{ const P=[], n=Math.round(turns*28); for(let i=0;i<=Math.round(n*k);i++){ const u=i/n, a=a0+dir*u*turns*6.2832; P.push([x+Math.cos(a)*r*u, y+Math.sin(a)*r*u]); } return P; };
+  // a petal from (x,y) along ang: length L, half-width w, k = how much of it is painted
+  const petal=(x,y,ang,L,w)=>{ const dx=Math.cos(ang), dy=Math.sin(ang), px=-dy, py=dx; ctx.beginPath(); ctx.moveTo(x,y); ctx.bezierCurveTo(x+dx*L*0.25+px*w,y+dy*L*0.25+py*w, x+dx*L*0.85+px*w*0.9,y+dy*L*0.85+py*w*0.9, x+dx*L,y+dy*L); ctx.bezierCurveTo(x+dx*L*0.85-px*w*0.9,y+dy*L*0.85-py*w*0.9, x+dx*L*0.25-px*w,y+dy*L*0.25-py*w, x,y); ctx.closePath(); };
+  if(kind===0){
+    // ── Adulthood: the ground a pale tempera of the home tone; from one point low in the sheet the great lobes open, a lobe a passage
+    const G=_kd2Phrases(A,Math.round(7+5*X.pace)), nG=G.length, clx=G.reduce((m,p)=>(p.vmax||0)>(m.vmax||0)?p:m,G[0]), g0=pg(mix(col(Math.floor((clx.a+clx.b)/2)),home,0.3),0.77,0.3);
+    ctx.fillStyle=_pmCss(g0); ctx.fillRect(0,0,CW,CH); _pmMottle(ctx,0,0,CW,CH,0.2,ss+3,9);
+    const nL=Math.max(3,Math.min(6,Math.round(nG*0.45))), cx=CW*(0.5+0.12*(X.trend-0.5)*2*(R()<0.5?1:-1)), cy=CH*(0.56+0.1*jr()), lean=(X.major?-1:1)*0.25*R()-Math.PI/2;
+    const inkc=pg(far,0.24,0.4), W=isBW?[246,244,238]:[248,242,226];
+    for(let i=0;i<nL;i++){ const p=G[i], t0=p.t0*0.9, k=sm((reveal-t0)/Math.max(0.05,(p.t1-p.t0)*1.2)); if(k<=0) continue;
+      const spread=1.9+0.5*X.leaps, ang=lean+(nL>1?(i/(nL-1)-0.5)*spread*2:0)*(i%2?1:1), L=Math.min(CH*0.5,D*(0.5+0.42*(p.vmax||0.6)))*k, w=L*(0.3+0.1*R());
+      const mid=Math.floor((p.a+p.b)/2), c1=pig(mid,0.5,0.56,0.74), c2=pig(p.a+Math.floor((p.b-p.a)*0.2),0.56,0.36,0.52), c3=pg(A.pcCol(p.pc2==null?farPc:p.pc2,60),0.8,0.4);
+      ctx.save(); ctx.globalAlpha=0.94; petal(cx,cy,ang,L,w); ctx.fillStyle=_pmCss(c1); ctx.fill(); ctx.restore(); petal(cx,cy,ang,L,w); ctx.strokeStyle=_pmCss(inkc,0.8); ctx.lineWidth=Math.max(1,D*0.0035); ctx.stroke();
+      if(k>0.5){ const k2=sm((k-0.5)*2); petal(cx+Math.cos(ang)*L*0.16,cy+Math.sin(ang)*L*0.16,ang,L*0.66*k2,w*0.56); ctx.fillStyle=_pmCss(c2,0.95); ctx.fill(); petal(cx+Math.cos(ang)*L*0.3,cy+Math.sin(ang)*L*0.3,ang,L*0.36*k2,w*0.26); ctx.fillStyle=_pmCss(c3,0.95); ctx.fill(); } }
+    // the snails: a great one for each later passage, where the melody stands; white or ink by turns
+    for(let i=nL;i<nG;i++){ const p=G[i], k=sm((reveal-p.t0)/Math.max(0.05,(p.t1-p.t0))); const u=(i-nL+0.5)/Math.max(1,nG-nL), side=i%2?1:-1; const x=CW*(0.5+side*(0.2+0.16*R())), y=CH*(0.1+0.8*(1-A.reg(p.top))*0.6+0.3*u), r=D*(0.07+0.13*(p.vmax||0.6)); if(k<=0){ R(); R(); continue; }
+      const c=pig(Math.floor((p.a+p.b)/2),0.52,0.46,0.68); ctx.fillStyle=_pmCss(c,0.92); ctx.beginPath(); ctx.arc(x,y,r*Math.min(1,k*1.6),0,6.2832); ctx.fill();
+      line(snail(x,y,r*0.92,2+Math.round(2*R()),side,R()*6.28,k),D*0.006,i%2?W:inkc,0.95);
+      if(k>=1){ ctx.strokeStyle=_pmCss(inkc,0.7); ctx.lineWidth=Math.max(1,D*0.003); ctx.beginPath(); ctx.arc(x,y,r,0,6.2832); ctx.stroke(); } }
+    // her script: the melody as one looping line over the whole sheet
+    { const nK=Math.round(7+6*X.pace), K=[]; for(let j=0;j<=nK;j++){ const a=Math.floor(cn*j/(nK+1)), b=Math.floor(cn*(j+1)/(nK+1)); let s1=0,q=0; for(let i=a;i<b;i++){ const e=A.ev[i]; if(e){ s1+=A.reg(e.top); q++; } } K.push(q?s1/q:0.5); }
+      let lo=Math.min(...K), hi=Math.max(...K); if(hi-lo<0.05){ lo-=0.05; hi+=0.05; }
+      const n=nK*22, P=[]; for(let s=0;s<=n;s++){ const t=s/n; if(t>reveal) break; const f=t*nK, j=Math.min(nK-1,Math.floor(f)), u=f-j, uu=u*u*(3-2*u), rg=((K[j]+(K[j+1]-K[j])*uu)-lo)/(hi-lo), lp=f*6.2832; P.push([CW*(0.07+0.86*t)-Math.sin(lp)*D*0.05, CH*(0.86-0.72*rg)+(Math.cos(lp)-1)*D*0.045]); }
+      line(P,D*0.0048,W,0.92); }
+    // the heart of the form: the home tone, halved
+    if(reveal>0.3){ const k=sm((reveal-0.3)/0.2), r=D*0.055*k; ctx.fillStyle=_pmCss(pg(home,0.4,0.7)); ctx.beginPath(); ctx.arc(cx,cy,r,lean,lean+Math.PI); ctx.fill(); ctx.fillStyle=_pmCss(pg(far,0.62,0.6)); ctx.beginPath(); ctx.arc(cx,cy,r,lean+Math.PI,lean+2*Math.PI); ctx.fill(); ctx.strokeStyle=_pmCss(inkc); ctx.lineWidth=Math.max(1,D*0.0035); ctx.beginPath(); ctx.arc(cx,cy,r,0,6.2832); ctx.stroke(); }
+    _pmFinish(ctx,CW,CH,'paper',ss); return;
+  }
+  if(kind===1){
+    // ── Evolution: the sheet in a light and a dark half; on the axis the pairs of shells, one the mirror of the other
+    const nP=Math.max(2,Math.min(3,Math.round(2+1.4*X.pace))), G=_kd2Phrases(A,nP), n=G.length, flip=!X.major, cx=CW*0.5;
+    const LIGHT=mix(PAPER,pg(second,0.8,0.4),0.5), DARK=pg(far,0.17,0.4);
+    ctx.fillStyle=_pmCss(flip?DARK:LIGHT); ctx.fillRect(0,0,cx,CH); ctx.fillStyle=_pmCss(flip?LIGHT:DARK); ctx.fillRect(cx,0,CW-cx,CH); _pmMottle(ctx,0,0,CW,CH,0.2,ss+5,10);
+    let wsum=0; const wts=G.map(p=>{ const w=0.6+0.8*(p.vmax||0.6); wsum+=w; return w; }); let y0=CH*0.05;
+    for(let i=0;i<n;i++){ const p=G[i], h=CH*0.9*wts[i]/wsum, cy=y0+h/2; y0+=h; const k=sm((reveal-p.t0)/Math.max(0.05,p.t1-p.t0)); const a0=R()*6.28, turns=2.2+1.4*R(), form=Math.floor(R()*2); if(k<=0) continue;
+      const r=Math.min(h*0.47,CW*0.235), m=Math.max(18,Math.round(70*turns/2.5)), seg=Math.max(5,Math.round(6+8*X.pace));
+      for(const side of [-1,1]){ const onDark=(side<0)===flip; const bw=r*0.24;
+        if(form<9){ // the shell: a band that coils out of the axis, a chord a piece of it
+          for(let q=0;q<Math.round(m*k);q++){ const u0=q/m, u1=(q+1.15)/m, ci=p.a+Math.floor((p.b-p.a)*Math.floor(u0*seg)/seg), c=onDark?pig(ci,0.42,0.62,0.8):pig(ci,0.6,0.26,0.48); const pt=(u,o)=>{ const a=a0+u*turns*6.2832, rr=(r-bw)*u+o*bw*(0.35+0.65*u); return [cx+side*(r*1.04+Math.cos(a)*rr), cy+Math.sin(a)*rr*(form?0.86:1)]; };
+            const P0=pt(u0,0), P1=pt(u1,0), P2=pt(u1,1), P3=pt(u0,1); ctx.fillStyle=_pmCss(c); ctx.beginPath(); ctx.moveTo(P0[0],P0[1]); ctx.lineTo(P1[0],P1[1]); ctx.lineTo(P2[0],P2[1]); ctx.lineTo(P3[0],P3[1]); ctx.closePath(); ctx.fill(); } }
+        else { // the fan: half rings opening from the axis, a ring a stretch of the passage
+          const nr=5; for(let q=nr-1;q>=0;q--){ if(q/nr>k) continue; const ci=p.a+Math.floor((p.b-p.a)*q/nr), c=onDark?pig(ci,0.5,0.62,0.82):pig(ci,0.7,0.26,0.5); ctx.fillStyle=_pmCss(c); ctx.beginPath(); ctx.moveTo(cx,cy); ctx.arc(cx,cy,r*(q+1)/nr,side<0?Math.PI/2:-Math.PI/2,side<0?Math.PI*1.5:Math.PI/2); ctx.closePath(); ctx.fill(); } }
+        // the thin bow that joins the pair to the next
+        if(k>0.8&&i+1<n){ const P=[]; for(let s=0;s<=14;s++){ const u=s/14; P.push([cx+side*CW*0.46*Math.sin(u*Math.PI), cy+u*h]); } line(P,D*0.0028,onDark?PAPER:INK,0.7); } }
+      if(k>=1){ ctx.fillStyle=_pmCss(pg(home,0.5,0.7)); ctx.beginPath(); ctx.arc(cx,y0,D*0.014,0,6.2832); ctx.fill(); } }
+    ctx.strokeStyle=_pmCss(isBW?[130,130,130]:mix(pg(home,0.5,0.5),[128,120,112],0.5)); ctx.lineWidth=Math.max(1,D*0.003); ctx.beginPath(); ctx.moveTo(cx,CH*0.02); ctx.lineTo(cx,CH*(0.02+0.96*reveal)); ctx.stroke();
+    _pmFinish(ctx,CW,CH,'paper',ss); return;
+  }
+  if(kind===2){
+    // ── the late watercolours: wet paper, the colours let run into one another, the same on both sides of the stem
+    ctx.fillStyle=_pmCss(PAPER); ctx.fillRect(0,0,CW,CH); const cx=CW*0.5;
+    const G=_kd2Phrases(A,Math.round(7+7*X.pace)), n=G.length; let lo=1,hi=0; for(const p of G){ const v=A.reg(p.top); lo=Math.min(lo,v); hi=Math.max(hi,v); } const span=Math.max(0.05,hi-lo);
+    ctx.save(); ctx.globalCompositeOperation='multiply';
+    const bloom=(x,y,r,c,a,sd)=>{ const Q=_mtR(sd,ss); for(let j=0;j<11;j++){ const ox=(Q()-0.5)*r*1.1, oy=(Q()-0.5)*r*1.3, rr=r*(0.4+0.6*Q()); const g=ctx.createRadialGradient(x+ox,y+oy,0,x+ox,y+oy,rr); g.addColorStop(0,_pmCss(c,a*0.17)); g.addColorStop(0.45,_pmCss(c,a*0.13)); g.addColorStop(0.8,_pmCss(c,a*0.05)); g.addColorStop(1,_pmCss(c,0)); ctx.fillStyle=g; ctx.beginPath(); ctx.arc(x+ox,y+oy,rr,0,6.2832); ctx.fill(); } };
+    for(let i=0;i<n;i++){ const p=G[i], k=sm((reveal-p.t0)/Math.max(0.05,p.t1-p.t0)); if(k<=0) continue; const u=(i+0.5)/n, rg=(A.reg(p.top)-lo)/span;
+      const y=CH*(0.9-0.8*u), off=CW*(0.05+0.34*rg*(0.6+0.4*Math.sin(u*Math.PI))), r=D*(0.07+0.13*(p.vmax||0.6))*(0.5+0.5*k);
+      const mid=Math.floor((p.a+p.b)/2), c=pig(mid,0.7,0.5,0.7), c2=pig(p.a+Math.floor((p.b-p.a)*0.8),0.7,0.44,0.62), a=0.8*k;
+      if(off<r*0.45){ bloom(cx,y,r*1.15,c,a,7000+i); bloom(cx,y,r*0.5,c2,a,7400+i); }
+      else for(const sd of [-1,1]){ bloom(cx+sd*off,y,r,c,a,7000+i); bloom(cx+sd*(off-r*0.45),y+r*0.1,r*0.5,c2,a,7400+i); } }
+    // the stem, a thin wash of the far tone, climbing with the piece
+    { const c=pg(far,0.4,0.5); const g=ctx.createLinearGradient(cx-D*0.012,0,cx+D*0.012,0); g.addColorStop(0,_pmCss(c,0)); g.addColorStop(0.5,_pmCss(c,0.5)); g.addColorStop(1,_pmCss(c,0)); ctx.fillStyle=g; const yT=CH*(0.94-0.86*reveal); ctx.fillRect(cx-D*0.012,yT,D*0.024,CH*0.94-yT); }
+    ctx.restore(); _pmFinish(ctx,CW,CH,'paper',ss); return;
+  }
+}
 function drawSpiralOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
+  /*HKNHOOK*/ { let _q=null; try{ _q=new URLSearchParams(location.search); }catch(_){} if(_q&&_q.get('hn')!=null){ _hknNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,+_q.get('hn')); return; } if(_q&&_q.get('hm')&&!drawSpiralOverlay._in){ drawSpiralOverlay._in=1; try{ const gm=(m,v)=>{ const c=gc(m,v); return mode==='bw'?c:_bhxPigment(c,0.3,0.62,0.3,0.76,0.05,0.35); }; drawSpiralOverlay(ctx,CW,CH,chords,lim,gm,sessionSeed,mode,phaseIndex); } finally { drawSpiralOverlay._in=0; } _pmFinish(ctx,CW,CH,'paper',sessionSeed|0); return; } }
   if(!lim || !chords || !chords.length) return;
   const ss = sessionSeed | 0;
   const cn = chords.length;
