@@ -18597,6 +18597,131 @@ function drawThomasOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phas
   _setCurE(0.5);
 }
 
+// === KDNEW BEGIN ===
+// KANDINSKY, THE QUALITY ROUND (18 Dec 2026). While _KD_MUTE is on, _kdPure gives the piece's colours as oil pigment
+// (strong, never neon) — on for the pictures the owner asked to mute and for the new ones, off for Several Circles and
+// Yellow–Red–Blue, which he left as they are.
+// _kdnNew: 0 Improvisation in oil (replaces the sprayed one) · 1 Murnau (1909): a landscape built of colour patches ·
+// 2 Composition VII (1913): the dense whirl round a dark oval · 3 Succession (1935): signs in rows like written music ·
+// 4 Dominant Curve (1936): one great curve in the piece's colours, circles above, steps below.
+let _KD_MUTE=0;
+function _kdnNew(ctx,CW,CH,cc,ss,mode,chords,gc,kind){
+  const A=_kd2Analyze(chords,gc,mode), D=Math.min(CW,CH), reveal=_kdClamp(cc/A.cn,0,1), isBW=A.isBW, R=_pmR((ss^(0x6b00+kind*977))>>>0); R();
+  const dens=A.ch?A.ch.density:0.4, K=isBW?[24,24,24]:[28,24,30], W=[244,238,224], cn=A.cn;
+  const items=[]; const add=(t,fn)=>items.push({t,fn,id:items.length});
+  const run=()=>{ items.sort((a,b)=>(a.t-b.t)||(a.id-b.id)); for(const it of items){ if(it.t>reveal) break; it.fn(); } _pmFinish(ctx,CW,CH,'canvas',ss); _setCurE(0.5); };
+  const colT=(t)=>A.col(_kdClamp(Math.floor(t*cn),0,cn-1));
+  const vT=(t)=>{ const i=_kdClamp(Math.floor(t*cn),0,cn-1); for(let k=0;k<8;k++){ const e=A.ev[i+k]||A.ev[i-k]; if(e) return _kdClamp((e.v||0.5),0,1); } return 0.5; };
+  // a patch of oil paint: a closed shape, then the brush inside it, lighter and darker hairs along one direction
+  const paint=(path,x,y,rx,ry,c,o)=>{ o=o||{}; const sd=(R()*1e9)|0, ang=o.ang==null?R()*3.14:o.ang, a=o.a==null?0.94:o.a;
+    return ()=>{ const r2=_pmR(sd), r=Math.max(rx,ry); path(); ctx.fillStyle=_kdCss(c,a); ctx.fill(); ctx.save(); ctx.clip(); ctx.lineCap='round'; const n=Math.round(5+Math.sqrt(rx*ry)/D*70);
+      for(let i=0;i<n;i++){ const px=x+(r2()-.5)*2.3*rx, py=y+(r2()-.5)*2.3*ry, L=r*(0.4+0.9*r2()), t=ang+(r2()-.5)*0.5; ctx.strokeStyle=_kdCss(r2()<0.55?_kdMix(c,[250,242,224],0.12+0.2*r2()):_kdMix(c,[20,14,22],0.1+0.2*r2()),0.3+0.3*r2()); ctx.lineWidth=Math.max(1,Math.min(rx,ry)*(0.08+0.16*r2())); ctx.beginPath(); ctx.moveTo(px,py); ctx.lineTo(px+Math.cos(t)*L,py+Math.sin(t)*L); ctx.stroke(); }
+      ctx.restore(); if(o.rim){ path(); ctx.strokeStyle=_kdCss(o.rim,o.rimA||0.8); ctx.lineWidth=o.rimW||Math.max(1.2,D*0.005); ctx.lineJoin='round'; ctx.stroke(); } }; };
+  const mass=(x,y,r,c,o)=>{ o=o||{}; const ax=o.ax||1, ay=o.ay||1, P=_pmBlob(x,y,r,R,o.lobes||2+((R()*3)|0),o.irr==null?0.3:o.irr,ax,ay); return paint(()=>_pmSmooth(ctx,P),x,y,r*ax,r*ay,c,o); };
+  const poly=(pts,c,o)=>{ let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9; const J=D*0.006, Q=pts.map(p=>[p[0]+(R()-.5)*J,p[1]+(R()-.5)*J]); Q.forEach(p=>{ x0=Math.min(x0,p[0]); x1=Math.max(x1,p[0]); y0=Math.min(y0,p[1]); y1=Math.max(y1,p[1]); });
+    return paint(()=>{ ctx.beginPath(); Q.forEach((p,k)=>k?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])); ctx.closePath(); },(x0+x1)/2,(y0+y1)/2,(x1-x0)/2,(y1-y0)/2,c,o); };
+  const line=(pts,w,c,a)=>{ const sd=(R()*1e9)|0; return ()=>{ if(pts.length>=2) _pmBrush(ctx,pts,w,c,_pmR(sd),a==null?0.94:a); }; };
+  const disc=(x,y,r,c,ring)=>()=>{ ctx.beginPath(); ctx.arc(x,y,r,0,6.2832); ctx.fillStyle=_kdCss(c); ctx.fill(); if(ring){ ctx.strokeStyle=_kdCss(ring); ctx.lineWidth=Math.max(1,r*0.14); ctx.stroke(); } };
+  const smooth=(P,n)=>{ const out=[]; for(let i=0;i<P.length-1;i++){ const a=P[Math.max(0,i-1)], b=P[i], c=P[i+1], d=P[Math.min(P.length-1,i+2)]; for(let k=0;k<n;k++){ const t=k/n, t2=t*t, t3=t2*t; out.push([0.5*((2*b[0])+(-a[0]+c[0])*t+(2*a[0]-5*b[0]+4*c[0]-d[0])*t2+(-a[0]+3*b[0]-3*c[0]+d[0])*t3), 0.5*((2*b[1])+(-a[1]+c[1])*t+(2*a[1]-5*b[1]+4*c[1]-d[1])*t2+(-a[1]+3*b[1]-3*c[1]+d[1])*t3)]); } } out.push(P[P.length-1]); return out; };
+
+  if(kind===0){ // IMPROVISATION IN OIL
+    ctx.fillStyle=isBW?'#e9e6de':'#ece2cc'; ctx.fillRect(0,0,CW,CH);
+    const px=t=>CW*(0.1+0.8*t), py=reg=>CH*(0.9-0.8*reg);
+    const big=_kd2Phrases(A,5); big.forEach((p,k)=>{ const c=_kdMix(A.col(Math.floor((p.a+p.b)/2)),[236,226,204],0.5); add(p.t0*0.8,mass(CW*(0.15+0.7*((k*0.618+0.3)%1)),CH*(0.14+0.72*((k*0.382+0.15)%1)),D*(0.2+0.1*R()),c,{ax:1.2,ay:0.7+0.5*R(),irr:0.4,lobes:3,a:0.75})); });
+    const P4=_kd2Phrases(A,Math.round(16+dens*12));
+    P4.forEach((p,k)=>{ const c=A.col(Math.floor((p.a+p.b)/2)), x=px(p.t)+(R()-.5)*CW*0.2, y=py(A.reg((p.top+p.bass)/2))+(R()-.5)*CH*0.16, r=D*(0.04+Math.min(1,p.n/16)*0.05+p.v*0.05);
+      add(p.t0,mass(x,y,r,c,{ax:0.8+R()*1.1,ay:0.6+R()*0.6,lobes:3,irr:0.42}));
+      if(p.vmax>0.55) add(p.t,mass(x+(R()-.5)*r*1.6,y+(R()-.5)*r*1.6,r*(0.35+0.3*p.v),A.pcCol(p.pc2,Math.round(p.top)),{irr:0.25}));
+      if(k%3===1) add(p.t,mass(x+(R()-.5)*r*2,y+(R()-.5)*r*2,r*0.3,_kdMix(c,W,0.7),{irr:0.2})); });
+    const mel=_kd2Phrases(A,Math.round(30+20*dens)); let seg=[], n0=5+((R()*4)|0);
+    const flush=(t)=>{ if(seg.length>=3){ const w=D*(0.01+0.014*vT(t)); add(t,line(smooth(seg,5),w,K)); } seg=[]; n0=4+((R()*5)|0); };
+    mel.forEach(p=>{ seg.push([px(p.t)+(R()-.5)*D*0.05,py(A.reg(p.top))+(R()-.5)*D*0.08]); if(seg.length>=n0) flush(p.t); }); flush(1);
+    const acc=_kd2Events(A,_kdClamp(Math.round(cn/22),10,30));
+    for(const e of acc){ if(!e.acc) continue; const x=px(e.t)+(R()-.5)*D*0.2, y=py(A.reg(e.top))+(R()-.5)*D*0.2, L=D*(0.05+0.07*e.v), a=R()*6.28;
+      if(R()<0.4){ for(let k=0;k<3;k++){ const ox=Math.cos(a+1.57)*D*0.022*k, oy=Math.sin(a+1.57)*D*0.022*k; add(e.t,line(_pmCurve(x+ox,y+oy,x+ox+Math.cos(a)*L,y+oy+Math.sin(a)*L,L*0.2,R,8),D*0.007,K)); } }
+      else add(e.t,line(_pmCurve(x,y,x+Math.cos(a)*L,y+Math.sin(a)*L,L*1.1,R,10),D*(0.006+0.008*e.v),R()<0.8?K:A.col(e.i))); }
+    run(); return; }
+
+  if(kind===1){ // MURNAU
+    const G=_kd2Phrases(A,Math.round(8+dens*4)), lead=colT(0.5), far=colT(0.08), deep=(c,k)=>_kdMix(c,isBW?[30,30,30]:[24,34,84],k), lt=(c,k)=>_kdMix(c,[246,236,206],k);
+    ctx.fillStyle=_kdCss(deep(lead,0.72)); ctx.fillRect(0,0,CW,CH);
+    // the sky, in slanted strokes of the opening
+    for(let j=0;j<5;j++){ const y=CH*(0.02+0.07*j); add(0.02*j,poly([[-CW*0.05,y],[CW*1.05,y-CH*0.03*(R()-.3)],[CW*1.05,y+CH*0.09],[-CW*0.05,y+CH*0.1]],lt(colT(0.03*j+0.01),0.35+0.1*j),{ang:-0.15})); }
+    // the mountain: as high as the piece climbs, where it climbs
+    let hi=G[0]; G.forEach(g=>{ if(g.top>hi.top) hi=g; }); const mx=CW*(0.2+0.6*hi.t), mh=CH*(0.2+0.16*A.reg(hi.top));
+    { const mc=deep(A.col(Math.floor((hi.a+hi.b)/2)),0.4); add(0.1,poly([[mx-CW*0.7,CH*0.52],[mx-CW*0.34,CH*0.5-mh*0.5],[mx-CW*0.12,CH*0.5-mh*0.86],[mx,CH*0.5-mh],[mx+CW*0.1,CH*0.5-mh*0.9],[mx+CW*0.3,CH*0.5-mh*0.45],[mx+CW*0.66,CH*0.52]],mc,{ang:1.1}));
+      add(0.13,poly([[mx-CW*0.12,CH*0.5-mh*0.86],[mx,CH*0.5-mh],[mx+CW*0.1,CH*0.5-mh*0.9],[mx+CW*0.16,CH*0.5-mh*0.55],[mx-CW*0.2,CH*0.5-mh*0.5]],_kdMix(mc,[236,230,214],0.35),{ang:1.1})); }
+    // the fields: a band for each stretch of the piece, in its colour, the near ones last
+    const nb=_kdClamp(Math.round(4+dens*3),4,7);
+    for(let j=0;j<nb;j++){ const y0=CH*(0.47+0.53*j/nb), y1=CH*(0.47+0.53*(j+1)/nb)+CH*0.03, tilt=(R()-.5)*CH*0.09, mid=(R()-.5)*CH*0.04, c=colT((j+0.5)/nb);
+      add(0.16+0.6*j/nb,poly([[-CW*0.05,y0+tilt],[CW*0.3,y0+mid],[CW*0.7,y0-mid],[CW*1.05,y0-tilt],[CW*1.05,y1],[-CW*0.05,y1]],j%2?c:lt(c,0.25),{ang:(R()-.5)*0.5})); }
+    // the road
+    add(0.3,poly([[CW*0.3,CH*1.02],[CW*0.56,CH*1.02],[CW*0.5,CH*0.72],[CW*0.56,CH*0.56],[CW*0.52,CH*0.56],[CW*0.42,CH*0.72]],lt(lead,0.72),{ang:1.4}));
+    // the village: walls and roofs crowded into one mass round a tower, no outlines — a roof takes its phrase's colour
+    { const vx=CW*(0.3+0.4*R()), vy=CH*0.52, H=G.slice(0,Math.min(G.length,9));
+      H.forEach((g,k)=>{ const c=A.col(Math.floor((g.a+g.b)/2)), w=CW*(0.16+0.1*g.v), h=w*(0.5+0.4*R()), x=vx+(k-(H.length-1)/2)*CW*0.085+(R()-.5)*CW*0.05, y=vy+(k%2)*CH*0.045+(R()-.5)*CH*0.03, sk=(R()-.5)*w*0.14, t=0.3+0.6*g.t0, rh=h*(0.45+0.3*R());
+        add(t,poly([[x-w/2,y],[x+w/2,y+sk],[x+w/2,y+h+sk],[x-w/2,y+h]],k%3===0?deep(c,0.3):lt(c,0.6),{ang:1.57}));
+        add(t+0.01,poly([[x-w*0.56,y+w*0.03],[x-w*0.3,y-rh],[x+w*0.42,y-rh+sk],[x+w*0.58,y+sk+w*0.03]],c,{ang:0.4})); });
+      add(0.45,poly([[vx-CW*0.03,vy+CH*0.02],[vx-CW*0.03,vy-CH*0.13],[vx,vy-CH*0.19],[vx+CW*0.03,vy-CH*0.13],[vx+CW*0.03,vy+CH*0.02]],lt(lead,0.7),{ang:1.57})); }
+    // the trees: dark masses between them
+    for(let k=0;k<5;k++){ const t=0.2+0.15*k, c=deep(colT(t),0.6), x=CW*(0.08+0.84*((k*0.618+0.1)%1)), y=CH*(0.48+0.14*R()); add(t,mass(x,y,D*(0.05+0.04*R()),c,{ax:0.75,ay:1.5,irr:0.35})); }
+    run(); return; }
+
+  if(kind===2){ // COMPOSITION VII
+    ctx.fillStyle=isBW?'#e4e1d8':_kdCss(_kdMix(colT(0.5),[232,222,196],0.82)); ctx.fillRect(0,0,CW,CH);
+    const cx=CW*0.44, cy=CH*0.46, ax=CW/D*0.62, ay=CH/D*0.56;
+    const big=_kd2Phrases(A,6); big.forEach((p,k)=>{ const a=k*2.4+R(), rr=D*(0.25+0.3*R()); add(p.t0*0.7,mass(cx+Math.cos(a)*rr*ax*1.2,cy+Math.sin(a)*rr*ay*1.2,D*(0.2+0.12*R()),_kdMix(A.col(Math.floor((p.a+p.b)/2)),[236,226,204],0.42),{ax:1.1,ay:1,irr:0.4,a:0.85})); });
+    const E=_kd2Events(A,Math.round(70+90*dens));
+    for(const e of E){ const a=e.t*12.57+(R()-.5)*1.4, rad=D*(0.1+0.78*Math.pow(R(),0.7)), x=cx+Math.cos(a)*rad*ax, y=cy+Math.sin(a)*rad*ay, r=D*(0.014+0.05*e.v*R()+(e.acc?0.02:0));
+      add(e.t,mass(x,y,r*(0.8+0.9*R()),A.col(e.i),{ax:0.8+0.9*R(),ay:0.7+0.6*R(),lobes:2+((R()*3)|0),irr:0.45,ang:a+1.57+(R()-.5)}));
+      if(e.acc){ const L=D*(0.12+0.2*e.v), b=a+1.57+(R()-.5)*0.8; add(e.t,line(_pmCurve(x,y,x+Math.cos(b)*L,y+Math.sin(b)*L,L*0.8,R,12),D*(0.005+0.008*e.v),K));
+        if(R()<0.35) for(let k=1;k<4;k++){ const ox=Math.cos(b+1.57)*D*0.018*k, oy=Math.sin(b+1.57)*D*0.018*k; add(e.t,line([[x+ox,y+oy],[x+ox+Math.cos(b)*L*0.3,y+oy+Math.sin(b)*L*0.3],[x+ox+Math.cos(b)*L*0.6,y+oy+Math.sin(b)*L*0.6]],D*0.005,K)); } }
+      else if(R()<0.25) add(e.t,disc(x+(R()-.5)*D*0.08,y+(R()-.5)*D*0.08,D*(0.006+0.008*R()),R()<0.5?K:W)); }
+    // the dark oval at the heart, cut by a bar — it stands from early on
+    add(0.06,mass(cx,cy,D*0.075,_kdMix(colT(0.02),K,0.78),{ax:1.25,ay:0.85,irr:0.12,lobes:2,rim:K})); add(0.08,line([[cx-D*0.13,cy+D*0.05],[cx,cy],[cx+D*0.15,cy-D*0.07]],D*0.016,K)); add(0.1,mass(cx+D*0.02,cy-D*0.005,D*0.026,colT(0.1),{irr:0.15}));
+    run(); return; }
+
+  if(kind===3){ // SUCCESSION
+    ctx.fillStyle=isBW?'#eeebe3':'#efe7d3'; ctx.fillRect(0,0,CW,CH);
+    const rows=_kdClamp(Math.round(4+cn/260),4,7), mX=CW*0.09, rowH=CH*0.86/rows, E=_kd2Events(A,Math.round(rows*(7+5*dens)));
+    for(let j=0;j<rows;j++){ const y=CH*0.07+rowH*(j+0.62), sd=(R()*1e9)|0; add(j/rows,()=>{ const r2=_pmR(sd); ctx.strokeStyle=_kdCss(K,0.9); ctx.lineWidth=Math.max(1.2,D*0.0045); ctx.lineCap='round'; ctx.beginPath(); ctx.moveTo(mX*0.7,y+(r2()-.5)*2); ctx.lineTo(CW-mX*0.7,y+(r2()-.5)*2); ctx.stroke(); }); }
+    const perRow=new Array(rows).fill(0), idx=[]; E.forEach(e=>{ const j=Math.min(rows-1,Math.floor(e.t*rows)); idx.push(perRow[j]++); });
+    E.forEach((e,ei)=>{ const j=Math.min(rows-1,Math.floor(e.t*rows)), u=(idx[ei]+0.5)/Math.max(perRow[j],5), x=mX+(CW-2*mX)*u, base=CH*0.07+rowH*(j+0.62), reg=A.reg(e.top), y=base-rowH*(0.12+0.4*reg), s=Math.min(rowH*(0.13+0.16*e.v),(CW-2*mX)/Math.max(perRow[j],5)*0.42), c=A.col(e.i), pc=((Math.round(e.top)%12)+12)%12, sign=pc%7, sd=(R()*1e9)|0, tl=(R()-.5)*0.7;
+      add(e.t,()=>{ const r2=_pmR(sd); ctx.save(); ctx.lineCap='round'; ctx.lineJoin='round';
+        // the stem that ties the sign to its line
+        ctx.strokeStyle=_kdCss(K,0.9); ctx.lineWidth=Math.max(1,D*0.003); ctx.beginPath(); ctx.moveTo(x,base); ctx.lineTo(x,y+s*0.5); ctx.stroke();
+        ctx.translate(x,y); ctx.rotate(tl); ctx.fillStyle=_kdCss(c); ctx.strokeStyle=_kdCss(K); ctx.lineWidth=Math.max(1.2,s*0.12);
+        if(sign===0){ ctx.beginPath(); ctx.arc(0,0,s*0.6,0,6.2832); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.arc(s*0.15,-s*0.1,s*0.16,0,6.2832); ctx.fillStyle=_kdCss(K); ctx.fill(); }
+        else if(sign===1){ ctx.beginPath(); ctx.arc(0,0,s*0.75,Math.PI,0); ctx.closePath(); ctx.fill(); ctx.stroke(); }
+        else if(sign===2){ ctx.beginPath(); ctx.moveTo(-s*0.7,s*0.5); ctx.lineTo(0,-s*0.8); ctx.lineTo(s*0.7,s*0.5); ctx.closePath(); ctx.fill(); ctx.stroke(); }
+        else if(sign===3){ ctx.fillRect(-s*0.9,-s*0.22,s*1.8,s*0.44); ctx.strokeRect(-s*0.9,-s*0.22,s*1.8,s*0.44); for(let k=-1;k<=1;k++){ ctx.beginPath(); ctx.moveTo(k*s*0.45,-s*0.6); ctx.lineTo(k*s*0.45,s*0.6); ctx.stroke(); } }
+        else if(sign===4){ ctx.lineWidth=Math.max(2,s*0.3); ctx.strokeStyle=_kdCss(c); ctx.beginPath(); ctx.arc(0,0,s*0.65,0.4,4.2); ctx.stroke(); ctx.lineWidth=Math.max(1.2,s*0.1); ctx.strokeStyle=_kdCss(K); ctx.beginPath(); ctx.arc(0,0,s*0.95,0.6,3.6); ctx.stroke(); }
+        else if(sign===5){ ctx.beginPath(); ctx.moveTo(-s*0.9,s*0.3); for(let k=1;k<=4;k++) ctx.lineTo(-s*0.9+k*s*0.45,k%2?-s*0.4:s*0.3); ctx.lineWidth=Math.max(2,s*0.22); ctx.strokeStyle=_kdCss(c); ctx.stroke(); ctx.beginPath(); ctx.arc(s*1.05,-s*0.5,s*0.16,0,6.2832); ctx.fillStyle=_kdCss(K); ctx.fill(); }
+        else { const q=s*0.42; for(let a=0;a<2;a++) for(let b=0;b<2;b++){ ctx.fillStyle=_kdCss((a+b)%2?K:c); ctx.fillRect(-q+a*q,-q+b*q,q,q); } ctx.strokeRect(-q,-q,2*q,2*q); }
+        ctx.restore(); }); });
+    run(); return; }
+
+  // DOMINANT CURVE
+  { const lead=colT(0.5); ctx.fillStyle=isBW?'#dcd8cc':_kdCss(_kdMix(lead,[214,198,156],0.8)); ctx.fillRect(0,0,CW,CH);
+    const sec=_kd2Phrases(A,4);
+    sec.forEach((p,k)=>{ const c=_kdMix(A.col(Math.floor((p.a+p.b)/2)),[232,222,196],0.55), x=CW*[0.3,0.72,0.26,0.7][k%4], y=CH*[0.2,0.3,0.72,0.8][k%4], w=CW*(0.5+0.2*R()), h=CH*(0.28+0.1*R()), a=(R()-.5)*0.5, cs=Math.cos(a), sn=Math.sin(a), T=(u,v)=>[x+u*cs-v*sn,y+u*sn+v*cs];
+      add(0.01*k,poly([T(-w/2,-h/2),T(w/2,-h/2),T(w/2,h/2),T(-w/2,h/2)],c,{ang:a,a:0.85})); });
+    // the curve: it grows with the piece and takes its colour bar by bar, wide where the piece is loud
+    const N=120, cx=CW*0.5, cy=CH*0.47, pt=(u)=>{ const a=2.3-u*6.4, r=D*(1.05-0.86*u); return [cx+Math.cos(a)*r*0.62*CW/D, cy+Math.sin(a)*r*0.5*CH/D]; };
+    const wd=(u)=>D*(0.05+0.07*vT(u))*(1-0.5*u), big=_kd2Phrases(A,7), cAt=(u)=>{ const f=u*(big.length-1), i=Math.min(big.length-2,Math.floor(f)), q=f-i, c0=A.col(Math.floor((big[i].a+big[i].b)/2)), c1=A.col(Math.floor((big[i+1].a+big[i+1].b)/2)), e=q<0.35?0:q>0.65?1:(q-0.35)/0.3; return _kdMix(c0,c1,e); };
+    for(let i=0;i<N;i++){ const u0=i/N, u1=(i+1.6)/N, a=pt(u0), b=pt(u1), dx=b[0]-a[0], dy=b[1]-a[1], d=Math.hypot(dx,dy)||1, nx=-dy/d, ny=dx/d, w0=wd(u0), w1=wd(u1), c=cAt(u0);
+      add(0.04+0.96*u0,()=>{ ctx.beginPath(); ctx.moveTo(a[0]+nx*w0,a[1]+ny*w0); ctx.lineTo(b[0]+nx*w1,b[1]+ny*w1); ctx.lineTo(b[0]-nx*w1,b[1]-ny*w1); ctx.lineTo(a[0]-nx*w0,a[1]-ny*w0); ctx.closePath(); ctx.fillStyle=_kdCss(c); ctx.fill();
+        ctx.strokeStyle=_kdCss(K); ctx.lineWidth=Math.max(1.5,D*0.007); ctx.lineCap='round'; ctx.beginPath(); ctx.moveTo(a[0]+nx*w0,a[1]+ny*w0); ctx.lineTo(b[0]+nx*w1,b[1]+ny*w1); ctx.stroke();
+        ctx.strokeStyle=_kdCss(W,0.85); ctx.lineWidth=Math.max(1,D*0.004); ctx.beginPath(); ctx.moveTo(a[0]-nx*w0*0.5,a[1]-ny*w0*0.5); ctx.lineTo(b[0]-nx*w1*0.5,b[1]-ny*w1*0.5); ctx.stroke(); }); }
+    // three circles above
+    [[0.17,0.1,0.075],[0.3,0.2,0.05],[0.12,0.25,0.035]].forEach((q,k)=>{ const c=colT(0.1+0.3*k); add(0.1+0.25*k,disc(CW*q[0],CH*q[1],D*q[2],_kdMix(c,K,0.75),c)); add(0.12+0.25*k,disc(CW*q[0]+D*q[2]*0.2,CH*q[1]-D*q[2]*0.15,D*q[2]*0.42,c,null)); });
+    // the steps below
+    { const sx=CW*0.62, sy=CH*0.93, sw=CW*0.07, sh=CH*0.028; for(let k=0;k<6;k++){ const c=_kdMix(colT(0.55+0.07*k),W,0.35); add(0.55+0.07*k,()=>{ ctx.fillStyle=_kdCss(c); ctx.fillRect(sx+k*sw*0.8,sy-(k+1)*sh,sw*(6-k)*0.8,sh); ctx.strokeStyle=_kdCss(K); ctx.lineWidth=Math.max(1,D*0.0035); ctx.strokeRect(sx+k*sw*0.8,sy-(k+1)*sh,sw*(6-k)*0.8,sh); }); } }
+    // small discs that ride the curve at the accents
+    const E=_kd2Events(A,Math.round(14+20*dens)); for(const e of E){ const p=pt(e.t), w=wd(e.t), s=(R()<0.5?1:-1)*(1.4+R()); const c=A.col(e.i); add(0.05+0.95*e.t,disc(p[0]+(R()-.5)*w*s*2,p[1]+(R()-.5)*w*s*2,D*(0.008+0.02*e.v),e.acc?K:c,e.acc?c:K)); }
+    run(); }
+}
+// === KDNEW END ===
 function drawKandinskyOverlay(ctx, CW, CH, chordCount, sessionSeed, mode, gc, phaseIndex, cn, chords){
   if(chordCount === 0) return;
   const ss = sessionSeed|0;
@@ -18634,9 +18759,14 @@ function drawKandinskyOverlay(ctx, CW, CH, chordCount, sessionSeed, mode, gc, ph
   // button cycles phaseIndex; _capN caps it on Free.
   // VARIANT: 0 What he heard (_kdListen, generative) · 1 Cosmic scatter · 2 Composition VIII · 3 Several Circles · 4 Circles in a Circle · 5 Yellow–Red–Blue · 6 Improvisation · 7 On White II (Composition X retired, approved). Free: 0 and 1.
   const _pn=_capN(8); const pick0=((phaseIndex|0)%_pn+_pn)%_pn;
+  if(typeof location!=='undefined'){ const m=/[?&]kn=(\d)/.exec(location.search); if(m){ _KD_MUTE=1; try{ _kdnNew(ctx,CW,CH,chordCount,ss,mode,chords,gc,+m[1]); } finally { _KD_MUTE=0; } return; } }   /*KNHOOK*/
+  _KD_MUTE=(pick0===0||pick0===2||pick0===4||pick0===7)?1:0;   // muted to oil pigment: What he heard, Composition VIII, Circles in a Circle, On White II
+  try{
   if(pick0===0){ _kdListen(ctx, CW, CH, chordCount, ss, mode, chords, gc); return; }
   const pick=pick0-1;
   if(pick>0){ _kd2Paint(pick, ctx, CW, CH, chordCount, ss, mode, chords, gc); return; }
+  } finally { _KD_MUTE=0; }
+  const pick=pick0-1;
   kandinskyPhaseA(ctx, CW, CH, eff(280), ss, mode, palette, chords);
 }
 
@@ -18816,7 +18946,7 @@ const _kdMix=(a,b,t)=>[a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t, a[2]+(b[2]-a[2])*
 const _kdCss=(c,a)=>`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a==null?1:a})`;
 const _KD_Y=[236,196,36], _KD_R=[204,52,42], _KD_B=[38,74,160], _KD_K=[26,24,28], _KD_W=[244,240,230];
 // a chord colour pushed to Kandinsky's flat poster chroma
-function _kdPure(rgb,isBW){ if(isBW){ const l=rgb[0]*0.299+rgb[1]*0.587+rgb[2]*0.114; return [l,l,l]; } const g=(rgb[0]+rgb[1]+rgb[2])/3; const c=rgb.map(v=>_kdClamp(g+(v-g)*1.6,0,255)); const m=Math.max(c[0],c[1],c[2])||1; const k=Math.min(1.3,225/m); return c.map(v=>_kdClamp(v*k,0,255)); }
+function _kdPure(rgb,isBW){ if(isBW){ const l=rgb[0]*0.299+rgb[1]*0.587+rgb[2]*0.114; return [l,l,l]; } if(_KD_MUTE) return _bhxPigment(rgb,0.4,0.74,0.26,0.58,0.05,0.3,null); const g=(rgb[0]+rgb[1]+rgb[2])/3; const c=rgb.map(v=>_kdClamp(g+(v-g)*1.6,0,255)); const m=Math.max(c[0],c[1],c[2])||1; const k=Math.min(1.3,225/m); return c.map(v=>_kdClamp(v*k,0,255)); }
 function _kdSetup(chords,gc,mode){ const isBW=mode==='bw'; const cn=chords?chords.length:1; const ch=(typeof computeSongCharacter==='function'&&chords)?computeSongCharacter(chords):null;
   const col=(t)=>_kdPure(_picChord(chords,_kdClamp(Math.floor(t*cn),0,cn-1),gc,isBW).rgb,isBW);
   return {cn,isBW,energy:ch?ch.energy:0.5,density:ch?ch.density:0.4,register:ch?ch.register:0.5,col,K:isBW?[20,20,20]:_KD_K,W:_KD_W,Y:isBW?[220,220,220]:_KD_Y,Rd:isBW?[90,90,90]:_KD_R,Bl:isBW?[60,60,60]:_KD_B}; }
