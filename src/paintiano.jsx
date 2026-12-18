@@ -8700,7 +8700,56 @@ function vasarelyPhaseTunnel(ctx,CW,CH,chords,lim,gc,ss,mode){
   if(played>=cn){ ctx.strokeStyle=_vsCss(mix(hue[T-1],[255,252,244],0.9)); ctx.lineWidth=lw*1.8; ctx.strokeRect(e[0],e[1],e[2]-e[0],e[3]-e[1]); }   // a sharp edge of light
 }
 
+/*VSNBEGIN*/
+// ═══════════════════════════════════════════════════════════════════════════
+// VASARELY, the Paintiano set (18 Dec 2026, the quality round): 0 Tridim (the great cubes of the Gestalt years, each face
+// in bands from light to dark, some cubes turned inside out) · 1 Vega-Nor (circles in squares, the grid swelling and
+// sinking where the piece is loud) · 2 Riu-Kiu (great lozenges ruled with stripes, turning with the
+// melody). Flat matte paint, the piece's own tones.
+// ═══════════════════════════════════════════════════════════════════════════
+function _vsnNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,kind){
+  if(!lim||!chords||!chords.length) return;
+  const ss=sessionSeed|0, isBW=mode==='bw', cn=chords.length, N=Math.max(1,Math.min(cn,lim)), reveal=N/cn, D=Math.min(CW,CH), R=_mtR(95000+kind*41,ss), sm=(x)=>x<=0?0:x>=1?1:x*x*(3-2*x);
+  const A=_kd2Analyze(chords,gc,mode), X=_hear(chords,A);
+  const pg=(c,l,s)=>{ if(isBW){ const v=255*l; return [v,v,v]; } return _bhxPigment(c,s*0.6,s,l,l,0.04,0.3,l); };
+  const col=(i)=>_picChord(chords,Math.max(0,Math.min(cn-1,i|0)),gc,isBW).rgb;
+  const top=[...Array(12).keys()].sort((a,b)=>A.pcW[b]-A.pcW[a]).slice(0,5), hueOf=(pc)=>_lcHsv(A.pcCol(pc,60))[0], hd=(a,b)=>{ const d=Math.abs(a-b)%360; return Math.min(d,360-d); };
+  let farPc=top[1]==null?A.tonic:top[1]; { let best=-1; for(const q of top){ const d=hd(hueOf(q),hueOf(A.tonic)); if(d>best){ best=d; farPc=q; } } }
+  const home=A.pcCol(A.tonic,60), far=A.pcCol(farPc,60);
+  const poly=(P,c)=>{ ctx.fillStyle=_pmCss(c); ctx.beginPath(); P.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])); ctx.closePath(); ctx.fill(); ctx.strokeStyle=_pmCss(c); ctx.lineWidth=0.7; ctx.stroke(); };
+  if(kind===0){
+    const DARK=pg(far,0.13,0.5); ctx.fillStyle=_pmCss(DARK); ctx.fillRect(0,0,CW,CH);
+    const nx=X.pace>0.6?3:2, r=CW/(nx*1.7320508), nRow=Math.ceil(CH/(1.5*r))+2, cubes=[]; for(let row=-1;row<nRow;row++) for(let c=-1;c<=nx;c++){ const x=(c+0.5+(row&1?0.5:0))*1.7320508*r, y=row*1.5*r+r*0.5; if(x<-r||x>CW+r||y<-r||y>CH+r) continue; cubes.push([x,y]); }
+    const n=cubes.length, m=Math.round(4+5*X.pace);
+    cubes.forEach((q,k)=>{ const t0=k/n, t1=(k+1)/n; if(reveal<t0) return; const kk=Math.min(1,(reveal-t0)/(t1-t0)); const inv=((k*7+Math.floor(R()*3))%3===0)?Math.PI:0, v=(a)=>[q[0]+Math.cos(a*Math.PI/180+inv)*r, q[1]+Math.sin(a*Math.PI/180+inv)*r];
+      const F=[[v(210),v(-30),0.7],[v(-30),v(90),0.3],[v(90),v(210),0.48]];
+      F.forEach((f,fi)=>{ const e1=[f[0][0]-q[0],f[0][1]-q[1]], e2=[f[1][0]-q[0],f[1][1]-q[1]]; for(let b=0;b<m;b++){ const tt=(fi*m+b)/(3*m); if(tt>kk) break; const u0=b/m, u1=(b+1)/m, ci=Math.floor((t0+(t1-t0)*(fi===0?0.85:0.3))*cn), l=Math.max(0.14,Math.min(0.86,f[2]+(0.5-u0)*0.34)), c=pg(col(ci),l,0.62);
+          poly([[q[0]+e2[0]*u0,q[1]+e2[1]*u0],[q[0]+e1[0]+e2[0]*u0,q[1]+e1[1]+e2[1]*u0],[q[0]+e1[0]+e2[0]*u1,q[1]+e1[1]+e2[1]*u1],[q[0]+e2[0]*u1,q[1]+e2[1]*u1]],c); } }); });
+  }
+  else if(kind===1){
+    const nC=Math.round(9+5*X.pace), cell=CW/nC, nR=Math.ceil(CH/cell), tot=nC*nR, G=_kd2Phrases(A,6).slice().sort((a,b)=>(b.vmax||0)-(a.vmax||0)), nb=Math.max(1,Math.min(3,Math.round(1+2*X.loud)));
+    const B=[]; for(let i=0;i<nb&&i<G.length;i++){ const p=G[i]; B.push({x:CW*(0.25+0.5*R()), y:CH*(0.12+0.76*p.t), r:D*(0.3+0.2*(p.vmax||0.6))*(i?0.75:1), out:(i%2===0)===X.major}); }
+    const warp=(x,y)=>{ let ox=0, oy=0; for(const b of B){ const dx=x-b.x, dy=y-b.y, d=Math.hypot(dx,dy); if(d<b.r&&d>0.01){ const u=d/b.r, w=b.out?Math.pow(u,0.55):Math.pow(u,1.7), k=(w-u)*(1-u*u*u)/u; ox+=dx*k; oy+=dy*k; } } return [x+ox,y+oy]; };
+    const lift=(x,y)=>{ let s=0; for(const b of B){ const d=Math.hypot(x-b.x,y-b.y); if(d<b.r) s+=(b.out?1:-1)*(1-d/b.r); } return s; };
+    ctx.fillStyle=_pmCss(pg(far,0.14,0.5)); ctx.fillRect(0,0,CW,CH);
+    for(let rr=0;rr<nR;rr++) for(let c=0;c<nC;c++){ const t=(rr*nC+c)/tot; if(t>reveal) continue; const i=Math.floor(t*cn), x0=c*cell, y0=rr*cell, lf=lift(x0+cell/2,y0+cell/2), bg=pg(col(i),Math.max(0.16,Math.min(0.5,0.3+0.14*lf)),0.66), fg=pg(col(i+Math.max(1,Math.round(cn/tot/2))),Math.max(0.46,Math.min(0.84,0.66+0.14*lf)),0.6);
+      const Q=[]; for(let s=0;s<=4;s++) Q.push(warp(x0+cell*s/4,y0)); for(let s=1;s<=4;s++) Q.push(warp(x0+cell,y0+cell*s/4)); for(let s=3;s>=0;s--) Q.push(warp(x0+cell*s/4,y0+cell)); for(let s=3;s>=1;s--) Q.push(warp(x0,y0+cell*s/4)); poly(Q,bg);
+      const e=A.ev[i], rad=cell*(0.26+0.14*(e?e.v:0.4)), P=[]; for(let s=0;s<20;s++){ const a=s/20*6.2832; P.push(warp(x0+cell/2+Math.cos(a)*rad,y0+cell/2+Math.sin(a)*rad)); } poly(P,fg); }
+  }
+  else {
+    // Riu-Kiu: a lattice of great lozenges, each ruled with stripes along one of its two sides; a lozenge a stretch of the piece,
+    // its two tones the deep and the light of that stretch; which way it is ruled follows the melody (rising or falling)
+    const nx=X.pace>0.6?3:2, w=CW/nx, h=w*(1.25+0.5*X.leaps), nR=Math.ceil(CH/(h/2))+2, cells=[]; for(let row=-1;row<nR;row++) for(let c=-1;c<=nx;c++){ const x=(c+0.5+(row&1?0.5:0))*w, y=row*h/2; if(x<-w/2||x>CW+w/2||y<-h/2||y>CH+h/2) continue; cells.push([x,y]); }
+    const n=cells.length, m=Math.round(5+6*X.pace); ctx.fillStyle=_pmCss(pg(far,0.14,0.5)); ctx.fillRect(0,0,CW,CH);
+    cells.forEach((q,k)=>{ const t0=k/n, t1=(k+1)/n; if(reveal<t0) return; const kk=Math.min(1,(reveal-t0)/(t1-t0)), i0=Math.floor(t0*cn), i1=Math.floor(t1*cn), e0=A.ev[i0], e1=A.ev[Math.min(cn-1,i1)], up=(e1&&e0)?e1.top>=e0.top:(k%2===0);
+      const T=[q[0],q[1]-h/2], Rr=[q[0]+w/2,q[1]], Bm=[q[0],q[1]+h/2], L=[q[0]-w/2,q[1]], O=up?L:T, E1=up?[T[0]-L[0],T[1]-L[1]]:[Rr[0]-T[0],Rr[1]-T[1]], E2=up?[Bm[0]-L[0],Bm[1]-L[1]]:[L[0]-T[0],L[1]-T[1]];
+      const deep=pg(col(i0+Math.floor((i1-i0)*0.3)),0.3,0.66), light=pg(col(i0+Math.floor((i1-i0)*0.8)),0.7,0.56);
+      for(let b=0;b<m;b++){ if(b/m>kk) break; const u0=b/m, u1=(b+1)/m; poly([[O[0]+E2[0]*u0,O[1]+E2[1]*u0],[O[0]+E1[0]+E2[0]*u0,O[1]+E1[1]+E2[1]*u0],[O[0]+E1[0]+E2[0]*u1,O[1]+E1[1]+E2[1]*u1],[O[0]+E2[0]*u1,O[1]+E2[1]*u1]],b%2?light:deep); } });
+  }
+  _pmFinish(ctx,CW,CH,'canvas',ss);
+}
 function drawBulgeOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
+  /*VSNHOOK*/ { let _q=null; try{ _q=new URLSearchParams(location.search); }catch(_){} if(_q&&_q.get('vn')!=null){ _vsnNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,+_q.get('vn')); return; } if(_q&&_q.get('vm')&&!drawBulgeOverlay._in){ drawBulgeOverlay._in=1; try{ const gm=(m,v)=>{ const c=gc(m,v); return mode==='bw'?c:_bhxPigment(c,0.3,0.68,0.28,0.76,0.04,0.3); }; drawBulgeOverlay(ctx,CW,CH,chords,lim,gm,sessionSeed,mode,phaseIndex); } finally { drawBulgeOverlay._in=0; } _pmFinish(ctx,CW,CH,'canvas',sessionSeed|0); return; } }
   if(!lim || !chords || !chords.length) return;
   const ss = sessionSeed | 0;
   const cn = chords.length;
