@@ -13177,13 +13177,13 @@ function _kmListen(ctx,CW,CH,chords,lim,gc,sessionSeed,mode){
   const r0=_seedRnd(98,ss,0,29); r0(); const rr=(k)=>{ const f=_seedRnd(k,ss,0,0); f(); return f; };
   const ground = (!major && pace<0.62) ? 'bronze' : (regular>0.72 && loud<0.6 && pace<0.7) ? 'cream' : 'gold';
   try{ globalThis.__KM_LISTEN={ground,pace,loud,regular,leaps,poly,energy,reg,tens,trend,major,dens}; }catch(_){}
-  const ops=[]; const push=(t,f)=>ops.push([t,f]);
+  const ops=[]; const push=(t,f)=>ops.push([t,f]); const leaf=[];
   // ── the gold leaf: small squares, each its own tone, seams between; laid in the piece's time, left to right
   { const base = ground==='bronze' ? (isBW?[64,60,54]:[94,70,30]) : ground==='cream' ? (isBW?[222,218,208]:[236,220,176]) : (isBW?[150,146,136]:[190,146,52]);
     ctx.fillStyle=_kmCss(_kmMix(base,BLK,0.25)); ctx.fillRect(0,0,CW,CH);
     const nx=Math.round(CW/(D*0.052)), ny=Math.round(CH/(D*0.052)); const sw=CW/nx, sh=CH/ny;
     for(let i=0;i<nx;i++) for(let j=0;j<ny;j++){ const r=rr(50000+i*131+j); const t=(i+0.5)/nx; const k=r(); const tone=_kmMix(_kmMix(base,isBW?[210,206,196]:(ground==='bronze'?[150,112,46]:ground==='cream'?[250,242,214]:[236,196,92]),k*0.8), isBW?[90,86,80]:(ground==='cream'?[214,190,130]:[120,84,24]), r()*0.35);
-      push(t*0.9,()=>{ ctx.fillStyle=_kmCss(tone); ctx.fillRect(i*sw+0.6,j*sh+0.6,sw-0.6,sh-0.6); if(r()<0.18){ ctx.fillStyle=_kmCss(WHT,0.08+0.1*r()); ctx.fillRect(i*sw+sw*0.2,j*sh+sh*0.2,sw*0.6,sh*0.6); } }); }
+      leaf.push([i*sw,(i+1)*sw,t*0.9,()=>{ ctx.fillStyle=_kmCss(tone); ctx.fillRect(i*sw+0.6,j*sh+0.6,sw-0.6,sh-0.6); if(r()<0.18){ ctx.fillStyle=_kmCss(WHT,0.08+0.1*r()); ctx.fillRect(i*sw+sw*0.2,j*sh+sh*0.2,sw*0.6,sh*0.6); } }]); }
     push(0.001,()=>{}); }
   // ── the passages and their ornament
   const nB=Math.max(4,Math.min(Math.round(7+6*dens),Math.round(A.phrases.length/2.4))); const G=_kd2Phrases(A,nB);
@@ -13197,7 +13197,11 @@ function _kmListen(ctx,CW,CH,chords,lim,gc,sessionSeed,mode){
     for(let k=0;k<=nP;k++){ const u=k/nP; const a0=Math.floor(q.a+(q.b-q.a)*Math.max(0,u-0.06)), b0=Math.ceil(q.a+(q.b-q.a)*Math.min(1,u+0.06)); let sum=0,m=0; for(let j=a0;j<=b0 && j<cn;j++){ const e=A.ev[j]; if(e){ sum+=A.reg(e.top); m++; } } rgs.push(m?sum/m:0.5); }
     for(let pass=0;pass<3;pass++) for(let k=1;k<nP;k++) rgs[k]=(rgs[k-1]+rgs[k]*2+rgs[k+1])/4;   // the melody's line, smoothed to a gentle sway
     const amp=CW*(0.16+0.1*leaps)/Math.max(1,bands.length/5); for(let k=0;k<=nP;k++){ const u=k/nP; const sway=(rgs[k]-0.5)*2*amp; P.push([cx+sway*(0.6+0.4*Math.sin(u*3.14159)), CH*(-0.03+1.06*u)]); }
-    const w=Math.max(_KM_MUTE?CW*0.3/bands.length:0, Math.min(CW*0.46/bands.length, D*(0.05+0.1*q.v))*(0.85+0.3*r())); const dark = b.kind==='loz' || (r()<0.25 && ground!=='bronze'); return {b,q,P,w,dark,i}; });
+    const w=Math.max(0, Math.min(CW*0.46/bands.length, D*(0.05+0.1*q.v))*(0.85+0.3*r())); const dark = b.kind==='loz' || (r()<0.25 && ground!=='bronze'); return {b,q,P,w,dark,i}; });
+  // the leaf is laid before the ribbon that lies on it: a column of leaf laid after its ribbon had begun painted the ribbon over
+  // (Silent Night lost its left third, Dec 2026)
+  { const ext=ribbons.map(R=>{ let a=1e9,b=-1e9; for(const q of R.P){ if(q[0]<a) a=q[0]; if(q[0]>b) b=q[0]; } return [a-R.w*1.1,b+R.w*1.1,R.q.t0]; });
+    leaf.forEach(([x0,x1,t,f])=>{ let tm=t; for(const e of ext) if(x1>e[0] && x0<e[1]) tm=Math.min(tm,e[2]*0.9-1e-4); ops.push([tm,f]); }); }
   const ribbonPath=(R,wk)=>{ const P=R.P, w=R.w*(wk||1); const L=[],Rr=[]; for(let i=0;i<P.length;i++){ const p0=P[Math.max(0,i-1)], p1=P[Math.min(P.length-1,i+1)]; let dx=p1[0]-p0[0], dy=p1[1]-p0[1]; const dl=Math.hypot(dx,dy)||1; dx/=dl; dy/=dl; const ww=w*(0.75+0.25*Math.sin(i/P.length*3.14159)); L.push([P[i][0]-dy*ww,P[i][1]+dx*ww]); Rr.push([P[i][0]+dy*ww,P[i][1]-dx*ww]); }
     ctx.beginPath(); const smooth=(Q,rev)=>{ const S=rev?Q.slice().reverse():Q; for(let i=0;i<S.length-1;i++){ const p0=S[i-1]||S[i], p1=S[i], p2=S[i+1], p3=S[i+2]||p2; if(i===0 && !rev) ctx.moveTo(p1[0],p1[1]); else if(i===0) ctx.lineTo(p1[0],p1[1]); ctx.bezierCurveTo(p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6,p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6,p2[0],p2[1]); } };
     smooth(L,false); smooth(Rr,true); ctx.closePath(); };
