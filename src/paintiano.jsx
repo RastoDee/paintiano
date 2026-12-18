@@ -37025,8 +37025,8 @@ html body .pf-app-root .pf-sx-d.on>i{border-color:transparent!important;box-shad
 .pf-st-tabs2 button:not(.on):active{opacity:.55}
 .pf-st-tabs2 button:disabled{opacity:.4;pointer-events:none}
 .pf-st-tabs2 button.pf-fy-tg{pointer-events:auto}.pf-st-tabs2 button.pf-fy-tg.dim{opacity:.4}.pf-st-tabs2 button.pf-fy-tg.on:active{opacity:.55}
-.pf-st-tabs2.fy{position:absolute;left:50%;top:calc(50% + 16px);transform:translateX(-50%)}
-.pf-st-tabs2.fy.low{top:calc(50% + 22px)}
+.pf-st-tabs2.fy,.pf-st-tabs2.fy.low{position:fixed;left:50%;top:calc(env(safe-area-inset-top, 0px) + 14px);transform:translateX(-50%)}   /* For You's tabs stand exactly where Home's and the Studio's do (his word, 18 Dec 2026: one height in every state) */
+*:has(>.pf-st-tabs2.fy)>.pf-st-daily{position:fixed;top:calc(env(safe-area-inset-top, 0px) + 74px)}   /* the free painter-of-the-day chip goes under the tabs (its centre; it keeps its own translate) */
 .pf-st-tabs2 button:not(.on):not(:disabled){color:rgba(255,255,255,.86)}
 .pf-st-tabs2 button.lit{color:#fff;animation:pfStTabLit 1.6s ease-in-out 3}
 .pf-st-tabs2-w>button{transition:opacity .15s,color .45s ease,text-shadow .45s ease}
