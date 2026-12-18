@@ -18604,7 +18604,7 @@ function drawThomasOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phas
 // _kdnNew: 0 Improvisation in oil (replaces the sprayed one) · 1 Murnau (1909): a landscape built of colour patches ·
 // 2 Composition VII (1913): the dense whirl round a dark oval · 3 Succession (1935): signs in rows like written music ·
 // 4 Dominant Curve (1936): one great curve in the piece's colours, circles above, steps below.
-let _KD_MUTE=0;
+let _KD_MUTE=0, _KD_IMP2=0;
 function _kdnNew(ctx,CW,CH,cc,ss,mode,chords,gc,kind){
   const A=_kd2Analyze(chords,gc,mode), D=Math.min(CW,CH), reveal=_kdClamp(cc/A.cn,0,1), isBW=A.isBW, R=_pmR((ss^(0x6b00+kind*977))>>>0); R();
   const dens=A.ch?A.ch.density:0.4, K=isBW?[24,24,24]:[28,24,30], W=[244,238,224], cn=A.cn;
@@ -18760,7 +18760,8 @@ function drawKandinskyOverlay(ctx, CW, CH, chordCount, sessionSeed, mode, gc, ph
   // VARIANT: 0 What he heard (_kdListen, generative) · 1 Cosmic scatter · 2 Composition VIII · 3 Several Circles · 4 Circles in a Circle · 5 Yellow–Red–Blue · 6 Improvisation · 7 On White II (Composition X retired, approved). Free: 0 and 1.
   const _pn=_capN(8); const pick0=((phaseIndex|0)%_pn+_pn)%_pn;
   if(typeof location!=='undefined'){ const m=/[?&]kn=(\d)/.exec(location.search); if(m){ _KD_MUTE=1; try{ _kdnNew(ctx,CW,CH,chordCount,ss,mode,chords,gc,+m[1]); } finally { _KD_MUTE=0; } return; } }   /*KNHOOK*/
-  _KD_MUTE=(pick0===0||pick0===2||pick0===4||pick0===7)?1:0;   // muted to oil pigment: What he heard, Composition VIII, Circles in a Circle, On White II
+  _KD_IMP2=(typeof location!=='undefined'&&/[?&]ki=1/.test(location.search))?1:0;   /*KNHOOK*/
+  _KD_MUTE=(pick0===0||pick0===2||pick0===4||pick0===7||(_KD_IMP2&&pick0===6))?1:0;   // muted to oil pigment: What he heard, Composition VIII, Circles in a Circle, On White II
   try{
   if(pick0===0){ _kdListen(ctx, CW, CH, chordCount, ss, mode, chords, gc); return; }
   const pick=pick0-1;
@@ -19031,7 +19032,9 @@ function _kd2DrawForm(ctx,f,D,rnd){
     case 'wash': { // Improvisation: a soft colour mass, elliptical, breathing at the edge
       ctx.save(); ctx.translate(f.x,f.y); ctx.rotate(f.ang||0); ctx.scale(f.sx||1,f.sy||1);
       const g=ctx.createRadialGradient(0,0,0,0,0,f.r); g.addColorStop(0,_kdCss(f.col,f.a==null?0.7:f.a)); g.addColorStop(0.55,_kdCss(f.col,(f.a==null?0.7:f.a)*0.75)); g.addColorStop(1,_kdCss(f.col,0));
-      ctx.fillStyle=g; ctx.beginPath(); const N=28; for(let i=0;i<=N;i++){ const th=i/N*6.2832, rr=f.r*(1+0.12*Math.sin(3*th+(f.ph||0))+0.07*Math.sin(5*th)); i?ctx.lineTo(Math.cos(th)*rr,Math.sin(th)*rr):ctx.moveTo(Math.cos(th)*rr,Math.sin(th)*rr); } ctx.closePath(); ctx.fill(); ctx.restore(); break; }
+      ctx.fillStyle=g; ctx.beginPath(); const N=28; for(let i=0;i<=N;i++){ const th=i/N*6.2832, rr=f.r*(1+0.12*Math.sin(3*th+(f.ph||0))+0.07*Math.sin(5*th)); i?ctx.lineTo(Math.cos(th)*rr,Math.sin(th)*rr):ctx.moveTo(Math.cos(th)*rr,Math.sin(th)*rr); } ctx.closePath(); ctx.fill();
+      if(f.br){ ctx.lineCap='round'; const nb=Math.round(10+f.r/D*90), ang=f.ph||0; for(let i=0;i<nb;i++){ const q=Math.sqrt(rnd())*0.82, th=rnd()*6.2832, bx=Math.cos(th)*q*f.r, by=Math.sin(th)*q*f.r, L=f.r*(0.25+0.5*rnd()), t=ang+(rnd()-.5)*0.6, al=(f.a==null?0.7:f.a)*(1-q)*(0.35+0.4*rnd()); ctx.strokeStyle=_kdCss(rnd()<0.5?_kdMix(f.col,[252,246,230],0.2+0.25*rnd()):_kdMix(f.col,[30,20,36],0.12+0.2*rnd()),al); ctx.lineWidth=Math.max(1,f.r*(0.05+0.09*rnd())); ctx.beginPath(); ctx.moveTo(bx,by); ctx.lineTo(bx+Math.cos(t)*L,by+Math.sin(t)*L); ctx.stroke(); } }
+      ctx.restore(); break; }
     case 'stroke': { // a brush line through points, width per point (velocity)
       const P=f.pts; if(!P||P.length<2) break; ctx.strokeStyle=_kdCss(f.col,f.a==null?0.95:f.a);
       for(let i=0;i<P.length-1;i++){ const a=P[i],b=P[i+1]; ctx.lineWidth=Math.max(0.8,(a.w+b.w)/2); ctx.beginPath(); if(i===0) ctx.moveTo(a.x,a.y); else { const p=P[i-1]; ctx.moveTo((p.x+a.x)/2,(p.y+a.y)/2); } const nx=(i+2<P.length)?(b.x+P[i+2].x)/2:b.x, ny=(i+2<P.length)?(b.y+P[i+2].y)/2:b.y; ctx.quadraticCurveTo(a.x,a.y,(a.x+b.x)/2,(a.y+b.y)/2); ctx.quadraticCurveTo(b.x,b.y,nx,ny); ctx.stroke(); }
@@ -19166,10 +19169,10 @@ function kd2_improv(ctx,CW,CH,cc,ss,mode,chords,gc){
   const A=_kd2Analyze(chords,gc,mode), S=_kdSetup(chords,gc,mode), D=Math.min(CW,CH), reveal=_kdClamp(cc/A.cn,0,1);
   ctx.fillStyle=A.isBW?'#f0ede6':'#f3eee1'; ctx.fillRect(0,0,CW,CH);
   const r=_kdR(66000,ss); r(); const list=[]; let id=0; const push=f=>{ f.id=id++; list.push(f); };
-  const px=t=>CW*(0.1+0.8*t), py=(reg)=>CH*(0.84-0.68*reg);
+  const _i2=_KD_IMP2, px=t=>CW*(0.1+0.8*t), py=(reg)=>_i2?CH*(0.93-0.86*reg):CH*(0.84-0.68*reg);
   const P4=_kd2Phrases(A,Math.round((10+A.ch.density*6)*_dW(A.ch.density)));
   P4.forEach((p,k)=>{ const c=_kdMix(_kdMix(A.col(Math.floor((p.a+p.b)/2)),A.pcCol(p.pc,Math.round(p.top)),0.4),S.W,0.18);   /* the wash: its passage's own colour, held in the key */ const x=px(p.t)+(r()-.5)*CW*0.18, y=py(A.reg((p.top+p.bass)/2))+(r()-.5)*CH*0.14;
-    push({kind:'wash',t:p.t0,x,y,r:D*(0.1+Math.min(1,p.n/16)*0.12+p.v*0.08),sx:0.8+r()*0.7,sy:0.7+r()*0.6,ang:r()*3.14,ph:r()*6.28,col:c,a:0.5+p.v*0.3});
+    push({kind:'wash',t:p.t0,x,y,r:D*(0.1+Math.min(1,p.n/16)*0.12+p.v*0.08),sx:0.8+r()*0.7,sy:0.7+r()*0.6,ang:r()*3.14,ph:r()*6.28,col:c,a:0.5+p.v*0.3,br:_i2});
     if(p.vmax>0.7) push({kind:'wash',t:p.t,x:x+(r()-.5)*D*0.2,y:y+(r()-.5)*D*0.2,r:D*(0.05+p.v*0.06),sx:1,sy:1,ph:r()*6.28,col:_kdMix(A.pcCol(p.pc2,Math.round(p.top)),S.W,0.1),a:0.75}); });
   const mel=_kd2Phrases(A,Math.round(36*_dW(A.ch.density))); let seg=[];
   const flush=(t)=>{ if(seg.length>=3) push({kind:'stroke',t,pts:seg,col:S.K,a:0.9}); seg=[]; };
@@ -19178,7 +19181,7 @@ function kd2_improv(ctx,CW,CH,cc,ss,mode,chords,gc){
   // a dense piece: his glowing circles among the washes (Several Circles), a passage's colour each — not a dust of dots
   { const Ec=_kd2Events(A,Math.round(2+22*A.ch.density)); for(const e of Ec){ if(e.acc) continue; push({kind:'disc',t:e.t,x:px(e.t)+(r()-.5)*D*0.14,y:py(A.reg(e.top))+(r()-.5)*D*0.14,r:D*(0.02+e.v*0.03),col:A.col(e.i),glow:1.6,a:0.82}); } }
   for(const e of acc){ if(!e.acc) continue; const x=px(e.t), y=py(A.reg(e.top)); const a0=r()*6.28; push({kind:'arc',t:e.t,x:x+(r()-.5)*D*0.08,y:y+(r()-.5)*D*0.08,r:D*(0.02+e.v*0.03),a0,a1:a0+1.5+r()*1.8,w:D*(0.004+e.v*0.006),col:r()<0.75?S.K:A.col(e.i)}); if(r()<0.5) push({kind:'circle',t:e.t,x:x+(r()-.5)*D*0.12,y:y+(r()-.5)*D*0.12,r:D*(0.006+e.v*0.01),col:A.col(e.i)}); }
-  _kd2Draw(ctx,list,reveal,D,ss); _setCurE(0.5);
+  _kd2Draw(ctx,list,reveal,D,ss); if(_i2) _pmFinish(ctx,CW,CH,'canvas',ss); _setCurE(0.5);
 }
 // ── 6 · On White II (1923) — white; the transverse black bar; the forms sharp and
 //        rectilinear along it, the bass on one diagonal, the treble on the other.
