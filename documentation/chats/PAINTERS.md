@@ -270,3 +270,12 @@ Changed only where a gene was weak (audit of 55 pairs):
 - Kusama: the infinity net as a sunflower body (`infinity` v8), not dots scattered like wallpaper.
 - Kusama's hand: on a night ground the glow (slow piece) or glowing dots (lively piece); on a light ground her dots. He likes the neon glow on the night.
 - **One gene per piece, never two at once** (21:53: "buď jeden alebo druhý, ale použiť"): a painter with two strong ways paints one of them, the piece decides which, so each is used. Miró: thin line, or in a loud dense piece the heavy black of the late canvases. Pollock: coloured skeins, or in a minor piece the black pourings of 1951.
+
+## Kandinsky: ten pictures (18 Dec 2026)
+
+- Order: 0 What he heard · 1 Cosmic scatter · 2 Composition VIII · 3 Several Circles · 4 Circles in a Circle · 5 Yellow–Red–Blue · 6 Improvisation · 7 On White II — the eight he had, in their slots — · 8 Murnau (1909, new) · 9 Dominant Curve (1936, new). Both new ones are `_kdnNew`.
+- Slot 1, the Cosmic scatter, must stay in slot 1: For You opens with the Mosaic, then Kandinsky's slot 1, then the Signature (`feedStepsRef` in `05-main.jsx`). The owner reminded us of this when it was about to be retired.
+- Colours: `_KD_MUTE` turns the piece's colours into oil pigment (strong, never neon) for every picture except the Cosmic scatter, Several Circles and Yellow–Red–Blue, which stay as they were.
+- The Improvisation stays soft (his choice over a hard-edged rework): it got the trace of a brush inside its masses, the canvas, and room to use the whole height.
+- Murnau: the village round a tower under the mountain is his; the fields take the piece's colours stretch by stretch and the mountain is as high as the piece climbs. Dominant Curve: the curve, the circles above and the steps below are his; the curve takes the piece's colours as it goes and is wide where the piece is loud.
+- Tried and not taken: a hard-edged Improvisation, Composition VII, Succession (signs on stems read as childish). Thirty (1937) was not built: it is black and white and would be the same for every piece.

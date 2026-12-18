@@ -16003,6 +16003,79 @@ function drawThomasOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phas
   _setCurE(0.5);
 }
 
+// === KDNEW BEGIN ===
+// KANDINSKY, THE QUALITY ROUND (18 Dec 2026). While _KD_MUTE is on, _kdPure gives the piece's colours as oil pigment
+// (strong, never neon) — on for the pictures the owner asked to mute and for the new ones, off for Several Circles and
+// Yellow–Red–Blue, which he left as they are.
+// _kdnNew: 1 Murnau (1909): a landscape built of colour patches, a village round a tower under the mountain ·
+// 4 Dominant Curve (1936): one great curve in the piece's colours, circles above, steps below.
+// (Tried and not taken, 18 Dec 2026: an Improvisation with hard-edged masses, Composition VII, Succession.)
+let _KD_MUTE=0;
+function _kdnNew(ctx,CW,CH,cc,ss,mode,chords,gc,kind){
+  const A=_kd2Analyze(chords,gc,mode), D=Math.min(CW,CH), reveal=_kdClamp(cc/A.cn,0,1), isBW=A.isBW, R=_pmR((ss^(0x6b00+kind*977))>>>0); R();
+  const dens=A.ch?A.ch.density:0.4, K=isBW?[24,24,24]:[28,24,30], W=[244,238,224], cn=A.cn;
+  const items=[]; const add=(t,fn)=>items.push({t,fn,id:items.length});
+  const run=()=>{ items.sort((a,b)=>(a.t-b.t)||(a.id-b.id)); for(const it of items){ if(it.t>reveal) break; it.fn(); } _pmFinish(ctx,CW,CH,'canvas',ss); _setCurE(0.5); };
+  const colT=(t)=>A.col(_kdClamp(Math.floor(t*cn),0,cn-1));
+  const vT=(t)=>{ const i=_kdClamp(Math.floor(t*cn),0,cn-1); for(let k=0;k<8;k++){ const e=A.ev[i+k]||A.ev[i-k]; if(e) return _kdClamp((e.v||0.5),0,1); } return 0.5; };
+  // a patch of oil paint: a closed shape, then the brush inside it, lighter and darker hairs along one direction
+  const paint=(path,x,y,rx,ry,c,o)=>{ o=o||{}; const sd=(R()*1e9)|0, ang=o.ang==null?R()*3.14:o.ang, a=o.a==null?0.94:o.a;
+    return ()=>{ const r2=_pmR(sd), r=Math.max(rx,ry); path(); ctx.fillStyle=_kdCss(c,a); ctx.fill(); ctx.save(); ctx.clip(); ctx.lineCap='round'; const n=Math.round(5+Math.sqrt(rx*ry)/D*70);
+      for(let i=0;i<n;i++){ const px=x+(r2()-.5)*2.3*rx, py=y+(r2()-.5)*2.3*ry, L=r*(0.4+0.9*r2()), t=ang+(r2()-.5)*0.5; ctx.strokeStyle=_kdCss(r2()<0.55?_kdMix(c,[250,242,224],0.12+0.2*r2()):_kdMix(c,[20,14,22],0.1+0.2*r2()),0.3+0.3*r2()); ctx.lineWidth=Math.max(1,Math.min(rx,ry)*(0.08+0.16*r2())); ctx.beginPath(); ctx.moveTo(px,py); ctx.lineTo(px+Math.cos(t)*L,py+Math.sin(t)*L); ctx.stroke(); }
+      ctx.restore(); if(o.rim){ path(); ctx.strokeStyle=_kdCss(o.rim,o.rimA||0.8); ctx.lineWidth=o.rimW||Math.max(1.2,D*0.005); ctx.lineJoin='round'; ctx.stroke(); } }; };
+  const mass=(x,y,r,c,o)=>{ o=o||{}; const ax=o.ax||1, ay=o.ay||1, P=_pmBlob(x,y,r,R,o.lobes||2+((R()*3)|0),o.irr==null?0.3:o.irr,ax,ay); return paint(()=>_pmSmooth(ctx,P),x,y,r*ax,r*ay,c,o); };
+  const poly=(pts,c,o)=>{ let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9; const J=D*0.006, Q=pts.map(p=>[p[0]+(R()-.5)*J,p[1]+(R()-.5)*J]); Q.forEach(p=>{ x0=Math.min(x0,p[0]); x1=Math.max(x1,p[0]); y0=Math.min(y0,p[1]); y1=Math.max(y1,p[1]); });
+    return paint(()=>{ ctx.beginPath(); Q.forEach((p,k)=>k?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])); ctx.closePath(); },(x0+x1)/2,(y0+y1)/2,(x1-x0)/2,(y1-y0)/2,c,o); };
+  const line=(pts,w,c,a)=>{ const sd=(R()*1e9)|0; return ()=>{ if(pts.length>=2) _pmBrush(ctx,pts,w,c,_pmR(sd),a==null?0.94:a); }; };
+  const disc=(x,y,r,c,ring)=>()=>{ ctx.beginPath(); ctx.arc(x,y,r,0,6.2832); ctx.fillStyle=_kdCss(c); ctx.fill(); if(ring){ ctx.strokeStyle=_kdCss(ring); ctx.lineWidth=Math.max(1,r*0.14); ctx.stroke(); } };
+  const smooth=(P,n)=>{ const out=[]; for(let i=0;i<P.length-1;i++){ const a=P[Math.max(0,i-1)], b=P[i], c=P[i+1], d=P[Math.min(P.length-1,i+2)]; for(let k=0;k<n;k++){ const t=k/n, t2=t*t, t3=t2*t; out.push([0.5*((2*b[0])+(-a[0]+c[0])*t+(2*a[0]-5*b[0]+4*c[0]-d[0])*t2+(-a[0]+3*b[0]-3*c[0]+d[0])*t3), 0.5*((2*b[1])+(-a[1]+c[1])*t+(2*a[1]-5*b[1]+4*c[1]-d[1])*t2+(-a[1]+3*b[1]-3*c[1]+d[1])*t3)]); } } out.push(P[P.length-1]); return out; };
+
+  if(kind===1){ // MURNAU
+    const G=_kd2Phrases(A,Math.round(8+dens*4)), lead=colT(0.5), far=colT(0.08), deep=(c,k)=>_kdMix(c,isBW?[30,30,30]:[24,34,84],k), lt=(c,k)=>_kdMix(c,[246,236,206],k);
+    ctx.fillStyle=_kdCss(deep(lead,0.72)); ctx.fillRect(0,0,CW,CH);
+    // the sky, in slanted strokes of the opening
+    for(let j=0;j<5;j++){ const y=CH*(0.02+0.07*j); add(0.02*j,poly([[-CW*0.05,y],[CW*1.05,y-CH*0.03*(R()-.3)],[CW*1.05,y+CH*0.09],[-CW*0.05,y+CH*0.1]],lt(colT(0.03*j+0.01),0.35+0.1*j),{ang:-0.15})); }
+    // the mountain: as high as the piece climbs, where it climbs
+    let hi=G[0]; G.forEach(g=>{ if(g.top>hi.top) hi=g; }); const mx=CW*(0.2+0.6*hi.t), mh=CH*(0.2+0.16*A.reg(hi.top));
+    { const mc=deep(A.col(Math.floor((hi.a+hi.b)/2)),0.4); add(0.1,poly([[mx-CW*0.7,CH*0.52],[mx-CW*0.34,CH*0.5-mh*0.5],[mx-CW*0.12,CH*0.5-mh*0.86],[mx,CH*0.5-mh],[mx+CW*0.1,CH*0.5-mh*0.9],[mx+CW*0.3,CH*0.5-mh*0.45],[mx+CW*0.66,CH*0.52]],mc,{ang:1.1}));
+      add(0.13,poly([[mx-CW*0.12,CH*0.5-mh*0.86],[mx,CH*0.5-mh],[mx+CW*0.1,CH*0.5-mh*0.9],[mx+CW*0.16,CH*0.5-mh*0.55],[mx-CW*0.2,CH*0.5-mh*0.5]],_kdMix(mc,[236,230,214],0.35),{ang:1.1})); }
+    // the fields: a band for each stretch of the piece, in its colour, the near ones last
+    const nb=_kdClamp(Math.round(4+dens*3),4,7);
+    for(let j=0;j<nb;j++){ const y0=CH*(0.47+0.53*j/nb), y1=CH*(0.47+0.53*(j+1)/nb)+CH*0.03, tilt=(R()-.5)*CH*0.09, mid=(R()-.5)*CH*0.04, c=colT((j+0.5)/nb);
+      add(0.16+0.6*j/nb,poly([[-CW*0.05,y0+tilt],[CW*0.3,y0+mid],[CW*0.7,y0-mid],[CW*1.05,y0-tilt],[CW*1.05,y1],[-CW*0.05,y1]],j%2?c:lt(c,0.25),{ang:(R()-.5)*0.5})); }
+    // the road
+    add(0.3,poly([[CW*0.3,CH*1.02],[CW*0.56,CH*1.02],[CW*0.5,CH*0.72],[CW*0.56,CH*0.56],[CW*0.52,CH*0.56],[CW*0.42,CH*0.72]],lt(lead,0.72),{ang:1.4}));
+    // the village: walls and roofs crowded into one mass round a tower, no outlines — a roof takes its phrase's colour
+    { const vx=CW*(0.3+0.4*R()), vy=CH*0.52, H=G.slice(0,Math.min(G.length,9));
+      H.forEach((g,k)=>{ const c=A.col(Math.floor((g.a+g.b)/2)), w=CW*(0.16+0.1*g.v), h=w*(0.5+0.4*R()), x=vx+(k-(H.length-1)/2)*CW*0.085+(R()-.5)*CW*0.05, y=vy+(k%2)*CH*0.045+(R()-.5)*CH*0.03, sk=(R()-.5)*w*0.14, t=0.3+0.6*g.t0, rh=h*(0.45+0.3*R());
+        add(t,poly([[x-w/2,y],[x+w/2,y+sk],[x+w/2,y+h+sk],[x-w/2,y+h]],k%3===0?deep(c,0.3):lt(c,0.6),{ang:1.57}));
+        add(t+0.01,poly([[x-w*0.56,y+w*0.03],[x-w*0.3,y-rh],[x+w*0.42,y-rh+sk],[x+w*0.58,y+sk+w*0.03]],c,{ang:0.4})); });
+      add(0.45,poly([[vx-CW*0.03,vy+CH*0.02],[vx-CW*0.03,vy-CH*0.13],[vx,vy-CH*0.19],[vx+CW*0.03,vy-CH*0.13],[vx+CW*0.03,vy+CH*0.02]],lt(lead,0.7),{ang:1.57})); }
+    // the trees: dark masses between them
+    for(let k=0;k<5;k++){ const t=0.2+0.15*k, c=deep(colT(t),0.6), x=CW*(0.08+0.84*((k*0.618+0.1)%1)), y=CH*(0.48+0.14*R()); add(t,mass(x,y,D*(0.05+0.04*R()),c,{ax:0.75,ay:1.5,irr:0.35})); }
+    run(); return; }
+
+  // DOMINANT CURVE
+  { const lead=colT(0.5); ctx.fillStyle=isBW?'#dcd8cc':_kdCss(_kdMix(lead,[214,198,156],0.8)); ctx.fillRect(0,0,CW,CH);
+    const sec=_kd2Phrases(A,4);
+    sec.forEach((p,k)=>{ const c=_kdMix(A.col(Math.floor((p.a+p.b)/2)),[232,222,196],0.55), x=CW*[0.3,0.72,0.26,0.7][k%4], y=CH*[0.2,0.3,0.72,0.8][k%4], w=CW*(0.5+0.2*R()), h=CH*(0.28+0.1*R()), a=(R()-.5)*0.5, cs=Math.cos(a), sn=Math.sin(a), T=(u,v)=>[x+u*cs-v*sn,y+u*sn+v*cs];
+      add(0.01*k,poly([T(-w/2,-h/2),T(w/2,-h/2),T(w/2,h/2),T(-w/2,h/2)],c,{ang:a,a:0.85})); });
+    // the curve: it grows with the piece and takes its colour bar by bar, wide where the piece is loud
+    const N=120, cx=CW*0.5, cy=CH*0.47, pt=(u)=>{ const a=2.3-u*6.4, r=D*(1.05-0.86*u); return [cx+Math.cos(a)*r*0.62*CW/D, cy+Math.sin(a)*r*0.5*CH/D]; };
+    const wd=(u)=>D*(0.05+0.07*vT(u))*(1-0.5*u), big=_kd2Phrases(A,7), cAt=(u)=>{ const f=u*(big.length-1), i=Math.min(big.length-2,Math.floor(f)), q=f-i, c0=A.col(Math.floor((big[i].a+big[i].b)/2)), c1=A.col(Math.floor((big[i+1].a+big[i+1].b)/2)), e=q<0.35?0:q>0.65?1:(q-0.35)/0.3; return _kdMix(c0,c1,e); };
+    for(let i=0;i<N;i++){ const u0=i/N, u1=(i+1.6)/N, a=pt(u0), b=pt(u1), dx=b[0]-a[0], dy=b[1]-a[1], d=Math.hypot(dx,dy)||1, nx=-dy/d, ny=dx/d, w0=wd(u0), w1=wd(u1), c=cAt(u0);
+      add(0.04+0.96*u0,()=>{ ctx.beginPath(); ctx.moveTo(a[0]+nx*w0,a[1]+ny*w0); ctx.lineTo(b[0]+nx*w1,b[1]+ny*w1); ctx.lineTo(b[0]-nx*w1,b[1]-ny*w1); ctx.lineTo(a[0]-nx*w0,a[1]-ny*w0); ctx.closePath(); ctx.fillStyle=_kdCss(c); ctx.fill();
+        ctx.strokeStyle=_kdCss(K); ctx.lineWidth=Math.max(1.5,D*0.007); ctx.lineCap='round'; ctx.beginPath(); ctx.moveTo(a[0]+nx*w0,a[1]+ny*w0); ctx.lineTo(b[0]+nx*w1,b[1]+ny*w1); ctx.stroke();
+        ctx.strokeStyle=_kdCss(W,0.85); ctx.lineWidth=Math.max(1,D*0.004); ctx.beginPath(); ctx.moveTo(a[0]-nx*w0*0.5,a[1]-ny*w0*0.5); ctx.lineTo(b[0]-nx*w1*0.5,b[1]-ny*w1*0.5); ctx.stroke(); }); }
+    // three circles above
+    [[0.17,0.1,0.075],[0.3,0.2,0.05],[0.12,0.25,0.035]].forEach((q,k)=>{ const c=colT(0.1+0.3*k); add(0.1+0.25*k,disc(CW*q[0],CH*q[1],D*q[2],_kdMix(c,K,0.75),c)); add(0.12+0.25*k,disc(CW*q[0]+D*q[2]*0.2,CH*q[1]-D*q[2]*0.15,D*q[2]*0.42,c,null)); });
+    // the steps below
+    { const sx=CW*0.62, sy=CH*0.93, sw=CW*0.07, sh=CH*0.028; for(let k=0;k<6;k++){ const c=_kdMix(colT(0.55+0.07*k),W,0.35); add(0.55+0.07*k,()=>{ ctx.fillStyle=_kdCss(c); ctx.fillRect(sx+k*sw*0.8,sy-(k+1)*sh,sw*(6-k)*0.8,sh); ctx.strokeStyle=_kdCss(K); ctx.lineWidth=Math.max(1,D*0.0035); ctx.strokeRect(sx+k*sw*0.8,sy-(k+1)*sh,sw*(6-k)*0.8,sh); }); } }
+    // small discs that ride the curve at the accents
+    const E=_kd2Events(A,Math.round(14+20*dens)); for(const e of E){ const p=pt(e.t), w=wd(e.t), s=(R()<0.5?1:-1)*(1.4+R()); const c=A.col(e.i); add(0.05+0.95*e.t,disc(p[0]+(R()-.5)*w*s*2,p[1]+(R()-.5)*w*s*2,D*(0.008+0.02*e.v),e.acc?K:c,e.acc?c:K)); }
+    run(); }
+}
+// === KDNEW END ===
 function drawKandinskyOverlay(ctx, CW, CH, chordCount, sessionSeed, mode, gc, phaseIndex, cn, chords){
   if(chordCount === 0) return;
   const ss = sessionSeed|0;
@@ -16039,10 +16112,15 @@ function drawKandinskyOverlay(ctx, CW, CH, chordCount, sessionSeed, mode, gc, ph
   // 6 On White II · 7 Composition X (the _kd2 painters). Free: 0 and 1. The Next
   // button cycles phaseIndex; _capN caps it on Free.
   // VARIANT: 0 What he heard (_kdListen, generative) · 1 Cosmic scatter · 2 Composition VIII · 3 Several Circles · 4 Circles in a Circle · 5 Yellow–Red–Blue · 6 Improvisation · 7 On White II (Composition X retired, approved). Free: 0 and 1.
-  const _pn=_capN(8); const pick0=((phaseIndex|0)%_pn+_pn)%_pn;
+  // TEN (18 Dec 2026): … 8 Murnau · 9 Dominant Curve (_kdnNew). Slot 1, the Cosmic scatter, stays where it is: it is the picture For You opens with after the Mosaic.
+  const _pn=_capN(10); const pick0=((phaseIndex|0)%_pn+_pn)%_pn;
+  _KD_MUTE=(pick0===1||pick0===3||pick0===5)?0:1;   // oil pigment everywhere but the Cosmic scatter, Several Circles and Yellow–Red–Blue (left as they are, his word)
+  try{
+  if(pick0>=8){ _kdnNew(ctx,CW,CH,chordCount,ss,mode,chords,gc,pick0===8?1:4); return; }
   if(pick0===0){ _kdListen(ctx, CW, CH, chordCount, ss, mode, chords, gc); return; }
+  if(pick0>1){ _kd2Paint(pick0-1, ctx, CW, CH, chordCount, ss, mode, chords, gc); return; }
+  } finally { _KD_MUTE=0; }
   const pick=pick0-1;
-  if(pick>0){ _kd2Paint(pick, ctx, CW, CH, chordCount, ss, mode, chords, gc); return; }
   kandinskyPhaseA(ctx, CW, CH, eff(280), ss, mode, palette, chords);
 }
 
@@ -16222,7 +16300,7 @@ const _kdMix=(a,b,t)=>[a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t, a[2]+(b[2]-a[2])*
 const _kdCss=(c,a)=>`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a==null?1:a})`;
 const _KD_Y=[236,196,36], _KD_R=[204,52,42], _KD_B=[38,74,160], _KD_K=[26,24,28], _KD_W=[244,240,230];
 // a chord colour pushed to Kandinsky's flat poster chroma
-function _kdPure(rgb,isBW){ if(isBW){ const l=rgb[0]*0.299+rgb[1]*0.587+rgb[2]*0.114; return [l,l,l]; } const g=(rgb[0]+rgb[1]+rgb[2])/3; const c=rgb.map(v=>_kdClamp(g+(v-g)*1.6,0,255)); const m=Math.max(c[0],c[1],c[2])||1; const k=Math.min(1.3,225/m); return c.map(v=>_kdClamp(v*k,0,255)); }
+function _kdPure(rgb,isBW){ if(isBW){ const l=rgb[0]*0.299+rgb[1]*0.587+rgb[2]*0.114; return [l,l,l]; } if(_KD_MUTE) return _bhxPigment(rgb,0.4,0.74,0.26,0.58,0.05,0.3,null); const g=(rgb[0]+rgb[1]+rgb[2])/3; const c=rgb.map(v=>_kdClamp(g+(v-g)*1.6,0,255)); const m=Math.max(c[0],c[1],c[2])||1; const k=Math.min(1.3,225/m); return c.map(v=>_kdClamp(v*k,0,255)); }
 function _kdSetup(chords,gc,mode){ const isBW=mode==='bw'; const cn=chords?chords.length:1; const ch=(typeof computeSongCharacter==='function'&&chords)?computeSongCharacter(chords):null;
   const col=(t)=>_kdPure(_picChord(chords,_kdClamp(Math.floor(t*cn),0,cn-1),gc,isBW).rgb,isBW);
   return {cn,isBW,energy:ch?ch.energy:0.5,density:ch?ch.density:0.4,register:ch?ch.register:0.5,col,K:isBW?[20,20,20]:_KD_K,W:_KD_W,Y:isBW?[220,220,220]:_KD_Y,Rd:isBW?[90,90,90]:_KD_R,Bl:isBW?[60,60,60]:_KD_B}; }
@@ -16307,7 +16385,9 @@ function _kd2DrawForm(ctx,f,D,rnd){
     case 'wash': { // Improvisation: a soft colour mass, elliptical, breathing at the edge
       ctx.save(); ctx.translate(f.x,f.y); ctx.rotate(f.ang||0); ctx.scale(f.sx||1,f.sy||1);
       const g=ctx.createRadialGradient(0,0,0,0,0,f.r); g.addColorStop(0,_kdCss(f.col,f.a==null?0.7:f.a)); g.addColorStop(0.55,_kdCss(f.col,(f.a==null?0.7:f.a)*0.75)); g.addColorStop(1,_kdCss(f.col,0));
-      ctx.fillStyle=g; ctx.beginPath(); const N=28; for(let i=0;i<=N;i++){ const th=i/N*6.2832, rr=f.r*(1+0.12*Math.sin(3*th+(f.ph||0))+0.07*Math.sin(5*th)); i?ctx.lineTo(Math.cos(th)*rr,Math.sin(th)*rr):ctx.moveTo(Math.cos(th)*rr,Math.sin(th)*rr); } ctx.closePath(); ctx.fill(); ctx.restore(); break; }
+      ctx.fillStyle=g; ctx.beginPath(); const N=28; for(let i=0;i<=N;i++){ const th=i/N*6.2832, rr=f.r*(1+0.12*Math.sin(3*th+(f.ph||0))+0.07*Math.sin(5*th)); i?ctx.lineTo(Math.cos(th)*rr,Math.sin(th)*rr):ctx.moveTo(Math.cos(th)*rr,Math.sin(th)*rr); } ctx.closePath(); ctx.fill();
+      if(f.br){ ctx.lineCap='round'; const nb=Math.round(10+f.r/D*90), ang=f.ph||0; for(let i=0;i<nb;i++){ const q=Math.sqrt(rnd())*0.82, th=rnd()*6.2832, bx=Math.cos(th)*q*f.r, by=Math.sin(th)*q*f.r, L=f.r*(0.25+0.5*rnd()), t=ang+(rnd()-.5)*0.6, al=(f.a==null?0.7:f.a)*(1-q)*(0.35+0.4*rnd()); ctx.strokeStyle=_kdCss(rnd()<0.5?_kdMix(f.col,[252,246,230],0.2+0.25*rnd()):_kdMix(f.col,[30,20,36],0.12+0.2*rnd()),al); ctx.lineWidth=Math.max(1,f.r*(0.05+0.09*rnd())); ctx.beginPath(); ctx.moveTo(bx,by); ctx.lineTo(bx+Math.cos(t)*L,by+Math.sin(t)*L); ctx.stroke(); } }   // the trace of the brush inside the mass (18 Dec 2026)
+      ctx.restore(); break; }
     case 'stroke': { // a brush line through points, width per point (velocity)
       const P=f.pts; if(!P||P.length<2) break; ctx.strokeStyle=_kdCss(f.col,f.a==null?0.95:f.a);
       for(let i=0;i<P.length-1;i++){ const a=P[i],b=P[i+1]; ctx.lineWidth=Math.max(0.8,(a.w+b.w)/2); ctx.beginPath(); if(i===0) ctx.moveTo(a.x,a.y); else { const p=P[i-1]; ctx.moveTo((p.x+a.x)/2,(p.y+a.y)/2); } const nx=(i+2<P.length)?(b.x+P[i+2].x)/2:b.x, ny=(i+2<P.length)?(b.y+P[i+2].y)/2:b.y; ctx.quadraticCurveTo(a.x,a.y,(a.x+b.x)/2,(a.y+b.y)/2); ctx.quadraticCurveTo(b.x,b.y,nx,ny); ctx.stroke(); }
@@ -16442,10 +16522,10 @@ function kd2_improv(ctx,CW,CH,cc,ss,mode,chords,gc){
   const A=_kd2Analyze(chords,gc,mode), S=_kdSetup(chords,gc,mode), D=Math.min(CW,CH), reveal=_kdClamp(cc/A.cn,0,1);
   ctx.fillStyle=A.isBW?'#f0ede6':'#f3eee1'; ctx.fillRect(0,0,CW,CH);
   const r=_kdR(66000,ss); r(); const list=[]; let id=0; const push=f=>{ f.id=id++; list.push(f); };
-  const px=t=>CW*(0.1+0.8*t), py=(reg)=>CH*(0.84-0.68*reg);
+  const px=t=>CW*(0.1+0.8*t), py=(reg)=>CH*(0.93-0.86*reg);
   const P4=_kd2Phrases(A,Math.round((10+A.ch.density*6)*_dW(A.ch.density)));
   P4.forEach((p,k)=>{ const c=_kdMix(_kdMix(A.col(Math.floor((p.a+p.b)/2)),A.pcCol(p.pc,Math.round(p.top)),0.4),S.W,0.18);   /* the wash: its passage's own colour, held in the key */ const x=px(p.t)+(r()-.5)*CW*0.18, y=py(A.reg((p.top+p.bass)/2))+(r()-.5)*CH*0.14;
-    push({kind:'wash',t:p.t0,x,y,r:D*(0.1+Math.min(1,p.n/16)*0.12+p.v*0.08),sx:0.8+r()*0.7,sy:0.7+r()*0.6,ang:r()*3.14,ph:r()*6.28,col:c,a:0.5+p.v*0.3});
+    push({kind:'wash',t:p.t0,x,y,r:D*(0.1+Math.min(1,p.n/16)*0.12+p.v*0.08),sx:0.8+r()*0.7,sy:0.7+r()*0.6,ang:r()*3.14,ph:r()*6.28,col:c,a:0.5+p.v*0.3,br:1});
     if(p.vmax>0.7) push({kind:'wash',t:p.t,x:x+(r()-.5)*D*0.2,y:y+(r()-.5)*D*0.2,r:D*(0.05+p.v*0.06),sx:1,sy:1,ph:r()*6.28,col:_kdMix(A.pcCol(p.pc2,Math.round(p.top)),S.W,0.1),a:0.75}); });
   const mel=_kd2Phrases(A,Math.round(36*_dW(A.ch.density))); let seg=[];
   const flush=(t)=>{ if(seg.length>=3) push({kind:'stroke',t,pts:seg,col:S.K,a:0.9}); seg=[]; };
@@ -16454,7 +16534,7 @@ function kd2_improv(ctx,CW,CH,cc,ss,mode,chords,gc){
   // a dense piece: his glowing circles among the washes (Several Circles), a passage's colour each — not a dust of dots
   { const Ec=_kd2Events(A,Math.round(2+22*A.ch.density)); for(const e of Ec){ if(e.acc) continue; push({kind:'disc',t:e.t,x:px(e.t)+(r()-.5)*D*0.14,y:py(A.reg(e.top))+(r()-.5)*D*0.14,r:D*(0.02+e.v*0.03),col:A.col(e.i),glow:1.6,a:0.82}); } }
   for(const e of acc){ if(!e.acc) continue; const x=px(e.t), y=py(A.reg(e.top)); const a0=r()*6.28; push({kind:'arc',t:e.t,x:x+(r()-.5)*D*0.08,y:y+(r()-.5)*D*0.08,r:D*(0.02+e.v*0.03),a0,a1:a0+1.5+r()*1.8,w:D*(0.004+e.v*0.006),col:r()<0.75?S.K:A.col(e.i)}); if(r()<0.5) push({kind:'circle',t:e.t,x:x+(r()-.5)*D*0.12,y:y+(r()-.5)*D*0.12,r:D*(0.006+e.v*0.01),col:A.col(e.i)}); }
-  _kd2Draw(ctx,list,reveal,D,ss); _setCurE(0.5);
+  _kd2Draw(ctx,list,reveal,D,ss); _pmFinish(ctx,CW,CH,'canvas',ss); _setCurE(0.5);
 }
 // ── 6 · On White II (1923) — white; the transverse black bar; the forms sharp and
 //        rectilinear along it, the bass on one diagonal, the treble on the other.
@@ -21316,6 +21396,8 @@ const ARTIST_VARIANTS = {
     {ground:'#dacdb2',mark:{panel:.35,disc:.3,bar:.2,tri:.15},size:[.05,.3],layout:{scatter:1},density:.2,outline:.3},   // Yellow–Red–Blue
     {ground:'#f3eee1',mark:{cloud:.6,beam:.25,dot:.15},size:[.08,.28],edge:.8,alpha:.65,layout:{flow:.6,scatter:.4},density:.4,layers:2,lines:.5},   // Improvisation
     {ground:'#f7f4ec',mark:{bar:.3,tri:.3,rect:.2,disc:.2},size:[.03,.16],layout:{flow:1},density:.3,outline:.6,lines:.4},   // On White II
+    {ground:'#2c3458',mark:{panel:.5,field:.3,tri:.2},size:[.12,.4],layout:{stack:1},density:.6,outline:0,lines:0},   // Murnau (1909): a village and a mountain built of colour patches
+    {ground:'#d6c69c',mark:{arc:.5,disc:.3,panel:.2},size:[.06,.4],layout:{radial:.7,scatter:.3},density:.35,outline:.6,lines:.3},   // Dominant Curve (1936)
   ],
   gold: [   // slot order = solo variants: What he heard, the ornament dress, the golden vine, the golden rain, the Kiss, Tree of Life, Farm Garden
     {ground:'#b8913a',mark:{tile:.35,goldspiral:.25,target:.2,eye:.2},size:[.03,.1],layout:{flow:.5,field:.5},density:.6,tone:'gold'},   // What he heard: gold mosaic, dark ribbons, spirals and eyes
@@ -21463,7 +21545,7 @@ const ARTIST_VARIANTS = {
 // the artist's genes for a given variant (phase) — base + that variant's overrides
 // how many variants each engine really has (its own _capN) — the fusion must
 // land on the SAME variant the solo painting is showing for this phaseIndex
-const ARTIST_VARIANT_N = {raffel:7,picasso:10,matisse:10,pollock:10,bloom:10,kusama:10,miro:10,mondrian:10,bauhaus:10,kandinsky:8,gold:7,rothko:10,bulge:8,wave:8,spiral:8,arcs:10,pop:10,mitchell:10,monet:10,hokusai:10,lichtenstein:10,klee:10,delaunay:10,thomas:10,mosaic:1,notes:1};
+const ARTIST_VARIANT_N = {raffel:7,picasso:10,matisse:10,pollock:10,bloom:10,kusama:10,miro:10,mondrian:10,bauhaus:10,kandinsky:10,gold:7,rothko:10,bulge:8,wave:8,spiral:8,arcs:10,pop:10,mitchell:10,monet:10,hokusai:10,lichtenstein:10,klee:10,delaunay:10,thomas:10,mosaic:1,notes:1};
 function _dnaOf(k, ph, rv){ const b=ARTIST_DNA[k]; const V=ARTIST_VARIANTS[k]; if(!b||!V||!V.length) return b; const n=Math.min(V.length, ARTIST_VARIANT_N[k]||V.length); const ix=((ph|0)%n+n)%n, v=V[ix]; const o=Object.assign({}, b, v);
   if((rv|0)>=3){ const p=ARTIST_VARIANTS_R3[k]; if(p && p[ix]) Object.assign(o, p[ix]); }   // rules 3: the genes it lends a crossing now (see RULES 3)
   return o; }
