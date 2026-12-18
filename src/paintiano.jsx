@@ -12829,20 +12829,25 @@ function _kmnNew(ctx,CW,CH,chords,lim,gc,ss,mode,kind){
   const loud=(t)=>{ const c=chords[Math.max(0,Math.min(cn-1,Math.floor(t*cn)))], n=(c&&(c.n||c.notes))||[]; let v=0; for(const q of n){ const vv=q.v!==undefined?q.v:80; if(vv>v) v=vv; } return Math.min(1,v/110); };
   const dab=(x,y,w,h,ang,c,a)=>{ ctx.save(); ctx.translate(x,y); ctx.rotate(ang); ctx.fillStyle=css(c,a); ctx.beginPath(); ctx.ellipse(0,0,w/2,h/2,0,0,6.2832); ctx.fill(); ctx.strokeStyle=css(mix(c,[250,246,230],0.3),a*0.5); ctx.lineWidth=Math.max(0.6,h*0.22); ctx.lineCap='round'; ctx.beginPath(); ctx.moveTo(-w*0.3,-h*0.12); ctx.lineTo(w*0.25,-h*0.12); ctx.stroke(); ctx.restore(); };
   if(kind===0){
-    // (rebuilt 18 Dec 2026 from the picture the owner sent) A still, pearl-grey lake under mist; on it, sparse flat wavelets of
+    // (rebuilt 18 Dec 2026 after the picture the owner sent — a version, not a copy: his word) A still, pearl-grey lake under mist; on it, sparse flat wavelets of
     // one colour — none in the far haze, more and larger toward us. His are turquoise; ours take each passage's colour, far
     // (the start) to near (the end). No brush hairs, no rows: flat touches with soft, uneven edges.
     const lead=tone(0.5), pearl=isBW?[188,188,186]:mix([184,190,194],lead,0.1), haze=isBW?[160,160,164]:mix([152,160,196],lead,0.12), skyc=isBW?[200,200,198]:[198,196,198];
-    const g=ctx.createLinearGradient(0,0,0,CH); g.addColorStop(0,css(skyc)); g.addColorStop(0.1,css(mix(skyc,haze,0.4))); g.addColorStop(0.2,css(haze)); g.addColorStop(0.3,css(mix(haze,pearl,0.7))); g.addColorStop(1,css(mix(pearl,isBW?[170,170,168]:[176,186,178],0.6))); ctx.fillStyle=g; ctx.fillRect(0,0,CW,CH);
+    const g=ctx.createLinearGradient(0,0,0,CH); g.addColorStop(0,css(skyc)); g.addColorStop(0.08,css(mix(skyc,haze,0.4))); g.addColorStop(0.22,css(haze)); g.addColorStop(0.34,css(mix(haze,pearl,0.7))); g.addColorStop(1,css(mix(pearl,isBW?[170,170,168]:[176,186,178],0.6))); ctx.fillStyle=g; ctx.fillRect(0,0,CW,CH);
     // the breath of the surface: long faint drifts of lighter and cooler grey
     for(let k=0;k<90;k++){ const y=CH*(0.2+0.8*R()), x=R()*CW, L=CW*(0.2+0.5*R()); ctx.strokeStyle=css(R()<0.5?[226,224,226]:haze,0.05+0.07*R()); ctx.lineWidth=D*(0.004+0.012*R()); ctx.lineCap='round'; ctx.beginPath(); ctx.moveTo(x,y); ctx.quadraticCurveTo(x+L/2,y+(R()-.5)*D*0.02,x+L,y+(R()-.5)*D*0.02); ctx.stroke(); }
-    // the far shore in the mist and the dark island at the top right
-    ctx.fillStyle=css(mix(haze,[120,124,140],0.3),0.5); ctx.beginPath(); ctx.moveTo(0,CH*0.035); ctx.quadraticCurveTo(CW*0.2,CH*0.03,CW*0.42,CH*0.115); ctx.lineTo(0,CH*0.125); ctx.closePath(); ctx.fill();
-    { const P=[[CW*0.78,CH*0.128],[CW*0.795,CH*0.085],[CW*0.83,CH*0.062],[CW*0.875,CH*0.07],[CW*0.9,CH*0.092],[CW*0.93,CH*0.05],[CW*0.98,CH*0.028],[CW*1.04,CH*0.02],[CW*1.04,CH*0.14],[CW*0.9,CH*0.14]]; ctx.save(); ctx.filter='blur('+Math.max(1,D*0.004).toFixed(1)+'px)'; _pmSmooth(ctx,P); ctx.fillStyle=css(isBW?[60,60,64]:mix([46,50,70],lead,0.12)); ctx.fill(); ctx.restore(); }
+    // the far shore — ours, not his island: where the horizon lies is the piece's height, the land comes in from the side the
+    // piece opens on, and its skyline is the opening's melody
+    const A=_kd2Analyze(chords,gc,mode), regA=A.ch?A.ch.register:0.5, hz=0.1+0.14*(1-regA), fromL=(A.ev.find(e=>e)||{top:60}).top%2===0;
+    { const E0=_kd2Events(A,Math.max(12,Math.min(40,Math.round(cn/12)))).slice(0,9), reach=CW*(0.3+0.3*(A.ch?A.ch.density:0.4)), P=[[fromL?-CW*0.04:CW*1.04,CH*hz]];
+      E0.forEach((e,k)=>{ const u=k/Math.max(1,E0.length-1), x=fromL?-CW*0.04+u*reach:CW*1.04-u*reach; P.push([x,CH*(hz-(0.012+0.075*A.reg(e.top))*(1-u*0.75))]); }); P.push([fromL?reach:CW-reach,CH*hz]);
+      ctx.save(); ctx.filter='blur('+Math.max(1,D*0.004).toFixed(1)+'px)'; ctx.beginPath(); P.forEach((q,k)=>k?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])); ctx.closePath(); ctx.fillStyle=css(isBW?[60,60,64]:mix([46,50,70],lead,0.18)); ctx.fill(); ctx.restore();
+      // its faint twin on the other side, far off in the haze
+      ctx.fillStyle=css(mix(haze,[120,124,140],0.3),0.4); ctx.beginPath(); const x0=fromL?CW*1.04:-CW*0.04, d=fromL?-1:1; ctx.moveTo(x0,CH*(hz-0.05)); ctx.quadraticCurveTo(x0+d*CW*0.25,CH*(hz-0.055),x0+d*CW*0.5,CH*hz); ctx.lineTo(x0,CH*hz); ctx.closePath(); ctx.fill(); }
     // one colour for a whole stretch of the piece (he used one for the whole lake): six stretches, each melting into the next
-    const A=_kd2Analyze(chords,gc,mode), G=_kd2Phrases(A,6), gcol=G.map(q=>{ const c=_picChord(chords,Math.floor((q.a+q.b)/2),gc,isBW).rgb; return isBW?c:_bhxPigment(c,0.4,0.66,0.4,0.56,0.05,0.3,null); }), wcol=(f)=>{ const x=f*(gcol.length-1), i=Math.min(gcol.length-2,Math.floor(x)), q=x-i, e=q<0.3?0:q>0.7?1:(q-0.3)/0.4; return gcol.length<2?gcol[0]:mix(gcol[i],gcol[i+1],e); };
+    const G=_kd2Phrases(A,6), gcol=G.map(q=>{ const c=_picChord(chords,Math.floor((q.a+q.b)/2),gc,isBW).rgb; if(isBW) return c; const p=_bhxPigment(c,0.4,0.66,0.4,0.56,0.05,0.3,null), gx=Math.max(0,Math.min(1,(p[1]-Math.max(p[0],p[2]))/70)); /* a loud green is his turquoise-green of the lake, not neon */ return mix(p,[78,142,120],0.55*gx); }), wcol=(f)=>{ const x=f*(gcol.length-1), i=Math.min(gcol.length-2,Math.floor(x)), q=x-i, e=q<0.3?0:q>0.7?1:(q-0.3)/0.4; return gcol.length<2?gcol[0]:mix(gcol[i],gcol[i+1],e); };
     const rows=52, list=[];
-    for(let j=0;j<rows;j++){ const f=j/(rows-1), y=CH*(0.2+0.8*Math.pow(f,1.2)), sz=D*(0.011+0.03*f), n=Math.round(CW/(sz*2.5))+2, lv=loud(f), dn=Math.min(1,Math.max(0,(f-0.06)/0.3))*(0.34+0.4*lv)*(f>0.86?1-(f-0.86)*3:1);
+    for(let j=0;j<rows;j++){ const f=j/(rows-1), y=CH*(hz+0.06+(0.94-hz)*Math.pow(f,1.2)), sz=D*(0.011+0.03*f), n=Math.round(CW/(sz*2.5))+2, lv=loud(f), dn=Math.min(1,Math.max(0,(f-0.06)/0.3))*(0.34+0.4*lv)*(f>0.86?1-(f-0.86)*3:1);
       for(let i=0;i<n;i++){ const x=(i+R())*sz*2.5-sz, k=R(); if(k>dn){ if(R()<0.12&&f>0.2) list.push({t:f*0.97,pale:1,x,y:y+(R()-.5)*sz*1.4,w:sz*(1.2+1.5*R()),h:sz*0.16,sd:(R()*1e9)|0}); continue; }
         const c0=wcol(Math.max(0,Math.min(1,f+(R()-.5)*0.06))), c=isBW?c0:mix(mix(c0,[236,240,236],R()*0.16),[40,60,70],R()*0.1);
         list.push({t:f*0.97+R()*0.02,x,y:y+(R()-.5)*sz*1.5,w:sz*(1.3+2.2*R()*R()+0.9*lv),h:sz*(0.3+0.26*R()),c,a:0.45+0.5*Math.min(1,f*2.2),sd:(R()*1e9)|0}); } }
