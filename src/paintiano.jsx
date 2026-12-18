@@ -13914,8 +13914,7 @@ const _hrR=(a,ss)=>_seedRnd(a,ss,0,0);
 const _hrClamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const _hrCss=(c)=>`rgb(${c[0]|0},${c[1]|0},${c[2]|0})`;
 const _HR_BLK=[18,16,18];
-var _hrSoft=false;
-function _hrFlat(rgb,isBW){ if(isBW){ const l=rgb[0]*0.299+rgb[1]*0.587+rgb[2]*0.114; return [l,l,l]; } const g=(rgb[0]+rgb[1]+rgb[2])/3; const c=rgb.map(v=>_hrClamp(g+(v-g)*(_hrSoft?1.3:1.8),0,255)); const m=Math.max(c[0],c[1],c[2])||1; return c.map(v=>_hrClamp(v*Math.min(1.4,(_hrSoft?218:240)/m),0,255)); }
+function _hrFlat(rgb,isBW){ if(isBW){ const l=rgb[0]*0.299+rgb[1]*0.587+rgb[2]*0.114; return [l,l,l]; } const g=(rgb[0]+rgb[1]+rgb[2])/3; const c=rgb.map(v=>_hrClamp(g+(v-g)*1.8,0,255)); const m=Math.max(c[0],c[1],c[2])||1; return c.map(v=>_hrClamp(v*Math.min(1.4,240/m),0,255)); }
 function _hrSetup(chords,gc,mode){ const isBW=mode==='bw'; const cn=chords.length; const ch=(typeof computeSongCharacter==='function')?computeSongCharacter(chords):null;
   return {cn,isBW,energy:ch?ch.energy:0.5,density:ch?ch.density:0.4,col:(t)=>_hrFlat(_picChord(chords,_hrClamp(Math.floor(t*cn),0,cn-1),gc,isBW).rgb,isBW)}; }
 // ── the cast: each returns {lines:[{p:[[x,y]..],w}], heads:[[x,y,r]], fills:[[pts]], glow:[cx,cy,r0,r1,n,a0,span]}
@@ -14041,7 +14040,7 @@ function haringPhaseMosaic(ctx,CW,CH,chords,lim,gc,ss,mode){
 function haringPhaseDoodle(ctx,CW,CH,chords,lim,gc,ss,mode){
   const S=_hrSetup(chords,gc,mode); const reveal=Math.max(1,Math.min(S.cn,lim))/S.cn; const D=Math.min(CW,CH);
   const r0=_hrR(78000,ss); r0(); const ground=S.col(0.1); ctx.fillStyle=_hrCss(ground); ctx.fillRect(0,0,CW,CH);
-  const cast=['jumper','pairHeart','dancer','runner']; const start=(r0()*cast.length)|0; const nf=Math.round((2+S.density*1.5)*_dW(S.density)); const u=D*0.042, figs=[];
+  const cast=['jumper','waver','dancer','runner']; const start=(r0()*cast.length)|0; const nf=Math.max(2,Math.min(4,Math.round((2+S.density*1.5)*_dW(S.density)))); const u=D*0.042, figs=[];
   const slots=nf===2?[[0.3,0.36],[0.68,0.72]]:nf===3?[[0.28,0.3],[0.72,0.45],[0.35,0.78]]:[[0.27,0.28],[0.73,0.3],[0.27,0.72],[0.73,0.76]];
   for(let k=0;k<nf;k++){ const kind=cast[(start+k)%cast.length]; const [sx,sy]=slots[k]; figs.push({kind,x:CW*sx+(r0()-.5)*CW*0.05,y:CH*sy+(r0()-.5)*CH*0.04+(kind==='pairHeart'?u*2:0),c:_hrFar(S.col(0.3+k/nf*0.6),ground),dir:r0()<0.5?1:-1}); }
   const busy=(x,y)=>figs.some(f=>{ const w=f.kind==='pairHeart'?6.5:f.kind==='dog'?5.2:4.8; const h=f.kind==='pairHeart'?7.5:5; return Math.abs(x-f.x)<u*w && Math.abs(y-(f.y-(f.kind==='pairHeart'?3.2*u:(f.kind==='baby'||f.kind==='dog')?0:1.2*u)))<u*h; });
@@ -14060,9 +14059,9 @@ function haringPhaseDoodle(ctx,CW,CH,chords,lim,gc,ss,mode){
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
-// HARING, two pictures without a cast (18 Dec 2026, the quality round): 0 the Labyrinth — his all-over line: the wall
+// HARING, a picture without a cast (18 Dec 2026, the quality round): 0 the Labyrinth — his all-over line: the wall
 // filled edge to edge with bands that turn and hook round one another, a band a stretch of the piece, drawn in its
-// order · 2 the Radiance — his echo lines round one burst, band after band from the centre out.
+// order.
 // ═══════════════════════════════════════════════════════════════════════════
 function _hrnNew(ctx,CW,CH,chords,lim,gc,ss,mode,kind){
   if(!lim||!chords||!chords.length) return;
@@ -14086,29 +14085,20 @@ function _hrnNew(ctx,CW,CH,chords,lim,gc,ss,mode,kind){
       const q=(p)=>[(p[0]+0.5)*cs,(p[1]+0.5)*cs]; const tr=()=>{ ctx.beginPath(); if(P.length===1){ const a=q(P[0]); ctx.arc(a[0],a[1],0.01,0,6.2832); } else P.forEach((p,i)=>{ const a=q(p); i?ctx.lineTo(a[0],a[1]):ctx.moveTo(a[0],a[1]); }); };
       ctx.strokeStyle=_hrCss(BLK); ctx.lineWidth=w+cs*0.2; tr(); ctx.stroke(); ctx.strokeStyle=_hrCss(c); ctx.lineWidth=w; tr(); ctx.stroke();
       const e=A.ev[Math.min(cn-1,Math.floor(t*cn))]; if(e&&e.v>=A.vHi&&P.length>2){ ctx.strokeStyle=_hrCss(BLK); ctx.lineWidth=cs*0.07; for(let i=1;i<P.length-1;i++){ const a=q(P[i]), b=q(P[i+1]), dx=b[0]-a[0], dy=b[1]-a[1]; ctx.beginPath(); ctx.moveTo(a[0]-dy*0.16,a[1]+dx*0.16); ctx.lineTo(a[0]+dy*0.16,a[1]-dx*0.16); ctx.stroke(); } } });
-  } else if(kind===2){
-    // the Radiance: his echo lines. One burst in the middle, a point for every passage (long where it is loud), and band after band of outline echoing it outward until the wall is full; a band a stretch of the piece, from the centre out
-    ctx.fillStyle=_hrCss(home); ctx.fillRect(0,0,CW,CH);
-    const cx=CW*(0.5+(X.trend-0.5)*0.3), cy=CH*(0.5+(0.5-X.loud)*0.2), nS=Math.max(3,Math.min(9,nG)), ph=R()*6.28, lobes=[...Array(nS)].map((_,k)=>0.55+0.9*G[Math.floor(k*nG/nS)].vmax*(0.6+0.4*R()));
-    const rad=(th)=>{ const f=((th-ph)/6.2832%1+1)%1*nS, i=Math.floor(f), u=f-i, a=lobes[i%nS], b=lobes[(i+1)%nS], w=0.5-0.5*Math.cos(u*3.14159); const peak=Math.pow(Math.abs(Math.cos(u*3.14159)),1.6); return 0.45+(a*(1-w)+b*w)*peak; };
-    const K=Math.round(9+8*X.pace), far2=Math.hypot(Math.max(cx,CW-cx),Math.max(cy,CH-cy)), step=far2/(K-1.5), O=Math.max(3,D*0.013), vis=Math.max(1,Math.ceil(K*reveal)), tw=(X.major?1:-1)*0.09;
-    ctx.lineJoin='round';
-    for(let k=vis-1;k>=0;k--){ const t=k/K, base=step*(k+0.6), sharp=Math.max(0.12,1-k/(K*0.9)); let c=col(t*cn); const prev=k+1<vis?col((k+1)/K*cn):home; if(Math.abs(c[0]-prev[0])+Math.abs(c[1]-prev[1])+Math.abs(c[2]-prev[2])<70) c=c.map((v,i)=>_hrClamp(v*(k%2?0.72:1.18)+(k%2?0:18),0,255));
-      ctx.beginPath(); for(let i=0;i<=120;i++){ const th=i/120*6.2832, r=base*(1-sharp*0.45+sharp*0.45*rad(th-tw*k)/1.0), x=cx+Math.cos(th)*r, y=cy+Math.sin(th)*r; i?ctx.lineTo(x,y):ctx.moveTo(x,y); } ctx.closePath(); ctx.fillStyle=_hrCss(c); ctx.fill(); ctx.strokeStyle=_hrCss(BLK); ctx.lineWidth=O; ctx.stroke();
-      const e=A.ev[Math.min(cn-1,Math.floor(t*cn))]; if(e&&e.v>=A.vHi&&k>0){ ctx.lineWidth=O*0.6; ctx.lineCap='round'; const n=6+k*3; for(let i=0;i<n;i++){ const th=(i+0.5)/n*6.2832, r=base*(1-sharp*0.45+sharp*0.45*rad(th-tw*k)), r0=r-step*0.62, r1=r-step*0.3; ctx.beginPath(); ctx.moveTo(cx+Math.cos(th)*r0,cy+Math.sin(th)*r0); ctx.lineTo(cx+Math.cos(th)*r1,cy+Math.sin(th)*r1); ctx.stroke(); } } }
   }
 }
 function drawPopOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
-  { const _q=(typeof location!=='undefined')?new URLSearchParams(location.search):null, _mq=_q&&_q.get('pn'); if(_mq!=null){ _hrnNew(ctx,CW,CH,chords,lim,gc,sessionSeed|0,mode,+_mq); return; } _hrSoft=!!(_q&&_q.get('pm'));  const _ro=_q&&_q.get('ph'); if(_ro!=null){ [haringPhaseDoodle,haringSnakeWall,haringSubwayChalk,haringPhaseMural,haringPhaseFigures,haringPhaseDance,_hrListen][+_ro](ctx,CW,CH,chords,lim,gc,sessionSeed|0,mode); return; } }
   if(!lim || !chords || !chords.length) return;
   const ss = sessionSeed | 0;
   // ── VARIANT (chosen by vote from every version we had): 0 Haring listens (the party, the parade along the snake, or the
   // pair under the heart, as the piece asks) · 1 The Subway (white chalk figures, the piece's colours in the accents) ·
   // 2 The Acrobats (the tower in motion) · 3 The Crowd (his murals: the snake and everyone) · 4 The Poster (one figure, the
-  // Pop Shop sheet) · 5 The Giant · 6 Mosaic (the first one) · 7 The Heart. Retired (code kept): the first Listens, the
-  // Story, Mural, the coloured-chalk Subway, Doodle, Dancing crowd, Figures, the Snake.
-  const _pn=_capN(8); const _hpick=((phaseIndex|0)%_pn+_pn)%_pn;
-  const _ph=[haringListen,haringSubwayAccent,haringAcrobats,haringCrowd,haringPoster,haringGiant,haringPhaseMosaic,haringHeart];
+  // Pop Shop sheet) · 5 The Giant · 6 Mosaic (the first one) · 7 The Heart · 8 The Labyrinth (_hrnNew, 18 Dec 2026) ·
+  // 9 The Signs (the Doodle brought back with his yes, without the heart). Retired (code kept): the first Listens, the
+  // Story, Mural, the coloured-chalk Subway, Dancing crowd, Figures, the Snake.
+  const _pn=_capN(10); const _hpick=((phaseIndex|0)%_pn+_pn)%_pn;
+  if(_hpick===8){ _hrnNew(ctx,CW,CH,chords,lim,gc,ss,mode,0); return; }
+  const _ph=[haringListen,haringSubwayAccent,haringAcrobats,haringCrowd,haringPoster,haringGiant,haringPhaseMosaic,haringHeart,null,haringPhaseDoodle];
   _ph[_hpick](ctx,CW,CH,chords,lim,gc,ss,mode);
 }
 
@@ -24062,7 +24052,7 @@ const ARTIST_VARIANTS = {
 // the artist's genes for a given variant (phase) — base + that variant's overrides
 // how many variants each engine really has (its own _capN) — the fusion must
 // land on the SAME variant the solo painting is showing for this phaseIndex
-const ARTIST_VARIANT_N = {raffel:7,picasso:10,matisse:10,pollock:10,bloom:10,kusama:10,miro:10,mondrian:10,bauhaus:8,kandinsky:8,gold:7,rothko:10,bulge:8,wave:8,spiral:8,arcs:8,pop:8,mitchell:10,monet:10,hokusai:10,lichtenstein:10,klee:10,delaunay:10,thomas:10,mosaic:1,notes:1};
+const ARTIST_VARIANT_N = {raffel:7,picasso:10,matisse:10,pollock:10,bloom:10,kusama:10,miro:10,mondrian:10,bauhaus:8,kandinsky:8,gold:7,rothko:10,bulge:8,wave:8,spiral:8,arcs:8,pop:10,mitchell:10,monet:10,hokusai:10,lichtenstein:10,klee:10,delaunay:10,thomas:10,mosaic:1,notes:1};
 function _dnaOf(k, ph, rv){ const b=ARTIST_DNA[k]; const V=ARTIST_VARIANTS[k]; if(!b||!V||!V.length) return b; const n=Math.min(V.length, ARTIST_VARIANT_N[k]||V.length); const ix=((ph|0)%n+n)%n, v=V[ix]; const o=Object.assign({}, b, v);
   if((rv|0)>=3){ const p=ARTIST_VARIANTS_R3[k]; if(p && p[ix]) Object.assign(o, p[ix]); }   // rules 3: the genes it lends a crossing now (see RULES 3)
   return o; }
