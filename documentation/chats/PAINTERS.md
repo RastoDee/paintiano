@@ -185,3 +185,9 @@ See "State today".
 - Miró: no round discs and no amoeba blobs. Burst (9) = a small splash with drops, approved as it is. Brush (7) = short coloured brush strokes with drops flung past the end, as plastic as the black strokes. The red, the sun and the stroke on blue take the piece's colour.
 - Delaunay: the simultaneous partner of a colour is the piece's own farthest colour family (`_DL_FAM`, set only while a solo Delaunay is painted), not the wheel's complement, so pieces no longer all show the whole rainbow; dark grounds lean to the piece; Rythme (4) is muted.
 - Matisse: Vence (8) cuts each leaf in the colour of its own tone; La Gerbe (9) uses only the piece's own papers. The frames (6) were left as they are.
+
+## Picasso: ten pictures (18 Dec 2026)
+
+- The eight he had stay as they were (the owner: Analytic cubism and the Light line stay "for sure"), in the same slots 0–7; new are 8 Violin and sheet music (papier collé of 1912) and 9 The card table (Avignon 1914: planes dotted note by note, the ace, the glass, the pipe) — `_pcnViolin`, `_pcnCards`, on the engine of Bottle and glass.
+- Turned down, do not propose again for any painter: naive figures — little hands, birds, faces, flowers, animals ("infantile, awful"). New pictures must be grown-up and as close to the painter as possible; he asks "which of these is most Picasso?" and wants that kind.
+- Open idea, not agreed: the Light line could end in one of his motifs (he drew centaurs, bulls, figures with light), not an abstract loop.
