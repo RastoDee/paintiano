@@ -22602,7 +22602,7 @@ const _FG3={ picasso:{form:{pcfacet:.5,diamond:.3,pcpaper:.2}}, klee:{form:{rect
 //   Miró: no stars and eyes: his blobs alone, on the wire of the piece
 //   Rothko's hand: the veil without the burning glow (it turned every colour neon on the dark)
 //   Kusama's hand: her polka dots over the form instead of a glow; her order: one great body of dots (a sunflower of forms), not a wallpaper
-const _FG8={ klee:{form:{rect:.65,tri:.2,disc:.15}}, miro:{form:{miroblob:1}} };   // rules 8: Klee's Castle and Sun — the walls (rectangles), the roofs (triangles), now and then the sun; 'arch' is Delaunay's rainbow half-disc and painted his Rythme into every Klee
+const _FG8={ klee:{form:{rect:.65,tri:.2,disc:.15}}, miro:{form:{miroblob:1}}, bauhaus:{form:{tri:.3,disc:.2,target:.25,rect:.25}}, pop:{form:{hgfig:.65,hgpair:.35}}, monet:{hand:'touches8'} };   // rules 8: Klee's Castle and Sun — the walls (rectangles), the roofs (triangles), now and then the sun; 'arch' is Delaunay's rainbow half-disc and painted his Rythme into every Klee
 const _FG7={ bauhaus:{form:{tri:.25,disc:.15,target:.25,rect:.15,arch:.2}} };   // rules 7: the Bauhaus's target among its plain forms (a form with a drawing of its own; bare circles, squares and triangles were a scatter of flat shapes)
 // rules 1–3 (what version 1.4 and the ones before it saved and shared): Klimt's form gene is the curl and the robe, as it was then — a Genesis
 // kept under those rules paints as it did (30 Nov 2026: his ornaments had replaced the robe for every rules number, old paintings too)
@@ -22670,7 +22670,7 @@ function _mzSnapG(c,sw,lim){ const h=_fgHue(c); if(h<0) return sw[0]; let b=sw[0
   let sl=0,ll=0; for(const s of sw){ const mx=Math.max(...s)/255, mn=Math.min(...s)/255; ll+=(mx+mn)/2; sl+=(mx-mn)/(1-Math.abs(mx+mn-1)||1); } sl/=sw.length; ll/=sw.length;
   return _bhxPigment(c,Math.max(0.3,sl-0.08),Math.min(0.95,sl+0.08),Math.max(0.3,ll-0.06),Math.min(0.75,ll+0.06),0.02,0.2,null); }
 function _fgSnap(c,sw){ const h=_fgHue(c); if(h<0) return sw[0]; let b=sw[0], bd=1e9; for(const s of sw){ const hs=_fgHue(s); const d=Math.min(Math.abs(h-hs),360-Math.abs(h-hs)); if(d<bd){ bd=d; b=s; } } return b; }
-function _fgColour(key,A,bw,v7){
+function _fgColour(key,A,bw,v7,v8){
   const pig=(c,s0,s1,l0,l1)=>_bhxPigment(c,s0,s1,l0,l1,0.03,0.4,null);
   const tonic=A.pcCol(A.tonic,60);
   let P={
@@ -22713,6 +22713,12 @@ function _fgColour(key,A,bw,v7){
       gold:{c:(c,r)=> r<0.3 ? _FG_SW.gold[(r*10)|0] : _fgMix(pig(c,0.5,0.8,0.3,0.46),[196,150,60],0.12)}   // more of the piece's colour set in the gold, less gold on gold
     }[key];
     if(O) P=Object.assign({}, P, O); }
+  if(v8){   // rules 8 (his Y, 22:27): Monet's ground was a lilac on every piece — now the light on water in the piece's own key, on his warm canvas; Haring's screaming blue ground is the black of his subway drawings
+    const O={
+      monet:{ground:_fgMix(pig(tonic,0.3,0.48,0.76,0.86),[240,232,214],0.55)},
+      pop:{ground:[20,18,22], ink:[246,242,232], c:(c)=>pig(c,0.62,0.85,0.5,0.62)}
+    }[key];
+    if(O) P=Object.assign({}, P, O); }
   if(bw){ const g=(c)=>{ const l=c[0]*0.299+c[1]*0.587+c[2]*0.114; return [l,l,l]; }; const c0=P.c; return {ground:g(P.ground), ink:g(P.ink), light:g(P.light), c:(c,r)=>g(c0(c,r))}; }
   // the Tone pad (16 Dec 2026, his iPhone: "no difference"): a gene re-pigments the piece's colours at its own strength, so pastel never reached a
   // Genesis or Synthesis painting. Pastel lifts every colour as the painters' own pastel does (Haring, Matisse); greys, black and white stay.
@@ -22752,7 +22758,7 @@ const _FG_HAND={
   touches:{pat:true, tex:(t,W,h,s,c,c2,P,R)=>{ const N=Math.min(320,Math.round(W*W/(s*s)*15));
       for(let i=0;i<N;i++){ const k=R(), q=k<0.4?c:k<0.6?_fgMix(c,[255,255,255],0.32):k<0.76?_fgMix(c,[0,0,0],0.2):k<0.9?c2:P.light; _monDab(t,R()*W,R()*W,s*(0.2+0.2*R()),s*(0.07+0.05*R()),(R()-0.5)*0.5,q,0.85,R,false); } }},
   // Hokusai: the woodblock — the colour graded from light (bokashi), the grain of the block, a line of Prussian blue round it
-  woodblock:{tex:(t,W,h,s,c)=>{ const g=t.createLinearGradient(0,h-s,0,h+s); g.addColorStop(0,_fgCss([255,255,255],0.45)); g.addColorStop(0.6,_fgCss([255,255,255],0)); t.fillStyle=g; t.fillRect(0,0,W,W);
+  woodblock:{wood:true, tex:(t,W,h,s,c)=>{ const g=t.createLinearGradient(0,h-s,0,h+s); g.addColorStop(0,_fgCss([255,255,255],0.45)); g.addColorStop(0.6,_fgCss([255,255,255],0)); t.fillStyle=g; t.fillRect(0,0,W,W);
       t.strokeStyle=_fgCss(_fgMix(c,[0,0,0],0.3),0.35); t.lineWidth=Math.max(0.7,s*0.016); for(let y=h-s*1.2;y<h+s*1.2;y+=s*0.15){ t.beginPath(); t.moveTo(0,y); t.bezierCurveTo(W*0.3,y-s*0.06,W*0.6,y+s*0.06,W,y); t.stroke(); } },
     ring:(s,P)=>[P.ink, Math.max(1.4,s*0.05)]},
   // Miró: the form held by a thin black line, a few ink dots beside it
@@ -22827,6 +22833,8 @@ const _FG_HAND={
     after:(ctx,it,s,P,R,c,D)=>{ if(D && s<D*0.06) return; for(let k=0;k<2;k++){ const a=R()*6.2832, pts=[]; for(let i=0;i<=10;i++){ const u=i/10, r=s*(0.6+1.1*u); pts.push([it.x+Math.cos(a+u*1.2)*r, it.y+Math.sin(a+u*1.2)*r, 1]); } _pkRibbon(ctx,pts,s*0.045,[24,20,20],0.9); } }},
   bands:{tex:(t,W,h,s,c,c2,P)=>{ const L=[c,P.light,c2,P.light]; let k=0; t.globalAlpha=0.92; for(let r=s*1.9;r>s*0.1;r-=s*0.16){ t.fillStyle=_fgCss(L[k++%4]); t.beginPath(); t.arc(h,h,r,0,6.2832); t.fill(); } t.globalAlpha=1; }}
 };
+_FG_HAND.touches8={pat:true, tex:(t,W,h,s,c,c2,P,R)=>{ const N=Math.min(700,Math.round(W*W/(s*s)*42)), a0=-0.18+(R()-0.5)*0.3;   // rules 8: Monet's touches as the short loaded strokes of his own paintings (_monTouch), lying with the water — the round dabs read as commas, little fish
+      for(let i=0;i<N;i++){ const k=R(), q=k<0.45?c:k<0.65?_fgMix(c,[255,255,255],0.2):k<0.82?_fgMix(c,[0,0,0],0.18):c2; _monTouch(t,R()*W,R()*W,s*(0.36+0.22*R()),s*(0.12+0.06*R()),a0+(R()-0.5)*0.5,q,R); } }};
 _FG_HAND.skeinblack8={pat:true, over:(ctx,it,s,c,c2,P,R,D)=>_FG_HAND.skein7.over(ctx,it,s,[24,20,20],c,P,R,D), after:_FG_HAND.skein7.after};   // rules 8: Pollock's black pourings (1951) — the skeins in black with the form's colour in one of them
 
 // ── COMPOSITION genes: where the forms stand, how large, and what is built under them ──
@@ -22998,11 +23006,11 @@ function _fgPaint(ctx,CW,CH,chords,lim,gc,ss,mode,F,ph,noGround){
   if(!K){
     const keys=F.keys, D=Math.min(CW,CH), bw=mode==='bw', A=_kd2Analyze(chords,gc,mode); if(!A.cn) return; A.hr=_hear(chords,A);   // what the piece is like: its steadiness decides whether a frieze stands in rows
     const v3=(F.rv|0)>=3, v7=(F.rv|0)>=7, v8=(F.rv|0)>=8, deal=_fgDeal(keys,ph,v3), gene=(i)=>_fgGene(keys[i],v3,v7,(F.rv|0)<4,v8), hof=(n)=>_FG_HAND[(v8 && _FG_HAND[n+'8']) ? n+'8' : (v7 && _FG_HAND[n+'7']) ? n+'7' : n];   // rules 7: the tuned hands (see GENESIS · RULES 7)
-    let form=deal.form>=0 ? gene(deal.form).form : null, hand2=null; const hand=hof(gene(deal.hand).hand)||_FG_HAND.flat, comp=gene(deal.comp).comp, PAL=((P0)=> (v7 && !bw) ? _fgPal7(P0) : v3 ? Object.assign({}, P0, {ground:_fuPig3(P0.ground), c:(c,q)=>_fuPig3(P0.c(c,q))}) : P0)(_fgColour(gene(deal.col).col,A,bw,v7));   // rules 3: pigment, not screen light · rules 7: the palette's two rules (_fgPal7)
+    let form=deal.form>=0 ? gene(deal.form).form : null, hand2=null; const hand=hof(gene(deal.hand).hand)||_FG_HAND.flat, comp=gene(deal.comp).comp, PAL=((P0)=> (v7 && !bw) ? _fgPal7(P0) : v3 ? Object.assign({}, P0, {ground:_fuPig3(P0.ground), c:(c,q)=>_fuPig3(P0.c(c,q))}) : P0)(_fgColour(gene(deal.col).col,A,bw,v7,v8));   // rules 3: pigment, not screen light · rules 7: the palette's two rules (_fgPal7)
     if(deal.x2>=0){ const g2=gene(deal.x2); if(form && g2.form){ const f={}; for(const [k,w] of Object.entries(form)) f[k]=(f[k]||0)+w/2; for(const [k,w] of Object.entries(g2.form)) f[k]=(f[k]||0)+w/2; form=f; } else hand2=hof(g2.hand)||null; }
     const L=_fgLayout(comp,A,CW,CH,D,_fgRng((ss|0)^0x5f3759df),v3,v3 ? _fgFill(form, Object.assign({},F,{edge:0,alpha:1,layers:1,fs:'A',tr:null,_S:D}), v7) : 0, v7, v8), items=L.items.slice().sort((a,b)=>(a.t-b.t)||(a.k-b.k));
     const big=CW*sx*CH*sy>4.2e6;   // a poster: drawn straight, not kept
-    K={key, chords, A, D, form, hand, hand2, PAL, L, items, v7, Fm:Object.assign({},F,{edge:0,alpha:1,layers:1,fs:'A',tr:null,_S:D}), n:0, can:null, cx:null, big, deal:{form:keys[deal.form]||'-',hand:keys[deal.hand],comp:keys[deal.comp],col:keys[deal.col],x2:deal.x2>=0 ? keys[deal.x2] : null}};
+    K={key, chords, A, D, form, hand, hand2, PAL, L, items, v7, v8, Fm:Object.assign({},F,{edge:0,alpha:1,layers:1,fs:'A',tr:null,_S:D}), n:0, can:null, cx:null, big, deal:{form:keys[deal.form]||'-',hand:keys[deal.hand],comp:keys[deal.comp],col:keys[deal.col],x2:deal.x2>=0 ? keys[deal.x2] : null}};
     if(v8 && (PAL.ground[0]+PAL.ground[1]+PAL.ground[2])<300){ const lively=A.hr && A.hr.pace>0.5; for(const [n8,n0] of [['glow8',lively?'glowdots8':'glow'],['veil8','veil']]){ if(K.hand===_FG_HAND[n8]) K.hand=_FG_HAND[n0]; if(K.hand2===_FG_HAND[n8]) K.hand2=_FG_HAND[n0]; } }   // rules 8: Kusama's hand has three genes (his word, 21:49–21:50: the glow of her mirror rooms and her dots both): on a night ground a slow piece keeps the glow, a lively one lights her dots in it (the mirror room); on a light ground her dots. Rothko's burning veil stays on the night too
     if(v8){ const H=A.hr||{}, two={ line:(H.energy>0.8)?'outline':'line', skein7:H.major?'skein7':'skeinblack8' };   // rules 8 (his word, 21:53): a painter with two strong ways paints ONE of them in a piece, never both at once, and the piece decides which, so that each is used — Miró's thin line of the constellations, or in a loud dense piece the heavy black of his late canvases; Pollock's coloured skeins, or in a minor piece his black pourings of 1951
       for(const q of ['hand','hand2']){ const k=K[q] ? Object.keys(two).find(n=>_FG_HAND[n]===K[q]) : null; if(k) K[q]=_FG_HAND[two[k]]; } }
@@ -23031,10 +23039,11 @@ function _fgItem(ctx,K,it,ss,k){
   if(hand.veil){ const off=10000; ctx.shadowColor=_fgCss(c,0.7); ctx.shadowBlur=s*0.35*k; ctx.shadowOffsetX=off*k; ctx.drawImage(T,x0-off,y0,W,W); ctx.shadowBlur=s*0.12*k; ctx.globalAlpha=0.75; ctx.drawImage(T,x0-off,y0,W,W); ctx.shadowColor='rgba(0,0,0,0)'; ctx.shadowOffsetX=0; ctx.globalAlpha=(K.v7 && (PAL.ground[0]+PAL.ground[1]+PAL.ground[2])>=300) ? 0.72 : 0.35; ctx.drawImage(T,x0,y0,W,W); }   // rules 7: on paper a veiled form keeps a body (it was a blur)
   else if(hand.halo){ ctx.shadowColor=_fgCss(c2,0.85); ctx.shadowBlur=s*0.6*k; ctx.drawImage(T,x0,y0,W,W); ctx.shadowBlur=0; ctx.drawImage(T,x0,y0,W,W); }
   else if(hand.glow){ ctx.globalCompositeOperation=(PAL.ground[0]+PAL.ground[1]+PAL.ground[2])<300 ? 'lighter' : 'source-over'; ctx.shadowColor=_fgCss(c,0.9); ctx.shadowBlur=s*0.8*k; ctx.drawImage(T,x0,y0,W,W); ctx.shadowBlur=0; ctx.globalCompositeOperation='source-over'; ctx.drawImage(T,x0,y0,W,W); }
+  else if(K.v8 && kind==='cell' && !hand.wood){ const off=10000; ctx.shadowColor=_fgCss(c,0.8); ctx.shadowBlur=s*0.16*k; ctx.shadowOffsetX=off*k; ctx.globalAlpha=0.9; ctx.drawImage(T,x0-off,y0,W,W); ctx.shadowColor='rgba(0,0,0,0)'; ctx.shadowOffsetX=0; ctx.globalAlpha=0.55; if((PAL.ground[0]+PAL.ground[1]+PAL.ground[2])>=300) ctx.globalCompositeOperation='multiply'; ctx.drawImage(T,x0,y0,W,W); }   // rules 8 (his Y, 22:27): Francis's cells soaked into the canvas, a soft edge, no line round them (outlined they were amoebas); a hand with a line of its own (Hokusai's woodblock, 22:40 his word: Francis × Hokusai stays as it was) keeps the old way
   else { if(hand.shadow){ ctx.shadowColor='rgba(20,16,12,0.32)'; ctx.shadowBlur=s*0.1*k; ctx.shadowOffsetX=s*0.05*k; ctx.shadowOffsetY=s*0.06*k; } if(hand.multiply && !(K.v7 && (PAL.ground[0]+PAL.ground[1]+PAL.ground[2])<300)) ctx.globalCompositeOperation='multiply'; ctx.drawImage(T,x0,y0,W,W); }   // rules 7: a stain multiplies on paper only (on a dark ground it painted nothing at all)
   ctx.restore();
   if(hand.over && !(line || /^kl/.test(kind))){ ctx.save(); hand.over(ctx,it,s,c,c2,PAL,r,D); ctx.restore(); }   // rules 7: a hand that paints over the form, past its edge (Pollock)
-  if(hand.ring){ const [rc,rd,ra]=hand.ring(s,PAL,c); ctx.drawImage(_fgRing(M,Wp,rc,rd*k,ra),x0,y0,W,W); }
+  if(hand.ring && !(K.v8 && kind==='cell' && !hand.wood)){ const [rc,rd,ra]=hand.ring(s,PAL,c); ctx.drawImage(_fgRing(M,Wp,rc,rd*k,ra),x0,y0,W,W); }
   if(hand.after){ ctx.save(); hand.after(ctx,it,s,PAL,r,c,D); ctx.restore(); }
   if(it.refl){ ctx.save(); ctx.globalAlpha=0.24; ctx.translate(it.x,it.y+s*1.7); ctx.scale(1,-0.55); ctx.drawImage(T,-half,-half,W,W); ctx.restore(); }
 }
