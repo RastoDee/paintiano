@@ -14448,7 +14448,58 @@ function haringPhaseDance(ctx,CW,CH,chords,lim,gc,sessionSeed,mode){
 // alternating colours pulled from chords via gc(); the wave parameters are
 // modulated by the music so louder/higher passages ripple harder. Reveals
 // progressively top-to-bottom as lim advances.
+// ═══════════════════════════════════════════════════════════════════════════
+// RILEY, the Paintiano set (18 Dec 2026, the quality round): 0 the Rhomboids of the 1990s (verticals cut by one diagonal,
+// a lozenge a chord) · 2 the discs that fold
+// (Hesitate, Pause) · 3 the twisted ribbons (Zing, Late Morning). Flat matte paint, a handful of the piece's own tones.
+// ═══════════════════════════════════════════════════════════════════════════
+function _rynNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,kind){
+  if(!lim||!chords||!chords.length) return;
+  const ss=sessionSeed|0, isBW=mode==='bw', cn=chords.length, N=Math.max(1,Math.min(cn,lim)), reveal=N/cn, D=Math.min(CW,CH), R=_mtR(96000+kind*37,ss), sm=(x)=>x<=0?0:x>=1?1:x*x*(3-2*x);
+  const A=_kd2Analyze(chords,gc,mode), X=_hear(chords,A);
+  const pg=(c,l,s)=>{ if(isBW){ const v=255*l; return [v,v,v]; } return _bhxPigment(c,s*0.6,s,l,l,0.04,0.3,l); };
+  const lumOf=(c)=>(c[0]*0.299+c[1]*0.587+c[2]*0.114)/255;
+  // her handful of colours: the piece's five strongest tones, each one flat paint; a chord is painted in the tone of its top note
+  const top=[...Array(12).keys()].sort((a,b)=>A.pcW[b]-A.pcW[a]).slice(0,5), LV=[0.5,0.66,0.36,0.58,0.44];
+  const PAL=top.map((pc,k)=>{ const c=A.pcCol(pc,60); return pg(c,isBW?LV[k]:Math.max(0.32,Math.min(0.7,lumOf(c)*0.5+LV[k]*0.5)),0.6); });
+  const tone=(i)=>{ const e=A.ev[Math.max(0,Math.min(cn-1,i|0))]; if(!e) return PAL[0]; const pc=((Math.round(e.top)%12)+12)%12; let k=top.indexOf(pc); if(k<0){ let best=99; for(let q=0;q<top.length;q++){ const d=Math.min((pc-top[q]+12)%12,(top[q]-pc+12)%12); if(d<best){ best=d; k=q; } } } return PAL[k]; };
+  const WHITE=isBW?[240,240,236]:[242,239,230];
+  ctx.fillStyle=_pmCss(WHITE); ctx.fillRect(0,0,CW,CH);
+  const poly=(P,c)=>{ ctx.fillStyle=_pmCss(c); ctx.beginPath(); P.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])); ctx.closePath(); ctx.fill(); ctx.strokeStyle=_pmCss(c); ctx.lineWidth=0.7; ctx.stroke(); };
+  if(kind===0){
+    const nC=Math.round(6+6*X.pace), w=CW/nC, dir=X.major?-1:1, sl=dir*(0.55+0.5*X.leaps), h=w*(1.5-0.5*X.pace), nR=Math.ceil((CH+Math.abs(sl)*CW)/h)+1, tot=nC*nR, y00=sl>0?-sl*CW:0;
+    for(let r=0;r<nR;r++) for(let c=0;c<nC;c++){ const t=(r*nC+(r%2?nC-1-c:c))/tot; if(t>reveal) continue; const x0=c*w, x1=x0+w, ya=y00+r*h+sl*x0, yb=y00+r*h+sl*x1;
+      // two neighbours of one tone run together into her larger shapes; every third lozenge stays a rest of white where the piece rests
+      const i=Math.floor(t*cn), e=A.ev[i]; const col=(!e&&((r+c)%3===0))?WHITE:tone(i);
+      poly([[x0,ya],[x1,yb],[x1,yb+h],[x0,ya+h]],col); }
+  }
+  else if(kind===2){
+    // Hesitate: one colour only, the home tone of the piece. Rows of discs; toward the fold (where the piece is loudest) the rows
+    // flatten into ellipses and pale; a loud chord prints a shade deeper, a rest a shade paler
+    const nC=Math.round(8+5*X.pace); let clx=A.phrases[0]||{t:0.5}; for(const q of A.phrases) if(q.vmax>clx.vmax) clx=q; const fold=0.22+0.56*clx.t;
+    const pitch=CW*0.94/nC, hs=[]; let y=0; while(y<CH*0.95&&hs.length<80){ const u=y/CH, d=Math.min(1,Math.abs(u-fold)*3.2), h=pitch*(0.16+0.84*sm(d)); hs.push([y,h,d]); y+=h; }
+    const nR=hs.length, y0=(CH-y)/2, tot=nC*nR, hue=(pc)=>_lcHsv(A.pcCol(pc,60))[0], hcPc=(()=>{ const h=hue(A.tonic); if(h<20||h>340){ const o=top.find(q=>{ const g=hue(q); return !(g<20||g>340); }); if(o!=null) return o; } return A.tonic; })(), hc=A.pcCol(hcPc,60), deep=pg(hc,0.2,0.75), mid=pg(hc,0.5,0.6);
+    for(let r=0;r<nR;r++) for(let c=0;c<nC;c++){ const t=(r*nC+c)/tot; if(t>reveal) continue; const e=A.ev[Math.floor(t*cn)], [yy,h,d]=hs[r], v=e?e.v:0, k=Math.max(0.1,Math.min(1,0.1+0.9*sm(d*1.15)+(e?(v-0.55)*0.3:-0.12)));
+      const col=k>0.5?_pmMix(mid,deep,(k-0.5)*2):_pmMix(WHITE,mid,k*2);
+      ctx.fillStyle=_pmCss(col); ctx.beginPath(); ctx.ellipse(CW*0.03+(c+0.5)*pitch,y0+yy+h/2,pitch*0.43,h*0.43,0,0,6.2832); ctx.fill(); }
+  }
+  else {
+    const nS=Math.round(7+6*X.pace), w=CW/nS, G=_kd2Phrases(A,nS), zone=CH*(0.1+0.1*X.leaps);
+    let lo=1,hi=0; for(const p of G){ const v=A.reg(p.top); lo=Math.min(lo,v); hi=Math.max(hi,v); } const span=Math.max(0.05,hi-lo);
+    for(let s=0;s<nS;s++){ const p=G[Math.min(G.length-1,Math.floor(s*G.length/nS))], t0=s/nS*0.88, k=sm((reveal-t0)/0.12); if(k<=0) continue; const x0=s*w, mid=Math.floor((p.a+p.b)/2), ca=tone(mid), cb=tone(p.a+Math.floor((p.b-p.a)*0.85)), cB=(cb===ca)?PAL[(PAL.indexOf(ca)+2)%PAL.length]:cb, S3=[ca,WHITE,cB];
+      const nT=1+Math.round(1.6*X.pace+R()), tw=[]; for(let q=0;q<nT;q++) tw.push(CH*((q+0.5)/nT)+(0.5-(A.reg(p.top)-lo)/span)*CH*0.5/nT+ (R()-0.5)*CH*0.04);
+      // the place of strand m at height y: it crosses to the other side in every twist
+      const posAt=(m,y)=>{ let f=0; for(const ty of tw){ f+=sm((y-(ty-zone/2))/zone); } const a=m, bq=2-m, ph=f%2, mix=ph<=1?ph:2-ph; return a+(bq-a)*mix; };
+      const yEnd=CH*k, st=Math.max(24,Math.round(CH/10));
+      for(const m of [1,0,2]){ const L=[], Rr=[]; for(let q=0;q<=st;q++){ const y=yEnd*q/st, pp=posAt(m,y), xa=x0+w*pp/3; L.push([xa,y]); Rr.push([xa+w/3,y]); } poly(L.concat(Rr.reverse()),S3[m]); } }
+  }
+  _pmFinish(ctx,CW,CH,'canvas',ss);
+}
 function drawWaveOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
+  // 18 Dec 2026, the quality round: ten variants. 6 the twisted ribbons, 8 the Rhomboids, 9 the folding discs are _rynNew; the old
+  // ones are painted in flat matte paint (the song colours muted, no neon). The Triangles of slot 6 are retired, their code stays.
+  if(!drawWaveOverlay._in){ const _pn=_capN(10), _pk=((phaseIndex|0)%_pn+_pn)%_pn; if(_pk===6||_pk>=8){ _rynNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,_pk===6?3:_pk===8?0:2); return; }
+    drawWaveOverlay._in=1; try{ const gm=(m,v)=>{ const c=gc(m,v); return mode==='bw'?c:_bhxPigment(c,0.3,0.68,0.3,0.74,0.04,0.3); }; drawWaveOverlay(ctx,CW,CH,chords,lim,gm,sessionSeed,mode,_pk); } finally { drawWaveOverlay._in=0; } _pmFinish(ctx,CW,CH,'canvas',sessionSeed|0); return; }
   if(!lim || !chords || !chords.length) return;
   const ss = sessionSeed | 0;
   const cn = chords.length;
@@ -24393,7 +24444,7 @@ const ARTIST_VARIANTS = {
 // the artist's genes for a given variant (phase) — base + that variant's overrides
 // how many variants each engine really has (its own _capN) — the fusion must
 // land on the SAME variant the solo painting is showing for this phaseIndex
-const ARTIST_VARIANT_N = {raffel:7,picasso:10,matisse:10,pollock:10,bloom:10,kusama:10,miro:10,mondrian:10,bauhaus:10,kandinsky:10,gold:10,rothko:10,bulge:8,wave:8,spiral:10,arcs:10,pop:10,mitchell:10,monet:10,hokusai:10,lichtenstein:10,klee:10,delaunay:10,thomas:10,mosaic:1,notes:1};
+const ARTIST_VARIANT_N = {raffel:7,picasso:10,matisse:10,pollock:10,bloom:10,kusama:10,miro:10,mondrian:10,bauhaus:10,kandinsky:10,gold:10,rothko:10,bulge:8,wave:10,spiral:10,arcs:10,pop:10,mitchell:10,monet:10,hokusai:10,lichtenstein:10,klee:10,delaunay:10,thomas:10,mosaic:1,notes:1};
 function _dnaOf(k, ph, rv){ const b=ARTIST_DNA[k]; const V=ARTIST_VARIANTS[k]; if(!b||!V||!V.length) return b; const n=Math.min(V.length, ARTIST_VARIANT_N[k]||V.length); const ix=((ph|0)%n+n)%n, v=V[ix]; const o=Object.assign({}, b, v);
   if((rv|0)>=3){ const p=ARTIST_VARIANTS_R3[k]; if(p && p[ix]) Object.assign(o, p[ix]); }   // rules 3: the genes it lends a crossing now (see RULES 3)
   return o; }
