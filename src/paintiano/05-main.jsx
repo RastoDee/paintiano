@@ -3795,6 +3795,7 @@ html body .pf-app-root .pf-strip-grid.pf-tray:has(.pf-pnl-head) .pf-art-grid{--d
 .pf-sx-h b{font-size:calc(var(--pf-read-scale,1) * 15px);color:#e4d8bf;white-space:nowrap}
 .pf-sx-h small{font-size:calc(var(--pf-read-scale,1) * 12.5px);color:rgba(228,216,191,.55);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .pf-sx-g{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px 2px}
+.pf-sx-g:not(:has(>:nth-child(6))){grid-template-columns:repeat(auto-fit,calc((100% - 10px) / 6));justify-content:center}   /* fewer instruments (Settings): they stand in the middle, as far apart as six (18 Dec 2026) */
 .pf-sx-g.four{grid-template-columns:repeat(4,minmax(0,1fr))}
 .pf-sx-pad-w{margin:16px 4px 2px}
 .pf-tn-w{margin:4px 0 0}
@@ -4716,6 +4717,13 @@ function _pfMouseFinger(){ let st=null, eat=0, real=0;   // real: a finger of it
   const sel=(e)=>{ if(st && st.mv) e.preventDefault(); };
   window.addEventListener('mousedown', dn, true); window.addEventListener('mousemove', mv, true); window.addEventListener('mouseup', up, true); window.addEventListener('click', ck, true); window.addEventListener('selectstart', sel, true); window.addEventListener('dragstart', (e)=>e.preventDefault(), true);
 }
+// the six instruments' colours and icons: the Studio's Sound and Settings' Instruments
+const PF_SX_ICONS = {piano:['#c9a84c','#f0d78a',<><rect x="2.5" y="5" width="19" height="14" rx="1.5"/><path d="M6.3 5v14M10.1 5v14M13.9 5v14M17.7 5v14"/><rect x="5" y="5" width="2.6" height="8" rx=".5" fill="currentColor" stroke="none"/><rect x="8.8" y="5" width="2.6" height="8" rx=".5" fill="currentColor" stroke="none"/><rect x="16.4" y="5" width="2.6" height="8" rx=".5" fill="currentColor" stroke="none"/></>],
+              ep:['#b5523b','#ff9d7a',<><rect x="2.5" y="11" width="19" height="9" rx="1.2"/><path d="M6.3 11v9M10.1 11v9M13.9 11v9M17.7 11v9"/><rect x="5" y="11" width="2.6" height="5" rx=".4" fill="currentColor" stroke="none"/><rect x="8.8" y="11" width="2.6" height="5" rx=".4" fill="currentColor" stroke="none"/><rect x="16.4" y="11" width="2.6" height="5" rx=".4" fill="currentColor" stroke="none"/><path d="M13 2l-3 4.5h4L11 9"/></>],
+              synth:['#a0368c','#ff86de',<><rect x="2.5" y="4" width="19" height="16" rx="2"/><circle cx="7" cy="8.5" r="1.6"/><circle cx="12" cy="8.5" r="1.6"/><circle cx="17" cy="8.5" r="1.6"/><path d="M5 16.5h3v-3h4v3h4v-3h3"/></>],
+              hammond:['#9a5b24','#f0b06a',<><path d="M6 3v4M9.5 3v6M13 3v3M16.5 3v5"/><rect x="2.5" y="11" width="19" height="4" rx="1"/><rect x="2.5" y="16.5" width="19" height="4" rx="1"/><path d="M7 11v4M11.5 11v4M16 11v4M7 16.5v4M11.5 16.5v4M16 16.5v4"/></>],
+              organ:['#4d6bd6','#8aa6ff',<><path d="M2.5 21h19"/><rect x="3" y="11" width="3" height="10" rx="1.5"/><rect x="7.3" y="7" width="3" height="14" rx="1.5"/><rect x="11.6" y="3" width="3" height="18" rx="1.5" fill="currentColor"/><rect x="15.9" y="7" width="3" height="14" rx="1.5"/><path d="M19.8 21V12.5" strokeWidth="3"/></>],
+              vibes:['#2f8f8a','#7fd8cf',<><rect x="3" y="4" width="3.2" height="15" rx="1"/><rect x="7.6" y="5.5" width="3.2" height="12" rx="1"/><rect x="12.2" y="7" width="3.2" height="9" rx="1"/><rect x="16.8" y="8.5" width="3.2" height="6" rx="1"/><path d="M14 22l6-4"/><circle cx="20.6" cy="17.6" r="1.6" fill="currentColor"/></>]};
 export default function Paintiano(){ const [frame] = useState(_pfDeskStudio); return frame ? <PfDeskFrame/> : <PaintianoApp/>; }
 function PaintianoApp() {
   const canvasRef    = useRef(null);
@@ -5233,6 +5241,10 @@ function PaintianoApp() {
       return valid.length ? valid : ALL_PALETTE_KEYS.slice();
     } catch(_) { return ALL_PALETTE_KEYS.slice(); }
   });
+  // which instruments the Studio offers (Settings → Instruments, as the palettes; his Y, 18 Dec 2026); empty = all
+  const [setupInsts, setSetupInsts] = useState(()=>{ try{ const a=JSON.parse(localStorage.getItem('paintiano_setup_insts')||'null'); const v=Array.isArray(a) ? a.filter(k=>PF_INSTS.includes(k)) : []; return v.length ? v : PF_INSTS.slice(); }catch(_){ return PF_INSTS.slice(); } });
+  useEffect(()=>{ try{ localStorage.setItem('paintiano_setup_insts', JSON.stringify(setupInsts)); }catch(_){} },[setupInsts]);
+  const _instShown = (cur)=>{ const L=PF_INSTS.filter(k=>setupInsts.includes(k) || k===cur); return L.length ? L : PF_INSTS.slice(); };   // the one that plays always has its disc
   const [setupArtists, setSetupArtists] = useState(() => {
     try {
       const raw = localStorage.getItem('paintiano_setup_artists');
@@ -24297,12 +24309,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
             // A tap on another instrument plays it in its own last place; a tap on the gold one again = its own sound (one tap, no other
             // button). Heard at once: the painting playing changes its sound; stopped, a short chord lets it be heard
             // icons redrawn 17 Dec 2026 (his pick 1: the Sound bubble shows the instrument that plays, so the piano must read as a piano, not a radiator)
-            const _SX = {piano:['#c9a84c','#f0d78a',<><rect x="2.5" y="5" width="19" height="14" rx="1.5"/><path d="M6.3 5v14M10.1 5v14M13.9 5v14M17.7 5v14"/><rect x="5" y="5" width="2.6" height="8" rx=".5" fill="currentColor" stroke="none"/><rect x="8.8" y="5" width="2.6" height="8" rx=".5" fill="currentColor" stroke="none"/><rect x="16.4" y="5" width="2.6" height="8" rx=".5" fill="currentColor" stroke="none"/></>],
-              ep:['#b5523b','#ff9d7a',<><rect x="2.5" y="11" width="19" height="9" rx="1.2"/><path d="M6.3 11v9M10.1 11v9M13.9 11v9M17.7 11v9"/><rect x="5" y="11" width="2.6" height="5" rx=".4" fill="currentColor" stroke="none"/><rect x="8.8" y="11" width="2.6" height="5" rx=".4" fill="currentColor" stroke="none"/><rect x="16.4" y="11" width="2.6" height="5" rx=".4" fill="currentColor" stroke="none"/><path d="M13 2l-3 4.5h4L11 9"/></>],
-              synth:['#a0368c','#ff86de',<><rect x="2.5" y="4" width="19" height="16" rx="2"/><circle cx="7" cy="8.5" r="1.6"/><circle cx="12" cy="8.5" r="1.6"/><circle cx="17" cy="8.5" r="1.6"/><path d="M5 16.5h3v-3h4v3h4v-3h3"/></>],
-              hammond:['#9a5b24','#f0b06a',<><path d="M6 3v4M9.5 3v6M13 3v3M16.5 3v5"/><rect x="2.5" y="11" width="19" height="4" rx="1"/><rect x="2.5" y="16.5" width="19" height="4" rx="1"/><path d="M7 11v4M11.5 11v4M16 11v4M7 16.5v4M11.5 16.5v4M16 16.5v4"/></>],
-              organ:['#4d6bd6','#8aa6ff',<><path d="M2.5 21h19"/><rect x="3" y="11" width="3" height="10" rx="1.5"/><rect x="7.3" y="7" width="3" height="14" rx="1.5"/><rect x="11.6" y="3" width="3" height="18" rx="1.5" fill="currentColor"/><rect x="15.9" y="7" width="3" height="14" rx="1.5"/><path d="M19.8 21V12.5" strokeWidth="3"/></>],
-              vibes:['#2f8f8a','#7fd8cf',<><rect x="3" y="4" width="3.2" height="15" rx="1"/><rect x="7.6" y="5.5" width="3.2" height="12" rx="1"/><rect x="12.2" y="7" width="3.2" height="9" rx="1"/><rect x="16.8" y="8.5" width="3.2" height="6" rx="1"/><path d="M14 22l6-4"/><circle cx="20.6" cy="17.6" r="1.6" fill="currentColor"/></>]};
+            const _SX = PF_SX_ICONS;   // (moved to the top: Settings draws the instruments too)
             const _sxTry = ()=>{ if(playing) return; try{ unlockAudio(); }catch(_){} try{ const sm=samplerRef.current; if(samplerOk.current && sm){ const t0=Tone.now()+0.08; [60,64,67,72].forEach((m,i)=>sm.triggerAttackRelease(Tone.Frequency(m,'midi').toNote(), 2.2, t0+i*0.14, 0.5, 1.4)); } }catch(_){} };
             const _sxPick = (id)=>{ if(sndPick===id && (sndPad || bubPad)) _pfSndReset(id); else _pfSndPick(id);   /* back to its own sound only with the fine-tuning open; closed, a tap keeps what he set (his word, 17 Dec 2026) */ setSndPick(id); setSndRev(v=>v+1);
               // the organ's notes come from the network the first time: the chord waits for them
@@ -24318,7 +24325,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
             const _sxDisc = (id)=>{ const c=_SX[id], on=_sxOn===id, lk=_sxLk(id); return (<button key={id} type="button" className={'pf-sx-d'+(on?' on':'')} aria-pressed={on} onClick={(e)=>{ _pfSxKeep(e); _sxClick(id); }} onPointerDown={(e)=>{ _pfSxKeep(e); _sxDown(id); }} onPointerUp={_sxUp} onPointerLeave={_sxUp} onPointerCancel={_sxUp} onTouchStart={_pfSxKeep} onTouchMove={_pfSxKeep} onTouchEnd={_pfSxKeep} onContextMenu={(e)=>e.preventDefault()}><i style={{background:'radial-gradient(circle at 35% 30%,'+c[1]+'55,'+c[0]+'33 60%,#15111d)'}}><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{c[2]}</svg>{lk && (<em className="pf-sx-lk" aria-hidden="true">🔒</em>)}</i><span>{_stT('sx_'+id)}</span></button>); };
             const _sxPane = (<div className="pf-sx" key="sound">
               <div className="pf-sx-h"><b>{_stT('sxN')}</b></div>
-              <div className="pf-sx-g">{PF_INSTS.map(_sxDisc)}</div>
+              <div className="pf-sx-g">{_instShown(_sxOn).map(_sxDisc)}</div>
               {(sndPad && !_sxFree) ? (<PfSoundPad key={sndPick+'.'+sndRev} inst={sndPick} T={_stT} onTry={_sxTry}/>) : (<div className="pf-sx-hint">{_stT('sxHold')}{_sxFree ? ' 🔒' : ''}</div>)}
             </div>);
             // AI (16 Dec 2026, his "2"): Atmosphere and Melody as round discs like Sound, the one that plays gold with ✓; a tap = on / off.
@@ -24378,7 +24385,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                 let items=[], moreSvc=0;
                 if(stBub==='music' || stBub==='image') items=(rows[stBub]||[]).map(r=>({k:r.k, l:pfIcons(r.t), ic:(r.p ? null : _sw(r.g, r.ic)), bg:(r.p ? 'url(/guide/'+r.p+'.webp) center/cover' : undefined), ok:!!r.ok, lk:r.lk, go:()=>{ setStBub(null); r.go(); pkBackRef.current={bub:stBub}; }}));
                 else if(stBub==='ai') items=rows.ai.map(r=>({k:r.k, l:r.t, ic:_aiIc[r.k], bg:'radial-gradient(circle at 35% 30%, rgba(255,154,216,.5), rgba(192,58,154,.3) 60%, rgb(21,17,29))', ok:!!r.ok, on:!!r.on, ck:!!r.on, lk:r.lk && !r.on, go:r.go}));
-                else if(stBub==='sound') items=(()=>{ const L=PF_INSTS, c=Math.max(0, L.indexOf(_sxOn)); return [-2,-1,0,1,2,3].map(d=>L[(c+d+L.length*2)%L.length]); })().map(id=>({k:id, l:_stT('sx_'+id), ic:_sxIc(id), bg:_sxBg(id), on:_sxOn===id, lk:_sxLk(id),   // the instrument that plays sits in the middle, the others around it as on a record, no tick (his pick 1, 17 Dec 2026)
+                else if(stBub==='sound') items=(()=>{ const L=_instShown(_sxOn), n=L.length, c=Math.max(0, L.indexOf(_sxOn)), s0=1-Math.ceil(n/2); return Array.from({length:n},(_,q)=>L[(c+s0+q+n*3)%n]);   /* only his instruments (Settings); odd: the playing one in the middle, even: just left of the gap */ })().map(id=>({k:id, l:_stT('sx_'+id), ic:_sxIc(id), bg:_sxBg(id), on:_sxOn===id, lk:_sxLk(id),   // the instrument that plays sits in the middle, the others around it as on a record, no tick (his pick 1, 17 Dec 2026)
                   go:()=>_sxClick(id),   // as in the panel (his word): a tap = this instrument / its own sound again, a hold = the fine-tuning on / off, the middle bubble closes it all
                  
                   ev:{onPointerDown:(e)=>{ _pfSxKeep(e); _sxDown(id); if(sndHold.current) sndHold.current.bub=true; }, onPointerUp:()=>{ _sxUp(); }, onPointerLeave:_sxUp, onPointerCancel:_sxUp, onContextMenu:(e)=>e.preventDefault()}}));   // held: its fine-tuning surface, in the panel (it needs the room)
@@ -24447,7 +24454,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                 {/* Hear / See: no longer a line under the tabs — the fifth circle above (17 Dec 2026) */}
                 {_bar(pnlMore && _pChips.length>0)}   {/* only with ••• open, beside its buttons, as in the bubbles (his word, 17 Dec 2026: no row at all until ••• is tapped); before: two or more (Atmosphere + Melody): their own row over "Who plays", as before 14 Dec; one alone sits beside the label */}
                 {vibeSlot && createPortal(<div className="pf-sx pf-vibe-sx">
-                  <div className="pf-sx-g">{PF_INSTS.map(_sxDisc)}</div>
+                  <div className="pf-sx-g">{_instShown(_sxOn).map(_sxDisc)}</div>
                   {(sndPad && !_sxFree) ? (<PfSoundPad key={sndPick+'.'+sndRev} inst={sndPick} T={_stT} onTry={_sxTry}/>) : (<div className="pf-sx-hint">{_stT('tnHold')+' · '+(/^[A-ZÀ-Ž]/.test(_stT('sxHold')) ? _stT('sxHold').charAt(0).toLocaleLowerCase()+_stT('sxHold').slice(1) : _stT('sxHold'))}{_sxFree ? ' 🔒' : ''}</div>)}
                 </div>, vibeSlot)}
                 {whoSlot && !_pnl && _pChips.length===1 && createPortal(<span className="pf-who-acts">{_pChips.map(r=>(<button key={r.k} type="button" className={'pf-who-a'+(r.on?' on':'')} aria-pressed={r.on===undefined ? undefined : !!r.on} aria-label={r.t} disabled={!r.ok} onClick={()=>{ if(r.ok) r.go(); }}><i style={{background:_pfEarth(r.g)}}>{r.ic}</i><span>{r.k==='hear' ? _stT(_img ? 'shSee' : 'shHear') : pfIcons(r.t)}</span>{r.lk && (<span className="pf-seg-lk" aria-hidden="true">🔒</span>)}</button>))}</span>, whoSlot)}
@@ -26727,6 +26734,9 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
           pastel: ({EN:'Pastel',SK:'Pastelový',DE:'Pastell',FR:'Pastel',ES:'Pastel',PT:'Pastel',zh:'柔和',zhTW:'柔和',ja:'パステル'})[lang]||'Pastel'
         };
         const togglePal = (k)=> setSetupPalettes(prev => prev.includes(k) ? prev.filter(x=>x!==k) : [...prev, k]);
+        const _insT = ({EN:'Instruments',SK:'Nástroje',DE:'Instrumente',FR:'Instruments',ES:'Instrumentos',PT:'Instrumentos',zh:'乐器',zhTW:'樂器',ja:'楽器'})[lang]||'Instruments';
+        const _insIco = (id, sz)=>(<svg width={sz} height={sz} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{PF_SX_ICONS[id][2]}</svg>);
+        const _insBg = (id)=>{ const c=PF_SX_ICONS[id]; return 'radial-gradient(circle at 35% 30%,'+c[1]+'55,'+c[0]+'33 60%,#15111d)'; };
         const toggleArt = (k)=> setSetupArtists(prev => prev.includes(k) ? prev.filter(x=>x!==k) : [...prev, k]);
         const okMin = setupPalettes.length>=1 && setupArtists.length>=1 && setupTones.length>=1;
         const _px = (n)=> ((n/16)*effScale)+'rem';
@@ -26776,7 +26786,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
           <div onClick={e=>e.stopPropagation()} role="dialog" aria-modal="true" aria-label="setup" className="pf-setup-dialog" style={{position:'relative',width:'100%',maxWidth:980,height:'100%',display:'flex',flexDirection:'column',color:'rgba(247,243,236,.92)',fontFamily:'inherit',borderLeft:'1px solid rgba(201,168,76,.08)',borderRight:'1px solid rgba(201,168,76,.08)',background:'rgba(8,6,14,0.35)'}}>
             <div style={{flexShrink:0,padding:'calc(14px + env(safe-area-inset-top, 0px)) 16px 8px',display:'flex',alignItems:'center',gap:10,position:'relative',zIndex:2}}>
               {setupSub ? (<button type="button" onClick={()=>setSetupSub(null)} aria-label="back" style={{background:'rgba(255,255,255,.08)',border:'1px solid rgba(255,255,255,.1)',color:'rgba(247,243,236,.85)',width:34,height:34,borderRadius:'50%',cursor:'pointer',fontSize:'1.2rem',display:'inline-flex',alignItems:'center',justifyContent:'center',padding:0,fontFamily:'inherit'}}>‹</button>) : (<div style={{width:34,height:34}} aria-hidden="true" />)}
-              <div style={{flex:1,textAlign:'center',color:'#e4d8bf',fontSize:_px(17),fontWeight:700}}>{setupSub==='art' ? _ensT('painters') : setupSub==='cmp' ? _ensT('composers') : setupSub==='pal' ? ts('setupPalettesTitle','Palettes') : ts('setupPickerLabel','Setup')}</div>
+              <div style={{flex:1,textAlign:'center',color:'#e4d8bf',fontSize:_px(17),fontWeight:700}}>{setupSub==='art' ? _ensT('painters') : setupSub==='cmp' ? _ensT('composers') : setupSub==='pal' ? ts('setupPalettesTitle','Palettes') : setupSub==='ins' ? _insT : ts('setupPickerLabel','Setup')}</div>
               <button onClick={()=>{ if(okMin) closeSetup(); }} disabled={!okMin} aria-label="close" title="close" style={{background:'rgba(255,255,255,.08)',border:'1px solid rgba(255,255,255,.1)',color:okMin?'rgba(247,243,236,.85)':'rgba(247,243,236,.25)',width:34,height:34,borderRadius:'50%',cursor:okMin?'pointer':'default',fontSize:'1.1rem',display:'inline-flex',alignItems:'center',justifyContent:'center',padding:0,fontFamily:'inherit'}}>×</button>
             </div>
             <div className="pf-setup-body" style={{flex:1,overflowY:'auto',padding:'10px 20px calc(18px + env(safe-area-inset-bottom, 0px))',display:'flex',flexDirection:'column',gap:28}}>
@@ -26835,6 +26845,11 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                     {_icoS(_kPalette, 0, 'radial-gradient(circle at 35% 30%, rgba(255,158,192,.34), rgba(255,122,61,.2) 60%, #15111d)')}
                     <span style={{flex:1,minWidth:0}}><span style={_ttl}>{ts('setupPalettesTitle','Palettes')}</span><span style={_sub}>{_inSt(setupPalettes.length, ALL_PALETTE_KEYS.length)}</span></span>
                     <span className="pf-set-stk" aria-hidden="true">{ALL_PALETTE_KEYS.filter(k=>setupPalettes.includes(k)).slice(0,4).map(k=>(<span key={k} className="pf-set-pw" style={{background:_palWheelBg(k)}}><i/></span>))}</span>{_chev}
+                  </button>
+                  <button type="button" className="pf-setup-insts" onClick={()=>setSetupSub('ins')} style={_rowS} {..._gate(2)}>   {/* Instruments, as the palettes (his Y, 18 Dec 2026) */}
+                    {_icoS(PF_SX_ICONS.piano[2], 0, 'radial-gradient(circle at 35% 30%, rgba(240,215,138,.34), rgba(201,168,76,.2) 60%, #15111d)')}
+                    <span style={{flex:1,minWidth:0}}><span style={_ttl}>{_insT}</span><span style={_sub}>{_inSt(setupInsts.length, PF_INSTS.length)}</span></span>
+                    <span className="pf-set-stk" aria-hidden="true">{PF_INSTS.filter(k=>setupInsts.includes(k)).slice(0,4).map(k=>(<span key={k} className="pf-set-pw" style={{background:_insBg(k),display:'flex',alignItems:'center',justifyContent:'center',color:'#e4d8bf'}}>{_insIco(k, 15)}</span>))}</span>{_chev}
                   </button>
                   {/* Tone: back in Settings, for the whole app (17 Dec 2026, his word); a saved painting and a link keep their own tone */}
                   <div className="pf-setup-tone" style={{padding:'14px 2px 16px',borderBottom:'1px solid rgba(255,255,255,.06)'}}>
@@ -26898,6 +26913,16 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                   })}
                 </div>
               </div>)}
+              {setupSub==='ins' && (<div className="pf-setup-insts">
+                {_secHead(_icoS(PF_SX_ICONS.piano[2], 0, 'radial-gradient(circle at 35% 30%, rgba(240,215,138,.34), rgba(201,168,76,.2) 60%, #15111d)'), _insT, setupInsts.length+' / '+PF_INSTS.length, ()=>setSetupInsts(PF_INSTS.slice()), ()=>setSetupInsts([]))}
+                <div style={{display:'grid',gridTemplateColumns:'repeat(6,1fr)',gap:4,paddingTop:4}}>
+                  {PF_INSTS.map(k=>{ const on = setupInsts.includes(k);
+                    return (<button key={k} type="button" onClick={()=>setSetupInsts(prev => prev.includes(k) ? prev.filter(x=>x!==k) : PF_INSTS.filter(x=>x===k || prev.includes(x)))} aria-pressed={on} style={{display:'flex',flexDirection:'column',alignItems:'center',gap:8,minWidth:0,background:'none',border:0,padding:'4px 0',cursor:'pointer',fontFamily:'inherit',fontSize:_px(11.5),fontWeight:600,color:on?'#e4d8bf':'rgba(228,216,191,.62)',WebkitTapHighlightColor:'transparent'}}>
+                      <span style={{width:48,height:48,borderRadius:'50%',background:_insBg(k),display:'flex',alignItems:'center',justifyContent:'center',color:'#e4d8bf',opacity:on?1:.45,filter:on?'none':'grayscale(1) brightness(.6)',transition:'opacity .18s'}}>{_insIco(k, 26)}</span>
+                      <span style={{maxWidth:'100%',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{_stT('sx_'+k)}</span>
+                    </button>); })}
+                </div>
+              </div>)}   {/* Instruments: the ones the Studio offers (Vibe, the Sound bubble); none = all; the one playing always keeps its disc */}
               {/* (Tone left Settings on 14 Dec 2026, his word: it is set on the Tone pad — hold a palette in Look.) */}
               {/* Composers — painting→music mirror of the Artists set: chips chosen here appear in the image panel and
                   feed the Lite surprise roulette. Scan is a mode, always on, not listed. */}
