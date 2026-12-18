@@ -291,6 +291,8 @@ Changed only where a gene was weak (audit of 55 pairs):
 - Second round (22:27, his Y): Bauhaus without Delaunay's rainbow half-discs; Haring without hearts, his colour gene on the black of the subway drawings; Francis's cells soaked into the canvas (soft edge, no outline); Monet's ground the light on water in the piece's key (it was lilac everywhere), his touches as the short strokes of his paintings (`touches8`, `_monTouch`).
 - Francis × Hokusai keeps the woodblock look, the cells not soaked (22:40 his word: the old one was better, too soft now).
 - Stella (23:01, his Y): his protractor whole (`protractor8`, Harran II: a half-disc of touching bands, a thin line of raw canvas between them) in place of thin quarter-arcs with gaps that read as a wifi sign. Kandinsky reviewed and strong: unchanged.
+- af Klint (23:22, his Y): her petals read as little fish — in their place her disc in two halves of two colours (`klhalf8`, the Ten Largest, the Swan series); targets were tried and dropped (they read as Kandinsky).
+- Klimt (23:35, his Y): his forms edged in gold leaf whatever gives the colour (without gold his curl was a snail line, like af Klint's); gold mixed into the colour turned muddy and was dropped.
 
 ## Kandinsky: ten pictures (18 Dec 2026)
 
@@ -309,6 +311,14 @@ Changed only where a gene was weak (audit of 55 pairs):
 - `_KM_MUTE`: in What he heard, the ornament dress and The Kiss the rings and inlays take the piece's colours as enamel pigment, not neon.
 - What he heard: the gold leaf is laid before the ribbon that lies on it. Before, a column of leaf laid after its ribbon had begun painted the ribbon over, and Silent Night lost its left third.
 - Retired earlier and not offered again: Birch Forest, Mosaic Field.
+
+## RafFel: ten pictures (18 Dec 2026)
+
+- Order: 0 What it heard (Golden music) · 1 The Thread · 2 The Constellation · 3 The Sunflower · 4 Circle of fifths · 5 Tonnetz · 6 Chladni figures · 7 Penrose · 8 Harmonograph · 9 Strings. Free: 0, 1, 2 (unchanged).
+- 1, 2 and 3 painted again (`_rfnNew` 6, 7, 8): the Thread a ribbon as wide as the piece is loud filling the sheet (was a small wire knot), the Constellation a sky wheel of dust with a few sharp gold-rayed stars (was blurred clumps), the Sunflower real seeds pointing to the heart (was coloured ovals, "candy"). Chladni: finer sand, sharper figures.
+- New (`_rfnNew` 0, 1, 2, 4): Tonnetz (Euler's net: only the triangles the harmony passes through are lit, the other copies of a held triad half; the gold thread only between neighbouring triangles — his pick "something between" the full and the sparse version), Penrose (tiling laid outward from the heart, one colour per stretch), Harmonograph (two damped pendulums tuned to the piece's main interval), Strings (a monochord, one string per tone).
+- Colours: `_rfPig` gives his own paintings the piece's colours as pigment on his night, never neon; gold stays. Fusions sample his engine with `_RF_SAMPLING` on, so their colours stay as they were.
+- Retired (his word): the Fan (slot 5, a plain burst of rays). Tried and not taken: Epicycles, Surface (drops and rings).
 
 ## Bauhaus, What it heard (18 Dec 2026)
 
