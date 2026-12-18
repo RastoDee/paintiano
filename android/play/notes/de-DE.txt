@@ -1,6 +1,9 @@
 Neu in 1.6
-• Studio: Bedienung als Blasen direkt auf dem Bild, Maler, Paletten und Instrumente auf Bögen.
-• Vibe: Maler, Paletten und Instrumente auf einer Karte. Die Tönung der ganzen App ist in den Einstellungen.
-• Wischen: links ändert nur die Form, oben die Farben. Mit goldener Palette gibt oben dem goldenen Maler eine neue Variante, der angehefteten Fusion den nächsten Typ.
+• Start: heutige Stücke und Bilder, Gespeichertes, Zusammen und das Menü.
+• Studio: Bedienung als Blasen auf dem Bild.
+• Vibe: Maler, Paletten und Instrumente auf einer Karte.
+• Einstellungen: wähle deine Instrumente, wie die Paletten.
+• Wischen: links die Form, oben die Farben. Goldene Palette: oben neue Variante oder Fusionstyp.
+• Sir GawAIn: ein KI-Komponist unter den Komponisten.
 • Was Paintiano kann: kurze Einblicke im Menü.
-• Gedämpfter neuer Look; Mitchell malt mit vollem Pinsel.
+• Gedämpfter Look und Mitchell in der Synthese.

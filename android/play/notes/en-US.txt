@@ -1,6 +1,9 @@
 New in 1.6
-• Studio: controls as bubbles right on the painting, painters, palettes and instruments on arcs.
-• Vibe: painters, palettes and instruments on one card. Tone for the whole app is in Settings.
-• Swipes: left changes only the shape, up the colours. With a gold palette, up gives a gold painter another variant and a pinned fusion the next fusion type.
-• What Paintiano can do: short previews in the menu.
-• A muted new look, and Mitchell in Synthesis paints with a loaded brush.
+• Home: today's pieces and paintings, your saved ones, Together and the menu.
+• Studio: controls as bubbles right on the painting.
+• Vibe: painters, palettes and instruments on one card.
+• Settings: choose your instruments, like the palettes.
+• Swipes: left the shape, up the colours. Up with a gold palette: a new variant or fusion type.
+• Sir GawAIn: an AI composer among the composers.
+• What Paintiano can do: previews in the menu.
+• Muted controls, and Mitchell in Synthesis.

@@ -1,6 +1,9 @@
 Nouveautés de la 1.6
-• Studio : commandes en bulles sur le tableau, peintres, palettes et instruments en arcs.
-• Vibe : peintres, palettes et instruments sur une carte. La tonalité de l’app est dans les Réglages.
-• Glisser : à gauche, seule la forme change ; en haut, les couleurs. Avec une palette dorée, le haut donne une variante au peintre doré, le type suivant à une fusion épinglée.
-• Ce que Paintiano sait faire : aperçus dans le menu.
-• Un look sobre, et Mitchell peint au pinceau chargé.
+• Accueil : morceaux et tableaux du jour, tes favoris, Ensemble et le menu.
+• Studio : commandes en bulles sur le tableau.
+• Vibe : peintres, palettes et instruments sur une carte.
+• Réglages : choisis tes instruments, comme les palettes.
+• Glisser : à gauche la forme, en haut les couleurs (palette dorée : variante ou fusion).
+• Sir GawAIn : un compositeur IA parmi les compositeurs.
+• Ce que Paintiano sait faire : dans le menu.
+• Un look sobre, et Mitchell en Synthèse.
