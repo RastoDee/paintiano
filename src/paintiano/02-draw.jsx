@@ -5317,6 +5317,55 @@ function mondrianPhaseVictory(ctx,CW,CH,chords,lim,gc,sessionSeed,mode){
 // partition (regions stay large no matter the song length): cream ground, big
 // rectangles, ~40% filled with bold chord colors (rest cream, a few black),
 // thick black grid lines between every region. Reveals progressively with lim.
+// === MDNEW BEGIN ===
+// MONDRIAN, TWO MORE OF HIS OWN (the quality round), from years the eight did not have:
+// 0 Composition in Oval with Colour Planes (1914): his cubist scaffold — short black lines, upright and level, a few bent —
+//   thinning toward the rim of an oval, with planes of faded rose-red, ochre and grey-blue in it — his colours only (the
+//   owner: pastel is fine as long as it keeps to his colours); which of the three a plane takes, its tone decides. 1 Tableau I (1921): the first true grids — heavy lines that stop short of the edge, planes
+//   of the three primaries beside planes of grey, blue-grey and black; the piece decides which primary and how much.
+function _mdnNew(ctx,CW,CH,chords,lim,gc,ss,mode,kind){
+  if(!lim||!chords||!chords.length) return;
+  const isBW=mode==='bw', cn=chords.length, played=Math.max(1,Math.min(cn,lim)), reveal=played/cn, D=Math.min(CW,CH), R=_pmR((ss^0x4d0e)>>>0); R();
+  const tone=(i)=>{ const c=chords[Math.max(0,Math.min(cn-1,i|0))], n=(c&&(c.n||c.notes))||[]; let best=[150,140,130], bs=-1, v=0; for(const q of n){ const m=q.m!==undefined?q.m:q, vv=q.v!==undefined?q.v:80; const g=gc(m,vv), s=Math.max(g[0],g[1],g[2])-Math.min(g[0],g[1],g[2]); if(s>bs){ bs=s; best=g; } if(vv>v) v=vv; } return {c:best.slice(0,3),v:(v||80)/127}; };
+  const css=(c,a)=>`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a==null?1:a})`, mix=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];
+  if(kind===0){
+    const ground=isBW?[214,212,206]:[212,204,188]; ctx.fillStyle=css(ground); ctx.fillRect(0,0,CW,CH);
+    const cx=CW/2, cy=CH/2, rx=CW*0.46, ry=CH*0.46, cols=11, rows=Math.round(cols*CH/CW*1.15), cw=2*rx/cols, chh=2*ry/rows, cells=[];
+    const jx=[], jy=[]; for(let i=0;i<=cols;i++) jx.push(cx-rx+i*cw+(R()-.5)*cw*0.45); for(let j=0;j<=rows;j++) jy.push(cy-ry+j*chh+(R()-.5)*chh*0.45);
+    for(let j=0;j<rows;j++) for(let i=0;i<cols;i++){ const mx=(jx[i]+jx[i+1])/2, my=(jy[j]+jy[j+1])/2, d=Math.hypot((mx-cx)/rx,(my-cy)/ry); if(d>0.98) continue; cells.push({i,j,d,k:R(),a:R(),b:R(),c:R(),e:R()}); }
+    // the order: it is built from the middle outward, as the piece goes on, each ring a little out of step
+    cells.sort((p,q)=>(p.d+p.k*0.35)-(q.d+q.k*0.35)); const n=Math.ceil(cells.length*reveal), lw=Math.max(1.5,D*0.0045);
+    ctx.lineCap='butt';
+    for(let q=0;q<n;q++){ const c=cells[q], t=q/cells.length, T=tone(t*cn), x0=jx[c.i], x1=jx[c.i+1], y0=jy[c.j], y1=jy[c.j+1], fade=1-c.d*0.55;
+      if(c.a<0.5*fade+0.12*T.v){ const pale=isBW?mix(T.c,[236,234,228],0.5):[[206,128,112],[214,184,104],[112,138,178]][_mnvPrim(T.c)]; ctx.fillStyle=css(pale,0.92*fade+0.08); const ix=(x1-x0)*0.06, iy=(y1-y0)*0.06; ctx.fillRect(x0+ix,y0+iy,x1-x0-2*ix,y1-y0-2*iy); }
+      ctx.strokeStyle=css(isBW?[40,40,42]:[36,32,30],0.55+0.4*fade); ctx.lineWidth=lw*(0.7+0.8*T.v);
+      if(c.b<0.72){ ctx.beginPath(); ctx.moveTo(x0-(c.e<0.3?cw*0.3:0),y0); ctx.lineTo(x1+(c.e>0.7?cw*0.3:0),y0); ctx.stroke(); }
+      if(c.c<0.66){ ctx.beginPath(); ctx.moveTo(x0,y0-(c.e<0.5?chh*0.25:0)); ctx.lineTo(x0,y1); ctx.stroke(); }
+      if(c.e>0.9){ ctx.beginPath(); ctx.arc(x0,y1,Math.min(x1-x0,y1-y0)*0.9,-Math.PI/2,0); ctx.stroke(); } }
+    return;
+  }
+  // TABLEAU I
+  ctx.fillStyle=isBW?'#efefed':'#f2efe6'; ctx.fillRect(0,0,CW,CH);
+  const A=_kd2Analyze(chords,gc,mode), nS=Math.max(3,Math.min(5,Math.round(3+2*(A.ch?A.ch.density:0.4)))), m=D*0.035;
+  // cut the field: uprights where the piece's sections fall, levels where its phrases sit, then a few cells halved again
+  const G=_kd2Phrases(A,nS), xs=[m], ys=[m]; G.slice(0,-1).forEach(g=>xs.push(m+(CW-2*m)*(0.12+0.76*g.t1))); xs.push(CW-m);
+  const nR=nS+1; for(let j=1;j<nR;j++) ys.push(m+(CH-2*m)*(j/nR+(R()-.5)*0.5/nR)); ys.push(CH-m); xs.sort((a,b)=>a-b);
+  let rects=[]; for(let j=0;j<ys.length-1;j++) for(let i=0;i<xs.length-1;i++) rects.push({x:xs[i],y:ys[j],w:xs[i+1]-xs[i],h:ys[j+1]-ys[j]});
+  // merge some neighbours into the great planes (he never left an even checker)
+  const out=[]; const used=new Set(); const cols=xs.length-1;
+  rects.forEach((r,k)=>{ if(used.has(k)) return; const rr=R(); if(rr<0.3&&(k%cols)<cols-1&&!used.has(k+1)){ used.add(k+1); out.push({x:r.x,y:r.y,w:r.w+rects[k+1].w,h:r.h}); } else if(rr<0.55&&k+cols<rects.length&&!used.has(k+cols)){ used.add(k+cols); out.push({x:r.x,y:r.y,w:r.w,h:r.h+rects[k+cols].h}); } else out.push(r); used.add(k); });
+  rects=out; rects.forEach(r=>{ r.t=(r.x+r.w/2)/CW*0.6+(r.y+r.h/2)/CH*0.4; r.k=R(); }); rects.sort((a,b)=>a.t-b.t);
+  const n=Math.ceil(rects.length*reveal), lw=Math.max(4,Math.round(D*0.02)), grey=isBW?[190,190,188]:[196,198,196], bgrey=isBW?[160,160,160]:[170,184,198], blk=[24,22,24];
+  const nCol=Math.max(3,Math.round(rects.length*0.42));
+  for(let q=0;q<n;q++){ const r=rects[q], T=tone(q/rects.length*cn); let c=null; const slot=q%Math.max(1,Math.round(rects.length/nCol));
+    if(r.k<0.4) c=_mdSnap(T.c,isBW); else if(r.k<0.56) c=grey; else if(r.k<0.7) c=bgrey; else if(r.k<0.76&&r.w*r.h<CW*CH*0.05) c=blk;
+    if(c){ ctx.fillStyle=css(c); ctx.fillRect(r.x,r.y,r.w,r.h); }
+    ctx.strokeStyle=css(blk); ctx.lineWidth=lw; ctx.lineCap='butt';
+    // the lines stop short of the edge of the canvas
+    const e=(v,lo,hi)=>v<=lo+1?lo+m*0.9:v>=hi-1?hi-m*0.9:v;
+    ctx.beginPath(); if(r.y>m+1){ ctx.moveTo(r.x<=m+1?r.x-m*0.1:r.x-lw/2,r.y); ctx.lineTo(r.x+r.w>=CW-m-1?r.x+r.w+m*0.1:r.x+r.w+lw/2,r.y); } if(r.x>m+1){ ctx.moveTo(r.x,r.y<=m+1?r.y-m*0.1:r.y-lw/2); ctx.lineTo(r.x,r.y+r.h>=CH-m-1?r.y+r.h+m*0.1:r.y+r.h+lw/2); } ctx.stroke(); }
+}
+// === MDNEW END ===
 function drawMondrianOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
   if(!lim||!chords||!chords.length) return;
   const ss=sessionSeed|0;
@@ -5374,9 +5423,11 @@ function drawMondrianOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, ph
   //  G = Composition in Colour A, 1917 (floating planes in his four colours of that year, short black bars; the Tree retired, code kept)
   //  H = Pier & Ocean (scattered plus/minus marks forming a mesh)
   // VARIANT: 0 What he heard (his late line rhythm, Place de la Concorde / Trafalgar Square; the old grid _mdListen retired, code kept) · 1 Victory Boogie Woogie · 2 Composition with Red, Yellow and Blue · 3 New York City · 4 Broadway Boogie Woogie · 5 Lozenge · 6 Composition in Colour A (1917) · 7 Checkerboard 1919 (the Boogie-Woogie tracks, the old sparse grid, Pier & Ocean and the Gray Tree retired, approved). Free: 0 and 1.
-  const PHASES = ['L','A','K','D','E','F','G','H'];
-  const _mpn = _capN(8);
+  // TEN (18 Dec 2026, the owner's order — the three pale ones apart from each other): 0 What he heard · 1 Victory Boogie Woogie · 2 Composition with Red, Yellow and Blue · 3 Composition in Colour A (1917) · 4 New York City · 5 Broadway Boogie Woogie · 6 Composition in Oval (1914) · 7 Lozenge · 8 Tableau I (1921) · 9 Checkerboard (1919)
+  const PHASES = ['L','A','K','G','D','E','O','F','T','H'];
+  const _mpn = _capN(10);
   const phase = PHASES[((phaseIndex|0)%_mpn+_mpn)%_mpn];
+  if(phase==='O'||phase==='T'){ _mdnNew(ctx,CW,CH,chords,lim,gc,ss,mode,phase==='O'?0:1); return; }
   if(phase==='L'){ mondrianPhaseConcorde(ctx,CW,CH,chords,lim,gc,ss,mode); return; }   // What he heard: the rhythm of his late lines (the old listening grid _mdListen retired, code kept)
   if(phase==='K'){ mondrianPhaseClassic(ctx,CW,CH,chords,lim,gc,ss,mode); return; }
   if(phase==='H'){ mondrianPhaseCheckerboard(ctx,CW,CH,chords,lim,gc,ss,mode); return; }
@@ -21044,10 +21095,12 @@ const ARTIST_VARIANTS = {
     {ground:'#f6f3ec',mark:{gridline:.75,rect:.25},size:[.03,.1],layout:{grid:1},density:.4,outline:0,lines:0,tone:'primary'},   // What he heard: his late lines gathering at the edges, short colour between them (Place de la Concorde)
     {ground:'#f4f1e8',mark:{rect:.7,gridrect:.3},size:[.04,.12],layout:{grid:1},density:.6,lines:0,tone:'primary'},   // Victory Boogie Woogie
     {ground:'#f6f3ec',mark:{gridrect:1},size:[.15,.5],layout:{grid:1},density:.2,tone:'primary'},   // Composition with Red, Yellow and Blue
+    {ground:'#f1eee6',mark:{rect:1},size:[.05,.1],layout:{scatter:1},density:.35,outline:0,lines:0,tone:'primary'},   // Composition in Colour A (1917; the Gray Tree retired)
     {ground:'#f8f8f4',mark:{gridline:1},size:[.1,.3],layout:{grid:1},density:.2,outline:0,lines:0,tone:'primary'},   // New York City: lines of colour
     {ground:'#f2efe6',mark:{gridline:.7,rect:.3},size:[.02,.05],layout:{grid:1},density:1,outline:0,lines:0,tone:'gold'},   // Broadway Boogie Woogie
+    {ground:'#d4ccbc',mark:{gridline:.6,rect:.4},size:[.04,.09],layout:{radial:.6,grid:.4},density:.6,outline:0,tone:'primary'},   // Composition in Oval (1914): a scaffold of short black lines thinning to the rim, faded planes of his three colours
     {ground:'#e6e2da',mark:{gridrect:1},size:[.15,.45],layout:{diagonal:1},density:.2,tone:'primary'},   // Lozenge (his, on a light wall)
-    {ground:'#f1eee6',mark:{rect:1},size:[.05,.1],layout:{scatter:1},density:.35,outline:0,lines:0,tone:'primary'},   // Composition in Colour A (1917; the Gray Tree retired)
+    {ground:'#f2efe6',mark:{gridrect:1},size:[.12,.4],layout:{grid:1},density:.45,tone:'primary'},   // Tableau I (1921): heavy lines that stop short of the edge, primaries beside grey and blue-grey planes
     {ground:'#e4dfd2',mark:{checker:.7,rect:.3},size:[.06,.08],layout:{grid:1},density:1,tone:'primary'},   // Checkerboard (1919, his light or dark board)
   ],
   bauhaus: [
@@ -21216,7 +21269,7 @@ const ARTIST_VARIANTS = {
 // the artist's genes for a given variant (phase) — base + that variant's overrides
 // how many variants each engine really has (its own _capN) — the fusion must
 // land on the SAME variant the solo painting is showing for this phaseIndex
-const ARTIST_VARIANT_N = {raffel:7,picasso:10,matisse:10,pollock:10,bloom:10,kusama:10,miro:10,mondrian:8,bauhaus:8,kandinsky:8,gold:7,rothko:10,bulge:8,wave:8,spiral:8,arcs:8,pop:8,mitchell:7,monet:10,hokusai:10,lichtenstein:10,klee:10,delaunay:10,thomas:10,mosaic:1,notes:1};
+const ARTIST_VARIANT_N = {raffel:7,picasso:10,matisse:10,pollock:10,bloom:10,kusama:10,miro:10,mondrian:10,bauhaus:8,kandinsky:8,gold:7,rothko:10,bulge:8,wave:8,spiral:8,arcs:8,pop:8,mitchell:7,monet:10,hokusai:10,lichtenstein:10,klee:10,delaunay:10,thomas:10,mosaic:1,notes:1};
 function _dnaOf(k, ph, rv){ const b=ARTIST_DNA[k]; const V=ARTIST_VARIANTS[k]; if(!b||!V||!V.length) return b; const n=Math.min(V.length, ARTIST_VARIANT_N[k]||V.length); const ix=((ph|0)%n+n)%n, v=V[ix]; const o=Object.assign({}, b, v);
   if((rv|0)>=3){ const p=ARTIST_VARIANTS_R3[k]; if(p && p[ix]) Object.assign(o, p[ix]); }   // rules 3: the genes it lends a crossing now (see RULES 3)
   return o; }
