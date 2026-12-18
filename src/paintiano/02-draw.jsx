@@ -6067,7 +6067,7 @@ function vasarelyPhaseTunnel(ctx,CW,CH,chords,lim,gc,ss,mode){
 // ═══════════════════════════════════════════════════════════════════════════
 function _vsnNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,kind){
   if(!lim||!chords||!chords.length) return;
-  const ss=sessionSeed|0, isBW=mode==='bw', cn=chords.length, N=Math.max(1,Math.min(cn,lim)), reveal=N/cn, D=Math.min(CW,CH), R=_mtR(95000+kind*41,ss), sm=(x)=>x<=0?0:x>=1?1:x*x*(3-2*x);
+  const ss=sessionSeed|0, isBW=mode==='bw', cn=chords.length, N=Math.max(1,Math.min(cn,lim)), reveal=Math.min(1,N/cn*0.92+0.08), D=Math.min(CW,CH), R=_mtR(95000+kind*41,ss), sm=(x)=>x<=0?0:x>=1?1:x*x*(3-2*x);
   const A=_kd2Analyze(chords,gc,mode), X=_hear(chords,A);
   const pg=(c,l,s)=>{ if(isBW){ const v=255*l; return [v,v,v]; } return _bhxPigment(c,s*0.6,s,l,l,0.04,0.3,l); };
   const col=(i)=>_picChord(chords,Math.max(0,Math.min(cn-1,i|0)),gc,isBW).rgb;
