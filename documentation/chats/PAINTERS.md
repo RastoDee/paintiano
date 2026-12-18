@@ -162,6 +162,11 @@ each agreed with him; from the painters' originals, our own Paintiano versions, 
   strokes on white (`_jmnNew` 7). New: 7 the Fields of the 1970s (blocks of thinned colour, `_jmnNew` 0), 8 Two Pianos
   (upright strokes: across is time, up is pitch, 2), 9 Tondo (the round canvas, 4). Not taken: Tilleul (1), Hemlock (3),
   Ici (5). The old Diptych and Late White are kept in code. Free: 0, 1, 2. Fusion genes of the new slots not written yet.
+- Keith Haring (18 Dec 2026): the eight he once chose by vote stay untouched (0–7). Ten with 8 the Labyrinth (`_hrnNew`:
+  his all-over line, bands that turn round one another, a band a stretch of the piece) and 9 the Signs (the retired
+  Doodle brought back with his yes: without the heart, never more than four figures, the wall one of the piece's own
+  tones so that two pieces do not share a wall). Tried and refused: a pyramid on a tarp ("somebody already has one"),
+  echo lines round a burst (read as a 1960s flower, not Haring). New pictures for him without extra little figures.
 - **His rule (18 Dec 2026): a picture grows with the piece, never painted at once.** As the piece flows, the painting
   is painted. Check every new picture at 15, 40, 70 and 100 % (`window.__pfFull(S, lim)` with the poster tool).
 

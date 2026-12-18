@@ -14039,7 +14039,10 @@ function haringPhaseMosaic(ctx,CW,CH,chords,lim,gc,ss,mode){
 // 1 · Doodle — a black all-over doodle on one bright flat colour, with a few large figures caught in it: a jumper, a dancer, a runner, two figures holding up a heart
 function haringPhaseDoodle(ctx,CW,CH,chords,lim,gc,ss,mode){
   const S=_hrSetup(chords,gc,mode); const reveal=Math.max(1,Math.min(S.cn,lim))/S.cn; const D=Math.min(CW,CH);
-  const r0=_hrR(78000,ss); r0(); const ground=S.col(0.1); ctx.fillStyle=_hrCss(ground); ctx.fillRect(0,0,CW,CH);
+  const r0=_hrR(78000,ss); r0();
+  // the wall is one of the piece's own tones (18 Dec 2026, his word: two pieces must not share a wall): its home tone, or, where the home tone is the red most pieces share, the strongest of its other tones
+  const _A=_kd2Analyze(chords,gc,mode), _top=[...Array(12).keys()].sort((a,b)=>_A.pcW[b]-_A.pcW[a]).slice(0,4), _hue=(pc)=>_lcHsv(_A.pcCol(pc,60))[0]; let _pc=_A.tonic; { const h=_hue(_pc); if(h<20||h>340){ const o=_top.find(q=>{ const g=_hue(q); return q!==_pc&&g>=20&&g<=340; }); if(o!==undefined) _pc=o; } }
+  const ground=_hrFlat(_A.pcCol(_pc,60),S.isBW); ctx.fillStyle=_hrCss(ground); ctx.fillRect(0,0,CW,CH);
   const cast=['jumper','waver','dancer','runner']; const start=(r0()*cast.length)|0; const nf=Math.max(2,Math.min(4,Math.round((2+S.density*1.5)*_dW(S.density)))); const u=D*0.042, figs=[];
   const slots=nf===2?[[0.3,0.36],[0.68,0.72]]:nf===3?[[0.28,0.3],[0.72,0.45],[0.35,0.78]]:[[0.27,0.28],[0.73,0.3],[0.27,0.72],[0.73,0.76]];
   for(let k=0;k<nf;k++){ const kind=cast[(start+k)%cast.length]; const [sx,sy]=slots[k]; figs.push({kind,x:CW*sx+(r0()-.5)*CW*0.05,y:CH*sy+(r0()-.5)*CH*0.04+(kind==='pairHeart'?u*2:0),c:_hrFar(S.col(0.3+k/nf*0.6),ground),dir:r0()<0.5?1:-1}); }
