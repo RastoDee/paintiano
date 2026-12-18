@@ -14947,7 +14947,54 @@ function mitchellPhaseLateWhite(ctx, CW, CH, chords, lim, gc, sessionSeed, mode)
 //                  one tree per passage of the song, their number from the tempo
 //  5 Pont japonais the arched bridge in dabs, willows behind, wisteria above,
 //                  lilies below, the arch mirrored in the pond
+// ═══════════════════════════════════════════════════════════════════════════
+// MONET, the Paintiano set (18 Dec 2026, the quality round) — the picture built as he built one: masses of light and
+// shadow first, then broken colour laid over them in separate touches of a loaded brush (_thnDab), each touch a chord
+// of the piece, on a toned canvas that still shows between them. The piece gives the light (its home tone), the shadow
+// (the tone of it that stands farthest from home — his violet shadows were the complement of his light) and every touch.
+// A scene is a function of the place on the canvas: which mass it belongs to, which way the brush runs there.
+// ═══════════════════════════════════════════════════════════════════════════
+function _monN(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,kind){
+  if(!lim||!chords||!chords.length) return;
+  const ss=sessionSeed|0, isBW=mode==='bw', cn=chords.length, N=Math.max(1,Math.min(cn,lim)), reveal=N/cn, D=Math.min(CW,CH);
+  const A=_kd2Analyze(chords,gc,mode), X=_hear(chords,A), R=_mtR(95000+kind*43,ss), mix=_pmMix;
+  const pg=(c,l,s)=>{ if(isBW){ const v=255*l; return [v,v,v]; } return _bhxPigment(c,s*0.55,s,l,l,0.05,0.35,l); };
+  // the piece's tones: home, the one farthest from it among its strongest, and a third between
+  const top=[...Array(12).keys()].sort((a,b)=>A.pcW[b]-A.pcW[a]).slice(0,5), hueOf=(pc)=>_lcHsv(A.pcCol(pc,60))[0], hd=(a,b)=>{ const d=Math.abs(a-b)%360; return Math.min(d,360-d); };
+  const pcH=A.tonic, h0=hueOf(pcH); let pcF=top[1]!==undefined?top[1]:(pcH+7)%12, bd=-1; for(const p of top){ if(p===pcH) continue; const d=hd(hueOf(p),h0)*(0.5+A.pcW[p]/(A.pcW[top[0]]||1)); if(d>bd){ bd=d; pcF=p; } }
+  const pcT=top.find(p=>p!==pcH&&p!==pcF); const cH=A.pcCol(pcH,60), cF=A.pcCol(pcF,60), cT=A.pcCol(pcT!==undefined?pcT:(pcH+4)%12,60);
+  const P={ light:pg(cH,0.8,0.42), sun:pg(cT,0.72,0.6), mid:pg(cH,0.58,0.5), deep:pg(cH,0.4,0.5), shade:pg(cF,0.36,0.5), shadeL:pg(cF,0.62,0.42), third:pg(cT,0.5,0.55), dark:pg(cF,0.22,0.4) };
+  const col=(i)=>_picChord(chords,Math.max(0,Math.min(cn-1,i|0)),gc,isBW).rgb, G=_kd2Phrases(A,Math.round(5+5*X.pace));
+  // the toned canvas
+  ctx.fillStyle=_pmCss(isBW?[226,224,218]:mix([228,216,194],P.light,0.25)); ctx.fillRect(0,0,CW,CH); _pmMottle(ctx,0,0,CW,CH,0.14,ss+5,10);
+  let scene, NS=5200;
+  if(kind===0){ // ── NYMPHÉAS: the pond and nothing else. The sky's light lies on the water, the willows stand in it upside down, the rafts of lilies are the passages
+    const nW=2+Math.round(X.leaps*3), wil=[...Array(nW)].map(()=>({x:0.05+0.9*R(),w:0.06+0.1*R(),d:0.35+0.5*R()}));
+    const rafts=G.map((g,k)=>({x:0.1+0.8*R(),y:0.22+0.72*((k+0.5)/G.length)+(R()-0.5)*0.08,rx:0.1+0.14*g.vmax,ry:0.025+0.03*g.vmax,g}));
+    scene=(px,py,u)=>{ for(const f of rafts){ const dx=(px-f.x)/f.rx, dy=(py-f.y)/f.ry, q=dx*dx+dy*dy; if(q<1){ const i=f.g.a+Math.floor(u*(f.g.b-f.g.a)); if(q<0.07&&u>0.55) return {c:pg(col(i),0.86,0.4),a:(R()-0.5)*2,l:0.022,t:0.016,z:3,m:0.1,t0:f.g.t0};
+          return {c:pg(col(i),0.42+0.16*(1-py),0.5),a:(R()-0.5)*0.25,l:0.05,t:0.016,z:2,m:0.2,t0:f.g.t0}; } }
+      for(const w of wil){ if(Math.abs(px-w.x)<w.w*(0.6+0.4*Math.sin(py*9+w.x*20)) && py<w.d+0.3) return {c:mix(P.shade,P.dark,0.3+0.4*(1-py/(w.d+0.3))),a:1.57+(R()-0.5)*0.3,l:0.07,t:0.018,z:1,m:0.22}; }
+      return {c:mix(mix(P.light,P.sun,0.25*(1-py)),mix(P.mid,P.deep,py),Math.pow(py,0.8)),a:(R()-0.5)*0.3,l:0.075,t:0.02,z:0,m:0.25}; };
+  }
+  else { // ── MEULES: the stacks at the end of the day. The light is the piece's home tone, the stacks' dark side and their long shadows its far one
+    const hz=0.5+0.1*(1-X.loud), nS=X.pace>0.5?2:1, lightL=X.trend>0.5, st=[...Array(nS)].map((_,k)=>({x:nS===1?0.38+0.24*R():(k?0.7+0.08*R():0.3+0.08*R()),w:k?0.2:0.3,h:k?0.17:0.26,b:hz+(k?0.07:0.13)}));
+    scene=(px,py,u)=>{ for(const s of st){ const dx=(px-s.x)/s.w, top=s.b-s.h*(dx>-1&&dx<1?(Math.abs(dx)<0.62?1-0.55*Math.pow(Math.abs(dx)/0.62,2.2)*0+0*dx:0):0); const inBody=Math.abs(dx)<0.62&&py<s.b&&py>s.b-s.h*0.55, roofH=s.h*0.45*(1-Math.abs(dx)/0.7), inRoof=Math.abs(dx)<0.7&&py<=s.b-s.h*0.55&&py>s.b-s.h*0.55-roofH;
+          if(inBody||inRoof){ const lit=lightL?dx<-0.05:dx>0.05; return {c:lit?mix(P.sun,P.third,0.45):mix(P.shade,P.dark,0.45),a:inRoof?(dx<0?-0.9:0.9)+(R()-0.5)*0.3:1.57+(R()-0.5)*0.25,l:0.04,t:0.014,z:2,m:0.18,t0:0.25}; }
+          const sx=(px-s.x)/(s.w*1.5)+(lightL?-0.55:0.55), sy=(py-s.b)/0.045; if(sx*sx+sy*sy<1&&py>=s.b-0.01) return {c:mix(P.shade,P.deep,0.3),a:(R()-0.5)*0.2,l:0.06,t:0.015,z:1,m:0.2,t0:0.25}; }
+      if(py<hz-0.05) return {c:mix(mix(P.shadeL,P.light,0.5),mix(P.light,P.sun,0.5),Math.pow(py/hz,1.4)),a:-0.25+(R()-0.5)*0.4,l:0.075,t:0.02,z:0,m:0.2};
+      if(py<hz+0.012) return {c:mix(P.shade,P.deep,0.4+0.3*Math.sin(px*37)),a:1.57+(R()-0.5)*0.5,l:0.03,t:0.013,z:1,m:0.2};
+      return {c:mix(mix(P.sun,P.third,0.3),mix(P.mid,P.third,0.5),(py-hz)/(1-hz)),a:0.15+(R()-0.5)*0.5,l:0.055,t:0.017,z:0,m:0.3}; };
+  }
+  // the touches: laid mass by mass, each when its moment of the piece has come
+  const T=[]; for(let k=0;k<NS;k++){ const px=R(), py=R(), u=R(), s=scene(px,py,u); if(!s) continue; const t0=s.t0||0, when=t0+(1-t0)*(s.z>=3?0.6+0.4*u:s.z*0.08+u*(1-s.z*0.08)); T.push({px,py,s,when,k,z:s.z}); if(k%5===0&&s.z<3) T.push({px,py,s,when:when*0.7,k,z:-1}); }
+  T.sort((a,b)=>(a.z-b.z)||(a.when-b.when));
+  for(const t of T){ if(t.when>reveal) continue; const s=t.s, i=Math.floor(t.when*cn), c0=col(i), l0=(s.c[0]+s.c[1]+s.c[2])/3, cc=isBW?s.c:mix(s.c,pg(c0,l0/255,0.55),s.m), j=(R()-0.5)*0.12; const c=mix(cc,j>0?[250,244,228]:[24,18,26],Math.abs(j));
+    if(t.z<0){ ctx.save(); ctx.translate(t.px*CW,t.py*CH); ctx.rotate(s.a); ctx.fillStyle=_pmCss(cc,0.6); ctx.beginPath(); ctx.ellipse(0,0,D*s.l*1.5,D*s.t*2.4,0,0,6.2832); ctx.fill(); ctx.restore(); continue; }
+    _thnDab(ctx,t.px*CW,t.py*CH,D*s.l*(0.5+0.45*R()),D*s.t*(0.8+0.5*R()),s.a+(R()-0.5)*0.5,c,R,0.86); }
+  _pmFinish(ctx,CW,CH,'canvas',ss); _setCurE(0.5);
+}
 function drawMonetOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
+  { const _mq=(typeof location!=='undefined')?new URLSearchParams(location.search).get('mn'):null; if(_mq!=null){ _monN(arguments[0],arguments[1],arguments[2],arguments[3],arguments[4],arguments[5],arguments[6],arguments[7],+_mq); return; } }
   if(!lim || !chords || !chords.length) return;
   const ss = sessionSeed | 0;
   // VARIANT: 0 What he heard (_monListen, generative) · 1 Nymphéas · 2 Impression · 3 Rouen · 4 Meules · 5 Peupliers · 6 Pont japonais. Free: 0 and 1.
