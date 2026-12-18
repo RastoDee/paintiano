@@ -1,0 +1,27 @@
+# tests — the automatic checks
+
+Run from the repo root after `npm run build`. Both open the built app (`dist/`) in a headless phone-sized
+browser; nothing leaves the local server (no analytics, no AI, no Battle).
+
+| | what it guards | how to run |
+|---|---|---|
+| `smoke.mjs` | the app opens, a painting is on the first screen, the first tap opens For You, the landing and the concept page open | `cd tests && node smoke.mjs` |
+| `paintings.mjs` | every painter × every variant still paints the approved picture (`paintings/approved/`) | `cd tests && node paintings.mjs` |
+
+First time on a machine: `cd tests && npm ci && npx playwright install chromium`.
+
+## When the paintings guard fails
+
+It names the paintings that differ and writes `tests/out/paintings/index.html` — the approved picture and
+the current one side by side.
+
+- **Not meant** (another painter changed while you worked on something else): it is a bug — fix the code.
+- **Meant** (the painter was changed on purpose and the owner approved the new look):
+  `cd tests && node paintings.mjs --approve <painter key>` and commit `tests/paintings/approved/`.
+  Approve only the painters that were meant to change; never `--approve` everything to make a red run green.
+- **A new painter or variant** has no approved picture yet: show it to the owner, then approve it the same way.
+
+Painter keys are the ones in the sources (`ALL_ARTIST_KEYS`): Klimt is `gold`, Haring `pop`, af Klint `spiral`,
+Riley `wave`, Vasarely `bulge`, Stella `arcs`, Sam Francis `bloom`, Alma Thomas `thomas`.
+
+Not covered yet: fusions and ✦ Signatures, palettes other than the default, Image mode, payments.

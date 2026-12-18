@@ -1,0 +1,9 @@
+{"segs":[
+ {"kind":"seq","src":"ch1","dur":3.8},
+ {"kind":"build","src":"x2","dur":3.6,"bdur":1.7,"zm":0.22,"fx":0.5,"fy":0.4,"card":"C2"},
+ {"kind":"seq","src":"ch2","dur":3.4},
+ {"kind":"build","src":"x3","dur":3.2,"bdur":1.5,"zm":0.22,"fx":0.7,"fy":0.3,"card":"C3"},
+ {"kind":"build","src":"x4","dur":3.8,"bdur":1.6,"zm":0.25,"fx":0.4,"fy":0.3,"card":"C4"},
+ {"kind":"end","dur":3.0,"card":"CE"}],
+"tr":["zoomin","fade","zoomin","circleopen","fade"],
+"audio":[{"file":"aud/mountainking.wav","at":0,"len":19.6,"fout":1.4}]}
