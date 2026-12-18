@@ -78,9 +78,14 @@ async function openMore(page, where) {   // the panel (✦ or the title), then �
 }
 async function keys(page) { for (const k of ['a', 's', 'd', 'f']) { await page.keyboard.down(k); await wait(180); await page.keyboard.up(k); await wait(250); } await wait(2000); }
 async function compose(page, where) {
-  await page.evaluate(() => { const b = [...document.querySelectorAll('button')].find(b => b.textContent.trim() === 'Komponovať'); b && b.click(); });
+  if (!(await has(page, /^Komponovať$/))) {   // from the Studio: the panel (its title), Music shows Komponovať
+    const bb = await page.locator('.pf-st-tt').first().boundingBox().catch(() => null); if (bb) await page.touchscreen.tap(bb.x + bb.width / 2, bb.y + bb.height / 2); await wait(1500);
+    const mu = await page.locator('.pf-pnl-tabs .pf-chg-tab').first().boundingBox().catch(() => null); if (mu) { await page.touchscreen.tap(mu.x + mu.width / 2, mu.y + mu.height / 2); await wait(1200); }
+  }
+  const done = await page.evaluate(() => { const b = [...document.querySelectorAll('button')].find(b => b.textContent.trim() === 'Komponovať'); if (b) b.click(); return !!b; });
+  if (!done) { const k = await page.getByText('Komponovať', { exact: true }).first().boundingBox().catch(() => null); if (k) await page.touchscreen.tap(k.x + k.width / 2, k.y + k.height / 2); }   // in the panel's Music card
   await wait(2500);
-  if (!(await has(page, /^stupnica/))) fail(where, 'Komponovať did not open the keys');
+  if (!(await has(page, /^stupnica/))) { fail(where, 'Komponovať did not open the keys'); await shot(page, 'compose'); }
   await keys(page);
 }
 
@@ -90,7 +95,8 @@ async function run(browser, pro) {
   const { ctx, page } = await start(browser, pro);
   // a piece of music in the Studio (For You → Studio), so there are two unfinished paintings later
   await page.touchscreen.tap(195, 420); await wait(3000);
-  await page.touchscreen.tap(242, 63); await wait(7000);
+  for (let i = 0; i < 4 && !(await has(page, /^Štúdio$/, '.pf-st-tabs2 button')); i++) { await page.touchscreen.tap(195, 420); await wait(2500); }   // the first screen: a tap starts For You (once more if the app was still waking)
+  await tap(page, /^Štúdio$/, T + ' studio', '.pf-st-tabs2 button'); await wait(7000);   // the tab by its name (Domov · Pre teba · Štúdio since 18 Dec 2026)
   // Sound mutes and unmutes
   await openMore(page, T + ' music');
   if (await tap(page, /^Zvuk/, T + ' music', PNL)) {
@@ -98,9 +104,15 @@ async function run(browser, pro) {
     if (!on) fail(T + ' music', 'Sound did not mute'); else ok(`${T}: Sound mutes`);
     await tap(page, /^Zvuk/, T + ' music', PNL);
   }
-  // Home → the Studio's first screen
+  // Home (••• Domov) → the Home page; its bar at the foot goes back to the Studio, the music plays on
   await tap(page, /^Domov/, T + ' music', PNL);
-  if (!/pf-studio-home/.test(await rootCls(page))) { fail(T + ' music', 'Home did not go to the first screen'); await shot(page, T + '-home'); } else ok(`${T}: Home goes to the first screen`);
+  if (!(await page.evaluate(() => !!document.querySelector('.pf-hub')))) { fail(T + ' music', 'Domov did not open the Home page'); await shot(page, T + '-home'); }
+  else {
+    const mp = await find(page, /./, '.pf-hub-mp');
+    if (mp) { await page.touchscreen.tap(mp[0] - 60, mp[1]); await wait(1200); }
+    if (await page.evaluate(() => !!document.querySelector('.pf-hub'))) { fail(T + ' music', 'the bar on Home did not go back'); await shot(page, T + '-home2'); }
+    else ok(`${T}: Domov opens Home, its bar goes back`);
+  }
   // Compose, notes on the keys
   await compose(page, T + ' compose');
   await openMore(page, T + ' compose');
