@@ -14326,6 +14326,17 @@ function _kunNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,kind){
     for(let i=0;i<Math.min(N,cn);i+=Math.max(1,Math.round(cn/120))) _kunDot(ctx,CW*R(),CH*(0.9+0.1*R()),D*(0.006+0.01*ev(i).v),col(i));
     _pmGrain(ctx,0,0,CW,CH,0.12,ss+3);
   }
+  else if(kind===6){ // ── INFINITY NET THAT TIGHTENS (19 Dec 2026, one Kusama) — her infinity net, but the loops tighten where the piece is loud and open where it is quiet, row by row as it plays
+    const g=_kunMix(key,INK,0.7); ctx.fillStyle=_kunCss(g); ctx.fillRect(0,0,CW,CH); const netC=_kunMix(_kunSat(key,1.3),WH,0.75);
+    let vlo=1,vhi=0; for(let i=0;i<cn;i+=Math.max(1,cn/200|0)){ vlo=Math.min(vlo,ev(i).v); vhi=Math.max(vhi,ev(i).v); }
+    const vAt=(u)=>{ const i=Math.min(cn-1,Math.floor(u*cn)); let s=0,n=0; const w=Math.max(1,cn/40|0); for(let j=Math.max(0,i-w);j<=Math.min(cn-1,i+w);j++){ s+=ev(j).v; n++; } return n?s/n:0.6; };
+    let y=-D*0.02, row=0; const tot=CH; while(y<CH+D*0.05){ const u0=Math.max(0,Math.min(0.999,y/tot)); const i0=Math.floor(u0*cn); if(i0>=N) break; let x=-D*0.03; let lastS=0;
+      while(x<CW+D*0.05){ const u=Math.min(0.999,(y+x/CW*D*0.05)/tot); const v=vAt(u); const vn=Math.max(0,Math.min(1,(v-vlo)/Math.max(0.05,vhi-vlo))); const s=D*(0.13-0.11*vn); const i=Math.floor(u*cn);
+        let c=netC; ctx.strokeStyle=_kunCss(c); ctx.lineWidth=Math.max(1.2,s*0.2); ctx.lineCap='round';
+        ctx.beginPath(); ctx.arc(x+s/2,y+(row%2?s*0.15:0),s*0.5,Math.PI*1.05,Math.PI*1.95); ctx.stroke(); lastS=s; x+=s*0.92; }
+      row++; y+=Math.max(D*0.018,lastS*0.55); }
+    _pmGrain(ctx,0,0,CW,CH,0.12,ss+3);
+  }
   else { // ── HYMN OF LIFE: TULIPS: great tulips on a dotted ground, petals and ground covered in dots of the tones
     const g=_kunMix(key,[250,246,238],0.7); ctx.fillStyle=_kunCss(g); ctx.fillRect(0,0,CW,CH);
     // the ground's dots, small, in the colours of the whole piece, laid as it plays
@@ -14348,7 +14359,110 @@ function _kunNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,kind){
   _setCurE(0.5);
 }
 // === KUNEW END ===
+// her ear (19 Dec 2026): ~14 measures of the piece, raw; _kuOne turns them into 0..1 against the library's range
+function _kuEar(chords,A,X){
+  const ev=A.ev.filter(Boolean), ph=A.phrases.filter(p=>p.n>0), cn=Math.max(1,ev.length); const q=(a,f)=>{ const s=a.slice().sort((x,y)=>x-y); return s.length?s[Math.min(s.length-1,Math.floor(f*s.length))]:0; };
+  const pv=ph.map(p=>p.v), pt=ph.map(p=>p.top);
+  const dyn=q(pv,0.9)-q(pv,0.1);                                   // swells: how far the loud passages are from the quiet ones
+  const durs=ev.map(e=>e.dur); const legato=q(durs,0.5);            // held notes against short ones (quarters)
+  const tops=ev.map(e=>e.top); const register=q(tops,0.5); const span=q(tops,0.95)-q(tops,0.05);
+  const bass=q(ev.map(e=>e.bass),0.5);
+  let rep=0; for(const p of ph) rep+=p.rep*p.n; rep/=Math.max(1,ph.reduce((s,p)=>s+p.n,0));   // the same note again (ostinato, chant)
+  // phrases that come back: same home note and nearly the same height
+  let back=0; for(let i=0;i<ph.length;i++){ for(let j=0;j<i;j++){ if(ph[j].pc===ph[i].pc && Math.abs(ph[j].top-ph[i].top)<2.5){ back++; break; } } } back/=Math.max(1,ph.length);
+  const w=A.pcW.slice().sort((a,b)=>b-a), wt=w.reduce((a,b)=>a+b,0)||1; let chroma=0; for(const x of w) if(x/wt>0.04) chroma++;
+  const third=Math.max(1,Math.floor(pv.length/3)); const m=a=>a.reduce((s,x)=>s+x,0)/Math.max(1,a.length);
+  const rise=m(pv.slice(-third))-m(pv.slice(0,third)) + (m(pt.slice(-third))-m(pt.slice(0,third)))/24;   // does it build up toward the end
+  let peak=0; for(let i=1;i<pv.length;i++) if(pv[i]>pv[peak]) peak=i; const climax=pv.length>1?peak/(pv.length-1):0.5;
+  let sv=0; const mv=m(pv), mt=m(pt); for(let i=0;i<ph.length;i++) sv+=Math.abs(pv[i]-mv)*3+Math.abs(pt[i]-mt)/12; const contrast=sv/Math.max(1,ph.length);
+  const rests=ev.filter(e=>A.gapHi>0&&e.gap>A.gapHi).length/cn;   // silences inside the piece
+  return {pace:X.pace,loud:X.loud,regular:X.regular,leaps:X.leaps,poly:X.poly,major:X.major?1:0,dyn,legato,register,span,bass,rep,back,chroma,rise,climax,contrast,rests};
+}
+// ONE KUSAMA (19 Dec 2026, his idea: "the inflation of variants devalues it"): in the app she is one painter. Her swipes are her
+// attempts at the piece: the piece decides which of her ways she uses, in what order, and how two of them fuse inside her.
+// Her vocabulary: the mirror room, the net that tightens, the dot ground, dotted spheres, dot chains, tentacles. Copies of her
+// works (pumpkin, flowers, tulips) are not in it. Her ten variants stay as they were for the fusions with other painters.
+// Her ways and what in a piece calls for each (+ = more of it, − = less). A piece is read as how far each measure stands from
+// the library's middle (in spreads), so a way is chosen by what is SPECIAL about the piece, not by a quota.
+const _KU_MID={"pace": [0.762, 0.171], "loud": [0.617, 0.119], "regular": [0.67, 0.183], "leaps": [0.574, 0.235], "poly": [2.162, 0.697], "major": [0.706, 0.456], "dyn": [0.196, 0.094], "legato": [0.603, 0.486], "register": [68.941, 6.14], "span": [35.294, 8.594], "bass": [55.529, 6.39], "rep": [0.058, 0.084], "back": [0.528, 0.133], "chroma": [7.588, 1.417], "rise": [0.196, 0.375], "climax": [0.64, 0.276], "contrast": [0.648, 0.271], "rests": [0.017, 0.03]};
+const _KU_WAYS={
+  room:   {layer:'g', w:{pace:-3,legato:2,loud:-1,dyn:-1,register:1,contrast:-1,rests:1}},   // Infinity Mirrored Room: still, held, soft, high
+  net:    {layer:'g', w:{back:2,regular:2,span:-1,rep:1,contrast:-1,major:-1}},             // Infinity Net: one gesture again and again
+  dots:   {layer:'g', w:{poly:3,pace:1,loud:1,rep:1}},                                      // Accumulation: thick chords cover everything
+  // (dotted bodies, kind 4, taken out 19 Dec 2026: he called them potatoes)
+  spheres:{layer:'c', w:{leaps:3,legato:-1,major:1,regular:1}},                             // Dots Obsession balloons: leaps, bounce (they fill the picture, so they never join a ground)
+  chains: {layer:'f', w:{pace:2,regular:2,leaps:-2,poly:-2}},                               // dot chains: one fast even line
+  life:   {layer:'f', w:{rise:2,contrast:2,dyn:2,span:1,regular:-1,climax:1,loud:1,major:-1}} // Hymn of Life: it grows, swells, dramatic
+};
+function _kuChoose(E){
+  const z=k=>{ const m=_KU_MID[k]; return Math.max(-2.5,Math.min(2.5,(E[k]-m[0])/m[1])); };
+  const sc=[]; for(const k in _KU_WAYS){ const W=_KU_WAYS[k].w; let s=0,n=0; const why=[]; for(const f in W){ const c=W[f]*z(f); s+=c; n+=Math.abs(W[f]); why.push([f,c,z(f)]); } why.sort((x,y)=>y[1]-x[1]); sc.push({k,s:s/n,why:why.slice(0,3)}); }
+  sc.sort((x,y)=>y.s-x.s); const A=sc[0], B=sc[1];
+  // two of her ways in one picture when the piece calls for both almost equally: a ground (room, net, dots) with figures in it
+  const la=_KU_WAYS[A.k].layer, lb=_KU_WAYS[B.k].layer; const fuse = B.s>0.2 && A.s-B.s<0.12 && ((la==='g'&&lb==='f')||(la==='f'&&lb==='g'));
+  return {sc,pick:A.k,fuse:fuse?(_KU_WAYS[A.k].layer==='g'?[A.k,B.k]:[B.k,A.k]):null};
+}
+function _kuWay(k,ctx,CW,CH,chords,lim,gc,ss){
+  if(k==='room') return _kuListen(ctx,CW,CH,chords,lim,gc,ss);
+  if(k==='net') return _kunNew(ctx,CW,CH,chords,lim,gc,ss,undefined,6);
+  if(k==='spheres') return kusamaPhaseSpheres(ctx,CW,CH,chords,lim,gc,ss);
+  if(k==='chains') return kusamaPhaseChains(ctx,CW,CH,chords,lim,gc,ss);
+  if(k==='dots') return kusamaPhaseAccum(ctx,CW,CH,chords,lim,gc,ss);
+  return _kunNew(ctx,CW,CH,chords,lim,gc,ss,undefined,2);
+}
+// her variant for each way, so a Collage or a Synthesis of Kusama with Kusama cuts from her real paintings (the net is new, no variant)
+const _KU_VAR={room:0,chains:1,spheres:4,dots:5,life:8};
+let _kuInFu=false;
+// Her attempts at one piece (19 Dec 2026, his rules: her whole language at every piece, and nothing by quota or by lot: what
+// comes and how it looks follows the piece). Her ways come in the order the piece calls for them; between two of them she paints
+// the two together, Kusama with Kusama, and the piece decides how: a Collage where it cuts (contrast, leaps), a Synthesis where it
+// flows (held notes, a steady pulse), a Genesis where it grows (swells, a rise to the end). After that, the fusions go on with the
+// next pairs of her ways. The same swipe of the same piece is always the same picture.
+function _kuKinds(E){
+  const z=k=>{ const m=_KU_MID[k]; return Math.max(-2.5,Math.min(2.5,(E[k]-m[0])/m[1])); };
+  const sc={A:z('contrast')+z('leaps'), E:z('legato')+z('regular'), G:z('dyn')+z('rise')};
+  return Object.keys(sc).sort((x,y)=>sc[y]-sc[x]);
+}
+function _kuSeq(C,E){
+  const first=C.fuse?C.fuse:[C.pick]; const order=C.sc.map(o=>o.k).filter(k=>!first.includes(k));
+  const ways=[first].concat(order.map(k=>[k])); const kinds=_kuKinds(E); const seq=[]; let f=0;
+  const pair=(a,b)=>{ const m=[]; for(const k of a.concat(b)) if(_KU_VAR[k]!=null && !m.includes(k)) m.push(k); return m.slice(0,2); };
+  for(let i=0;i<ways.length;i++){ seq.push({kind:'pure',way:ways[i]}); if(i+1<ways.length){ const m=pair(ways[i],ways[i+1]); if(m.length===2) seq.push({kind:kinds[f++%3],way:m}); } }
+  // further swipes: her ways that have a painting of their own, paired by how strongly the piece calls for them
+  const fv=C.sc.map(o=>o.k).filter(k=>_KU_VAR[k]!=null); const more=[];
+  for(let d=2; d<fv.length; d++) for(let i=0;i+d<fv.length;i++) more.push({kind:kinds[f++%3],way:[fv[i],fv[i+d]]});
+  return seq.concat(more);
+}
+function _kuPieceSeed(chords){ let h=2166136261>>>0; const n=chords.length; h=Math.imul(h^n,16777619); for(let i=0;i<Math.min(n,64);i++){ const c=chords[i]; const m=(c&&c.n&&c.n[0])?(c.n[0].m|0):0; h=Math.imul(h^(m+i*31),16777619); } return h>>>0; }
+const _KU_READ=new WeakMap();   // the piece is read once, not on every frame of the painting
+function _kuOne(ctx,CW,CH,chords,lim,gc,ss,attempt){
+  let K=_KU_READ.get(chords); if(!K){ const A=_kd2Analyze(chords,gc,'color'), X=_hear(chords,A); const E=_kuEar(chords,A,X); const C=_kuChoose(E); K={C,SEQ:_kuSeq(C,E),seed:_kuPieceSeed(chords)}; _KU_READ.set(chords,K); }
+  const C=K.C, SEQ=K.SEQ, seed=K.seed; const n=Math.max(0,attempt|0); const D=SEQ[n%SEQ.length];
+  const sd=(seed^(n*2654435761))>>>0;
+  try{ globalThis.__KU_ONE={attempt:n,kind:D.kind,pick:D.way.join('+'),top:C.sc.slice(0,3).map(o=>[o.k,+o.s.toFixed(2)])}; }catch(_){}
+  if(D.kind!=='pure'){
+    const G=globalThis, keep=G.__PAINT_FU_PHS; const keys=D.way.map(()=> 'kusama'), phs=D.way.map(k=>_KU_VAR[k]);
+    G.__PAINT_FU_PHS={keys,phs,fs:D.kind,rv:9}; _kuInFu=true;
+    try{ drawFusionOverlay(ctx,CW,CH,chords,lim,gc,sd,'color',phs[0],keys); } finally { _kuInFu=false; G.__PAINT_FU_PHS=keep; }
+    return;
+  }
+  _kuPaint(D.way,ctx,CW,CH,chords,lim,gc,n?sd:ss);
+}
+function _kuPaint(way,ctx,CW,CH,chords,lim,gc,sd){
+  if(way.length===1) return _kuWay(way[0],ctx,CW,CH,chords,lim,gc,sd);
+  _kuWay(way[0],ctx,CW,CH,chords,lim,gc,sd);
+  // the figures go into the ground's picture: any fill of the whole canvas (their own ground) is left out
+  const fr=ctx.fillRect;
+  ctx.fillRect=function(x,y,w,h){ if(x<=0&&y<=0&&x+w>=CW&&y+h>=CH) return; return fr.call(this,x,y,w,h); };
+  try{ _kuWay(way[1],ctx,CW,CH,chords,lim,gc,sd); } finally { ctx.fillRect=fr; }
+}
+// The painting of Kusama on screen: her attempt number = the swipe. Inside a fusion (with other painters, or with herself) she
+// paints her variants as before.
 function drawKusamaOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, phaseIndex){
+  if(_kuInFu) return _kuVariant(ctx, CW, CH, chords, lim, gc, sessionSeed, phaseIndex);
+  const _pn=_capN(10); return _kuOne(ctx, CW, CH, chords, lim, gc, sessionSeed, ((phaseIndex|0)%_pn+_pn)%_pn);
+}
+function _kuVariant(ctx, CW, CH, chords, lim, gc, sessionSeed, phaseIndex){
   if(!lim||!chords||!chords.length) return;
   const ss=sessionSeed|0;
   // ── PHASE CHOOSER: commit to ONE of Kusama's signature modes per painting ──
@@ -22879,7 +22993,7 @@ let _fuSampleCache = new Map();
 const _FU_ENGINES={raffel:drawRaffelOverlay,picasso:drawPicassoOverlay,matisse:drawMatisseOverlay,pollock:drawPollockOverlay,bloom:drawBloomOverlay,miro:drawMiroOverlay,mondrian:drawMondrianOverlay,bauhaus:drawBauhausOverlay,gold:drawGoldOverlay,rothko:drawRothkoOverlay,bulge:drawBulgeOverlay,wave:drawWaveOverlay,spiral:drawSpiralOverlay,arcs:drawArcsOverlay,pop:drawPopOverlay,mitchell:drawMitchellOverlay,monet:drawMonetOverlay,hokusai:drawHokusaiOverlay,lichtenstein:drawLichtensteinOverlay,klee:drawKleeOverlay,delaunay:drawDelaunayOverlay,thomas:drawThomasOverlay};
 function _fuRealOverlay(k, ctx, CW, CH, chords, lim, gc, seed, mode, ph){
   switch(k){
-    case 'kusama':    return drawKusamaOverlay(ctx,CW,CH,chords,lim,gc,seed,ph);
+    case 'kusama':    return (_RF_SAMPLING||_kuInFu) ? _kuVariant(ctx,CW,CH,chords,lim,gc,seed,ph) : drawKusamaOverlay(ctx,CW,CH,chords,lim,gc,seed,ph);   // in a fusion her variant, on her own the one Kusama
     case 'kandinsky': return drawKandinskyOverlay(ctx,CW,CH,lim,seed,mode,gc,ph,chords.length,chords);
     case 'mosaic': case 'notes': return;
     default: { const fn=_FU_ENGINES[k]; if(typeof fn==='function') fn(ctx,CW,CH,chords,lim,gc,seed,mode,ph); }
@@ -23077,7 +23191,8 @@ const _FG9_OLDV={ raffel:[1,2,4,6,7,8,9], picasso:[1,4,5,7,9], matisse:[1,2,3,4,
 // his picks per partner (S old, N new) where they differ from the slot's default; a fusion of three takes the default
 const _FG9_PAIR={ thomas:{2:{hokusai:'S'},3:{lichtenstein:'S'},4:{hokusai:'N'},6:{hokusai:'S'},7:{matisse:'S'},8:{matisse:'N'},9:{matisse:'N'}}, delaunay:{1:{lichtenstein:'N'},3:{hokusai:'S',matisse:'S'},5:{matisse:'S'},6:{hokusai:'S'},7:{lichtenstein:'N'},8:{matisse:'S'},9:{hokusai:'S'}}, klee:{1:{lichtenstein:'N'},3:{lichtenstein:'N'},6:{hokusai:'S'},7:{lichtenstein:'N'},9:{hokusai:'S'}}, lichtenstein:{2:{matisse:'N'},4:{picasso:'N'},5:{matisse:'N'},6:{picasso:'N'}}, hokusai:{2:{matisse:'N'},3:{matisse:'N'},9:{matisse:'N'}}, monet:{1:{matisse:'N'},5:{matisse:'S'},6:{lichtenstein:'N'},7:{lichtenstein:'N'},9:{matisse:'N'}}, mitchell:{2:{hokusai:'S'},3:{hokusai:'S'},5:{lichtenstein:'N'},6:{lichtenstein:'N'},7:{lichtenstein:'N'},8:{lichtenstein:'S',hokusai:'S'}}, pop:{1:{lichtenstein:'N'},3:{hokusai:'S'},4:{lichtenstein:'N'},6:{matisse:'N'},8:{matisse:'N'},9:{hokusai:'N'}}, arcs:{1:{lichtenstein:'N'},4:{lichtenstein:'N'},5:{hokusai:'N'},7:{matisse:'S'},8:{lichtenstein:'S'},9:{hokusai:'S'}}, spiral:{2:{hokusai:'S'},4:{lichtenstein:'S'},5:{matisse:'S'},6:{lichtenstein:'N'},8:{lichtenstein:'S'},9:{matisse:'N'}}, wave:{1:{lichtenstein:'N'},3:{hokusai:'S'},8:{matisse:'N'}}, bulge:{1:{lichtenstein:'N'},2:{hokusai:'S'},3:{hokusai:'S'},6:{hokusai:'S'},8:{hokusai:'S'}}, rothko:{1:{hokusai:'S',matisse:'S'},2:{matisse:'S'},4:{matisse:'N'},8:{hokusai:'S'},9:{hokusai:'S'}}, gold:{2:{hokusai:'S'},3:{hokusai:'S'},4:{hokusai:'N'},9:{hokusai:'S'}}, kandinsky:{1:{lichtenstein:'N'},2:{hokusai:'S'},3:{hokusai:'S'},5:{matisse:'S'},6:{hokusai:'S'},8:{hokusai:'N'},9:{lichtenstein:'N'}}, bauhaus:{1:{lichtenstein:'N'},2:{hokusai:'S'},3:{hokusai:'S'},4:{matisse:'S'},6:{hokusai:'S'},9:{lichtenstein:'N'}}, mondrian:{3:{hokusai:'S'},5:{lichtenstein:'N'},6:{hokusai:'S'},7:{hokusai:'S'},9:{matisse:'N'}}, miro:{1:{lichtenstein:'N'},2:{hokusai:'S'},3:{lichtenstein:'N'},6:{lichtenstein:'N'},7:{lichtenstein:'S'},8:{lichtenstein:'S'},9:{lichtenstein:'N'}}, kusama:{3:{hokusai:'S'},4:{hokusai:'N'},7:{matisse:'N'},8:{matisse:'N'},9:{hokusai:'S'}}, bloom:{2:{lichtenstein:'N'},3:{hokusai:'S'},6:{lichtenstein:'N'},8:{lichtenstein:'S'},9:{matisse:'N'}}, pollock:{1:{lichtenstein:'N'},4:{lichtenstein:'N'},5:{lichtenstein:'N'},9:{lichtenstein:'N'}}, raffel:{5:{matisse:'S'}}, matisse:{2:{lichtenstein:'N'},3:{lichtenstein:'N'},4:{lichtenstein:'N'},7:{picasso:'S'},8:{lichtenstein:'S'}}, picasso:{3:{hokusai:'S'},4:{hokusai:'N'},5:{lichtenstein:'N'},6:{hokusai:'S'},7:{lichtenstein:'N'},9:{lichtenstein:'N'}} };
 const _FG9_OLD=new Set(['hokusai,pollock','hokusai,lichtenstein','picasso,pollock']);   // his word, 19 Dec 08:39–08:44: on these pairs of the audit the old (rules 8) won — they keep the old genes in every variant
-function _fg9Of(F){ const ks=F.keys||[], ph=F.phs||[]; if(_FG9_OLD.has(ks.slice().sort().join(','))) return ks.map(()=>null); return ks.map((k,i)=>{ const T=_FG9[k]; if(!T) return null; const N=_capN(ARTIST_VARIANT_N[k]||T.length), p=ph[i]|0, v=((p%N)+N)%N; let o=(_FG9_OLDV[k]||[]).includes(v); const pr=(_FG9_PAIR[k]||{})[v], w=ks.length===2 ? ks[1-i] : null; if(pr && w && pr[w]) o=pr[w]==='S'; return (v===0 || o) ? null : (T[v]||null); }); }   // Listens (slot 0) keeps the rules 8 genes as they were (his word, 19 Dec 07:53: the landing's pairs stay)
+function _fg9Of(F){ const ks=F.keys||[], ph=F.phs||[]; if(ks.length>1 && ks.every(k=>k===ks[0])){ const T=_FG9[ks[0]]; if(T) return ks.map((k,i)=>{ const N=_capN(ARTIST_VARIANT_N[k]||T.length), p=ph[i]|0; return T[((p%N)+N)%N]||null; }); }   // a painter with herself (one Kusama, 19 Dec 2026): the genes of her two variants, else both parents give the same gene and every Genesis is the same picture
+  if(_FG9_OLD.has(ks.slice().sort().join(','))) return ks.map(()=>null); return ks.map((k,i)=>{ const T=_FG9[k]; if(!T) return null; const N=_capN(ARTIST_VARIANT_N[k]||T.length), p=ph[i]|0, v=((p%N)+N)%N; let o=(_FG9_OLDV[k]||[]).includes(v); const pr=(_FG9_PAIR[k]||{})[v], w=ks.length===2 ? ks[1-i] : null; if(pr && w && pr[w]) o=pr[w]==='S'; return (v===0 || o) ? null : (T[v]||null); }); }   // Listens (slot 0) keeps the rules 8 genes as they were (his word, 19 Dec 07:53: the landing's pairs stay)
 const _fg9Gene=(g,e)=> (!e || (e.f===undefined && !e.h)) ? g : Object.assign({}, g, e.f!==undefined ? {form:e.f} : {}, e.h ? {hand:e.h} : {});
 // the ground the colour member's picture has, in the piece's own key; the ink turns with it
 function _fg9Ground(P,e,A,bw){
