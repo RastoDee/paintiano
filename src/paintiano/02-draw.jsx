@@ -23613,19 +23613,100 @@ _FG_HAND.skeinblack8={pat:true, over:(ctx,it,s,c,c2,P,R,D)=>_FG_HAND.skein7.over
 
 // ── COMPOSITION genes: where the forms stand, how large, and what is built under them ──
 const _FG_ROWED=0.6;   // how steady a piece must be (share of onsets on its typical step) for rows: the Entertainer, Für Elise, Gymnopédie, the carols in rows; Liebestraum, the Toccata, the Fantaisie, the Promenade free
-function _fgLayout(comp, A, CW, CH, D, R, v3, ff, v7, v8){
+// GENESIS · RULES 9 · THE SHAPES OF A VARIANT (step 4 of the review, 19 Dec 2026): under the lead rule Rothko, Lichtenstein, Stella, af Klint and
+// Francis built one composition in every variant (three bands, a triptych, an oval, a totem, a winding path) and the piece changed only the colour.
+// Each variant has its own composition now, taken from its picture, and a second one that one trait of the piece calls up (his rule, 19 Dec
+// 16:41: the piece decides, never a draw, never a share). [own, other, trait, threshold]: the other when the trait reaches the threshold
+// (a negative threshold: when it stays under it). 'minor' is 1 in a minor piece. The first shape of each painter is the one he had.
+const _FG9_POD={
+  rothko:[null,['f2','f3','pace',0.7],['f2','f1','pace',-0.5],['f2','f1','loud',0.7],['fw','f3','regular',0.8],['f4','f2','pace',-0.5],['fv','fv2','poly',-2.5],['fm','f3','regular',0.8],['fo','f2','energy',0.75],['f3','f1','pace',-0.5]],
+  lichtenstein:[null,['p4','p3','regular',-0.6],['p1','p2','leaps',0.6],['pm','p1','pace',0.8],['p1','p3','energy',0.8],['p3','p2','pace',-0.5],['pz','p1','pace',-0.5],['p2','p4','poly',2.5],['p3','pz','regular',0.8],['p1','pm','minor',0.5]],
+  arcs:[null,['cq','c0','minor',0.5],['cp','c2','poly',2.5],['cs','cq','regular',0.8],['cq','cs','pace',0.8],['c0','cs','leaps',0.6],['c2','c0','pace',-0.5],['cs','cp','loud',0.7],['cp','c2','regular',-0.6],['c0','cp','energy',0.8]],
+  spiral:[null,['as','a0','regular',0.8],['ar','as','pace',0.8],['at','ar','minor',0.5],['ad','a0','pace',-0.5],['a0','at','loud',0.7],['as','ad','minor',0.5],['a0','ar','poly',2.5],['ar','at','leaps',0.6],['ad','as','energy',0.8]],
+  bloom:[null,['m0','mc','pace',-0.5],['mc','me','regular',0.8],['me','m0','energy',0.85],['mb','mh','minor',0.5],['mh','me','pace',-0.5],['mg','m0','regular',-0.6],['mm','me','leaps',0.6],['m0','mb','loud',0.7],['mh','mg','poly',2.5]],
+};
+function _fg9PodOf(F, V9, keys, ci, A){ if(!V9 || ci<0 || _g95Lead(F,V9)<=0) return null; const k=keys[ci], T=_FG9_POD[k]; if(!T) return null;
+  const N=_capN(ARTIST_VARIANT_N[k]||10), v=((((F.phs||[])[ci]|0)%N)+N)%N, e=T[v]; if(!e) return null; const H=A.hr||{}, x=e[2]==='minor' ? (H.major===false ? 1 : 0) : +H[e[2]];
+  return (e[3]<0 ? x< -e[3] : x>=e[3]) ? e[1] : e[0]; }
+// the shapes themselves; false = the painter's own composition (the switch in _fgLayout) draws it
+function _fg9Pod(pod, A, CW, CH, D, R, items, under, size, v7){
+  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), cx=CW/2, cy=CH/2, pick=(rs,u)=>{ const tot=rs.reduce((a,q)=>a+q[2]*q[3],0); let acc=0; for(let i=0;i<rs.length;i++){ acc+=rs[i][2]*rs[i][3]/tot; if(u<acc) return i; } return rs.length-1; };
+  const col=(P,b,r)=>_fgMix(P.c(A.pcCol((A.tonic+[0,7,4,9,2,5][b%6])%12,60),r),P.ground,v7 ? 0.16 : 0.3);
+  const field=(ctx,P,c,x,y,w,h,a)=>{ ctx.save(); ctx.shadowColor=_fgCss(c,0.9); ctx.shadowBlur=D*0.05; ctx.fillStyle=_fgCss(c,a==null?0.92:a); ctx.fillRect(CW*x,CH*y,CW*w,CH*h); ctx.restore(); };
+  const inRect=(rs,j0)=>{ items.forEach(it=>{ const q=rs[pick(rs,clamp(it.u,0,0.9999))], [x,y,w,h]=q; it.x=CW*(x+w*(0.14+0.72*R())); it.y=CH*(y+h*(0.22+0.56*R())); it.s=Math.min(size(it,0.12), Math.min(CW*w,CH*h)*0.42); it.rot=0; }); };
+  switch(pod){
+    // Rothko — f2: No. 14, a tall field over a low one · f1: one field, the canvas round it · fw: White Center, a thin light band between two fields ·
+    // f4: Four Darks, four close dark fields · fv / fv2: the Seagram murals, three or two open windows · fm: the multiforms, soft patches afloat · fo: on paper, one field to the edges
+    case 'f2': case 'f1': case 'fw': case 'f4': case 'fm': case 'fo': {
+      const rs={ f2:[[.08,.06,.84,.52],[.08,.64,.84,.3]], f1:[[.11,.09,.78,.82]], fw:[[.08,.06,.84,.44],[.08,.535,.84,.05],[.08,.62,.84,.32]], f4:[[.08,.05,.84,.205],[.08,.28,.84,.205],[.08,.51,.84,.205],[.08,.74,.84,.21]],
+        fm:[[.1,.07,.52,.2],[.44,.2,.46,.16],[.07,.4,.86,.13],[.18,.57,.42,.19],[.54,.6,.38,.27],[.1,.83,.5,.1]], fo:[[.05,.04,.9,.92]] }[pod];
+      under.push((ctx,P)=>{ const r=_fgRng(4410); rs.forEach((q,b)=>{ let c=col(P,b,r()); if(pod==='fw' && b===1) c=_fgMix(P.light,c,0.25); if(pod==='f4') c=_fgMix(c,P.ink,0.3+0.08*b); field(ctx,P,c,q[0],q[1],q[2],q[3],pod==='fo' ? 0.8 : pod==='fm' ? 0.85 : null); }); });
+      inRect(pod==='fw' ? [rs[0],rs[2]] : rs); return true; }
+    case 'fv': case 'fv2': { const n=pod==='fv' ? 3 : 2, g=0.05, w=(0.86-g*(n-1))/n, rs=[...Array(n)].map((_,c)=>[0.07+c*(w+g),0.1,w,0.8]);
+      under.push((ctx,P)=>{ const r=_fgRng(4411); rs.forEach((q,b)=>{ const c=_fgMix(col(P,b,r()),P.ink,0.25); field(ctx,P,c,q[0],q[1],q[2],q[3]); const t=Math.min(q[2]*CW,q[3]*CH)*0.16; ctx.save(); ctx.shadowColor=_fgCss(P.ground,0.8); ctx.shadowBlur=D*0.03; ctx.fillStyle=_fgCss(_fgMix(P.ground,c,0.35),0.95); ctx.fillRect(CW*q[0]+t,CH*q[1]+t*1.4,CW*q[2]-2*t,CH*q[3]-2.8*t); ctx.restore(); }); });
+      inRect(rs); return true; }
+    // Lichtenstein — p1: one panel, his dots in its lower part · p2: two panels one above the other · p4: a comic page of four · pz: three wide strips (the Chinese landscapes) · pm: the round mirror
+    case 'p1': case 'p2': case 'p4': case 'pz': case 'pm': {
+      const pan={ p1:[[.05,.05,.9,.9]], p2:[[.04,.04,.92,.45],[.04,.51,.92,.45]], p4:[[.04,.04,.44,.45],[.52,.04,.44,.45],[.04,.51,.44,.45],[.52,.51,.44,.45]], pz:[[.04,.03,.92,.29],[.04,.355,.92,.29],[.04,.68,.92,.29]], pm:[[.06,.2,.88,.6]] }[pod], dk={p1:-1,p2:1,p4:3,pz:1,pm:-1}[pod];
+      const dots=(ctx,P,x,y,w,h)=>{ ctx.fillStyle=_fgCss(_fgMix(P.ground,[220,40,40],0.25)); const g=D*0.022; for(let yy=y;yy<y+h;yy+=g) for(let xx=x+((yy/g)&1)*g/2;xx<x+w;xx+=g){ ctx.beginPath(); ctx.arc(xx,yy,g*0.28,0,6.2832); ctx.fill(); } };
+      under.push((ctx,P)=>{ pan.forEach(([x,y,w,h],k)=>{ const X=CW*x, Y=CH*y, W=CW*w, H=CH*h; ctx.save(); ctx.beginPath(); if(pod==='pm') ctx.ellipse(X+W/2,Y+H/2,W/2,H/2,0,0,6.2832); else ctx.rect(X,Y,W,H); ctx.fillStyle=_fgCss(k%2 ? _fgMix(P.light,P.ink,0.04) : P.light); ctx.fill(); ctx.clip();
+          if(k===dk) dots(ctx,P,X,Y,W,H); else if(dk<0) dots(ctx,P,X,Y+H*(pod==='pm' ? 0.55 : 0.7),W,H); ctx.restore();
+          ctx.strokeStyle=_fgCss([16,16,16]); ctx.lineWidth=Math.max(2,D*0.01); ctx.beginPath(); if(pod==='pm') ctx.ellipse(X+W/2,Y+H/2,W/2,H/2,0,0,6.2832); else ctx.rect(X,Y,W,H); ctx.stroke(); }); });
+      items.forEach(it=>{ const [x,y,w,h]=pan[pick(pan,clamp(it.u,0,0.9999))]; let fx=0.15+0.7*R(), fy=0.18+0.64*R(); if(pod==='pm'){ const a=R()*6.2832, rr=0.36*Math.sqrt(R()); fx=0.5+Math.cos(a)*rr; fy=0.5+Math.sin(a)*rr; } it.x=CW*(x+w*fx); it.y=CH*(y+h*fy); it.s=Math.min(D*0.2, Math.min(CW*w,CH*h)*(it.main ? 0.16+0.12*it.rk : 0.08)); }); return true; }
+    // Stella — cq: concentric squares · cp: the Protractors, two fans of arcs · c2: two centres of rings, one above the other · cs: a broad band of stripes across (the black paintings)
+    case 'cq': { const M=Math.min(CW,CH)*0.47;
+      under.push((ctx,P)=>{ for(let r=M*1.25,k=0;r>M*0.1;r-=M*0.16,k++){ ctx.strokeStyle=_fgCss(k%2?P.ink:_fgMix(P.ground,P.ink,0.2),0.1); ctx.lineWidth=M*0.07; ctx.strokeRect(cx-r,cy-r*CH/CW*0.8,2*r,2*r*CH/CW*0.8); } });
+      items.forEach(it=>{ const ring=0.2+0.8*(1-it.reg), t=(it.u*2.2)%1, side=Math.floor(t*4), f=t*4-side, hx=M*ring, hy=M*ring*CH/CW*0.8, P4=[[-hx+2*hx*f,-hy],[hx,-hy+2*hy*f],[hx-2*hx*f,hy],[-hx,hy-2*hy*f]][side]; it.x=cx+P4[0]; it.y=cy+P4[1]; it.s=size(it,0.1); it.rot=side*Math.PI/2; }); return true; }
+    case 'cp': { const C=[[cx,CH*0.47],[cx,CH*0.96]], M=CW*0.46;
+      under.push((ctx,P)=>{ for(const c of C) for(let r=M,k=0;r>M*0.12;r-=M*0.15,k++){ ctx.strokeStyle=_fgCss(k%2?P.ink:_fgMix(P.ground,P.ink,0.2),0.12); ctx.lineWidth=M*0.07; ctx.beginPath(); ctx.arc(c[0],c[1],r,Math.PI,2*Math.PI); ctx.stroke(); } });
+      items.forEach(it=>{ const c=C[it.u<0.5?0:1], a=Math.PI*(1.04+0.92*((it.u*2)%1)), rr=M*(0.2+0.78*(1-it.reg)); it.x=c[0]+Math.cos(a)*rr; it.y=c[1]+Math.sin(a)*rr; it.s=size(it,0.09); it.rot=a+Math.PI/2; }); return true; }
+    case 'c2': { const C=[[cx,CH*0.28],[cx,CH*0.72]], M=Math.min(CW*0.5,CH*0.22)*0.98;
+      under.push((ctx,P)=>{ for(const c of C) for(let r=M,k=0;r>M*0.12;r-=M*0.15,k++){ ctx.strokeStyle=_fgCss(k%2?P.ink:_fgMix(P.ground,P.ink,0.2),0.12); ctx.lineWidth=M*0.07; ctx.beginPath(); ctx.arc(c[0],c[1],r,0,6.2832); ctx.stroke(); } });
+      items.forEach(it=>{ const c=C[it.u<0.5?0:1], a=((it.u*2)%1)*6.2832*1.6-Math.PI/2, rr=M*(0.2+0.8*(1-it.reg)); it.x=c[0]+Math.cos(a)*rr; it.y=c[1]+Math.sin(a)*rr; it.s=size(it,0.085); it.rot=a+Math.PI/2; }); return true; }
+    case 'cs': { const ang=-Math.atan2(CH*0.7,CW), ca=Math.cos(ang), sa=Math.sin(ang), Lh=Math.hypot(CW,CH)*0.55, B=D*0.4;
+      under.push((ctx,P)=>{ ctx.save(); ctx.translate(cx,cy); ctx.rotate(ang); for(let k=-4;k<=4;k++){ ctx.fillStyle=_fgCss(k%2 ? P.ink : _fgMix(P.ground,P.ink,0.18),0.1); ctx.fillRect(-Lh*1.2,k*B/4-B/8,Lh*2.4,B/4*0.8); } ctx.restore(); });
+      items.forEach(it=>{ const along=(it.u-0.5)*2*Lh*0.86, off=(0.5-it.reg)*B*1.6+(R()-0.5)*B*0.2; it.x=clamp(cx+along*ca-off*sa,CW*0.05,CW*0.95); it.y=clamp(cy+along*sa+off*ca,CH*0.04,CH*0.96); it.s=size(it,0.09); it.rot=ang; }); return true; }
+    // af Klint — as: the spiral of Evolution · ar: the rosette of the Ten Largest, the loudest at its heart · at: the Altarpiece, a pyramid under a circle · ad: the Swan, the canvas in a light and a dark half
+    case 'as': { const M=Math.min(CW,CH)*0.47;
+      under.push((ctx,P)=>{ ctx.strokeStyle=_fgCss(P.ink,0.35); ctx.lineWidth=Math.max(0.8,D*0.0022); ctx.beginPath(); for(let i=0;i<=240;i++){ const u=i/240, a=u*6.2832*2.4, r=M*(0.06+0.94*u); ctx.lineTo(cx+Math.cos(a)*r, cy+Math.sin(a)*r*CH/CW*0.75); } ctx.stroke(); });
+      items.forEach(it=>{ const a=it.u*6.2832*2.4, r=M*(0.06+0.94*it.u)+(it.reg-0.5)*D*0.06; it.x=cx+Math.cos(a)*r; it.y=cy+Math.sin(a)*r*CH/CW*0.75; it.s=size(it,0.1)*(0.6+0.6*it.u); it.rot=a; }); return true; }
+    case 'ar': { const M=Math.min(CW,CH)*0.46, top=items.filter(i=>i.main).sort((a,b)=>b.rk-a.rk)[0];
+      under.push((ctx,P)=>{ for(let k=1;k<=4;k++){ ctx.strokeStyle=_fgCss(P.ink,0.18); ctx.lineWidth=Math.max(0.6,D*0.0018); ctx.beginPath(); ctx.arc(cx,cy,M*k/4,0,6.2832); ctx.stroke(); } });
+      items.forEach((it,j)=>{ const ring=0.3+0.7*(1-it.rk), a=j*2.39996; it.x=cx+Math.cos(a)*M*ring; it.y=cy+Math.sin(a)*M*ring*1.25; it.s=size(it,0.09)*(1.2-0.5*ring); it.rot=a+Math.PI/2; });
+      if(top){ top.x=cx; top.y=cy; top.s=D*0.2; top.rot=0; } return true; }
+    case 'at': { const ap=[cx,CH*0.3], bl=[CW*0.08,CH*0.92], br=[CW*0.92,CH*0.92], Rc=D*0.13, top=items.filter(i=>i.main).sort((a,b)=>b.rk-a.rk)[0];
+      under.push((ctx,P)=>{ ctx.strokeStyle=_fgCss(P.ink,0.4); ctx.lineWidth=Math.max(0.8,D*0.0025); ctx.beginPath(); ctx.moveTo(...bl); ctx.lineTo(...ap); ctx.lineTo(...br); ctx.closePath(); ctx.stroke(); ctx.beginPath(); ctx.arc(cx,CH*0.16,Rc,0,6.2832); ctx.stroke(); });
+      items.forEach(it=>{ const h=1-it.u, y=ap[1]+(bl[1]-ap[1])*(0.12+0.84*h), half=(br[0]-bl[0])/2*(y-ap[1])/(bl[1]-ap[1]); it.x=cx+(((it.k*0.6180339887+0.5*it.reg)%1)*2-1)*half*0.88; it.y=y+(R()-0.5)*CH*0.02; it.s=size(it,0.09); it.rot=0; });
+      if(top){ top.x=cx; top.y=CH*0.16; top.s=Rc*0.95; top.rot=0; } return true; }
+    case 'ad': {
+      under.push((ctx,P)=>{ ctx.fillStyle=_fgCss(_fgMix(P.ground,P.ink,0.55)); ctx.fillRect(cx,0,CW-cx,CH); ctx.strokeStyle=_fgCss(P.ink,0.5); ctx.lineWidth=Math.max(0.8,D*0.0025); ctx.beginPath(); ctx.moveTo(cx,0); ctx.lineTo(cx,CH); ctx.stroke(); });
+      items.forEach(it=>{ const left=it.reg>=0.5; it.x=left ? CW*(0.08+0.36*R()) : CW*(0.56+0.36*R()); it.y=CH*(0.07+0.86*it.u)+(left ? 0 : CH*0.06); it.s=size(it,0.1); it.rot=0; }); return true; }
+    // Francis — me: the Edge paintings, the forms on the margins, the white open in the middle · mc: Blue Balls, two clusters at opposite sides ·
+    // mb: Big Red, one great mass high up · mh: hanging, the forms dropping in strands from the top · mg: a loose lattice · mm: a mandala round an open centre
+    case 'me': { items.forEach(it=>{ const t=(it.u*1.0+0.12)%1, side=Math.floor(t*4), f=t*4-side, dep=0.04+0.12*(1-it.reg)+0.05*R(), P4=[[0.05+0.9*f,dep],[1-dep,0.05+0.9*f],[0.95-0.9*f,1-dep],[dep,0.95-0.9*f]][side]; it.x=CW*P4[0]; it.y=CH*P4[1]; it.s=size(it,0.1); }); return true; }
+    case 'mc': { const Ms=[[0.2,0.26],[0.8,0.74]]; items.forEach(it=>{ const m=Ms[it.u<0.5?0:1], g=()=>(R()+R()+R()-1.5)/1.5; it.x=CW*m[0]+g()*D*0.24; it.y=CH*m[1]+g()*D*0.3; it.s=size(it,0.1); }); return true; }
+    case 'mb': { items.forEach(it=>{ const g=()=>(R()+R()+R()-1.5)/1.5; it.x=cx+g()*CW*0.46; it.y=CH*0.36+g()*CH*0.3*(0.6+0.4*it.u); it.s=size(it,0.11); }); return true; }
+    case 'mh': { const C=5; items.forEach(it=>{ const c=it.k%C; it.x=CW*(0.1+0.8*c/(C-1))+(R()-0.5)*CW*0.06; it.y=CH*(0.03+0.9*Math.pow(clamp(it.u,0,1),0.8)*(0.55+0.45*((c*0.618)%1))); it.s=size(it,0.09)*(1.1-0.4*it.u); }); return true; }
+    case 'mg': { const cols=4, rows=Math.round(cols*CH/CW);
+      under.push((ctx,P)=>{ ctx.strokeStyle=_fgCss(P.ink,0.22); ctx.lineWidth=Math.max(0.8,D*0.0024); for(let c=1;c<cols;c++){ ctx.beginPath(); ctx.moveTo(CW*c/cols,0); ctx.lineTo(CW*c/cols,CH); ctx.stroke(); } for(let r=1;r<rows;r++){ ctx.beginPath(); ctx.moveTo(0,CH*r/rows); ctx.lineTo(CW,CH*r/rows); ctx.stroke(); } });
+      items.forEach(it=>{ const n=Math.floor(clamp(it.u,0,0.9999)*(cols-1)*(rows-1)), x=CW*((n%(cols-1))+1)/cols, y=CH*(Math.floor(n/(cols-1))+1)/rows; it.x=x+(R()-0.5)*CW*0.08; it.y=y+(R()-0.5)*CH*0.05; it.s=size(it,0.1); }); return true; }
+    case 'mm': { const M=Math.min(CW,CH)*0.34; items.forEach(it=>{ const a=it.u*6.2832-Math.PI/2, rr=M*(0.75+0.5*(1-it.reg))+(R()-0.5)*D*0.05; it.x=cx+Math.cos(a)*rr; it.y=cy+Math.sin(a)*rr*1.3; it.s=size(it,0.1); it.rot=a; }); return true; }
+  }
+  return false; }
+/*FG9POD*/
+function _fgLayout(comp, A, CW, CH, D, R, v3, ff, v7, v8, pod, t9){
   const cn=A.cn, clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), PHI=0.6180339887;
   const rowed=!v7 || !A.hr || A.hr.regular>=_FG_ROWED;   // rules 7: a frieze or a dance stands in rows only in a steady piece (rules before 7 keep their rows)
   let nM={water:22,wave:64,constellation:24,dance:21,axis:12,stripes:36,frieze:60,bands:64,concentric:30,golden:34,grid:16,infinity:110,fields:15,air:12,masses:30,membrane:34,columns:24,diagonal:16,cubist:26,circles:22,panel:12,squares:20,bulge:30,construct:12}[comp]||12;
   if(v3) nM=Math.max(nM, comp==='air' ? 18 : 22);   // rules 3: no composition is a handful of forms
   const P=_kd2Phrases(A,nM), vm=P.map(p=>p.vmax).sort((a,b)=>a-b), rk=(p)=>vm.indexOf(p.vmax)/Math.max(1,vm.length-1);
-  const items=P.map((p,k)=>({t:p.t0, u:(p.a+p.b)/2/cn, reg:A.reg(p.top), rk:rk(p), pc:p.pc, pc2:p.pc2, k, main:1}));
+  const items=P.map((p,k)=>({t:p.t0, u:(p.a+p.b)/2/cn, reg:A.reg(p.top), rk:rk(p), pc:p.pc, pc2:p.pc2, k, main:1, pv:p.v}));
   const Ev=_kd2Events(A,Math.round(nM*1.6)).filter(e=>e.acc).slice(0,Math.round(nM*(v3?0.7:0.5)));
   Ev.forEach((e,j)=>items.push({t:e.t, u:e.t, reg:A.reg(e.top), rk:0.1, pc:((e.top%12)+12)%12, pc2:((e.top+7)%12), k:P.length+j, main:0}));
   const N=items.length, under=[];
   const size=(it,b)=>D*b*(it.main ? 0.55+0.75*it.rk : 0.4)*(0.85+0.3*R());
   for(const it of items){ it.rot=(R()-0.5)*0.7; }
-  switch(comp){
+  if(!(pod && _fg9Pod(pod,A,CW,CH,D,R,items,under,size,v7))) switch(comp){
     case 'water': { const hy=CH*0.36;   // Monet: a horizon high, the forms afloat on the water, smaller toward it, each with its reflection
       if(v7) under.push((ctx,P)=>{   // rules 7: sky and water take the piece's own colour (they were the ground greyed with the ink: a fog over half the canvas)
         const Wc=P.c(A.pcCol(A.tonic,60),0.6), lt=(P.ground[0]+P.ground[1]+P.ground[2])>=300, w=(t)=>_fgMix(P.ground,Wc,t), hi=lt ? P.light : _fgMix(Wc,[255,255,255],0.45);
@@ -23751,18 +23832,24 @@ function _fgLayout(comp, A, CW, CH, D, R, v3, ff, v7, v8){
     default: {   // the air: few forms, far apart
       items.forEach((it,j)=>{ it.x=CW*(0.1+0.8*((j*PHI+0.2)%1)); it.y=CH*(0.08+0.84*it.u); it.s=size(it,0.14); }); }
   }
+  /*FG9HUSH*/ let hush=0; if(t9){ const m=items.filter(i=>i.main), q=m.slice().sort((a,b)=>(a.pv-b.pv)||(a.k-b.k)).slice(0,Math.floor(m.length*0.2)), w=0.5/Math.max(1,m.length);   // rules 9 (step 5 of the review, 19 Dec): the piece's quietest fifth is the canvas's open place — its forms small and left as they are, the rest not grown to fill it
+    q.forEach(it=>{ it.hush=1; }); items.forEach(it=>{ if(!it.main && q.some(h=>Math.abs(h.u-it.u)<w)) it.hush=1; }); hush=items.filter(i=>i.hush).length/Math.max(1,items.length); }
   if(v7 && !/^(grid|squares|bulge|panel|construct|diagonal|golden)$/.test(comp)){   // rules 7: a painting has a few large forms — the piece's loudest phrases — and the rest about them (the forms were all of a size: a pattern, not a picture)
     const m=items.filter(i=>i.main).sort((a,b)=>(b.rk-a.rk)||(a.k-b.k)), cap=/^(stripes|bands|columns)$/.test(comp) ? 1.5 : 9;
     if(cap>2) m.forEach(it=>{ it.s=Math.min(D*0.15, it.s*(0.72+0.7*it.rk*it.rk)); });   // the quiet phrases smaller, the loud ones larger
     m.forEach((it,j)=>{ if(j===0) it.s=Math.min(it.s*cap, D*0.25, Math.max(it.s*1.6, D*0.16)); else if(j<3) it.s=Math.min(it.s*cap, D*0.18, Math.max(it.s*1.3, D*0.12)); }); }
+  if(hush && /^(grid|squares|bulge)$/.test(comp)){ for(const it of items) it.hush=0; hush=0; }   // a grid's empty cell reads as a fault, not a rest (Mondrian, Klee, Vasarely keep every cell)
+  if(hush) for(const it of items) if(it.hush) it.s*=0.38;
   if(v3){   // rules 3: every composition is filled to its own measure — the forms grow (or, rarely, shrink a little) until, together, they cover about that much of the canvas (measured on a small raster, overlaps counted once)
-    const tgt=({air:.26,constellation:.28,fields:.28,squares:.32,construct:.32,panel:.32,golden:.34,diagonal:.34,axis:.36,water:.36,wave:.38,dance:.38,stripes:.38,concentric:.38,grid:.36,columns:.38,circles:.38,frieze:.4,bands:.4,cubist:.4,membrane:.4,masses:.4,infinity:.42,bulge:.42}[comp]||.34)*(v7 ? 1.18 : 1);
+    const tgt=({air:.26,constellation:.28,fields:.28,squares:.32,construct:.32,panel:.32,golden:.34,diagonal:.34,axis:.36,water:.36,wave:.38,dance:.38,stripes:.38,concentric:.38,grid:.36,columns:.38,circles:.38,frieze:.4,bands:.4,cubist:.4,membrane:.4,masses:.4,infinity:.42,bulge:.42}[comp]||.34)*(v7 ? 1.18 : 1)*(1-0.6*hush);
     const N=100, [C,g]=_fgCan('CV',N), q=Math.sqrt(Math.max(0.08,ff||0.55)), cell=/^(grid|squares|bulge|stripes|bands)$/.test(comp) ? 1.4 : 2.4;
     const grow=(s0,f)=>f>1 ? Math.min(s0*f, Math.max(s0, D*0.17)) : s0*f;   // the small forms grow, a form already large stays as it is (no giant)
-    const covAt=(f)=>{ g.setTransform(1,0,0,1,0,0); g.clearRect(0,0,N,N); g.fillStyle='#000'; for(const it of items){ const r=grow(it.s,f)*q; g.beginPath(); g.ellipse(it.x/CW*N, it.y/CH*N, Math.max(0.3,r/CW*N), Math.max(0.3,r/CH*N), 0, 0, 6.2832); g.fill(); }
+    const covAt=(f)=>{ g.setTransform(1,0,0,1,0,0); g.clearRect(0,0,N,N); g.fillStyle='#000'; for(const it of items){ const r=(it.hush ? it.s : grow(it.s,f))*q; g.beginPath(); g.ellipse(it.x/CW*N, it.y/CH*N, Math.max(0.3,r/CW*N), Math.max(0.3,r/CH*N), 0, 0, 6.2832); g.fill(); }
       const d=g.getImageData(0,0,N,N).data; let n=0; for(let i=3;i<d.length;i+=4) if(d[i]>100) n++; return n/(N*N); };
     let f=1; try{ for(let k=0;k<4;k++){ const c=covAt(f); if(!(c>0)) break; const nf=Math.max(0.85, Math.min(cell, f*Math.sqrt(tgt/c))); if(Math.abs(nf-f)<0.03){ f=nf; break; } f=nf; } }catch(_){ f=1; }
-    for(const it of items) it.s=grow(it.s,f); }
+    for(const it of items) if(!it.hush) it.s=grow(it.s,f); }
+  /*FG9TONE*/ if(t9){ const m=items.filter(i=>i.main && !i.hush).sort((a,b)=>(b.rk-a.rk)||(a.k-b.k)), dom=m[0];   // rules 9 (step 5): one dark, one light and a clear dominant — the loudest phrase is the darkest form and the largest, the highest voices the lightest (the canvas was all one value)
+    if(dom){ dom.tone='dark'; const s2=Math.max(0,...m.slice(1).map(i=>i.s)); if(dom.s<s2*1.3) dom.s=Math.min(D*0.25, s2*1.3); m.slice(1).filter(i=>i.rk<0.95).sort((a,b)=>(b.reg-a.reg)||(a.k-b.k)).slice(0,2).forEach(it=>{ it.tone='light'; }); } }
   return {items, under};
 }
 
@@ -23790,7 +23877,7 @@ function _fgPaint(ctx,CW,CH,chords,lim,gc,ss,mode,F,ph,noGround){
     if(deal.x2>=0){ const g2=gene(deal.x2); if(form && g2.form){ const f={}; for(const [k,w] of Object.entries(form)) f[k]=(f[k]||0)+w/2; for(const [k,w] of Object.entries(g2.form)) f[k]=(f[k]||0)+w/2; form=f; } else hand2=hof(g2.hand)||null; }
     /*F9MIX*/ if(V9 && form && !(V9[0] && !_g95Keep(F))){ const oth=keys.map((_,i)=>i).filter(i=>i!==deal.form && V9[i] && V9[i].f); if(oth.length){ const o={}; for(const [q,w] of Object.entries(form)) o[q]=(o[q]||0)+w*0.72; for(const i of oth) for(const [q,w] of Object.entries(V9[i].f)) o[q]=(o[q]||0)+w*0.28/oth.length; form=o; } }   // rules 9 (his word, 19 Dec): every member's variant shows its own forms — the member dealt the form leads, the others' variants come in at a quarter
     /*F9CELL*/ if(form && form.cell && _g95Lead(F,V9)>0){ form=Object.assign({},form,{v9cell:(form.v9cell||0)+form.cell}); delete form.cell; }
-    const kz9=V9!==null && keys[deal.comp]==='kusama' && (((F.phs||[])[deal.comp]|0)%_capN(ARTIST_VARIANT_N.kusama||10))!==0, L=_fgLayout(comp,A,CW,CH,D,_fgRng((ss|0)^0x5f3759df),v3,v3 ? _fgFill(form, Object.assign({},F,{edge:0,alpha:1,layers:1,fs:'A',tr:null,_S:D}), v7) : 0, v7, (v8 && kz9) ? 9+((A.hr && A.hr.pace>=0.6) ? 1 : 0) : (v8 && _g95Lead(F,V9)>0) ? 9 : v8), items=L.items.slice().sort((a,b)=>(a.t-b.t)||(a.k-b.k));
+    const kz9=V9!==null && keys[deal.comp]==='kusama' && (((F.phs||[])[deal.comp]|0)%_capN(ARTIST_VARIANT_N.kusama||10))!==0, L=_fgLayout(comp,A,CW,CH,D,_fgRng((ss|0)^0x5f3759df),v3,v3 ? _fgFill(form, Object.assign({},F,{edge:0,alpha:1,layers:1,fs:'A',tr:null,_S:D}), v7) : 0, v7, (v8 && kz9) ? 9+((A.hr && A.hr.pace>=0.6) ? 1 : 0) : (v8 && _g95Lead(F,V9)>0) ? 9 : v8, _fg9PodOf(F,V9,keys,deal.comp,A), _g95Lead(F,V9)>0), items=L.items.slice().sort((a,b)=>(a.t-b.t)||(a.k-b.k));
     if(V9 && V9[deal.comp] && V9[deal.comp].l) _fg9Lay(L, V9[deal.comp].l, CW, CH, D);   // rules 9: the composition as the comp member's variant sets it
     const big=CW*sx*CH*sy>4.2e6;   // a poster: drawn straight, not kept
     K={key, chords, A, D, form, hand, hand2, PAL, L, items, v7, v8, Fm:Object.assign({},F,{edge:0,alpha:1,layers:1,fs:'A',tr:null,_S:D}), n:0, can:null, cx:null, big, deal:{form:keys[deal.form]||'-',hand:keys[deal.hand],comp:keys[deal.comp],col:keys[deal.col],x2:deal.x2>=0 ? keys[deal.x2] : null}};
@@ -23811,7 +23898,7 @@ function _fgPaint(ctx,CW,CH,chords,lim,gc,ss,mode,F,ph,noGround){
 function _fgItem(ctx,K,it,ss,k){
   const PAL=K.PAL, hand=(K.hand2 && (it.k&1)) ? K.hand2 : K.hand, A=K.A, D=K.D, kinds=K.form ? Object.entries(K.form) : [['blob',1]];
   const r=_fgRng(((ss|0)*31+it.k*7919+1013)>>>0); r(); let a=r()*kinds.reduce((q,e)=>q+e[1],0), kind=kinds[0][0]; for(const [kk,w] of kinds){ a-=w; if(a<=0){ kind=kk; break; } }
-  const s=Math.max(2,it.s)*(/^pc/.test(kind)?1.9:1), line=_FG_LINE.test(kind), c=PAL.c(A.pcCol(it.pc,60),r()), c2=PAL.c(A.pcCol(it.pc2,60),r());
+  const s=Math.max(2,it.s)*(/^pc/.test(kind)?1.9:1), line=_FG_LINE.test(kind), c0=PAL.c(A.pcCol(it.pc,60),r()), c2=PAL.c(A.pcCol(it.pc2,60),r()), lt9=(PAL.ground[0]+PAL.ground[1]+PAL.ground[2])>=300, c=!it.tone ? c0 : it.tone==='dark' ? (lt9 ? _fgMix(c0,PAL.ink,0.5) : _fgMix(c0,PAL.light,0.55)) : lt9 ? c0 : _fgMix(c0,PAL.light,0.45);   /* rules 9 (step 5): the dominant dark on a light ground (its light is the paper and the open place), light on a dark one, and there the high voices light too */
   if(it.wire){ ctx.strokeStyle=_fgCss(PAL.ink,0.85); ctx.lineWidth=Math.max(0.8,D*0.0022); ctx.beginPath(); ctx.moveTo(it.wire[0],it.wire[1]); ctx.lineTo(it.x,it.y); ctx.stroke(); if(r()<0.5){ ctx.fillStyle=_fgCss(PAL.ink); ctx.beginPath(); ctx.arc((it.wire[0]+it.x)/2,(it.wire[1]+it.y)/2,D*0.006,0,6.2832); ctx.fill(); } }
   const half=Math.ceil(s*((line||_F9WIDE.test(kind))?2.4:1.75))+8, W=half*2, Wp=Math.ceil(W*k), x0=it.x-half, y0=it.y-half;
   const fs=((ss|0)*131+it.k*104729+77)>>>0, draw=(g,cA,cB)=>{ g.setTransform(k,0,0,k,0,0); g.translate(half,half); if(it.flip) g.scale(-1,1); g.fillStyle=cA; g.strokeStyle=cA;
