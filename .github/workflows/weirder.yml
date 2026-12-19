@@ -54,6 +54,7 @@ jobs:
           if echo "$MSG" | grep -q "\[store-age\]"; then python3 weirder/asc_age.py; fi
           if echo "$MSG" | grep -q "\[store-review\]"; then python3 weirder/asc_review.py; fi
           if echo "$MSG" | grep -q "\[store-nochina\]"; then python3 weirder/asc_nochina.py; fi
+          if echo "$MSG" | grep -q "\[store-resubmit\]"; then python3 weirder/asc_resubmit.py; fi
 
   testflight:
     if: ${{ contains(github.event.head_commit.message, '[testflight]') }}
