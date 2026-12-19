@@ -16969,12 +16969,12 @@ function _kunNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,kind){
     _pmGrain(ctx,0,0,CW,CH,0.12,ss+3);
   }
   else if(kind===4){ // ── PROTOTYP A: BODKOVANÉ TELO — her soft dotted sculptures as a form of the piece: each section one body whose outline is the section's melody turned round its centre; graded dots give it volume
-    const dk=_kunLum(key)>0.55; const g=dk?_kunMix(key,INK,0.82):_kunMix(key,WH,0.9); ctx.fillStyle=_kunCss(g); ctx.fillRect(0,0,CW,CH); const gInk=_kunLum(g)<0.5?WH:INK;
+    const dk=_kunLum(key)>0.55; const g=dk?_kunMix(key,INK,0.82):_kunMix(key,WH,0.9); if(!_kunNoGround){ ctx.fillStyle=_kunCss(g); ctx.fillRect(0,0,CW,CH); } const gInk=_kunLum(g)<0.5?WH:INK;
     const nB=Math.max(1,Math.min(3,Math.round(1+X.leaps*2+(X.poly>3?1:0)))); const tops=[]; for(let i=0;i<cn;i++) tops.push(A.reg(ev(i).top));
     const sm=(a,b,u)=>{ const i=a+(b-a)*u; const w=Math.max(2,(b-a)/14|0); let s=0,n=0; for(let j=Math.max(a,(i|0)-w);j<=Math.min(b-1,(i|0)+w);j++){ s+=tops[j]; n++; } return n?s/n:0.5; };
     const P=[[0.5,0.5]],L2=[[0.4,0.32],[0.6,0.7]],L3=[[0.34,0.24],[0.66,0.5],[0.38,0.79]]; const pos=nB===1?P:nB===2?L2:L3;
     // the ground's sparse dots
-    for(let k=0;k<Math.min(240,cn);k++){ const i=Math.floor(k*cn/Math.min(240,cn)); if(i>=N) break; _kunDot(ctx,CW*R(),CH*R(),D*(0.003+0.007*ev(i).v),_kunMix(col(i),g,0.45)); }
+    if(!_kunNoGround) for(let k=0;k<Math.min(240,cn);k++){ const i=Math.floor(k*cn/Math.min(240,cn)); if(i>=N) break; _kunDot(ctx,CW*R(),CH*R(),D*(0.003+0.007*ev(i).v),_kunMix(col(i),g,0.45)); }
     for(let k=0;k<nB;k++){ const a=Math.floor(k*cn/nB), b=Math.floor((k+1)*cn/nB); if(a>=N) break; const grow=Math.min(1,(N-a)/Math.max(1,b-a));
       let vmax=0; for(let i=a;i<b;i++){ const q=A.ev[i]; if(q) vmax=Math.max(vmax,q.v); }
       const cx=CW*pos[k][0], cy=CH*pos[k][1], R0=D*(nB===1?0.4:nB===2?0.3:0.25)*(0.85+0.3*vmax);
@@ -17032,6 +17032,33 @@ function _kunNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,kind){
   _setCurE(0.5);
 }
 // === KUNEW END ===
+let _kunNoGround=false;
+// PROTOTYP „JEDNA KUSAMA“ (19 Dec 2026, his idea): no menu of variants — Kusama paints the piece once; the piece decides which of
+// her ways she uses, or two of them together. Her vocabulary: the mirror room, dot chains, dotted spheres, the dot ground,
+// tentacles, the dotted body, the net that tightens. Copies of her works (pumpkin, flowers, tulips) are not in it.
+function _kuOne(ctx,CW,CH,chords,lim,gc,ss){
+  const A=_kd2Analyze(chords,gc,'color'), X=_hear(chords,A); const {pace,loud,regular,leaps,poly,major}=X;
+  // the thresholds sit inside the range of the library's pieces (pace 0.26–0.98, poly 1.4–3.7, leaps 0.2–1), so each way gets its pieces
+  let pick;
+  if(pace<0.62) pick = loud<0.6 ? 'room' : 'netbody';           // slow: the mirror room, or the net with her bodies in it when it swells
+  else if(poly>2.85) pick='dots';                                 // thick chords: the ground of dots that accumulates
+  else if(regular>0.9 && leaps<0.35) pick='chains';               // a steady run of notes: dot chains
+  else if(leaps>0.75) pick='spheres';                             // big jumps: dotted spheres
+  else if(loud>0.74 && regular<0.55) pick='life';                 // loud and free: the tentacles
+  else if(major && loud>0.62) pick='body';                        // bright and full: the dotted body
+  else pick = major ? 'spheres' : 'net';                          // the rest: minor tightens into the net
+  const both = pick==='netbody';
+  // two of her ways at once: the net as the room and her bodies in it, when the piece is slow but has loud moments
+  try{ globalThis.__KU_ONE={pick:both?'net+body':pick,pace:+pace.toFixed(2),loud:+loud.toFixed(2),regular:+regular.toFixed(2),leaps:+leaps.toFixed(2),poly:+(+poly).toFixed(1),major}; }catch(_){}
+  if(both){ _kunNew(ctx,CW,CH,chords,lim,gc,ss,undefined,6); _kunNoGround=true; try{ _kunNew(ctx,CW,CH,chords,lim,gc,ss,undefined,4); } finally { _kunNoGround=false; } return; }
+  if(pick==='room') return _kuListen(ctx,CW,CH,chords,lim,gc,ss);
+  if(pick==='net') return _kunNew(ctx,CW,CH,chords,lim,gc,ss,undefined,6);
+  if(pick==='body') return _kunNew(ctx,CW,CH,chords,lim,gc,ss,undefined,4);
+  if(pick==='spheres') return kusamaPhaseSpheres(ctx,CW,CH,chords,lim,gc,ss);
+  if(pick==='chains') return kusamaPhaseChains(ctx,CW,CH,chords,lim,gc,ss);
+  if(pick==='dots') return kusamaPhaseAccum(ctx,CW,CH,chords,lim,gc,ss);
+  return _kunNew(ctx,CW,CH,chords,lim,gc,ss,undefined,2);
+}
 function drawKusamaOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, phaseIndex){
   if(!lim||!chords||!chords.length) return;
   const ss=sessionSeed|0;
@@ -17052,6 +17079,7 @@ function drawKusamaOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, phaseIndex
   if(p0===4){ kusamaPhaseSpheres(ctx,CW,CH,chords,lim,gc,ss); return; }
   if(p0===5){ kusamaPhaseAccum(ctx,CW,CH,chords,lim,gc,ss); return; }
   if(p0===6){ _kuListenOld(ctx,CW,CH,chords,lim,gc,ss,'pumpkin'); return; }
+  { let _ko=null; try{ _ko=new URLSearchParams(location.search).get('ko'); }catch(_){} if(_ko!=null){ _kuOne(ctx,CW,CH,chords,lim,gc,ss); return; } } /*KOHOOK*/
   { let _kn=null; try{ _kn=new URLSearchParams(location.search).get('kn'); }catch(_){} if(_kn!=null){ _kunNew(ctx,CW,CH,chords,lim,gc,ss,undefined,4+(+_kn)); return; } } /*KNHOOK*/
   if(p0>=7){ _kunNew(ctx,CW,CH,chords,lim,gc,ss,undefined,p0-6); return; }
   kusamaPhaseA(ctx,CW,CH,chords,lim,gc,ss);
