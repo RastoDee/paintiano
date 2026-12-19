@@ -407,3 +407,18 @@ Changed only where a gene was weak (audit of 55 pairs):
   of his variant; they are crossed with equal weight into ONE hand that paints the whole song on black in the song's own colours,
   each chord's mark taken in turn from a member's vocabulary. The Collage cuts the members' real paintings; the Genesis deals each
   gene (form, hand, composition, colour) to one member.
+- **Synthesis, rules 9, after seventeen passes with an outside reviewer (19 Dec 2026, the first phase is closed at his word).** The work was
+  done on Gymnopédie only. A picture is addressed as leader.variant.partner (`_FS9_CELL`, read by `_fs9Cell`; the variant is the
+  link's `v`, the label on the review sheets is v + 1). A cell may name a **scene** (`scn:['name',{…}]`, `_S9_SCN` before
+  `_fuSynth5`): the picture's own space, painted on the ground before the marks, which then all but step back. Nothing in a scene
+  has a fixed place: `_s9Song` reads the piece (peak, quietest place, highest and lowest point of the melody, widest leap, second
+  peak; the contour and the loudness in 48 steps; its most frequent tones) and `rd` says which two places a picture listens to.
+  The partner changes how a picture is built (`m`: L contour and raster, H the bent line, M the cut strip), not only its colour.
+  Families of scenes: pc*, mon, vega, har*, blo, ste* (passes 11–13), kan / lic / kus / kli and their second sets (14–15), pil (16),
+  har2 / fra2 / pic2 / ste2 (17: Haring, Sam Francis, Picasso, Stella, five constructions each). `globalThis.__S9ALT='0'` paints
+  the cell as it was before its scene (for a before / after sheet). His rules that came out of it: no quota and no lot — what a
+  picture looks like is a function of the piece; a carried-over law is built anew, never a copied picture; breadth without variety
+  earns nothing; weak pictures are reworked before they are shown; no soft lumps ("potatoes"). Rules 8 and older, the Genesis and
+  the landing pairs are untouched (checked pixel for pixel against dev). The painters' inner Syntheses (one painter, see above)
+  paint with these rules as well: Rothko's and Monet's approved pictures were renewed for that. Open for a second phase: the
+  depth of single pictures (always with A / B and the state before), Für Elise, and what the last review left open.
