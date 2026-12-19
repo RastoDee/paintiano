@@ -24267,7 +24267,7 @@ const _FU0_VAR9={
   kandinsky:[_V9('#efe6d6',{target:.4,v9scrawl:.3,tri:.3},{scatter:1},[.05,.16],.35), _V9('#06060a',{ring:.4,dot:.3,v9lineset:.3},{scatter:1},[.03,.12],.7), _V9('#efe6d6',{target:.3,tri:.3,v9lineset:.2,checker:.2},{scatter:.6,flow:.4},[.04,.14],.5), _V9('#0a0a14',{disc:1},{radial:1},[.06,.16],.45,{edge:.4}), _V9('#f4efe4',{v9circlein:1},{scatter:1},[.12,.3],.2),
     _V9('#e8d8c0',{v9scrawl:.4,disc:.3,checker:.3},{scatter:1},[.06,.18],.35,{tone:'primary'}), _V9('#f2ece2',{v9blackcurve:.5,blob:.5},{flow:1},[.08,.22],.35,{edge:.4}), _V9('#f4f0e6',{v9diagbar:.4,disc:.4,tri:.2},{flow:1},[.04,.14],.5), _V9('#6a5aa0',{v9windowsq:.4,tri:.3,field:.3},{stack:1},[.08,.2],.45), _V9('#a8a49a',{v9curveband:.5,v9steps:.2,disc:.3},{scatter:1},[.08,.22],.35)],
   gold:[_V9('#c8a050',{v9mosaicstrip:.6,target:.4},{stack:.6,scatter:.4},[.06,.2],.45,{tone:'gold'}), _V9('#1a1612',{tile:.4,target:.3,goldspiral:.3},{grid:1},[.05,.14],.6,{tone:'gold'}), _V9('#c09a48',{goldspiral:.7,target:.3},{grid:.6,flow:.4},[.06,.16],.5,{tone:'gold'}), _V9('#3a1e30',{v9coins:1},{flow:1},[.06,.16],.4,{tone:'gold'}), _V9('#5a4418',{tile:.5,target:.5},{radial:.6,stack:.4},[.03,.08],.8,{tone:'gold'}),
-    _V9('#efe2c0',{goldspiral:.8,tri:.2},{radial:1},[.06,.16],.4,{tone:'gold'}), _V9('#1e3a24',{dotcluster:.6,disc:.4},{scatter:1},[.02,.06],.9), _V9('#b8c0cc',{v9ripple:1},{stack:1},[.06,.14],.55), _V9('#162a2a',{v9leafmass:1},{radial:1},[.15,.35],.2), _V9('#183a44',{v9snake:1},{stack:1},[.12,.3],.3)],
+    _V9('#efe2c0',{goldspiral:.8,tri:.2},{radial:1},[.06,.16],.4,{tone:'gold'}), _V9('#1e3a24',{dotcluster:.6,disc:.4},{scatter:1},[.02,.06],.9,{tone:'gold'}), _V9('#b8c0cc',{v9ripple:1},{stack:1},[.06,.14],.55), _V9('#162a2a',{v9leafmass:1},{radial:1},[.15,.35],.2,{tone:'gold'}), _V9('#183a44',{v9snake:1},{stack:1},[.12,.3],.3,{tone:'gold'})],
   rothko:[_V9('#1e4a44',{v9softfield:1},{stack:1},[.18,.36],.3,{tone:'mono'}), _V9('#3a2a6a',{v9softfield:1},{stack:1},[.2,.4],.35), _V9('#3a2a6a',{v9softfield:1},{stack:1},[.25,.45],.25,{tone:'pastel'}), _V9('#9a78b8',{v9softfield:1},{stack:1},[.25,.45],.25,{tone:'pastel'}), _V9('#5a3a7a',{v9softfield:.7,field:.3},{stack:1},[.2,.4],.35),
     _V9('#0e4a40',{v9softfield:1},{stack:1},[.15,.3],.4,{tone:'dark'}), _V9('#4a2418',{v9portal:1},{grid:1},[.2,.4],.25,{tone:'dark'}), _V9('#9a6aa0',{v9softfield:.6,cloud:.4},{scatter:1},[.12,.28],.4), _V9('#f2ece0',{v9softfield:1},{stack:1},[.25,.45],.25), _V9('#5a3a7a',{v9softfield:1},{stack:1},[.2,.4],.3,{tone:'mono'})],
   bulge:[_V9('#3a2a4a',{disc:.4,diamond:.3,rect:.3},{grid:1},[.02,.05],1), _V9('#1a1a1e',{v9folk:1},{grid:1},[.06,.1],1), _V9('#2a2028',{v9vonal:1},{grid:1},[.04,.08],1,{tone:'mono'}), _V9('#d8c8e0',{v9checkball:.4,checker:.6},{grid:1},[.08,.3],.5), _V9('#1a1a24',{v9tiltsq:1},{grid:1},[.06,.12],.8),
@@ -24541,6 +24541,9 @@ function _fu0Mark(ctx, kind, r, col, F, R, ang, col2){
 // one layer of the hand over the chords i0…i1. Every chord has its own stream of chance, so its marks
 // never move as the piece grows — and a layer can be painted on, chord by chord, as the music plays.
 // rec: the marks are only told (centre, size, kind), for the plan below.
+function _fs9Tone(css,t){ const m=/rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(css||''); if(!m) return css; const q=[+m[1],+m[2],+m[3]], l=q[0]*0.299+q[1]*0.587+q[2]*0.114;
+  const f={ gold:()=>_fgMix(q,[204,160,60],0.66), primary:()=>{ let b=_F9PRIM[0], bd=1e9; for(const p of _F9PRIM){ const d=(p[0]-q[0])**2+(p[1]-q[1])**2+(p[2]-q[2])**2; if(d<bd){ bd=d; b=p; } } return _fgMix(q,b,0.7); }, pastel:()=>_fgMix(q,[246,240,232],0.4), dark:()=>_fgMix(q,[18,14,16],0.35), mono:()=>_fgMix(q,[l,l,l],0.5), grey:()=>_fgMix(q,[l,l,l],0.62) }[t];
+  if(!f) return css; const c=f(); return `rgb(${c[0]|0},${c[1]|0},${c[2]|0})`; }
 function _fu0Layer(g, K, layer, i0, i1, more, grow, pos, rec){
   const F=K.F, chords=K.chords, n=chords.length, S=K.S, CW=K.CW, CH=K.CH, gc=K.gc, ss=K.ss, stride=K.stride;
   const lf=(layer+1)/F.layers;                  // first layers big & quiet, last layer crisp
@@ -24566,6 +24569,7 @@ function _fu0Layer(g, K, layer, i0, i1, more, grow, pos, rec){
       if(/^(mosaic|notes)$/.test(F.keys[_mi])){   // the Mosaic (17 Dec 2026)
         break; }   // its chords paint no mark: the Mosaic itself lies under the hand as the ground (_fuSynth5)
       let kind=_fu0Pick(PD.mark,R());
+      /*F9SFIX*/ if((F.rv|0)>=9 && _mi!==0 && /^v9(sheet|staff)$/.test(kind)){ const o={}; for(const [q,w] of Object.entries(PD.mark)) if(!/^v9(sheet|staff)$/.test(q)) o[q]=w; kind=Object.keys(o).length ? _fu0Pick(o,R()) : (F.keys[_mi]==='lichtenstein' ? 'benday' : 'rect'); }   // the sheet music is the picture of Picasso's and Lichtenstein's own variant: as a partner's mark it ran through every painter (the audit, 19 Dec)
       // Kusama's flat patchwork panels read as plain squares next to another
       // hand — in a crossing they become a loose drift of polka dots.
       const _kus = F.keys[_mi]==='kusama';
@@ -24576,13 +24580,14 @@ function _fu0Layer(g, K, layer, i0, i1, more, grow, pos, rec){
       const base=S*(sz0+(sz1-sz0)*(0.2+E*0.8))*(1.5-lf*0.7)*(j===0?1:0.6)*grow;
       const r=Math.max(_kus&&kind==='dotcluster' ? S*0.03 : 1.2, base*(0.8+R()*0.4))*(_hs&&kind==='disc' ? 0.78 : 1);   // a disc in a heart's place lays as much paint as the heart did
       const [cr,cg,cb]=gc(m,v);
-      const col=_fu0Tone([cr,cg,cb],F,R());   // the song's own colour, through the one blended tone
+      let col=_fu0Tone([cr,cg,cb],F,R());   // the song's own colour, through the one blended tone
       const n2=ns[(j+1)%ns.length]; const [c2r,c2g,c2b]=gc(n2.m!==undefined?n2.m:60, n2.v!==undefined?n2.v:80);
-      const col2=_fu0Tone([c2r,c2g,c2b],F,R());
+      let col2=_fu0Tone([c2r,c2g,c2b],F,R());
+      if((F.rv|0)>=9 && PD.tone){ col=_fs9Tone(col,PD.tone); col2=_fs9Tone(col2,PD.tone); }   // rules 9: each painter's marks keep the colour of his own variant (Klimt's gold, Mondrian's primaries)
       const mx=x+(j?(R()-.5)*r*2.2:0), my=y+(j?(R()-.5)*r*2.2:0);
       if(rec) rec.push(mx,my,(_hs&&kind==='disc')?r/0.78:r,_k0);
       g.save(); g.translate(mx, my);
-      _fu0Mark(g, kind, r, col, F, R, (/^(field|stripe|stripes|figure|cross|cube|panel|nest|wavyline|bar|gridline|vstripes|checker|stem|arch|step|speech|arrow|scallop|rain|vdrip)$/.test(kind))?0:(R()-.5)*F.wobble*1.2, col2);
+      _fu0Mark(g, kind, r, col, F, R, ((F.rv|0)>=9 && /^v9(softfield|portal)$/.test(kind)) ? 0 : (/^(field|stripe|stripes|figure|cross|cube|panel|nest|wavyline|bar|gridline|vstripes|checker|stem|arch|step|speech|arrow|scallop|rain|vdrip)$/.test(kind))?0:(R()-.5)*F.wobble*1.2, col2);
       g.restore();
     }
   }
