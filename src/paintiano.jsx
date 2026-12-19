@@ -25714,7 +25714,7 @@ const _FG9={
   mosaic:[{}]
 };
 // a member's variant entry: the slot of his picture, as his own overlay counts it (Free sees three)
-function _fg9Of(F){ const ks=F.keys||[], ph=F.phs||[]; return ks.map((k,i)=>{ const T=_FG9[k]; if(!T) return null; const N=_capN(ARTIST_VARIANT_N[k]||T.length), p=ph[i]|0; return T[((p%N)+N)%N]||null; }); }
+function _fg9Of(F){ const ks=F.keys||[], ph=F.phs||[]; return ks.map((k,i)=>{ const T=_FG9[k]; if(!T) return null; const N=_capN(ARTIST_VARIANT_N[k]||T.length), p=ph[i]|0, v=((p%N)+N)%N; return v===0 ? null : (T[v]||null); }); }   // Listens (slot 0) keeps the rules 8 genes as they were (his word, 19 Dec 07:53: the landing's pairs stay)
 const _fg9Gene=(g,e)=> (!e || (e.f===undefined && !e.h)) ? g : Object.assign({}, g, e.f!==undefined ? {form:e.f} : {}, e.h ? {hand:e.h} : {});
 // the ground the colour member's picture has, in the piece's own key; the ink turns with it
 function _fg9Ground(P,e,A,bw){
@@ -26420,7 +26420,7 @@ function _fgPaint(ctx,CW,CH,chords,lim,gc,ss,mode,F,ph,noGround){
     const big=CW*sx*CH*sy>4.2e6;   // a poster: drawn straight, not kept
     K={key, chords, A, D, form, hand, hand2, PAL, L, items, v7, v8, Fm:Object.assign({},F,{edge:0,alpha:1,layers:1,fs:'A',tr:null,_S:D}), n:0, can:null, cx:null, big, deal:{form:keys[deal.form]||'-',hand:keys[deal.hand],comp:keys[deal.comp],col:keys[deal.col],x2:deal.x2>=0 ? keys[deal.x2] : null}};
     if(v8 && (PAL.ground[0]+PAL.ground[1]+PAL.ground[2])<300){ const lively=A.hr && A.hr.pace>0.5; for(const [n8,n0] of [['glow8',lively?'glowdots8':'glow'],['veil8','veil']]){ if(K.hand===_FG_HAND[n8]) K.hand=_FG_HAND[n0]; if(K.hand2===_FG_HAND[n8]) K.hand2=_FG_HAND[n0]; } }   // rules 8: Kusama's hand has three genes (his word, 21:49–21:50: the glow of her mirror rooms and her dots both): on a night ground a slow piece keeps the glow, a lively one lights her dots in it (the mirror room); on a light ground her dots. Rothko's burning veil stays on the night too
-    /*F9VEIL*/ if(V9){ const gs=PAL.ground[0]+PAL.ground[1]+PAL.ground[2]; if(gs>=300 && gs<560) for(const q of ['hand','hand2']) if(K[q]===_FG_HAND.veil8) K[q]=_FG_HAND.flat; }   // rules 9: Rothko's multiplying glaze on a mid ground (deep, tonic) burned every field black; there the fields lie flat, their soft edge is in the form
+    /*F9VEIL*/ if(V9 && V9.some(Boolean)){ const gs=PAL.ground[0]+PAL.ground[1]+PAL.ground[2]; if(gs>=300 && gs<560) for(const q of ['hand','hand2']) if(K[q]===_FG_HAND.veil8) K[q]=_FG_HAND.flat; }   // rules 9: Rothko's multiplying glaze on a mid ground (deep, tonic) burned every field black; there the fields lie flat, their soft edge is in the form
     if(v8){ const H=A.hr||{}, two={ line:(H.energy>0.8)?'outline':'line', skein7:H.major?'skein7':'skeinblack8' };   // rules 8 (his word, 21:53): a painter with two strong ways paints ONE of them in a piece, never both at once, and the piece decides which, so that each is used — Miró's thin line of the constellations, or in a loud dense piece the heavy black of his late canvases; Pollock's coloured skeins, or in a minor piece his black pourings of 1951
       for(const q of ['hand','hand2']){ const who=q==='hand' ? deal.hand : deal.x2; if(V9 && V9[who] && V9[who].h) continue; const k=K[q] ? Object.keys(two).find(n=>_FG_HAND[n]===K[q]) : null; if(k) K[q]=_FG_HAND[two[k]]; } }
     if(!big){ _FG_KEEP.unshift(K); if(_FG_KEEP.length>3) _FG_KEEP.pop(); }
