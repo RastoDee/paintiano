@@ -27107,6 +27107,34 @@ function _S9L(L, u, v, t, R, asp){
   A('bulge.3.hokusai', {l:'bulge',x:.88,y:.5,r:.6,amp:1}, {l:'bulge',x:.12,y:.34,r:.6,amp:1});
   A('bulge.3.matisse', {l:'bulge',b:[[.3,.32,.4,.9],[.72,.7,.32,.8]]}, {l:'bulge',b:[[.26,.7,.38,.9],[.7,.26,.42,.8]]});
 }
+// ninth pass (the critic's pick among the prototypes, 19 Dec 15:35): his choice becomes the picture's law; rejected ones return to step 7;
+// the winning laws carry over to other weak pictures of the same painter — the same law, never the same place
+{ const P=(k,w)=>{ const c=_FS9_CELL[k]; if(!c) return; if(w==='K7'){ delete c.law; delete c.law2; delete c.nog; } else { if(w==='B') c.law=c.law2; delete c.law2; } };
+  const E=(k,l,o)=>{ _FS9_CELL[k]=Object.assign(_FS9_CELL[k]||{}, o||{}, {law:l}); };
+  [['bloom.1.lichtenstein','B'],['bloom.8.hokusai','A'],['bloom.9.matisse','B'],['pop.5.lichtenstein','B'],['pop.8.hokusai','B'],['pop.5.matisse','K7'],
+   ['arcs.3.lichtenstein','A'],['arcs.3.hokusai','A'],['arcs.3.matisse','A'],['kusama.5.lichtenstein','A'],['kusama.6.hokusai','B'],['kusama.6.matisse','B'],
+   ['picasso.5.lichtenstein','K7'],['picasso.5.hokusai','K7'],['picasso.5.matisse','K7'],['spiral.6.lichtenstein','B'],['spiral.6.hokusai','A'],['spiral.9.matisse','A'],
+   ['pollock.8.lichtenstein','A'],['pollock.8.hokusai','A'],['pollock.9.matisse','B'],['matisse.9.lichtenstein','B'],['matisse.9.hokusai','A'],['matisse.8.picasso','B'],
+   ['kandinsky.4.lichtenstein','A'],['kandinsky.5.hokusai','K7'],['kandinsky.9.matisse','A'],['rothko.4.lichtenstein','B'],['rothko.4.matisse','B'],['rothko.7.lichtenstein','A'],
+   ['rothko.7.hokusai','K7'],['rothko.7.matisse','K7'],['lichtenstein.3.hokusai','K7'],['lichtenstein.6.matisse','A'],['lichtenstein.6.picasso','A'],
+   ['mitchell.8.lichtenstein','A'],['mitchell.8.hokusai','A'],['mitchell.8.matisse','B'],['monet.4.lichtenstein','K7'],['monet.4.hokusai','K7'],['monet.4.matisse','K7'],
+   ['delaunay.2.lichtenstein','B'],['delaunay.2.hokusai','A'],['delaunay.5.matisse','B'],['gold.7.lichtenstein','A'],['gold.7.hokusai','K7'],['gold.7.matisse','B'],
+   ['bulge.3.lichtenstein','K7'],['bulge.3.hokusai','K7'],['bulge.3.matisse','K7']].forEach(([k,w])=>P(k,w));
+  // Rothko 8 told apart by the organisation of the fields, not the colour (C): two wide unequal fields with an open gap; a narrow light threshold against a diffuse field
+  E('rothko.7.hokusai', {l:'twin',c:[[.38,.3],[.6,.74]],k:.5,s:.55,r1:1.15,r2:1.05}); E('rothko.7.matisse', {l:'cols',c:[.3],w:.1});
+  // the winners' laws, carried to the family (a different place, ratio and direction each time)
+  E('kusama.3.matisse', {l:'focus',x:.35,y:.56,k:.28,far:.55,big:1.1}); E('kusama.9.hokusai', {l:'focus',x:.66,y:.34,k:.3,far:.5,big:1});
+  E('spiral.2.lichtenstein', {l:'twin',c:[[.28,.64],[.7,.3]],k:.34,s:.65}); E('spiral.8.hokusai', {l:'twin',c:[[.66,.28],[.3,.74]],k:.3,s:.58});
+  E('pollock.3.matisse', {l:'knot',x:.62,y:.6,k:.34,e:[[.18,.2]],es:.12}); E('pollock.2.hokusai', {l:'path',p:[[.95,.1],[.4,.5],[.05,.9]],w:.5,ori:1}); E('pollock.5.lichtenstein', {l:'knot',x:.3,y:.64,k:.4,e:[[.76,.18]],es:.1});
+  E('matisse.5.lichtenstein', {l:'path',p:[[.9,.1],[.2,.5],[.85,.92]],w:.3,ori:1}); E('matisse.2.hokusai', {l:'twin',c:[[.4,.3],[.78,.76]],k:.45,s:.75,r2:.6});
+  E('rothko.2.hokusai', {l:'axis',y:.42,k:.7}); E('rothko.9.lichtenstein', {l:'axis',y:.6,k:.7});
+  E('delaunay.7.lichtenstein', {l:'twin',c:[[.6,.3],[.25,.78]],k:.4,r2:.55}); E('delaunay.4.hokusai', {l:'path',p:[[.88,.1],[.4,.45],[.2,.9]],w:.25});
+  E('gold.2.matisse', {l:'knot',x:.45,y:.5,k:.45,big:1.4,e:[[.8,.15]],es:.12}); E('gold.5.lichtenstein', {l:'axis',y:.3,k:.2,dec:2.2});
+  E('mitchell.4.hokusai', {l:'edge',s:'r',k:.45}); E('mitchell.2.lichtenstein', {l:'edge',s:'b',k:.5});
+  E('bloom.3.lichtenstein', {l:'knot',x:.65,y:.3,k:.45,e:[[.2,.84]],es:.1}); E('bloom.7.matisse', {l:'knot',x:.35,y:.62,k:.45,e:[[.78,.16]],es:.1});
+  E('arcs.1.matisse', {l:'twin',c:[[.3,.68],[.7,.28]],k:.32,s:.55}); E('arcs.7.lichtenstein', {l:'twin',c:[[.68,.7],[.3,.3]],k:.3,s:.6});
+  E('kandinsky.2.matisse', {l:'focus',x:.6,y:.35,k:.4,big:1.5,far:.6}); E('lichtenstein.4.matisse', {l:'focus',x:.62,y:.55,k:.3,big:1.4,far:.7});
+}
 const _FS9_SCALE4={ lichtenstein:{sj:7,sjf:2.4}, matisse:{sc:1.35}, picasso:{sj:6,sjf:1.8} };
 const _fs9Cell=(F)=>{ if((F.rv|0)<9 || !F.keys || F.keys.length<2) return null; const c=_FS9_CELL[F.keys[0]+'.'+(F.phs[0]|0)+'.'+F.keys[1]]; return (c && c.law2 && globalThis.__S9ALT==='b') ? Object.assign({}, c, {law:c.law2}) : c; };
 const _FS9_GROUND={ 'arcs.3':'#6a6672' };   // Stella's Black Paintings variant read as a black square in a fusion: a charcoal ground, the stripes still lighter
