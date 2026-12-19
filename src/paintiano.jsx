@@ -27488,6 +27488,8 @@ function _S9L(L, u, v, t, R, asp){
   const P18=(key, scn, m, z, ka, kb, k17, rd)=>{ const mk=(o)=>({scn:[scn,Object.assign({m, z, rd}, o)], dens:0.0005, pz:1, nog:1}), c=_FS9_CELL[key]||(_FS9_CELL[key]={}); c.alt={a:mk({k:ka}), b:mk({k:kb}), k:mk(k17)}; };
   P18('bloom.2.lichtenstein','fra2','L',1,'WA','WB',{k:'c',u:0,cs:2},[4,1]); P18('bloom.3.matisse','fra2','M',1.26,'XA','XB',{k:'d',u:1,cs:5},[3,5]);
   P18('picasso.2.matisse','pic2','M',1.26,'PA','PB',{k:'f',u:0,cs:4},[4,5]); P18('pop.5.hokusai','har2','H',0.76,'HA','HB',{k:'m',u:0,cs:6},[4,1]);
+  // the guest is back in the picture (the owner: where is Matisse in it?): under Pollock's pour lie Matisse's cut papers; the marks stay as they are
+  for(const v of [1,2,3,5,6,7,8,9]){ const k='pollock.'+v+'.matisse', a=(v*5)%6; _FS9_CELL[k]=Object.assign({}, _FS9_CELL[k]||{}, {scn:['gM',{u:v%2, cs:v, rd:[a,(a+1+(v%4))%6]}]}); }
 }
 const _FS9_SCALE4={ lichtenstein:{sj:7,sjf:2.4}, matisse:{sc:1.35}, picasso:{sj:6,sjf:1.8} };
 const _fs9Cell=(F)=>{ if((F.rv|0)<9 || !F.keys || F.keys.length<2) return null; if(_S9_SELF[F.keys[0]] && F.keys.every(k=>k===F.keys[0])) return F._self9||(F._self9={scn:[_S9_SELF[F.keys[0]],{phs:F.phs}], dens:0.0005, pz:1, nog:1});   // a painter with himself
@@ -28570,6 +28572,15 @@ const _S9_SCN={
   // Two of his ways meet and no partner covers the stamped marks, so he paints with his real hand here and the picture is built from the song.
   // Pollock: paint poured from a moving hand — a line with momentum, thick where the hand is slow, flicked drops where it is fast. Where the bars are loud the pours crowd,
   // quiet bars leave the canvas open, the melody carries the web up and down, at the peak the pours knot. His ways (o.phs) choose the layers: poles, black pouring, the galaxy's drops.
+  gM(g,W,H,s,p,R,G,o){ const S=Math.min(W,H), gl=G[0]*0.3+G[1]*0.59+G[2]*0.11, hue=(c)=>_mtHue(c), near=(c,not)=>{ let b=0, bs=1e9; for(let i=0;i<_MT_PIG.length;i++){ if(not.indexOf(i)>=0) continue; const q=_MT_PIG[i], d=Math.abs(((hue(q)-hue(c))%360+540)%360-180)+(Math.abs(q[0]*0.3+q[1]*0.59+q[2]*0.11-gl)<46 ? 200 : 0); if(d<bs){ bs=d; b=i; } } return b; };   // Matisse as a guest: large papers cut with scissors, their colours the song's tones in his gouache, laid where the song has its two places; the leader paints over them
+    const i0=near(s.col(0),[]), i1=near(s.col(1),[i0]), i2=near(s.col(2),[i0,i1]), i3=near(s.col(3),[i0,i1,i2]), PAPER=gl>150 ? [250,246,236] : [244,238,222];
+    const sheet=(cx,cy,w,h,a,c)=>{ const j=()=>(R()-0.5)*0.05; g.fillStyle=_s9css(c); _s9poly(g,_s9rot([[-0.5+j(),-0.5+j()],[0.5+j(),-0.5+j()],[0.5+j(),0.5+j()],[-0.5+j(),0.5+j()]].map(q=>[q[0]*w/h,q[1]]),cx,cy,a,h)); g.fill(); };
+    const frond=(cx,cy,L,a,c,nl,bend)=>{ const P=[], Q=[], m=nl*10, wd=L*0.3; for(let i=0;i<=m;i++){ const t=i/m, e=Math.pow(Math.sin(Math.PI*t),0.7), bx=bend*Math.sin(Math.PI*t)*L, y=(t-0.5)*L, wl=wd*e*(0.2+0.8*Math.abs(Math.sin(Math.PI*nl*t))), wr=wd*e*(0.2+0.8*Math.abs(Math.sin(Math.PI*(nl*t+0.5)))); P.push([bx-wl,y+wl*0.5]); Q.push([bx+wr,y+wr*0.5]); }
+      const pts=P.concat(Q.reverse()).map(q=>[q[0]/L,q[1]/L]); g.fillStyle=_s9css(c); _s9poly(g,_s9rot(pts,cx,cy,a,L)); g.fill(); };
+    const x1=W*(0.2+0.6*s.tc), y1=H*(0.78-0.56*s.pc), x2=W*(0.2+0.6*s.tq), y2=H*(0.78-0.56*s.pq), sep=Math.hypot(x2-x1,y2-y1)<S*0.5, X2=sep ? W-x1 : x2, Y2=sep ? H-y1 : y2, big=S*(0.62+0.3*_s9cl(s.em)), up=o.u ? -1 : 1;
+    g.save(); g.globalAlpha=_s9cl(p*4); sheet(x1,y1,big*0.78,big*1.12,(R()-0.5)*0.24,_MT_PIG[i0]); g.globalAlpha=_s9cl((p-0.12)*4); frond(x1,y1,big*0.92,up*(0.2+R()*0.5),PAPER,4+(R()*2|0),(R()-0.5)*0.24);
+    g.globalAlpha=_s9cl((p-0.3)*4); sheet(X2,Y2,big*0.62,big*0.62,(R()-0.5)*0.3,_MT_PIG[i1]); g.globalAlpha=_s9cl((p-0.42)*4); frond(X2,Y2,big*0.5,up*(-0.4-R()*0.6),_MT_PIG[i2],3+(R()*2|0),(R()-0.5)*0.3);
+    g.globalAlpha=_s9cl((p-0.6)*4); frond(W*(x1<W/2 ? 0.74 : 0.26),H*(y1<H/2 ? 0.2+0.6*s.ct[40] : 0.14+0.3*s.ct[8]),big*0.56,1.57+(R()-0.5)*0.8,_MT_PIG[i3],5,(R()-0.5)*0.3); g.restore(); },
   sfPol(g,W,H,s,p,R,G,o){ const S=Math.min(W,H), ph=o.phs||[1,2], has=(v)=>ph.indexOf(v)>=0, lum=G[0]*0.3+G[1]*0.59+G[2]*0.11, dark=lum<110, ink=dark ? [238,232,216] : [18,16,18], pale=dark ? [120,124,140] : [246,242,230];
     const fx=(0.2+0.6*s.tc)*W, fy=(0.75-0.5*s.pc)*H, agit=0.35+0.9*_s9cl(s.em||0.5), blackOnly=has(8) && !has(5), cols=[_s9mix(s.col(0),[168,110,52],0.4), _s9mix(s.col(1),[40,72,128],0.4), _s9mix(s.col(2),[206,166,60],0.4), _s9mix(s.col(3),[150,40,34],0.45)];
     const pour=(x,y,a,len,w,c,al,curl)=>{ g.strokeStyle=_s9css(c); g.fillStyle=_s9css(c); g.lineCap='round'; g.globalAlpha=al; let v=0.6, px=x, py=y; const st=S*0.011, n=Math.round(len/st);
