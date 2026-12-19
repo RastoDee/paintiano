@@ -26949,8 +26949,32 @@ const _FS9_GUEST=new Set(['wave','crest','arc','rain','stripe','wavyline','brush
 //   bloom   Sam Francis paints saturated stains with the white of the paper between them — they were three veils each, a pastel fog
 //   rothko  his fields lie one above the other across the canvas, few and large — they were scattered patches, a patchwork
 const _FS9_ART={ bloom:{edge:0.2, density:0.35}, rothko:{density:0.6} };
+// RULES 9, third pass (19 Dec 2026, the critic's second review: "the cleaned pictures look alike across partners — the second hand must
+// change how the picture is laid, not stick on a motif"). The first guest transforms the leader's whole picture by one principle of his own:
+//   flow   the marks ride his current — a slow wave runs down the canvas and carries them sideways (Hokusai, Riley, Mitchell, Monet, Pollock)
+//   facet  the canvas is broken into his angular planes, each plane a step lighter or darker (Picasso, Delaunay, Bauhaus, Mondrian, Klee…)
+//   pal    the leader's colours are pulled toward his palette (Matisse's cut paper, Lichtenstein's primaries, Klimt's gold, Miró…)
+// Arithmetic of the position only: the screen, the poster and the vector export lay every mark in the same place.
+const _FS9_TR={hokusai:'flow',wave:'flow',mitchell:'flow',monet:'flow',pollock:'flow', picasso:'facet',delaunay:'facet',bauhaus:'facet',mondrian:'facet',arcs:'facet',bulge:'facet',raffel:'facet',klee:'facet',kandinsky:'facet',
+  lichtenstein:'pal',matisse:'pal',miro:'pal',pop:'pal',gold:'pal',thomas:'pal',rothko:'pal',bloom:'pal',spiral:'pal',kusama:'pal'};
+function _fs9Trans(F, CW, CH){
+  if((F.rv|0)<9 || F.keys.length<2) return null; const k=F.keys[1], ph=(F.phs[1]|0), t=_FS9_TR[k]; if(!t) return null;
+  if(t==='pal' && /^(mono|gold)$/.test(_fu0DnaOf(F.keys[0], F.phs[0], F.rv).tone||'')) return null;   // a leader's black-and-white or gold variant keeps its restricted palette (RafFel's Tonnetz, the review's favourite)
+  const h=(a)=>{ let x=Math.sin((ph+1)*12.9898+a*78.233+k.length*3.17)*43758.5453; return x-Math.floor(x); };
+  if(t==='flow') return {t, A:CW*(0.05+0.05*h(1)), w:6.2832*(1.2+1.6*h(2))/CH, p:6.2832*h(3)};
+  if(t==='facet'){ const L=[]; for(let q=0;q<3;q++){ const a=h(10+q)*3.1416, cx=CW*(0.2+0.6*h(20+q)), cy=CH*(0.15+0.7*h(30+q)); L.push([Math.cos(a),Math.sin(a),cx,cy]); } return {t, L, st:0.2}; }
+  const D=_fu0DnaOf(k, ph, F.rv); let c=_fu0Hex(D.ground||'#808080');
+  if(D.tone==='primary') c=[29,78,216]; else if(D.tone==='gold') c=[212,170,60];
+  return {t:'pal', c, tone:D.tone, m:0.35};
+}
+function _fs9Col(css, T, x, y){
+  let q=_fuRgb(css);
+  if(T.t==='facet'){ let par=0; for(const [a,b,cx,cy] of T.L) if((x-cx)*b-(y-cy)*a>0) par++; const f=(par%2) ? 1+T.st : 1-T.st; q=f>1 ? q.map(v=>v+(255-v)*(f-1)) : q.map(v=>v*f); }
+  else if(T.t==='pal'){ if(T.tone && /^(primary|gold|mono)$/.test(T.tone)) return _fs9Tone(css,T.tone); const l=q[0]*.299+q[1]*.587+q[2]*.114, cl=T.c[0]*.299+T.c[1]*.587+T.c[2]*.114||1; const tc=T.c.map(v=>Math.min(255,v*l/cl)); q=q.map((v,i)=>v*(1-T.m)+tc[i]*T.m); }
+  return `rgb(${q[0]|0},${q[1]|0},${q[2]|0})`;
+}
 const _FS9_FIELD=new Set(['v9softfield','field']);
-const _FS9=[0.25,0.85,0.5,0.4,80,0.18];   // guest share of the marks; least opacity of a mark; the bare stretch the hand may leave (silence); thin-net scale; least light-step from the ground; pigment's grey
+const _FS9=[0.25,0.85,0.5,0.4,80,0.18,0.6];   // …; the least opacity of a soft hand (Monet's, Sam Francis's, Rothko's veils keep some air)   // guest share of the marks; least opacity of a mark; the bare stretch the hand may leave (silence); thin-net scale; least light-step from the ground; pigment's grey
 function _fu0DnaOf(k, ph, rv){ const _d=_fu0DnaOf0(k, ph, rv); const a=((rv|0)>=9) && _FS9_ART[k]; if(!a || !_d) return _d; const o=Object.assign({}, _d); if(a.edge!=null) o.edge=a.edge; if(a.density!=null) o.density=(o.density||0.4)*a.density; return o; }
 function _fu0DnaOf0(k, ph, rv){ const b=_FU0_DNA[k]; const V9=((rv|0)>=9 && _FU0_VAR9[k]) || null, V=V9 || _FU0_VAR[k]; if(!b||!V||!V.length) return b; const n=V9 ? _capN(Math.min(V.length, ARTIST_VARIANT_N[k]||V.length)) : Math.min(V.length, _FU0_VN[k]||V.length); const v=V[((ph|0)%n+n)%n]; return Object.assign({}, b, v); }
 const _FU0_PRIM = [[227,36,43],[29,78,216],[242,199,0],[17,17,17],[250,250,250]];
@@ -26969,7 +26993,7 @@ function _fu0Fuse(keys, phs0, rv){
   const tones={}; ws.forEach(([d,w])=>{ tones[d.tone]=(tones[d.tone]||0)+w/T; });
   return _fu0Music({
     keys:ks, phs, rv:rv|0, ground:`rgb(${gr[0]/T|0},${gr[1]/T|0},${gr[2]/T|0})`, groundLum:(gr[0]*.299+gr[1]*.587+gr[2]*.114)/T,
-    mark:dict('mark'), layout:dict('layout'),
+    mark:dict('mark'), layout:((rv|0)>=9 && ws.length>1) ? (()=>{ const o={}; ws.forEach(([d])=>{ for(const k in d.layout) o[k]=(o[k]||0)+d.layout[k]/ws.length; }); const t=Object.values(o).reduce((a,b)=>a+b,0)||1; for(const k in o) o[k]/=t; return o; })() : dict('layout'),   // rules 9, third pass: the guest's sign is gone, so he changes how the picture is laid — his placement weighs as much as the leader's
     size:[ws.reduce((s,[d,w])=>s+d.size[0]*w,0)/T, ws.reduce((s,[d,w])=>s+d.size[1]*w,0)/T],
     edge:num('edge'), alpha:num('alpha'), outline:((rv|0)>=9 ? (ws[0][0].outline||0) : num('outline')), wobble:num('wobble'), lines:num('lines'),   // rules 9: the leader's contour only — a guest's black outline round every mark was a sign too
     layers:((rv|0)>=9 ? Math.min(2,Math.max(1,Math.round(num('layers')))) : Math.max(1,Math.round(num('layers')))), density:num('density'), halftone:num('halftone'), tones, tilt:0,
@@ -27044,13 +27068,13 @@ function _fu0Place(u, pitch, F, CW, CH, r1, r2, i, n){
 }
 function _fu0Mark(ctx, kind, r, col, F, R, ang, col2){
   col2 = col2 || col;
-  /*F9SYN*/ if(_FG_FORM9[kind]){ ctx.save(); ctx.rotate(ang); ctx.globalAlpha=Math.max((F.rv|0)>=9 ? _FS9[1] : 0, F._lf||0, Math.min(F.alpha/Math.sqrt(F.layers), F._la||1)); ctx.fillStyle=col; ctx.strokeStyle=col; try{ _FG_FORM9[kind](ctx, r, col, col2===col ? _fuRgbCss(_fuRgb(col).map(v=>v*0.62)) : col2, R); }catch(_){ } ctx.restore(); ctx.globalAlpha=1; return; }   // rules 9: the variant's own forms
+  /*F9SYN*/ if(_FG_FORM9[kind]){ ctx.save(); ctx.rotate(ang); ctx.globalAlpha=Math.max((F.rv|0)>=9 ? (F.edge>0.15 ? _FS9[6] : _FS9[1]) : 0, F._lf||0, Math.min(F.alpha/Math.sqrt(F.layers), F._la||1)); ctx.fillStyle=col; ctx.strokeStyle=col; try{ _FG_FORM9[kind](ctx, r, col, col2===col ? _fuRgbCss(_fuRgb(col).map(v=>v*0.62)) : col2, R); }catch(_){ } ctx.restore(); ctx.globalAlpha=1; return; }   // rules 9: the variant's own forms
   const soft = F.edge>0.15;
   const passes = soft ? 3 : 1;
   for(let p=passes-1;p>=0;p--){
     const rr = soft ? r*(1+p*F.edge*0.45) : r;
     const la = Math.max(F._lf||0, Math.min(F.alpha/Math.sqrt(F.layers), F._la||1));            // many passes → each one lighter
-    ctx.globalAlpha = soft ? ((F.rv|0)>=9 ? (p===0 ? Math.max(_FS9[1],la*0.7) : 0.22/p) : la*(p===0?0.7:0.22/(p))) : ((F.rv|0)>=9 ? Math.max(_FS9[1],la) : la);
+    ctx.globalAlpha = soft ? ((F.rv|0)>=9 ? (p===0 ? Math.max(_FS9[6],la*0.7) : 0.22/p) : la*(p===0?0.7:0.22/(p))) : ((F.rv|0)>=9 ? Math.max(_FS9[1],la) : la);
     ctx.save(); ctx.rotate(ang); ctx.fillStyle=col; ctx.strokeStyle=col; ctx.lineCap='round'; ctx.lineJoin='round';
     ctx.beginPath();
     switch(kind){
@@ -27227,14 +27251,14 @@ function _fu0Layer(g, K, layer, i0, i1, more, grow, pos, rec){
         break; }   // its chords paint no mark: the Mosaic itself lies under the hand as the ground (_fuSynth5)
       let kind=_fu0Pick(PD.mark,R());
       /*F9SFIX*/ if((F.rv|0)>=9 && _mi!==0 && /^v9(sheet|staff)$/.test(kind)){ const o={}; for(const [q,w] of Object.entries(PD.mark)) if(!/^v9(sheet|staff)$/.test(q)) o[q]=w; kind=Object.keys(o).length ? _fu0Pick(o,R()) : (F.keys[_mi]==='lichtenstein' ? 'benday' : 'rect'); }   // the sheet music is the picture of Picasso's and Lichtenstein's own variant: as a partner's mark it ran through every painter (the audit, 19 Dec)
-      /*S9G*/ let _gs=null, _gt=null; if((F.rv|0)>=9 && _mi!==0 && !_FS9_GUEST.has(kind)){ const LD=_fu0DnaOf(F.keys[0], F.phs[0], F.rv); kind=_fu0Pick(LD.mark,R()); _gs=LD.size; if(/^(mono|gold|dark)$/.test(LD.tone||'')) _gt=LD.tone; }   // rules 9: a guest's sign is painted in the leader's form, in the guest's colour
+      /*S9G*/ let _gs=null, _gt=null; if((F.rv|0)>=9 && _mi!==0 && !_FS9_GUEST.has(kind)){ const LD=_fu0DnaOf(F.keys[0], F.phs[0], F.rv); kind=_fu0Pick(LD.mark,R()); _gs=1; if(/^(mono|gold|dark)$/.test(LD.tone||'')) _gt=LD.tone; }   // rules 9: a guest's sign is painted in the leader's form, in the guest's colour
       // Kusama's flat patchwork panels read as plain squares next to another
       // hand — in a crossing they become a loose drift of polka dots.
       const _kus = F.keys[_mi]==='kusama';
       if(_kus && kind==='panel') kind='dotcluster';
       // Haring's hearts: only now and then — a heart on every one of his chords turned the crossing into kitsch (17 Dec 2026); the others are his radiant lines or a dot
       const _hs=(kind==='heart' && ((i*7+layer*3)%5)!==0), _k0=kind; if(_hs) kind=((i+layer)%3===1) ? 'radiant' : 'disc';   // the plan below is told the heart, so the painting's layout stays as it was
-      const _PS=_gs||PD.size, sz0=(F.size[0]+_PS[0])/2, sz1=(F.size[1]+_PS[1])/2;
+      const _PS=PD.size, sz0=(F.size[0]+_PS[0])/2, sz1=(F.size[1]+_PS[1])/2;
       F._ht=_gs ? 0 : (PD.halftone||0);   // a guest's sign painted in the leader's form takes no Ben-Day screen either
       const base=S*(sz0+(sz1-sz0)*(0.2+E*0.8))*(1.5-lf*0.7)*(j===0?1:0.6)*grow;
       let r=Math.max(_kus&&kind==='dotcluster' ? S*0.03 : 1.2, base*(0.8+R()*0.4))*(_hs&&kind==='disc' ? 0.78 : 1);   // a disc in a heart's place lays as much paint as the heart did
@@ -27244,10 +27268,12 @@ function _fu0Layer(g, K, layer, i0, i1, more, grow, pos, rec){
       let col2=_fu0Tone([c2r,c2g,c2b],F,R());
       if((F.rv|0)>=9 && (_gt||PD.tone)){ col=_fs9Tone(col,_gt||PD.tone); col2=_fs9Tone(col2,_gt||PD.tone); }   // rules 9: each painter's marks keep the colour of his own variant (Klimt's gold, Mondrian's primaries)
       const _rf=((F.rv|0)>=9 && _mi===0 && F.keys[0]==='rothko' && _FS9_FIELD.has(kind)); if(_rf) r=Math.max(r, S*0.4);   // rules 9: Rothko's field spans the canvas
-      const mx=(_rf ? CW*0.5+(R()-.5)*CW*0.04 : x)+(j?(R()-.5)*r*2.2:0), my=y+(j?(R()-.5)*r*2.2:0);
+      let mx=(_rf ? CW*0.5+(R()-.5)*CW*0.04 : x)+(j?(R()-.5)*r*2.2:0), my=y+(j?(R()-.5)*r*2.2:0);
+      /*S9T*/ const _T=(K.T9===undefined) ? (K.T9=_fs9Trans(F,CW,CH)) : K.T9; let _ta=0;   // rules 9: the guest's principle (see _FS9_TR)
+      if(_T){ if(_T.t==='flow'){ mx+=_T.A*Math.sin(my*_T.w+_T.p); _ta=(_FS9_FIELD.has(kind) || /^v9portal$/.test(kind)) ? 0 : Math.atan(_T.A*_T.w*Math.cos(my*_T.w+_T.p))*0.6; } else { col=_fs9Col(col,_T,mx,my); col2=_fs9Col(col2,_T,mx,my); } }   // a field lies level (his word, 19 Dec)
       if(rec) rec.push(mx,my,(_hs&&kind==='disc')?r/0.78:r,_k0);
       g.save(); g.translate(mx, my);
-      _fu0Mark(g, kind, r, col, F, R, ((F.rv|0)>=9 && /^v9(softfield|portal)$/.test(kind)) ? 0 : (/^(field|stripe|stripes|figure|cross|cube|panel|nest|wavyline|bar|gridline|vstripes|checker|stem|arch|step|speech|arrow|scallop|rain|vdrip)$/.test(kind))?0:(R()-.5)*F.wobble*1.2, col2);
+      _fu0Mark(g, kind, r, col, F, R, _ta+(((F.rv|0)>=9 && /^v9(softfield|portal)$/.test(kind)) ? 0 : (/^(field|stripe|stripes|figure|cross|cube|panel|nest|wavyline|bar|gridline|vstripes|checker|stem|arch|step|speech|arrow|scallop|rain|vdrip)$/.test(kind))?0:(R()-.5)*F.wobble*1.2), col2);
       g.restore();
     }
   }
@@ -27313,7 +27339,7 @@ function _fuSynth5(ctx, CW, CH, chords, lim, gc, ss, mode, F0, noGround){
     //     it paints larger — its biggest marks reach _FU0_SMALL[1] of the canvas — and less often, so
     //     the marks overlap and (b) lets them show through each other. A small hand that DRAWS (lines,
     //     a grid: little ink, no hole) is left as it was.
-    const _hole=(F.rv|0)>=9 ? _FS9[2] : _FU0_HOLE, _laMin=(F.rv|0)>=9 ? _FS9[1] : _FU0_LA, _thin=(F.rv|0)>=9 ? [_FU0_THIN[0]*_FS9[3],_FU0_THIN[1]*_FS9[3]] : _FU0_THIN;
+    const _hole=(F.rv|0)>=9 ? _FS9[2] : _FU0_HOLE, _laMin=(F.rv|0)>=9 ? (F.edge>0.15 ? _FS9[6] : _FS9[1]) : _FU0_LA, _thin=(F.rv|0)>=9 ? [_FU0_THIN[0]*_FS9[3],_FU0_THIN[1]*_FS9[3]] : _FU0_THIN;
     let _rd=null;
     try{ _rd=_fu0Read(K,1,1);
       if(_FU0_SMALL[0]>0 && !(F.edge>0.15) && F.size[1]<_FU0_SMALL[0] && (_rd.ink>=_FU0_SMALL[2] || _rd.hole>_hole)){
