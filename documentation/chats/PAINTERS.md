@@ -163,6 +163,11 @@ each agreed with him; from the painters' originals, our own Paintiano versions, 
   with the piece and are painted pure too; Riley's Movement in Squares and Hesitate are `mix:1` — material for inner fusions only, never
   pure. A pure way that comes again is never within four swipes of itself. Rothko is NOT a one painter yet: his inner Genesis and Collage
   are not Rothko (boxes with red blots, round cut-outs); he keeps his ten variants until the owner decides.
+  Later the same night (his words: "Rothko must have fusions too, what would ten go round for when it is endless" and "OK, for all"):
+  Rothko is on, with his own kinds of inner fusion (`kinds` in `_ONE`): Synthesis (his soft stacked fields) and Collage, no Genesis.
+  And the near-copies left out before are back as `mix:1` ways: Picasso 2, 6, 8, Pollock's Blue Poles, Miró's blue field, Bauhaus's square
+  and star, Kusama's pumpkin, flowers and tulips. A mix way is never painted pure, never the ground (first member) of a Collage and never
+  alone among mix ways: in a Genesis or Synthesis it dissolves, in a Collage it is cut-outs. Fusions with other painters never lost them.
 - Alma Thomas (18 Dec 2026, the second thread, working from the end of the list): 0 Listens (her Sonata), 1 Resurrection,
   2 Concerto, 3 Starry Night, 4 Snoopy, 5 Eclipse, 6 Red Azaleas (order unchanged, so old addresses hold), 7 Air View of a
   Spring Nursery, 8 Snow Reflections on Pond, 9 her watercolours (`_thnNew` kinds 0, 3, 5). Free 0, 1, 2. Every dab is now
