@@ -26998,11 +26998,19 @@ const _FS9_CELL={
   'kandinsky.6.matisse':{k4:1}, 'gold.3.lichtenstein':{k4:1}, 'rothko.1.matisse':{k4:1}, 'rothko.8.matisse':{k4:1}, 'bulge.7.matisse':{k4:1},
   'wave.1.lichtenstein':{k4:1}, 'arcs.6.lichtenstein':{k4:1}, 'pop.4.lichtenstein':{k4:1}, 'mitchell.7.lichtenstein':{k4:1}, 'hokusai.8.lichtenstein':{k4:1},
   'lichtenstein.6.matisse':{k4:1}, 'klee.6.matisse':{k4:1}, 'delaunay.9.matisse':{k4:1}, 'thomas.5.lichtenstein':{k4:1},
-  'raffel.5.matisse':{acc:3, lay:.75}, 'hokusai.6.matisse':{acc:3, lay:.75}, 'hokusai.6.picasso':{st:.42, nl:5, lay:.75},
-  'lichtenstein.7.matisse':{m:.7, sc:1.35, lay:.75}, 'lichtenstein.7.picasso':{st:.42, nl:5, lay:.75},
-  'klee.8.lichtenstein':{lay:.8, sjf:2.4}, 'klee.8.matisse':{acc:4, lay:.8},
-  'pop.5.matisse':{mark:{v9maze:.7, figure:.3}},
+  'raffel.5.matisse':{acc:3, lay:.75, rj:1, dens:.7}, 'hokusai.6.matisse':{acc:3, lay:.75, rj:1, dens:.6}, 'hokusai.6.picasso':{st:.42, nl:5, lay:.75},
+  'lichtenstein.7.matisse':{m:.7, sc:1.35, lay:.75, ori:'h'}, 'lichtenstein.7.picasso':{st:.42, nl:5, lay:.75, ori:'fan'},
+  'klee.8.lichtenstein':{lay:.8, sjf:2.4}, 'klee.8.matisse':{acc:4, lay:.8, dens:.55, rj:1},
+  'pop.5.matisse':{mark:{v9maze:.7, figure:.3}, rj:1}, 'kusama.6.matisse':{rj:1},
 };
+// seventh pass (the step-6 review): rj = sizes vary, no even grid; dens = fewer marks, longer pauses; ori = the guest's orientation rule (h level, fan from the centre);
+// Rothko 5, 6, 8 with every partner: fields without stripes, their own scale and a deeper glaze; Pollock 4, 9, 10: fewer discs, the skein leads
+for(const g of ['lichtenstein','hokusai','matisse']){
+  _FS9_CELL['rothko.4.'+g]={rth:{ns:1, sz:1, glz:2}};
+  _FS9_CELL['rothko.5.'+g]={rth:{ns:1, sz:1.12, glz:1}};
+  _FS9_CELL['rothko.7.'+g]={rth:{ns:1, sz:0.85, glz:2}, mark:{v9softfield:1}};
+  for(const v of [3,8,9]) _FS9_CELL['pollock.'+v+'.'+g]={mark:{v9pour:1}};
+}
 const _FS9_SCALE4={ lichtenstein:{sj:7,sjf:2.4}, matisse:{sc:1.35}, picasso:{sj:6,sjf:1.8} };
 const _fs9Cell=(F)=>((F.rv|0)>=9 && F.keys && F.keys.length>1) ? _FS9_CELL[F.keys[0]+'.'+(F.phs[0]|0)+'.'+F.keys[1]] : null;
 const _FS9_GROUND={ 'arcs.3':'#6a6672' };   // Stella's Black Paintings variant read as a black square in a fusion: a charcoal ground, the stripes still lighter
@@ -27104,9 +27112,10 @@ function _fu0Mark(ctx, kind, r, col, F, R, ang, col2){
   col2 = col2 || col;
   /*F9SYN*/ if(_FG_FORM9[kind]){ ctx.save(); ctx.rotate(ang); ctx.globalAlpha=Math.max((F.rv|0)>=9 ? (F.edge>0.15 ? _FS9[6] : _FS9[1]) : 0, F._lf||0, Math.min(F.alpha/Math.sqrt(F.layers), F._la||1)); ctx.fillStyle=col; ctx.strokeStyle=col; const _k0=(F.rv|0)>=9 ? F.keys[0] : '';
     if(_k0==='pollock' && kind==='v9pour'){ const q=R(); ctx.globalAlpha*=0.55+0.45*q; ctx.scale(0.6+0.9*q, 0.6+0.9*q); }   // sixth pass: Pollock's skeins vary in weight and length (the review: one intensity)
-    if(_k0==='rothko' && _FS9_FIELD.has(kind)){ ctx.shadowBlur=Math.min(40, r*0.16); ctx.shadowColor=col; }   // sixth pass: Rothko's edges breathe
-    try{ _FG_FORM9[kind](ctx, r, col, col2===col ? _fuRgbCss(_fuRgb(col).map(v=>v*0.62)) : col2, R); }catch(_){ }
-    if(_k0==='rothko' && _FS9_FIELD.has(kind)){ ctx.shadowBlur=0; ctx.globalAlpha*=0.32; ctx.scale(0.82, 0.7); const g2=_fuRgbCss(_fuRgb(col).map(v=>v+(255-v)*0.22)); ctx.fillStyle=g2; ctx.strokeStyle=g2; try{ _FG_FORM9[kind](ctx, r, g2, g2, R); }catch(_){ } }   // and a lighter glaze inside: depth, not a flat cut
+    const _rth=(_k0==='rothko' && _FS9_FIELD.has(kind)) ? ((_fs9Cell(F)||{}).rth||{}) : null;
+    if(_rth){ ctx.shadowBlur=Math.min(40, r*(_rth.ns ? 0.24 : 0.16)); ctx.shadowColor=col; }   // sixth pass: Rothko's edges breathe
+    try{ _FG_FORM9[kind](ctx, r, col, (_rth && _rth.ns) ? col : (col2===col ? _fuRgbCss(_fuRgb(col).map(v=>v*0.62)) : col2), R); }catch(_){ }   // seventh pass: a field without stripes where they read mechanical
+    if(_rth){ ctx.shadowBlur=0; const g2=_fuRgbCss(_fuRgb(col).map(v=>v+(255-v)*0.22)); ctx.fillStyle=g2; ctx.strokeStyle=g2; for(let q=0;q<(_rth.glz||1);q++){ ctx.globalAlpha*=(q ? 0.7 : 0.32); ctx.scale(q ? 0.78 : 0.82, q ? 0.72 : 0.7); try{ _FG_FORM9[kind](ctx, r, g2, g2, R); }catch(_){ } } }   // and a lighter glaze inside (two where the field was flat): depth, not a flat cut   // and a lighter glaze inside: depth, not a flat cut
     ctx.restore(); ctx.globalAlpha=1; return; }   // rules 9: the variant's own forms
   const soft = F.edge>0.15;
   const passes = soft ? 3 : 1;
@@ -27273,7 +27282,8 @@ function _fu0Layer(g, K, layer, i0, i1, more, grow, pos, rec){
     // big-mark idioms (Rothko fields…) say less: fewer, larger marks, one per chord (bigCap);
     // breathing room: fewer marks the more painters share the canvas (crowd)
     const E=(c&&typeof c._E==='number')?c._E:0.5;
-    if(R() > F.density*(0.45+lf*0.55)*K.bigCap*K.crowd*more*((F.rv|0)>=9 ? Math.max(0.2,Math.min(1.7,0.25+1.6*E)) : 1)) continue;   // rules 9: a quiet passage lays less paint, a loud one more
+    const _C9=(K.C9===undefined) ? (K.C9=_fs9Cell(F)||{}) : K.C9;   // seventh pass: this picture's own rule (see _FS9_CELL)
+    if(R() > (_C9.dens||1)*F.density*(0.45+lf*0.55)*K.bigCap*K.crowd*more*((F.rv|0)>=9 ? Math.max(0.2,Math.min(1.7,0.25+1.6*E)) : 1)) continue;   // rules 9: a quiet passage lays less paint, a loud one more
     _setCurE(E);
     let mt=0; for(const q of ns) mt+=(q.m!==undefined?q.m:(typeof q==='number'?q:60));
     const pitch=Math.max(0,Math.min(1,(mt/ns.length-K.pLo)/K.pSpan));
@@ -27310,13 +27320,13 @@ function _fu0Layer(g, K, layer, i0, i1, more, grow, pos, rec){
       const _rf=((F.rv|0)>=9 && F.keys[0]==='rothko' && _FS9_FIELD.has(kind)); if(_rf){ r=Math.max(r, S*0.4);
         if(K.dom9===undefined){ const c0=chords.find(q=>q&&((q.n||q.notes)||[]).length), q0=c0 ? (c0.n||c0.notes)[0] : null; K.dom9=q0 ? _fuRgb(_fu0Tone(gc(q0.m!==undefined?q0.m:60, q0.v!==undefined?q0.v:80),F,0.5)) : null; }
         if(K.dom9 && (i%5)!==3){ const a=_fuRgb(col), b=_fuRgb(col2); col=`rgb(${a.map((v,z)=>v*0.55+K.dom9[z]*0.45|0).join(',')})`; col2=`rgb(${b.map((v,z)=>v*0.55+K.dom9[z]*0.45|0).join(',')})`; } }   // rules 9: Rothko's fields share one dominant tone, every fifth an accent (the review: Rothko 2/5/6 ran together)   // rules 9: Rothko's field spans the canvas
-      { const _T0=(K.T9===undefined) ? (K.T9=_fs9Trans(F,CW,CH)) : K.T9; if(_T0){ if(_T0.sc && !_rf) r*=_T0.sc; if(_T0.sj && !_rf && ((i*13+j*7+layer*5)%_T0.sj)===0) r=_T0.nocap ? r*_T0.sjf : Math.min(r*_T0.sjf, Math.max(r, S*0.22)); } }   // one dominant, never a mark that drowns the picture (fourth review: Miró L 7, Haring L 6, Klimt L 10 too loud)   // rules 9: the guest's scale (see _FS9_SCALE)
+      { const _T0=(K.T9===undefined) ? (K.T9=_fs9Trans(F,CW,CH)) : K.T9; if(_T0){ if(_T0.sc && !_rf) r*=_T0.sc; if(_T0.sj && !_rf && ((i*13+j*7+layer*5)%_T0.sj)===0) r=_T0.nocap ? r*_T0.sjf : Math.min(r*_T0.sjf, Math.max(r, S*0.22)); } } if(_C9.rj) r*=0.5+R(); if(_rf && _C9.rth) r*=_C9.rth.sz;   // one dominant, never a mark that drowns the picture (fourth review: Miró L 7, Haring L 6, Klimt L 10 too loud)   // rules 9: the guest's scale (see _FS9_SCALE)
       let mx=(_rf ? CW*0.5+(R()-.5)*CW*0.04 : x)+(j?(R()-.5)*r*2.2:0), my=y+(j?(R()-.5)*r*2.2:0);
       /*S9T*/ const _T=(K.T9===undefined) ? (K.T9=_fs9Trans(F,CW,CH)) : K.T9; let _ta=0;   // rules 9: the guest's principle (see _FS9_TR)
       if(_T){ if(_T.t==='flow'){ mx+=_T.A*Math.sin(my*_T.w+_T.p); _ta=(_FS9_FIELD.has(kind) || /^v9portal$/.test(kind)) ? 0 : Math.atan(_T.A*_T.w*Math.cos(my*_T.w+_T.p))*0.6; } else { col=_fs9Col(col,_T,mx,my); col2=_fs9Col(col2,_T,mx,my); } }   // a field lies level (his word, 19 Dec)
       if(rec) rec.push(mx,my,(_hs&&kind==='disc')?r/0.78:r,_k0);
       g.save(); g.translate(mx, my);
-      _fu0Mark(g, kind, r, col, F, R, _ta+(((F.rv|0)>=9 && /^v9(softfield|portal)$/.test(kind)) ? 0 : (/^(field|stripe|stripes|figure|cross|cube|panel|nest|wavyline|bar|gridline|vstripes|checker|stem|arch|step|speech|arrow|scallop|rain|vdrip)$/.test(kind))?0:(R()-.5)*F.wobble*1.2), col2);
+      _fu0Mark(g, kind, r, col, F, R, _C9.ori==='h' ? (kind==='v9staff' ? 0.5 : 0) : _C9.ori==='fan' ? Math.atan2(my-CH*0.5, mx-CW*0.5) : _ta+(((F.rv|0)>=9 && /^v9(softfield|portal)$/.test(kind)) ? 0 : (/^(field|stripe|stripes|figure|cross|cube|panel|nest|wavyline|bar|gridline|vstripes|checker|stem|arch|step|speech|arrow|scallop|rain|vdrip)$/.test(kind))?0:(R()-.5)*F.wobble*1.2), col2);
       g.restore();
     }
   }
