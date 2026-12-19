@@ -134,6 +134,13 @@ each agreed with him; from the painters' originals, our own Paintiano versions, 
   (`_fg9Of`). Out of her language: the dotted bodies ("potatoes") and her copies (pumpkin, flowers, tulips). Inside fusions
   with other painters her ten variants paint as before (`_kuVariant`; fusions checked pixel for pixel). The other painters
   keep their variants until he decides.
+- ONE PAINTER for the others (19 Dec 2026, his "do the next ones"; main only when more of them are done): the table `_ONE`
+  between `/*ONEBEGIN*/` and `/*ONEEND*/` (source and injector: project files `maliari-240/jeden-maliar/`). A painter with
+  `on:1` has no variants on his own: his variants are his ways (`v`) with what in a piece calls for each (`w`), the piece
+  ranks them, and after every two he paints those two together with himself (`_onePaint`; every `draw…Overlay` starts with
+  the `_oneGo` guard, so adding a painter is a row in the table). Left out of the language: copies of protected works and
+  what he calls childish. On: Picasso (without 2, 6, 8), Matisse (without 7, the goldfish), Pollock (without 4), Sam Francis.
+  Each painter is shown to him first on a sheet of swipes (6 pieces × 10).
 - Alma Thomas (18 Dec 2026, the second thread, working from the end of the list): 0 Listens (her Sonata), 1 Resurrection,
   2 Concerto, 3 Starry Night, 4 Snoopy, 5 Eclipse, 6 Red Azaleas (order unchanged, so old addresses hold), 7 Air View of a
   Spring Nursery, 8 Snow Reflections on Pond, 9 her watercolours (`_thnNew` kinds 0, 3, 5). Free 0, 1, 2. Every dab is now
