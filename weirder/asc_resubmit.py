@@ -9,6 +9,11 @@ for d in j.get('data', []): print('SUB_BEFORE', d['id'], d['attributes'].get('st
 subs = [d for d in j.get('data', []) if d['attributes'].get('state') in ('UNRESOLVED_ISSUES', 'READY_FOR_REVIEW')]
 if subs:
     S = subs[0]['id']
+    st, ji = call('GET', f'/v1/reviewSubmissions/{S}/items')
+    for it in ji.get('data', []):
+        if it['attributes'].get('state') == 'REJECTED':
+            st2, r2 = call('PATCH', f"/v1/reviewSubmissionItems/{it['id']}", {'data': {'type': 'reviewSubmissionItems', 'id': it['id'], 'attributes': {'resolved': True}}})
+            print('ITEM_RESOLVED', st2, r2.get('data', {}).get('attributes') if st2 == 200 else errs(r2))
     st, r = call('PATCH', f'/v1/reviewSubmissions/{S}', {'data': {'type': 'reviewSubmissions', 'id': S, 'attributes': {'submitted': True}}})
     print('RESUBMIT', st, r.get('data', {}).get('attributes', {}).get('state') if st == 200 else errs(r))
 else: print('NO_OPEN_SUBMISSION')
