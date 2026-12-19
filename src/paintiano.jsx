@@ -25724,8 +25724,8 @@ const _fg9Gene=(g,e)=> (!e || (e.f===undefined && !e.h)) ? g : Object.assign({},
 // the ground the colour member's picture has, in the piece's own key; the ink turns with it
 function _fg9Ground(P,e,A,bw){
   if(!e || (!e.g && !e.c)) return P; if(!e.g) return _fg9Col(P,e.c,A); const pig=(c,s0,s1,l0,l1)=>_bhxPigment(c,s0,s1,l0,l1,0.03,0.4,null), t=A.pcCol(A.tonic,60), dk=[236,230,218], lt=[28,24,26];
-  const G={ night:[_fgMix(pig(t,0.3,0.5,0.07,0.1),[10,9,14],0.45),dk], deep:[pig(t,0.4,0.6,0.17,0.24),dk], tonic:[pig(t,0.3,0.5,0.64,0.72),lt],
-    pale:[_fgMix(pig(t,0.3,0.5,0.82,0.88),[244,240,232],0.45),lt], paper:[[238,230,212],lt], ochre:[[204,178,132],[40,30,24]] }[e.g];
+  const G={ night:[_fgMix(pig(t,0.12,0.2,0.07,0.1),[14,12,12],0.45),dk], deep:[_fgMix(pig(t,0.15,0.25,0.17,0.24),[44,36,30],0.35),dk], tonic:[pig(t,0.15,0.25,0.64,0.72),lt],   // the key's hue only as a tint: a navy or violet ground from the key made every row of a piece one colour (the audit, 19 Dec)
+    pale:[_fgMix(pig(t,0.15,0.25,0.82,0.88),[244,240,232],0.45),lt], paper:[[238,230,212],lt], ochre:[[204,178,132],[40,30,24]] }[e.g];
   if(!G) return P; let gr=G[0], ink=G[1];
   if(_softAmt>0) gr=gr.map(v=>v+(250-v)*_softAmt*0.4);
   if(bw){ const l=(c)=>{ const q=c[0]*0.299+c[1]*0.587+c[2]*0.114; return [q,q,q]; }; gr=l(gr); ink=l(ink); }
@@ -25734,7 +25734,7 @@ function _fg9Ground(P,e,A,bw){
 /*F9COL*/ // rules 9: the colour of the variant's own picture — one family of the piece's key (Hokusai's indigo), the primaries (Mondrian), gold, grey, pastel, dark
 const _F9PRIM=[[196,44,38],[228,186,44],[34,66,150],[26,24,28],[238,232,220]];
 function _fg9Col(P,c,A){ if(!c) return P; const c0=P.c, t=A.pcCol(A.tonic,60), lum=(q)=>q[0]*0.299+q[1]*0.587+q[2]*0.114;
-  const f={ mono:(q)=>{ const l=lum(q), tl=lum(t)||1, tm=_fgMix(t,[tl,tl,tl],0.42); return _fgMix(q, tm.map(v=>Math.min(255,v*l/tl)), 0.68); }, primary:(q)=>{ let b=_F9PRIM[0], bd=1e9; for(const p of _F9PRIM){ const d=(p[0]-q[0])**2+(p[1]-q[1])**2+(p[2]-q[2])**2; if(d<bd){ bd=d; b=p; } } return _fgMix(q,b,0.8); },
+  const f={ mono:(q)=>{ const l=lum(q), tl=lum(t)||1, tm=_fgMix(t,[tl,tl,tl],0.65); return _fgMix(q, tm.map(v=>Math.min(255,v*l/tl)), 0.4); }, primary:(q)=>{ let b=_F9PRIM[0], bd=1e9; for(const p of _F9PRIM){ const d=(p[0]-q[0])**2+(p[1]-q[1])**2+(p[2]-q[2])**2; if(d<bd){ bd=d; b=p; } } return _fgMix(q,b,0.8); },
     gold:(q)=>_fgMix(q,[198,156,64],0.38), grey:(q)=>{ const l=lum(q); return _fgMix(q,[l,l,l],0.62); }, pastel:(q)=>_fgMix(q,[246,240,232],0.42), dark:(q)=>_fgMix(q,[18,14,16],0.4) }[c];
   return f ? Object.assign({}, P, {c:(cc,r)=>f(c0(cc,r))}) : P; }
 // how the comp member's picture sets the composition: size always, mirror always (its under-drawing too); a move of the forms only where
