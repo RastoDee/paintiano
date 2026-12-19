@@ -16689,6 +16689,33 @@ function _kdnNew(ctx,CW,CH,cc,ss,mode,chords,gc,kind){
     for(let k=0;k<5;k++){ const t=0.2+0.15*k, c=deep(colT(t),0.6), x=CW*(0.08+0.84*((k*0.618+0.1)%1)), y=CH*(0.48+0.14*R()); add(t,mass(x,y,D*(0.05+0.04*R()),c,{ax:0.75,ay:1.5,irr:0.35})); }
     run(); return; }
 
+  if(kind===5){ // COSMOS (the Cosmic scatter repainted, 19 Dec 2026): a night sky in the piece's colour; every large stretch of the piece is a body in it —
+    // where: when it sounds (left to right) and how high (up); how big: how loud; the loudest is the sun with its rings; thin rays go the way the piece climbs or falls
+    const lead=colT(0.5), night=isBW?[18,18,18]:_kdMix(lead,[12,12,30],0.86), big=_kd2Phrases(A,_kdClamp(Math.round(4+dens*5),4,8)), pace=_kdClamp(((A.ch&&A.ch.tempo!=null?A.ch.tempo:dens)),0,1), fine=_kd2Phrases(A,Math.round(14+dens*40));
+    ctx.fillStyle=_kdCss(night); ctx.fillRect(0,0,CW,CH);
+    let sun=big[0], lo=1e9, hi=-1e9; big.forEach(g=>{ if(g.v>sun.v) sun=g; lo=Math.min(lo,g.top); hi=Math.max(hi,g.top); }); const yOf=(top)=>CH*(0.82-0.64*(hi>lo?(top-lo)/(hi-lo):0.5)), xOf=(t)=>CW*(0.14+0.72*t);
+    const cOf=(g)=>A.col(Math.floor((g.a+g.b)/2)), lt=(c,k)=>_kdMix(c,[246,238,214],k), tilt=((big[big.length-1].top-big[0].top)>=0?-1:1)*(0.35+0.5*dens);
+    // the rays: long thin lines through the sun, their slope is the way the piece goes
+    const sx=xOf(sun.t), sy=yOf(sun.top), sr=D*(0.15+0.1*sun.v);
+    for(let k=0;k<3+Math.round(dens*3);k++){ const a=tilt+(k-2)*0.22+(R()-.5)*0.08, L=Math.max(CW,CH)*0.9, ox=(R()-.5)*sr*1.6, oy=(R()-.5)*sr*1.6; add(0.02+0.03*k,line([[sx+ox-Math.cos(a)*L,sy+oy-Math.sin(a)*L],[sx+ox+Math.cos(a)*L,sy+oy+Math.sin(a)*L]],Math.max(1,D*0.004),lt(colT(0.1+0.15*k),0.55),0.7)); }
+    // the bodies
+    big.forEach((g,k)=>{ const me=(g===sun), c=cOf(g), x=me?sx:xOf(g.t), y=me?sy:yOf(g.top), r=me?sr:D*(0.045+0.1*g.v), t=0.08+0.7*g.t0;
+      if(me){ for(let q=3;q>=1;q--) add(t+0.02*q,(()=>{ const rr=r*(1+0.34*q), w=Math.max(1,D*0.0035), cc=lt(c,0.3+0.12*q); return ()=>{ ctx.beginPath(); ctx.ellipse(x,y,rr*1.25,rr*0.5,tilt,0,6.2832); ctx.strokeStyle=_kdCss(cc,0.75); ctx.lineWidth=w; ctx.stroke(); }; })()); }
+      if(me) add(t-0.005,(()=>{ return ()=>{ const gr=ctx.createRadialGradient(x,y,r*0.9,x,y,r*1.7); gr.addColorStop(0,_kdCss(lt(c,0.3),0.32)); gr.addColorStop(1,_kdCss(lt(c,0.3),0)); ctx.fillStyle=gr; ctx.beginPath(); ctx.arc(x,y,r*1.7,0,6.2832); ctx.fill(); }; })());
+      add(t,mass(x,y,r,c,{lobes:2,irr:0.05,rim:lt(c,0.5),rimA:0.7}));
+      add(t+0.03,mass(x+r*0.22*(R()-.5),y+r*0.22*(R()-.5),r*(0.38+0.2*R()),_kdMix(cOf(big[(k+1)%big.length]),[20,14,26],0.25),{lobes:2,irr:0.05})); });
+    // the leaps of the piece: a sharp triangle stands at each large leap, the wider the leap the taller, it points up when the piece jumps up
+    { const L=[]; for(let j=1;j<fine.length;j++) L.push({j,d:fine[j].top-fine[j-1].top}); L.sort((p,q)=>Math.abs(q.d)-Math.abs(p.d)); const nT=_kdClamp(Math.round(1+pace*6),1,7);
+      L.slice(0,nT).forEach((e)=>{ if(Math.abs(e.d)<3) return; const g=fine[e.j], x=xOf(g.t)+(R()-.5)*CW*0.12, y=yOf(g.top)+(R()-.5)*CH*0.1, h=D*_kdClamp(0.05+Math.abs(e.d)*0.012,0.06,0.26), w=h*(0.22+0.2*R()), up=e.d>0?-1:1, a=(R()-.5)*0.5, cs=Math.cos(a), sn=Math.sin(a), T=(u,v)=>[x+u*cs-v*sn,y+u*sn+v*cs], c=cOf(g);
+        add(0.06+0.9*g.t0,poly([T(-w,-up*h*0.4),T(w,-up*h*0.4),T(0,up*h*0.6)],R()<0.5?c:_kdMix(c,[16,12,24],0.55),{rim:lt(c,0.65),rimA:0.85})); }); }
+    // a fast piece draws: short straight strokes and arcs, one for each quick phrase
+    { const nS=Math.round(pace*pace*fine.length*0.9); for(let k=0;k<nS;k++){ const g=fine[(k*7)%fine.length], x=xOf(g.t)+(R()-.5)*CW*0.3, y=yOf(g.top)+(R()-.5)*CH*0.3, a=tilt+(R()-.5)*2.2, L2=D*(0.05+0.12*R()), c=lt(cOf(g),0.35);
+        if(k%3===2) add(0.05+0.9*g.t0,(()=>{ const r=D*(0.03+0.06*R()), a0=R()*6.28, w=Math.max(1,D*0.004); return ()=>{ ctx.beginPath(); ctx.arc(x,y,r,a0,a0+1.6+R()*1.4); ctx.strokeStyle=_kdCss(c,0.8); ctx.lineWidth=w; ctx.lineCap='round'; ctx.stroke(); }; })());
+        else add(0.05+0.9*g.t0,line([[x-Math.cos(a)*L2,y-Math.sin(a)*L2],[x+Math.cos(a)*L2,y+Math.sin(a)*L2]],Math.max(1,D*(0.003+0.004*R())),c,0.8)); } }
+    // the small stars: one for each phrase, along the melody
+    { const per=1+Math.round(pace*4); fine.forEach((g)=>{ for(let q=0;q<per;q++){ const x=xOf(g.t)+(R()-.5)*CW*(0.2+0.3*q/per), y=yOf(g.top)+(R()-.5)*CH*(0.24+0.3*q/per), r=D*(0.005+0.014*g.v)*(q?0.6:1); add(0.05+0.9*g.t0,disc(x,y,r,lt(cOf(g),0.25),R()<0.3?lt(cOf(g),0.7):null)); } }); }
+    run(); return; }
+
   // DOMINANT CURVE
   { const lead=colT(0.5); ctx.fillStyle=isBW?'#dcd8cc':_kdCss(_kdMix(lead,[214,198,156],0.8)); ctx.fillRect(0,0,CW,CH);
     const sec=_kd2Phrases(A,4);
@@ -16751,6 +16778,7 @@ function drawKandinskyOverlay(ctx, CW, CH, chordCount, sessionSeed, mode, gc, ph
   const _pn=_capN(10); const pick0=((phaseIndex|0)%_pn+_pn)%_pn;
   _KD_MUTE=(pick0===1||pick0===3||pick0===5)?0:1;   // oil pigment everywhere but the Cosmic scatter, Several Circles and Yellow–Red–Blue (left as they are, his word)
   try{
+  if((phaseIndex|0)===10){ _KD_MUTE=1; _kdnNew(ctx,CW,CH,chordCount,ss,mode,chords,gc,5); return; }   // the eleventh way, Cosmos: only the one painter asks for it (_ONE, v:10), a fusion rolled in the app never does
   if(pick0>=8){ _kdnNew(ctx,CW,CH,chordCount,ss,mode,chords,gc,pick0===8?1:4); return; }
   if(pick0===0){ _kdListen(ctx, CW, CH, chordCount, ss, mode, chords, gc); return; }
   if(pick0>1){ _kd2Paint(pick0-1, ctx, CW, CH, chordCount, ss, mode, chords, gc); return; }
@@ -23036,7 +23064,7 @@ const _ONE={
   bauhaus:{on:1,ways:{listen:{v:0,w:{contrast:1,loud:1,major:-1}}, vorkurs:{v:1,w:{regular:2,back:2,rep:1}}, fugue:{v:2,w:{poly:2,regular:1,major:-1,legato:1}}, poster:{v:3,w:{poly:-2,rests:2,loud:1}}, arches:{v:4,w:{loud:2,pace:1,major:1}},
     weave:{v:6,w:{pace:2,chroma:2,regular:1}}, construction:{v:7,w:{register:2,loud:-2,legato:1}}, shards:{v:9,w:{span:2,rise:1,dyn:1,leaps:1}}}},
   kandinsky:{on:1,ways:{listen:{v:0,w:{contrast:1,major:-1,dyn:1}}, cosmic:{v:1,solo:1,w:{pace:3,chroma:1}}, comp8:{v:2,w:{leaps:2,regular:1,chroma:1,major:1}}, several:{v:3,w:{pace:-1,legato:2,major:-1,register:1}}, circles:{v:4,w:{back:2,rep:1,regular:1}},
-    yrb:{v:5,w:{contrast:2,poly:1,major:1,loud:1}}, improv:{v:6,w:{legato:2,loud:-2,pace:-1,rests:1}}, white:{v:7,w:{dyn:2,leaps:1,major:-1,rise:1}}, murnau:{v:8,w:{major:2,pace:-1,bass:-1,register:-1}}, curve:{v:9,w:{rise:2,span:2,loud:1}}}}
+    yrb:{v:5,w:{contrast:2,poly:1,major:1,loud:1}}, improv:{v:6,w:{legato:2,loud:-2,pace:-1,rests:1}}, white:{v:7,w:{dyn:2,leaps:1,major:-1,rise:1}}, cosmos:{v:10,w:{leaps:2,dyn:1,loud:1,span:1}}, murnau:{v:8,w:{major:2,pace:-1,bass:-1,register:-1}}, curve:{v:9,w:{rise:2,span:2,loud:1}}}}
 };
 let _oneIn=false; const _ONE_READ=new WeakMap();
 function _oneOn(k){ const o=_ONE[k]; return !!(o && o.on); }

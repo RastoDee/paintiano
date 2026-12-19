@@ -155,6 +155,10 @@ each agreed with him; from the painters' originals, our own Paintiano versions, 
   Left out of their solo language with his yes: Miró's blue field (a copy of a protected work) and night figures (childish), Bauhaus's
   Homage to the Square and Itten's star (copies). Kandinsky's Cosmic scatter is `solo:1`: painted pure, never in an inner fusion, until it
   is repainted (neon noise; his yes to repaint it, old beside new first).
+  Corrected the same evening by him: the Cosmic scatter is NOT noise, it is the note transcript in Kandinsky's hand (as the Mosaic is: every
+  note is there, dense notes make a dense picture). It stays as it is, pure only. Beside it Kandinsky got an eleventh way, Cosmos (`_kdnNew`
+  kind 5, variant number 10, only the one painter asks for it): a night sky in the piece's colour, a body for each large stretch of the piece,
+  the loudest is the sun, triangles stand at the leaps, the density follows the tempo. A way of a one painter need not be one of the ten variants.
 - Alma Thomas (18 Dec 2026, the second thread, working from the end of the list): 0 Listens (her Sonata), 1 Resurrection,
   2 Concerto, 3 Starry Night, 4 Snoopy, 5 Eclipse, 6 Red Azaleas (order unchanged, so old addresses hold), 7 Air View of a
   Spring Nursery, 8 Snow Reflections on Pond, 9 her watercolours (`_thnNew` kinds 0, 3, 5). Free 0, 1, 2. Every dab is now
