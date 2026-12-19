@@ -26134,10 +26134,14 @@ const _FG_FORM9={
       g.beginPath(); g.moveTo(0,L*0.5); g.bezierCurveTo(-s*0.22,L*0.1,-s*0.16,-L*0.35,0,-L*0.5); g.bezierCurveTo(s*0.2,-L*0.3,s*0.14,L*0.1,0,L*0.5); g.fill(); g.restore(); } },
   // ── Pollock
   // thrown paint (rules 9; the owner, 19 Dec 2026: "poured, full colour — not flat regular discs"): a pool stretched in the direction of the throw, tongues that run out of it and end in a drop, and droplets flying ahead, smaller the farther they land
-  v9splash:(g,s,cA,cB,R)=>{ g.save(); g.rotate(R()*6.2832); g.fillStyle=cA; g.strokeStyle=cA; g.lineCap='round'; const n=16, P=[]; for(let i=0;i<n;i++){ const t=i/n*6.2832, r=s*(0.4+0.22*R()); P.push([Math.cos(t)*r*1.5,Math.sin(t)*r*0.5]); }
-    g.beginPath(); for(let i=0;i<=n;i++){ const a=P[i%n], b=P[(i+1)%n], mx=(a[0]+b[0])/2, my=(a[1]+b[1])/2; if(!i) g.moveTo(mx,my); else g.quadraticCurveTo(a[0],a[1],mx,my); } g.fill();
-    const m=3+(R()*3|0); for(let j=0;j<m;j++){ const t=(R()-0.5)*1.1, L=s*(0.9+1.7*R()), w=s*(0.05+0.09*R()), x0=Math.cos(t)*s*0.5, y0=Math.sin(t)*s*0.22, x1=Math.cos(t)*L, y1=Math.sin(t)*L+(R()-0.5)*s*0.3; g.lineWidth=w; g.beginPath(); g.moveTo(x0,y0); g.quadraticCurveTo((x0+x1)/2,(y0+y1)/2+(R()-0.5)*s*0.4,x1,y1); g.stroke(); g.beginPath(); g.arc(x1,y1,w*(0.8+R()*0.8),0,6.2832); g.fill(); }
-    const d=8+(R()*8|0); for(let j=0;j<d;j++){ const t=(R()-0.5)*1.6, L=s*(0.7+2.3*R()*R()); g.beginPath(); g.arc(Math.cos(t)*L,Math.sin(t)*L,Math.max(0.5,s*(0.02+0.07*R())*Math.max(0.3,1.2-L/(s*3))),0,6.2832); g.fill(); }
+  v9skein:(g,s,cA,cB,R)=>{ g.strokeStyle=cA; g.fillStyle=cA; g.lineCap='round'; let a=R()*6.2832, v=0.6, px=(R()-0.5)*s, py=(R()-0.5)*s; const st=s*0.085, n=40+(R()*40|0), w=s*(0.03+0.055*R()*R()+(R()<0.25?0.04:0)), curl=0.3+R()*0.65, lim=s*(2+R()*1.2);   // a poured line: the can moves, thick where the hand is slow, thin where it is fast
+    for(let i=0;i<n;i++){ a+=(R()-0.5)*curl; if(R()<0.04) a+=(R()-0.5)*2.6; v=Math.max(0,Math.min(1,v+(R()-0.5)*0.45)); const nx=px+Math.cos(a)*st*(0.5+v*1.2), ny=py+Math.sin(a)*st*(0.5+v*1.2); g.lineWidth=Math.max(0.6,w*(1.55-v*1.2)*(0.7+R()*0.5)); g.beginPath(); g.moveTo(px,py); g.lineTo(nx,ny); g.stroke();
+      if(v<0.22 && R()<0.3){ g.beginPath(); g.ellipse(nx,ny,w*(0.9+R()*0.9),w*(0.6+R()*0.6),R()*3,0,6.2832); g.fill(); }
+      if(v>0.8 && R()<0.35){ const d=a+(R()-0.5)*1.4, r=s*(0.12+0.5*R()); g.beginPath(); g.arc(nx+Math.cos(d)*r,ny+Math.sin(d)*r,Math.max(0.5,w*0.42*R()),0,6.2832); g.fill(); }
+      px=nx; py=ny; if(px*px+py*py>lim*lim) a=Math.atan2(-py,-px)+(R()-0.5)*1.2; } },
+  v9flick:(g,s,cA,cB,R)=>{ g.save(); g.rotate(R()*6.2832); g.strokeStyle=cA; g.fillStyle=cA; g.lineCap='round'; const L=s*(1.6+1.8*R()), k=(R()-0.5)*0.5/s, w=s*(0.02+0.03*R()), n=10+(R()*12|0), y=(x)=>k*x*x;   // paint flung off the stick: a thin tail, then drops along the throw, smaller the farther they fly
+    let px=-s*0.5, py=y(-s*0.5); const m=7+(R()*5|0); for(let i=1;i<=m;i++){ const x=-s*0.5+i/m*L*0.42, yy=y(x)+(R()-0.5)*w; g.lineWidth=Math.max(0.6,w*(1.5-i/m)*(0.7+R()*0.5)); g.beginPath(); g.moveTo(px,py); g.lineTo(x,yy); g.stroke(); px=x; py=yy; }
+    for(let i=0;i<n;i++){ const u=R(), x=-s*0.5+L*(0.3+0.7*u), sl=Math.atan(2*k*x), rr=Math.max(0.5,w*(0.25+1.5*R()*R())*(1.25-u*0.8)), sp=s*0.16*(0.3+u); g.beginPath(); g.ellipse(x,y(x)+(R()-0.5)*sp,rr*(1+R()*1.6),rr,sl,0,6.2832); g.fill(); }
     g.restore(); },
   v9pour:(g,s,cA,cB,R)=>{ const P=[]; let x=-s*1.1,y=(R()-0.5)*s, a=(R()-0.5)*0.8; for(let i=0;i<40;i++){ a+=(R()-0.5)*1.1; if(R()<0.08) a+=3; x+=Math.cos(a)*s*0.08+s*0.03; y+=Math.sin(a)*s*0.08; y=Math.max(-s,Math.min(s,y)); P.push([x,y]); }
     g.strokeStyle=cA; g.lineCap='round'; g.lineJoin='round'; for(let i=1;i<P.length;i++){ g.lineWidth=Math.max(1,s*(0.03+0.06*Math.abs(Math.sin(i*0.37+x)))); g.beginPath(); g.moveTo(P[i-1][0],P[i-1][1]); g.lineTo(P[i][0],P[i][1]); g.stroke(); }
@@ -27584,9 +27588,9 @@ function _fu0Place(u, pitch, F, CW, CH, r1, r2, i, n){
   return [x*CW, y*CH];
 }
 function _fu0Mark(ctx, kind, r, col, F, R, ang, col2){
-  col2 = col2 || col; if((F.rv|0)>=9 && kind==='splat') kind='v9splash';   // rules 9: thrown paint, not seven discs
+  col2 = col2 || col; if((F.rv|0)>=9){ if(kind==='splat') kind='v9flick'; else if(kind==='v9pour') kind='v9skein'; }   // rules 9: Pollock pours and flings, in every Synthesis (the stamped discs and the beaded skein are gone)
   /*F9SYN*/ if(_FG_FORM9[kind]){ ctx.save(); ctx.rotate(ang); ctx.globalAlpha=Math.max((F.rv|0)>=9 ? (F.edge>0.15 ? _FS9[6] : _FS9[1]) : 0, F._lf||0, Math.min(F.alpha/Math.sqrt(F.layers), F._la||1)); ctx.fillStyle=col; ctx.strokeStyle=col; const _k0=(F.rv|0)>=9 ? F.keys[0] : '';
-    if(_k0==='pollock' && kind==='v9pour'){ const q=R(); ctx.globalAlpha*=0.55+0.45*q; if(ctx.scale) ctx.scale(0.6+0.9*q, 0.6+0.9*q); }   // sixth pass: Pollock's skeins vary in weight and length (the review: one intensity)
+    if(_k0==='pollock' && kind==='v9skein'){ const q=R(); ctx.globalAlpha*=0.55+0.45*q; if(ctx.scale) ctx.scale(0.6+0.9*q, 0.6+0.9*q); }   // sixth pass: Pollock's skeins vary in weight and length (the review: one intensity)
     const _rth=(_k0==='rothko' && _FS9_FIELD.has(kind)) ? ((_fs9Cell(F)||{}).rth||{}) : null;
     if(_rth){ ctx.shadowBlur=Math.min(40, r*(_rth.ns ? 0.24 : 0.16)); ctx.shadowColor=col; }   // sixth pass: Rothko's edges breathe
     try{ _FG_FORM9[kind](ctx, r, col, (_rth && _rth.ns) ? col : (col2===col ? _fuRgbCss(_fuRgb(col).map(v=>v*0.62)) : col2), R); }catch(_){ }   // seventh pass: a field without stripes where they read mechanical
