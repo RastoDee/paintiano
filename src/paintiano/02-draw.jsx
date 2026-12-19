@@ -24301,14 +24301,14 @@ const _FU0_VAR9={
 // never his sign. A guest's Ben-Day disc, Matisse's leaf or frame, a target, a star… strewn into every painter's picture were the
 // review's "universal ornaments" (the same dotted circles and plant stickers across all series). A guest keeps only the marks that
 // are a gesture — a line, a wave, a pour, a facet, a stroke; any other mark of his is painted in the leader's own form, in the guest's colour.
-const _FS9_GUEST=new Set(['wave','crest','arc','rain','stripe','stripes','wavyline','brush','drip','splat','neon','beam','zigzag','gridline','vstripes','facet','tri','dot','bar','mdab','dab',
+const _FS9_GUEST=new Set(['wave','crest','arc','rain','stripe','wavyline','brush','drip','splat','neon','beam','zigzag','facet','tri','dot','bar','mdab','dab',
   'v9pour','v9lightline','v9inkstroke','v9longline','v9scrawl','v9lineset','v9blackcurve','v9foamwave','v9falls','v9bolt','v9cloudbar','v9crestband','v9facetline','v9bamboo','v9vstrokes','v9wide','v9strokefield','v9drips','v9clump','v9burst','v9hangdrip','v9paintband','v9pinstripe','v9diagbar','v9curveband','v9inksplat','v9willow','v9tornband','v9string','phiarc','v9harmono','v9hatchfacet']);
 // The painters the review found weakest in the Synthesis, by what their own hand needs there:
 //   bloom   Sam Francis paints saturated stains with the white of the paper between them — they were three veils each, a pastel fog
 //   rothko  his fields lie one above the other across the canvas, few and large — they were scattered patches, a patchwork
 const _FS9_ART={ bloom:{edge:0.2, density:0.35}, rothko:{density:0.6} };
 const _FS9_FIELD=new Set(['v9softfield','field']);
-const _FS9=[0.25,0.85,0.34,0.6,80,0.18];   // guest share of the marks; least opacity of a mark; the bare stretch the hand may leave (silence); thin-net scale; least light-step from the ground; pigment's grey
+const _FS9=[0.25,0.85,0.5,0.4,80,0.18];   // guest share of the marks; least opacity of a mark; the bare stretch the hand may leave (silence); thin-net scale; least light-step from the ground; pigment's grey
 function _fu0DnaOf(k, ph, rv){ const _d=_fu0DnaOf0(k, ph, rv); const a=((rv|0)>=9) && _FS9_ART[k]; if(!a || !_d) return _d; const o=Object.assign({}, _d); if(a.edge!=null) o.edge=a.edge; if(a.density!=null) o.density=(o.density||0.4)*a.density; return o; }
 function _fu0DnaOf0(k, ph, rv){ const b=_FU0_DNA[k]; const V9=((rv|0)>=9 && _FU0_VAR9[k]) || null, V=V9 || _FU0_VAR[k]; if(!b||!V||!V.length) return b; const n=V9 ? _capN(Math.min(V.length, ARTIST_VARIANT_N[k]||V.length)) : Math.min(V.length, _FU0_VN[k]||V.length); const v=V[((ph|0)%n+n)%n]; return Object.assign({}, b, v); }
 const _FU0_PRIM = [[227,36,43],[29,78,216],[242,199,0],[17,17,17],[250,250,250]];
@@ -24329,7 +24329,7 @@ function _fu0Fuse(keys, phs0, rv){
     keys:ks, phs, rv:rv|0, ground:`rgb(${gr[0]/T|0},${gr[1]/T|0},${gr[2]/T|0})`, groundLum:(gr[0]*.299+gr[1]*.587+gr[2]*.114)/T,
     mark:dict('mark'), layout:dict('layout'),
     size:[ws.reduce((s,[d,w])=>s+d.size[0]*w,0)/T, ws.reduce((s,[d,w])=>s+d.size[1]*w,0)/T],
-    edge:num('edge'), alpha:num('alpha'), outline:num('outline'), wobble:num('wobble'), lines:num('lines'),
+    edge:num('edge'), alpha:num('alpha'), outline:((rv|0)>=9 ? (ws[0][0].outline||0) : num('outline')), wobble:num('wobble'), lines:num('lines'),   // rules 9: the leader's contour only — a guest's black outline round every mark was a sign too
     layers:((rv|0)>=9 ? Math.min(2,Math.max(1,Math.round(num('layers')))) : Math.max(1,Math.round(num('layers')))), density:num('density'), halftone:num('halftone'), tones, tilt:0,
   });
 }
@@ -24593,7 +24593,7 @@ function _fu0Layer(g, K, layer, i0, i1, more, grow, pos, rec){
       // Haring's hearts: only now and then — a heart on every one of his chords turned the crossing into kitsch (17 Dec 2026); the others are his radiant lines or a dot
       const _hs=(kind==='heart' && ((i*7+layer*3)%5)!==0), _k0=kind; if(_hs) kind=((i+layer)%3===1) ? 'radiant' : 'disc';   // the plan below is told the heart, so the painting's layout stays as it was
       const _PS=_gs||PD.size, sz0=(F.size[0]+_PS[0])/2, sz1=(F.size[1]+_PS[1])/2;
-      F._ht=PD.halftone||0;
+      F._ht=_gs ? 0 : (PD.halftone||0);   // a guest's sign painted in the leader's form takes no Ben-Day screen either
       const base=S*(sz0+(sz1-sz0)*(0.2+E*0.8))*(1.5-lf*0.7)*(j===0?1:0.6)*grow;
       let r=Math.max(_kus&&kind==='dotcluster' ? S*0.03 : 1.2, base*(0.8+R()*0.4))*(_hs&&kind==='disc' ? 0.78 : 1);   // a disc in a heart's place lays as much paint as the heart did
       const [cr,cg,cb]=gc(m,v);
