@@ -23092,7 +23092,7 @@ function _fg9Ground(P,e,A,bw){
   if(!G) return P; let gr=G[0], ink=G[1];
   if(_softAmt>0) gr=gr.map(v=>v+(250-v)*_softAmt*0.4);
   if(bw){ const l=(c)=>{ const q=c[0]*0.299+c[1]*0.587+c[2]*0.114; return [q,q,q]; }; gr=l(gr); ink=l(ink); }
-  const c0=P.c, mu=(e.g==='night' || e.g==='deep') ? null : (q)=>{ const l=q[0]*0.299+q[1]*0.587+q[2]*0.114; return _fgMix(q,[l,l,l],0.22); };   // muted pigments on a light ground; glow only on the dark
+  const c0=P.c, mu=(e.g==='night' || e.g==='deep') ? (q)=>{ const l=q[0]*0.299+q[1]*0.587+q[2]*0.114; return _fgMix(_fuPig3(q),[l,l,l],0.18); } /*F9DARK: a colour on the night is a pigment too, not a neon light (the review, 19 Dec)*/ : (q)=>{ const l=q[0]*0.299+q[1]*0.587+q[2]*0.114; return _fgMix(q,[l,l,l],0.22); };   // muted pigments on a light ground; glow only on the dark
   return _fg9Col(Object.assign({}, P, {ground:gr, ink}, mu ? {c:(c,r)=>mu(c0(c,r))} : {}), e.c, A); }
 /*F9COL*/ // rules 9: the colour of the variant's own picture — one family of the piece's key (Hokusai's indigo), the primaries (Mondrian), gold, grey, pastel, dark
 const _F9PRIM=[[196,44,38],[228,186,44],[34,66,150],[26,24,28],[238,232,220]];
@@ -23506,9 +23506,9 @@ const _fgTurn=(c,deg)=>{ const h=_fgHue(c); if(h<0) return c; const mx=Math.max(
 // rules 7: the palette of a new painter. On paper a colour is pigment (_fuPig3); on a dark ground it glows as light does. And no colour is lost
 // in the ground: a colour too near it in brightness (and not far from it in hue) is moved away — darker on a light ground, lighter on a dark one.
 // Black, white and the greys are left as they are (Mondrian's white, Miró's black are meant).
-function _fgPal7(P0){
+function _fgPal7(P0, pig9){
   const lum=(c)=>(c[0]*0.299+c[1]*0.587+c[2]*0.114)/255, Lg=lum(P0.ground), dark=Lg<0.32, G=P0.ground;
-  const gate=(c)=> dark ? c : _fuPig3(c);
+  const gate=(c)=> !dark ? _fuPig3(c) : !pig9 ? c : (()=>{ const q=_fuPig3(c), l=q[0]*0.299+q[1]*0.587+q[2]*0.114; return _fgMix(_fgMix(q,[l,l,l],0.38),[214,200,176],0.12); })();   // rules 9 (the review, 19 Dec): on the night too a colour is a pigment, not a neon light — only Kusama's glow still burns
   const far=(c)=>{ if(Math.max(c[0],c[1],c[2])-Math.min(c[0],c[1],c[2])<24) return c;
     const l=lum(c), d=l-Lg, cd=Math.abs(c[0]-G[0])+Math.abs(c[1]-G[1])+Math.abs(c[2]-G[2]), need=cd>230 ? 0.05 : cd>150 ? 0.12 : 0.2;
     if(Math.abs(d)>=need) return c;
@@ -23784,7 +23784,7 @@ function _fgPaint(ctx,CW,CH,chords,lim,gc,ss,mode,F,ph,noGround){
   if(!K){
     const keys=F.keys, D=Math.min(CW,CH), bw=mode==='bw', A=_kd2Analyze(chords,gc,mode); if(!A.cn) return; A.hr=_hear(chords,A);   // what the piece is like: its steadiness decides whether a frieze stands in rows
     const v3=(F.rv|0)>=3, v7=(F.rv|0)>=7, v8=(F.rv|0)>=8, V9=((F.rv|0)>=9) ? _fg9Of(F) : null, gene=(i)=>_fg9Gene(_fgGene(keys[i],v3,v7,(F.rv|0)<4,v8), V9 && V9[i]), deal=_fgDeal(keys,ph,v3,V9 ? keys.map((_,i)=>gene(i)) : null, _g95Lead(F,V9)), hof=(n)=>_FG_HAND[(v8 && _FG_HAND[n+'8']) ? n+'8' : (v7 && _FG_HAND[n+'7']) ? n+'7' : n];   // rules 7: the tuned hands (see GENESIS · RULES 7)
-    let form=deal.form>=0 ? gene(deal.form).form : null, hand2=null; const hand=hof(gene(deal.hand).hand)||_FG_HAND.flat, comp=gene(deal.comp).comp, PAL=((P0)=> (v7 && !bw) ? _fgPal7(P0) : v3 ? Object.assign({}, P0, {ground:_fuPig3(P0.ground), c:(c,q)=>_fuPig3(P0.c(c,q))}) : P0)(_fg9Ground(_fgColour(gene(deal.col).col,A,bw,v7,v8), V9 && V9[deal.col], A, bw));   // rules 3: pigment, not screen light · rules 7: the palette's two rules (_fgPal7)
+    let form=deal.form>=0 ? gene(deal.form).form : null, hand2=null; const hand=hof(gene(deal.hand).hand)||_FG_HAND.flat, comp=gene(deal.comp).comp, PAL=((P0)=> (v7 && !bw) ? _fgPal7(P0, _g95Lead(F,V9)>0 && !(hand.glow || [_FG_HAND.glow,_FG_HAND.glow8,_FG_HAND.glowdots8].includes(hand))) : v3 ? Object.assign({}, P0, {ground:_fuPig3(P0.ground), c:(c,q)=>_fuPig3(P0.c(c,q))}) : P0)(_fg9Ground(_fgColour(gene(deal.col).col,A,bw,v7,v8), V9 && V9[deal.col], A, bw));   // rules 3: pigment, not screen light · rules 7: the palette's two rules (_fgPal7)
     if(deal.x2>=0){ const g2=gene(deal.x2); if(form && g2.form){ const f={}; for(const [k,w] of Object.entries(form)) f[k]=(f[k]||0)+w/2; for(const [k,w] of Object.entries(g2.form)) f[k]=(f[k]||0)+w/2; form=f; } else hand2=hof(g2.hand)||null; }
     /*F9MIX*/ if(V9 && form && !(V9[0] && !_g95Keep(F))){ const oth=keys.map((_,i)=>i).filter(i=>i!==deal.form && V9[i] && V9[i].f); if(oth.length){ const o={}; for(const [q,w] of Object.entries(form)) o[q]=(o[q]||0)+w*0.72; for(const i of oth) for(const [q,w] of Object.entries(V9[i].f)) o[q]=(o[q]||0)+w*0.28/oth.length; form=o; } }   // rules 9 (his word, 19 Dec): every member's variant shows its own forms — the member dealt the form leads, the others' variants come in at a quarter
     const kz9=V9!==null && keys[deal.comp]==='kusama' && (((F.phs||[])[deal.comp]|0)%_capN(ARTIST_VARIANT_N.kusama||10))!==0, L=_fgLayout(comp,A,CW,CH,D,_fgRng((ss|0)^0x5f3759df),v3,v3 ? _fgFill(form, Object.assign({},F,{edge:0,alpha:1,layers:1,fs:'A',tr:null,_S:D}), v7) : 0, v7, (v8 && kz9) ? 9+((A.hr && A.hr.pace>=0.6) ? 1 : 0) : v8), items=L.items.slice().sort((a,b)=>(a.t-b.t)||(a.k-b.k));
