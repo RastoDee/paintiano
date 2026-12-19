@@ -124,6 +124,50 @@ each agreed with him; from the painters' originals, our own Paintiano versions, 
   Spheres, 5 Infinity Dots, 6 Pumpkin, 7 Flowers That Bloom, 8 Life (tentacles), 9 Tulips (`_kunNew` kinds 1–3). Free
   0, 1, 2. The Dot field retired (one colour on every piece). Her flowers are few, big, flat and dotted: a field of small
   flowers on a dark ground read as Klimt's meadow to him. The Obliteration Room was not taken (kind 0, code kept).
+- ONE KUSAMA (19 Dec 2026, his idea: "the inflation of variants devalues it"). On her own she is one painter with no
+  variants: the swipe is her next attempt at the piece (`_kuOne`, attempt = the swipe, Free the first 3). The piece is
+  measured (`_kuEar`, 18 measures; `_KU_MID` = the library's middle) and decides, never a lot or a quota (his rule for every
+  fusion too): her first picture is the way the piece calls for most (`_KU_WAYS`: room, net that tightens = `_kunNew` 6,
+  dots, spheres, chains, tentacles), then all her ways once in the piece's order, and between two of them both fused inside
+  her (Kusama with Kusama, `_KU_VAR` = her variant of each way): Collage where the piece cuts, Synthesis where it flows,
+  Genesis where it grows (`_kuKinds`). A Genesis of a painter with herself crosses the genes of her two variants
+  (`_fg9Of`). Out of her language: the dotted bodies ("potatoes") and her copies (pumpkin, flowers, tulips). Inside fusions
+  with other painters her ten variants paint as before (`_kuVariant`; fusions checked pixel for pixel). The other painters
+  keep their variants until he decides.
+- ONE PAINTER for the others (19 Dec 2026, his "do the next ones"; main only when more of them are done): the table `_ONE`
+  between `/*ONEBEGIN*/` and `/*ONEEND*/` (source and injector: project files `maliari-240/jeden-maliar/`). A painter with
+  `on:1` has no variants on his own: his variants are his ways (`v`) with what in a piece calls for each (`w`), the piece
+  ranks them, and after every two he paints those two together with himself (`_onePaint`; every `draw…Overlay` starts with
+  the `_oneGo` guard, so adding a painter is a row in the table). Left out of the language: copies of protected works and
+  what he calls childish. On: Picasso (without 2, 6, 8), Matisse (without 7, the goldfish), Pollock (without 4), Sam Francis.
+  Each painter is shown to him first on a sheet of swipes (6 pieces × 10).
+- EVERY SWIPE A NEW PAINTING (19 Dec 2026 evening, his correction: "not ten fixed stops; every swipe paints a new one, as fusions do").
+  This replaces the ten stops of the two paragraphs above for every painter that is on in `_ONE`, Kusama too (`drawKusamaOverlay` → `_onePaint`;
+  `_kuOne` is the first model, kept in the code). Swipes come in rounds of 25 (`_ONE_ROUND`): in a round every way of the painter is painted
+  pure once (swipe 1 = the way the piece calls for most; his rule: all pure variants within the first 25 swipes), the other swipes are inner
+  fusions of two, three or four of his ways drawn by lot (a way that fits the piece more often; the same ways in the same kind not twice in a
+  round), and one in five of them is a pure way again, painted anew (his word: they may repeat). Synthesis only of two ways and seldom until the
+  new Synthesis is on dev (of three or four it was mud); Collage and Genesis by what the piece calls for. All of it is a function of the piece
+  and the swipe number, so a swipe can be shared and kept. In the app (`05-main.jsx`, the ← handler and the `?v=` reader) a one painter's ←
+  counts on past ten; Free keeps its three (`_variantCap`). The dots still show ten and go round. When a new Synthesis or Genesis reaches dev,
+  look at the one painters again and renew their approved pictures (kusama, picasso, matisse, pollock, bloom).
+  On since 19 Dec 2026 evening too: Miró, Mondrian, Bauhaus, Kandinsky (Kandinsky has his own signature, so his guard is written by hand).
+  Left out of their solo language with his yes: Miró's blue field (a copy of a protected work) and night figures (childish), Bauhaus's
+  Homage to the Square and Itten's star (copies). Kandinsky's Cosmic scatter is `solo:1`: painted pure, never in an inner fusion, until it
+  is repainted (neon noise; his yes to repaint it, old beside new first).
+  Corrected the same evening by him: the Cosmic scatter is NOT noise, it is the note transcript in Kandinsky's hand (as the Mosaic is: every
+  note is there, dense notes make a dense picture). It stays as it is, pure only. Beside it Kandinsky got an eleventh way, Cosmos (`_kdnNew`
+  kind 5, variant number 10, only the one painter asks for it): a night sky in the piece's colour, a body for each large stretch of the piece,
+  the loudest is the sun, triangles stand at the leaps, the density follows the tempo. A way of a one painter need not be one of the ten variants.
+  On since 19 Dec 2026 night too: Klimt (all ten), Vasarely, Riley. His rule for near-copies of one protected work: Vega and Blaze change
+  with the piece and are painted pure too; Riley's Movement in Squares and Hesitate are `mix:1` — material for inner fusions only, never
+  pure. A pure way that comes again is never within four swipes of itself. Rothko is NOT a one painter yet: his inner Genesis and Collage
+  are not Rothko (boxes with red blots, round cut-outs); he keeps his ten variants until the owner decides.
+  Later the same night (his words: "Rothko must have fusions too, what would ten go round for when it is endless" and "OK, for all"):
+  Rothko is on, with his own kinds of inner fusion (`kinds` in `_ONE`): Synthesis (his soft stacked fields) and Collage, no Genesis.
+  And the near-copies left out before are back as `mix:1` ways: Picasso 2, 6, 8, Pollock's Blue Poles, Miró's blue field, Bauhaus's square
+  and star, Kusama's pumpkin, flowers and tulips. A mix way is never painted pure, never the ground (first member) of a Collage and never
+  alone among mix ways: in a Genesis or Synthesis it dissolves, in a Collage it is cut-outs. Fusions with other painters never lost them.
 - Alma Thomas (18 Dec 2026, the second thread, working from the end of the list): 0 Listens (her Sonata), 1 Resurrection,
   2 Concerto, 3 Starry Night, 4 Snoopy, 5 Eclipse, 6 Red Azaleas (order unchanged, so old addresses hold), 7 Air View of a
   Spring Nursery, 8 Snow Reflections on Pond, 9 her watercolours (`_thnNew` kinds 0, 3, 5). Free 0, 1, 2. Every dab is now

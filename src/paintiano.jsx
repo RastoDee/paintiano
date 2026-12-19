@@ -3976,6 +3976,7 @@ function _rectChordColor(chords, pIdx, MAX_RECTS, gc){
 // variant is painted by the veil engine below (_rk2Paint), which reads the
 // fields' count, heights, values and edges from the music.
 function drawRothkoOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
+  if(_oneGo('rothko')) return _onePaint('rothko',ctx,CW,CH,chords,lim,gc,sessionSeed,mode,phaseIndex);   // on his own: the one painter (see ONE PAINTER)
   if(!lim||!chords||!chords.length) return;
   const ss=sessionSeed|0;
   // ── VARIANT (Dec 2026, ten): 0 What he heard (the Chapel) · 1 No. 61 (Rust and Blue) · 2 No. 14 (1960) · 3 Orange and Yellow · 4 White Center ·
@@ -4409,6 +4410,7 @@ function _mtnNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,kind){
 }
 // === MTNEW END ===
 function drawMatisseOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
+  if(_oneGo('matisse')) return _onePaint('matisse',ctx,CW,CH,chords,lim,gc,sessionSeed,mode,phaseIndex);   // on his own: the one painter (see ONE PAINTER)
   if(!lim||!chords||!chords.length) return;
   const ss=sessionSeed|0;
   // ── PHASE CHOOSER: commit to ONE of Matisse's modes per painting ──
@@ -5697,6 +5699,7 @@ function _pknNew(ctx,CW,CH,chords,lim,gc,ss,mode,kind){
 }
 // === PKNEW END ===
 function drawPollockOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
+  if(_oneGo('pollock')) return _onePaint('pollock',ctx,CW,CH,chords,lim,gc,sessionSeed,mode,phaseIndex);   // on his own: the one painter (see ONE PAINTER)
   if(lim === 0 || !chords || chords.length === 0) return;
   const ss = sessionSeed|0;
   const N = Math.min(lim, chords.length);
@@ -7202,6 +7205,7 @@ function _pcnCards(ctx,CW,CH,chords,lim,gc,sessionSeed,mode){
 }
 // === PCNEW END ===
 function drawPicassoOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
+  if(_oneGo('picasso')) return _onePaint('picasso',ctx,CW,CH,chords,lim,gc,sessionSeed,mode,phaseIndex);   // on his own: the one painter (see ONE PAINTER)
   if(!lim||!chords||!chords.length) return;
   const ss=sessionSeed|0;
   // ── VARIANT: 0 Light line (the 1949 light drawings) · 1 Weeping Woman · 2 Guitar ·
@@ -8009,6 +8013,7 @@ function _mdnNew(ctx,CW,CH,chords,lim,gc,ss,mode,kind){
 }
 // === MDNEW END ===
 function drawMondrianOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
+  if(_oneGo('mondrian')) return _onePaint('mondrian',ctx,CW,CH,chords,lim,gc,sessionSeed,mode,phaseIndex);   // on his own: the one painter (see ONE PAINTER)
   if(!lim||!chords||!chords.length) return;
   const ss=sessionSeed|0;
   const cn=chords.length;
@@ -8749,6 +8754,7 @@ function _vsnNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,kind){
   _pmFinish(ctx,CW,CH,'canvas',ss);
 }
 function drawBulgeOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
+  if(_oneGo('bulge')) return _onePaint('bulge',ctx,CW,CH,chords,lim,gc,sessionSeed,mode,phaseIndex);   // on his own: the one painter (see ONE PAINTER)
   // 18 Dec 2026, the quality round: ten variants. 5 Tridim, 8 Vega-Nor, 9 Riu-Kiu are _vsnNew; the old ones are painted in flat matte
   // paint (the song colours muted, no neon). The small hexagon cubes of slot 5 are retired, their code stays.
   if(!drawBulgeOverlay._in){ const _pn=_capN(10), _pk=((phaseIndex|0)%_pn+_pn)%_pn; if(_pk===5||_pk>=8){ _vsnNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,_pk===5?0:_pk===8?1:2); return; }
@@ -9200,6 +9206,7 @@ function _stnNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,kind){
   _pmFinish(ctx,CW,CH,'canvas',ss); _setCurE(0.5);
 }
 function drawArcsOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
+  if(_oneGo('arcs')) return _onePaint('arcs',ctx,CW,CH,chords,lim,gc,sessionSeed,mode,phaseIndex);   // on his own: the one painter (see ONE PAINTER)
   if(!lim || !chords || !chords.length) return;
   // 18 Dec 2026, his yes: Stella is painted in pigment on canvas, not in neon. The whole painter runs once more inside itself with
   // the colours taken down to pigment (_stSoft, and gc wrapped), and gets the weave of the canvas over it. Variants 8 and 9
@@ -9615,6 +9622,7 @@ function _frnNew(ctx,CW,CH,chords,lim,gc,ss,mode,kind){
 }
 // === FRNEW END ===
 function drawBloomOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
+  if(_oneGo('bloom')) return _onePaint('bloom',ctx,CW,CH,chords,lim,gc,sessionSeed,mode,phaseIndex);   // on his own: the one painter (see ONE PAINTER)
   if(!lim || !chords || !chords.length) return;
   const ss = sessionSeed | 0;
   const _pn=_capN(10); const _fpick=((phaseIndex|0)%_pn+_pn)%_pn;
@@ -10692,6 +10700,7 @@ function _lcnNew(ctx,CW,CH,chords,lim,gc,ss,mode,kind){
   _setCurE(0.5);
 }
 function drawLichtensteinOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
+  if(_oneGo('lichtenstein')) return _onePaint('lichtenstein',ctx,CW,CH,chords,lim,gc,sessionSeed,mode,phaseIndex);   // on his own: the one painter (see ONE PAINTER)
   if(!lim || !chords || !chords.length) return;
   const ss=sessionSeed|0, rnd=_seedRnd(23, ss, 0, 0);
   const {col, meta, css, flat, cn}=_trioChordTools(chords, gc);
@@ -11141,6 +11150,7 @@ function _klPoly(ctx,CW,CH,H,N,P,fam,R,J,S,ss,isBW){ const cn=H.cn;
 }
 // === KLNEW END ===
 function drawKleeOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
+  if(_oneGo('klee')) return _onePaint('klee',ctx,CW,CH,chords,lim,gc,sessionSeed,mode,phaseIndex);   // on his own: the one painter (see ONE PAINTER)
   if(!lim || !chords || !chords.length) return;
   const ss=sessionSeed|0, rnd=_seedRnd(40, ss, 0, 0);
   const {col, meta, css, shade, cn}=_trioChordTools(chords, gc);
@@ -11625,6 +11635,7 @@ function _pmBrushFinish(ctx,CW,CH,ss){ if(_noBg) return; const R=_pmR((ss^0x2b7)
   ctx.restore(); _pmFinish(ctx,CW,CH,'canvas',ss); }
 // === DLNEW END ===
 function drawDelaunayOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
+  if(_oneGo('delaunay')) return _onePaint('delaunay',ctx,CW,CH,chords,lim,gc,sessionSeed,mode,phaseIndex);   // on his own: the one painter (see ONE PAINTER)
   if(!lim || !chords || !chords.length) return;
   const ss=sessionSeed|0;
   // 18 Dec 2026, his pick of ten (Free gets attractive ones but not the most): 0 What he heard · 1 Rythme sans fin · 2 Formes circulaires · 3 Windows · 4 Rhythm · 5 Blériot · 6 Prismes électriques · 7 Tower · 8 Circular forms in oil · 9 Premier Disque (1, 2, 7, 8 the Paintiano set, _dlnNew; the old ones get the marks of the brush). Soleil Lune and Bal Bullier retired (code kept). Free: 0, 1, 2.
@@ -12052,6 +12063,7 @@ function _rfnNew(ctx,CW,CH,chords,lim,gc,ss,mode,kind,chords0){
 }
 
 function drawRaffelOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
+  if(_oneGo('raffel')) return _onePaint('raffel',ctx,CW,CH,chords,lim,gc,sessionSeed,mode,phaseIndex);   // on his own: the one painter (see ONE PAINTER)
   if(!lim || !chords || !chords.length) return;
   if(!_RF_SAMPLING) gc=_rfPig(gc,mode);   // his own paintings: the piece's colours as pigment lit on his night, not neon (18 Dec 2026)
   // -- density cap: long pieces get a uniform subsample (sqrt scale) so the
@@ -12698,6 +12710,7 @@ function _hknNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,kind){
   }
 }
 function drawSpiralOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
+  if(_oneGo('spiral')) return _onePaint('spiral',ctx,CW,CH,chords,lim,gc,sessionSeed,mode,phaseIndex);   // on his own: the one painter (see ONE PAINTER)
   // 18 Dec 2026, the quality round: ten variants. 1 Evolution, 8 Adulthood, 9 the Key are _hknNew; the old ones are painted in
   // tempera pigment on paper (the song colours muted, no neon). The old Spiral of slot 1 is retired, its code stays below.
   if(!drawSpiralOverlay._in){ const _pn=_capN(10), _pk=((phaseIndex|0)%_pn+_pn)%_pn; if(_pk===1||_pk>=8){ _hknNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,_pk===1?1:_pk===8?0:2); return; }
@@ -13255,6 +13268,7 @@ function _kmnNew(ctx,CW,CH,chords,lim,gc,ss,mode,kind){
 }
 // === KMNEW END ===
 function drawGoldOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
+  if(_oneGo('gold')) return _onePaint('gold',ctx,CW,CH,chords,lim,gc,sessionSeed,mode,phaseIndex);   // on his own: the one painter (see ONE PAINTER)
   if(!lim || !chords || !chords.length) return;
   const ss = sessionSeed | 0;
   const cn = chords.length;
@@ -14587,6 +14601,7 @@ function _hrnNew(ctx,CW,CH,chords,lim,gc,ss,mode,kind){
   }
 }
 function drawPopOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
+  if(_oneGo('pop')) return _onePaint('pop',ctx,CW,CH,chords,lim,gc,sessionSeed,mode,phaseIndex);   // on his own: the one painter (see ONE PAINTER)
   if(!lim || !chords || !chords.length) return;
   const ss = sessionSeed | 0;
   // ── VARIANT (chosen by vote from every version we had): 0 Haring listens (the party, the parade along the snake, or the
@@ -14741,6 +14756,7 @@ function _rynNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,kind){
   _pmFinish(ctx,CW,CH,'canvas',ss);
 }
 function drawWaveOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
+  if(_oneGo('wave')) return _onePaint('wave',ctx,CW,CH,chords,lim,gc,sessionSeed,mode,phaseIndex);   // on his own: the one painter (see ONE PAINTER)
   // 18 Dec 2026, the quality round: ten variants. 6 the twisted ribbons, 8 the Rhomboids, 9 the folding discs are _rynNew; the old
   // ones are painted in flat matte paint (the song colours muted, no neon). The Triangles of slot 6 are retired, their code stays.
   if(!drawWaveOverlay._in){ const _pn=_capN(10), _pk=((phaseIndex|0)%_pn+_pn)%_pn; if(_pk===6||_pk>=8){ _rynNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,_pk===6?3:_pk===8?0:2); return; }
@@ -15464,6 +15480,7 @@ function _jmnNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,kind){
   _pmFinish(ctx,CW,CH,'canvas',ss); _setCurE(0.5);
 }
 function drawMitchellOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
+  if(_oneGo('mitchell')) return _onePaint('mitchell',ctx,CW,CH,chords,lim,gc,sessionSeed,mode,phaseIndex);   // on his own: the one painter (see ONE PAINTER)
   if(!lim || !chords || !chords.length) return;
   const ss = sessionSeed | 0;
   // 6-PHASE CHOOSER (Free cap=2 sees Gestural Garden + Color Bursts).
@@ -15864,6 +15881,7 @@ function _monN(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,kind){
   _pmFinish(ctx,CW,CH,'canvas',ss); _setCurE(0.5);
 }
 function drawMonetOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
+  if(_oneGo('monet')) return _onePaint('monet',ctx,CW,CH,chords,lim,gc,sessionSeed,mode,phaseIndex);   // on his own: the one painter (see ONE PAINTER)
   if(!lim || !chords || !chords.length) return;
   const ss = sessionSeed | 0;
   // VARIANT: 0 What he heard (_monListen, generative) · 2 Impression (both as they were). The rest is the Paintiano set (_monN, 18 Dec 2026, his pick of ten):
@@ -16307,6 +16325,7 @@ function _wvnNew(kind,ctx,CW,CH,chords,lim,gc,ss,mode){
   _setCurE(0.5);
 }
 function drawHokusaiOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
+  if(_oneGo('hokusai')) return _onePaint('hokusai',ctx,CW,CH,chords,lim,gc,sessionSeed,mode,phaseIndex);   // on his own: the one painter (see ONE PAINTER)
   if(!lim || !chords || !chords.length) return;
   const ss = sessionSeed | 0;
   const _pn = _capN(10);
@@ -16968,6 +16987,17 @@ function _kunNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,kind){
     for(let i=0;i<Math.min(N,cn);i+=Math.max(1,Math.round(cn/120))) _kunDot(ctx,CW*R(),CH*(0.9+0.1*R()),D*(0.006+0.01*ev(i).v),col(i));
     _pmGrain(ctx,0,0,CW,CH,0.12,ss+3);
   }
+  else if(kind===6){ // ── INFINITY NET THAT TIGHTENS (19 Dec 2026, one Kusama) — her infinity net, but the loops tighten where the piece is loud and open where it is quiet, row by row as it plays
+    const g=_kunMix(key,INK,0.7); ctx.fillStyle=_kunCss(g); ctx.fillRect(0,0,CW,CH); const netC=_kunMix(_kunSat(key,1.3),WH,0.75);
+    let vlo=1,vhi=0; for(let i=0;i<cn;i+=Math.max(1,cn/200|0)){ vlo=Math.min(vlo,ev(i).v); vhi=Math.max(vhi,ev(i).v); }
+    const vAt=(u)=>{ const i=Math.min(cn-1,Math.floor(u*cn)); let s=0,n=0; const w=Math.max(1,cn/40|0); for(let j=Math.max(0,i-w);j<=Math.min(cn-1,i+w);j++){ s+=ev(j).v; n++; } return n?s/n:0.6; };
+    let y=-D*0.02, row=0; const tot=CH; while(y<CH+D*0.05){ const u0=Math.max(0,Math.min(0.999,y/tot)); const i0=Math.floor(u0*cn); if(i0>=N) break; let x=-D*0.03; let lastS=0;
+      while(x<CW+D*0.05){ const u=Math.min(0.999,(y+x/CW*D*0.05)/tot); const v=vAt(u); const vn=Math.max(0,Math.min(1,(v-vlo)/Math.max(0.05,vhi-vlo))); const s=D*(0.13-0.11*vn); const i=Math.floor(u*cn);
+        let c=netC; ctx.strokeStyle=_kunCss(c); ctx.lineWidth=Math.max(1.2,s*0.2); ctx.lineCap='round';
+        ctx.beginPath(); ctx.arc(x+s/2,y+(row%2?s*0.15:0),s*0.5,Math.PI*1.05,Math.PI*1.95); ctx.stroke(); lastS=s; x+=s*0.92; }
+      row++; y+=Math.max(D*0.018,lastS*0.55); }
+    _pmGrain(ctx,0,0,CW,CH,0.12,ss+3);
+  }
   else { // ── HYMN OF LIFE: TULIPS: great tulips on a dotted ground, petals and ground covered in dots of the tones
     const g=_kunMix(key,[250,246,238],0.7); ctx.fillStyle=_kunCss(g); ctx.fillRect(0,0,CW,CH);
     // the ground's dots, small, in the colours of the whole piece, laid as it plays
@@ -16990,7 +17020,110 @@ function _kunNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,kind){
   _setCurE(0.5);
 }
 // === KUNEW END ===
+// her ear (19 Dec 2026): ~14 measures of the piece, raw; _kuOne turns them into 0..1 against the library's range
+function _kuEar(chords,A,X){
+  const ev=A.ev.filter(Boolean), ph=A.phrases.filter(p=>p.n>0), cn=Math.max(1,ev.length); const q=(a,f)=>{ const s=a.slice().sort((x,y)=>x-y); return s.length?s[Math.min(s.length-1,Math.floor(f*s.length))]:0; };
+  const pv=ph.map(p=>p.v), pt=ph.map(p=>p.top);
+  const dyn=q(pv,0.9)-q(pv,0.1);                                   // swells: how far the loud passages are from the quiet ones
+  const durs=ev.map(e=>e.dur); const legato=q(durs,0.5);            // held notes against short ones (quarters)
+  const tops=ev.map(e=>e.top); const register=q(tops,0.5); const span=q(tops,0.95)-q(tops,0.05);
+  const bass=q(ev.map(e=>e.bass),0.5);
+  let rep=0; for(const p of ph) rep+=p.rep*p.n; rep/=Math.max(1,ph.reduce((s,p)=>s+p.n,0));   // the same note again (ostinato, chant)
+  // phrases that come back: same home note and nearly the same height
+  let back=0; for(let i=0;i<ph.length;i++){ for(let j=0;j<i;j++){ if(ph[j].pc===ph[i].pc && Math.abs(ph[j].top-ph[i].top)<2.5){ back++; break; } } } back/=Math.max(1,ph.length);
+  const w=A.pcW.slice().sort((a,b)=>b-a), wt=w.reduce((a,b)=>a+b,0)||1; let chroma=0; for(const x of w) if(x/wt>0.04) chroma++;
+  const third=Math.max(1,Math.floor(pv.length/3)); const m=a=>a.reduce((s,x)=>s+x,0)/Math.max(1,a.length);
+  const rise=m(pv.slice(-third))-m(pv.slice(0,third)) + (m(pt.slice(-third))-m(pt.slice(0,third)))/24;   // does it build up toward the end
+  let peak=0; for(let i=1;i<pv.length;i++) if(pv[i]>pv[peak]) peak=i; const climax=pv.length>1?peak/(pv.length-1):0.5;
+  let sv=0; const mv=m(pv), mt=m(pt); for(let i=0;i<ph.length;i++) sv+=Math.abs(pv[i]-mv)*3+Math.abs(pt[i]-mt)/12; const contrast=sv/Math.max(1,ph.length);
+  const rests=ev.filter(e=>A.gapHi>0&&e.gap>A.gapHi).length/cn;   // silences inside the piece
+  return {pace:X.pace,loud:X.loud,regular:X.regular,leaps:X.leaps,poly:X.poly,major:X.major?1:0,dyn,legato,register,span,bass,rep,back,chroma,rise,climax,contrast,rests};
+}
+// ONE KUSAMA (19 Dec 2026, his idea: "the inflation of variants devalues it"): in the app she is one painter. Her swipes are her
+// attempts at the piece: the piece decides which of her ways she uses, in what order, and how two of them fuse inside her.
+// Her vocabulary: the mirror room, the net that tightens, the dot ground, dotted spheres, dot chains, tentacles. Copies of her
+// works (pumpkin, flowers, tulips) are not in it. Her ten variants stay as they were for the fusions with other painters.
+// Her ways and what in a piece calls for each (+ = more of it, − = less). A piece is read as how far each measure stands from
+// the library's middle (in spreads), so a way is chosen by what is SPECIAL about the piece, not by a quota.
+const _KU_MID={"pace": [0.762, 0.171], "loud": [0.617, 0.119], "regular": [0.67, 0.183], "leaps": [0.574, 0.235], "poly": [2.162, 0.697], "major": [0.706, 0.456], "dyn": [0.196, 0.094], "legato": [0.603, 0.486], "register": [68.941, 6.14], "span": [35.294, 8.594], "bass": [55.529, 6.39], "rep": [0.058, 0.084], "back": [0.528, 0.133], "chroma": [7.588, 1.417], "rise": [0.196, 0.375], "climax": [0.64, 0.276], "contrast": [0.648, 0.271], "rests": [0.017, 0.03]};
+const _KU_WAYS={
+  room:   {layer:'g', w:{pace:-3,legato:2,loud:-1,dyn:-1,register:1,contrast:-1,rests:1}},   // Infinity Mirrored Room: still, held, soft, high
+  net:    {layer:'g', w:{back:2,regular:2,span:-1,rep:1,contrast:-1,major:-1}},             // Infinity Net: one gesture again and again
+  dots:   {layer:'g', w:{poly:3,pace:1,loud:1,rep:1}},                                      // Accumulation: thick chords cover everything
+  // (dotted bodies, kind 4, taken out 19 Dec 2026: he called them potatoes)
+  spheres:{layer:'c', w:{leaps:3,legato:-1,major:1,regular:1}},                             // Dots Obsession balloons: leaps, bounce (they fill the picture, so they never join a ground)
+  chains: {layer:'f', w:{pace:2,regular:2,leaps:-2,poly:-2}},                               // dot chains: one fast even line
+  life:   {layer:'f', w:{rise:2,contrast:2,dyn:2,span:1,regular:-1,climax:1,loud:1,major:-1}} // Hymn of Life: it grows, swells, dramatic
+};
+function _kuChoose(E){
+  const z=k=>{ const m=_KU_MID[k]; return Math.max(-2.5,Math.min(2.5,(E[k]-m[0])/m[1])); };
+  const sc=[]; for(const k in _KU_WAYS){ const W=_KU_WAYS[k].w; let s=0,n=0; const why=[]; for(const f in W){ const c=W[f]*z(f); s+=c; n+=Math.abs(W[f]); why.push([f,c,z(f)]); } why.sort((x,y)=>y[1]-x[1]); sc.push({k,s:s/n,why:why.slice(0,3)}); }
+  sc.sort((x,y)=>y.s-x.s); const A=sc[0], B=sc[1];
+  // two of her ways in one picture when the piece calls for both almost equally: a ground (room, net, dots) with figures in it
+  const la=_KU_WAYS[A.k].layer, lb=_KU_WAYS[B.k].layer; const fuse = B.s>0.2 && A.s-B.s<0.12 && ((la==='g'&&lb==='f')||(la==='f'&&lb==='g'));
+  return {sc,pick:A.k,fuse:fuse?(_KU_WAYS[A.k].layer==='g'?[A.k,B.k]:[B.k,A.k]):null};
+}
+function _kuWay(k,ctx,CW,CH,chords,lim,gc,ss){
+  if(k==='room') return _kuListen(ctx,CW,CH,chords,lim,gc,ss);
+  if(k==='net') return _kunNew(ctx,CW,CH,chords,lim,gc,ss,undefined,6);
+  if(k==='spheres') return kusamaPhaseSpheres(ctx,CW,CH,chords,lim,gc,ss);
+  if(k==='chains') return kusamaPhaseChains(ctx,CW,CH,chords,lim,gc,ss);
+  if(k==='dots') return kusamaPhaseAccum(ctx,CW,CH,chords,lim,gc,ss);
+  return _kunNew(ctx,CW,CH,chords,lim,gc,ss,undefined,2);
+}
+// her variant for each way, so a Collage or a Synthesis of Kusama with Kusama cuts from her real paintings (the net is new, no variant)
+const _KU_VAR={room:0,chains:1,spheres:4,dots:5,life:8};
+let _kuInFu=false;
+// Her attempts at one piece (19 Dec 2026, his rules: her whole language at every piece, and nothing by quota or by lot: what
+// comes and how it looks follows the piece). Her ways come in the order the piece calls for them; between two of them she paints
+// the two together, Kusama with Kusama, and the piece decides how: a Collage where it cuts (contrast, leaps), a Synthesis where it
+// flows (held notes, a steady pulse), a Genesis where it grows (swells, a rise to the end). After that, the fusions go on with the
+// next pairs of her ways. The same swipe of the same piece is always the same picture.
+function _kuKinds(E){
+  const z=k=>{ const m=_KU_MID[k]; return Math.max(-2.5,Math.min(2.5,(E[k]-m[0])/m[1])); };
+  const sc={A:z('contrast')+z('leaps'), E:z('legato')+z('regular'), G:z('dyn')+z('rise')};
+  return Object.keys(sc).sort((x,y)=>sc[y]-sc[x]);
+}
+function _kuSeq(C,E){
+  const first=C.fuse?C.fuse:[C.pick]; const order=C.sc.map(o=>o.k).filter(k=>!first.includes(k));
+  const ways=[first].concat(order.map(k=>[k])); const kinds=_kuKinds(E); const seq=[]; let f=0;
+  const pair=(a,b)=>{ const m=[]; for(const k of a.concat(b)) if(_KU_VAR[k]!=null && !m.includes(k)) m.push(k); return m.slice(0,2); };
+  for(let i=0;i<ways.length;i++){ seq.push({kind:'pure',way:ways[i]}); if(i+1<ways.length){ const m=pair(ways[i],ways[i+1]); if(m.length===2) seq.push({kind:kinds[f++%3],way:m}); } }
+  // further swipes: her ways that have a painting of their own, paired by how strongly the piece calls for them
+  const fv=C.sc.map(o=>o.k).filter(k=>_KU_VAR[k]!=null); const more=[];
+  for(let d=2; d<fv.length; d++) for(let i=0;i+d<fv.length;i++) more.push({kind:kinds[f++%3],way:[fv[i],fv[i+d]]});
+  return seq.concat(more);
+}
+function _kuPieceSeed(chords){ let h=2166136261>>>0; const n=chords.length; h=Math.imul(h^n,16777619); for(let i=0;i<Math.min(n,64);i++){ const c=chords[i]; const m=(c&&c.n&&c.n[0])?(c.n[0].m|0):0; h=Math.imul(h^(m+i*31),16777619); } return h>>>0; }
+const _KU_READ=new WeakMap();   // the piece is read once, not on every frame of the painting
+function _kuOne(ctx,CW,CH,chords,lim,gc,ss,attempt){
+  let K=_KU_READ.get(chords); if(!K){ const A=_kd2Analyze(chords,gc,'color'), X=_hear(chords,A); const E=_kuEar(chords,A,X); const C=_kuChoose(E); K={C,SEQ:_kuSeq(C,E),seed:_kuPieceSeed(chords)}; _KU_READ.set(chords,K); }
+  const C=K.C, SEQ=K.SEQ, seed=K.seed; const n=Math.max(0,attempt|0); const D=SEQ[n%SEQ.length];
+  const sd=(seed^(n*2654435761))>>>0;
+  try{ globalThis.__KU_ONE={attempt:n,kind:D.kind,pick:D.way.join('+'),top:C.sc.slice(0,3).map(o=>[o.k,+o.s.toFixed(2)])}; }catch(_){}
+  if(D.kind!=='pure'){
+    const G=globalThis, keep=G.__PAINT_FU_PHS; const keys=D.way.map(()=> 'kusama'), phs=D.way.map(k=>_KU_VAR[k]);
+    G.__PAINT_FU_PHS={keys,phs,fs:D.kind,rv:9}; _kuInFu=true;
+    try{ drawFusionOverlay(ctx,CW,CH,chords,lim,gc,sd,'color',phs[0],keys); } finally { _kuInFu=false; G.__PAINT_FU_PHS=keep; }
+    return;
+  }
+  _kuPaint(D.way,ctx,CW,CH,chords,lim,gc,n?sd:ss);
+}
+function _kuPaint(way,ctx,CW,CH,chords,lim,gc,sd){
+  if(way.length===1) return _kuWay(way[0],ctx,CW,CH,chords,lim,gc,sd);
+  _kuWay(way[0],ctx,CW,CH,chords,lim,gc,sd);
+  // the figures go into the ground's picture: any fill of the whole canvas (their own ground) is left out
+  const fr=ctx.fillRect;
+  ctx.fillRect=function(x,y,w,h){ if(x<=0&&y<=0&&x+w>=CW&&y+h>=CH) return; return fr.call(this,x,y,w,h); };
+  try{ _kuWay(way[1],ctx,CW,CH,chords,lim,gc,sd); } finally { ctx.fillRect=fr; }
+}
+// The painting of Kusama on screen: her attempt number = the swipe. Inside a fusion (with other painters, or with herself) she
+// paints her variants as before.
 function drawKusamaOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, phaseIndex){
+  if(_kuInFu || _oneIn || _RF_SAMPLING) return _kuVariant(ctx, CW, CH, chords, lim, gc, sessionSeed, phaseIndex);
+  return _onePaint('kusama',ctx,CW,CH,chords,lim,gc,sessionSeed,undefined,phaseIndex);   // every swipe a new painting (see ONE PAINTER); _kuOne is the first model, kept
+}
+function _kuVariant(ctx, CW, CH, chords, lim, gc, sessionSeed, phaseIndex){
   if(!lim||!chords||!chords.length) return;
   const ss=sessionSeed|0;
   // ── PHASE CHOOSER: commit to ONE of Kusama's signature modes per painting ──
@@ -17624,6 +17757,7 @@ function _mrnBurst(ctx,CW,CH,H,N,P,fam,R,S,ss,isBW,warm,cool){ const cn=H.cn, in
 }
 // === MRNEW END ===
 function drawMiroOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
+  if(_oneGo('miro')) return _onePaint('miro',ctx,CW,CH,chords,lim,gc,sessionSeed,mode,phaseIndex);   // on his own: the one painter (see ONE PAINTER)
   if(!lim||!chords||!chords.length) return;
   const ss=sessionSeed|0;
   // ── PHASE CHOOSER: commit to ONE of Miró's modes per painting ──
@@ -19056,6 +19190,7 @@ function _thnNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,kind){
   _setCurE(0.5);
 }
 function drawThomasOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
+  if(_oneGo('thomas')) return _onePaint('thomas',ctx,CW,CH,chords,lim,gc,sessionSeed,mode,phaseIndex);   // on his own: the one painter (see ONE PAINTER)
   if(!lim || !chords || !chords.length) return;
   const _thPM=true, _thR=_mtR(94000,sessionSeed|0);   // (18 Dec 2026) every dab painted with the brush (_thnDab), the old cut tile (_thDab) kept in the code
   // VARIANT: 0 What she heard (_thListen: her Sonata, one colour over the others; the first, a chooser of her paths, retired as _thListenOld, code kept) · 1 Resurrection · 2 Concerto · 3 Starry Night · 4 Snoopy · 5 Eclipse · 6 Red Azaleas · 7 Air View of a Spring Nursery · 8 Snow Reflections on Pond · 9 her watercolours (_thnNew kinds 0, 3, 5; its kinds 1 Hydrangeas, 2 White Dogwood, 4 Music Series not taken, code kept). Free: 0, 1 and 2.
@@ -19196,6 +19331,33 @@ function _kdnNew(ctx,CW,CH,cc,ss,mode,chords,gc,kind){
     for(let k=0;k<5;k++){ const t=0.2+0.15*k, c=deep(colT(t),0.6), x=CW*(0.08+0.84*((k*0.618+0.1)%1)), y=CH*(0.48+0.14*R()); add(t,mass(x,y,D*(0.05+0.04*R()),c,{ax:0.75,ay:1.5,irr:0.35})); }
     run(); return; }
 
+  if(kind===5){ // COSMOS (the Cosmic scatter repainted, 19 Dec 2026): a night sky in the piece's colour; every large stretch of the piece is a body in it —
+    // where: when it sounds (left to right) and how high (up); how big: how loud; the loudest is the sun with its rings; thin rays go the way the piece climbs or falls
+    const lead=colT(0.5), night=isBW?[18,18,18]:_kdMix(lead,[12,12,30],0.86), big=_kd2Phrases(A,_kdClamp(Math.round(4+dens*5),4,8)), pace=_kdClamp(((A.ch&&A.ch.tempo!=null?A.ch.tempo:dens)),0,1), fine=_kd2Phrases(A,Math.round(14+dens*40));
+    ctx.fillStyle=_kdCss(night); ctx.fillRect(0,0,CW,CH);
+    let sun=big[0], lo=1e9, hi=-1e9; big.forEach(g=>{ if(g.v>sun.v) sun=g; lo=Math.min(lo,g.top); hi=Math.max(hi,g.top); }); const yOf=(top)=>CH*(0.82-0.64*(hi>lo?(top-lo)/(hi-lo):0.5)), xOf=(t)=>CW*(0.14+0.72*t);
+    const cOf=(g)=>A.col(Math.floor((g.a+g.b)/2)), lt=(c,k)=>_kdMix(c,[246,238,214],k), tilt=((big[big.length-1].top-big[0].top)>=0?-1:1)*(0.35+0.5*dens);
+    // the rays: long thin lines through the sun, their slope is the way the piece goes
+    const sx=xOf(sun.t), sy=yOf(sun.top), sr=D*(0.15+0.1*sun.v);
+    for(let k=0;k<3+Math.round(dens*3);k++){ const a=tilt+(k-2)*0.22+(R()-.5)*0.08, L=Math.max(CW,CH)*0.9, ox=(R()-.5)*sr*1.6, oy=(R()-.5)*sr*1.6; add(0.02+0.03*k,line([[sx+ox-Math.cos(a)*L,sy+oy-Math.sin(a)*L],[sx+ox+Math.cos(a)*L,sy+oy+Math.sin(a)*L]],Math.max(1,D*0.004),lt(colT(0.1+0.15*k),0.55),0.7)); }
+    // the bodies
+    big.forEach((g,k)=>{ const me=(g===sun), c=cOf(g), x=me?sx:xOf(g.t), y=me?sy:yOf(g.top), r=me?sr:D*(0.045+0.1*g.v), t=0.08+0.7*g.t0;
+      if(me){ for(let q=3;q>=1;q--) add(t+0.02*q,(()=>{ const rr=r*(1+0.34*q), w=Math.max(1,D*0.0035), cc=lt(c,0.3+0.12*q); return ()=>{ ctx.beginPath(); ctx.ellipse(x,y,rr*1.25,rr*0.5,tilt,0,6.2832); ctx.strokeStyle=_kdCss(cc,0.75); ctx.lineWidth=w; ctx.stroke(); }; })()); }
+      if(me) add(t-0.005,(()=>{ return ()=>{ const gr=ctx.createRadialGradient(x,y,r*0.9,x,y,r*1.7); gr.addColorStop(0,_kdCss(lt(c,0.3),0.32)); gr.addColorStop(1,_kdCss(lt(c,0.3),0)); ctx.fillStyle=gr; ctx.beginPath(); ctx.arc(x,y,r*1.7,0,6.2832); ctx.fill(); }; })());
+      add(t,mass(x,y,r,c,{lobes:2,irr:0.05,rim:lt(c,0.5),rimA:0.7}));
+      add(t+0.03,mass(x+r*0.22*(R()-.5),y+r*0.22*(R()-.5),r*(0.38+0.2*R()),_kdMix(cOf(big[(k+1)%big.length]),[20,14,26],0.25),{lobes:2,irr:0.05})); });
+    // the leaps of the piece: a sharp triangle stands at each large leap, the wider the leap the taller, it points up when the piece jumps up
+    { const L=[]; for(let j=1;j<fine.length;j++) L.push({j,d:fine[j].top-fine[j-1].top}); L.sort((p,q)=>Math.abs(q.d)-Math.abs(p.d)); const nT=_kdClamp(Math.round(1+pace*6),1,7);
+      L.slice(0,nT).forEach((e)=>{ if(Math.abs(e.d)<3) return; const g=fine[e.j], x=xOf(g.t)+(R()-.5)*CW*0.12, y=yOf(g.top)+(R()-.5)*CH*0.1, h=D*_kdClamp(0.05+Math.abs(e.d)*0.012,0.06,0.26), w=h*(0.22+0.2*R()), up=e.d>0?-1:1, a=(R()-.5)*0.5, cs=Math.cos(a), sn=Math.sin(a), T=(u,v)=>[x+u*cs-v*sn,y+u*sn+v*cs], c=cOf(g);
+        add(0.06+0.9*g.t0,poly([T(-w,-up*h*0.4),T(w,-up*h*0.4),T(0,up*h*0.6)],R()<0.5?c:_kdMix(c,[16,12,24],0.55),{rim:lt(c,0.65),rimA:0.85})); }); }
+    // a fast piece draws: short straight strokes and arcs, one for each quick phrase
+    { const nS=Math.round(pace*pace*fine.length*0.9); for(let k=0;k<nS;k++){ const g=fine[(k*7)%fine.length], x=xOf(g.t)+(R()-.5)*CW*0.3, y=yOf(g.top)+(R()-.5)*CH*0.3, a=tilt+(R()-.5)*2.2, L2=D*(0.05+0.12*R()), c=lt(cOf(g),0.35);
+        if(k%3===2) add(0.05+0.9*g.t0,(()=>{ const r=D*(0.03+0.06*R()), a0=R()*6.28, w=Math.max(1,D*0.004); return ()=>{ ctx.beginPath(); ctx.arc(x,y,r,a0,a0+1.6+R()*1.4); ctx.strokeStyle=_kdCss(c,0.8); ctx.lineWidth=w; ctx.lineCap='round'; ctx.stroke(); }; })());
+        else add(0.05+0.9*g.t0,line([[x-Math.cos(a)*L2,y-Math.sin(a)*L2],[x+Math.cos(a)*L2,y+Math.sin(a)*L2]],Math.max(1,D*(0.003+0.004*R())),c,0.8)); } }
+    // the small stars: one for each phrase, along the melody
+    { const per=1+Math.round(pace*4); fine.forEach((g)=>{ for(let q=0;q<per;q++){ const x=xOf(g.t)+(R()-.5)*CW*(0.2+0.3*q/per), y=yOf(g.top)+(R()-.5)*CH*(0.24+0.3*q/per), r=D*(0.005+0.014*g.v)*(q?0.6:1); add(0.05+0.9*g.t0,disc(x,y,r,lt(cOf(g),0.25),R()<0.3?lt(cOf(g),0.7):null)); } }); }
+    run(); return; }
+
   // DOMINANT CURVE
   { const lead=colT(0.5); ctx.fillStyle=isBW?'#dcd8cc':_kdCss(_kdMix(lead,[214,198,156],0.8)); ctx.fillRect(0,0,CW,CH);
     const sec=_kd2Phrases(A,4);
@@ -19218,6 +19380,7 @@ function _kdnNew(ctx,CW,CH,cc,ss,mode,chords,gc,kind){
 }
 // === KDNEW END ===
 function drawKandinskyOverlay(ctx, CW, CH, chordCount, sessionSeed, mode, gc, phaseIndex, cn, chords){
+  if(_oneGo('kandinsky')) return _onePaint('kandinsky',ctx,CW,CH,chords,chordCount,gc,sessionSeed,mode,phaseIndex);   // on his own: the one painter (see ONE PAINTER)
   if(chordCount === 0) return;
   const ss = sessionSeed|0;
   // ── Progress-stretch (per phase) ──
@@ -19257,6 +19420,7 @@ function drawKandinskyOverlay(ctx, CW, CH, chordCount, sessionSeed, mode, gc, ph
   const _pn=_capN(10); const pick0=((phaseIndex|0)%_pn+_pn)%_pn;
   _KD_MUTE=(pick0===1||pick0===3||pick0===5)?0:1;   // oil pigment everywhere but the Cosmic scatter, Several Circles and Yellow–Red–Blue (left as they are, his word)
   try{
+  if((phaseIndex|0)===10){ _KD_MUTE=1; _kdnNew(ctx,CW,CH,chordCount,ss,mode,chords,gc,5); return; }   // the eleventh way, Cosmos: only the one painter asks for it (_ONE, v:10), a fusion rolled in the app never does
   if(pick0>=8){ _kdnNew(ctx,CW,CH,chordCount,ss,mode,chords,gc,pick0===8?1:4); return; }
   if(pick0===0){ _kdListen(ctx, CW, CH, chordCount, ss, mode, chords, gc); return; }
   if(pick0>1){ _kd2Paint(pick0-1, ctx, CW, CH, chordCount, ss, mode, chords, gc); return; }
@@ -25518,10 +25682,100 @@ let _fuSampleCache = new Map();
 // The real engines by key. (A globalThis['draw…Overlay'] lookup silently found
 // nothing in the module-scoped Vite build, so every fusion except Kusama /
 // Kandinsky sampled a blank canvas and painted on a black ground.)
+/*ONEBEGIN*/
+// ONE PAINTER (19 Dec 2026, after the one Kusama): a painter in _ONE has no variants on his own. His swipe is his next attempt at
+// the piece: his variants are his ways (v = the variant, w = what in a piece calls for it, as in _KU_WAYS), the piece ranks them
+// and he paints them in that order; after every two of them he paints those two together, the painter with himself (a Collage
+// where the piece cuts, a Synthesis where it flows, a Genesis where it grows). No lot, no quota. Copies of protected works are
+// left out of his language (Picasso 2, 6, 8; Pollock 4), and what he called childish (Matisse's goldfish, 7). In fusions with other painters his variants paint as before.
+const _ONE={
+  kusama:{on:1,ways:{pumpkin:{v:6,mix:1,w:{major:1,regular:1,loud:1}}, flowers:{v:7,mix:1,w:{major:2,poly:1,pace:1}}, tulips:{v:9,mix:1,w:{major:1,legato:1,leaps:1}}, room:{v:0,fn:'room',w:{pace:-3,legato:2,loud:-1,dyn:-1,register:1,contrast:-1,rests:1}}, net:{v:-1,fn:'net',w:{back:2,regular:2,span:-1,rep:1,contrast:-1,major:-1}}, dots:{v:5,fn:'dots',w:{poly:3,pace:1,loud:1,rep:1}},
+    spheres:{v:4,fn:'spheres',w:{leaps:3,legato:-1,major:1,regular:1}}, chains:{v:1,fn:'chains',w:{pace:2,regular:2,leaps:-2,poly:-2}}, life:{v:8,fn:'life',w:{rise:2,contrast:2,dyn:2,span:1,regular:-1,climax:1,loud:1,major:-1}}}},   // fn: her way painted by _kuWay; the net is new and has no variant, so it never joins an inner fusion
+  picasso:{on:1,ways:{seated:{v:2,mix:1,w:{poly:1,major:-1,legato:1}}, musicians:{v:6,mix:1,w:{regular:1,loud:1,poly:1}}, stilllife:{v:8,mix:1,w:{major:1,pace:-1,rests:1}}, listen:{v:0,w:{poly:1,chroma:1,contrast:1}}, line:{v:1,w:{poly:-3,leaps:1,loud:-1}}, harlequin:{v:3,w:{regular:3,rep:1,back:1,major:1}}, analytic:{v:4,w:{chroma:2,major:-2,poly:1,contrast:-1,dyn:-1}},
+    bottle:{v:5,w:{pace:-2,loud:-1,rests:1,major:1}}, guitar:{v:7,w:{major:2,legato:1,pace:-1,regular:1}}, cards:{v:9,w:{pace:2,major:1,loud:1,leaps:1}}}},
+  matisse:{on:1,ways:{listen:{v:0,w:{major:1,regular:1,pace:1}}, polynesia:{v:1,w:{regular:2,back:2,rep:1}}, beasts:{v:2,w:{contrast:2,span:1,bass:-1}}, icarus:{v:3,w:{poly:-2,rests:2,pace:-1,leaps:1}}, lagoon:{v:4,w:{legato:2,pace:-1,dyn:-1,regular:1}},
+    red:{v:5,w:{major:1,loud:2,poly:1,chroma:1}}, frames:{v:6,w:{pace:2,poly:1,regular:1}}, vence:{v:8,w:{pace:-2,legato:1,loud:-2,poly:1}}, gerbe:{v:9,w:{rise:2,climax:1,loud:1,dyn:1}}}},
+  pollock:{on:1,ways:{poles:{v:4,mix:1,w:{regular:2,loud:1,leaps:1}}, mural:{v:0,w:{regular:2,loud:2,bass:-1,pace:1}}, drip:{v:1,w:{pace:3,chroma:1,regular:1}}, autumn:{v:2,w:{legato:2,pace:-1,rests:1,span:1}}, fathom:{v:3,w:{major:-2,bass:-2,loud:1,register:-2}},
+    convergence:{v:5,w:{major:1,loud:2,contrast:2,chroma:1}}, shimmer:{v:6,w:{register:2,loud:-2,pace:1,leaps:-1}}, galaxy:{v:7,w:{regular:1,major:-1,register:1,rep:1,span:1}}, black:{v:8,w:{pace:-2,poly:-1,rests:2,major:-1,dyn:1}}, grey:{v:9,w:{rise:-2,dyn:1,legato:1,loud:-1}}}},
+  bloom:{on:1,ways:{listen:{v:0,w:{loud:-1,rests:1,register:1}}, cells:{v:1,w:{poly:2,legato:1,regular:1}}, balls:{v:2,w:{major:-1,rests:1,leaps:1,span:1}}, edge:{v:3,w:{rests:3,loud:-1,pace:-1}}, red:{v:4,w:{loud:3,poly:1,dyn:-1}},
+    hanging:{v:5,w:{regular:2,back:1,legato:1}}, matrix:{v:6,w:{regular:2,pace:1,contrast:1,chroma:1}}, mandala:{v:7,w:{pace:-2,back:2,rep:1,loud:-1}}, thrown:{v:8,w:{pace:3,chroma:1,poly:1}}, cascade:{v:9,w:{rise:2,major:-1,span:2,dyn:1}}}},
+  miro:{on:1,ways:{bluefield:{v:3,mix:1,w:{pace:-2,rests:2,loud:-1}}, listen:{v:0,w:{pace:2,poly:1,chroma:1}}, woman:{v:1,w:{leaps:2,legato:1,poly:-1}}, late:{v:2,w:{loud:2,dyn:1,major:1}}, sun:{v:4,w:{regular:2,back:1,major:1}}, peinture:{v:5,w:{legato:2,pace:-1,chroma:1}},
+    figures:{v:6,w:{poly:2,loud:1,major:1,bass:-1}}, brush:{v:7,w:{pace:-3,rests:2,loud:-1}}, burst:{v:9,w:{contrast:2,dyn:2,leaps:1,loud:1}}}},
+  mondrian:{on:1,ways:{listen:{v:0,w:{pace:2,regular:1,poly:1}}, victory:{v:1,w:{poly:2,chroma:1,major:1,pace:1}}, ryb:{v:2,w:{major:2,legato:1,contrast:-1}}, colourA:{v:3,w:{rests:1,leaps:1,major:-1}}, nyc:{v:4,w:{legato:2,span:1,regular:1}},
+    broadway:{v:5,w:{regular:3,rep:2,pace:1}}, oval:{v:6,w:{pace:-3,major:-1,loud:-1}}, lozenge:{v:7,w:{poly:-2,rests:2,register:1}}, tableau:{v:8,w:{dyn:-2,loud:-1,legato:1,major:-1}}, checker:{v:9,w:{back:3,regular:1,rep:1}}}},
+  bauhaus:{on:1,ways:{homage:{v:5,mix:1,w:{pace:-2,legato:2,poly:-1}}, star:{v:8,mix:1,w:{chroma:2,regular:1,major:1}}, listen:{v:0,w:{contrast:1,loud:1,major:-1}}, vorkurs:{v:1,w:{regular:2,back:2,rep:1}}, fugue:{v:2,w:{poly:2,regular:1,major:-1,legato:1}}, poster:{v:3,w:{poly:-2,rests:2,loud:1}}, arches:{v:4,w:{loud:2,pace:1,major:1}},
+    weave:{v:6,w:{pace:2,chroma:2,regular:1}}, construction:{v:7,w:{register:2,loud:-2,legato:1}}, shards:{v:9,w:{span:2,rise:1,dyn:1,leaps:1}}}},
+  kandinsky:{on:1,ways:{listen:{v:0,w:{contrast:1,major:-1,dyn:1}}, cosmic:{v:1,solo:1,w:{pace:3,chroma:1}}, comp8:{v:2,w:{leaps:2,regular:1,chroma:1,major:1}}, several:{v:3,w:{pace:-1,legato:2,major:-1,register:1}}, circles:{v:4,w:{back:2,rep:1,regular:1}},
+    yrb:{v:5,w:{contrast:2,poly:1,major:1,loud:1}}, improv:{v:6,w:{legato:2,loud:-2,pace:-1,rests:1}}, white:{v:7,w:{dyn:2,leaps:1,major:-1,rise:1}}, cosmos:{v:10,w:{leaps:2,dyn:1,loud:1,span:1}}, murnau:{v:8,w:{major:2,pace:-1,bass:-1,register:-1}}, curve:{v:9,w:{rise:2,span:2,loud:1}}}},
+  gold:{on:1,ways:{listen:{v:0,w:{regular:1,major:1,loud:1}}, dress:{v:1,w:{regular:2,back:2,rep:1}}, vine:{v:2,w:{legato:2,rep:1,pace:-1}}, rain:{v:3,w:{rise:-2,major:-1,dyn:1,pace:1}}, kiss:{v:4,w:{legato:2,major:2,loud:-1,pace:-1}},
+    tree:{v:5,w:{leaps:2,span:1,major:1}}, garden:{v:6,w:{poly:2,pace:1,chroma:1,major:1}}, attersee:{v:7,w:{pace:-2,rests:2,loud:-1,register:1}}, apple:{v:8,w:{loud:1,poly:1,bass:-1,regular:-1}}, serpents:{v:9,w:{chroma:2,legato:1,major:-1,contrast:1}}}},
+  rothko:{on:1,kinds:{E:0.6,A:0.4},ways:{chapel:{v:0,w:{pace:-2,major:-2,loud:-1,register:-1}}, n61:{v:1,w:{contrast:2,dyn:1,major:-1}}, n14:{v:2,w:{major:2,loud:1,poly:-1}}, orange:{v:3,w:{major:2,pace:1,register:1}}, white:{v:4,w:{register:2,loud:-2,legato:1}},
+    four:{v:5,w:{bass:-2,loud:2,major:-1,poly:1}}, maroon:{v:6,w:{major:-2,rests:1,legato:1,dyn:-1}}, multiform:{v:7,w:{pace:2,chroma:1,leaps:1,poly:1}}, paper:{v:8,w:{poly:-2,rests:2,pace:-1}}, n10:{v:9,w:{rise:1,climax:1,loud:1,major:1}}}},
+  bulge:{on:1,ways:{listen:{v:0,w:{poly:2,chroma:1,pace:1}}, folklore:{v:1,w:{regular:2,back:2,major:1}}, vonal:{v:2,w:{pace:-2,loud:-1,major:-1,legato:1}}, vega:{v:3,w:{climax:2,loud:1,legato:1,span:1}}, supernovae:{v:4,w:{pace:3,register:1,rep:1}}, tridim:{v:5,w:{loud:2,bass:-1,regular:1,poly:1}},
+    zebra:{v:6,w:{legato:2,span:1,poly:-1,dyn:1}}, tunnel:{v:7,w:{rise:2,climax:1,rep:1,major:-1}}, veganor:{v:8,w:{leaps:2,major:1,contrast:1}}, riukiu:{v:9,w:{regular:2,pace:1,chroma:1,contrast:1}}}},
+  wave:{on:1,ways:{listen:{v:0,w:{legato:1,chroma:1,dyn:1}}, fall:{v:1,w:{rise:-2,legato:2,major:-1,span:1}}, morning:{v:2,w:{regular:3,rep:1,major:1,poly:-1}}, blaze:{v:3,w:{rep:2,climax:1,dyn:2,contrast:1}}, cascade:{v:4,w:{major:1,loud:1,pace:1,legato:1}}, crest:{v:5,w:{poly:-2,rests:2,climax:2,pace:-1}},
+    zing:{v:6,w:{pace:2,leaps:1,chroma:1,contrast:1}}, lozenges:{v:8,w:{back:2,regular:1,leaps:1,loud:1}}, squares:{v:7,mix:1,w:{regular:2,contrast:1,major:-1}}, hesitate:{v:9,mix:1,w:{pace:-1,rests:1,legato:1,loud:-1}}}}   // mix: only inside an inner fusion, never pure (too near the one work; his word 19 Dec 2026)
+};
+let _oneIn=false; const _ONE_READ=new WeakMap();
+function _oneOn(k){ const o=_ONE[k]; return !!(o && o.on); }
+function _oneGo(k){ return !_oneIn && !_RF_SAMPLING && !_kuInFu && _oneOn(k); }
+function _oneRead(k,chords,gc,mode){
+  let M=_ONE_READ.get(chords); if(!M){ M={}; _ONE_READ.set(chords,M); } if(M[k]) return M[k];
+  const A=_kd2Analyze(chords,gc,mode), X=_hear(chords,A), E=_kuEar(chords,A,X); const z=f=>{ const m=_KU_MID[f]; return Math.max(-2.5,Math.min(2.5,(E[f]-m[0])/m[1])); };
+  const W=_ONE[k].ways, sc=[]; for(const n in W){ let s=0,t=0; for(const f in W[n].w){ s+=W[n].w[f]*z(f); t+=Math.abs(W[n].w[f]); } sc.push({n,v:W[n].v,fn:W[n].fn,solo:W[n].solo,mix:W[n].mix,s:t?s/t:0}); }
+  sc.sort((x,y)=>(y.s-x.s)||(x.v-y.v));
+  return (M[k]={k,sc,kinds:_kuKinds(E),seed:_kuPieceSeed(chords),rounds:{}});
+}
+// A swipe is a new painting, without end. Swipes come in rounds of _ONE_ROUND: inside a round every way of the painter is
+// painted pure exactly once (the first swipe of all is the way the piece calls for most), the other swipes are his inner fusions:
+// two, three or four of his ways, drawn by lot, a way that fits the piece is drawn more often, the kind the piece calls for more often.
+const _ONE_ROUND=25;
+function _oneRng(a){ a>>>=0; return ()=>{ a=(a+0x6D2B79F5)>>>0; let t=a; t=Math.imul(t^(t>>>15),t|1); t^=t+Math.imul(t^(t>>>7),t|61); return ((t^(t>>>14))>>>0)/4294967296; }; }
+function _oneRound(K,b){
+  if(K.rounds[b]) return K.rounds[b];
+  const R=_oneRng(K.seed^Math.imul(b+1,0x9E3779B1)), sc=K.sc.filter(w=>!w.mix), P=sc.length, slot=new Array(_ONE_ROUND).fill(null);
+  const ord=sc.map((w,i)=>({w,key:w.s+(R()-0.5)*1.6-((b===0&&i===0)?-99:0)})).sort((x,y)=>y.key-x.key).map(x=>x.w);   // the order of the pure ways: by the piece, shaken by lot
+  const free=[]; for(let i=(b===0?1:0);i<_ONE_ROUND;i++) free.push(i); for(let i=free.length-1;i>0;i--){ const j=(R()*(i+1))|0; const x=free[i]; free[i]=free[j]; free[j]=x; }
+  const pos=(b===0?[0]:[]).concat(free.slice(0,P-(b===0?1:0)).sort((x,y)=>x-y)); for(let i=0;i<P&&i<pos.length;i++) slot[pos[i]]={kind:'pure',v:[ord[i].v],n:ord[i].n,fn:ord[i].fn};
+  return (K.rounds[b]=slot);
+}
+function _onePlan(K,n){
+  const b=Math.floor(n/_ONE_ROUND), S=_oneRound(K,b), i=n%_ONE_ROUND; if(S[i]) return S[i];
+  // Synthesis only of two ways and seldom (until the new Synthesis is here: of three or four it turns to mud); else Collage or Genesis, the one the piece calls for more, more often.
+  // The same ways in the same kind of fusion do not come twice in a round.
+  const sc=K.sc.filter(w=>w.v>=0 && !w.solo), AG=K.kinds.filter(c=>c!=='E'), used=S._used||(S._used={});
+  for(let j=0;j<_ONE_ROUND;j++){ if(S[j]) continue; const R=_oneRng(K.seed^Math.imul(b*_ONE_ROUND+j+7,0x85EBCA6B)); let D=null;
+    if(R()<0.2){ // a pure way may come again (he: "they may repeat"), painted anew — but not next to itself: none of the ways painted pure within four swipes of it
+      const near={}; for(let q=Math.max(0,j-4);q<=Math.min(_ONE_ROUND-1,j+4);q++){ const d=S[q]; if(d && d.kind==='pure') near[d.n]=1; }
+      const all=K.sc.filter(w=>!near[w.n] && !w.mix); if(all.length){ let tt=0; for(const w of all) tt+=Math.exp(w.s*0.6); let x=R()*tt, q=0; for(;q<all.length-1;q++){ x-=Math.exp(all[q].s*0.6); if(x<=0) break; }
+        S[j]={kind:'pure',v:[all[q].v],n:all[q].n,fn:all[q].fn,again:1}; continue; } }
+    for(let t=0;t<12;t++){ let r=R(); const m=Math.min(sc.length, r<0.5?2:r<0.8?3:4);
+      const pool=sc.map(w=>({w,p:Math.exp(w.s*0.6)})), mem=[];
+      while(mem.length<m){ let tt=0; for(const q of pool) tt+=q.p; let x=R()*tt, q=0; for(;q<pool.length-1;q++){ x-=pool[q].p; if(x<=0) break; } mem.push(pool[q].w); pool.splice(q,1); }
+      r=R(); const r2=R(), own=_ONE[K.k].kinds; let kind=(m===2 && r<0.12) ? 'E' : AG[r2<0.6?0:1];
+      if(own){ let x=r, c=null; for(const q in own){ c=q; x-=own[q]; if(x<=0) break; } kind=c; }   // a painter's own kinds of inner fusion (Rothko: his soft stacked fields are a Synthesis; a Genesis of him is not him)
+      mem.sort((x,y)=>(x.mix?1:0)-(y.mix?1:0)); if(mem[0].mix){ D=null; continue; }   // mix ways (near one protected work): cut-outs and genes only, never the ground of a Collage, never alone among themselves
+      D={kind,v:mem.map(w=>w.v),n:mem.map(w=>w.n).join('+')}; const key=kind+mem.map(w=>w.v).sort().join('.'); if(!used[key]){ used[key]=1; break; } }
+    S[j]=D||{kind:'pure',v:[K.sc.filter(w=>!w.mix)[0].v],n:K.sc.filter(w=>!w.mix)[0].n,fn:K.sc.filter(w=>!w.mix)[0].fn,again:1}; }
+  return S[i];
+}
+function _onePaint(k,ctx,CW,CH,chords,lim,gc,seed,mode,ph){
+  const K=_oneRead(k,chords,gc,mode); let n=Math.max(0,ph|0); if(_variantCap!=null) n%=_variantCap;   // Free: the first swipes only
+  const D=_onePlan(K,n), sd=(n<_ONE_ROUND && !D.again) ? seed : ((seed^Math.imul(n,2654435761))>>>0);
+  try{ globalThis.__ONE={k,attempt:n,kind:D.kind,pick:D.n}; }catch(_){}
+  const was=_oneIn; _oneIn=true;
+  try{
+    if(D.kind==='pure') return D.fn ? _kuWay(D.fn,ctx,CW,CH,chords,lim,gc,sd) : _fuRealOverlay(k,ctx,CW,CH,chords,lim,gc,sd,mode,D.v[0]);
+    const G=globalThis, keep=G.__PAINT_FU_PHS, keys=D.v.map(()=>k);
+    G.__PAINT_FU_PHS={keys,phs:D.v,fs:D.kind,rv:9};
+    try{ drawFusionOverlay(ctx,CW,CH,chords,lim,gc,(K.seed^Math.imul(n+1,2654435761))>>>0,mode,D.v[0],keys); } finally { G.__PAINT_FU_PHS=keep; }
+  } finally { _oneIn=was; }
+}
+/*ONEEND*/
 const _FU_ENGINES={raffel:drawRaffelOverlay,picasso:drawPicassoOverlay,matisse:drawMatisseOverlay,pollock:drawPollockOverlay,bloom:drawBloomOverlay,miro:drawMiroOverlay,mondrian:drawMondrianOverlay,bauhaus:drawBauhausOverlay,gold:drawGoldOverlay,rothko:drawRothkoOverlay,bulge:drawBulgeOverlay,wave:drawWaveOverlay,spiral:drawSpiralOverlay,arcs:drawArcsOverlay,pop:drawPopOverlay,mitchell:drawMitchellOverlay,monet:drawMonetOverlay,hokusai:drawHokusaiOverlay,lichtenstein:drawLichtensteinOverlay,klee:drawKleeOverlay,delaunay:drawDelaunayOverlay,thomas:drawThomasOverlay};
 function _fuRealOverlay(k, ctx, CW, CH, chords, lim, gc, seed, mode, ph){
   switch(k){
-    case 'kusama':    return drawKusamaOverlay(ctx,CW,CH,chords,lim,gc,seed,ph);
+    case 'kusama':    return (_RF_SAMPLING||_kuInFu) ? _kuVariant(ctx,CW,CH,chords,lim,gc,seed,ph) : drawKusamaOverlay(ctx,CW,CH,chords,lim,gc,seed,ph);   // in a fusion her variant, on her own the one Kusama
     case 'kandinsky': return drawKandinskyOverlay(ctx,CW,CH,lim,seed,mode,gc,ph,chords.length,chords);
     case 'mosaic': case 'notes': return;
     default: { const fn=_FU_ENGINES[k]; if(typeof fn==='function') fn(ctx,CW,CH,chords,lim,gc,seed,mode,ph); }
@@ -25719,7 +25973,8 @@ const _FG9_OLDV={ raffel:[1,2,4,6,7,8,9], picasso:[1,4,5,7,9], matisse:[1,2,3,4,
 // his picks per partner (S old, N new) where they differ from the slot's default; a fusion of three takes the default
 const _FG9_PAIR={ thomas:{2:{hokusai:'S'},3:{lichtenstein:'S'},4:{hokusai:'N'},6:{hokusai:'S'},7:{matisse:'S'},8:{matisse:'N'},9:{matisse:'N'}}, delaunay:{1:{lichtenstein:'N'},3:{hokusai:'S',matisse:'S'},5:{matisse:'S'},6:{hokusai:'S'},7:{lichtenstein:'N'},8:{matisse:'S'},9:{hokusai:'S'}}, klee:{1:{lichtenstein:'N'},3:{lichtenstein:'N'},6:{hokusai:'S'},7:{lichtenstein:'N'},9:{hokusai:'S'}}, lichtenstein:{2:{matisse:'N'},4:{picasso:'N'},5:{matisse:'N'},6:{picasso:'N'}}, hokusai:{2:{matisse:'N'},3:{matisse:'N'},9:{matisse:'N'}}, monet:{1:{matisse:'N'},5:{matisse:'S'},6:{lichtenstein:'N'},7:{lichtenstein:'N'},9:{matisse:'N'}}, mitchell:{2:{hokusai:'S'},3:{hokusai:'S'},5:{lichtenstein:'N'},6:{lichtenstein:'N'},7:{lichtenstein:'N'},8:{lichtenstein:'S',hokusai:'S'}}, pop:{1:{lichtenstein:'N'},3:{hokusai:'S'},4:{lichtenstein:'N'},6:{matisse:'N'},8:{matisse:'N'},9:{hokusai:'N'}}, arcs:{1:{lichtenstein:'N'},4:{lichtenstein:'N'},5:{hokusai:'N'},7:{matisse:'S'},8:{lichtenstein:'S'},9:{hokusai:'S'}}, spiral:{2:{hokusai:'S'},4:{lichtenstein:'S'},5:{matisse:'S'},6:{lichtenstein:'N'},8:{lichtenstein:'S'},9:{matisse:'N'}}, wave:{1:{lichtenstein:'N'},3:{hokusai:'S'},8:{matisse:'N'}}, bulge:{1:{lichtenstein:'N'},2:{hokusai:'S'},3:{hokusai:'S'},6:{hokusai:'S'},8:{hokusai:'S'}}, rothko:{1:{hokusai:'S',matisse:'S'},2:{matisse:'S'},4:{matisse:'N'},8:{hokusai:'S'},9:{hokusai:'S'}}, gold:{2:{hokusai:'S'},3:{hokusai:'S'},4:{hokusai:'N'},9:{hokusai:'S'}}, kandinsky:{1:{lichtenstein:'N'},2:{hokusai:'S'},3:{hokusai:'S'},5:{matisse:'S'},6:{hokusai:'S'},8:{hokusai:'N'},9:{lichtenstein:'N'}}, bauhaus:{1:{lichtenstein:'N'},2:{hokusai:'S'},3:{hokusai:'S'},4:{matisse:'S'},6:{hokusai:'S'},9:{lichtenstein:'N'}}, mondrian:{3:{hokusai:'S'},5:{lichtenstein:'N'},6:{hokusai:'S'},7:{hokusai:'S'},9:{matisse:'N'}}, miro:{1:{lichtenstein:'N'},2:{hokusai:'S'},3:{lichtenstein:'N'},6:{lichtenstein:'N'},7:{lichtenstein:'S'},8:{lichtenstein:'S'},9:{lichtenstein:'N'}}, kusama:{3:{hokusai:'S'},4:{hokusai:'N'},7:{matisse:'N'},8:{matisse:'N'},9:{hokusai:'S'}}, bloom:{2:{lichtenstein:'N'},3:{hokusai:'S'},6:{lichtenstein:'N'},8:{lichtenstein:'S'},9:{matisse:'N'}}, pollock:{1:{lichtenstein:'N'},4:{lichtenstein:'N'},5:{lichtenstein:'N'},9:{lichtenstein:'N'}}, raffel:{5:{matisse:'S'}}, matisse:{2:{lichtenstein:'N'},3:{lichtenstein:'N'},4:{lichtenstein:'N'},7:{picasso:'S'},8:{lichtenstein:'S'}}, picasso:{3:{hokusai:'S'},4:{hokusai:'N'},5:{lichtenstein:'N'},6:{hokusai:'S'},7:{lichtenstein:'N'},9:{lichtenstein:'N'}} };
 const _FG9_OLD=new Set(['hokusai,pollock','hokusai,lichtenstein','picasso,pollock']);   // his word, 19 Dec 08:39–08:44: on these pairs of the audit the old (rules 8) won — they keep the old genes in every variant
-function _fg9Of(F){ const ks=F.keys||[], ph=F.phs||[]; if(_FG9_OLD.has(ks.slice().sort().join(','))) return ks.map(()=>null); return ks.map((k,i)=>{ const T=_FG9[k]; if(!T) return null; const N=_capN(ARTIST_VARIANT_N[k]||T.length), p=ph[i]|0, v=((p%N)+N)%N; let o=(_FG9_OLDV[k]||[]).includes(v); const pr=(_FG9_PAIR[k]||{})[v], w=ks.length===2 ? ks[1-i] : null; if(pr && w && pr[w]) o=pr[w]==='S'; return (v===0 || o) ? null : (T[v]||null); }); }   // Listens (slot 0) keeps the rules 8 genes as they were (his word, 19 Dec 07:53: the landing's pairs stay)
+function _fg9Of(F){ const ks=F.keys||[], ph=F.phs||[]; if(ks.length>1 && ks.every(k=>k===ks[0])){ const T=_FG9[ks[0]]; if(T) return ks.map((k,i)=>{ const N=_capN(ARTIST_VARIANT_N[k]||T.length), p=ph[i]|0; return T[((p%N)+N)%N]||null; }); }   // a painter with herself (one Kusama, 19 Dec 2026): the genes of her two variants, else both parents give the same gene and every Genesis is the same picture
+  if(_FG9_OLD.has(ks.slice().sort().join(','))) return ks.map(()=>null); return ks.map((k,i)=>{ const T=_FG9[k]; if(!T) return null; const N=_capN(ARTIST_VARIANT_N[k]||T.length), p=ph[i]|0, v=((p%N)+N)%N; let o=(_FG9_OLDV[k]||[]).includes(v); const pr=(_FG9_PAIR[k]||{})[v], w=ks.length===2 ? ks[1-i] : null; if(pr && w && pr[w]) o=pr[w]==='S'; return (v===0 || o) ? null : (T[v]||null); }); }   // Listens (slot 0) keeps the rules 8 genes as they were (his word, 19 Dec 07:53: the landing's pairs stay)
 const _fg9Gene=(g,e)=> (!e || (e.f===undefined && !e.h)) ? g : Object.assign({}, g, e.f!==undefined ? {form:e.f} : {}, e.h ? {hand:e.h} : {});
 // the ground the colour member's picture has, in the piece's own key; the ink turns with it
 function _fg9Ground(P,e,A,bw){
@@ -28730,6 +28985,7 @@ function _bhnNew(ctx,CW,CH,chords,lim,gc,ss,mode,kind){
 }
 // === BHNEW END ===
 function drawBauhausOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
+  if(_oneGo('bauhaus')) return _onePaint('bauhaus',ctx,CW,CH,chords,lim,gc,sessionSeed,mode,phaseIndex);   // on his own: the one painter (see ONE PAINTER)
   if(!lim || !chords || !chords.length) return;
   const ss = sessionSeed | 0;
   const cn = chords.length;
@@ -43528,7 +43784,10 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     const cur = (style ? phaseIndex : shufVariant)|0;
     // IN ORDER (30 Nov 2026, his word: "no chance needed there"): ← goes 1, 2, 3 … N and round again — never a random jump. Free: his two,
     // then the third ← shows what Pro has (_varTease), then 1, 2 again
-    const next = ((cur % N) + 1) % N;
+    // ONE PAINTER (19 Dec 2026, his word: "every swipe paints a new one, as fusions do"): a painter who is one painter (_oneOn, 02-draw) has no
+    // round of ten — ← counts on and each number is a new painting of his. Free keeps its three.
+    const _one = N>FREE_VARIANTS && typeof _oneOn==='function' && _oneOn(k);
+    const next = _one ? cur+1 : ((cur % N) + 1) % N;
     if(style) setPhaseIndex(next); else setShufVariant(next);
     return true;
   };
@@ -44143,7 +44402,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       // the buyer's poster exactly.
       const _qv=parseInt(_u.get('v'),10);
       const _vN=(k)=> (typeof ARTIST_VARIANT_N!=='undefined' && ARTIST_VARIANT_N[k]) || 8;
-      if(qrArtistRef.current && Number.isInteger(_qv) && _qv>=0 && _qv<_vN(qrArtistRef.current)){ qrVariantRef.current=_qv; }
+      if(qrArtistRef.current && Number.isInteger(_qv) && _qv>=0 && (_qv<_vN(qrArtistRef.current) || (_qv<100000 && typeof _oneOn==='function' && _oneOn(qrArtistRef.current)))){ qrVariantRef.current=_qv; }   // a one painter (02-draw) counts his swipes on past ten
       // ?with=mondrian.2,miro.3 — the other members of a fusion poster, each with
       // the exact variant printed. Up to 4 (a stage holds 5).
       const _qw=_u.get('with');
