@@ -1334,6 +1334,7 @@ function _rectChordColor(chords, pIdx, MAX_RECTS, gc){
 // variant is painted by the veil engine below (_rk2Paint), which reads the
 // fields' count, heights, values and edges from the music.
 function drawRothkoOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
+  if(_oneGo('rothko')) return _onePaint('rothko',ctx,CW,CH,chords,lim,gc,sessionSeed,mode,phaseIndex);   // on his own: the one painter (see ONE PAINTER)
   if(!lim||!chords||!chords.length) return;
   const ss=sessionSeed|0;
   // ── VARIANT (Dec 2026, ten): 0 What he heard (the Chapel) · 1 No. 61 (Rust and Blue) · 2 No. 14 (1960) · 3 Orange and Yellow · 4 White Center ·
@@ -1767,6 +1768,7 @@ function _mtnNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,kind){
 }
 // === MTNEW END ===
 function drawMatisseOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
+  if(_oneGo('matisse')) return _onePaint('matisse',ctx,CW,CH,chords,lim,gc,sessionSeed,mode,phaseIndex);   // on his own: the one painter (see ONE PAINTER)
   if(!lim||!chords||!chords.length) return;
   const ss=sessionSeed|0;
   // ── PHASE CHOOSER: commit to ONE of Matisse's modes per painting ──
@@ -3055,6 +3057,7 @@ function _pknNew(ctx,CW,CH,chords,lim,gc,ss,mode,kind){
 }
 // === PKNEW END ===
 function drawPollockOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
+  if(_oneGo('pollock')) return _onePaint('pollock',ctx,CW,CH,chords,lim,gc,sessionSeed,mode,phaseIndex);   // on his own: the one painter (see ONE PAINTER)
   if(lim === 0 || !chords || chords.length === 0) return;
   const ss = sessionSeed|0;
   const N = Math.min(lim, chords.length);
@@ -4560,6 +4563,7 @@ function _pcnCards(ctx,CW,CH,chords,lim,gc,sessionSeed,mode){
 }
 // === PCNEW END ===
 function drawPicassoOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
+  if(_oneGo('picasso')) return _onePaint('picasso',ctx,CW,CH,chords,lim,gc,sessionSeed,mode,phaseIndex);   // on his own: the one painter (see ONE PAINTER)
   if(!lim||!chords||!chords.length) return;
   const ss=sessionSeed|0;
   // ── VARIANT: 0 Light line (the 1949 light drawings) · 1 Weeping Woman · 2 Guitar ·
@@ -5367,6 +5371,7 @@ function _mdnNew(ctx,CW,CH,chords,lim,gc,ss,mode,kind){
 }
 // === MDNEW END ===
 function drawMondrianOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
+  if(_oneGo('mondrian')) return _onePaint('mondrian',ctx,CW,CH,chords,lim,gc,sessionSeed,mode,phaseIndex);   // on his own: the one painter (see ONE PAINTER)
   if(!lim||!chords||!chords.length) return;
   const ss=sessionSeed|0;
   const cn=chords.length;
@@ -6107,6 +6112,7 @@ function _vsnNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,kind){
   _pmFinish(ctx,CW,CH,'canvas',ss);
 }
 function drawBulgeOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
+  if(_oneGo('bulge')) return _onePaint('bulge',ctx,CW,CH,chords,lim,gc,sessionSeed,mode,phaseIndex);   // on his own: the one painter (see ONE PAINTER)
   // 18 Dec 2026, the quality round: ten variants. 5 Tridim, 8 Vega-Nor, 9 Riu-Kiu are _vsnNew; the old ones are painted in flat matte
   // paint (the song colours muted, no neon). The small hexagon cubes of slot 5 are retired, their code stays.
   if(!drawBulgeOverlay._in){ const _pn=_capN(10), _pk=((phaseIndex|0)%_pn+_pn)%_pn; if(_pk===5||_pk>=8){ _vsnNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,_pk===5?0:_pk===8?1:2); return; }
@@ -6558,6 +6564,7 @@ function _stnNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,kind){
   _pmFinish(ctx,CW,CH,'canvas',ss); _setCurE(0.5);
 }
 function drawArcsOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
+  if(_oneGo('arcs')) return _onePaint('arcs',ctx,CW,CH,chords,lim,gc,sessionSeed,mode,phaseIndex);   // on his own: the one painter (see ONE PAINTER)
   if(!lim || !chords || !chords.length) return;
   // 18 Dec 2026, his yes: Stella is painted in pigment on canvas, not in neon. The whole painter runs once more inside itself with
   // the colours taken down to pigment (_stSoft, and gc wrapped), and gets the weave of the canvas over it. Variants 8 and 9
@@ -6973,6 +6980,7 @@ function _frnNew(ctx,CW,CH,chords,lim,gc,ss,mode,kind){
 }
 // === FRNEW END ===
 function drawBloomOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
+  if(_oneGo('bloom')) return _onePaint('bloom',ctx,CW,CH,chords,lim,gc,sessionSeed,mode,phaseIndex);   // on his own: the one painter (see ONE PAINTER)
   if(!lim || !chords || !chords.length) return;
   const ss = sessionSeed | 0;
   const _pn=_capN(10); const _fpick=((phaseIndex|0)%_pn+_pn)%_pn;
@@ -8050,6 +8058,7 @@ function _lcnNew(ctx,CW,CH,chords,lim,gc,ss,mode,kind){
   _setCurE(0.5);
 }
 function drawLichtensteinOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
+  if(_oneGo('lichtenstein')) return _onePaint('lichtenstein',ctx,CW,CH,chords,lim,gc,sessionSeed,mode,phaseIndex);   // on his own: the one painter (see ONE PAINTER)
   if(!lim || !chords || !chords.length) return;
   const ss=sessionSeed|0, rnd=_seedRnd(23, ss, 0, 0);
   const {col, meta, css, flat, cn}=_trioChordTools(chords, gc);
@@ -8499,6 +8508,7 @@ function _klPoly(ctx,CW,CH,H,N,P,fam,R,J,S,ss,isBW){ const cn=H.cn;
 }
 // === KLNEW END ===
 function drawKleeOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
+  if(_oneGo('klee')) return _onePaint('klee',ctx,CW,CH,chords,lim,gc,sessionSeed,mode,phaseIndex);   // on his own: the one painter (see ONE PAINTER)
   if(!lim || !chords || !chords.length) return;
   const ss=sessionSeed|0, rnd=_seedRnd(40, ss, 0, 0);
   const {col, meta, css, shade, cn}=_trioChordTools(chords, gc);
@@ -8983,6 +8993,7 @@ function _pmBrushFinish(ctx,CW,CH,ss){ if(_noBg) return; const R=_pmR((ss^0x2b7)
   ctx.restore(); _pmFinish(ctx,CW,CH,'canvas',ss); }
 // === DLNEW END ===
 function drawDelaunayOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
+  if(_oneGo('delaunay')) return _onePaint('delaunay',ctx,CW,CH,chords,lim,gc,sessionSeed,mode,phaseIndex);   // on his own: the one painter (see ONE PAINTER)
   if(!lim || !chords || !chords.length) return;
   const ss=sessionSeed|0;
   // 18 Dec 2026, his pick of ten (Free gets attractive ones but not the most): 0 What he heard · 1 Rythme sans fin · 2 Formes circulaires · 3 Windows · 4 Rhythm · 5 Blériot · 6 Prismes électriques · 7 Tower · 8 Circular forms in oil · 9 Premier Disque (1, 2, 7, 8 the Paintiano set, _dlnNew; the old ones get the marks of the brush). Soleil Lune and Bal Bullier retired (code kept). Free: 0, 1, 2.
@@ -9410,6 +9421,7 @@ function _rfnNew(ctx,CW,CH,chords,lim,gc,ss,mode,kind,chords0){
 }
 
 function drawRaffelOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
+  if(_oneGo('raffel')) return _onePaint('raffel',ctx,CW,CH,chords,lim,gc,sessionSeed,mode,phaseIndex);   // on his own: the one painter (see ONE PAINTER)
   if(!lim || !chords || !chords.length) return;
   if(!_RF_SAMPLING) gc=_rfPig(gc,mode);   // his own paintings: the piece's colours as pigment lit on his night, not neon (18 Dec 2026)
   // -- density cap: long pieces get a uniform subsample (sqrt scale) so the
@@ -10056,6 +10068,7 @@ function _hknNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,kind){
   }
 }
 function drawSpiralOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
+  if(_oneGo('spiral')) return _onePaint('spiral',ctx,CW,CH,chords,lim,gc,sessionSeed,mode,phaseIndex);   // on his own: the one painter (see ONE PAINTER)
   // 18 Dec 2026, the quality round: ten variants. 1 Evolution, 8 Adulthood, 9 the Key are _hknNew; the old ones are painted in
   // tempera pigment on paper (the song colours muted, no neon). The old Spiral of slot 1 is retired, its code stays below.
   if(!drawSpiralOverlay._in){ const _pn=_capN(10), _pk=((phaseIndex|0)%_pn+_pn)%_pn; if(_pk===1||_pk>=8){ _hknNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,_pk===1?1:_pk===8?0:2); return; }
@@ -10613,6 +10626,7 @@ function _kmnNew(ctx,CW,CH,chords,lim,gc,ss,mode,kind){
 }
 // === KMNEW END ===
 function drawGoldOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
+  if(_oneGo('gold')) return _onePaint('gold',ctx,CW,CH,chords,lim,gc,sessionSeed,mode,phaseIndex);   // on his own: the one painter (see ONE PAINTER)
   if(!lim || !chords || !chords.length) return;
   const ss = sessionSeed | 0;
   const cn = chords.length;
@@ -11945,6 +11959,7 @@ function _hrnNew(ctx,CW,CH,chords,lim,gc,ss,mode,kind){
   }
 }
 function drawPopOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
+  if(_oneGo('pop')) return _onePaint('pop',ctx,CW,CH,chords,lim,gc,sessionSeed,mode,phaseIndex);   // on his own: the one painter (see ONE PAINTER)
   if(!lim || !chords || !chords.length) return;
   const ss = sessionSeed | 0;
   // ── VARIANT (chosen by vote from every version we had): 0 Haring listens (the party, the parade along the snake, or the
@@ -12099,6 +12114,7 @@ function _rynNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,kind){
   _pmFinish(ctx,CW,CH,'canvas',ss);
 }
 function drawWaveOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
+  if(_oneGo('wave')) return _onePaint('wave',ctx,CW,CH,chords,lim,gc,sessionSeed,mode,phaseIndex);   // on his own: the one painter (see ONE PAINTER)
   // 18 Dec 2026, the quality round: ten variants. 6 the twisted ribbons, 8 the Rhomboids, 9 the folding discs are _rynNew; the old
   // ones are painted in flat matte paint (the song colours muted, no neon). The Triangles of slot 6 are retired, their code stays.
   if(!drawWaveOverlay._in){ const _pn=_capN(10), _pk=((phaseIndex|0)%_pn+_pn)%_pn; if(_pk===6||_pk>=8){ _rynNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,_pk===6?3:_pk===8?0:2); return; }
@@ -12822,6 +12838,7 @@ function _jmnNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,kind){
   _pmFinish(ctx,CW,CH,'canvas',ss); _setCurE(0.5);
 }
 function drawMitchellOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
+  if(_oneGo('mitchell')) return _onePaint('mitchell',ctx,CW,CH,chords,lim,gc,sessionSeed,mode,phaseIndex);   // on his own: the one painter (see ONE PAINTER)
   if(!lim || !chords || !chords.length) return;
   const ss = sessionSeed | 0;
   // 6-PHASE CHOOSER (Free cap=2 sees Gestural Garden + Color Bursts).
@@ -13222,6 +13239,7 @@ function _monN(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,kind){
   _pmFinish(ctx,CW,CH,'canvas',ss); _setCurE(0.5);
 }
 function drawMonetOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
+  if(_oneGo('monet')) return _onePaint('monet',ctx,CW,CH,chords,lim,gc,sessionSeed,mode,phaseIndex);   // on his own: the one painter (see ONE PAINTER)
   if(!lim || !chords || !chords.length) return;
   const ss = sessionSeed | 0;
   // VARIANT: 0 What he heard (_monListen, generative) · 2 Impression (both as they were). The rest is the Paintiano set (_monN, 18 Dec 2026, his pick of ten):
@@ -13665,6 +13683,7 @@ function _wvnNew(kind,ctx,CW,CH,chords,lim,gc,ss,mode){
   _setCurE(0.5);
 }
 function drawHokusaiOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
+  if(_oneGo('hokusai')) return _onePaint('hokusai',ctx,CW,CH,chords,lim,gc,sessionSeed,mode,phaseIndex);   // on his own: the one painter (see ONE PAINTER)
   if(!lim || !chords || !chords.length) return;
   const ss = sessionSeed | 0;
   const _pn = _capN(10);
@@ -15096,6 +15115,7 @@ function _mrnBurst(ctx,CW,CH,H,N,P,fam,R,S,ss,isBW,warm,cool){ const cn=H.cn, in
 }
 // === MRNEW END ===
 function drawMiroOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
+  if(_oneGo('miro')) return _onePaint('miro',ctx,CW,CH,chords,lim,gc,sessionSeed,mode,phaseIndex);   // on his own: the one painter (see ONE PAINTER)
   if(!lim||!chords||!chords.length) return;
   const ss=sessionSeed|0;
   // ── PHASE CHOOSER: commit to ONE of Miró's modes per painting ──
@@ -16528,6 +16548,7 @@ function _thnNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,kind){
   _setCurE(0.5);
 }
 function drawThomasOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
+  if(_oneGo('thomas')) return _onePaint('thomas',ctx,CW,CH,chords,lim,gc,sessionSeed,mode,phaseIndex);   // on his own: the one painter (see ONE PAINTER)
   if(!lim || !chords || !chords.length) return;
   const _thPM=true, _thR=_mtR(94000,sessionSeed|0);   // (18 Dec 2026) every dab painted with the brush (_thnDab), the old cut tile (_thDab) kept in the code
   // VARIANT: 0 What she heard (_thListen: her Sonata, one colour over the others; the first, a chooser of her paths, retired as _thListenOld, code kept) · 1 Resurrection · 2 Concerto · 3 Starry Night · 4 Snoopy · 5 Eclipse · 6 Red Azaleas · 7 Air View of a Spring Nursery · 8 Snow Reflections on Pond · 9 her watercolours (_thnNew kinds 0, 3, 5; its kinds 1 Hydrangeas, 2 White Dogwood, 4 Music Series not taken, code kept). Free: 0, 1 and 2.
@@ -22990,6 +23011,45 @@ let _fuSampleCache = new Map();
 // The real engines by key. (A globalThis['draw…Overlay'] lookup silently found
 // nothing in the module-scoped Vite build, so every fusion except Kusama /
 // Kandinsky sampled a blank canvas and painted on a black ground.)
+/*ONEBEGIN*/
+// ONE PAINTER (19 Dec 2026, after the one Kusama): a painter in _ONE has no variants on his own. His swipe is his next attempt at
+// the piece: his variants are his ways (v = the variant, w = what in a piece calls for it, as in _KU_WAYS), the piece ranks them
+// and he paints them in that order; after every two of them he paints those two together, the painter with himself (a Collage
+// where the piece cuts, a Synthesis where it flows, a Genesis where it grows). No lot, no quota. Copies of protected works are
+// left out of his language (Picasso 2, 6, 8; Pollock 4), and what he called childish (Matisse's goldfish, 7). In fusions with other painters his variants paint as before.
+const _ONE={
+  picasso:{on:1,ways:{listen:{v:0,w:{poly:1,chroma:1,contrast:1}}, line:{v:1,w:{poly:-3,leaps:1,loud:-1}}, harlequin:{v:3,w:{regular:3,rep:1,back:1,major:1}}, analytic:{v:4,w:{chroma:2,major:-2,poly:1,contrast:-1,dyn:-1}},
+    bottle:{v:5,w:{pace:-2,loud:-1,rests:1,major:1}}, guitar:{v:7,w:{major:2,legato:1,pace:-1,regular:1}}, cards:{v:9,w:{pace:2,major:1,loud:1,leaps:1}}}},
+  matisse:{on:1,ways:{listen:{v:0,w:{major:1,regular:1,pace:1}}, polynesia:{v:1,w:{regular:2,back:2,rep:1}}, beasts:{v:2,w:{contrast:2,span:1,bass:-1}}, icarus:{v:3,w:{poly:-2,rests:2,pace:-1,leaps:1}}, lagoon:{v:4,w:{legato:2,pace:-1,dyn:-1,regular:1}},
+    red:{v:5,w:{major:1,loud:2,poly:1,chroma:1}}, frames:{v:6,w:{pace:2,poly:1,regular:1}}, vence:{v:8,w:{pace:-2,legato:1,loud:-2,poly:1}}, gerbe:{v:9,w:{rise:2,climax:1,loud:1,dyn:1}}}},
+  pollock:{on:1,ways:{mural:{v:0,w:{regular:2,loud:2,bass:-1,pace:1}}, drip:{v:1,w:{pace:3,chroma:1,regular:1}}, autumn:{v:2,w:{legato:2,pace:-1,rests:1,span:1}}, fathom:{v:3,w:{major:-2,bass:-2,loud:1,register:-2}},
+    convergence:{v:5,w:{major:1,loud:2,contrast:2,chroma:1}}, shimmer:{v:6,w:{register:2,loud:-2,pace:1,leaps:-1}}, galaxy:{v:7,w:{regular:1,major:-1,register:1,rep:1,span:1}}, black:{v:8,w:{pace:-2,poly:-1,rests:2,major:-1,dyn:1}}, grey:{v:9,w:{rise:-2,dyn:1,legato:1,loud:-1}}}},
+  bloom:{on:1,ways:{listen:{v:0,w:{loud:-1,rests:1,register:1}}, cells:{v:1,w:{poly:2,legato:1,regular:1}}, balls:{v:2,w:{major:-1,rests:1,leaps:1,span:1}}, edge:{v:3,w:{rests:3,loud:-1,pace:-1}}, red:{v:4,w:{loud:3,poly:1,dyn:-1}},
+    hanging:{v:5,w:{regular:2,back:1,legato:1}}, matrix:{v:6,w:{regular:2,pace:1,contrast:1,chroma:1}}, mandala:{v:7,w:{pace:-2,back:2,rep:1,loud:-1}}, thrown:{v:8,w:{pace:3,chroma:1,poly:1}}, cascade:{v:9,w:{rise:2,major:-1,span:2,dyn:1}}}}
+};
+let _oneIn=false; const _ONE_READ=new WeakMap();
+function _oneOn(k){ const o=_ONE[k]; return !!(o && o.on); }
+function _oneGo(k){ return !_oneIn && !_RF_SAMPLING && !_kuInFu && _oneOn(k); }
+function _oneRead(k,chords,gc,mode){
+  let M=_ONE_READ.get(chords); if(!M){ M={}; _ONE_READ.set(chords,M); } if(M[k]) return M[k];
+  const A=_kd2Analyze(chords,gc,mode), X=_hear(chords,A), E=_kuEar(chords,A,X); const z=f=>{ const m=_KU_MID[f]; return Math.max(-2.5,Math.min(2.5,(E[f]-m[0])/m[1])); };
+  const W=_ONE[k].ways, sc=[]; for(const n in W){ let s=0,t=0; for(const f in W[n].w){ s+=W[n].w[f]*z(f); t+=Math.abs(W[n].w[f]); } sc.push({n,v:W[n].v,s:t?s/t:0}); }
+  sc.sort((x,y)=>(y.s-x.s)||(x.v-y.v)); const kinds=_kuKinds(E), seq=[]; let f=0;
+  for(let i=0;i<sc.length;i++){ seq.push({kind:'pure',v:[sc[i].v],n:sc[i].n}); if(i%2===1) seq.push({kind:kinds[f++%3],v:[sc[i-1].v,sc[i].v],n:sc[i-1].n+'+'+sc[i].n}); }
+  return (M[k]={seq,seed:_kuPieceSeed(chords)});
+}
+function _onePaint(k,ctx,CW,CH,chords,lim,gc,seed,mode,ph){
+  const K=_oneRead(k,chords,gc,mode), N=_capN(ARTIST_VARIANT_N[k]||10), n=((ph|0)%N+N)%N, D=K.seq[n%K.seq.length];
+  try{ globalThis.__ONE={k,attempt:n,kind:D.kind,pick:D.n}; }catch(_){}
+  const was=_oneIn; _oneIn=true;
+  try{
+    if(D.kind==='pure') return _fuRealOverlay(k,ctx,CW,CH,chords,lim,gc,seed,mode,D.v[0]);
+    const G=globalThis, keep=G.__PAINT_FU_PHS, keys=[k,k];
+    G.__PAINT_FU_PHS={keys,phs:D.v,fs:D.kind,rv:9};
+    try{ drawFusionOverlay(ctx,CW,CH,chords,lim,gc,(K.seed^(n*2654435761))>>>0,mode,D.v[0],keys); } finally { G.__PAINT_FU_PHS=keep; }
+  } finally { _oneIn=was; }
+}
+/*ONEEND*/
 const _FU_ENGINES={raffel:drawRaffelOverlay,picasso:drawPicassoOverlay,matisse:drawMatisseOverlay,pollock:drawPollockOverlay,bloom:drawBloomOverlay,miro:drawMiroOverlay,mondrian:drawMondrianOverlay,bauhaus:drawBauhausOverlay,gold:drawGoldOverlay,rothko:drawRothkoOverlay,bulge:drawBulgeOverlay,wave:drawWaveOverlay,spiral:drawSpiralOverlay,arcs:drawArcsOverlay,pop:drawPopOverlay,mitchell:drawMitchellOverlay,monet:drawMonetOverlay,hokusai:drawHokusaiOverlay,lichtenstein:drawLichtensteinOverlay,klee:drawKleeOverlay,delaunay:drawDelaunayOverlay,thomas:drawThomasOverlay};
 function _fuRealOverlay(k, ctx, CW, CH, chords, lim, gc, seed, mode, ph){
   switch(k){
@@ -25399,6 +25459,7 @@ function _bhnNew(ctx,CW,CH,chords,lim,gc,ss,mode,kind){
 }
 // === BHNEW END ===
 function drawBauhausOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
+  if(_oneGo('bauhaus')) return _onePaint('bauhaus',ctx,CW,CH,chords,lim,gc,sessionSeed,mode,phaseIndex);   // on his own: the one painter (see ONE PAINTER)
   if(!lim || !chords || !chords.length) return;
   const ss = sessionSeed | 0;
   const cn = chords.length;
