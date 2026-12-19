@@ -26026,15 +26026,16 @@ function _fs9Guest(ctx, CW, CH, chords, lim, gc, ss, mode, F, noGround){
     const M=_fs9Mel(chords,48); { const e0=_curE; try{ _setCurE(0.5); for(let i=0;i<3;i++){ const c=gc(60+M.ord[i], 92); tone.push([c[0],c[1],c[2]]); } }catch(_){ } _setCurE(e0); } while(tone.length<3) tone.push([128,128,128]);
     let im=null; try{ g.setTransform(1,0,0,1,0,0); im=g.getImageData(0,0,tw,th); }catch(_){ im=null; }
     if(im){ const d=im.data, N=tw*th, hist=new Uint32Array(256); for(let i=0;i<N;i++){ hist[(d[i*4]*77+d[i*4+1]*150+d[i*4+2]*29)>>8]++; }
-      const pct=(f)=>{ let c=0, t=N*f; for(let v=0;v<256;v++){ c+=hist[v]; if(c>=t) return v; } return 255; };
+      let mo=0, mv=-1; for(let v=4;v<252;v++){ let t=0; for(let j=-4;j<=4;j++) t+=hist[v+j]; if(t>mv){ mv=t; mo=v; } } let gs=0; for(let v=Math.max(0,mo-9);v<=Math.min(255,mo+9);v++) gs+=hist[v]; const hasG=gs>N*0.2, gLo=hasG ? mo-9 : -1, gHi=hasG ? mo+9 : -1, gDark=mo<96, NP=hasG ? Math.max(1,N-gs) : N;   // the ground: the one tone that covers a fifth of the picture or more
+      const pct=(f)=>{ let c=0, t=NP*f; for(let v=0;v<256;v++){ if(v>=gLo && v<=gHi) continue; c+=hist[v]; if(c>=t) return v; } return 255; };
       const hueOf=(c)=>_mtHue(c), lumOf=(c)=>c[0]*0.3+c[1]*0.59+c[2]*0.11, near=(PAL,c,not)=>{ let b=0, bs=1e9; for(let i=0;i<PAL.length;i++){ if(not.indexOf(i)>=0) continue; const dd=Math.abs(((hueOf(PAL[i])-hueOf(c))%360+540)%360-180); if(dd<bs){ bs=dd; b=i; } } return b; };
-      if(gm==='M'){ const i0=near(_MT_PIG,tone[0],[]), far=_MT_PIG.map((c,i)=>i).filter(i=>Math.abs(((hueOf(_MT_PIG[i])-hueOf(_MT_PIG[i0]))%360+540)%360-180)<70), i1=near(_MT_PIG,tone[1],far); let A=_MT_PIG[i0], B=_MT_PIG[i1]; if(lumOf(A)>lumOf(B)){ const t=A; A=B; B=t; } const P=[248,244,234], t1=pct(0.36), t2=pct(0.72);
-        for(let i=0;i<N;i++){ const l=(d[i*4]*77+d[i*4+1]*150+d[i*4+2]*29)>>8, c=l<=t1 ? A : (l<=t2 ? B : P); d[i*4]=c[0]; d[i*4+1]=c[1]; d[i*4+2]=c[2]; d[i*4+3]=255; } }
+      if(gm==='M'){ const i0=near(_MT_PIG,tone[0],[]), far=_MT_PIG.map((c,i)=>i).filter(i=>Math.abs(((hueOf(_MT_PIG[i])-hueOf(_MT_PIG[i0]))%360+540)%360-180)<70), i1=near(_MT_PIG,tone[1],far); let A=_MT_PIG[i0], B=_MT_PIG[i1]; if(lumOf(A)>lumOf(B)){ const t=A; A=B; B=t; } const P=[248,244,234], t1=pct(0.4), t2=pct(0.8), GC=gDark ? [26,30,70] : P;
+        for(let i=0;i<N;i++){ const l=(d[i*4]*77+d[i*4+1]*150+d[i*4+2]*29)>>8, c=(l>=gLo && l<=gHi) ? GC : (l<=t1 ? A : (l<=t2 ? B : (gDark ? P : A))); d[i*4]=c[0]; d[i*4+1]=c[1]; d[i*4+2]=c[2]; d[i*4+3]=255; } }
       else if(gm==='H'){ const C=[[20,40,88],[46,84,142],[132,170,196],[240,236,222]], t1=pct(0.24), t2=pct(0.5), t3=pct(0.78), W2=[226,156,128];
-        for(let i=0;i<N;i++){ const r=d[i*4], gg=d[i*4+1], b=d[i*4+2], l=(r*77+gg*150+b*29)>>8; let c=l<=t1 ? C[0] : (l<=t2 ? C[1] : (l<=t3 ? C[2] : C[3])); if(l>t1 && r>gg*1.3 && r>b*1.45 && r>120) c=W2; d[i*4]=c[0]; d[i*4+1]=c[1]; d[i*4+2]=c[2]; d[i*4+3]=255; } }
+        for(let i=0;i<N;i++){ const r=d[i*4], gg=d[i*4+1], b=d[i*4+2], l=(r*77+gg*150+b*29)>>8; let c=(l>=gLo && l<=gHi) ? (gDark ? C[0] : C[3]) : (l<=t1 ? C[0] : (l<=t2 ? C[1] : (l<=t3 ? C[2] : (gDark ? C[3] : C[2])))); if(!(l>=gLo && l<=gHi) && l>t1 && r>gg*1.3 && r>b*1.45 && r>120) c=W2; d[i*4]=c[0]; d[i*4+1]=c[1]; d[i*4+2]=c[2]; d[i*4+3]=255; } }
       else { const LP=[[214,40,40],[34,72,160]], PR=LP[near(LP,tone[0],[])], Y=[246,206,40], P=[250,248,240], K=[18,16,18], t0=pct(0.14), tH=pct(0.9), pt=Math.max(5,tw/54), rw=pt*0.866, span=Math.max(1,tH-t0);
         for(let y=0;y<th;y++){ const row=Math.round(y/rw), cy=row*rw, ox=(row&1)*pt*0.5; for(let x=0;x<tw;x++){ const i=y*tw+x, r=d[i*4], gg=d[i*4+1], b=d[i*4+2], l=(r*77+gg*150+b*29)>>8; let c;
-            if(l<=t0) c=K; else if(l>=tH) c=P; else if(r>150 && gg>120 && b<gg*0.72 && r>b*1.5) c=Y; else { const dark=1-(l-t0)/span, cx=Math.round((x-ox)/pt)*pt+ox, dx=x-cx, dy=y-cy, rr=pt*0.58*Math.sqrt(Math.max(0.06,dark)); c=(dx*dx+dy*dy<rr*rr) ? PR : P; }
+            if(l>=gLo && l<=gHi) c=gDark ? K : P; else if(l<=t0) c=K; else if(l>=tH) c=gDark ? Y : P; else if(r>150 && gg>120 && b<gg*0.72 && r>b*1.5) c=Y; else { const dark=1-(l-t0)/span, cx=Math.round((x-ox)/pt)*pt+ox, dx=x-cx, dy=y-cy, rr=pt*0.58*Math.sqrt(Math.max(0.06,dark)); c=(dx*dx+dy*dy<rr*rr) ? PR : P; }
             d[i*4]=c[0]; d[i*4+1]=c[1]; d[i*4+2]=c[2]; d[i*4+3]=255; } } }
       g.putImageData(im,0,0);
       const mk=(_S9_GST_C && _S9_GST_C.mk) || document.createElement('canvas'); mk.width=tw; mk.height=th; const h=mk.getContext('2d'), pi=gm==='L' ? 0 : (gm==='H' ? 1 : 2);
@@ -26072,7 +26073,7 @@ function _fs9Own(ctx, CW, CH, chords, lim, gc, ss, mode, F, noGround){
 function _fuSynth5(ctx, CW, CH, chords, lim, gc, ss, mode, F0, noGround){
   if(!chords || !chords.length) return;
   if((F0.rv|0)>=9 && F0.keys.length>1 && F0.keys.every(k=>k===F0.keys[0]) && (_S9_OWN.has(F0.keys[0]) || globalThis.__S9ALT==='own')){ _fs9Own(ctx,CW,CH,chords,lim,gc,ss,mode,F0,noGround); return; }
-  if((F0.rv|0)>=9 && F0.keys.length===2 && globalThis.__S9ALT!=='k18' && _S9_GST.has(F0.keys[0]) && _S9_GSTM[F0.keys[1]] && F0.keys[0]!==F0.keys[1] && (F0.phs[0]|0)>0 && !(F0.keys[0]==='hokusai' && F0.keys[1]==='lichtenstein')){ _fs9Guest(ctx,CW,CH,chords,lim,gc,ss,mode,F0,noGround); return; }
+  if((F0.rv|0)>=9 && F0.keys.length===2 && globalThis.__S9ALT!=='k18' && (_S9_GST.has(F0.keys[0]) || (globalThis.__S9ALT==='gst' && F0.keys[0]!=='pollock')) && _S9_GSTM[F0.keys[1]] && F0.keys[0]!==F0.keys[1] && (F0.phs[0]|0)>0 && !(F0.keys[0]==='hokusai' && F0.keys[1]==='lichtenstein')){ _fs9Guest(ctx,CW,CH,chords,lim,gc,ss,mode,F0,noGround); return; }
   const F = _fu0Fuse(F0.keys, F0.phs, F0.rv); if(!F) return;
   const tr=(ctx.getTransform ? ctx.getTransform() : null), sx=Math.min(3,Math.max(1,tr ? Math.hypot(tr.a,tr.b) : 1)), sy=Math.min(3,Math.max(1,tr ? Math.hypot(tr.c,tr.d) : 1));
   let pk=''; { const e0=_curE; try{ _setCurE(0.5); for(let q=60;q<72;q++) pk+=String(gc(q,100))+';'; }catch(_){} _setCurE(e0); }   // the palette's twelve colours: another palette or tone is another painting
