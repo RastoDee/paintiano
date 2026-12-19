@@ -24384,10 +24384,10 @@ function _S9L(L, u, v, t, R, asp){
     case 'path': { const p=L.p, a=1-t; if(L.cut && t>L.cut) return null; if(L.gaps) for(const g of L.gaps) if(t>g[0] && t<g[1]) return null; if(L.thin && R()<L.thin*t) return null;
       const x=a*a*p[0][0]+2*a*t*p[1][0]+t*t*p[2][0], y=a*a*p[0][1]+2*a*t*p[1][1]+t*t*p[2][1], tx=2*a*(p[1][0]-p[0][0])+2*t*(p[2][0]-p[1][0]), ty=(2*a*(p[1][1]-p[0][1])+2*t*(p[2][1]-p[1][1]))/asp, nn=Math.hypot(tx,ty)||1, o=(u-.5)*(L.w||0.2);
       return [cl(x-ty/nn*o), cl(y+tx/nn*o*asp), L.grow ? 0.5+t*L.grow : (L.fade ? Math.max(0.3,1.3-t*L.fade) : 1), L.ori ? Math.atan2(ty,tx) : null]; }
-    case 'axis': return [u, cl(L.y+(v-L.y)*(L.k||0.3)), L.dec ? Math.max(0.35, 1.2-Math.abs(v-L.y)*L.dec) : 1];
+    case 'axis': { if(L.e && R()<(L.es||0.1)) return [cl(L.e[0]+(u-.5)*0.1), cl(L.e[1]+(v-.5)*0.08), 0.7]; return [u, cl(L.y+(v-L.y)*(L.k||0.3)), L.dec ? Math.max(0.35, 1.2-Math.abs(v-L.y)*L.dec) : 1]; }
     case 'twin': { const q=R()<(L.s||0.62) ? 0 : 1, c=L.c[q]; return [cl(c[0]+(u-.5)*(L.k||0.4)), cl(c[1]+(v-.5)*(L.k||0.4)*0.8), q ? (L.r2||0.75) : (L.r1||1.2)]; }
     case 'hole': { const dx=u-L.x, dy=(v-L.y)/asp, d=Math.hypot(dx,dy)||0.001; if(d<L.r){ const f=(L.r/d)*(1+0.12*R()); return [cl(L.x+dx*f), cl(L.y+dy*f*asp), 1.1]; } return [u, v, 1]; }
-    case 'diag': { const n0=Math.cos(L.a), n1=Math.sin(L.a), sd=(u-.5)*n0+(v-.5)*n1*asp*0+(v-.5)*n1; const g=(L.gap||0.1)/2; if(Math.abs(sd)<g){ const sh=(sd<0 ? -g : g)-sd; return [cl(u+n0*sh*1.6), cl(v+n1*sh*1.6), 1]; } return [u, v, sd<0 ? (L.r1||1.15) : (L.r2||0.85)]; }
+    case 'diag': { const n0=Math.cos(L.a), n1=Math.sin(L.a), sd=(u-.5)*n0+(v-.5)*n1*asp*0+(v-.5)*n1; const g=(L.gap||0.1)/2; if(Math.abs(sd)<g){ const sh=(sd<0 ? -g : g)-sd; return [cl(u+n0*sh*1.6), cl(v+n1*sh*1.6), 1]; } return [u, v, sd<0 ? (L.r1||1.15) : (L.r2||0.85), null, (sd>0 && L.dk) ? L.dk : 0]; }
     case 'edge': { const k=L.k||0.4; if(L.s==='l') return [u*k+0.02, v, 1.1]; if(L.s==='r') return [1-(1-u)*k-0.02, v, 1.1]; if(L.s==='t') return [u, v*k+0.02, 1.1]; return [u, 1-(1-v)*k-0.02, 1.1]; }
     case 'spiral': { if(L.gap && t>L.gap[0] && t<L.gap[1]) return null; const th=(L.a0||0)+t*(L.turns||1.6)*6.2832*(L.dir||1), rr=(L.r0||0.04)+((L.r1||0.4)-(L.r0||0.04))*t, o=(u-.5)*(L.w||0.08);
       return [cl(L.x+(rr+o)*Math.cos(th)), cl(L.y+(rr+o)*Math.sin(th)*asp), 0.6+t*(L.grow||0.8), th+1.5708]; }
@@ -24492,6 +24492,17 @@ function _S9L(L, u, v, t, R, asp){
   E('bloom.3.lichtenstein', {l:'knot',x:.65,y:.3,k:.45,e:[[.2,.84]],es:.1}); E('bloom.7.matisse', {l:'knot',x:.35,y:.62,k:.45,e:[[.78,.16]],es:.1});
   E('arcs.1.matisse', {l:'twin',c:[[.3,.68],[.7,.28]],k:.32,s:.55}); E('arcs.7.lichtenstein', {l:'twin',c:[[.68,.7],[.3,.3]],k:.3,s:.6});
   E('kandinsky.2.matisse', {l:'focus',x:.6,y:.35,k:.4,big:1.5,far:.6}); E('lichtenstein.4.matisse', {l:'focus',x:.62,y:.55,k:.3,big:1.4,far:.7});
+  // tenth pass (the critic's complete review of step 9, 8,84): three carried laws withdrawn, the conditional ones finished where the law can do it
+  for(const k of ['matisse.5.lichtenstein','pollock.5.lichtenstein','lichtenstein.4.matisse']) delete _FS9_CELL[k].law;
+  E('matisse.2.hokusai', {l:'knot',x:.4,y:.3,k:.45,e:[[.74,.8]],es:.16});   // a second interval: one echo below
+  E('pollock.2.hokusai', {l:'path',p:[[.95,.1],[.4,.5],[.05,.9]],w:.26,ori:1});   // one sentence across the silence
+  E('bloom.7.matisse', {l:'knot',x:.4,y:.55,k:.75,big:1.3,e:[[.8,.14]],es:.05});   // one larger transparent mass, a weaker echo
+  E('bloom.8.hokusai', _FS9_CELL['bloom.8.hokusai'].law, {nog:1}); E('pop.8.hokusai', _FS9_CELL['pop.8.hokusai'].law, {nog:1}); E('mitchell.8.hokusai', _FS9_CELL['mitchell.8.hokusai'].law, {nog:1}); E('rothko.2.hokusai', _FS9_CELL['rothko.2.hokusai'].law, {nog:1});   // the partner's hard bands were a ruler across the light: his colour stays, his band goes
+  E('kusama.6.hokusai', {l:'path',p:[[.1,.9],[.5,.18],[.9,.62]],w:.2,thin:.8}); E('kusama.3.matisse', {l:'focus',x:.35,y:.56,k:.28,far:.85,big:1.1});
+  E('gold.5.lichtenstein', {l:'knot',x:.5,y:.24,k:.55,e:[[.5,.6],[.46,.86]],es:.2});   // the threshold above, a faint cascade answering below
+  E('rothko.7.matisse', {l:'cols',c:[.3,.72],w:.06}, {fv:1, rth:{ns:1, sz:.62, glz:3}});   // two vertical depths of colour, not a stack moved aside
+  E('mitchell.8.matisse', {l:'diag',a:.6,gap:.18,dk:.45});   // two masses of gesture, an oblique open passage between
+  E('delaunay.2.hokusai', {l:'axis',y:.45,k:.3,e:[.74,.8],es:.1});   // the axis broken by one small centre that leaps away
 }
 const _FS9_SCALE4={ lichtenstein:{sj:7,sjf:2.4}, matisse:{sc:1.35}, picasso:{sj:6,sjf:1.8} };
 const _fs9Cell=(F)=>{ if((F.rv|0)<9 || !F.keys || F.keys.length<2) return null; const c=_FS9_CELL[F.keys[0]+'.'+(F.phs[0]|0)+'.'+F.keys[1]]; return (c && c.law2 && globalThis.__S9ALT==='b') ? Object.assign({}, c, {law:c.law2}) : c; };
@@ -24809,7 +24820,7 @@ function _fu0Layer(g, K, layer, i0, i1, more, grow, pos, rec){
       let _lawA=null; if(_C9.law){ const o=_S9L(_C9.law, mx/CW, my/CH, i/Math.max(1,n-1), R, CW/CH); if(!o) continue; mx=o[0]*CW; my=o[1]*CH; r*=o[2]; if(o[3]!=null && !_FS9_FIELD.has(kind)) _lawA=o[3]; if(o[4]){ const d=1-o[4]; col=_fuRgbCss(_fuRgb(col).map(q=>q*d)); col2=_fuRgbCss(_fuRgb(col2).map(q=>q*d)); } }   // eighth pass: the picture's composition law (see _S9L)
       if(rec) rec.push(mx,my,(_hs&&kind==='disc')?r/0.78:r,_k0);
       g.save(); g.translate(mx, my);
-      _fu0Mark(g, kind, r, col, F, R, _lawA!=null ? _lawA : _C9.ori==='h' ? (kind==='v9staff' ? 0.5 : 0) : _C9.ori==='fan' ? Math.atan2(my-CH*0.5, mx-CW*0.5) : _ta+(((F.rv|0)>=9 && /^v9(softfield|portal)$/.test(kind)) ? 0 : (/^(field|stripe|stripes|figure|cross|cube|panel|nest|wavyline|bar|gridline|vstripes|checker|stem|arch|step|speech|arrow|scallop|rain|vdrip)$/.test(kind))?0:(R()-.5)*F.wobble*1.2), col2);
+      _fu0Mark(g, kind, r, col, F, R, (_C9.fv && _rf) ? 1.5708 : _lawA!=null ? _lawA : _C9.ori==='h' ? (kind==='v9staff' ? 0.5 : 0) : _C9.ori==='fan' ? Math.atan2(my-CH*0.5, mx-CW*0.5) : _ta+(((F.rv|0)>=9 && /^v9(softfield|portal)$/.test(kind)) ? 0 : (/^(field|stripe|stripes|figure|cross|cube|panel|nest|wavyline|bar|gridline|vstripes|checker|stem|arch|step|speech|arrow|scallop|rain|vdrip)$/.test(kind))?0:(R()-.5)*F.wobble*1.2), col2);
       g.restore();
     }
   }
