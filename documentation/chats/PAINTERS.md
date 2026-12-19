@@ -168,6 +168,10 @@ each agreed with him; from the painters' originals, our own Paintiano versions, 
   And the near-copies left out before are back as `mix:1` ways: Picasso 2, 6, 8, Pollock's Blue Poles, Miró's blue field, Bauhaus's square
   and star, Kusama's pumpkin, flowers and tulips. A mix way is never painted pure, never the ground (first member) of a Collage and never
   alone among mix ways: in a Genesis or Synthesis it dissolves, in a Collage it is cut-outs. Fusions with other painters never lost them.
+  ALL 24 painters are one painters since 19 Dec 2026 night (his yes): Stella (mix: Jasper's Dilemma, Harran), af Klint, Haring, Mitchell,
+  Monet (own kinds: Synthesis and Genesis more, Collage seldom — round cut-outs break his brushwork), Hokusai, Lichtenstein (mix: the
+  painting with the clef), Klee, Delaunay, Alma Thomas (mix: Resurrection, Eclipse), RafFel. Every painter's Listens (variant 0) is one
+  of his ways; the first swipe is the way the piece calls for most, not always Listens (his word: that is OK).
 - Alma Thomas (18 Dec 2026, the second thread, working from the end of the list): 0 Listens (her Sonata), 1 Resurrection,
   2 Concerto, 3 Starry Night, 4 Snoopy, 5 Eclipse, 6 Red Azaleas (order unchanged, so old addresses hold), 7 Air View of a
   Spring Nursery, 8 Snow Reflections on Pond, 9 her watercolours (`_thnNew` kinds 0, 3, 5). Free 0, 1, 2. Every dab is now
