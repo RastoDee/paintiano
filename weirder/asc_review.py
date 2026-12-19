@@ -14,9 +14,9 @@ for v in j.get('data', []):
     if st == 200 and r.get('data') and all(r['data']['attributes'].get(k) for k in F): src = r['data']['attributes']; break
 if not src: print('REVIEW_FAIL no Paintiano contact'); sys.exit(0)
 A = app_id()
-st, j = call('GET', f'/v1/apps/{A}/appStoreVersions?filter[platform]=IOS&filter[appStoreState]=PREPARE_FOR_SUBMISSION')
+st, j = call('GET', f'/v1/apps/{A}/appStoreVersions?filter[platform]=IOS&filter[appStoreState]=PREPARE_FOR_SUBMISSION,REJECTED,METADATA_REJECTED,DEVELOPER_REJECTED')
 V = j['data'][0]['id']
-attrs = {k: src[k] for k in F}; attrs.update(demoAccountRequired=False)
+attrs = {k: src[k] for k in F}; attrs.update(demoAccountRequired=False, notes=open(__file__.rsplit('/', 1)[0] + '/review_notes.txt').read().strip())
 st, r = call('GET', f'/v1/appStoreVersions/{V}/appStoreReviewDetail')
 if st == 200 and r.get('data'):
     RID = r['data']['id']; st, r = call('PATCH', f'/v1/appStoreReviewDetails/{RID}', {'data': {'type': 'appStoreReviewDetails', 'id': RID, 'attributes': attrs}})
