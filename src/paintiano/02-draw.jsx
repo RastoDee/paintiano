@@ -24469,11 +24469,11 @@ function _fu0Place(u, pitch, F, CW, CH, r1, r2, i, n){
 function _fu0Mark(ctx, kind, r, col, F, R, ang, col2){
   col2 = col2 || col;
   /*F9SYN*/ if(_FG_FORM9[kind]){ ctx.save(); ctx.rotate(ang); ctx.globalAlpha=Math.max((F.rv|0)>=9 ? (F.edge>0.15 ? _FS9[6] : _FS9[1]) : 0, F._lf||0, Math.min(F.alpha/Math.sqrt(F.layers), F._la||1)); ctx.fillStyle=col; ctx.strokeStyle=col; const _k0=(F.rv|0)>=9 ? F.keys[0] : '';
-    if(_k0==='pollock' && kind==='v9pour'){ const q=R(); ctx.globalAlpha*=0.55+0.45*q; ctx.scale(0.6+0.9*q, 0.6+0.9*q); }   // sixth pass: Pollock's skeins vary in weight and length (the review: one intensity)
+    if(_k0==='pollock' && kind==='v9pour'){ const q=R(); ctx.globalAlpha*=0.55+0.45*q; if(ctx.scale) ctx.scale(0.6+0.9*q, 0.6+0.9*q); }   // sixth pass: Pollock's skeins vary in weight and length (the review: one intensity)
     const _rth=(_k0==='rothko' && _FS9_FIELD.has(kind)) ? ((_fs9Cell(F)||{}).rth||{}) : null;
     if(_rth){ ctx.shadowBlur=Math.min(40, r*(_rth.ns ? 0.24 : 0.16)); ctx.shadowColor=col; }   // sixth pass: Rothko's edges breathe
     try{ _FG_FORM9[kind](ctx, r, col, (_rth && _rth.ns) ? col : (col2===col ? _fuRgbCss(_fuRgb(col).map(v=>v*0.62)) : col2), R); }catch(_){ }   // seventh pass: a field without stripes where they read mechanical
-    if(_rth){ ctx.shadowBlur=0; const g2=_fuRgbCss(_fuRgb(col).map(v=>v+(255-v)*0.22)); ctx.fillStyle=g2; ctx.strokeStyle=g2; for(let q=0;q<(_rth.glz||1);q++){ ctx.globalAlpha*=(q ? 0.7 : 0.32); ctx.scale(q ? 0.78 : 0.82, q ? 0.72 : 0.7); try{ _FG_FORM9[kind](ctx, r, g2, g2, R); }catch(_){ } } }   // and a lighter glaze inside (two where the field was flat): depth, not a flat cut   // and a lighter glaze inside: depth, not a flat cut
+    if(_rth){ ctx.shadowBlur=0; try{ const g2=_fuRgbCss(_fuRgb(col).map(v=>v+(255-v)*0.22)); ctx.fillStyle=g2; ctx.strokeStyle=g2; for(let q=0;q<(_rth.glz||1);q++){ ctx.globalAlpha*=(q ? 0.7 : 0.32); if(ctx.scale) ctx.scale(q ? 0.78 : 0.82, q ? 0.72 : 0.7); _FG_FORM9[kind](ctx, r, g2, g2, R); } }catch(_){ } }   // and a lighter glaze inside (two where the field was flat): depth, not a flat cut   // and a lighter glaze inside: depth, not a flat cut
     ctx.restore(); ctx.globalAlpha=1; return; }   // rules 9: the variant's own forms
   const soft = F.edge>0.15;
   const passes = soft ? 3 : 1;
@@ -24752,6 +24752,9 @@ function _fuSynth5(ctx, CW, CH, chords, lim, gc, ss, mode, F0, noGround){
     //     a grid: little ink, no hole) is left as it was.
     const _hole=(F.rv|0)>=9 ? _FS9[2] : _FU0_HOLE, _laMin=(F.rv|0)>=9 ? (F.edge>0.15 ? _FS9[6] : _FS9[1]) : _FU0_LA, _thin=(F.rv|0)>=9 ? [_FU0_THIN[0]*_FS9[3],_FU0_THIN[1]*_FS9[3]] : _FU0_THIN;
     let _rd=null;
+    // rules 9, seventh pass: Rothko's soft fields keep their pauses — the nets do not fill his silence (the step-6 review's reference pictures, L 9 and M 9: a light gap as the quiet axis)
+    const _r9q=((F.rv|0)>=9 && F.keys[0]==='rothko' && (F.phs[0]|0)!==4 && ((_fu0DnaOf(F.keys[0], F.phs[0], F.rv)||{}).mark||{}).v9softfield);   // (White Center is the one whose fields must fill the canvas: left bare it was one violet ground)
+    if(_r9q){ K.more=1; K.grow=1; F._la=1; } else
     try{ _rd=_fu0Read(K,1,1);
       if(_FU0_SMALL[0]>0 && !(F.edge>0.15) && F.size[1]<_FU0_SMALL[0] && (_rd.ink>=_FU0_SMALL[2] || _rd.hole>_hole)){
         K.grow=Math.min(_FU0_SMALL[3], _FU0_SMALL[1]/F.size[1]); K.more=1/K.grow; _rd=_fu0Read(K,K.more,K.grow); }
