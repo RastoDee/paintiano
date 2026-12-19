@@ -24325,8 +24325,8 @@ function _fs9Trans(F, CW, CH){
   const D=_fu0DnaOf(k, ph, F.rv); let c=_fu0Hex(D.ground||'#808080');
   if(D.tone==='primary') c=[29,78,216]; else if(D.tone==='gold') c=[212,170,60];
   if(_mono) return Object.assign({t:'none'}, X);   // a black-and-white or gold leader keeps his colour whole (RafFel's Tonnetz): the guest changes only how it is laid and its scale
-  if(_FS9_PALC[k]) c=_FS9_PALC[k].slice(); const tn=_FS9_PALC[k] ? '' : D.tone;
-  return Object.assign({t:'pal', c, tone:_mono ? '' : tn, m:_mono ? 0.22 : 0.5}, X);   // a black-and-white or gold leader is only toned by him, a duotone
+  if(_FS9_PALC[k]){ const P=_FS9_PALC[k]; c=P[ph%P.length].slice(); } const tn=_FS9_PALC[k] ? '' : D.tone;
+  return Object.assign({t:'pal', c, tone:_mono ? '' : tn, m:_mono ? 0.22 : 0.4}, X);   // a black-and-white or gold leader is only toned by him, a duotone
 }
 function _fs9Col(css, T, x, y){
   let q=_fuRgb(css);
@@ -24336,13 +24336,14 @@ function _fs9Col(css, T, x, y){
 }
 // how a guest changes the scale: sj = every sj-th mark is sjf times larger (Lichtenstein's close-up, Miró's one big sign, Haring's giant),
 // sc = all marks larger and fewer (Matisse's cut paper), or smaller and more (Thomas's mosaic, Kusama's dots, Klee's signs)
-const _FS9_SCALE={ lichtenstein:{sj:7,sjf:2.4}, miro:{sj:9,sjf:2.2}, pop:{sj:8,sjf:2.2}, picasso:{sj:6,sjf:1.8}, matisse:{sc:1.35}, bauhaus:{sc:1.25}, mondrian:{sc:1.2}, rothko:{sc:1.4},
+const _FS9_SCALE={ lichtenstein:{sj:7,sjf:1.8}, miro:{sj:9,sjf:1.7}, pop:{sj:8,sjf:1.6}, picasso:{sj:6,sjf:1.5}, matisse:{sc:1.18}, bauhaus:{sc:1.15}, mondrian:{sc:1.12}, rothko:{sc:1.25},
   thomas:{sc:0.72}, kusama:{sc:0.75}, klee:{sc:0.8}, gold:{sc:0.8}, bulge:{sc:0.8}, pollock:{sj:5,sjf:1.7} };
 // how a guest lays a picture, whatever his variant (the third review: Lichtenstein and Matisse as guests laid Klee's signs alike):
 const _FS9_LAY={ lichtenstein:{diagonal:1}, matisse:{stack:1}, hokusai:{flow:1}, picasso:{radial:.6,diagonal:.4}, pollock:{scatter:1}, mondrian:{grid:1}, klee:{grid:1}, kusama:{field:1},
   delaunay:{radial:1}, wave:{stack:1}, monet:{field:1}, mitchell:{scatter:1}, miro:{scatter:1}, rothko:{stack:1}, bauhaus:{grid:.5,diagonal:.5}, kandinsky:{diagonal:.6,scatter:.4}, raffel:{radial:1} };
 // the guest's own colour when he pulls the palette (his variant's ground is often only paper)
-const _FS9_PALC={ matisse:[36,64,180], thomas:[214,92,48], kusama:[222,40,40], pop:[230,60,140], rothko:[150,30,40], bloom:[30,90,200], spiral:[200,110,140], miro:[29,78,216] };
+// (fourth review: Matisse's blue alone made a whole branch one blue register — each of his variants brings another colour of his cut paper)
+const _FS9_PALC={ matisse:[[36,64,180],[214,80,70],[230,186,40],[40,140,90],[200,70,130]], thomas:[[214,92,48],[60,110,190],[230,170,40]], kusama:[[222,40,40],[240,200,30],[30,50,200]], pop:[[230,60,140],[40,120,220]], rothko:[[150,30,40],[200,100,30],[40,40,90]], bloom:[[30,90,200],[200,40,40],[230,180,30]], spiral:[[200,110,140],[90,130,170]], miro:[[29,78,216],[220,40,40],[240,200,30]] };
 const _FS9_FIELD=new Set(['v9softfield','field']);
 const _FS9=[0.25,0.85,0.5,0.4,80,0.18,0.6];   // …; the least opacity of a soft hand (Monet's, Sam Francis's, Rothko's veils keep some air)   // guest share of the marks; least opacity of a mark; the bare stretch the hand may leave (silence); thin-net scale; least light-step from the ground; pigment's grey
 function _fu0DnaOf(k, ph, rv){ const _d=_fu0DnaOf0(k, ph, rv); const a=((rv|0)>=9) && _FS9_ART[k]; if(!a || !_d) return _d; const o=Object.assign({}, _d); if(a.edge!=null) o.edge=a.edge; if(a.density!=null) o.density=(o.density||0.4)*a.density; return o; }
@@ -24640,7 +24641,7 @@ function _fu0Layer(g, K, layer, i0, i1, more, grow, pos, rec){
       const _rf=((F.rv|0)>=9 && F.keys[0]==='rothko' && _FS9_FIELD.has(kind)); if(_rf){ r=Math.max(r, S*0.4);
         if(K.dom9===undefined){ const c0=chords.find(q=>q&&((q.n||q.notes)||[]).length), q0=c0 ? (c0.n||c0.notes)[0] : null; K.dom9=q0 ? _fuRgb(_fu0Tone(gc(q0.m!==undefined?q0.m:60, q0.v!==undefined?q0.v:80),F,0.5)) : null; }
         if(K.dom9 && (i%5)!==3){ const a=_fuRgb(col), b=_fuRgb(col2); col=`rgb(${a.map((v,z)=>v*0.55+K.dom9[z]*0.45|0).join(',')})`; col2=`rgb(${b.map((v,z)=>v*0.55+K.dom9[z]*0.45|0).join(',')})`; } }   // rules 9: Rothko's fields share one dominant tone, every fifth an accent (the review: Rothko 2/5/6 ran together)   // rules 9: Rothko's field spans the canvas
-      { const _T0=(K.T9===undefined) ? (K.T9=_fs9Trans(F,CW,CH)) : K.T9; if(_T0){ if(_T0.sc && !_rf) r*=_T0.sc; if(_T0.sj && !_rf && ((i*13+j*7+layer*5)%_T0.sj)===0) r*=_T0.sjf; } }   // rules 9: the guest's scale (see _FS9_SCALE)
+      { const _T0=(K.T9===undefined) ? (K.T9=_fs9Trans(F,CW,CH)) : K.T9; if(_T0){ if(_T0.sc && !_rf) r*=_T0.sc; if(_T0.sj && !_rf && ((i*13+j*7+layer*5)%_T0.sj)===0) r=Math.min(r*_T0.sjf, Math.max(r, S*0.22)); } }   // one dominant, never a mark that drowns the picture (fourth review: Miró L 7, Haring L 6, Klimt L 10 too loud)   // rules 9: the guest's scale (see _FS9_SCALE)
       let mx=(_rf ? CW*0.5+(R()-.5)*CW*0.04 : x)+(j?(R()-.5)*r*2.2:0), my=y+(j?(R()-.5)*r*2.2:0);
       /*S9T*/ const _T=(K.T9===undefined) ? (K.T9=_fs9Trans(F,CW,CH)) : K.T9; let _ta=0;   // rules 9: the guest's principle (see _FS9_TR)
       if(_T){ if(_T.t==='flow'){ mx+=_T.A*Math.sin(my*_T.w+_T.p); _ta=(_FS9_FIELD.has(kind) || /^v9portal$/.test(kind)) ? 0 : Math.atan(_T.A*_T.w*Math.cos(my*_T.w+_T.p))*0.6; } else { col=_fs9Col(col,_T,mx,my); col2=_fs9Col(col2,_T,mx,my); } }   // a field lies level (his word, 19 Dec)
