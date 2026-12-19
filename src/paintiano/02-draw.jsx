@@ -23684,7 +23684,7 @@ function _fg9Pod(pod, A, CW, CH, D, R, items, under, size, v7){
     // Francis — me: the Edge paintings, the forms on the margins, the white open in the middle · mc: Blue Balls, two clusters at opposite sides ·
     // mb: Big Red, one great mass high up · mh: hanging, the forms dropping in strands from the top · mg: a loose lattice · mm: a mandala round an open centre
     case 'me': { items.forEach(it=>{ const t=(it.u*1.0+0.12)%1, side=Math.floor(t*4), f=t*4-side, dep=0.04+0.12*(1-it.reg)+0.05*R(), P4=[[0.05+0.9*f,dep],[1-dep,0.05+0.9*f],[0.95-0.9*f,1-dep],[dep,0.95-0.9*f]][side]; it.x=CW*P4[0]; it.y=CH*P4[1]; it.s=size(it,0.1); }); return true; }
-    case 'mc': { const Ms=[[0.2,0.26],[0.8,0.74]]; items.forEach(it=>{ const m=Ms[it.u<0.5?0:1], g=()=>(R()+R()+R()-1.5)/1.5; it.x=CW*m[0]+g()*D*0.24; it.y=CH*m[1]+g()*D*0.3; it.s=size(it,0.1); }); return true; }
+    case 'mc': { const Ms=[[0.3,0.3],[0.7,0.7]]; items.forEach(it=>{ const m=Ms[it.u<0.5?0:1], g=()=>(R()+R()+R()-1.5)/1.5; it.x=Math.max(CW*0.06,Math.min(CW*0.94,CW*m[0]+g()*D*0.42)); it.y=Math.max(CH*0.05,Math.min(CH*0.95,CH*m[1]+g()*D*0.5)); it.s=size(it,0.1); }); return true; }
     case 'mb': { items.forEach(it=>{ const g=()=>(R()+R()+R()-1.5)/1.5; it.x=cx+g()*CW*0.46; it.y=CH*0.36+g()*CH*0.3*(0.6+0.4*it.u); it.s=size(it,0.11); }); return true; }
     case 'mh': { const C=5; items.forEach(it=>{ const c=it.k%C; it.x=CW*(0.1+0.8*c/(C-1))+(R()-0.5)*CW*0.06; it.y=CH*(0.03+0.9*Math.pow(clamp(it.u,0,1),0.8)*(0.55+0.45*((c*0.618)%1))); it.s=size(it,0.09)*(1.1-0.4*it.u); }); return true; }
     case 'mg': { const cols=4, rows=Math.round(cols*CH/CW);
