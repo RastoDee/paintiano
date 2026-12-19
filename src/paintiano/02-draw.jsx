@@ -14457,30 +14457,31 @@ function _kuAttempts(C){
 // her variant for each way, so a Collage or a Synthesis of Kusama with Kusama cuts from her real paintings (the net is new, no variant)
 const _KU_VAR={room:0,chains:1,spheres:4,dots:5,life:8};
 let _kuInFu=false;
-// Her attempts at one piece (19 Dec 2026, his wish: colourful, her whole language at every piece). The first picture is the way the
-// piece calls for most; the next swipes go through ALL her ways once, in an order drawn by lot from the piece (the better a way
-// fits, the sooner it tends to come), with a Collage of Kusama with Kusama now and then; after that only Collages, each cut anew.
-// The lot is seeded by the piece, so the same swipe of the same piece is always the same picture.
-function _kuSeq(C,seed){
-  const R=_mtR(seed>>>0,4099); const sc={}; for(const o of C.sc) sc[o.k]=o.s;
-  const first=C.fuse?C.fuse:[C.pick]; const seq=[{kind:'pure',way:first}];
-  let rest=Object.keys(_KU_WAYS).filter(k=>!first.includes(k));
-  const pick=(L)=>{ let t=0; for(const k of L) t+=Math.exp(1.5*sc[k]); let r=R()*t; for(const k of L){ r-=Math.exp(1.5*sc[k]); if(r<=0) return k; } return L[L.length-1]; };
-  let since=1;
-  while(rest.length){
-    if(since>=1 && R()<0.45){ seq.push(_kuCollage(sc,R)); since=0; continue; }
-    const k=pick(rest); rest=rest.filter(x=>x!==k); seq.push({kind:'pure',way:[k]}); since++; }
-  return seq;
+// Her attempts at one piece (19 Dec 2026, his rules: her whole language at every piece, and nothing by quota or by lot: what
+// comes and how it looks follows the piece). Her ways come in the order the piece calls for them; between two of them she paints
+// the two together, Kusama with Kusama, and the piece decides how: a Collage where it cuts (contrast, leaps), a Synthesis where it
+// flows (held notes, a steady pulse), a Genesis where it grows (swells, a rise to the end). After that, the fusions go on with the
+// next pairs of her ways. The same swipe of the same piece is always the same picture.
+function _kuKinds(E){
+  const z=k=>{ const m=_KU_MID[k]; return Math.max(-2.5,Math.min(2.5,(E[k]-m[0])/m[1])); };
+  const sc={A:z('contrast')+z('leaps'), E:z('legato')+z('regular'), G:z('dyn')+z('rise')};
+  return Object.keys(sc).sort((x,y)=>sc[y]-sc[x]);
 }
-function _kuCollage(sc,R){
-  const L=Object.keys(_KU_VAR); const m=[]; const pk=()=>{ const W=L.filter(k=>!m.includes(k)); let t=0; for(const k of W) t+=Math.exp(1.2*(sc[k]||0)); let r=R()*t; for(const k of W){ r-=Math.exp(1.2*(sc[k]||0)); if(r<=0) return k; } return W[W.length-1]; };
-  m.push(pk()); m.push(pk()); const u=R(); return {kind:u<0.4?'A':u<0.7?'E':'G',way:m};   // Collage, Synthesis or Genesis of Kusama with Kusama
+function _kuSeq(C,E){
+  const first=C.fuse?C.fuse:[C.pick]; const order=C.sc.map(o=>o.k).filter(k=>!first.includes(k));
+  const ways=[first].concat(order.map(k=>[k])); const kinds=_kuKinds(E); const seq=[]; let f=0;
+  const pair=(a,b)=>{ const m=[]; for(const k of a.concat(b)) if(_KU_VAR[k]!=null && !m.includes(k)) m.push(k); return m.slice(0,2); };
+  for(let i=0;i<ways.length;i++){ seq.push({kind:'pure',way:ways[i]}); if(i+1<ways.length){ const m=pair(ways[i],ways[i+1]); if(m.length===2) seq.push({kind:kinds[f++%3],way:m}); } }
+  // further swipes: her ways that have a painting of their own, paired by how strongly the piece calls for them
+  const fv=C.sc.map(o=>o.k).filter(k=>_KU_VAR[k]!=null); const more=[];
+  for(let d=2; d<fv.length; d++) for(let i=0;i+d<fv.length;i++) more.push({kind:kinds[f++%3],way:[fv[i],fv[i+d]]});
+  return seq.concat(more);
 }
 function _kuPieceSeed(chords){ let h=2166136261>>>0; const n=chords.length; h=Math.imul(h^n,16777619); for(let i=0;i<Math.min(n,64);i++){ const c=chords[i]; const m=(c&&c.n&&c.n[0])?(c.n[0].m|0):0; h=Math.imul(h^(m+i*31),16777619); } return h>>>0; }
 function _kuOne(ctx,CW,CH,chords,lim,gc,ss,attempt){
   const A=_kd2Analyze(chords,gc,'color'), X=_hear(chords,A); const E=_kuEar(chords,A,X); const C=_kuChoose(E);
   const n=Math.max(0,attempt|0); const seed=_kuPieceSeed(chords);
-  const SEQ=_kuSeq(C,seed); const D = n<SEQ.length ? SEQ[n] : (()=>{ const sc={}; for(const o of C.sc) sc[o.k]=o.s; return _kuCollage(sc,_mtR(seed>>>0,(n*7919+13)>>>0)); })();
+  const SEQ=_kuSeq(C,E); const D=SEQ[n%SEQ.length];
   const sd=(seed^(n*2654435761))>>>0;
   try{ globalThis.__KU_ONE={attempt:n,kind:D.kind,pick:D.way.join('+'),top:C.sc.slice(0,3).map(o=>[o.k,+o.s.toFixed(2)])}; }catch(_){}
   if(D.kind!=='pure'){
