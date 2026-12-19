@@ -354,6 +354,7 @@ Changed only where a gene was weak (audit of 55 pairs):
   the Genesis paints every variant with the rules 8 genes, pixel-identical to rules 8. The table and forms stay in the code. The
   Synthesis by variant (rules 9) stays on. 08:45 he made it precise: only the pairs on the pictures keep the old genes
   (`_FG9_OLD`: Hokusai × Pollock, Hokusai × Lichtenstein, Picasso × Pollock); all else new, then the Genesis audit painter by painter. Lesson: every change of genes is checked against the strong pairs (landing, audit) first.
+  19 Dec Genesis audit done: for all 24 painters, each variant 2-10 x Lichtenstein, Hokusai, Matisse (Picasso where needed) was judged old vs new (his tables from an outside critic, then my objections on 17 disputed cells, his word on each). Picks in `_FG9_OLDV` (slots that keep the old genes) and `_FG9_PAIR` (per-partner exceptions); other partners and fusions of three take the slot's default. Landing pairs and slot 0 stay old.
 - How the Synthesis is made (for the audit): every member is cut to a dozen genes (marks, size, layout, edge, alpha, density, tone)
   of his variant; they are crossed with equal weight into ONE hand that paints the whole song on black in the song's own colours,
   each chord's mark taken in turn from a member's vocabulary. The Collage cuts the members' real paintings; the Genesis deals each
