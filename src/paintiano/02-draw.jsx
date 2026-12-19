@@ -23064,7 +23064,15 @@ const _ONE={
   bauhaus:{on:1,ways:{listen:{v:0,w:{contrast:1,loud:1,major:-1}}, vorkurs:{v:1,w:{regular:2,back:2,rep:1}}, fugue:{v:2,w:{poly:2,regular:1,major:-1,legato:1}}, poster:{v:3,w:{poly:-2,rests:2,loud:1}}, arches:{v:4,w:{loud:2,pace:1,major:1}},
     weave:{v:6,w:{pace:2,chroma:2,regular:1}}, construction:{v:7,w:{register:2,loud:-2,legato:1}}, shards:{v:9,w:{span:2,rise:1,dyn:1,leaps:1}}}},
   kandinsky:{on:1,ways:{listen:{v:0,w:{contrast:1,major:-1,dyn:1}}, cosmic:{v:1,solo:1,w:{pace:3,chroma:1}}, comp8:{v:2,w:{leaps:2,regular:1,chroma:1,major:1}}, several:{v:3,w:{pace:-1,legato:2,major:-1,register:1}}, circles:{v:4,w:{back:2,rep:1,regular:1}},
-    yrb:{v:5,w:{contrast:2,poly:1,major:1,loud:1}}, improv:{v:6,w:{legato:2,loud:-2,pace:-1,rests:1}}, white:{v:7,w:{dyn:2,leaps:1,major:-1,rise:1}}, cosmos:{v:10,w:{leaps:2,dyn:1,loud:1,span:1}}, murnau:{v:8,w:{major:2,pace:-1,bass:-1,register:-1}}, curve:{v:9,w:{rise:2,span:2,loud:1}}}}
+    yrb:{v:5,w:{contrast:2,poly:1,major:1,loud:1}}, improv:{v:6,w:{legato:2,loud:-2,pace:-1,rests:1}}, white:{v:7,w:{dyn:2,leaps:1,major:-1,rise:1}}, cosmos:{v:10,w:{leaps:2,dyn:1,loud:1,span:1}}, murnau:{v:8,w:{major:2,pace:-1,bass:-1,register:-1}}, curve:{v:9,w:{rise:2,span:2,loud:1}}}},
+  gold:{on:1,ways:{listen:{v:0,w:{regular:1,major:1,loud:1}}, dress:{v:1,w:{regular:2,back:2,rep:1}}, vine:{v:2,w:{legato:2,rep:1,pace:-1}}, rain:{v:3,w:{rise:-2,major:-1,dyn:1,pace:1}}, kiss:{v:4,w:{legato:2,major:2,loud:-1,pace:-1}},
+    tree:{v:5,w:{leaps:2,span:1,major:1}}, garden:{v:6,w:{poly:2,pace:1,chroma:1,major:1}}, attersee:{v:7,w:{pace:-2,rests:2,loud:-1,register:1}}, apple:{v:8,w:{loud:1,poly:1,bass:-1,regular:-1}}, serpents:{v:9,w:{chroma:2,legato:1,major:-1,contrast:1}}}},
+  rothko:{ways:{chapel:{v:0,w:{pace:-2,major:-2,loud:-1,register:-1}}, n61:{v:1,w:{contrast:2,dyn:1,major:-1}}, n14:{v:2,w:{major:2,loud:1,poly:-1}}, orange:{v:3,w:{major:2,pace:1,register:1}}, white:{v:4,w:{register:2,loud:-2,legato:1}},
+    four:{v:5,w:{bass:-2,loud:2,major:-1,poly:1}}, maroon:{v:6,w:{major:-2,rests:1,legato:1,dyn:-1}}, multiform:{v:7,w:{pace:2,chroma:1,leaps:1,poly:1}}, paper:{v:8,w:{poly:-2,rests:2,pace:-1}}, n10:{v:9,w:{rise:1,climax:1,loud:1,major:1}}}},
+  bulge:{on:1,ways:{listen:{v:0,w:{poly:2,chroma:1,pace:1}}, folklore:{v:1,w:{regular:2,back:2,major:1}}, vonal:{v:2,w:{pace:-2,loud:-1,major:-1,legato:1}}, vega:{v:3,w:{climax:2,loud:1,legato:1,span:1}}, supernovae:{v:4,w:{pace:3,register:1,rep:1}}, tridim:{v:5,w:{loud:2,bass:-1,regular:1,poly:1}},
+    zebra:{v:6,w:{legato:2,span:1,poly:-1,dyn:1}}, tunnel:{v:7,w:{rise:2,climax:1,rep:1,major:-1}}, veganor:{v:8,w:{leaps:2,major:1,contrast:1}}, riukiu:{v:9,w:{regular:2,pace:1,chroma:1,contrast:1}}}},
+  wave:{on:1,ways:{listen:{v:0,w:{legato:1,chroma:1,dyn:1}}, fall:{v:1,w:{rise:-2,legato:2,major:-1,span:1}}, morning:{v:2,w:{regular:3,rep:1,major:1,poly:-1}}, blaze:{v:3,w:{rep:2,climax:1,dyn:2,contrast:1}}, cascade:{v:4,w:{major:1,loud:1,pace:1,legato:1}}, crest:{v:5,w:{poly:-2,rests:2,climax:2,pace:-1}},
+    zing:{v:6,w:{pace:2,leaps:1,chroma:1,contrast:1}}, lozenges:{v:8,w:{back:2,regular:1,leaps:1,loud:1}}, squares:{v:7,mix:1,w:{regular:2,contrast:1,major:-1}}, hesitate:{v:9,mix:1,w:{pace:-1,rests:1,legato:1,loud:-1}}}}   // mix: only inside an inner fusion, never pure (too near the one work; his word 19 Dec 2026)
 };
 let _oneIn=false; const _ONE_READ=new WeakMap();
 function _oneOn(k){ const o=_ONE[k]; return !!(o && o.on); }
@@ -23072,7 +23080,7 @@ function _oneGo(k){ return !_oneIn && !_RF_SAMPLING && !_kuInFu && _oneOn(k); }
 function _oneRead(k,chords,gc,mode){
   let M=_ONE_READ.get(chords); if(!M){ M={}; _ONE_READ.set(chords,M); } if(M[k]) return M[k];
   const A=_kd2Analyze(chords,gc,mode), X=_hear(chords,A), E=_kuEar(chords,A,X); const z=f=>{ const m=_KU_MID[f]; return Math.max(-2.5,Math.min(2.5,(E[f]-m[0])/m[1])); };
-  const W=_ONE[k].ways, sc=[]; for(const n in W){ let s=0,t=0; for(const f in W[n].w){ s+=W[n].w[f]*z(f); t+=Math.abs(W[n].w[f]); } sc.push({n,v:W[n].v,fn:W[n].fn,solo:W[n].solo,s:t?s/t:0}); }
+  const W=_ONE[k].ways, sc=[]; for(const n in W){ let s=0,t=0; for(const f in W[n].w){ s+=W[n].w[f]*z(f); t+=Math.abs(W[n].w[f]); } sc.push({n,v:W[n].v,fn:W[n].fn,solo:W[n].solo,mix:W[n].mix,s:t?s/t:0}); }
   sc.sort((x,y)=>(y.s-x.s)||(x.v-y.v));
   return (M[k]={sc,kinds:_kuKinds(E),seed:_kuPieceSeed(chords),rounds:{}});
 }
@@ -23083,7 +23091,7 @@ const _ONE_ROUND=25;
 function _oneRng(a){ a>>>=0; return ()=>{ a=(a+0x6D2B79F5)>>>0; let t=a; t=Math.imul(t^(t>>>15),t|1); t^=t+Math.imul(t^(t>>>7),t|61); return ((t^(t>>>14))>>>0)/4294967296; }; }
 function _oneRound(K,b){
   if(K.rounds[b]) return K.rounds[b];
-  const R=_oneRng(K.seed^Math.imul(b+1,0x9E3779B1)), sc=K.sc, P=sc.length, slot=new Array(_ONE_ROUND).fill(null);
+  const R=_oneRng(K.seed^Math.imul(b+1,0x9E3779B1)), sc=K.sc.filter(w=>!w.mix), P=sc.length, slot=new Array(_ONE_ROUND).fill(null);
   const ord=sc.map((w,i)=>({w,key:w.s+(R()-0.5)*1.6-((b===0&&i===0)?-99:0)})).sort((x,y)=>y.key-x.key).map(x=>x.w);   // the order of the pure ways: by the piece, shaken by lot
   const free=[]; for(let i=(b===0?1:0);i<_ONE_ROUND;i++) free.push(i); for(let i=free.length-1;i>0;i--){ const j=(R()*(i+1))|0; const x=free[i]; free[i]=free[j]; free[j]=x; }
   const pos=(b===0?[0]:[]).concat(free.slice(0,P-(b===0?1:0)).sort((x,y)=>x-y)); for(let i=0;i<P&&i<pos.length;i++) slot[pos[i]]={kind:'pure',v:[ord[i].v],n:ord[i].n,fn:ord[i].fn};
@@ -23095,8 +23103,10 @@ function _onePlan(K,n){
   // The same ways in the same kind of fusion do not come twice in a round.
   const sc=K.sc.filter(w=>w.v>=0 && !w.solo), AG=K.kinds.filter(c=>c!=='E'), used=S._used||(S._used={});
   for(let j=0;j<_ONE_ROUND;j++){ if(S[j]) continue; const R=_oneRng(K.seed^Math.imul(b*_ONE_ROUND+j+7,0x85EBCA6B)); let D=null;
-    if(R()<0.2){ const all=K.sc; let tt=0; for(const w of all) tt+=Math.exp(w.s*0.6); let x=R()*tt, q=0; for(;q<all.length-1;q++){ x-=Math.exp(all[q].s*0.6); if(x<=0) break; }   // a pure way may come again (he: "they may repeat"), painted anew
-      S[j]={kind:'pure',v:[all[q].v],n:all[q].n,fn:all[q].fn,again:1}; continue; }
+    if(R()<0.2){ // a pure way may come again (he: "they may repeat"), painted anew — but not next to itself: none of the ways painted pure within four swipes of it
+      const near={}; for(let q=Math.max(0,j-4);q<=Math.min(_ONE_ROUND-1,j+4);q++){ const d=S[q]; if(d && d.kind==='pure') near[d.n]=1; }
+      const all=K.sc.filter(w=>!near[w.n] && !w.mix); if(all.length){ let tt=0; for(const w of all) tt+=Math.exp(w.s*0.6); let x=R()*tt, q=0; for(;q<all.length-1;q++){ x-=Math.exp(all[q].s*0.6); if(x<=0) break; }
+        S[j]={kind:'pure',v:[all[q].v],n:all[q].n,fn:all[q].fn,again:1}; continue; } }
     for(let t=0;t<12;t++){ let r=R(); const m=Math.min(sc.length, r<0.5?2:r<0.8?3:4);
       const pool=sc.map(w=>({w,p:Math.exp(w.s*0.6)})), mem=[];
       while(mem.length<m){ let tt=0; for(const q of pool) tt+=q.p; let x=R()*tt, q=0; for(;q<pool.length-1;q++){ x-=pool[q].p; if(x<=0) break; } mem.push(pool[q].w); pool.splice(q,1); }
