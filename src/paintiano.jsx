@@ -17096,13 +17096,45 @@ function _kuAttempts(C){
   for(const o of C.sc){ if(L.length>=4) break; add([o.k]); }   // at least four attempts: the ways the piece calls for least come last
   return L;
 }
+// her variant for each way, so a Collage or a Synthesis of Kusama with Kusama cuts from her real paintings (the net is new, no variant)
+const _KU_VAR={room:0,chains:1,spheres:4,dots:5,life:8};
+let _kuInFu=false;
+function _kuDraw(C,seed,n,forceFu){
+  // a lot drawn from the piece and the attempt number: looks random, but the same swipe of the same piece is always the same
+  const R=_mtR(seed>>>0,(n*7919+13)>>>0);
+  const ok=C.sc.filter(o=>o.s>-0.15); if(!ok.length) ok.push(C.sc[0]);
+  const pickW=(L,skip)=>{ const W=L.filter(o=>!(skip||[]).includes(o.k)); let t=0; for(const o of W) t+=Math.exp(2.2*o.s); let r=R()*t; for(const o of W){ r-=Math.exp(2.2*o.s); if(r<=0) return o.k; } return W.length?W[W.length-1].k:null; };
+  if(n===0 && !forceFu) return {kind:'pure',way:C.fuse?C.fuse:[C.pick]};   // her first attempt: what the piece calls for most
+  const fv=ok.filter(o=>_KU_VAR[o.k]!=null); const u=R();
+  if(fv.length>=2 && (u<0.4 || forceFu)){   // a fusion of Kusama with Kusama: Collage or Synthesis, members drawn from the ways the piece calls for
+    const m=[]; const k1=pickW(fv); m.push(k1); const k2=pickW(fv,m); if(k2) m.push(k2); if(fv.length>=3 && R()<0.5){ const k3=pickW(fv,m); if(k3) m.push(k3); }
+    return {kind:'A', way:m};   // the Synthesis made pastel circles of her (19 Dec 2026): only the Collage for now
+  }
+  const k=pickW(ok); const g=ok.find(o=>_KU_WAYS[o.k].layer==='g'), f=ok.find(o=>_KU_WAYS[o.k].layer==='f');
+  if(g&&f&&g.s>0&&f.s>0&&R()<0.25) return {kind:'pure',way:[g.k,f.k]};
+  return {kind:'pure',way:[k]};
+}
+function _kuPieceSeed(chords){ let h=2166136261>>>0; const n=chords.length; h=Math.imul(h^n,16777619); for(let i=0;i<Math.min(n,64);i++){ const c=chords[i]; const m=(c&&c.n&&c.n[0])?(c.n[0].m|0):0; h=Math.imul(h^(m+i*31),16777619); } return h>>>0; }
 function _kuOne(ctx,CW,CH,chords,lim,gc,ss,attempt){
   const A=_kd2Analyze(chords,gc,'color'), X=_hear(chords,A); const E=_kuEar(chords,A,X); const C=_kuChoose(E);
-  const L=_kuAttempts(C); const n=Math.max(0,attempt|0); const way=L[n%L.length]; const round=Math.floor(n/L.length);
-  const sd=round?((ss|0)+round*7919):ss;   // a new round composes the same ways anew
-  try{ globalThis.__KU_ONE={attempt:n,pick:way.join('+'),list:L.map(x=>x.join('+')),top:C.sc.slice(0,3).map(o=>[o.k,+o.s.toFixed(2),o.why.map(w=>w[0]+(w[2]>=0?'+':'')+w[2].toFixed(1))])}; }catch(_){}
-  ctx.save(); if(round%2){ ctx.translate(CW,0); ctx.scale(-1,1); }   // her second round is the mirror of the first
-  try{ _kuPaint(way,ctx,CW,CH,chords,lim,gc,sd); } finally { ctx.restore(); }
+  const n=Math.max(0,attempt|0); const seed=_kuPieceSeed(chords);
+  // her attempts in order: a pure picture never comes twice (it would be the same picture); once she has used every pure way the
+  // piece calls for, the Collages of Kusama with Kusama follow, each cut anew
+  const ok=C.sc.filter(o=>o.s>-0.15); const fusable=ok.filter(o=>_KU_VAR[o.k]!=null).length>=2;
+  const used=new Set(); let D=null;
+  for(let i=0;i<=n;i++){ let d=_kuDraw(C,seed,i);
+    for(let t=1; d.kind==='pure' && used.has(d.way.join('+')) && t<12; t++) d=_kuDraw(C,seed,i+t*1000);
+    if(d.kind==='pure' && used.has(d.way.join('+')) && fusable) d=_kuDraw(C,seed,i,true);
+    if(d.kind==='pure') used.add(d.way.join('+')); D=d; }
+  const sd=(seed^(n*2654435761))>>>0;
+  try{ globalThis.__KU_ONE={attempt:n,kind:D.kind,pick:D.way.join('+'),top:C.sc.slice(0,3).map(o=>[o.k,+o.s.toFixed(2)])}; }catch(_){}
+  if(D.kind!=='pure'){
+    const G=globalThis, keep=G.__PAINT_FU_PHS; const keys=D.way.map(()=> 'kusama'), phs=D.way.map(k=>_KU_VAR[k]);
+    G.__PAINT_FU_PHS={keys,phs,fs:D.kind,rv:9}; _kuInFu=true;
+    try{ drawFusionOverlay(ctx,CW,CH,chords,lim,gc,sd,'color',phs[0],keys); } finally { _kuInFu=false; G.__PAINT_FU_PHS=keep; }
+    return;
+  }
+  _kuPaint(D.way,ctx,CW,CH,chords,lim,gc,n?sd:ss);
 }
 function _kuPaint(way,ctx,CW,CH,chords,lim,gc,sd){
   if(way.length===1) return _kuWay(way[0],ctx,CW,CH,chords,lim,gc,sd);
@@ -17132,7 +17164,7 @@ function drawKusamaOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, phaseIndex
   if(p0===4){ kusamaPhaseSpheres(ctx,CW,CH,chords,lim,gc,ss); return; }
   if(p0===5){ kusamaPhaseAccum(ctx,CW,CH,chords,lim,gc,ss); return; }
   if(p0===6){ _kuListenOld(ctx,CW,CH,chords,lim,gc,ss,'pumpkin'); return; }
-  { let _ko=null; try{ _ko=new URLSearchParams(location.search).get('ko'); }catch(_){} if(_ko!=null){ _kuOne(ctx,CW,CH,chords,lim,gc,ss,+_ko); return; } } /*KOHOOK*/
+  { let _ko=null; try{ _ko=new URLSearchParams(location.search).get('ko'); }catch(_){} if(_ko!=null && !_kuInFu){ _kuOne(ctx,CW,CH,chords,lim,gc,ss,+_ko); return; } } /*KOHOOK*/
   { let _kn=null; try{ _kn=new URLSearchParams(location.search).get('kn'); }catch(_){} if(_kn!=null){ _kunNew(ctx,CW,CH,chords,lim,gc,ss,undefined,4+(+_kn)); return; } } /*KNHOOK*/
   if(p0>=7){ _kunNew(ctx,CW,CH,chords,lim,gc,ss,undefined,p0-6); return; }
   kusamaPhaseA(ctx,CW,CH,chords,lim,gc,ss);
