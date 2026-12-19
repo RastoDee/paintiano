@@ -17110,13 +17110,13 @@ function _kuSeq(C,seed){
   const pick=(L)=>{ let t=0; for(const k of L) t+=Math.exp(1.5*sc[k]); let r=R()*t; for(const k of L){ r-=Math.exp(1.5*sc[k]); if(r<=0) return k; } return L[L.length-1]; };
   let since=1;
   while(rest.length){
-    if(since>=2 && R()<0.35){ seq.push(_kuCollage(sc,R)); since=0; continue; }
+    if(since>=1 && R()<0.45){ seq.push(_kuCollage(sc,R)); since=0; continue; }
     const k=pick(rest); rest=rest.filter(x=>x!==k); seq.push({kind:'pure',way:[k]}); since++; }
   return seq;
 }
 function _kuCollage(sc,R){
   const L=Object.keys(_KU_VAR); const m=[]; const pk=()=>{ const W=L.filter(k=>!m.includes(k)); let t=0; for(const k of W) t+=Math.exp(1.2*(sc[k]||0)); let r=R()*t; for(const k of W){ r-=Math.exp(1.2*(sc[k]||0)); if(r<=0) return k; } return W[W.length-1]; };
-  m.push(pk()); m.push(pk()); return {kind:'A',way:m};
+  m.push(pk()); m.push(pk()); const u=R(); return {kind:u<0.4?'A':u<0.7?'E':'G',way:m};   // Collage, Synthesis or Genesis of Kusama with Kusama
 }
 function _kuPieceSeed(chords){ let h=2166136261>>>0; const n=chords.length; h=Math.imul(h^n,16777619); for(let i=0;i<Math.min(n,64);i++){ const c=chords[i]; const m=(c&&c.n&&c.n[0])?(c.n[0].m|0):0; h=Math.imul(h^(m+i*31),16777619); } return h>>>0; }
 function _kuOne(ctx,CW,CH,chords,lim,gc,ss,attempt){
