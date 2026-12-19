@@ -14420,7 +14420,7 @@ const _KU_WAYS={
   room:   {layer:'g', w:{pace:-3,legato:2,loud:-1,dyn:-1,register:1,contrast:-1,rests:1}},   // Infinity Mirrored Room: still, held, soft, high
   net:    {layer:'g', w:{back:2,regular:2,span:-1,rep:1,contrast:-1,major:-1}},             // Infinity Net: one gesture again and again
   dots:   {layer:'g', w:{poly:3,pace:1,loud:1,rep:1}},                                      // Accumulation: thick chords cover everything
-  body:   {layer:'f', w:{major:2,poly:1,loud:1,leaps:1,contrast:-1,bass:-1}},               // dotted bodies: warm, full, singing
+  // (dotted bodies, kind 4, taken out 19 Dec 2026: he called them potatoes)
   spheres:{layer:'c', w:{leaps:3,legato:-1,major:1,regular:1}},                             // Dots Obsession balloons: leaps, bounce (they fill the picture, so they never join a ground)
   chains: {layer:'f', w:{pace:2,regular:2,leaps:-2,poly:-2}},                               // dot chains: one fast even line
   life:   {layer:'f', w:{rise:2,contrast:2,dyn:2,span:1,regular:-1,climax:1,loud:1,major:-1}} // Hymn of Life: it grows, swells, dramatic
