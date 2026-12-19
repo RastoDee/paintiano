@@ -16,8 +16,24 @@ ReactDOM.createRoot(document.getElementById('root')).render(
 // in memory and a reload would wipe it. Instead, in 'prompt' mode we surface a
 // small, dismissible toast and let the user reload to the fresh build WHEN THEY
 // are ready — one tap, no lost work.
+// AT THE START, BY ITSELF (19 Dec 2026, his pick 1): the app from the home screen came back on the old build it had in
+// its cache (the old "Paintiano ⌄" screen) and waited for Refresh. While nothing has been touched since the start (the
+// intro, nothing playing, nothing painted), there is nothing to lose: the new build is loaded at once, no toast. Once you
+// have tapped or typed anything, the toast comes as before. Once per two minutes at most (sessionStorage), so a stubborn
+// cache can never loop the intro (see vite.config.js, Oct 2026).
+let _pfTouched = false;
+['pointerdown', 'touchstart', 'keydown'].forEach((ev) => window.addEventListener(ev, () => { _pfTouched = true; }, { capture: true, passive: true, once: true }));
+function _autoUpdateOk() {
+  if (_pfTouched) return false;
+  try {
+    const last = +(sessionStorage.getItem('pf_auto_upd') || 0);
+    if (Date.now() - last < 120000) return false;
+    sessionStorage.setItem('pf_auto_upd', String(Date.now()));
+  } catch (_) { return false; }
+  return true;
+}
 const updateSW = registerSW({
-  onNeedRefresh() { showUpdateToast(hardUpdate); },
+  onNeedRefresh() { if (_autoUpdateOk()) hardUpdate(); else showUpdateToast(hardUpdate); },
 });
 
 // Hard update: tapping "Refresh" must ALWAYS land on the freshest build, even if
