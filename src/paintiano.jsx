@@ -27149,17 +27149,17 @@ function _S9L(L, u, v, t, R, asp){
   // twelfth pass (the review of the eighteen prototypes): seven stay as they were (Monet L5 H5, Vasarely L4 H4 M4, Stella H4 M2), eight are reworked (Picasso's staff is part
   // of the planes, Monet M5 two veils, Haring's line grows a body / one loop and an answer, Francis's cascade, Stella's joint off the axis), three return to step 10 (Haring M6,
   // Francis M8 and H9), and each of the three laws that held is carried to two more pictures of its family. With globalThis.__S9ALT==='0' the cell of step 10 paints (k10).
-  // thirteenth pass (the review of step 12): seventeen pictures are taken over; a cell marked prot is a proposal still to be judged (E) — it paints only with __S9ALT==='e', step 10 otherwise.
+  // thirteenth pass (the review of step 12): seventeen pictures are taken over; six more proposals (E: Picasso L6, Stella L5 M5, Francis M10 M8, Haring M6) were reworked and, on the owner's word, go into the whole as well. (A cell marked prot would paint only with __S9ALT==='e'.)
   const C=(k, scn, x)=>{ const o=_FS9_CELL[k]; _FS9_CELL[k]=Object.assign({scn, dens:0.0005, pz:1, nog:1, k10:o||{}}, x||{}); };
-  C('picasso.5.lichtenstein',['pcL'],{prot:1}); C('picasso.5.hokusai',['pcH']); C('picasso.5.matisse',['pcM']);
+  C('picasso.5.lichtenstein',['pcL']); C('picasso.5.hokusai',['pcH']); C('picasso.5.matisse',['pcM']);
   C('monet.4.lichtenstein',['mon',{m:'L'}]); C('monet.4.hokusai',['mon',{m:'H'}]); C('monet.4.matisse',['mon',{m:'M'}]);
   C('monet.2.lichtenstein',['mon',{m:'S'}]); C('monet.6.matisse',['mon',{m:'B'}]);
   C('bulge.3.lichtenstein',['vega',{m:'L'}]); C('bulge.3.hokusai',['vega',{m:'H'}]); C('bulge.3.matisse',['vega',{m:'M'}]);
   C('bulge.8.lichtenstein',['vega',{m:'L',disc:1,alt:1}]); C('bulge.8.hokusai',['vega',{m:'H',disc:1,alt:1}]);
-  C('pop.5.lichtenstein',['harL']); C('pop.8.hokusai',['harH']); C('pop.5.matisse',['harM'],{prot:1});
-  C('bloom.9.matisse',['blo',{m:'C'}],{prot:1}); C('bloom.7.matisse',['blo',{m:'M'}],{prot:1});
+  C('pop.5.lichtenstein',['harL']); C('pop.8.hokusai',['harH']); C('pop.5.matisse',['harM']);
+  C('bloom.9.matisse',['blo',{m:'C'}]); C('bloom.7.matisse',['blo',{m:'M'}]);
   C('arcs.3.lichtenstein',['ste',{m:'L'}]); C('arcs.3.hokusai',['ste',{m:'H'}]); C('arcs.1.matisse',['steM']);
-  C('arcs.4.lichtenstein',['steM',{alt:1,n1:6,n2:7,wide:1.45,x:1,refl:1}],{prot:1}); C('arcs.4.matisse',['steM',{fl:1,n1:8,n2:5,x:1,r1:0.2,sc:1.05}],{prot:1});
+  C('arcs.4.lichtenstein',['steM',{alt:1,n1:6,n2:7,wide:1.45,x:1,refl:1}]); C('arcs.4.matisse',['steM',{fl:1,n1:8,n2:5,x:1,r1:0.2,sc:1.05}]);
 }
 const _FS9_SCALE4={ lichtenstein:{sj:7,sjf:2.4}, matisse:{sc:1.35}, picasso:{sj:6,sjf:1.8} };
 const _fs9Cell=(F)=>{ if((F.rv|0)<9 || !F.keys || F.keys.length<2) return null; const c=_FS9_CELL[F.keys[0]+'.'+(F.phs[0]|0)+'.'+F.keys[1]]; if(c && c.k10 && (globalThis.__S9ALT==='0' || (c.prot && globalThis.__S9ALT!=='e'))) return c.k10; return (c && c.law2 && globalThis.__S9ALT==='b') ? Object.assign({}, c, {law:c.law2}) : c; };
@@ -27640,14 +27640,17 @@ const _S9_SCN={
     g.save(); g.lineJoin='round'; g.lineCap='round';
     for(const pass of [0,1]){ draw(runA,upto,pass ? S*0.034 : S*0.06,pass ? _s9css(ink) : 'rgb(14,14,60)'); draw(runB,upto-runA.length,pass ? S*0.034 : S*0.06,pass ? _s9css(ink) : 'rgb(14,14,60)'); draw(sm,upto-runA.length-runB.length,pass ? S*0.022 : S*0.042,pass ? _s9css(imp) : 'rgb(14,14,60)'); }
     g.restore(); },
-  // × Matisse: one gesture in three breaths — a wide arc under full pressure, a sharp bend, and an open fork that lets go; no square, no zigzag
-  harM(g,W,H,s,p,R,G){ const S=Math.min(W,H), sd=s.tc<0.5 ? 1 : -1, cx=(0.5-sd*0.06)*W, cy=(0.3+0.1*(1-s.pc))*H, r=S*0.36, a0=sd>0 ? 3.5 : -0.36, da=sd*(3.3+0.6*s.em), A=[];
-    for(let q=0;q<=28;q++){ const an=a0+da*q/28; A.push([cx+Math.cos(an)*r,cy+Math.sin(an)*r*0.9]); }
-    const e=A[A.length-1], b1=[e[0]-sd*S*(0.34+0.1*s.ct[20]),e[1]+S*0.2], b2=[b1[0]+sd*S*0.4,b1[1]+S*(0.16+0.08*s.ct[30])], B=[e,b1,b2], f1=[], f2=[];
-    for(let q=0;q<=12;q++){ const t=q/12; f1.push([b2[0]+sd*S*0.1*t-sd*S*0.5*t*t,b2[1]+S*0.44*t]); f2.push([b2[0]+sd*S*0.16*t,b2[1]+S*0.5*t-S*0.14*t*t]); }
-    const ink=_s9mix(s.col(0),[36,64,180],0.86), segs=[[A,0.095,0],[B,0.072,0.36],[f1,0.058,0.62],[f2,0.046,0.72]];
+  // × Matisse: one gesture in three breaths that reads as a body — a head, the back as a wide arc under full pressure, a sharp bend at the hip, and two legs that open and let go; no square, no zigzag
+  harM(g,W,H,s,p,R,G){ const S=Math.min(W,H), sd=s.tc<0.5 ? 1 : -1, cx=(0.5+sd*0.04)*W, cy=(0.32+0.06*(1-s.pc))*H, r=S*0.3, a0=sd>0 ? -0.75 : 3.89, da=-sd*(3.0+0.5*s.em), A=[];
+    for(let q=0;q<=28;q++){ const an=a0+da*q/28; A.push([cx+Math.cos(an)*r,cy+Math.sin(an)*r*1.05]); }
+    const h0=A[0], hd=[h0[0]+sd*S*0.1,h0[1]-S*0.1], e=A[A.length-1], kn=[e[0]+sd*S*(0.36+0.1*s.ct[20]),e[1]+S*(0.2+0.08*s.ct[30])], B=[e,kn], f1=[], f2=[];
+    for(let q=0;q<=12;q++){ const t=q/12; f1.push([kn[0]-sd*S*0.5*t+sd*S*0.1*t*t,kn[1]+S*0.5*t]); f2.push([kn[0]+sd*S*0.08*t+sd*S*0.1*t*t,kn[1]+S*0.36*t]); }
+    const l1=f1[12], l2=f2[12]; f1.push([l1[0]-sd*S*0.1,l1[1]+S*0.01]); f2.push([l2[0]+sd*S*0.1,l2[1]-S*0.02]);
+    const ink=_s9mix(s.col(0),[36,64,180],0.86), segs=[[A,0.115,0],[B,0.09,0.36],[f1,0.074,0.56],[f2,0.06,0.68]];
     g.save(); g.lineJoin='round'; g.lineCap='round';
-    for(const pass of [0,1]) for(const [P,w,t0] of segs){ const m=Math.round(P.length*_s9cl((p-t0)/0.3)); if(m<2) continue; g.strokeStyle=pass ? _s9css(ink) : 'rgb(18,16,20)'; g.lineWidth=S*(pass ? w*0.62 : w); g.beginPath(); for(let q=0;q<m;q++){ if(q) g.lineTo(P[q][0],P[q][1]); else g.moveTo(P[q][0],P[q][1]); } g.stroke(); }
+    for(const pass of [0,1]){ g.fillStyle=pass ? _s9css(ink) : 'rgb(18,16,20)'; if(p>0.05){ g.beginPath(); g.arc(hd[0],hd[1],S*(pass ? 0.062 : 0.082),0,6.2832); g.fill(); }
+      for(const [P,w,t0] of segs){ const m=Math.round(P.length*_s9cl((p-t0)/0.28)); if(m<2) continue; g.strokeStyle=g.fillStyle; g.lineWidth=S*(pass ? w*0.66 : w); g.beginPath(); for(let q=0;q<m;q++){ if(q) g.lineTo(P[q][0],P[q][1]); else g.moveTo(P[q][0],P[q][1]); } g.stroke(); } }
+    if(p>0.5){ g.strokeStyle=_s9css(_s9mix(s.col(1),[250,226,120],0.7)); g.lineWidth=S*0.02; g.globalAlpha=_s9cl((p-0.5)*3); const mx=cx-sd*r*1.02, my=cy; for(let q=0;q<3;q++){ const an=(sd>0 ? 3.14159 : 0)+(q-1)*0.42; g.beginPath(); g.moveTo(mx+Math.cos(an)*S*0.1,my+Math.sin(an)*S*0.1); g.lineTo(mx+Math.cos(an)*S*0.17,my+Math.sin(an)*S*0.17); g.stroke(); } }   // three strokes of movement behind the back, in the partner's light
     g.restore(); },
   // ── Sam Francis: paint laid in translucent strokes and cells — each with one clean edge and one that frays, thick where the brush began, thin where it ran out;
   //    where two cross the colour deepens. No blur. o.m 'C' the Cascade (upright strokes of three lengths), 'M' the Mandala (cells round a white heart, soft light under hard edges) ──
@@ -27659,11 +27662,17 @@ const _S9_SCN={
         for(let q=5;q>=0;q--) pts.push([xa+(xb-xa)*q/5,yb+(R()-0.3)*S*0.07]); for(let q=5;q>=1;q--) pts.push([xa+(cl<0 ? Math.sin(q*1.7+r3*6)*S*0.004 : (R()-0.5)*S*0.03),ya+(yb-ya)*q/6]);
         g.fillStyle=lin(0,ya,0,yb,c,0.46,0.14+0.2*r2); _s9poly(g,pts); g.fill();
         for(let q=1;q<=3;q++){ const off=-cl*q*S*0.012; g.fillStyle=lin(0,ya,0,yb,c,0.13,0.03); g.fillRect((cl>0 ? xa : xb)+off-(cl>0 ? S*0.012 : 0),ya+q*S*0.02,S*0.012,(yb-ya)*(0.9-q*0.12)); } } }
-    else { const cs=[0,1,2,3].map(k=>_s9mix(_s9mix(s.col(k),G,0.2),[[214,120,60],[150,150,60],[60,140,140],[200,90,80]][k],0.55)), N=15, ex=fx<0.5 ? 0.8 : 0.2, ey=fy<0.5 ? 0.84 : 0.16;
-      if(g.createRadialGradient){ g.save(); g.translate(fx*W,fy*H); g.scale(S*0.5,S*0.5); const q=g.createRadialGradient(0,0,0,0,0,1); q.addColorStop(0,_s9css(_s9mix(cs[0],[255,250,236],0.5),0.34*_s9cl(p*2))); q.addColorStop(1,_s9css(cs[0],0)); g.fillStyle=q; g.beginPath(); g.arc(0,0,1,0,6.2832); g.fill(); g.restore(); }
-      for(let i=0;i<N;i++){ const r1=R(), r2=R(), r3=R(); if(i/N>p*1.03) continue; const tw=i>=N-3 ? (i-(N-4))/3*0.62 : 0, an=i/(N-3)*6.2832+r1*0.5, d=(0.17+0.17*r2)*(1-tw), x=(fx+Math.cos(an)*d*S/W+(ex-fx)*tw)*W, y=(fy+Math.sin(an)*d*S/H+(ey-fy)*tw)*H, r=S*(0.11+0.1*r3)*(1-tw*0.55), c=cs[i%4], pts=[];
-        for(let q=0;q<9;q++){ const a2=q/9*6.2832; pts.push([x+Math.cos(a2)*r*(0.75+0.5*R()),y+Math.sin(a2)*r*(0.75+0.5*R())]); }
-        g.fillStyle=lin(x-r,y-r,x+r,y+r,c,0.62*(1-tw*0.5),0.3*(1-tw*0.5)); g.beginPath(); for(let q=0;q<9;q++){ const a0=pts[q], a1=pts[(q+1)%9], mx=(a0[0]+a1[0])/2, my=(a0[1]+a1[1])/2; if(q) g.quadraticCurveTo(a0[0],a0[1],mx,my); else g.moveTo(mx,my); } g.quadraticCurveTo(pts[0][0],pts[0][1],(pts[0][0]+pts[1][0])/2,(pts[0][1]+pts[1][1])/2); g.closePath(); g.fill(); } } },
+    else { const fix=[[226,124,52],[196,172,64],[52,140,150],[44,72,164],[204,66,62]], cs=fix.map((c,k)=>_s9mix(s.col(k),c,0.72)), ex=fx<0.5 ? 0.8 : 0.2, ey=fy<0.5 ? 0.86 : 0.14, hw=S*0.11;
+      const soft=(x,y,r,c,al)=>{ if(!g.createRadialGradient) return; g.save(); g.translate(x,y); g.scale(r,r); const q=g.createRadialGradient(0,0,0,0,0,1); q.addColorStop(0,_s9css(c,al)); q.addColorStop(0.6,_s9css(c,al*0.7)); q.addColorStop(1,_s9css(c,0)); g.fillStyle=q; g.beginPath(); g.arc(0,0,1,0,6.2832); g.fill(); g.restore(); };
+      const cell=(x,y,r,c,a0,a1)=>{ const pts=[]; for(let q=0;q<9;q++){ const a2=q/9*6.2832; pts.push([x+Math.cos(a2)*r*(0.72+0.5*R()),y+Math.sin(a2)*r*(0.72+0.5*R())]); }
+        g.fillStyle=lin(x-r,y-r,x+r,y+r,c,a0,a1); g.beginPath(); for(let q=0;q<9;q++){ const p0=pts[q], p1=pts[(q+1)%9], mx=(p0[0]+p1[0])/2, my=(p0[1]+p1[1])/2; if(q) g.quadraticCurveTo(p0[0],p0[1],mx,my); else g.moveTo(mx,my); } g.quadraticCurveTo(pts[0][0],pts[0][1],(pts[0][0]+pts[1][0])/2,(pts[0][1]+pts[1][1])/2); g.closePath(); g.fill(); };
+      // first layer: soft light, no edge — two warm breaths and a cool one, off the centre
+      soft((fx-0.12)*W,(fy-0.08*W/H)*H,S*0.46,_s9mix(cs[0],[255,244,224],0.5),0.3*_s9cl(p*2)); soft((fx+0.14)*W,(fy+0.12*W/H)*H,S*0.4,_s9mix(cs[2],[236,246,244],0.5),0.26*_s9cl(p*2)); soft((fx+(ex-fx)*0.6)*W,(fy+(ey-fy)*0.6)*H,S*0.26,_s9mix(cs[1],[255,250,230],0.5),0.2*_s9cl(p*2));
+      // second layer: a ring of translucent cells with clean edges round a white heart; they overlap, and where they do the colour deepens
+      const N=11; for(let i=0;i<N;i++){ const r1=R(), r2=R(); if(i/N>p*1.3) continue; const an=i/N*6.2832+r1*0.3, d=hw+S*(0.13+0.07*r2); cell(fx*W+Math.cos(an)*d,fy*H+Math.sin(an)*d,S*(0.1+0.07*r2),cs[i%3],0.46,0.2); }
+      // third layer: a few small dense cells on top, hard and saturated, and a spray thinning towards the far corner
+      for(let i=0;i<5;i++){ const r1=R(), r2=R(); if(p<0.5+i*0.08) continue; const an=(s.ct[(i*9)%48]*6.2832)+i*1.3, d=hw+S*(0.1+0.14*r1); cell(fx*W+Math.cos(an)*d,fy*H+Math.sin(an)*d,S*(0.035+0.03*r2),cs[3+(i%2)],0.86,0.7); }
+      for(let i=0;i<26;i++){ const t=Math.pow(R(),0.8), r1=R(), r2=R(), r3=R(); if(p<0.6+t*0.35) continue; const x=(fx+(ex-fx)*t)*W+(r1-0.5)*S*0.3*(1-t*0.5), y=(fy+(ey-fy)*t)*H+(r2-0.5)*S*0.3*(1-t*0.5); g.fillStyle=_s9css(cs[(i*2)%5],0.8*(1-t*0.6)); g.beginPath(); g.arc(x,y,S*(0.004+0.012*r3*(1-t*0.6)),0,6.2832); g.fill(); } } },
   // ── Stella, Black Paintings: the dark mass keeps its pinstripes; one of them is lit — a single seam of colour ──
   ste(g,W,H,s,p,R,G,o){ const mode=o.m, S=Math.min(W,H), fx=(0.3+0.4*s.tc)*W, fy=(0.68-0.36*s.pc)*H, dark='rgb(20,18,24)', pin='rgba(170,166,176,0.42)', seam=_s9mix(s.col(0),[255,236,170],0.35), step=S*0.05;
     const glow=(draw)=>{ g.save(); g.strokeStyle=_s9css(seam); g.lineWidth=S*0.013; g.lineCap='butt'; if('shadowBlur' in g){ g.shadowColor=_s9css(seam,0.9); g.shadowBlur=S*0.05; } draw(); g.stroke(); g.restore(); };
