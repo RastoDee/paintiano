@@ -14326,6 +14326,48 @@ function _kunNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,kind){
     for(let i=0;i<Math.min(N,cn);i+=Math.max(1,Math.round(cn/120))) _kunDot(ctx,CW*R(),CH*(0.9+0.1*R()),D*(0.006+0.01*ev(i).v),col(i));
     _pmGrain(ctx,0,0,CW,CH,0.12,ss+3);
   }
+  else if(kind===4){ // ── PROTOTYP A: BODKOVANÉ TELO — her soft dotted sculptures as a form of the piece: each section one body whose outline is the section's melody turned round its centre; graded dots give it volume
+    const dk=_kunLum(key)>0.55; const g=dk?_kunMix(key,INK,0.82):_kunMix(key,WH,0.9); ctx.fillStyle=_kunCss(g); ctx.fillRect(0,0,CW,CH); const gInk=_kunLum(g)<0.5?WH:INK;
+    const nB=Math.max(1,Math.min(3,Math.round(1+X.leaps*2+(X.poly>3?1:0)))); const tops=[]; for(let i=0;i<cn;i++) tops.push(A.reg(ev(i).top));
+    const sm=(a,b,u)=>{ const i=a+(b-a)*u; const w=Math.max(2,(b-a)/14|0); let s=0,n=0; for(let j=Math.max(a,(i|0)-w);j<=Math.min(b-1,(i|0)+w);j++){ s+=tops[j]; n++; } return n?s/n:0.5; };
+    const P=[[0.5,0.5]],L2=[[0.4,0.32],[0.6,0.7]],L3=[[0.34,0.24],[0.66,0.5],[0.38,0.79]]; const pos=nB===1?P:nB===2?L2:L3;
+    // the ground's sparse dots
+    for(let k=0;k<Math.min(240,cn);k++){ const i=Math.floor(k*cn/Math.min(240,cn)); if(i>=N) break; _kunDot(ctx,CW*R(),CH*R(),D*(0.003+0.007*ev(i).v),_kunMix(col(i),g,0.45)); }
+    for(let k=0;k<nB;k++){ const a=Math.floor(k*cn/nB), b=Math.floor((k+1)*cn/nB); if(a>=N) break; const grow=Math.min(1,(N-a)/Math.max(1,b-a));
+      let vmax=0; for(let i=a;i<b;i++){ const q=A.ev[i]; if(q) vmax=Math.max(vmax,q.v); }
+      const cx=CW*pos[k][0], cy=CH*pos[k][1], R0=D*(nB===1?0.4:nB===2?0.3:0.25)*(0.85+0.3*vmax);
+      const M=96, rad=(j)=>{ const u=j/M; return R0*(0.62+0.55*sm(a,b,u))*(1+0.05*Math.sin(u*6.2832*3+k)); };
+      const pts=[]; for(let j=0;j<M;j++){ const an=j/M*6.2832-Math.PI/2; pts.push([cx+Math.cos(an)*rad(j),cy+Math.sin(an)*rad(j)*1.12]); }
+      let body=col(Math.floor((a+b)/2)); if(Math.abs(_kunLum(body)-_kunLum(g))<0.25) body=_kunLum(g)<0.5?_kunMix(body,WH,0.35):_kunMix(body,INK,0.35);
+      const dotC=_kunLum(body)>0.5?INK:WH; const path=()=>{ ctx.beginPath(); pts.forEach((p,j)=>{ const q=[cx+(p[0]-cx)*grow,cy+(p[1]-cy)*grow]; j?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]); }); ctx.closePath(); };
+      ctx.save(); path(); ctx.fillStyle=_kunCss(body); ctx.fill(); ctx.clip();
+      // dots in rings that follow the outline: big at the rim, small toward the heart (her graded dots)
+      { const st=R0*0.085; for(let yy=cy-R0*1.6, rw=0; yy<cy+R0*1.6; yy+=st*0.866, rw++){ for(let xx=cx-R0*1.4+((rw%2)?st/2:0); xx<cx+R0*1.4; xx+=st){ const an=Math.atan2((yy-cy)/1.12,xx-cx)+Math.PI/2; const j=((Math.round(an/6.2832*M)%M)+M)%M; const rr=Math.hypot(xx-cx,(yy-cy)/1.12)/(rad(j)*grow); if(rr>1) continue; _kunDot(ctx,xx,yy,st*(0.08+0.36*rr*rr),dotC); } } }
+      ctx.restore(); ctx.lineWidth=Math.max(1.5,D*0.004); ctx.strokeStyle=_kunCss(_kunMix(body,INK,0.5)); path(); ctx.stroke(); }
+    _pmGrain(ctx,0,0,CW,CH,0.12,ss+3);
+  }
+  else if(kind===5){ // ── PROTOTYP B: KRUHY BODIEK — every passage drops a centre of polka dots that ring outward; rings meet and cross like her obliteration of space
+    const dk=X.pace<0.5||!X.major; const g=dk?_kunMix(key,INK,0.85):_kunMix(key,WH,0.88); ctx.fillStyle=_kunCss(g); ctx.fillRect(0,0,CW,CH);
+    const PH=(A.phrases.length?A.phrases:[{a:0,b:cn,t:0.5,top:60,vmax:0.7,n:cn}]).slice(); const step=Math.max(1,Math.ceil(PH.length/7)); const G=PH.filter((_,i)=>i%step===0);
+    G.forEach((q,k)=>{ if(q.a>=N) return; const x=CW*(0.14+0.72*((k+0.5)/G.length))+(R()-0.5)*CW*0.12, y=CH*(0.1+0.8*((k+0.5)/G.length*0.6+(1-A.reg(q.top))*0.4))+(R()-0.5)*CH*0.08;
+      const nR=Math.max(4,Math.min(16,Math.round(4+q.n/6))); const gap=D*(0.028+0.02*(1-q.vmax)); const grow=Math.min(1,(N-q.a)/Math.max(1,q.n));
+      const ci=Math.min(cn-1,Math.floor(q.a+q.n/2)); for(let r=0;r<Math.ceil(nR*grow);r++){ const i=Math.min(cn-1,q.a+Math.floor(r/nR*q.n)); let c=col(ci); if(Math.abs(_kunLum(c)-_kunLum(g))<0.2) c=dk?_kunMix(c,WH,0.4):_kunMix(c,INK,0.4);
+        const rr=gap*(r+0.6), per=Math.max(6,Math.round(rr*6.2832/(gap*0.95))); const ds=gap*(0.18+0.22*ev(i).v)*(1-r/nR*0.4);
+        for(let j=0;j<per;j++){ const an=j/per*6.2832+r*0.3; _kunDot(ctx,x+Math.cos(an)*rr,y+Math.sin(an)*rr,ds,c); } }
+      _kunDot(ctx,x,y,gap*0.5,dk?WH:INK); });
+    _pmGrain(ctx,0,0,CW,CH,0.1,ss+3);
+  }
+  else if(kind===6){ // ── PROTOTYP C: SIEŤ, KTORÁ HUSTNE — her infinity net, but the loops tighten where the piece is loud and open where it is quiet, row by row as it plays
+    const g=_kunMix(key,INK,0.7); ctx.fillStyle=_kunCss(g); ctx.fillRect(0,0,CW,CH); const netC=_kunMix(_kunSat(key,1.3),WH,0.75);
+    let vlo=1,vhi=0; for(let i=0;i<cn;i+=Math.max(1,cn/200|0)){ vlo=Math.min(vlo,ev(i).v); vhi=Math.max(vhi,ev(i).v); }
+    const vAt=(u)=>{ const i=Math.min(cn-1,Math.floor(u*cn)); let s=0,n=0; const w=Math.max(1,cn/40|0); for(let j=Math.max(0,i-w);j<=Math.min(cn-1,i+w);j++){ s+=ev(j).v; n++; } return n?s/n:0.6; };
+    let y=-D*0.02, row=0; const tot=CH; while(y<CH+D*0.05){ const u0=Math.max(0,Math.min(0.999,y/tot)); const i0=Math.floor(u0*cn); if(i0>=N) break; let x=-D*0.03; let lastS=0;
+      while(x<CW+D*0.05){ const u=Math.min(0.999,(y+x/CW*D*0.05)/tot); const v=vAt(u); const vn=Math.max(0,Math.min(1,(v-vlo)/Math.max(0.05,vhi-vlo))); const s=D*(0.13-0.11*vn); const i=Math.floor(u*cn);
+        let c=netC; ctx.strokeStyle=_kunCss(c); ctx.lineWidth=Math.max(1.2,s*0.2); ctx.lineCap='round';
+        ctx.beginPath(); ctx.arc(x+s/2,y+(row%2?s*0.15:0),s*0.5,Math.PI*1.05,Math.PI*1.95); ctx.stroke(); lastS=s; x+=s*0.92; }
+      row++; y+=Math.max(D*0.018,lastS*0.55); }
+    _pmGrain(ctx,0,0,CW,CH,0.12,ss+3);
+  }
   else { // ── HYMN OF LIFE: TULIPS: great tulips on a dotted ground, petals and ground covered in dots of the tones
     const g=_kunMix(key,[250,246,238],0.7); ctx.fillStyle=_kunCss(g); ctx.fillRect(0,0,CW,CH);
     // the ground's dots, small, in the colours of the whole piece, laid as it plays
@@ -14368,6 +14410,7 @@ function drawKusamaOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, phaseIndex
   if(p0===4){ kusamaPhaseSpheres(ctx,CW,CH,chords,lim,gc,ss); return; }
   if(p0===5){ kusamaPhaseAccum(ctx,CW,CH,chords,lim,gc,ss); return; }
   if(p0===6){ _kuListenOld(ctx,CW,CH,chords,lim,gc,ss,'pumpkin'); return; }
+  { let _kn=null; try{ _kn=new URLSearchParams(location.search).get('kn'); }catch(_){} if(_kn!=null){ _kunNew(ctx,CW,CH,chords,lim,gc,ss,undefined,4+(+_kn)); return; } } /*KNHOOK*/
   if(p0>=7){ _kunNew(ctx,CW,CH,chords,lim,gc,ss,undefined,p0-6); return; }
   kusamaPhaseA(ctx,CW,CH,chords,lim,gc,ss);
 }
