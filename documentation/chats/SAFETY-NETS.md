@@ -16,7 +16,6 @@ their workflows. When a net finds a bug there, the fix belongs to the chat that 
   that fails it). It checks: fixes that must not come back (a list of patterns per fragment), every language object holds
   the same keys as EN in all 9 languages, bracket balance, no mixed line endings.
 - **Smoke test** — `tests/smoke.mjs`, workflow `ci.yml` ("CI"), on every push to dev and main and on pull requests.
-- **Service buttons** — `tests/services.mjs` (17 Dec 2026), a step in `ci.yml` after the smoke test: Clear, Mine, Sound and Home under ••• in Compose and on music, Free and Pro (port 4181). Added after Clear's first tap offered the red "Clear all unfinished", which read as the confirm.
   The built app opens on a phone-sized screen without an uncaught error and without a missing file of its own, a painting
   is on the first screen, the footer version line is there, the first tap opens For You, the landing and the Concept page
   open. About 1 minute on GitHub.
