@@ -23260,7 +23260,6 @@ function _fg9Lay(L, ops, CW, CH, D){
     if(o==='fine'){ for(const it of its) it.s*=0.75; continue; }
     if(o==='mirror'){ mv((x,y)=>[CW-x,y]); for(const it of its) it.flip=!it.flip; if(L.under) L.under=L.under.map(u=>(g,P)=>{ g.save(); g.translate(CW,0); g.scale(-1,1); u(g,P); g.restore(); }); continue; }
     if(!free) continue;
-    if(o==='fill'){ let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9; for(const it of its){ x0=Math.min(x0,it.x); x1=Math.max(x1,it.x); y0=Math.min(y0,it.y); y1=Math.max(y1,it.y); } if(x1-x0>1 && y1-y0>1) mv((x,y)=>[CW*(0.06+0.88*(x-x0)/(x1-x0)), CH*(0.05+0.9*(y-y0)/(y1-y0))]); for(const it of its) it.s*=1.15; continue; }   // over the whole canvas (one Kusama, 19 Dec 2026)
     if(o==='gather') mv((x,y)=>[cx+(x-cx)*0.7, cy+(y-cy)*0.7]);
     else if(o==='spread') mv((x,y)=>cl(cx+(x-cx)*1.2, cy+(y-cy)*1.2));
     else if(o==='low') mv((x,y)=>[x, CH*(0.3+0.66*y/CH)]);
@@ -23935,7 +23934,6 @@ function _fgPaint(ctx,CW,CH,chords,lim,gc,ss,mode,F,ph,noGround){
     /*F9MIX*/ if(V9 && form){ const oth=keys.map((_,i)=>i).filter(i=>i!==deal.form && V9[i] && V9[i].f); if(oth.length){ const o={}; for(const [q,w] of Object.entries(form)) o[q]=(o[q]||0)+w*0.72; for(const i of oth) for(const [q,w] of Object.entries(V9[i].f)) o[q]=(o[q]||0)+w*0.28/oth.length; form=o; } }   // rules 9 (his word, 19 Dec): every member's variant shows its own forms — the member dealt the form leads, the others' variants come in at a quarter
     const L=_fgLayout(comp,A,CW,CH,D,_fgRng((ss|0)^0x5f3759df),v3,v3 ? _fgFill(form, Object.assign({},F,{edge:0,alpha:1,layers:1,fs:'A',tr:null,_S:D}), v7) : 0, v7, v8), items=L.items.slice().sort((a,b)=>(a.t-b.t)||(a.k-b.k));
     if(V9 && V9[deal.comp] && V9[deal.comp].l) _fg9Lay(L, V9[deal.comp].l, CW, CH, D);   // rules 9: the composition as the comp member's variant sets it
-    if(V9 && keys.length>1 && keys.every(k=>k===keys[0]) && (Math.imul((ss|0)^0x2545F491,2654435761)>>>31)) _fg9Lay(L, ['fill'], CW, CH, D);   // a painter with herself: by lot of the piece and the swipe, a cluster or the whole canvas (his "1 kombi 2")
     const big=CW*sx*CH*sy>4.2e6;   // a poster: drawn straight, not kept
     K={key, chords, A, D, form, hand, hand2, PAL, L, items, v7, v8, Fm:Object.assign({},F,{edge:0,alpha:1,layers:1,fs:'A',tr:null,_S:D}), n:0, can:null, cx:null, big, deal:{form:keys[deal.form]||'-',hand:keys[deal.hand],comp:keys[deal.comp],col:keys[deal.col],x2:deal.x2>=0 ? keys[deal.x2] : null}};
     if(v8 && (PAL.ground[0]+PAL.ground[1]+PAL.ground[2])<300){ const lively=A.hr && A.hr.pace>0.5; for(const [n8,n0] of [['glow8',lively?'glowdots8':'glow'],['veil8','veil']]){ if(K.hand===_FG_HAND[n8]) K.hand=_FG_HAND[n0]; if(K.hand2===_FG_HAND[n8]) K.hand2=_FG_HAND[n0]; } }   // rules 8: Kusama's hand has three genes (his word, 21:49–21:50: the glow of her mirror rooms and her dots both): on a night ground a slow piece keeps the glow, a lively one lights her dots in it (the mirror room); on a light ground her dots. Rothko's burning veil stays on the night too
