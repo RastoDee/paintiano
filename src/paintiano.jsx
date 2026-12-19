@@ -17032,32 +17032,85 @@ function _kunNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,kind){
   _setCurE(0.5);
 }
 // === KUNEW END ===
+// her ear (19 Dec 2026): ~14 measures of the piece, raw; _kuOne turns them into 0..1 against the library's range
+function _kuEar(chords,A,X){
+  const ev=A.ev.filter(Boolean), ph=A.phrases.filter(p=>p.n>0), cn=Math.max(1,ev.length); const q=(a,f)=>{ const s=a.slice().sort((x,y)=>x-y); return s.length?s[Math.min(s.length-1,Math.floor(f*s.length))]:0; };
+  const pv=ph.map(p=>p.v), pt=ph.map(p=>p.top);
+  const dyn=q(pv,0.9)-q(pv,0.1);                                   // swells: how far the loud passages are from the quiet ones
+  const durs=ev.map(e=>e.dur); const legato=q(durs,0.5);            // held notes against short ones (quarters)
+  const tops=ev.map(e=>e.top); const register=q(tops,0.5); const span=q(tops,0.95)-q(tops,0.05);
+  const bass=q(ev.map(e=>e.bass),0.5);
+  let rep=0; for(const p of ph) rep+=p.rep*p.n; rep/=Math.max(1,ph.reduce((s,p)=>s+p.n,0));   // the same note again (ostinato, chant)
+  // phrases that come back: same home note and nearly the same height
+  let back=0; for(let i=0;i<ph.length;i++){ for(let j=0;j<i;j++){ if(ph[j].pc===ph[i].pc && Math.abs(ph[j].top-ph[i].top)<2.5){ back++; break; } } } back/=Math.max(1,ph.length);
+  const w=A.pcW.slice().sort((a,b)=>b-a), wt=w.reduce((a,b)=>a+b,0)||1; let chroma=0; for(const x of w) if(x/wt>0.04) chroma++;
+  const third=Math.max(1,Math.floor(pv.length/3)); const m=a=>a.reduce((s,x)=>s+x,0)/Math.max(1,a.length);
+  const rise=m(pv.slice(-third))-m(pv.slice(0,third)) + (m(pt.slice(-third))-m(pt.slice(0,third)))/24;   // does it build up toward the end
+  let peak=0; for(let i=1;i<pv.length;i++) if(pv[i]>pv[peak]) peak=i; const climax=pv.length>1?peak/(pv.length-1):0.5;
+  let sv=0; const mv=m(pv), mt=m(pt); for(let i=0;i<ph.length;i++) sv+=Math.abs(pv[i]-mv)*3+Math.abs(pt[i]-mt)/12; const contrast=sv/Math.max(1,ph.length);
+  const rests=ev.filter(e=>A.gapHi>0&&e.gap>A.gapHi).length/cn;   // silences inside the piece
+  return {pace:X.pace,loud:X.loud,regular:X.regular,leaps:X.leaps,poly:X.poly,major:X.major?1:0,dyn,legato,register,span,bass,rep,back,chroma,rise,climax,contrast,rests};
+}
 let _kunNoGround=false;
 // PROTOTYP „JEDNA KUSAMA“ (19 Dec 2026, his idea): no menu of variants — Kusama paints the piece once; the piece decides which of
 // her ways she uses, or two of them together. Her vocabulary: the mirror room, dot chains, dotted spheres, the dot ground,
 // tentacles, the dotted body, the net that tightens. Copies of her works (pumpkin, flowers, tulips) are not in it.
-function _kuOne(ctx,CW,CH,chords,lim,gc,ss){
-  const A=_kd2Analyze(chords,gc,'color'), X=_hear(chords,A); const {pace,loud,regular,leaps,poly,major}=X;
-  // the thresholds sit inside the range of the library's pieces (pace 0.26–0.98, poly 1.4–3.7, leaps 0.2–1), so each way gets its pieces
-  let pick;
-  if(pace<0.62) pick = loud<0.6 ? 'room' : 'netbody';           // slow: the mirror room, or the net with her bodies in it when it swells
-  else if(poly>2.85) pick='dots';                                 // thick chords: the ground of dots that accumulates
-  else if(regular>0.9 && leaps<0.35) pick='chains';               // a steady run of notes: dot chains
-  else if(leaps>0.75) pick='spheres';                             // big jumps: dotted spheres
-  else if(loud>0.74 && regular<0.55) pick='life';                 // loud and free: the tentacles
-  else if(major && loud>0.62) pick='body';                        // bright and full: the dotted body
-  else pick = major ? 'spheres' : 'net';                          // the rest: minor tightens into the net
-  const both = pick==='netbody';
-  // two of her ways at once: the net as the room and her bodies in it, when the piece is slow but has loud moments
-  try{ globalThis.__KU_ONE={pick:both?'net+body':pick,pace:+pace.toFixed(2),loud:+loud.toFixed(2),regular:+regular.toFixed(2),leaps:+leaps.toFixed(2),poly:+(+poly).toFixed(1),major}; }catch(_){}
-  if(both){ _kunNew(ctx,CW,CH,chords,lim,gc,ss,undefined,6); _kunNoGround=true; try{ _kunNew(ctx,CW,CH,chords,lim,gc,ss,undefined,4); } finally { _kunNoGround=false; } return; }
-  if(pick==='room') return _kuListen(ctx,CW,CH,chords,lim,gc,ss);
-  if(pick==='net') return _kunNew(ctx,CW,CH,chords,lim,gc,ss,undefined,6);
-  if(pick==='body') return _kunNew(ctx,CW,CH,chords,lim,gc,ss,undefined,4);
-  if(pick==='spheres') return kusamaPhaseSpheres(ctx,CW,CH,chords,lim,gc,ss);
-  if(pick==='chains') return kusamaPhaseChains(ctx,CW,CH,chords,lim,gc,ss);
-  if(pick==='dots') return kusamaPhaseAccum(ctx,CW,CH,chords,lim,gc,ss);
+// Her ways and what in a piece calls for each (+ = more of it, − = less). A piece is read as how far each measure stands from
+// the library's middle (in spreads), so a way is chosen by what is SPECIAL about the piece, not by a quota.
+const _KU_MID={"pace": [0.762, 0.171], "loud": [0.617, 0.119], "regular": [0.67, 0.183], "leaps": [0.574, 0.235], "poly": [2.162, 0.697], "major": [0.706, 0.456], "dyn": [0.196, 0.094], "legato": [0.603, 0.486], "register": [68.941, 6.14], "span": [35.294, 8.594], "bass": [55.529, 6.39], "rep": [0.058, 0.084], "back": [0.528, 0.133], "chroma": [7.588, 1.417], "rise": [0.196, 0.375], "climax": [0.64, 0.276], "contrast": [0.648, 0.271], "rests": [0.017, 0.03]};
+const _KU_WAYS={
+  room:   {layer:'g', w:{pace:-3,legato:2,loud:-1,dyn:-1,register:1,contrast:-1,rests:1}},   // Infinity Mirrored Room: still, held, soft, high
+  net:    {layer:'g', w:{back:2,regular:2,span:-1,rep:1,contrast:-1,major:-1}},             // Infinity Net: one gesture again and again
+  dots:   {layer:'g', w:{poly:3,pace:1,loud:1,rep:1}},                                      // Accumulation: thick chords cover everything
+  body:   {layer:'f', w:{major:2,poly:1,loud:1,leaps:1,contrast:-1,bass:-1}},               // dotted bodies: warm, full, singing
+  spheres:{layer:'c', w:{leaps:3,legato:-1,major:1,regular:1}},                             // Dots Obsession balloons: leaps, bounce (they fill the picture, so they never join a ground)
+  chains: {layer:'f', w:{pace:2,regular:2,leaps:-2,poly:-2}},                               // dot chains: one fast even line
+  life:   {layer:'f', w:{rise:2,contrast:2,dyn:2,span:1,regular:-1,climax:1,loud:1,major:-1}} // Hymn of Life: it grows, swells, dramatic
+};
+function _kuChoose(E){
+  const z=k=>{ const m=_KU_MID[k]; return Math.max(-2.5,Math.min(2.5,(E[k]-m[0])/m[1])); };
+  const sc=[]; for(const k in _KU_WAYS){ const W=_KU_WAYS[k].w; let s=0,n=0; const why=[]; for(const f in W){ const c=W[f]*z(f); s+=c; n+=Math.abs(W[f]); why.push([f,c,z(f)]); } why.sort((x,y)=>y[1]-x[1]); sc.push({k,s:s/n,why:why.slice(0,3)}); }
+  sc.sort((x,y)=>y.s-x.s); const A=sc[0], B=sc[1];
+  // two of her ways in one picture when the piece calls for both almost equally: a ground (room, net, dots) with figures in it
+  const la=_KU_WAYS[A.k].layer, lb=_KU_WAYS[B.k].layer; const fuse = B.s>0.2 && A.s-B.s<0.12 && ((la==='g'&&lb==='f')||(la==='f'&&lb==='g'));
+  return {sc,pick:A.k,fuse:fuse?(_KU_WAYS[A.k].layer==='g'?[A.k,B.k]:[B.k,A.k]):null};
+}
+function _kuWay(k,ctx,CW,CH,chords,lim,gc,ss){
+  if(k==='room') return _kuListen(ctx,CW,CH,chords,lim,gc,ss);
+  if(k==='net') return _kunNew(ctx,CW,CH,chords,lim,gc,ss,undefined,6);
+  if(k==='body') return _kunNew(ctx,CW,CH,chords,lim,gc,ss,undefined,4);
+  if(k==='spheres') return kusamaPhaseSpheres(ctx,CW,CH,chords,lim,gc,ss);
+  if(k==='chains') return kusamaPhaseChains(ctx,CW,CH,chords,lim,gc,ss);
+  if(k==='dots') return kusamaPhaseAccum(ctx,CW,CH,chords,lim,gc,ss);
   return _kunNew(ctx,CW,CH,chords,lim,gc,ss,undefined,2);
+}
+// The attempts of the one Kusama (swipe = her next attempt at the same piece). The piece ranks her ways; she tries them in
+// that order: the way it calls for most, then a ground and a figure together, then the next ways it calls for. A way the
+// piece does not call for (score below −0.15) is never used. After the list she paints the same ways again, composed anew.
+function _kuAttempts(C){
+  const ok=C.sc.filter(o=>o.s>-0.15); if(!ok.length) ok.push(C.sc[0]);
+  const L=[]; const key=a=>a.join('+'); const add=a=>{ if(!L.some(x=>key(x)===key(a))) L.push(a); };
+  add(C.fuse?C.fuse:[C.pick]);
+  const g=ok.find(o=>_KU_WAYS[o.k].layer==='g'), f=ok.find(o=>_KU_WAYS[o.k].layer==='f'); if(g&&f&&g.s>0&&f.s>0) add([g.k,f.k]);
+  for(const o of ok.slice(0,3)) add([o.k]);
+  for(const o of C.sc){ if(L.length>=4) break; add([o.k]); }   // at least four attempts: the ways the piece calls for least come last
+  return L;
+}
+function _kuOne(ctx,CW,CH,chords,lim,gc,ss,attempt){
+  const A=_kd2Analyze(chords,gc,'color'), X=_hear(chords,A); const E=_kuEar(chords,A,X); const C=_kuChoose(E);
+  const L=_kuAttempts(C); const n=Math.max(0,attempt|0); const way=L[n%L.length]; const round=Math.floor(n/L.length);
+  const sd=round?((ss|0)+round*7919):ss;   // a new round composes the same ways anew
+  try{ globalThis.__KU_ONE={attempt:n,pick:way.join('+'),list:L.map(x=>x.join('+')),top:C.sc.slice(0,3).map(o=>[o.k,+o.s.toFixed(2),o.why.map(w=>w[0]+(w[2]>=0?'+':'')+w[2].toFixed(1))])}; }catch(_){}
+  ctx.save(); if(round%2){ ctx.translate(CW,0); ctx.scale(-1,1); }   // her second round is the mirror of the first
+  try{ _kuPaint(way,ctx,CW,CH,chords,lim,gc,sd); } finally { ctx.restore(); }
+}
+function _kuPaint(way,ctx,CW,CH,chords,lim,gc,sd){
+  if(way.length===1) return _kuWay(way[0],ctx,CW,CH,chords,lim,gc,sd);
+  _kuWay(way[0],ctx,CW,CH,chords,lim,gc,sd);
+  // the figures go into the ground's picture: any fill of the whole canvas (their own ground) is left out
+  const fr=ctx.fillRect; _kunNoGround=true;
+  ctx.fillRect=function(x,y,w,h){ if(x<=0&&y<=0&&x+w>=CW&&y+h>=CH) return; return fr.call(this,x,y,w,h); };
+  try{ _kuWay(way[1],ctx,CW,CH,chords,lim,gc,sd); } finally { ctx.fillRect=fr; _kunNoGround=false; }
 }
 function drawKusamaOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, phaseIndex){
   if(!lim||!chords||!chords.length) return;
@@ -17079,7 +17132,7 @@ function drawKusamaOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, phaseIndex
   if(p0===4){ kusamaPhaseSpheres(ctx,CW,CH,chords,lim,gc,ss); return; }
   if(p0===5){ kusamaPhaseAccum(ctx,CW,CH,chords,lim,gc,ss); return; }
   if(p0===6){ _kuListenOld(ctx,CW,CH,chords,lim,gc,ss,'pumpkin'); return; }
-  { let _ko=null; try{ _ko=new URLSearchParams(location.search).get('ko'); }catch(_){} if(_ko!=null){ _kuOne(ctx,CW,CH,chords,lim,gc,ss); return; } } /*KOHOOK*/
+  { let _ko=null; try{ _ko=new URLSearchParams(location.search).get('ko'); }catch(_){} if(_ko!=null){ _kuOne(ctx,CW,CH,chords,lim,gc,ss,+_ko); return; } } /*KOHOOK*/
   { let _kn=null; try{ _kn=new URLSearchParams(location.search).get('kn'); }catch(_){} if(_kn!=null){ _kunNew(ctx,CW,CH,chords,lim,gc,ss,undefined,4+(+_kn)); return; } } /*KNHOOK*/
   if(p0>=7){ _kunNew(ctx,CW,CH,chords,lim,gc,ss,undefined,p0-6); return; }
   kusamaPhaseA(ctx,CW,CH,chords,lim,gc,ss);
