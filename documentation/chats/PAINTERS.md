@@ -141,6 +141,16 @@ each agreed with him; from the painters' originals, our own Paintiano versions, 
   the `_oneGo` guard, so adding a painter is a row in the table). Left out of the language: copies of protected works and
   what he calls childish. On: Picasso (without 2, 6, 8), Matisse (without 7, the goldfish), Pollock (without 4), Sam Francis.
   Each painter is shown to him first on a sheet of swipes (6 pieces × 10).
+- EVERY SWIPE A NEW PAINTING (19 Dec 2026 evening, his correction: "not ten fixed stops; every swipe paints a new one, as fusions do").
+  This replaces the ten stops of the two paragraphs above for every painter that is on in `_ONE`, Kusama too (`drawKusamaOverlay` → `_onePaint`;
+  `_kuOne` is the first model, kept in the code). Swipes come in rounds of 25 (`_ONE_ROUND`): in a round every way of the painter is painted
+  pure once (swipe 1 = the way the piece calls for most; his rule: all pure variants within the first 25 swipes), the other swipes are inner
+  fusions of two, three or four of his ways drawn by lot (a way that fits the piece more often; the same ways in the same kind not twice in a
+  round), and one in five of them is a pure way again, painted anew (his word: they may repeat). Synthesis only of two ways and seldom until the
+  new Synthesis is on dev (of three or four it was mud); Collage and Genesis by what the piece calls for. All of it is a function of the piece
+  and the swipe number, so a swipe can be shared and kept. In the app (`05-main.jsx`, the ← handler and the `?v=` reader) a one painter's ←
+  counts on past ten; Free keeps its three (`_variantCap`). The dots still show ten and go round. When a new Synthesis or Genesis reaches dev,
+  look at the one painters again and renew their approved pictures (kusama, picasso, matisse, pollock, bloom).
 - Alma Thomas (18 Dec 2026, the second thread, working from the end of the list): 0 Listens (her Sonata), 1 Resurrection,
   2 Concerto, 3 Starry Night, 4 Snoopy, 5 Eclipse, 6 Red Azaleas (order unchanged, so old addresses hold), 7 Air View of a
   Spring Nursery, 8 Snow Reflections on Pond, 9 her watercolours (`_thnNew` kinds 0, 3, 5). Free 0, 1, 2. Every dab is now

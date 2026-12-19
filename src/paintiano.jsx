@@ -17120,8 +17120,8 @@ function _kuPaint(way,ctx,CW,CH,chords,lim,gc,sd){
 // The painting of Kusama on screen: her attempt number = the swipe. Inside a fusion (with other painters, or with herself) she
 // paints her variants as before.
 function drawKusamaOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, phaseIndex){
-  if(_kuInFu) return _kuVariant(ctx, CW, CH, chords, lim, gc, sessionSeed, phaseIndex);
-  const _pn=_capN(10); return _kuOne(ctx, CW, CH, chords, lim, gc, sessionSeed, ((phaseIndex|0)%_pn+_pn)%_pn);
+  if(_kuInFu || _oneIn || _RF_SAMPLING) return _kuVariant(ctx, CW, CH, chords, lim, gc, sessionSeed, phaseIndex);
+  return _onePaint('kusama',ctx,CW,CH,chords,lim,gc,sessionSeed,undefined,phaseIndex);   // every swipe a new painting (see ONE PAINTER); _kuOne is the first model, kept
 }
 function _kuVariant(ctx, CW, CH, chords, lim, gc, sessionSeed, phaseIndex){
   if(!lim||!chords||!chords.length) return;
@@ -19353,6 +19353,7 @@ function _kdnNew(ctx,CW,CH,cc,ss,mode,chords,gc,kind){
 }
 // === KDNEW END ===
 function drawKandinskyOverlay(ctx, CW, CH, chordCount, sessionSeed, mode, gc, phaseIndex, cn, chords){
+  if(_oneGo('kandinsky')) return _onePaint('kandinsky',ctx,CW,CH,chords,chordCount,gc,sessionSeed,mode,phaseIndex);   // on his own: the one painter (see ONE PAINTER)
   if(chordCount === 0) return;
   const ss = sessionSeed|0;
   // ── Progress-stretch (per phase) ──
@@ -25660,6 +25661,8 @@ let _fuSampleCache = new Map();
 // where the piece cuts, a Synthesis where it flows, a Genesis where it grows). No lot, no quota. Copies of protected works are
 // left out of his language (Picasso 2, 6, 8; Pollock 4), and what he called childish (Matisse's goldfish, 7). In fusions with other painters his variants paint as before.
 const _ONE={
+  kusama:{on:1,ways:{room:{v:0,fn:'room',w:{pace:-3,legato:2,loud:-1,dyn:-1,register:1,contrast:-1,rests:1}}, net:{v:-1,fn:'net',w:{back:2,regular:2,span:-1,rep:1,contrast:-1,major:-1}}, dots:{v:5,fn:'dots',w:{poly:3,pace:1,loud:1,rep:1}},
+    spheres:{v:4,fn:'spheres',w:{leaps:3,legato:-1,major:1,regular:1}}, chains:{v:1,fn:'chains',w:{pace:2,regular:2,leaps:-2,poly:-2}}, life:{v:8,fn:'life',w:{rise:2,contrast:2,dyn:2,span:1,regular:-1,climax:1,loud:1,major:-1}}}},   // fn: her way painted by _kuWay; the net is new and has no variant, so it never joins an inner fusion
   picasso:{on:1,ways:{listen:{v:0,w:{poly:1,chroma:1,contrast:1}}, line:{v:1,w:{poly:-3,leaps:1,loud:-1}}, harlequin:{v:3,w:{regular:3,rep:1,back:1,major:1}}, analytic:{v:4,w:{chroma:2,major:-2,poly:1,contrast:-1,dyn:-1}},
     bottle:{v:5,w:{pace:-2,loud:-1,rests:1,major:1}}, guitar:{v:7,w:{major:2,legato:1,pace:-1,regular:1}}, cards:{v:9,w:{pace:2,major:1,loud:1,leaps:1}}}},
   matisse:{on:1,ways:{listen:{v:0,w:{major:1,regular:1,pace:1}}, polynesia:{v:1,w:{regular:2,back:2,rep:1}}, beasts:{v:2,w:{contrast:2,span:1,bass:-1}}, icarus:{v:3,w:{poly:-2,rests:2,pace:-1,leaps:1}}, lagoon:{v:4,w:{legato:2,pace:-1,dyn:-1,regular:1}},
@@ -25667,7 +25670,15 @@ const _ONE={
   pollock:{on:1,ways:{mural:{v:0,w:{regular:2,loud:2,bass:-1,pace:1}}, drip:{v:1,w:{pace:3,chroma:1,regular:1}}, autumn:{v:2,w:{legato:2,pace:-1,rests:1,span:1}}, fathom:{v:3,w:{major:-2,bass:-2,loud:1,register:-2}},
     convergence:{v:5,w:{major:1,loud:2,contrast:2,chroma:1}}, shimmer:{v:6,w:{register:2,loud:-2,pace:1,leaps:-1}}, galaxy:{v:7,w:{regular:1,major:-1,register:1,rep:1,span:1}}, black:{v:8,w:{pace:-2,poly:-1,rests:2,major:-1,dyn:1}}, grey:{v:9,w:{rise:-2,dyn:1,legato:1,loud:-1}}}},
   bloom:{on:1,ways:{listen:{v:0,w:{loud:-1,rests:1,register:1}}, cells:{v:1,w:{poly:2,legato:1,regular:1}}, balls:{v:2,w:{major:-1,rests:1,leaps:1,span:1}}, edge:{v:3,w:{rests:3,loud:-1,pace:-1}}, red:{v:4,w:{loud:3,poly:1,dyn:-1}},
-    hanging:{v:5,w:{regular:2,back:1,legato:1}}, matrix:{v:6,w:{regular:2,pace:1,contrast:1,chroma:1}}, mandala:{v:7,w:{pace:-2,back:2,rep:1,loud:-1}}, thrown:{v:8,w:{pace:3,chroma:1,poly:1}}, cascade:{v:9,w:{rise:2,major:-1,span:2,dyn:1}}}}
+    hanging:{v:5,w:{regular:2,back:1,legato:1}}, matrix:{v:6,w:{regular:2,pace:1,contrast:1,chroma:1}}, mandala:{v:7,w:{pace:-2,back:2,rep:1,loud:-1}}, thrown:{v:8,w:{pace:3,chroma:1,poly:1}}, cascade:{v:9,w:{rise:2,major:-1,span:2,dyn:1}}}},
+  miro:{ways:{listen:{v:0,w:{pace:2,poly:1,chroma:1}}, woman:{v:1,w:{leaps:2,legato:1,poly:-1}}, late:{v:2,w:{loud:2,dyn:1,major:1}}, sun:{v:4,w:{regular:2,back:1,major:1}}, peinture:{v:5,w:{legato:2,pace:-1,chroma:1}},
+    figures:{v:6,w:{poly:2,loud:1,major:1,bass:-1}}, brush:{v:7,w:{pace:-3,rests:2,loud:-1}}, burst:{v:9,w:{contrast:2,dyn:2,leaps:1,loud:1}}}},
+  mondrian:{ways:{listen:{v:0,w:{pace:2,regular:1,poly:1}}, victory:{v:1,w:{poly:2,chroma:1,major:1,pace:1}}, ryb:{v:2,w:{major:2,legato:1,contrast:-1}}, colourA:{v:3,w:{rests:1,leaps:1,major:-1}}, nyc:{v:4,w:{legato:2,span:1,regular:1}},
+    broadway:{v:5,w:{regular:3,rep:2,pace:1}}, oval:{v:6,w:{pace:-3,major:-1,loud:-1}}, lozenge:{v:7,w:{poly:-2,rests:2,register:1}}, tableau:{v:8,w:{dyn:-2,loud:-1,legato:1,major:-1}}, checker:{v:9,w:{back:3,regular:1,rep:1}}}},
+  bauhaus:{ways:{listen:{v:0,w:{contrast:1,loud:1,major:-1}}, vorkurs:{v:1,w:{regular:2,back:2,rep:1}}, fugue:{v:2,w:{poly:2,regular:1,major:-1,legato:1}}, poster:{v:3,w:{poly:-2,rests:2,loud:1}}, arches:{v:4,w:{loud:2,pace:1,major:1}},
+    weave:{v:6,w:{pace:2,chroma:2,regular:1}}, construction:{v:7,w:{register:2,loud:-2,legato:1}}, shards:{v:9,w:{span:2,rise:1,dyn:1,leaps:1}}}},
+  kandinsky:{ways:{listen:{v:0,w:{contrast:1,major:-1,dyn:1}}, cosmic:{v:1,w:{pace:3,chroma:1}}, comp8:{v:2,w:{leaps:2,regular:1,chroma:1,major:1}}, several:{v:3,w:{pace:-1,legato:2,major:-1,register:1}}, circles:{v:4,w:{back:2,rep:1,regular:1}},
+    yrb:{v:5,w:{contrast:2,poly:1,major:1,loud:1}}, improv:{v:6,w:{legato:2,loud:-2,pace:-1,rests:1}}, white:{v:7,w:{dyn:2,leaps:1,major:-1,rise:1}}, murnau:{v:8,w:{major:2,pace:-1,bass:-1,register:-1}}, curve:{v:9,w:{rise:2,span:2,loud:1}}}}
 };
 let _oneIn=false; const _ONE_READ=new WeakMap();
 function _oneOn(k){ const o=_ONE[k]; return !!(o && o.on); }
@@ -25675,20 +25686,49 @@ function _oneGo(k){ return !_oneIn && !_RF_SAMPLING && !_kuInFu && _oneOn(k); }
 function _oneRead(k,chords,gc,mode){
   let M=_ONE_READ.get(chords); if(!M){ M={}; _ONE_READ.set(chords,M); } if(M[k]) return M[k];
   const A=_kd2Analyze(chords,gc,mode), X=_hear(chords,A), E=_kuEar(chords,A,X); const z=f=>{ const m=_KU_MID[f]; return Math.max(-2.5,Math.min(2.5,(E[f]-m[0])/m[1])); };
-  const W=_ONE[k].ways, sc=[]; for(const n in W){ let s=0,t=0; for(const f in W[n].w){ s+=W[n].w[f]*z(f); t+=Math.abs(W[n].w[f]); } sc.push({n,v:W[n].v,s:t?s/t:0}); }
-  sc.sort((x,y)=>(y.s-x.s)||(x.v-y.v)); const kinds=_kuKinds(E), seq=[]; let f=0;
-  for(let i=0;i<sc.length;i++){ seq.push({kind:'pure',v:[sc[i].v],n:sc[i].n}); if(i%2===1) seq.push({kind:kinds[f++%3],v:[sc[i-1].v,sc[i].v],n:sc[i-1].n+'+'+sc[i].n}); }
-  return (M[k]={seq,seed:_kuPieceSeed(chords)});
+  const W=_ONE[k].ways, sc=[]; for(const n in W){ let s=0,t=0; for(const f in W[n].w){ s+=W[n].w[f]*z(f); t+=Math.abs(W[n].w[f]); } sc.push({n,v:W[n].v,fn:W[n].fn,s:t?s/t:0}); }
+  sc.sort((x,y)=>(y.s-x.s)||(x.v-y.v));
+  return (M[k]={sc,kinds:_kuKinds(E),seed:_kuPieceSeed(chords),rounds:{}});
+}
+// A swipe is a new painting, without end. Swipes come in rounds of _ONE_ROUND: inside a round every way of the painter is
+// painted pure exactly once (the first swipe of all is the way the piece calls for most), the other swipes are his inner fusions:
+// two, three or four of his ways, drawn by lot, a way that fits the piece is drawn more often, the kind the piece calls for more often.
+const _ONE_ROUND=25;
+function _oneRng(a){ a>>>=0; return ()=>{ a=(a+0x6D2B79F5)>>>0; let t=a; t=Math.imul(t^(t>>>15),t|1); t^=t+Math.imul(t^(t>>>7),t|61); return ((t^(t>>>14))>>>0)/4294967296; }; }
+function _oneRound(K,b){
+  if(K.rounds[b]) return K.rounds[b];
+  const R=_oneRng(K.seed^Math.imul(b+1,0x9E3779B1)), sc=K.sc, P=sc.length, slot=new Array(_ONE_ROUND).fill(null);
+  const ord=sc.map((w,i)=>({w,key:w.s+(R()-0.5)*1.6-((b===0&&i===0)?-99:0)})).sort((x,y)=>y.key-x.key).map(x=>x.w);   // the order of the pure ways: by the piece, shaken by lot
+  const free=[]; for(let i=(b===0?1:0);i<_ONE_ROUND;i++) free.push(i); for(let i=free.length-1;i>0;i--){ const j=(R()*(i+1))|0; const x=free[i]; free[i]=free[j]; free[j]=x; }
+  const pos=(b===0?[0]:[]).concat(free.slice(0,P-(b===0?1:0)).sort((x,y)=>x-y)); for(let i=0;i<P&&i<pos.length;i++) slot[pos[i]]={kind:'pure',v:[ord[i].v],n:ord[i].n,fn:ord[i].fn};
+  return (K.rounds[b]=slot);
+}
+function _onePlan(K,n){
+  const b=Math.floor(n/_ONE_ROUND), S=_oneRound(K,b), i=n%_ONE_ROUND; if(S[i]) return S[i];
+  // Synthesis only of two ways and seldom (until the new Synthesis is here: of three or four it turns to mud); else Collage or Genesis, the one the piece calls for more, more often.
+  // The same ways in the same kind of fusion do not come twice in a round.
+  const sc=K.sc.filter(w=>w.v>=0), AG=K.kinds.filter(c=>c!=='E'), used=S._used||(S._used={});
+  for(let j=0;j<_ONE_ROUND;j++){ if(S[j]) continue; const R=_oneRng(K.seed^Math.imul(b*_ONE_ROUND+j+7,0x85EBCA6B)); let D=null;
+    if(R()<0.2){ const all=K.sc; let tt=0; for(const w of all) tt+=Math.exp(w.s*0.6); let x=R()*tt, q=0; for(;q<all.length-1;q++){ x-=Math.exp(all[q].s*0.6); if(x<=0) break; }   // a pure way may come again (he: "they may repeat"), painted anew
+      S[j]={kind:'pure',v:[all[q].v],n:all[q].n,fn:all[q].fn,again:1}; continue; }
+    for(let t=0;t<12;t++){ let r=R(); const m=Math.min(sc.length, r<0.5?2:r<0.8?3:4);
+      const pool=sc.map(w=>({w,p:Math.exp(w.s*0.6)})), mem=[];
+      while(mem.length<m){ let tt=0; for(const q of pool) tt+=q.p; let x=R()*tt, q=0; for(;q<pool.length-1;q++){ x-=pool[q].p; if(x<=0) break; } mem.push(pool[q].w); pool.splice(q,1); }
+      r=R(); const kind=(m===2 && r<0.12) ? 'E' : AG[R()<0.6?0:1];
+      D={kind,v:mem.map(w=>w.v),n:mem.map(w=>w.n).join('+')}; const key=kind+mem.map(w=>w.v).sort().join('.'); if(!used[key]){ used[key]=1; break; } }
+    S[j]=D; }
+  return S[i];
 }
 function _onePaint(k,ctx,CW,CH,chords,lim,gc,seed,mode,ph){
-  const K=_oneRead(k,chords,gc,mode), N=_capN(ARTIST_VARIANT_N[k]||10), n=((ph|0)%N+N)%N, D=K.seq[n%K.seq.length];
+  const K=_oneRead(k,chords,gc,mode); let n=Math.max(0,ph|0); if(_variantCap!=null) n%=_variantCap;   // Free: the first swipes only
+  const D=_onePlan(K,n), sd=(n<_ONE_ROUND && !D.again) ? seed : ((seed^Math.imul(n,2654435761))>>>0);
   try{ globalThis.__ONE={k,attempt:n,kind:D.kind,pick:D.n}; }catch(_){}
   const was=_oneIn; _oneIn=true;
   try{
-    if(D.kind==='pure') return _fuRealOverlay(k,ctx,CW,CH,chords,lim,gc,seed,mode,D.v[0]);
-    const G=globalThis, keep=G.__PAINT_FU_PHS, keys=[k,k];
+    if(D.kind==='pure') return D.fn ? _kuWay(D.fn,ctx,CW,CH,chords,lim,gc,sd) : _fuRealOverlay(k,ctx,CW,CH,chords,lim,gc,sd,mode,D.v[0]);
+    const G=globalThis, keep=G.__PAINT_FU_PHS, keys=D.v.map(()=>k);
     G.__PAINT_FU_PHS={keys,phs:D.v,fs:D.kind,rv:9};
-    try{ drawFusionOverlay(ctx,CW,CH,chords,lim,gc,(K.seed^(n*2654435761))>>>0,mode,D.v[0],keys); } finally { G.__PAINT_FU_PHS=keep; }
+    try{ drawFusionOverlay(ctx,CW,CH,chords,lim,gc,(K.seed^Math.imul(n+1,2654435761))>>>0,mode,D.v[0],keys); } finally { G.__PAINT_FU_PHS=keep; }
   } finally { _oneIn=was; }
 }
 /*ONEEND*/
@@ -42900,7 +42940,10 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     const cur = (style ? phaseIndex : shufVariant)|0;
     // IN ORDER (30 Nov 2026, his word: "no chance needed there"): ← goes 1, 2, 3 … N and round again — never a random jump. Free: his two,
     // then the third ← shows what Pro has (_varTease), then 1, 2 again
-    const next = ((cur % N) + 1) % N;
+    // ONE PAINTER (19 Dec 2026, his word: "every swipe paints a new one, as fusions do"): a painter who is one painter (_oneOn, 02-draw) has no
+    // round of ten — ← counts on and each number is a new painting of his. Free keeps its three.
+    const _one = N>FREE_VARIANTS && typeof _oneOn==='function' && _oneOn(k);
+    const next = _one ? cur+1 : ((cur % N) + 1) % N;
     if(style) setPhaseIndex(next); else setShufVariant(next);
     return true;
   };
@@ -43515,7 +43558,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       // the buyer's poster exactly.
       const _qv=parseInt(_u.get('v'),10);
       const _vN=(k)=> (typeof ARTIST_VARIANT_N!=='undefined' && ARTIST_VARIANT_N[k]) || 8;
-      if(qrArtistRef.current && Number.isInteger(_qv) && _qv>=0 && _qv<_vN(qrArtistRef.current)){ qrVariantRef.current=_qv; }
+      if(qrArtistRef.current && Number.isInteger(_qv) && _qv>=0 && (_qv<_vN(qrArtistRef.current) || (_qv<100000 && typeof _oneOn==='function' && _oneOn(qrArtistRef.current)))){ qrVariantRef.current=_qv; }   // a one painter (02-draw) counts his swipes on past ten
       // ?with=mondrian.2,miro.3 — the other members of a fusion poster, each with
       // the exact variant printed. Up to 4 (a stage holds 5).
       const _qw=_u.get('with');

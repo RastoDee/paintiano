@@ -6992,7 +6992,10 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     const cur = (style ? phaseIndex : shufVariant)|0;
     // IN ORDER (30 Nov 2026, his word: "no chance needed there"): ← goes 1, 2, 3 … N and round again — never a random jump. Free: his two,
     // then the third ← shows what Pro has (_varTease), then 1, 2 again
-    const next = ((cur % N) + 1) % N;
+    // ONE PAINTER (19 Dec 2026, his word: "every swipe paints a new one, as fusions do"): a painter who is one painter (_oneOn, 02-draw) has no
+    // round of ten — ← counts on and each number is a new painting of his. Free keeps its three.
+    const _one = N>FREE_VARIANTS && typeof _oneOn==='function' && _oneOn(k);
+    const next = _one ? cur+1 : ((cur % N) + 1) % N;
     if(style) setPhaseIndex(next); else setShufVariant(next);
     return true;
   };
@@ -7607,7 +7610,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       // the buyer's poster exactly.
       const _qv=parseInt(_u.get('v'),10);
       const _vN=(k)=> (typeof ARTIST_VARIANT_N!=='undefined' && ARTIST_VARIANT_N[k]) || 8;
-      if(qrArtistRef.current && Number.isInteger(_qv) && _qv>=0 && _qv<_vN(qrArtistRef.current)){ qrVariantRef.current=_qv; }
+      if(qrArtistRef.current && Number.isInteger(_qv) && _qv>=0 && (_qv<_vN(qrArtistRef.current) || (_qv<100000 && typeof _oneOn==='function' && _oneOn(qrArtistRef.current)))){ qrVariantRef.current=_qv; }   // a one painter (02-draw) counts his swipes on past ten
       // ?with=mondrian.2,miro.3 — the other members of a fusion poster, each with
       // the exact variant printed. Up to 4 (a stage holds 5).
       const _qw=_u.get('with');
