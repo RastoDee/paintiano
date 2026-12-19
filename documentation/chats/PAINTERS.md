@@ -349,6 +349,10 @@ Changed only where a gene was weak (audit of 55 pairs):
 - Synthesis rules 9: the ground is the variant's own (80 % the first member's), no longer always black (`/*F9GR*/`); the song's
   colours are laid as pigment (`/*F9PIG*/`); the painter on screen paints two marks in three, the others share the third (`/*F9RR*/`).
   Weak still: Monet, Mitchell and Klee Synthesis rows look alike (the engine's dense hand); to look at in the Synthesis audit.
+- 19 Dec 07:53–08:39, his word after the audit (old / new / new forms with old colour, on Pollock × Hokusai, Lichtenstein ×
+  Hokusai, Picasso × Pollock): "všetko ponechať staré". The Genesis variant genes are switched off (`_FG9_ON=false` in `_fg9Of`):
+  the Genesis paints every variant with the rules 8 genes, pixel-identical to rules 8. The table and forms stay in the code. The
+  Synthesis by variant (rules 9) stays on. Lesson: every change of genes is checked against the strong pairs (landing, audit) first.
 - How the Synthesis is made (for the audit): every member is cut to a dozen genes (marks, size, layout, edge, alpha, density, tone)
   of his variant; they are crossed with equal weight into ONE hand that paints the whole song on black in the song's own colours,
   each chord's mark taken in turn from a member's vocabulary. The Collage cuts the members' real paintings; the Genesis deals each

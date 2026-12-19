@@ -23072,7 +23072,8 @@ const _FG9={
   mosaic:[{}]
 };
 // a member's variant entry: the slot of his picture, as his own overlay counts it (Free sees three)
-function _fg9Of(F){ const ks=F.keys||[], ph=F.phs||[]; return ks.map((k,i)=>{ const T=_FG9[k]; if(!T) return null; const N=_capN(ARTIST_VARIANT_N[k]||T.length), p=ph[i]|0, v=((p%N)+N)%N; return v===0 ? null : (T[v]||null); }); }   // Listens (slot 0) keeps the rules 8 genes as they were (his word, 19 Dec 07:53: the landing's pairs stay)
+const _FG9_ON=false;   // his word, 19 Dec 08:39: in the Genesis the old (rules 8) won on every picture of the audit — the variant genes are kept here, switched off
+function _fg9Of(F){ const ks=F.keys||[], ph=F.phs||[]; if(!_FG9_ON) return ks.map(()=>null); return ks.map((k,i)=>{ const T=_FG9[k]; if(!T) return null; const N=_capN(ARTIST_VARIANT_N[k]||T.length), p=ph[i]|0, v=((p%N)+N)%N; return v===0 ? null : (T[v]||null); }); }   // Listens (slot 0) keeps the rules 8 genes as they were (his word, 19 Dec 07:53: the landing's pairs stay)
 const _fg9Gene=(g,e)=> (!e || (e.f===undefined && !e.h)) ? g : Object.assign({}, g, e.f!==undefined ? {form:e.f} : {}, e.h ? {hand:e.h} : {});
 // the ground the colour member's picture has, in the piece's own key; the ink turns with it
 function _fg9Ground(P,e,A,bw){
