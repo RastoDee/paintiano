@@ -124,6 +124,16 @@ each agreed with him; from the painters' originals, our own Paintiano versions, 
   Spheres, 5 Infinity Dots, 6 Pumpkin, 7 Flowers That Bloom, 8 Life (tentacles), 9 Tulips (`_kunNew` kinds 1–3). Free
   0, 1, 2. The Dot field retired (one colour on every piece). Her flowers are few, big, flat and dotted: a field of small
   flowers on a dark ground read as Klimt's meadow to him. The Obliteration Room was not taken (kind 0, code kept).
+- ONE KUSAMA (19 Dec 2026, his idea: "the inflation of variants devalues it"). On her own she is one painter with no
+  variants: the swipe is her next attempt at the piece (`_kuOne`, attempt = the swipe, Free the first 3). The piece is
+  measured (`_kuEar`, 18 measures; `_KU_MID` = the library's middle) and decides, never a lot or a quota (his rule for every
+  fusion too): her first picture is the way the piece calls for most (`_KU_WAYS`: room, net that tightens = `_kunNew` 6,
+  dots, spheres, chains, tentacles), then all her ways once in the piece's order, and between two of them both fused inside
+  her (Kusama with Kusama, `_KU_VAR` = her variant of each way): Collage where the piece cuts, Synthesis where it flows,
+  Genesis where it grows (`_kuKinds`). A Genesis of a painter with herself crosses the genes of her two variants
+  (`_fg9Of`). Out of her language: the dotted bodies ("potatoes") and her copies (pumpkin, flowers, tulips). Inside fusions
+  with other painters her ten variants paint as before (`_kuVariant`; fusions checked pixel for pixel). The other painters
+  keep their variants until he decides.
 - Alma Thomas (18 Dec 2026, the second thread, working from the end of the list): 0 Listens (her Sonata), 1 Resurrection,
   2 Concerto, 3 Starry Night, 4 Snoopy, 5 Eclipse, 6 Red Azaleas (order unchanged, so old addresses hold), 7 Air View of a
   Spring Nursery, 8 Snow Reflections on Pond, 9 her watercolours (`_thnNew` kinds 0, 3, 5). Free 0, 1, 2. Every dab is now
