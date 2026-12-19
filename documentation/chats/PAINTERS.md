@@ -151,6 +151,10 @@ each agreed with him; from the painters' originals, our own Paintiano versions, 
   and the swipe number, so a swipe can be shared and kept. In the app (`05-main.jsx`, the ← handler and the `?v=` reader) a one painter's ←
   counts on past ten; Free keeps its three (`_variantCap`). The dots still show ten and go round. When a new Synthesis or Genesis reaches dev,
   look at the one painters again and renew their approved pictures (kusama, picasso, matisse, pollock, bloom).
+  On since 19 Dec 2026 evening too: Miró, Mondrian, Bauhaus, Kandinsky (Kandinsky has his own signature, so his guard is written by hand).
+  Left out of their solo language with his yes: Miró's blue field (a copy of a protected work) and night figures (childish), Bauhaus's
+  Homage to the Square and Itten's star (copies). Kandinsky's Cosmic scatter is `solo:1`: painted pure, never in an inner fusion, until it
+  is repainted (neon noise; his yes to repaint it, old beside new first).
 - Alma Thomas (18 Dec 2026, the second thread, working from the end of the list): 0 Listens (her Sonata), 1 Resurrection,
   2 Concerto, 3 Starry Night, 4 Snoopy, 5 Eclipse, 6 Red Azaleas (order unchanged, so old addresses hold), 7 Air View of a
   Spring Nursery, 8 Snow Reflections on Pond, 9 her watercolours (`_thnNew` kinds 0, 3, 5). Free 0, 1, 2. Every dab is now
