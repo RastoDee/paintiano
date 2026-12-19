@@ -25,3 +25,6 @@ st, j = call('GET', f'/v1/apps/{A}/appPriceSchedule'); print('PRICE_SCHEDULE', s
 st, j = call('GET', f'/v2/appAvailabilities/{A}') if False else call('GET', f'/v1/apps/{A}/appAvailabilityV2'); print('AVAILABILITY', st, errs(j) if st != 200 else json.dumps(j['data']['attributes']))
 st, j = call('GET', f'/v1/reviewSubmissions?filter[app]={A}&limit=5')
 for d in j.get('data', []): print('SUBMISSION', d['id'], json.dumps(d['attributes']))
+for d in j.get('data', []):
+    st2, j2 = call('GET', f"/v1/reviewSubmissions/{d['id']}/items")
+    for it in j2.get('data', []): print('  ITEM', it['id'], json.dumps(it['attributes']))
