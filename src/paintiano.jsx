@@ -27011,24 +27011,104 @@ for(const g of ['lichtenstein','hokusai','matisse']){
   _FS9_CELL['rothko.7.'+g]={rth:{ns:1, sz:0.85, glz:2}, mark:{v9softfield:1}};
   for(const v of [3,8,9]) _FS9_CELL['pollock.'+v+'.'+g]={mark:{v9pour:1}};
 }
-// eighth pass (the step-7 review, 8,76: "bolder"): every weaker collection, each picture its own law — nog = the guest lays no gesture of his own, only the leader's form in his colour
-{ const A=(k,o)=>{ _FS9_CELL[k]=Object.assign(_FS9_CELL[k]||{}, o); }, G=['lichtenstein','hokusai','matisse'];
-  for(let v=1;v<10;v++) for(const g of G){
-    if(!['bloom.5.matisse','bloom.6.hokusai'].includes('bloom.'+v+'.'+g)) A('bloom.'+v+'.'+g, {dens:.7, pz:1, rj:1});   // Sam Francis: light and the void, not more stains
-    if(!['pop.3.hokusai','pop.4.lichtenstein','pop.5.matisse'].includes('pop.'+v+'.'+g)) A('pop.'+v+'.'+g, {rj:1, dens:.8, pz:1});   // Haring: kinetics, figures of every size, uneven intervals
+
+// eighth pass (the creative brief after step 7): a picture's own COMPOSITION LAW — where its marks go, how large, in which order of time.
+// Prototypes for the 48 pictures the brief named, each in two alternatives (law = A, law2 = B; globalThis.__S9ALT='b' shows B).
+// focus: one asymmetric centre, a sparse edge · knot: a dense knot and its echoes · path: the piece's time runs along one curve (gaps, thinning, growth, marks along it)
+// axis: drawn to one horizontal · twin: two unequal centres with a free interval · hole: a shape cut out of the field · diag: a diagonal divide
+// edge: gathered to one edge · spiral: an orbit that unfolds, with a break · mirror: a fold, half the marks mirrored · cols: vertical groups with gaps
+// split: two registers, a quiet passage between, the second darker · bulge: the field swells from a centre
+function _S9L(L, u, v, t, R, asp){
+  const cl=(x)=>Math.max(0.03,Math.min(0.97,x));
+  switch(L.l){
+    case 'focus': { const dx=u-L.x, dy=(v-L.y)/asp, d=Math.hypot(dx,dy); if(d>0.3 && R()<(L.far||0)*Math.min(1,(d-0.3)/0.4)) return null; const c=L.k+(1-L.k)*Math.pow(Math.min(1,d/0.8),1.4); return [cl(L.x+dx*c), cl(L.y+dy*c*asp), 1+(L.big||0)*Math.max(0,1-d/0.4)]; }
+    case 'knot': { const E=L.e||[]; if(E.length && R()<(L.es||0.15)){ const e=E[(R()*E.length)|0]; return [cl(e[0]+(u-.5)*0.14), cl(e[1]+(v-.5)*0.1), 0.65]; } return [cl(L.x+(u-.5)*(L.k||0.4)), cl(L.y+(v-.5)*(L.k||0.4)*0.8), L.big||1.15]; }
+    case 'path': { const p=L.p, a=1-t; if(L.cut && t>L.cut) return null; if(L.gaps) for(const g of L.gaps) if(t>g[0] && t<g[1]) return null; if(L.thin && R()<L.thin*t) return null;
+      const x=a*a*p[0][0]+2*a*t*p[1][0]+t*t*p[2][0], y=a*a*p[0][1]+2*a*t*p[1][1]+t*t*p[2][1], tx=2*a*(p[1][0]-p[0][0])+2*t*(p[2][0]-p[1][0]), ty=(2*a*(p[1][1]-p[0][1])+2*t*(p[2][1]-p[1][1]))/asp, nn=Math.hypot(tx,ty)||1, o=(u-.5)*(L.w||0.2);
+      return [cl(x-ty/nn*o), cl(y+tx/nn*o*asp), L.grow ? 0.5+t*L.grow : (L.fade ? Math.max(0.3,1.3-t*L.fade) : 1), L.ori ? Math.atan2(ty,tx) : null]; }
+    case 'axis': return [u, cl(L.y+(v-L.y)*(L.k||0.3)), L.dec ? Math.max(0.35, 1.2-Math.abs(v-L.y)*L.dec) : 1];
+    case 'twin': { const q=R()<(L.s||0.62) ? 0 : 1, c=L.c[q]; return [cl(c[0]+(u-.5)*(L.k||0.4)), cl(c[1]+(v-.5)*(L.k||0.4)*0.8), q ? (L.r2||0.75) : (L.r1||1.2)]; }
+    case 'hole': { const dx=u-L.x, dy=(v-L.y)/asp, d=Math.hypot(dx,dy)||0.001; if(d<L.r){ const f=(L.r/d)*(1+0.12*R()); return [cl(L.x+dx*f), cl(L.y+dy*f*asp), 1.1]; } return [u, v, 1]; }
+    case 'diag': { const n0=Math.cos(L.a), n1=Math.sin(L.a), sd=(u-.5)*n0+(v-.5)*n1*asp*0+(v-.5)*n1; const g=(L.gap||0.1)/2; if(Math.abs(sd)<g){ const sh=(sd<0 ? -g : g)-sd; return [cl(u+n0*sh*1.6), cl(v+n1*sh*1.6), 1]; } return [u, v, sd<0 ? (L.r1||1.15) : (L.r2||0.85)]; }
+    case 'edge': { const k=L.k||0.4; if(L.s==='l') return [u*k+0.02, v, 1.1]; if(L.s==='r') return [1-(1-u)*k-0.02, v, 1.1]; if(L.s==='t') return [u, v*k+0.02, 1.1]; return [u, 1-(1-v)*k-0.02, 1.1]; }
+    case 'spiral': { if(L.gap && t>L.gap[0] && t<L.gap[1]) return null; const th=(L.a0||0)+t*(L.turns||1.6)*6.2832*(L.dir||1), rr=(L.r0||0.04)+((L.r1||0.4)-(L.r0||0.04))*t, o=(u-.5)*(L.w||0.08);
+      return [cl(L.x+(rr+o)*Math.cos(th)), cl(L.y+(rr+o)*Math.sin(th)*asp), 0.6+t*(L.grow||0.8), th+1.5708]; }
+    case 'mirror': { const fx=L.x+(L.tl||0)*(v-.5); return [cl(R()<0.5 ? 2*fx-u : u), v, 1]; }
+    case 'cols': { const c=L.c[(R()*L.c.length)|0]; return [cl(c+(u-.5)*(L.w||0.18)), v, 1]; }
+    case 'split': { const at=L.at||0.5, g=(L.gap||0.1)/2, w=(L.ax==='x') ? u : v; let w2, dk; if(w<at){ w2=w*(at-g)/at; dk=0; } else { w2=at+g+(w-at)*(1-at-g)/(1-at); dk=L.dk||0.35; } return L.ax==='x' ? [cl(w2), v, 1, null, dk] : [u, cl(w2), 1, null, dk]; }
+    case 'bulge': { let ou=u, ov=v, rm=1; for(const B of (L.b||[[L.x,L.y,L.r||0.3,L.amp||0.5]])){ const dx=ou-B[0], dy=(ov-B[1])/asp, d=Math.hypot(dx,dy); if(d<B[2]){ const f=1+B[3]*(1-d/B[2]); ou=B[0]+dx*f; ov=B[1]+dy*f*asp; rm*=1+B[3]*1.2*(1-d/B[2]); } else rm*=0.85; } return [cl(ou), cl(ov), rm]; }
   }
-  A('rothko.4.lichtenstein',{nog:1}); A('rothko.4.hokusai',{nog:1}); A('rothko.4.matisse',{nog:1});   // White Center: no foreign gesture across the fields
-  A('rothko.7.hokusai',{rth:{ns:1, sz:0.7, glz:2}}); A('rothko.7.matisse',{rth:{ns:1, sz:1.1, glz:2}}); A('rothko.7.lichtenstein',{rth:{ns:1, sz:0.85, glz:3}});
-  A('pollock.9.lichtenstein',{ori:'h'}); A('pollock.9.matisse',{ori:'fan', rj:1}); A('pollock.8.hokusai',{dens:.7, pz:1}); A('pollock.8.matisse',{ori:'fan', rj:1});   // Pollock 9 and 10: interval and direction differ per partner
-  A('picasso.5.matisse',{dens:.65, pz:1, rj:1}); A('picasso.5.lichtenstein',{sjf:2.4});
-  A('matisse.9.lichtenstein',{ori:'h', dens:.7, pz:1}); A('matisse.9.picasso',{rj:1, st:.42, nl:5});
-  A('spiral.6.lichtenstein',{dens:.6, pz:1, rj:1}); A('spiral.6.matisse',{sc:1.35, lay:.8}); A('spiral.9.matisse',{dens:.6, pz:1});
-  A('kandinsky.4.lichtenstein',{rj:1, sjf:2.4}); A('mitchell.8.matisse',{dens:.6, pz:1, rj:1}); A('monet.4.lichtenstein',{nog:1});
-  A('bulge.3.matisse',{rj:1, dens:.75, pz:1}); A('miro.3.matisse',{dens:.7, pz:1, rj:1}); A('mondrian.8.matisse',{rj:1});
-  A('gold.7.lichtenstein',{ori:'h'}); A('gold.7.matisse',{rj:1, dens:.75, pz:1}); A('delaunay.5.matisse',{dens:.7, pz:1, rj:1});
+  return [u, v, 1];
+}
+{ const A=(k,a,b,o)=>{ _FS9_CELL[k]=Object.assign(_FS9_CELL[k]||{}, o||{}, {law:a, law2:b}); };
+  // Sam Francis: a light event, not pastel confetti (protect L6, H7, M4)
+  A('bloom.1.lichtenstein', {l:'focus',x:.36,y:.4,k:.3,far:.75,big:.9}, {l:'knot',x:.3,y:.36,k:.45,e:[[.78,.82]],es:.1});
+  A('bloom.8.hokusai', {l:'path',p:[[.12,.12],[.55,.4],[.88,.9]],w:.35,fade:1.1,cut:.82}, {l:'path',p:[[.1,.85],[.45,.3],[.92,.18]],w:.3,fade:1.1,cut:.8});
+  A('bloom.9.matisse', {l:'path',p:[[.5,.92],[.42,.5],[.56,.08]],w:.7,grow:1.4}, {l:'edge',s:'b',k:.5});
+  // Haring: the energy of motion without the icon (protect L5, H4)
+  A('pop.5.lichtenstein', {l:'path',p:[[.1,.82],[.5,.05],[.9,.82]],w:.12,ori:1}, {l:'path',p:[[.15,.15],[.95,.5],[.15,.88]],w:.12,ori:1});
+  A('pop.8.hokusai', {l:'path',p:[[.1,.9],[.45,.45],[.9,.12]],w:.16,gaps:[[.3,.38],[.62,.7]]}, {l:'path',p:[[.08,.25],[.9,.3],[.5,.9]],w:.16,gaps:[[.45,.55]]});
+  A('pop.5.matisse', {l:'knot',x:.42,y:.45,k:.38,e:[[.82,.14],[.14,.86]],es:.18,big:1.3}, {l:'knot',x:.6,y:.62,k:.34,e:[[.2,.18]],es:.14,big:1.3});
+  // Stella: black with an inner space (protect L7, H5, M3)
+  A('arcs.3.lichtenstein', {l:'edge',s:'l',k:.48}, {l:'diag',a:.9,gap:.14,r1:1.25,r2:.7});
+  A('arcs.3.hokusai', {l:'path',p:[[.1,.92],[.5,.52],[.9,.08]],w:.16}, {l:'path',p:[[.18,.95],[.3,.4],[.85,.05]],w:.14});
+  A('arcs.3.matisse', {l:'twin',c:[[.32,.3],[.7,.72]],k:.34,s:.55}, {l:'twin',c:[[.26,.66],[.72,.24]],k:.3,s:.55});
+  // Kusama: pulse and space, not a dotted fill (protect L2, H8, M9)
+  A('kusama.5.lichtenstein', {l:'focus',x:.62,y:.4,k:.25,far:.55,big:1.2}, {l:'focus',x:.3,y:.66,k:.4,far:.35,big:.9});
+  A('kusama.6.hokusai', {l:'path',p:[[.05,.3],[.5,.72],[.95,.3]],w:.3,thin:.6}, {l:'path',p:[[.1,.9],[.5,.18],[.9,.62]],w:.3,thin:.6}, {nets:1});
+  A('kusama.6.matisse', {l:'edge',s:'r',k:.5}, {l:'twin',c:[[.18,.2],[.82,.8]],k:.4,s:.5,r2:1}, {nets:1});
+  // Picasso: three different spatial constructions (protect L9, H3, M5)
+  A('picasso.5.lichtenstein', {l:'focus',x:.46,y:.46,k:.55,big:1.4,far:.4}, {l:'diag',a:.62,gap:.1});
+  A('picasso.5.hokusai', {l:'twin',c:[[.36,.34],[.63,.68]],k:.5}, {l:'twin',c:[[.3,.7],[.7,.3]],k:.5});
+  A('picasso.5.matisse', {l:'hole',x:.56,y:.45,r:.22}, {l:'hole',x:.36,y:.6,r:.27});
+  // Hilma af Klint: the spiral has a direction, a beginning, a change and an end (protect H4, M5, M7)
+  A('spiral.6.lichtenstein', {l:'spiral',x:.5,y:.46,turns:1.4,r0:.03,r1:.42,w:.1}, {l:'spiral',x:.4,y:.55,turns:1.1,r0:.05,r1:.5,w:.12,dir:-1});
+  A('spiral.6.hokusai', {l:'twin',c:[[.3,.3],[.7,.75]],k:.34,s:.6}, {l:'twin',c:[[.26,.7],[.74,.3]],k:.3,s:.6});
+  A('spiral.9.matisse', {l:'spiral',x:.5,y:.5,turns:.9,r0:.12,r1:.46,w:.16,gap:[.45,.56]}, {l:'focus',x:.5,y:.48,k:.55,big:1.2,far:.2});
+  // Pollock: each its own trajectory in time and space (protect H5, L8, M7, L10)
+  A('pollock.8.lichtenstein', {l:'knot',x:.36,y:.42,k:.46,e:[[.8,.82]],es:.1}, {l:'knot',x:.64,y:.32,k:.42,e:[[.2,.84]],es:.1});
+  A('pollock.8.hokusai', {l:'path',p:[[.04,.2],[.6,.45],[.96,.85]],w:.5,ori:1}, {l:'path',p:[[.04,.55],[.5,.3],[.96,.6]],w:.55,ori:1});
+  A('pollock.9.matisse', {l:'knot',x:.32,y:.32,k:.32,e:[[.8,.84]],es:.12}, {l:'knot',x:.7,y:.66,k:.32,e:[[.16,.16]],es:.12});
+  // Matisse: negative space composed as deliberately as the colour (protect L4, H8, P10)
+  A('matisse.9.lichtenstein', {l:'hole',x:.5,y:.5,r:.24}, {l:'twin',c:[[.3,.28],[.68,.74]],k:.4});
+  A('matisse.9.hokusai', {l:'path',p:[[.1,.1],[.95,.5],[.1,.92]],w:.3,ori:1}, {l:'diag',a:-.7,gap:.12});
+  A('matisse.8.picasso', {l:'diag',a:.75,gap:.06,r1:1.3,r2:.8}, {l:'edge',s:'l',k:.6});
+  // Kandinsky: counterpoint, not a catalogue of shapes (protect L6, H8, M7)
+  A('kandinsky.4.lichtenstein', {l:'focus',x:.4,y:.4,k:.4,big:1.6,far:.6}, {l:'knot',x:.6,y:.36,k:.3,e:[[.25,.8],[.36,.86]],es:.14,big:1.4});
+  A('kandinsky.5.hokusai', {l:'diag',a:.7,gap:.12}, {l:'diag',a:-.7,gap:.12});
+  A('kandinsky.9.matisse', {l:'twin',c:[[.32,.3],[.66,.74]],k:.34}, {l:'hole',x:.5,y:.52,r:.26});
+  // Rothko: light from the depth, no band, no sticker (protect M9, L9, M6, H4)
+  A('rothko.4.lichtenstein', {l:'axis',y:.5,k:.9}, {l:'axis',y:.42,k:.7}, {nog:1});
+  A('rothko.4.matisse', {l:'axis',y:.5,k:.9}, {l:'axis',y:.56,k:.7}, {nog:1, rth:{ns:1, sz:1, glz:3}});
+  A('rothko.7.lichtenstein', {l:'axis',y:.36,k:.6}, {l:'edge',s:'b',k:.7}, {rth:{ns:1, sz:.8, glz:3}});
+  A('rothko.7.hokusai', {l:'axis',y:.3,k:.6}, {l:'axis',y:.3,k:.6}); A('rothko.7.matisse', {l:'axis',y:.68,k:.6}, {l:'axis',y:.68,k:.6});
+  // Lichtenstein: the partner changes the rule of the composition (protect H6, M8, P8, P3)
+  A('lichtenstein.3.hokusai', {l:'mirror',x:.46,tl:.12}, {l:'mirror',x:.58,tl:-.16});
+  A('lichtenstein.6.matisse', {l:'focus',x:.4,y:.45,k:.3,big:1.5,far:.7}, {l:'hole',x:.6,y:.4,r:.22});
+  A('lichtenstein.6.picasso', {l:'twin',c:[[.3,.3],[.68,.72]],k:.42}, {l:'diag',a:.5,gap:.1});
+  // Mitchell: density as a musical phrase (protect L8, H7, M6)
+  A('mitchell.8.lichtenstein', {l:'edge',s:'l',k:.42}, {l:'edge',s:'t',k:.42});
+  A('mitchell.8.hokusai', {l:'cols',c:[.18,.5,.82],w:.16}, {l:'cols',c:[.14,.38,.62,.86],w:.12});
+  A('mitchell.8.matisse', {l:'split',ax:'y',at:.48,gap:.12,dk:.45}, {l:'split',ax:'x',at:.52,gap:.1,dk:.45});
+  // Monet: a space of light (protect H8, M9, L4)
+  A('monet.4.lichtenstein', {l:'focus',x:.5,y:.38,k:.6,big:.8}, {l:'axis',y:.45,k:.5}, {nog:1});
+  A('monet.4.hokusai', {l:'path',p:[[.5,.04],[.46,.5],[.54,.96]],w:1,grow:1.2}, {l:'diag',a:.4,gap:.08});
+  A('monet.4.matisse', {l:'axis',y:.5,k:.75}, {l:'twin',c:[[.3,.34],[.7,.7]],k:.55}, {nog:1});
+  // Delaunay: rhythm from the relation of centres (protect L10, H7, M10)
+  A('delaunay.2.lichtenstein', {l:'twin',c:[[.38,.4],[.76,.78]],k:.4,r2:.55}, {l:'twin',c:[[.62,.34],[.22,.76]],k:.4,r2:.55});
+  A('delaunay.2.hokusai', {l:'axis',y:.45,k:.3}, {l:'axis',y:.62,k:.25});
+  A('delaunay.5.matisse', {l:'path',p:[[.15,.86],[.3,.3],[.86,.14]],w:.25}, {l:'path',p:[[.1,.2],[.62,.4],[.8,.9]],w:.25});
+  // Klimt: gold as light and hierarchy (protect L4, H7, M6)
+  A('gold.7.lichtenstein', {l:'axis',y:.38,k:.2,dec:2.2}, {l:'axis',y:.6,k:.2,dec:2.2});
+  A('gold.7.hokusai', {l:'cols',c:[.34],w:.22}, {l:'cols',c:[.22,.7],w:.14});
+  A('gold.7.matisse', {l:'twin',c:[[.32,.3],[.7,.7]],k:.3,r1:1.5,r2:1.3}, {l:'knot',x:.5,y:.45,k:.5,big:1.5,e:[[.2,.85]],es:.12});
+  // Vasarely: a real optical space, visible without colour (protect L8, H7, M8)
+  A('bulge.3.lichtenstein', {l:'bulge',x:.5,y:.45,r:.5,amp:1}, {l:'bulge',x:.4,y:.62,r:.48,amp:1.1});
+  A('bulge.3.hokusai', {l:'bulge',x:.88,y:.5,r:.6,amp:1}, {l:'bulge',x:.12,y:.34,r:.6,amp:1});
+  A('bulge.3.matisse', {l:'bulge',b:[[.3,.32,.4,.9],[.72,.7,.32,.8]]}, {l:'bulge',b:[[.26,.7,.38,.9],[.7,.26,.42,.8]]});
 }
 const _FS9_SCALE4={ lichtenstein:{sj:7,sjf:2.4}, matisse:{sc:1.35}, picasso:{sj:6,sjf:1.8} };
-const _fs9Cell=(F)=>((F.rv|0)>=9 && F.keys && F.keys.length>1) ? _FS9_CELL[F.keys[0]+'.'+(F.phs[0]|0)+'.'+F.keys[1]] : null;
+const _fs9Cell=(F)=>{ if((F.rv|0)<9 || !F.keys || F.keys.length<2) return null; const c=_FS9_CELL[F.keys[0]+'.'+(F.phs[0]|0)+'.'+F.keys[1]]; return (c && c.law2 && globalThis.__S9ALT==='b') ? Object.assign({}, c, {law:c.law2}) : c; };
 const _FS9_GROUND={ 'arcs.3':'#6a6672' };   // Stella's Black Paintings variant read as a black square in a fusion: a charcoal ground, the stripes still lighter
 const _FS9_FIELD=new Set(['v9softfield','field']);
 const _FS9=[0.25,0.85,0.5,0.4,80,0.18,0.6];   // …; the least opacity of a soft hand (Monet's, Sam Francis's, Rothko's veils keep some air)   // guest share of the marks; least opacity of a mark; the bare stretch the hand may leave (silence); thin-net scale; least light-step from the ground; pigment's grey
@@ -27340,9 +27420,10 @@ function _fu0Layer(g, K, layer, i0, i1, more, grow, pos, rec){
       let mx=(_rf ? CW*0.5+(R()-.5)*CW*0.04 : x)+(j?(R()-.5)*r*2.2:0), my=y+(j?(R()-.5)*r*2.2:0);
       /*S9T*/ const _T=(K.T9===undefined) ? (K.T9=_fs9Trans(F,CW,CH)) : K.T9; let _ta=0;   // rules 9: the guest's principle (see _FS9_TR)
       if(_T){ if(_T.t==='flow'){ mx+=_T.A*Math.sin(my*_T.w+_T.p); _ta=(_FS9_FIELD.has(kind) || /^v9portal$/.test(kind)) ? 0 : Math.atan(_T.A*_T.w*Math.cos(my*_T.w+_T.p))*0.6; } else { col=_fs9Col(col,_T,mx,my); col2=_fs9Col(col2,_T,mx,my); } }   // a field lies level (his word, 19 Dec)
+      let _lawA=null; if(_C9.law){ const o=_S9L(_C9.law, mx/CW, my/CH, i/Math.max(1,n-1), R, CW/CH); if(!o) continue; mx=o[0]*CW; my=o[1]*CH; r*=o[2]; if(o[3]!=null && !_FS9_FIELD.has(kind)) _lawA=o[3]; if(o[4]){ const d=1-o[4]; col=_fuRgbCss(_fuRgb(col).map(q=>q*d)); col2=_fuRgbCss(_fuRgb(col2).map(q=>q*d)); } }   // eighth pass: the picture's composition law (see _S9L)
       if(rec) rec.push(mx,my,(_hs&&kind==='disc')?r/0.78:r,_k0);
       g.save(); g.translate(mx, my);
-      _fu0Mark(g, kind, r, col, F, R, _C9.ori==='h' ? (kind==='v9staff' ? 0.5 : 0) : _C9.ori==='fan' ? Math.atan2(my-CH*0.5, mx-CW*0.5) : _ta+(((F.rv|0)>=9 && /^v9(softfield|portal)$/.test(kind)) ? 0 : (/^(field|stripe|stripes|figure|cross|cube|panel|nest|wavyline|bar|gridline|vstripes|checker|stem|arch|step|speech|arrow|scallop|rain|vdrip)$/.test(kind))?0:(R()-.5)*F.wobble*1.2), col2);
+      _fu0Mark(g, kind, r, col, F, R, _lawA!=null ? _lawA : _C9.ori==='h' ? (kind==='v9staff' ? 0.5 : 0) : _C9.ori==='fan' ? Math.atan2(my-CH*0.5, mx-CW*0.5) : _ta+(((F.rv|0)>=9 && /^v9(softfield|portal)$/.test(kind)) ? 0 : (/^(field|stripe|stripes|figure|cross|cube|panel|nest|wavyline|bar|gridline|vstripes|checker|stem|arch|step|speech|arrow|scallop|rain|vdrip)$/.test(kind))?0:(R()-.5)*F.wobble*1.2), col2);
       g.restore();
     }
   }
@@ -27408,7 +27489,7 @@ function _fuSynth5(ctx, CW, CH, chords, lim, gc, ss, mode, F0, noGround){
     //     it paints larger — its biggest marks reach _FU0_SMALL[1] of the canvas — and less often, so
     //     the marks overlap and (b) lets them show through each other. A small hand that DRAWS (lines,
     //     a grid: little ink, no hole) is left as it was.
-    const _d9=((F.rv|0)>=9 && (_fs9Cell(F)||{}).pz && (_fs9Cell(F)||{}).dens) || 1;   // eighth pass: a picture told to keep pauses (dens) is not refilled by the nets — they would undo its silence
+    const _c9n=((F.rv|0)>=9 && _fs9Cell(F)) || {}; const _d9=(_c9n.law && !_c9n.nets ? 0.99 : 0) || (_c9n.pz && _c9n.dens) || 1;   // a composition law's empty space is meant: the nets do not fill it   // eighth pass: a picture told to keep pauses (dens) is not refilled by the nets — they would undo its silence
     const _hole=(F.rv|0)>=9 ? Math.min(0.9, _FS9[2]/_d9) : _FU0_HOLE, _laMin=(F.rv|0)>=9 ? (F.edge>0.15 ? _FS9[6] : _FS9[1]) : _FU0_LA, _thin=(F.rv|0)>=9 ? [_FU0_THIN[0]*_FS9[3]*_d9,_FU0_THIN[1]*_FS9[3]*_d9] : _FU0_THIN;
     let _rd=null;
     // rules 9, seventh pass: Rothko's soft fields keep their pauses — the nets do not fill his silence (the step-6 review's reference pictures, L 9 and M 9: a light gap as the quiet axis)
