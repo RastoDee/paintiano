@@ -27011,6 +27011,22 @@ for(const g of ['lichtenstein','hokusai','matisse']){
   _FS9_CELL['rothko.7.'+g]={rth:{ns:1, sz:0.85, glz:2}, mark:{v9softfield:1}};
   for(const v of [3,8,9]) _FS9_CELL['pollock.'+v+'.'+g]={mark:{v9pour:1}};
 }
+// eighth pass (the step-7 review, 8,76: "bolder"): every weaker collection, each picture its own law — nog = the guest lays no gesture of his own, only the leader's form in his colour
+{ const A=(k,o)=>{ _FS9_CELL[k]=Object.assign(_FS9_CELL[k]||{}, o); }, G=['lichtenstein','hokusai','matisse'];
+  for(let v=1;v<10;v++) for(const g of G){
+    if(!['bloom.5.matisse','bloom.6.hokusai'].includes('bloom.'+v+'.'+g)) A('bloom.'+v+'.'+g, {dens:.7, pz:1, rj:1});   // Sam Francis: light and the void, not more stains
+    if(!['pop.3.hokusai','pop.4.lichtenstein','pop.5.matisse'].includes('pop.'+v+'.'+g)) A('pop.'+v+'.'+g, {rj:1, dens:.8, pz:1});   // Haring: kinetics, figures of every size, uneven intervals
+  }
+  A('rothko.4.lichtenstein',{nog:1}); A('rothko.4.hokusai',{nog:1}); A('rothko.4.matisse',{nog:1});   // White Center: no foreign gesture across the fields
+  A('rothko.7.hokusai',{rth:{ns:1, sz:0.7, glz:2}}); A('rothko.7.matisse',{rth:{ns:1, sz:1.1, glz:2}}); A('rothko.7.lichtenstein',{rth:{ns:1, sz:0.85, glz:3}});
+  A('pollock.9.lichtenstein',{ori:'h'}); A('pollock.9.matisse',{ori:'fan', rj:1}); A('pollock.8.hokusai',{dens:.7, pz:1}); A('pollock.8.matisse',{ori:'fan', rj:1});   // Pollock 9 and 10: interval and direction differ per partner
+  A('picasso.5.matisse',{dens:.65, pz:1, rj:1}); A('picasso.5.lichtenstein',{sjf:2.4});
+  A('matisse.9.lichtenstein',{ori:'h', dens:.7, pz:1}); A('matisse.9.picasso',{rj:1, st:.42, nl:5});
+  A('spiral.6.lichtenstein',{dens:.6, pz:1, rj:1}); A('spiral.6.matisse',{sc:1.35, lay:.8}); A('spiral.9.matisse',{dens:.6, pz:1});
+  A('kandinsky.4.lichtenstein',{rj:1, sjf:2.4}); A('mitchell.8.matisse',{dens:.6, pz:1, rj:1}); A('monet.4.lichtenstein',{nog:1});
+  A('bulge.3.matisse',{rj:1, dens:.75, pz:1}); A('miro.3.matisse',{dens:.7, pz:1, rj:1}); A('mondrian.8.matisse',{rj:1});
+  A('gold.7.lichtenstein',{ori:'h'}); A('gold.7.matisse',{rj:1, dens:.75, pz:1}); A('delaunay.5.matisse',{dens:.7, pz:1, rj:1});
+}
 const _FS9_SCALE4={ lichtenstein:{sj:7,sjf:2.4}, matisse:{sc:1.35}, picasso:{sj:6,sjf:1.8} };
 const _fs9Cell=(F)=>((F.rv|0)>=9 && F.keys && F.keys.length>1) ? _FS9_CELL[F.keys[0]+'.'+(F.phs[0]|0)+'.'+F.keys[1]] : null;
 const _FS9_GROUND={ 'arcs.3':'#6a6672' };   // Stella's Black Paintings variant read as a black square in a fusion: a charcoal ground, the stripes still lighter
@@ -27301,7 +27317,7 @@ function _fu0Layer(g, K, layer, i0, i1, more, grow, pos, rec){
       const _cm9=(_fs9Cell(F)||{}).mark;   // sixth pass: a picture whose leader takes another mix of his own forms (see _FS9_CELL)
       let kind=_fu0Pick((_mi===0 && _cm9) || PD.mark,R());
       /*F9SFIX*/ if((F.rv|0)>=9 && _mi!==0 && /^v9(sheet|staff)$/.test(kind)){ const o={}; for(const [q,w] of Object.entries(PD.mark)) if(!/^v9(sheet|staff)$/.test(q)) o[q]=w; kind=Object.keys(o).length ? _fu0Pick(o,R()) : (F.keys[_mi]==='lichtenstein' ? 'benday' : 'rect'); }   // the sheet music is the picture of Picasso's and Lichtenstein's own variant: as a partner's mark it ran through every painter (the audit, 19 Dec)
-      /*S9G*/ let _gs=null, _gt=null; if((F.rv|0)>=9 && _mi!==0 && !_FS9_GUEST.has(kind)){ const LD=_fu0DnaOf(F.keys[0], F.phs[0], F.rv); kind=_fu0Pick(_cm9 || LD.mark,R()); _gs=1; if(/^(mono|gold|dark)$/.test(LD.tone||'')) _gt=LD.tone; }   // rules 9: a guest's sign is painted in the leader's form, in the guest's colour
+      /*S9G*/ let _gs=null, _gt=null; if((F.rv|0)>=9 && _mi!==0 && (!_FS9_GUEST.has(kind) || _C9.nog)){ const LD=_fu0DnaOf(F.keys[0], F.phs[0], F.rv); kind=_fu0Pick(_cm9 || LD.mark,R()); _gs=1; if(/^(mono|gold|dark)$/.test(LD.tone||'')) _gt=LD.tone; }   // rules 9: a guest's sign is painted in the leader's form, in the guest's colour
       // Kusama's flat patchwork panels read as plain squares next to another
       // hand — in a crossing they become a loose drift of polka dots.
       const _kus = F.keys[_mi]==='kusama';
@@ -27392,11 +27408,12 @@ function _fuSynth5(ctx, CW, CH, chords, lim, gc, ss, mode, F0, noGround){
     //     it paints larger — its biggest marks reach _FU0_SMALL[1] of the canvas — and less often, so
     //     the marks overlap and (b) lets them show through each other. A small hand that DRAWS (lines,
     //     a grid: little ink, no hole) is left as it was.
-    const _hole=(F.rv|0)>=9 ? _FS9[2] : _FU0_HOLE, _laMin=(F.rv|0)>=9 ? (F.edge>0.15 ? _FS9[6] : _FS9[1]) : _FU0_LA, _thin=(F.rv|0)>=9 ? [_FU0_THIN[0]*_FS9[3],_FU0_THIN[1]*_FS9[3]] : _FU0_THIN;
+    const _d9=((F.rv|0)>=9 && (_fs9Cell(F)||{}).pz && (_fs9Cell(F)||{}).dens) || 1;   // eighth pass: a picture told to keep pauses (dens) is not refilled by the nets — they would undo its silence
+    const _hole=(F.rv|0)>=9 ? Math.min(0.9, _FS9[2]/_d9) : _FU0_HOLE, _laMin=(F.rv|0)>=9 ? (F.edge>0.15 ? _FS9[6] : _FS9[1]) : _FU0_LA, _thin=(F.rv|0)>=9 ? [_FU0_THIN[0]*_FS9[3]*_d9,_FU0_THIN[1]*_FS9[3]*_d9] : _FU0_THIN;
     let _rd=null;
     // rules 9, seventh pass: Rothko's soft fields keep their pauses — the nets do not fill his silence (the step-6 review's reference pictures, L 9 and M 9: a light gap as the quiet axis)
     const _r9q=((F.rv|0)>=9 && F.keys[0]==='rothko' && (F.phs[0]|0)!==4 && ((_fu0DnaOf(F.keys[0], F.phs[0], F.rv)||{}).mark||{}).v9softfield);   // (White Center is the one whose fields must fill the canvas: left bare it was one violet ground)
-    if(_r9q){ K.more=1; K.grow=1; F._la=1; } else
+    if(_r9q || _d9<1){ K.more=1; K.grow=1; F._la=1; } else
     try{ _rd=_fu0Read(K,1,1);
       if(_FU0_SMALL[0]>0 && !(F.edge>0.15) && F.size[1]<_FU0_SMALL[0] && (_rd.ink>=_FU0_SMALL[2] || _rd.hole>_hole)){
         K.grow=Math.min(_FU0_SMALL[3], _FU0_SMALL[1]/F.size[1]); K.more=1/K.grow; _rd=_fu0Read(K,K.more,K.grow); }
