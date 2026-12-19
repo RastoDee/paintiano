@@ -24928,6 +24928,7 @@ function _fuMusic(F){
 }
 function _fuPick(d,x){ for(const k in d){ x-=d[k]; if(x<=0) return k; } for(const k in d) return k; return 'dot'; }
 // One palette treatment, blended from the parents' — not one per mark.
+const _fuRgbCss=(c)=>`rgb(${c[0]|0},${c[1]|0},${c[2]|0})`;
 function _fuRgb(css){ const m=String(css).match(/\d+(?:\.\d+)?/g); return m&&m.length>=3 ? [+m[0],+m[1],+m[2]] : [128,128,128]; }
 function _fuTone(rgb, F, r1){
   let [r,g,b]=rgb; let R=0,G=0,B=0;
@@ -25657,59 +25658,59 @@ const _FG_OLD3={};   // was { gold:{form:{klcurl:.55,klrobe:.45}} } — rules 1�
 const _fgGene=(k,v3,v7,o3,v8)=>{ const g0=_FG[k]||_FG.raffel, g=(o3 && _FG_OLD3[k]) ? Object.assign({}, g0, _FG_OLD3[k]) : g0, a=(v3 && _FG3[k]) ? Object.assign({}, g, _FG3[k]) : g, b=(v7 && _FG7[k]) ? Object.assign({}, a, _FG7[k]) : a; return (v8 && _FG8[k]) ? Object.assign({}, b, _FG8[k]) : b; };
 // GENESIS · RULES 9 (19 Dec 2026, his word: "every variant of every painter its own genes"). A painter comes into a Genesis with the
 // variant the fusion dealt him (F.phs, the same variant the Collage cuts from), and that picture gives his genes: its forms (f), its hand
-// (h), its ground (g) and how its composition is set (l). Slot 0 (Listens) keeps the painter's genes as rules 8 had them; Next / swipe
-// deals every member its next variant, so the genes change with it. Only the painter's own pictures are read: no motif is quoted, no other
-// painter's form is borrowed. g: night (his dark), deep (the key dark), tonic (the key in mid light), pale, paper, ochre.
+// (h), its ground (g) and how its composition is set (l). Every slot, Listens too, reads its own picture (revised 19 Dec 2026 01:28, his word: each variant has its own specifics); Next / swipe
+// deals every member its next variant, so the genes change with it. Only the painter's own pictures are read: the elements of that very picture
+// (his word 01:28: Haring is more than one figure, Hokusai more than one wave) are its forms; no other painter's form is borrowed. g: night (his dark), deep (the key dark), tonic (the key in mid light), pale, paper, ochre.
 // l: mirror, big, fine (size) — and where the composition builds nothing under its forms: gather, spread, low, high, tilt, ring, edge, split, refl.
 const _FG9={
-  raffel:[{}, {f:{rflissa:.5,ring:.5},h:'goldline',l:['gather']}, {f:{dot:.6,ring:.4},h:'goldline',l:['fine','spread']}, {f:{rfseed:1},l:['big']}, {f:{ring:.5,rfrose:.5},l:['mirror']},
-    {f:{tri:1},h:'goldline',l:['tilt']}, {f:{rfsand:.5,disc:.5},g:'deep',l:['fine']}, {f:{diamond:.6,tri:.4},h:'crisp',l:['mirror','big']}, {f:{rflissa:1},h:'goldline',l:['big']}, {f:{bar:.6,ring:.4},h:'goldline',l:['high']}],
-  picasso:[{}, {f:{pcfacet:.6,pcpaper:.4},h:'crisp',g:'night',l:['spread']}, {f:{pcfacet:.7,pcpaper:.3},g:'deep',l:['gather']}, {f:{diamond:1},l:['spread']}, {f:{pcfacet:1},g:'ochre',l:['fine']},
-    {f:{pcpaper:.5,rect:.5},l:['big']}, {f:{pcpaper:.6,pcfacet:.4},l:['mirror']}, {f:{pcfacet:.5,disc:.2,pcpaper:.3},g:'paper',l:['fine']}, {f:{pcfacet:.6,arc:.4},l:['tilt']}, {f:{diamond:.4,rect:.6},g:'tonic',l:['big','mirror']}],
-  matisse:[{}, {f:{mtbird:.5,mtalgae:.5},g:'deep',l:['spread']}, {f:{mtalgae:.6,mtcoral:.4},l:['high']}, {f:{cutout:.5,mtcoral:.5},g:'night',l:['big','gather']}, {f:{mtcoral:.6,mtleaf:.4},g:'deep',l:['fine']},
-    {f:{mtleaf:.7,mtalgae:.3},g:'tonic',l:['mirror']}, {f:{rect:.5,mtleaf:.5},l:['gather']}, {f:{mtleaf:.5,disc:.5},l:['mirror','big']}, {f:{mtleaf:1},g:'pale',l:['high']}, {f:{mtleaf:.6,mtalgae:.4},l:['big','spread']}],
-  pollock:[{}, {h:'skein7',l:['spread']}, {h:'skeinblack8',g:'ochre',l:['low']}, {h:'skein7',g:'deep',l:['big']}, {f:{bar:1},h:'skein7',l:['tilt']},
-    {h:'skein7',g:'pale',l:['gather']}, {h:'skein7',g:'pale',l:['fine']}, {h:'skein7',g:'night',l:['spread']}, {h:'skeinblack8',g:'paper',l:['big']}, {h:'skeinblack8',g:'pale',l:['fine','mirror']}],
-  bloom:[{}, {f:{cell:1},l:['gather']}, {f:{disc:.5,cell:.5},l:['spread']}, {f:{cell:1},l:['edge']}, {f:{cell:1},l:['big']},
-    {f:{cell:1},l:['high']}, {f:{rect:.4,cell:.6},l:['fine']}, {f:{cell:1},l:['ring']}, {f:{splat:.5,cell:.5},l:['fine','spread']}, {f:{cell:.6,splat:.4},l:['low']}],
-  kusama:[{}, {f:{dot:1},g:'paper',l:['gather']}, {f:{net:1},h:'flat',l:['big']}, {f:{rect:.6,dot:.4},g:'paper',l:['big']}, {f:{sphere:1},g:'pale',l:['spread']},
-    {f:{dot:1},g:'paper',l:['fine']}, {f:{sphere:.5,dot:.5},g:'tonic',l:['big','gather']}, {f:{disc:.6,dot:.4},g:'paper',l:['big','mirror']}, {f:{dotcluster:.6,dot:.4},g:'deep',l:['low']}, {f:{disc:.5,dotcluster:.5},g:'paper',l:['high']}],
-  miro:[{}, {f:{miroblob:1},l:['spread']}, {f:{miroblob:.5,brush:.5},h:'outline',l:['big']}, {f:{dot:.4,miroblob:.6},g:'deep',l:['fine','spread']}, {f:{disc:.5,miroblob:.5},l:['gather']},
-    {f:{miroblob:1},g:'ochre',l:['low']}, {f:{splat:.4,miroblob:.6},l:['mirror']}, {f:{brush:.7,dot:.3},h:'outline',l:['big']}, {f:{miroblob:.7,dot:.3},g:'night',l:['high']}, {f:{splat:.6,dot:.4},l:['spread','fine']}],
-  mondrian:[{}, {f:{rect:.6,tile:.4},h:'crisp',l:['mirror']}, {f:{rect:1},l:['big']}, {f:{rect:1},g:'pale',l:['fine']}, {f:{bar:.6,rect:.4},h:'crisp',l:['fine']},
-    {f:{tile:.5,rect:.5},h:'crisp',l:['fine','mirror']}, {f:{rect:.6,disc:.4},g:'paper',l:['big']}, {f:{rect:1},h:'crisp',l:['mirror','big']}, {f:{rect:.7,bar:.3},g:'paper',l:['fine']}, {f:{checker:.5,rect:.5},h:'flat',l:['fine']}],
-  bauhaus:[{}, {f:{tri:.34,disc:.33,rect:.33},l:['spread']}, {f:{rect:1},h:'flat',l:['gather']}, {f:{disc:.4,bar:.6},l:['tilt']}, {f:{disc:.5,rect:.5},l:['low']},
-    {f:{nest:1},h:'flat',l:['big','gather']}, {f:{stripe:.5,checker:.5},l:['fine']}, {f:{disc:.4,bar:.3,ring:.3},g:'night',l:['tilt']}, {f:{tri:.6,diamond:.4},l:['gather']}, {f:{tri:.5,facet:.5},g:'deep',l:['high']}],
-  kandinsky:[{}, {f:{disc:.6,dot:.4},g:'night',l:['spread','fine']}, {f:{target:.4,tri:.3,arc:.3},h:'crisp',l:['spread']}, {f:{disc:1},g:'night',l:['big']}, {f:{disc:.6,ring:.4},h:'crisp',l:['ring']},
-    {f:{rect:.3,disc:.4,tri:.3},l:['mirror']}, {f:{disc:.4,arc:.6},l:['tilt']}, {f:{tri:.5,bar:.5},h:'crisp',l:['fine']}, {f:{disc:.3,tri:.4,rect:.3},h:'flat',g:'ochre',l:['low']}, {f:{arc:.5,target:.5},g:'pale',l:['gather']}],
-  gold:[{}, {f:{klround:.6,klpanel:.4},l:['gather']}, {f:{klcurl:1},l:['spread']}, {f:{dot:.5,klround:.5},l:['high','fine']}, {f:{klpanel:.6,klround:.4},l:['big','gather']},
-    {f:{klcurl:1},l:['mirror','big']}, {f:{klround:1},l:['spread']}, {f:{dab:.6,klround:.4},g:'pale',l:['fine']}, {f:{disc:.4,klround:.6},l:['high']}, {f:{klpanel:.5,klcurl:.5},g:'deep',l:['tilt']}],
-  rothko:[{}, {f:{rect:1},g:'deep',l:['big']}, {f:{rect:1},l:['gather']}, {f:{rect:1},l:['big','high']}, {f:{rect:1},g:'deep',l:['gather']},
-    {f:{rect:1},g:'night',l:['fine']}, {f:{rect:1},l:['low']}, {f:{rect:.6,cloud:.4},g:'deep',l:['spread']}, {f:{rect:1},g:'night',l:['mirror']}, {f:{rect:1},g:'deep',l:['high']}],
-  bulge:[{}, {f:{disc:.5,diamond:.5},h:'crisp'}, {f:{rect:.6,diamond:.4},h:'crisp',l:['tilt']}, {f:{disc:1},l:['big']}, {f:{disc:.5,rect:.5},g:'night',l:['fine']},
-    {f:{cube:1},h:'crisp'}, {f:{stripes:1},h:'flat',g:'night'}, {f:{nest:1},h:'crisp',l:['gather']}, {f:{disc:1},g:'night',l:['big']}, {f:{diamond:1},h:'crisp',l:['mirror']}],
-  wave:[{}, {f:{wavyline:1},l:['fine']}, {f:{stripe:1},h:'flat'}, {f:{zigzag:1},l:['gather']}, {f:{wavyline:1},g:'paper',l:['big']},
-    {f:{wavyline:1},g:'deep'}, {f:{wave:.5,wavyline:.5},l:['mirror']}, {f:{checker:1},h:'flat'}, {f:{diamond:1},h:'flat',l:['tilt']}, {f:{disc:1},h:'opwave',l:['big']}],
-  spiral:[{}, {f:{klhalf8:1},g:'night',l:['fine']}, {f:{klhalf8:.4,disc:.3,goldspiral:.3},l:['mirror']}, {f:{tri:.5,ring:.5},g:'deep',l:['gather']}, {f:{klhalf8:1},l:['spread']},
-    {f:{goldspiral:.5,ring:.5},l:['high']}, {f:{goldspiral:1},g:'deep',l:['fine']}, {f:{disc:.5,klhalf8:.5},g:'pale',l:['fine','spread']}, {f:{goldspiral:.5,disc:.5},g:'tonic',l:['gather']}, {f:{klhalf8:.5,goldspiral:.5},g:'deep',l:['fine']}],
-  arcs:[{}, {f:{nest:1},h:'crisp',l:['gather']}, {f:{protractor8:1},l:['spread']}, {f:{nest:1},g:'night',h:'crisp',l:['fine']}, {f:{nestpoly:1},l:['tilt']},
-    {f:{poly:.6,nestpoly:.4},l:['mirror']}, {f:{ring:.5,protractor8:.5},l:['big']}, {f:{nestpoly:.5,step:.5},h:'crisp'}, {f:{protractor8:1},l:['big','gather']}, {f:{poly:.5,protractor8:.5},g:'paper',l:['low']}],
-  pop:[{}, {f:{hgfig:1},l:['spread']}, {f:{hgpair:1},l:['tilt']}, {f:{hgfig:1},l:['fine']}, {f:{hgfig:.5,hgpair:.5},g:'tonic',l:['big']},
-    {f:{hgfig:1},l:['big','gather']}, {f:{tile:.5,hgfig:.5},l:['fine']}, {f:{hgpair:.6,zigzag:.4},g:'paper',l:['gather']}, {f:{zigzag:.5,hgfig:.5},g:'paper',l:['spread']}, {f:{arrow:.3,hgfig:.7},g:'paper',l:['mirror']}],
-  mitchell:[{}, {l:['spread']}, {l:['gather','big']}, {l:['split']}, {g:'deep',l:['gather']},
-    {g:'ochre',l:['high']}, {g:'paper',l:['fine','spread']}, {f:{rect:1},l:['big']}, {l:['low','spread']}, {l:['ring']}],
-  monet:[{}, {f:{disc:1},l:['low','fine']}, {g:'deep',l:['high']}, {g:'night',l:['big']}, {g:'ochre',l:['low','big']},
-    {f:{bar:1},l:['high','fine']}, {g:'pale',l:['mirror']}, {f:{dot:1},g:'pale',l:['low','spread']}, {g:'tonic',l:['low']}, {f:{disc:.6,dab:.4},l:['gather']}],
-  hokusai:[{}, {f:{crest:1},l:['big']}, {f:{fuji:1},g:'tonic',l:['gather']}, {f:{crest:.5,rain:.5},g:'deep',l:['fine']}, {f:{vdrip:.6,crest:.4},l:['high']},
-    {f:{fuji:.6,crest:.4},l:['fine','refl']}, {f:{crest:.5,wavyline:.5},l:['low']}, {f:{dotcluster:.5,crest:.5},g:'pale',l:['spread']}, {f:{ring:.5,fuji:.5},l:['gather']}, {f:{bar:.6,vband:.4},l:['high','fine']}],
-  lichtenstein:[{}, {f:{tile:.5,lcmirror:.5},l:['fine']}, {f:{lcboom:.5,poly:.5},h:'outline'}, {f:{lcmirror:1},l:['big']}, {f:{brush:1},h:'outline',l:['big']},
-    {f:{arc:.5,lcmirror:.5},l:['mirror']}, {f:{benday:.6,lcmirror:.4},g:'pale',l:['high']}, {f:{band:.6,lcboom:.4},l:['tilt']}, {f:{rect:.6,benday:.4},l:['low']}, {f:{disc:.5,benday:.5},l:['low','spread']}],
-  klee:[{}, {f:{rect:.5,tri:.3,disc:.2},l:['mirror']}, {f:{rect:.7,dot:.3},h:'flat',l:['fine']}, {f:{rect:.5,tri:.3,disc:.2},l:['big']}, {f:{disc:.5,tri:.5},g:'deep'},
-    {f:{stripe:.6,rect:.4},l:['fine']}, {f:{arrow:.3,disc:.4,rect:.3},g:'night'}, {f:{rect:.6,tri:.4},h:'crisp',l:['big']}, {f:{arrow:.4,tri:.3,disc:.3},g:'paper',l:['mirror']}, {f:{disc:.4,tri:.6},g:'night',l:['fine']}],
-  delaunay:[{}, {f:{orphic:1},l:['mirror']}, {f:{orphic:.6,disc:.4},l:['big']}, {f:{facet:.6,orphic:.4},h:'crisp'}, {f:{orphic:1},l:['fine']},
-    {f:{orphic:.5,ring:.5},g:'pale',l:['big']}, {f:{facet:.5,disc:.5},l:['mirror']}, {f:{tri:.5,orphic:.5},g:'deep'}, {f:{disc:.6,ring:.4},l:['fine','mirror']}, {f:{orphic:1},g:'night',l:['big']}],
-  thomas:[{}, {f:{disc:1},l:['big']}, {f:{bar:1},l:['fine']}, {f:{disc:.5,dot:.5},g:'night'}, {g:'tonic',l:['mirror']},
-    {f:{ring:1},g:'deep',l:['big']}, {f:{disc:.6,dot:.4},g:'pale'}, {f:{rect:1},l:['fine']}, {g:'pale',l:['mirror']}, {f:{dab:.6,disc:.4},g:'pale'}],
+  raffel:[{f:{v9golden:.5,rfring:.5},h:'goldline',g:'night',l:['big']}, {f:{rflissa:.7,v9harmono:.3},h:'goldline',g:'night',l:['gather']}, {f:{v9constel:.75,dot:.25},g:'night',l:['spread','fine']}, {f:{rfseed:1},g:'night',l:['gather']}, {f:{v9wheel:1},h:'goldline',g:'night',l:['big']},
+    {f:{v9trigrid:1},h:'crisp',g:'deep',l:['fine']}, {f:{rfsand:.7,dot:.3},g:'night',l:['spread']}, {f:{v9rhomb:1},h:'crisp',g:'deep',l:['mirror']}, {f:{v9harmono:1},g:'night',l:['big','gather']}, {f:{v9string:1},h:'goldline',g:'night',l:['fine','spread']}],
+  picasso:[{f:{pcfacet:.5,pcpaper:.3,v9sheet:.2},g:'pale'}, {f:{v9lightline:1},h:'glow',g:'night',l:['big']}, {f:{pcguitar:.5,pcfacet:.5},g:'deep',c:'mono',l:['gather']}, {f:{v9harlequin:1},h:'crisp',l:['big','tilt']}, {f:{v9facetline:.6,pcfacet:.4},g:'ochre',c:'grey',l:['gather']},
+    {f:{pcpaper:.5,v9sheet:.5},g:'pale',l:['spread']}, {f:{v9notchpanel:.6,v9harlequin:.4},g:'deep',l:['low','big']}, {f:{pcguitar:.4,v9stripecloth:.6},h:'outline',l:['big']}, {f:{v9sheet:.4,v9woodgrain:.4,pcguitar:.2},g:'pale',l:['tilt']}, {f:{v9woodgrain:.5,pcpaper:.2,benday:.3},g:'deep',l:['spread']}],
+  matisse:[{f:{mtalgae:.5,mtcoral:.5},g:'paper',l:['spread']}, {f:{mtsheet:.4,mtalgae:.4,mtburst:.2},g:'tonic',l:['fine']}, {f:{v9paperstack:.5,mtcoral:.3,mtburst:.2},g:'paper',l:['gather']}, {f:{cutout:.6,mtburst:.4},g:'deep',l:['gather','big']}, {f:{v9tornband:.6,mtcoral:.4},g:'deep',l:['fine']},
+    {f:{v9arabesque:.6,disc:.4},g:'deep',l:['spread']}, {f:{v9frame:1},l:['fine']}, {f:{mtleaf:.5,mtlobed:.5},g:'night',l:['ring']}, {f:{v9window:.7,v9leafcut:.3},g:'paper',l:['big']}, {f:{v9gerbe:1},g:'paper',l:['big','gather']}],
+  pollock:[{f:{v9muralloop:.6,cutout:.4},h:'skeinblack8',g:'tonic',l:['big']}, {f:{splat:.5,v9pour:.5},h:'skein7',g:'paper',l:['spread']}, {f:{v9pour:1},h:'skeinblack8',g:'ochre',l:['low']}, {f:{splat:.6,v9pour:.4},h:'skeinwhite9',g:'deep',c:'dark'}, {f:{v9pole:.6,v9pour:.4},h:'skein7',g:'ochre',l:['tilt']},
+    {f:{v9pour:.7,splat:.3},h:'skein7',g:'paper',l:['big']}, {f:{v9crescent:1},h:'flat',g:'pale',c:'pastel',l:['fine','spread']}, {f:{v9pour:1},h:'skeinwhite9',g:'night',l:['spread']}, {f:{v9pour:.6,splat:.4},h:'skeinblack8',g:'ochre',c:'dark',l:['big','gather']}, {f:{splat:.5,v9pour:.5},h:'skeinwhite9',g:'night',c:'grey'}],
+  bloom:[{f:{cell:.6,stain:.4},g:'paper',c:'mono',l:['gather']}, {f:{cell:1},h:'line',g:'paper',l:['big']}, {f:{v9hangdrip:.5,cell:.5},g:'paper',c:'mono',l:['spread']}, {f:{cell:.6,v9hangdrip:.4},g:'paper',l:['edge']}, {f:{stain:.6,cell:.4},g:'paper',c:'mono',l:['big','gather']},
+    {f:{v9hangdrip:1},g:'paper',l:['high']}, {f:{v9paintband:.5,cell:.5},g:'paper',l:['fine']}, {f:{cell:1},g:'paper',l:['ring']}, {f:{splat:.5,cell:.5},g:'paper',l:['spread','fine']}, {f:{cell:.6,v9hangdrip:.4},g:'paper',c:'mono',l:['tilt']}],
+  kusama:[{f:{v9bokeh:1},h:'glow8',g:'night',l:['low']}, {f:{v9dotring:1},h:'flat',g:'deep',l:['big']}, {f:{net:1},h:'flat',g:'ochre',l:['big']}, {f:{v9dotcanvas:1},h:'flat',g:'paper',l:['fine']}, {f:{v9dotsphere:1},g:'night',l:['spread']},
+    {f:{kring:.5,dot:.5},h:'flat',g:'deep',l:['spread']}, {f:{v9gourd:1},h:'flat',g:'tonic',l:['big','gather']}, {f:{v9dotpetal:1},h:'flat',g:'deep',l:['spread']}, {f:{v9tongue:1},h:'flat',g:'pale',l:['low']}, {f:{v9dotpetal:.5,dot:.5},g:'pale',l:['fine','spread']}],
+  miro:[{f:{miroblob:.7,v9dotrow:.3},g:'pale',l:['fine','spread']}, {f:{v9miroloop:1},g:'paper',l:['gather']}, {f:{v9inkstroke:.5,miroblob:.5},h:'soft',g:'pale',l:['big']}, {f:{v9dotrow:1},g:'deep',c:'mono',l:['big']}, {f:{disc:.6,v9longline:.4},g:'paper',c:'primary',l:['big']},
+    {f:{miroblob:1},h:'outline',g:'ochre',l:['big','gather']}, {f:{miroblob:1},h:'outline',g:'paper',c:'primary',l:['big']}, {f:{v9inkstroke:1},g:'pale',l:['gather']}, {f:{miroblob:.6,v9dotrow:.4},h:'outline',g:'night',l:['low']}, {f:{v9inksplat:1},g:'paper',l:['spread']}],
+  mondrian:[{f:{rect:.6,gridrect:.4},h:'outline',g:'paper',c:'primary'}, {f:{v9boogie:1},g:'paper',c:'primary',l:['mirror','fine']}, {f:{rect:1},h:'outline',g:'paper',c:'primary',l:['big']}, {f:{rect:.7,gridstub:.3},h:'flat',g:'paper',l:['fine','spread']}, {f:{v9tapegrid:1},h:'flat',g:'paper',c:'primary',l:['big']},
+    {f:{v9tapegrid:.5,v9boogie:.5},h:'flat',g:'paper',c:'primary',l:['fine']}, {f:{gridstub:.5,rect:.5},h:'line',g:'ochre',c:'pastel',l:['ring']}, {f:{v9lozenge:1},g:'pale',c:'primary',l:['big']}, {f:{rect:1},h:'outline',g:'paper',c:'primary',l:['big','gather']}, {f:{checker:.6,tile:.4},h:'flat',c:'pastel',l:['fine']}],
+  bauhaus:[{f:{tri:.34,disc:.33,rect:.33},h:'flat',g:'paper',c:'primary',l:['spread']}, {f:{tiles:.6,disc:.2,tri:.2},h:'flat',g:'paper',c:'primary',l:['fine']}, {f:{v9barcode:1},g:'night',l:['fine']}, {f:{disc:.4,v9textbars:.6},h:'flat',g:'paper',l:['low']}, {f:{halves:.6,rect:.4},h:'flat',g:'deep',c:'primary',l:['big']},
+    {f:{nest:1},h:'flat',g:'deep',l:['big']}, {f:{v9weave:1},h:'flat',g:'ochre',c:'grey',l:['fine']}, {f:{v9glassbar:.7,disc:.3},h:'flat',g:'paper',l:['tilt']}, {f:{sectors:1},h:'flat',g:'pale',l:['big','gather']}, {f:{v9prism:1},g:'deep',l:['high']}],
+  kandinsky:[{f:{target:.5,v9scrawl:.5},h:'crisp',g:'paper'}, {f:{ring:.4,dot:.3,v9lineset:.3},g:'night',l:['spread','fine']}, {f:{target:.3,tri:.3,v9lineset:.2,checker:.2},h:'crisp',g:'paper',l:['spread']}, {f:{disc:1},h:'halo',g:'night',l:['gather']}, {f:{v9circlein:1},g:'paper',l:['big']},
+    {f:{v9scrawl:.4,disc:.3,checker:.3},h:'crisp',g:'pale',c:'primary'}, {f:{v9blackcurve:.5,stain:.5},h:'soft',g:'paper',l:['gather']}, {f:{v9diagbar:.5,disc:.3,tri:.2},h:'crisp',g:'paper',l:['tilt']}, {f:{trap:.4,v9windowsq:.3,band:.3},g:'tonic',l:['low']}, {f:{v9curveband:.6,v9steps:.4},h:'crisp',g:'ochre',l:['big']}],
+  gold:[{f:{v9mosaicstrip:.6,klround:.4},g:'ochre',c:'gold'}, {f:{klpanel:.5,klround:.5},g:'night',c:'gold',l:['fine']}, {f:{klcurl:.6,goldspiral:.4},g:'ochre',c:'gold',l:['spread']}, {f:{v9coins:1},g:'deep',c:'gold',l:['high']}, {f:{klpanel:.5,klround:.5},g:'deep',c:'gold',l:['big','gather']},
+    {f:{klcurl:1},g:'paper',c:'gold',l:['spread']}, {f:{dotcluster:.6,disc:.4},g:'night',l:['fine','spread']}, {f:{v9ripple:1},g:'pale',l:['fine']}, {f:{v9leafmass:1},g:'night',l:['big']}, {f:{v9snake:1},g:'deep',l:['fine']}],
+  rothko:[{f:{v9softfield:1},g:'deep',c:'mono',l:['big']}, {f:{v9softfield:1},g:'deep',l:['gather']}, {f:{v9softfield:1},g:'deep',c:'pastel',l:['big','high']}, {f:{v9softfield:1},g:'deep',c:'pastel',l:['big']}, {f:{v9softfield:.7,field:.3},g:'deep',l:['gather']},
+    {f:{v9softfield:1},g:'night',c:'dark',l:['fine']}, {f:{v9portal:1},g:'night',c:'dark',l:['big']}, {f:{v9softfield:.6,cloud:.4},g:'deep',l:['spread']}, {f:{v9softfield:1},g:'paper',l:['big']}, {f:{v9softfield:1},g:'deep',c:'mono',l:['high']}],
+  bulge:[{f:{opcells:.5,disc:.25,diamond:.25},h:'crisp',g:'deep'}, {f:{v9folk:1},h:'flat',g:'night',l:['fine']}, {f:{v9vonal:1},h:'flat',g:'night',c:'mono',l:['fine']}, {f:{v9checkball:.6,checker:.4},h:'flat',g:'pale',l:['big']}, {f:{v9tiltsq:1},h:'flat',g:'night',l:['spread']},
+    {f:{cube:1},h:'flat',g:'deep',l:['big']}, {f:{v9zebra:1},h:'flat',g:'pale',l:['big']}, {f:{v9tunnel:1},h:'flat',g:'deep',l:['gather']}, {f:{bulge:.6,v9folk:.4},h:'flat',g:'deep'}, {f:{v9stripediamond:1},h:'flat',g:'pale',l:['mirror']}],
+  wave:[{f:{wavyline:.6,v9crestband:.4},h:'flat',g:'deep',l:['big']}, {f:{wavyline:1},h:'flat',g:'deep',c:'mono',l:['fine']}, {f:{vstripes:1},h:'flat',g:'pale',l:['big']}, {f:{v9zigring:1},h:'flat',g:'paper',l:['big','gather']}, {f:{v9crestband:1},h:'flat',g:'paper',l:['fine']},
+    {f:{v9crestband:1},h:'flat',g:'paper',c:'pastel',l:['big']}, {f:{v9twist:1},h:'flat',g:'paper',l:['fine','spread']}, {f:{v9squeeze:1},h:'flat',g:'paper',c:'grey',l:['big']}, {f:{v9rhombs:1},h:'flat',g:'deep',l:['tilt']}, {f:{v9discrows:1},h:'flat',g:'paper',c:'mono',l:['big']}],
+  spiral:[{f:{goldspiral:.5,klhalf8:.5},g:'pale',l:['fine']}, {f:{v9spiralband:1},g:'paper',l:['split']}, {f:{v9ovalpair:.6,klhalf8:.4},g:'tonic',l:['spread']}, {f:{v9altar:1},g:'night',l:['gather']}, {f:{v9petalfan:.6,klhalf8:.4},g:'night',l:['big']},
+    {f:{v9ovalpair:.5,dot:.5},g:'pale',l:['gather']}, {f:{goldspiral:.5,ring:.5},g:'deep',l:['ring']}, {f:{v9ovalpair:.5,dot:.5},g:'paper',l:['fine','spread']}, {f:{v9ovalpair:.4,goldspiral:.3,klhalf8:.3},g:'ochre',l:['big']}, {f:{v9spiralband:.6,band:.4},g:'deep',l:['tilt']}],
+  arcs:[{f:{nestpoly:1},h:'crisp',g:'paper'}, {f:{v9nestsq:1},h:'crisp',g:'paper',l:['gather']}, {f:{protractor8:1},g:'pale',l:['big']}, {f:{v9pinstripe:1},g:'night',c:'dark',l:['fine']}, {f:{v9nestsq:1},g:'deep',l:['big']},
+    {f:{v9polycut:1},h:'flat',g:'paper',l:['spread']}, {f:{v9ringband:1},g:'night',l:['gather']}, {f:{v9notch:1},g:'paper',l:['fine']}, {f:{protractor8:.6,v9ringband:.4},g:'paper',l:['mirror']}, {f:{v9scroll:1},h:'flat',g:'pale',l:['spread']}],
+  pop:[{f:{hgfig:.6,rdog:.2,hgsaucer:.2},g:'tonic',l:['spread']}, {f:{hgchalk:1},g:'night',l:['big']}, {f:{hgpair:1},g:'deep',l:['tilt']}, {f:{hgfig:.6,v9glyph:.4},g:'paper',l:['fine']}, {f:{hgpair:.6,radiant:.4},g:'tonic',l:['big','gather']},
+    {f:{hgfig:1},g:'tonic',l:['big','big','gather']}, {f:{v9figtile:1},g:'night',l:['fine']}, {f:{radiant:.5,polka:.5},g:'tonic'}, {f:{v9maze:1},g:'deep',l:['big']}, {f:{v9glyph:.6,hgfig:.4},g:'deep',c:'primary',l:['spread']}],
+  mitchell:[{f:{v9clump:1},g:'paper',l:['big']}, {f:{v9clump:1},g:'paper',l:['spread']}, {f:{v9burst:1},g:'paper',l:['gather']}, {f:{v9vstrokes:.5,v9clump:.5},g:'paper',l:['split']}, {f:{v9clump:1},g:'ochre',c:'dark',l:['gather','big']},
+    {f:{v9drips:.6,v9clump:.4},g:'paper',l:['high']}, {f:{v9wide:1},g:'paper',c:'pastel',l:['spread']}, {f:{v9strokefield:1},g:'tonic',l:['big']}, {f:{v9vstrokes:1},g:'paper',l:['low']}, {f:{v9clump:1},g:'pale',l:['ring']}],
+  monet:[{f:{v9padcluster:.5,touches:.5},g:'pale',c:'pastel'}, {f:{v9willow:.5,v9padcluster:.5},g:'deep',l:['spread']}, {f:{disc:.3,v9padcluster:.7},g:'pale',l:['refl']}, {f:{trap:.5,v9padcluster:.5},g:'tonic',c:'mono',l:['refl']}, {f:{v9haystack:1},g:'pale',l:['low']},
+    {f:{v9poplar:1},g:'pale',l:['refl']}, {f:{v9dabarch:.6,v9padcluster:.4},g:'deep',l:['big']}, {f:{touches:.7,v9padcluster:.3},g:'tonic',l:['low']}, {f:{trap:.4,v9poplar:.6},g:'deep',l:['refl']}, {f:{v9dabarch:1},g:'deep',l:['big','gather']}],
+  hokusai:[{f:{crest:1},g:'paper',c:'mono',l:['big']}, {f:{crest:.7,v9foamwave:.3},g:'paper',c:'mono',l:['big']}, {f:{fuji:.6,v9cloudbar:.4},g:'tonic',l:['gather']}, {f:{fuji:.6,v9bolt:.4},g:'deep',c:'dark',l:['fine']}, {f:{v9falls:1},g:'deep',c:'mono',l:['high']},
+    {f:{fuji:1},g:'pale',l:['refl']}, {f:{v9foamwave:.7,v9cloudbar:.3},g:'deep',c:'mono',l:['fine']}, {f:{v9blossom:1},g:'deep',l:['high']}, {f:{v9barrel:.6,fuji:.4},g:'pale',l:['big']}, {f:{v9bamboo:.7,fuji:.3},g:'pale',c:'mono',l:['fine','spread']}],
+  lichtenstein:[{f:{lcboom:1},h:'outline',g:'deep',c:'primary',l:['big']}, {f:{v9comicpanel:1},h:'outline',g:'paper',c:'primary',l:['fine']}, {f:{v9hatchfacet:1},h:'outline',g:'paper',l:['tilt']}, {f:{lcmirror:1},g:'pale',l:['big']}, {f:{lcbrush:1},h:'outline',g:'pale',c:'primary',l:['big']},
+    {f:{v9stair:.5,radiant:.5},h:'outline',g:'paper',c:'primary'}, {f:{lcridge:1},g:'paper',l:['low']}, {f:{v9staff:1},h:'outline',g:'deep',l:['tilt']}, {f:{v9dome:1},g:'pale',l:['low']}, {f:{v9pad:1},h:'outline',g:'deep',c:'primary',l:['spread']}],
+  klee:[{f:{rect:1},h:'flat',g:'night',l:['fine']}, {f:{rect:.6,arrow:.2,disc:.2},g:'paper'}, {f:{v9dotveil:1},g:'pale',l:['gather']}, {f:{rect:.6,tri:.4},g:'night',l:['low']}, {f:{disc:.4,arrow:.3,v9klsign:.3},g:'night',l:['spread']},
+    {f:{rect:1},h:'flat',g:'pale',c:'pastel',l:['fine']}, {f:{v9blade:.6,disc:.4},g:'night',l:['low']}, {f:{rect:.6,arch:.4},g:'night',l:['gather']}, {f:{v9klsign:1},g:'pale',l:['spread']}, {f:{rect:.7,disc:.3},g:'deep',l:['big']}],
+  delaunay:[{f:{orphic:1},g:'pale',l:['big']}, {f:{v9halfdisc:1},g:'night',l:['mirror']}, {f:{orphic:1},g:'paper',l:['gather']}, {f:{facet:1},h:'crisp',g:'deep'}, {f:{v9pianoring:1},g:'night',l:['fine']},
+    {f:{orphic:.7,v9arcring:.3},g:'paper',l:['ring']}, {f:{v9prismdisc:1},g:'night',l:['big']}, {f:{v9windowsq:.6,trap:.4},g:'tonic',l:['spread']}, {f:{v9arcring:1},g:'night',l:['spread']}, {f:{sectors:.6,orphic:.4},g:'deep',l:['big','big']}],
+  thomas:[{f:{v9dabcol:1},g:'deep',l:['fine']}, {f:{v9dabring:1},g:'paper',l:['big']}, {f:{dab:1},g:'paper',l:['fine']}, {f:{dab:1},g:'night',l:['spread']}, {f:{v9dabcol:1},g:'paper',l:['spread']},
+    {f:{v9dabring:1},g:'paper',c:'mono',l:['big','gather']}, {f:{v9dabpatch:1},g:'paper',c:'mono',l:['fine']}, {f:{v9dabpatch:1},g:'paper',l:['spread']}, {f:{dab:1},g:'paper',l:['refl']}, {f:{v9wash:1},g:'paper',l:['fine']}],
   mosaic:[{}]
 };
 // a member's variant entry: the slot of his picture, as his own overlay counts it (Free sees three)
@@ -25717,14 +25718,20 @@ function _fg9Of(F){ const ks=F.keys||[], ph=F.phs||[]; return ks.map((k,i)=>{ co
 const _fg9Gene=(g,e)=> (!e || (e.f===undefined && !e.h)) ? g : Object.assign({}, g, e.f!==undefined ? {form:e.f} : {}, e.h ? {hand:e.h} : {});
 // the ground the colour member's picture has, in the piece's own key; the ink turns with it
 function _fg9Ground(P,e,A,bw){
-  if(!e || !e.g) return P; const pig=(c,s0,s1,l0,l1)=>_bhxPigment(c,s0,s1,l0,l1,0.03,0.4,null), t=A.pcCol(A.tonic,60), dk=[236,230,218], lt=[28,24,26];
+  if(!e || (!e.g && !e.c)) return P; if(!e.g) return _fg9Col(P,e.c,A); const pig=(c,s0,s1,l0,l1)=>_bhxPigment(c,s0,s1,l0,l1,0.03,0.4,null), t=A.pcCol(A.tonic,60), dk=[236,230,218], lt=[28,24,26];
   const G={ night:[_fgMix(pig(t,0.3,0.5,0.07,0.1),[10,9,14],0.45),dk], deep:[pig(t,0.4,0.6,0.17,0.24),dk], tonic:[pig(t,0.3,0.5,0.64,0.72),lt],
     pale:[_fgMix(pig(t,0.3,0.5,0.82,0.88),[244,240,232],0.45),lt], paper:[[238,230,212],lt], ochre:[[204,178,132],[40,30,24]] }[e.g];
   if(!G) return P; let gr=G[0], ink=G[1];
   if(_softAmt>0) gr=gr.map(v=>v+(250-v)*_softAmt*0.4);
   if(bw){ const l=(c)=>{ const q=c[0]*0.299+c[1]*0.587+c[2]*0.114; return [q,q,q]; }; gr=l(gr); ink=l(ink); }
   const c0=P.c, mu=(e.g==='night' || e.g==='deep') ? null : (q)=>{ const l=q[0]*0.299+q[1]*0.587+q[2]*0.114; return _fgMix(q,[l,l,l],0.22); };   // muted pigments on a light ground; glow only on the dark
-  return Object.assign({}, P, {ground:gr, ink}, mu ? {c:(c,r)=>mu(c0(c,r))} : {}); }
+  return _fg9Col(Object.assign({}, P, {ground:gr, ink}, mu ? {c:(c,r)=>mu(c0(c,r))} : {}), e.c, A); }
+/*F9COL*/ // rules 9: the colour of the variant's own picture — one family of the piece's key (Hokusai's indigo), the primaries (Mondrian), gold, grey, pastel, dark
+const _F9PRIM=[[196,44,38],[228,186,44],[34,66,150],[26,24,28],[238,232,220]];
+function _fg9Col(P,c,A){ if(!c) return P; const c0=P.c, t=A.pcCol(A.tonic,60), lum=(q)=>q[0]*0.299+q[1]*0.587+q[2]*0.114;
+  const f={ mono:(q)=>{ const l=lum(q), tl=lum(t)||1, tm=_fgMix(t,[tl,tl,tl],0.42); return _fgMix(q, tm.map(v=>Math.min(255,v*l/tl)), 0.68); }, primary:(q)=>{ let b=_F9PRIM[0], bd=1e9; for(const p of _F9PRIM){ const d=(p[0]-q[0])**2+(p[1]-q[1])**2+(p[2]-q[2])**2; if(d<bd){ bd=d; b=p; } } return _fgMix(q,b,0.8); },
+    gold:(q)=>_fgMix(q,[198,156,64],0.38), grey:(q)=>{ const l=lum(q); return _fgMix(q,[l,l,l],0.62); }, pastel:(q)=>_fgMix(q,[246,240,232],0.42), dark:(q)=>_fgMix(q,[18,14,16],0.4) }[c];
+  return f ? Object.assign({}, P, {c:(cc,r)=>f(c0(cc,r))}) : P; }
 // how the comp member's picture sets the composition: size always, mirror always (its under-drawing too); a move of the forms only where
 // nothing is built under them (a grid, fields, squares stay where the forms stand in them)
 function _fg9Lay(L, ops, CW, CH, D){
@@ -25772,6 +25779,254 @@ const _FG_FORM={
     for(let k=0;k<=6;k++){ const x=w*0.75-k/6*w*1.5; g.quadraticCurveTo(x+w*0.12,h*(k%2?1.08:0.94),x,h); } g.bezierCurveTo(-w*0.9,h*0.5,-w*1.05,-h*0.1,-w*0.55,-h*0.62); g.closePath(); g.fill();
     const sq=R()<0.5; g.fillStyle=cB; for(let k=0;k<14;k++){ const x=(R()-0.5)*w*1.2, y=-h*0.45+R()*h*1.3, q=s*(0.06+0.06*R()); if(sq) g.fillRect(x-q/2,y-q,q,q*2); else { g.beginPath(); g.arc(x,y,q*0.7,0,6.2832); g.fill(); } } }
 };
+/*F9BEGIN*/
+// GENESIS · RULES 9 FORMS (19 Dec 2026): the forms each variant brings — drawn from what that painting itself is made of
+// (his word: every variant has its own specifics, its own genes). Each draws round 0,0 within about 1.3 s; with cA===cB it is
+// the silhouette alone (the hand paints into it). Used by the Genesis (_FG_FORM) and by the Synthesis (_fu0Mark), rules 9 only.
+const _F9K='rgba(22,18,20,0.92)', _F9W='rgba(246,240,228,0.95)';
+const _f9poly=(g,P)=>{ g.beginPath(); P.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])); g.closePath(); };
+const _f9line=(g,P)=>{ g.beginPath(); P.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])); };
+const _f9tube=(g,P,w)=>{ g.lineCap='round'; g.lineJoin='round'; g.lineWidth=w; _f9line(g,P); g.stroke(); };
+const _f9wob=(g,R,s,n,a,b)=>{ const P=[]; for(let i=0;i<n;i++){ const t=i/n*6.2832; const q=1+(R()-0.5)*0.22; P.push([Math.cos(t)*a*s*q, Math.sin(t)*b*s*q]); } _f9poly(g,P); };
+const _f9dab=(g,x,y,len,th,ang,css,R)=>{ _thnDab(g,x,y,len,th,ang,_fuRgb(css),R,0.95); };
+const _FG_FORM9={
+  // ── RafFel
+  v9golden:(g,s,cA,cB,R)=>{ const m=cA===cB; let x=-s, y=-s*0.62, w=s*2, h=s*1.24; g.lineWidth=Math.max(1,s*0.05); g.strokeStyle=cA; g.fillStyle=cA;
+    if(m){ g.beginPath(); g.rect(x,y,w,h); g.fill(); return; } g.globalAlpha=0.25; g.fillRect(x,y,w,h); g.globalAlpha=1;
+    for(let k=0;k<7;k++){ const q=Math.min(w,h); const o=k%4; let cx,cy,a0; if(o===0){ cx=x+q; cy=y+q; a0=3.1416; } else if(o===1){ cx=x+w-q; cy=y+q; a0=4.712; } else if(o===2){ cx=x+w-q; cy=y+h-q; a0=0; } else { cx=x+q; cy=y+h-q; a0=1.5708; }
+      g.strokeStyle=k%2?cB:cA; g.beginPath(); g.arc(cx,cy,q,a0,a0+1.5708); g.stroke(); g.strokeStyle='rgba(240,220,170,0.5)'; g.lineWidth=Math.max(0.6,s*0.015); g.strokeRect(o===0?x:o===1?x+w-q:o===2?x+w-q:x, o<2?y:y+h-q, q, q); g.lineWidth=Math.max(1,s*0.05);
+      if(o===0){ x+=q; w-=q; } else if(o===1){ y+=q; h-=q; } else if(o===2){ w-=q; } else { h-=q; } } },
+  v9constel:(g,s,cA,cB,R)=>{ const n=7+(R()*4|0), P=[]; for(let i=0;i<n;i++){ const a=i/n*6.2832+R()*0.5, r=s*(0.45+0.7*R()); P.push([Math.cos(a)*r,Math.sin(a)*r*0.8]); }
+    g.strokeStyle=cA===cB?cA:'rgba(214,204,220,0.5)'; g.lineWidth=Math.max(0.5,s*(cA===cB?0.05:0.012)); _f9line(g,P); g.stroke();
+    P.forEach((p,i)=>{ g.fillStyle=i%3?cA:cB; g.beginPath(); g.arc(p[0],p[1],s*(cA===cB?0.08:0.025+0.04*R()),0,6.2832); g.fill(); }); },
+  v9wheel:(g,s,cA,cB,R)=>{ const m=cA===cB, n=12, rings=3; for(let r=rings;r>=1;r--) for(let k=0;k<n;k++){ const a=k/n*6.2832-1.5708; g.fillStyle=m?cA:((k+r)%2?cA:cB); g.globalAlpha=m?1:0.55+0.15*r;
+      g.beginPath(); g.arc(0,0,s*r/rings,a,a+6.2832/n); g.arc(0,0,s*(r-1)/rings,a+6.2832/n,a,true); g.closePath(); g.fill(); }
+    g.globalAlpha=1; if(!m){ g.strokeStyle='rgba(30,24,30,0.7)'; g.lineWidth=Math.max(0.6,s*0.02); for(let k=0;k<n;k++){ const a=k/n*6.2832-1.5708; g.beginPath(); g.moveTo(Math.cos(a)*s*0.33,Math.sin(a)*s*0.33); g.lineTo(Math.cos(a)*s,Math.sin(a)*s); g.stroke(); } g.strokeStyle='rgba(214,180,110,0.9)'; g.lineWidth=Math.max(1,s*0.04); g.beginPath(); g.arc(0,0,s,0,6.2832); g.stroke(); } },
+  v9trigrid:(g,s,cA,cB,R)=>{ const t=s*0.62, h=t*0.866, m=cA===cB; for(let j=-1;j<=1;j++) for(let i=-2;i<=2;i++){ const up=(i+j)%2===0, x=i*t/2, y=j*h; if(Math.abs(i)+Math.abs(j)>3) continue;
+      g.fillStyle=m?cA:((i*7+j*3+9)%3?cA:cB); g.globalAlpha=m?1:0.85; _f9poly(g, up?[[x-t/2,y+h/2],[x+t/2,y+h/2],[x,y-h/2]]:[[x-t/2,y-h/2],[x+t/2,y-h/2],[x,y+h/2]]); g.fill();
+      if(!m){ g.globalAlpha=1; g.strokeStyle='rgba(20,16,20,0.6)'; g.lineWidth=Math.max(0.6,s*0.015); g.stroke(); } }
+    g.globalAlpha=1; if(!m){ g.strokeStyle='rgba(226,200,140,0.8)'; g.lineWidth=Math.max(0.8,s*0.025); g.beginPath(); g.moveTo(-t,0); g.lineTo(0,-h*0.33); g.lineTo(t,0); g.moveTo(0,-h*0.33); g.lineTo(0,h); g.stroke(); } },
+  v9rhomb:(g,s,cA,cB,R)=>{ const m=cA===cB, L=s*0.42; let x=-s*1.1, y=s*0.2; for(let k=0;k<6;k++){ const fat=k%2===0, a=fat?0.628:0.314, up=(k%3)*0.4-0.4; const p0=[x,y], p1=[x+Math.cos(up-a)*L,y+Math.sin(up-a)*L*1.6], p3=[x+Math.cos(up+a)*L,y+Math.sin(up+a)*L*1.6], p2=[p1[0]+p3[0]-x,p1[1]+p3[1]-y];
+      g.fillStyle=m?cA:(fat?cA:cB); _f9poly(g,[p0,p1,p2,p3]); g.fill(); if(!m){ g.strokeStyle='rgba(240,228,200,0.6)'; g.lineWidth=Math.max(0.6,s*0.018); g.stroke(); } x=p1[0]; y=(p1[1]+p2[1])/2; } },
+  v9harmono:(g,s,cA,cB,R)=>{ const f1=2+(R()*2|0), f2=f1+1+(R()<0.5?0:1), p=R()*6.28, N=520; g.lineWidth=Math.max(0.6,s*(cA===cB?0.05:0.012));
+    for(let band=0;band<3;band++){ g.strokeStyle=band%2?cB:cA; g.globalAlpha=cA===cB?1:0.75; g.beginPath(); for(let i=0;i<=N;i++){ const t=i/N*6.2832*4, d=Math.exp(-i/N*1.6)*(1-band*0.08);
+      const x=Math.sin(f1*t+p)*s*1.1*d, y=Math.sin(f2*t)*s*0.9*d; i?g.lineTo(x,y):g.moveTo(x,y); } g.stroke(); } g.globalAlpha=1; },
+  v9string:(g,s,cA,cB,R)=>{ const n=2+(R()*3|0), H=s*1.25, w=s*0.32; g.fillStyle=cA; g.strokeStyle=cA===cB?cA:cB; g.lineWidth=Math.max(0.6,s*0.02);
+    g.beginPath(); for(let k=0;k<n;k++){ const y0=-H+2*H*k/n, y1=-H+2*H*(k+1)/n, ym=(y0+y1)/2; g.moveTo(0,y0); g.quadraticCurveTo(w,ym,0,y1); g.quadraticCurveTo(-w,ym,0,y0); } g.globalAlpha=cA===cB?1:0.5; g.fill(); g.globalAlpha=1; g.stroke();
+    if(cA!==cB){ g.beginPath(); g.moveTo(0,-H); g.lineTo(0,H); g.stroke(); g.fillStyle='rgba(226,200,140,0.9)'; g.beginPath(); g.arc(0,-H,s*0.05,0,6.2832); g.fill(); } },
+  // ── Picasso
+  v9lightline:(g,s,cA,cB,R)=>{ const P=[]; let x=0,y=0,a=R()*6.28; for(let i=0;i<90;i++){ a+=(R()-0.5)*0.9+0.18; x+=Math.cos(a)*s*0.07; y+=Math.sin(a)*s*0.07; const d=Math.hypot(x,y); if(d>s){ x*=s/d; y*=s/d; a+=2; } P.push([x,y]); }
+    g.strokeStyle=cA; g.lineCap='round'; g.lineJoin='round'; g.lineWidth=Math.max(1,s*(cA===cB?0.09:0.035)); _f9line(g,P); g.stroke(); if(cA!==cB){ g.strokeStyle=_F9W; g.lineWidth=Math.max(0.5,s*0.012); g.stroke(); } },
+  v9harlequin:(g,s,cA,cB,R)=>{ const m=cA===cB, d=s*0.36; g.save(); g.rotate(0.2); if(m){ g.fillStyle=cA; g.fillRect(-s*0.8,-s*1.2,s*1.6,s*2.4); g.restore(); return; }
+    for(let j=-4;j<=4;j++) for(let i=-3;i<=3;i++){ const x=i*d+(j%2?d/2:0), y=j*d*0.62; if(Math.abs(x)>s*0.8||Math.abs(y)>s*1.2) continue; g.fillStyle=(i+j*2+20)%3===0?cB:(i+j+20)%2?cA:'rgba(120,110,130,0.9)'; _f9poly(g,[[x,y-d*0.62],[x+d/2,y],[x,y+d*0.62],[x-d/2,y]]); g.fill(); g.strokeStyle='rgba(240,232,214,0.7)'; g.lineWidth=Math.max(0.5,s*0.012); g.stroke(); }
+    g.strokeStyle=_F9K; g.lineWidth=s*0.08; g.beginPath(); g.moveTo(-s*0.3,-s*1.2); g.lineTo(-s*0.15,s*1.2); g.stroke(); g.restore(); },
+  v9facetline:(g,s,cA,cB,R)=>{ const P=[[-s*0.7,s],[0,-s*1.15],[s*0.7,s]]; g.fillStyle=cA; _f9poly(g,P); g.globalAlpha=cA===cB?1:0.55; g.fill(); g.globalAlpha=1; if(cA===cB) return;
+    g.strokeStyle='rgba(40,30,28,0.7)'; g.lineWidth=Math.max(0.6,s*0.016); for(let k=0;k<9;k++){ const a=[(R()-0.5)*s*1.2,(R()-0.3)*s*1.8], b=[(R()-0.5)*s*1.2,(R()-0.3)*s*1.8], c=[(R()-0.5)*s*1.2,(R()-0.3)*s*1.8]; g.fillStyle=k%2?cB:'rgba(200,180,170,0.35)'; g.globalAlpha=0.4; _f9poly(g,[a,b,c]); g.fill(); g.globalAlpha=1; g.stroke(); } },
+  v9sheet:(g,s,cA,cB,R)=>{ const w=s*1.1, h=s*0.8; g.save(); g.rotate((R()-0.5)*0.3); g.fillStyle=cA===cB?cA:'rgba(240,234,218,0.97)'; g.fillRect(-w,-h,2*w,2*h); if(cA===cB){ g.restore(); return; }
+    g.strokeStyle='rgba(40,34,30,0.75)'; g.lineWidth=Math.max(0.5,s*0.012); for(let st=0;st<2;st++){ const y0=-h*0.7+st*h*0.85; for(let l=0;l<5;l++){ g.beginPath(); g.moveTo(-w*0.9,y0+l*h*0.09); g.lineTo(w*0.9,y0+l*h*0.09); g.stroke(); }
+      g.fillStyle='rgba(30,26,24,0.9)'; for(let n=0;n<7;n++){ const x=-w*0.8+n*w*0.25, y=y0+((R()*8|0))*h*0.045; g.beginPath(); g.ellipse(x,y,s*0.045,s*0.033,-0.4,0,6.2832); g.fill(); g.beginPath(); g.moveTo(x+s*0.04,y); g.lineTo(x+s*0.04,y-h*0.3); g.stroke(); } }
+    g.fillStyle=cA; g.globalAlpha=0.18; g.fillRect(-w,-h,2*w,2*h); g.restore(); },
+  v9woodgrain:(g,s,cA,cB,R)=>{ const w=s*0.95, h=s*1.2; g.save(); g.rotate((R()-0.5)*0.4); g.fillStyle=cA; g.fillRect(-w,-h,2*w,2*h); if(cA!==cB){ g.strokeStyle='rgba(60,36,20,0.45)'; g.lineWidth=Math.max(0.5,s*0.012);
+      for(let k=0;k<22;k++){ const x0=-w+k*w*0.09; g.beginPath(); g.moveTo(x0,-h); for(let y=-h;y<=h;y+=h*0.1) g.lineTo(x0+Math.sin(y/h*3+k)*s*0.05,y); g.stroke(); } } g.restore(); },
+  v9stripecloth:(g,s,cA,cB,R)=>{ const P=[[-s*1.05,-s*0.35],[s*1.05,-s*0.25],[s*0.85,s*0.75],[-s*0.8,s*0.7]]; g.fillStyle=cA===cB?cA:'rgba(240,232,216,0.97)'; _f9poly(g,P); g.fill(); if(cA===cB) return;
+    g.save(); _f9poly(g,P); g.clip(); g.fillStyle=cA; for(let k=-8;k<10;k++){ g.beginPath(); g.moveTo(k*s*0.22,-s*0.5); g.lineTo(k*s*0.22+s*0.1,-s*0.5); g.lineTo(k*s*0.22+s*0.45,s*0.9); g.lineTo(k*s*0.22+s*0.35,s*0.9); g.fill(); } g.restore();
+    g.strokeStyle=_F9K; g.lineWidth=Math.max(1,s*0.04); _f9poly(g,P); g.stroke(); },
+  v9notchpanel:(g,s,cA,cB,R)=>{ const w=s*0.5, h=s*1.3; g.fillStyle=cA; _f9poly(g,[[-w,h],[-w,-h*0.7],[-w*0.4,-h*0.55],[0,-h],[w*0.4,-h*0.55],[w,-h*0.7],[w,h]]); g.fill(); if(cA===cB) return;
+    g.fillStyle=cB; for(let j=0;j<5;j++) for(let i=0;i<2;i++){ const x=-w*0.55+i*w*0.6+(j%2?w*0.3:0), y=-h*0.3+j*h*0.28; _f9poly(g,[[x,y-h*0.1],[x+w*0.18,y],[x,y+h*0.1],[x-w*0.18,y]]); g.fill(); }
+    g.fillStyle=_F9K; g.fillRect(-w,-h*0.72,2*w,h*0.08); },
+  // ── Matisse
+  v9paperstack:(g,s,cA,cB,R)=>{ const n=3+(R()*2|0); for(let k=0;k<n;k++){ const y=-s+k*s*2/n, w=s*(0.7+0.3*R()), h=s*2/n*0.95; g.fillStyle=cA===cB?cA:(k%2?cB:cA); g.save(); g.translate((R()-0.5)*s*0.2,y+h/2); g.rotate((R()-0.5)*0.08);
+      g.beginPath(); g.moveTo(-w,-h/2); for(let x=-w;x<=w;x+=w/6) g.lineTo(x,-h/2+(R()-0.5)*s*0.03); for(let x=w;x>=-w;x-=w/6) g.lineTo(x,h/2+(R()-0.5)*s*0.03); g.closePath(); g.fill(); g.restore(); } },
+  v9tornband:(g,s,cA,cB,R)=>{ const w=s*1.5, h=s*0.4, p=R()*6; g.fillStyle=cA; g.beginPath(); g.moveTo(-w,0); for(let x=-w;x<=w;x+=w/14) g.lineTo(x,-h+Math.sin(x/s*2.4+p)*h*0.6+(R()-0.5)*h*0.15); for(let x=w;x>=-w;x-=w/14) g.lineTo(x,h+Math.sin(x/s*2.1+p+1)*h*0.5+(R()-0.5)*h*0.15); g.closePath(); g.fill(); },
+  v9arabesque:(g,s,cA,cB,R)=>{ const H=s*1.3, p=R()*6; g.strokeStyle=cA; g.lineCap='round'; g.lineWidth=Math.max(1.2,s*0.07); g.beginPath(); for(let y=-H;y<=H;y+=H/30){ const x=Math.sin(y/s*2.6+p)*s*0.3; y===-H?g.moveTo(x,y):g.lineTo(x,y); } g.stroke();
+    for(let k=0;k<4;k++){ const y=-H*0.75+k*H*0.5, x=Math.sin(y/s*2.6+p)*s*0.3, d=k%2?1:-1; g.beginPath(); g.arc(x+d*s*0.22,y,s*0.15,d>0?3.1416:0,d>0?3.1416+4.2:4.2); g.stroke(); } },
+  v9frame:(g,s,cA,cB,R)=>{ const w=s*(0.55+0.3*R()), h=s*(0.75+0.35*R()), b=s*0.14; g.fillStyle=cA; g.fillRect(-w,-h,2*w,2*h); if(cA===cB) return; g.fillStyle=cB; g.fillRect(-w+b,-h+b,2*w-2*b,2*h-2*b);
+    g.fillStyle=_F9W; g.save(); g.scale(0.38,0.38); _FG_FORM9.v9leafcut(g,s,_F9W,_F9W,R); g.restore(); },
+  v9leafcut:(g,s,cA,cB,R)=>{ const n=5+(R()*3|0); g.fillStyle=cA; for(let k=0;k<n;k++){ const a=-2.7+k/(n-1)*2.2+(R()-0.5)*0.15, L=s*(0.75+0.3*R()), w=s*(0.13+0.06*R());
+      g.save(); g.rotate(a+1.5708); g.beginPath(); g.moveTo(-w*0.5,s*0.15); g.bezierCurveTo(-w*1.3,-L*0.3,-w*0.6,-L*0.8,0,-L); g.bezierCurveTo(w*0.7,-L*0.75,w*1.4,-L*0.3,w*0.5,s*0.15); g.closePath(); g.fill(); g.restore(); }
+    g.beginPath(); g.arc(0,s*0.1,s*0.18,0,6.2832); g.fill(); },
+  v9window:(g,s,cA,cB,R)=>{ const w=s*0.5, h=s*1.25; g.fillStyle=cA; g.beginPath(); g.moveTo(-w,h); g.lineTo(-w,-h+w); g.arc(0,-h+w,w,3.1416,0); g.lineTo(w,h); g.closePath(); g.fill(); if(cA===cB) return;
+    g.strokeStyle='rgba(40,34,40,0.8)'; g.lineWidth=Math.max(0.8,s*0.025); g.stroke(); for(let k=1;k<4;k++){ g.beginPath(); g.moveTo(-w,-h+w+k*(2*h-w)/4); g.lineTo(w,-h+w+k*(2*h-w)/4); g.stroke(); }
+    g.fillStyle=cB; for(let k=0;k<3;k++){ g.save(); g.translate((R()-0.5)*w*0.6,-h*0.4+k*h*0.6); g.scale(0.32,0.32); _FG_FORM9.v9leafcut(g,s,cB,cB,R); g.restore(); } },
+  v9gerbe:(g,s,cA,cB,R)=>{ const n=11+(R()*4|0); for(let k=0;k<n;k++){ const a=-3.0+k/(n-1)*2.9+(R()-0.5)*0.12, L=s*(0.7+0.45*R()); g.save(); g.translate(0,s*0.5); g.rotate(a+1.5708); g.translate(0,-L*0.55); g.fillStyle=cA===cB?cA:(k%3?cA:cB);
+      g.beginPath(); g.moveTo(0,L*0.5); g.bezierCurveTo(-s*0.22,L*0.1,-s*0.16,-L*0.35,0,-L*0.5); g.bezierCurveTo(s*0.2,-L*0.3,s*0.14,L*0.1,0,L*0.5); g.fill(); g.restore(); } },
+  // ── Pollock
+  v9pour:(g,s,cA,cB,R)=>{ const P=[]; let x=-s*1.1,y=(R()-0.5)*s, a=(R()-0.5)*0.8; for(let i=0;i<40;i++){ a+=(R()-0.5)*1.1; if(R()<0.08) a+=3; x+=Math.cos(a)*s*0.08+s*0.03; y+=Math.sin(a)*s*0.08; y=Math.max(-s,Math.min(s,y)); P.push([x,y]); }
+    g.strokeStyle=cA; g.lineCap='round'; g.lineJoin='round'; for(let i=1;i<P.length;i++){ g.lineWidth=Math.max(1,s*(0.03+0.06*Math.abs(Math.sin(i*0.37+x)))); g.beginPath(); g.moveTo(P[i-1][0],P[i-1][1]); g.lineTo(P[i][0],P[i][1]); g.stroke(); }
+    g.fillStyle=cA; for(let k=0;k<3;k++){ const p=P[(R()*P.length)|0]; g.beginPath(); g.arc(p[0],p[1],s*(0.05+0.06*R()),0,6.2832); g.fill(); } },
+  v9pole:(g,s,cA,cB,R)=>{ g.save(); g.rotate((R()-0.5)*0.35); g.fillStyle=cA; g.beginPath(); g.moveTo(-s*0.07,-s*1.4); for(let y=-s*1.4;y<=s*1.4;y+=s*0.2) g.lineTo(-s*0.07+(R()-0.5)*s*0.03,y); for(let y=s*1.4;y>=-s*1.4;y-=s*0.2) g.lineTo(s*0.07+(R()-0.5)*s*0.03,y); g.closePath(); g.fill(); g.restore(); },
+  v9crescent:(g,s,cA,cB,R)=>{ const n=5+(R()*4|0); g.lineCap='round'; for(let k=0;k<n;k++){ const x=(R()-0.5)*s*1.6, y=(R()-0.5)*s*1.6, r=s*(0.12+0.12*R()), a=R()*6.28; g.strokeStyle=k%2?cB:cA; g.lineWidth=Math.max(1,s*0.06); g.beginPath(); g.arc(x,y,r,a,a+2.4); g.stroke(); } },
+  v9muralloop:(g,s,cA,cB,R)=>{ g.strokeStyle=cA; g.lineCap='round'; g.lineWidth=Math.max(1.5,s*0.12); g.beginPath(); g.moveTo(-s*0.2,-s*1.3); g.bezierCurveTo(s*0.6,-s*0.6,-s*0.7,-s*0.1,s*0.1,s*0.2); g.bezierCurveTo(s*0.6,s*0.5,-s*0.4,s*0.9,s*0.1,s*1.3); g.stroke();
+    if(cA!==cB){ g.strokeStyle=cB; g.lineWidth=Math.max(1,s*0.05); g.beginPath(); g.arc(s*0.2,-s*0.4,s*0.3,0.5,3.6); g.stroke(); } },
+  // ── Francis
+  v9hangdrip:(g,s,cA,cB,R)=>{ g.fillStyle=cA; _f9wob(g,R,s,14,0.9,0.35); g.globalAlpha=cA===cB?1:0.7; g.fill(); g.globalAlpha=1; g.strokeStyle=cA; g.lineCap='round';
+    const n=3+(R()*3|0); for(let k=0;k<n;k++){ const x=(R()-0.5)*s*1.4, L=s*(0.4+1.0*R()); g.lineWidth=Math.max(0.6,s*0.03); g.beginPath(); g.moveTo(x,s*0.2); g.lineTo(x+(R()-0.5)*s*0.05,s*0.2+L); g.stroke(); g.beginPath(); g.arc(x,s*0.2+L,s*0.045,0,6.2832); g.fill(); } },
+  v9paintband:(g,s,cA,cB,R)=>{ g.fillStyle=cA; g.beginPath(); g.moveTo(-s*1.5,-s*0.18); for(let x=-s*1.5;x<=s*1.5;x+=s*0.15) g.lineTo(x,-s*0.18+(R()-0.5)*s*0.06); for(let x=s*1.5;x>=-s*1.5;x-=s*0.15) g.lineTo(x,s*0.18+(R()-0.5)*s*0.06); g.closePath(); g.globalAlpha=cA===cB?1:0.6; g.fill(); g.globalAlpha=1; },
+  // ── Kusama
+  v9bokeh:(g,s,cA,cB,R)=>{ const n=8+(R()*8|0); for(let k=0;k<n;k++){ const x=(R()-0.5)*s*2, y=(R()-0.5)*s*2, r=s*(0.05+0.14*R()); if(cA===cB){ g.fillStyle=cA; g.beginPath(); g.arc(x,y,r*1.4,0,6.2832); g.fill(); continue; }
+      const gr=g.createRadialGradient(x,y,0,x,y,r*1.6); gr.addColorStop(0,'rgba(255,250,240,0.95)'); gr.addColorStop(0.35,k%2?cA:cB); gr.addColorStop(1,'rgba(0,0,0,0)'); g.fillStyle=gr; g.beginPath(); g.arc(x,y,r*1.6,0,6.2832); g.fill(); } },
+  v9dotring:(g,s,cA,cB,R)=>{ const m=cA===cB; if(m){ g.fillStyle=cA; g.beginPath(); g.arc(0,0,s,0,6.2832); g.fill(); return; } g.fillStyle=cB; g.beginPath(); g.arc(0,0,s,0,6.2832); g.fill();
+    for(let r=s*0.92;r>s*0.08;r-=s*0.13){ const n=Math.max(4,Math.round(6.2832*r/(s*0.11))); for(let k=0;k<n;k++){ const a=k/n*6.2832; g.fillStyle=cA; g.beginPath(); g.arc(Math.cos(a)*r,Math.sin(a)*r,s*0.04,0,6.2832); g.fill(); } } },
+  v9dotcanvas:(g,s,cA,cB,R)=>{ const w=s*0.8; g.fillStyle=cA; g.fillRect(-w,-w,2*w,2*w); if(cA===cB) return; g.fillStyle=cB; const st=s*0.16; for(let y=-w+st;y<w;y+=st) for(let x=-w+st;x<w;x+=st){ g.beginPath(); g.arc(x,y,st*0.32,0,6.2832); g.fill(); }
+    g.strokeStyle=cB; g.lineWidth=s*0.09; g.strokeRect(-w+s*0.045,-w+s*0.045,2*w-s*0.09,2*w-s*0.09); },
+  v9dotsphere:(g,s,cA,cB,R)=>{ g.fillStyle=cA; g.beginPath(); g.arc(0,0,s*0.9,0,6.2832); g.fill(); if(cA===cB) return; const gr=g.createRadialGradient(-s*0.35,-s*0.35,s*0.05,0,0,s*0.9); gr.addColorStop(0,'rgba(255,255,255,0.45)'); gr.addColorStop(1,'rgba(0,0,0,0.35)'); g.fillStyle=gr; g.beginPath(); g.arc(0,0,s*0.9,0,6.2832); g.fill();
+    g.fillStyle=cB; for(let k=0;k<30;k++){ const a=R()*6.2832, r=Math.sqrt(R())*s*0.8; g.beginPath(); g.arc(Math.cos(a)*r,Math.sin(a)*r,s*(0.025+0.04*R())*(1-r/s*0.5),0,6.2832); g.fill(); } },
+  v9gourd:(g,s,cA,cB,R)=>{ g.fillStyle=cA; g.beginPath(); g.ellipse(0,0,s*1.05,s*0.68,0,0,6.2832); g.fill(); if(cA===cB) return; g.fillStyle=_F9K; for(let c=-4;c<=4;c++){ const x0=c*s*0.22, hh=s*0.6*Math.sqrt(Math.max(0,1-(x0/(s*1.05))**2));
+      for(let y=-hh;y<=hh;y+=s*0.09){ const r=s*0.035*(1-Math.abs(y)/hh*0.5); g.beginPath(); g.arc(x0,y,r,0,6.2832); g.fill(); } } },
+  v9tongue:(g,s,cA,cB,R)=>{ g.fillStyle=cA; g.beginPath(); g.moveTo(-s*0.3,s*1.3); g.bezierCurveTo(-s*0.35,s*0.2,-s*0.2,-s*0.8,s*0.05,-s*1.3); g.bezierCurveTo(s*0.25,-s*0.6,s*0.35,s*0.3,s*0.3,s*1.3); g.closePath(); g.fill(); if(cA===cB) return;
+    g.save(); g.clip(); g.fillStyle=cB; for(let k=0;k<40;k++){ g.beginPath(); g.arc((R()-0.5)*s*0.7,(R()-0.5)*s*2.6,s*(0.02+0.04*R()),0,6.2832); g.fill(); } g.restore(); },
+  v9dotpetal:(g,s,cA,cB,R)=>{ g.fillStyle=cA; _f9wob(g,R,s,11,1.0,0.75); g.fill(); if(cA===cB) return; g.save(); g.clip(); g.fillStyle=_F9K; for(let k=0;k<26;k++){ g.beginPath(); g.arc((R()-0.5)*s*2,(R()-0.5)*s*1.6,s*(0.04+0.09*R()),0,6.2832); g.fill(); } g.restore(); g.strokeStyle=_F9K; g.lineWidth=Math.max(0.8,s*0.04); _f9wob(g,()=>0.5,s,11,1.0,0.75); },
+  // ── Miró
+  v9miroloop:(g,s,cA,cB,R)=>{ g.fillStyle=cA; g.beginPath(); g.moveTo(0,-s*0.9); g.bezierCurveTo(s*1.0,-s*1.0,s*0.9,s*0.2,s*0.3,s*0.7); g.bezierCurveTo(-s*0.3,s*1.1,-s*1.0,s*0.4,-s*0.7,-s*0.3); g.bezierCurveTo(-s*0.5,-s*0.8,-s*0.3,-s*0.9,0,-s*0.9); g.closePath();
+    if(cA===cB){ g.fill(); return; } g.globalAlpha=0.0; g.fill(); g.globalAlpha=1; g.strokeStyle=_F9K; g.lineWidth=s*0.13; g.lineJoin='round'; g.stroke(); g.fillStyle=cB; g.save(); g.translate(s*0.15,s*0.05); _f9wob(g,R,s,9,0.3,0.25); g.fill(); g.restore(); },
+  v9inkstroke:(g,s,cA,cB,R)=>{ g.fillStyle=cA===cB?cA:_F9K; g.save(); g.rotate((R()-0.5)*1.2); g.beginPath(); g.moveTo(-s*1.3,0); g.quadraticCurveTo(-s*0.2,-s*0.32,s*0.9,-s*0.08); g.quadraticCurveTo(s*1.25,0,s*0.9,s*0.12); g.quadraticCurveTo(-s*0.2,s*0.2,-s*1.3,0); g.fill();
+    if(cA!==cB){ g.lineWidth=Math.max(0.5,s*0.015); g.strokeStyle=_F9K; for(let k=0;k<6;k++){ g.beginPath(); g.moveTo(-s*1.3,(R()-0.5)*s*0.1); g.lineTo(-s*(1.5+0.4*R()),(R()-0.5)*s*0.25); g.stroke(); } } g.restore(); },
+  v9dotrow:(g,s,cA,cB,R)=>{ g.fillStyle=cA===cB?cA:_F9K; const n=7+(R()*4|0); for(let k=0;k<n;k++){ const t=k/(n-1), x=-s*1.2+t*s*2.4, y=s*0.5-Math.sin(t*2.6)*s*0.9; g.beginPath(); g.arc(x,y,s*(0.07+0.07*Math.sin(t*3.1)),0,6.2832); g.fill(); } },
+  v9longline:(g,s,cA,cB,R)=>{ g.strokeStyle=cA===cB?cA:_F9K; g.lineWidth=Math.max(1,s*0.05); g.lineCap='round'; const a=R()*3.14; g.beginPath(); g.moveTo(-Math.cos(a)*s*2.2,-Math.sin(a)*s*2.2); g.lineTo(Math.cos(a)*s*2.2,Math.sin(a)*s*2.2); g.stroke();
+    g.fillStyle=g.strokeStyle; g.beginPath(); g.arc(Math.cos(a)*s*2.2,Math.sin(a)*s*2.2,s*0.06,0,6.2832); g.fill(); },
+  v9inksplat:(g,s,cA,cB,R)=>{ g.fillStyle=cA===cB?cA:_F9K; g.beginPath(); const n=9, P=[]; for(let k=0;k<n;k++){ const a=(k+0.3*R())/n*6.2832, r=s*(0.5+0.28*R()); P.push([Math.cos(a)*r*1.15,Math.sin(a)*r*0.85]); } for(let k=0;k<=n;k++){ const p=P[k%n], q=P[(k+1)%n], m=[(p[0]+q[0])/2,(p[1]+q[1])/2]; k?g.quadraticCurveTo(p[0],p[1],m[0],m[1]):g.moveTo(m[0],m[1]); } g.closePath(); g.fill();   // a soft blot, never a star
+    if(cA!==cB){ g.fillStyle=cA; g.globalAlpha=0.7; g.save(); g.translate(s*0.2,s*0.2); _f9wob(g,R,s,9,0.35,0.3); g.fill(); g.restore(); g.globalAlpha=1; g.fillStyle=cB; for(let k=0;k<8;k++){ g.beginPath(); g.arc((R()-0.5)*s*2.4,(R()-0.5)*s*2.4,s*0.04,0,6.2832); g.fill(); } } },
+  // ── Mondrian
+  v9boogie:(g,s,cA,cB,R)=>{ const n=3, c=s*0.55; for(let j=0;j<n;j++) for(let i=0;i<n;i++){ if(R()<0.25) continue; const x=-s*0.8+i*c, y=-s*0.8+j*c, w=c*(0.6+0.35*R()); g.fillStyle=cA===cB?cA:(R()<0.5?cA:cB); g.fillRect(x,y,w,w);
+      if(cA!==cB && R()<0.6){ g.fillStyle=R()<0.5?_F9W:'rgba(200,190,180,0.95)'; g.fillRect(x+w*0.3,y+w*0.3,w*0.4,w*0.4); } } },
+  v9tapegrid:(g,s,cA,cB,R)=>{ g.lineCap='butt'; for(let k=0;k<4;k++){ const y=-s+k*s*0.66, x=-s+k*s*0.66; g.lineWidth=Math.max(1,s*0.05); g.strokeStyle=cA===cB?cA:(k%2?cA:cB);
+      g.beginPath(); g.moveTo(-s*1.3,y); g.lineTo(s*1.3,y); g.stroke(); g.strokeStyle=cA===cB?cA:(k%2?cB:cA); g.beginPath(); g.moveTo(x,-s*1.3); g.lineTo(x,s*1.3); g.stroke(); }
+    if(cA!==cB){ for(let k=0;k<6;k++){ g.fillStyle=k%2?cA:cB; g.fillRect(-s+((R()*4)|0)*s*0.66-s*0.05,-s+((R()*4)|0)*s*0.66-s*0.05,s*0.1,s*0.1); } } },
+  v9lozenge:(g,s,cA,cB,R)=>{ g.save(); g.rotate(0.7854); const w=s*0.85; g.fillStyle=cA===cB?cA:'rgba(244,240,230,1)'; g.fillRect(-w,-w,2*w,2*w); if(cA!==cB){ const ax=(R()-0.3)*w*0.6, ay=(R()-0.3)*w*0.6;
+      g.fillStyle=cA; g.fillRect(-w,-w,ax+w,ay+w); g.fillStyle=cB; g.fillRect(ax,ay,w-ax,w-ay); g.fillStyle=_F9K; g.fillRect(ax-s*0.04,-w,s*0.08,2*w); g.fillRect(-w,ay-s*0.04,2*w,s*0.08); } g.restore(); },
+  // ── Bauhaus
+  v9barcode:(g,s,cA,cB,R)=>{ const w=s*1.3, h=s*0.32; g.fillStyle=cA; g.fillRect(-w,-h,2*w,2*h); if(cA===cB) return; for(let x=-w*0.95;x<w*0.95;x+=s*(0.04+0.08*R())){ g.fillStyle=R()<0.6?_F9W:R()<0.5?cB:_F9K; g.fillRect(x,-h*0.8,s*(0.015+0.03*R()),h*1.6); } },
+  v9textbars:(g,s,cA,cB,R)=>{ g.fillStyle=cA===cB?cA:_F9K; for(let k=0;k<7;k++){ const y=-s+k*s*0.3, w=s*(0.6+0.9*R()); g.fillRect(-s,y,w,s*0.05); if(R()<0.5) g.fillRect(-s,y+s*0.09,w*0.7,s*0.035); } },
+  v9weave:(g,s,cA,cB,R)=>{ const w=s*0.9; g.fillStyle=cA; g.fillRect(-w,-w,2*w,2*w); if(cA===cB) return; const k=((R()*3)|0), st=s*0.15;
+    if(k===0){ g.fillStyle=cB; for(let y=-w;y<w;y+=st) for(let x=-w;x<w;x+=st) if(((x+y)/st|0)%2) g.fillRect(x,y,st,st); }
+    else if(k===1){ g.fillStyle=cB; for(let x=-w;x<w-st;x+=st*1.4){ _f9poly(g,[[x,w],[x+st*0.7,w-st*1.2],[x+st*1.4,w]]); g.fill(); } }
+    else { g.fillStyle=_F9W; for(let y=-w+st;y<w;y+=st*1.2) g.fillRect(-w,y,2*w,st*0.4); }
+    g.strokeStyle='rgba(40,30,30,0.25)'; g.lineWidth=Math.max(0.5,s*0.01); for(let y=-w;y<w;y+=s*0.04){ g.beginPath(); g.moveTo(-w,y); g.lineTo(w,y); g.stroke(); } },
+  v9glassbar:(g,s,cA,cB,R)=>{ g.save(); g.rotate((R()-0.5)*1.4); g.fillStyle=cA; g.globalAlpha=cA===cB?1:0.55; g.fillRect(-s*1.4,-s*0.22,s*2.8,s*0.44); g.globalAlpha=1; if(cA!==cB && R()<0.5){ g.fillStyle=_F9K; g.fillRect(-s*1.2,-s*0.03,s*2.4,s*0.06); } g.restore(); },
+  v9prism:(g,s,cA,cB,R)=>{ const w=s*(0.3+0.4*R()); g.fillStyle=cA; g.globalAlpha=cA===cB?1:0.6; _f9poly(g,[[-w,s*1.3],[w,s*1.3],[(R()-0.5)*w,-s*1.3]]); g.fill(); g.globalAlpha=1; if(cA!==cB){ g.strokeStyle='rgba(240,236,230,0.6)'; g.lineWidth=Math.max(0.5,s*0.012); g.stroke(); } },
+  // ── Kandinsky
+  v9lineset:(g,s,cA,cB,R)=>{ const a=-0.9+(R()-0.5)*0.5, n=10+(R()*8|0); g.lineWidth=Math.max(0.5,s*(cA===cB?0.05:0.012)); for(let k=0;k<n;k++){ const o=(k-n/2)*s*0.05, L=s*(1.2+0.9*R()); g.strokeStyle=cA===cB?cA:(k%4===0?cB:_F9K);
+      g.beginPath(); g.moveTo(Math.cos(a)*-L-Math.sin(a)*o,Math.sin(a)*-L+Math.cos(a)*o); g.lineTo(Math.cos(a)*L-Math.sin(a)*o,Math.sin(a)*L+Math.cos(a)*o); g.stroke(); } },
+  v9circlein:(g,s,cA,cB,R)=>{ if(cA===cB){ g.fillStyle=cA; g.beginPath(); g.arc(0,0,s,0,6.2832); g.fill(); return; } g.fillStyle='rgba(244,238,226,0.6)'; g.beginPath(); g.arc(0,0,s,0,6.2832); g.fill();
+    for(let k=0;k<14;k++){ const t=k/14*5, r=s*(0.2+0.6*t/5); g.fillStyle=k%2?cA:cB; g.beginPath(); g.arc(Math.cos(t*1.7)*r,Math.sin(t*1.7)*r,s*(0.1+0.06*R()),0,6.2832); g.fill(); g.strokeStyle=_F9K; g.lineWidth=Math.max(0.5,s*0.012); g.stroke(); }
+    g.strokeStyle=_F9K; g.lineWidth=s*0.06; g.beginPath(); g.arc(0,0,s,0,6.2832); g.stroke(); },
+  v9scrawl:(g,s,cA,cB,R)=>{ const w=s*0.7, h=s*0.8; g.fillStyle=cA; g.fillRect(-w,-h,2*w,2*h); if(cA===cB) return; g.strokeStyle=_F9K; g.lineWidth=Math.max(0.7,s*0.025); g.beginPath(); for(let k=0;k<12;k++){ const x=-w*0.8+k*w*0.14; g.moveTo(x,-h*0.7+R()*h*0.3); g.lineTo(x+(R()-0.5)*s*0.1,h*(0.2+0.4*R())); } g.stroke(); },
+  v9blackcurve:(g,s,cA,cB,R)=>{ g.strokeStyle=cA===cB?cA:_F9K; g.lineCap='round'; g.lineJoin='round'; g.lineWidth=Math.max(1.2,s*0.08); g.beginPath(); let x=-s*1.2, y=s*0.3; g.moveTo(x,y); for(let k=0;k<6;k++){ x+=s*0.4; y=k%2?s*(0.3+0.3*R()):-s*(0.4+0.8*R()); g.quadraticCurveTo(x-s*0.2,y,x,y*0.6); } g.stroke(); },
+  v9diagbar:(g,s,cA,cB,R)=>{ g.save(); g.rotate(-0.6+(R()-0.5)*0.3); g.fillStyle=cA===cB?cA:_F9K; g.fillRect(-s*1.6,-s*0.1,s*3.2,s*0.2); if(cA!==cB){ g.fillStyle=cB; for(let k=0;k<5;k++) g.fillRect(-s*1.2+k*s*0.55,-s*0.07,s*0.18,s*0.14); } g.restore(); },
+  v9curveband:(g,s,cA,cB,R)=>{ g.lineCap='butt'; const w=s*0.32; g.lineWidth=w; g.strokeStyle=cA; g.beginPath(); g.arc(0,0,s*0.85,-1.2,3.6); g.stroke(); if(cA===cB) return; g.strokeStyle=cB; g.lineWidth=w*0.45; g.beginPath(); g.arc(0,0,s*0.85,2.3,3.6); g.stroke();
+    g.strokeStyle=_F9W; g.lineWidth=Math.max(0.5,s*0.012); g.beginPath(); g.arc(0,0,s*0.85,-1.2,3.6); g.stroke(); g.strokeStyle=_F9K; g.lineWidth=Math.max(0.6,s*0.02); g.beginPath(); g.arc(0,0,s*0.85+w/2,-1.2,3.6); g.stroke(); },
+  v9steps:(g,s,cA,cB,R)=>{ const n=5; for(let k=0;k<n;k++){ const w=s*(1.2-k*0.2), y=s*0.8-k*s*0.3; g.fillStyle=cA===cB?cA:(k%2?cA:cB); g.fillRect(-w/2,y-s*0.26,w,s*0.26); } },
+  // ── Klimt
+  v9mosaicstrip:(g,s,cA,cB,R)=>{ const w=s*0.32, H=s*1.4; g.fillStyle=cA; g.beginPath(); g.moveTo(-w,-H); for(let y=-H;y<=H;y+=H/8) g.lineTo(-w+Math.sin(y/s*2)*s*0.08,y); for(let y=H;y>=-H;y-=H/8) g.lineTo(w+Math.sin(y/s*2)*s*0.08,y); g.closePath(); g.fill(); if(cA===cB) return;
+    for(let y=-H+s*0.05;y<H;y+=s*0.1) for(let x=-w*0.8;x<w*0.8;x+=s*0.1){ if(R()<0.3) continue; g.fillStyle=R()<0.4?_F9K:R()<0.5?_F9W:cB; g.fillRect(x+Math.sin(y/s*2)*s*0.08,y,s*0.06,s*0.06); } },
+  v9coins:(g,s,cA,cB,R)=>{ const n=12+(R()*10|0); for(let k=0;k<n;k++){ const a=R()*6.2832, r=Math.sqrt(R())*s, x=Math.cos(a)*r*0.7, y=Math.sin(a)*r*1.1, q=s*(0.07+0.06*R()); g.fillStyle=cA; g.beginPath(); g.arc(x,y,q,0,6.2832); g.fill();
+      if(cA!==cB){ g.fillStyle='rgba(255,236,170,0.75)'; g.beginPath(); g.arc(x-q*0.3,y-q*0.3,q*0.4,0,6.2832); g.fill(); g.strokeStyle=cB; g.lineWidth=Math.max(0.5,q*0.2); g.beginPath(); g.arc(x,y,q,0,6.2832); g.stroke(); } } },
+  v9ripple:(g,s,cA,cB,R)=>{ const n=5+(R()*4|0); for(let k=0;k<n;k++){ const x=(R()-0.5)*s*2, y=(R()-0.5)*s*1.2, w=s*(0.18+0.18*R()); g.fillStyle=cA===cB?cA:(k%2?cA:cB); g.beginPath(); g.moveTo(x-w,y); g.quadraticCurveTo(x,y-w*0.28,x+w,y); g.quadraticCurveTo(x,y+w*0.06,x-w,y); g.fill(); } },
+  v9leafmass:(g,s,cA,cB,R)=>{ for(let k=0;k<60;k++){ const a=R()*6.2832, r=Math.sqrt(R())*s; _f9dab(g,Math.cos(a)*r,Math.sin(a)*r,s*0.2,s*0.08,R()*6.28,cA===cB?cA:(k%5?cA:cB),R); }
+    if(cA!==cB) for(let k=0;k<8;k++){ const a=R()*6.2832, r=Math.sqrt(R())*s*0.85; g.fillStyle=cB; g.beginPath(); g.arc(Math.cos(a)*r,Math.sin(a)*r,s*0.07,0,6.2832); g.fill(); } },
+  v9snake:(g,s,cA,cB,R)=>{ const p=R()*6, w=s*0.22; const top=[], bot=[]; for(let i=0;i<=24;i++){ const x=-s*1.5+i*s*0.125, y=Math.sin(x/s*1.6+p)*s*0.45, ww=w*(0.6+0.4*Math.sin(i/24*3.1416)); top.push([x,y-ww]); bot.unshift([x,y+ww]); }
+    g.fillStyle=cA; _f9poly(g,top.concat(bot)); g.fill(); if(cA===cB) return; g.save(); g.clip(); for(let k=0;k<90;k++){ g.fillStyle=k%3?cB:'rgba(214,176,90,0.9)'; g.fillRect(-s*1.5+R()*s*3,(R()-0.5)*s*1.4,s*0.05,s*0.05); } g.restore(); },
+  // ── Rothko
+  v9portal:(g,s,cA,cB,R)=>{ const w=s*0.5, h=s*1.2, b=s*0.12; g.fillStyle=cA; g.fillRect(-w,-h,2*w,2*h); if(cA===cB) return; g.fillStyle=cB; g.globalAlpha=0.75; g.fillRect(-w+b,-h+b,2*w-2*b,2*h-2*b); g.globalAlpha=1; },
+  v9softfield:(g,s,cA,cB,R)=>{ const w=s*(1.0+0.3*R()), h=s*(0.35+0.4*R()); g.fillStyle=cA; g.beginPath(); g.moveTo(-w,-h); for(let x=-w;x<=w;x+=w/6) g.lineTo(x,-h+(R()-0.5)*s*0.04); for(let x=w;x>=-w;x-=w/6) g.lineTo(x,h+(R()-0.5)*s*0.04); g.closePath(); g.fill(); if(cA===cB) return;
+    g.save(); g.clip(); g.fillStyle=cB; g.globalAlpha=0.22; g.fillRect(-w*0.85,-h*0.75,w*1.7,h*1.5); g.globalAlpha=0.12; g.fillStyle='rgba(255,250,240,1)'; for(let k=0;k<6;k++) g.fillRect(-w,-h+R()*2*h,2*w,s*0.03); g.restore(); },
+  // ── Vasarely
+  v9folk:(g,s,cA,cB,R)=>{ const w=s*0.75; g.fillStyle=cA; g.fillRect(-w,-w,2*w,2*w); if(cA===cB) return; g.fillStyle=cB; if(R()<0.5){ _f9poly(g,[[0,-w*0.8],[w*0.55,0],[0,w*0.8],[-w*0.55,0]]); g.fill(); } else { g.beginPath(); g.ellipse(0,0,w*0.75,w*0.45,0,0,6.2832); g.fill(); } },
+  v9vonal:(g,s,cA,cB,R)=>{ const w=s*0.7; g.fillStyle=cA; g.fillRect(-w,-w,2*w,2*w); if(cA===cB) return; for(let k=1;k<5;k++){ const q=w*(1-k*0.2); g.fillStyle=k%2?cB:cA; g.globalAlpha=0.5+k*0.1; g.fillRect(-q,-q,2*q,2*q); } g.globalAlpha=1; g.fillStyle='rgba(250,246,236,0.9)'; g.fillRect(-w*0.15,-w*0.15,w*0.3,w*0.3); },
+  v9checkball:(g,s,cA,cB,R)=>{ g.save(); g.beginPath(); g.arc(0,0,s,0,6.2832); g.clip(); if(cA===cB){ g.fillStyle=cA; g.fill(); g.restore(); return; } const n=8; for(let j=-n;j<n;j++) for(let i=-n;i<n;i++){ const u=i/n, v=j/n; const x=Math.sin(u*1.5708)*s, y=Math.sin(v*1.5708)*s, x2=Math.sin((i+1)/n*1.5708)*s, y2=Math.sin((j+1)/n*1.5708)*s;
+      g.fillStyle=(i+j+64)%2?cA:cB; g.fillRect(x,y,x2-x+0.5,y2-y+0.5); } const gr=g.createRadialGradient(-s*0.3,-s*0.3,0,0,0,s); gr.addColorStop(0,'rgba(255,255,255,0.25)'); gr.addColorStop(1,'rgba(0,0,0,0.3)'); g.fillStyle=gr; g.fillRect(-s,-s,2*s,2*s); g.restore(); },
+  v9tiltsq:(g,s,cA,cB,R)=>{ for(let j=-3;j<=3;j++) for(let i=-3;i<=3;i++){ const x=i*s*0.3, y=j*s*0.3, d=Math.hypot(x,y)/s; if(d>1.15) continue; g.save(); g.translate(x,y); g.rotate(d*1.2); g.fillStyle=(i+j)%2?cA:cB; const q=s*0.12*(1.2-d*0.5); g.fillRect(-q,-q,2*q,2*q); g.restore(); } },
+  v9zebra:(g,s,cA,cB,R)=>{ const n=9; for(let k=0;k<n;k++){ const y=-s+k*s*2/n; g.fillStyle=cA===cB?cA:(k%2?cA:_F9K); g.beginPath(); g.moveTo(-s*1.3,y); for(let x=-s*1.3;x<=s*1.3;x+=s*0.1){ const b=Math.exp(-(x*x)/(s*s*0.4))*s*0.25*Math.sin((k/n)*3.1416); g.lineTo(x,y-b); } for(let x=s*1.3;x>=-s*1.3;x-=s*0.1){ const b=Math.exp(-(x*x)/(s*s*0.4))*s*0.25*Math.sin(((k+0.6)/n)*3.1416); g.lineTo(x,y+s*2/n*0.6-b); } g.closePath(); g.fill(); } },
+  v9tunnel:(g,s,cA,cB,R)=>{ const n=9; for(let k=0;k<n;k++){ const q=s*(1-k/n*0.92); g.fillStyle=cA===cB?cA:(k%2?cA:cB); g.globalAlpha=cA===cB?1:0.6+0.4*k/n; g.fillRect(-q*0.75,-q,q*1.5,q*2); } g.globalAlpha=1; if(cA!==cB){ g.fillStyle='rgba(246,240,236,0.95)'; g.fillRect(-s*0.05,-s*0.08,s*0.1,s*0.16); } },
+  v9stripediamond:(g,s,cA,cB,R)=>{ g.save(); _f9poly(g,[[0,-s*1.2],[s*0.8,0],[0,s*1.2],[-s*0.8,0]]); if(cA===cB){ g.fillStyle=cA; g.fill(); g.restore(); return; } g.clip(); g.fillStyle=cB; g.fillRect(-s,-s*1.3,2*s,2.6*s); g.strokeStyle=cA; g.lineWidth=s*0.08; const a=R()<0.5?1:-1; for(let k=-14;k<14;k++){ g.beginPath(); g.moveTo(k*s*0.16,-s*1.3); g.lineTo(k*s*0.16+a*s*2,s*1.3); g.stroke(); } g.restore(); },
+  // ── Riley
+  v9zigring:(g,s,cA,cB,R)=>{ for(let r=s;r>s*0.1;r-=s*0.16){ const n=24; g.strokeStyle=cA===cB?cA:((r/s*6|0)%2?cA:cB); g.lineWidth=Math.max(1,s*0.06); g.beginPath(); for(let k=0;k<=n;k++){ const a=k/n*6.2832, q=r*(k%2?0.9:1); k?g.lineTo(Math.cos(a)*q,Math.sin(a)*q):g.moveTo(Math.cos(a)*q,Math.sin(a)*q); } g.stroke(); } },
+  v9crestband:(g,s,cA,cB,R)=>{ const n=6; g.lineCap='butt'; for(let k=0;k<n;k++){ g.strokeStyle=cA===cB?cA:(k%2?cA:cB); g.lineWidth=s*0.16; g.beginPath(); for(let x=-s*1.4;x<=s*1.4;x+=s*0.1){ const y=-s*0.6+k*s*0.24+Math.sin(x/s*2)*s*0.35; x===-s*1.4?g.moveTo(x,y):g.lineTo(x,y); } g.stroke(); } },
+  v9twist:(g,s,cA,cB,R)=>{ g.lineWidth=Math.max(1,s*0.13); g.lineCap='round'; for(let k=0;k<2;k++){ g.strokeStyle=cA===cB?cA:(k?cB:cA); g.beginPath(); for(let y=-s*1.3;y<=s*1.3;y+=s*0.08){ const x=Math.sin(y/s*3+k*3.1416)*s*0.2; y===-s*1.3?g.moveTo(x,y):g.lineTo(x,y); } g.stroke(); } },
+  v9squeeze:(g,s,cA,cB,R)=>{ const n=10; let x=-s; for(let i=0;i<n;i++){ const w=s*2/n*(0.4+1.2*Math.abs(Math.cos(i/n*3.1416))); for(let j=0;j<10;j++){ g.fillStyle=cA===cB?cA:((i+j)%2?cA:'rgba(244,238,230,1)'); g.fillRect(x,-s+j*s*0.2,w,s*0.2); } x+=w*0.92; } },
+  v9rhombs:(g,s,cA,cB,R)=>{ for(let k=0;k<5;k++){ const x=(R()-0.5)*s*1.4, y=(R()-0.5)*s*1.6, w=s*0.25, h=s*0.55; g.fillStyle=cA===cB?cA:(k%2?cA:cB); _f9poly(g,[[x,y-h],[x+w,y-h*0.5],[x,y+h],[x-w,y+h*0.5]]); g.fill(); } },
+  v9discrows:(g,s,cA,cB,R)=>{ for(let j=-3;j<=3;j++){ const sq=0.25+0.75*Math.abs(j)/3; for(let i=-3;i<=3;i++){ g.fillStyle=cA===cB?cA:(Math.abs(j)<2?cB:cA); g.beginPath(); g.ellipse(i*s*0.32,j*s*0.32,s*0.13,s*0.13*sq,0,0,6.2832); g.fill(); } } },
+  // ── af Klint
+  v9spiralband:(g,s,cA,cB,R)=>{ const N=60; g.lineCap='butt'; for(let i=0;i<N;i++){ const t0=i/N*2.4*6.2832, t1=(i+1)/N*2.4*6.2832, r=s*(0.15+0.85*i/N); g.strokeStyle=cA===cB?cA:(((i/6)|0)%3===0?cB:((i/6)|0)%3===1?cA:'rgba(240,232,214,0.95)'); g.lineWidth=s*0.16*(0.4+0.6*i/N);
+      g.beginPath(); g.arc(0,0,r,t0,t1); g.stroke(); } },
+  v9ovalpair:(g,s,cA,cB,R)=>{ g.save(); g.rotate((R()-0.5)*1.2); g.fillStyle=cA; g.beginPath(); g.ellipse(0,0,s*0.55,s*0.9,0,0,6.2832); g.fill(); if(cA!==cB){ g.fillStyle=cB; g.beginPath(); g.ellipse(s*0.05,s*0.05,s*0.28,s*0.48,0,0,6.2832); g.fill(); g.strokeStyle='rgba(60,40,50,0.6)'; g.lineWidth=Math.max(0.6,s*0.018); g.beginPath(); g.ellipse(0,0,s*0.55,s*0.9,0,0,6.2832); g.stroke(); } g.restore(); },
+  v9altar:(g,s,cA,cB,R)=>{ const n=9; for(let k=0;k<n;k++){ const y0=-s*1.1+k*s*2.2/n, y1=y0+s*2.2/n, w0=s*0.9*(k/n), w1=s*0.9*((k+1)/n); g.fillStyle=cA===cB?cA:(k%2?cA:cB); _f9poly(g,[[-w0,y0],[w0,y0],[w1,y1],[-w1,y1]]); g.fill(); } },
+  v9petalfan:(g,s,cA,cB,R)=>{ const n=9; for(let k=0;k<n;k++){ const a=-2.9+k/(n-1)*2.6; g.save(); g.rotate(a+1.5708); g.fillStyle=cA===cB?cA:(k%2?cA:cB); g.beginPath(); g.moveTo(0,0); g.quadraticCurveTo(s*0.35,-s*0.7,0,-s*1.3); g.quadraticCurveTo(-s*0.35,-s*0.7,0,0); g.fill(); if(cA!==cB){ g.strokeStyle='rgba(40,30,40,0.5)'; g.lineWidth=Math.max(0.5,s*0.012); g.stroke(); } g.restore(); } },
+  // ── Stella
+  v9nestsq:(g,s,cA,cB,R)=>{ const n=7; for(let k=0;k<n;k++){ const q=s*(1-k/n); g.fillStyle=cA===cB?cA:(k%2?cA:cB); g.fillRect(-q,-q,2*q,2*q); if(cA!==cB){ g.strokeStyle='rgba(244,238,226,0.8)'; g.lineWidth=Math.max(0.5,s*0.012); g.strokeRect(-q,-q,2*q,2*q); } } },
+  v9pinstripe:(g,s,cA,cB,R)=>{ g.fillStyle=cA===cB?cA:'rgba(22,20,24,1)'; g.fillRect(-s,-s,2*s,2*s); if(cA===cB) return; g.strokeStyle=cA; g.lineWidth=Math.max(0.5,s*0.015); for(let q=s*0.95;q>0;q-=s*0.12){ g.beginPath(); g.moveTo(-q,-s); g.lineTo(-q,-q); g.lineTo(q,-q); g.lineTo(q,-s); g.moveTo(-q,s); g.lineTo(-q,q); g.lineTo(q,q); g.lineTo(q,s); g.stroke(); } },
+  v9polycut:(g,s,cA,cB,R)=>{ const P=[]; const n=4+(R()*3|0); for(let k=0;k<n;k++){ const a=k/n*6.2832+R()*0.5, r=s*(0.6+0.5*R()); P.push([Math.cos(a)*r,Math.sin(a)*r]); } g.fillStyle=cA; _f9poly(g,P); g.fill(); if(cA===cB) return; g.strokeStyle=cB; g.lineWidth=s*0.12; g.lineJoin='miter'; g.stroke(); g.strokeStyle='rgba(244,238,226,0.85)'; g.lineWidth=Math.max(0.5,s*0.015); g.stroke(); },
+  v9ringband:(g,s,cA,cB,R)=>{ g.lineCap='butt'; for(let k=0;k<4;k++){ g.strokeStyle=cA===cB?cA:(k%2?cA:cB); g.lineWidth=s*0.12; g.beginPath(); g.arc(0,0,s*(0.55+k*0.13),0,6.2832); g.stroke(); } if(cA!==cB){ g.strokeStyle=_F9K; g.lineWidth=Math.max(0.5,s*0.012); for(let k=0;k<5;k++){ g.beginPath(); g.arc(0,0,s*(0.49+k*0.13),0,6.2832); g.stroke(); } } },
+  v9notch:(g,s,cA,cB,R)=>{ for(let k=0;k<6;k++){ const q=s*(1-k*0.15); g.fillStyle=cA===cB?cA:(k%2?cA:cB); _f9poly(g,[[-q,-q],[q*0.3,-q],[q*0.3,-q*0.3],[q,-q*0.3],[q,q],[-q,q]]); g.fill(); } },
+  v9scroll:(g,s,cA,cB,R)=>{ const P=[], Q=[]; for(let i=0;i<=40;i++){ const t=i/40*4.2, r=s*(1-t/6), w=s*0.22*(1-t/6); P.push([Math.cos(t)*(r+w),Math.sin(t)*(r+w)]); Q.unshift([Math.cos(t)*(r-w),Math.sin(t)*(r-w)]); } g.fillStyle=cA; _f9poly(g,P.concat(Q)); g.fill(); if(cA===cB) return;
+    g.save(); g.clip(); g.strokeStyle=cB; g.lineWidth=Math.max(0.6,s*0.025); for(let i=0;i<40;i++){ const t=i/40*4.2, r=s*(1-t/6); g.beginPath(); g.moveTo(Math.cos(t)*(r-s*0.15),Math.sin(t)*(r-s*0.15)); g.lineTo(Math.cos(t+0.08)*(r+s*0.15),Math.sin(t+0.08)*(r+s*0.15)); g.stroke(); } g.restore(); },
+  // ── Haring
+  v9maze:(g,s,cA,cB,R)=>{ g.strokeStyle=cA; g.lineCap='round'; g.lineJoin='round'; g.lineWidth=s*0.16; const st=s*0.4; for(let k=0;k<4;k++){ let x=((R()*5|0)-2)*st, y=((R()*5|0)-2)*st; g.beginPath(); g.moveTo(x,y); for(let j=0;j<4;j++){ if(j%2) x=((R()*5|0)-2)*st; else y=((R()*5|0)-2)*st; g.lineTo(x,y); } g.stroke(); }
+    if(cA!==cB){ g.strokeStyle=_F9K; g.lineWidth=Math.max(0.6,s*0.02); } },
+  v9glyph:(g,s,cA,cB,R)=>{ g.strokeStyle=cA===cB?cA:_F9K; g.lineCap='round'; g.lineWidth=Math.max(1,s*0.07); const k=(R()*5)|0; g.beginPath();
+    if(k===0){ g.moveTo(-s,0); for(let i=1;i<=6;i++) g.lineTo(-s+i*s/3,(i%2?-1:1)*s*0.3); } else if(k===1){ g.moveTo(-s*0.5,-s*0.5); g.lineTo(s*0.5,s*0.5); g.moveTo(s*0.5,-s*0.5); g.lineTo(-s*0.5,s*0.5); }
+    else if(k===2){ for(let t=0;t<12;t+=0.2){ const r=s*0.07*t; t?g.lineTo(Math.cos(t)*r,Math.sin(t)*r):g.moveTo(0,0); } } else if(k===3){ for(let j=0;j<3;j++){ g.moveTo(-s*0.6,-s*0.4+j*s*0.4); g.lineTo(s*0.6,-s*0.4+j*s*0.4); } }
+    else { g.moveTo(-s,0); for(let x=-s;x<=s;x+=s*0.1) g.lineTo(x,Math.sin(x/s*6)*s*0.2); } g.stroke(); },
+  v9figtile:(g,s,cA,cB,R)=>{ const w=s*0.8; g.fillStyle=cA; g.fillRect(-w,-w,2*w,2*w); if(cA===cB) return; g.strokeStyle=_F9K; g.lineWidth=s*0.06; g.strokeRect(-w,-w,2*w,2*w); g.save(); g.scale(0.5,0.5); g.fillStyle=cB; _fuSign(g,R()<0.5?'hgfig':'rdog',s,cB,cB,{_S:s*6,ground:'#fff'},R); g.restore(); },
+  // ── Mitchell
+  v9clump:(g,s,cA,cB,R)=>{ const n=22; for(let k=0;k<n;k++){ const a=R()*6.2832, r=Math.sqrt(R())*s*0.8; _f9dab(g,Math.cos(a)*r,Math.sin(a)*r,s*(0.45+0.5*R()),s*(0.09+0.07*R()),R()*6.28,cA===cB?cA:(k%4?cA:k%8?cB:_F9W),R); } },
+  v9burst:(g,s,cA,cB,R)=>{ for(let k=0;k<18;k++){ const a=R()*6.2832, r=s*(0.3+0.45*R()); _f9dab(g,Math.cos(a)*r,Math.sin(a)*r,s*(0.5+0.4*R()),s*(0.07+0.05*R()),a,cA===cB?cA:(k%5?cA:cB),R); } },
+  v9drips:(g,s,cA,cB,R)=>{ for(let k=0;k<7;k++){ const x=(R()-0.5)*s*1.6, y0=(R()-0.6)*s, L=s*(0.6+0.7*R()), col=cA===cB?cA:(k%3?cA:cB); _f9dab(g,x,y0,L,s*(0.1+0.05*R()),1.5708+(R()-0.5)*0.15,col,R); g.strokeStyle=col; g.lineWidth=Math.max(0.5,s*0.015); g.beginPath(); g.moveTo(x,y0+L*0.45); g.lineTo(x,y0+L*0.45+s*0.4*R()); g.stroke(); } },
+  v9wide:(g,s,cA,cB,R)=>{ for(let k=0;k<3;k++){ const a=R()*3.14; _f9dab(g,(R()-0.5)*s*0.6,(R()-0.5)*s*0.6,s*(1.3+0.7*R()),s*0.3,a,cA===cB?cA:(k===1?cB:cA),R); } },
+  v9strokefield:(g,s,cA,cB,R)=>{ const w=s*1.1, h=s*0.7; for(let k=0;k<22;k++){ _f9dab(g,(R()-0.5)*w*1.6,-h+R()*2*h,s*(0.8+0.6*R()),s*(0.14+0.08*R()),(R()-0.5)*0.15,cA===cB?cA:(k%4?cA:cB),R); } },
+  v9vstrokes:(g,s,cA,cB,R)=>{ for(let k=0;k<12;k++){ _f9dab(g,(R()-0.5)*s*1.8,(R()-0.5)*s*0.9,s*(0.6+0.8*R()),s*(0.1+0.05*R()),1.5708+(R()-0.5)*0.2,cA===cB?cA:(k%3?cA:cB),R); } },
+  // ── Monet
+  v9willow:(g,s,cA,cB,R)=>{ for(let k=0;k<46;k++){ const y=-s*1.3+R()*s*2.4, x=(R()-0.5)*s*0.9*(0.5+0.5*(y+s*1.3)/(s*2.6)); _f9dab(g,x,y,s*0.26,s*0.07,1.5708+(R()-0.5)*0.4,cA===cB?cA:(k%3?cA:cB),R); } },
+  v9padcluster:(g,s,cA,cB,R)=>{ for(let k=0;k<12;k++){ _f9dab(g,(R()-0.5)*s*2,(R()-0.5)*s*0.6,s*(0.3+0.2*R()),s*0.1,(R()-0.5)*0.2,cA===cB?cA:(k%3?cA:cB),R); } if(cA!==cB){ g.fillStyle='rgba(250,240,244,0.9)'; for(let k=0;k<3;k++){ g.beginPath(); g.arc((R()-0.5)*s*1.6,(R()-0.5)*s*0.4,s*0.035,0,6.2832); g.fill(); } } },
+  v9haystack:(g,s,cA,cB,R)=>{ g.fillStyle=cA; g.beginPath(); g.moveTo(-s*0.9,s*0.6); g.lineTo(-s*0.8,-s*0.1); g.quadraticCurveTo(0,-s*1.1,s*0.8,-s*0.1); g.lineTo(s*0.9,s*0.6); g.closePath(); g.fill(); if(cA===cB) return; g.save(); g.clip(); for(let k=0;k<60;k++){ g.fillStyle=k%3?cB:'rgba(240,200,140,0.6)'; g.globalAlpha=0.6; g.save(); g.translate((R()-0.5)*s*1.8,(R()-0.5)*s*1.4); g.rotate(R()*3); g.fillRect(-s*0.07,-s*0.02,s*0.14,s*0.04); g.restore(); } g.restore(); g.globalAlpha=1; },
+  v9poplar:(g,s,cA,cB,R)=>{ for(let k=0;k<22;k++){ const y=-s*1.25+R()*s*2.2; _f9dab(g,(R()-0.5)*s*0.25,y,s*0.22,s*0.08,1.5708+(R()-0.5)*0.5,cA===cB?cA:(k%3?cA:cB),R); } },
+  v9dabarch:(g,s,cA,cB,R)=>{ for(let k=0;k<34;k++){ const t=k/33*3.1416, x=-Math.cos(t)*s*1.1, y=-Math.sin(t)*s*0.55+s*0.2; _f9dab(g,x+(R()-0.5)*s*0.06,y+(R()-0.5)*s*0.06,s*0.2,s*0.08,-t+1.5708,cA===cB?cA:(k%3?cA:cB),R); } },
+  // ── Hokusai
+  v9cloudbar:(g,s,cA,cB,R)=>{ const n=4+(R()*3|0); g.fillStyle=cA; for(let k=0;k<n;k++){ const w=s*(0.6+0.8*R()), x=(R()-0.5)*s*0.6, y=-s*0.4+k*s*0.18, h=s*0.11; g.beginPath(); g.moveTo(x-w+h,y); g.lineTo(x+w-h,y); g.arc(x+w-h,y+h/2,h/2,-1.5708,1.5708); g.lineTo(x-w+h,y+h); g.arc(x-w+h,y+h/2,h/2,1.5708,4.712); g.fill(); } },
+  v9bolt:(g,s,cA,cB,R)=>{ g.strokeStyle=cA===cB?cA:'rgba(236,230,214,0.95)'; g.lineWidth=Math.max(1,s*0.05); g.lineJoin='miter'; g.beginPath(); let x=(R()-0.5)*s*0.4, y=-s*1.2; g.moveTo(x,y); for(let k=0;k<6;k++){ x+=(k%2?1:-1)*s*(0.2+0.25*R()); y+=s*0.4; g.lineTo(x,y); } g.stroke(); },
+  v9falls:(g,s,cA,cB,R)=>{ g.strokeStyle=cA; g.lineCap='round'; const go=(x,y,w,d)=>{ if(d>3||y>s*1.2) return; const y2=y+s*(0.35+0.2*R()), x2=x+(R()-0.5)*s*0.4; g.lineWidth=w; g.beginPath(); g.moveTo(x,y); g.bezierCurveTo(x,y+(y2-y)*0.5,x2,y+(y2-y)*0.5,x2,y2); g.stroke(); if(R()<0.6){ go(x2-s*0.1,y2,w*0.7,d+1); go(x2+s*0.1,y2,w*0.7,d+1); } else go(x2,y2,w*0.9,d+1); };
+    go(0,-s*1.2,s*0.22,0); if(cA!==cB){ g.strokeStyle='rgba(60,50,80,0.35)'; g.lineWidth=Math.max(0.5,s*0.01); } },
+  v9foamwave:(g,s,cA,cB,R)=>{ for(let k=0;k<5;k++){ const y=-s*0.8+k*s*0.4; g.strokeStyle=cA===cB?cA:(k%2?cA:cB); g.lineWidth=Math.max(0.8,s*0.04); g.beginPath(); for(let x=-s*1.4;x<=s*1.4;x+=s*0.08){ const yy=y+Math.sin(x/s*4+k)*s*0.08; x===-s*1.4?g.moveTo(x,yy):g.lineTo(x,yy); } g.stroke();
+      if(cA!==cB){ g.fillStyle=_F9W; for(let j=0;j<6;j++){ const x=(R()-0.5)*s*2.6; g.beginPath(); g.arc(x,y+Math.sin(x/s*4+k)*s*0.08-s*0.05,s*0.025,0,6.2832); g.fill(); } } } },
+  v9blossom:(g,s,cA,cB,R)=>{ g.strokeStyle=cA===cB?cA:'rgba(30,26,34,0.7)'; g.lineWidth=Math.max(0.5,s*(cA===cB?0.05:0.012)); g.beginPath(); g.moveTo(0,-s*1.3); g.lineTo(0,s*1.3); g.stroke(); for(let k=0;k<16;k++){ const y=-s*1.2+k*s*0.16, x=Math.sin(k*0.9)*s*0.12; g.fillStyle=k%3?cA:cB;
+      for(let p=0;p<5;p++){ const a=p/5*6.2832; g.beginPath(); g.arc(x+Math.cos(a)*s*0.06,y+Math.sin(a)*s*0.06,s*0.045,0,6.2832); g.fill(); } } },
+  v9barrel:(g,s,cA,cB,R)=>{ const n=24; g.lineWidth=s*0.18; g.strokeStyle=cA; g.beginPath(); g.arc(0,0,s,0,6.2832); g.stroke(); if(cA===cB) return; g.strokeStyle='rgba(30,26,40,0.6)'; g.lineWidth=Math.max(0.5,s*0.015); for(let k=0;k<n;k++){ const a=k/n*6.2832; g.beginPath(); g.moveTo(Math.cos(a)*s*0.91,Math.sin(a)*s*0.91); g.lineTo(Math.cos(a)*s*1.09,Math.sin(a)*s*1.09); g.stroke(); }
+    g.beginPath(); g.arc(0,0,s*0.91,0,6.2832); g.stroke(); g.beginPath(); g.arc(0,0,s*1.09,0,6.2832); g.stroke(); },
+  v9bamboo:(g,s,cA,cB,R)=>{ const w=s*0.12, H=s*1.4; g.fillStyle=cA; g.fillRect(-w,-H,2*w,2*H); if(cA===cB) return; g.fillStyle=cB; for(let y=-H+s*0.3;y<H;y+=s*(0.3+0.1*R())) g.fillRect(-w*1.15,y,w*2.3,s*0.03); g.fillStyle='rgba(255,255,255,0.15)'; g.fillRect(-w*0.6,-H,w*0.3,2*H); },
+  // ── Lichtenstein
+  v9comicpanel:(g,s,cA,cB,R)=>{ const w=s*0.7; g.fillStyle=cA; g.fillRect(-w,-w,2*w,2*w); if(cA===cB) return; g.fillStyle=cB; const k=(R()*3)|0; if(k===0){ g.beginPath(); g.arc(0,w*0.2,w*0.45,3.1416,0); g.fill(); g.fillRect(-w*0.6,w*0.3,w*1.2,w*0.1); g.fillRect(-w*0.6,w*0.48,w*1.2,w*0.1); }
+    else if(k===1){ g.beginPath(); g.moveTo(-w*0.7,w*0.4); g.quadraticCurveTo(-w*0.2,-w*0.8,w*0.6,-w*0.1); g.quadraticCurveTo(0,-w*0.2,w*0.2,w*0.4); g.closePath(); g.fill(); } else { g.beginPath(); g.ellipse(0,0,w*0.5,w*0.35,0,0,6.2832); g.fill(); }
+    g.strokeStyle=_F9K; g.lineWidth=s*0.07; g.strokeRect(-w,-w,2*w,2*w); },
+  v9hatchfacet:(g,s,cA,cB,R)=>{ const P=[[-s*0.9,s],[(R()-0.5)*s,-s*1.1],[s*0.9,s*(0.2+0.6*R())]]; g.fillStyle=cA; _f9poly(g,P); g.fill(); if(cA===cB) return; g.save(); g.clip(); g.strokeStyle=_F9K; g.lineWidth=Math.max(0.5,s*0.02); for(let k=-20;k<20;k++){ g.beginPath(); g.moveTo(k*s*0.08,-s*1.2); g.lineTo(k*s*0.08+s*0.8,s*1.2); g.stroke(); } g.restore(); g.lineWidth=s*0.04; _f9poly(g,P); g.stroke(); },
+  v9stair:(g,s,cA,cB,R)=>{ const n=7; for(let k=0;k<n;k++){ const w=s*(1.1-k*0.14), y=s*0.9-k*s*0.27; g.fillStyle=cA===cB?cA:(k%2?cA:_F9W); g.fillRect(-w/2,y-s*0.27,w,s*0.27); } },
+  v9staff:(g,s,cA,cB,R)=>{ const w=s*0.35; g.save(); g.rotate(-0.5); g.fillStyle=cA===cB?cA:_F9W; g.fillRect(-s*1.4,-w,s*2.8,2*w); if(cA!==cB){ g.strokeStyle=_F9K; g.lineWidth=Math.max(0.5,s*0.015); for(let l=0;l<5;l++){ const y=-w*0.7+l*w*0.35; g.beginPath(); g.moveTo(-s*1.4,y); g.lineTo(s*1.4,y); g.stroke(); }
+      for(let k=0;k<8;k++){ g.fillStyle=k%2?cA:cB; g.beginPath(); g.arc(-s*1.2+k*s*0.34,-w*0.7+((R()*5)|0)*w*0.35,w*0.14,0,6.2832); g.fill(); g.strokeStyle=_F9K; g.stroke(); } g.lineWidth=s*0.05; g.strokeRect(-s*1.4,-w,s*2.8,2*w); } g.restore(); },
+  v9dome:(g,s,cA,cB,R)=>{ g.fillStyle=cA; g.beginPath(); g.moveTo(-s*0.7,s*0.6); g.lineTo(-s*0.7,-s*0.1); g.arc(0,-s*0.1,s*0.7,3.1416,0); g.lineTo(s*0.7,s*0.6); g.closePath(); g.fill(); if(cA===cB) return; g.save(); g.clip(); g.fillStyle=cB; for(let y=-s;y<s;y+=s*0.1) for(let x=-s;x<s;x+=s*0.1){ g.beginPath(); g.arc(x+((y/(s*0.1))|0)%2*s*0.05,y,s*0.03*(0.4+(y+s)/(2*s)),0,6.2832); g.fill(); } g.restore(); },
+  v9pad:(g,s,cA,cB,R)=>{ const a=R()*6.28; g.fillStyle=cA; g.beginPath(); g.moveTo(0,0); g.arc(0,0,s*0.8,a+0.16,a+6.2832-0.16); g.closePath(); g.fill(); if(cA===cB) return; g.strokeStyle='rgba(20,16,20,0.5)'; g.lineWidth=Math.max(0.5,s*0.015); for(let k=1;k<7;k++){ const b=a+k*0.9; g.beginPath(); g.moveTo(0,0); g.lineTo(Math.cos(b)*s*0.7,Math.sin(b)*s*0.7); g.stroke(); } g.strokeStyle=_F9K; g.lineWidth=s*0.05; g.beginPath(); g.arc(0,0,s*0.8,a+0.16,a+6.2832-0.16); g.stroke(); },
+  // ── Klee
+  v9dotveil:(g,s,cA,cB,R)=>{ const w=s*(0.7+0.3*R()), h=s*(0.55+0.3*R()); g.fillStyle=cA; g.globalAlpha=cA===cB?1:0.7; g.fillRect(-w,-h,2*w,2*h); g.globalAlpha=1; if(cA===cB) return; g.fillStyle='rgba(246,242,236,0.7)'; for(let y=-h+s*0.06;y<h;y+=s*0.12) for(let x=-w+s*0.06;x<w;x+=s*0.12){ g.beginPath(); g.arc(x,y,s*0.018,0,6.2832); g.fill(); } },
+  v9blade:(g,s,cA,cB,R)=>{ g.fillStyle=cA; g.beginPath(); g.moveTo(-s*0.18,s*1.3); g.quadraticCurveTo(-s*0.25,-s*0.3,(R()-0.5)*s*0.3,-s*1.35); g.quadraticCurveTo(s*0.25,-s*0.3,s*0.18,s*1.3); g.closePath(); g.fill(); if(cA!==cB){ g.fillStyle='rgba(255,255,255,0.25)'; g.fillRect(-s*0.02,-s*0.8,s*0.04,s*2); } },
+  v9klsign:(g,s,cA,cB,R)=>{ g.strokeStyle=cA===cB?cA:_F9K; g.fillStyle=g.strokeStyle; g.lineWidth=Math.max(1,s*0.06); g.lineCap='round'; const k=(R()*4)|0; g.beginPath();
+    if(k===0){ g.rect(-s*0.3,-s*0.5,s*0.6,s*1.2); g.moveTo(-s*0.45,-s*0.5); g.lineTo(0,-s*0.9); g.lineTo(s*0.45,-s*0.5); for(let j=0;j<4;j++){ g.moveTo(-s*0.3,-s*0.2+j*s*0.25); g.lineTo(s*0.3,-s*0.2+j*s*0.25); } g.moveTo(0,-s*0.5); g.lineTo(0,s*0.7); }
+    else if(k===1){ g.moveTo(0,s*0.9); g.lineTo(0,-s*0.9); for(let j=0;j<4;j++){ const y=-s*0.6+j*s*0.35, w=s*(0.15+j*0.12); g.moveTo(-w,y+s*0.2); g.lineTo(0,y); g.lineTo(w,y+s*0.2); } }
+    else if(k===2){ for(let t=0;t<14;t+=0.25){ const r=s*0.06*t; t?g.lineTo(Math.cos(t)*r,Math.sin(t)*r):g.moveTo(0,0); } }
+    else { g.moveTo(0,s*0.8); g.lineTo(0,-s*0.6); g.moveTo(-s*0.35,-s*0.3); g.lineTo(s*0.35,-s*0.3); g.stroke(); g.beginPath(); g.arc(0,s*0.8,s*0.3,3.1416,0); g.fill(); return; } g.stroke(); },
+  // ── Delaunay
+  v9halfdisc:(g,s,cA,cB,R)=>{ const d=R()<0.5?1:-1; for(let k=0;k<4;k++){ const r=s*(1-k*0.22); g.fillStyle=cA===cB?cA:(k%2?cA:cB); g.beginPath(); g.moveTo(0,-r); g.arc(0,0,r,-1.5708,1.5708,d<0); g.closePath(); g.fill(); } if(cA!==cB){ g.fillStyle=_F9W; g.fillRect(-s*0.04,-s,s*0.08,2*s); } },
+  v9pianoring:(g,s,cA,cB,R)=>{ const n=24; for(let k=0;k<n;k++){ const a=k/n*6.2832; g.fillStyle=cA===cB?cA:(k%2?_F9K:_F9W); g.beginPath(); g.arc(0,0,s*0.75,a,a+6.2832/n); g.arc(0,0,s*0.4,a+6.2832/n,a,true); g.closePath(); g.fill(); }
+    g.fillStyle=cA; g.beginPath(); g.arc(0,0,s,0,3.1416,true); g.arc(0,0,s*0.75,3.1416,0); g.closePath(); g.fill(); g.fillStyle=cB; g.beginPath(); g.arc(0,0,s,0,3.1416); g.arc(0,0,s*0.75,3.1416,0,true); g.closePath(); g.fill(); g.fillStyle=cA; g.beginPath(); g.arc(0,0,s*0.25,0,6.2832); g.fill(); },
+  v9prismdisc:(g,s,cA,cB,R)=>{ const n=20; for(let k=0;k<n;k++){ const a=k/n*6.2832; g.fillStyle=cA===cB?cA:(k%3===0?cB:k%3===1?cA:'rgba(220,190,80,0.8)'); g.globalAlpha=cA===cB?1:0.55; g.beginPath(); g.moveTo(0,0); g.arc(0,0,s,a,a+6.2832/n); g.closePath(); g.fill(); } g.globalAlpha=1; },
+  v9arcring:(g,s,cA,cB,R)=>{ g.lineCap='butt'; for(let k=0;k<4;k++){ const a=R()*6.28; g.strokeStyle=cA===cB?cA:(k%2?cA:cB); g.lineWidth=s*0.16; g.beginPath(); g.arc(0,0,s*(0.95-k*0.2),a,a+2.5+R()*1.5); g.stroke(); } },
+  v9windowsq:(g,s,cA,cB,R)=>{ const w=s*0.5, h=s*0.75; g.fillStyle=cA; g.fillRect(-w,-h,2*w,2*h); if(cA===cB) return; g.fillStyle=cB; for(let j=0;j<4;j++) for(let i=0;i<3;i++) g.fillRect(-w*0.8+i*w*0.55,-h*0.8+j*h*0.42,w*0.3,h*0.22); },
+  // ── Thomas
+  v9dabcol:(g,s,cA,cB,R)=>{ const c=_fuRgb(cA), n=10; for(let k=0;k<n;k++){ const y=-s*1.25+k*s*0.27, q=[]; for(let z=0;z<8;z++) q.push(R()-0.5); g.fillStyle=cA===cB?cA:(k%4===3?cB:cA); _thDab(g,(R()-0.5)*s*0.06,y,s*0.32,s*0.2,1.5708+(R()-0.5)*0.1,q,0.16); } },
+  v9dabring:(g,s,cA,cB,R)=>{ for(let r=s;r>s*0.15;r-=s*0.2){ const n=Math.max(5,Math.round(6.2832*r/(s*0.24))); for(let k=0;k<n;k++){ const a=k/n*6.2832, q=[]; for(let z=0;z<8;z++) q.push(R()-0.5); g.fillStyle=cA===cB?cA:((k+((r/s*5)|0))%3?cA:cB); _thDab(g,Math.cos(a)*r,Math.sin(a)*r,s*0.16,s*0.1,a+1.5708,q,0.16); } } },
+  v9dabpatch:(g,s,cA,cB,R)=>{ const w=s*0.8, h=s*0.6; if(cA!==cB){ g.strokeStyle='rgba(120,100,80,0.3)'; g.lineWidth=Math.max(0.5,s*0.01); g.strokeRect(-w,-h,2*w,2*h); } for(let y=-h+s*0.12;y<h;y+=s*0.24) for(let x=-w+s*0.1;x<w;x+=s*0.18){ const q=[]; for(let z=0;z<8;z++) q.push(R()-0.5); g.fillStyle=cA===cB?cA:(R()<0.25?cB:cA); _thDab(g,x,y,s*0.18,s*0.09,1.5708,q,0.16); } },
+  v9wash:(g,s,cA,cB,R)=>{ const w=s*0.5, h=s*0.24; g.fillStyle=cA; g.globalAlpha=cA===cB?1:0.6; g.beginPath(); g.ellipse(0,0,w,h,0,0,6.2832); g.fill(); if(cA!==cB){ g.globalAlpha=0.35; g.fillStyle=cB; g.beginPath(); g.ellipse(w*0.15,h*0.1,w*0.7,h*0.7,0,0,6.2832); g.fill(); } g.globalAlpha=1; },
+};
+Object.assign(_FG_FORM, _FG_FORM9);
+const _F9WIDE=/^v9(longline|lineset|paintband|tornband|diagbar|snake|staff|crestband|pole|falls)$/;
+/*F9END*/
 // who gives which gene: the form from a parent with a form of his own (a closed one before a line); the hand from the
 // next; composition and colour shared out so that every parent gives one; Next / Vary deals again
 function _fgDeal(keys, ph, v3, G9){
@@ -25982,6 +26237,7 @@ const _FG_HAND={
 _FG_HAND.touches8={pat:true, tex:(t,W,h,s,c,c2,P,R)=>{ const N=Math.min(700,Math.round(W*W/(s*s)*42)), a0=-0.18+(R()-0.5)*0.3;   // rules 8: Monet's touches as the short loaded strokes of his own paintings (_monTouch), lying with the water — the round dabs read as commas, little fish
       for(let i=0;i<N;i++){ const k=R(), q=k<0.45?c:k<0.65?_fgMix(c,[255,255,255],0.2):k<0.82?_fgMix(c,[0,0,0],0.18):c2; _monTouch(t,R()*W,R()*W,s*(0.36+0.22*R()),s*(0.12+0.06*R()),a0+(R()-0.5)*0.5,q,R); } }};
 _FG_HAND.skeinblack8={pat:true, over:(ctx,it,s,c,c2,P,R,D)=>_FG_HAND.skein7.over(ctx,it,s,[24,20,20],c,P,R,D), after:_FG_HAND.skein7.after};   // rules 8: Pollock's black pourings (1951) — the skeins in black with the form's colour in one of them
+/*F9HAND*/ _FG_HAND.skeinwhite9={pat:true, over:(ctx,it,s,c,c2,P,R,D)=>_FG_HAND.skein7.over(ctx,it,s,[236,232,222],[150,146,150],P,R,D), after:_FG_HAND.skeinblack8.after};   // rules 9: Pollock's white and grey pours (Full Fathom Five, Galaxy, Greyed Rainbow)
 
 // ── COMPOSITION genes: where the forms stand, how large, and what is built under them ──
 const _FG_ROWED=0.6;   // how steady a piece must be (share of onsets on its typical step) for rows: the Entertainer, Für Elise, Gymnopédie, the carols in rows; Liebestraum, the Toccata, the Fantaisie, the Promenade free
@@ -26158,11 +26414,13 @@ function _fgPaint(ctx,CW,CH,chords,lim,gc,ss,mode,F,ph,noGround){
     const v3=(F.rv|0)>=3, v7=(F.rv|0)>=7, v8=(F.rv|0)>=8, V9=((F.rv|0)>=9) ? _fg9Of(F) : null, gene=(i)=>_fg9Gene(_fgGene(keys[i],v3,v7,(F.rv|0)<4,v8), V9 && V9[i]), deal=_fgDeal(keys,ph,v3,V9 ? keys.map((_,i)=>gene(i)) : null), hof=(n)=>_FG_HAND[(v8 && _FG_HAND[n+'8']) ? n+'8' : (v7 && _FG_HAND[n+'7']) ? n+'7' : n];   // rules 7: the tuned hands (see GENESIS · RULES 7)
     let form=deal.form>=0 ? gene(deal.form).form : null, hand2=null; const hand=hof(gene(deal.hand).hand)||_FG_HAND.flat, comp=gene(deal.comp).comp, PAL=((P0)=> (v7 && !bw) ? _fgPal7(P0) : v3 ? Object.assign({}, P0, {ground:_fuPig3(P0.ground), c:(c,q)=>_fuPig3(P0.c(c,q))}) : P0)(_fg9Ground(_fgColour(gene(deal.col).col,A,bw,v7,v8), V9 && V9[deal.col], A, bw));   // rules 3: pigment, not screen light · rules 7: the palette's two rules (_fgPal7)
     if(deal.x2>=0){ const g2=gene(deal.x2); if(form && g2.form){ const f={}; for(const [k,w] of Object.entries(form)) f[k]=(f[k]||0)+w/2; for(const [k,w] of Object.entries(g2.form)) f[k]=(f[k]||0)+w/2; form=f; } else hand2=hof(g2.hand)||null; }
+    /*F9MIX*/ if(V9 && form){ const oth=keys.map((_,i)=>i).filter(i=>i!==deal.form && V9[i] && V9[i].f); if(oth.length){ const o={}; for(const [q,w] of Object.entries(form)) o[q]=(o[q]||0)+w*0.72; for(const i of oth) for(const [q,w] of Object.entries(V9[i].f)) o[q]=(o[q]||0)+w*0.28/oth.length; form=o; } }   // rules 9 (his word, 19 Dec): every member's variant shows its own forms — the member dealt the form leads, the others' variants come in at a quarter
     const L=_fgLayout(comp,A,CW,CH,D,_fgRng((ss|0)^0x5f3759df),v3,v3 ? _fgFill(form, Object.assign({},F,{edge:0,alpha:1,layers:1,fs:'A',tr:null,_S:D}), v7) : 0, v7, v8), items=L.items.slice().sort((a,b)=>(a.t-b.t)||(a.k-b.k));
     if(V9 && V9[deal.comp] && V9[deal.comp].l) _fg9Lay(L, V9[deal.comp].l, CW, CH, D);   // rules 9: the composition as the comp member's variant sets it
     const big=CW*sx*CH*sy>4.2e6;   // a poster: drawn straight, not kept
     K={key, chords, A, D, form, hand, hand2, PAL, L, items, v7, v8, Fm:Object.assign({},F,{edge:0,alpha:1,layers:1,fs:'A',tr:null,_S:D}), n:0, can:null, cx:null, big, deal:{form:keys[deal.form]||'-',hand:keys[deal.hand],comp:keys[deal.comp],col:keys[deal.col],x2:deal.x2>=0 ? keys[deal.x2] : null}};
     if(v8 && (PAL.ground[0]+PAL.ground[1]+PAL.ground[2])<300){ const lively=A.hr && A.hr.pace>0.5; for(const [n8,n0] of [['glow8',lively?'glowdots8':'glow'],['veil8','veil']]){ if(K.hand===_FG_HAND[n8]) K.hand=_FG_HAND[n0]; if(K.hand2===_FG_HAND[n8]) K.hand2=_FG_HAND[n0]; } }   // rules 8: Kusama's hand has three genes (his word, 21:49–21:50: the glow of her mirror rooms and her dots both): on a night ground a slow piece keeps the glow, a lively one lights her dots in it (the mirror room); on a light ground her dots. Rothko's burning veil stays on the night too
+    /*F9VEIL*/ if(V9){ const gs=PAL.ground[0]+PAL.ground[1]+PAL.ground[2]; if(gs>=300 && gs<560) for(const q of ['hand','hand2']) if(K[q]===_FG_HAND.veil8) K[q]=_FG_HAND.flat; }   // rules 9: Rothko's multiplying glaze on a mid ground (deep, tonic) burned every field black; there the fields lie flat, their soft edge is in the form
     if(v8){ const H=A.hr||{}, two={ line:(H.energy>0.8)?'outline':'line', skein7:H.major?'skein7':'skeinblack8' };   // rules 8 (his word, 21:53): a painter with two strong ways paints ONE of them in a piece, never both at once, and the piece decides which, so that each is used — Miró's thin line of the constellations, or in a loud dense piece the heavy black of his late canvases; Pollock's coloured skeins, or in a minor piece his black pourings of 1951
       for(const q of ['hand','hand2']){ const who=q==='hand' ? deal.hand : deal.x2; if(V9 && V9[who] && V9[who].h) continue; const k=K[q] ? Object.keys(two).find(n=>_FG_HAND[n]===K[q]) : null; if(k) K[q]=_FG_HAND[two[k]]; } }
     if(!big){ _FG_KEEP.unshift(K); if(_FG_KEEP.length>3) _FG_KEEP.pop(); }
@@ -26180,7 +26438,7 @@ function _fgItem(ctx,K,it,ss,k){
   const r=_fgRng(((ss|0)*31+it.k*7919+1013)>>>0); r(); let a=r()*kinds.reduce((q,e)=>q+e[1],0), kind=kinds[0][0]; for(const [kk,w] of kinds){ a-=w; if(a<=0){ kind=kk; break; } }
   const s=Math.max(2,it.s)*(/^pc/.test(kind)?1.9:1), line=_FG_LINE.test(kind), c=PAL.c(A.pcCol(it.pc,60),r()), c2=PAL.c(A.pcCol(it.pc2,60),r());
   if(it.wire){ ctx.strokeStyle=_fgCss(PAL.ink,0.85); ctx.lineWidth=Math.max(0.8,D*0.0022); ctx.beginPath(); ctx.moveTo(it.wire[0],it.wire[1]); ctx.lineTo(it.x,it.y); ctx.stroke(); if(r()<0.5){ ctx.fillStyle=_fgCss(PAL.ink); ctx.beginPath(); ctx.arc((it.wire[0]+it.x)/2,(it.wire[1]+it.y)/2,D*0.006,0,6.2832); ctx.fill(); } }
-  const half=Math.ceil(s*(line?2.4:1.75))+8, W=half*2, Wp=Math.ceil(W*k), x0=it.x-half, y0=it.y-half;
+  const half=Math.ceil(s*((line||_F9WIDE.test(kind))?2.4:1.75))+8, W=half*2, Wp=Math.ceil(W*k), x0=it.x-half, y0=it.y-half;
   const fs=((ss|0)*131+it.k*104729+77)>>>0, draw=(g,cA,cB)=>{ g.setTransform(k,0,0,k,0,0); g.translate(half,half); if(it.flip) g.scale(-1,1); g.fillStyle=cA; g.strokeStyle=cA;
     try{ if(_FG_FORM[kind]){ g.rotate(it.rot||0); _FG_FORM[kind](g,s,cA,cB,_fgRng(fs)); } else _fuMark(g,kind,s,cA,K.Fm,_fgRng(fs),it.rot||0,cB); }catch(e){ g.beginPath(); g.arc(0,0,s,0,6.2832); g.fill(); }
     g.setTransform(1,0,0,1,0,0); g.globalAlpha=1; g.globalCompositeOperation='source-over'; };
@@ -26621,112 +26879,61 @@ const _FU0_VN = {raffel:7,picasso:6,matisse:8,pollock:7,bloom:7,kusama:6,miro:6,
 // stayed keeps October's entry (_FV), a new one has its own. No hearts, stars, eyes, stems or petals (his word: nothing infantile).
 // Rules 5–8 read the table above, as before.
 const _FV=_FU0_VAR;
+/*V9REV*/// revised 19 Dec 2026 01:28 (his word: each variant its own specifics, nothing simplified): every slot reads its own picture — its ground,
+// the forms it is made of (the rules 9 forms of _FG_FORM9 drawn by _fu0Mark), how they are laid and how dense, the colour it keeps.
+const _V9=(ground,mark,layout,size,density,x)=>Object.assign({ground,mark,layout,size,density},x||{});
 const _FU0_VAR9={
-  raffel:[_FV.raffel[0], {mark:{phiarc:.6,ring:.4},size:[.15,.4],layout:{radial:.5,scatter:.5},density:.1}, _FV.raffel[1],
-    {mark:{dot:.7,ring:.3},size:[.02,.08],layout:{radial:1},density:.5}, {mark:{ring:.5,rays:.5},size:[.2,.5],layout:{radial:1},density:.15},
-    {mark:{tri:.7,dot:.3},size:[.04,.12],layout:{grid:1},density:.5}, {mark:{dotline:.6,dot:.4},size:[.05,.2],layout:{radial:.5,grid:.5},density:.4},
-    {mark:{diamond:.6,tri:.4},size:[.05,.15],layout:{radial:.5,grid:.5},density:.4}, {mark:{phiarc:.5,spiral:.5},size:[.2,.5],layout:{radial:1},density:.1},
-    {mark:{bar:.7,beam:.3},size:[.03,.3],layout:{grid:1},density:.35,lines:0}],
-  picasso:[_FV.picasso[0], {mark:{neon:1},size:[.1,.3],edge:.5,layout:{flow:1},density:.15},
-    {ground:'#1b2a6b',mark:{facet:.6,poly:.4},size:[.06,.2],edge:0,alpha:.9,layout:{scatter:1},density:.4,outline:.5,tone:'dark'},
-    {ground:'#3a3048',mark:{diamond:1},size:[.04,.1],edge:0,alpha:1,layout:{grid:1},density:.9,outline:.5},
-    {ground:'#6b5a3a',mark:{facet:.7,hatch:.3},size:[.05,.18],edge:0,alpha:.8,layout:{grid:.6,scatter:.4},outline:.6,density:.7},
-    {ground:'#9a8a6a',mark:{panel:.6,poly:.4},size:[.08,.25],edge:0,alpha:.85,layout:{scatter:1},outline:.4,density:.4},
-    {ground:'#5a4a3a',mark:{panel:.5,poly:.5},size:[.08,.3],edge:0,alpha:.9,layout:{grid:.6,scatter:.4},outline:.6,density:.4}, _FV.picasso[5],
-    {ground:'#8a7a5a',mark:{panel:.5,stripes:.3,arc:.2},size:[.08,.3],edge:0,alpha:.85,layout:{stack:.5,scatter:.5},outline:.4,density:.35},
-    {ground:'#4a5a4a',mark:{poly:.5,dot:.3,panel:.2},size:[.06,.22],edge:0,alpha:.85,layout:{grid:.5,scatter:.5},outline:.5,density:.45}],
-  matisse:[_FV.matisse[0], {ground:'#3fbf9a',mark:{cutout:.7,panel:.3},size:[.12,.35],layout:{scatter:1},density:.12}, _FV.matisse[2],
-    {ground:'#1a1a3a',mark:{cutout:1},size:[.12,.35],layout:{scatter:1},density:.12,tone:'dark'}, _FV.matisse[4], _FV.matisse[5], _FV.matisse[6], _FV.matisse[7],
-    {ground:'#e8e2cc',mark:{cutout:.6,panel:.4},size:[.06,.2],layout:{grid:1},density:.4}, {ground:'#e8e2cc',mark:{cutout:1},size:[.08,.3],layout:{radial:1},density:.25}],
-  pollock:[_FV.pollock[0], {mark:{drip:.7,splat:.3},size:[.004,.03],layout:{flow:1},density:1,layers:3},
-    {ground:'#d9c9a8',mark:{drip:.8,splat:.2},size:[.004,.03],layout:{flow:1},density:.8,layers:2,tone:'dark'},
-    {ground:'#2a3a30',mark:{drip:.6,splat:.4},size:[.006,.04],layout:{flow:1},density:1,layers:4,tone:'dark'}, _FV.pollock[5],
-    {mark:{drip:.5,splat:.5},size:[.006,.05],layout:{flow:.6,scatter:.4},density:1,layers:4},
-    {ground:'#e8dcc0',mark:{dab:.6,drip:.4},size:[.01,.03],alpha:.8,layout:{scatter:1},density:1,layers:2,tone:'pastel'}, _FV.pollock[4],
-    {ground:'#e8e0cc',mark:{drip:.8,blob:.2},size:[.006,.05],layout:{flow:1},density:.7,layers:2,tone:'mono'}, _FV.pollock[2]],
-  bloom:[_FV.bloom[0], {mark:{cloud:.8,dot:.2},size:[.04,.1],edge:.8,alpha:.65,layout:{grid:1},density:.9},
-    {ground:'#f8f8f4',mark:{cloud:.7,disc:.3},size:[.08,.22],edge:.6,alpha:.6,layout:{scatter:1},density:.3},
-    {ground:'#f8f8f4',mark:{cloud:1},size:[.05,.15],edge:.7,alpha:.6,layout:{field:1},density:.4},
-    {mark:{cloud:.8,dot:.2},size:[.08,.25],edge:.8,alpha:.7,layout:{scatter:1},density:.6}, _FV.bloom[5],
-    {ground:'#f8f8f4',mark:{cloud:.6,rect:.4},size:[.04,.1],edge:.5,alpha:.6,layout:{grid:1},density:.6},
-    {ground:'#f8f8f4',mark:{cloud:.7,ring:.3},size:[.05,.15],edge:.6,alpha:.6,layout:{radial:1},density:.4}, _FV.bloom[4], _FV.bloom[6]],
-  kusama:[{ground:'#050408',mark:{dot:.7,sphere:.3},size:[.005,.03],layout:{scatter:1},density:.7,tone:'pure'},
-    {mark:{dot:.6,ring:.4},size:[.01,.05],layout:{radial:1},density:.8,tone:'pure'}, {ground:'#1e5a48',mark:{scallop:1},size:[.03,.06],layout:{grid:1},density:1},
-    _FV.kusama[0], _FV.kusama[3], _FV.kusama[1], {ground:'#f0c020',mark:{dot:.7,sphere:.3},size:[.01,.06],layout:{scatter:1},density:.6,tone:'pure'},
-    {ground:'#6a5aa8',mark:{dotcluster:.6,dot:.4},size:[.1,.3],layout:{scatter:1},density:.3,tone:'pure'},
-    {ground:'#1a1410',mark:{dotcluster:.5,dot:.5},size:[.05,.2],layout:{stack:1},density:.5,tone:'pure'},
-    {ground:'#e4d6c0',mark:{dotcluster:.5,dot:.5},size:[.05,.2],layout:{stack:.6,scatter:.4},density:.5,tone:'pure'}],
-  miro:[{ground:'#1b1812',mark:{miroblob:.4,dot:.3,tri:.3},size:[.02,.07],layout:{scatter:1},density:.2,outline:.2},
-    {ground:'#f5f2e8',mark:{miroblob:.5,dot:.3,arc:.2},size:[.03,.1],layout:{scatter:1},density:.2,lines:.4,outline:.5},
-    {ground:'#f5f2e8',mark:{brush:.6,dot:.4},size:[.05,.2],layout:{scatter:1},density:.12,outline:.8},
-    {ground:'#1f3a8a',mark:{dot:.7,wavyline:.3},size:[.03,.08],layout:{scatter:1},density:.15,tone:'primary'},
-    {ground:'#f0e8d0',mark:{disc:.6,miroblob:.4},size:[.06,.2],layout:{scatter:1},density:.12,tone:'primary'},
-    {ground:'#9a8a6a',mark:{miroblob:.7,dot:.3},size:[.05,.15],layout:{scatter:1},density:.3,outline:.5}, _FV.miro[4],
-    {ground:'#f8f6ee',mark:{brush:.7,splat:.3},size:[.04,.15],layout:{scatter:1},density:.2},
-    {ground:'#1b1812',mark:{dot:.5,miroblob:.3,arc:.2},size:[.02,.06],layout:{scatter:1},density:.3,lines:.5},
-    {ground:'#f8f6ee',mark:{splat:.6,dot:.4},size:[.02,.08],layout:{scatter:1},density:.3}],
-  mondrian:[_FV.mondrian[0], {ground:'#f3efe6',mark:{gridrect:.6,rect:.4},size:[.03,.1],layout:{diagonal:1},density:.7}, _FV.mondrian[1], _FV.mondrian[2], _FV.mondrian[3], _FV.mondrian[4],
-    {ground:'#e8e4da',mark:{gridline:.6,rect:.4},size:[.05,.15],layout:{radial:1},density:.4,tone:'pastel'}, _FV.mondrian[5],
-    {ground:'#f3efe6',mark:{gridrect:.7,gridline:.3},size:[.1,.4],layout:{grid:1},density:.3}, {ground:'#f8f8f4',mark:{rect:1},size:[.03,.06],layout:{grid:1},density:1,outline:0,lines:0}],
-  bauhaus:[_FV.bauhaus[0], {mark:{disc:.35,tri:.35,panel:.3},size:[.1,.3],layout:{scatter:1},density:.4}, _FV.bauhaus[1], _FV.bauhaus[3], _FV.bauhaus[4],
-    {mark:{nest:1},size:[.15,.4],layout:{grid:1},density:.3}, {mark:{stripes:.6,checker:.4},size:[.05,.15],layout:{grid:1},density:.6}, _FV.bauhaus[6],
-    {mark:{tri:.6,rays:.4},size:[.1,.35],layout:{radial:1},density:.3}, {mark:{facet:.6,beam:.4},size:[.08,.3],alpha:.7,layout:{scatter:1},density:.4,tone:'dark'}],
-  kandinsky:[_FV.kandinsky[0], _FV.kandinsky[1], _FV.kandinsky[3], _FV.kandinsky[2], _FV.kandinsky[6], _FV.kandinsky[5],
-    {mark:{brush:.5,disc:.3,beam:.2},size:[.04,.18],edge:.4,alpha:.8,layout:{scatter:1},density:.4},
-    {ground:'#f4f2ec',mark:{tri:.4,bar:.3,beam:.3},size:[.04,.14],layout:{scatter:1},density:.3},
-    {ground:'#e0d4b0',mark:{panel:.5,tri:.3,disc:.2},size:[.05,.16],layout:{stack:.6,scatter:.4},density:.5},
-    {ground:'#d8c8b8',mark:{arc:.4,disc:.3,tri:.3},size:[.05,.2],layout:{scatter:1},density:.3}],
-  gold:[_FV.gold[0], {mark:{target:.5,rect:.5},size:[.03,.08],layout:{grid:1},density:.8}, _FV.gold[1], _FV.gold[2],
-    {mark:{rect:.5,target:.5},size:[.04,.12],layout:{stack:1},density:.7}, {mark:{goldspiral:1},size:[.08,.3],layout:{radial:1},density:.3,lines:.5}, _FV.gold[4],
-    {ground:'#5a6a6a',mark:{dab:.7,dot:.3},size:[.01,.03],layout:{field:1},density:.9,tone:'pastel'}, {mark:{disc:.6,dot:.4},size:[.02,.06],layout:{scatter:1},density:.8},
-    {mark:{wave:.5,diamond:.5},size:[.03,.1],layout:{flow:1},density:.6}],
-  rothko:_FV.rothko.slice(0,10),
-  bulge:[{mark:{bulge:.5,disc:.5},size:[.02,.05],layout:{grid:1},density:1}, {mark:{disc:.4,diamond:.3,tile:.3},size:[.02,.05],layout:{grid:1},density:1},
-    {ground:'#1a1428',mark:{nest:1},size:[.03,.08],layout:{grid:1},density:.8}, {mark:{bulge:.7,checker:.3},size:[.02,.05],layout:{grid:1},density:1},
-    _FV.bulge[5], _FV.bulge[0], _FV.bulge[1], {ground:'#0e0e14',mark:{nest:1},size:[.05,.15],layout:{radial:1},density:.5},
-    {mark:{disc:.6,rect:.4},size:[.02,.05],layout:{grid:1},density:1}, {ground:'#16161a',mark:{diamond:.7,stripes:.3},size:[.05,.12],layout:{grid:1},density:.6}],
-  wave:[_FV.wave[0], _FV.wave[3], _FV.wave[1], _FV.wave[2], _FV.wave[4], {ground:'#f4f4ec',mark:{wavyline:1},size:[.03,.08],layout:{stack:1},density:.6},
-    {mark:{wave:.6,wavyline:.4},size:[.04,.12],layout:{flow:1},density:.5}, {ground:'#f4f4f0',mark:{checker:1},size:[.02,.05],layout:{grid:1},density:1,tone:'mono'},
-    {ground:'#f4f4ec',mark:{diamond:1},size:[.03,.08],layout:{grid:1},density:1}, {ground:'#f4f4ec',mark:{disc:1},size:[.04,.1],layout:{grid:1},density:.8,tone:'mono'}],
-  spiral:[{mark:{target:.5,goldspiral:.5},size:[.06,.25],layout:{radial:.6,scatter:.4},density:.4}, {mark:{disc:.6,ring:.4},size:[.08,.25],layout:{radial:1},density:.3,tone:'mono'},
-    {ground:'#e8d48c',mark:{disc:.4,goldspiral:.3,ring:.3},size:[.08,.3],layout:{scatter:1},density:.3,tone:'pastel'},
-    {ground:'#1a1418',mark:{tri:.4,ring:.4,rays:.2},size:[.15,.4],layout:{radial:1},density:.15}, {ground:'#f0ece0',mark:{disc:.5,ring:.5},size:[.1,.3],layout:{radial:1},density:.2},
-    {ground:'#e8d6be',mark:{goldspiral:.6,disc:.4},size:[.04,.12],layout:{radial:.6,scatter:.4},density:.3}, {ground:'#1c3a52',mark:{goldspiral:.6,ring:.4},size:[.03,.12],layout:{radial:1},density:.3,tone:'pastel'},
-    {ground:'#e8e2cc',mark:{disc:.5,goldspiral:.3,dot:.2},size:[.03,.1],layout:{scatter:1},density:.4}, {ground:'#d8c0cc',mark:{disc:.5,goldspiral:.5},size:[.1,.35],layout:{scatter:1},density:.2,tone:'pastel'},
-    {ground:'#e8dcc4',mark:{goldspiral:.5,beam:.5},size:[.08,.3],layout:{flow:1},density:.2}],
-  arcs:[{mark:{nestpoly:.7,nest:.3},size:[.1,.4],layout:{radial:.5,grid:.5},density:.3}, _FV.arcs[2], _FV.arcs[1], {ground:'#0e0c14',mark:{nest:1},size:[.2,.5],layout:{grid:1},density:.2,tone:'mono'},
-    {mark:{nest:.6,stripes:.4},size:[.15,.4],layout:{grid:1},density:.25}, _FV.arcs[4], _FV.arcs[5], _FV.arcs[3], _FV.arcs[7], {mark:{poly:.6,step:.4},size:[.1,.35],layout:{scatter:1},density:.3}],
-  pop:[{mark:{figure:.5,radiant:.5},size:[.05,.15],layout:{grid:1},density:.5}, {ground:'#1a1a1a',mark:{figure:.7,radiant:.3},size:[.06,.15],layout:{scatter:1},density:.3},
-    {mark:{figure:1},size:[.08,.2],layout:{stack:1},density:.3}, _FV.pop[5], _FV.pop[1], {ground:'#c83a6a',mark:{figure:1},size:[.2,.4],layout:{scatter:1},density:.1},
-    {ground:'#1a1a2a',mark:{tvbox:.5,figure:.5},size:[.03,.08],layout:{grid:1},density:.7}, {ground:'#2a5ac8',mark:{radiant:.6,figure:.4},size:[.06,.18],layout:{radial:1},density:.4},
-    {ground:'#f4f0e6',mark:{zigzag:.6,figure:.4},size:[.05,.15],layout:{grid:1},density:.5}, {ground:'#f0ece0',mark:{arrow:.4,radiant:.3,tvbox:.3},size:[.04,.12],layout:{scatter:1},density:.5}],
-  mitchell:[_FV.mitchell[0], _FV.mitchell[1], _FV.mitchell[2], {mark:{brush:1},size:[.04,.12],layout:{grid:.5,scatter:.5},density:.5}, _FV.mitchell[3], _FV.mitchell[4], _FV.mitchell[5],
-    {mark:{brush:.6,field:.4},size:[.08,.25],layout:{stack:1},density:.4}, {mark:{brush:1},size:[.04,.14],layout:{stack:.5,scatter:.5},density:.45}, {mark:{brush:1},size:[.04,.14],layout:{radial:1},density:.5}],
-  monet:[_FV.monet[0], {ground:'#3a5a5a',mark:{mdab:.6,disc:.4},size:[.02,.08],edge:.6,alpha:.6,layout:{field:1},density:.8},
-    {ground:'#3a4a5a',mark:{mdab:.7,field:.3},size:[.01,.08],edge:.7,alpha:.55,layout:{stack:1},density:.8,tone:'pastel'},
-    {ground:'#4a3a4a',mark:{field:.6,mdab:.4},size:[.05,.2],edge:.8,alpha:.5,layout:{stack:1},density:.7,tone:'dark'}, _FV.monet[3],
-    {ground:'#c8d8c8',mark:{bar:.7,mdab:.3},size:[.01,.05],edge:.2,alpha:.8,layout:{grid:1},density:.9,tone:'pastel'}, _FV.monet[5], _FV.monet[4],
-    {ground:'#c8a8b8',mark:{field:.5,mdab:.5},size:[.02,.1],edge:.7,alpha:.55,layout:{stack:.6,field:.4},density:.9,tone:'pastel'},
-    {ground:'#d8c8b0',mark:{mdab:.6,dot:.4},size:[.01,.06],edge:.5,alpha:.7,layout:{field:1},density:.9}],
-  hokusai:[_FV.hokusai[0], _FV.hokusai[1], {ground:'#e6e0d0',mark:{tri:.6,cloud:.4},size:[.1,.3],layout:{stack:1},density:.2}, _FV.hokusai[3],
-    {ground:'#1b3a5b',mark:{vdrip:.6,beam:.4},size:[.03,.25],layout:{grid:1},density:.4}, {ground:'#d8dee0',mark:{tri:.5,wave:.5},size:[.08,.25],layout:{stack:1},density:.25},
-    {ground:'#1e3f6e',mark:{crest:.5,arc:.5},size:[.04,.12],layout:{flow:1},density:.35}, _FV.hokusai[2],
-    {ground:'#e6e0d0',mark:{ring:.6,tri:.4},size:[.1,.3],layout:{radial:1},density:.2}, {ground:'#dfe3d2',mark:{bar:.7,beam:.3},size:[.02,.3],layout:{grid:1},density:.4}],
-  lichtenstein:[_FV.lichtenstein[0], _FV.lichtenstein[5], {ground:'#f8f8f4',mark:{poly:.6,benday:.4},size:[.08,.25],layout:{scatter:1},density:.3,outline:1},
-    {ground:'#e8e8f4',mark:{disc:.5,benday:.5},size:[.15,.35],layout:{stack:1},density:.15,outline:1}, {ground:'#f8f8f4',mark:{brush:.8,benday:.2},size:[.08,.25],layout:{flow:1},density:.3,outline:1},
-    _FV.lichtenstein[1], _FV.lichtenstein[2], {ground:'#f8f8f4',mark:{stripes:.6,wavyline:.4},size:[.04,.12],layout:{flow:1},density:.4,outline:1},
-    {ground:'#f4e8e8',mark:{rect:.6,benday:.4},size:[.05,.14],layout:{stack:1},density:.45,outline:1}, {ground:'#e8f0f4',mark:{disc:.6,benday:.4},size:[.05,.15],layout:{scatter:1},density:.35,outline:1}],
-  klee:[_FV.klee[0], {ground:'#efe6d2',mark:{tile:.5,step:.3,dot:.2},size:[.03,.1],layout:{grid:.5,scatter:.5},density:.4,tone:'pastel'}, _FV.klee[1], _FV.klee[2],
-    {ground:'#141420',mark:{dot:.5,disc:.3,rect:.2},size:[.04,.14],layout:{flow:.6,scatter:.4},density:.35,edge:0,tone:'pastel'},
-    {ground:'#d8c8a8',mark:{stripe:.6,tile:.4},size:[.05,.2],layout:{stack:1},density:.6,edge:0}, {ground:'#1a1622',mark:{rect:.4,tri:.3,disc:.3},size:[.03,.1],layout:{scatter:1},density:.5,edge:0,tone:'pastel'},
-    {ground:'#e6dcc8',mark:{rect:.6,tri:.2,gridline:.2},size:[.04,.14],layout:{grid:1},density:.6,edge:0}, _FV.klee[4], {ground:'#2a3040',mark:{tile:.6,disc:.4},size:[.04,.12],layout:{grid:.6,scatter:.4},density:.6,edge:0}],
-  delaunay:[_FV.delaunay[0], {mark:{orphic:.7,disc:.3},size:[.1,.3],layout:{flow:1},density:.3}, _FV.delaunay[1], {mark:{facet:.6,orphic:.4},size:[.06,.2],alpha:.85,layout:{grid:1},density:.5},
-    _FV.delaunay[6], _FV.delaunay[2], _FV.delaunay[3], {mark:{tri:.5,facet:.5},size:[.06,.25],layout:{stack:1},density:.4}, {mark:{orphic:.6,ring:.4},size:[.08,.25],layout:{scatter:1},density:.4},
-    {mark:{orphic:1},size:[.3,.6],layout:{radial:1},density:.08}],
-  thomas:[_FV.thomas[0], _FV.thomas[1], _FV.thomas[2], Object.assign({}, _FV.thomas[3], {ground:'#0f1a4a'}), _FV.thomas[4], _FV.thomas[5], _FV.thomas[6],
-    {mark:{dab:1},size:[.01,.025],layout:{grid:1},density:.8}, {mark:{dab:.85,disc:.15},size:[.012,.03],layout:{grid:.6,field:.4},density:.85,tone:'pastel'},
-    {mark:{dab:1},size:[.016,.04],layout:{stack:.6,scatter:.4},density:.6}]
+  raffel:[_V9('#120e18',{v9golden:.5,phiarc:.5},{radial:1},[.15,.4],.15), _V9('#0c0a12',{v9harmono:.5,phiarc:.5},{flow:1},[.15,.35],.15), _V9('#0c0a12',{v9constel:.7,dot:.3},{radial:.6,scatter:.4},[.05,.14],.3), _V9('#0e0a14',{v9wheel:.3,dot:.7},{radial:1},[.02,.06],.8), _V9('#0c0a12',{v9wheel:1},{radial:1},[.15,.35],.12),
+    _V9('#24202a',{v9trigrid:1},{grid:1},[.08,.16],.5,{tone:'mono'}), _V9('#120e18',{dotline:.5,v9constel:.5},{field:.6,scatter:.4},[.05,.15],.4), _V9('#22202a',{v9rhomb:1},{radial:.6,grid:.4},[.06,.14],.6), _V9('#0c0a12',{v9harmono:1},{radial:1},[.15,.4],.15), _V9('#0e0a14',{v9string:1},{grid:1},[.08,.2],.4)],
+  picasso:[_V9('#c8a8c8',{facet:.5,tri:.3,v9sheet:.2},{scatter:.6,radial:.4},[.06,.18],.4,{tone:'primary'}), _V9('#08080c',{v9lightline:.7,neon:.3},{flow:1},[.12,.3],.15), _V9('#5c5a90',{facet:.6,tri:.4},{stack:.6,scatter:.4},[.08,.22],.4,{tone:'mono'}), _V9('#7a5a8a',{v9harlequin:.7,diamond:.3},{grid:1},[.08,.18],.45), _V9('#8a7466',{v9facetline:.6,facet:.4},{radial:.6,stack:.4},[.06,.2],.45,{tone:'dark'}),
+    _V9('#c4b4c4',{v9sheet:.5,rect:.5},{scatter:1},[.08,.2],.35), _V9('#4a3a44',{v9notchpanel:.6,v9harlequin:.4},{grid:.6,stack:.4},[.1,.22],.35), _V9('#b85a7a',{v9stripecloth:.5,facet:.5},{stack:1},[.08,.2],.3), _V9('#c4a8c8',{v9sheet:.4,v9woodgrain:.6},{scatter:1},[.1,.24],.3), _V9('#2e4a64',{v9woodgrain:.4,benday:.6},{scatter:1},[.08,.2],.35,{halftone:.6})],
+  matisse:[_V9('#f2ede2',{leaf:.5,blob:.5},{scatter:1},[.06,.18],.35,{edge:0}), _V9('#c44a7a',{v9leafcut:.6,tile:.4},{grid:1},[.08,.16],.5,{edge:0}), _V9('#efe8dc',{v9paperstack:.6,v9leafcut:.4},{stack:1},[.08,.2],.35,{edge:0}), _V9('#2a3a8a',{cutout:.5,starburst:.5},{scatter:1},[.05,.16],.3,{edge:0}), _V9('#2a3a8a',{v9tornband:.6,v9leafcut:.4},{stack:1},[.1,.24],.35,{edge:0}),
+    _V9('#24307a',{v9arabesque:.6,disc:.4},{flow:1},[.06,.18],.4,{edge:0}), _V9('#3a5a7a',{v9frame:1},{grid:1},[.05,.12],.7,{edge:0}), _V9('#1a2458',{v9leafcut:.7,disc:.3},{scatter:.6,radial:.4},[.06,.16],.35,{edge:0}), _V9('#ece6da',{v9window:.6,v9leafcut:.4},{grid:1},[.1,.24],.35,{edge:0}), _V9('#f0ece2',{v9gerbe:1},{radial:1},[.15,.35],.15,{edge:0})],
+  pollock:[_V9('#e8c8b0',{v9muralloop:.6,cutout:.4},{flow:1},[.1,.3],.4), _V9('#f4efe2',{splat:.5,v9pour:.5},{scatter:1},[.06,.2],.55), _V9('#e2d4b8',{v9pour:1},{field:.6,flow:.4},[.1,.3],.5,{tone:'dark'}), _V9('#4a3a5a',{splat:.5,v9pour:.5},{scatter:1},[.06,.2],.6), _V9('#e2d4b8',{v9pole:.4,v9pour:.6},{flow:1},[.1,.3],.5),
+    _V9('#f0eadc',{v9pour:.7,splat:.3},{scatter:1},[.1,.3],.6), _V9('#ece6d6',{v9crescent:1},{grid:.4,scatter:.6},[.04,.1],.8,{tone:'pastel'}), _V9('#24183a',{v9pour:1},{flow:1},[.1,.3],.5), _V9('#e2d4b8',{v9pour:.6,splat:.4},{scatter:1},[.12,.32],.35,{tone:'dark'}), _V9('#1a1a1c',{splat:.5,v9pour:.5},{scatter:1},[.06,.2],.55,{tone:'mono'})],
+  bloom:[_V9('#f6f3ec',{blob:.6,v9hangdrip:.4},{scatter:1},[.06,.18],.5,{tone:'mono'}), _V9('#f6f3ec',{blob:1},{grid:.5,scatter:.5},[.05,.14],.8), _V9('#f6f3ec',{v9hangdrip:.6,blob:.4},{scatter:1},[.06,.16],.35,{tone:'mono'}), _V9('#f6f3ec',{blob:.6,v9hangdrip:.4},{field:1},[.05,.14],.45), _V9('#f6f3ec',{blob:1},{radial:1},[.08,.2],.6,{tone:'mono'}),
+    _V9('#f6f3ec',{v9hangdrip:1},{stack:1},[.06,.14],.35), _V9('#f6f3ec',{v9paintband:.5,blob:.5},{grid:1},[.08,.2],.35), _V9('#f6f3ec',{blob:1},{radial:1},[.05,.12],.5), _V9('#f6f3ec',{splat:.5,blob:.5},{scatter:1},[.04,.12],.75), _V9('#f6f3ec',{blob:.6,v9hangdrip:.4},{flow:1},[.06,.16],.5,{tone:'mono'})],
+  kusama:[_V9('#06060a',{v9bokeh:1},{field:1},[.04,.12],.6,{edge:.3}), _V9('#2030c0',{v9dotring:1},{radial:1},[.15,.35],.2), _V9('#c06a20',{dotline:.5,dot:.5},{grid:1},[.01,.03],.9), _V9('#f2eee6',{v9dotcanvas:1},{grid:1},[.08,.16],.55), _V9('#1a1430',{v9dotsphere:1},{scatter:1},[.08,.2],.45),
+    _V9('#2018d0',{dot:.6,kring:.4},{scatter:1},[.03,.1],.7), _V9('#e87410',{v9gourd:1},{scatter:1},[.12,.3],.15), _V9('#7060a0',{v9dotpetal:1},{scatter:1},[.08,.18],.4), _V9('#e2dee0',{v9tongue:1},{stack:1},[.1,.25],.3), _V9('#d8d2d8',{v9dotpetal:.5,dot:.5},{scatter:1},[.04,.12],.45)],
+  miro:[_V9('#c8c0d8',{miroblob:.6,v9constel:.4},{scatter:1},[.03,.08],.6), _V9('#f2ead8',{v9miroloop:1},{stack:1},[.1,.22],.3), _V9('#ead6d8',{v9inkstroke:.5,blob:.5},{scatter:1},[.1,.3],.35), _V9('#2a2aa0',{v9dotrow:1},{flow:1},[.1,.25],.2), _V9('#f2ece0',{disc:.6,v9longline:.4},{scatter:1},[.08,.25],.35,{tone:'primary'}),
+    _V9('#9a7c70',{miroblob:1},{scatter:1},[.08,.2],.45,{outline:1}), _V9('#efe4d4',{miroblob:1},{scatter:1},[.12,.3],.3,{tone:'primary',outline:1}), _V9('#e0dcea',{v9inkstroke:1},{flow:1},[.12,.3],.25), _V9('#14143a',{miroblob:.6,v9dotrow:.4},{scatter:1},[.06,.16],.35,{outline:1}), _V9('#ececea',{v9inksplat:1},{scatter:1},[.08,.2],.4)],
+  mondrian:[_V9('#f2efe6',{rect:.6,gridline:.4},{grid:1},[.08,.22],.5,{tone:'primary',outline:1}), _V9('#f2efe6',{v9boogie:1},{grid:1},[.06,.14],.6,{tone:'primary'}), _V9('#f2efe6',{rect:.7,gridline:.3},{grid:1},[.14,.32],.3,{tone:'primary',outline:1}), _V9('#f0ede4',{rect:.8,bar:.2},{scatter:1},[.02,.05],.55), _V9('#f2efe6',{v9tapegrid:1},{grid:1},[.15,.3],.3,{tone:'primary'}),
+    _V9('#f2efe6',{v9tapegrid:.5,v9boogie:.5},{grid:1},[.08,.2],.45,{tone:'primary'}), _V9('#d4c8b4',{gridrect:.5,rect:.5},{radial:.5,grid:.5},[.04,.1],.6,{tone:'pastel'}), _V9('#e4e0da',{v9lozenge:1},{scatter:1},[.15,.35],.15,{tone:'primary'}), _V9('#f2efe6',{rect:1},{grid:1},[.2,.4],.25,{tone:'primary',outline:1}), _V9('#d8d0c8',{tile:1},{grid:1},[.03,.06],1,{tone:'pastel'})],
+  bauhaus:[_V9('#f2eee4',{tri:.34,disc:.33,rect:.33},{scatter:1},[.05,.15],.4,{tone:'primary'}), _V9('#f2eee4',{tile:.4,disc:.3,tri:.3},{grid:1},[.05,.1],.8,{tone:'primary'}), _V9('#161616',{v9barcode:1},{stack:1},[.12,.24],.4), _V9('#ece6d8',{disc:.4,v9textbars:.6},{stack:1},[.08,.2],.3), _V9('#2a4a9a',{arch:.6,rect:.4},{grid:1},[.08,.16],.6,{tone:'primary'}),
+    _V9('#3a3040',{nest:1},{grid:1},[.12,.22],.45), _V9('#7a6a70',{v9weave:1},{grid:1},[.06,.12],.8,{tone:'pastel'}), _V9('#e8e2d6',{v9glassbar:.7,disc:.3},{flow:1},[.1,.25],.35), _V9('#e2dcd2',{orphic:.6,diamond:.4},{radial:1},[.08,.2],.4), _V9('#4a5070',{v9prism:1},{stack:.5,scatter:.5},[.1,.25],.45)],
+  kandinsky:[_V9('#efe6d6',{target:.4,v9scrawl:.3,tri:.3},{scatter:1},[.05,.16],.35), _V9('#06060a',{ring:.4,dot:.3,v9lineset:.3},{scatter:1},[.03,.12],.7), _V9('#efe6d6',{target:.3,tri:.3,v9lineset:.2,checker:.2},{scatter:.6,flow:.4},[.04,.14],.5), _V9('#0a0a14',{disc:1},{radial:1},[.06,.16],.45,{edge:.4}), _V9('#f4efe4',{v9circlein:1},{scatter:1},[.12,.3],.2),
+    _V9('#e8d8c0',{v9scrawl:.4,disc:.3,checker:.3},{scatter:1},[.06,.18],.35,{tone:'primary'}), _V9('#f2ece2',{v9blackcurve:.5,blob:.5},{flow:1},[.08,.22],.35,{edge:.4}), _V9('#f4f0e6',{v9diagbar:.4,disc:.4,tri:.2},{flow:1},[.04,.14],.5), _V9('#6a5aa0',{v9windowsq:.4,tri:.3,field:.3},{stack:1},[.08,.2],.45), _V9('#a8a49a',{v9curveband:.5,v9steps:.2,disc:.3},{scatter:1},[.08,.22],.35)],
+  gold:[_V9('#c8a050',{v9mosaicstrip:.6,target:.4},{stack:.6,scatter:.4},[.06,.2],.45,{tone:'gold'}), _V9('#1a1612',{tile:.4,target:.3,goldspiral:.3},{grid:1},[.05,.14],.6,{tone:'gold'}), _V9('#c09a48',{goldspiral:.7,target:.3},{grid:.6,flow:.4},[.06,.16],.5,{tone:'gold'}), _V9('#3a1e30',{v9coins:1},{flow:1},[.06,.16],.4,{tone:'gold'}), _V9('#5a4418',{tile:.5,target:.5},{radial:.6,stack:.4},[.03,.08],.8,{tone:'gold'}),
+    _V9('#efe2c0',{goldspiral:.8,tri:.2},{radial:1},[.06,.16],.4,{tone:'gold'}), _V9('#1e3a24',{dotcluster:.6,disc:.4},{scatter:1},[.02,.06],.9), _V9('#b8c0cc',{v9ripple:1},{stack:1},[.06,.14],.55), _V9('#162a2a',{v9leafmass:1},{radial:1},[.15,.35],.2), _V9('#183a44',{v9snake:1},{stack:1},[.12,.3],.3)],
+  rothko:[_V9('#1e4a44',{v9softfield:1},{stack:1},[.18,.36],.3,{tone:'mono'}), _V9('#3a2a6a',{v9softfield:1},{stack:1},[.2,.4],.35), _V9('#3a2a6a',{v9softfield:1},{stack:1},[.25,.45],.25,{tone:'pastel'}), _V9('#9a78b8',{v9softfield:1},{stack:1},[.25,.45],.25,{tone:'pastel'}), _V9('#5a3a7a',{v9softfield:.7,field:.3},{stack:1},[.2,.4],.35),
+    _V9('#0e4a40',{v9softfield:1},{stack:1},[.15,.3],.4,{tone:'dark'}), _V9('#4a2418',{v9portal:1},{grid:1},[.2,.4],.25,{tone:'dark'}), _V9('#9a6aa0',{v9softfield:.6,cloud:.4},{scatter:1},[.12,.28],.4), _V9('#f2ece0',{v9softfield:1},{stack:1},[.25,.45],.25), _V9('#5a3a7a',{v9softfield:1},{stack:1},[.2,.4],.3,{tone:'mono'})],
+  bulge:[_V9('#3a2a4a',{disc:.4,diamond:.3,rect:.3},{grid:1},[.02,.05],1), _V9('#1a1a1e',{v9folk:1},{grid:1},[.06,.1],1), _V9('#2a2028',{v9vonal:1},{grid:1},[.04,.08],1,{tone:'mono'}), _V9('#d8c8e0',{v9checkball:.4,checker:.6},{grid:1},[.08,.3],.5), _V9('#1a1a24',{v9tiltsq:1},{grid:1},[.06,.12],.8),
+    _V9('#3a3060',{cube:1},{grid:1},[.08,.16],.8), _V9('#e8e4ea',{v9zebra:1},{stack:1},[.15,.3],.3), _V9('#4a3a60',{v9tunnel:1},{radial:1},[.15,.35],.2), _V9('#5a3a6a',{bulge:.6,v9folk:.4},{grid:1},[.04,.1],.9), _V9('#e2dce4',{v9stripediamond:1},{grid:1},[.1,.22],.5)],
+  wave:[_V9('#1a1a4a',{wavyline:.6,v9crestband:.4},{stack:1},[.1,.3],.5), _V9('#7a74e0',{wavyline:1},{stack:1},[.1,.3],.6,{tone:'mono'}), _V9('#c8c0d0',{vstripes:1},{grid:1},[.1,.3],.5), _V9('#efe8dc',{v9zigring:1},{radial:1},[.2,.45],.15), _V9('#f0eae0',{v9crestband:1},{stack:1},[.12,.3],.45),
+    _V9('#f6f2ea',{v9crestband:1},{stack:1},[.2,.4],.25,{tone:'pastel'}), _V9('#f0ece4',{v9twist:1},{grid:1},[.1,.25],.55), _V9('#f2eee8',{v9squeeze:1},{grid:1},[.15,.35],.3,{tone:'mono'}), _V9('#3a2a8a',{v9rhombs:1},{grid:.5,flow:.5},[.08,.2],.5), _V9('#f2eee8',{v9discrows:1},{grid:1},[.12,.3],.4,{tone:'mono'})],
+  spiral:[_V9('#b88aa8',{goldspiral:.5,ring:.3,disc:.2},{radial:1},[.04,.12],.4), _V9('#e8d8cc',{v9spiralband:1},{grid:1},[.1,.22],.4), _V9('#c08078',{v9ovalpair:.6,goldspiral:.4},{scatter:1},[.06,.16],.45), _V9('#141218',{v9altar:.6,rays:.4},{stack:1},[.15,.35],.25), _V9('#141218',{v9petalfan:1},{radial:1},[.15,.35],.2),
+    _V9('#d0a8a8',{v9ovalpair:.5,dot:.5},{radial:1},[.03,.08],.6), _V9('#24305a',{goldspiral:.5,ring:.5},{radial:1},[.04,.1],.6), _V9('#eee6d0',{v9ovalpair:.4,vstripes:.6},{grid:1},[.03,.08],.6), _V9('#d8c4b4',{v9ovalpair:.5,goldspiral:.5},{scatter:1},[.1,.25],.3), _V9('#7a5a80',{v9spiralband:.6,field:.4},{flow:1},[.12,.3],.35)],
+  arcs:[_V9('#e2ded6',{nestpoly:1},{scatter:1},[.12,.3],.25), _V9('#e2ded6',{v9nestsq:1},{grid:1},[.12,.25],.35), _V9('#d4c0d8',{protractor:1},{stack:1},[.15,.35],.3), _V9('#0e0c12',{v9pinstripe:1},{grid:1},[.15,.3],.4,{tone:'dark'}), _V9('#3a2a60',{v9nestsq:1},{grid:1},[.15,.35],.3),
+    _V9('#e2ded6',{v9polycut:1},{scatter:1},[.1,.25],.3), _V9('#121016',{v9ringband:1},{stack:1},[.15,.32],.3), _V9('#e2ded6',{v9notch:1},{grid:1},[.1,.25],.4), _V9('#e2ded6',{protractor:.6,v9ringband:.4},{grid:1},[.12,.28],.35), _V9('#d4ccc0',{v9scroll:1},{scatter:1},[.1,.25],.35)],
+  pop:[_V9('#6a3a9a',{figure:.6,radiant:.4},{scatter:1},[.06,.15],.35), _V9('#1a1a1c',{figure:1},{grid:1},[.1,.22],.25), _V9('#1a5a3a',{figure:.6,stripes:.4},{stack:1},[.08,.2],.3), _V9('#f6f4ee',{figure:.5,v9glyph:.5},{scatter:1},[.04,.1],.6), _V9('#6a3a9a',{figure:.5,radiant:.5},{radial:1},[.15,.35],.15),
+    _V9('#d8407a',{figure:.7,v9maze:.3},{scatter:1},[.2,.4],.1), _V9('#121012',{v9figtile:1},{grid:1},[.04,.08],.8), _V9('#e0508a',{radiant:.5,dot:.5},{radial:.6,grid:.4},[.04,.12],.5), _V9('#2a2aa0',{v9maze:1},{grid:1},[.1,.22],.45), _V9('#1818d0',{v9glyph:.7,figure:.3},{scatter:1},[.05,.12],.6,{tone:'primary'})],
+  mitchell:[_V9('#f4f0e6',{v9clump:1},{scatter:1},[.1,.25],.5), _V9('#f4f0e6',{v9clump:1},{scatter:1},[.08,.18],.35), _V9('#ece6d8',{v9burst:1},{radial:.6,scatter:.4},[.1,.25],.35), _V9('#f4f0e6',{v9vstrokes:.5,v9clump:.5},{grid:.5,scatter:.5},[.08,.2],.45), _V9('#e8e0d0',{v9clump:1},{radial:1},[.12,.28],.35,{tone:'dark'}),
+    _V9('#f4f0e6',{v9drips:.6,v9clump:.4},{stack:1},[.08,.2],.35), _V9('#f4f0e6',{v9wide:1},{scatter:1},[.1,.25],.25,{tone:'pastel'}), _V9('#c87a8a',{v9strokefield:1},{stack:1},[.15,.35],.35), _V9('#f4f0e6',{v9vstrokes:1},{grid:1},[.06,.16],.6), _V9('#c4c0c6',{v9clump:1},{radial:1},[.1,.25],.4)],
+  monet:[_V9('#c8b4d0',{v9padcluster:.5,mdab:.5},{stack:1},[.04,.12],.7,{tone:'pastel'}), _V9('#5a4a90',{v9willow:.5,v9padcluster:.5},{scatter:1},[.1,.25],.4), _V9('#c8b0c0',{disc:.2,v9padcluster:.8},{stack:1},[.06,.16],.55), _V9('#8a6aa0',{v9padcluster:.6,poly:.4},{stack:1},[.08,.2],.45,{tone:'mono'}), _V9('#c0a8c8',{v9haystack:1},{scatter:1},[.12,.28],.25),
+    _V9('#c8b4cc',{v9poplar:1},{grid:1},[.12,.28],.35), _V9('#5a4a80',{v9dabarch:.6,v9padcluster:.4},{stack:1},[.12,.3],.35), _V9('#a890c0',{mdab:.7,v9padcluster:.3},{field:1},[.04,.12],.7), _V9('#8a5a8a',{v9poplar:.6,poly:.4},{stack:1},[.1,.24],.35), _V9('#6a5a90',{v9dabarch:1},{radial:1},[.15,.35],.3)],
+  hokusai:[_V9('#e6e0d0',{crest:.7,wave:.3},{stack:.6,flow:.4},[.08,.22],.3,{tone:'mono'}), _V9('#e6e0d0',{crest:.6,v9foamwave:.4},{flow:1},[.08,.22],.35,{tone:'mono'}), _V9('#3a4a8a',{v9cloudbar:.6,tri:.4},{stack:1},[.08,.2],.3), _V9('#4a3040',{v9bolt:.5,rain:.5},{flow:1},[.08,.22],.4,{tone:'dark'}), _V9('#4a3a7a',{v9falls:1},{stack:1},[.12,.3],.3,{tone:'mono'}),
+    _V9('#d8a8a0',{v9cloudbar:.5,wave:.5},{stack:1},[.08,.2],.35), _V9('#2a2470',{v9foamwave:1},{stack:1},[.12,.28],.4,{tone:'mono'}), _V9('#2a3070',{v9blossom:1},{grid:1},[.1,.24],.4), _V9('#d8a8a0',{v9barrel:.6,stripe:.4},{stack:1},[.12,.3],.3), _V9('#e0b0a8',{v9bamboo:1},{grid:1},[.12,.3],.45,{tone:'mono'})],
+  lichtenstein:[_V9('#3a3a8a',{starburst:.6,benday:.4},{scatter:1},[.08,.22],.35,{tone:'primary',outline:1}), _V9('#f4efe2',{v9comicpanel:1},{grid:1},[.05,.1],.4,{tone:'primary'}), _V9('#ece8e0',{v9hatchfacet:1},{scatter:1},[.1,.25],.4,{outline:1}), _V9('#e4e2dc',{benday:.5,stripes:.5},{stack:1},[.12,.25],.35,{outline:1}), _V9('#c8d0e8',{brush:1},{flow:1},[.12,.3],.3,{tone:'primary',outline:1}),
+    _V9('#f4efe2',{v9stair:.5,radiant:.5},{grid:1},[.1,.24],.4,{tone:'primary'}), _V9('#f4f2ea',{wave:.6,benday:.4},{stack:1},[.1,.25],.4), _V9('#2a2a7a',{v9staff:1},{flow:1},[.15,.35],.25), _V9('#f2d0cc',{v9dome:1},{scatter:1},[.1,.22],.3,{halftone:1}), _V9('#2050b0',{v9pad:1},{scatter:1},[.06,.14],.45,{tone:'primary'})],
+  klee:[_V9('#141016',{tile:1},{grid:1},[.04,.1],1), _V9('#efe6d2',{tile:.6,arrow:.2,disc:.2},{grid:1},[.05,.12],.8,{tone:'pastel'}), _V9('#d0ccd0',{v9dotveil:1},{scatter:1},[.08,.18],.5), _V9('#1e1814',{rect:.6,tri:.4},{grid:1},[.03,.07],.9), _V9('#0e0c14',{disc:.4,arrow:.3,v9klsign:.3},{scatter:1},[.05,.12],.4),
+    _V9('#d8d0d8',{rect:1},{stack:1},[.06,.14],.9,{tone:'pastel'}), _V9('#1a1a40',{v9blade:.6,disc:.4},{scatter:1},[.1,.25],.3), _V9('#1a1a40',{rect:.6,arch:.4},{stack:1},[.06,.14],.5), _V9('#c0b4c8',{v9klsign:1},{scatter:1},[.06,.14],.45), _V9('#4a3060',{rect:.7,disc:.3},{grid:1},[.08,.18],.7)],
+  delaunay:[_V9('#c8c4cc',{orphic:1},{radial:1},[.15,.35],.2), _V9('#1a2038',{v9halfdisc:1},{stack:1},[.1,.22],.4), _V9('#f0e8da',{orphic:1},{scatter:1},[.1,.25],.4), _V9('#5a4aa0',{facet:1},{radial:.6,scatter:.4},[.15,.35],.3), _V9('#18142a',{v9pianoring:1},{scatter:1},[.12,.25],.35),
+    _V9('#f0e8da',{orphic:.7,v9arcring:.3},{radial:1},[.06,.14],.5), _V9('#24283a',{v9prismdisc:1},{scatter:1},[.15,.35],.25), _V9('#d8a0a0',{v9windowsq:.6,poly:.4},{scatter:1},[.08,.18],.4), _V9('#1a1a30',{v9arcring:1},{flow:1},[.12,.28],.3), _V9('#2a3050',{orphic:1},{radial:1},[.3,.5],.1)],
+  thomas:[_V9('#5a2a6a',{v9dabcol:1},{grid:1},[.06,.14],.8), _V9('#f2ece0',{v9dabring:1},{radial:1},[.15,.35],.2), _V9('#f4f0e6',{dab:1},{grid:1},[.012,.03],.9), _V9('#1e1e5a',{dab:1},{field:1},[.012,.03],.9), _V9('#f4f0e6',{v9dabcol:1},{grid:1},[.06,.12],.9),
+    _V9('#f4f0e6',{v9dabring:1},{radial:1},[.2,.4],.15,{tone:'mono'}), _V9('#f4f0e6',{v9dabpatch:1},{stack:1},[.1,.2],.6,{tone:'mono'}), _V9('#f2ece0',{v9dabpatch:1},{grid:1},[.08,.16],.6), _V9('#f4f0e6',{dab:1},{stack:1},[.012,.03],.9), _V9('#f4f0e6',{v9wash:1},{grid:1},[.04,.08],.8)],
 };
+
+
 function _fu0DnaOf(k, ph, rv){ const b=_FU0_DNA[k]; const V9=((rv|0)>=9 && _FU0_VAR9[k]) || null, V=V9 || _FU0_VAR[k]; if(!b||!V||!V.length) return b; const n=V9 ? _capN(Math.min(V.length, ARTIST_VARIANT_N[k]||V.length)) : Math.min(V.length, _FU0_VN[k]||V.length); const v=V[((ph|0)%n+n)%n]; return Object.assign({}, b, v); }
 const _FU0_PRIM = [[227,36,43],[29,78,216],[242,199,0],[17,17,17],[250,250,250]];
 function _fu0Hex(h){ return [parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]; }
@@ -26735,6 +26942,7 @@ function _fu0Fuse(keys, phs0, rv){
   const ks=pr.map(p=>p[0]), phs=pr.map(p=>p[1]);
   if(!ks.length) return null;
   const ws=ks.map((k,i)=>[_fu0DnaOf(k,phs[i],rv), 1/ks.length]);
+  /*F9W*/ if((rv|0)>=9 && ws.length>1) ws[0][1]*=3;   // rules 9: the painter whose variant is on screen leads the fused hand; the others' variants join
   const T=ws.reduce((s,[,w])=>s+w,0);
   const num=(g)=>ws.reduce((s,[d,w])=>s+d[g]*w,0)/T;
   const dict=(g)=>{ const o={}; ws.forEach(([d,w])=>{ for(const k in d[g]) o[k]=(o[k]||0)+d[g][k]*w; }); const t=Object.values(o).reduce((a,b)=>a+b,0)||1; for(const k in o) o[k]/=t; return o; };
@@ -26786,6 +26994,7 @@ function _fu0Tone(rgb, F, r1){
       let best=_FU0_PRIM[0], bd=1e9; for(const p of _FU0_PRIM){ const d=(p[0]-r)**2+(p[1]-g)**2+(p[2]-b)**2; if(d<bd){bd=d;best=p;} }
       x=best[0]; y=best[1]; z=best[2]; }
     R+=x*w; G+=y*w; B+=z*w; }
+  /*F9PIG*/ if((F.rv|0)>=9){ const q=_fuPig3([R,G,B]), l=q[0]*.299+q[1]*.587+q[2]*.114; R=q[0]*.68+l*.32; G=q[1]*.68+l*.32; B=q[2]*.68+l*.32; }   // rules 9: the variant's ground is no longer black, so the song's colours are laid as pigment, not light
   return `rgb(${R|0},${G|0},${B|0})`;
 }
 // Layout grammar: ONE blended rule for every mark (x by time, y by pitch,
@@ -26815,6 +27024,7 @@ function _fu0Place(u, pitch, F, CW, CH, r1, r2, i, n){
 }
 function _fu0Mark(ctx, kind, r, col, F, R, ang, col2){
   col2 = col2 || col;
+  /*F9SYN*/ if(_FG_FORM9[kind]){ ctx.save(); ctx.rotate(ang); ctx.globalAlpha=Math.max(F._lf||0, Math.min(F.alpha/Math.sqrt(F.layers), F._la||1)); ctx.fillStyle=col; ctx.strokeStyle=col; try{ _FG_FORM9[kind](ctx, r, col, col2===col ? _fuRgbCss(_fuRgb(col).map(v=>v*0.62)) : col2, R); }catch(_){ } ctx.restore(); ctx.globalAlpha=1; return; }   // rules 9: the variant's own forms
   const soft = F.edge>0.15;
   const passes = soft ? 3 : 1;
   for(let p=passes-1;p>=0;p--){
@@ -26988,13 +27198,14 @@ function _fu0Layer(g, K, layer, i0, i1, more, grow, pos, rec){
       const note=ns[j]; const m=note.m!==undefined?note.m:(typeof note==='number'?note:60), v=note.v!==undefined?note.v:80;
       // this chord's painter — a fair round-robin, so a duo really is 50/50;
       // the painter keeps its own vocabulary and size, the hand stays fused
-      const PD=_fu0DnaOf(F.keys[(i+layer)%F.keys.length], F.phs[(i+layer)%F.keys.length], F.rv);
-      if(/^(mosaic|notes)$/.test(F.keys[(i+layer)%F.keys.length])){   // the Mosaic (17 Dec 2026)
+      /*F9RR*/ const _mi=((F.rv|0)>=9 && F.keys.length>1) ? ((((i*7+layer*3)%3)!==0) ? 0 : 1+((i+layer)%(F.keys.length-1))) : (i+layer)%F.keys.length;   // rules 9: the painter whose variant is on screen paints two marks in three, the others share the third
+      const PD=_fu0DnaOf(F.keys[_mi], F.phs[_mi], F.rv);
+      if(/^(mosaic|notes)$/.test(F.keys[_mi])){   // the Mosaic (17 Dec 2026)
         break; }   // its chords paint no mark: the Mosaic itself lies under the hand as the ground (_fuSynth5)
       let kind=_fu0Pick(PD.mark,R());
       // Kusama's flat patchwork panels read as plain squares next to another
       // hand — in a crossing they become a loose drift of polka dots.
-      const _kus = F.keys[(i+layer)%F.keys.length]==='kusama';
+      const _kus = F.keys[_mi]==='kusama';
       if(_kus && kind==='panel') kind='dotcluster';
       // Haring's hearts: only now and then — a heart on every one of his chords turned the crossing into kitsch (17 Dec 2026); the others are his radiant lines or a dot
       const _hs=(kind==='heart' && ((i*7+layer*3)%5)!==0), _k0=kind; if(_hs) kind=((i+layer)%3===1) ? 'radiant' : 'disc';   // the plan below is told the heart, so the painting's layout stays as it was
@@ -27049,7 +27260,7 @@ function _fuSynth5(ctx, CW, CH, chords, lim, gc, ss, mode, F0, noGround){
   if(!K){
     const S=Math.min(CW,CH), n=chords.length;
     // the ground: black — the song's colours shine on it; Pollock first: his raw canvas
-    { const g0 = F.keys[0]==='pollock' ? [255,238,238] : [0,0,0]; F.ground=`rgb(${g0[0]},${g0[1]},${g0[2]})`; F.groundLum=g0[0]*.299+g0[1]*.587+g0[2]*.114; }
+    /*F9GR*/ if((F.rv|0)<9) { const g0 = F.keys[0]==='pollock' ? [255,238,238] : [0,0,0]; F.ground=`rgb(${g0[0]},${g0[1]},${g0[2]})`; F.groundLum=g0[0]*.299+g0[1]*.587+g0[2]*.114; }
     const allP=[]; for(let i=0;i<n;i++){ const c=chords[i], ns=(c&&(c.n||c.notes))||[]; if(ns.length){ let t=0; for(const q of ns) t+=(q.m!==undefined?q.m:(typeof q==='number'?q:60)); allP.push(t/ns.length); } } allP.sort((a,b)=>a-b);
     const pLo=allP.length?allP[Math.floor(allP.length*.05)]:40, pHi=allP.length?allP[Math.floor(allP.length*.95)]:80;
     K={key, chords, F, S, CW, CH, gc, ss, pLo, pSpan:Math.max(8,pHi-pLo),

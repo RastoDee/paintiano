@@ -339,6 +339,16 @@ Changed only where a gene was weak (audit of 55 pairs):
 - The Synthesis (rules 5 engine, `_fuSynth5`) had its own variant genes from October (`_FU0_VAR`, six to eight a painter, in the
   old order, with hearts, stars, eyes, stems). Under rules 9 it reads `_FU0_VAR9`: ten a painter, slot for slot with today's pictures;
   a picture that stayed keeps its October entry. Rules 5–8 unchanged (38 of 38 Synthesis checks pixel-identical under rules 8).
+- REVISION (19 Dec 01:28, his word: "každý variant má svoje špecifiká… nezjednodušuj"; the first version gave Haring one figure and
+  Hokusai one wave in every variant). Every slot, Listens too, now has the concrete elements of its own picture: about 120 new
+  forms `v9*` (`_FG_FORM9`, drawn in the Genesis and, through `_fu0Mark`, in the Synthesis), each variant its ground, hand, colour
+  (mono, primary, gold, grey, pastel, dark) and layout. Brush forms are `_thnDab` strokes, never ellipses. Thrown out on review:
+  fog towers (chimneys), reeds (hair), a star-shaped rhomb, a pacman pad, lips, flowers, star-shaped ink splats (now soft blots).
+- Genesis rules 9: the member dealt the form leads (72 %), the other members' variant forms come in at 28 % (`/*F9MIX*/`).
+  Rothko's multiplying glaze burned black on a mid ground: there his fields lie flat (`/*F9VEIL*/`).
+- Synthesis rules 9: the ground is the variant's own (80 % the first member's), no longer always black (`/*F9GR*/`); the song's
+  colours are laid as pigment (`/*F9PIG*/`); the painter on screen paints two marks in three, the others share the third (`/*F9RR*/`).
+  Weak still: Monet, Mitchell and Klee Synthesis rows look alike (the engine's dense hand); to look at in the Synthesis audit.
 - How the Synthesis is made (for the audit): every member is cut to a dozen genes (marks, size, layout, edge, alpha, density, tone)
   of his variant; they are crossed with equal weight into ONE hand that paints the whole song on black in the song's own colours,
   each chord's mark taken in turn from a member's vocabulary. The Collage cuts the members' real paintings; the Genesis deals each
