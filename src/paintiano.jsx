@@ -26133,6 +26133,12 @@ const _FG_FORM9={
   v9gerbe:(g,s,cA,cB,R)=>{ const n=11+(R()*4|0); for(let k=0;k<n;k++){ const a=-3.0+k/(n-1)*2.9+(R()-0.5)*0.12, L=s*(0.7+0.45*R()); g.save(); g.translate(0,s*0.5); g.rotate(a+1.5708); g.translate(0,-L*0.55); g.fillStyle=cA===cB?cA:(k%3?cA:cB);
       g.beginPath(); g.moveTo(0,L*0.5); g.bezierCurveTo(-s*0.22,L*0.1,-s*0.16,-L*0.35,0,-L*0.5); g.bezierCurveTo(s*0.2,-L*0.3,s*0.14,L*0.1,0,L*0.5); g.fill(); g.restore(); } },
   // ── Pollock
+  // thrown paint (rules 9; the owner, 19 Dec 2026: "poured, full colour — not flat regular discs"): a pool stretched in the direction of the throw, tongues that run out of it and end in a drop, and droplets flying ahead, smaller the farther they land
+  v9splash:(g,s,cA,cB,R)=>{ g.save(); g.rotate(R()*6.2832); g.fillStyle=cA; g.strokeStyle=cA; g.lineCap='round'; const n=16, P=[]; for(let i=0;i<n;i++){ const t=i/n*6.2832, r=s*(0.4+0.22*R()); P.push([Math.cos(t)*r*1.5,Math.sin(t)*r*0.5]); }
+    g.beginPath(); for(let i=0;i<=n;i++){ const a=P[i%n], b=P[(i+1)%n], mx=(a[0]+b[0])/2, my=(a[1]+b[1])/2; if(!i) g.moveTo(mx,my); else g.quadraticCurveTo(a[0],a[1],mx,my); } g.fill();
+    const m=3+(R()*3|0); for(let j=0;j<m;j++){ const t=(R()-0.5)*1.1, L=s*(0.9+1.7*R()), w=s*(0.05+0.09*R()), x0=Math.cos(t)*s*0.5, y0=Math.sin(t)*s*0.22, x1=Math.cos(t)*L, y1=Math.sin(t)*L+(R()-0.5)*s*0.3; g.lineWidth=w; g.beginPath(); g.moveTo(x0,y0); g.quadraticCurveTo((x0+x1)/2,(y0+y1)/2+(R()-0.5)*s*0.4,x1,y1); g.stroke(); g.beginPath(); g.arc(x1,y1,w*(0.8+R()*0.8),0,6.2832); g.fill(); }
+    const d=8+(R()*8|0); for(let j=0;j<d;j++){ const t=(R()-0.5)*1.6, L=s*(0.7+2.3*R()*R()); g.beginPath(); g.arc(Math.cos(t)*L,Math.sin(t)*L,Math.max(0.5,s*(0.02+0.07*R())*Math.max(0.3,1.2-L/(s*3))),0,6.2832); g.fill(); }
+    g.restore(); },
   v9pour:(g,s,cA,cB,R)=>{ const P=[]; let x=-s*1.1,y=(R()-0.5)*s, a=(R()-0.5)*0.8; for(let i=0;i<40;i++){ a+=(R()-0.5)*1.1; if(R()<0.08) a+=3; x+=Math.cos(a)*s*0.08+s*0.03; y+=Math.sin(a)*s*0.08; y=Math.max(-s,Math.min(s,y)); P.push([x,y]); }
     g.strokeStyle=cA; g.lineCap='round'; g.lineJoin='round'; for(let i=1;i<P.length;i++){ g.lineWidth=Math.max(1,s*(0.03+0.06*Math.abs(Math.sin(i*0.37+x)))); g.beginPath(); g.moveTo(P[i-1][0],P[i-1][1]); g.lineTo(P[i][0],P[i][1]); g.stroke(); }
     g.fillStyle=cA; for(let k=0;k<3;k++){ const p=P[(R()*P.length)|0]; g.beginPath(); g.arc(p[0],p[1],s*(0.05+0.06*R()),0,6.2832); g.fill(); } },
@@ -27479,7 +27485,8 @@ function _S9L(L, u, v, t, R, asp){
   P18('picasso.2.matisse','pic2','M',1.26,'PA','PB',{k:'f',u:0,cs:4},[4,5]); P18('pop.5.hokusai','har2','H',0.76,'HA','HB',{k:'m',u:0,cs:6},[4,1]);
 }
 const _FS9_SCALE4={ lichtenstein:{sj:7,sjf:2.4}, matisse:{sc:1.35}, picasso:{sj:6,sjf:1.8} };
-const _fs9Cell=(F)=>{ if((F.rv|0)<9 || !F.keys || F.keys.length<2) return null; const c=_FS9_CELL[F.keys[0]+'.'+(F.phs[0]|0)+'.'+F.keys[1]]; if(c && c.alt && c.alt[globalThis.__S9ALT]) return c.alt[globalThis.__S9ALT];   // a pilot of step 18: proposal a / b, or k = its picture of step 17
+const _fs9Cell=(F)=>{ if((F.rv|0)<9 || !F.keys || F.keys.length<2) return null; if(_S9_SELF[F.keys[0]] && F.keys.every(k=>k===F.keys[0])) return F._self9||(F._self9={scn:[_S9_SELF[F.keys[0]],{phs:F.phs}], dens:0.0005, pz:1, nog:1});   // a painter with himself
+const c=_FS9_CELL[F.keys[0]+'.'+(F.phs[0]|0)+'.'+F.keys[1]]; if(c && c.alt && c.alt[globalThis.__S9ALT]) return c.alt[globalThis.__S9ALT];   // a pilot of step 18: proposal a / b, or k = its picture of step 17
 if(c && c.k10 && (globalThis.__S9ALT==='0' || (c.prot && globalThis.__S9ALT!=='e'))) return c.k10; return (c && c.law2 && globalThis.__S9ALT==='b') ? Object.assign({}, c, {law:c.law2}) : c; };
 const _FS9_GROUND={ 'arcs.3':'#6a6672' };   // Stella's Black Paintings variant read as a black square in a fusion: a charcoal ground, the stripes still lighter
 const _FS9_FIELD=new Set(['v9softfield','field']);
@@ -27577,7 +27584,7 @@ function _fu0Place(u, pitch, F, CW, CH, r1, r2, i, n){
   return [x*CW, y*CH];
 }
 function _fu0Mark(ctx, kind, r, col, F, R, ang, col2){
-  col2 = col2 || col;
+  col2 = col2 || col; if((F.rv|0)>=9 && kind==='splat') kind='v9splash';   // rules 9: thrown paint, not seven discs
   /*F9SYN*/ if(_FG_FORM9[kind]){ ctx.save(); ctx.rotate(ang); ctx.globalAlpha=Math.max((F.rv|0)>=9 ? (F.edge>0.15 ? _FS9[6] : _FS9[1]) : 0, F._lf||0, Math.min(F.alpha/Math.sqrt(F.layers), F._la||1)); ctx.fillStyle=col; ctx.strokeStyle=col; const _k0=(F.rv|0)>=9 ? F.keys[0] : '';
     if(_k0==='pollock' && kind==='v9pour'){ const q=R(); ctx.globalAlpha*=0.55+0.45*q; if(ctx.scale) ctx.scale(0.6+0.9*q, 0.6+0.9*q); }   // sixth pass: Pollock's skeins vary in weight and length (the review: one intensity)
     const _rth=(_k0==='rothko' && _FS9_FIELD.has(kind)) ? ((_fs9Cell(F)||{}).rth||{}) : null;
@@ -28553,8 +28560,42 @@ const _S9_SCN={
       if(u){ segs.forEach(t=>{ t[0]=W-t[0]; t[2]=W-t[2]; }); x=W-x; }
       const ox=fx-x, oy=fy-y, lim=Math.round(segs.length*_s9cl(p*1.2)); for(let i=0;i<lim;i++){ const t=segs[i]; g.globalAlpha=0.97; g.strokeStyle=_s9css(col(i)); g.lineWidth=bw; g.lineCap='square'; g.beginPath(); g.moveTo(t[0]+ox*0.5,t[1]+oy*0.5); g.lineTo(t[2]+ox*0.5,t[3]+oy*0.5); g.stroke();
         if(gw){ g.strokeStyle=_s9css(gapc); g.lineWidth=gw; g.lineCap='butt'; g.beginPath(); g.moveTo(t[0]+ox*0.5,t[1]+oy*0.5); g.lineTo(t[2]+ox*0.5,t[3]+oy*0.5); g.stroke(); } } }
-    g.restore(); }
+    g.restore(); },
+  // ═══ a painter with himself (the inner Synthesis of the one painter; the owner, 19 Dec 2026: "the marks — Pollock must be poured, full colour, not flat regular discs") ═══
+  // Two of his ways meet and no partner covers the stamped marks, so he paints with his real hand here and the picture is built from the song.
+  // Pollock: paint poured from a moving hand — a line with momentum, thick where the hand is slow, flicked drops where it is fast. Where the bars are loud the pours crowd,
+  // quiet bars leave the canvas open, the melody carries the web up and down, at the peak the pours knot. His ways (o.phs) choose the layers: poles, black pouring, the galaxy's drops.
+  sfPol(g,W,H,s,p,R,G,o){ const S=Math.min(W,H), ph=o.phs||[1,2], has=(v)=>ph.indexOf(v)>=0, lum=G[0]*0.3+G[1]*0.59+G[2]*0.11, dark=lum<110, ink=dark ? [238,232,216] : [18,16,18], pale=dark ? [120,124,140] : [246,242,230];
+    const fx=(0.2+0.6*s.tc)*W, fy=(0.75-0.5*s.pc)*H, agit=0.35+0.9*_s9cl(s.em||0.5), blackOnly=has(8) && !has(5), cols=[_s9mix(s.col(0),[168,110,52],0.4), _s9mix(s.col(1),[40,72,128],0.4), _s9mix(s.col(2),[206,166,60],0.4), _s9mix(s.col(3),[150,40,34],0.45)];
+    const pour=(x,y,a,len,w,c,al,curl)=>{ g.strokeStyle=_s9css(c); g.fillStyle=_s9css(c); g.lineCap='round'; g.globalAlpha=al; let v=0.6, px=x, py=y; const st=S*0.011, n=Math.round(len/st);
+      for(let i=0;i<n;i++){ a+=(R()-0.5)*curl; if(R()<0.035) a+=(R()-0.5)*2.6; v=_s9cl(v+(R()-0.5)*0.45); const nx=px+Math.cos(a)*st*(0.5+v*1.2), ny=py+Math.sin(a)*st*(0.5+v*1.2); g.lineWidth=Math.max(0.6,w*(1.55-v*1.2)*(0.7+R()*0.5)); g.beginPath(); g.moveTo(px,py); g.lineTo(nx,ny); g.stroke();
+        if(v<0.22 && R()<0.3){ g.beginPath(); g.ellipse(nx,ny,w*(0.9+R()*0.9),w*(0.6+R()*0.6),R()*3,0,6.2832); g.fill(); }   // the paint pools where the hand rests
+        if(v>0.8 && R()<0.35){ const d=a+(R()-0.5)*1.4, r=S*(0.015+0.06*R()); g.beginPath(); g.arc(nx+Math.cos(d)*r,ny+Math.sin(d)*r,Math.max(0.5,w*0.42*R()),0,6.2832); g.fill(); }   // and flies off where it is fast
+        px=nx; py=ny; if(px<-S*0.08 || px>W+S*0.08 || py<-S*0.08 || py>H+S*0.08) a+=2.2; } };
+    const bars=48, lim=Math.max(1,Math.round(bars*_s9cl(p*1.04))), mel=(j)=>H*(0.82-0.64*s.ct[j]);
+    g.save();
+    // 1 the thin web, everywhere the song sounds
+    for(let j=0;j<lim;j++){ const e=s.ce[j]; if(e<0.2) continue; const x=W*(j+0.5)/bars; for(let k=0;k<Math.round(1+e*2.2);k++) pour(x+(R()-0.5)*W*0.08,mel(j)+(R()-0.5)*H*0.5,R()*6.2832,S*(0.5+1.1*e),S*0.0032,ink,0.85,agit*0.7); }
+    // 2 the colours, as long and as many as the bars are loud (not in a black pouring)
+    if(!blackOnly) for(let j=0;j<lim;j++){ const e=s.ce[j]; if(e<0.32) continue; const x=W*(j+0.5)/bars; for(let k=0;k<Math.round(e*3.4);k++) pour(x+(R()-0.5)*W*0.1,mel(j)+(R()-0.5)*H*0.4,R()*6.2832,S*(0.4+1.0*e),S*(0.008+0.012*e),cols[(j+k)%cols.length],0.92,agit); }
+    // 3 the pale paint over it, where the melody is high
+    for(let j=0;j<lim;j+=2){ if(s.ct[j]<0.5 || s.ce[j]<0.3) continue; pour(W*(j+0.5)/bars,mel(j)+(R()-0.5)*H*0.2,R()*6.2832,S*(0.5+0.7*s.ce[j]),S*0.012,pale,0.97,agit*0.8); }
+    // 4 the heavy black of the loud bars, and the knot at the peak
+    for(let j=0;j<lim;j++){ const e=s.ce[j]; if(e<0.62) continue; pour(W*(j+0.5)/bars+(R()-0.5)*W*0.05,mel(j)+(R()-0.5)*H*0.3,R()*6.2832,S*(0.35+0.6*e),S*(0.012+0.012*e)*(blackOnly ? 1.4 : 1),ink,0.97,agit*1.2); }
+    if(p>s.tc*0.9) for(let k=0;k<5;k++) pour(fx+(R()-0.5)*S*0.1,fy+(R()-0.5)*S*0.1,R()*6.2832,S*0.7,S*(0.006+0.004*k),k%2 ? ink : cols[k%cols.length],0.95,1.5);
+    // his ways: the poles stand at the loudest bars; the galaxy scatters drops along the melody
+    if(has(4)){ const idx=[...Array(bars).keys()].sort((a,b)=>s.ce[b]-s.ce[a]).slice(0,6); idx.forEach((j,k)=>{ if(j>=lim) return; const x=W*(j+0.5)/bars, tl=(s.ct[j]-0.5)*0.5; g.save(); g.translate(x,H/2); g.rotate(tl); pour(0,-H*0.52,1.5708,H*1.02,S*0.02,_s9mix(s.col(1),[20,30,80],0.7),0.96,0.08); g.restore(); }); }
+    if(has(7) || has(6)) for(let j=0;j<lim;j++){ for(let k=0;k<Math.round(3+s.ce[j]*8);k++){ g.globalAlpha=0.9; g.fillStyle=_s9css(k%4 ? pale : cols[k%cols.length]); g.beginPath(); g.arc(W*(j+R())/bars,mel(j)+(R()-0.5)*H*0.7,S*(0.002+0.006*R()*R()),0,6.2832); g.fill(); } }
+    g.restore(); },
+  // Stella with himself: two of his systems side by side on one canvas, as in his paired and shaped pictures — each built by its own way (the constructions of ste2), each listening to
+  // other places of the song; the song's quiet place says where the border between them runs and which one gets more room.
+  sfSte(g,W,H,s,p,R,G,o){ const KM=['q','q','p','v','z','n','p','n','p','n'], ALL=['q','p','v','n','z'], ph=o.phs||[1,2], ka=KM[(ph[0]|0)%10]; let kb=KM[((ph[1]===undefined ? ph[0]+3 : ph[1])|0)%10]; if(kb===ka) kb=ALL[(ALL.indexOf(ka)+1+((ph[1]|0)%3))%5];
+    const S=Math.min(W,H), ver=((ph[0]|0)+(ph[1]|0))%2===0, cut=(ver ? W : H)*(0.36+0.3*s.tq), sb=s.lm ? Object.assign({}, s, {tc:s.lm[2][0], pc:s.lm[2][1], tq:s.lm[3][0], pq:s.lm[3][1], col:(k,v)=>s.col(k+3,v)}) : s;
+    g.save(); g.beginPath(); if(ver) g.rect(0,0,cut,H); else g.rect(0,0,W,cut); g.clip(); _S9_SCN.ste2(g,W,H,s,p,R,G,{k:ka,u:(ph[0]|0)%2}); g.restore();
+    g.save(); g.beginPath(); if(ver) g.rect(cut,0,W-cut,H); else g.rect(0,cut,W,H-cut); g.clip(); _S9_SCN.ste2(g,W,H,sb,p,R,G,{k:kb,u:((ph[1]|0)+1)%2}); g.restore();
+    g.globalAlpha=1; g.strokeStyle=_s9css(G); g.lineWidth=S*0.014; g.beginPath(); if(ver){ g.moveTo(cut,0); g.lineTo(cut,H); } else { g.moveTo(0,cut); g.lineTo(W,cut); } g.stroke(); }
 };
+const _S9_SELF={pollock:'sfPol', arcs:'sfSte'};   // painters who have a scene for the Synthesis with themselves
 // the scene of this picture, if its cell names one — painted on a sheet of its own and kept until the piece has grown a step
 function _s9Scene(ctx, K, L, sx, sy, straight){
   const C=(K.C9s===undefined) ? (K.C9s=_fs9Cell(K.F)||{}) : K.C9s; const AL=globalThis.__S9ALT, SC=(AL==='a' && C.pa) || (AL==='b' && C.pb) || C.scn; if(!SC || !_S9_SCN[SC[0]]) return;   // a pilot's proposal A or B, when asked for
