@@ -25671,13 +25671,13 @@ const _ONE={
     convergence:{v:5,w:{major:1,loud:2,contrast:2,chroma:1}}, shimmer:{v:6,w:{register:2,loud:-2,pace:1,leaps:-1}}, galaxy:{v:7,w:{regular:1,major:-1,register:1,rep:1,span:1}}, black:{v:8,w:{pace:-2,poly:-1,rests:2,major:-1,dyn:1}}, grey:{v:9,w:{rise:-2,dyn:1,legato:1,loud:-1}}}},
   bloom:{on:1,ways:{listen:{v:0,w:{loud:-1,rests:1,register:1}}, cells:{v:1,w:{poly:2,legato:1,regular:1}}, balls:{v:2,w:{major:-1,rests:1,leaps:1,span:1}}, edge:{v:3,w:{rests:3,loud:-1,pace:-1}}, red:{v:4,w:{loud:3,poly:1,dyn:-1}},
     hanging:{v:5,w:{regular:2,back:1,legato:1}}, matrix:{v:6,w:{regular:2,pace:1,contrast:1,chroma:1}}, mandala:{v:7,w:{pace:-2,back:2,rep:1,loud:-1}}, thrown:{v:8,w:{pace:3,chroma:1,poly:1}}, cascade:{v:9,w:{rise:2,major:-1,span:2,dyn:1}}}},
-  miro:{ways:{listen:{v:0,w:{pace:2,poly:1,chroma:1}}, woman:{v:1,w:{leaps:2,legato:1,poly:-1}}, late:{v:2,w:{loud:2,dyn:1,major:1}}, sun:{v:4,w:{regular:2,back:1,major:1}}, peinture:{v:5,w:{legato:2,pace:-1,chroma:1}},
+  miro:{on:1,ways:{listen:{v:0,w:{pace:2,poly:1,chroma:1}}, woman:{v:1,w:{leaps:2,legato:1,poly:-1}}, late:{v:2,w:{loud:2,dyn:1,major:1}}, sun:{v:4,w:{regular:2,back:1,major:1}}, peinture:{v:5,w:{legato:2,pace:-1,chroma:1}},
     figures:{v:6,w:{poly:2,loud:1,major:1,bass:-1}}, brush:{v:7,w:{pace:-3,rests:2,loud:-1}}, burst:{v:9,w:{contrast:2,dyn:2,leaps:1,loud:1}}}},
-  mondrian:{ways:{listen:{v:0,w:{pace:2,regular:1,poly:1}}, victory:{v:1,w:{poly:2,chroma:1,major:1,pace:1}}, ryb:{v:2,w:{major:2,legato:1,contrast:-1}}, colourA:{v:3,w:{rests:1,leaps:1,major:-1}}, nyc:{v:4,w:{legato:2,span:1,regular:1}},
+  mondrian:{on:1,ways:{listen:{v:0,w:{pace:2,regular:1,poly:1}}, victory:{v:1,w:{poly:2,chroma:1,major:1,pace:1}}, ryb:{v:2,w:{major:2,legato:1,contrast:-1}}, colourA:{v:3,w:{rests:1,leaps:1,major:-1}}, nyc:{v:4,w:{legato:2,span:1,regular:1}},
     broadway:{v:5,w:{regular:3,rep:2,pace:1}}, oval:{v:6,w:{pace:-3,major:-1,loud:-1}}, lozenge:{v:7,w:{poly:-2,rests:2,register:1}}, tableau:{v:8,w:{dyn:-2,loud:-1,legato:1,major:-1}}, checker:{v:9,w:{back:3,regular:1,rep:1}}}},
-  bauhaus:{ways:{listen:{v:0,w:{contrast:1,loud:1,major:-1}}, vorkurs:{v:1,w:{regular:2,back:2,rep:1}}, fugue:{v:2,w:{poly:2,regular:1,major:-1,legato:1}}, poster:{v:3,w:{poly:-2,rests:2,loud:1}}, arches:{v:4,w:{loud:2,pace:1,major:1}},
+  bauhaus:{on:1,ways:{listen:{v:0,w:{contrast:1,loud:1,major:-1}}, vorkurs:{v:1,w:{regular:2,back:2,rep:1}}, fugue:{v:2,w:{poly:2,regular:1,major:-1,legato:1}}, poster:{v:3,w:{poly:-2,rests:2,loud:1}}, arches:{v:4,w:{loud:2,pace:1,major:1}},
     weave:{v:6,w:{pace:2,chroma:2,regular:1}}, construction:{v:7,w:{register:2,loud:-2,legato:1}}, shards:{v:9,w:{span:2,rise:1,dyn:1,leaps:1}}}},
-  kandinsky:{ways:{listen:{v:0,w:{contrast:1,major:-1,dyn:1}}, cosmic:{v:1,w:{pace:3,chroma:1}}, comp8:{v:2,w:{leaps:2,regular:1,chroma:1,major:1}}, several:{v:3,w:{pace:-1,legato:2,major:-1,register:1}}, circles:{v:4,w:{back:2,rep:1,regular:1}},
+  kandinsky:{on:1,ways:{listen:{v:0,w:{contrast:1,major:-1,dyn:1}}, cosmic:{v:1,solo:1,w:{pace:3,chroma:1}}, comp8:{v:2,w:{leaps:2,regular:1,chroma:1,major:1}}, several:{v:3,w:{pace:-1,legato:2,major:-1,register:1}}, circles:{v:4,w:{back:2,rep:1,regular:1}},
     yrb:{v:5,w:{contrast:2,poly:1,major:1,loud:1}}, improv:{v:6,w:{legato:2,loud:-2,pace:-1,rests:1}}, white:{v:7,w:{dyn:2,leaps:1,major:-1,rise:1}}, murnau:{v:8,w:{major:2,pace:-1,bass:-1,register:-1}}, curve:{v:9,w:{rise:2,span:2,loud:1}}}}
 };
 let _oneIn=false; const _ONE_READ=new WeakMap();
@@ -25686,7 +25686,7 @@ function _oneGo(k){ return !_oneIn && !_RF_SAMPLING && !_kuInFu && _oneOn(k); }
 function _oneRead(k,chords,gc,mode){
   let M=_ONE_READ.get(chords); if(!M){ M={}; _ONE_READ.set(chords,M); } if(M[k]) return M[k];
   const A=_kd2Analyze(chords,gc,mode), X=_hear(chords,A), E=_kuEar(chords,A,X); const z=f=>{ const m=_KU_MID[f]; return Math.max(-2.5,Math.min(2.5,(E[f]-m[0])/m[1])); };
-  const W=_ONE[k].ways, sc=[]; for(const n in W){ let s=0,t=0; for(const f in W[n].w){ s+=W[n].w[f]*z(f); t+=Math.abs(W[n].w[f]); } sc.push({n,v:W[n].v,fn:W[n].fn,s:t?s/t:0}); }
+  const W=_ONE[k].ways, sc=[]; for(const n in W){ let s=0,t=0; for(const f in W[n].w){ s+=W[n].w[f]*z(f); t+=Math.abs(W[n].w[f]); } sc.push({n,v:W[n].v,fn:W[n].fn,solo:W[n].solo,s:t?s/t:0}); }
   sc.sort((x,y)=>(y.s-x.s)||(x.v-y.v));
   return (M[k]={sc,kinds:_kuKinds(E),seed:_kuPieceSeed(chords),rounds:{}});
 }
@@ -25707,7 +25707,7 @@ function _onePlan(K,n){
   const b=Math.floor(n/_ONE_ROUND), S=_oneRound(K,b), i=n%_ONE_ROUND; if(S[i]) return S[i];
   // Synthesis only of two ways and seldom (until the new Synthesis is here: of three or four it turns to mud); else Collage or Genesis, the one the piece calls for more, more often.
   // The same ways in the same kind of fusion do not come twice in a round.
-  const sc=K.sc.filter(w=>w.v>=0), AG=K.kinds.filter(c=>c!=='E'), used=S._used||(S._used={});
+  const sc=K.sc.filter(w=>w.v>=0 && !w.solo), AG=K.kinds.filter(c=>c!=='E'), used=S._used||(S._used={});
   for(let j=0;j<_ONE_ROUND;j++){ if(S[j]) continue; const R=_oneRng(K.seed^Math.imul(b*_ONE_ROUND+j+7,0x85EBCA6B)); let D=null;
     if(R()<0.2){ const all=K.sc; let tt=0; for(const w of all) tt+=Math.exp(w.s*0.6); let x=R()*tt, q=0; for(;q<all.length-1;q++){ x-=Math.exp(all[q].s*0.6); if(x<=0) break; }   // a pure way may come again (he: "they may repeat"), painted anew
       S[j]={kind:'pure',v:[all[q].v],n:all[q].n,fn:all[q].fn,again:1}; continue; }
