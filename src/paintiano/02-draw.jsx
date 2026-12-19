@@ -23492,11 +23492,11 @@ const _FG_FORM9={
       g.beginPath(); g.moveTo(0,L*0.5); g.bezierCurveTo(-s*0.22,L*0.1,-s*0.16,-L*0.35,0,-L*0.5); g.bezierCurveTo(s*0.2,-L*0.3,s*0.14,L*0.1,0,L*0.5); g.fill(); g.restore(); } },
   // ── Pollock
   // thrown paint (rules 9; the owner, 19 Dec 2026: "poured, full colour — not flat regular discs"): a pool stretched in the direction of the throw, tongues that run out of it and end in a drop, and droplets flying ahead, smaller the farther they land
-  v9skein:(g,s,cA,cB,R)=>{ g.globalAlpha=1; const D=(g.canvas && Math.min(g.canvas.width,g.canvas.height)) || s*5, col=_fuRgb(cA); let a=R()*6.2832, v=0.6, px=(R()-0.5)*s, py=(R()-0.5)*s; const st=s*0.085, n=40+(R()*40|0), w=s*(0.03+0.055*R()*R()+(R()<0.25?0.04:0)), curl=0.3+R()*0.65, lim=s*(2+R()*1.2), pts=[[px,py,w]], pools=[], spat=[];   // a poured line with the body of his solo pictures: thick where the hand is slow, thin where it is fast, pools where it rests, drops where it flies
-    for(let i=0;i<n;i++){ a+=(R()-0.5)*curl; if(R()<0.04) a+=(R()-0.5)*2.6; v=Math.max(0,Math.min(1,v+(R()-0.5)*0.45)); px+=Math.cos(a)*st*(0.5+v*1.2); py+=Math.sin(a)*st*(0.5+v*1.2); pts.push([px,py,Math.max(0.6,w*(1.55-v*1.2)*(0.8+R()*0.4))]);
+  v9skein:(g,s,cA,cB,R)=>{ g.globalAlpha=1; const D=(g.canvas && Math.min(g.canvas.width,g.canvas.height)) || s*5, col=_fuRgb(cA); let a=R()*6.2832, v=0.6, px=(R()-0.5)*s, py=(R()-0.5)*s; let da=0; const st=Math.max(s*0.085,D*0.011), n=56+(R()*56|0), w=Math.max(s,D*0.1)*(0.03+0.055*R()*R()+(R()<0.25?0.04:0)), curl=0.3+R()*0.65, lim=Math.max(s,D*0.12)*(2.6+R()*1.6), pts=[[px,py,w]], pools=[], spat=[];   // a poured line with the body of his solo pictures: thick where the hand is slow, thin where it is fast, pools where it rests, drops where it flies
+    for(let i=0;i<n;i++){ da=da*0.82+(R()-0.5)*curl*0.42; if(R()<0.035) da+=(R()<0.5?-1:1)*(0.3+0.3*R()); da=Math.max(-0.34,Math.min(0.34,da)); a+=da; v=Math.max(0,Math.min(1,v+(R()-0.5)*0.45)); px+=Math.cos(a)*st*(0.5+v*1.2); py+=Math.sin(a)*st*(0.5+v*1.2); pts.push([px,py,Math.max(0.6,w*(1.55-v*1.2)*(0.8+R()*0.4))]);
       if(v<0.2 && R()<0.16) pools.push([px+(R()-0.5)*w,py+(R()-0.5)*w,w*(1.1+R()*1.5)]);
       if(v>0.78 && R()<0.4){ const d=a+(R()-0.5)*1.4, r=s*(0.1+0.5*R()); spat.push([px+Math.cos(d)*r,py+Math.sin(d)*r,Math.max(0.5,w*(0.15+0.7*R()*R()))]); }
-      if(px*px+py*py>lim*lim) a=Math.atan2(-py,-px)+(R()-0.5)*1.2; }
+      if(px*px+py*py>lim*lim){ let t=Math.atan2(-py,-px)-a; t=Math.atan2(Math.sin(t),Math.cos(t)); da+=t*0.12; } }
     _polDrawSkeinBody(g,{pts,pools,spat},col,1,D); },
   v9drop:(g,s,cA,cB,R)=>{ g.globalAlpha=1; const D=(g.canvas && Math.min(g.canvas.width,g.canvas.height)) || s*5, col=_fuRgb(cA), r0=s*(0.09+0.15*R()), dir=R()*6.2832;   // paint fallen from the stick: one fat uneven drop, its companions, and the fine spray thrown the way the hand moved
     _polBlobBody(g,0,0,r0,col,1,D,true);
