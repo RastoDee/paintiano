@@ -24847,10 +24847,10 @@ function _S9L(L, u, v, t, R, asp){
   P18('bloom.2.lichtenstein','fra2','L',1,'WA','WB',{k:'c',u:0,cs:2},[4,1]); P18('bloom.3.matisse','fra2','M',1.26,'XA','XB',{k:'d',u:1,cs:5},[3,5]);
   P18('picasso.2.matisse','pic2','M',1.26,'PA','PB',{k:'f',u:0,cs:4},[4,5]); P18('pop.5.hokusai','har2','H',0.76,'HA','HB',{k:'m',u:0,cs:6},[4,1]);
   // the guest is back in the picture (the owner: where is Matisse in it?): under Pollock's pour lie Matisse's cut papers; the marks stay as they are
-  for(const [pn,m] of [['lichtenstein','L'],['hokusai','H'],['matisse','M']]) for(const v of [1,2,3,5,6,7,8,9]){ const k='pollock.'+v+'.'+pn, a=(v*5)%6; _FS9_CELL[k]=Object.assign({}, _FS9_CELL[k]||{}, {scn:['gP',{m, k:[0,1,3,0,0,2,1,3,2,0][v], cs:v, rd:[a,(a+1+(v%4))%6]}]}); }
+  for(const [pn,m] of [['lichtenstein','L'],['hokusai','H'],['matisse','M']]) for(const v of [1,2,3,5,7,8,9]){ const k='pollock.'+v+'.'+pn, a=(v*5)%6; _FS9_CELL[k]=Object.assign({}, _FS9_CELL[k]||{}, {scn:['gP',{m, k:[0,1,3,0,0,2,1,3,2,0][v], cs:v, rd:[a,(a+1+(v%4))%6]}]}); }
 }
 const _FS9_SCALE4={ lichtenstein:{sj:7,sjf:2.4}, matisse:{sc:1.35}, picasso:{sj:6,sjf:1.8} };
-const _fs9Cell=(F)=>{ if((F.rv|0)<9 || !F.keys || F.keys.length<2) return null; if(_S9_SELF[F.keys[0]] && F.keys.every(k=>k===F.keys[0])) return F._self9||(F._self9={scn:[_S9_SELF[F.keys[0]],{phs:F.phs}], dens:0.0005, pz:1, nog:1});   // a painter with himself
+const _fs9Cell=(F)=>{ if((F.rv|0)<9 || !F.keys || F.keys.length<2) return null; if((_S9_SELF[F.keys[0]] || _S9_SELFFAM[F.keys[0]]) && F.keys.every(k=>k===F.keys[0])) return F._self9||(F._self9={scn:[_S9_SELF[F.keys[0]] || 'sfFam',{phs:F.phs, fam:F.keys[0]}], dens:0.0005, pz:1, nog:1});   // a painter with himself
 const c=_FS9_CELL[F.keys[0]+'.'+(F.phs[0]|0)+'.'+F.keys[1]]; if(c && c.alt && c.alt[globalThis.__S9ALT]) return c.alt[globalThis.__S9ALT];   // a pilot of step 18: proposal a / b, or k = its picture of step 17
 if(c && c.k10 && (globalThis.__S9ALT==='0' || (c.prot && globalThis.__S9ALT!=='e'))) return c.k10; return (c && c.law2 && globalThis.__S9ALT==='b') ? Object.assign({}, c, {law:c.law2}) : c; };
 const _FS9_GROUND={ 'arcs.3':'#6a6672' };   // Stella's Black Paintings variant read as a black square in a fusion: a charcoal ground, the stripes still lighter
@@ -25932,7 +25932,7 @@ const _S9_SCN={
   // quiet bars leave the canvas open, the melody carries the web up and down, at the peak the pours knot. His ways (o.phs) choose the layers: poles, black pouring, the galaxy's drops.
   gP(g,W,H,s,p,R,G,o){ const S=Math.min(W,H), D=S, gl=G[0]*0.3+G[1]*0.59+G[2]*0.11, em=_s9cl(s.em), ink=gl>110 ? [22,20,22] : [240,234,220], w0=S*(0.007+0.006*em), hueOf=(c)=>_mtHue(c);   // Pollock's guest in a Synthesis is never a pasted shape (that is the Collage): the guest's principle is carried out by Pollock's poured line. Matisse: the loops of the pour close into planes of flat pure colour. Hokusai: the pour runs as waves, the water under it one flat blue, the crest throws its spray. Lichtenstein: the loops fill with his dots, the line is his heavy black.
     const pick=(PAL,c,not)=>{ let b=0, bs=1e9; for(let i=0;i<PAL.length;i++){ if(not.indexOf(i)>=0) continue; const q=PAL[i], d=Math.abs(((hueOf(q)-hueOf(c))%360+540)%360-180)+(Math.abs(q[0]*0.3+q[1]*0.59+q[2]*0.11-gl)<46 ? 200 : 0); if(d<bs){ bs=d; b=i; } } return b; };
-    const body=(pts,c,k,spray)=>{ const pools=[], spat=[]; for(const q of pts){ if(q[3]<0.16 && R()<0.25) pools.push([q[0],q[1],q[2]*(1.1+R()*1.3)]); if(q[3]>0.82 && R()<0.3*(spray||1)){ const u=R()*6.2832, r=S*(0.01+0.05*R()); spat.push([q[0]+Math.cos(u)*r,q[1]+Math.sin(u)*r,Math.max(0.5,q[2]*(0.15+0.6*R()*R()))]); } } g.save(); g.globalAlpha=1; _polDrawSkeinBody(g,{pts,pools,spat},c,1,D); g.restore(); };
+    const body=(pts,c,k,spray)=>{ const pools=[], spat=[], dk=(c[0]+c[1]+c[2])<120 ? 0.4 : 1; for(const q of pts){ if(q[3]<0.16 && R()<0.25*dk) pools.push([q[0],q[1],q[2]*(1.1+R()*1.3)]); if(q[3]>0.82 && R()<0.3*(spray||1)){ const u=R()*6.2832, r=S*(0.01+0.05*R()); spat.push([q[0]+Math.cos(u)*r,q[1]+Math.sin(u)*r,Math.max(0.5,q[2]*(0.15+0.6*R()*R()))]); } } g.save(); g.globalAlpha=1; _polDrawSkeinBody(g,{pts,pools,spat},c,1,D); g.restore(); };
     const trace=(Q)=>{ g.beginPath(); for(let q=0;q<Q.length;q++){ if(q) g.lineTo(Q[q][0],Q[q][1]); else g.moveTo(Q[q][0],Q[q][1]); } g.closePath(); };
     const loop=(cx,cy,rad,turns,wm)=>{ const n=Math.round(150*turns), pts=[]; let a=R()*6.2832, da=0, x=cx+Math.cos(a+1.57)*rad*0.6, y=cy+Math.sin(a+1.57)*rad*0.6, v=0.5; const st=rad*0.085, sw=0.16+0.1*R();
       for(let q=0;q<n;q++){ da=da*0.86+(R()-0.5)*0.16+sw*0.05*Math.sin(q*0.11); let t=Math.atan2(cy-y,cx-x)-a; t=Math.atan2(Math.sin(t),Math.cos(t)); const far=Math.hypot(x-cx,y-cy)/rad; da+=t*0.05*far*far; da=Math.max(-0.3,Math.min(0.3,da)); a+=da; v=_s9cl(v+(R()-0.5)*0.4); x+=Math.cos(a)*st*(0.6+v); y+=Math.sin(a)*st*(0.6+v); pts.push([x,y,Math.max(0.8,w0*wm*(1.5-v*1.1)),v]); } return pts; };
@@ -25949,7 +25949,7 @@ const _S9_SCN={
         body(Q, q%2 ? ink : foam, k, 2.4); const cx=W*px, ci=Q[Math.min(Q.length-1,Math.round(px/1.16*N+N*0.07))]; if(ci && k>0.6){ const nd=6+Math.round(10*em); for(let e=0;e<nd;e++){ const a=-0.3-R()*1.5, r=S*(0.03+0.16*R()*R()); _polBlobBody(g,ci[0]+Math.cos(a)*r,ci[1]+Math.sin(a)*r,Math.max(0.8,w0*(0.3+1.5*R()*R())),foam,1,D,false); } } }
       return; }
     const MP=_MT_PIG, LP=[[214,40,40],[34,72,160],[246,206,40]], PAL=o.m==='L' ? LP : MP, used=[];
-    L.forEach((l,qi)=>{ const k=_s9cl((p-l[5])*(1.5+l[5])); if(k<=0) return; const pts=loop(l[0],l[1],l[2],l[3],l[4]*(o.m==='L' ? 1.5 : 1)), Q=pts.slice(0,Math.max(3,Math.round(pts.length*k))), ci=pick(PAL,s.col(qi),used.length<PAL.length-1 ? used : []); used.push(ci);
+    L.forEach((l,qi)=>{ const k=_s9cl((p-l[5])*(1.5+l[5])); if(k<=0) return; const pts=loop(l[0],l[1],l[2],l[3],l[4]*(o.m==='L' ? 1.2 : 0.9)), Q=pts.slice(0,Math.max(3,Math.round(pts.length*k))), ci=pick(PAL,s.col(qi),used.length<PAL.length-1 ? used : []); used.push(ci);
       g.save(); g.globalAlpha=1; trace(Q);
       if(o.m==='L' && qi%3!==2){ g.clip('evenodd'); g.fillStyle=_s9css(gl>150 ? [252,250,244] : [244,240,230]); g.fillRect(0,0,W,H); const pt=S*(0.02+0.012*(qi%2)), r=pt*0.3; g.fillStyle=_s9css(PAL[ci]); for(let yy=l[1]-l[2]*1.7, row=0; yy<l[1]+l[2]*1.7; yy+=pt*0.87, row++) for(let xx=l[0]-l[2]*1.7+(row%2)*pt*0.5; xx<l[0]+l[2]*1.7; xx+=pt){ g.beginPath(); g.arc(xx,yy,r*(0.9+0.2*R()),0,6.2832); g.fill(); } }
       else { g.fillStyle=_s9css(PAL[ci]); g.fill('evenodd'); }
@@ -25978,13 +25978,16 @@ const _S9_SCN={
     g.restore(); },
   // Stella with himself: two of his systems side by side on one canvas, as in his paired and shaped pictures — each built by its own way (the constructions of ste2), each listening to
   // other places of the song; the song's quiet place says where the border between them runs and which one gets more room.
+  sfFam(g,W,H,s,p,R,G,o){ const T=_S9_SELFFAM[o.fam]; if(!T) return; const ph=o.phs||[1,2], a=ph[0]|0, b=(ph[1]===undefined ? a+3 : ph[1])|0, i2=(b+2)%6===a%6 ? (b+3)%6 : (b+2)%6, sb=s.lm ? Object.assign({}, s, {tc:s.lm[a%6][0], pc:s.lm[a%6][1], tq:s.lm[i2][0], pq:s.lm[i2][1], col:(k,v)=>s.col(k+a+b,v)}) : s;   // a painter with himself: one construction from his own family of scenes; which one, the two variants say; its focus and its answer are two places of the song
+    _S9_SCN[T[0]](g,W,H,sb,p,R,G,Object.assign({k:T[1][(a+b*2)%T[1].length], u:(a+b)%2, z:1, cs:a+b}, T[2]||{})); },
   sfSte(g,W,H,s,p,R,G,o){ const KM=['q','q','p','v','z','n','p','n','p','n'], ALL=['q','p','v','n','z'], ph=o.phs||[1,2], ka=KM[(ph[0]|0)%10]; let kb=KM[((ph[1]===undefined ? ph[0]+3 : ph[1])|0)%10]; if(kb===ka) kb=ALL[(ALL.indexOf(ka)+1+((ph[1]|0)%3))%5];
     const S=Math.min(W,H), ver=((ph[0]|0)+(ph[1]|0))%2===0, cut=(ver ? W : H)*(0.36+0.3*s.tq), sb=s.lm ? Object.assign({}, s, {tc:s.lm[2][0], pc:s.lm[2][1], tq:s.lm[3][0], pq:s.lm[3][1], col:(k,v)=>s.col(k+3,v)}) : s;
     g.save(); g.beginPath(); if(ver) g.rect(0,0,cut,H); else g.rect(0,0,W,cut); g.clip(); _S9_SCN.ste2(g,W,H,s,p,R,G,{k:ka,u:(ph[0]|0)%2}); g.restore();
     g.save(); g.beginPath(); if(ver) g.rect(cut,0,W-cut,H); else g.rect(0,cut,W,H-cut); g.clip(); _S9_SCN.ste2(g,W,H,sb,p,R,G,{k:kb,u:((ph[1]|0)+1)%2}); g.restore();
     g.globalAlpha=1; g.strokeStyle=_s9css(G); g.lineWidth=S*0.014; g.beginPath(); if(ver){ g.moveTo(cut,0); g.lineTo(cut,H); } else { g.moveTo(0,cut); g.lineTo(W,cut); } g.stroke(); }
 };
-const _S9_SELF={pollock:'sfPol', arcs:'sfSte'};   // painters who have a scene for the Synthesis with themselves
+const _S9_SELF={pollock:'sfPol', arcs:'sfSte'};
+const _S9_SELFFAM={picasso:['pic2',['f','t','p','c'],{m:'H'}], pop:['har2',['k','o','m','p'],{m:'H'}], kandinsky:['kan2',['s','f','z','o','2','h'],{m:'H'}], lichtenstein:['lic2',['t','r','e','y','w'],{m:'H'}], kusama:['kus2',['d','c','t','2','s'],{m:'H'}], spiral:['kli2',['c','h','y','q','n','p'],{m:'H'}]};   // painters who have a scene for the Synthesis with themselves
 // the scene of this picture, if its cell names one — painted on a sheet of its own and kept until the piece has grown a step
 function _s9Scene(ctx, K, L, sx, sy, straight){
   const C=(K.C9s===undefined) ? (K.C9s=_fs9Cell(K.F)||{}) : K.C9s; const AL=globalThis.__S9ALT, SC=(AL==='a' && C.pa) || (AL==='b' && C.pb) || C.scn; if(!SC || !_S9_SCN[SC[0]]) return;   // a pilot's proposal A or B, when asked for
@@ -25995,8 +25998,81 @@ function _s9Scene(ctx, K, L, sx, sy, straight){
   if(!K.scn || K.scn.st!==st){ const cv=(K.scn&&K.scn.can) || document.createElement('canvas'); cv.width=Math.ceil(K.CW*sx); cv.height=Math.ceil(K.CH*sy); const g=cv.getContext('2d'); g.setTransform(sx,0,0,sy,0,0); paint(g); K.scn={can:cv, st}; _setCurE(0.5); }
   ctx.drawImage(K.scn.can,0,0,K.CW,K.CH);
 }
+// RULES 9 · a painter with himself, painted with his own hand: his picture in one variant passes into his picture in the other. Nothing is stamped:
+// both are his real pictures of this piece. Where one ends and the other begins is the melody's own line (high where it is high), and the passage is wide
+// and soft, so in between the two are one picture. Which way the line runs (across or down) the two variants say.
+const _S9_OWN=new Set(['raffel','picasso','matisse','bloom','kusama','miro','mondrian','bauhaus','kandinsky','gold','rothko','bulge','wave','spiral','pop','mitchell','monet','hokusai','lichtenstein','klee','delaunay','thomas']);
+// RULES 9 · a guest's principle on the leader's own picture. The leader paints his real picture of the piece (his hand, his marks: nothing stamped).
+// In the part of the canvas the melody gives, the same picture is seen the way the guest would print it: Matisse = three flat pure colours cut by tone,
+// Hokusai = the woodblock's blues and paper, Lichtenstein = his dots, black and one primary. The passage between the two is wide and soft. No pasted shape.
+const _S9_GST=new Set(['raffel','matisse','bloom','miro','mondrian','bauhaus','gold','rothko','bulge','wave','mitchell','monet','hokusai','klee','delaunay','thomas']);
+const _S9_GSTM={lichtenstein:'L', hokusai:'H', matisse:'M'};
+function _fs9Mel(chords, m){ const n=chords.length, ct=[], pcs=new Array(12).fill(0); let lo=1e9, hi=-1e9; for(let q=0;q<m;q++){ const i0=Math.floor(q*n/m), i1=Math.max(i0+1,Math.floor((q+1)*n/m)); let t=0, c=0; for(let i=i0;i<i1&&i<n;i++){ const ns=(chords[i]&&(chords[i].n||chords[i].notes))||[]; for(const x of ns){ const mm=(x.m!==undefined?x.m:60); t+=mm; c++; pcs[((Math.round(mm)%12)+12)%12]++; } } const v=c ? t/c : (ct.length ? ct[ct.length-1] : 60); ct.push(v); lo=Math.min(lo,v); hi=Math.max(hi,v); }
+  return {sm:ct.map((v,q)=>{ let t=0, c=0; for(let j=Math.max(0,q-3);j<=Math.min(m-1,q+3);j++){ t+=ct[j]; c++; } return (t/c-lo)/Math.max(1,hi-lo); }), ord:pcs.map((c,i)=>[c,i]).sort((x,y)=>y[0]-x[0]).map(q=>q[1])}; }
+function _fs9Mask(h, W, H, sm, down, flip, fe){ const m=sm.length, Lx=down ? H : W, Ly=down ? W : H; h.clearRect(0,0,W,H);
+  for(let q=0;q<m;q++){ const mid=Ly*(0.3+0.4*(flip ? sm[q] : 1-sm[q])), x0=q*Lx/m, w=Lx/m+0.6, gr=down ? h.createLinearGradient(mid-Ly*fe,0,mid+Ly*fe,0) : h.createLinearGradient(0,mid-Ly*fe,0,mid+Ly*fe);
+    gr.addColorStop(0,'rgba(0,0,0,0)'); gr.addColorStop(1,'rgba(0,0,0,1)'); h.fillStyle=gr; if(down) h.fillRect(0,x0,W,w); else h.fillRect(x0,0,w,H); } }
+let _S9_GST_C=null;
+function _fs9Guest(ctx, CW, CH, chords, lim, gc, ss, mode, F, noGround){
+  const k=F.keys[0], gm=_S9_GSTM[F.keys[1]], a=F.phs[0]|0, n=chords.length;
+  _fu6Own(ctx, k, CW, CH, chords, lim, gc, ss, mode, a, !!noGround);
+  if(typeof document==='undefined') return;
+  let pk=''; const tone=[]; { const e0=_curE; try{ _setCurE(0.5); for(let q=60;q<72;q+=3) pk+=String(gc(q,100))+';'; }catch(_){} _setCurE(e0); }
+  const key=[k,gm,a,lim|0,ss,CW,CH,mode,n,pk].join('|');
+  if(!_S9_GST_C || _S9_GST_C.key!==key){
+    const q=Math.min(1, 760/Math.max(CW,CH)), tw=Math.max(8,Math.round(CW*q)), th=Math.max(8,Math.round(CH*q));
+    const cv=(_S9_GST_C && _S9_GST_C.cv) || document.createElement('canvas'); cv.width=tw; cv.height=th; const g=cv.getContext('2d',{willReadFrequently:true}); g.setTransform(q,0,0,q,0,0);
+    _fu6Own(g, k, CW, CH, chords, lim, gc, ss, mode, a, false);
+    const M=_fs9Mel(chords,48); { const e0=_curE; try{ _setCurE(0.5); for(let i=0;i<3;i++){ const c=gc(60+M.ord[i], 92); tone.push([c[0],c[1],c[2]]); } }catch(_){ } _setCurE(e0); } while(tone.length<3) tone.push([128,128,128]);
+    let im=null; try{ g.setTransform(1,0,0,1,0,0); im=g.getImageData(0,0,tw,th); }catch(_){ im=null; }
+    if(im){ const d=im.data, N=tw*th, hist=new Uint32Array(256); for(let i=0;i<N;i++){ hist[(d[i*4]*77+d[i*4+1]*150+d[i*4+2]*29)>>8]++; }
+      const pct=(f)=>{ let c=0, t=N*f; for(let v=0;v<256;v++){ c+=hist[v]; if(c>=t) return v; } return 255; };
+      const hueOf=(c)=>_mtHue(c), lumOf=(c)=>c[0]*0.3+c[1]*0.59+c[2]*0.11, near=(PAL,c,not)=>{ let b=0, bs=1e9; for(let i=0;i<PAL.length;i++){ if(not.indexOf(i)>=0) continue; const dd=Math.abs(((hueOf(PAL[i])-hueOf(c))%360+540)%360-180); if(dd<bs){ bs=dd; b=i; } } return b; };
+      if(gm==='M'){ const i0=near(_MT_PIG,tone[0],[]), far=_MT_PIG.map((c,i)=>i).filter(i=>Math.abs(((hueOf(_MT_PIG[i])-hueOf(_MT_PIG[i0]))%360+540)%360-180)<70), i1=near(_MT_PIG,tone[1],far); let A=_MT_PIG[i0], B=_MT_PIG[i1]; if(lumOf(A)>lumOf(B)){ const t=A; A=B; B=t; } const P=[248,244,234], t1=pct(0.36), t2=pct(0.72);
+        for(let i=0;i<N;i++){ const l=(d[i*4]*77+d[i*4+1]*150+d[i*4+2]*29)>>8, c=l<=t1 ? A : (l<=t2 ? B : P); d[i*4]=c[0]; d[i*4+1]=c[1]; d[i*4+2]=c[2]; d[i*4+3]=255; } }
+      else if(gm==='H'){ const C=[[20,40,88],[46,84,142],[132,170,196],[240,236,222]], t1=pct(0.24), t2=pct(0.5), t3=pct(0.78), W2=[226,156,128];
+        for(let i=0;i<N;i++){ const r=d[i*4], gg=d[i*4+1], b=d[i*4+2], l=(r*77+gg*150+b*29)>>8; let c=l<=t1 ? C[0] : (l<=t2 ? C[1] : (l<=t3 ? C[2] : C[3])); if(l>t1 && r>gg*1.3 && r>b*1.45 && r>120) c=W2; d[i*4]=c[0]; d[i*4+1]=c[1]; d[i*4+2]=c[2]; d[i*4+3]=255; } }
+      else { const LP=[[214,40,40],[34,72,160]], PR=LP[near(LP,tone[0],[])], Y=[246,206,40], P=[250,248,240], K=[18,16,18], t0=pct(0.14), tH=pct(0.9), pt=Math.max(5,tw/54), rw=pt*0.866, span=Math.max(1,tH-t0);
+        for(let y=0;y<th;y++){ const row=Math.round(y/rw), cy=row*rw, ox=(row&1)*pt*0.5; for(let x=0;x<tw;x++){ const i=y*tw+x, r=d[i*4], gg=d[i*4+1], b=d[i*4+2], l=(r*77+gg*150+b*29)>>8; let c;
+            if(l<=t0) c=K; else if(l>=tH) c=P; else if(r>150 && gg>120 && b<gg*0.72 && r>b*1.5) c=Y; else { const dark=1-(l-t0)/span, cx=Math.round((x-ox)/pt)*pt+ox, dx=x-cx, dy=y-cy, rr=pt*0.58*Math.sqrt(Math.max(0.06,dark)); c=(dx*dx+dy*dy<rr*rr) ? PR : P; }
+            d[i*4]=c[0]; d[i*4+1]=c[1]; d[i*4+2]=c[2]; d[i*4+3]=255; } } }
+      g.putImageData(im,0,0);
+      const mk=(_S9_GST_C && _S9_GST_C.mk) || document.createElement('canvas'); mk.width=tw; mk.height=th; const h=mk.getContext('2d'), pi=gm==='L' ? 0 : (gm==='H' ? 1 : 2);
+      _fs9Mask(h, tw, th, M.sm, ((a+pi)%2)===1, ((a*3+pi)%4)<2, 0.16);
+      g.save(); g.globalCompositeOperation='destination-in'; g.drawImage(mk,0,0); g.restore();
+      _S9_GST_C={key, cv, mk, ok:1}; }
+    else _S9_GST_C={key, cv, ok:0};
+  }
+  if(_S9_GST_C.ok){ ctx.save(); ctx.imageSmoothingEnabled=true; ctx.drawImage(_S9_GST_C.cv,0,0,CW,CH); ctx.restore(); }
+}
+let _S9_OWN_C=null;
+function _fs9Own(ctx, CW, CH, chords, lim, gc, ss, mode, F, noGround){
+  const k=F.keys[0], a=F.phs[0]|0, b=(F.phs[1]===undefined ? a : F.phs[1])|0, n=chords.length;
+  _fu6Own(ctx, k, CW, CH, chords, lim, gc, ss, mode, a, !!noGround);
+  if(a===b || typeof document==='undefined') return;
+  const tr=(ctx.getTransform ? ctx.getTransform() : null), sx=Math.min(3,Math.max(1,tr ? Math.hypot(tr.a,tr.b) : 1)), sy=Math.min(3,Math.max(1,tr ? Math.hypot(tr.c,tr.d) : 1));
+  let pk=''; { const e0=_curE; try{ _setCurE(0.5); for(let q=60;q<72;q+=3) pk+=String(gc(q,100))+';'; }catch(_){} _setCurE(e0); }
+  const key=[k,a,b,lim|0,ss,CW,CH,sx,mode,n,pk].join('|');
+  if(!_S9_OWN_C || _S9_OWN_C.key!==key){
+    const cv=(_S9_OWN_C && _S9_OWN_C.cv) || document.createElement('canvas'); cv.width=Math.ceil(CW*sx); cv.height=Math.ceil(CH*sy); const g=cv.getContext('2d'); g.setTransform(sx,0,0,sy,0,0);
+    _fu6Own(g, k, CW, CH, chords, lim, gc, ss, mode, b, false);
+    // the melody's line in 48 steps
+    const m=48, ct=[]; let lo=1e9, hi=-1e9; for(let q=0;q<m;q++){ const i0=Math.floor(q*n/m), i1=Math.max(i0+1,Math.floor((q+1)*n/m)); let t=0, c=0; for(let i=i0;i<i1&&i<n;i++){ const ns=(chords[i]&&(chords[i].n||chords[i].notes))||[]; for(const x of ns){ t+=(x.m!==undefined?x.m:60); c++; } } const v=c ? t/c : (ct.length ? ct[ct.length-1] : 60); ct.push(v); lo=Math.min(lo,v); hi=Math.max(hi,v); }
+    const sm=ct.map((v,q)=>{ let t=0, c=0; for(let j=Math.max(0,q-3);j<=Math.min(m-1,q+3);j++){ t+=ct[j]; c++; } return (t/c-lo)/Math.max(1,hi-lo); });
+    const down=((a+b)%2)===1, flip=((a*3+b)%4)<2, Lx=down ? CH : CW, Ly=down ? CW : CH, fe=Ly*0.2;
+    // the mask is laid in one pass (strips of destination-in would erase each other)
+    const mk=(_S9_OWN_C && _S9_OWN_C.mk) || document.createElement('canvas'); mk.width=cv.width; mk.height=cv.height; const h=mk.getContext('2d'); h.setTransform(sx,0,0,sy,0,0); h.clearRect(0,0,CW,CH);
+    for(let q=0;q<m;q++){ const mid=Ly*(0.3+0.4*(flip ? sm[q] : 1-sm[q])), x0=q*Lx/m, w=Lx/m+0.6; let gr; if(down){ gr=h.createLinearGradient(mid-fe,0,mid+fe,0); } else { gr=h.createLinearGradient(0,mid-fe,0,mid+fe); }
+      gr.addColorStop(0,'rgba(0,0,0,0)'); gr.addColorStop(1,'rgba(0,0,0,1)'); h.fillStyle=gr; if(down) h.fillRect(0,x0,CW,w); else h.fillRect(x0,0,w,CH); }
+    g.save(); g.setTransform(1,0,0,1,0,0); g.globalCompositeOperation='destination-in'; g.drawImage(mk,0,0); g.restore();
+    _S9_OWN_C={key, cv, mk};
+  }
+  ctx.drawImage(_S9_OWN_C.cv,0,0,CW,CH);
+}
 function _fuSynth5(ctx, CW, CH, chords, lim, gc, ss, mode, F0, noGround){
   if(!chords || !chords.length) return;
+  if((F0.rv|0)>=9 && F0.keys.length>1 && F0.keys.every(k=>k===F0.keys[0]) && (_S9_OWN.has(F0.keys[0]) || globalThis.__S9ALT==='own')){ _fs9Own(ctx,CW,CH,chords,lim,gc,ss,mode,F0,noGround); return; }
+  if((F0.rv|0)>=9 && F0.keys.length===2 && globalThis.__S9ALT!=='k18' && _S9_GST.has(F0.keys[0]) && _S9_GSTM[F0.keys[1]] && F0.keys[0]!==F0.keys[1] && (F0.phs[0]|0)>0 && !(F0.keys[0]==='hokusai' && F0.keys[1]==='lichtenstein')){ _fs9Guest(ctx,CW,CH,chords,lim,gc,ss,mode,F0,noGround); return; }
   const F = _fu0Fuse(F0.keys, F0.phs, F0.rv); if(!F) return;
   const tr=(ctx.getTransform ? ctx.getTransform() : null), sx=Math.min(3,Math.max(1,tr ? Math.hypot(tr.a,tr.b) : 1)), sy=Math.min(3,Math.max(1,tr ? Math.hypot(tr.c,tr.d) : 1));
   let pk=''; { const e0=_curE; try{ _setCurE(0.5); for(let q=60;q<72;q++) pk+=String(gc(q,100))+';'; }catch(_){} _setCurE(e0); }   // the palette's twelve colours: another palette or tone is another painting
