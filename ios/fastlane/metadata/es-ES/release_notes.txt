@@ -1,9 +1,9 @@
 Novedades de la 1.6
-• Inicio: piezas y cuadros de hoy, lo tuyo guardado, Juntos y el menú.
-• Estudio: controles como burbujas sobre la pintura.
+• Pintores: cada uno tiene 10 cuadros nuevos y cada deslizar pinta otro, sin fin.
+• Fusiones: Síntesis y Génesis pintan mejor, un pintor consigo mismo pinta de nuevo.
+• Inicio: piezas y cuadros de hoy, lo guardado, Juntos y el menú.
+• Estudio: controles en burbujas sobre la pintura.
 • Vibe: pintores, paletas e instrumentos en una tarjeta.
 • Ajustes: elige tus instrumentos, como las paletas.
-• Deslizar: izquierda la forma, arriba los colores (paleta dorada: variante o fusión).
-• Sir GawAIn: un compositor IA entre los compositores.
-• Lo que Paintiano sabe hacer: vídeos en el menú.
-• Aspecto sobrio y Mitchell en Síntesis.
+• Deslizar: izquierda la forma, arriba los colores.
+• Sir GawAIn: un compositor IA.

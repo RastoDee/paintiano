@@ -1,9 +1,9 @@
 Neu in 1.6
-• Start: heutige Stücke und Bilder, Gespeichertes, Zusammen und das Menü.
+• Maler: jeder hat 10 neue Bilder, jedes Wischen malt ein weiteres, ohne Ende.
+• Fusionen: Synthese und Genese malen besser, ein Maler mit sich selbst malt ein neues Bild.
+• Start: heutige Stücke und Bilder, Gespeichertes, Zusammen, Menü.
 • Studio: Bedienung als Blasen auf dem Bild.
 • Vibe: Maler, Paletten und Instrumente auf einer Karte.
 • Einstellungen: wähle deine Instrumente, wie die Paletten.
-• Wischen: links die Form, oben die Farben. Goldene Palette: oben neue Variante oder Fusionstyp.
-• Sir GawAIn: ein KI-Komponist unter den Komponisten.
-• Was Paintiano kann: kurze Einblicke im Menü.
-• Gedämpfter Look und Mitchell in der Synthese.
+• Wischen: links nur die Form, oben die Farben.
+• Sir GawAIn: ein KI-Komponist.

@@ -1,9 +1,9 @@
 Nouveautés de la 1.6
-• Accueil : morceaux et tableaux du jour, tes favoris, Ensemble et le menu.
-• Studio : commandes en bulles sur le tableau.
+• Peintres : chacun a 10 nouveaux tableaux, chaque glissement en peint un autre.
+• Fusions : Synthèse et Genèse peignent mieux, un peintre avec lui-même peint du neuf.
+• Accueil : morceaux et tableaux du jour, tes œuvres, Ensemble et le menu.
+• Studio : commandes en bulles.
 • Vibe : peintres, palettes et instruments sur une carte.
 • Réglages : choisis tes instruments, comme les palettes.
-• Glisser : à gauche la forme, en haut les couleurs (palette dorée : variante ou fusion).
-• Sir GawAIn : un compositeur IA parmi les compositeurs.
-• Ce que Paintiano sait faire : dans le menu.
-• Un look sobre, et Mitchell en Synthèse.
+• Glisser : gauche la forme, haut les couleurs.
+• Sir GawAIn : un compositeur IA.

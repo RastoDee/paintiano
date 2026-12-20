@@ -1,9 +1,9 @@
 New in 1.6
-• Home: today's pieces and paintings, your saved ones, Together and the menu.
-• Studio: controls as bubbles right on the painting.
+• Painters: each has 10 new pictures and every swipe paints another, without end.
+• Fusions: Synthesis and Genesis paint better, a painter with himself paints anew.
+• Home: today's pieces and paintings, saved ones, Together and the menu.
+• Studio: controls as bubbles on the painting.
 • Vibe: painters, palettes and instruments on one card.
 • Settings: choose your instruments, like the palettes.
-• Swipes: left the shape, up the colours. Up with a gold palette: a new variant or fusion type.
-• Sir GawAIn: an AI composer among the composers.
-• What Paintiano can do: previews in the menu.
-• Muted controls, and Mitchell in Synthesis.
+• Swipes: left changes only the shape, up the colours.
+• Sir GawAIn: an AI composer.

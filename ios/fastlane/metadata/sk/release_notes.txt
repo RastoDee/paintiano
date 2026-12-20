@@ -1,9 +1,9 @@
 Novinky vo verzii 1.6
+• Maliari: každý má 10 nových obrazov a každý swipe namaľuje ďalší, bez konca.
+• Fúzie: Syntéza a Genéza maľujú lepšie, maliar so sebou namaľuje nový obraz.
 • Domov: dnešné skladby a obrazy, tvoje uložené, Spolu a menu.
 • Štúdio: ovládanie ako bubliny priamo na maľbe.
 • Vibe: maliari, palety a nástroje na jednej karte.
 • Nastavenia: vyber si svoje nástroje, ako palety.
-• Swipy: doľava sa mení len tvar, hore farby. Zlatá paleta dá hore ďalší variant alebo typ fúzie.
-• Sir GawAIn: AI skladateľ medzi skladateľmi.
-• Čo Paintiano vie: krátke ukážky v menu.
-• Tlmený vzhľad ovládania a Mitchell v Syntéze.
+• Swipy: doľava sa mení len tvar, hore farby.
+• Sir GawAIn: AI skladateľ.
