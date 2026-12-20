@@ -27173,7 +27173,7 @@ const _S9_SCN={
     const TN=tint===1 ? [[70,138,112],0.24] : tint===5 ? [[40,34,52],0.22] : null;
     const C=(t,k)=>{ let c=s.col(((pb[Math.max(0,Math.min(m-1,Math.floor(cl(t)*m)))]|0)+(k|0))%12); if(TN) c=_s9mix(c,TN[0],TN[1]); const l=(c[0]+c[1]+c[2])/3; c=c.map(v=>v*0.62+l*0.38); return _s9mix(c,[126,118,82],0.26); };   /* her earth: the song's colours muted toward olive, never neon */
     // ── the dab (the first variant) ──
-    const MT=[{f1:0.95,f2:0.82,dir:'v'},null,{f1:0.9,f2:0.84},{f1:0.82,f2:0.82,night:1},{f1:0.94,f2:0.6,dir:'v',gap:4},null,{f1:0.9,f2:0.8,red:1},{f1:0.5,f2:0.7,two:1},{f1:0.8,f2:0.72,fade:1},{f1:1.25,f2:0.7,oval:1}][a]||{f1:0.9,f2:0.84};
+    const MT=[{f1:0.95,f2:0.82,dir:'v'},null,{f1:0.9,f2:0.84},{f1:0.82,f2:0.82,night:1},{f1:0.94,f2:0.78,dir:'v',gap:4},null,{f1:0.9,f2:0.8,red:1},{f1:0.5,f2:0.7,two:1},{f1:0.8,f2:0.72,fade:1},{f1:1.25,f2:0.7,oval:1}][a]||{f1:0.9,f2:0.84};
     const night=MT.night || tint===5&&!tk, gnd=night ? [26,32,58] : MT.oval ? [246,243,236] : [243,238,226];
     g.fillStyle=_s9css(gnd); g.fillRect(0,0,W,H); _pmMottle(g,0,0,W,H,0.12,(a0*13+b0)|0,10);
     // ── the order (the second variant): cells {x,y,w,h,an,t,k} ──
@@ -27183,7 +27183,7 @@ const _S9_SCN={
     else if(b===1){ const l=lm[2]||lm[0], cx=l[0]<0.5 ? -W*0.45 : W*1.45, cy=H*(0.2+0.6*(1-l[1])), d=Math.hypot(W,H)*1.2;
       const nR=Math.ceil(d/rh); for(let r=1;r<nR;r++){ const rr=r*rh*1.02, n=Math.ceil(TAU*rr/cw); for(let q=0;q<n;q++){ const an=q/n*TAU, x=cx+Math.cos(an)*rr, y=cy+Math.sin(an)*rr; if(x<-cw||x>W+cw||y<-rh||y>H+rh) continue; put(x,y,cw,rh,an+Math.PI/2,cl((rr-Math.abs(cx<0 ? -cx : cx-W))/W),r%5===0 ? 3 : 0); } } }
     else if(b===2){ const nr=Math.ceil(H/rh)+2; for(let r=-1;r<nr;r++){ for(let k=0;k<=nc;k++){ const t=(r+k/nc)/nr, x=(k+(r%2)*0.5)*cw, yy=(r+0.5)*rh+(at(ct,k/nc)-0.5)*H*0.16*Math.sin(r/nr*Math.PI), sl=(at(ct,(k+1)/nc)-at(ct,k/nc))*H*0.16*Math.sin(r/nr*Math.PI)/cw; put(x,yy,cw,rh,Math.atan(sl),cl(t),0); } } }
-    else if(b===3){ for(let k=0;k<nc;k++){ const nr=Math.ceil(H/rh), lean=(rnd()-0.5)*0.06; for(let j=0;j<nr;j++){ const t=(k+j/nr)/nc; if(at(ce,t)<0.3 && rnd()<0.75) continue; put((k+0.5)*cw+lean*j*rh,(j+0.5)*rh,cw,rh,Math.PI/2+lean,t,0); } } }
+    else if(b===3){ for(let k=0;k<nc;k++){ const nr=Math.ceil(H/rh), lean=(rnd()-0.5)*0.06; for(let j=0;j<nr;j++){ const t=(k+j/nr)/nc; if(at(ce,t)<0.16 && rnd()<0.6) continue;   /* the quiet breaks a column briefly, never opens a hole */ put((k+0.5)*cw+lean*j*rh,(j+0.5)*rh,cw,rh,Math.PI/2+lean,t,0); } } }
     else if(b===4){ for(let k=0;k<nc;k++){ if(k%4===3) continue; const nr=Math.ceil(H/rh), bd=Math.floor(k/4); for(let j=0;j<nr;j++) put((k+0.5)*cw,(j+0.5)*rh,cw,rh,Math.PI/2,(k+j/nr)/nc,bd*2); } }
     else if(b===5){ const ox=W*(0.5+0.3*(s.tc-0.5)), oy=H*1.06, n=Math.round(nc*2.6); for(let q=0;q<n;q++){ const an=-Math.PI*(0.1+0.8*(q+0.5)/n), Lr=Math.hypot(W,H); for(let r=rh*1.5;r<Lr;r+=rh*1.05){ const x=ox+Math.cos(an)*r, y=oy+Math.sin(an)*r; if(x<-cw||x>W+cw||y<-rh) continue; const sc=0.7+0.8*r/Lr; put(x,y,rh*sc,cw*sc*0.9,an,(q+0.5)/n,0); } } }
     else if(b===6){ const nr=Math.ceil(H/rh)+1, yP=H*(0.25+0.5*(1-s.pc)); for(let r=0;r<nr;r++){ const y=(r+0.5)*rh, st=y>yP; for(let k=-1;k<=nc;k++){ const x=(k+0.5+(st ? 0.5 : 0))*cw+(st ? (y-yP)*0.18 : 0); put(x,y,cw,rh,st ? -0.06 : 0,cl((r+k/nc)/nr),st ? 2 : 0); } } }
@@ -27193,7 +27193,7 @@ const _S9_SCN={
     else { const nr=Math.ceil(H/(rh*1.5)); for(let r=0;r<nr;r++){ const n=Math.ceil(nc/1.6); for(let k=0;k<n;k++) put((k+0.5+(r%2)*0.4)*cw*1.6,(r+0.5)*rh*1.5,cw*1.6,rh,0,cl((r+k/n)/nr),0); } }
     Lc.sort((u,v)=>u.t-v.t);
     // ── painted in the song's time order ──
-    Lc.forEach((c,i)=>{ if(c.t>p+1e-6) return; if(MT.gap && b!==4 && i%MT.gap===MT.gap-1) return; const e=at(ce,c.t), vert=Math.abs(Math.sin(c.an))>0.7;
+    Lc.forEach((c,i)=>{ if(c.t>p+1e-6) return; if(MT.gap && (b===0||b===3) && i%MT.gap===MT.gap-1) return; const e=at(ce,c.t), vert=Math.abs(Math.sin(c.an))>0.7;
       let len=(vert ? c.h : c.w)*MT.f1, th=(vert ? c.w : c.h)*MT.f2, an=c.an; if(MT.dir==='v' && !vert && b!==1 && b!==5){ an+=Math.PI/2; const q=len; len=Math.min(c.h,c.w)*1.6*MT.f1; th=q*0.5; }
       len*=0.92+0.16*e; let col=C(c.t,c.k+(rnd()<0.28 ? 1 : 0)+tk*((i%2)*2)); if(night) col=_s9mix(col,[236,240,244],0.42); if(MT.red && e>0.72 && rnd()<0.55) col=_s9mix(col,[198,58,66],0.7);
       let al=0.93; if(MT.fade) al=0.95-0.6*c.y/H; if(MT.oval) al=0.62;
@@ -27234,8 +27234,8 @@ const _S9_SCN={
     else if(b===9){ const cx=s.tc<0.5 ? W*0.02 : W*0.98, cy=s.pc<0.5 ? H*0.02 : H*0.98; put(cx,cy,Math.hypot(W,H)*0.78,0,1); }
     // ── the disc (the first variant) ──
     const disc=(d)=>{ const t0=d.t0, t1=d.t1, rr=d.r, nr=[5,4,9,1,5,3,6,4,5,4][a], half=a===1 ? (D.indexOf(d)%2 ? 1 : -1) : 0, rot0=rnd()*TAU;
-      if(a===3){ const n=11; for(let k=0;k<n;k++){ const tt=t0+(t1-t0)*k/n; if(tt>p+1e-6) break; const a0=rot0+k/n*TAU, a1=rot0+(k+1)/n*TAU, r1=rr*(0.7+0.35*rnd()), r2=rr*(0.7+0.35*rnd()), c=P(tt,k%3); g.fillStyle=_s9css(k%2 ? comp(c) : c,0.8); g.beginPath(); g.moveTo(d.x,d.y); g.lineTo(d.x+Math.cos(a0)*r1,d.y+Math.sin(a0)*r1); g.lineTo(d.x+Math.cos(a1)*r2,d.y+Math.sin(a1)*r2); g.closePath(); g.fill();
-          g.fillStyle=_s9css(_s9mix(c,WHT,0.4),0.45); g.beginPath(); g.moveTo(d.x+Math.cos(a0)*r1*0.4,d.y+Math.sin(a0)*r1*0.4); g.lineTo(d.x+Math.cos(a0)*r1,d.y+Math.sin(a0)*r1); g.lineTo(d.x+Math.cos((a0+a1)/2)*rr*0.55,d.y+Math.sin((a0+a1)/2)*rr*0.55); g.closePath(); g.fill(); } return; }
+      if(a===3){ for(const [n,f,rt] of [[11,1,0],[7,0.58,0.4],[5,0.28,1.1]]){ const rr2=rr*f; for(let k=0;k<n;k++){ const tt=t0+(t1-t0)*(k/n*0.6+(1-f)*0.4); if(tt>p+1e-6) break; const a0=rot0+rt+k/n*TAU, a1=rot0+rt+(k+1)/n*TAU, r1=rr2*(0.7+0.35*rnd()), r2=rr2*(0.7+0.35*rnd()), c=P(tt,k%3+(f<1 ? 4 : 0)); g.fillStyle=_s9css(k%2 ? comp(c) : c,0.8); g.beginPath(); g.moveTo(d.x,d.y); g.lineTo(d.x+Math.cos(a0)*r1,d.y+Math.sin(a0)*r1); g.lineTo(d.x+Math.cos(a1)*r2,d.y+Math.sin(a1)*r2); g.closePath(); g.fill();
+          g.fillStyle=_s9css(_s9mix(c,WHT,0.4),0.45); g.beginPath(); g.moveTo(d.x+Math.cos(a0)*r1*0.4,d.y+Math.sin(a0)*r1*0.4); g.lineTo(d.x+Math.cos(a0)*r1,d.y+Math.sin(a0)*r1); g.lineTo(d.x+Math.cos((a0+a1)/2)*rr2*0.55,d.y+Math.sin((a0+a1)/2)*rr2*0.55); g.closePath(); g.fill(); } } return; }   /* the Windows: three rings of facets turning against each other */
       for(let r=nr-1;r>=0;r--){ const tt=t0+(t1-t0)*(nr-1-r)/nr; if(tt>p+1e-6) continue; const r0=rr*r/nr, r1=rr*(r+1)/nr, base=P(tt,r), cmp=comp(base);
         let segs=a===0 ? (r<1 ? 1 : 2+(r%3)) : a===2 ? 1+(r%2)*5 : a===6 ? 8+(r%3)*2 : a===9 ? 4 : a===5 ? 2 : 4, off=a===9 ? rot0 : rot0+r*0.9, alpha=a===6 ? 0.58 : 0.9;
         let cx=d.x, cy=d.y; if(a===8){ cx+=Math.cos(rot0)*rr*0.05*r; cy+=Math.sin(rot0)*rr*0.05*r; }
