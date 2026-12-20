@@ -453,8 +453,12 @@ Changed only where a gene was weak (audit of 55 pairs):
   `_FR9_CAP` from `_frBuild`), variant B's law re-orders it (colonies on the melody, a tissue from the loudest place, a few great balls, out to the
   edges, one heap, rows running down, matrix bands, a mirrored mandala, thrown splashes, a cascade). His word on the first try: B's layout in A's
   paint only looked like a Francis solo; a Synthesis must give a build none of his pictures has.
+  Vasarely NEW since his "1" (20 Dec 16:19): ONE grid of his units (`sfVas`): variant A the unit (mixed forms, Folklore's square with lozenge or disc,
+  Vonal's nested lines, Vega's checker, Supernovae's square-to-disc, Tridim's cube, Zebra's stripe, ruled lines, Vega-Nor's ovals, Riu-Kiu's bands), variant
+  B the grid's law: its deformation F, its values V and the order T in which the piece's colours run (the song's grid drawn to the melody, Folklore's
+  permutation, pyramids, a sphere, a wave, folded cubes, a pressing sphere, the tunnel, several bulges, crossing diagonals).
   OLD (`_S9_OFF`, their builds stay in the code and are not entered) = Matisse. Not done yet:
-  Vasarely, Riley, af Klint, Haring, Mitchell, Lichtenstein, Delaunay, Thomas. His rules: (1) a figure of one variant set into the world of the other is a COLLAGE, also for the same
+  Riley, af Klint, Haring, Mitchell, Lichtenstein, Delaunay, Thomas. His rules: (1) a figure of one variant set into the world of the other is a COLLAGE, also for the same
   painter ("you paste something on something") — never again; the way that works is one composing picture taking orders from both
   variants. (2) Only TODAY's solo pictures may be used (the variant list in each `draw…Overlay` comment): no retired picture, no old
   look of a variant. (3) A copy of a protected work (`mix:1`) never shows its motif readably, only a thing or a colour of it.
