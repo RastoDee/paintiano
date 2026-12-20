@@ -27168,7 +27168,7 @@ const _S9_SCN={
     const m=48, ce=s.ce, ct=s.ct, pb=s.pb||new Array(m).fill(0), at=(arr,t)=>arr[Math.max(0,Math.min(m-1,Math.round(cl(t)*(m-1))))], lm=s.lm||[[s.tc,s.pc]];
     let sd=(a0*31+b0*7+3)*2654435761>>>0; const rnd=()=>{ sd=(sd+0x6D2B79F5)>>>0; let t=sd; t=Math.imul(t^(t>>>15),t|1); t^=t+Math.imul(t^(t>>>7),t|61); return ((t^(t>>>14))>>>0)/4294967296; };
     const MIX=(v)=>v===1||v===5; let a=a0, b=b0, tint=null, tk=0;
-    if(MIX(a)&&MIX(b)){ tint=a0; a=2; b=a0===b0 ? 6 : 2+b0; } else if(MIX(a)){ tint=a0; a=b; } else if(MIX(b)){ tint=b0; tk=1; }
+    if(MIX(a)&&MIX(b)){ tint=a0; a=2; b=a0===b0 ? 6 : 2+b0; } else if(MIX(a)){ tint=a0; a=b; } else if(MIX(b)){ tint=b0; tk=1; b=a; }   /* as the second, Resurrection and Eclipse give only colour: the order is the first variant's own */
     if(b===a && !MIX(b0) && !MIX(a0)){} 
     const TN=tint===1 ? [[70,138,112],0.24] : tint===5 ? [[40,34,52],0.22] : null;
     const C=(t,k)=>{ let c=s.col(((pb[Math.max(0,Math.min(m-1,Math.floor(cl(t)*m)))]|0)+(k|0))%12); if(TN) c=_s9mix(c,TN[0],TN[1]); const l=(c[0]+c[1]+c[2])/3; c=c.map(v=>v*0.62+l*0.38); return _s9mix(c,[126,118,82],0.26); };   /* her earth: the song's colours muted toward olive, never neon */
@@ -27236,12 +27236,12 @@ const _S9_SCN={
     const disc=(d)=>{ const t0=d.t0, t1=d.t1, rr=d.r, nr=[5,4,9,1,5,3,6,4,5,4][a], half=a===1 ? (D.indexOf(d)%2 ? 1 : -1) : 0, rot0=rnd()*TAU;
       if(a===3){ for(const [n,f,rt] of [[11,1,0],[7,0.58,0.4],[5,0.28,1.1]]){ const rr2=rr*f; for(let k=0;k<n;k++){ const tt=t0+(t1-t0)*(k/n*0.6+(1-f)*0.4); if(tt>p+1e-6) break; const a0=rot0+rt+k/n*TAU, a1=rot0+rt+(k+1)/n*TAU, r1=rr2*(0.7+0.35*rnd()), r2=rr2*(0.7+0.35*rnd()), c=P(tt,k%3+(f<1 ? 4 : 0)); g.fillStyle=_s9css(k%2 ? comp(c) : c,0.8); g.beginPath(); g.moveTo(d.x,d.y); g.lineTo(d.x+Math.cos(a0)*r1,d.y+Math.sin(a0)*r1); g.lineTo(d.x+Math.cos(a1)*r2,d.y+Math.sin(a1)*r2); g.closePath(); g.fill();
           g.fillStyle=_s9css(_s9mix(c,WHT,0.4),0.45); g.beginPath(); g.moveTo(d.x+Math.cos(a0)*r1*0.4,d.y+Math.sin(a0)*r1*0.4); g.lineTo(d.x+Math.cos(a0)*r1,d.y+Math.sin(a0)*r1); g.lineTo(d.x+Math.cos((a0+a1)/2)*rr2*0.55,d.y+Math.sin((a0+a1)/2)*rr2*0.55); g.closePath(); g.fill(); } } return; }   /* the Windows: three rings of facets turning against each other */
-      for(let r=nr-1;r>=0;r--){ const tt=t0+(t1-t0)*(nr-1-r)/nr; if(tt>p+1e-6) continue; const r0=rr*r/nr, r1=rr*(r+1)/nr, base=P(tt,r), cmp=comp(base);
-        let segs=a===0 ? (r<1 ? 1 : 2+(r%3)) : a===2 ? 1+(r%2)*5 : a===6 ? 8+(r%3)*2 : a===9 ? 4 : a===5 ? 2 : 4, off=a===9 ? rot0 : rot0+r*0.9, alpha=a===6 ? 0.58 : 0.9;
-        let cx=d.x, cy=d.y; if(a===8){ cx+=Math.cos(rot0)*rr*0.05*r; cy+=Math.sin(rot0)*rr*0.05*r; }
+      for(let r=nr-1;r>=0;r--){ const tt=t0+(t1-t0)*(nr-1-r)/nr; if(tt>p+1e-6) continue; const r0=rr*r/nr, r1=rr*(r+1)/nr, base=a===8 ? _s9mix(P(tt,r),[96,82,58],0.22) : P(tt,r), cmp=a===8 ? _s9mix(comp(base),[96,82,58],0.22) : comp(base);
+        let segs=a===0 ? (r<1 ? 1 : 2+(r%3)) : a===2 ? 1 : a===6 ? 8+(r%3)*2 : a===9 ? 4 : a===5 ? 2 : 4, off=a===9 ? rot0 : rot0+r*0.9, alpha=a===6 ? 0.58 : 0.9;
+        let cx=d.x, cy=d.y; if(a===8){ cx+=Math.cos(rot0)*rr*0.11*(nr-1-r); cy+=Math.sin(rot0)*rr*0.11*(nr-1-r); segs=3; off=rot0+r*1.3; }   /* the oil: rings slide off their centre, broad halves */
         const A0=half ? (half>0 ? -Math.PI/2 : Math.PI/2) : 0, span=half ? Math.PI : TAU;
         if(a===4 && r===Math.floor(nr/2)){ const n=Math.max(12,Math.round(TAU*(r0+r1)/2/(r1-r0)/1.2)); for(let q=0;q<n;q++) _pmSector(g,cx,cy,r0,r1,off+q*TAU/n,off+(q+1)*TAU/n,q%2 ? WHT : BLK,rnd,0.95,0.4); continue; }
-        for(let q=0;q<segs;q++){ const s0=A0+off*(half?0:1)+q*span/segs, s1=A0+off*(half?0:1)+(q+1)*span/segs, c=(q+r)%2 ? cmp : base;
+        for(let q=0;q<segs;q++){ const s0=A0+off*(half?0:1)+q*span/segs, s1=A0+off*(half?0:1)+(q+1)*span/segs, c=(q+r)%2 ? cmp : base; if(a===8 && q===segs-1) continue;   /* the oil's rings never close: each leaves its own opening, turning ring by ring */
           _pmSector(g,cx,cy,r0,r1,s0,s1,(q%3===2 && segs>2) ? _s9mix(c,WHT,0.25) : c,rnd,alpha,1);
           if(a===7){ g.save(); g.beginPath(); g.arc(cx,cy,r1,s0,s1); g.arc(cx,cy,Math.max(0.1,r0),s1,s0,true); g.closePath(); g.clip(); g.strokeStyle=_s9css([196,52,40],0.85); g.lineWidth=S*0.005; for(let z=-r1;z<r1;z+=S*0.03){ g.beginPath(); g.moveTo(cx+z,cy-r1); g.lineTo(cx+z+r1,cy+r1); g.stroke(); g.beginPath(); g.moveTo(cx+z,cy-r1); g.lineTo(cx+z-r1,cy+r1); g.stroke(); } g.restore(); } }
         if(a===1 && r===nr-1){ g.strokeStyle=_s9css(WHT,0.9); g.lineWidth=S*0.008; g.beginPath(); g.arc(cx,cy,r1,A0,A0+span); g.stroke(); } }
