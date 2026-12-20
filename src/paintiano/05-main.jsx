@@ -2225,6 +2225,7 @@ const GuideModal = memo(function GuideModal({pro=false, onRead=null, rdK=0, book
             const wide=(g.wide||[]).indexOf(id)>=0, a=GUIDE_TILE_ART[id], fill={position:'absolute',inset:0,width:'100%',height:'100%'};
             const art = Array.isArray(a) ? (<span aria-hidden="true" style={{...fill,display:'flex'}}>{a.map((x,i)=>(<img key={i} src={'/guide/'+x+'.webp'} alt="" loading="lazy" style={{flex:1,minWidth:0,height:'100%',objectFit:'cover'}}/>))}</span>)
               : a==='@ges' ? (<span aria-hidden="true" style={{...fill,background:GUIDE_TOPIC.studio.g,display:'flex',alignItems:'flex-start',justifyContent:'flex-end',padding:'14px 16px',fontSize:30,fontWeight:800,letterSpacing:'.08em',color:'rgba(255,255,255,.9)'}}>← → ↓</span>)
+              : a==='@two' ? (<span aria-hidden="true" style={{...fill,background:GUIDE_TOPIC.studio.g,display:'flex',alignItems:'flex-start',justifyContent:'flex-end',gap:10,padding:'14px 16px',fontSize:22,fontWeight:800,letterSpacing:'.06em',color:'rgba(255,255,255,.9)'}}><span>VIBE</span><span style={{opacity:.55}}>·</span><span>FOCUS</span></span>)   /* st_modes: the Studio's two modes */
               : a==='@vs' ? (<span aria-hidden="true" style={{...fill,background:GUIDE_TOPIC.battle.g,display:'flex',alignItems:'flex-start',justifyContent:'center',paddingTop:16,fontSize:46,fontWeight:800,color:'rgba(255,255,255,.92)'}}>VS</span>)
               : a==='@heart' ? (<span aria-hidden="true" style={{...fill,background:GUIDE_TOPIC.save.g,display:'flex',alignItems:'flex-start',justifyContent:'center',paddingTop:14,fontSize:54,lineHeight:1,color:'rgba(255,255,255,.92)'}}>♥</span>)
               : a==='@mos' ? (<span aria-hidden="true" style={{...fill,background:'#efe6d2'}}>{[[0,0,61.8,100,'#d8452f'],[61.8,0,38.2,61.8,'#f2c84b'],[61.8,61.8,23.6,38.2,'#3557b7'],[85.4,61.8,14.6,23.6,'#efe6d2'],[85.4,85.4,14.6,14.6,'#1a1408']].map(([x,y,w,h,cl],i)=>(<i key={i} style={{position:'absolute',left:x+'%',top:y+'%',width:w+'%',height:h+'%',background:cl,boxShadow:'inset 0 0 0 2px #1a1408'}}/>))}
@@ -18239,7 +18240,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   const [homeSlide, setHomeSlide] = useState(null);   // the home card comes in from a side ('l'|'r')
   const _homeCur = ()=> (homeSide && (homeArtBy[homeSide] || {k:homeSide, src:homeSide==='image'?'image':'music', u:'', t:'', l:''})) || homeArt;
   const [lhBack, setLhBack] = useState(false);   // For You switched off (its lit tab tapped): the first screen again, even over a home card, until something plays
-  const _homeCurV = ()=> (lhBack && !homeSide) ? null : _homeCur();   // the home card as For You shows it: none while it is switched off
+  const _homeCurV = ()=> null;   // the old still home (the last painting with its Music / Image label and Paintiano ⌄) is gone for good: after the intro the silent first screen plays (his word and pick "2", 20 Dec 2026: "to sme zrušili, už máme domov")
   // Clear: the painting just wiped must not wait on the home as if it were still there (with ▶ starting it again) —
   // its card goes; the home shows another card, or For you
   // how many paintings are unfinished: each way's put-aside draft, and the one on screen (Clear all shows only from two)
