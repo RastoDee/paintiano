@@ -24886,7 +24886,7 @@ function _S9L(L, u, v, t, R, asp){
   P18('bloom.2.lichtenstein','fra2','L',1,'WA','WB',{k:'c',u:0,cs:2},[4,1]); P18('bloom.3.matisse','fra2','M',1.26,'XA','XB',{k:'d',u:1,cs:5},[3,5]);
   P18('picasso.2.matisse','pic2','M',1.26,'PA','PB',{k:'f',u:0,cs:4},[4,5]); P18('pop.5.hokusai','har2','H',0.76,'HA','HB',{k:'m',u:0,cs:6},[4,1]);
   // the guest is back in the picture (the owner: where is Matisse in it?): under Pollock's pour lie Matisse's cut papers; the marks stay as they are
-  for(const [pn,m] of [['lichtenstein','L'],['hokusai','H'],['matisse','M']]) for(const v of [1,2,3,5,7,8,9]){ const k='pollock.'+v+'.'+pn, a=(v*5)%6, c=_FS9_CELL[k]||(_FS9_CELL[k]={}); c.alt=Object.assign({}, c.alt, {nite:Object.assign({}, c, {scn:['gP',{m, k:[0,1,3,0,0,2,1,3,2,0][v], cs:v, rd:[a,(a+1+(v%4))%6]}]})}); }   // not approved yet: only in the workshop (__S9ALT 'nite')
+  for(const [pn,m] of [['lichtenstein','L'],['hokusai','H'],['matisse','M']]) for(const v of [1,2,3,5,7,8,9]){ const k='pollock.'+v+'.'+pn, a=(v*5)%6, c=_FS9_CELL[k]||{}; _FS9_CELL[k]=Object.assign({}, c, {scn:['gP',{m, k:[0,1,3,4,0,2,4,3,2,1][v], cs:v, rd:[a,(a+1+(v%4))%6]}], alt:Object.assign({}, c.alt, {k18:c})}); }   // his yes of 20 Dec; __S9ALT 'k18' = the cell as it was
 }
 const _FS9_SCALE4={ lichtenstein:{sj:7,sjf:2.4}, matisse:{sc:1.35}, picasso:{sj:6,sjf:1.8} };
 const _fs9Cell=(F)=>{ if((F.rv|0)<9 || !F.keys || F.keys.length<2) return null; if(globalThis.__S9ALT==='nite' && (_S9_SELF[F.keys[0]] || _S9_SELFFAM[F.keys[0]]) && F.keys.every(k=>k===F.keys[0])) return F._self9||(F._self9={scn:[_S9_SELF[F.keys[0]] || 'sfFam',{phs:F.phs, fam:F.keys[0]}], dens:0.0005, pz:1, nog:1});   // a painter with himself
@@ -24988,7 +24988,7 @@ function _fu0Place(u, pitch, F, CW, CH, r1, r2, i, n){
   return [x*CW, y*CH];
 }
 function _fu0Mark(ctx, kind, r, col, F, R, ang, col2){
-  col2 = col2 || col; if((F.rv|0)>=9 && globalThis.__S9ALT==='nite'){ if(kind==='splat') kind='v9drop'; else if(kind==='v9pour') kind='v9skein'; }   // rules 9: Pollock pours and flings, in every Synthesis (the stamped discs and the beaded skein are gone)
+  col2 = col2 || col; if((F.rv|0)>=9 && globalThis.__S9ALT!=='k18' && (globalThis.__S9ALT==='nite' || (F.keys[0]==='pollock' && (F.phs[0]|0)>0 && !F.keys.every(k=>k==='pollock')))){ if(kind==='splat') kind='v9drop'; else if(kind==='v9pour') kind='v9skein'; }   // rules 9: Pollock pours and flings, in every Synthesis (the stamped discs and the beaded skein are gone)
   /*F9SYN*/ if(_FG_FORM9[kind]){ ctx.save(); ctx.rotate(ang); ctx.globalAlpha=Math.max((F.rv|0)>=9 ? (F.edge>0.15 ? _FS9[6] : _FS9[1]) : 0, F._lf||0, Math.min(F.alpha/Math.sqrt(F.layers), F._la||1)); ctx.fillStyle=col; ctx.strokeStyle=col; const _k0=(F.rv|0)>=9 ? F.keys[0] : '';
     if(_k0==='pollock' && (kind==='v9pour' || kind==='v9skein')){ const q=R(); ctx.globalAlpha*=0.55+0.45*q; if(ctx.scale) ctx.scale(0.6+0.9*q, 0.6+0.9*q); }   // sixth pass: Pollock's skeins vary in weight and length (the review: one intensity)
     const _rth=(_k0==='rothko' && _FS9_FIELD.has(kind)) ? ((_fs9Cell(F)||{}).rth||{}) : null;
@@ -25976,11 +25976,12 @@ const _S9_SCN={
     const loop=(cx,cy,rad,turns,wm)=>{ const n=Math.round(150*turns), pts=[]; let a=R()*6.2832, da=0, x=cx+Math.cos(a+1.57)*rad*0.6, y=cy+Math.sin(a+1.57)*rad*0.6, v=0.5; const st=rad*0.085, sw=0.16+0.1*R();
       for(let q=0;q<n;q++){ da=da*0.86+(R()-0.5)*0.16+sw*0.05*Math.sin(q*0.11); let t=Math.atan2(cy-y,cx-x)-a; t=Math.atan2(Math.sin(t),Math.cos(t)); const far=Math.hypot(x-cx,y-cy)/rad; da+=t*0.05*far*far; da=Math.max(-0.3,Math.min(0.3,da)); a+=da; v=_s9cl(v+(R()-0.5)*0.4); x+=Math.cos(a)*st*(0.6+v); y+=Math.sin(a)*st*(0.6+v); pts.push([x,y,Math.max(0.8,w0*wm*(1.5-v*1.1)),v]); } return pts; };
     // where the loops are: the kind is the variant's, the places are the song's
-    const P1=[W*(0.26+0.48*s.tc), H*(0.72-0.44*s.pc)], P2raw=[W*(0.26+0.48*s.tq), H*(0.72-0.44*s.pq)], P2=Math.hypot(P2raw[0]-P1[0],P2raw[1]-P1[1])<S*0.55 ? [W-P1[0],H-P1[1]] : P2raw, kd=o.k|0, L=[];
-    if(kd===1) L.push([W*0.5+(P1[0]-W*0.5)*0.3, H*0.5+(P1[1]-H*0.5)*0.3, S*(0.62+0.14*em), 1.5+0.5*em, 1.35, 0]);   // one great swing over the whole canvas
+    const P1=[W*(0.16+0.68*s.tc), H*(0.8-0.6*s.pc)], P2raw=[W*(0.16+0.68*s.tq), H*(0.8-0.6*s.pq)], P2=Math.hypot(P2raw[0]-P1[0],P2raw[1]-P1[1])<S*0.6 ? [W-P1[0],H-P1[1]] : P2raw, kd=o.k|0, L=[];
+    if(kd===1) L.push([W*0.5+(P1[0]-W*0.5)*0.7, H*0.5+(P1[1]-H*0.5)*0.7, S*(0.5+0.12*em), 0.9+0.3*em, 1.35, 0]);   // one great swing over the whole canvas
     else if(kd===2){ const m=4+Math.round(em*2); for(let q=0;q<m;q++){ const t=(q+0.5)/m, k48=Math.min(47,Math.floor(t*48)); L.push([W*(0.14+0.72*t), H*(0.8-0.6*s.ct[k48]), S*(0.15+0.14*s.ce[k48]), 0.75, 0.9, q/m*0.8]); } }   // a chain along the melody: high where it is high, wide where it is loud
-    else if(kd===3){ const m=3; for(let q=0;q<m;q++){ const t=q/(m-1); L.push([P1[0]+(P2[0]-P1[0])*t, P1[1]+(P2[1]-P1[1])*t, S*(0.34-0.1*t+0.1*em), 0.9, 1.2-0.25*t, t*0.6]); } }   // from the song's peak down to its quiet place, each loop smaller
-    else { L.push([P1[0],P1[1],S*(0.4+0.16*em),1+0.6*em,1.25,0]); L.push([P2[0],P2[1],S*(0.26+0.1*em),0.8+0.4*em,1,0.35]); }
+    else if(kd===3){ const m=3; for(let q=0;q<m;q++){ const t=q/(m-1); L.push([P1[0]+(P2[0]-P1[0])*t, P1[1]+(P2[1]-P1[1])*t, S*(0.26-0.1*t+0.06*em), 0.8, 1.2-0.25*t, t*0.6]); } }
+    else if(kd===4){ const m=3+Math.round(em), lo=s.pc<0.5; for(let q=0;q<m;q++){ const t=(q+0.5)/m, k48=Math.min(47,Math.floor(t*48)); L.push([W*(0.08+0.84*t), lo ? H*(0.1+0.1*s.ct[k48]) : H*(0.9-0.1*s.ct[k48]), S*(0.17+0.1*s.ce[k48]), 0.8, 1.1, t*0.7]); } }   // along one edge (the lower one when the peak is high), the rest of the canvas left to the thin pour   // from the song's peak down to its quiet place, each loop smaller
+    else { L.push([P1[0],P1[1],S*(0.3+0.1*em),0.8+0.3*em,1.25,0]); L.push([P2[0],P2[1],S*(0.17+0.07*em),0.75,1,0.35]); }
     if(o.m==='H'){ const BL=[[22,48,98],[58,98,150],[120,160,190]], foam=[246,242,230], n=kd===1 ? 2 : kd===2 ? 5 : 3+Math.round(em), px=0.2+0.6*s.tc;
       for(let q=0;q<n;q++){ const k=_s9cl((p-q/n*0.7)*2.4); if(k<=0) continue; const t=(q+0.5)/n, y0=H*(0.16+0.76*t)+(kd===3 ? (t-0.5)*H*-0.2 : 0), amp=S*(0.05+0.1*s.ce[Math.min(47,Math.floor(t*48))]+0.05*em)*(kd===1 ? 1.8 : 1), wl=W*(0.5+0.5*R()), ph=R()*6.28, pts=[], N=110; let v=0.5;
         for(let e=0;e<=N;e++){ const u=e/N, x=W*(-0.08+1.16*u), near=Math.exp(-Math.pow((u-px)/0.16,2)), a=amp*(0.55+1.6*near); v=_s9cl(v+(R()-0.5)*0.35); pts.push([x+near*a*0.9*Math.sin((x/wl)*6.2832+ph+1.2), y0-a*Math.sin((x/wl)*6.2832+ph)-near*a*0.4, Math.max(0.8,w0*(1.9-1.1*t)*(1.5-v*1.1)), Math.max(v,near*0.95)]); }
@@ -25988,11 +25989,11 @@ const _S9_SCN={
         body(Q, q%2 ? ink : foam, k, 2.4); const cx=W*px, ci=Q[Math.min(Q.length-1,Math.round(px/1.16*N+N*0.07))]; if(ci && k>0.6){ const nd=6+Math.round(10*em); for(let e=0;e<nd;e++){ const a=-0.3-R()*1.5, r=S*(0.03+0.16*R()*R()); _polBlobBody(g,ci[0]+Math.cos(a)*r,ci[1]+Math.sin(a)*r,Math.max(0.8,w0*(0.3+1.5*R()*R())),foam,1,D,false); } } }
       return; }
     const MP=_MT_PIG, LP=[[214,40,40],[34,72,160],[246,206,40]], PAL=o.m==='L' ? LP : MP, used=[];
-    L.forEach((l,qi)=>{ const k=_s9cl((p-l[5])*(1.5+l[5])); if(k<=0) return; const pts=loop(l[0],l[1],l[2],l[3],l[4]*(o.m==='L' ? 1.2 : 0.9)), Q=pts.slice(0,Math.max(3,Math.round(pts.length*k))), ci=pick(PAL,s.col(qi),used.length<PAL.length-1 ? used : []); used.push(ci);
+    L.forEach((l,qi)=>{ const k=_s9cl((p-l[5])*(1.5+l[5])); if(k<=0) return; const pts=loop(l[0],l[1],l[2],l[3],l[4]*(o.m==='L' ? 1.2 : 0.62)), Q=pts.slice(0,Math.max(3,Math.round(pts.length*k))), ci=pick(PAL,s.col(qi),used.length<PAL.length-1 ? used : []); used.push(ci);
       g.save(); g.globalAlpha=1; trace(Q);
       if(o.m==='L' && qi%3!==2){ g.clip('evenodd'); g.fillStyle=_s9css(gl>150 ? [252,250,244] : [244,240,230]); g.fillRect(0,0,W,H); const pt=S*(0.02+0.012*(qi%2)), r=pt*0.3; g.fillStyle=_s9css(PAL[ci]); for(let yy=l[1]-l[2]*1.7, row=0; yy<l[1]+l[2]*1.7; yy+=pt*0.87, row++) for(let xx=l[0]-l[2]*1.7+(row%2)*pt*0.5; xx<l[0]+l[2]*1.7; xx+=pt){ g.beginPath(); g.arc(xx,yy,r*(0.9+0.2*R()),0,6.2832); g.fill(); } }
-      else { g.fillStyle=_s9css(PAL[ci]); g.fill('evenodd'); }
-      g.restore(); body(Q, o.m==='L' ? [18,16,18] : (qi%2 ? PAL[pick(PAL,s.col(qi+2),[ci])] : ink), k, 1); }); },
+      else { g.translate(S*0.016*(qi%2 ? -1 : 1), S*0.012); trace(Q); g.fillStyle=_s9css(PAL[ci]); g.fill('evenodd'); }   // Matisse: the plane does not sit in the line (no leaded glass)
+      g.restore(); body(Q, o.m==='L' ? [18,16,18] : PAL[pick(PAL,s.col(qi+2),[ci])], k, 1); }); },
   sfPol(g,W,H,s,p,R,G,o){ const S=Math.min(W,H), ph=o.phs||[1,2], has=(v)=>ph.indexOf(v)>=0, lum=G[0]*0.3+G[1]*0.59+G[2]*0.11, dark=lum<110, ink=dark ? [238,232,216] : [18,16,18], pale=dark ? [120,124,140] : [246,242,230];
     const fx=(0.2+0.6*s.tc)*W, fy=(0.75-0.5*s.pc)*H, agit=0.35+0.9*_s9cl(s.em||0.5), blackOnly=has(8) && !has(5), cols=[_s9mix(s.col(0),[168,110,52],0.4), _s9mix(s.col(1),[40,72,128],0.4), _s9mix(s.col(2),[206,166,60],0.4), _s9mix(s.col(3),[150,40,34],0.45)];
     const pour=(x,y,a,len,w,c,al,curl)=>{ g.strokeStyle=_s9css(c); g.fillStyle=_s9css(c); g.lineCap='round'; g.globalAlpha=al; let v=0.6, px=x, py=y; const st=S*0.011, n=Math.round(len/st);
