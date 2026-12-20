@@ -6992,7 +6992,10 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     const cur = (style ? phaseIndex : shufVariant)|0;
     // IN ORDER (30 Nov 2026, his word: "no chance needed there"): ← goes 1, 2, 3 … N and round again — never a random jump. Free: his two,
     // then the third ← shows what Pro has (_varTease), then 1, 2 again
-    const next = ((cur % N) + 1) % N;
+    // ONE PAINTER (19 Dec 2026, his word: "every swipe paints a new one, as fusions do"): a painter who is one painter (_oneOn, 02-draw) has no
+    // round of ten — ← counts on and each number is a new painting of his. Free keeps its three.
+    const _one = N>FREE_VARIANTS && typeof _oneOn==='function' && _oneOn(k);
+    const next = _one ? cur+1 : ((cur % N) + 1) % N;
     if(style) setPhaseIndex(next); else setShufVariant(next);
     return true;
   };
@@ -7607,7 +7610,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       // the buyer's poster exactly.
       const _qv=parseInt(_u.get('v'),10);
       const _vN=(k)=> (typeof ARTIST_VARIANT_N!=='undefined' && ARTIST_VARIANT_N[k]) || 8;
-      if(qrArtistRef.current && Number.isInteger(_qv) && _qv>=0 && _qv<_vN(qrArtistRef.current)){ qrVariantRef.current=_qv; }
+      if(qrArtistRef.current && Number.isInteger(_qv) && _qv>=0 && (_qv<_vN(qrArtistRef.current) || (_qv<100000 && typeof _oneOn==='function' && _oneOn(qrArtistRef.current)))){ qrVariantRef.current=_qv; }   // a one painter (02-draw) counts his swipes on past ten
       // ?with=mondrian.2,miro.3 — the other members of a fusion poster, each with
       // the exact variant printed. Up to 4 (a stage holds 5).
       const _qw=_u.get('with');
@@ -24237,7 +24240,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
               <span className="pf-st-tipw"><button type="button" className={'pf-st-act pf-st-fav'+(favHitAny?' on':'')+((stFavPend && !favReadyAny)?' pend':'')+(stTip==='fav'?' hint':'')} onClick={_go(()=>{ _tipDone('fav'); if(_live){ if(favReadyAny) _favToggleAny(); } else _stHeartTap(); })} disabled={!_stHasArt || _mfiBusy || (_live && !favReadyAny)} aria-label={favHitAny ? _favT('del') : _favT('add')} aria-pressed={!!favHitAny}>{_heart}</button></span>
               {(_stMeta && !(metaHide && !_stEmpty)) ? (<div className={'pf-st-meta pf-st-tt'+(_ttGlow?' glow':'')} role="button" tabIndex={0} aria-label={_stT('chT')} onPointerDown={_fsMarkDown} onClick={(e)=>{ if(_fsMarkTap(e)) return; _go(_stOpenP)(e); }}>
                 {_stCapSay && (<span key={_stCapSay} className="pf-st-say cap" role="status">{_stCapSay}</span>)}
-                {!_stCapSay && varDots && _vdK && varDots.k===_vdK && !stChg && !stShare && !pickMode && !stripOpen && !_stEmpty && !_mfiBusy && (<span key={varDots.t} className={'pf-st-vd'+(varDots.lock?' lk':'')}>
+                {!_stCapSay && varDots && _vdK && varDots.k===_vdK && !(varDots.open>=varDots.n && !/^c:/.test(varDots.k) && typeof _oneOn==='function' && _oneOn(varDots.k)) /* a one painter paints a new painting on every swipe: with all of them open the dots count nothing (his word, 19 Dec 2026); in Free they stay, they show what is open */ && !stChg && !stShare && !pickMode && !stripOpen && !_stEmpty && !_mfiBusy && (<span key={varDots.t} className={'pf-st-vd'+(varDots.lock?' lk':'')}>
                   {varDots.lock && (<span className="pf-st-vd-say" role="button" tabIndex={0} onPointerDown={(e)=>e.stopPropagation()} onClick={(e)=>{ e.stopPropagation(); if(/^c:/.test(varDots.k)) setPaywallReason('settings'); else _pwOpen({k:'painter', a:varDots.k}); }}>{/^c:/.test(varDots.k) ? String(_stT('varMoreC')).replace('{a}', _pfShort(COMPOSER_INSPIRED[varDots.k.slice(2)]||varDots.k.slice(2))).replace('{f}', _formName(varDots.k.slice(2), 1)) : String(_stT('varMore')).replace('{n}', varDots.n-varDots.open).replace('{a}', _pfShort(STYLE_INSPIRED[varDots.k]||varDots.k))}</span>)}
                   <span className="pf-st-vd-row" aria-hidden="true">{Array.from({length:varDots.n}, (_, i)=>(<i key={i} className={(i===varDots.cur?'on':'')+(i>=varDots.open?' pro':'')}/>))}</span>
                 </span>)}

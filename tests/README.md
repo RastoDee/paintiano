@@ -10,6 +10,10 @@ browser; nothing leaves the local server (no analytics, no AI, no Battle).
 
 First time on a machine: `cd tests && npm ci && npx playwright install chromium`.
 
+The browser version matters: a painter's inner Collage is cut where his painting is busiest, read from its pixels, so another
+Chromium can cut elsewhere. Playwright here is pinned to 1.63.0 (Chromium build 1243), the one the cloud sandboxes carry
+(`PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers`), so a local run and the GitHub run paint the same. Approve pictures only with that build.
+
 ## When the paintings guard fails
 
 It names the paintings that differ and writes `tests/out/paintings/index.html` — the approved picture and
