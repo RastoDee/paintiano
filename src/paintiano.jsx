@@ -29717,26 +29717,25 @@ const _S9_SCN={
     else if(b===8){ Z=[{x:W*0.5,y:H*0.52,rx:W*0.5,ry:H*0.46,an:0}]; }
     else { g.fillStyle=_s9css([196,190,176]); g.fillRect(0,0,W,H); clipO=[W*0.5,H*0.5,W*0.42,H*0.27]; g.fillStyle=_s9css([150,142,128]); g.beginPath(); g.ellipse(clipO[0]+S*0.02,clipO[1]+S*0.025,clipO[2],clipO[3],0,0,TAU); g.fill(); g.fillStyle=_s9css(CREAM); g.beginPath(); g.ellipse(clipO[0],clipO[1],clipO[2],clipO[3],0,0,TAU); g.fill();
       Z=[{x:W*0.5,y:H*0.5,rx:W*0.36,ry:H*0.22,an:0}]; }
-    // ── the first variant: her hand ──
-    const fac=[1,1.5,0.32,0.8,1.5,0.4,0.18,0.35,1.4,1][a], N=Math.round((150+110*s.em)*fac), nz=Z.length;
+    // ── the first variant: her hand. Every mass is built as she builds one: a few great loaded strokes, a body of medium ones, thin whips flung out of it, white
+    // worked in, drips; each mass holds its own two or three colours. The variant sets the character of the hand ──
+    const HN=[{L:1,an:1.3,big:0.12,whip:0.25,dr:0.12},{L:0.6,an:3.2,big:0.04,whip:0.1,dr:0.05},{L:0.7,an:3.2,big:0.08,whip:0.35,dr:0.1,burst:1},{L:1.2,an:0.2,vert:1,big:0.15,whip:0.15,dr:0.5},{L:0.9,an:1.6,big:0.25,whip:0.12,dr:0.3,dark:1},
+      {L:0.6,an:3.2,big:0.05,whip:0.1,dr:0.2,head:1},{L:2.2,an:0.9,big:0.25,whip:0.5,dr:0.1,white:1},{L:2.4,an:0.12,horiz:1,big:0.5,whip:0.05,dr:0,wash:1},{L:1.4,an:0.12,vert:1,big:0.1,whip:0.3,dr:0.15},{L:1,an:0.4,curve:1,big:0.12,whip:0.3,dr:0.1}][a];
+    Z.forEach(z=>{ z.rx*=1.3; z.ry*=1.3; }); const N=Math.round((a===6 ? 60 : a===7 ? 50 : a===1 ? 190 : 130)+(a===6||a===7 ? 30 : 110)*s.em), nz=Z.length;
     if(clipO){ g.save(); g.beginPath(); g.ellipse(clipO[0],clipO[1],clipO[2],clipO[3],0,0,TAU); g.clip(); }
-    const st=(x,y,an,L0,w0,c,c2,bend,thin)=>{ const L=L0*1.35, w=w0*2.6; _jmnStroke(g,x-Math.cos(an)*L/2,y-Math.sin(an)*L/2,x+Math.cos(an)*L/2,y+Math.sin(an)*L/2,bend,w,c,c2,rnd,thin); };
-    for(let i=0;i<N;i++){ const t=(i+0.5)/N; if(t>p+1e-6) break; const z=Z[Math.min(nz-1,Math.floor(t*nz))], sp=(z.sparse ? 0.6 : 1)*(rnd()<0.15 ? 1.9 : 1), u=gs()*sp, v=gs()*sp, ca=Math.cos(z.an), sa=Math.sin(z.an);
-      const x=z.x+ca*u*z.rx-sa*v*z.ry, y=z.y+sa*u*z.rx+ca*v*z.ry, e=at(ce,t); let c=(i%6===5) ? [240,236,224] : C(t,i%3), c2=C(t,(i+2)%5);
-      if(a===4){ c=_s9mix(c,[30,26,34],0.45); c2=_s9mix(c2,[20,40,60],0.4); }
-      if(a===6){ c=(i%3) ? _s9mix(c,[26,24,30],0.6) : c; }
-      const ga=b===8 || b===3&&z.sparse ? Math.PI/2+gs()*0.25 : b===7 ? gs()*0.12 : z.an+gs()*1.3;
-      if(a===0) st(x,y,ga,S*(0.08+0.07*rnd())*(0.8+0.5*e),S*0.013,c,c2,S*0.02*gs());
-      else if(a===1) st(x,y,rnd()*TAU,S*(0.035+0.035*rnd()),S*0.011,C(t,i%6),c2,S*0.008*gs());
-      else if(a===2){ const n=6+Math.round(4*e); for(let k=0;k<n;k++){ const an=k/n*TAU+rnd()*0.4, L=S*(0.04+0.05*rnd()); st(x+Math.cos(an)*L*0.6,y+Math.sin(an)*L*0.6,an,L,S*0.01,k%2 ? c : c2,c2,0); } }
-      else if(a===3){ const an=Math.PI/2+gs()*0.18, L=S*(0.12+0.1*rnd()); st(x,y,an,L,S*0.015,c,c2,S*0.01*gs()); if(rnd()<0.45) _jmnDrip(g,x,y+L*0.68,S*(0.04+0.12*rnd()),S*0.006,c,rnd); }
-      else if(a===4) st(x,y,ga,S*(0.06+0.07*rnd()),S*0.02,c,c2,S*0.02*gs());
-      else if(a===5){ const n=7; for(let k=0;k<n;k++){ const an=k/n*TAU+rnd()*0.5, L=S*0.035; st(x+Math.cos(an)*L*0.55,y+Math.sin(an)*L*0.55,an,L,S*0.012,k%2 ? _s9mix(c,OIL[2],0.5) : c,c2,0); } _jmnDrip(g,x,y+S*0.03,S*(0.1+0.25*rnd()),S*0.007,_s9mix(c,OIL[0],0.4),rnd); }
-      else if(a===6) st(x,y,ga*0.5+z.an*0.5,S*(0.28+0.2*rnd()),S*0.017,c,c2,S*0.06*gs());
-      else if(a===7) st(x,y,(b===8||b===3&&z.sparse) ? Math.PI/2+gs()*0.08 : z.an+gs()*0.08,S*(0.3+0.2*rnd()),S*(0.04+0.03*rnd()),_s9mix(c,CREAM,0.25),c2,S*0.01*gs(),true);
-      else if(a===8) st(x,y,Math.PI/2+gs()*0.1+(b===6 ? z.an : 0),S*(0.14+0.16*rnd()),S*0.012,c,c2,S*0.008*gs());
-      else { const an0=Math.atan2(y-z.y,x-z.x)+Math.PI/2; st(x,y,an0+gs()*0.3,S*(0.07+0.06*rnd()),S*0.013,c,c2,S*0.04); }
-      if(drip && a!==3 && a!==5 && a!==7 && rnd()<drip*0.5) _jmnDrip(g,x,y,S*(0.05+0.2*rnd()*drip),S*0.006,c,rnd);
+    const st=(x,y,an,L,w,c,c2,bend,thin)=>_jmnStroke(g,x-Math.cos(an)*L/2,y-Math.sin(an)*L/2,x+Math.cos(an)*L/2,y+Math.sin(an)*L/2,bend,w,c,c2,rnd,thin);
+    const ZC=Z.map((z,k)=>{ const t=(k+0.5)/nz; let c0=C(t,0), c1=C(t,2), c3=C(t,5); if(HN.dark){ c0=_s9mix(c0,[28,26,34],0.5); c1=_s9mix(c1,[22,40,64],0.45); } return [c0,c1,c3]; });
+    for(let i=0;i<N;i++){ const t=(i+0.5)/N; if(t>p+1e-6) break; const zi=Math.min(nz-1,Math.floor(t*nz)), z=Z[zi], pal=ZC[zi], tr=rnd(), tier=tr<HN.big ? 2 : tr<HN.big+HN.whip ? 0 : 1, out=rnd()<0.12;
+      const sp=(z.sparse ? 0.6 : 1)*(a===1 ? 0.72 : 1)*(out ? 1.8 : 1)*(tier===2 ? 0.6 : 1), u=gs()*sp, v=gs()*sp, ca=Math.cos(z.an), sa=Math.sin(z.an), x=z.x+ca*u*z.rx-sa*v*z.ry, y=z.y+sa*u*z.rx+ca*v*z.ry, e=at(ce,t);
+      const vert=HN.vert || b===8 || (b===3 && z.sparse), horiz=HN.horiz || b===7;
+      let an=vert ? Math.PI/2+gs()*0.25 : horiz ? gs()*0.12 : z.an+gs()*HN.an; if(HN.curve) an=Math.atan2(y-z.y,x-z.x)+Math.PI/2+gs()*0.3;
+      const c=(i%7===6 && !HN.dark) ? [242,238,228] : (HN.white && tier>0 && i%3) ? _s9mix(pal[i%2],[30,28,34],0.55) : pal[(i+tier)%3], c2=pal[(i+1)%3];
+      if(HN.burst && tier===1){ const n=5+Math.round(3*e); for(let k=0;k<n;k++){ const a2=k/n*TAU+rnd()*0.5, L=S*(0.05+0.05*rnd()); st(x+Math.cos(a2)*L*0.55,y+Math.sin(a2)*L*0.55,a2,L,S*0.022,k%2 ? c : c2,c2,0); } continue; }
+      if(HN.head && tier===1){ for(let k=0;k<7;k++){ const a2=k/7*TAU+rnd()*0.5, L=S*0.05; st(x+Math.cos(a2)*L*0.55,y+Math.sin(a2)*L*0.55,a2,L,S*0.026,k%2 ? _s9mix(c,OIL[2],0.5) : c,c2,0); } _jmnDrip(g,x,y+S*0.04,S*(0.12+0.25*rnd()),S*0.008,_s9mix(c,OIL[0],0.4),rnd); continue; }
+      if(tier===2) st(x,y,an,S*(0.2+0.14*rnd())*HN.L,S*(HN.wash ? 0.1 : 0.08)*(0.8+0.5*e),c,c2,S*0.04*gs(),!!HN.wash);
+      else if(tier===1) st(x,y,an,S*(0.09+0.08*rnd())*HN.L*(0.8+0.5*e),S*(HN.wash ? 0.07 : 0.042),c,c2,S*0.03*gs(),!!HN.wash);
+      else st(x,y,an+gs()*0.6,S*(0.16+0.18*rnd())*Math.min(1.6,HN.L),S*0.009,_s9mix(c,[30,28,34],0.3),c2,S*0.07*gs());
+      if(rnd()<Math.max(HN.dr,drip)*0.5 && tier>0) _jmnDrip(g,x+gs()*S*0.02,y+S*0.02,S*(0.05+0.22*rnd()),S*0.007,c,rnd);
     }
     if(clipO) g.restore(); },
   // Lichtenstein with himself (the method after the review, 20 Dec 2026): ONE new picture in his printed language (Ben-Day dots, diagonal hatching, the black
@@ -29777,7 +29776,7 @@ const _S9_SCN={
     else if(b===8){ const fy=H*0.58; dotsIn(0,0,W,fy,rect(0,0,W,fy),PRI[2],(x,y)=>0.25+0.3*y/fy); g.fillStyle=css([214,212,206]); g.fillRect(0,fy,W,H-fy); dotsIn(0,fy,W,H-fy,rect(0,fy,W,H-fy),BLK,(x,y)=>0.25+0.55*(y-fy)/(H-fy));
       for(let q=0;q<3;q++){ const t=(q+0.5)/3, w=S*(0.3+0.1*at(ce,t)), x=W*(0.22+0.28*q); g.fillStyle=css(BLK); g.beginPath(); g.ellipse(x-w*0.2,fy+S*0.03+q*S*0.02,w*0.6,S*0.035,0,0,TAU); g.fill(); slot(x,fy-w*0.45+q*S*0.02,w,w*0.9,0,t); } }
     else { g.fillStyle=css(bg); g.fillRect(0,0,W,H); dots(rect(0,0,W,H),_s9mix(bg,BLK,0.15)); g.save(); g.translate(W/2,H/2); g.rotate(-1.0); g.fillStyle=css(WHT); g.fillRect(-W*2,-S*0.05,W*4,S*0.1); g.restore();
-      for(let q=0;q<8;q++){ const t=(q+0.5)/8; slot(W*(0.12+0.76*rnd()),H*(0.08+0.84*t),S*0.26,S*0.24,rnd()*TAU*0.1,t); } }
+      for(let q=0;q<8;q++){ const t=(q+0.5)/8; slot(W*(0.12+0.76*rnd()),H*(0.08+0.84*t),S*(a===6||a===7 ? 0.42 : 0.26),S*(a===6||a===7 ? 0.3 : 0.24),rnd()*TAU*0.1,t); } }
     // ── the first variant: the things ──
     if(clipP){ g.save(); clipP(); g.clip(); }
     SL.sort((u,v)=>u.t-v.t).forEach((q,i)=>{ if(q.t>p+1e-6) return; const c1=C(q.t,i), c2=C(q.t,i+2), w=q.w, h=q.h; g.save(); g.translate(q.x,q.y); g.rotate(q.rot);
@@ -29788,12 +29787,12 @@ const _S9_SCN={
         else { const bb=()=>{ g.beginPath(); g.ellipse(0,-u*0.1,u*1.1,u*0.7,0,0,TAU); g.moveTo(-u*0.3,u*0.5); g.lineTo(-u*0.7,u*1.0); g.lineTo(0,u*0.55); }; bb(); g.fillStyle=css(WHT); g.fill(); out(bb); }
         out(f); }
       else if(a===2){ const pts=[[-w/2,-h/2+h*0.2*rnd()],[w/2,-h/2],[w/2-w*0.15*rnd(),h/2],[-w/2,h/2-h*0.25*rnd()]], f=P(pts); fillP(f,c1); hatch(P([[-w/2,-h/2],[w*0.1,-h/2],[-w*0.2,h/2],[-w/2,h/2]]),BLK,-w,-h,w*2,h*2,0.8); out(f); }
-      else if(a===3){ const f=()=>{ g.beginPath(); g.ellipse(0,0,w/2,h/2,0,0,TAU); }; fillP(f,WHT); g.save(); f(); g.clip(); const nb=5; for(let k=0;k<nb;k++){ const x0=-w/2+w*k/nb; g.fillStyle=css(k%2 ? c1 : WHT); g.beginPath(); g.moveTo(x0,-h); g.lineTo(x0+w/nb,-h); g.lineTo(x0+w/nb-w*0.15,h); g.lineTo(x0-w*0.15,h); g.closePath(); g.fill(); if(k===nb-1||k===1) dotsIn(q.x-w,q.y-h,w*2,h*2,()=>{ g.beginPath(); g.rect(x0-w*0.15,-h,w/nb+w*0.15,h*2); },BLK,(x,y)=>0.6); } g.restore(); out(f); }
+      else if(a===3){ const oval=(b===0||b===4||b===7||b===9||b===8), f=oval ? ()=>{ g.beginPath(); g.ellipse(0,0,w/2,h/2,0,0,TAU); } : P([[-w/2+w*0.12,-h/2],[w/2,-h/2],[w/2-w*0.12,h/2],[-w/2,h/2]]); fillP(f,WHT); g.save(); f(); g.clip(); const nb=oval ? 5 : 7; for(let k=0;k<nb;k++){ const x0=-w/2+w*k/nb; g.fillStyle=css(k%2 ? c1 : (k%3===0 ? c2 : WHT)); g.beginPath(); g.moveTo(x0,-h); g.lineTo(x0+w/nb,-h); g.lineTo(x0+w/nb-w*0.15,h); g.lineTo(x0-w*0.15,h); g.closePath(); g.fill(); if(k===nb-1||k===1) dotsIn(q.x-w,q.y-h,w*2,h*2,()=>{ g.beginPath(); g.rect(x0-w*0.15,-h,w/nb+w*0.15,h*2); },BLK,(x,y)=>0.6); } g.restore(); out(f); }
       else if(a===4){ const n=24, top=[], bot=[]; for(let k=0;k<=n;k++){ const u=k/n, x=-w/2+w*u, y=Math.sin(u*Math.PI*1.4+i)*h*0.18, th=h*0.26*(1-0.5*Math.pow(u,3)); top.push([x,y-th]); bot.push([x,y+th]); } const f=P(top.concat(bot.reverse())); fillP(f,c1); out(f);
         g.strokeStyle=css(BLK); g.lineWidth=lw*0.8; for(let r=1;r<4;r++){ g.beginPath(); for(let k=0;k<=n*0.92;k++){ const u=k/n, x=-w/2+w*u, y=Math.sin(u*Math.PI*1.4+i)*h*0.18+h*0.26*(1-0.5*Math.pow(u,3))*(r/2-1); k?g.lineTo(x,y):g.moveTo(x,y); } g.stroke(); } }
-      else if(a===6){ const n=20, pts=[[-w/2,h/2]]; for(let k=0;k<=n;k++){ const u=k/n; pts.push([-w/2+w*u,-h*0.2-h*0.3*Math.sin(u*Math.PI)*(0.6+0.4*Math.sin(u*7+i))]); } pts.push([w/2,h/2]); const f=P(pts); fillP(f,_s9mix(c1,WHT,0.55)); dotsIn(q.x-w,q.y-h,w*2,h*2,f,_s9mix(c1,BLK,0.2),(x,y)=>0.95-(y-q.y+h/2)/h*0.6); out(f); }
-      else if(a===7){ const f=P([[-w/2,-h*0.22],[w/2,-h*0.22],[w/2,h*0.22],[-w/2,h*0.22]]); fillP(f,WHT); out(f); g.strokeStyle=css(BLK); g.lineWidth=lw*0.5; for(let r=0;r<5;r++){ const y=-h*0.16+r*h*0.08; g.beginPath(); g.moveTo(-w/2,y); g.lineTo(w/2,y); g.stroke(); }
-        for(let k=0;k<5;k++){ const x=-w*0.4+w*0.2*k, y=-h*0.16+((pb[(i*5+k)%m]|0)%5)*h*0.08; g.fillStyle=css(PRI[(k+i)%3]); g.beginPath(); g.arc(x,y,h*0.05,0,TAU); g.fill(); out(()=>{ g.beginPath(); g.arc(x,y,h*0.05,0,TAU); }); } }
+      else if(a===6){ const n=20, pts=[[-w/2,h/2]]; for(let k=0;k<=n;k++){ const u=k/n; pts.push([-w/2+w*u,-h*0.25-h*0.25*Math.sin(u*Math.PI)*(0.6+0.4*Math.sin(u*7+i))]); } pts.push([w/2,h/2]); const f=P(pts); fillP(f,_s9mix(c1,WHT,0.55)); dotsIn(q.x-w,q.y-h,w*2,h*2,f,_s9mix(c1,BLK,0.2),(x,y)=>0.95-(y-q.y+h/2)/h*0.6); out(f); }
+      else if(a===7){ const f=P([[-w/2,-h*0.36],[w/2,-h*0.36],[w/2,h*0.36],[-w/2,h*0.36]]); fillP(f,WHT); out(f); g.strokeStyle=css(BLK); g.lineWidth=lw*0.6; for(let r=0;r<5;r++){ const y=-h*0.26+r*h*0.13; g.beginPath(); g.moveTo(-w/2,y); g.lineTo(w/2,y); g.stroke(); }
+        const nn=Math.max(6,Math.round(w/(h*0.22))); for(let k=0;k<nn;k++){ const x=-w*0.44+w*0.88*k/(nn-1), y=-h*0.26+((pb[(i*7+k)%m]|0)%5)*h*0.13, rr=Math.min(h*0.075,w*0.04); g.strokeStyle=css(BLK); g.lineWidth=lw*0.6; g.beginPath(); g.moveTo(x+rr,y); g.lineTo(x+rr,y-h*0.22); g.stroke(); g.fillStyle=css(PRI[(k+i)%3]); g.beginPath(); g.arc(x,y,rr,0,TAU); g.fill(); out(()=>{ g.beginPath(); g.arc(x,y,rr,0,TAU); }); } }
       else if(a===8){ const f=()=>{ g.beginPath(); g.moveTo(-w/2,h/2); g.lineTo(-w/2,-h*0.05); g.ellipse(0,-h*0.05,w/2,h*0.45,0,Math.PI,0); g.lineTo(w/2,h/2); g.closePath(); }; fillP(f,_s9mix(c1,WHT,0.55)); dotsIn(q.x-w,q.y-h,w*2,h*2,f,_s9mix(c1,BLK,0.3),(x,y)=>0.15+0.8*Math.abs((x-q.x)/(w/2))); }
       else { const r=Math.min(w,h)*0.42, a1=rnd()*TAU, f=()=>{ g.beginPath(); g.moveTo(0,0); g.arc(0,0,r,a1+0.5,a1+TAU-0.1); g.closePath(); }; fillP(f,c1); out(f); g.strokeStyle=css(BLK); g.lineWidth=lw*0.5; for(let k=0;k<5;k++){ const an=a1+0.8+k*1.1; g.beginPath(); g.moveTo(0,0); g.lineTo(Math.cos(an)*r*0.8,Math.sin(an)*r*0.8); g.stroke(); }
         if(i%3===0){ for(let k=0;k<6;k++){ const an=k/6*TAU; g.fillStyle=css(WHT); g.beginPath(); g.ellipse(Math.cos(an)*r*0.18,Math.sin(an)*r*0.18,r*0.16,r*0.07,an,0,TAU); g.fill(); } } }
