@@ -26620,7 +26620,7 @@ const _FG_ROWED=0.6;   // how steady a piece must be (share of onsets on its typ
 const _FG9_POD={
   rothko:[null,['f2','f3','pace',0.7],['f2','f1','pace',-0.5],['f2','f1','loud',0.7],['fw','f3','regular',0.8],['fx','f4','pace',0.9],['fv','fv2','poly',-2.5],['fm','f3','regular',0.8],['fo','f2','energy',0.75],['f3','f1','pace',-0.5]],
   lichtenstein:[null,['p4','p3','regular',-0.6],['p1','p2','leaps',0.6],['pn','pm','pace',0.85],['p1','p3','energy',0.8],['p3','p2','pace',-0.5],['pz','p1','pace',-0.5],['p2','p4','poly',2.5],['p3','pz','regular',0.8],['p1','pm','minor',0.5]],
-  arcs:[null,['cq','c0','minor',0.5],['cp','c2','poly',2.5],['cs','cq','regular',0.8],['cq','cs','pace',0.8],['c0','cs','leaps',0.6],['c2','c0','pace',-0.5],['cv','cs','loud',0.7],['cb','cp','pace',0.85],['c0','cp','energy',0.8]],
+  arcs:[null,['G1','G4','minor',0.5],['G2','G3','poly',2.5],['G5','G1','regular',0.8],['G7','G5','pace',0.8],['G4','G8','leaps',0.6],['G3','G9','pace',-0.5],['G6','G5','loud',0.7],['G8','G2','pace',0.85],['G9','G2','energy',0.8]],
   spiral:[null,['as','a0','regular',0.8],['ar','as','pace',0.8],['at','ar','minor',0.5],['ad','a0','pace',-0.5],['a0','at','loud',0.7],['as','ad','minor',0.5],['a0','ar','poly',2.5],['ar','at','leaps',0.6],['ad','as','energy',0.8]],
   pollock:[null,['qd','qa','pace',0.8],['q0','qa','regular',-0.6],['qa','qd','minor',0.5],['qp','qa','poly',2.5],['qv','qa','energy',0.8],['qa','qv','loud',0.7],['qv','qd','leaps',0.6],['qd','q0','regular',0.8],['qa','qp','pace',-0.5]],
   mitchell:[null,['n0','nl','pace',-0.5],['nb','n1','loud',0.7],['n2','nl','regular',0.8],['n1','nb','minor',0.5],['nb','n0','poly',2.5],['nl','n2','leaps',0.6],['nh','n0','pace',-0.5],['n2','n1','energy',0.8],['nt','nl','minor',0.5]],
@@ -26640,7 +26640,7 @@ const _FG9_POD={
   monet:[null,['zl','zv','pace',0.85],['zi','zl','poly',3],['zp','zi','pace',0.85],['zs','zm','poly',3],['wt','wr','energy',0.85],['wb','wt','energy',0.85],['zm','zs','pace',0.85],['zv','zp','poly',3],['wr','wb','energy',0.85]],
   bauhaus:[null,['bt','bm','pace',0.85],['bs','bw','pace',0.9],['by','bs','energy',0.85],['bo','bi','leaps',0.9],['bq','bt','pace',0.9],['bw','bs','poly',3],['bm','bf','energy',0.85],['bi','bo','poly',3],['bf','bm','poly',3]],
   bulge:[null,['vf','vt','pace',0.85],['vq','vn','energy',0.85],['vp','v2','poly',3],['v2','vp','pace',0.85],['vt','vk','energy',0.85],['vz','vq','poly',3],['vn','vz','pace',0.85],['vs','vp','energy',0.85],['vk','vt','poly',3]],
-  wave:[null,['wf','wc','pace',0.85],['wl','ws','poly',3],['w1','wd','energy',0.85],['wc','wf','poly',3],['w2','wc','pace',0.85],['ws','wl','energy',0.85],['wm','wk','pace',0.85],['wk','wm','poly',3],['wd','w1','pace',0.85]],
+  wave:[null,['R1','R4','pace',0.85],['R2','R6','poly',3],['P4c','R5','energy',0.85],['R4','P4c','poly',3],['R5','R1','pace',0.85],['R6','R2','energy',0.85],['R7','R9','pace',0.85],['R8','R7','poly',3],['R9','R8','pace',0.85]],
   bloom:[null,['m0','mc','pace',-0.5],['mc','me','regular',0.8],['me','mb','minor',-0.5],['mb','mh','minor',0.5],['mh','me','pace',-0.5],['mg','m0','regular',-0.6],['mm','me','leaps',0.6],['m0','mb','loud',0.7],['mh','mg','poly',2.5]],
 };
 function _fg9PodOf(F, V9, keys, ci, A){ if(!V9 || ci<0 || _g95Lead(F,V9)<=0) return null; /*PODHOOK*/ if(typeof globalThis!=='undefined' && globalThis.__PF_POD) return globalThis.__PF_POD; const k=keys[ci], T=_FG9_POD[k]; if(!T) return null;
@@ -26674,6 +26674,39 @@ function _fg9Pod(pod, A, CW, CH, D, R, items, under, size, v7, pk){
         if(kind==='P3b') c=b ? _fgMix(_fgMix(A.pcCol((bins[0].pc+7)%12,60),P.c(A.pcCol((bins[0].pc+7)%12,60),0.9),0.5),[22,18,24],0.2) : _fgMix(_fgMix(A.pcCol(bins[0].pc,60),P.c(A.pcCol(bins[0].pc,60),0.9),0.6),P.ground,0.1);
         rkField(ctx,P,c,CW*q[0],CH*q[1],CW*q[2],CH*q[3],soft,kind==='fo' ? wgt*0.8 : kind==='P3b' ? 0.62 : kind==='P3a' ? 1.3 : wgt,r,b);
         if(kind==='fv' || kind==='fv2'){ const t=Math.min(q[2]*CW,q[3]*CH)*0.2; rkSh(ctx,_fgMix(P.ground,c,0.3),0.92,t*0.5,x=>x.rect(CW*q[0]+t,CH*q[1]+t*1.3,CW*q[2]-2*t,CH*q[3]-2.6*t)); } }); });
+    return true; };
+  /* K10 (20 Dec, his '1 Recept na celé rodiny'): the recipe of Riley × Hokusai 4 (the critic's 9.18) for whole families. The picture is the painter's own field — currents, bands, rings — with nothing set on it; at the piece's loudest place ONE thing happens to the field itself, and the SHAPE of that place is the partner's law (Hokusai a crest with a steep front, Lichtenstein one straight slanted fold, Matisse a wide soft oval, Picasso two folds in an angle). Nothing is laid on anything. */
+  const evPrep=()=>{ const nb=24, env=new Array(nb).fill(0), pcs=new Array(nb).fill(A.tonic), best=new Array(nb).fill(-1); let top=null; items.filter(i=>i.main).forEach(it=>{ const b=Math.min(nb-1,Math.floor(clamp(it.u,0,0.9999)*nb)); env[b]+=0.3+it.rk; if(it.rk>best[b]){ best[b]=it.rk; pcs[b]=it.pc; } if(!top || it.rk>top.rk) top=it; });
+    for(let pass=0;pass<3;pass++){ const e0=env.slice(); for(let i=0;i<nb;i++) env[i]=(e0[Math.max(0,i-1)]+2*e0[i]+e0[Math.min(nb-1,i+1)])/4; }
+    const mx=Math.max(...env,0.001), E=(t)=>{ const f=clamp(t,0,0.9999)*(nb-1), i=Math.floor(f), q=f-i; return (env[i]*(1-q)+env[Math.min(nb-1,i+1)]*q)/mx; }, pk9=(typeof globalThis!=='undefined' && globalThis.__PF_PK!=null) ? globalThis.__PF_PK : pk;
+    const ex=CW*(0.22+0.56*(top ? top.u : 0.5)), ey=CH*(0.3+0.4*(top ? 1-top.reg : 0.5)), RR=D*0.3, sm=(v,w)=>{ const q=clamp(0.5-v/w,0,1); return q*q*(3-2*q); };
+    const inside=(x,y)=>{ const dx=x-ex, dy=y-ey, rho=Math.hypot(dx,dy), th=Math.atan2(dy,dx);
+      if(pk9==='hokusai'){ const fr=0.5+0.5*Math.cos(th+0.5), lobe=RR*(0.5+0.55*Math.pow(fr,1.5)); return sm(rho-lobe,RR*(1.15-0.4*fr)); }
+      if(pk9==='lichtenstein') return sm(dx*0.82+dy*0.57,RR*0.5);
+      if(pk9==='picasso') return sm(Math.max(dx*0.5+dy*0.87, -dx*0.94+dy*0.34)-RR*0.1,RR*0.7);
+      if(pk9==='matisse') return sm(Math.hypot(dx/1.5,dy/0.8)-RR*0.62,RR*1.1);
+      if(pk9==='none') return 0; return sm(rho-RR*0.6,RR*0.8); };
+    return {nb,E,pcs,top,ex,ey,RR,inside,pk9}; };
+  /* the field of currents: o.th its direction, o.nl how many, o.wave 'sin' | 'tri' | 'none', o.fr(t) the beat along a current, o.amp(e,lf,t) its swing in gaps, o.col 'alt' (ink against one tone) | 'mono' (ink only) | 'hue' (every band its tone) | 'pair' (a tone and its opposite), o.w the band's width in gaps */
+  const rl=(o)=>{ const V=evPrep(), ca=Math.cos(o.th), sa=Math.sin(o.th), Lu=Math.abs(CW*ca)+Math.abs(CH*sa), Lv=Math.abs(CW*sa)+Math.abs(CH*ca), nl=o.nl, gap=Lv/nl, N=300, tri=(p)=>Math.asin(Math.sin(p))*0.6366; items.length=0;
+    under.push((ctx,P)=>{ let prev=null; const opp=_fgMix(P.c(A.pcCol(((V.top ? V.top.pc : A.tonic)+6)%12,60),0.9),P.ground,0.05);
+      for(let l=-1;l<nl+1;l++){ const v0=-Lv/2+(l+0.5)*gap, lf=clamp((l+0.5)/nl,0,1), tone=_fgMix(P.c(A.pcCol(V.pcs[(l*5+V.nb*4)%V.nb],60),0.85),P.ground,0.08), odd=((l%2)+2)%2===0;
+        const row=[]; for(let k=0;k<=N;k++){ const t=k/N, u=-Lu/2+t*Lu, bx=cx+u*ca-v0*sa, by=cy+u*sa+v0*ca, m=V.inside(bx,by), e=V.E(o.th>1 ? clamp(by/CH,0,1) : clamp(bx/CW,0,1)), trn=4*m*(1-m), ph=t*o.fr(t,e)+l*(o.lag==null ? 0.33 : o.lag);
+          let d; if(o.wave==='none') d=gap*(o.push||1.8)*m; else if(o.ev==='push') d=(o.wave==='tri' ? tri(ph) : Math.sin(ph))*gap*o.amp(e,lf,t)+gap*(o.push||1.8)*m; else { const a0=gap*o.amp(e,lf,t), amp=a0*(1-0.5*trn)+gap*0.45*trn; d=(o.wave==='tri' ? tri(ph+Math.PI*m) : Math.sin(ph+Math.PI*m))*amp; }
+          let v=v0+d; if(prev) v=Math.max(v,prev[k][0]+gap*(o.wave==='none' ? 0.78 : 0.62)); row.push([v,m,u,t]); } prev=row;
+        const c=o.col==='mono' ? P.ink : o.col==='hue' ? tone : o.col==='pair' ? (odd ? tone : opp) : (odd ? _fgMix(P.ink,tone,0.25) : tone), up=[], dn=[];
+        for(const q of row){ const hw=Math.min(gap*0.31, gap*(o.w||0.5)*(o.wave==='none' ? 1 : 0.7+0.6*Math.abs(Math.sin(q[3]*7+l*0.21)))/2*(1+0.15*q[1])); up.push([cx+q[2]*ca-(q[0]-hw)*sa, cy+q[2]*sa+(q[0]-hw)*ca]); dn.push([cx+q[2]*ca-(q[0]+hw)*sa, cy+q[2]*sa+(q[0]+hw)*ca]); }
+        ctx.fillStyle=_fgCss(c,0.95); ctx.beginPath(); up.forEach((q,i)=>i ? ctx.lineTo(q[0],q[1]) : ctx.moveTo(q[0],q[1])); for(let i=dn.length-1;i>=0;i--) ctx.lineTo(dn[i][0],dn[i][1]); ctx.closePath(); ctx.fill(); } });
+    return true; };
+  /* the field of rings: bands that are the level lines of one measure round a centre (o.kind 'circle' | 'square' | 'frame'), o.cs the centres with their clip [x,y,x0,y0,x1,y1], o.n how many bands; inside the place the bands slip outward by a band and a half and press together at its rim */
+  const rg=(o)=>{ const V=evPrep(); items.length=0;
+    under.push((ctx,P)=>{ for(const C of o.cs){ const c0=[C[0],C[1]], Rm=C[6]||Math.hypot(Math.max(c0[0],CW-c0[0]),Math.max(c0[1],CH-c0[1])), n=o.n, gap=Rm/n, NA=240, sx=o.kind==='frame' ? CW/Math.min(CW,CH) : 1, sy=o.kind==='frame' ? CH/Math.min(CW,CH) : 1;
+        const ray=(a)=>{ const ax=Math.cos(a), ay=Math.sin(a); return o.kind==='circle' ? 1 : 1/Math.max(Math.abs(ax)/sx,Math.abs(ay)/sy); };
+        const ring=(lev)=>{ const pts=[]; for(let k=0;k<NA;k++){ const a=k/NA*6.2832, q=ray(a), r0=lev*q, m=V.inside(c0[0]+Math.cos(a)*r0,c0[1]+Math.sin(a)*r0), r=r0+gap*(o.push||1.5)*m*q; pts.push([c0[0]+Math.cos(a)*r,c0[1]+Math.sin(a)*r]); } return pts; };
+        ctx.save(); ctx.beginPath(); ctx.rect(C[2],C[3],C[4]-C[2],C[5]-C[3]); ctx.clip();
+        for(let i=n+2;i>=0;i--){ const pc0=V.pcs[(i*(o.step||3))%V.nb], pcP=V.pcs[((i+1)*(o.step||3))%V.nb], tone=_fgMix(P.c(A.pcCol(pc0===pcP && i%2 ? (pc0+5)%12 : pc0,60),0.86),P.ground,0.06), outer=ring((i+1)*gap-gap*0.07), inner=i ? ring(i*gap+gap*0.07) : null;
+          ctx.fillStyle=_fgCss(o.ink && i%2 ? _fgMix(P.ink,tone,0.2) : tone,0.96); ctx.beginPath(); outer.forEach((q,k)=>k ? ctx.lineTo(q[0],q[1]) : ctx.moveTo(q[0],q[1])); ctx.closePath(); if(inner){ inner.forEach((q,k)=>k ? ctx.lineTo(q[0],q[1]) : ctx.moveTo(q[0],q[1])); ctx.closePath(); } ctx.fill('evenodd'); }
+        ctx.restore(); } });
     return true; };
   switch(pod){
     // Rothko — f2: No. 14, a tall field over a low one · f1: one field, the canvas round it · fw: White Center, a thin light band between two fields ·
@@ -27059,7 +27092,8 @@ function _fg9Pod(pod, A, CW, CH, D, R, items, under, size, v7, pk){
         else if(pod==='v2'){ const k1=Math.exp(-Math.pow(Math.hypot(x-o1[0],y-o1[1])/mx,2)*7), k2=Math.exp(-Math.pow(Math.hypot(x-o2[0],y-o2[1])/mx,2)*7), X=x, Y=y; x=X+(X-o1[0])*0.45*k1-(X-o2[0])*0.3*k2; y=Y+(Y-o1[1])*0.45*k1-(Y-o2[1])*0.3*k2; s=base*clamp(0.62+0.5*k1-0.42*k2,0.2,1.1); ord=Math.hypot(X-o1[0],Y-o1[1]); }
         else if(pod==='vf'){ s=base*[1,0.55,0.8][(gx+gy*2)%3]; ord=gy*cols+gx; }
         C.push([x,y,s,ord,rot]); }
-      C.sort((p,q)=>p[3]-q[3]); const add=[]; items.slice().sort((p,q)=>(p.t-q.t)||(p.k-q.k)).forEach((it,j)=>{ const c=C[j%C.length], lap=Math.floor(j/C.length); it.x=c[0]; it.y=c[1]; it.s=c[2]*Math.pow(0.55,lap)*(it.main ? 1 : 0.86); it.rot=c[4]; if(pod==='vf') add.push(Object.assign({},it,{x:CW-c[0], flip:1, k:it.k+500})); }); items.push(...add); return true; }
+      C.sort((p,q)=>p[3]-q[3]); const add=[]; items.slice().sort((p,q)=>(p.t-q.t)||(p.k-q.k)).forEach((it,j)=>{ const c=C[j%C.length], lap=Math.floor(j/C.length); it.x=c[0]; it.y=c[1]; it.s=c[2]*Math.pow(0.55,lap)*(it.main ? 1 : 0.86); it.rot=c[4]; if(pod==='vf') add.push(Object.assign({},it,{x:CW-c[0], flip:1, k:it.k+500})); }); items.push(...add);
+      return true; }
     // Stella — cv: the notched Vs, chevrons one in another, the forms down their arms · cb: the picture grows from its edge, bands parallel to the frame, the middle left open
     case 'cv': { const sl=CH*0.2, lev=4;
       under.push((ctx,P)=>{ for(let k=-2;k<lev+3;k++){ ctx.strokeStyle=_fgCss(k%2 ? P.ink : _fgMix(P.ground,P.ink,0.25),0.12); ctx.lineWidth=CH*0.045; ctx.beginPath(); ctx.moveTo(-CW*0.05,CH*(0.02+0.24*k)); ctx.lineTo(cx,CH*(0.02+0.24*k)+sl*1.1); ctx.lineTo(CW*1.05,CH*(0.02+0.24*k)); ctx.stroke(); } });
@@ -27224,6 +27258,32 @@ function _fg9Pod(pod, A, CW, CH, D, R, items, under, size, v7, pk){
         const yv=(xx)=>{ const u=(xx-X)/W; return bow ? ye-tilt+(2*u*(1-u)*bow*sgn*2)+u*u*(-bow*0.4*sgn) : ye-tilt+2*tilt*u; }, ev=Bv ? _fgMix(deepC,lightC,0.5) : _fgMix(lightC,[255,240,205],0.5);
         ctx.save(); ctx.beginPath(); ctx.rect(X+D*0.02,0,W-D*0.04,CH); ctx.clip(); for(let k=0;k<5;k++){ const hw=W*(0.7-0.13*k); rkSh(ctx,ev,0.13,D*0.035,x=>{ x.moveTo(xp-hw,yv(xp-hw)-sgn*D*0.004); for(let i=1;i<=12;i++){ const xx=xp-hw+2*hw*i/12; x.lineTo(xx,yv(xx)-sgn*D*0.004); } for(let i=12;i>=0;i--){ const xx=xp-hw+2*hw*i/12; x.lineTo(xx,yv(xx)-sgn*D*0.03); } x.closePath(); }); } ctx.restore(); });
       return true; }
+    /* Riley, the family on the recipe — R1 Fall: upright currents that tighten down the canvas, ink only · R2 Late Morning: upright bands of colour, straight until the one place · R4 Cataract: currents whose swing grows down the canvas, a tone against its opposite · R5 Crest: slow lanes on the slant · R6: wide ribbons of colour on the other slant · R8: zigzags · R7 Movement in Squares: a chequer whose columns close toward one fold · R9: discs in a close lattice that flatten where the fold is */
+    case 'R1': return rl({th:1.5708,nl:40,wave:'sin',fr:(t)=>4+15*t*t,amp:(e,lf,t)=>0.25+1.1*t*(0.5+0.5*e),col:'mono',w:0.5});
+    case 'R2': return rl({th:1.5708,nl:26,wave:'none',fr:()=>0,col:'hue',w:0.56,push:2.2});
+    case 'R4': return rl({th:0,nl:38,wave:'sin',fr:(t,e)=>8,amp:(e,lf)=>0.15+2.0*Math.pow(lf,1.6)*(0.5+0.5*e),col:'pair',w:0.5,lag:0.18});
+    case 'R5': return rl({th:-0.5,nl:34,wave:'sin',fr:()=>3.2,amp:(e)=>0.5+1.0*e,col:'alt',w:0.52,lag:0.12});
+    case 'R6': return rl({th:0.72,nl:16,wave:'none',fr:()=>0,col:'hue',w:0.6,push:1.6});
+    case 'R8': return rl({th:0,nl:30,wave:'tri',fr:()=>34,amp:()=>0.95,col:'alt',w:0.46,lag:0,ev:'push',push:2.4});
+    case 'R7': { const V=evPrep(), nx=16, ny=22; items.length=0;
+      under.push((ctx,P)=>{ const fx=(y)=>{ const dy=(y-V.ey)/CH; return V.ex+(V.pk9==='lichtenstein' ? dy*CW*0.5 : V.pk9==='hokusai' ? Math.sin(dy*3.1)*CW*0.16 : V.pk9==='picasso' ? Math.abs(dy)*CW*0.42-CW*0.06 : V.pk9==='matisse' ? dy*dy*CW*0.5 : 0); }, pw=V.pk9==='matisse' ? 1.35 : 1.9;
+        const X=(i,y)=>{ const f=fx(y), u=i/nx*CW, d=u-f, span=d<0 ? f : CW-f; return span<=1 ? u : f+Math.sign(d)*span*Math.pow(Math.abs(d)/span,pw); };
+        for(let r=0;r<ny;r++){ const y0=CH*r/ny, y1=CH*(r+1)/ny, tone=_fgMix(P.c(A.pcCol(V.pcs[(r*5)%V.nb],60),0.85),P.ground,0.1); for(let i=0;i<nx;i++){ if((i+r)%2) continue; ctx.fillStyle=_fgCss(_fgMix(P.ink,tone,0.22+0.5*V.inside((X(i,y0)+X(i+1,y0))/2,(y0+y1)/2)),0.96); ctx.beginPath(); ctx.moveTo(X(i,y0),y0); ctx.lineTo(X(i+1,y0),y0); ctx.lineTo(X(i+1,y1),y1+0.5); ctx.lineTo(X(i,y1),y1+0.5); ctx.closePath(); ctx.fill(); } } });
+      return true; }
+    case 'R9': { const V=evPrep(), nx=13, ny=Math.round(13*CH/CW), cw=CW/nx, ch=CH/ny; items.length=0;
+      under.push((ctx,P)=>{ for(let r=0;r<ny;r++) for(let i=0;i<nx+1;i++){ const x=cw*(i+(r%2 ? 0 : 0.5)), y=ch*(r+0.5), m=V.inside(x,y), t=clamp(x/CW,0,0.999), tone=_fgMix(P.c(A.pcCol(V.pcs[Math.floor(t*V.nb)],60),0.85),P.ground,0.08), e=V.E(t);
+          ctx.fillStyle=_fgCss(_fgMix((i+r)%3===0 ? tone : _fgMix(P.ink,tone,0.2),P.ground,0.4*m),0.96); ctx.beginPath(); ctx.ellipse(x,y,cw*0.36*(0.8+0.2*e),Math.max(ch*0.03,cw*0.36*(0.8+0.2*e)*(1-0.72*m*(V.pk9==='lichtenstein' ? 4*m*(1-m)+0.25 : 1))),0,0,6.2832); ctx.fill(); } });
+      return true; }
+    /* Stella on the recipe: his bands ARE the picture — G1 concentric squares · G2 the Protractor, half rings from the foot and a full fan above · G3 two centres of rings · G4 bands grown from the edge of the canvas (the frame's own shape) · G5 the black paintings, bands across on the slant · G6 the notched Vs. At the loudest place the bands slip by a band and a half: his notch, cut by the partner's law. */
+    case 'G1': return rg({kind:'square',n:9,cs:[[cx,cy,0,0,CW,CH,Math.max(CW,CH)*0.5]],step:5,ink:1});
+    case 'G2': return rg({kind:'circle',n:8,cs:[[cx,CH*0.52,0,0,CW,CH*0.52,CW*0.62],[cx,CH*1.0,0,CH*0.52,CW,CH,CW*0.62]],step:3});
+    case 'G3': return rg({kind:'circle',n:7,cs:[[cx,CH*0.26,0,0,CW,CH*0.5,CW*0.6],[cx,CH*0.74,0,CH*0.5,CW,CH,CW*0.6]],step:5,ink:1});
+    case 'G4': return rg({kind:'frame',n:8,cs:[[cx,cy,0,0,CW,CH,Math.min(CW,CH)*0.5]],step:7,ink:1});
+    case 'G5': return rl({th:-0.62,nl:20,wave:'none',fr:()=>0,col:'mono',w:0.6,push:1.5});
+    case 'G6': return rl({th:0,nl:22,wave:'tri',fr:()=>6.2832*1.5,amp:()=>3.2,col:'hue',w:0.56,lag:0,ev:'push',push:2.2});
+    case 'G7': return rg({kind:'square',n:13,cs:[[cx,cy,0,0,CW,CH,Math.max(CW,CH)*0.5]],step:5,ink:1});
+    case 'G8': return rg({kind:'frame',n:12,cs:[[cx,cy,0,0,CW,CH,Math.min(CW,CH)*0.5]],step:3});
+    case 'G9': return rg({kind:'circle',n:11,cs:[[cx,CH*0.5,0,0,CW,CH,Math.hypot(CW,CH)*0.5]],step:7,ink:1});
     case 'P3a': return rkF([[0.07,0.05,0.86,0.57],[0.11,0.69,0.78,0.25]],'P3a');   /* Rothko pilot A: a luminous field over a deep one, the light of the ground burning in the gap between */
     case 'P3b': return rkF([[0.05,0.04,0.9,0.6],[0.13,0.47,0.74,0.47]],'P3b');   /* Rothko pilot B: the lower field rises through the upper one, the band where both lie is a third colour neither has */
   }
