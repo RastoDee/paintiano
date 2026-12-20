@@ -17530,6 +17530,16 @@ function kusamaPhaseAccum(ctx,CW,CH,chords,lim,gc,sessionSeed){
 }
 
 // ── Kusama F2: Dot chains — variant 6 since Nov 2026 (the Tendril nets below are retired, their code kept). ──
+/* the marks her chains can be made of when she paints with herself: the net's loop (the Infinity Net), a light of the mirrored room (it glows on the dark), a dotted sphere */
+function _kuMark(ctx,m,x,y,r,c,acc,ground,css,hr){
+  if(m==='net'){ ctx.strokeStyle=css(c); ctx.lineWidth=Math.max(1,r*0.42); ctx.lineCap='round'; ctx.beginPath(); ctx.arc(x,y,r*0.95,-0.75,3.89); ctx.stroke(); if(acc){ ctx.fillStyle=css(c); ctx.beginPath(); ctx.arc(x,y,r*0.34,0,6.2832); ctx.fill(); } return; }
+  if(m==='light'){ ctx.save(); ctx.globalCompositeOperation='lighter'; const g=(al)=>'rgba('+(c[0]|0)+','+(c[1]|0)+','+(c[2]|0)+','+al.toFixed(3)+')'; ctx.fillStyle=g(0.035); ctx.beginPath(); ctx.arc(x,y,r*2.6,0,6.2832); ctx.fill(); ctx.fillStyle=g(0.12); ctx.beginPath(); ctx.arc(x,y,r*1.4,0,6.2832); ctx.fill();
+    const w=[(c[0]+510)/3,(c[1]+510)/3,(c[2]+510)/3]; ctx.fillStyle='rgba('+(w[0]|0)+','+(w[1]|0)+','+(w[2]|0)+','+(acc?0.95:0.75)+')'; ctx.beginPath(); ctx.arc(x,y,r*(acc?0.85:0.6),0,6.2832); ctx.fill(); ctx.restore(); return; }
+  if(m==='sphere'){ const lt=c.map(v=>Math.min(255,v+70)), dk=c.map(v=>v*0.45); const g=ctx.createRadialGradient(x-r*0.3,y-r*0.3,r*0.1,x,y,r); g.addColorStop(0,css(lt)); g.addColorStop(1,css(dk)); ctx.fillStyle=g; ctx.beginPath(); ctx.arc(x,y,r,0,6.2832); ctx.fill();
+    if(r>3){ const L=(c[0]*0.299+c[1]*0.587+c[2]*0.114); ctx.fillStyle=L>128?'rgba(20,16,30,0.9)':'rgba(245,245,250,0.9)'; ctx.beginPath(); const n=Math.max(5,Math.min(26,Math.round(r*0.7))); for(let k=0;k<n;k++){ const a=hr()*6.2832, q=Math.sqrt(hr())*0.86*r, rr=Math.max(0.8,r*(0.05+0.05*hr())); ctx.moveTo(x+Math.cos(a)*q+rr,y+Math.sin(a)*q); ctx.arc(x+Math.cos(a)*q,y+Math.sin(a)*q,rr,0,6.2832); } ctx.fill(); } return; }
+  if(m==='eye'){ const ew=r*1.15, eh=r*0.62; ctx.fillStyle=css(c); ctx.beginPath(); ctx.moveTo(x-ew,y); ctx.quadraticCurveTo(x,y-eh*2,x+ew,y); ctx.quadraticCurveTo(x,y+eh*2,x-ew,y); ctx.closePath(); ctx.fill(); ctx.fillStyle=css(ground); ctx.beginPath(); ctx.arc(x,y,eh*0.62,0,6.2832); ctx.fill(); if(acc){ ctx.fillStyle=css(c); ctx.beginPath(); ctx.arc(x,y,eh*0.3,0,6.2832); ctx.fill(); } return; }   // her eye (the wall's canvases)
+  if(m==='drop'){ ctx.fillStyle=css(c); ctx.beginPath(); ctx.moveTo(x,y-r*1.9); ctx.quadraticCurveTo(x+r*1.05,y+r*0.2,x,y+r); ctx.quadraticCurveTo(x-r*1.05,y+r*0.2,x,y-r*1.9); ctx.fill(); if(acc){ ctx.fillStyle=css(ground); ctx.beginPath(); ctx.arc(x,y+r*0.15,r*0.3,0,6.2832); ctx.fill(); } return; }   // the tip of her tentacle (Life)
+  ctx.fillStyle=css(c); ctx.beginPath(); ctx.arc(x,y,r,0,6.2832); ctx.fill(); }
 function kusamaPhaseChains(ctx,CW,CH,chords,lim,gc,sessionSeed){
   /* Dot chains (Nov 2026, in place of the Tendril nets): one saturated ground and her dots in chains that never touch, swelling and
      shrinking across the canvas. The piece sets everything: the ground the Mosaic's largest colour family (28 Nov 2026; it was the
@@ -17538,14 +17548,14 @@ function kusamaPhaseChains(ctx,CW,CH,chords,lim,gc,sessionSeed){
      at its moment; the accents are the dots in the chord's own colour with a dark heart. It grows chain by chain. */
   const ss=sessionSeed|0,cn=chords.length,N=Math.max(1,Math.min(cn,lim)), reveal=Math.max(0,Math.min(1,N/cn)), D=Math.min(CW,CH);
   const A=_kd2Analyze(chords,gc), isAcc=_mtAccOf(A), dens=_pieceDens(chords); const PK=[_mzLead(chords,gc)];
-  const pr=_seedRnd(61900,_mrPieceKey(chords),0,0); pr(); const lay=Math.floor(pr()*4)%4, inv=pr()<0.3, ang=lay===2?(pr()<0.5?-1:1)*(0.5+0.4*pr()):lay===1?Math.PI/2:0, fx=0.6+1.6*pr(), fy=0.6+1.8*pr(), ph=pr()*6.28, warp=0.5+1.2*pr(), wobA=0.25+0.5*pr(), wobL=0.25+0.5*pr(), ccx=CW*(0.25+0.5*pr()), ccy=CH*(0.25+0.5*pr());
+  const pr=_seedRnd(61900,_mrPieceKey(chords),0,0); pr(); const KQ=(_S9_Q && _S9_Q.kc) || null; const lay=(l0=>KQ && KQ.lay!=null ? KQ.lay : l0)(Math.floor(pr()*4)%4), inv=(i0=>KQ && KQ.inv!=null ? KQ.inv : i0)(pr()<0.3), ang=lay===2?(pr()<0.5?-1:1)*(0.5+0.4*pr()):lay===1?Math.PI/2:0, fx=0.6+1.6*pr(), fy=0.6+1.8*pr(), ph=pr()*6.28, warp=0.5+1.2*pr(), wobA=0.25+0.5*pr(), wobL=0.25+0.5*pr(), ccx=CW*(0.25+0.5*pr()), ccy=CH*(0.25+0.5*pr());
   const sat=(c)=>{ const m=(c[0]+c[1]+c[2])/3; return c.map(v=>Math.max(0,Math.min(255,m+(v-m)*1.1)*0.94+8)); }; const lum=(c)=>(c[0]*0.299+c[1]*0.587+c[2]*0.114)/255;
-  const G0=sat(PK[0]||[230,190,40]); const ground=inv?[10,10,12]:G0, ink=inv?G0:(lum(G0)>0.42?[10,10,12]:[246,234,216]); const css=(c)=>'rgb('+(c[0]|0)+','+(c[1]|0)+','+(c[2]|0)+')';
+  const G0=(KQ && KQ.g) ? KQ.g : sat(PK[0]||[230,190,40]); const ground=inv?[10,10,12]:G0, ink=inv?G0:(lum(G0)>0.42?[10,10,12]:[246,234,216]); const css=(c)=>'rgb('+(c[0]|0)+','+(c[1]|0)+','+(c[2]|0)+')';
   ctx.fillStyle=css(ground); ctx.fillRect(0,0,CW,CH);
   /* the loudness of the music over time, smoothed */
   const K=48, V=new Array(K).fill(0), Wt=new Array(K).fill(0); for(let i=0;i<cn;i++){ const ev=A.ev[i]; if(!ev) continue; const k=Math.min(K-1,Math.floor(i/cn*K)); V[k]+=ev.v; Wt[k]++; } for(let k=0;k<K;k++) V[k]=Wt[k]?V[k]/Wt[k]:(k?V[k-1]:0.5);
   let vmin=1,vmax=0; V.forEach(v=>{ if(v<vmin) vmin=v; if(v>vmax) vmax=v; }); const loud=(t)=>{ const x=Math.max(0,Math.min(K-1.001,t*(K-1))), k=Math.floor(x), f=x-k; const v=V[k]+(V[k+1]-V[k])*f; return vmax>vmin+0.02?(v-vmin)/(vmax-vmin):0.5; };
-  const s=D*(0.105-0.05*Math.min(1,dens*1.6));   /* the spacing of the chains: a dense piece, a finer field */
+  const s=D*(0.105-0.05*Math.min(1,dens*1.6))*((KQ && KQ.sc) || 1);   /* the spacing of the chains: a dense piece, a finer field */
   const size=(u,v,t)=>{ const w=0.5+0.5*Math.sin(6.2832*(fx*u+fy*v)+ph+warp*Math.sin(6.2832*(fy*u-fx*v)*0.7+ph*1.7)); return s*Math.max(0.09,Math.min(0.46,0.1+0.3*w*(0.45+0.75*loud(t))+0.08*loud(t))); };
   const dots=[];
   if(lay===3){ /* rings round a centre */
@@ -17553,10 +17563,11 @@ function kusamaPhaseChains(ctx,CW,CH,chords,lim,gc,sessionSeed){
     for(let c=0;c<=nr;c++){ const R=c*s; if(c===0){ dots.push({x:ccx,y:ccy,r:s*0.42,t:0}); continue; } const L=6.2832*R; let d=0, a0=c*0.7+ph; while(d<L-s*0.2){ const th=a0+d/R, x=ccx+Math.cos(th)*R, y=ccy+Math.sin(th)*R, t=(c+d/L)/(nr+1); const r=Math.min(size(x/CW,y/CH,t),(L-d)/2.2); if(r<s*0.05) break; d+=r; const th2=a0+d/R; dots.push({x:ccx+Math.cos(th2)*R,y:ccy+Math.sin(th2)*R,r,t}); d+=r+s*0.07; } }
   } else { /* chains down, across, or on the slant: all swaying together, so they never touch */
     const ca=Math.cos(ang), sa=Math.sin(ang), Lg=Math.abs(CW*sa)+Math.abs(CH*ca), Wd=Math.abs(CW*ca)+Math.abs(CH*sa), nc=Math.ceil(Wd/s)+2;
-    for(let c=0;c<nc;c++){ const xc=-Wd/2-s+c*s+s*0.5; let y=-Lg/2-s; while(y<Lg/2+s){ const t=Math.max(0,Math.min(1,(c+(y+Lg/2)/Lg)/nc)); const px0=xc+s*wobA*Math.sin(6.2832*y/(Lg*wobL)+ph), X0=CW/2+px0*ca-y*sa, Y0=CH/2+px0*sa+y*ca; const r=size(X0/CW,Y0/CH,t); y+=r; const px=xc+s*wobA*Math.sin(6.2832*y/(Lg*wobL)+ph); dots.push({x:CW/2+px*ca-y*sa,y:CH/2+px*sa+y*ca,r,t}); y+=r+s*0.07; } }
+    for(let c=0;c<nc;c++){ const xc=-Wd/2-s+c*s+s*0.5; let y=-Lg/2-s; while(y<Lg/2+s){ const t=Math.max(0,Math.min(1,(c+(y+Lg/2)/Lg)/nc)); const px0=xc+s*wobA*((KQ && KQ.wob) || 1)*Math.sin(6.2832*y/(Lg*wobL)+ph), X0=CW/2+px0*ca-y*sa, Y0=CH/2+px0*sa+y*ca; const r=size(X0/CW,Y0/CH,t); y+=r; const px=xc+s*wobA*((KQ && KQ.wob) || 1)*Math.sin(6.2832*y/(Lg*wobL)+ph); dots.push({x:CW/2+px*ca-y*sa,y:CH/2+px*sa+y*ca,r,t}); y+=r+s*0.07; } }
   }
   dots.sort((p,q)=>p.t-q.t); const n=Math.ceil(dots.length*reveal);
   for(let i=0;i<n;i++){ const d=dots[i]; if(d.x<-d.r||d.x>CW+d.r||d.y<-d.r||d.y>CH+d.r) continue; const ci=Math.max(0,Math.min(cn-1,Math.floor(d.t*cn))); const hr=_seedRnd(61950+i,ss,0,0); hr(); const acc=(isAcc(A.ev[ci]) && d.r>s*0.2) || hr()<0.035;
+    if(KQ && KQ.m && KQ.m!=='dot'){ const c=acc ? sat(_kusChord(chords,ci,gc).rgb) : (KQ.m==='light' ? _kwVivid(_kusChord(chords,ci,gc).rgb) : ink); _kuMark(ctx,KQ.m,d.x,d.y,d.r,c,acc,ground,css,hr); continue; }   // with herself: the chains made of the other variant's mark
     if(acc){ const c=sat(_kusChord(chords,ci,gc).rgb); ctx.fillStyle=css(c); ctx.beginPath(); ctx.arc(d.x,d.y,d.r,0,6.2832); ctx.fill(); ctx.fillStyle=css(inv?ground:[10,10,12]); ctx.beginPath(); ctx.arc(d.x,d.y,d.r*0.38,0,6.2832); ctx.fill(); }
     else { ctx.fillStyle=css(ink); ctx.beginPath(); ctx.arc(d.x,d.y,d.r,0,6.2832); ctx.fill(); } }
 }
@@ -29016,9 +29027,15 @@ function _fs9Obl(ctx,k,CW,CH,chords,lim,gc,ss,mode,a,b,noGround){ const T=_S9_LA
   const [sc,sg]=mk(); sg.translate(CW*0.5,CH*0.5); sg.scale(1.7,1.7); sg.translate(-CW*0.42,-CH*0.46); own(sg,b,false);
   sg.setTransform(1,0,0,1,0,0); sg.globalCompositeOperation='color'; sg.drawImage(fc,0,0); sg.globalCompositeOperation='destination-in'; sg.drawImage(fc,0,0);
   ctx.drawImage(sc,0,0,CW,CH); return true; }
+// Kusama with herself (20 Dec 2026, without pasting): one picture of her Dot chains; the first variant gives the mark, the second how the chains run and their ground.
+// A variant that repeats a known work (Pumpkin, Flowers, Tulips) gives only a colour of its ground, never its motif.
+const _KU_MK={0:'light',2:'net',3:'eye',4:'sphere',8:'drop'};   // the rest: her dot
+const _KU_RUN={0:{lay:3,inv:true,g:[6,5,10]}, 2:{lay:1,inv:true,g:[12,12,16],sc:0.8}, 3:{lay:0,wob:0.2}, 4:{lay:3,inv:true,g:[18,14,30]}, 5:{lay:2,g:[240,206,40]}, 6:{g:[236,196,34]}, 7:{g:[226,64,92]}, 8:{lay:0,wob:2.4,g:[238,232,220]}, 9:{g:[214,52,40]}};
+function _fs9KuC(ctx,CW,CH,chords,lim,gc,ss,mode,a,b,noGround){ const mk=_KU_MK[a]||'dot', run=Object.assign({inv:false},_KU_RUN[b]||{}); if(mk==='light' && !run.inv){ run.inv=true; run.g=[6,5,10]; }   // a light glows only on the dark
+  const q0=_S9_Q; _S9_Q={kc:Object.assign({m:mk},run)}; try{ _fu6Own(ctx,'kusama',CW,CH,chords,lim,gc,ss,mode,1,!!noGround); } finally { _S9_Q=q0; } return true; }
 function _fs9Self(ctx, CW, CH, chords, lim, gc, ss, mode, F, noGround){
   const k=F.keys[0];
-  if(k==='rothko' || k==='kusama' || k==='bauhaus'){ const a=((F.phs[0]|0)%10+10)%10, b=(((F.phs[1]===undefined ? a : F.phs[1])|0)%10+10)%10; if(a===b){ _fu6Own(ctx,k,CW,CH,chords,lim,gc,ss,mode,a,!!noGround); return true; } return k==='rothko' ? _fs9Rot(ctx,CW,CH,chords,lim,gc,ss,mode,a,b,noGround) : k==='kusama' ? _fs9Obl(ctx,k,CW,CH,chords,lim,gc,ss,mode,a,b,noGround) : _fs9Lay(ctx,k,CW,CH,chords,lim,gc,ss,mode,a,b,noGround); }
+  if(k==='rothko' || k==='kusama' || k==='bauhaus'){ const a=((F.phs[0]|0)%10+10)%10, b=(((F.phs[1]===undefined ? a : F.phs[1])|0)%10+10)%10; if(a===b){ _fu6Own(ctx,k,CW,CH,chords,lim,gc,ss,mode,a,!!noGround); return true; } return k==='rothko' ? _fs9Rot(ctx,CW,CH,chords,lim,gc,ss,mode,a,b,noGround) : k==='kusama' ? (globalThis.__S9ALT==='obl' ? _fs9Obl(ctx,k,CW,CH,chords,lim,gc,ss,mode,a,b,noGround) : _fs9KuC(ctx,CW,CH,chords,lim,gc,ss,mode,a,b,noGround)) : _fs9Lay(ctx,k,CW,CH,chords,lim,gc,ss,mode,a,b,noGround); }
   if(_S9_PRE[k] || k==='kandinsky'){ const a=((F.phs[0]|0)%10+10)%10, b=(((F.phs[1]===undefined ? a : F.phs[1])|0)%10+10)%10; if(a===b){ _fu6Own(ctx,k,CW,CH,chords,lim,gc,ss,mode,a,!!noGround); return true; } if(k==='kandinsky' && (a===1 || b===1)) return false;   /* the Cosmic scatter is a transcription of the notes, the owner keeps it out of the fusions with himself: the earlier scene paints */ return k==='kandinsky' ? _fs9Kan(ctx,CW,CH,chords,lim,gc,ss,mode,a,b,noGround) : _fs9Told(ctx,k,CW,CH,chords,lim,gc,ss,mode,a,b,noGround); }
   if(k==='mondrian' || k==='matisse'){ const a=((F.phs[0]|0)%10+10)%10, b=(((F.phs[1]===undefined ? a : F.phs[1])|0)%10+10)%10; if(a===b){ _fu6Own(ctx,k,CW,CH,chords,lim,gc,ss,mode,a,!!noGround); return true; } return (k==='mondrian' ? _fs9Mond : _fs9Mat)(ctx,CW,CH,chords,lim,gc,ss,mode,a,b,noGround); }
   const T=_S9_SF[k]; if(!T) return false;
