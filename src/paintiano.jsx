@@ -29538,7 +29538,7 @@ const _S9_SCN={
   // growing wave, Late Morning's verticals, Blaze's rings round the peak, Cataract's travelling phase, Crest's converging bundle, the braid, the Rhomboids' chevrons).
   // Movement in Squares (7) and Hesitate (9) bring only their colour: black and white, or one hue; the other variant then gives both the band and the law.
   sfRil(g,W,H,s,p,R,G,o){ const S=Math.min(W,H), ph=o.phs||[1,2], a0=(((ph[0]|0)%10)+10)%10, b0=((((ph[1]===undefined ? (ph[0]|0)+3 : ph[1])|0)%10)+10)%10, TAU=Math.PI*2, cl=_s9cl;
-    const mx=(q)=>q===7||q===9, mixC=mx(a0) ? a0 : mx(b0) ? b0 : -1; let a=a0, b=b0; if(mx(a)&&mx(b)){ a=0; b=0; } else if(mx(a)) a=b; else if(mx(b)) b=a;
+    const mx=(q)=>q===7||q===9, mixC=mx(a0) ? a0 : mx(b0) ? b0 : -1; let a=a0, b=b0; if(mx(a)&&mx(b)){ a=a0===7 ? 2 : 4; b=a0; } else if(mx(a)){ a=b; b=a0; }   /* the other variant gives the band; the fold of Movement in Squares or Hesitate (no squares, no discs) carries it */
     const m=48, smo=(A0,r)=>A0.map((v,k)=>{ let q=0, n=0; for(let j=Math.max(0,k-r);j<=Math.min(m-1,k+r);j++){ const wq=r+1-Math.abs(j-k); q+=A0[j]*wq; n+=wq; } return q/n; }), ce=smo(s.ce,4), ct=smo(s.ct,6), at=(arr,t)=>{ const f=cl(t)*(m-1), i=Math.floor(f), r=f-i; return arr[i]*(1-r)+arr[Math.min(m-1,i+1)]*r; }, lit=(c,f)=>c.map(v=>Math.max(0,Math.min(255,v*f)));
     const CREAM=[242,239,230], INK=[24,22,24], mute=(c)=>_s9mix(c,[128,124,116],0.18);
     let T=[0,1,2,3,4,5].map(k=>mute(s.col(k)));
@@ -29559,11 +29559,14 @@ const _S9_SCN={
     else if(b===6){ N=Math.round(9+5*s.em); sp=W*1.04/N; const tw=[]; for(let k=1;k<m-1;k++) if(ce[k]>0.55 && ce[k]>=ce[k-1] && ce[k]>=ce[k+1]) tw.push(k/(m-1)); if(tw.length<2) tw.push(0.33,0.66);
       const sm=(x)=>x<=0?0:x>=1?1:x*x*(3-2*x), side=(t,k)=>{ let f=0; for(const q of tw) f+=sm((t-q)/0.08+0.5); return (Math.floor(f)+k)%2 ? -1 : 1; }, swing=(t,k)=>{ let f=0; for(const q of tw) f+=sm((t-q)/0.08+0.5); const ph=f%2, mixq=ph<=1?ph:2-ph; return ((k%2)?-1:1)*(1-2*mixq); };
       C=(k,t)=>[(k+0.5)*sp-W*0.02+swing(t,k)*sp*0.5, t*H]; }   // the braid: neighbouring bands swap places where the piece accents
+    else if(b===7||b===9){ const vt=b===7, f0=vt ? 0.3+0.4*s.tc : 0.3+0.4*(1-s.pc); N=Math.round(vt ? 22+8*s.em : 18+6*s.em); const L0=vt ? W : H; sp=L0/N;
+      const pos=(k,t)=>{ const fo=f0+0.34*(at(ct,t)-0.5)+0.06*Math.sin(Math.PI*t*2+s.tc*6)*(vt ? 1 : -1); let tw=0, ac=0; for(let j=0;j<N;j++){ const wq=0.1+Math.pow(Math.abs((j+0.5)/N-fo),1.3)*2.4; tw+=wq; if(j<k) ac+=wq; if(j===k) ac+=wq/2; } return ac/tw*L0*1.04-L0*0.02; };
+      wk=(k)=>sp*0.5+sp*1.4*Math.pow(Math.abs((k+0.5)/N-f0),1.3)*2.4; C=vt ? (k,t)=>[pos(k,t), t*H] : (k,t)=>[t*W, pos(k,t)]; }   // the fold of Movement in Squares (vertical) or Hesitate (across): the bands press together toward it, the fold sways with the melody
     else { N=Math.round(10+6*s.em); sp=H*1.3/N; const nS=4+Math.round(3*s.em), sl=[]; for(let q=0;q<nS;q++) sl.push(((q+(s.pb[q*5%m]|0))%2 ? 1 : -1)*(0.35+0.4*at(ce,q/nS)));
       C=(k,t)=>{ const f=cl(t)*nS, q=Math.min(nS-1,Math.floor(f)); let y=0; for(let j=0;j<q;j++) y+=sl[j]/nS; y+=sl[q]*(f-q)/nS; return [t*W, (k+0.5)*sp-H*0.15+y*W]; }; }   // the Rhomboids: chevrons, the slope turning section by section
     // ── the first variant: what a band is made of ──
     const full=(a===0||a===2||a===3||a===5||a===8); g.fillStyle=_s9css(full ? lit(T[0],0.5) : a===1 ? _s9mix(T[1],CREAM,0.55) : CREAM); g.fillRect(0,0,W,H);
-    const vert=(b===2||b===6), tE=t0+(t1-t0)*cl(p*1.02), nP=ring ? 140 : 90;
+    const vert=(b===2||b===6||b===7), tE=t0+(t1-t0)*cl(p*1.02), nP=ring ? 140 : 90;
     const line=(k,off,t0b,t1b,n)=>{ const P=[]; for(let q=0;q<=n;q++){ const t=t0b+(t1b-t0b)*q/n, c=C(k,t), d=C(k,t+0.002), tx=d[0]-c[0], ty=d[1]-c[1], l=Math.hypot(tx,ty)||1; const w=off(t); P.push(ring ? [c[0]-ty/l*w, c[1]+tx/l*w] : vert ? [c[0]+w, c[1]] : [c[0], c[1]+w]); } return P; };
     const band=(k,offA,offB,col,ta,tb,n)=>{ const L=line(k,offA,ta,tb,n), Rr=line(k,offB,ta,tb,n).reverse(); g.fillStyle=_s9css(col); g.beginPath(); L.concat(Rr).forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])); g.closePath(); g.fill(); };
     for(let k=-1;k<=N;k++){ const w=wk(Math.max(0,Math.min(N-1,k)))*0.5, kk=((k%6)+6)%6;
@@ -29571,12 +29574,12 @@ const _S9_SCN={
       else if(a===1){ band(k,(t)=>w*(0.07+0.26*Math.pow(Math.sin(Math.PI*(t*1.6+k*0.13)),2)),(t)=>-w*(0.07+0.26*Math.pow(Math.sin(Math.PI*(t*1.6+k*0.13)),2)),mixC===9 ? T[0] : INK,t0,tE,nP); }
       else if(a===2){ const sec=Math.floor((k+60)/6), ord=(sec%2) ? kk : 5-kk; band(k,()=>w*1.02,()=>-w*1.02,T[ord],t0,tE,nP); }
       else if(a===3){ const Z=Math.max(8,Math.round((ring ? (k+0.5)*sp*TAU : W)/(sp*0.9))), zz=(t)=>{ const f=(t*Z)%1; return (f<0.5 ? f*2 : 2-f*2)-0.5; };
-        band(k,(t)=>w*1.05+zz(t)*sp*0.55,(t)=>-w*1.05+zz(t)*sp*0.55,(k%2) ? lit(T[0],0.55) : _s9mix(T[1],CREAM,0.5),t0,tE,nP*3); }
+        const zA=b===6 ? 0.3 : 0.55; band(k,(t)=>w*1.05+zz(t)*sp*zA,(t)=>-w*1.05+zz(t)*sp*zA,(k%2) ? lit(T[0],0.55) : _s9mix(T[1],CREAM,0.5),t0,tE,nP*3); }
       else if(a===4){ for(const [j,dx] of [[0,-0.22],[1,0.22]]){ const wob=(t)=>w*(dx*2+0.22*Math.sin(TAU*(t*3+k*0.3+j*0.5))); band(k,(t)=>wob(t)+w*0.16,(t)=>wob(t)-w*0.16,T[(k+j*2+6)%5],t0,tE,nP); } }
       else if(a===5){ const q=Math.abs(((k+60)%8)-4)/4, col=_s9mix(lit(T[kk%3],0.45),_s9mix(T[(kk+1)%3],CREAM,0.5),q); band(k,()=>w*1.02,()=>-w*1.02,col,t0,tE,nP); band(k,()=>w*1.02,()=>w*0.9,lit(T[0],0.3),t0,tE,nP); }
       else if(a===6){ const nTw=4+(k%3), sm=(x)=>x<=0?0:x>=1?1:x*x*(3-2*x), pos=(j,t)=>{ let f=0; for(let q=0;q<nTw;q++) f+=sm((t-(q+0.5)/nTw)/0.06+0.5); const ph=f%2, mm=ph<=1?ph:2-ph; return (j+(2-j-j)*mm)-1; };
         for(const j of [1,0,2]) band(k,(t)=>pos(j,t)*w*0.62+w*0.2,(t)=>pos(j,t)*w*0.62-w*0.2,T[(j+k+6)%4],t0,tE,nP*2); }
-      else { const nS=Math.max(3,Math.round((ring ? (k+0.5)*sp*TAU : (b===2||b===6) ? H : W)/(sp*1.6))), sk=0.35/nS;
+      else { const nS=Math.max(3,Math.round((ring ? (k+0.5)*sp*TAU : (b===2||b===6||b===7) ? H : W)/(sp*1.6))), sk=0.35/nS;
         for(let q=0;q<nS;q++){ const ta=t0+(t1-t0)*q/nS, tb=t0+(t1-t0)*(q+1)/nS; if(ta>tE) break; const L=line(k,()=>w*1.02,ta+sk,Math.min(tE,tb+sk),6), Rr=line(k,()=>-w*1.02,ta-sk,Math.min(tE,tb-sk),6).reverse();
           g.fillStyle=_s9css(T[(q+k*2+60)%4]); g.beginPath(); L.concat(Rr).forEach((z,i)=>i?g.lineTo(z[0],z[1]):g.moveTo(z[0],z[1])); g.closePath(); g.fill(); } }
     } },
