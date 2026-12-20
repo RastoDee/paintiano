@@ -27589,8 +27589,80 @@ function _fu6Boom(b, chords, gc, mode, F, ss, CW, CH, q){
   const c=_fu6Can(t.width,t.height), x=c.getContext('2d'); x.shadowColor='rgba(8,6,12,.5)'; x.shadowBlur=(5+b.s*0.05)*q; x.shadowOffsetX=(4+b.s*0.03)*q; x.shadowOffsetY=(6+b.s*0.05)*q; x.drawImage(t,0,0);
   t.width=1; t.height=1; return {can:c, W};
 }
+/*KOL7*/ // THE COLLAGE OF A PAINTER WITH HIMSELF (20 Dec 2026, prototype): his own scissors. Rules 6 cut every painter the same way (sheets,
+// discs, many-cornered scraps, bands across, all heaped on one golden point). Here each painter cuts as he would: Mondrian straight into
+// his grid, Matisse his own leaves and seaweed, Picasso the angled sheets of a papier collé with his charcoal over them, Thomas torn paper
+// in long rows. Where they lie the piece decides (its time runs across, its melody up and down), not a golden point. The ground is his
+// first variant's painting, the paper is cut from the second's.
+const _KOL7_SC={mondrian:'grid', matisse:'cut', picasso:'papier', thomas:'torn'};
+function _kol7Mel(chords){ const n=chords.length, M=[]; let lo=127, hi=0;
+  for(let i=0;i<n;i++){ const ns=(chords[i] && (chords[i].n||chords[i].notes))||[]; let m=-1, v=0; for(const q of ns){ if(q && q.m!==undefined && q.m>m) m=q.m; v+=(q && q.v!==undefined ? q.v : 80); } M.push({m,v}); if(m>=0){ lo=Math.min(lo,m); hi=Math.max(hi,m); } }
+  return {M, lo, hi:Math.max(hi,lo+1)}; }
+// the loudest chord of each of N stretches: its time (0..1) and its height (0 low .. 1 high)
+function _kol7Beats(chords, N){ const {M,lo,hi}=_kol7Mel(chords), n=M.length, B=[];
+  for(let j=0;j<N;j++){ const a=Math.floor(n*j/N), b=Math.max(a+1,Math.floor(n*(j+1)/N)); let bi=a, bv=-1; for(let q=a;q<b&&q<n;q++){ if(M[q].v>bv && M[q].m>=0){ bv=M[q].v; bi=q; } }
+    B.push({i:Math.min(n-1,bi), t:(bi+0.5)/n, h:M[bi] && M[bi].m>=0 ? (M[bi].m-lo)/(hi-lo) : 0.5, v:bv}); }
+  const o=B.map((b,j)=>j).sort((a,c)=>B[a].h-B[c].h||a-c); o.forEach((j,r)=>{ B[j].h=0.7*(N>1 ? r/(N-1) : 0.5)+0.3*B[j].h; });   // high and low as the piece's own: its highest of these moments at the top, its lowest at the foot
+  return B; }
+function _kol7Torn(R, w, h, k){ const P=[], per=(x0,y0,x1,y1,nx,ny,s)=>{ for(let i=0;i<s;i++){ const u=i/s, a=(R()-.5)*k*(i%3===0?2.2:1); P.push([x0+(x1-x0)*u+nx*a, y0+(y1-y0)*u+ny*a]); } };
+  const sw=Math.max(8,Math.round(w/7)), sh=Math.max(4,Math.round(h/7)); per(-w/2,-h/2,w/2,-h/2,0,1,sw); per(w/2,-h/2,w/2,h/2,1,0,sh); per(w/2,h/2,-w/2,h/2,0,1,sw); per(-w/2,h/2,-w/2,-h/2,1,0,sh); return P; }
+function _kol7Plan(chords, CW, CH, ss, k){
+  const R=_fgRng((ss|0)^0x7c011a9e), S=Math.min(CW,CH), sc=_KOL7_SC[k], P=[], n=chords.length;
+  const push=(o)=>{ P.push(Object.assign({t:1, r:Math.max(o.w,o.h)/2, m:1, kind:'rect', rot:0, born:0, sx:0, sy:0, sw:o.w, sh:o.h, skip:false}, o)); };
+  if(sc==='grid'){ // straight into his grid: whole cells of a 4×6 grid, never turned, a thin paper edge only
+    const C=4, Rw=6, cw=CW/C, ch=CH/Rw, B=_kol7Beats(chords,7), taken=new Set();
+    B.forEach((b,j)=>{ let c=Math.min(C-1,Math.floor(b.t*C)), r=Math.min(Rw-1,Math.floor((1-b.h)*Rw)); const sw=1+(b.v>B.reduce((s,x)=>s+x.v,0)/B.length ? 1 : 0), sh=1+((R()<0.5)?1:0);
+      for(let tr=0;tr<6 && taken.has(c+','+r);tr++){ r=(r+1+((R()*2)|0))%Rw; }
+      const ww=Math.min(sw,C-c), hh=Math.min(sh,Rw-r); for(let a=0;a<ww;a++) for(let q=0;q<hh;q++) taken.add((c+a)+','+(r+q));
+      push({x:(c+ww/2)*cw, y:(r+hh/2)*ch, w:ww*cw-S*0.012, h:hh*ch-S*0.012, shape:'rect', thin:1, born:b.i, m:(j%4===3)?0:1}); }); }
+  else if(sc==='cut'){ // his own shapes, large, along the melody
+    const kinds=['feuille','algae','coral','lobed'], B=_kol7Beats(chords,6);
+    B.forEach((b,j)=>{ const sz=S*(0.16+0.08*(b.v/Math.max(1,B.reduce((s,x)=>Math.max(s,x.v),0)))); let x=CW*(0.16+0.68*((j%2) ? 1-b.t*0.5 : b.t*0.5+0.0))*1+(R()-.5)*S*0.05, y=CH*(0.86-0.72*b.h)+(R()-.5)*S*0.06;
+      for(let tr=0;tr<8;tr++){ const hit=P.find(o=>Math.hypot(o.x-x,o.y-y)<(o.w+sz*2)*0.36); if(!hit) break; y+=(y<CH/2?1:-1)*sz*0.7; if(y<sz*0.7||y>CH-sz*0.7) y=CH*(0.2+0.6*R()); }
+      push({x, y, w:sz*2, h:sz*2, shape:'mt', mk:kinds[(j+((R()*4)|0))%4], seed:(ss^(j*7919))>>>0, rot:(R()-.5)*0.9, born:b.i, m:1}); }); }
+  else if(sc==='papier'){ // papier collé: angled sheets that lean on each other in the middle of the sheet, his charcoal across them
+    const B=_kol7Beats(chords,5);
+    B.forEach((b,j)=>{ const w=S*(0.34+0.18*R()), h=S*(0.42+0.3*R()), sk=(R()-.5)*0.35*w; const x=CW*(0.3+0.4*b.t), y=CH*(0.66-0.32*b.h);
+      push({x, y, w, h, shape:'quad', pts:[[-w/2+sk,-h/2],[w/2+sk*0.3,-h/2+(R()-.5)*h*0.12],[w/2-sk,h/2],[-w/2-sk*0.2,h/2+(R()-.5)*h*0.12]], rot:(R()-.5)*0.5, born:b.i, m:(j===2)?0:1}); });
+    const L=[]; for(let j=0;j<3+((R()*2)|0);j++){ const a=(R()-.5)*1.6+(j%2?1.57:0), cx=CW*(0.35+0.3*R()), cy=CH*(0.3+0.4*R()), len=S*(0.4+0.4*R()); L.push([cx-Math.cos(a)*len/2, cy-Math.sin(a)*len/2, cx+Math.cos(a)*len/2, cy+Math.sin(a)*len/2]); }
+    P.lines=L; }
+  else if(sc==='torn'){ // torn paper in long rows, as his dabs lie in rows
+    const B=_kol7Beats(chords,4);
+    B.forEach((b,j)=>{ const w=CW*(0.62+0.3*R()), h=CH*(0.09+0.07*R()), x=CW*(0.5+(R()-.5)*0.3), y=CH*(0.14+0.72*(j+0.5)/B.length)+(0.5-b.h)*CH*0.08;
+      push({x, y, w, h, shape:'torn', pts:_kol7Torn(R,w,h,S*0.012), rot:(R()-.5)*0.08, born:b.i, m:1}); }); }
+  return {P, cut:[false,false], boom:null, lines:P.lines||null};
+}
+function _kol7Path(g, p, dw, dh, grow){ const f=grow||1; g.beginPath();
+  if(p.shape==='mt'){ const polys=_mtShapePolys(p.mk,0,0,dw/2.6*f,0,p.seed); for(const Q of polys){ Q.forEach((t,i)=>i ? g.lineTo(t[0],t[1]) : g.moveTo(t[0],t[1])); g.closePath(); } }
+  else if(p.shape==='quad' || p.shape==='torn'){ p.pts.forEach((t,i)=>i ? g.lineTo(t[0]*f,t[1]*f) : g.moveTo(t[0]*f,t[1]*f)); g.closePath(); }
+  else g.rect(-dw/2*f,-dh/2*f,dw*f,dh*f); }
+function _kol7Patch(src, p, q){
+  const dw=p.w, dh=p.h, thin=p.thin||p.shape==='quad', sh=thin ? 2+p.r*0.006 : 4+p.r*0.02, ox=thin ? 1 : 3+p.r*0.012, oy=thin ? 2 : 4+p.r*0.02, pad=Math.ceil(Math.max(dw,dh)*0.08+sh*2+oy+2);
+  const c=_fu6Can(Math.ceil((dw+2*pad)*q), Math.ceil((dh+2*pad)*q)), g=c.getContext('2d'); g.setTransform(q,0,0,q,0,0); g.translate(pad+dw/2, pad+dh/2);
+  g.save(); g.shadowColor='rgba(8,6,12,.38)'; g.shadowBlur=sh*q; g.shadowOffsetX=ox*q; g.shadowOffsetY=oy*q; g.fillStyle=p.shape==='torn' ? '#f4efe4' : '#0a080e'; _kol7Path(g,p,dw,dh,p.shape==='torn'?1.0:1); g.fill(); g.restore();
+  g.save(); _kol7Path(g,p,dw,dh,p.shape==='torn'?0.965:1); g.clip(); g.drawImage(src, p.sx*q, p.sy*q, p.sw*q, p.sh*q, -dw/2, -dh/2, dw, dh); g.restore();
+  return {can:c, dw, dh, pad};
+}
+function _fuCollage7(ctx,CW,CH,chords,lim,gc,ss,mode,F,noGround,seed){
+  const n=chords.length, keys=F.keys, k=keys[0], L=Math.max(0,Math.min(n,lim|0)); let phs=F.phs;
+  { const W=(_ONE[k]&&_ONE[k].ways)||{}, mix=(v)=>Object.values(W).some(w=>w.v===v && w.mix); if(mix(phs[0]) && !mix(phs[1])) phs=[phs[1],phs[0]]; }   // a variant near one protected work is paper only, never the ground (nothing of it may be read whole)
+  const tr=(ctx.getTransform ? ctx.getTransform() : null), sc=ctx.__vector ? 6 : Math.max(1, tr ? Math.max(Math.hypot(tr.a,tr.b), Math.hypot(tr.c,tr.d)) : 1);
+  const key0=['K7',k,phs.join(','),seed|0,ss|0,CW,CH,mode,n].join('|');
+  let plan=_FU6_PLANS.get(key0); if(!plan){ plan=_kol7Plan(chords,CW,CH,ss,k); if(_FU6_PLANS.size>12) _FU6_PLANS.clear(); _FU6_PLANS.set(key0,plan); }
+  _fu6Own(ctx, k, CW, CH, chords, L, gc, seed, mode, phs[0], !!noGround);
+  const q=Math.max(1, Math.min(sc, Math.sqrt(_fu6Budget()/(CW*CH)))), key=key0+'|'+q.toFixed(3);
+  let K=_FU6_KEEP.find(o=>o.key===key);
+  if(!K){ K={key, pat:new Array(plan.P.length).fill(null), got:[false,false]}; _FU6_KEEP.unshift(K); while(_FU6_KEEP.length>2){ const old=_FU6_KEEP.pop(); for(const t of old.pat) if(t){ t.can.width=1; t.can.height=1; } } }
+  for(const m of [1,0]){ if(K.got[m]) continue; const src=_fu6Can(Math.ceil(CW*q), Math.ceil(CH*q)), g=src.getContext('2d'); g.setTransform(q,0,0,q,0,0); _fu6Own(g, k, CW, CH, chords, n, gc, seed, mode, phs[m], false);
+    if(!plan.cut[m]) _fu6Cut(plan, m, _fu6Look(src,CW,CH), CW, CH); plan.P.forEach((pp,i)=>{ if(pp.m===m) K.pat[i]=_kol7Patch(src, pp, q); }); src.width=1; src.height=1; K.got[m]=true; }
+  for(let i=0;i<plan.P.length;i++){ const p=plan.P[i], t=K.pat[i]; if(!t || !(p.born<L)) continue;
+    ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot); ctx.drawImage(t.can, -t.dw/2-t.pad, -t.dh/2-t.pad, t.dw+2*t.pad, t.dh+2*t.pad); ctx.restore(); }
+  if(plan.lines && L>=n*0.5){ ctx.save(); ctx.strokeStyle='rgba(24,20,18,.82)'; ctx.lineCap='round'; ctx.lineWidth=Math.max(1.2,Math.min(CW,CH)*0.0045); for(const l of plan.lines){ ctx.beginPath(); ctx.moveTo(l[0],l[1]); ctx.lineTo(l[2],l[3]); ctx.stroke(); } ctx.restore(); }
+  _setCurE(0.5);
+}
 function _fuCollage6(ctx,CW,CH,chords,lim,gc,ss,mode,F,noGround,seed){
   const n=chords.length; if(!n) return;
+  if(globalThis.__KOL==='new' && F.keys.length===2 && F.keys[0]===F.keys[1] && _KOL7_SC[F.keys[0]] && F.phs[0]!==F.phs[1]){ _fuCollage7(ctx,CW,CH,chords,lim,gc,ss,mode,F,noGround,seed); return; }   /*KOL7HOOK*/ // workshop only, until his word
   const keys=F.keys, phs=F.phs, L=Math.max(0,Math.min(n,lim|0));
   const tr=(ctx.getTransform ? ctx.getTransform() : null), sc=ctx.__vector ? 6 : Math.max(1, tr ? Math.max(Math.hypot(tr.a,tr.b), Math.hypot(tr.c,tr.d)) : 1);   // the vector export: the ground in vectors, the cut-outs laid in as sharp sheets
   let pk=''; { const e0=_curE; try{ _setCurE(0.5); for(let q=60;q<72;q++) pk+=String(gc(q,100))+';'; }catch(_){} _setCurE(e0); }   // the palette's twelve colours: another palette or tone is another painting
