@@ -27871,6 +27871,24 @@ function _kol6Mo(plan, CW, CH, ss){ const R=_fgRng((ss|0)^0x3e0a7c11), big=plan.
     const yb=(j===0) ? (band ? 0.66 : 0.3) : (band ? 0.3 : 0.68)+(j-1)*(band ? 0.16 : -0.16);
     p.y=CH*(yb+(R()-.5)*0.08); p.x=(j===0) ? CW*(0.45+(R()-.5)*0.14) : CW*(j%2 ? 0.3+0.12*R() : 0.62+0.12*R()); p.rot=(R()-.5)*0.05; });
   plan.P=keep; }
+/*KOL6PL*/ // POLLOCK WITH HIMSELF (20 Dec 2026, critic's first wave; workshop __KOL='pl'): active discontinuity, not a screen. Fewer pieces: one
+// large sheet of his other painting and two or three smaller ones, laid freely so dense paper meets his own open field; one or two of his
+// poured lines run on out of a sheet into the ground (the gesture continues across the cut); no band.
+function _kol6Pl(plan, CW, CH, ss){ const R=_fgRng((ss|0)^0x9011c0c4), big=plan.P.filter(p=>p.kind!=='strip').sort((a,b)=>b.r-a.r);
+  const keep=big.slice(0,Math.min(3+((R()*2)|0),big.length)); if(!keep.length) return; const S=Math.min(CW,CH);
+  keep.forEach((p,j)=>{ const f=j===0 ? 1.15 : 0.8; p.w*=f; p.h*=f; p.sw=p.w; p.sh=p.h; p.r*=f; if(p.pts2) p.pts2=p.pts2.map(([x,y])=>[x*f,y*f]); if(p.pts) p.pts=p.pts.map(([x,y])=>[x*f,y*f]); p.m=1;
+    if(j>0){ let best=null; for(let c=0;c<20;c++){ const x=CW*(0.15+0.7*R()), y=CH*(0.12+0.76*R()); let sc=1e9; for(const q of keep.slice(0,j)) sc=Math.min(sc,Math.hypot((x-q.x)/CW,(y-q.y)/CH)-0.3*q.r/S); if(!best||sc>best[0]) best=[sc,x,y]; } p.x=best[1]; p.y=best[2]; } });
+  const L=[]; for(let i=0;i<1+((R()*2)|0);i++){ const p=keep[i%keep.length], a=R()*6.283, pts=[[p.x,p.y]]; let x=p.x, y=p.y, d=a; const n=7+((R()*5)|0);
+    for(let k=0;k<n;k++){ d+=(R()-.5)*1.6; const st=S*(0.05+0.05*R()); x+=Math.cos(d)*st; y+=Math.sin(d)*st; pts.push([x,y]); } L.push({pts, w:S*(0.004+0.006*R()), born:p.born, from:keep.indexOf(p)}); }
+  plan.P=keep; plan.pour=L; }
+function _kol6Pour(ctx, plan, K, L, S){ if(!plan.pour) return;
+  for(const l of plan.pour){ if(!(l.born<L)) continue; const t=K.pat[l.from]; let col='rgba(20,18,16,.9)';
+    try{ const g=t.can.getContext('2d'), d=g.getImageData((t.can.width/2)|0,(t.can.height/2)|0,1,1).data; col=`rgb(${d[0]},${d[1]},${d[2]})`; }catch(_){}
+    ctx.save(); ctx.strokeStyle=col; ctx.lineCap='round'; ctx.lineJoin='round'; const P=l.pts;
+    for(let i=1;i<P.length;i++){ const u=i/P.length; ctx.lineWidth=l.w*(1.3-0.9*u)*(0.7+0.6*Math.abs(Math.sin(i*1.7))); ctx.beginPath(); ctx.moveTo(P[i-1][0],P[i-1][1]);
+      const mx=(P[i-1][0]+P[i][0])/2+(P[i][1]-P[i-1][1])*0.25, my=(P[i-1][1]+P[i][1])/2-(P[i][0]-P[i-1][0])*0.25; ctx.quadraticCurveTo(mx,my,P[i][0],P[i][1]); ctx.stroke();
+      if(i%3===0){ ctx.fillStyle=col; ctx.beginPath(); ctx.arc(P[i][0]+l.w*2.5, P[i][1]+l.w*1.5, l.w*0.9, 0, 6.283); ctx.fill(); } }
+    ctx.restore(); } }
 function _fuCollage6(ctx,CW,CH,chords,lim,gc,ss,mode,F,noGround,seed){
   const n=chords.length; if(!n) return;
   if((F.rv|0)>=9 && F.keys.length>=2 && F.keys.every(q=>q===F.keys[0]) && _KOL7_SC[F.keys[0]] && F.phs[0]!==F.phs[1] && (globalThis.__KOL==='new' || (_KOL7_ON[F.keys[0]] && globalThis.__KOL!=='old'))){ _fuCollage7(ctx,CW,CH,chords,lim,gc,ss,mode,F,noGround,seed); return; }   /*KOL7HOOK*/ // workshop only, until his word
@@ -27882,7 +27900,7 @@ function _fuCollage6(ctx,CW,CH,chords,lim,gc,ss,mode,F,noGround,seed){
   let cs=0; for(let i=0;i<n;i+=Math.max(1,(n/24)|0)){ const c=chords[i], ns=(c && (c.n||c.notes))||[]; cs=(cs*31+(ns.length ? (ns[0].m|0) : 7)+ns.length*131)>>>0; }   // the piece itself (the export paints from its own copy of the chords)
   const key0=['C6',keys.join(','),phs.join(','),seed|0,ss|0,CW,CH,mode,n,cs,(_variantCap==null ? '' : _variantCap),pk].join('|');
   let plan=_FU6_PLANS.get(key0);
-  if(!plan){ plan=_fu6Plan(chords,CW,CH,ss,keys.length,keys); if(globalThis.__KOL==='dom' && (F.rv|0)>=9) _kol6Dom(plan, CW, CH, ss); if(globalThis.__KOL==='rk' && _self && keys[0]==='rothko') _kol6Rk(plan, CW, CH, ss); if(globalThis.__KOL==='mo' && _self && keys[0]==='monet') _kol6Mo(plan, CW, CH, ss); if(globalThis.__KOL==='lay' && (F.rv|0)>=9) _kol6Lay(plan.P, chords, CW, CH, ss, keys, phs); if(_self) _kol6Shape(plan.P, keys[0], ss); else if(globalThis.__KOL!=='old' && globalThis.__S9ALT!=='k18' && (F.rv|0)>=9) _kol6Shape(plan.P, null, ss, keys); if(_FU6_PLANS.size>12) _FU6_PLANS.clear(); _FU6_PLANS.set(key0,plan); }
+  if(!plan){ plan=_fu6Plan(chords,CW,CH,ss,keys.length,keys); if(globalThis.__KOL==='dom' && (F.rv|0)>=9) _kol6Dom(plan, CW, CH, ss); if(globalThis.__KOL==='rk' && _self && keys[0]==='rothko') _kol6Rk(plan, CW, CH, ss); if(globalThis.__KOL==='mo' && _self && keys[0]==='monet') _kol6Mo(plan, CW, CH, ss); if(globalThis.__KOL==='pl' && _self && keys[0]==='pollock') _kol6Pl(plan, CW, CH, ss); if(globalThis.__KOL==='lay' && (F.rv|0)>=9) _kol6Lay(plan.P, chords, CW, CH, ss, keys, phs); if(_self) _kol6Shape(plan.P, keys[0], ss); else if(globalThis.__KOL!=='old' && globalThis.__S9ALT!=='k18' && (F.rv|0)>=9) _kol6Shape(plan.P, null, ss, keys); if(_FU6_PLANS.size>12) _FU6_PLANS.clear(); _FU6_PLANS.set(key0,plan); }
   // the ground: the first member's painting, painted on as the piece plays
   _fu6Own(ctx, keys[0], CW, CH, chords, L, gc, seed, mode, phs[0], !!noGround);
   const sheet=(m,q)=>{ const src=_fu6Can(Math.ceil(CW*q), Math.ceil(CH*q)), g=src.getContext('2d'); g.setTransform(q,0,0,q,0,0); _fu6Own(g, keys[m], CW, CH, chords, n, gc, seed, mode, phs[m], false); if(!plan.cut[m]) _fu6Cut(plan, m, _fu6Look(src,CW,CH), CW, CH); return src; };
@@ -27899,6 +27917,7 @@ function _fuCollage6(ctx,CW,CH,chords,lim,gc,ss,mode,F,noGround,seed){
       const src=sheet(m,q); plan.P.forEach((pp,i)=>{ if(pp.m===m && !pp.skip) K.pat[i]=pp.soft ? _kol6SoftPatch(src, pp, q) : _fu6Patch(src, pp, q); }); src.width=1; src.height=1; K.got[m]=true; if(!due) ahead=false; } }
   for(let i=0;i<plan.P.length;i++){ const p=plan.P[i], t=K.pat[i]; if(!t || p.skip || !(p.born<L)) continue;
     ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot); ctx.drawImage(t.can, -t.dw/2-t.pad, -t.dh/2-t.pad, t.dw+2*t.pad, t.dh+2*t.pad); ctx.restore(); }
+  _kol6Pour(ctx, plan, K, L, Math.min(CW,CH));
   if(plan.boom){ const b=plan.boom; if(!K.boom){ try{ K.boom=_fu6Boom(b, chords, gc, mode, F, ss, CW, CH, q) || {}; }catch(_){ K.boom={}; } }
     if(K.boom.can && b.born<L) ctx.drawImage(K.boom.can, b.x-K.boom.W/2, b.y-K.boom.W/2, K.boom.W, K.boom.W); }
   _setCurE(0.5);
