@@ -23993,7 +23993,7 @@ const _FG9_POD={
   thomas:[null,['er','ee','minor',0.5],['ec','ek','pace',-0.5],['en','es','energy',0.8],['es','en','leaps',0.6],['ee','er','loud',0.7],['ea','eo','regular',0.8],['ek','ec','poly',2.5],['eo','ea','minor',0.5],['ew','ec','pace',0.8]],
   picasso:[null,['xl','xg','minor',0.5],['xg','xa','pace',-0.5],['xh','xt','regular',0.85],['xa','xh','energy',0.8],['xt','xa','leaps',0.7],['x3','xg','loud',0.7],['xw','xt','minor',0.5],['xv','xl','poly',2.5],['xc','xv','pace',-0.5]],
   mondrian:[null,['M1','M9','pace',0.85],['M2','M8','energy',0.85],['M3','M1','poly',3],['M4','M5','energy',0.85],['M5','M4','energy',0.85],['M6','M2','energy',0.85],['M7','M3','pace',0.85],['M8','M6','poly',3],['M9','M7','pace',0.85]],   /* K14; K06 was ov oi oc on op oj ol ot oh (the pods stay in the code) */
-  kandinsky:[null,null,null,['ip','iq','energy',0.85],null,['iq','ip','energy',0.85],null,null,null,null],
+  kandinsky:[null,['N1','N4','pace',0.85],['N2','N9','energy',0.85],['ip','N1','energy',0.85],['N4','N1','poly',3],['iq','N7','energy',0.85],['N6','N2','pace',0.85],['N7','N6','energy',0.85],['N8','N9','poly',3],['N9','N2','pace',0.85]],   /* K15; before only 4 (ip/iq) and 6 (iq/ip) had builds */
   miro:[null,['jw','jo','pace',0.85],['P1b','jt','poly',3],['jb','jn','energy',0.85],['jo','jw','poly',3],['j3','jl','pace',0.85],['jd','js','energy',0.85],['jt','jl','energy',0.85],['jn','jb','pace',0.85],['js','jd','energy',0.85]],
   pop:[null,['ys','yz','pace',0.85],['ya','yp','poly',3],['yc','ym','energy',0.85],['yp','ys','pace',0.85],['yo','ya','poly',3],['ym','yc','energy',0.85],['yh','yg','energy',0.85],['yb','yz','pace',0.85],['yz','yb','poly',3]],
   monet:[null,['zl','zv','pace',0.85],['zi','zl','poly',3],['zp','zi','pace',0.85],['zs','zm','poly',3],['wt','wr','energy',0.85],['wb','wt','energy',0.85],['zm','zs','pace',0.85],['zv','zp','poly',3],['wr','wb','energy',0.85]],
@@ -24707,6 +24707,24 @@ function _fg9Pod(pod, A, CW, CH, D, R, items, under, size, v7, pk){
     case 'M7': return mg({nv:5,nh:6,lw:0.02,dark:1,pinch:0.5,fill:0.25});
     case 'M8': return mg({nv:4,nh:6,lw:0.04,boogie:1,pinch:0.3,fill:0.05});
     case 'M9': return mg({nv:8,nh:11,lw:0.004,chk:1,pinch:0.12,fill:0});
+    /* K15 Kandinsky: every variant its own construction (no shared diagonal). The partner sets the counter-pressure: where the second axis or the answering mass stands. */
+    case 'N1': case 'N2': case 'N4': case 'N6': case 'N7': case 'N8': case 'N9': { const V=evPrep(), pq=(typeof globalThis!=='undefined' && globalThis.__PF_PK!=null) ? globalThis.__PF_PK : pk, srt=items.slice().sort((a,b)=>(a.u-b.u)||(a.k-b.k)), n=srt.length, byR=items.slice().sort((a,b)=>(b.rk-a.rk)||(a.k-b.k)), cp=pq==='hokusai' ? 1 : pq==='matisse' ? -1 : pq==='lichtenstein' ? 0.5 : -0.5, ln=[];
+      const sz=(it,a,b)=>D*(it.main ? a+b*it.rk : a*0.35);
+      if(pod==='N1'){ byR.forEach((it,j)=>{ const rr=D*0.62*Math.sqrt((j+0.5)/n), a=j*2.39996+cp; it.x=clamp(V.ex+Math.cos(a)*rr*0.9,CW*0.05,CW*0.95); it.y=clamp(V.ey+Math.sin(a)*rr*1.25,CH*0.04,CH*0.96); it.s=D*(j<2 ? 0.1 : 0.05*Math.pow(1-j/n,1.5)+0.008); }); }
+      else if(pod==='N2'){ const c=[CW*(cp>0 ? 1.05 : -0.05),CH*0.98], Rr=CH*0.78; srt.forEach((it,j)=>{ const t=j/Math.max(1,n-1), a=cp>0 ? Math.PI*(1.03+0.44*t) : -Math.PI*(0.03+0.44*t), wob=(it.main ? 0 : (j%3-1)*0.09); it.x=c[0]+Math.cos(a)*Rr*(1+wob)*(CW/CH)*1.25; it.y=c[1]+Math.sin(a)*Rr*(1+wob); it.s=sz(it,0.03,0.07)*(0.6+0.8*V.E(t)); }); ln.push(['arc',c,Rr]); }
+      else if(pod==='N4'){ const c=[cx+(V.ex-cx)*0.25,cy+(V.ey-cy)*0.25], Rr=Math.min(CW*0.46,CH*0.4); byR.forEach((it,j)=>{ const rr=Rr*0.8*Math.sqrt((j+0.5)/n), a=j*2.39996+cp*0.8; it.x=c[0]+Math.cos(a)*rr; it.y=c[1]+Math.sin(a)*rr; it.s=Rr*(j===0 ? 0.3 : 0.2*Math.pow(1-j/n,1.2)+0.02); }); ln.push(['ring',c,Rr],['beam',c,Rr,cp]); }
+      else if(pod==='N6'){ const root=[CW*(0.5-0.28*cp),CH*0.98], fan=[-1.95,-1.5708,-1.15].map(a=>a+cp*0.18); srt.forEach((it,j)=>{ const t=j/Math.max(1,n-1), b=Math.min(2,Math.floor(t*3)), q=t*3-b, len=CH*(0.5+0.4*V.E((b+0.5)/3)), a=fan[b]+Math.sin(q*5+b)*0.12; it.x=clamp(root[0]+Math.cos(a)*len*(0.12+0.88*q),CW*0.04,CW*0.96); it.y=root[1]+Math.sin(a)*len*(0.12+0.88*q); it.s=sz(it,0.028,0.06)*(1.25-0.6*q); }); }
+      else if(pod==='N7'){ const a1=0.62+cp*0.2, a2=-0.95+cp*0.2, L=Math.hypot(CW,CH)*0.46; srt.forEach((it,j)=>{ const t=j/Math.max(1,n-1), arm=j&1, a=arm ? a2 : a1, q=(t*2-1)*(arm ? 0.8 : 1); it.x=clamp(V.ex+Math.cos(a)*L*q,CW*0.04,CW*0.96); it.y=clamp(V.ey+Math.sin(a)*L*q,CH*0.03,CH*0.97); it.s=sz(it,0.03,0.07)*(1.3-0.8*Math.abs(q)); }); ln.push(['seg',V.ex,V.ey,a1,L],['seg',V.ex,V.ey,a2,L*0.8]); }
+      else if(pod==='N8'){ const hz=CH*(0.62+0.08*cp); srt.forEach((it,j)=>{ const t=j/Math.max(1,n-1), e=V.E(t); it.s=sz(it,0.03,0.08)*(0.5+0.9*e); it.x=CW*(0.05+0.9*t); it.y=it.main ? hz-it.s*0.9-CH*0.22*e*e : hz+CH*(0.06+0.26*((j*0.618)%1)); if(!it.main) it.s*=0.8; }); ln.push(['hz',hz]); }
+      else { srt.forEach((it,j)=>{ const t=j/Math.max(1,n-1), y=CH*(0.94-0.88*t), x=cx+Math.sin(t*6.2832*0.95+cp)*CW*0.33*(0.5+0.5*V.E(t)); it.x=x; it.y=y; it.s=sz(it,0.03,0.075)*(0.6+0.7*V.E(t)); }); }
+      under.push((ctx,P)=>{ ctx.strokeStyle=_fgCss(P.ink,0.8); ctx.lineCap='round'; ln.forEach(l=>{ ctx.beginPath(); ctx.lineWidth=D*0.006;
+        if(l[0]==='arc'){ ctx.lineWidth=D*0.022; ctx.ellipse(l[1][0],l[1][1],l[2]*(CW/CH)*1.25,l[2],0,0,6.2832); }
+        else if(l[0]==='ring'){ ctx.lineWidth=D*0.02; ctx.arc(l[1][0],l[1][1],l[2],0,6.2832); }
+        else if(l[0]==='beam'){ ctx.lineWidth=D*0.004; const a=l[3]*0.9; ctx.moveTo(l[1][0]-Math.cos(a)*l[2]*1.6,l[1][1]-Math.sin(a)*l[2]*1.6); ctx.lineTo(l[1][0]+Math.cos(a)*l[2]*1.6,l[1][1]+Math.sin(a)*l[2]*1.6); }
+        else if(l[0]==='seg'){ ctx.moveTo(l[1]-Math.cos(l[3])*l[4],l[2]-Math.sin(l[3])*l[4]); ctx.lineTo(l[1]+Math.cos(l[3])*l[4],l[2]+Math.sin(l[3])*l[4]); }
+        else if(l[0]==='hz'){ ctx.lineWidth=D*0.012; ctx.moveTo(CW*0.02,l[1]); ctx.lineTo(CW*0.98,l[1]); }
+        ctx.stroke(); }); });
+      return true; }
     /* K14 Vasarely: nine laws of the lattice */
     case 'W1': return gd({nx:11,kind:'dot',cell:1,col:'two',sz:()=>0.3,mag:0.9});
     case 'W2': return gd({nx:13,kind:'sq',cell:1,col:'time',sz:(i,j,e)=>0.18+0.2*e,mag:0.5,rot:0.785});
