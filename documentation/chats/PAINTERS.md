@@ -476,8 +476,14 @@ Changed only where a gene was weak (audit of 55 pairs):
   Lichtenstein NEW since his "Y" (20 Dec 18:30): ONE new panel picture (`sfLic`) in his dots, hatching and black outline: variant A the motif (burst, icons,
   hatched planes, mirror bands, brushstroke, dotted hills, the staff, domes, lily pads), variant B the order (two panels, grid, diagonal planes, oval mirror,
   three sweeps, landscape, diagonal band, floor perspective, pond, the Composition's three panels); variant 5 gives only colour.
+  Delaunay NEW since his "Y" (20 Dec 19:14): ONE new picture of his discs of simultaneous contrast (`sfDel`, his _pmSector, each colour beside its
+  complementary): variant A how a disc is made (quadrants, half-discs, thin rings, the Windows' three rings of facets, the Rhythm's black-and-white ring, small discs,
+  transparent prisms, the Tower's red lattice, the oil's open rings sliding off centre, the First Disc's quadrants), variant B where the discs stand and how large.
+  Thomas NEW since his "Y" (20 Dec 19:14): ONE new canvas of her dabs (`sfTho`, _thnDab, colours muted toward olive): variant A the dab, variant B the order
+  (columns, arcs from beside the canvas, bending rows, columns broken briefly by the quiet, bands with a plain stripe, a fan, a step, a quilt, a fading field, wide rows).
+  Resurrection (1) and Eclipse (5) give only colour; as the second variant the order is the first's own. His rule: no two pairs may look alike (2+5 and 8+5 were).
   OLD (`_S9_OFF`, their builds stay in the code and are not entered) = Matisse. Not done yet:
-   Delaunay, Thomas. His rules: (1) a figure of one variant set into the world of the other is a COLLAGE, also for the same
+   none. His rules: (1) a figure of one variant set into the world of the other is a COLLAGE, also for the same
   painter ("you paste something on something") — never again; the way that works is one composing picture taking orders from both
   variants. (2) Only TODAY's solo pictures may be used (the variant list in each `draw…Overlay` comment): no retired picture, no old
   look of a variant. (3) A copy of a protected work (`mix:1`) never shows its motif readably, only a thing or a colour of it.
