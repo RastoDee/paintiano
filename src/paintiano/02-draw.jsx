@@ -24113,6 +24113,17 @@ function _fg9Pod(pod, A, CW, CH, D, R, items, under, size, v7, pk){
         ctx.beginPath(); q.p.forEach((v,i)=>i ? ctx.lineTo(v[0],v[1]) : ctx.moveTo(v[0],v[1])); ctx.closePath(); ctx.fill();
         ctx.strokeStyle=_fgCss(o.dark ? P.light : P.ink,pq==='lichtenstein' ? 0.95 : 0.25+0.6*near); ctx.lineWidth=D*Math.min(o.lw||0.004,0.005)*(pq==='lichtenstein' ? 1.5 : 0.5+near); ctx.lineJoin='round'; ctx.stroke(); }); });
     return true; };
+  /* K17 Matisse (workshop, not wired to a variant yet): the picture is two or three flat colours and ONE cut between them. Nothing is laid on anything: the cut divides the canvas, so each side is a shape of its own. The line runs with the piece: where the piece is loud the cut swings out in a deep lobe, where it is quiet it runs calm. The partner cuts with his own hand: Hokusai's lobes lean and curl one way, Lichtenstein cuts straight and angular, Picasso in broken facets. */
+  const mc=(o)=>{ const V=evPrep(); items.length=0;
+    under.push((ctx,P)=>{ const pq=(typeof globalThis!=='undefined' && globalThis.__PF_PK!=null) ? globalThis.__PF_PK : pk, N=260, cols=[0,1,2].map(k=>{ let best=0, bi=0; for(let i=0;i<V.nb;i++){ const e=V.E((i+0.5)/V.nb)*(1+((i*7+k*5)%V.nb)/V.nb*0.01); if(Math.floor(i*3/V.nb)===k && e>best){ best=e; bi=i; } } return P.c(A.pcCol(V.pcs[bi],60),0.92); });
+      if(_fgMix(cols[0],cols[1],0.5).every((v,i)=>Math.abs(cols[0][i]-cols[1][i])<28)) cols[1]=P.c(A.pcCol((A.tonic+7)%12,60),0.92);
+      const lobe=(t,k)=>{ const e=V.E(t), w=t*6.2832*(o.fr||4.5)+k*1.7; let v=Math.sin(w); if(pq==='hokusai') v=Math.sin(w+0.9*Math.sin(w)); else if(pq==='lichtenstein') v=(2/3.1416)*Math.asin(Math.sin(w)); else if(pq==='picasso') v=Math.round(Math.sin(w)*2)/2; return v*(0.25+0.95*e*e)+0.35*Math.sin(t*6.2832*1.3+k); };
+      const line=(k,base,amp)=>{ const pts=[]; for(let i=0;i<=N;i++){ const t=i/N, d=base+amp*lobe(t,k); pts.push(o.vert ? [CW*d,CH*t] : o.diag ? [CW*(t*1.3-0.15)+CH*d*0.5,CH*(d+ (o.diag>0 ? t*0.5-0.25 : 0.25-t*0.5))] : [CW*t,CH*d]); } return pts; };
+      ctx.fillStyle=_fgCss(o.paper ? P.ground : cols[0]); ctx.fillRect(0,0,CW,CH);
+      const fillTo=(pts,c)=>{ ctx.fillStyle=_fgCss(c); ctx.beginPath(); pts.forEach((q,i)=>i ? ctx.lineTo(q[0],q[1]) : ctx.moveTo(q[0],q[1])); if(o.vert){ ctx.lineTo(CW*1.2,CH*1.1); ctx.lineTo(CW*1.2,-CH*0.1); } else { ctx.lineTo(CW*1.3,CH*1.3); ctx.lineTo(-CW*0.3,CH*1.3); } ctx.closePath(); ctx.fill(); };
+      if(o.isle){ const c=[V.ex*0.5+cx*0.5,V.ey*0.5+cy*0.5], Rr=Math.min(CW,CH)*0.36; ctx.fillStyle=_fgCss(cols[1]); ctx.beginPath(); for(let i=0;i<=N;i++){ const t=i/N, a=t*6.2832, r=Rr*(1+0.42*lobe(t,0)); const x=c[0]+Math.cos(a)*r, y=c[1]+Math.sin(a)*r*1.25; i ? ctx.lineTo(x,y) : ctx.moveTo(x,y); } ctx.closePath(); ctx.fill(); return; }
+      const b0=o.band ? 0.3 : clamp((o.vert ? V.ex/CW : V.ey/CH),0.35,0.65); fillTo(line(0,b0,o.amp||0.16),o.paper ? cols[0] : cols[1]); if(o.band) fillTo(line(1,0.7,(o.amp||0.16)*0.8),o.paper ? P.ground : cols[0]); else if(o.three) fillTo(line(2,b0+0.3,(o.amp||0.16)*0.6),cols[2]); });
+    return true; };
   switch(pod){
     // Rothko — f2: No. 14, a tall field over a low one · f1: one field, the canvas round it · fw: White Center, a thin light band between two fields ·
     // f4: Four Darks, four close dark fields · fv / fv2: the Seagram murals, three or two open windows · fm: the multiforms, soft patches afloat · fo: on paper, one field to the edges
@@ -24755,6 +24766,12 @@ function _fg9Pod(pod, A, CW, CH, D, R, items, under, size, v7, pk){
     case 'X7': case 'X7b': return pf({n:9,ph:3.3,fan:1,reach:0.9,ang:(k)=>k*0.7+0.3,fade:0.6,lw:0.008});
     case 'X8': case 'X8b': return pf({n:30,ph:0.2,mute:1,rows:1,reach:0.26,ang:(k,t,e)=>0.5+2.2*e,fade:0.9});
     case 'X9': case 'X9b': return pf({n:14,ph:1.9,reach:0.5,sp:0.55,ang:(k,t)=>0.3+k*0.79,fade:0.25,lw:0.007});
+    /* K17 Matisse workshop pods (shown to the owner first, no variant points to them) */
+    case 'T1': return mc({fr:3.5,amp:0.17});
+    case 'T2': return mc({vert:1,fr:5,amp:0.15,three:1});
+    case 'T3': return mc({isle:1,fr:7});
+    case 'T4': return mc({band:1,paper:1,fr:4,amp:0.1});
+    case 'T5': return mc({diag:1,fr:4.5,amp:0.14,three:1});
     /* K14 Vasarely: nine laws of the lattice */
     case 'W1': return gd({nx:11,kind:'dot',cell:1,col:'two',sz:()=>0.3,mag:0.9});
     case 'W2': return gd({nx:13,kind:'sq',cell:1,col:'time',sz:(i,j,e)=>0.18+0.2*e,mag:0.5,rot:0.785});
