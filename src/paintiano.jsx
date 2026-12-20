@@ -30641,23 +30641,24 @@ function _fu6Look(src, CW, CH){
   for(let i=0,p=0;i<N;i++,p+=4){ lum[i]=(d[p]+d[p+1]+d[p+2])/3; const q=((d[p]/24)|0)*400+((d[p+1]/24)|0)*20+((d[p+2]/24)|0); cnt.set(q,(cnt.get(q)||0)+1); }
   let md=0, mc=-1; for(const [q,v] of cnt) if(v>mc){ mc=v; md=q; }
   let gr=0, gg=0, gb=0, gn=0; for(let i=0,p=0;i<N;i++,p+=4){ if(((d[p]/24)|0)*400+((d[p+1]/24)|0)*20+((d[p+2]/24)|0)===md){ gr+=d[p]; gg+=d[p+1]; gb+=d[p+2]; gn++; } } gr/=gn||1; gg/=gn||1; gb/=gn||1;
-  const W1=aw+1, E=new Float64Array(W1*(ah+1)), B=new Float64Array(W1*(ah+1)), D=new Float64Array(W1*(ah+1));
-  for(let y=0;y<ah;y++){ let re=0, rb=0, rd=0; for(let x=0;x<aw;x++){ const i=y*aw+x, p=i*4;
+  const W1=aw+1, E=new Float64Array(W1*(ah+1)), B=new Float64Array(W1*(ah+1)), D=new Float64Array(W1*(ah+1)), LI=new Float64Array(W1*(ah+1));
+  for(let y=0;y<ah;y++){ let re=0, rb=0, rd=0, rl=0; for(let x=0;x<aw;x++){ const i=y*aw+x, p=i*4; rl+=lum[i]; LI[(y+1)*W1+x+1]=LI[y*W1+x+1]+rl;
       const gx=lum[y*aw+Math.min(aw-1,x+1)]-lum[y*aw+Math.max(0,x-1)], gy=lum[Math.min(ah-1,y+1)*aw+x]-lum[Math.max(0,y-1)*aw+x];
       const ed=Math.hypot(gx,gy)/2; rd+=ed; re+=ed+0.35*(Math.max(d[p],d[p+1],d[p+2])-Math.min(d[p],d[p+1],d[p+2]));
       rb+=(Math.abs(d[p]-gr)+Math.abs(d[p+1]-gg)+Math.abs(d[p+2]-gb)<54) ? 1 : 0;
       E[(y+1)*W1+x+1]=E[y*W1+x+1]+re; B[(y+1)*W1+x+1]=B[y*W1+x+1]+rb; D[(y+1)*W1+x+1]=D[y*W1+x+1]+rd; } }
   c.width=1; c.height=1;
-  return {aw,ah,f,E,B,D,W1};
+  return {aw,ah,f,E,B,D,W1,LI};
 }
 function _fu6Cut(plan, m, A, CW, CH){
   const used=[], box=(I,x,y,w,h)=>I[(y+h)*A.W1+x+w]-I[y*A.W1+x+w]-I[(y+h)*A.W1+x]+I[y*A.W1+x];
-  let airy=false; const find=(bw,bh)=>{ const w=Math.max(1,Math.min(A.aw,Math.round(bw*A.f))), h=Math.max(1,Math.min(A.ah,Math.round(bh*A.f))); let best=null;
+  let airy=false, kv=null; const kvU=[]; const find=(bw,bh)=>{ const w=Math.max(1,Math.min(A.aw,Math.round(bw*A.f))), h=Math.max(1,Math.min(A.ah,Math.round(bh*A.f))); let best=null;
     for(let y=0;y<=A.ah-h;y+=2) for(let x=0;x<=A.aw-w;x+=2){ const bare=box(A.B,x,y,w,h)/(w*h); let s=box(A.E,x,y,w,h)/(w*h)*(1-0.85*bare); if(airy) s=(bare>0.1 && bare<0.45) ? s : s*0.15;   // an airy sheet: where the strokes breathe, not bare ground
+      if(kv){ const wl=box(A.LI,x,y,w,h)/(w*h); s*=0.35+Math.min(1,Math.abs(wl-kv.g)/80); let dm=255; for(const u of kv.used) dm=Math.min(dm,Math.abs(wl-u)); s*=0.55+0.75*Math.min(1,dm/70); }   /*KOL6KV*/ // the paper must stand off the ground it lies on, and the sheets must differ from one another (a light one, a dark one, one of his motif, one of his field)
       for(const u of used){ const ox=Math.max(0,Math.min(x+w,u[0]+u[2])-Math.max(x,u[0])), oy=Math.max(0,Math.min(y+h,u[1]+u[3])-Math.max(y,u[1])); s-=0.9*s*(ox*oy)/(w*h); }   // not the same place twice
       if(!best || s>best[0]) best=[s,x,y,bare,w,h]; }
     return best; };
-  for(const p of plan.P){ if(p.m!==m) continue; airy=!!p.airy;
+  for(const p of plan.P){ if(p.m!==m) continue; airy=!!p.airy; kv=(plan.gl && m!==0) ? {g:plan.gl(p.x,p.y,p.r), used:kvU} : null;
     let bw=Math.min(CW,p.w), bh=Math.min(CH,p.h), best=find(bw,bh);
     if(p.kind==='strip' && best[3]>_FU6_BAND){   // a band of mostly bare ground is a bar across the picture: he cuts a sheet there instead
       p.kind='rect'; if(p.w>=p.h){ p.w=Math.min(CW,p.r*1.9); p.h=Math.min(CH,p.r*1.9/1.618034); } else { p.w=Math.min(CW,p.r*1.9/1.618034); p.h=Math.min(CH,p.r*1.9); } p.rot*=4;
@@ -30670,7 +30671,7 @@ function _fu6Cut(plan, m, A, CW, CH){
       if(d0<_FU6_WIDE[0]){ for(const k of _FU6_WIDE.slice(2)){ const q=Math.min(k, CW/p.w, CH/p.h); if(q<=1.05) break; const b2=find(p.w*q,p.h*q), d2=det(b2); last=[b2,q];
           if(d2>d0*1.25){ best=b2; bw=p.w*q; bh=p.h*q; d0=d2; } if(d0>=_FU6_WIDE[0]) break; }
         if(d0<_FU6_WIDE[1] && last){ best=last[0]; bw=p.w*last[1]; bh=p.h*last[1]; } } }
-    used.push([best[1],best[2],best[4],best[5]]);
+    used.push([best[1],best[2],best[4],best[5]]); if(kv) kvU.push(box(A.LI,best[1],best[2],best[4],best[5])/(best[4]*best[5]));
     p.sw=bw; p.sh=bh; p.sx=Math.max(0,Math.min(CW-bw,best[1]/A.f)); p.sy=Math.max(0,Math.min(CH-bh,best[2]/A.f));
     p.skip=(best[3]>_FU6_BARE && p.t>=1) || (p.t>=2 && box(A.D,best[1],best[2],best[4],best[5])/(best[4]*best[5])<(m===0 ? _FU6_FLAT[1] : _FU6_FLAT[0])); }   // nothing but his bare ground left to cut — or a small scrap of one flat colour, which says nothing (least of all the first member's, laid on his own painting)
   plan.cut[m]=true;
@@ -30956,6 +30957,18 @@ function _kol6Gst(plan, CW, CH, ss, g){ const R=_fgRng((ss|0)^0x47a51e3d), S=Mat
     out.push(mk({x:CW*(0.5+(R()-.5)*0.08), y:CH*(0.46+0.12*R()), w, h, rot:(R()-.5)*0.02, soft:1}, 0, 1)); }
   else return;
   plan.P=out; }
+/*KOL6OP*/ // PAINTED AFTER PASTING (20 Dec 2026, workshop __KOL='op'): a collage is not paper ON a finished painting. The painter of the ground
+// pastes the guest's paper and goes on painting: on one side of a sheet his own strokes run on across its edge, so the paper sits IN his
+// painting. The layer is his same painting without its ground (the strokes fall exactly on their own continuation outside the sheet), let
+// through only near one edge of each larger sheet; the rest of the paper stays clean.
+function _kol6Over(ctx, plan, K, L, CW, CH, q, ss, paint){ const R=_fgRng((ss|0)^0x0be4a117), S=Math.min(CW,CH);
+  const c=_fu6Can(Math.ceil(CW*q), Math.ceil(CH*q)), g=c.getContext('2d'); g.setTransform(q,0,0,q,0,0); try{ paint(g); }catch(_){ return; }
+  const m=_fu6Can(c.width, c.height), mg=m.getContext('2d'), off=c.width+60; let any=false;
+  for(let i=0;i<plan.P.length;i++){ const p=plan.P[i], u1=R(), u2=R(), u3=R(); if(p.m===0 || p.skip || !K.pat[i] || !(p.born<L) || p.t>2 || u1>0.75) continue;
+    const a=p.rot+((u2*4)|0)*1.5708, ex=p.x+Math.cos(a)*p.w*0.42, ey=p.y+Math.sin(a)*p.h*0.42, rr=Math.max(p.w,p.h)*(0.34+0.2*u3);
+    mg.save(); mg.shadowColor='#000'; mg.shadowBlur=rr*0.5*q; mg.shadowOffsetX=off; mg.fillStyle='#000'; mg.beginPath(); mg.ellipse(ex*q-off, ey*q, rr*q, rr*0.8*q, a, 0, 6.2832); mg.fill(); mg.restore(); any=true; }
+  if(any){ g.setTransform(1,0,0,1,0,0); g.globalCompositeOperation='destination-in'; g.drawImage(m,0,0); ctx.drawImage(c, 0, 0, CW, CH); }
+  m.width=1; m.height=1; c.width=1; c.height=1; }
 function _fuCollage6(ctx,CW,CH,chords,lim,gc,ss,mode,F,noGround,seed){
   const n=chords.length; if(!n) return;
   if((F.rv|0)>=9 && F.keys.length>=2 && F.keys.every(q=>q===F.keys[0]) && _KOL7_SC[F.keys[0]] && F.phs[0]!==F.phs[1] && (globalThis.__KOL==='new' || (_KOL7_ON[F.keys[0]] && globalThis.__KOL!=='old'))){ _fuCollage7(ctx,CW,CH,chords,lim,gc,ss,mode,F,noGround,seed); return; }   /*KOL7HOOK*/ // workshop only, until his word
@@ -30970,6 +30983,8 @@ function _fuCollage6(ctx,CW,CH,chords,lim,gc,ss,mode,F,noGround,seed){
   if(!plan){ plan=_fu6Plan(chords,CW,CH,ss,keys.length,keys); if(globalThis.__KOL==='dom' && (F.rv|0)>=9) _kol6Dom(plan, CW, CH, ss); /* (his picks 20 Dec 18:29-18:54: the critic's first wave, Rothko B, Monet B with light, Pollock B2, Mitchell B; Francis stays) */ if(_self && keys[0]==='rothko') _kol6Rk(plan, CW, CH, ss); if(_self && keys[0]==='monet') _kol6Mo(plan, CW, CH, ss); if(_self && keys[0]==='pollock') _kol6Pl(plan, CW, CH, ss); if(_self && keys[0]==='mitchell') _kol6Mi(plan, CW, CH, ss); if(globalThis.__KOL==='fr' && _self && keys[0]==='bloom') _kol6Fr(plan, CW, CH, ss); if(globalThis.__KOL==='gs' && !_self && (F.rv|0)>=9 && keys.length===2) _kol6Gst(plan, CW, CH, ss, keys[0]); if(globalThis.__KOL==='wx' && !_self && (F.rv|0)>=9 && keys.length===2){ const g=keys[0]; if(g==='rothko') _kol6Rk(plan, CW, CH, ss); else if(g==='monet') _kol6Mo(plan, CW, CH, ss); else if(g==='pollock') _kol6Pl(plan, CW, CH, ss); else if(g==='mitchell') _kol6Mi(plan, CW, CH, ss); if(g==='rothko') plan.P.forEach(p=>{ p.m=1; }); }   /* workshop: the ground painter lays his guest's paper his own way */ if(globalThis.__KOL!=='old' && globalThis.__S9ALT!=='k18' && (F.rv|0)>=9) _kol6NoBand(plan, ss); /* (his "1" 20 Dec 19:40) */ if(globalThis.__KOL==='lay' && (F.rv|0)>=9) _kol6Lay(plan.P, chords, CW, CH, ss, keys, phs); if(_self) _kol6Shape(plan.P, keys[0], ss); else if(globalThis.__KOL!=='old' && globalThis.__S9ALT!=='k18' && (F.rv|0)>=9) _kol6Shape(plan.P, null, ss, keys); if(_FU6_PLANS.size>12) _FU6_PLANS.clear(); _FU6_PLANS.set(key0,plan); }
   // the ground: the first member's painting, painted on as the piece plays
   _fu6Own(ctx, keys[0], CW, CH, chords, L, gc, seed, mode, phs[0], !!noGround);
+  if(globalThis.__KOL==='kv' && !_self && (F.rv|0)>=9 && !plan.gl){ const gw=40, gh=Math.max(8,Math.round(40*CH/CW)), t=_fu6Can(gw,gh), tg=t.getContext('2d',{willReadFrequently:true}); tg.setTransform(gw/CW,0,0,gh/CH,0,0); _fu6Own(tg, keys[0], CW, CH, chords, n, gc, seed, mode, phs[0], false); const d=tg.getImageData(0,0,gw,gh).data; t.width=1; t.height=1;
+    plan.gl=(x,y,r)=>{ const x0=Math.max(0,Math.floor((x-r*0.7)/CW*gw)), x1=Math.min(gw-1,Math.ceil((x+r*0.7)/CW*gw)), y0=Math.max(0,Math.floor((y-r*0.7)/CH*gh)), y1=Math.min(gh-1,Math.ceil((y+r*0.7)/CH*gh)); let sm=0, c=0; for(let yy=y0;yy<=y1;yy++) for(let xx=x0;xx<=x1;xx++){ const i=(yy*gw+xx)*4; sm+=(d[i]+d[i+1]+d[i+2])/3; c++; } return c ? sm/c : 128; }; }
   const sheet=(m,q)=>{ const src=_fu6Can(Math.ceil(CW*q), Math.ceil(CH*q)), g=src.getContext('2d'); g.setTransform(q,0,0,q,0,0); _fu6Own(g, keys[m], CW, CH, chords, n, gc, seed, mode, phs[m], false); if(!plan.cut[m]) _fu6Cut(plan, m, _fu6Look(src,CW,CH), CW, CH); return src; };
   // the cut-outs at this canvas's own sharpness
   const q=Math.max(1, Math.min(sc, Math.sqrt(_fu6Budget()/(CW*CH)))), key=key0+'|'+q.toFixed(3)+'|'+'t'+_softAmt.toFixed(3)+'/'+_mixOn.toFixed(3);
@@ -30986,6 +31001,7 @@ function _fuCollage6(ctx,CW,CH,chords,lim,gc,ss,mode,F,noGround,seed){
   for(let i=0;i<plan.P.length;i++){ const p=plan.P[i], t=K.pat[i]; if(!t || p.skip || !(p.born<L)) continue;
     ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot); ctx.drawImage(t.can, -t.dw/2-t.pad, -t.dh/2-t.pad, t.dw+2*t.pad, t.dh+2*t.pad); ctx.restore(); }
   _kol6Pour(ctx, plan, K, L, Math.min(CW,CH));
+  if(globalThis.__KOL==='op' && !_self && (F.rv|0)>=9){ _kol6Over(ctx, plan, K, L, CW, CH, q, ss, (g)=>_fu6Own(g, keys[0], CW, CH, chords, L, gc, seed, mode, phs[0], true)); }   /*KOL6OP workshop*/
   if(plan.boom){ const b=plan.boom; if(!K.boom){ try{ K.boom=_fu6Boom(b, chords, gc, mode, F, ss, CW, CH, q) || {}; }catch(_){ K.boom={}; } }
     if(K.boom.can && b.born<L) ctx.drawImage(K.boom.can, b.x-K.boom.W/2, b.y-K.boom.W/2, K.boom.W, K.boom.W); }
   _setCurE(0.5);
