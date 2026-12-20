@@ -1356,9 +1356,9 @@ const _rkClamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const _rkMix=(a,b,t)=>[a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t, a[2]+(b[2]-a[2])*t];
 const _rkCss=(c,a)=>{ if(_S9_Q && _S9_Q.rkc) c=_rk9Key(c,_S9_Q.rkc); return `rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a==null?1:a})`; };
 /* with himself: a colour of the first picture in the key of the second — its light stays (which field is lighter, which darker), the hue and the range are the other painting's */
-const _RK9_KEY={0:null, 1:{d:[34,52,112],l:[168,74,36],lo:40,hi:150}, 2:{d:[28,36,86],l:[204,72,42],lo:36,hi:160}, 3:{d:[222,112,40],l:[246,204,84],lo:130,hi:226}, 4:{d:[176,122,168],l:[246,226,146],lo:128,hi:236},
-  5:{d:[34,14,20],l:[172,32,34],lo:18,hi:92}, 6:{d:[18,10,12],l:[112,24,34],lo:10,hi:62}, 7:{d:[146,92,112],l:[236,202,160],lo:108,hi:224}, 8:{d:[24,24,28],l:[154,148,140],lo:18,hi:168}, 9:{d:[48,68,140],l:[240,210,92],lo:70,hi:218}};
-function _rk9Key(c,K){ if(!K) return c; const L=c[0]*0.299+c[1]*0.587+c[2]*0.114, t=_rkClamp(L/255,0,1), tg=_rkMix(K.d,K.l,t), want=K.lo+(K.hi-K.lo)*t, have=(tg[0]*0.299+tg[1]*0.587+tg[2]*0.114)||1;
+const _RK9_KEY={0:{d:[26,18,32],l:[128,70,98],lo:14,hi:112}, 1:{d:[34,52,112],l:[168,74,36],lo:40,hi:150}, 2:{d:[28,36,86],l:[204,72,42],lo:36,hi:160}, 3:{d:[222,112,40],l:[246,204,84],lo:130,hi:226}, 4:{d:[176,122,168],l:[246,226,146],lo:128,hi:236},
+  5:{d:[34,14,20],l:[172,32,34],lo:18,hi:92}, 6:{d:[14,8,10],l:[124,26,38],lo:8,hi:96}, 7:{d:[146,92,112],l:[236,202,160],lo:108,hi:224}, 8:{d:[24,24,28],l:[154,148,140],lo:18,hi:168}, 9:{d:[48,68,140],l:[240,210,92],lo:70,hi:218}};
+function _rk9Key(c,K){ if(!K) return c; const L=c[0]*0.299+c[1]*0.587+c[2]*0.114, t=_rkClamp((L/255-0.5)*1.7+0.5,0,1), tg=_rkMix(K.d,K.l,_rkClamp((t-0.4)/0.2,0,1)), want=K.lo+(K.hi-K.lo)*t, have=(tg[0]*0.299+tg[1]*0.587+tg[2]*0.114)||1;
   const q=tg.map(v=>_rkClamp(v*want/have,0,255)); return _rkMix(q,c.map(v=>_rkClamp(v*want/Math.max(1,L),0,255)),0.22); }
 // deepen: Rothko's pigment — chroma kept, value pulled toward a chosen key (0 dark .. 1 light)
 // a dark that keeps the music's hue: the chroma pushed up as the value goes down, so a deep field is plum, bottle green or indigo, never always brown
