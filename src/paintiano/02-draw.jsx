@@ -23943,7 +23943,35 @@ function _fg9Pod(pod, A, CW, CH, D, R, items, under, size, v7){
   }
   return false; }
 /*FG9POD*/
-function _fgLayout(comp, A, CW, CH, D, R, v3, ff, v7, v8, pod, t9){
+/*FG9PARTNER*/ // the critic's K03 (20 Dec, his 'Najprv partner všade'): the partner no longer gives only its colour — its law of space reshapes the leader's composition. Never its motif (no wave, no comic page, no leaf).
+// lichtenstein: the canvas cut into panels at the climax, the two sides out of register, a Benday field in the emptier panel · hokusai: the forms drawn into one swirl of flow, fine cut lines along it ·
+// matisse: one great cut-out left empty, the forms pushed to its edge · picasso: the canvas fractured from the loudest form, each facet turned a little · pollock: one skein thrown through the forms in the order they sound
+function _fg9Partner(pk, A, CW, CH, D, R, items, under){
+  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), m=items.filter(i=>i.main).sort((a,b)=>(b.rk-a.rk)||(a.k-b.k)), top=m[0], H=A.hr||{};
+  if(!top || !items.length) return;
+  if(pk==='lichtenstein'){ const gx=CW*(0.28+0.44*clamp(top.u,0,1)), gw=D*0.028, sh=CH*0.045, left=items.filter(i=>i.x<gx).length, emptyL=left<items.length/2;
+    for(const it of items){ if(Math.abs(it.x-gx)<gw*1.5+it.s*0.3) it.x=it.x<gx ? gx-gw*1.5-it.s*0.3 : gx+gw*1.5+it.s*0.3; it.y+= it.x<gx ? -sh : sh; }
+    under.push((ctx,P)=>{ const x0=emptyL ? 0 : gx+gw, x1=emptyL ? gx-gw : CW; ctx.fillStyle=_fgCss(_fgMix(P.ground,P.ink,0.4),0.45); const g=D*0.02; for(let y=g/2;y<CH;y+=g) for(let x=x0+((y/g)&1)*g/2;x<x1;x+=g){ ctx.beginPath(); ctx.arc(x,y,g*0.2,0,6.2832); ctx.fill(); }
+      ctx.fillStyle=_fgCss(P.light,0.9); ctx.fillRect(gx-gw,0,2*gw,CH); ctx.strokeStyle=_fgCss(P.ink,0.75); ctx.lineWidth=Math.max(1,D*0.003); ctx.beginPath(); ctx.moveTo(gx-gw,0); ctx.lineTo(gx-gw,CH); ctx.moveTo(gx+gw,0); ctx.lineTo(gx+gw,CH); ctx.stroke(); });
+    return; }
+  if(pk==='hokusai'){ const s=(H.trend||0)<0 ? -1 : 1, c=[CW*(0.5+0.22*s), CH*0.36], Rr=D*0.55;
+    for(const it of items){ const dx=it.x-c[0], dy=it.y-c[1], r=Math.hypot(dx,dy), th=s*0.9*Math.exp(-r/Rr), a=Math.atan2(dy,dx)+th, rr=r*(1-0.12*Math.exp(-r/Rr)); it.x=clamp(c[0]+Math.cos(a)*rr,CW*0.03,CW*0.97); it.y=clamp(c[1]+Math.sin(a)*rr,CH*0.03,CH*0.97); it.rot=(it.rot||0)*0.5+a+s*Math.PI/2*0.5; }
+    under.push((ctx,P)=>{ ctx.strokeStyle=_fgCss(P.ink,0.26); ctx.lineWidth=Math.max(0.8,D*0.002); for(let k=1;k<=9;k++){ const r0=D*0.07*k; ctx.beginPath(); for(let i=0;i<=60;i++){ const t=i/60, r=r0*(1+0.35*t), a=s*(t*3.4+k*0.25)+(s<0 ? Math.PI : 0); ctx.lineTo(c[0]+Math.cos(a)*r, c[1]+Math.sin(a)*r); } ctx.stroke(); } });
+    return; }
+  if(pk==='matisse'){ const q=m.slice().sort((a,b)=>(a.rk-b.rk)||(a.k-b.k))[0], c=[clamp(q.x,CW*0.3,CW*0.7), clamp(q.y,CH*0.25,CH*0.75)], Rb=D*0.3, lob=(a)=>Rb*(1+0.16*Math.sin(2*a+1.3)+0.07*Math.sin(3*a+0.4));
+    for(const it of items){ const dx=it.x-c[0], dy=it.y-c[1], a=Math.atan2(dy,dx), r=Math.hypot(dx,dy), e=lob(a)+it.s*0.7; if(r<e){ it.x=c[0]+Math.cos(a)*e; it.y=c[1]+Math.sin(a)*e; } }
+    under.push((ctx,P)=>{ ctx.fillStyle=_fgCss(_fgMix(P.light,P.c(A.pcCol((A.tonic+6)%12,60),0.5),0.22),0.92); ctx.beginPath(); for(let i=0;i<=90;i++){ const a=i/90*6.2832, r=lob(a)*0.96; ctx.lineTo(c[0]+Math.cos(a)*r, c[1]+Math.sin(a)*r); } ctx.closePath(); ctx.fill(); });
+    return; }
+  if(pk==='picasso'){ const o=[top.x,top.y], rays=[0.3,1.6,2.7,4.1,5.3].map(a=>a+(H.leaps||0.5)), turn=[0.22,-0.18,0.26,-0.24,0.15], seg=(x,y)=>{ let a=Math.atan2(y-o[1],x-o[0]); if(a<0) a+=6.2832; let k=rays.length-1; for(let i=0;i<rays.length;i++){ const r=((rays[i]%6.2832)+6.2832)%6.2832; if(a>=r) k=i; } return k; };
+    for(const it of items){ if(it===top) continue; const k=seg(it.x,it.y), dx=it.x-o[0], dy=it.y-o[1], t=turn[k]*0.6; it.x=clamp(o[0]+dx*Math.cos(t)-dy*Math.sin(t),CW*0.03,CW*0.97); it.y=clamp(o[1]+dx*Math.sin(t)+dy*Math.cos(t),CH*0.03,CH*0.97); it.rot=(it.rot||0)+turn[k]; }
+    under.push((ctx,P)=>{ const L=Math.hypot(CW,CH); rays.forEach((a,i)=>{ const b=rays[(i+1)%rays.length]+(i===rays.length-1 ? 6.2832 : 0); ctx.fillStyle=_fgCss(i%2 ? _fgMix(P.ground,P.ink,0.14) : _fgMix(P.ground,P.light,0.3),0.6); ctx.beginPath(); ctx.moveTo(o[0],o[1]); ctx.lineTo(o[0]+Math.cos(a)*L,o[1]+Math.sin(a)*L); ctx.lineTo(o[0]+Math.cos(b)*L,o[1]+Math.sin(b)*L); ctx.closePath(); ctx.fill(); });
+      ctx.strokeStyle=_fgCss(P.ink,0.4); ctx.lineWidth=Math.max(0.8,D*0.0025); rays.forEach(a=>{ ctx.beginPath(); ctx.moveTo(o[0],o[1]); ctx.lineTo(o[0]+Math.cos(a)*L,o[1]+Math.sin(a)*L); ctx.stroke(); }); });
+    return; }
+  if(pk==='pollock'){ const seq=items.slice().sort((a,b)=>(a.t-b.t)||(a.k-b.k)), r=_fgRng(3301), pts=seq.map(it=>[it.x+(r()-0.5)*D*0.04, it.y+(r()-0.5)*D*0.04]);
+    under.push((ctx,P)=>{ for(const [al,w,c] of [[0.55,0.0032,P.ink],[0.45,0.002,_fgMix(P.light,P.ink,0.2)]]){ ctx.strokeStyle=_fgCss(c,al); ctx.lineWidth=Math.max(0.8,D*w); ctx.lineJoin='round'; ctx.beginPath(); pts.forEach((p,i)=>{ if(!i) ctx.moveTo(p[0],p[1]); else { const q=pts[i-1]; ctx.quadraticCurveTo(q[0]+(r()-0.5)*D*0.12, q[1]+(r()-0.5)*D*0.12, p[0], p[1]); } }); ctx.stroke(); } });
+    return; }
+}
+function _fgLayout(comp, A, CW, CH, D, R, v3, ff, v7, v8, pod, t9, pk){
   const cn=A.cn, clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), PHI=0.6180339887;
   const rowed=!v7 || !A.hr || A.hr.regular>=_FG_ROWED;   // rules 7: a frieze or a dance stands in rows only in a steady piece (rules before 7 keep their rows)
   let nM={water:22,wave:64,constellation:24,dance:21,axis:12,stripes:36,frieze:60,bands:64,concentric:30,golden:34,grid:16,infinity:110,fields:15,air:12,masses:30,membrane:34,columns:24,diagonal:16,cubist:26,circles:22,panel:12,squares:20,bulge:30,construct:12}[comp]||12;
@@ -24100,6 +24128,7 @@ function _fgLayout(comp, A, CW, CH, D, R, v3, ff, v7, v8, pod, t9){
     for(const it of items) if(!it.hush) it.s=grow(it.s,f); }
   /*FG9TONE*/ if(t9===1){ const m=items.filter(i=>i.main && !i.hush).sort((a,b)=>(b.rk-a.rk)||(a.k-b.k)), dom=m[0];   // rules 9 (step 5): one dark, one light and a clear dominant — the loudest phrase is the darkest form and the largest, the highest voices the lightest (the canvas was all one value)
     if(dom){ dom.tone='dark'; const s2=Math.max(0,...m.slice(1).map(i=>i.s)); if(dom.s<s2*1.3) dom.s=Math.min(D*0.25, s2*1.3); m.slice(1).filter(i=>i.rk<0.95).sort((a,b)=>(b.reg-a.reg)||(a.k-b.k)).slice(0,2).forEach(it=>{ it.tone='light'; }); } }
+  if(t9 && pk) _fg9Partner(pk,A,CW,CH,D,R,items,under);
   return {items, under};
 }
 
@@ -24130,7 +24159,7 @@ function _fgPaint(ctx,CW,CH,chords,lim,gc,ss,mode,F,ph,noGround){
     /*F9OWNFORM*/ if(fr9){ const k0=keys[deal.comp], T0=_FG9[k0], N0=_capN(ARTIST_VARIANT_N[k0]||10), v0=((((F.phs||[])[deal.comp]|0)%N0)+N0)%N0, f0=T0 && T0[v0] && T0[v0].f; if(f0) form=Object.assign({},f0); }   // and his own forms from his variant's picture (the pours, the clumps, the pads, the soft fields), also where the audit kept the old genes: the partner's leaves and waves stood in for them
     /*F9CELL*/ if(false && form && form.cell && _g95Lead(F,V9)>0){   // off again (his word, 19 Dec 22:25: Francis's flat stones 'completely wrong'): his wet cell stays, soaked in
       form=Object.assign({},form,{v9cell:(form.v9cell||0)+form.cell}); delete form.cell; }
-    const kz9=V9!==null && keys[deal.comp]==='kusama' && (((F.phs||[])[deal.comp]|0)%_capN(ARTIST_VARIANT_N.kusama||10))!==0, L=_fgLayout(comp,A,CW,CH,D,_fgRng((ss|0)^0x5f3759df),v3,v3 ? _fgFill(form, Object.assign({},F,{edge:0,alpha:1,layers:1,fs:'A',tr:null,_S:D}), v7) : 0, v7, (v8 && kz9) ? 9+((A.hr && A.hr.pace>=0.6) ? 1 : 0) : (v8 && _g95Lead(F,V9)>0) ? 9 : v8, _fg9PodOf(F,V9,keys,deal.comp,A), _g95Lead(F,V9)>0 ? (fr9 ? 2 : 1) : 0), items=L.items.slice().sort((a,b)=>(a.t-b.t)||(a.k-b.k));
+    const kz9=V9!==null && keys[deal.comp]==='kusama' && (((F.phs||[])[deal.comp]|0)%_capN(ARTIST_VARIANT_N.kusama||10))!==0, L=_fgLayout(comp,A,CW,CH,D,_fgRng((ss|0)^0x5f3759df),v3,v3 ? _fgFill(form, Object.assign({},F,{edge:0,alpha:1,layers:1,fs:'A',tr:null,_S:D}), v7) : 0, v7, (v8 && kz9) ? 9+((A.hr && A.hr.pace>=0.6) ? 1 : 0) : (v8 && _g95Lead(F,V9)>0) ? 9 : v8, _fg9PodOf(F,V9,keys,deal.comp,A), _g95Lead(F,V9)>0 ? (fr9 ? 2 : 1) : 0, (_g95Lead(F,V9)>0 && keys.length===2 && keys[0]!==keys[1]) ? keys[1] : null), items=L.items.slice().sort((a,b)=>(a.t-b.t)||(a.k-b.k));
     if(V9 && V9[deal.comp] && V9[deal.comp].l) _fg9Lay(L, V9[deal.comp].l, CW, CH, D);   // rules 9: the composition as the comp member's variant sets it
     const big=CW*sx*CH*sy>4.2e6;   // a poster: drawn straight, not kept
     K={key, chords, A, D, form, hand, hand2, PAL, L, items, v7, v8, Fm:Object.assign({},F,{edge:0,alpha:1,layers:1,fs:'A',tr:null,_S:D}), n:0, can:null, cx:null, big, deal:{form:keys[deal.form]||'-',hand:keys[deal.hand],comp:keys[deal.comp],col:keys[deal.col],x2:deal.x2>=0 ? keys[deal.x2] : null}};
