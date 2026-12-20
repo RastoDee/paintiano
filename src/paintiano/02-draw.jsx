@@ -10933,16 +10933,23 @@ function _kmListen(ctx,CW,CH,chords,lim,gc,sessionSeed,mode){
   for(let i=1;i<bands.length;i++) if(bands[i].kind===bands[i-1].kind){ const alt={tess:'ring',ring:'curl',curl:'tess',dots:'ring',loz:'tess'}; bands[i].kind=alt[bands[i].kind]||'ring'; }
   if(O && O.orn) bands.forEach((bd,i)=>{ bd.kind=O.orn[i%O.orn.length]; });   // with himself: the ornaments the variant brings, ribbon after ribbon
   // each ribbon flows from top to bottom, its lateral sway the passage's melody (the register along the passage), as wide as it is loud
-  const ribbons=bands.map((b,i)=>{ const q=b.q; const r=rr(51000+i*17); const cx=CW*((i+0.5)/bands.length)*0.92+CW*0.04; const nP=20; const P=[]; const rgs=[];
+  const ribbons=bands.map((b,i)=>{ const q=b.q; const r=rr(51000+i*17); const cx=CW*((i+0.5)/bands.length)*0.92+CW*0.04; const lay=(O && O.lay)||'', nP=lay==='spiral' ? 44 : 20; const P=[]; const rgs=[];
     for(let k=0;k<=nP;k++){ const u=k/nP; const a0=Math.floor(q.a+(q.b-q.a)*Math.max(0,u-0.06)), b0=Math.ceil(q.a+(q.b-q.a)*Math.min(1,u+0.06)); let sum=0,m=0; for(let j=a0;j<=b0 && j<cn;j++){ const e=A.ev[j]; if(e){ sum+=A.reg(e.top); m++; } } rgs.push(m?sum/m:0.5); }
     for(let pass=0;pass<3;pass++) for(let k=1;k<nP;k++) rgs[k]=(rgs[k-1]+rgs[k]*2+rgs[k+1])/4;   // the melody's line, smoothed to a gentle sway
-    const amp=CW*(0.16+0.1*leaps)/Math.max(1,bands.length/5); for(let k=0;k<=nP;k++){ const u=k/nP; const sway=(rgs[k]-0.5)*2*amp; P.push([cx+sway*(0.6+0.4*Math.sin(u*3.14159)), CH*(-0.03+1.06*u)]); }
-    const w=Math.max(0, Math.min(CW*0.46/bands.length, D*(0.05+0.1*q.v))*(0.85+0.3*r())); const dark = b.kind==='loz' || (r()<0.25 && ground!=='bronze'); return {b,q,P,w,dark,i}; });
+    const amp=CW*(0.16+0.1*leaps)/Math.max(1,bands.length/5); const nb=bands.length, fi=(i+0.5)/nb, side=i%2 ? 1 : -1, R0=Math.min(CW*0.23, CH*1.5/nb), mel=rgs.reduce((u,v)=>u+v,0)/rgs.length; let px=CW*0.5, py=CH*1.04;
+    for(let k=0;k<=nP;k++){ const u=k/nP; const sway=(rgs[k]-0.5)*2*amp, sw=sway*(0.6+0.4*Math.sin(u*3.14159));
+      if(lay==='flow'){ const a2=CH*(0.1+0.07*leaps)/Math.max(1,nb/5); P.push([CW*(-0.03+1.06*u), CH*(0.05+0.9*fi)-(rgs[k]-0.5)*2*a2*(0.6+0.4*Math.sin(u*3.14159))]); }   // across, like water: high where the melody is high
+      else if(lay==='mantle'){ const wa=(O.waist==null ? 0 : O.waist), g=Math.exp(-Math.pow((u-wa)/0.34,2)), xm=CW*(0.5+(fi-0.5)*0.2); P.push([cx+(xm-cx)*g+sw*0.5, CH*(-0.03+1.06*u)]); }   // gathered at the head (or the waist) and falling open: the bell is made of the ribbons themselves
+      else if(lay==='spiral'){ const cxs=CW*0.5+side*R0*1.04, cys=CH*(0.93-0.86*fi), rr2=R0*(1-0.84*u), an=(side>0 ? 3.14159 : 0)+side*u*(1.25+1.3*mel)*6.2832; P.push([cxs+Math.cos(an)*rr2, cys+Math.sin(an)*rr2*0.92]); }   // each passage coils off the stem, the higher it sings the more turns
+      else if(lay==='crown'){ const th=(fi-0.5)*(O.open||2.2), e=u*u*(3-2*u), an=-1.5708+th*e*1.2+(rgs[k]-0.5)*0.5*u, st=CH*(0.62+0.42*q.v)/nP; if(k){ px+=Math.cos(an)*st; py+=Math.sin(an)*st; } P.push([px,py]); }   // from one root, rising and opening
+      else P.push([cx+sw, CH*(-0.03+1.06*u)]); }
+    const w=Math.max(0, Math.min(CW*0.46/bands.length, D*(0.05+0.1*q.v))*(0.85+0.3*r()))*(lay==='rain' ? 0.5 : lay==='spiral' ? Math.min(1,R0*0.17/(D*0.1)) : lay==='crown' ? 0.8 : 1); const dark = b.kind==='loz' || (r()<0.25 && ground!=='bronze'); return {b,q,P,w,dark,i,tp:lay==='spiral' || lay==='crown'}; });
+  if(O && O.lay==='spiral' && bands.length){ const P=[], q0=bands[0].q; for(let k=0;k<=20;k++){ const u=k/20; P.push([CW*0.5+Math.sin(u*5.2+1)*CW*0.012, CH*(1.04-1.0*u)]); } ribbons.unshift({b:{kind:(O.orn&&O.orn[0])||'curl'}, q:Object.assign({}, q0, {t0:0.002, t1:Math.max(0.2,q0.t1)}), P, w:D*0.03, dark:false, i:bands.length, tp:true}); }   // the stem the coils grow from
   // the leaf is laid before the ribbon that lies on it: a column of leaf laid after its ribbon had begun painted the ribbon over
   // (Silent Night lost its left third, Dec 2026)
   { const ext=ribbons.map(R=>{ let a=1e9,b=-1e9; for(const q of R.P){ if(q[0]<a) a=q[0]; if(q[0]>b) b=q[0]; } return [a-R.w*1.1,b+R.w*1.1,R.q.t0]; });
     leaf.forEach(([x0,x1,t,f])=>{ let tm=t; for(const e of ext) if(x1>e[0] && x0<e[1]) tm=Math.min(tm,e[2]*0.9-1e-4); ops.push([tm,f]); }); }
-  const ribbonPath=(R,wk)=>{ const P=R.P, w=R.w*(wk||1); const L=[],Rr=[]; for(let i=0;i<P.length;i++){ const p0=P[Math.max(0,i-1)], p1=P[Math.min(P.length-1,i+1)]; let dx=p1[0]-p0[0], dy=p1[1]-p0[1]; const dl=Math.hypot(dx,dy)||1; dx/=dl; dy/=dl; const ww=w*(0.75+0.25*Math.sin(i/P.length*3.14159)); L.push([P[i][0]-dy*ww,P[i][1]+dx*ww]); Rr.push([P[i][0]+dy*ww,P[i][1]-dx*ww]); }
+  const ribbonPath=(R,wk)=>{ const P=R.P, w=R.w*(wk||1); const L=[],Rr=[]; for(let i=0;i<P.length;i++){ const p0=P[Math.max(0,i-1)], p1=P[Math.min(P.length-1,i+1)]; let dx=p1[0]-p0[0], dy=p1[1]-p0[1]; const dl=Math.hypot(dx,dy)||1; dx/=dl; dy/=dl; const ww=w*(0.75+0.25*Math.sin(i/P.length*3.14159))*(R.tp ? Math.min(1,(1-i/(P.length-1))*3.2+0.04) : 1); L.push([P[i][0]-dy*ww,P[i][1]+dx*ww]); Rr.push([P[i][0]+dy*ww,P[i][1]-dx*ww]); }
     ctx.beginPath(); const smooth=(Q,rev)=>{ const S=rev?Q.slice().reverse():Q; for(let i=0;i<S.length-1;i++){ const p0=S[i-1]||S[i], p1=S[i], p2=S[i+1], p3=S[i+2]||p2; if(i===0 && !rev) ctx.moveTo(p1[0],p1[1]); else if(i===0) ctx.lineTo(p1[0],p1[1]); ctx.bezierCurveTo(p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6,p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6,p2[0],p2[1]); } };
     smooth(L,false); smooth(Rr,true); ctx.closePath(); };
   ribbons.forEach((R)=>{ const q=R.q, b=R.b; const col0=R.dark ? (isBW?[46,42,38]:[40,30,24]) : ground==='cream' ? (isBW?[206,200,186]:[224,196,120]) : (isBW?[170,166,156]:[224,182,70]);
@@ -10950,7 +10957,7 @@ function _kmListen(ctx,CW,CH,chords,lim,gc,sessionSeed,mode){
     push(q.t0,()=>{ ribbonPath(R); ctx.fillStyle=_kmCss(col0); ctx.fill(); ctx.strokeStyle=_kmCss(R.dark?GOLD:BLK,0.85); ctx.lineWidth=Math.max(1,D*0.0035); ctx.stroke(); ribbonPath(R,0.86); ctx.strokeStyle=_kmCss(R.dark?DG:WHT,0.5); ctx.lineWidth=Math.max(1,D*0.0018); ctx.stroke(); });
     // its ornament, piece by piece in the passage's time, along the ribbon
     const cell = (b.kind==='tess' ? D*0.016 : b.kind==='dots' ? D*0.014 : b.kind==='loz' ? D*0.03 : b.kind==='curl' ? D*0.034 : D*0.03)*(1.18-0.5*dens);   // a dense piece: a finer mosaic
-    const P=R.P; const len=P.length-1; const rowsAcross=Math.max(1,Math.floor(R.w*1.6/cell)); const alongN=Math.max(4,Math.round(CH*1.06/cell)); const items=[];
+    const P=R.P; const len=P.length-1; const rowsAcross=Math.max(1,Math.floor(R.w*1.6/cell)); let plen=0; for(let k=1;k<P.length;k++) plen+=Math.hypot(P[k][0]-P[k-1][0],P[k][1]-P[k-1][1]); const alongN=Math.max(4,Math.round(((O && O.lay) ? plen : CH*1.06)/cell)); const items=[];
     for(let k=0;k<alongN;k++){ const u=(k+0.5)/alongN; const fi=u*len; const i0=Math.min(len-1,Math.floor(fi)); const f=fi-i0; const x=P[i0][0]+(P[i0+1][0]-P[i0][0])*f, y=P[i0][1]+(P[i0+1][1]-P[i0][1])*f; let dx=P[i0+1][0]-P[i0][0], dy=P[i0+1][1]-P[i0][1]; const dl=Math.hypot(dx,dy)||1; dx/=dl; dy/=dl;
       const ww=R.w*(0.75+0.25*Math.sin(u*3.14159))*0.8; for(let m=0;m<rowsAcross;m++){ const v=rowsAcross===1?0:(m/(rowsAcross-1)-0.5)*2; items.push({u,x:x-dy*ww*v,y:y+dx*ww*v,k,m}); } }
     items.forEach((it,n)=>{ const t=q.t0+(q.t1-q.t0)*it.u; const rc=rr(52000+R.i*4099+n); push(t,()=>{ ctx.save(); ribbonPath(R); ctx.clip(); const col=jw(t); const kk=rc();
@@ -10963,9 +10970,9 @@ function _kmListen(ctx,CW,CH,chords,lim,gc,sessionSeed,mode){
   // ── the rosettes at the accents: concentric discs in the chord's colours on their ribbon, the climax the largest
   { const E=_kd2Events(A,Math.round((10+dens*22)*_dW(dens))).filter(e=>e.acc); const seen=[]; E.forEach((e,i)=>{ let R=ribbons[0]; for(const Q of ribbons) if(e.t>=Q.q.t0-1e-9 && e.t<=Q.q.t1+1e-9) R=Q; const u=Math.max(0.05,Math.min(0.95,(e.t-R.q.t0)/Math.max(1e-6,R.q.t1-R.q.t0))); const P=R.P, len=P.length-1; const fi=u*len, i0=Math.min(len-1,Math.floor(fi)), f=fi-i0; const x=P[i0][0]+(P[i0+1][0]-P[i0][0])*f, y=P[i0][1]+(P[i0+1][1]-P[i0][1])*f;
       if(seen.some(s=>Math.hypot(s[0]-x,s[1]-y)<D*0.14)) return; seen.push([x,y]); const big=Math.abs(e.t-c.t)<0.02; const rd=D*(big?0.11:0.055+0.03*e.v); const r=rr(53000+i);
-      push(e.t,()=>{ const c1=jw(e.t), c2=jw(Math.min(0.999,e.t+0.06)), c3=jw(Math.max(0,e.t-0.06)); ctx.fillStyle=_kmCss(BLK,0.25); ctx.beginPath(); ctx.arc(x+rd*0.06,y+rd*0.08,rd*1.06,0,6.2832); ctx.fill();
-        [[1,GOLD],[0.9,c1],[0.66,WHT],[0.58,c2],[0.36,BLK],[0.3,c3],[0.12,GOLD]].forEach(([k,cc])=>{ ctx.fillStyle=_kmCss(cc); ctx.beginPath(); ctx.arc(x,y,rd*k,0,6.2832); ctx.fill(); });
-        ctx.strokeStyle=_kmCss(BLK,0.8); ctx.lineWidth=Math.max(1,D*0.003); ctx.beginPath(); ctx.arc(x,y,rd,0,6.2832); ctx.stroke(); for(let k=0;k<16;k++){ const a=k/16*6.2832; ctx.fillStyle=_kmCss(k%2?GOLD:WHT); ctx.beginPath(); ctx.arc(x+Math.cos(a)*rd*0.78,y+Math.sin(a)*rd*0.78,rd*0.045,0,6.2832); ctx.fill(); } }); }); }
+      push(e.t,()=>{ const c1=jw(e.t), c2=jw(Math.min(0.999,e.t+0.06)), c3=jw(Math.max(0,e.t-0.06)); const ros=(O && O.ros)||'', disc=(xx,yy,r2)=>{ if(ros==='sq') ctx.rect(xx-r2*0.86,yy-r2*0.86,r2*1.72,r2*1.72); else if(ros==='eye') ctx.ellipse(xx,yy,r2*1.3,r2*0.68,0,0,6.2832); else ctx.arc(xx,yy,r2,0,6.2832); }; ctx.fillStyle=_kmCss(BLK,0.25); ctx.beginPath(); disc(x+rd*0.06,y+rd*0.08,rd*1.06); ctx.fill();
+        [[1,GOLD],[0.9,c1],[0.66,WHT],[0.58,c2],[0.36,BLK],[0.3,c3],[0.12,GOLD]].forEach(([k,cc])=>{ ctx.fillStyle=_kmCss(cc); ctx.beginPath(); disc(x,y,rd*k); ctx.fill(); });
+        ctx.strokeStyle=_kmCss(BLK,0.8); ctx.lineWidth=Math.max(1,D*0.003); ctx.beginPath(); disc(x,y,rd); ctx.stroke(); for(let k=0;k<(ros ? 0 : 16);k++){ const a=k/16*6.2832; ctx.fillStyle=_kmCss(k%2?GOLD:WHT); ctx.beginPath(); ctx.arc(x+Math.cos(a)*rd*0.78,y+Math.sin(a)*rd*0.78,rd*0.045,0,6.2832); ctx.fill(); } }); }); }
   // ── the little meadow at the foot in major: a flower per sampled note, in its colour, small and many
   if((O && O.fl!=null) ? O.fl : major){ const E=_kd2Events(A,Math.round((50+dens*120)*_dW(dens))); E.forEach((e,i)=>push(e.t,()=>{ const r=rr(i+51000); const x=CW*(0.02+0.96*((i*0.618)%1)), y=CH*(0.9+0.1*Math.pow(r(),0.7)); const cc=jw(e.t); const s2=D*(0.005+0.007*e.v); ctx.fillStyle=_kmCss(cc); for(let k=0;k<5;k++){ const a=k/5*6.2832; ctx.beginPath(); ctx.arc(x+Math.cos(a)*s2*0.7,y+Math.sin(a)*s2*0.7,s2*0.5,0,6.2832); ctx.fill(); } ctx.fillStyle=_kmCss(r()<0.5?GOLD:WHT); ctx.beginPath(); ctx.arc(x,y,s2*0.33,0,6.2832); ctx.fill(); })); }
   ops.sort((a,b)=>a[0]-b[0]); for(const [t,f] of ops){ if(t>reveal+1e-9 && t>0) break; f(); }
@@ -26247,15 +26254,15 @@ const _S9_PRE={
     {f:{mot:['staff','wood']}, w:{per:'analytic',gnd:'paper'}},
     {f:{cen:'cards',mot:['card','glass','card']}, w:{gnd:'table'}}],
   gold:[{f:{},w:{}},   // Klimt: orn = the ornaments in the ribbons (tess tesserae, ring, curl, dots, loz lozenges), fl = the meadow at the foot | gnd = the leaf of the ground
-    {f:{orn:['tess','ring','loz']}, w:{gnd:'gold'}},
-    {f:{orn:['curl','curl','ring']}, w:{gnd:'gold'}},
-    {f:{orn:['dots'],fl:false}, w:{gnd:'night'}},
-    {f:{orn:['tess','ring'],fl:true}, w:{gnd:'bronze'}},
-    {f:{orn:['curl','loz']}, w:{gnd:'cream'}},
-    {f:{orn:['ring','dots'],fl:true}, w:{gnd:'green'}},
-    {f:{orn:['dots','tess'],fl:false}, w:{gnd:'lake'}},
-    {f:{orn:['ring'],fl:true}, w:{gnd:'green'}},
-    {f:{orn:['loz','dots','curl'],fl:false}, w:{gnd:'bronze'}}],
+    {f:{orn:['tess','ring','loz'],lay:'mantle',waist:0.42,ros:'sq'}, w:{gnd:'gold'}},
+    {f:{orn:['curl','curl','ring'],lay:'spiral'}, w:{gnd:'gold'}},
+    {f:{orn:['dots'],fl:false,lay:'rain'}, w:{gnd:'night'}},
+    {f:{orn:['tess','ring'],fl:true,lay:'mantle',waist:0,ros:'sq'}, w:{gnd:'bronze'}},
+    {f:{orn:['curl','loz'],lay:'spiral',ros:'eye'}, w:{gnd:'cream'}},
+    {f:{orn:['ring','dots'],fl:true,lay:'crown',open:2.6}, w:{gnd:'green'}},
+    {f:{orn:['dots','tess'],fl:false,lay:'flow'}, w:{gnd:'lake'}},
+    {f:{orn:['ring'],fl:true,lay:'crown',open:1.7}, w:{gnd:'green'}},
+    {f:{orn:['loz','dots','curl'],fl:false,lay:'flow',ros:'eye'}, w:{gnd:'bronze'}}],
   hokusai:[{f:{},w:{}},
     {f:{el:{fuji:1,boats:1}}, w:{setting:'sea',sky:'day',water:'wave'}},
     {f:{el:{fuji:1,pines:1}}, w:{setting:'lake',sky:'dawn',water:'still'}},
@@ -26376,7 +26383,7 @@ function _fs9Own(ctx, CW, CH, chords, lim, gc, ss, mode, F, noGround){
 }
 function _fuSynth5(ctx, CW, CH, chords, lim, gc, ss, mode, F0, noGround){
   if(!chords || !chords.length) return;
-  if((F0.rv|0)>=9 && F0.keys.length>1 && F0.keys.every(k=>k===F0.keys[0]) && globalThis.__S9ALT!=='k18'){ if(globalThis.__S9ALT==='own'){ _fs9Own(ctx,CW,CH,chords,lim,gc,ss,mode,F0,noGround); return; } if(!_S9_OFF[F0.keys[0]] && (_S9_SF[F0.keys[0]] || _S9_PRE[F0.keys[0]] || F0.keys[0]==='mondrian' || F0.keys[0]==='matisse' || F0.keys[0]==='kandinsky' || F0.keys[0]==='rothko' || F0.keys[0]==='kusama' || F0.keys[0]==='bauhaus' || F0.keys[0]==='gold') && _fs9Self(ctx,CW,CH,chords,lim,gc,ss,mode,F0,noGround)) return; }
+  if((F0.rv|0)>=9 && F0.keys.length>1 && F0.keys.every(k=>k===F0.keys[0]) && globalThis.__S9ALT!=='k18'){ if(globalThis.__S9ALT==='own'){ _fs9Own(ctx,CW,CH,chords,lim,gc,ss,mode,F0,noGround); return; } if((!_S9_OFF[F0.keys[0]] || globalThis.__S9ALT==='five') && (_S9_SF[F0.keys[0]] || _S9_PRE[F0.keys[0]] || F0.keys[0]==='mondrian' || F0.keys[0]==='matisse' || F0.keys[0]==='kandinsky' || F0.keys[0]==='rothko' || F0.keys[0]==='kusama' || F0.keys[0]==='bauhaus' || F0.keys[0]==='gold') && _fs9Self(ctx,CW,CH,chords,lim,gc,ss,mode,F0,noGround)) return; }
   if((F0.rv|0)>=9 && F0.keys.length===2 && (globalThis.__S9ALT==='nite' || globalThis.__S9ALT==='gst') && (_S9_GST.has(F0.keys[0]) || (globalThis.__S9ALT==='gst' && F0.keys[0]!=='pollock')) && _S9_GSTM[F0.keys[1]] && F0.keys[0]!==F0.keys[1] && (F0.phs[0]|0)>0 && !(F0.keys[0]==='hokusai' && F0.keys[1]==='lichtenstein')){ _fs9Guest(ctx,CW,CH,chords,lim,gc,ss,mode,F0,noGround); return; }
   const F = _fu0Fuse(F0.keys, F0.phs, F0.rv); if(!F) return;
   const tr=(ctx.getTransform ? ctx.getTransform() : null), sx=Math.min(3,Math.max(1,tr ? Math.hypot(tr.a,tr.b) : 1)), sy=Math.min(3,Math.max(1,tr ? Math.hypot(tr.c,tr.d) : 1));
