@@ -30501,6 +30501,17 @@ function _kol6SoftPatch(src, p, q){ const dw=p.w, dh=p.h, b=Math.max(4,Math.min(
   const m=_fu6Can(c.width, c.height), mg=m.getContext('2d'), off=c.width+50; mg.setTransform(1,0,0,1,0,0); mg.shadowColor='#000'; mg.shadowBlur=b*q; mg.shadowOffsetX=off; mg.fillStyle='#000'; mg.fillRect(pad*q-off, pad*q, dw*q, dh*q);
   g.setTransform(1,0,0,1,0,0); g.globalCompositeOperation='destination-in'; g.drawImage(m,0,0); g.globalCompositeOperation='source-over'; m.width=1; m.height=1;
   return {can:c, dw, dh, pad}; }
+/*KOL6MO*/ // MONET WITH HIMSELF (20 Dec 2026, critic's first wave; workshop __KOL='mo'): a montage of moments of light, not samples of leaves
+// and water. Two or three large planes of his other painting (another hour, another light), wide and soft-edged, laid freely across the
+// ground's own light, overlapping a little; no band, no hard shadow.
+function _kol6Mo(plan, CW, CH, ss){ const R=_fgRng((ss|0)^0x3e0a7c11), big=plan.P.filter(p=>p.kind!=='strip').sort((a,b)=>b.r-a.r);
+  const k=2+((R()*2)|0), keep=big.slice(0,Math.min(k,big.length)); if(!keep.length) return;
+  const band=R()<0.5 ? 0 : 1;   // the first plane in the upper or the lower half, the others answer it
+  keep.forEach((p,j)=>{ const w=CW*(j===0 ? 0.72+0.2*R() : 0.42+0.22*R()), h=CH*(j===0 ? 0.26+0.12*R() : 0.16+0.1*R());
+    p.w=w; p.h=h; p.sw=w; p.sh=h; p.r=Math.max(w,h)/2; p.kind='rect'; p.pts=null; p.pts2=null; p.torn=0; p.soft=1; p.m=1;
+    const yb=(j===0) ? (band ? 0.66 : 0.3) : (band ? 0.3 : 0.68)+(j-1)*(band ? 0.16 : -0.16);
+    p.y=CH*(yb+(R()-.5)*0.08); p.x=(j===0) ? CW*(0.45+(R()-.5)*0.14) : CW*(j%2 ? 0.3+0.12*R() : 0.62+0.12*R()); p.rot=(R()-.5)*0.05; });
+  plan.P=keep; }
 function _fuCollage6(ctx,CW,CH,chords,lim,gc,ss,mode,F,noGround,seed){
   const n=chords.length; if(!n) return;
   if((F.rv|0)>=9 && F.keys.length>=2 && F.keys.every(q=>q===F.keys[0]) && _KOL7_SC[F.keys[0]] && F.phs[0]!==F.phs[1] && (globalThis.__KOL==='new' || (_KOL7_ON[F.keys[0]] && globalThis.__KOL!=='old'))){ _fuCollage7(ctx,CW,CH,chords,lim,gc,ss,mode,F,noGround,seed); return; }   /*KOL7HOOK*/ // workshop only, until his word
@@ -30512,7 +30523,7 @@ function _fuCollage6(ctx,CW,CH,chords,lim,gc,ss,mode,F,noGround,seed){
   let cs=0; for(let i=0;i<n;i+=Math.max(1,(n/24)|0)){ const c=chords[i], ns=(c && (c.n||c.notes))||[]; cs=(cs*31+(ns.length ? (ns[0].m|0) : 7)+ns.length*131)>>>0; }   // the piece itself (the export paints from its own copy of the chords)
   const key0=['C6',keys.join(','),phs.join(','),seed|0,ss|0,CW,CH,mode,n,cs,(_variantCap==null ? '' : _variantCap),pk].join('|');
   let plan=_FU6_PLANS.get(key0);
-  if(!plan){ plan=_fu6Plan(chords,CW,CH,ss,keys.length,keys); if(globalThis.__KOL==='dom' && (F.rv|0)>=9) _kol6Dom(plan, CW, CH, ss); if(globalThis.__KOL==='rk' && _self && keys[0]==='rothko') _kol6Rk(plan, CW, CH, ss); if(globalThis.__KOL==='lay' && (F.rv|0)>=9) _kol6Lay(plan.P, chords, CW, CH, ss, keys, phs); if(_self) _kol6Shape(plan.P, keys[0], ss); else if(globalThis.__KOL!=='old' && globalThis.__S9ALT!=='k18' && (F.rv|0)>=9) _kol6Shape(plan.P, null, ss, keys); if(_FU6_PLANS.size>12) _FU6_PLANS.clear(); _FU6_PLANS.set(key0,plan); }
+  if(!plan){ plan=_fu6Plan(chords,CW,CH,ss,keys.length,keys); if(globalThis.__KOL==='dom' && (F.rv|0)>=9) _kol6Dom(plan, CW, CH, ss); if(globalThis.__KOL==='rk' && _self && keys[0]==='rothko') _kol6Rk(plan, CW, CH, ss); if(globalThis.__KOL==='mo' && _self && keys[0]==='monet') _kol6Mo(plan, CW, CH, ss); if(globalThis.__KOL==='lay' && (F.rv|0)>=9) _kol6Lay(plan.P, chords, CW, CH, ss, keys, phs); if(_self) _kol6Shape(plan.P, keys[0], ss); else if(globalThis.__KOL!=='old' && globalThis.__S9ALT!=='k18' && (F.rv|0)>=9) _kol6Shape(plan.P, null, ss, keys); if(_FU6_PLANS.size>12) _FU6_PLANS.clear(); _FU6_PLANS.set(key0,plan); }
   // the ground: the first member's painting, painted on as the piece plays
   _fu6Own(ctx, keys[0], CW, CH, chords, L, gc, seed, mode, phs[0], !!noGround);
   const sheet=(m,q)=>{ const src=_fu6Can(Math.ceil(CW*q), Math.ceil(CH*q)), g=src.getContext('2d'); g.setTransform(q,0,0,q,0,0); _fu6Own(g, keys[m], CW, CH, chords, n, gc, seed, mode, phs[m], false); if(!plan.cut[m]) _fu6Cut(plan, m, _fu6Look(src,CW,CH), CW, CH); return src; };
