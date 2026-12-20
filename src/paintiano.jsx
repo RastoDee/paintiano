@@ -29113,10 +29113,10 @@ function _fs9Bh(ctx,CW,CH,chords,lim,gc,ss,mode,a,b,noGround){
       P.big=g===c; P.s=Math.min(cw,chh)*(P.big?0.86:0.4+0.42*g.v)*SZ; P.x=x0+cw/2; P.y=y0+chh/2; if(blk) P.ink=_BH_WHT;
       push(g.t0,()=>{ ctx.save(); ctx.beginPath(); ctx.rect(x0,y0,cw+0.5,chh+0.5); ctx.clip(); if(blk||gry){ ctx.fillStyle=css(blk?_BH_BLK:_BH_GRY); ctx.fillRect(x0,y0,cw+0.5,chh+0.5); } form(P); ctx.restore(); ctx.strokeStyle=css(_BH_BLK,0.14); ctx.lineWidth=1; ctx.strokeRect(x0,y0,cw,chh); }); }); }
   else if(OR==='bands'){ const nb=6, bh=CH*0.88/nb*0.66, L=CW*0.9; const tot=G.reduce((s,g)=>s+Math.max(0.002,g.t1-g.t0),0); let u=0;
-    G.forEach((g,k)=>{ const len=Math.max(0.002,g.t1-g.t0)/tot*nb*L, col=colOf(g); const s=bh*0.86*(0.62+0.38*g.v)*Math.min(1,SZ*1.15), step=s*(SH==='fuge'||SH==='weave'||SH==='cons'?1.9:1.2); let p=u+step*0.5; const pos=[];
+    G.forEach((g,k)=>{ const len=Math.max(0.002,g.t1-g.t0)/tot*nb*L, col=colOf(g); const s=bh*0.86*(0.5+0.5*g.v)*Math.min(1,SZ*1.15)*(g===c?1.6:1), step=s*(SH==='fuge'||SH==='weave'||SH==='cons'?1.9:1.2)*(g===c?1:1+2.6*(1-g.v)*(1-g.v));   /* quiet passages thin out, the loudest grows out of its band */ let p=u+step*0.5; const pos=[];
       while(p<u+len){ const bi=Math.floor(p/L); if(bi>=nb) break; pos.push([CW*0.05+(p-bi*L),CH*(0.06+0.88*(bi+0.5)/nb)]); p+=step; } if(!pos.length){ const bi=Math.min(nb-1,Math.floor((u+len*0.5)/L)); pos.push([CW*0.05+((u+len*0.5)-bi*L),CH*(0.06+0.88*(bi+0.5)/nb)]); }
       const u0=u; u+=len; const P=P0(g,k);
-      push(g.t0,()=>{ for(let bi=Math.floor(u0/L); bi<=Math.min(nb-1,Math.floor((u0+len)/L)); bi++){ const a0=Math.max(u0,bi*L)-bi*L, a1=Math.min(u0+len,(bi+1)*L)-bi*L; ctx.fillStyle=css(isBW?[80,80,80]:mix(col,_BH_BLK,0.55)); ctx.fillRect(CW*0.05+a0,CH*(0.06+0.88*(bi+0.5)/nb)-bh/2,Math.max(1,a1-a0-2),bh); }
+      push(g.t0,()=>{ for(let bi=Math.floor(u0/L); bi<=Math.min(nb-1,Math.floor((u0+len)/L)); bi++){ const a0=Math.max(u0,bi*L)-bi*L, a1=Math.min(u0+len,(bi+1)*L)-bi*L; const yb=CH*(0.06+0.88*(bi+0.5)/nb); ctx.fillStyle=css(isBW?[80,80,80]:mix(col,_BH_BLK,0.55)); if(g.v<0.35) ctx.fillRect(CW*0.05+a0,yb+bh*0.42,Math.max(1,a1-a0-2),Math.max(1.5,D*0.004)); else ctx.fillRect(CW*0.05+a0,yb-bh/2,Math.max(1,a1-a0-2),bh); }
         pos.forEach(([x,y],i)=>form(Object.assign({},P,{x,y,s,k:k+i,ink:_BH_WHT}))); }); }); }
   else if(OR==='axis'){ const ax=CW*0.22, aw=D*0.05;
     push(0.001,()=>{ ctx.fillStyle=css(_BH_BLK); ctx.fillRect(ax,0,aw,CH); ctx.fillRect(0,CH*0.86,CW,Math.max(2,D*0.005)); });
@@ -29129,11 +29129,11 @@ function _fs9Bh(ctx,CW,CH,chords,lim,gc,ss,mode,a,b,noGround){
       push(grp[0].t0,()=>{ ctx.fillStyle=css(tg); ctx.fillRect(x0,y0,tw+0.5,th+0.5); });
       grp.slice().sort((p,q2)=>q2.v-p.v).forEach((g,i)=>{ const P=P0(g,q*per+i); P.big=g===c; P.k=i; P.solid=true; P.s=Math.min(tw,th)*(0.82-0.2*i)*SZ*(0.7+0.3*g.v); P.x=x0+tw/2; P.y=y0+th*(SH==='arch'?0.52:0.5); if(i>0 && SH!=='arch'){ P.col=mix(P.col,i%2?CREAM:_BH_BLK,0.18); }
         push(g.t0+0.0001*i,()=>{ ctx.save(); ctx.beginPath(); ctx.rect(x0,y0,tw+0.5,th+0.5); ctx.clip(); form(P); ctx.restore(); }); }); } }
-  else if(OR==='rows'){ const tot=G.reduce((s,g)=>s+Math.max(0.004,g.t1-g.t0),0); let y=0;
-    G.forEach((g,k)=>{ const h=CH*Math.max(0.004,g.t1-g.t0)/tot, y0=y; y+=h; const P=P0(g,k); const s=Math.min(h*0.78,CW*0.2)*Math.min(1,SZ*1.2), step=s*(SH==='fuge'||SH==='weave'||SH==='cons'||SH==='bayer'?2:1.3); const nc=2+Math.floor(P.rr[1]*3); const cuts=[0]; for(let i=1;i<nc;i++) cuts.push(CW*(i/nc+(P.rr[(i+2)%5]-0.5)*0.12)); cuts.push(CW);
+  else if(OR==='rows'){ const wOf=(g)=>(0.7+g.v)*(g===c?1.5:1); const tot=G.reduce((s,g)=>s+wOf(g),0); let y=0;   /* a loud stretch weaves a wide row, the loudest the widest */
+    G.forEach((g,k)=>{ const h=CH*wOf(g)/tot, y0=y; y+=h; const P=P0(g,k); const s=Math.min(h*0.78,CW*0.2)*Math.min(1,SZ*1.2), step=s*(SH==='fuge'||SH==='weave'||SH==='cons'||SH==='bayer'?2:1.3); const nc=2+Math.floor(P.rr[1]*3); const cuts=[0]; for(let i=1;i<nc;i++) cuts.push(CW*(i/nc+(P.rr[(i+2)%5]-0.5)*0.12)); cuts.push(CW);
       const bg=isBW?[150,150,150]:mix(P.col,GND,0.55);
-      push(g.t0,()=>{ for(let i=0;i<cuts.length-1;i++){ ctx.fillStyle=css(i%2?mix(bg,CREAM,0.22):bg); ctx.fillRect(cuts[i],y0,cuts[i+1]-cuts[i]+0.5,h+0.5); }
-        ctx.save(); ctx.beginPath(); ctx.rect(0,y0,CW,h); ctx.clip(); const m=Math.max(1,Math.floor(CW/step)); for(let i=0;i<m;i++) form(Object.assign({},P,{x:(i+0.5)*CW/m,y:y0+h/2,s,k:k+i})); ctx.restore(); }); }); }
+      push(g.t0,()=>{ for(let i=0;i<cuts.length-1;i++){ ctx.fillStyle=css(i%2?mix(bg,CREAM,0.3):(k%2?mix(bg,_BH_BLK,0.2):bg)); ctx.fillRect(cuts[i],y0,cuts[i+1]-cuts[i]+0.5,h+0.5); }
+        ctx.save(); ctx.beginPath(); ctx.rect(0,y0,CW,h); ctx.clip(); const m0=Math.max(1,Math.floor(CW/step)), m=g===c?1:Math.max(2,Math.round(m0*(0.45+0.55*g.v))); for(let i=0;i<m;i++){ const x=m===1?CW*(0.3+0.4*P.rr[0]):(i+0.5)*CW/m0+(m0-m)*CW/m0*P.rr[0]; form(Object.assign({},P,{x,y:y0+h/2,s:g===c?Math.min(h*0.82,CW*0.5):s,k:k+i,big:g===c})); }   /* a quiet row keeps few forms, the loudest one great form */ ctx.restore(); }); }); }
   else if(OR==='diag'){ const ang=-0.74;
     G.forEach((g,k)=>{ const P=P0(g,k); const t=n>1?k/(n-1):0.5, off=(A.reg(g.top)-0.5)*D*0.5; P.x=CW*(0.14+0.72*t)+Math.sin(-ang)*off*0.6; P.y=CH*(0.86-0.72*t)+Math.cos(ang)*off*0.6; P.rot=ang+(P.rr[2]-0.5)*0.3; P.big=g===c; P.s=D*(P.big?0.3:0.08+0.16*g.v)*SZ; P.al=0.82;
       push(g.t0,()=>{ ctx.save(); ctx.globalCompositeOperation='multiply'; form(P); ctx.restore(); }); });
