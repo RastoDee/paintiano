@@ -4022,7 +4022,7 @@ function _rkSetup(chords,gc,mode){ const isBW=mode==='bw'; const cn=chords.lengt
   const avg=(t0,t1)=>{ const I=[]; for(let t=t0;t<=t1;t+=Math.max(0.01,(t1-t0)/12)) I.push(_rkClamp(Math.floor(t*cn),0,cn-1)); return isBW ? _mixIdx(chords,I,gc,isBW,mode) : _mzSoft(_mzSpan(chords,gc,I)); };   /* the passage's colour: its largest family of the Mosaic at the middle strength (27 Nov 2026; was the chords fused, _mixIdx — olive and grey-green in a colourful piece) */
   return {cn,isBW,energy:ch?ch.energy:0.5,density:ch?ch.density:0.4,register:ch?ch.register:0.5,col,avg}; }
 function _rkDraw(ctx,list,reveal,ss){ list.sort((a,b)=>(a.t-b.t)||(a.id-b.id)); const n=Math.ceil(list.length*_rkClamp(reveal,0,1)); for(let i=0;i<n;i++){ const v=list[i]; const rnd=_rkR(v.id*29+61001,ss); rnd(); _rkVeil(ctx,v,rnd); } }
-function _rkGround(ctx,CW,CH,c,ss){ ctx.fillStyle=_rkCss(_rkMix(c,[0,0,0],0.3)); ctx.fillRect(0,0,CW,CH); const rnd=_rkR(61000,ss|0); rnd(); const f=Math.min(CW,CH)*0.05;   // the stain: darker at the edges, three feathered veils of the ground colour inward — paths only, so the SVG export matches to the pixel
+function _rkGround(ctx,CW,CH,c,ss){ if(_S9_Q && _S9_Q.rk==='f') return;   /* with himself: the fields of this picture stand on the ground of his other one */ ctx.fillStyle=_rkCss(_rkMix(c,[0,0,0],0.3)); ctx.fillRect(0,0,CW,CH); const rnd=_rkR(61000,ss|0); rnd(); const f=Math.min(CW,CH)*0.05;   // the stain: darker at the edges, three feathered veils of the ground colour inward — paths only, so the SVG export matches to the pixel
   for(let i=0;i<3;i++){ const e=f*(2.2-i*0.6); ctx.fillStyle=_rkCss(c,0.4); _rkRect(ctx,e,e,CW-2*e,CH-2*e,f*0.3,rnd); } }
 // ═══════════════════════════════════════════════════════════════════════════
 // Rothko · the veil engine read from the music. Every field is a passage of
@@ -4192,6 +4192,7 @@ function _rk2Paint(pick,ctx,CW,CH,chords,lim,gc,ss,mode){
       _rkGround(ctx,CW,CH,_rkTone(_rkMix(S.avg(0,1),S.tonicCol,0.4),0.16,bw),ss);
       _rk2Stack(list,S,CW,CH,ss,G,keys,{}); }
   }
+  if(_S9_Q && _S9_Q.rk==='g'){ _setCurE(0.5); return; }   // with himself: only this picture's ground
   _rkDraw(ctx,list,reveal,ss); _setCurE(0.5);
 }
 
@@ -17246,7 +17247,7 @@ function kusamaPhaseA(ctx, CW, CH, chords, lim, gc, sessionSeed){
     if(m===lastM){ const alt=['dots','amoeba','rings','squiggle','graded','net','sun']; m=alt[(alt.indexOf(m)+1+((r()*3)|0))%alt.length]; } lastM=m;
     ctx.save(); ctx.shadowColor='rgba(30,20,10,0.25)'; ctx.shadowBlur=gut*0.8; ctx.shadowOffsetY=gut*0.25; ctx.fillStyle=_kwCss(g); ctx.fillRect(x,y,w,h); ctx.restore();
     const bw=Math.min(w,h)*(P.big?0.07:0.09), bk=(P.i+((pr()*3)|0))%3;
-    ctx.save(); ctx.beginPath(); ctx.rect(x+bw,y+bw,w-2*bw,h-2*bw); ctx.clip(); _KW_MOTIF[m](ctx,x+bw,y+bw,w-2*bw,h-2*bw,g,ink,r,s.v); ctx.restore();
+    ctx.save(); ctx.beginPath(); ctx.rect(x+bw,y+bw,w-2*bw,h-2*bw); ctx.clip(); if(_S9_Q && _S9_Q.kw) _S9_Q.kw.push([x+bw,y+bw,w-2*bw,h-2*bw]); else _KW_MOTIF[m](ctx,x+bw,y+bw,w-2*bw,h-2*bw,g,ink,r,s.v); ctx.restore();   /* with herself: the other variant runs across the canvases instead of their own motifs */
     _kwBorder(ctx,x,y,w,h,bw,c2,bink,bk); }
   ctx.restore(); _setCurE(0.5);
 }
@@ -28939,8 +28940,36 @@ function _fs9Kan(ctx,CW,CH,chords,lim,gc,ss,mode,a,b,noGround){
   const out=fig.map((f,i)=>{ const g=Object.assign({}, f); g.id=i; for(const key of ['col','col2','ring']) if(g[key]) g[key]=fix(g[key]); return g; });
   const cn=chords.length; _kd2Draw(ctx,out,Math.max(0,Math.min(1,Math.max(1,Math.min(cn,lim))/cn)),Math.min(CW,CH),ss); _setCurE(0.5); return true;
 }
+// a canvas that lets through only a picture's figures ('f': every fill of the whole canvas is dropped) or only its ground ('g': nothing but the fills of the whole canvas)
+const _fs9Px=(g,CW,CH,md)=>{ const full=(a)=>a[0]<=CW*0.02 && a[1]<=CH*0.02 && a[0]+a[2]>=CW*0.98 && a[1]+a[3]>=CH*0.98, fn={}, no=()=>{};
+  return new Proxy(g,{ get:(t,k)=>{ const v=t[k]; if(typeof v!=='function') return v; if(k==='fillRect') return (...a)=>{ const f=full(a); if(md==='f' ? !f : f) t.fillRect(...a); }; if(k==='clearRect') return no;
+    if(md==='g' && (k==='fill' || k==='stroke' || k==='fillText' || k==='strokeText' || k==='drawImage' || k==='strokeRect' || k==='putImageData')) return no; return fn[k] || (fn[k]=v.bind(t)); }, set:(t,k,v)=>{ t[k]=v; return true; } }); };
+const _S9_MIX={kusama:[6,7,9], bauhaus:[5,8]};   // the variants that repeat a known work: with himself they give the ground's colour, never the motif
+// Rothko with himself: the fields of one picture on the ground of the other
+function _fs9Rot(ctx,CW,CH,chords,lim,gc,ss,mode,a,b,noGround){ if(a===0){ const t=a; a=b; b=t; } const q0=_S9_Q;
+  try{ if(b===0) _fu6Own(ctx,'rothko',CW,CH,chords,lim,gc,ss,mode,0,!!noGround); else if(!noGround){ _S9_Q={rk:'g'}; _fu6Own(ctx,'rothko',CW,CH,chords,lim,gc,ss,mode,b,false); }
+    _S9_Q={rk:'f'}; _fu6Own(ctx,'rothko',CW,CH,chords,lim,gc,ss,mode,a,true); } finally { _S9_Q=q0; } return true; }
+// first build for Kusama, Bauhaus, Klimt: the figures of the first variant in the world of the second
+// Kusama, Bauhaus, Klimt with themselves. Every variant was looked at with its ground taken away: some are figures that stand free (the golden rain, the spheres, the planes of the
+// Construction), some cover the whole canvas with their own ground (op). The one that covers is the world; among the free ones the finer field lies under the larger bodies (rank).
+const _S9_LAY={
+  kusama:{op:[3], rank:{2:1,1:2,5:3,0:4,8:5,4:6}, gb:1},     // net · chains · dots · the mirrored room's lights · tentacles · spheres; the ground is the second variant's colour
+  gold:{op:[0,1,2,5], rank:{7:1,6:2,8:3,9:4,4:5,3:6}},      // Attersee's water · the garden · the apple tree · the serpents' bands · the mantle · the golden rain
+  bauhaus:{op:[4,6], rank:{1:1,2:2,0:3,3:4,7:5,9:6}} };     // Vorkurs · the Fugue's bands · what it heard · the poster · the Construction's planes · Feininger's lines
+function _fs9Lay(ctx,k,CW,CH,chords,lim,gc,ss,mode,a,b,noGround){ const T=_S9_LAY[k], mx=(v)=>(_S9_MIX[k]||[]).includes(v), own=(g,v,bare)=>_fu6Own(g,k,CW,CH,chords,lim,gc,ss,mode,v,bare), fig=(v)=>own(_fs9Px(ctx,CW,CH,'f'),v,true);
+  if(globalThis.__S9ALT==='fo'){ ctx.fillStyle='#ff00ff'; ctx.fillRect(0,0,CW,CH); fig(a); return true; }   // the workshop's look at one variant's figures alone
+  if(mx(a) && mx(b)) return false;
+  if(mx(a) || mx(b)){ const m=mx(a) ? a : b, o=mx(a) ? b : a; if(T.op.includes(o)){ own(ctx,o,!!noGround); return true; } if(!noGround) own(_fs9Px(ctx,CW,CH,'g'),m,false); fig(o); return true; }   // a variant that repeats a known work gives its ground's colour, never its motif
+  const oa=T.op.includes(a), ob=T.op.includes(b); if(oa && ob) return false;
+  if(oa || ob){ const w=oa ? a : b, f=oa ? b : a;
+    if(k==='kusama'){ const q0=_S9_Q, R=[]; _S9_Q={kw:R}; try{ own(ctx,w,!!noGround); } finally { _S9_Q=q0; } ctx.save(); ctx.beginPath(); for(const r of R) ctx.rect(r[0],r[1],r[2],r[3]); ctx.clip(); fig(f); ctx.restore(); return true; }   // the wall of canvases: every canvas keeps its ground, the other variant runs across them all
+    own(ctx,w,!!noGround); fig(f); return true; }
+  const lo=(T.rank[a]||9)<=(T.rank[b]||9) ? a : b, hi=lo===a ? b : a;
+  if(T.gb){ if(!noGround) own(_fs9Px(ctx,CW,CH,'g'),b,false); fig(lo); fig(hi); return true; }
+  own(ctx,lo,!!noGround); fig(hi); return true; }
 function _fs9Self(ctx, CW, CH, chords, lim, gc, ss, mode, F, noGround){
   const k=F.keys[0];
+  if(k==='rothko' || k==='kusama' || k==='bauhaus' || k==='gold'){ const a=((F.phs[0]|0)%10+10)%10, b=(((F.phs[1]===undefined ? a : F.phs[1])|0)%10+10)%10; if(a===b){ _fu6Own(ctx,k,CW,CH,chords,lim,gc,ss,mode,a,!!noGround); return true; } return k==='rothko' ? _fs9Rot(ctx,CW,CH,chords,lim,gc,ss,mode,a,b,noGround) : _fs9Lay(ctx,k,CW,CH,chords,lim,gc,ss,mode,a,b,noGround); }
   if(_S9_PRE[k] || k==='kandinsky'){ const a=((F.phs[0]|0)%10+10)%10, b=(((F.phs[1]===undefined ? a : F.phs[1])|0)%10+10)%10; if(a===b){ _fu6Own(ctx,k,CW,CH,chords,lim,gc,ss,mode,a,!!noGround); return true; } if(k==='kandinsky' && (a===1 || b===1)) return false;   /* the Cosmic scatter is a transcription of the notes, the owner keeps it out of the fusions with himself: the earlier scene paints */ return k==='kandinsky' ? _fs9Kan(ctx,CW,CH,chords,lim,gc,ss,mode,a,b,noGround) : _fs9Told(ctx,k,CW,CH,chords,lim,gc,ss,mode,a,b,noGround); }
   if(k==='mondrian' || k==='matisse'){ const a=((F.phs[0]|0)%10+10)%10, b=(((F.phs[1]===undefined ? a : F.phs[1])|0)%10+10)%10; if(a===b){ _fu6Own(ctx,k,CW,CH,chords,lim,gc,ss,mode,a,!!noGround); return true; } return (k==='mondrian' ? _fs9Mond : _fs9Mat)(ctx,CW,CH,chords,lim,gc,ss,mode,a,b,noGround); }
   const T=_S9_SF[k]; if(!T) return false;
@@ -28981,7 +29010,7 @@ function _fs9Own(ctx, CW, CH, chords, lim, gc, ss, mode, F, noGround){
 }
 function _fuSynth5(ctx, CW, CH, chords, lim, gc, ss, mode, F0, noGround){
   if(!chords || !chords.length) return;
-  if((F0.rv|0)>=9 && F0.keys.length>1 && F0.keys.every(k=>k===F0.keys[0]) && globalThis.__S9ALT!=='k18'){ if(globalThis.__S9ALT==='own'){ _fs9Own(ctx,CW,CH,chords,lim,gc,ss,mode,F0,noGround); return; } if((_S9_SF[F0.keys[0]] || _S9_PRE[F0.keys[0]] || F0.keys[0]==='mondrian' || F0.keys[0]==='matisse' || F0.keys[0]==='kandinsky') && _fs9Self(ctx,CW,CH,chords,lim,gc,ss,mode,F0,noGround)) return; }
+  if((F0.rv|0)>=9 && F0.keys.length>1 && F0.keys.every(k=>k===F0.keys[0]) && globalThis.__S9ALT!=='k18'){ if(globalThis.__S9ALT==='own'){ _fs9Own(ctx,CW,CH,chords,lim,gc,ss,mode,F0,noGround); return; } if((_S9_SF[F0.keys[0]] || _S9_PRE[F0.keys[0]] || F0.keys[0]==='mondrian' || F0.keys[0]==='matisse' || F0.keys[0]==='kandinsky' || F0.keys[0]==='rothko' || F0.keys[0]==='kusama' || F0.keys[0]==='bauhaus' || F0.keys[0]==='gold') && _fs9Self(ctx,CW,CH,chords,lim,gc,ss,mode,F0,noGround)) return; }
   if((F0.rv|0)>=9 && F0.keys.length===2 && globalThis.__S9ALT!=='k18' && (_S9_GST.has(F0.keys[0]) || (globalThis.__S9ALT==='gst' && F0.keys[0]!=='pollock')) && _S9_GSTM[F0.keys[1]] && F0.keys[0]!==F0.keys[1] && (F0.phs[0]|0)>0 && !(F0.keys[0]==='hokusai' && F0.keys[1]==='lichtenstein')){ _fs9Guest(ctx,CW,CH,chords,lim,gc,ss,mode,F0,noGround); return; }
   const F = _fu0Fuse(F0.keys, F0.phs, F0.rv); if(!F) return;
   const tr=(ctx.getTransform ? ctx.getTransform() : null), sx=Math.min(3,Math.max(1,tr ? Math.hypot(tr.a,tr.b) : 1)), sy=Math.min(3,Math.max(1,tr ? Math.hypot(tr.c,tr.d) : 1));
