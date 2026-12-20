@@ -26626,8 +26626,8 @@ const _FG9_POD={
   pollock:[null,['qd','qa','pace',0.8],['q0','qa','regular',-0.6],['qa','qd','minor',0.5],['qp','qa','poly',2.5],['qk','qa','energy',0.8],['qa','qv','loud',0.7],['qv','qd','leaps',0.6],['qd','q0','regular',0.8],['qa','qp','pace',-0.5]],
   mitchell:[null,['n0','nl','pace',-0.5],['nb','n1','loud',0.7],['n2','nl','regular',0.8],['n1','nb','minor',0.5],['nb','n0','poly',2.5],['nl','n2','leaps',0.6],['nh','n0','pace',-0.5],['n2','n1','energy',0.8],['nt','nl','minor',0.5]],
   kusama:[null,['kd','kc','pace',-0.6],['kn','kw','poly',3],['kd','kn','minor',0.5],['kv','ka','leaps',0.9],['kw','kd','regular',-0.6],['ku','kr','loud',0.7],['kc','ka','energy',0.8],['kt','ka','pace',0.8],['kd','kw','minor',0.5]],
-  klee:[null,['sa','sp','pace',-0.5],['sp','sb','poly',2.5],['sa','sp','minor',0.5],['sf','sl','pace',-0.5],['sb','sa','regular',0.8],['sf','sl','loud',0.7],['su','sb','energy',0.8],['sl','sf','minor',0.5],['sb','sl','leaps',0.6]],
-  delaunay:[null,['dr','d0','pace',0.8],['do','d1','minor',0.5],['dx','d0','regular',-0.6],['dm','dw','poly',2.5],['d3','do','energy',0.8],['dw','d3','leaps',0.6],['dt','dw','loud',0.7],['d3','d0','pace',-0.5],['d1','do','minor',0.5]],
+  klee:[null,['KL1','KL1b','pace',-0.5],['KL2','KL2b','poly',2.5],['KL3','KL3b','minor',0.5],['KL4','KL4b','pace',-0.5],['KL5','KL5b','regular',0.8],['KL6','KL6b','loud',0.7],['KL7','KL7b','energy',0.8],['KL8','KL8b','minor',0.5],['KL9','KL9b','leaps',0.6]],
+  delaunay:[null,['DL1','DL1b','pace',0.8],['DL2','DL2b','minor',0.5],['DL3','DL3b','regular',-0.6],['DL4','DL4b','poly',2.5],['DL5','DL5b','energy',0.8],['DL6','DL6b','leaps',0.6],['DL7','DL7b','loud',0.7],['DL8','DL8b','pace',-0.5],['DL9','DL9b','minor',0.5]],
   raffel:[null,['rl','rh','regular',0.8],['rc','rt','poly',2.5],['rs','rf','pace',-0.5],['rf','rs','minor',0.5],['rt','rc','leaps',0.6],['rw','rl','energy',0.85],['rp','rt','loud',0.7],['rh','rs','energy',0.85],['ry','rn','minor',0.5]],
   gold:[null,['O1','O7','minor',0.5],['O2','O6','leaps',0.7],['O3','O5','energy',0.8],['O4','O8','pace',0.85],['O5','O3','regular',0.8],['O6','O2','poly',3],['O7','O9','loud',0.7],['O8','O4','pace',0.85],['O9','O1','pace',0.8]],   /* K17; K05 was go gu gd g2 gt gz ga gb gw (the pods stay in the code) */
   matisse:[null,['tp','tr','regular',0.8],['tz','tl','minor',0.5],['ti','tb','pace',-0.2],['tl','tz','leaps',0.6],['th','tp','energy',0.8],['tr','tp','poly',3],['tg','ti','loud',0.7],['tv','tr','pace',-0.5],['tb','tl','minor',0.5]],
@@ -26783,6 +26783,69 @@ function _fg9Pod(pod, A, CW, CH, D, R, items, under, size, v7, pk){
           else if(kind===3){ ctx.fillStyle=_fgCss(alt ? tone : gold); ctx.beginPath(); const s2=alt ? -1 : 1; ctx.moveTo(c[0],c[1]-sz*s2); ctx.lineTo(c[0]+sz*0.9,c[1]+sz*s2); ctx.lineTo(c[0]-sz*0.9,c[1]+sz*s2); ctx.closePath(); ctx.fill(); }
           else { ctx.fillStyle=_fgCss(alt ? dk : tone); ctx.beginPath(); ctx.arc(c[0],c[1]+(alt ? sz*0.5 : -sz*0.5),sz*0.22,0,6.2832); ctx.fill(); } } } });
     return true; };
+  /* K18 Delaunay: the picture is his simultaneous colour itself. o.kind 'chain' | 'two' | 'one' | 'many' | 'arcs' | 'prop' (discs), 'win' (prism lattice), 'tower' (shafts to a vanishing point). The partner changes how a disc is built (Hokusai eccentric curl, Lichtenstein stepped hard rings, Matisse few wide rings past the edge, Picasso every sector its own centre). A pod ending in b is the second form: mirrored, on the other ground. */
+  const dl=(o)=>{ const V=evPrep(); items.length=0; const B=/b$/.test(String(pod));
+    under.push((ctx,P)=>{ const pq=(typeof globalThis!=='undefined' && globalThis.__PF_PK!=null) ? globalThis.__PF_PK : pk, dark=(!!o.dark)!==B, gr=dark ? _fgMix(P.ink,[26,24,34],0.55) : _fgMix(P.ground,[244,238,222],0.5), cream=[244,238,222], MX=(x)=>B ? CW-x : x, ex=MX(V.ex), ey=V.ey, rnd=_fgRng(4417);
+      ctx.fillStyle=_fgCss(gr); ctx.fillRect(0,0,CW,CH);
+      const tone=(t,sh,hk)=>{ t=((t%1)+1)%1; const pc=V.pcs[Math.min(V.nb-1,Math.floor(t*V.nb))]+(hk||0), c=P.c(A.pcCol(((pc|0)%12+12)%12,60),0.9); return sh>0 ? _fgMix(c,cream,sh) : sh<0 ? _fgMix(c,P.ink,-sh) : c; };
+      const disc=(x0,y0,R,nr,ns,rot,t0,al)=>{ if(pq==='matisse'){ nr=Math.max(2,Math.round(nr*0.55)); ns=Math.min(ns,2); R*=1.22; } ctx.globalAlpha=al||1;
+        for(let k=0;k<nr;k++){ const r1=R*(1-k/nr); let rk=rot; if(pq==='lichtenstein') rk+=(k&1)*3.1416/ns;
+          for(let s=0;s<ns;s++){ let a0=rk+s*6.2832/ns, a1=a0+6.2832/ns+0.004, xs=x0, ys=y0, rr=r1; if(pq==='picasso'){ const am=(a0+a1)/2, d=R*0.08*((k+s)%3-1); xs+=Math.cos(am)*d; ys+=Math.sin(am)*d; rr*=1+0.1*((k*2+s)%3-1); }
+            const t=t0+k*0.11+s/ns, alt=(k+s)&1; ctx.fillStyle=_fgCss(tone(t,alt ? (dark ? -0.12 : 0.12) : (k%3===2 ? -0.2 : 0),alt ? 6 : k%3===2 ? 4 : 0)); ctx.beginPath(); ctx.moveTo(xs,ys); ctx.arc(xs,ys,rr,a0,a1); ctx.closePath(); ctx.fill();
+            if(pq==='lichtenstein'){ ctx.strokeStyle=_fgCss(P.ink,0.9); ctx.lineWidth=D*0.0035; ctx.stroke(); } }
+          if(pq==='hokusai'){ x0+=Math.cos(rot+0.8+k*0.5)*R*0.085; y0+=Math.sin(rot+0.8+k*0.5)*R*0.085; rot+=0.3; } }
+        ctx.globalAlpha=1; };
+      const win=(nx,ny,al,van)=>{ if(pq==='matisse'){ nx=Math.max(2,Math.round(nx*0.6)); ny=Math.max(3,Math.round(ny*0.6)); } const jit=pq==='lichtenstein' ? 0 : pq==='picasso' ? 0.42 : 0.16, vs=[];
+        for(let j=0;j<=ny;j++){ vs.push([]); for(let i=0;i<=nx;i++){ let x=CW*(i/nx*1.1-0.05), y=CH*(j/ny*1.1-0.05); x+=(rnd()-0.5)*CW/nx*jit*2; y+=(rnd()-0.5)*CH/ny*jit*2;
+            if(pq==='hokusai'){ y+=CH*0.07*Math.sin(i/nx*5+j*0.7)*(0.3+j/ny); x+=CW*0.05*Math.sin(j*0.9); }
+            if(van){ const q=0.16+0.84*Math.pow(clamp(y/CH,0,1.05),0.8); x=ex+(x-ex)*q+CW*0.035*Math.sin(j*2.1)*(pq==='lichtenstein' ? 1.6 : 1); }
+            vs[j].push([x,y]); } }
+        for(let j=0;j<ny;j++) for(let i=0;i<nx;i++){ const a=vs[j][i], b=vs[j][i+1], c=vs[j+1][i+1], d=vs[j+1][i], fl=pq==='lichtenstein' ? 0 : (i+j)&1, tr=fl ? [[a,b,d],[b,c,d]] : [[a,b,c],[a,c,d]];
+          tr.forEach((q,h)=>{ const mx=(q[0][0]+q[1][0]+q[2][0])/3, my=(q[0][1]+q[1][1]+q[2][1])/3, t=(j+(i+h*0.5)/nx)/ny, e=V.E(t); if(pq==='matisse' && V.inside(MX(mx),my)<0.14 && (i+j+h)%3===0) return;
+            ctx.globalAlpha=al*(0.55+0.45*e); ctx.fillStyle=_fgCss(tone(t+h*0.5,(i+j+h)%3===0 ? (dark ? -0.25 : 0.3) : 0,h ? 6 : (i+j)%3===1 ? 4 : 0)); ctx.beginPath(); ctx.moveTo(q[0][0],q[0][1]); ctx.lineTo(q[1][0],q[1][1]); ctx.lineTo(q[2][0],q[2][1]); ctx.closePath(); ctx.fill(); }); }
+        ctx.globalAlpha=1; };
+      const yOf=(t)=>CH*(0.16+0.68*(((V.pcs[Math.min(V.nb-1,Math.floor(clamp(t,0,0.999)*V.nb))]*7)%12)/11));
+      if(o.kind==='chain'){ win(2,3,0.5); const n=o.n||5; for(let k=0;k<n;k++){ const t=(k+0.5)/n, e=V.E(t), x=MX(CW*(0.14+0.72*t)), y=CH*(0.12+0.76*t), R=D*(0.19+0.15*e); disc(x,y,R,5,2,(k&1 ? 2.2 : -0.95)+(B ? 1.57 : 0),t,1); } }
+      else if(o.kind==='two'){ win(2,3,0.4); [1.35,1.05].forEach((q,k)=>{ ctx.strokeStyle=_fgCss(tone(k*0.5,0),0.3); ctx.lineWidth=D*0.05; ctx.beginPath(); ctx.arc(ex,ey,D*0.42*q,0,6.2832); ctx.stroke(); }); disc(ex,ey,D*0.36,6,4,0.4,0,1); disc(CW-ex+(ex>cx ? 1 : -1)*CW*0.06,CH-ey*0.9,D*0.2,4,2,-0.6,0.5,1); }
+      else if(o.kind==='one'){ disc(cx+(ex-cx)*0.3,cy+(ey-cy)*0.3,D*0.66,o.nr||7,4,0.785,0,1); }
+      else if(o.kind==='many'){ win(3,4,0.55); const n=o.n||9; for(let k=0;k<n;k++){ const t=(k+0.5)/n, e=V.E(t); disc(MX(CW*(0.5+0.36*Math.sin(k*2.4+yOf(t)/CH*3))),CH*(0.08+0.84*t),D*(0.09+0.15*e),3+Math.round(2*e),k%3===0 ? 4 : 2,k*1.1,t,1); } }
+      else if(o.kind==='arcs'){ const lf=ex<cx; disc(lf ? CW*1.05 : -CW*0.05,CH*1.02,D*1.02,9,12,0.13,0,1); disc(lf ? -CW*0.08 : CW*1.08,-CH*0.03,D*(0.4+0.25*V.E(0.25)),6,12,0.3,0.5,1); }
+      else if(o.kind==='prop'){ win(3,3,0.6); const n=6; for(let k=0;k<n;k++){ const r=D*0.34*(1-k/n); ctx.save(); ctx.translate(ex,ey); ctx.rotate(k*0.42*(B ? -1 : 1)); ctx.translate(-ex,-ey); disc(ex,ey,r,1,4,0.2,k*0.13,1); ctx.restore(); } for(let k=0;k<3;k++){ const t=0.15+k*0.3; disc(MX(CW*(0.16+0.68*t)),CH*(ey<cy ? 0.78+0.1*(k&1) : 0.1+0.1*(k&1)),D*(0.05+0.07*V.E(t)),3,2,k,t,1); } }
+      else if(o.kind==='win'){ win(o.nx||3,o.ny||5,o.al||0.85); if(o.sun) disc(ex,ey,D*0.1,3,2,0.5,0,0.95); }
+      else if(o.kind==='tower'){ win(o.nx||5,o.ny||8,0.9,1); disc(MX(CW*0.1),CH*0.14,D*0.16,3,4,0.3,0.2,0.7); disc(MX(CW*0.92),CH*0.34,D*0.12,3,4,0.9,0.7,0.7); }
+    }); return true; };
+  /* K18 Klee: o.kind 'q' magic squares (o.tri cut on the diagonal, o.castle a skyline with roofs), 's' strata that halve where the song is loud (o.road: a road to the horizon between two fields), 'g' signs in ink on patches (o.thin: scratched light on dark), 'p' polyphony (a mosaic of dabs over wide planes, one roof angle, one sun). The partner bends the whole geometry: Hokusai a swirl round the loudest place, Lichtenstein a hard zigzag, Picasso two creases, Matisse fewer parts and open ground. */
+  const kl=(o)=>{ const V=evPrep(); items.length=0; const B=/b$/.test(String(pod));
+    under.push((ctx,P)=>{ const pq=(typeof globalThis!=='undefined' && globalThis.__PF_PK!=null) ? globalThis.__PF_PK : pk, dark=(!!o.dark)!==B, cream=[240,230,206], gr=dark ? _fgMix(P.ink,[40,34,30],0.5) : _fgMix(P.ground,cream,0.55), rnd=_fgRng(5521), ex=B ? CW-V.ex : V.ex, ey=V.ey, mt=pq==='matisse' ? 0.62 : 1;
+      ctx.fillStyle=_fgCss(gr); ctx.fillRect(0,0,CW,CH);
+      const tone=(t,sh,hk)=>{ t=((t%1)+1)%1; const pc=V.pcs[Math.min(V.nb-1,Math.floor(t*V.nb))]+(hk||0), c=_fgMix(P.c(A.pcCol(((pc|0)%12+12)%12,60),0.85),dark ? P.ink : cream,dark ? 0.25 : 0.18); return sh>0 ? _fgMix(c,cream,sh) : sh<0 ? _fgMix(c,P.ink,-sh) : c; };
+      const tri=(a)=>(2/3.1416)*Math.asin(Math.sin(a));
+      const W=(u,v)=>{ if(B) u=1-u; let x=CW*(u*1.16-0.08), y=CH*(v*1.16-0.08);
+        if(pq==='hokusai'){ const dx=x-V.ex, dy=y-V.ey, rho=Math.hypot(dx,dy), a=1.0*Math.exp(-rho/(D*0.42)), ca=Math.cos(a), sa=Math.sin(a); x=V.ex+dx*ca-dy*sa; y=V.ey+dx*sa+dy*ca+CH*0.03*Math.sin(x/CW*6)*(y/CH); }
+        else if(pq==='lichtenstein'){ x+=CW*0.075*tri(v*9.5+0.6); }
+        else if(pq==='picasso'){ let dx=x-V.ex, dy=y-V.ey; if(dx*0.5+dy*0.87>0){ const a=0.2, c=Math.cos(a), s=Math.sin(a), nx=dx*c-dy*s; dy=dx*s+dy*c; dx=nx; } if(-dx*0.94+dy*0.34>D*0.12){ const a=-0.17, c=Math.cos(a), s=Math.sin(a), nx=dx*c-dy*s; dy=dx*s+dy*c; dx=nx; } x=V.ex+dx; y=V.ey+dy; }
+        return [x,y]; };
+      const poly=(pts,col,al)=>{ ctx.globalAlpha=al==null ? 1 : al; ctx.fillStyle=_fgCss(col); ctx.beginPath(); let first=1; for(let i=0;i<pts.length;i++){ const a=pts[i], b=pts[(i+1)%pts.length]; for(let s=0;s<6;s++){ const q=W(a[0]+(b[0]-a[0])*s/6,a[1]+(b[1]-a[1])*s/6); first ? ctx.moveTo(q[0],q[1]) : ctx.lineTo(q[0],q[1]); first=0; } } ctx.closePath(); ctx.fill(); ctx.globalAlpha=1; };
+      const line=(pts,col,lw,al)=>{ ctx.globalAlpha=al==null ? 1 : al; ctx.strokeStyle=_fgCss(col); ctx.lineWidth=lw; ctx.lineCap='round'; ctx.lineJoin='round'; ctx.beginPath(); for(let i=0;i<pts.length-1;i++){ const a=pts[i], b=pts[i+1]; for(let s=0;s<=6;s++){ const q=W(a[0]+(b[0]-a[0])*s/6,a[1]+(b[1]-a[1])*s/6); (i===0 && s===0) ? ctx.moveTo(q[0],q[1]) : ctx.lineTo(q[0],q[1]); } } ctx.stroke(); ctx.globalAlpha=1; };
+      const cuts=(n,f)=>{ const w=[], c=[0]; let tot=0; for(let i=0;i<n;i++){ const q=f(i); w.push(q); tot+=q; } w.forEach(q=>c.push(c[c.length-1]+q/tot)); return c; };
+      const glow=(u,v)=>{ const q=W(u,v); return V.inside(q[0],q[1]); };
+      const open=(u,v,t)=>pq==='matisse' && glow(u,v)<0.08 && V.E(t)<0.3;
+      const squares=(nx,ny,al)=>{ nx=Math.max(2,Math.round(nx*mt)); ny=Math.max(3,Math.round(ny*mt)); const xs=cuts(nx,()=>0.6+rnd()), ys=cuts(ny,(j)=>0.5+V.E((j+0.5)/ny)), hs=[]; for(let i=0;i<nx;i++) hs.push(o.castle ? Math.round(ny*(0.2+0.45*((V.pcs[Math.floor((i+0.5)/nx*V.nb)]*5)%12)/11)) : 0);
+        for(let i=0;i<nx;i++) for(let j=0;j<ny;j++){ const t=(j+(i+0.5)/nx)/ny, um=(xs[i]+xs[i+1])/2, vm=(ys[j]+ys[j+1])/2, g=glow(um,vm); if(open(um,vm,t)){ rnd(); continue; } if(j<hs[i]){ rnd(); poly([[xs[i],ys[j]],[xs[i+1],ys[j]],[xs[i+1],ys[j+1]],[xs[i],ys[j+1]]],tone(t,0.72,(i+j)&1 ? 7 : 0),0.8); continue; } const sh=(dark ? 1 : 0.6)*(g-0.35)*0.75+(rnd()-0.5)*0.2, c0=tone(t,sh,[0,0,7,4][(i*3+j*5)%4]), R=[[xs[i],ys[j]],[xs[i+1],ys[j]],[xs[i+1],ys[j+1]],[xs[i],ys[j+1]]];
+            if(o.tri){ const f=(i+j)&1; poly(f ? [R[0],R[1],R[3]] : [R[0],R[1],R[2]],c0,al); poly(f ? [R[1],R[2],R[3]] : [R[0],R[2],R[3]],tone(t+0.5,sh-0.15),al); } else poly(R,c0,al);
+            if(o.castle && j===hs[i]){ const w=xs[i+1]-xs[i], h=ys[j]-ys[Math.max(0,j-1)]; if(i%3===1) poly([[xs[i],ys[j]],[xs[i]+w/2,ys[j]-h*0.9],[xs[i+1],ys[j]]],tone(t+0.5,-0.2),1); else if(i%3===2){ line([[xs[i]+w*0.2,ys[j]],[xs[i]+w*0.2,ys[j]-h*0.5],[xs[i]+w*0.5,ys[j]-h*0.8],[xs[i]+w*0.8,ys[j]-h*0.5],[xs[i]+w*0.8,ys[j]]],dark ? cream : P.ink,D*0.004,0.9); } } } };
+      let rdF=null; const strata=(n,mx,u0,u1,map)=>{ n=Math.max(4,Math.round(n*mt)); const ys=cuts(n,(j)=>0.45+rnd()*0.5+0.6*V.E((j+0.5)/n)); for(let j=0;j<n;j++){ const t=(j+0.5)/n, m=Math.pow(2,Math.round(V.E(t)*mx*(pq==='matisse' ? 0.6 : 1))); for(let i=0;i<m;i++){ const a=u0+(u1-u0)*i/m, b=u0+(u1-u0)*(i+1)/m; if(open((a+b)/2,(ys[j]+ys[j+1])/2,t)) continue; const sh=((i+j)&1 ? 0.3 : -0.08)+(dark ? -0.15 : 0), R=[[a,ys[j]],[b,ys[j]],[b,ys[j+1]],[a,ys[j+1]]].map(q=>map ? map(q[0],q[1]) : q); poly(R,tone(t+i/m*0.5,sh+(map===rdF ? -0.25 : 0),(i+j)%3===2 ? 7 : 0),1); } } };
+      const sign=(u,v,s,k,col,lw)=>{ const L=(p)=>line(p.map(q=>[u+q[0]*s,v+q[1]*s*CW/CH]),col,lw,0.95); k=((k%6)+6)%6;
+        if(k===0) L([[0,-1],[0,1]]); else if(k===1){ const p=[]; for(let a=0;a<=10;a++) p.push([Math.cos(3.14+a*0.314)*0.9,Math.sin(3.14+a*0.314)*0.9+0.4]); L(p); } else if(k===2){ L([[0,1],[0,0]]); L([[-0.8,-0.9],[0,0],[0.8,-0.9]]); }
+        else if(k===3){ L([[-0.7,-1],[-0.7,0.6],[0.2,1],[0.8,0.4]]); } else if(k===4){ L([[-0.9,0],[0.9,0]]); L([[0,-0.9],[0,-0.85]]); } else { const p=[]; for(let a=0;a<=14;a++) p.push([Math.cos(a*0.42)*0.75,Math.sin(a*0.42)*0.75]); L(p); } };
+      const signs=(n,thin)=>{ n=Math.max(4,Math.round(n*mt)); const rows=Math.max(2,Math.round(Math.sqrt(n*1.5))), per=Math.ceil(n/rows); for(let k=0;k<n;k++){ const t=(k+0.5)/n, e=V.E(t), r=Math.floor(k/per), c=k%per, u=0.12+0.76*((r&1 ? per-1-c : c)+0.5)/per, v=0.1+0.8*(r+0.5)/rows+(rnd()-0.5)*0.05, s=(0.035+0.06*e)*(pq==='matisse' ? 1.5 : 1); sign(u,v,s,V.pcs[Math.floor(t*V.nb)]+(pq==='lichtenstein' ? 0 : k),thin ? _fgMix(tone(t,0.5),cream,0.3) : P.ink,D*(thin ? 0.005 : 0.011+0.012*e)); } };
+      if(o.kind==='q'){ squares(o.nx||6,o.ny||9,1); if(o.moon){ const q=[ex,ey]; ctx.fillStyle=_fgCss(_fgMix(cream,tone(0,0.5),0.3),0.95); ctx.beginPath(); ctx.arc(q[0],q[1],D*0.07,0,6.2832); ctx.fill(); } if(o.sg) signs(o.sg,dark); }
+      else if(o.kind==='s'){ if(o.road){ const rd=(u,v)=>{ const w=0.05+0.3*v, c=0.5+(ex/CW-0.5)*0.5*(1-v); return [c+(u-0.5)*w,v]; }, lf=(u,v)=>{ const r=rd(0,v); return [u*r[0],v+(1-u)*0.1*(1-v)]; }, rt=(u,v)=>{ const r=rd(1,v); return [r[0]+u*(1-r[0]),v+u*0.1*(1-v)]; }; rdF=rd; strata(o.n||9,2,0,1,lf); strata(o.n||9,2,0,1,rt); strata((o.n||9)*2,1,0,1,rd); } else strata(o.n||11,o.mx||4,0,1); }
+      else if(o.kind==='g'){ squares(3,4,0.55); signs(o.n||12,o.thin); }
+      else if(o.kind==='p'){ const m=Math.round((o.m||5)*(pq==='lichtenstein' ? 1.6 : pq==='matisse' ? 0.6 : 1)); for(let k=0;k<m;k++){ const t=(k+0.5)/m, e=V.E(t), u0=clamp(t-0.2-0.2*e,0,1), u1=clamp(t+0.2+0.2*e,0,1), v0=0.08+0.6*(((V.pcs[Math.floor(t*V.nb)]*7)%12)/11)*(1-0.3*e), v1=Math.min(1,v0+0.25+0.35*e); if(open((u0+u1)/2,(v0+v1)/2,t)) continue; poly([[u0,v0],[u1,v0],[u1,v1],[u0,v1]],tone(t,0.1,k%3===1 ? 7 : 0),pq==='matisse' ? 0.85 : 0.55); }
+        const nx=Math.round((o.dab||30)*mt), ny=Math.round(nx*CH/CW); for(let j=0;j<ny;j++) for(let i=0;i<nx;i++){ const u=(i+0.5)/nx, v=(j+0.5)/ny, t=u*0.7+v*0.3, g=glow(u,v); if(open(u,v,t) || ((i+j)&1 && g<0.25)) continue; const du=0.3/nx, dv=0.3/ny; poly([[u-du,v-dv],[u+du,v-dv],[u+du,v+dv],[u-du,v+dv]],tone(t,(i+j)&1 ? 0.55 : -0.12),0.5+0.4*g); }
+        const au=ex/CW, av=Math.max(0.12,ey/CH-0.22); line([[au-0.42,av+0.3],[au,av],[au+0.42,av+0.24]],dark ? cream : P.ink,D*0.006,0.9); ctx.fillStyle=_fgCss(tone(0.5,0.2),0.95); const sq=W(clamp(au+0.3,0.12,0.88),Math.max(0.1,av-0.02)); ctx.beginPath(); ctx.arc(sq[0],sq[1],D*0.055,0,6.2832); ctx.fill(); }
+    }); return true; };
   switch(pod){
     // Rothko — f2: No. 14, a tall field over a low one · f1: one field, the canvas round it · fw: White Center, a thin light band between two fields ·
     // f4: Four Darks, four close dark fields · fv / fv2: the Seagram murals, three or two open windows · fm: the multiforms, soft patches afloat · fo: on paper, one field to the edges
@@ -27441,6 +27504,25 @@ function _fg9Pod(pod, A, CW, CH, D, R, items, under, size, v7, pk){
     case 'O7': return kb({n:8,dir:'r',cen:[1.02,-0.02],fr:0.9,amp:0.07,k0:2,step:3});
     case 'O8': return kb({n:8,dir:'d',fr:1.8,amp:0.05,k0:0,step:3,ph:2.2});
     case 'O9': return kb({n:12,dir:'h',fr:0.7,amp:0.11,k0:3,step:2,ph:0.9});
+    /* K18 Delaunay and Klee: a build of their own for every variant */
+    case 'DL1': case 'DL1b': return dl({kind:'chain',n:5});
+    case 'DL2': case 'DL2b': return dl({kind:'two'});
+    case 'DL3': case 'DL3b': return dl({kind:'win',nx:3,ny:5,al:0.85});
+    case 'DL4': case 'DL4b': return dl({kind:'arcs'});
+    case 'DL5': case 'DL5b': return dl({kind:'prop'});
+    case 'DL6': case 'DL6b': return dl({kind:'win',nx:4,ny:7,al:0.95,dark:1,sun:1});
+    case 'DL7': case 'DL7b': return dl({kind:'tower',nx:5,ny:8});
+    case 'DL8': case 'DL8b': return dl({kind:'many',n:9});
+    case 'DL9': case 'DL9b': return dl({kind:'one',nr:7});
+    case 'KL1': case 'KL1b': return kl({kind:'q',nx:6,ny:9,sg:5});
+    case 'KL2': case 'KL2b': return kl({kind:'p',m:5,dab:30});
+    case 'KL3': case 'KL3b': return kl({kind:'q',nx:7,ny:8,castle:1});
+    case 'KL4': case 'KL4b': return kl({kind:'g',n:14,thin:1,dark:1});
+    case 'KL5': case 'KL5b': return kl({kind:'s',n:11,mx:4});
+    case 'KL6': case 'KL6b': return kl({kind:'q',nx:5,ny:7,dark:1,sg:7});
+    case 'KL7': case 'KL7b': return kl({kind:'s',n:9,road:1});
+    case 'KL8': case 'KL8b': return kl({kind:'g',n:11});
+    case 'KL9': case 'KL9b': return kl({kind:'q',nx:5,ny:8,tri:1,dark:1,moon:1});
     /* K14 Vasarely: nine laws of the lattice */
     case 'W1': return gd({nx:11,kind:'dot',cell:1,col:'two',sz:()=>0.3,mag:0.9});
     case 'W2': return gd({nx:13,kind:'sq',cell:1,col:'time',sz:(i,j,e)=>0.18+0.2*e,mag:0.5,rot:0.785});
