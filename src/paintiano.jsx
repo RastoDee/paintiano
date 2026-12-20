@@ -26633,7 +26633,7 @@ const _FG9_POD={
   matisse:[null,['tp','tr','regular',0.8],['tz','tl','minor',0.5],['ti','tb','pace',-0.2],['tl','tz','leaps',0.6],['th','tp','energy',0.8],['tr','tp','poly',3],['tg','ti','loud',0.7],['tv','tr','pace',-0.5],['tb','tl','minor',0.5]],
   hokusai:[null,null,['hf','hl','minor',0.5],['hb','hf','pace',-0.2],['hw','hm','regular',0.85],['hl','hf','leaps',0.7],['hk','hw','energy',0.8],['hc','hk','minor',0.5],['ho','hl','loud',0.7],['hm','hc','pace',-0.5]],
   thomas:[null,['er','ee','minor',0.5],['ec','ek','pace',-0.5],['en','es','energy',0.8],['es','en','leaps',0.6],['ee','er','loud',0.7],['ea','eo','regular',0.8],['ek','ec','poly',2.5],['eo','ea','minor',0.5],['ew','ec','pace',0.8]],
-  picasso:[null,['xl','xg','minor',0.5],['xg','xa','pace',-0.5],['xh','xt','regular',0.85],['xa','xh','energy',0.8],['xt','xa','leaps',0.7],['x3','xg','loud',0.7],['xw','xt','minor',0.5],['xv','xl','poly',2.5],['xc','xv','pace',-0.5]],
+  picasso:[null,['X1','X1b','minor',0.5],['X2','X2b','pace',-0.5],['X3','X3b','regular',0.85],['X4','X4b','energy',0.8],['X5','X5b','leaps',0.7],['X6','X6b','loud',0.7],['X7','X7b','minor',0.5],['X8','X8b','poly',2.5],['X9','X9b','pace',-0.5]],   /* K16; K03 was xl xg xh xa xt x3 xw xv xc (the pods stay in the code) */
   mondrian:[null,['M1','M9','pace',0.85],['M2','M8','energy',0.85],['M3','M1','poly',3],['M4','M5','energy',0.85],['M5','M4','energy',0.85],['M6','M2','energy',0.85],['M7','M3','pace',0.85],['M8','M6','poly',3],['M9','M7','pace',0.85]],   /* K14; K06 was ov oi oc on op oj ol ot oh (the pods stay in the code) */
   kandinsky:[null,['N1','N4','pace',0.85],['N2','N9','energy',0.85],['ip','N1','energy',0.85],['N4','N1','poly',3],['iq','N7','energy',0.85],['N6','N2','pace',0.85],['N7','N6','energy',0.85],['N8','N9','poly',3],['N9','N2','pace',0.85]],   /* K15; before only 4 (ip/iq) and 6 (iq/ip) had builds */
   miro:[null,['jw','jo','pace',0.85],['P1b','jt','poly',3],['jb','jn','energy',0.85],['jo','jw','poly',3],['j3','jl','pace',0.85],['jd','js','energy',0.85],['jt','jl','energy',0.85],['jn','jb','pace',0.85],['js','jd','energy',0.85]],
@@ -26735,6 +26735,25 @@ function _fg9Pod(pod, A, CW, CH, D, R, items, under, size, v7, pk){
       const lw=D*(o.lw||0.014), lc=o.boogie ? _fgMix([240,200,40],P.ground,0.1) : o.chk ? _fgMix(P.ground,P.ink,0.35) : o.dark ? P.light : [20,20,22]; ctx.fillStyle=_fgCss(lc); xs.slice(1,-1).forEach((x,k)=>{ if(pq==='matisse' && !o.boogie && V.E(x/CW)<0.6 && k+1!==in_){ if(k&1) ctx.fillRect(x-lw/2,0,lw,ys[jn]); else ctx.fillRect(x-lw/2,ys[jn],lw,CH-ys[jn]); } else ctx.fillRect(x-lw/2,0,lw,CH); }); ys.slice(1,-1).forEach((y,k)=>{ if(pq==='matisse' && !o.boogie && V.E((k+1)/o.nh)<0.6 && k+1!==jn){ if(k&1) ctx.fillRect(0,y-lw/2,xs[in_],lw); else ctx.fillRect(xs[in_],y-lw/2,CW-xs[in_],lw); } else ctx.fillRect(0,y-lw/2,CW,lw); });
       if(o.boogie){ const st=lw*2.4; xs.slice(1,-1).forEach((x,q)=>{ for(let y=st*0.5,k=0;y<CH;y+=st,k++){ const h=((k*5+q*3)%7)/7; if(h<V.E(x/CW)*0.75){ ctx.fillStyle=_fgCss(k%3 ? tone(x+k*31) : [20,20,22]); ctx.fillRect(x-lw/2,y-lw/2,lw,lw); } } });
         ys.slice(1,-1).forEach((y,q)=>{ for(let x=st*0.5,k=0;x<CW;x+=st,k++){ const h=((k*3+q*5)%7)/7; if(h<V.E(x/CW)*0.75){ ctx.fillStyle=_fgCss(k%3 ? tone(x) : [20,20,22]); ctx.fillRect(x-lw/2,y-lw/2,lw,lw); } } }); } });
+    return true; };
+  /* K16 Picasso: the picture is one plane broken into facets, nothing lies on it. Straight cuts pass through the canvas; a cut reaches only as far as its moment of the piece is loud, so contours break off and planes build one another. Each facet is shaded from its tone toward the ground along its cut (passage). The partner sets the way of breaking: Hokusai turns the cuts round the loudest place, Lichtenstein keeps two hard directions and flat planes, Matisse few wide cuts and flat colour. */
+  const pf=(o)=>{ const V=evPrep(); items.length=0; if(/b$/.test(String(pod))){ o.dark=!o.dark; o.ph+=1.3; }   /* the variant's second form: the same breaking read on the other ground, the cuts elsewhere */
+    under.push((ctx,P)=>{ const pq=(typeof globalThis!=='undefined' && globalThis.__PF_PK!=null) ? globalThis.__PF_PK : pk, flat=pq==='matisse' || pq==='lichtenstein', n=Math.max(3,Math.round(o.n*(pq==='matisse' ? 0.55 : 1)));
+      let polys=[{p:[[0,0],[CW,0],[CW,CH],[0,CH]],g:0.6,d:0}];
+      for(let k=0;k<n;k++){ const t=(k+0.5)/n, e=V.E(t), sp=D*(o.sp||0.34)*Math.sqrt((k+0.5)/n), ax=o.fan ? V.ex+(k-n/2)*D*0.012 : V.ex*0.6+cx*0.4+Math.cos(k*2.39996+o.ph)*sp, ay=o.fan ? V.ey : o.rows ? CH*(0.08+0.84*t) : V.ey*0.6+cy*0.4+Math.sin(k*2.39996+o.ph)*sp*1.3;
+        let a=o.ang(k,t,e); if(pq==='hokusai') a=Math.atan2(ay-V.ey,ax-V.ex)+1.5708+0.35*Math.sin(k); else if(pq==='lichtenstein') a=(k&1 ? 0.785 : -0.785)+(o.tilt||0); else if(pq==='matisse') a=a*0.6+0.3;
+        const nx=-Math.sin(a), ny=Math.cos(a), reach=D*(o.reach||0.5)*(0.45+0.9*e)*(pq==='matisse' ? 1.6 : 1), out=[];
+        polys.forEach(q=>{ const c=q.p.reduce((m,v)=>[m[0]+v[0]/q.p.length,m[1]+v[1]/q.p.length],[0,0]); if(Math.hypot(c[0]-ax,c[1]-ay)>reach){ out.push(q); return; }
+          const A_=[], B_=[], L=q.p.length; for(let i=0;i<L;i++){ const u=q.p[i], v=q.p[(i+1)%L], du=(u[0]-ax)*nx+(u[1]-ay)*ny, dv=(v[0]-ax)*nx+(v[1]-ay)*ny; (du>=0 ? A_ : B_).push(u); if((du>=0)!==(dv>=0)){ const f=du/(du-dv), w=[u[0]+(v[0]-u[0])*f,u[1]+(v[1]-u[1])*f]; A_.push(w); B_.push(w); } }
+          if(A_.length>2 && B_.length>2){ out.push({p:A_,g:a,d:q.d+1},{p:B_,g:a+3.1416,d:q.d+1}); } else out.push(q); });
+        polys=out; }
+      const gnd=o.dark ? _fgMix(P.ink,P.ground,0.12) : P.ground;
+      polys.forEach((q,j)=>{ const c=q.p.reduce((m,v)=>[m[0]+v[0]/q.p.length,m[1]+v[1]/q.p.length],[0,0]), near=clamp(1-Math.hypot(c[0]-(V.ex*0.6+cx*0.4),(c[1]-(V.ey*0.6+cy*0.4))/1.3)/(D*0.62),0,1), pc=V.pcs[Math.floor(clamp(c[0]/CW,0,0.9999)*V.nb)];
+        let tone=_fgMix(P.c(A.pcCol((pc+(q.d%3===2 ? 7 : 0))%12,60),0.85),o.mute ? _fgMix([150,120,84],gnd,0.5) : gnd,(o.mute ? 0.5 : 0.12)+0.5*(1-near)*(o.fade==null ? 0.8 : o.fade)); if(q.d%4===3) tone=_fgMix(tone,P.ink,0.55);
+        let rr=0; q.p.forEach(v=>{ rr=Math.max(rr,Math.hypot(v[0]-c[0],v[1]-c[1])); }); const gx=Math.cos(q.g+1.5708), gy=Math.sin(q.g+1.5708);
+        if(flat) ctx.fillStyle=_fgCss(tone,0.98); else { const gr=ctx.createLinearGradient(c[0]-gx*rr,c[1]-gy*rr,c[0]+gx*rr,c[1]+gy*rr); gr.addColorStop(0,_fgCss(tone,0.98)); gr.addColorStop(1,_fgCss(_fgMix(tone,j&1 ? gnd : _fgMix(gnd,P.ink,0.25),0.8),0.98)); ctx.fillStyle=gr; }
+        ctx.beginPath(); q.p.forEach((v,i)=>i ? ctx.lineTo(v[0],v[1]) : ctx.moveTo(v[0],v[1])); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle=_fgCss(o.dark ? P.light : P.ink,pq==='lichtenstein' ? 0.95 : 0.25+0.6*near); ctx.lineWidth=D*(o.lw||0.004)*(pq==='lichtenstein' ? 1.8 : 0.5+near); ctx.lineJoin='round'; ctx.stroke(); }); });
     return true; };
   switch(pod){
     // Rothko — f2: No. 14, a tall field over a low one · f1: one field, the canvas round it · fw: White Center, a thin light band between two fields ·
@@ -27368,6 +27387,16 @@ function _fg9Pod(pod, A, CW, CH, D, R, items, under, size, v7, pk){
         else if(l[0]==='hz'){ ctx.lineWidth=D*0.012; ctx.moveTo(CW*0.02,l[1]); ctx.lineTo(CW*0.98,l[1]); }
         ctx.stroke(); }); });
       return true; }
+    /* K16 Picasso: nine ways of breaking the plane */
+    case 'X1': case 'X1b': return pf({n:16,ph:0.4,reach:0.4,ang:(k,t,e)=>-0.9+1.8*t,fade:1,lw:0.003});
+    case 'X2': case 'X2b': return pf({n:26,ph:1.1,dark:1,mute:1,reach:0.3,ang:(k,t,e)=>1.5708+0.5*Math.sin(k*1.3),fade:1});
+    case 'X3': case 'X3b': return pf({n:20,ph:2.0,reach:0.45,sp:0.5,ang:(k)=>(k&1 ? 1.05 : -1.05),fade:0.35,lw:0.006});
+    case 'X4': case 'X4b': return pf({n:34,ph:0.9,mute:1,reach:0.27,ang:(k,t)=>k*0.42,fade:1});
+    case 'X5': case 'X5b': return pf({n:18,ph:1.6,rows:1,reach:0.4,ang:(k,t,e)=>(k&1 ? 0.12 : 1.45)+0.3*e,fade:0.7});
+    case 'X6': case 'X6b': return pf({n:22,ph:2.7,dark:1,reach:0.36,sp:0.42,ang:(k,t,e)=>1.5708+(k%3-1)*0.25,fade:0.5,lw:0.006});
+    case 'X7': case 'X7b': return pf({n:9,ph:3.3,fan:1,reach:0.9,ang:(k)=>k*0.7+0.3,fade:0.6,lw:0.008});
+    case 'X8': case 'X8b': return pf({n:30,ph:0.2,mute:1,rows:1,reach:0.26,ang:(k,t,e)=>0.5+2.2*e,fade:0.9});
+    case 'X9': case 'X9b': return pf({n:14,ph:1.9,reach:0.5,sp:0.55,ang:(k,t)=>0.3+k*0.79,fade:0.25,lw:0.007});
     /* K14 Vasarely: nine laws of the lattice */
     case 'W1': return gd({nx:11,kind:'dot',cell:1,col:'two',sz:()=>0.3,mag:0.9});
     case 'W2': return gd({nx:13,kind:'sq',cell:1,col:'time',sz:(i,j,e)=>0.18+0.2*e,mag:0.5,rot:0.785});
