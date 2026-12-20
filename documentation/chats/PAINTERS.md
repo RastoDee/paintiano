@@ -440,9 +440,11 @@ Changed only where a gene was weak (audit of 55 pairs):
   Bauhaus NEW since his "1": one new sheet (`_fs9Bh`): variant A gives the forms and how they are made (`_BH9_SH`), variant B the law
   they are laid out by (`_BH9_OR`: listening, grid, bands, poster axis, nesting, woven rows, diagonal, rise from the ground); equal stretches
   of the piece, colour from each stretch's leading tone, quiet stretches thinner, the loudest one great form. Homage gives the ground, Itten's circle the hues.
+  Pollock NEW since his "1" (20 Dec): one poured picture (`sfPol`, on in `_fs9Cell` for him only): variant A gives the paint (`MAT`), variant B how
+  the pouring is organised (`ORG`: all over, loops, dense middle, crossing diagonals, even dabs, band, islands, strata); Blue Poles gives only colour.
   OLD (`_S9_OFF`, their builds stay in the code and are not entered) = Matisse. Not done yet: RafFel,
-  Francis, Vasarely, Riley, af Klint, Haring, Mitchell, Lichtenstein, Delaunay, Thomas, and Pollock and Stella (their scenes `sfPol` /
-  `sfSte` exist, see below). His rules: (1) a figure of one variant set into the world of the other is a COLLAGE, also for the same
+  Francis, Vasarely, Riley, af Klint, Haring, Mitchell, Lichtenstein, Delaunay, Thomas, and Stella (his scene
+  `sfSte` exists, see below). His rules: (1) a figure of one variant set into the world of the other is a COLLAGE, also for the same
   painter ("you paste something on something") — never again; the way that works is one composing picture taking orders from both
   variants. (2) Only TODAY's solo pictures may be used (the variant list in each `draw…Overlay` comment): no retired picture, no old
   look of a variant. (3) A copy of a protected work (`mix:1`) never shows its motif readably, only a thing or a colour of it.
@@ -468,6 +470,9 @@ Changed only where a gene was weak (audit of 55 pairs):
 - **Not touched, checked pixel for pixel against dev:** Listens (slot 0), the landing pairs (`_FG9_OLD`), the eight exhibition
   pieces (`_G95_KEEP`), rules 7 and 8, and `pollock.3.matisse` (`_G95_S8`, his word: the old picture stays).
 - **A painter with himself** (the one-painter swipes) is outside these rounds: `_g95Lead` returns 0 when all keys are equal.
+  Two more things are held back for him: the muting of colours on a dark ground (`_fg9Ground`, argument `self`) and Haring's
+  genes without suns (`_FG9_SELF` keeps the ones he had). Only three of his control pictures changed with the rounds
+  (bloom-v7: Francis's cell without the long stalk; kusama-v2, kusama-v5: her cluster or whole canvas by the piece's pace).
 - **His rules from these rounds.** Nothing pasted on anything: no cut-out paper, no strip across the canvas, no line thrown
   over the forms. The partner is not shown by its motif; it must be necessary to the picture. Francis is a soaked stain on
   white, never an outline. Rothko leading has no forms at all: the fields are the picture (`rkF`; soft edges by the shadow
