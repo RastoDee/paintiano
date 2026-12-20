@@ -26621,7 +26621,7 @@ const _FG_ROWED=0.6;   // how steady a piece must be (share of onsets on its typ
 const _FG9_POD={
   rothko:[null,['f2','f3','pace',0.7],['f2','f1','pace',-0.5],['f2','f1','loud',0.7],['fw','f3','regular',0.8],['fx','f4','pace',0.9],['fv','fv2','poly',-2.5],['fm','f3','regular',0.8],['fo','f2','energy',0.75],['f3','f1','pace',-0.5]],
   lichtenstein:[null,['p4','p3','regular',-0.6],['p1','p2','leaps',0.6],['pn','pm','pace',0.85],['p1','p3','energy',0.8],['p3','p2','pace',-0.5],['pz','p1','pace',-0.5],['p2','p4','poly',2.5],['p3','pz','regular',0.8],['p1','pm','minor',0.5]],
-  arcs:[null,['G1','G4','minor',0.5],['G2','G3','poly',2.5],['G5','G1','regular',0.8],['G7','G5','pace',0.8],['G4','G8','leaps',0.6],['G3','G9','pace',-0.5],['G6','G5','loud',0.7],['G8','G2','pace',0.85],['G9','G2','energy',0.8]],
+  arcs:[null,['G1','G4','minor',0.5],['G2','G3','poly',2.5],['G5','G1','regular',0.8],['G7','G5','pace',0.8],['G4','G4h','leaps',0.6],['G3','G3h','pace',-0.5],['G6','G5','loud',0.7],['G8','G2','pace',0.85],['G9','G2','energy',0.8]],
   spiral:[null,['as','a0','regular',0.8],['ar','as','pace',0.8],['at','ar','minor',0.5],['ad','a0','pace',-0.5],['a0','at','loud',0.7],['as','ad','minor',0.5],['a0','ar','poly',2.5],['ar','at','leaps',0.6],['ad','as','energy',0.8]],
   pollock:[null,['qd','qa','pace',0.8],['q0','qa','regular',-0.6],['qa','qd','minor',0.5],['qp','qa','poly',2.5],['qv','qa','energy',0.8],['qa','qv','loud',0.7],['qv','qd','leaps',0.6],['qd','q0','regular',0.8],['qa','qp','pace',-0.5]],
   mitchell:[null,['n0','nl','pace',-0.5],['nb','n1','loud',0.7],['n2','nl','regular',0.8],['n1','nb','minor',0.5],['nb','n0','poly',2.5],['nl','n2','leaps',0.6],['nh','n0','pace',-0.5],['n2','n1','energy',0.8],['nt','nl','minor',0.5]],
@@ -27279,12 +27279,14 @@ function _fg9Pod(pod, A, CW, CH, D, R, items, under, size, v7, pk){
     case 'G1': return rg({kind:'square',n:9,cs:[[cx,cy,0,0,CW,CH,Math.max(CW,CH)*0.5]],step:5,ink:1});
     case 'G2': return rg({kind:'circle',n:8,cs:[[cx,CH*0.52,0,0,CW,CH*0.52,CW*0.62],[cx,CH*1.0,0,CH*0.52,CW,CH,CW*0.62]],step:3});
     case 'G3': return rg({kind:'circle',n:7,cs:[[cx,CH*0.26,0,0,CW,CH*0.5,CW*0.6],[cx,CH*0.74,0,CH*0.5,CW,CH,CW*0.6]],step:5,ink:1});
-    case 'G4': return rg({kind:'frame',n:8,cs:[[cx,cy,0,0,CW,CH,Math.min(CW,CH)*0.5]],step:7,ink:1});
+    case 'G4': return rg({kind:'frame',n:6,cs:[[CW*0.25,cy,0,0,CW*0.5,CH,CW*0.26],[CW*0.75,cy,CW*0.5,0,CW,CH,CW*0.26]],step:7,ink:1});   /* K11: the Polygon as two shaped canvases side by side */
+    case 'G4h': return rg({kind:'frame',n:6,cs:[[cx,CH*0.2,0,0,CW,CH*0.4,CW*0.42],[cx,CH*0.7,0,CH*0.4,CW,CH,CW*0.5]],step:7,ink:1});   /* K11: the Polygon's other build — a small shaped canvas over a large one */
+    case 'G3h': return rg({kind:'circle',n:7,cs:[[CW*0.28,CH*0.64,0,0,CW,CH,Math.hypot(CW,CH)*0.8]],step:5,ink:1});   /* K11: the Circles' other build — one target off the centre, cut by the edges (it was the Relief's single great circle) */
     case 'G5': return rl({th:-0.62,nl:20,wave:'none',fr:()=>0,col:'mono',w:0.6,push:1.5});
     case 'G6': return rl({th:0,nl:22,wave:'tri',fr:()=>6.2832*1.5,amp:()=>3.2,col:'hue',w:0.56,lag:0,ev:'push',push:2.2});
-    case 'G7': return rg({kind:'square',n:13,cs:[[cx,cy,0,0,CW,CH,Math.max(CW,CH)*0.5]],step:5,ink:1});
-    case 'G8': return rg({kind:'frame',n:12,cs:[[cx,cy,0,0,CW,CH,Math.min(CW,CH)*0.5]],step:3});
-    case 'G9': return rg({kind:'circle',n:11,cs:[[cx,CH*0.5,0,0,CW,CH,Math.hypot(CW,CH)*0.5]],step:7,ink:1});
+    case 'G7': return rg({kind:'square',n:13,cs:[[0,CH,0,0,CW,CH,Math.max(CW,CH)*1.02]],step:5,ink:1});   /* K11 (the critic: 2, 5, 6 and 9 were four frames): Hyena Stomp grows from one corner, so its bands read as a turning L, not a second set of centred squares */
+    case 'G8': return rg({kind:'circle',n:9,cs:[[0,cy,0,0,CW*0.5,CH,CH*0.56],[CW,cy,CW*0.5,0,CW,CH,CH*0.56]],step:3});   /* K11: Harran is two fans opening from the sides and meeting on the middle axis, not a third frame */
+    case 'G9': return rg({kind:'circle',n:11,cs:[[CW,0,0,0,CW,CH,Math.hypot(CW,CH)*1.0]],step:7,ink:1});   /* K11 (the critic: 10 repeated 7): the Relief sweeps in great arcs from one corner */
     case 'P3a': return rkF([[0.07,0.05,0.86,0.57],[0.11,0.69,0.78,0.25]],'P3a');   /* Rothko pilot A: a luminous field over a deep one, the light of the ground burning in the gap between */
     case 'P3b': return rkF([[0.05,0.04,0.9,0.6],[0.13,0.47,0.74,0.47]],'P3b');   /* Rothko pilot B: the lower field rises through the upper one, the band where both lie is a third colour neither has */
   }
@@ -27366,7 +27368,7 @@ function _fgLayout(comp, A, CW, CH, D, R, v3, ff, v7, v8, pod, t9, pk){
           ctx.fillStyle=_fgCss(q); ctx.fillRect(0,CH*r/rows,CW,CH/rows); } });
       items.forEach(it=>{ const f=clamp(it.u,0,0.9999)*rows, row=Math.floor(f); it.x=CW*(0.05+0.9*(f-row)); it.y=CH*((row+0.5)/rows); it.s=Math.min(CH/rows*0.5, size(it,0.09)); it.rot=0; }); break; }
     case 'frieze': {   // Pollock: three friezes read like a score, the forms swept along in one rhythm
-      if(v7 && pk==='self') under.push((ctx,P)=>{   /* F9POLSELF: Pollock with himself — the lines under the forms are poured with momentum (his solo line body), not an even wave */
+      if(v7 && (pk==='self' || t9===2)) under.push((ctx,P)=>{   /* F9POLSELF: Pollock with himself — the lines under the forms are poured with momentum (his solo line body), not an even wave */
         const r=_fgRng(7272); for(let row=0;row<3;row++) for(let k=0;k<3;k++){ const pts=[]; let x=CW*(-0.04+0.3*r()), y=CH*((row+0.2+0.6*r())/3), a=(r()-0.5)*1.2, da=0; const n=26+(r()*22|0), st=CW*1.25/n;
           for(let i=0;i<n;i++){ pts.push({x,y}); da=da*0.72+(r()-0.5)*0.95; a+=da; a*=0.9; if(r()<0.1) a+=(r()<0.5?-1:1)*(1.6+1.2*r()); x+=Math.cos(a)*st*(0.5+r()); y+=Math.sin(a)*st*(0.7+r())+(CH*((row+0.5)/3)-y)*0.06; }
           _polLineBody(ctx,pts,D*(0.0035+0.006*r()), _fuRgb(k%3===1 ? P.light : k%3===2 ? P.c(A.pcCol(A.tonic,60),0.6) : P.ink), 0.85, D); } });
@@ -27510,6 +27512,7 @@ function _fgPaint(ctx,CW,CH,chords,lim,gc,ss,mode,F,ph,noGround){
     /*F9MIX*/ if(V9 && form && !(V9[0] && !_g95Keep(F) && !keys.every(k=>k===keys[0]))){ const oth=keys.map((_,i)=>i).filter(i=>i!==deal.form && V9[i] && V9[i].f); if(oth.length){ const o={}; for(const [q,w] of Object.entries(form)) o[q]=(o[q]||0)+w*0.72; for(const i of oth) for(const [q,w] of Object.entries(V9[i].f)) o[q]=(o[q]||0)+w*0.28/oth.length; form=o; } }   // rules 9 (his word, 19 Dec): every member's variant shows its own forms — the member dealt the form leads, the others' variants come in at a quarter
     /*F9POLSELF*/ if(V9 && form && keys.length>1 && keys.every(k=>k==='pollock')){ const M={splat:'v9pool',cutout:'v9pool',disc:'v9pool',v9pour:'v9skein',v9muralloop:'v9skein'}, o={}; for(const [q,w] of Object.entries(form)){ const n=M[q]||q; o[n]=(o[n]||0)+w; } form=o; }   /* Pollock with himself (his word, 20 Dec: the regular flat circles): his own paint from the solo pictures — the fallen drop with its uneven rim and the poured line with its momentum — instead of the flat round splat, the cut-out leaf and the even wavy line */
     /*F9OWNFORM*/ if(fr9){ const k0=keys[deal.comp], T0=_FG9[k0], N0=_capN(ARTIST_VARIANT_N[k0]||10), v0=((((F.phs||[])[deal.comp]|0)%N0)+N0)%N0, f0=T0 && T0[v0] && T0[v0].f; if(f0) form=Object.assign({},f0); }   // and his own forms from his variant's picture (the pours, the clumps, the pads, the soft fields), also where the audit kept the old genes: the partner's leaves and waves stood in for them
+    /*F9POLMIX*/ if(fr9 && form && keys[deal.comp]==='pollock'){ const M={splat:'v9pool',v9pour:'v9skein',v9muralloop:'v9skein'}, o={}; for(const [q,w] of Object.entries(form)){ const n=M[q]||q; o[n]=(o[n]||0)+w; } form=o; }   /* Pollock leading another painter (his word, 20 Dec 16:05: only the artificial little circles become poured paint, nothing general): the same two marks as with himself; the build, the colours and the partner stay */
     /*F9CELL*/ if(false && form && form.cell && _g95Lead(F,V9)>0){   // off again (his word, 19 Dec 22:25: Francis's flat stones 'completely wrong'): his wet cell stays, soaked in
       form=Object.assign({},form,{v9cell:(form.v9cell||0)+form.cell}); delete form.cell; }
     const kz9=V9!==null && keys[deal.comp]==='kusama' && (((F.phs||[])[deal.comp]|0)%_capN(ARTIST_VARIANT_N.kusama||10))!==0, L=_fgLayout(comp,A,CW,CH,D,_fgRng((ss|0)^0x5f3759df),v3,v3 ? _fgFill(form, Object.assign({},F,{edge:0,alpha:1,layers:1,fs:'A',tr:null,_S:D}), v7) : 0, v7, (v8 && kz9) ? 9+((A.hr && A.hr.pace>=0.6) ? 1 : 0) : (v8 && _g95Lead(F,V9)>0) ? 9 : v8, _fg9PodOf(F,V9,keys,deal.comp,A), _g95Lead(F,V9)>0 ? (fr9 ? 2 : 1) : 0, (_g95Lead(F,V9)>0 && keys.length===2 && keys[0]!==keys[1]) ? keys[1] : (V9 && keys.length>1 && keys.every(k=>k==='pollock')) ? 'self' : null), items=L.items.slice().sort((a,b)=>(a.t-b.t)||(a.k-b.k));
