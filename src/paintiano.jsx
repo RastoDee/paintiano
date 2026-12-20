@@ -26701,9 +26701,10 @@ function _fg9Pod(pod, A, CW, CH, D, R, items, under, size, v7, pk){
     return true; };
   /* the field of rings: bands that are the level lines of one measure round a centre (o.kind 'circle' | 'square' | 'frame'), o.cs the centres with their clip [x,y,x0,y0,x1,y1], o.n how many bands; inside the place the bands slip outward by a band and a half and press together at its rim */
   const rg=(o)=>{ const V=evPrep(); items.length=0;
-    under.push((ctx,P)=>{ for(const C of o.cs){ const c0=[C[0],C[1]], Rm=C[6]||Math.hypot(Math.max(c0[0],CW-c0[0]),Math.max(c0[1],CH-c0[1])), n=o.n, gap=Rm/n, NA=240, sx=o.kind==='frame' ? CW/Math.min(CW,CH) : 1, sy=o.kind==='frame' ? CH/Math.min(CW,CH) : 1;
+    under.push((ctx,P)=>{ const pq=!o.pl ? '' : (typeof globalThis!=='undefined' && globalThis.__PF_PK!=null) ? globalThis.__PF_PK : pk;   /* af Klint only (o.pl): the partner's law runs through every ring: with Hokusai the rings ripple, more the further out; with Matisse they are cut as one lobed organic form */
+      for(const C of o.cs){ const c0=[C[0],C[1]], Rm=C[6]||Math.hypot(Math.max(c0[0],CW-c0[0]),Math.max(c0[1],CH-c0[1])), n=o.n, gap=Rm/n, NA=240, sx=o.kind==='frame' ? CW/Math.min(CW,CH) : 1, sy=o.kind==='frame' ? CH/Math.min(CW,CH) : 1;
         const ray=(a)=>{ const ax=Math.cos(a), ay=Math.sin(a); return o.kind==='circle' ? 1 : 1/Math.max(Math.abs(ax)/sx,Math.abs(ay)/sy); };
-        const ring=(lev)=>{ const pts=[]; for(let k=0;k<NA;k++){ const a=k/NA*6.2832, q=ray(a), r0=lev*q, m=V.inside(c0[0]+Math.cos(a)*r0,c0[1]+Math.sin(a)*r0), r=r0+gap*(o.push||1.5)*m*q; pts.push([c0[0]+Math.cos(a)*r,c0[1]+Math.sin(a)*r]); } return pts; };
+        const ring=(lev)=>{ const pts=[]; for(let k=0;k<NA;k++){ const a=k/NA*6.2832, q=ray(a)*(pq==='matisse' ? 1+0.2*Math.cos(2*a-1.1)+0.11*Math.cos(3*a+0.7)+0.05*Math.cos(5*a) : 1), r0=lev*q+(pq==='hokusai' ? gap*0.42*Math.sin(a*7+lev/gap*1.1)*clamp(lev/Rm*1.6,0.15,1) : 0), m=V.inside(c0[0]+Math.cos(a)*r0,c0[1]+Math.sin(a)*r0), r=r0+gap*(o.push||1.5)*m*q; pts.push([c0[0]+Math.cos(a)*r,c0[1]+Math.sin(a)*r]); } return pts; };
         ctx.save(); ctx.beginPath(); ctx.rect(C[2],C[3],C[4]-C[2],C[5]-C[3]); ctx.clip();
         for(let i=n+2;i>=0;i--){ const pc0=V.pcs[(i*(o.step||3))%V.nb], pcP=V.pcs[((i+1)*(o.step||3))%V.nb], tone=_fgMix(P.c(A.pcCol(pc0===pcP && i%2 ? (pc0+5)%12 : pc0,60),0.86),P.ground,0.06), outer=ring((i+1)*gap-gap*0.07), inner=i ? ring(i*gap+gap*0.07) : null;
           ctx.fillStyle=_fgCss(o.ink && i%2 ? _fgMix(P.ink,tone,0.2) : tone,0.96); ctx.beginPath(); outer.forEach((q,k)=>k ? ctx.lineTo(q[0],q[1]) : ctx.moveTo(q[0],q[1])); ctx.closePath(); if(inner){ inner.forEach((q,k)=>k ? ctx.lineTo(q[0],q[1]) : ctx.moveTo(q[0],q[1])); ctx.closePath(); } ctx.fill('evenodd'); }
@@ -26711,12 +26712,13 @@ function _fg9Pod(pod, A, CW, CH, D, R, items, under, size, v7, pk){
     return true; };
   /* K14 (20 Dec, his word: faster, whole families): the same recipe for a lattice. The picture is the painter's own grid of cells; at the piece's loudest place the grid itself swells, turns or opens, and the shape of that place is the partner's law (evPrep.inside). The cell's size follows the loudness of its moment, its colour the leading tone of its moment. Nothing is set on the grid. */
   const gd=(o)=>{ const V=evPrep(); items.length=0;
-    under.push((ctx,P)=>{ const nx=o.nx, g=CW/nx, ny=Math.ceil(CH/g)+1, dark=!!o.dark, bg=dark ? _fgMix(P.ink,P.ground,0.08) : P.ground, c2=dark ? P.light : P.ink; ctx.fillStyle=_fgCss(bg); ctx.fillRect(0,0,CW,CH);
-      for(let j=-1;j<=ny;j++) for(let i=-1;i<=nx;i++){ const st=(o.stag && (j&1)) ? 0.5 : 0; let x=(i+0.5+st)*g, y=(j+0.5)*g; const m=V.inside(x,y), dx=x-V.ex, dy=y-V.ey, d=Math.hypot(dx,dy)||1; x+=dx/d*g*(o.push||0)*m; y+=dy/d*g*(o.push||0)*m;
+    under.push((ctx,P)=>{ const pq=(typeof globalThis!=='undefined' && globalThis.__PF_PK!=null) ? globalThis.__PF_PK : pk, nx=o.nx, g=CW/nx, ny=Math.ceil(CH/g)+1, dark=!!o.dark, bg=dark ? _fgMix(P.ink,P.ground,0.08) : P.ground, c2=dark ? P.light : P.ink; ctx.fillStyle=_fgCss(bg); ctx.fillRect(0,0,CW,CH);
+      for(let j=-1;j<=ny;j++) for(let i=-1;i<=nx;i++){ const st=(o.stag && (j&1)) ? 0.5 : 0; let x=(i+0.5+st)*g, y=(j+0.5)*g, pw=1; if(pq==='hokusai'){ y+=g*1.25*Math.sin(x/CW*9.42+j*0.3)*(0.35+0.65*V.E(x/CW)); pw=0.55+0.95*clamp(y/CH,0,1); } else if(pq==='matisse'){ const ox=CW-V.ex, oy=CH-V.ey, q=Math.hypot((x-ox)/(CW*0.42),(y-oy)/(CH*0.3)); pw=clamp((q-0.3)*1.6,0,1); pw=pw*pw*(3-2*pw)*(1+0.35*Math.sin(x/CW*4.2+y/CH*3.1)); }   /* the partner's law runs through the whole lattice: Hokusai sets the rows rolling and grows them toward the near edge, Matisse lets the lattice thin out to open ground opposite the loudest place */
+        const m=V.inside(x,y), dx=x-V.ex, dy=y-V.ey, d=Math.hypot(dx,dy)||1; x+=dx/d*g*(o.push||0)*m; y+=dy/d*g*(o.push||0)*m;
         const u=clamp(x/CW,0,0.9999), e=V.E(u), pc=V.pcs[((((o.col==='row' ? j : i)*(o.step||3))%V.nb)+V.nb)%V.nb], alt=(i+j)&1;   /* the tone of a column (or row) is the leading tone of one moment of the piece, taken in steps so neighbours differ */
-        const tone=_fgMix(P.c(A.pcCol(o.col==='two' ? (alt ? (A.tonic+7)%12 : A.tonic) : pc,60),0.86),P.ground,0.06), sz=g*(o.sz ? o.sz(i,j,e,m) : 0.4)*(1+(o.mag||0)*m);
+        const tone=_fgMix(P.c(A.pcCol(o.col==='two' ? (alt ? pc : A.tonic) : pc,60),0.86),P.ground,0.06), sz=g*(o.sz ? o.sz(i,j,e,m) : 0.4)*(1+(o.mag||0)*m)*pw; if(pw<0.04) continue;
         ctx.save(); ctx.translate(x,y); ctx.rotate((o.rot||0)*m+(o.r0||0));
-        if(o.cell){ const h=g*0.5*(1+(o.mag||0)*m*0.6); ctx.fillStyle=_fgCss(alt ? tone : _fgMix(tone,c2,0.55),0.96); ctx.fillRect(-h,-h,2*h,2*h); ctx.fillStyle=_fgCss(alt ? _fgMix(tone,c2,0.6) : tone,0.96); } else ctx.fillStyle=_fgCss(tone,0.96);
+        if(o.cell){ const h=g*0.5*(1+(o.mag||0)*m*0.6)*(pq==='matisse' ? pw : 1); ctx.fillStyle=_fgCss(alt ? tone : _fgMix(tone,c2,0.55),0.96); ctx.fillRect(-h,-h,2*h,2*h); ctx.fillStyle=_fgCss(alt ? _fgMix(tone,c2,0.6) : tone,0.96); } else ctx.fillStyle=_fgCss(tone,0.96);
         ctx.beginPath(); if(o.kind==='sq') ctx.rect(-sz,-sz,2*sz,2*sz); else if(o.kind==='dia'){ ctx.moveTo(0,-sz*1.3); ctx.lineTo(sz*1.3,0); ctx.lineTo(0,sz*1.3); ctx.lineTo(-sz*1.3,0); ctx.closePath(); } else if(o.kind==='el') ctx.ellipse(0,0,sz*1.15,sz*(1.15-0.75*(1-m)*(o.fl||0)),0,0,6.2832); else ctx.arc(0,0,sz,0,6.2832); ctx.fill();
         if(o.kind==='ring'){ ctx.fillStyle=_fgCss(o.cell ? (alt ? tone : _fgMix(tone,c2,0.55)) : bg,0.96); ctx.beginPath(); ctx.arc(0,0,sz*0.55,0,6.2832); ctx.fill(); }
         ctx.restore(); } });
@@ -26724,10 +26726,12 @@ function _fg9Pod(pod, A, CW, CH, D, R, items, under, size, v7, pk){
   /* K14 Mondrian: the picture is his grid and nothing else. The lines crowd toward the piece's loudest place (the grid itself tightens there), and the planes that take colour are those inside the partner's shape of that place, plus a few where the piece is loud. Boogie: the lines are yellow and carry small blocks, denser where the piece is louder. */
   const mg=(o)=>{ const V=evPrep(); items.length=0;
     under.push((ctx,P)=>{ ctx.fillStyle=_fgCss(o.dark ? _fgMix(P.ink,P.ground,0.06) : _fgMix(P.light,P.ground,0.3)); ctx.fillRect(0,0,CW,CH);
-      const warp=(t,c,L)=>{ const x=t*L; return x+(c-x)*(o.pinch||0.5)*Math.exp(-Math.abs(x-c)/(L*0.28)); }, xs=[0], ys=[0]; for(let i=1;i<o.nv;i++) xs.push(warp(i/o.nv,V.ex,CW)); xs.push(CW); for(let j=1;j<o.nh;j++) ys.push(warp(j/o.nh,V.ey,CH)); ys.push(CH);
+      const warp=(t,c,L)=>{ const x=t*L; return x+(c-x)*(o.pinch||0.5)*Math.exp(-Math.abs(x-c)/(L*0.28)); }, xs=[0], ys=[0]; for(let i=1;i<o.nv;i++) xs.push(warp(i/o.nv,V.ex,CW)); xs.push(CW); const pq=(typeof globalThis!=='undefined' && globalThis.__PF_PK!=null) ? globalThis.__PF_PK : pk; for(let j=1;j<o.nh;j++) ys.push(pq==='hokusai' ? CH*Math.pow(j/o.nh,0.55) : warp(j/o.nh,V.ey,CH)); ys.push(CH);   /* Hokusai: the horizontals gather toward the near edge (far above, near below); Matisse: a line of a quiet moment stops at the loudest row or column, so large open planes stay */
+      const jn=ys.reduce((b,y,k)=>Math.abs(y-V.ey)<Math.abs(ys[b]-V.ey) ? k : b,0), in_=xs.reduce((b,x,k)=>Math.abs(x-V.ex)<Math.abs(xs[b]-V.ex) ? k : b,0);
       const tone=(x)=>_fgMix(P.c(A.pcCol(V.pcs[Math.floor(clamp(x/CW,0,0.9999)*V.nb)],60),0.9),P.ground,0.04);
-      for(let i=0;i<xs.length-1;i++) for(let j=0;j<ys.length-1;j++){ const mx=(xs[i]+xs[i+1])/2, my=(ys[j]+ys[j+1])/2, h=((i*7+j*13+o.nv*3)%10)/10; if(V.inside(mx,my)>0.45 || (V.E(mx/CW)>0.7 && h<(o.fill||0.25))){ ctx.fillStyle=_fgCss((i+j)%3===2 ? _fgMix(tone(mx),P.ink,0.5) : tone(mx+((i+j)%3)*CW*0.21)); ctx.fillRect(xs[i],ys[j],xs[i+1]-xs[i],ys[j+1]-ys[j]); } }
-      const lw=D*(o.lw||0.014), lc=o.boogie ? _fgMix([240,200,40],P.ground,0.1) : o.dark ? P.light : [20,20,22]; ctx.fillStyle=_fgCss(lc); xs.slice(1,-1).forEach(x=>ctx.fillRect(x-lw/2,0,lw,CH)); ys.slice(1,-1).forEach(y=>ctx.fillRect(0,y-lw/2,CW,lw));
+      for(let i=0;i<xs.length-1;i++) for(let j=0;j<ys.length-1;j++){ const mx=(xs[i]+xs[i+1])/2, my=(ys[j]+ys[j+1])/2, h=((i*7+j*13+o.nv*3)%10)/10; const cwt=(CW-V.ex)>=xs[i] && (CW-V.ex)<xs[i+1] && (CH-V.ey)>=ys[j] && (CH-V.ey)<ys[j+1];   /* one plane opposite the loudest place answers it */
+        if(V.inside(mx,my)>0.4 || cwt || (V.E(mx/CW)>0.5 && h<(o.fill||0.25)+0.15)){ ctx.fillStyle=_fgCss((i+j)%3===2 ? _fgMix(tone(mx),P.ink,0.5) : tone(mx+((i+j)%3)*CW*0.21)); ctx.fillRect(xs[i],ys[j],xs[i+1]-xs[i],ys[j+1]-ys[j]); } }
+      const lw=D*(o.lw||0.014), lc=o.boogie ? _fgMix([240,200,40],P.ground,0.1) : o.dark ? P.light : [20,20,22]; ctx.fillStyle=_fgCss(lc); xs.slice(1,-1).forEach((x,k)=>{ if(pq==='matisse' && !o.boogie && V.E(x/CW)<0.6 && k+1!==in_){ if(k&1) ctx.fillRect(x-lw/2,0,lw,ys[jn]); else ctx.fillRect(x-lw/2,ys[jn],lw,CH-ys[jn]); } else ctx.fillRect(x-lw/2,0,lw,CH); }); ys.slice(1,-1).forEach((y,k)=>{ if(pq==='matisse' && !o.boogie && V.E((k+1)/o.nh)<0.6 && k+1!==jn){ if(k&1) ctx.fillRect(0,y-lw/2,xs[in_],lw); else ctx.fillRect(xs[in_],y-lw/2,CW-xs[in_],lw); } else ctx.fillRect(0,y-lw/2,CW,lw); });
       if(o.boogie){ const st=lw*2.4; xs.slice(1,-1).forEach((x,q)=>{ for(let y=st*0.5,k=0;y<CH;y+=st,k++){ const h=((k*5+q*3)%7)/7; if(h<V.E(x/CW)*0.75){ ctx.fillStyle=_fgCss(k%3 ? tone(x+k*31) : [20,20,22]); ctx.fillRect(x-lw/2,y-lw/2,lw,lw); } } });
         ys.slice(1,-1).forEach((y,q)=>{ for(let x=st*0.5,k=0;x<CW;x+=st,k++){ const h=((k*3+q*5)%7)/7; if(h<V.E(x/CW)*0.75){ ctx.fillStyle=_fgCss(k%3 ? tone(x) : [20,20,22]); ctx.fillRect(x-lw/2,y-lw/2,lw,lw); } } }); } });
     return true; };
@@ -27305,15 +27309,23 @@ function _fg9Pod(pod, A, CW, CH, D, R, items, under, size, v7, pk){
       return true; }
     /* Stella on the recipe: his bands ARE the picture — G1 concentric squares · G2 the Protractor, half rings from the foot and a full fan above · G3 two centres of rings · G4 bands grown from the edge of the canvas (the frame's own shape) · G5 the black paintings, bands across on the slant · G6 the notched Vs. At the loudest place the bands slip by a band and a half: his notch, cut by the partner's law. */
     /* K14 af Klint: nine orders of her rings — the rosette of four corners, the one target, the rising fan, the small over the great, the upright current, … */
-    case 'H1': return rg({kind:'circle',n:8,cs:[[0,0,0,0,cx,cy,Math.hypot(cx,cy)*1.02],[CW,0,cx,0,CW,cy,Math.hypot(cx,cy)*1.02],[0,CH,0,cy,cx,CH,Math.hypot(cx,cy)*1.02],[CW,CH,cx,cy,CW,CH,Math.hypot(cx,cy)*1.02]],step:3});
-    case 'H2': return rg({kind:'circle',n:10,cs:[[cx,CH*0.4,0,0,CW,CH,Math.hypot(cx,CH*0.6)]],step:5});
-    case 'H3': return rg({kind:'circle',n:12,cs:[[cx,CH*1.02,0,0,CW,CH,Math.hypot(cx,CH)*1.02]],step:5,ink:1});
-    case 'H4': return rg({kind:'circle',n:7,cs:[[cx,CH*0.19,0,0,CW,CH*0.38,CW*0.56],[cx,CH*0.69,0,CH*0.38,CW,CH,CW*0.74]],step:7});
+    case 'H1': return rg({pl:1,kind:'circle',n:8,cs:[[0,0,0,0,cx,cy,Math.hypot(cx,cy)*1.02],[CW,0,cx,0,CW,cy,Math.hypot(cx,cy)*1.02],[0,CH,0,cy,cx,CH,Math.hypot(cx,cy)*1.02],[CW,CH,cx,cy,CW,CH,Math.hypot(cx,cy)*1.02]],step:3});
+    case 'H2': return rg({pl:1,kind:'circle',n:10,cs:[[cx,CH*0.4,0,0,CW,CH,Math.hypot(cx,CH*0.6)]],step:5});
+    case 'H3': return rg({pl:1,kind:'circle',n:12,cs:[[cx,CH*1.02,0,0,CW,CH,Math.hypot(cx,CH)*1.02]],step:5,ink:1});
+    case 'H4': { const V=evPrep(); items.length=0;   /* duality: one target, the canvas split in a light and a dark half, every ring changes tone as it crosses the split; the split stands at the loudest moment */
+      under.push((ctx,P)=>{ const sx=clamp(V.ex,CW*0.3,CW*0.7), Rm=Math.min(CW*0.48,CH*0.36), n=9, yy=clamp(V.ey,CH*0.36,CH*0.64);
+        [[0,sx,0],[sx,CW,1]].forEach(h=>{ ctx.save(); ctx.beginPath(); ctx.rect(h[0],0,h[1]-h[0],CH); ctx.clip(); ctx.fillStyle=_fgCss(h[2] ? _fgMix(P.ink,P.ground,0.1) : P.ground); ctx.fillRect(0,0,CW,CH);
+          for(let k=0;k<n;k++){ const pc=V.pcs[(((h[2] ? n-1-k : k)*3)%V.nb+V.nb)%V.nb], t=P.c(A.pcCol(pc,60),0.88); ctx.fillStyle=_fgCss(h[2] ? _fgMix(t,P.light,0.25) : t,0.97); ctx.beginPath(); ctx.arc(sx,yy,Rm*(1-k/n)*(0.9+0.1*V.E(k/n)),0,6.2832); ctx.fill(); } ctx.restore(); }); });
+      return true; }
     case 'H5': return rl({th:1.5708,nl:9,wave:'sin',fr:()=>6.2832*1.2,amp:()=>1.1,col:'hue',w:0.8,lag:0.5,ev:'push',push:1.6});
-    case 'H6': return rg({kind:'circle',n:14,cs:[[0,0,0,0,cx,cy,Math.hypot(cx,cy)*1.02],[CW,0,cx,0,CW,cy,Math.hypot(cx,cy)*1.02],[0,CH,0,cy,cx,CH,Math.hypot(cx,cy)*1.02],[CW,CH,cx,cy,CW,CH,Math.hypot(cx,cy)*1.02]],step:7,ink:1});
-    case 'H7': return rg({kind:'circle',n:9,cs:[[CW*0.3,CH*0.62,0,0,CW,CH,Math.hypot(CW,CH)*0.78]],step:3});
-    case 'H8': return gd({nx:6,kind:'ring',stag:1,col:'row',step:5,sz:(i,j,e)=>0.3+0.14*e,mag:0.5});
-    case 'H9': return rg({kind:'circle',n:9,cs:[[0,0,0,0,cx,CH,CH*1.0],[CW,0,cx,0,CW,CH,CH*1.0]],step:5});
+    case 'H6': return rg({pl:1,kind:'circle',n:14,cs:[[0,0,0,0,cx,cy,Math.hypot(cx,cy)*1.02],[CW,0,cx,0,CW,cy,Math.hypot(cx,cy)*1.02],[0,CH,0,cy,cx,CH,Math.hypot(cx,cy)*1.02],[CW,CH,cx,cy,CW,CH,Math.hypot(cx,cy)*1.02]],step:7,ink:1});
+    case 'H7': return rg({pl:1,kind:'circle',n:9,cs:[[CW*0.3,CH*0.62,0,0,CW,CH,Math.hypot(CW,CH)*0.78]],step:3});
+    case 'H8': return gd({nx:5,kind:'ring',stag:1,col:'row',step:5,sz:(i,j,e)=>0.26+0.16*e,mag:1.3,push:0.9});
+    case 'H9': { const V=evPrep(); items.length=0;   /* her spiral: one band winds out of the loudest place; the piece runs along it, its width is the loudness, its colour the leading tone */
+      under.push((ctx,P)=>{ ctx.fillStyle=_fgCss(P.ground); ctx.fillRect(0,0,CW,CH); const pq=(typeof globalThis!=='undefined' && globalThis.__PF_PK!=null) ? globalThis.__PF_PK : pk, turns=pq==='matisse' ? 3.2 : 4.2, Rm=Math.hypot(Math.max(V.ex,CW-V.ex),Math.max(V.ey,CH-V.ey))*0.98, N=420, b=Rm/turns;
+        for(let q=0;q<N;q++){ const t=q/N, t2=(q+1.6)/N, a=t*turns*6.2832, a2=t2*turns*6.2832, pf=(aa,tt)=>pq==='hokusai' ? 1+0.07*Math.sin(aa*6)*tt*2 : pq==='matisse' ? 1+0.2*Math.cos(2*aa-1.1)+0.1*Math.cos(3*aa+0.7) : 1, r=Rm*t*pf(a,t), r2=Rm*t2*pf(a2,t2), w=b*(0.22+0.3*V.E(t)), pc=V.pcs[Math.floor(clamp(t,0,0.9999)*V.nb)];
+          ctx.fillStyle=_fgCss(P.c(A.pcCol(pc,60),0.88),0.97); ctx.beginPath(); ctx.moveTo(V.ex+Math.cos(a)*(r-w),V.ey+Math.sin(a)*(r-w)); ctx.lineTo(V.ex+Math.cos(a)*(r+w),V.ey+Math.sin(a)*(r+w)); ctx.lineTo(V.ex+Math.cos(a2)*(r2+w),V.ey+Math.sin(a2)*(r2+w)); ctx.lineTo(V.ex+Math.cos(a2)*(r2-w),V.ey+Math.sin(a2)*(r2-w)); ctx.closePath(); ctx.fill(); } });
+      return true; }
     /* K14 Mondrian: nine grids */
     case 'M1': return mg({nv:4,nh:5,lw:0.018,pinch:0.45,fill:0.2});
     case 'M2': return mg({nv:9,nh:12,lw:0.013,boogie:1,pinch:0.5,fill:0.15});
