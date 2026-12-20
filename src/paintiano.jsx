@@ -26773,10 +26773,10 @@ function _fg9Pod(pod, A, CW, CH, D, R, items, under, size, v7, pk){
       const ce=o.cen ? [CW*o.cen[0],CH*o.cen[1]] : [V.ex,V.ey], Rm=Math.hypot(Math.max(ce[0],CW-ce[0]),Math.max(ce[1],CH-ce[1]))*1.08, th=o.dir==='d' ? (pq==='lichtenstein' ? 0.785 : 0.5) : 0;
       const pt=(u,v)=>{ const w=(o.amp||0.05)*W(u,v); if(o.dir==='r'){ const a=u*6.2832, r=Rm*v*(pq==='lichtenstein' ? 0.86/Math.cos(((a+0.5)%1.0472+1.0472)%1.0472-0.5236) : 1+w*1.6); return [ce[0]+Math.cos(a)*r,ce[1]+Math.sin(a)*r]; } if(o.dir==='v') return [CW*(v+w),CH*(u*1.1-0.05)]; const x=(u*1.6-0.3)*CW-cx, y=(v*1.5-0.25+w)*CH-cy; return o.dir==='d' ? [cx+x*Math.cos(th)-y*Math.sin(th),cy+x*Math.sin(th)+y*Math.cos(th)] : [CW*(u*1.1-0.05),CH*(v+w)]; };
       ctx.fillStyle=_fgCss(gold); ctx.fillRect(0,0,CW,CH);
-      for(let b=0;b<n;b++){ const v0=cs[b], v1=cs[b+1], vm=(v0+v1)/2, pc=V.pcs[Math.floor((b+0.5)/n*V.nb)], tone=P.c(A.pcCol(pc,60),0.85), quiet=V.E((b+0.5)/n)<0.38, kind=quiet ? 5 : (b*(o.step||2)+(o.k0||0))%5, base=kind===5 ? _fgMix(gold,b&1 ? cream : dk,0.08) : kind===0 ? dk : kind===1 ? gold : kind===2 ? _fgMix(tone,dk,0.35) : kind===3 ? cream : _fgMix(gold,cream,0.35), N=90;
+      for(let b=0;b<n;b++){ const v0=cs[b], v1=cs[b+1], vm=(v0+v1)/2, pc=V.pcs[Math.floor((b+0.5)/n*V.nb)], tone=P.c(A.pcCol(pc,60),0.85), quiet=V.E((b+0.5)/n)<(o.q||0.38), kind=quiet ? 5 : (b*(o.step||2)+(o.k0||0))%5, base=kind===5 ? _fgMix(gold,cream,0.1) : kind===0 ? dk : kind===1 ? gold : kind===2 ? _fgMix(tone,dk,0.35) : kind===3 ? cream : _fgMix(gold,cream,0.35), N=90;
         ctx.fillStyle=_fgCss(base); ctx.beginPath(); for(let i=0;i<=N;i++){ const q=pt(i/N,v0); i ? ctx.lineTo(q[0],q[1]) : ctx.moveTo(q[0],q[1]); } for(let i=N;i>=0;i--){ const q=pt(i/N,v1); ctx.lineTo(q[0],q[1]); } ctx.closePath(); ctx.fill();
         const a0=pt(0.5,v0), a1=pt(0.5,v1), h=Math.hypot(a1[0]-a0[0],a1[1]-a0[1]), len=o.dir==='r' ? 6.2832*Rm*vm : Math.hypot(CW,CH)*1.3, m=Math.max(3,Math.round(len/Math.max(h*0.8,D*0.02))), sz=h*0.34;
-        for(let k=0;k<m && kind<5;k++){ const u=(k+0.5)/m, c=pt(u,vm), alt=k&1; if(c[0]<-sz || c[0]>CW+sz || c[1]<-sz || c[1]>CH+sz) continue;
+        for(let k=0;k<m && kind<5;k++){ const u=(k+0.5)/m, c=pt(u,vm), alt=k&1; if(o.rest && V.inside(c[0],c[1])<0.12 && V.E(clamp(c[0]/CW,0,0.999))<o.rest) continue; if(c[0]<-sz || c[0]>CW+sz || c[1]<-sz || c[1]>CH+sz) continue;
           if(kind===0){ ctx.fillStyle=_fgCss(alt ? cream : _fgMix(tone,cream,0.3)); ctx.fillRect(c[0]-sz*0.5,c[1]-sz*(alt ? 1 : 0.6),sz,sz*(alt ? 2 : 1.2)); }
           else if(kind===1){ ctx.strokeStyle=_fgCss(alt ? dk : _fgMix(tone,dk,0.4),0.95); ctx.lineWidth=sz*0.16; ctx.beginPath(); for(let q=0;q<=40;q++){ const a=q/40*6.2832*2.2+(alt ? 3.14 : 0), r=sz*1.05*q/40; q ? ctx.lineTo(c[0]+Math.cos(a)*r,c[1]+Math.sin(a)*r) : ctx.moveTo(c[0],c[1]); } ctx.stroke(); }
           else if(kind===2){ [[1,gold],[0.68,dk],[0.36,alt ? cream : tone]].forEach(q=>{ ctx.fillStyle=_fgCss(q[1]); ctx.beginPath(); ctx.arc(c[0],c[1],sz*q[0],0,6.2832); ctx.fill(); }); }
@@ -27432,15 +27432,15 @@ function _fg9Pod(pod, A, CW, CH, D, R, items, under, size, v7, pk){
     case 'T4': return mc({band:1,paper:1,fr:4,amp:0.1});
     case 'T5': return mc({diag:1,fr:4.5,amp:0.14,three:1});
     /* K17 Klimt: nine runs of the ornament bands */
-    case 'O1': return kb({n:7,dir:'h',fr:1.2,amp:0.05,k0:0,step:2});
+    case 'O1': return kb({n:7,dir:'h',fr:1.2,amp:0.05,k0:0,step:2,q:0.62,rest:0.5});
     case 'O2': return kb({n:9,dir:'r',fr:0.5,amp:0.06,k0:1,step:3});
-    case 'O3': return kb({n:14,dir:'v',fr:2.2,amp:0.035,k0:4,step:1});
+    case 'O3': return kb({n:14,dir:'v',fr:2.2,amp:0.035,k0:4,step:1,q:0.66});
     case 'O4': return kb({n:5,dir:'d',fr:1.0,amp:0.08,k0:2,step:2});
     case 'O5': return kb({n:9,dir:'r',cen:[0.5,1.06],fr:1.2,amp:0.05,k0:1,step:2,ph:1.5});
     case 'O6': return kb({n:6,dir:'r',fr:1.5,amp:0.1,k0:3,step:1,ph:0.7});
     case 'O7': return kb({n:8,dir:'r',cen:[1.02,-0.02],fr:0.9,amp:0.07,k0:2,step:3});
     case 'O8': return kb({n:8,dir:'d',fr:1.8,amp:0.05,k0:0,step:3,ph:2.2});
-    case 'O9': return kb({n:12,dir:'h',fr:0.7,amp:0.11,k0:3,step:2,ph:0.9});
+    case 'O9': return kb({n:5,dir:'h',fr:0.7,amp:0.13,k0:3,step:2,ph:0.9,q:0.5,rest:0.62});
     /* K14 Vasarely: nine laws of the lattice */
     case 'W1': return gd({nx:11,kind:'dot',cell:1,col:'two',sz:()=>0.3,mag:0.9});
     case 'W2': return gd({nx:13,kind:'sq',cell:1,col:'time',sz:(i,j,e)=>0.18+0.2*e,mag:0.5,rot:0.785});
