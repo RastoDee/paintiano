@@ -4616,8 +4616,9 @@ function _pcListen(ctx,CW,CH,chords,lim,gc,ss,mode){
   const H=_hear(chords,A); const {pace,loud,regular,leaps,poly,energy,major,tens}=H; const reg=A.ch?A.ch.register:0.5, dens=A.ch?A.ch.density:0.3, dyn=A.ch?A.ch.dynRange:0.3;
   let c=A.phrases[0]||{t:0.5,vmax:0.7,a:0,b:A.cn,pc:A.tonic}; for(const q of A.phrases) if(q.vmax>c.vmax) c=q;
   const r=_pcR(97950,ss); r(); const list=[]; let id=0; const g=(pts)=>_pgN(pts,CW,CH); const P=_PC_PAL;
-  const period = tens>0.4 ? 'guernica' : (!major && pace<0.5) ? 'blue' : (major && pace<0.4) ? 'rose' : (regular>0.7 && dens>0.3 && !(major && pace>0.6)) ? 'analytic' : (major && pace>0.55) ? 'synthetic' : 'analytic';
-  const setting = (tens>0.4 || (!major && loud>0.6 && pace>0.5)) ? 'arena' : (major && pace>0.6 && reg>0.55) ? 'beach' : (!major && pace<0.5) ? 'night' : (major && pace<0.4) ? 'ground' : 'room';
+  const O=_S9_Q;   // a Synthesis of Picasso with himself tells it what to paint (see _fs9Self)
+  const period = (O&&O.period) ? O.period : tens>0.4 ? 'guernica' : (!major && pace<0.5) ? 'blue' : (major && pace<0.4) ? 'rose' : (regular>0.7 && dens>0.3 && !(major && pace>0.6)) ? 'analytic' : (major && pace>0.55) ? 'synthetic' : 'analytic';
+  const setting = (O&&O.setting) ? O.setting : (tens>0.4 || (!major && loud>0.6 && pace>0.5)) ? 'arena' : (major && pace>0.6 && reg>0.55) ? 'beach' : (!major && pace<0.5) ? 'night' : (major && pace<0.4) ? 'ground' : 'room';
   const PAL = {
     blue:      {ground:[22,38,74], bases:[[40,70,120],[70,100,150],[120,150,190],[28,48,90],[160,180,205]], ink:[8,14,30], k:0.78, skin:[150,170,200]},
     rose:      {ground:[214,170,150], bases:[[228,170,150],[200,120,110],[240,205,180],[170,120,120],[236,222,200]], ink:[60,38,40], k:0.7, skin:[236,206,176]},
@@ -4630,8 +4631,8 @@ function _pcListen(ctx,CW,CH,chords,lim,gc,ss,mode){
   const skin=(t)=>_pcFlat(S.col(t).rgb,PAL.skin,0.7,isBW);
   const lw=Math.max(1.2,D*(0.004+0.004*loud)); const F=(t,pts,col,o)=>list.push(_pgF(id++,t,pts,col,Object.assign({lw,inkCol:PAL.ink,ink:0.9,hatch:tens>0.25?0.25:0,hang:0.8},o||{})));
   const grain = regular>0.6 ? 1.5708 : 0.9+(r()-.5)*0.8;
-  const pose = pace<0.35 ? 'reclining' : pace<0.62 ? 'seated' : 'standing';
-  const nFig = (pace<0.3 && poly<1.6) ? 0 : pose==='reclining' ? 1 : Math.max(1,Math.min(3,Math.round(poly)));   // one lies alone
+  const pose = (O&&O.pose) ? O.pose : pace<0.35 ? 'reclining' : pace<0.62 ? 'seated' : 'standing';
+  const nFig = (O&&O.nFig!=null) ? O.nFig : (pace<0.3 && poly<1.6) ? 0 : pose==='reclining' ? 1 : Math.max(1,Math.min(3,Math.round(poly)));   // one lies alone
   try{ globalThis.__PC_LISTEN={period,setting,pose,nFig,pace,loud,regular,leaps,poly,energy,reg,tens,major,dyn,dens}; }catch(_){}
   // ── the setting
   ctx.fillStyle=_pcCss(isBW?[200,198,194]:PAL.ground); ctx.fillRect(0,0,CW,CH);
@@ -4651,7 +4652,7 @@ function _pcListen(ctx,CW,CH,chords,lim,gc,ss,mode){
   F(0.01,[[0,floorY],[CW,floorY],[CW,CH],[0,CH]],_pcMix(flat(0.03,2),setting==='beach'?(isBW?[220,218,210]:[232,212,160]):PAL.ground,setting==='beach'?0.7:0.35),{hatch:0.3,hang:0.1,ink:0.7});
   if(setting==='beach'){ F(0.02,[[0,floorY-CH*0.08],[CW,floorY-CH*0.1],[CW,floorY],[0,floorY]],_pcMix(flat(0.05,5),isBW?[160,160,160]:[60,110,170],0.6),{hatch:0.2,hang:0.05,ink:0.6}); }   // the sea
   // ── the things: on the table (room, night, arena) or the sand (beach); none on the bare ground
-  const things=[]; if(leaps>0.45) things.push('guitar'); if(regular>0.6) things.push('bottle'); if(dens>0.35 && pace>0.55) things.push('newspaper'); if(major) things.push('fruit'); if(loud<0.55) things.push('glass'); if(pace<0.45) things.push('pipe');
+  const things=[]; if(leaps>0.45) things.push('guitar'); if(regular>0.6) things.push('bottle'); if(dens>0.35 && pace>0.55) things.push('newspaper'); if(major) things.push('fruit'); if(loud<0.55) things.push('glass'); if(pace<0.45) things.push('pipe'); if(O&&O.things){ things.length=0; things.push(...O.things); }
   const nTh = setting==='ground' ? 0 : Math.max(nFig?1:2, Math.min(3,4-nFig));
   if(nTh){ for(const k of ['bottle','guitar','fruit','glass','newspaper','pipe']) if(things.length<nTh && !things.includes(k)) things.push(k);
     let ty=floorY+CH*0.04, tb=CH*0.92; if(setting!=='beach'){ F(0.06,[[CW*0.02,tb],[CW*0.14,ty],[CW*0.9,ty-CH*0.02],[CW*1.0,tb]],_pcMix(flat(0.05,3),PAL.ground,0.2),{hatch:0.3,hang:0.15}); F(0.07,[[CW*0.14,ty],[CW*0.9,ty-CH*0.02],[CW*0.88,ty+CH*0.03],[CW*0.16,ty+CH*0.05]],_pcMix(flat(0.08,1),[255,255,255],0.25),{ink:0.8,hatch:0}); } else ty=CH*0.86;
@@ -4660,9 +4661,9 @@ function _pcListen(ctx,CW,CH,chords,lim,gc,ss,mode){
   // ── the figures: one per voice, each a passage of the piece, in the pose the pace calls for
   if(nFig){ const G=_kd2Phrases(A,nFig); const xs = nFig===1 ? [reg>0.5?0.34:0.6] : nFig===2 ? [0.3,0.68] : [0.2,0.5,0.8];
     G.forEach((q,i)=>{ const x0=xs[i]; const t0=q.t0, t1=Math.min(1,q.t0+0.3); const T=(f)=>t0+(t1-t0)*f; const loudQ=q.vmax; const nPh=Math.max(3,A.phrases.filter(p=>p.t>=q.t0&&p.t<q.t1).length);
-      const attr = (A.reg(q.top)>0.65) ? 'bird' : (leaps>0.5 && i===0) ? (poly>2.2?'guitar':'clarinet') : (regular>0.65) ? 'glass' : (setting==='night') ? 'candle' : (major && loudQ<0.6) ? 'flower' : (dens>0.4) ? 'book' : 'mirror';
-      const headKind = leaps>0.5 ? 'double' : (!major ? 'profile' : 'front');
-      _pcFigure(pose,{list,F,flat,skin,PAL,D,CW,CH,x0,floorY,T,q,loudQ,nPh,attr,headKind,hat:loudQ>0.75,grain,r,isBW,tens,c,id:()=>id++,A,P,i}); }); }
+      const attr = (O&&O.attr) ? O.attr[i%O.attr.length] : (A.reg(q.top)>0.65) ? 'bird' : (leaps>0.5 && i===0) ? (poly>2.2?'guitar':'clarinet') : (regular>0.65) ? 'glass' : (setting==='night') ? 'candle' : (major && loudQ<0.6) ? 'flower' : (dens>0.4) ? 'book' : 'mirror';
+      const headKind = (O&&O.head) ? O.head : leaps>0.5 ? 'double' : (!major ? 'profile' : 'front');
+      _pcFigure(pose,{list,F,flat,skin,PAL,D,CW,CH,x0,floorY,T,q,loudQ,nPh,attr,headKind,hat:(O&&O.hat!=null) ? O.hat : loudQ>0.75,grain,r,isBW,tens,c,id:()=>id++,A,P,i}); }); }
   list._objA=!!chords._objFirst; _pc2Draw(ctx,list,reveal,D,ss); _setCurE(0.5);
 }
 // a thing of Picasso's still life, standing at x on `base`, scaled by sc, its planes timed t0..t1 in its passage's colours
@@ -13351,10 +13352,12 @@ function _monListen(ctx,CW,CH,chords,lim,gc,ss,mode){
   const S=_monSetup(chords,gc,mode), D=Math.min(CW,CH), {cn,isBW,energy,density,register,col,avg,pitch}=S;
   const A=_kd2Analyze(chords,gc,mode); const X=_hear(chords,A); const {pace,loud,regular,leaps,poly,major,tens,trend}=X;
   let c=A.phrases[0]||{t:0.5,vmax:0.7,a:0,b:cn}; for(const q of A.phrases) if(q.vmax>c.vmax) c=q;
-  const light = (major && pace<0.45) ? 'sunrise' : (!major && pace<0.45) ? 'snow' : (!major) ? 'dusk' : (regular>0.72 && loud<0.55 && pace<0.6) ? 'fog' : 'noon';
-  const ground = (major && pace<0.4) ? 'pond' : ((loud>0.62 && density>0.45 && pace>0.6) || pace>0.78) ? 'sea' : (regular>0.75 && pace<0.6) ? 'haystacks' : (pace>=0.4 && pace<0.65) ? 'river' : (register>0.58 && major && pace>0.6) ? 'path' : 'poppies';
+  const O=_S9_Q;   // a Synthesis of Monet with himself tells it what to paint
+  const light = (O&&O.light) ? O.light : (major && pace<0.45) ? 'sunrise' : (!major && pace<0.45) ? 'snow' : (!major) ? 'dusk' : (regular>0.72 && loud<0.55 && pace<0.6) ? 'fog' : 'noon';
+  const ground = (O&&O.ground) ? O.ground : (major && pace<0.4) ? 'pond' : ((loud>0.62 && density>0.45 && pace>0.6) || pace>0.78) ? 'sea' : (regular>0.75 && pace<0.6) ? 'haystacks' : (pace>=0.4 && pace<0.65) ? 'river' : (register>0.58 && major && pace>0.6) ? 'path' : 'poppies';
   const el = { poplars: regular>0.65 && ground!=='haystacks' && ground!=='sea', facade: density>0.45 && regular>0.7 && loud>0.6, bridge: poly>=1.8 && pace<0.5 && (ground==='pond' || ground==='river'), boats: pace>0.6 && (ground==='river' || ground==='sea'), figures: ground==='poppies' || ground==='path', magpie: light==='snow' };
-  if(el.facade){ el.poplars=false; el.bridge=false; }
+  if(O&&O.el){ for(const k in el) el[k]=!!O.el[k]; if(!(ground==='pond' || ground==='river')) el.bridge=false; if(!(ground==='river' || ground==='sea')) el.boats=false; if(ground==='sea') el.poplars=false; }
+  else if(el.facade){ el.poplars=false; el.bridge=false; }
   try{ globalThis.__MN_LISTEN={light,ground,el,pace,loud,regular,leaps,poly,major,tens,trend,density,register}; }catch(_){}
   const warm = major ? 1 : -1; const water = ground==='pond' || ground==='river' || ground==='sea';
   const yh = ground==='pond' ? 0.0 : _monClamp(0.5+(0.5-register)*0.2,0.38,0.66);
@@ -13967,10 +13970,11 @@ function _hearPick(score,fallback){ let best=-1, k=fallback; for(const q in scor
 function _wvHear(S){ const Hh=_hear(S.chords,S.A); return Object.assign(Hh,{dens:S.density,reg:S.regAll,dyn:S.dyn}); }
 function _wvListen(ctx,S,W,H,Dm,rnd,ss){
   const X=_wvHear(S); const {pace,loud,regular,leaps,energy,major,tens,trend,reg,dens}=X; const c=S.climax();
-  const storm = tens>0.42 || (!major && pace>0.72 && loud>0.5);
-  const setting = (regular>0.78 && pace>0.6) ? 'gorge' : (regular>0.7 && pace>=0.4 && pace<=0.7) ? 'bridge' : (pace<0.35 && !(!major && pace<0.3)) ? 'lake' : (!major && pace<0.45) ? 'snow' : 'sea';
-  const sky = storm ? 'storm' : (major && pace<0.45) ? 'dawn' : (!major && pace<0.75) ? 'night' : 'day';
-  const water = pace<0.35 ? 'still' : (pace>0.72 || energy>0.8) ? 'wave' : 'swell';
+  const O=_S9_Q;   // a Synthesis of Hokusai with himself tells it what to print
+  const storm = (O&&O.sky) ? O.sky==='storm' : tens>0.42 || (!major && pace>0.72 && loud>0.5);
+  const setting = (O&&O.setting) ? O.setting : (regular>0.78 && pace>0.6) ? 'gorge' : (regular>0.7 && pace>=0.4 && pace<=0.7) ? 'bridge' : (pace<0.35 && !(!major && pace<0.3)) ? 'lake' : (!major && pace<0.45) ? 'snow' : 'sea';
+  const sky = (O&&O.sky) ? O.sky : storm ? 'storm' : (major && pace<0.45) ? 'dawn' : (!major && pace<0.75) ? 'night' : 'day';
+  const water = (O&&O.water) ? O.water : pace<0.35 ? 'still' : (pace>0.72 || energy>0.8) ? 'wave' : 'swell';
   const el = {
     fuji:    trend>0.55 && setting!=='gorge',
     boats:   setting==='sea' || setting==='bridge' || setting==='lake',
@@ -13984,6 +13988,7 @@ function _wvListen(ctx,S,W,H,Dm,rnd,ss){
     lightning: storm,
     plovers: reg>0.5 && pace>0.55 && setting==='sea' && !storm,
   };
+  if(O&&O.el){ for(const k in el) el[k]=!!O.el[k]; if(setting==='gorge') el.fuji=false; if(water==='wave'){ el.carp=false; el.rain=false; } }
   if(el.cranes) el.plovers=false; if(el.flakes) el.rain=false;
   { let life=0; for(const k of ['bough','cranes','carp','plovers']){ if(el[k]){ life++; if(life>2) el[k]=false; } } }   // at most two living things over the ground, or the print is a crowd
   try{ globalThis.__HK_LISTEN={setting,sky,water,el,pace,loud,regular,leaps,energy,reg,tens,trend,major,dens}; }catch(_){}
@@ -17071,7 +17076,7 @@ function _kd2DrawForm(ctx,f,D,rnd){
     default: _kdDrawForm(ctx,f,D,rnd);
   }
 }
-function _kd2Draw(ctx,list,reveal,D,ss){ list.sort((a,b)=>(a.t-b.t)||(a.id-b.id)); const n=Math.ceil(list.length*_kdClamp(reveal,0,1)); for(let i=0;i<n;i++){ const f=list[i]; const rnd=_kdR(f.id*23+61001,ss); rnd(); _kd2DrawForm(ctx,f,D,rnd); } }
+function _kd2Draw(ctx,list,reveal,D,ss){ if(_S9_KD){ for(const f of list) _S9_KD.push(f); return; } list.sort((a,b)=>(a.t-b.t)||(a.id-b.id)); const n=Math.ceil(list.length*_kdClamp(reveal,0,1)); for(let i=0;i<n;i++){ const f=list[i]; const rnd=_kdR(f.id*23+61001,ss); rnd(); _kd2DrawForm(ctx,f,D,rnd); } }
 // sample ~nF events evenly through the piece, keeping every accent (forte or after a rest)
 function _kd2Events(A,nF){ const out=[]; const step=A.cn/Math.max(1,nF); let next=0; let accLeft=Math.round(nF*0.16); for(let i=0;i<A.cn;i++){ const e=A.ev[i]; if(!e) continue; const acc=e.v>=A.vHi||(A.gapHi>0&&e.gap>A.gapHi); if(i>=next||(acc&&accLeft>0)){ out.push(Object.assign({acc},e)); if(i>=next) next+=step; else accLeft--; } } return out; }
 // merge consecutive phrases down to about `target` of them (long pieces)
@@ -26195,8 +26200,71 @@ function _fs9Mat(ctx,CW,CH,chords,lim,gc,ss,mode,a,b,noGround){
       else cut(t,kd,x,y,sz,rot,73800+k*7+ss,fx,Math.floor((p+q)/2)); } }
   O.run(reveal); _setCurE(0.5); return true;
 }
+let _S9_Q=null, _S9_KD=null;   // orders for a painter's composing picture / the catcher of Kandinsky's forms (only while a Synthesis of a painter with himself is painted)
+// what each variant brings: f = what is in the picture (figures, things, elements), w = the world it stands in (period and setting, sky and water, light)
+const _S9_PRE={
+  picasso:[{f:{},w:{}},
+    {f:{pose:'standing',nFig:1,attr:['bird'],head:'profile',hat:false,things:['glass','fruit']}, w:{period:'guernica',setting:'night'}},
+    {f:{pose:'seated',nFig:1,attr:['guitar'],head:'profile',hat:false,things:['pipe','glass']}, w:{period:'blue',setting:'night'}},
+    {f:{pose:'standing',nFig:1,attr:['mirror'],head:'front',hat:true,things:['fruit','glass']}, w:{period:'rose',setting:'ground'}},
+    {f:{pose:'seated',nFig:1,attr:['clarinet'],head:'double',hat:false,things:['bottle','pipe','newspaper']}, w:{period:'analytic',setting:'room'}},
+    {f:{nFig:0,things:['bottle','glass','newspaper']}, w:{period:'synthetic',setting:'room'}},
+    {f:{pose:'seated',nFig:3,attr:['clarinet','guitar','book'],head:'front',hat:true,things:['bottle']}, w:{period:'synthetic',setting:'room'}},
+    {f:{nFig:0,things:['guitar','fruit','bottle']}, w:{period:'synthetic',setting:'beach'}},
+    {f:{nFig:0,things:['guitar','newspaper','glass']}, w:{period:'analytic',setting:'room'}},
+    {f:{pose:'seated',nFig:2,attr:['glass','book'],head:'profile',hat:false,things:['pipe','bottle']}, w:{period:'rose',setting:'room'}}],
+  hokusai:[{f:{},w:{}},
+    {f:{el:{fuji:1,boats:1}}, w:{setting:'sea',sky:'day',water:'wave'}},
+    {f:{el:{fuji:1,pines:1}}, w:{setting:'lake',sky:'dawn',water:'still'}},
+    {f:{el:{fuji:1,lightning:1}}, w:{setting:'sea',sky:'storm',water:'swell'}},
+    {f:{el:{walkers:1}}, w:{setting:'gorge',sky:'day',water:'still'}},
+    {f:{el:{fuji:1,cranes:1}}, w:{setting:'lake',sky:'day',water:'still'}},
+    {f:{el:{carp:1}}, w:{setting:'sea',sky:'night',water:'swell'}},
+    {f:{el:{bough:1,plovers:1}}, w:{setting:'lake',sky:'dawn',water:'still'}},
+    {f:{el:{fuji:1,walkers:1,boats:1}}, w:{setting:'bridge',sky:'day',water:'swell'}},
+    {f:{el:{fuji:1,pines:1,flakes:1}}, w:{setting:'snow',sky:'night',water:'still'}}],
+  monet:[{f:{},w:{}},
+    {f:{ground:'pond',el:{}}, w:{light:'noon'}},
+    {f:{ground:'sea',el:{boats:1}}, w:{light:'sunrise'}},
+    {f:{ground:'river',el:{facade:1}}, w:{light:'fog'}},
+    {f:{ground:'haystacks',el:{}}, w:{light:'dusk'}},
+    {f:{ground:'river',el:{poplars:1}}, w:{light:'noon'}},
+    {f:{ground:'pond',el:{bridge:1}}, w:{light:'noon'}},
+    {f:{ground:'poppies',el:{figures:1}}, w:{light:'noon'}},
+    {f:{ground:'sea',el:{facade:1,boats:1}}, w:{light:'dusk'}},
+    {f:{ground:'path',el:{figures:1}}, w:{light:'sunrise'}}]
+};
+// Picasso, Hokusai, Monet with themselves: each has a picture that composes itself from everything that is his (the listening one). Here the two variants give the orders instead of
+// the song alone: the first says what is in the picture, the second in what world it stands; the song still places, sizes, colours and times every part, as it does in that picture.
+function _fs9Told(ctx,k,CW,CH,chords,lim,gc,ss,mode,a,b,noGround){
+  const P=_S9_PRE[k], A=P[a], B=P[b], Q=Object.assign({}, A.f, B.w);
+  if(k==='monet'){ Q.el=Object.assign({}, B.f.el||{}, A.f.el||{}); if(!A.f.ground && B.f.ground){ Q.ground=B.f.ground; } }   // Monet: the second also brings what stands in its own picture (the bridge, the poplars, the facade), where the ground can carry it
+  if(k==='hokusai' && A.f.el && B.f.el && Object.keys(A.f.el).length<2){ Q.el=Object.assign({}, A.f.el); for(const e of Object.keys(B.f.el)){ if(Object.keys(Q.el).length<3) Q.el[e]=1; } }
+  if(k==='picasso' && Q.setting==='ground' && Q.nFig===0) Q.setting='room';
+  const q0=_S9_Q; _S9_Q=Q;
+  try{ if(k==='picasso'){ const sS=_artistSeed, sE=_curE, sN=_noBg; ctx.save(); try{ _setArtistSeed(ss); _setCurE(0.5); _noBg=!!noGround; _resetCtxState(ctx); _pcListen(ctx,CW,CH,chords,lim|0,gc,ss,mode); } finally { _setArtistSeed(sS); _setCurE(sE); _noBg=sN; ctx.restore(); _resetCtxState(ctx); } }
+    else _fu6Own(ctx,k,CW,CH,chords,lim,gc,ss,mode,0,!!noGround); } finally { _S9_Q=q0; }
+  return true;
+}
+// Kandinsky with himself: the forms of both variants on one ground. The second variant gives the ground and its great forms (its construction), the first all it has; a form that
+// would vanish into the ground takes the other ink. A variant that is not built of forms (the Cosmic scatter, Murnau, the Dominant Curve) is the ground as a whole.
+function _fs9Kan(ctx,CW,CH,chords,lim,gc,ss,mode,a,b,noGround){
+  const cat=(ph,g)=>{ const L=[], k0=_S9_KD; _S9_KD=L; try{ _fu6Own(g,'kandinsky',CW,CH,chords,lim,gc,ss,mode,ph,true); } finally { _S9_KD=k0; } return L; };
+  const LA=cat(a,_S9_NUL), LB0=cat(b,_S9_NUL); if(!LA.length && !LB0.length) return false;
+  const size=(f)=>f.kind==='circle' ? (f.r||0)*(f.halo ? 1.6 : 1) : f.kind==='rect' ? Math.sqrt(Math.abs((f.w||0)*(f.h||0)))/2 : f.kind==='stroke' ? (f.pts ? f.pts.reduce((u,p,i)=>i ? u+Math.hypot(p.x-f.pts[i-1].x,p.y-f.pts[i-1].y) : 0,0)/3 : 0) : (f.len||0)/2;
+  const great=(L,share)=>{ const z=L.map(size).sort((p,q)=>q-p), cut=z[Math.min(z.length-1,Math.floor(z.length*share))]||0; return L.filter(f=>size(f)>=cut); };
+  let fig;
+  if(!LB0.length){ _fu6Own(ctx,'kandinsky',CW,CH,chords,lim,gc,ss,mode,b,!!noGround); fig=great(LA,0.45); }   // the second is not built of forms: it is the ground, whole
+  else if(!LA.length){ _fu6Own(ctx,'kandinsky',CW,CH,chords,lim,gc,ss,mode,a,!!noGround); fig=great(LB0,0.45); }
+  else { if(!noGround){ const k0=_S9_KD; _S9_KD=[]; try{ _fu6Own(ctx,'kandinsky',CW,CH,chords,lim,gc,ss,mode,b,false); } finally { _S9_KD=k0; } }   // the ground of the second, its forms held back
+    fig=great(LB0,0.34).concat(LA); }
+  const Lm=noGround ? 128 : _fs9Lum(ctx), dark=Lm<92, lite=Lm>150, fix=(c)=>{ if(!Array.isArray(c) || typeof c[0]!=='number') return c; const mx=Math.max(c[0],c[1],c[2]), mn=Math.min(c[0],c[1],c[2]); if(dark && mx<64) return [240,234,220]; if(lite && mn>214) return [28,24,30]; return c; };
+  const out=fig.map((f,i)=>{ const g=Object.assign({}, f); g.id=i; for(const key of ['col','col2','ring']) if(g[key]) g[key]=fix(g[key]); return g; });
+  const cn=chords.length; _kd2Draw(ctx,out,Math.max(0,Math.min(1,Math.max(1,Math.min(cn,lim))/cn)),Math.min(CW,CH),ss); _setCurE(0.5); return true;
+}
 function _fs9Self(ctx, CW, CH, chords, lim, gc, ss, mode, F, noGround){
   const k=F.keys[0];
+  if(_S9_PRE[k] || k==='kandinsky'){ const a=((F.phs[0]|0)%10+10)%10, b=(((F.phs[1]===undefined ? a : F.phs[1])|0)%10+10)%10; if(a===b){ _fu6Own(ctx,k,CW,CH,chords,lim,gc,ss,mode,a,!!noGround); return true; } if(k==='kandinsky' && (a===1 || b===1)) return false;   /* the Cosmic scatter is a transcription of the notes, the owner keeps it out of the fusions with himself: the earlier scene paints */ return k==='kandinsky' ? _fs9Kan(ctx,CW,CH,chords,lim,gc,ss,mode,a,b,noGround) : _fs9Told(ctx,k,CW,CH,chords,lim,gc,ss,mode,a,b,noGround); }
   if(k==='mondrian' || k==='matisse'){ const a=((F.phs[0]|0)%10+10)%10, b=(((F.phs[1]===undefined ? a : F.phs[1])|0)%10+10)%10; if(a===b){ _fu6Own(ctx,k,CW,CH,chords,lim,gc,ss,mode,a,!!noGround); return true; } return (k==='mondrian' ? _fs9Mond : _fs9Mat)(ctx,CW,CH,chords,lim,gc,ss,mode,a,b,noGround); }
   const T=_S9_SF[k]; if(!T) return false;
   const a=((F.phs[0]|0)%10+10)%10, b=(((F.phs[1]===undefined ? a : F.phs[1])|0)%10+10)%10, ka=T.v[a], kb=T.v[b];
@@ -26236,7 +26304,7 @@ function _fs9Own(ctx, CW, CH, chords, lim, gc, ss, mode, F, noGround){
 }
 function _fuSynth5(ctx, CW, CH, chords, lim, gc, ss, mode, F0, noGround){
   if(!chords || !chords.length) return;
-  if((F0.rv|0)>=9 && F0.keys.length>1 && F0.keys.every(k=>k===F0.keys[0]) && globalThis.__S9ALT!=='k18'){ if(globalThis.__S9ALT==='own'){ _fs9Own(ctx,CW,CH,chords,lim,gc,ss,mode,F0,noGround); return; } if((_S9_SF[F0.keys[0]] || F0.keys[0]==='mondrian' || F0.keys[0]==='matisse') && _fs9Self(ctx,CW,CH,chords,lim,gc,ss,mode,F0,noGround)) return; }
+  if((F0.rv|0)>=9 && F0.keys.length>1 && F0.keys.every(k=>k===F0.keys[0]) && globalThis.__S9ALT!=='k18'){ if(globalThis.__S9ALT==='own'){ _fs9Own(ctx,CW,CH,chords,lim,gc,ss,mode,F0,noGround); return; } if((_S9_SF[F0.keys[0]] || _S9_PRE[F0.keys[0]] || F0.keys[0]==='mondrian' || F0.keys[0]==='matisse' || F0.keys[0]==='kandinsky') && _fs9Self(ctx,CW,CH,chords,lim,gc,ss,mode,F0,noGround)) return; }
   if((F0.rv|0)>=9 && F0.keys.length===2 && globalThis.__S9ALT!=='k18' && (_S9_GST.has(F0.keys[0]) || (globalThis.__S9ALT==='gst' && F0.keys[0]!=='pollock')) && _S9_GSTM[F0.keys[1]] && F0.keys[0]!==F0.keys[1] && (F0.phs[0]|0)>0 && !(F0.keys[0]==='hokusai' && F0.keys[1]==='lichtenstein')){ _fs9Guest(ctx,CW,CH,chords,lim,gc,ss,mode,F0,noGround); return; }
   const F = _fu0Fuse(F0.keys, F0.phs, F0.rv); if(!F) return;
   const tr=(ctx.getTransform ? ctx.getTransform() : null), sx=Math.min(3,Math.max(1,tr ? Math.hypot(tr.a,tr.b) : 1)), sy=Math.min(3,Math.max(1,tr ? Math.hypot(tr.c,tr.d) : 1));
