@@ -23673,7 +23673,9 @@ function _fg9Pod(pod, A, CW, CH, D, R, items, under, size, v7, pk){
     const soft=clamp(1.2-(Hr.pace==null ? 0.5 : Hr.pace),0.4,1), tot=bins.reduce((a,q)=>a+q.w,0)||1; items.length=0;
     under.push((ctx,P)=>{ const r=_fgRng(4420); rs.forEach((q,b)=>{ const B=bins[b], wgt=clamp(B.w/tot*n,0.4,1.5); let c=_fgMix(P.c(A.pcCol(B.pc,60),0.55+0.35*r()),P.ground,0.1);
         if(kind==='f4' || kind==='fv' || kind==='fv2') c=_fgMix(c,P.ink,0.32+0.05*b); if(kind==='fw' && b===1) c=_fgMix(P.light,c,0.2);
-        rkField(ctx,P,c,CW*q[0],CH*q[1],CW*q[2],CH*q[3],soft,kind==='fo' ? wgt*0.8 : wgt,r,b);
+        if(kind==='P3a'){ c=b ? _fgMix(_fgMix(A.pcCol((B.pc+5)%12,60),P.c(A.pcCol((B.pc+5)%12,60),0.8),0.5),[22,18,24],0.55) : _fgMix(_fgMix(A.pcCol(B.pc,60),P.c(A.pcCol(B.pc,60),0.9),0.55),[255,244,220],0.18); if(b) rkSh(ctx,[255,236,200],0.5,D*0.05,x=>x.rect(CW*0.1,CH*0.635,CW*0.8,CH*0.035)); }
+        if(kind==='P3b') c=b ? _fgMix(_fgMix(A.pcCol((bins[0].pc+7)%12,60),P.c(A.pcCol((bins[0].pc+7)%12,60),0.9),0.5),[22,18,24],0.2) : _fgMix(_fgMix(A.pcCol(bins[0].pc,60),P.c(A.pcCol(bins[0].pc,60),0.9),0.6),P.ground,0.1);
+        rkField(ctx,P,c,CW*q[0],CH*q[1],CW*q[2],CH*q[3],soft,kind==='fo' ? wgt*0.8 : kind==='P3b' ? 0.62 : kind==='P3a' ? 1.3 : wgt,r,b);
         if(kind==='fv' || kind==='fv2'){ const t=Math.min(q[2]*CW,q[3]*CH)*0.2; rkSh(ctx,_fgMix(P.ground,c,0.3),0.92,t*0.5,x=>x.rect(CW*q[0]+t,CH*q[1]+t*1.3,CW*q[2]-2*t,CH*q[3]-2.6*t)); } }); });
     return true; };
   switch(pod){
@@ -24153,6 +24155,27 @@ function _fg9Pod(pod, A, CW, CH, D, R, items, under, size, v7, pk){
     case 'yz': { const srt=S(); srt.forEach((it,j)=>{ const t=(j+0.5)/srt.length, sd=j%2 ? 1 : -1; it.x=clamp(CW*(0.1+0.8*t)+sd*CW*0.13,CW*0.05,CW*0.95); it.y=CH*(0.06+0.88*t); it.s=D*(j%3===0 ? 0.11 : 0.055); it.rot=sd*0.35; }); return true; }
     case 'yh': { const srt=S(), n=srt.length, hp=(t)=>{ const a=t*6.2832, x=16*Math.pow(Math.sin(a),3), y=13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a); return [cx+x/17*CW*0.4, CH*0.46-y/17*CH*0.33]; };
       srt.forEach((it,j)=>{ const t=(j+0.5)/n, p=hp(t), q=hp(t+0.01); it.x=clamp(p[0],CW*0.05,CW*0.95); it.y=clamp(p[1],CH*0.04,CH*0.96); it.s=Math.min(D*0.085, Math.hypot(CW,CH)*1.7/n*0.6); it.rot=Math.atan2(q[1]-p[1],q[0]-p[0]); }); return true; }
+    // K07 pilots (the critic's K06: three pictures to carry past 9.2 before anything is spread) — reached only through the workshop hook, no variant points at them yet
+    // P1a Miró: the black sweep closes into a loop, the emptiness inside it is the subject, one small form alone in it · P1b Miró: a heavy sweep and a hair line cross, four regions of four densities
+    case 'P1a': { const m=items.filter(i=>i.main).sort((a,b)=>(b.rk-a.rk)||(a.k-b.k)), c=[CW*0.54,CH*0.44], lp=(t)=>{ const a=t*6.2832*1.12-2.2, rr=D*(0.36+0.07*Math.sin(a*2+0.6))*(1-0.1*t); return [c[0]+Math.cos(a)*rr*0.92, c[1]+Math.sin(a)*rr*1.22]; };
+      under.push((ctx,P)=>{ ctx.strokeStyle=_fgCss(P.ink,0.92); ctx.lineCap='round'; for(let k=0;k<90;k++){ const a=lp(k/90), b=lp((k+1)/90); ctx.lineWidth=D*(0.004+0.03*Math.pow(Math.sin(Math.PI*Math.min(1,k/80)),1.5)); ctx.beginPath(); ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]); ctx.stroke(); } });
+      const out=S().filter(i=>i!==m[0] && i!==m[1] && i!==m[2]); out.forEach((it,j)=>{ const t=0.05+0.9*(j+0.5)/out.length, p=lp(t), dx=p[0]-c[0], dy=p[1]-c[1], L=Math.hypot(dx,dy)||1, o=D*(0.05+0.035*(j%3)); it.x=clamp(p[0]+dx/L*o,CW*0.03,CW*0.97); it.y=clamp(p[1]+dy/L*o,CH*0.03,CH*0.97); it.s=size(it,0.032); });
+      if(m[0]){ m[0].x=CW*0.17; m[0].y=CH*0.88; m[0].s=D*0.17; m[0].rot=0.3; } if(m[1]){ m[1].x=CW*0.84; m[1].y=CH*0.1; m[1].s=D*0.1; } if(m[2]){ m[2].x=c[0]-D*0.05; m[2].y=c[1]+D*0.08; m[2].s=D*0.045; } return true; }
+    case 'P1b': { const m=items.filter(i=>i.main).sort((a,b)=>(b.rk-a.rk)||(a.k-b.k)), s1=(t)=>[CW*(0.95-0.9*t), CH*(0.06+0.5*t+0.34*t*t)], s2=(t)=>[CW*(0.12+0.5*t+0.3*t*t), CH*(0.02+0.96*t)];
+      under.push((ctx,P)=>{ ctx.lineCap='round'; ctx.strokeStyle=_fgCss(P.ink,0.92); for(let k=0;k<60;k++){ const a=s1(k/60), b=s1((k+1)/60); ctx.lineWidth=D*(0.006+0.034*Math.pow(Math.sin(Math.PI*k/60),2)); ctx.beginPath(); ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]); ctx.stroke(); } ink(ctx,P,0.85,0.0022); ctx.beginPath(); for(let k=0;k<=60;k++){ const a=s2(k/60); k ? ctx.lineTo(a[0],a[1]) : ctx.moveTo(a[0],a[1]); } ctx.stroke(); });
+      const rest=S().filter(i=>i!==m[0] && i!==m[1]); rest.forEach((it,j)=>{ const q=(j*0.618)%1, w=(j*0.382)%1; if(j%4){ it.x=CW*(0.06+0.3*q); it.y=CH*(0.06+0.26*w); it.s=D*0.014; } else { it.x=CW*(0.62+0.32*q); it.y=CH*(0.72+0.22*w); it.s=size(it,0.04); } });
+      if(m[0]){ m[0].x=CW*0.27; m[0].y=CH*0.7; m[0].s=D*0.2; m[0].rot=-0.2; } if(m[1]){ m[1].x=CW*0.8; m[1].y=CH*0.5; m[1].s=D*0.06; } return true; }
+    // P2a Riley: rings off the middle, every form lying along its ring, and one sector slipped half a ring — the single break in the phase · P2b Riley: one field of parallel currents, a swell in one place and a still band left open
+    case 'P2a': case 'P2b': { const nb=24, env=new Array(nb).fill(0), pcs=new Array(nb).fill(A.tonic), best=new Array(nb).fill(-1); items.filter(i=>i.main).forEach(it=>{ const b=Math.min(nb-1,Math.floor(clamp(it.u,0,0.9999)*nb)); env[b]+=0.3+it.rk; if(it.rk>best[b]){ best[b]=it.rk; pcs[b]=it.pc; } });
+      for(let pass=0;pass<3;pass++){ const e0=env.slice(); for(let i=0;i<nb;i++) env[i]=(e0[Math.max(0,i-1)]+2*e0[i]+e0[Math.min(nb-1,i+1)])/4; }
+      const mx=Math.max(...env,0.001), E=(t)=>{ const f=clamp(t,0,0.9999)*(nb-1), i=Math.floor(f), q=f-i; return (env[i]*(1-q)+env[Math.min(nb-1,i+1)]*q)/mx; }, quiet=env.indexOf(Math.min(...env))/nb, vert=pod==='P2b'; items.length=0;   /* her picture is the lines themselves: no form is set on them. Each line is the piece from start to end — it swings where the piece is loud, lies still where it rests; the colour of a stretch is the tone that leads there */
+      under.push((ctx,P)=>{ const nl=vert ? 30 : 46, L=vert ? CH : CW, Wd=vert ? CW : CH, gap=Wd/nl; ctx.lineCap='butt';
+        for(let l=-2;l<nl+2;l++){ const v0=(l+0.5)*gap, c1=_fgMix(P.c(A.pcCol(pcs[(l*5+nb*4)%nb],60),0.85),P.ground,0.08), dark=l%2===0;
+          for(let k=0;k<160;k++){ const t0=k/160, t1=(k+1)/160, f=(t)=>{ const e=E(t), near=Math.exp(-Math.pow((v0/Wd-0.45)/0.42,2)), brk=t>quiet ? Math.PI : 0, fr=vert ? 5+16*t*t : 9; return v0+Math.sin(t*fr*(vert ? 1 : 1+0.5*e)+l*0.33+brk)*gap*(0.25+2.6*e*near); };
+            const a=f(t0), b=f(t1), wd=gap*(0.34+0.3*Math.abs(Math.sin((t0*7+l*0.21)))); ctx.strokeStyle=_fgCss(dark ? _fgMix(P.ink,c1,0.25) : c1,0.95); ctx.lineWidth=Math.max(1,wd); ctx.beginPath(); if(vert){ ctx.moveTo(a,t0*L-1); ctx.lineTo(b,t1*L+1); } else { ctx.moveTo(t0*L-1,a); ctx.lineTo(t1*L+1,b); } ctx.stroke(); } } });
+      return true; }
+    case 'P3a': return rkF([[0.07,0.05,0.86,0.57],[0.11,0.69,0.78,0.25]],'P3a');   /* Rothko pilot A: a luminous field over a deep one, the light of the ground burning in the gap between */
+    case 'P3b': return rkF([[0.05,0.04,0.9,0.6],[0.13,0.47,0.74,0.47]],'P3b');   /* Rothko pilot B: the lower field rises through the upper one, the band where both lie is a third colour neither has */
   }
   return false; }
 /*FG9POD*/
