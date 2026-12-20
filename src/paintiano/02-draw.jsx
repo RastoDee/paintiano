@@ -23622,16 +23622,16 @@ const _FG_ROWED=0.6;   // how steady a piece must be (share of onsets on its typ
 // (a negative threshold: when it stays under it). 'minor' is 1 in a minor piece. The first shape of each painter is the one he had.
 const _FG9_POD={
   rothko:[null,['f2','f3','pace',0.7],['f2','f1','pace',-0.5],['f2','f1','loud',0.7],['fw','f3','regular',0.8],['fx','f4','pace',0.9],['fv','fv2','poly',-2.5],['fm','f3','regular',0.8],['fo','f2','energy',0.75],['f3','f1','pace',-0.5]],
-  lichtenstein:[null,['p4','p3','regular',-0.6],['p1','p2','leaps',0.6],['pm','p1','pace',0.8],['p1','p3','energy',0.8],['p3','p2','pace',-0.5],['pz','p1','pace',-0.5],['p2','p4','poly',2.5],['p3','pz','regular',0.8],['p1','pm','minor',0.5]],
-  arcs:[null,['cq','c0','minor',0.5],['cp','c2','poly',2.5],['cs','cq','regular',0.8],['cq','cs','pace',0.8],['c0','cs','leaps',0.6],['c2','c0','pace',-0.5],['cs','cp','loud',0.7],['cp','c2','regular',-0.6],['c0','cp','energy',0.8]],
+  lichtenstein:[null,['p4','p3','regular',-0.6],['p1','p2','leaps',0.6],['pn','pm','pace',0.85],['p1','p3','energy',0.8],['p3','p2','pace',-0.5],['pz','p1','pace',-0.5],['p2','p4','poly',2.5],['p3','pz','regular',0.8],['p1','pm','minor',0.5]],
+  arcs:[null,['cq','c0','minor',0.5],['cp','c2','poly',2.5],['cs','cq','regular',0.8],['cq','cs','pace',0.8],['c0','cs','leaps',0.6],['c2','c0','pace',-0.5],['cv','cs','loud',0.7],['cb','cp','pace',0.85],['c0','cp','energy',0.8]],
   spiral:[null,['as','a0','regular',0.8],['ar','as','pace',0.8],['at','ar','minor',0.5],['ad','a0','pace',-0.5],['a0','at','loud',0.7],['as','ad','minor',0.5],['a0','ar','poly',2.5],['ar','at','leaps',0.6],['ad','as','energy',0.8]],
   pollock:[null,['qd','qa','pace',0.8],['q0','qa','regular',-0.6],['qa','qd','minor',0.5],['qp','qa','poly',2.5],['qv','qa','energy',0.8],['qa','qv','loud',0.7],['qv','qd','leaps',0.6],['qd','q0','regular',0.8],['qa','qp','pace',-0.5]],
   mitchell:[null,['n0','nl','pace',-0.5],['nb','n1','loud',0.7],['n2','nl','regular',0.8],['n1','nb','minor',0.5],['nb','n0','poly',2.5],['nl','n2','leaps',0.6],['nh','n0','pace',-0.5],['n2','n1','energy',0.8],['nt','nl','minor',0.5]],
   kusama:[null,['kd','kc','pace',-0.6],['kn','kw','poly',3],['kd','kn','minor',0.5],['kv','ka','leaps',0.9],['kw','kd','regular',-0.6],['ku','kr','loud',0.7],['kc','ka','energy',0.8],['kt','ka','pace',0.8],['kd','kw','minor',0.5]],
   klee:[null,['sa','sp','pace',-0.5],['sp','sb','poly',2.5],['sa','sp','minor',0.5],['sf','sl','pace',-0.5],['sb','sa','regular',0.8],['sf','sl','loud',0.7],['su','sb','energy',0.8],['sl','sf','minor',0.5],['sb','sl','leaps',0.6]],
   delaunay:[null,['dr','d0','pace',0.8],['do','d1','minor',0.5],['dx','d0','regular',-0.6],['dm','dw','poly',2.5],['d3','do','energy',0.8],['dw','d3','leaps',0.6],['dt','dw','loud',0.7],['d3','d0','pace',-0.5],['d1','do','minor',0.5]],
-  raffel:[null,['rl','rh','regular',0.8],['rc','rt','poly',2.5],['rs','rf','pace',-0.5],['rf','rs','minor',0.5],['rt','rc','leaps',0.6],['rn','rl','energy',0.8],['rp','rt','loud',0.7],['rh','rs','energy',0.85],['ry','rn','minor',0.5]],
-  gold:[null,['go','gz','minor',0.5],['gu','gt','leaps',0.7],['gd','ga','energy',0.8],['gk','gj','pace',-0.2],['gt','gu','regular',0.8],['gz','go','poly',3],['ga','gd','loud',0.7],['gj','gk','minor',0.5],['gw','gu','pace',0.8]],
+  raffel:[null,['rl','rh','regular',0.8],['rc','rt','poly',2.5],['rs','rf','pace',-0.5],['rf','rs','minor',0.5],['rt','rc','leaps',0.6],['rw','rl','energy',0.85],['rp','rt','loud',0.7],['rh','rs','energy',0.85],['ry','rn','minor',0.5]],
+  gold:[null,['go','gz','minor',0.5],['gu','gt','leaps',0.7],['gd','ga','energy',0.8],['g2','gj','pace',0.85],['gt','gu','regular',0.8],['gz','go','poly',3],['ga','gd','loud',0.7],['gb','gk','pace',0.85],['gw','gu','pace',0.8]],
   matisse:[null,['tp','tr','regular',0.8],['tz','tl','minor',0.5],['ti','tb','pace',-0.2],['tl','tz','leaps',0.6],['th','tp','energy',0.8],['tr','tp','poly',3],['tg','ti','loud',0.7],['tv','tr','pace',-0.5],['tb','tl','minor',0.5]],
   hokusai:[null,null,['hf','hl','minor',0.5],['hb','hf','pace',-0.2],['hw','hm','regular',0.85],['hl','hf','leaps',0.7],['hk','hw','energy',0.8],['hc','hk','minor',0.5],['ho','hl','loud',0.7],['hm','hc','pace',-0.5]],
   thomas:[null,['er','ee','minor',0.5],['ec','ek','pace',-0.5],['en','es','energy',0.8],['es','en','leaps',0.6],['ee','er','loud',0.7],['ea','eo','regular',0.8],['ek','ec','poly',2.5],['eo','ea','minor',0.5],['ew','ec','pace',0.8]],
@@ -23641,29 +23641,49 @@ const _FG9_POD={
   miro:[null,null,null,null,null,null,['jd','js','energy',0.85],null,null,['js','jd','energy',0.85]],
   pop:[null,null,null,['yc','ym','energy',0.85],null,null,['ym','yc','energy',0.85],['yg','yc','energy',0.85],null,null],
   monet:[null,null,null,null,null,['wt','wr','energy',0.85],['wb','wt','energy',0.85],null,null,['wr','wb','energy',0.85]],
+  bauhaus:[null,['bt','bm','pace',0.85],['bs','bw','pace',0.9],['by','bs','energy',0.85],['bo','bi','leaps',0.9],['bq','bt','pace',0.9],['bw','bs','poly',3],['bm','bf','energy',0.85],['bi','bo','poly',3],['bf','bm','poly',3]],
+  bulge:[null,['vf','vt','pace',0.85],['vq','vn','energy',0.85],['vp','v2','poly',3],['v2','vp','pace',0.85],['vt','vk','energy',0.85],['vz','vq','poly',3],['vn','vz','pace',0.85],['vs','vp','energy',0.85],['vk','vt','poly',3]],
   bloom:[null,['m0','mc','pace',-0.5],['mc','me','regular',0.8],['me','mb','minor',-0.5],['mb','mh','minor',0.5],['mh','me','pace',-0.5],['mg','m0','regular',-0.6],['mm','me','leaps',0.6],['m0','mb','loud',0.7],['mh','mg','poly',2.5]],
 };
 function _fg9PodOf(F, V9, keys, ci, A){ if(!V9 || ci<0 || _g95Lead(F,V9)<=0) return null; /*PODHOOK*/ try{ if(globalThis.__PF_POD) return globalThis.__PF_POD; }catch(_){} const k=keys[ci], T=_FG9_POD[k]; if(!T) return null;
   const N=_capN(ARTIST_VARIANT_N[k]||10), v=((((F.phs||[])[ci]|0)%N)+N)%N, e=T[v]; if(!e) return null; const H=A.hr||{}, x=e[2]==='minor' ? (H.major===false ? 1 : 0) : +H[e[2]];
   return (e[3]<0 ? x< -e[3] : x>=e[3]) ? e[1] : e[0]; }
 // the shapes themselves; false = the painter's own composition (the switch in _fgLayout) draws it
-function _fg9Pod(pod, A, CW, CH, D, R, items, under, size, v7){
+function _fg9Pod(pod, A, CW, CH, D, R, items, under, size, v7, pk){
   const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), cx=CW/2, cy=CH/2, pick=(rs,u)=>{ const tot=rs.reduce((a,q)=>a+q[2]*q[3],0); let acc=0; for(let i=0;i<rs.length;i++){ acc+=rs[i][2]*rs[i][3]/tot; if(u<acc) return i; } return rs.length-1; };
   const col=(P,b,r)=>_fgMix(P.c(A.pcCol((A.tonic+[0,7,4,9,2,5][b%6])%12,60),r),P.ground,v7 ? 0.16 : 0.3);
   const tint=(P,b,r,m)=>_fgMix(P.c(A.pcCol((A.tonic+[0,7,4,9,2,5][b%6])%12,60),r),P.ground,m), ink=(ctx,P,a,w)=>{ ctx.strokeStyle=_fgCss(P.ink,a); ctx.lineWidth=Math.max(0.8,D*w); }, S=()=>items.slice().sort((a,b)=>(a.u-b.u)||(a.k-b.k));
   const field=(ctx,P,c,x,y,w,h,a)=>{ ctx.save(); ctx.shadowColor=_fgCss(c,0.9); ctx.shadowBlur=D*0.05; ctx.fillStyle=_fgCss(c,a==null?0.92:a); ctx.fillRect(CW*x,CH*y,CW*w,CH*h); ctx.restore(); };
   const inRect=(rs,j0)=>{ items.forEach(it=>{ const q=rs[pick(rs,clamp(it.u,0,0.9999))], [x,y,w,h]=q; it.x=CW*(x+w*(0.14+0.72*R())); it.y=CH*(y+h*(0.22+0.56*R())); it.s=Math.min(size(it,0.12), Math.min(CW*w,CH*h)*0.42); it.rot=0; }); };
+  // K05, Rothko leading: no forms at all — the fields are the picture. Each field is a passage of the piece: its colour from the passage's loudest tone, its density from how much sounds there, its edges softer the slower the piece. The partner decides how a field meets the ground (the interface), never lays anything on it.
+  const rkSh=(ctx,c,a,bl,draw)=>{ const k=(ctx.getTransform ? Math.abs(ctx.getTransform().a) : 1)||1; ctx.save(); ctx.shadowColor=_fgCss(c,a); ctx.shadowBlur=bl*k; ctx.shadowOffsetX=CW*3*k; ctx.fillStyle='#000'; ctx.translate(-CW*3,0); ctx.beginPath(); draw(ctx); ctx.fill(); ctx.restore(); };
+  const rkField=(ctx,P,c,X,Y,W,Hh,soft,wgt,r,b)=>{ const f=Math.min(W,Hh)*0.2*soft, a=clamp(0.42+0.36*wgt,0.5,0.96), lt=(P.ground[0]+P.ground[1]+P.ground[2])>=300, c2=_fgMix(c,lt ? P.light : [255,255,255],0.16), c3=_fgMix(c,P.ink,0.14);
+    if(pk==='matisse'){ const bow=(x)=>{ const e=f*0.3; x.moveTo(X,Y+e); x.quadraticCurveTo(X+W*0.3,Y-e*0.6,X+W*0.62,Y+e*0.5); x.quadraticCurveTo(X+W*0.9,Y+e*1.2,X+W,Y+e*0.2); x.quadraticCurveTo(X+W+e*0.5,Y+Hh*0.5,X+W-e*0.2,Y+Hh-e*0.4); x.quadraticCurveTo(X+W*0.6,Y+Hh+e*0.7,X+W*0.3,Y+Hh-e*0.2); x.quadraticCurveTo(X+W*0.1,Y+Hh-e,X,Y+Hh); x.quadraticCurveTo(X-e*0.5,Y+Hh*0.5,X,Y+e); };
+      const cm=_fgMix(c,P.c(c,1),0.35); rkSh(ctx,cm,a*0.5,f*1.1,bow); rkSh(ctx,cm,a,f*0.42,bow); return; }
+    if(pk==='hokusai'){ const up=b%2===0; rkSh(ctx,c,a*0.35,f*1.2,x=>x.rect(X,Y,W,Hh)); const g=ctx.createLinearGradient(0,Y,0,Y+Hh); g.addColorStop(up ? 0 : 1,_fgCss(c3,a)); g.addColorStop(0.55,_fgCss(c,a*0.6)); g.addColorStop(up ? 1 : 0,_fgCss(c,0)); ctx.fillStyle=g; ctx.fillRect(X,Y,W,Hh); return; }
+    if(pk==='picasso'){ const t=0.3+0.4*r(); rkSh(ctx,c,a*0.4,f*1.1,x=>x.rect(X,Y,W,Hh)); rkSh(ctx,c3,a,f*0.3,x=>{ x.moveTo(X,Y); x.lineTo(X+W*t,Y); x.lineTo(X+W*(1-t),Y+Hh); x.lineTo(X,Y+Hh); x.closePath(); }); rkSh(ctx,c2,a,f*0.3,x=>{ x.moveTo(X+W*t,Y); x.lineTo(X+W,Y); x.lineTo(X+W,Y+Hh); x.lineTo(X+W*(1-t),Y+Hh); x.closePath(); }); return; }
+    rkSh(ctx,c,a*0.5,f*1.5,x=>x.rect(X,Y,W,Hh)); rkSh(ctx,c,a,f*0.75,x=>x.rect(X+f*0.5,Y+f*0.5,W-f,Hh-f));
+    rkSh(ctx,b%2 ? c2 : c3,a*0.5,f*1.1,x=>x.rect(X+W*0.14,Y+Hh*(0.16+0.2*r()),W*0.72,Hh*0.42));   // the inner breath: a lighter or deeper veil inside, the depth one cannot place
+    for(let k=0;k<26;k++){ const yy=Y+Hh*(0.06+0.88*r()), ww=W*(0.3+0.6*r()), xx=X+(W-ww)*r(); ctx.fillStyle=_fgCss(r()<0.5 ? c2 : c3,0.05+0.05*r()); ctx.fillRect(xx,yy,ww,Math.max(1.5,Hh*0.012*(0.5+r()))); }
+    if(pk==='lichtenstein'){ const g=D*0.019; ctx.fillStyle=_fgCss(c,a); for(let row=0;row<4;row++) for(const e of [0,1]){ const yy=e ? Y+Hh+f*0.1+g*(row+0.5) : Y-f*0.1-g*(row+0.5); for(let xx=X+f*0.4+((row&1) ? g/2 : 0); xx<X+W-f*0.4; xx+=g){ ctx.beginPath(); ctx.arc(xx,yy,g*(0.4-0.085*row),0,6.2832); ctx.fill(); } } }
+    if(pk==='pollock'){ for(let k=0;k<8;k++){ const xx=X+W*(0.08+0.84*r()), L=Hh*(0.08+0.3*r()); ctx.fillStyle=_fgCss(c,a*0.7); ctx.fillRect(xx,Y+Hh-f*0.3,Math.max(1,D*0.003),L); } } };
+  const rkF=(rs,kind)=>{ const Hr=A.hr||{}, n=rs.length, bins=rs.map(()=>({w:0,pc:A.tonic,top:-1}));
+    items.filter(i=>i.main).forEach(it=>{ const q=bins[pick(rs,clamp(it.u,0,0.9999))]; q.w+=0.3+it.rk; if(it.rk>q.top){ q.top=it.rk; q.pc=it.pc; } }); bins.forEach((q,b)=>{ if(b && bins.slice(0,b).some(o=>o.pc===q.pc)) q.pc=(q.pc+[7,4,9,2][b%4])%12; });
+    const soft=clamp(1.2-(Hr.pace==null ? 0.5 : Hr.pace),0.4,1), tot=bins.reduce((a,q)=>a+q.w,0)||1; items.length=0;
+    under.push((ctx,P)=>{ const r=_fgRng(4420); rs.forEach((q,b)=>{ const B=bins[b], wgt=clamp(B.w/tot*n,0.4,1.5); let c=_fgMix(P.c(A.pcCol(B.pc,60),0.55+0.35*r()),P.ground,0.1);
+        if(kind==='f4' || kind==='fv' || kind==='fv2') c=_fgMix(c,P.ink,0.32+0.05*b); if(kind==='fw' && b===1) c=_fgMix(P.light,c,0.2);
+        rkField(ctx,P,c,CW*q[0],CH*q[1],CW*q[2],CH*q[3],soft,kind==='fo' ? wgt*0.8 : wgt,r,b);
+        if(kind==='fv' || kind==='fv2'){ const t=Math.min(q[2]*CW,q[3]*CH)*0.2; rkSh(ctx,_fgMix(P.ground,c,0.3),0.92,t*0.5,x=>x.rect(CW*q[0]+t,CH*q[1]+t*1.3,CW*q[2]-2*t,CH*q[3]-2.6*t)); } }); });
+    return true; };
   switch(pod){
     // Rothko — f2: No. 14, a tall field over a low one · f1: one field, the canvas round it · fw: White Center, a thin light band between two fields ·
     // f4: Four Darks, four close dark fields · fv / fv2: the Seagram murals, three or two open windows · fm: the multiforms, soft patches afloat · fo: on paper, one field to the edges
-    case 'f2': case 'f1': case 'fw': case 'f4': case 'fm': case 'fo': {
-      const rs={ f2:[[.08,.06,.84,.52],[.08,.64,.84,.3]], f1:[[.11,.09,.78,.82]], fw:[[.08,.06,.84,.44],[.08,.535,.84,.05],[.08,.62,.84,.32]], f4:[[.08,.05,.84,.205],[.08,.28,.84,.205],[.08,.51,.84,.205],[.08,.74,.84,.21]],
+    case 'f3': case 'f2': case 'f1': case 'fw': case 'f4': case 'fm': case 'fo': {
+      const rs={ f3:[[.08,.05,.84,.24],[.08,.34,.84,.36],[.08,.75,.84,.2]], f2:[[.08,.06,.84,.52],[.08,.64,.84,.3]], f1:[[.11,.09,.78,.82]], fw:[[.08,.06,.84,.44],[.08,.535,.84,.05],[.08,.62,.84,.32]], f4:[[.08,.05,.84,.205],[.08,.28,.84,.205],[.08,.51,.84,.205],[.08,.74,.84,.21]],
         fm:[[.1,.07,.52,.2],[.44,.2,.46,.16],[.07,.4,.86,.13],[.18,.57,.42,.19],[.54,.6,.38,.27],[.1,.83,.5,.1]], fo:[[.05,.04,.9,.92]] }[pod];
-      under.push((ctx,P)=>{ const r=_fgRng(4410); rs.forEach((q,b)=>{ let c=col(P,b,r()); if(pod==='fw' && b===1) c=_fgMix(P.light,c,0.25); if(pod==='f4') c=_fgMix(c,P.ink,0.3+0.08*b); field(ctx,P,c,q[0],q[1],q[2],q[3],pod==='fo' ? 0.8 : pod==='fm' ? 0.85 : null); }); });
-      inRect(pod==='fw' ? [rs[0],rs[2]] : rs); return true; }
+      return rkF(rs,pod); }
     case 'fv': case 'fv2': { const n=pod==='fv' ? 3 : 2, g=0.05, w=(0.86-g*(n-1))/n, rs=[...Array(n)].map((_,c)=>[0.07+c*(w+g),0.1,w,0.8]);
-      under.push((ctx,P)=>{ const r=_fgRng(4411); rs.forEach((q,b)=>{ const c=_fgMix(col(P,b,r()),P.ink,0.25); field(ctx,P,c,q[0],q[1],q[2],q[3]); const t=Math.min(q[2]*CW,q[3]*CH)*0.16; ctx.save(); ctx.shadowColor=_fgCss(P.ground,0.8); ctx.shadowBlur=D*0.03; ctx.fillStyle=_fgCss(_fgMix(P.ground,c,0.35),0.95); ctx.fillRect(CW*q[0]+t,CH*q[1]+t*1.4,CW*q[2]-2*t,CH*q[3]-2.8*t); ctx.restore(); }); });
-      inRect(rs); return true; }
+      return rkF(rs,pod); }
     // Lichtenstein — p1: one panel, his dots in its lower part · p2: two panels one above the other · p4: a comic page of four · pz: three wide strips (the Chinese landscapes) · pm: the round mirror
     case 'p1': case 'p2': case 'p4': case 'pz': case 'pm': {
       const pan={ p1:[[.05,.05,.9,.9]], p2:[[.04,.04,.92,.45],[.04,.51,.92,.45]], p4:[[.04,.04,.44,.45],[.52,.04,.44,.45],[.04,.51,.44,.45],[.52,.51,.44,.45]], pz:[[.04,.03,.92,.29],[.04,.355,.92,.29],[.04,.68,.92,.29]], pm:[[.06,.2,.88,.6]] }[pod], dk={p1:-1,p2:1,p4:3,pz:1,pm:-1}[pod];
@@ -23788,9 +23808,7 @@ function _fg9Pod(pod, A, CW, CH, D, R, items, under, size, v7){
         ctx.beginPath(); ctx.moveTo(a[0]+nx*bw,a[1]+ny*bw); ctx.lineTo(b[0]+nx*bw,b[1]+ny*bw); ctx.lineTo(b[0]-nx*bw,b[1]-ny*bw); ctx.lineTo(a[0]-nx*bw,a[1]-ny*bw); ctx.closePath(); ctx.fill(); ctx.restore(); });
       items.forEach(it=>{ const t=clamp(it.u,0,1), p=along(t); it.x=p[0]+(it.reg-0.5)*bw*1.4; it.y=p[1]+(R()-0.5)*bw*0.5; it.s=size(it,it.main ? 0.06 : 0.035); it.rot=ang; }); return true; }
     // Rothko — fx: one field to the edges and a second, lighter one breathing over it: no frame, no bars, the edges soft, the light let through more toward the top
-    case 'fx': { const Fs=[[0.08,0.06,0.84,0.46,0.85],[0.1,0.58,0.8,0.34,0.5]];   // K04: two great floating fields of different transmission, built by the forms as the piece plays; a third only an optical trace
-      under.push((ctx,P)=>{ const r=_fgRng(4412), c0=_fgMix(col(P,0,r()),P.light,0.1); ctx.fillStyle=_fgCss(c0); ctx.fillRect(0,0,CW,CH); ctx.save(); ctx.filter='blur('+Math.round(D*0.06)+'px)'; Fs.forEach((f,b)=>{ ctx.fillStyle=_fgCss(_fgMix(col(P,b+2,r()),P.light,0.2),f[4]*0.5); ctx.fillRect(CW*f[0],CH*f[1],CW*f[2],CH*f[3]); }); ctx.fillStyle=_fgCss(P.light,0.18); ctx.fillRect(CW*0.12,CH*0.535,CW*0.76,CH*0.025); ctx.restore(); });
-      items.forEach(it=>{ const f=Fs[it.reg>=0.45 ? 0 : 1]; it.x=CW*(f[0]+f[2]*(0.3+0.4*R())); it.y=CH*(f[1]+f[3]*(0.25+0.5*R())); it.s=Math.min(CW*f[2],CH*f[3])*0.42; it.rot=0; }); return true; }
+    case 'fx': return rkF([[0.06,0.05,0.88,0.5],[0.12,0.6,0.76,0.33]],'fx');   // two great fields of unequal weight, nothing in them
     // Monet — wb: the Japanese bridge, one arch over the water, the touches on the water under it · wr: the Pink Path, a road running into the picture, the flowers on its edges smaller toward the far end ·
     // wt: the Poplars, verticals standing on the bank, their reflection broken by the ripples
     case 'wb': case 'wr': case 'wt': { const hy=CH*(pod==='wr' ? 0.38 : pod==='wt' ? 0.58 : 0.42);
@@ -23954,12 +23972,12 @@ function _fg9Pod(pod, A, CW, CH, D, R, items, under, size, v7){
       under.push((ctx,P)=>{ const r=_fgRng(4501); for(let k=0;k<nl;k++){ ctx.fillStyle=_fgCss(tint(P,k,r(),0.35),0.9); ctx.fillRect(0,ly(k)-D*0.012,CW,D*0.024); } vx.forEach((x,k)=>{ ctx.fillStyle=_fgCss(tint(P,k+2,r(),0.35),0.9); ctx.fillRect(CW*x-D*0.012,0,D*0.024,CH); }); });
       items.forEach(it=>{ const k=Math.max(0,Math.min(nl-1,Math.round((1-it.reg)*(nl-1)))); it.x=CW*(0.03+0.94*clamp(it.u,0,1)); it.y=ly(k); it.s=Math.min(size(it,it.main ? 0.05 : 0.03),D*0.06); it.rot=0; }); return true; }
     // Kandinsky — ip: a field of several centres, each with its own orbit, none on one diagonal · iq: counterpoint, two groups moving against each other
-    case 'ip': { const C=[[0.3,0.24,0.2],[0.74,0.42,0.13],[0.32,0.7,0.16],[0.8,0.84,0.08]];
-      under.push((ctx,P)=>{ C.forEach((c,i)=>{ ink(ctx,P,0.2+0.1*i,0.0015*(4-i)+0.001); ctx.beginPath(); ctx.arc(CW*c[0],CH*c[1],D*c[2]*1.15,0,6.2832); ctx.stroke(); }); });
-      items.forEach(it=>{ const c=C[(it.pc|0)%4], a=it.u*6.2832*2+it.k, r=D*c[2]*(0.15+0.95*R()); it.x=clamp(CW*c[0]+Math.cos(a)*r,CW*0.03,CW*0.97); it.y=clamp(CH*c[1]+Math.sin(a)*r,CH*0.03,CH*0.97); it.s=size(it,0.06)*(0.6+2*c[2]); it.rot=a; }); return true; }
-    case 'iq': { const up=(t)=>[CW*(0.08+0.84*t), CH*(0.9-0.75*t)+Math.sin(t*Math.PI)*CH*0.12], dn=(t)=>[CW*(0.1+0.8*t), CH*(0.1+0.7*t)-Math.sin(t*Math.PI)*CH*0.16];
-      under.push((ctx,P)=>{ for(const f of [up,dn]){ ink(ctx,P,0.35,0.0025); ctx.beginPath(); for(let i=0;i<=60;i++){ const p=f(i/60); i ? ctx.lineTo(p[0],p[1]) : ctx.moveTo(p[0],p[1]); } ctx.stroke(); } });
-      items.forEach(it=>{ const f=it.reg>=0.5 ? up : dn, p=f(clamp(it.u,0,1)); it.x=p[0]+(R()-0.5)*CW*0.08; it.y=p[1]+(R()-0.5)*CH*0.05; it.s=size(it,0.07); it.rot=f===up ? -0.7 : 0.7; }); return true; }
+    case 'ip': { const pt=[CW*0.24,CH*0.19], dc=[CW*0.66,CH*0.5], l0=[CW*0.08,CH*0.93], l1=[CW*0.78,CH*0.76], m=items.filter(i=>i.main).sort((a,b)=>(b.rk-a.rk)||(a.k-b.k)), top=m[0];   /* K05: three centres of three kinds, far apart — a point (a tight swarm), a disc (one great form), a line (the forms strung along it) — each a third of the piece */
+      under.push((ctx,P)=>{ ink(ctx,P,0.75,0.004); ctx.beginPath(); ctx.moveTo(l0[0],l0[1]); ctx.lineTo(l1[0],l1[1]); ctx.stroke(); ink(ctx,P,0.3,0.002); ctx.beginPath(); ctx.arc(dc[0],dc[1],D*0.3,0,6.2832); ctx.stroke(); });
+      items.forEach(it=>{ if(it===top){ it.x=dc[0]; it.y=dc[1]; it.s=D*0.25; it.rot=0; return; } const g=it.u<0.34 ? 0 : it.u<0.67 ? 1 : 2, a=it.k*2.39996; if(g===0){ const r=D*0.07*Math.sqrt(R()); it.x=pt[0]+Math.cos(a)*r; it.y=pt[1]+Math.sin(a)*r; it.s=size(it,0.03); } else if(g===1){ const r=D*(0.3+0.05*R()); it.x=clamp(dc[0]+Math.cos(a)*r,CW*0.04,CW*0.96); it.y=dc[1]+Math.sin(a)*r; it.s=size(it,0.05); } else { const t=(it.u-0.67)/0.33; it.x=l0[0]+(l1[0]-l0[0])*t; it.y=l0[1]+(l1[1]-l0[1])*t-D*0.02; it.s=size(it,0.06); it.rot=Math.atan2(l1[1]-l0[1],l1[0]-l0[0]); return; } it.rot=a; }); return true; }
+    case 'iq': { const zz=[[0.06,0.9],[0.42,0.56],[0.3,0.4],[0.9,0.1]], seg=(t)=>{ const f=clamp(t,0,0.9999)*3, i=Math.floor(f), q=f-i; return [CW*(zz[i][0]+(zz[i+1][0]-zz[i][0])*q), CH*(zz[i][1]+(zz[i+1][1]-zz[i][1])*q), Math.atan2((zz[i+1][1]-zz[i][1])*CH,(zz[i+1][0]-zz[i][0])*CW)]; }, arc=(t)=>{ const a=Math.PI*(0.95-1.05*t); return [CW*0.62+Math.cos(a)*CW*0.5, CH*0.86-Math.sin(a)*CH*0.42, -a]; };   /* K05: two streams on different axes that cross once — the high voice a broken line, the low one a slow arc of round forms */
+      under.push((ctx,P)=>{ ink(ctx,P,0.7,0.0035); ctx.beginPath(); zz.forEach((p,i)=>{ i ? ctx.lineTo(CW*p[0],CH*p[1]) : ctx.moveTo(CW*p[0],CH*p[1]); }); ctx.stroke(); });
+      items.forEach(it=>{ const hi=it.reg>=0.5, p=hi ? seg(it.u) : arc(clamp(it.u,0,1)); it.x=clamp(p[0],CW*0.04,CW*0.96); it.y=clamp(p[1]+(hi ? -D*0.025 : 0),CH*0.03,CH*0.97); it.s=size(it,hi ? 0.045 : 0.1); it.rot=p[2]; }); return true; }
     // Miró — jd: a drawn space, a few long lines across, the forms small on them and one sign alone · js: one lonely sign against a net of small stars
     case 'jd': { const Ls=[(t)=>[CW*t, CH*(0.3+0.12*Math.sin(t*5))],(t)=>[CW*(0.2+0.5*t+0.1*Math.sin(t*7)), CH*t],(t)=>[CW*t, CH*(0.78-0.2*t*t)]], big=items.filter(i=>i.main).sort((a,b)=>b.rk-a.rk)[0];
       under.push((ctx,P)=>{ ink(ctx,P,0.7,0.0022); for(const f of Ls){ ctx.beginPath(); for(let i=0;i<=80;i++){ const p=f(i/80); i ? ctx.lineTo(p[0],p[1]) : ctx.moveTo(p[0],p[1]); } ctx.stroke(); } });
@@ -23970,10 +23988,10 @@ function _fg9Pod(pod, A, CW, CH, D, R, items, under, size, v7){
     // Kusama — kv: a volume, the dots crowding to its rim as on a ball · kt: tentacles rising, the dots smaller toward their tips · ku: the gourd's ribs, the dots along them
     case 'kv': { const c=[cx,CH*0.48], M=Math.min(CW,CH)*0.44, srt=items.slice().sort((a,b)=>(b.rk-a.rk)||(a.k-b.k)), n=srt.length;
       srt.forEach((it,j)=>{ const q=Math.sqrt((j+0.5)/n), a=j*2.39996, r=M*Math.sin(q*Math.PI/2); it.x=c[0]+Math.cos(a)*r; it.y=c[1]+Math.sin(a)*r; it.s=size(it,0.08)*(0.35+0.75*Math.cos(q*Math.PI/2)); it.rot=0; }); return true; }
-    case 'kt': { const na=5, arm=(i,t)=>[CW*(0.1+0.8*i/(na-1))+Math.sin(t*4+i*1.7)*CW*0.1*t, CH*(0.98-0.85*t)];
-      items.forEach(it=>{ const i=it.k%na, t=clamp(it.u,0,1), p=arm(i,t); it.x=p[0]; it.y=p[1]; it.s=size(it,0.08)*(0.8-0.55*t); it.rot=0; }); return true; }
-    case 'ku': { const nr=7, M=Math.min(CW,CH)*0.46, c=[cx,CH*0.56];
-      items.forEach(it=>{ const i=it.k%nr, off=i-(nr-1)/2, w=M*0.3*(1-Math.abs(off)/nr), h=M*(0.85-0.07*Math.abs(off)), a=clamp(it.u,0,1)*Math.PI; it.x=c[0]+off*M*0.27+Math.sin(a)*w*(off<0 ? -1 : 1); it.y=c[1]-Math.cos(a)*h; it.s=size(it,0.07)*(1.1-0.12*Math.abs(off)); it.rot=0; }); return true; }
+    case 'kt': { const na=3, arm=(i,t)=>[CW*(0.22+0.28*i)+Math.sin(t*3.3+i*2.1)*CW*0.2*t, CH*(1.02-(0.92-0.14*((i*2)%3))*t)], G=[[],[],[]];   /* K05: three tentacles grow from the foot of the canvas, the dots close along each, large at the root and small at the tip */
+      S().forEach((it,j)=>G[j%na].push(it)); G.forEach((g,i)=>g.forEach((it,j)=>{ const t=(j+0.5)/g.length, p=arm(i,t); it.x=clamp(p[0],CW*0.03,CW*0.97); it.y=p[1]; it.s=D*(0.062-0.048*t)*(it.main ? 1 : 0.8); it.rot=0; })); return true; }
+    case 'ku': { const nr=9, M=Math.min(CW*0.46,CH*0.36), c=[cx,CH*0.5], srt=S(), per=Math.ceil(srt.length/nr);   /* K05: a volume told only by its rows of dots — each row a latitude of a round body, the dots smaller and closer toward its edge */
+      srt.forEach((it,j)=>{ const row=Math.floor(j/per), q=j%per, lat=(-70+140*(row+0.5)/nr)*Math.PI/180, lon=(-78+156*(q+0.5)/per)*Math.PI/180; it.x=c[0]+M*Math.cos(lat)*Math.sin(lon); it.y=c[1]+M*1.15*Math.sin(lat); it.s=M*0.105*Math.cos(lon)*(0.55+0.45*Math.cos(lat))+D*0.006; it.rot=0; }); return true; }
     // Haring — yc: bodies in contact, a chain where each touches the next · ym: the mosaic changing, a grid whose cells merge round the loud ones · yg: one living gesture, a great sweep with its motion lines
     case 'yc': { const srt=S(), rows=3, per=Math.ceil(srt.length/rows); srt.forEach((it,j)=>{ const r=Math.floor(j/per), q=j%per, t=(q+0.5)/per; it.x=CW*(0.06+0.88*t); it.y=CH*(0.22+0.3*r)+Math.sin(t*6.2832+r)*CH*0.05; it.s=Math.max(size(it,0.07),CW*0.88/per*0.7); it.rot=Math.sin(t*9+r)*0.4; }); return true; }
     case 'ym': { const cols=4, rows=Math.round(cols*CH/CW), cw=CW/cols, ch=CH/rows;
@@ -23982,6 +24000,79 @@ function _fg9Pod(pod, A, CW, CH, D, R, items, under, size, v7){
     case 'yg': { const sw=(t)=>[CW*(0.08+0.84*t), CH*(0.78-0.5*Math.sin(t*Math.PI)-0.12*t)];
       under.push((ctx,P)=>{ ink(ctx,P,0.85,0.012); ctx.beginPath(); for(let i=0;i<=80;i++){ const p=sw(i/80); i ? ctx.lineTo(p[0],p[1]) : ctx.moveTo(p[0],p[1]); } ctx.stroke(); ink(ctx,P,0.8,0.005); for(let k=1;k<12;k++){ const t=k/12, p=sw(t), q=sw(t+0.01), nx=-(q[1]-p[1]), ny=q[0]-p[0], l=Math.hypot(nx,ny)||1; ctx.beginPath(); ctx.moveTo(p[0]+nx/l*D*0.04,p[1]+ny/l*D*0.04); ctx.lineTo(p[0]+nx/l*D*0.08,p[1]+ny/l*D*0.08); ctx.stroke(); } });
       items.forEach(it=>{ const t=clamp(it.u,0,1), p=sw(t); it.x=p[0]+(R()-0.5)*CW*0.08; it.y=p[1]+CH*(0.06+0.1*R())*(it.k%2 ? 1 : -1); it.s=size(it,0.08); it.rot=(t-0.5)*1.2; }); return true; }
+    // K05 (the critic's K04, 20 Dec; his '1 Nové stavby slabým rodinám') — Bauhaus: every variant its own construction, never the one cluster on the golden cross
+    // bt: the three primaries, a triangle of three great forms, the rest about each · bs: Albers' glass strata, registers of unequal height · by: Bayer's page, a column and one great form · bo: two opposed arcs ·
+    // bq: the Homage, nested squares weighted low · bw: the weave, warp and weft, a form on every second crossing · bm: Moholy-Nagy, two diagonals through one point, a counter-weight across · bi: Itten's wheel, each pitch its ray · bf: Feininger, slanted planes to one far point
+    case 'bt': { const m=items.filter(i=>i.main).sort((a,b)=>(b.rk-a.rk)||(a.k-b.k)), C=[[0.3,0.25,0.3],[0.7,0.5,0.23],[0.34,0.79,0.18]], T=m.slice(0,3);
+      under.push((ctx,P)=>{ ink(ctx,P,0.4,0.0022); ctx.beginPath(); C.forEach((c,i)=>{ i ? ctx.lineTo(CW*c[0],CH*c[1]) : ctx.moveTo(CW*c[0],CH*c[1]); }); ctx.closePath(); ctx.stroke(); ctx.beginPath(); ctx.moveTo(0,CH*C[1][1]); ctx.lineTo(CW,CH*C[1][1]); ctx.stroke(); });
+      items.forEach(it=>{ const j=T.indexOf(it); if(j>=0){ it.x=CW*C[j][0]; it.y=CH*C[j][1]; it.s=D*C[j][2]; it.rot=0; return; } let g=0, best=9; T.forEach((t,i)=>{ const d=Math.abs(t.u-it.u); if(d<best){ best=d; g=i; } }); const a=it.u*23+g*2.1, rr=D*(C[g][2]*0.62+0.05+0.07*R()); it.x=clamp(CW*C[g][0]+Math.cos(a)*rr,CW*0.05,CW*0.95); it.y=clamp(CH*C[g][1]+Math.sin(a)*rr,CH*0.04,CH*0.96); it.s=size(it,0.05); }); return true; }
+    case 'bs': { const hs=[0.1,0.2,0.07,0.26,0.12,0.15], ys=[]; let y0=0.05; hs.forEach(h=>{ ys.push([y0,h]); y0+=h+0.012; });
+      under.push((ctx,P)=>{ ys.forEach(([y,h],b)=>{ const its=items.filter(i=>i.main && i.row===b), u0=its.length ? Math.min(...its.map(i=>i.u)) : 0.3, L=0.35+0.55*((b*0.618)%1); ctx.fillStyle=_fgCss(tint(P,b,0.6,0.55),0.5); const x=b%2 ? CW*(0.96-L) : CW*0.04; ctx.fillRect(x,CH*y,CW*L,CH*h); }); });
+      items.forEach(it=>{ const b=clamp(Math.floor((1-it.reg)*ys.length),0,ys.length-1), q=ys[b]; it.row=b; it.x=CW*(0.08+0.84*it.u); it.y=CH*(q[0]+q[1]/2); it.s=Math.min(CH*q[1]*0.46, size(it,0.11)); it.rot=0; }); return true; }
+    case 'by': { const m=items.filter(i=>i.main).sort((a,b)=>(b.rk-a.rk)||(a.k-b.k)), top=m[0], col=S().filter(i=>i!==top), n=col.length, nc=Math.ceil(n*0.62);
+      under.push((ctx,P)=>{ ctx.fillStyle=_fgCss(P.ink,0.85); ctx.fillRect(CW*0.085,CH*0.05,Math.max(2,D*0.012),CH*0.78); ink(ctx,P,0.6,0.003); ctx.beginPath(); ctx.moveTo(CW*0.085,CH*0.9); ctx.lineTo(CW*0.95,CH*0.9); ctx.stroke(); });
+      col.forEach((it,j)=>{ if(j<nc){ it.x=CW*0.2; it.y=CH*(0.07+0.74*(j+0.5)/nc); it.s=Math.min(CH*0.74/nc*0.47, D*0.07); } else { const f=(j-nc+0.5)/Math.max(1,n-nc); it.x=CW*(0.3+0.62*f); it.y=CH*0.9-D*0.035; it.s=D*0.032; } it.rot=0; });
+      if(top){ top.x=CW*0.64; top.y=CH*0.5; top.s=D*0.33; top.rot=0; } return true; }
+    case 'bo': { const C=[[0,0],[CW,CH]], M=Math.hypot(CW,CH)*0.62;
+      under.push((ctx,P)=>{ C.forEach((c,j)=>{ for(let k=0;k<3;k++){ ink(ctx,P,0.4-0.1*k,0.0024); ctx.beginPath(); ctx.arc(c[0],c[1],M*(0.62+0.19*k),0,6.2832); ctx.stroke(); } }); });
+      items.forEach(it=>{ const j=it.u<0.5 ? 0 : 1, f=(it.u*2)%1, a=(j ? Math.PI : 0)+Math.PI*(0.06+0.38*f), rr=M*(0.62+0.19*Math.round((1-it.reg)*2)); it.x=clamp(C[j][0]+Math.cos(a)*rr,CW*0.04,CW*0.96); it.y=clamp(C[j][1]+Math.sin(a)*rr,CH*0.03,CH*0.97); it.s=size(it,0.1); it.rot=a+Math.PI/2; }); return true; }
+    case 'bq': { const c=[cx,CH*0.56], Q=[[0.46,0.4],[0.34,0.3],[0.21,0.19]];
+      under.push((ctx,P)=>{ Q.forEach((q,b)=>{ ctx.fillStyle=_fgCss(tint(P,b+1,0.6,0.5-0.12*b),0.9); ctx.fillRect(c[0]-CW*q[0],c[1]-CH*q[1]*(1+0.08*b),CW*q[0]*2,CH*q[1]*2); }); });
+      items.forEach(it=>{ const b=it.main ? clamp(Math.floor((1-it.rk)*3),0,2) : Math.floor(R()*3), q=Q[b], t=(it.u*1.7+b*0.31)%1, side=Math.floor(t*4), f=t*4-side, hx=CW*(q[0]-0.065), hy=CH*(q[1]-0.05), oy=-CH*q[1]*0.08*b, P4=[[-hx+2*hx*f,-hy],[hx,-hy+2*hy*f],[hx-2*hx*f,hy],[-hx,hy-2*hy*f]][side]; it.x=c[0]+P4[0]; it.y=c[1]+P4[1]+oy; it.s=size(it,0.075); it.rot=0; });
+      const m=items.filter(i=>i.main).sort((a,b)=>(b.rk-a.rk)||(a.k-b.k))[0]; if(m){ m.x=c[0]; m.y=c[1]-CH*0.03; m.s=D*0.2; } return true; }
+    case 'bw': { const nx=5, ny=8, bx=CW/nx, by=CH/ny;
+      under.push((ctx,P)=>{ for(let i=0;i<nx;i++){ ctx.fillStyle=_fgCss(tint(P,i,0.6,0.6),0.55); ctx.fillRect(bx*(i+0.2),0,bx*0.6,CH); } for(let j=0;j<ny;j++){ ctx.fillStyle=_fgCss(tint(P,j+2,0.5,0.5),0.6); for(let i=0;i<nx;i++) if((i+j)%2) ctx.fillRect(bx*i-bx*0.02,by*(j+0.22),bx*1.04,by*0.56); else { ctx.fillRect(bx*i,by*(j+0.22),bx*0.2,by*0.56); ctx.fillRect(bx*(i+0.8),by*(j+0.22),bx*0.2,by*0.56); } } });
+      const cells=[]; for(let j=0;j<ny;j++) for(let i=0;i<nx;i++) if((i+j)%2===0) cells.push([i,j]); S().forEach((it,q)=>{ const c=cells[q%cells.length], lap=Math.floor(q/cells.length); it.x=bx*(c[0]+0.5); it.y=by*(c[1]+0.5); it.s=Math.min(bx,by)*0.3*Math.pow(0.6,lap)*(it.main ? 1 : 0.7); it.rot=0; }); return true; }
+    case 'bm': { const m=items.filter(i=>i.main).sort((a,b)=>(b.rk-a.rk)||(a.k-b.k)), top=m[0], o=[CW*(0.34+0.32*(top ? top.u : 0.5)), CH*(0.36+0.2*(top ? 1-top.reg : 0.5))], a1=-0.95, a2=0.5, L=Math.hypot(CW,CH);
+      under.push((ctx,P)=>{ ink(ctx,P,0.7,0.004); [a1,a2].forEach(a=>{ ctx.beginPath(); ctx.moveTo(o[0]-Math.cos(a)*L,o[1]-Math.sin(a)*L); ctx.lineTo(o[0]+Math.cos(a)*L,o[1]+Math.sin(a)*L); ctx.stroke(); }); ink(ctx,P,0.35,0.002); ctx.beginPath(); ctx.arc(o[0],o[1],D*0.36,0,6.2832); ctx.stroke(); });
+      S().forEach((it,j)=>{ if(it===top){ it.x=o[0]; it.y=o[1]; it.s=D*0.27; it.rot=0; return; } if(it===m[1]){ it.x=clamp(o[0]-Math.cos(a2)*D*0.5,CW*0.12,CW*0.88); it.y=clamp(o[1]+D*0.62,CH*0.1,CH*0.9); it.s=D*0.15; it.rot=a2; return; } const a=j%3 ? a1 : a2, sg=(j%2 ? 1 : -1), d=D*(0.24+0.62*((j*0.618)%1))*sg; it.x=clamp(o[0]+Math.cos(a)*d,CW*0.04,CW*0.96); it.y=clamp(o[1]+Math.sin(a)*d,CH*0.03,CH*0.97); it.s=size(it,0.055); it.rot=a; }); return true; }
+    case 'bi': { const c=[cx,CH*0.46], M=Math.min(CW*0.47,CH*0.4);
+      under.push((ctx,P)=>{ ink(ctx,P,0.28,0.002); for(let k=0;k<12;k++){ const a=k/12*6.2832-1.5708; ctx.beginPath(); ctx.moveTo(c[0]+Math.cos(a)*M*0.14,c[1]+Math.sin(a)*M*0.14); ctx.lineTo(c[0]+Math.cos(a)*M*1.06,c[1]+Math.sin(a)*M*1.06); ctx.stroke(); } [0.14,0.6,1.06].forEach(f=>{ ctx.beginPath(); ctx.arc(c[0],c[1],M*f,0,6.2832); ctx.stroke(); }); });
+      items.forEach(it=>{ const a=(((it.pc-A.tonic)%12+12)%12)/12*6.2832-1.5708, rr=M*(0.24+0.78*it.u); it.x=c[0]+Math.cos(a)*rr; it.y=c[1]+Math.sin(a)*rr; it.s=size(it,0.105)*(1.15-0.55*it.u); it.rot=a+1.5708; }); return true; }
+    case 'bf': { const vp=[CW*0.72,-CH*0.35], xs=[0.06,0.3,0.52,0.74,0.96];
+      under.push((ctx,P)=>{ for(let k=0;k<4;k++){ ctx.fillStyle=_fgCss(tint(P,k,0.6,0.45),0.42); ctx.beginPath(); ctx.moveTo(vp[0],vp[1]); ctx.lineTo(CW*xs[k],CH*1.02); ctx.lineTo(CW*xs[k+1],CH*1.02); ctx.closePath(); if(k%2===0) ctx.fill(); } ink(ctx,P,0.4,0.002); xs.forEach(x=>{ ctx.beginPath(); ctx.moveTo(vp[0],vp[1]); ctx.lineTo(CW*x,CH*1.02); ctx.stroke(); }); });
+      items.forEach(it=>{ const k=(it.k*3+Math.round(it.reg*3))%4, bx0=CW*(xs[k]+xs[k+1])/2, f=0.3+0.66*it.u, x=vp[0]+(bx0-vp[0])*f, y=vp[1]+(CH*1.02-vp[1])*f; it.x=clamp(x,CW*0.04,CW*0.96); it.y=y; it.s=size(it,0.1)*(0.35+0.9*it.u); it.rot=Math.atan2(CH*1.02-vp[1],bx0-vp[0])-1.5708; }); return true; }
+    // Vasarely — the grid stays, its law changes: vp: a pressure off the middle, where the piece is loudest, pushes the cells apart · vn: the tunnel, cells smaller and closer toward the middle · vq: Vonal, square frames, ring by ring large and small ·
+    // vz: Zebra, the rows slide on a wave · vt: Tridim, a brick lattice growing across · vk: Riu-Kiu, lozenges growing down the canvas · v2: one pole swells, the other draws in · vs: the sphere · vf: Folklore, the left half mirrored in the right
+    case 'vp': case 'vn': case 'vq': case 'vz': case 'vt': case 'vk': case 'v2': case 'vs': case 'vf': {
+      const cols=pod==='vf' ? 6 : 5, rows=Math.round(cols*CH/CW), cw=CW/cols, ch=CH/rows, base=Math.min(cw,ch)*0.46, m=items.filter(i=>i.main).sort((a,b)=>(b.rk-a.rk)||(a.k-b.k)), top=m[0], mx=Math.hypot(CW,CH)/2;
+      const o=pod==='vp' && top ? [CW*(0.24+0.52*top.u),CH*(0.22+0.56*(1-top.reg))] : [cx,CH*0.48], o2=[CW*0.7,CH*0.72], o1=[CW*0.32,CH*0.3];
+      under.push((ctx,P)=>{ for(let y=0;y<rows;y++) for(let x=0;x<cols;x++) if((x+y)%2){ ctx.fillStyle=_fgCss(_fgMix(P.ground,P.ink,0.12)); ctx.fillRect(x*cw,y*ch,cw,ch); } });
+      const C=[]; for(let gy=0;gy<rows;gy++) for(let gx=0;gx<cols;gx++){ if(pod==='vf' && gx>=cols/2) continue; let x=cw*(gx+0.5), y=ch*(gy+0.5), s=base, ord=gy*cols+gx, rot=0;
+        const dx=x-o[0], dy=y-o[1], r=Math.hypot(dx,dy)/mx;
+        if(pod==='vp'){ const k=Math.exp(-r*r*5); x=o[0]+dx*(1+0.28*k); y=o[1]+dy*(1+0.28*k); s=base*(0.45+0.7*k); ord=r; }
+        else if(pod==='vs'){ const k=Math.exp(-r*r*3.2); x=o[0]+dx*(1+0.3*k-0.1); y=o[1]+dy*(1+0.3*k-0.1); s=base*(0.3+0.8*Math.pow(k,0.8)); ord=Math.atan2(dy,dx)+r*20; }
+        else if(pod==='vn'){ x=o[0]+dx*(0.5+0.55*r*1.2); y=o[1]+dy*(0.5+0.55*r*1.2); s=base*(0.2+1.05*r); ord=r; }
+        else if(pod==='vq'){ const ring=Math.round(Math.max(Math.abs(gx-(cols-1)/2),Math.abs(gy-(rows-1)/2)*cols/rows)); s=base*(ring%2 ? 0.42 : 1.02); ord=ring*100+Math.atan2(dy,dx); }
+        else if(pod==='vz'){ x+=Math.sin(gy*0.85+(A.hr && A.hr.leaps || 0.5)*4)*cw*0.42; s=base*(0.62+0.42*Math.cos(gx*1.1+gy*0.55)); }
+        else if(pod==='vt'){ if(gy%2) x+=cw*0.5; s=base*(0.45+0.75*(gx+gy)/(cols+rows-2)); ord=gx+gy+gy*0.01; }
+        else if(pod==='vk'){ if(gy%2) x+=cw*0.5; s=base*(0.32+0.95*gy/(rows-1)); rot=0.7854; ord=-gy*cols+gx; }
+        else if(pod==='v2'){ const k1=Math.exp(-Math.pow(Math.hypot(x-o1[0],y-o1[1])/mx,2)*7), k2=Math.exp(-Math.pow(Math.hypot(x-o2[0],y-o2[1])/mx,2)*7), X=x, Y=y; x=X+(X-o1[0])*0.45*k1-(X-o2[0])*0.3*k2; y=Y+(Y-o1[1])*0.45*k1-(Y-o2[1])*0.3*k2; s=base*clamp(0.62+0.5*k1-0.42*k2,0.2,1.1); ord=Math.hypot(X-o1[0],Y-o1[1]); }
+        else if(pod==='vf'){ s=base*[1,0.55,0.8][(gx+gy*2)%3]; ord=gy*cols+gx; }
+        C.push([x,y,s,ord,rot]); }
+      C.sort((p,q)=>p[3]-q[3]); const add=[]; items.slice().sort((p,q)=>(p.t-q.t)||(p.k-q.k)).forEach((it,j)=>{ const c=C[j%C.length], lap=Math.floor(j/C.length); it.x=c[0]; it.y=c[1]; it.s=c[2]*Math.pow(0.55,lap)*(it.main ? 1 : 0.86); it.rot=c[4]; if(pod==='vf') add.push(Object.assign({},it,{x:CW-c[0], flip:1, k:it.k+500})); }); items.push(...add); return true; }
+    // Stella — cv: the notched Vs, chevrons one in another, the forms down their arms · cb: the picture grows from its edge, bands parallel to the frame, the middle left open
+    case 'cv': { const sl=CH*0.2, lev=4;
+      under.push((ctx,P)=>{ for(let k=-2;k<lev+3;k++){ ctx.strokeStyle=_fgCss(k%2 ? P.ink : _fgMix(P.ground,P.ink,0.25),0.12); ctx.lineWidth=CH*0.045; ctx.beginPath(); ctx.moveTo(-CW*0.05,CH*(0.02+0.24*k)); ctx.lineTo(cx,CH*(0.02+0.24*k)+sl*1.1); ctx.lineTo(CW*1.05,CH*(0.02+0.24*k)); ctx.stroke(); } });
+      items.forEach(it=>{ const f=clamp(it.u,0,0.9999)*lev, k=Math.floor(f), t=f-k, x=CW*(0.05+0.9*t), w=1-Math.abs(x-cx)/cx; it.x=x; it.y=CH*(0.02+0.24*k+0.12)+sl*1.1*w; it.s=size(it,0.095); it.rot=(x<cx ? 1 : -1)*Math.atan2(sl*1.1,cx); }); return true; }
+    case 'cb': { const ins=[0.07,0.19];
+      under.push((ctx,P)=>{ for(let k=0;k<5;k++){ const q=0.025+0.05*k; ctx.strokeStyle=_fgCss(k%2 ? P.ink : _fgMix(P.ground,P.ink,0.25),0.13); ctx.lineWidth=CW*0.028; ctx.strokeRect(CW*q,CW*q,CW*(1-2*q),CH-2*CW*q); } });
+      items.forEach(it=>{ const q=ins[it.main && it.rk>0.55 ? 1 : 0]*CW, w=CW-2*q, h=CH-2*q, per=2*(w+h); let d=((items.indexOf(it)*0.618+0.12)%1)*per, x, y, rot=0; if(d<w){ x=q+d; y=q; } else if(d<w+h){ x=q+w; y=q+d-w; rot=1.5708; } else if(d<2*w+h){ x=q+w-(d-w-h); y=q+h; rot=3.1416; } else { x=q; y=q+h-(d-2*w-h); rot=-1.5708; } it.x=x; it.y=y; it.s=size(it,it.main && it.rk>0.55 ? 0.12 : 0.07); it.rot=rot; }); return true; }
+    // K05 second part — Klimt g2: two ornamental fields passing through each other · gb: a branching growth from the foot of the canvas · RafFel rw: a net of nodes against a track round the edge · Lichtenstein pn: a broken sequence of unequal, slanted panels read in a zigzag
+    case 'g2': { const E=[[0.4,0.36,0.34,0.3,-0.35],[0.6,0.64,0.34,0.3,-0.35]], inE=(e,x,y)=>{ const dx=(x-e[0])*CW, dy=(y-e[1])*CH, c=Math.cos(-e[4]), s=Math.sin(-e[4]), u=(dx*c-dy*s)/(e[2]*CW), v=(dx*s+dy*c)/(e[3]*CH); return u*u+v*v; };
+      under.push((ctx,P)=>{ E.forEach((e,b)=>{ ctx.fillStyle=_fgCss(tint(P,b*2+1,0.6,0.45),0.55); ctx.beginPath(); ctx.ellipse(CW*e[0],CH*e[1],CW*e[2],CH*e[3],e[4],0,6.2832); ctx.fill(); }); });
+      items.forEach((it,j)=>{ const e=E[it.u<0.5 ? 0 : 1], a=it.k*2.39996, rr=Math.sqrt(((j*0.618)%1)*0.92+0.04), c=Math.cos(e[4]), s=Math.sin(e[4]), ux=Math.cos(a)*rr*e[2]*CW, uy=Math.sin(a)*rr*e[3]*CH; it.x=CW*e[0]+ux*c-uy*s; it.y=CH*e[1]+ux*s+uy*c; const both=inE(E[0],it.x/CW,it.y/CH)<1 && inE(E[1],it.x/CW,it.y/CH)<1; it.s=size(it,both ? 0.045 : 0.075); it.rot=e[4]; }); return true; }
+    case 'gb': { const root=[CW*0.5,CH*0.98], br=(i,t)=>{ const sg=i%2 ? 1 : -1, sp=0.12+0.14*Math.floor(i/2), lift=0.92-0.1*Math.floor(i/2); return [root[0]+sg*CW*sp*3.2*t*t*(1-0.35*t)+sg*Math.sin(t*5+i)*CW*0.03, root[1]-CH*lift*t*(1-0.18*t*Math.floor(i/2))]; }, nb=6;
+      under.push((ctx,P)=>{ for(let i=0;i<nb;i++){ ctx.strokeStyle=_fgCss(_fgMix(P.ink,P.ground,0.3),0.55); for(let k=0;k<40;k++){ const a=br(i,k/40), b=br(i,(k+1)/40); ctx.lineWidth=Math.max(1,D*0.012*(1-k/40)+1); ctx.beginPath(); ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]); ctx.stroke(); } } });
+      items.forEach(it=>{ const i=((it.pc|0)+it.k)%nb, t=0.22+0.78*clamp(it.u,0,1), p=br(i,t), sg=(it.k%2 ? 1 : -1); it.x=clamp(p[0]+sg*D*0.03,CW*0.04,CW*0.96); it.y=clamp(p[1],CH*0.03,CH*0.97); it.s=size(it,0.075)*(1.15-0.6*t); it.rot=sg*0.6; }); return true; }
+    case 'rw': { const m=items.filter(i=>i.main).sort((a,b)=>(b.rk-a.rk)||(a.k-b.k)), nn=Math.min(6,m.length), N6=m.slice(0,nn).sort((a,b)=>a.u-b.u), pos=N6.map((it,j)=>[CW*(0.26+0.48*((j*0.618+0.2)%1)), CH*(0.22+0.56*(j+0.5)/nn)]);
+      under.push((ctx,P)=>{ ink(ctx,P,0.45,0.0022); for(let i=0;i<pos.length;i++) for(let j=i+1;j<pos.length;j++) if(j-i<=2){ ctx.beginPath(); ctx.moveTo(pos[i][0],pos[i][1]); ctx.lineTo(pos[j][0],pos[j][1]); ctx.stroke(); } });
+      const rest=S().filter(i=>N6.indexOf(i)<0), q=CW*0.08, w=CW-2*q, h=CH-2*q, per=2*(w+h); N6.forEach((it,j)=>{ it.x=pos[j][0]; it.y=pos[j][1]; it.s=D*(0.17-0.014*m.indexOf(it)); it.rot=0; });
+      rest.forEach((it,j)=>{ const d=((j+0.5)/rest.length)*per; let x, y; if(d<w){ x=q+d; y=q; } else if(d<w+h){ x=q+w; y=q+d-w; } else if(d<2*w+h){ x=q+w-(d-w-h); y=q+h; } else { x=q; y=q+h-(d-2*w-h); } it.x=x; it.y=y; it.s=size(it,0.045); it.rot=0; }); return true; }
+    case 'pn': { const Q=[[[.04,.03],[.6,.03],[.56,.3],[.04,.26]],[[.64,.03],[.96,.03],[.96,.4],[.6,.34]],[[.04,.3],[.55,.34],[.5,.6],[.04,.56]],[[.6,.38],[.96,.44],[.96,.66],[.54,.63]],[[.04,.6],[.96,.7],[.96,.97],[.04,.97]]];
+      under.push((ctx,P)=>{ Q.forEach((q,k)=>{ ctx.save(); ctx.beginPath(); q.forEach((p,i)=>{ i ? ctx.lineTo(CW*p[0],CH*p[1]) : ctx.moveTo(CW*p[0],CH*p[1]); }); ctx.closePath(); ctx.fillStyle=_fgCss(k%2 ? _fgMix(P.light,P.ink,0.04) : P.light); ctx.fill(); if(k===3){ ctx.clip(); ctx.fillStyle=_fgCss(_fgMix(P.ground,[220,40,40],0.25)); const g=D*0.022; for(let yy=CH*0.36;yy<CH*0.68;yy+=g) for(let xx=CW*0.52+((Math.round(yy/g))&1)*g/2;xx<CW;xx+=g){ ctx.beginPath(); ctx.arc(xx,yy,g*0.28,0,6.2832); ctx.fill(); } } ctx.restore();
+          ctx.strokeStyle=_fgCss(P.ink,0.95); ctx.lineWidth=Math.max(2,D*0.008); ctx.lineJoin='miter'; ctx.beginPath(); q.forEach((p,i)=>{ i ? ctx.lineTo(CW*p[0],CH*p[1]) : ctx.moveTo(CW*p[0],CH*p[1]); }); ctx.closePath(); ctx.stroke(); }); });
+      const ar=[0.19,0.14,0.16,0.13,0.38]; items.forEach(it=>{ let u=clamp(it.u,0,0.9999), k=0, acc=0; for(;k<5;k++){ acc+=ar[k]; if(u<acc) break; } k=Math.min(k,4); const q=Q[k], fx=0.2+0.6*R(), fy=0.25+0.5*R(), tx=q[0][0]+(q[1][0]-q[0][0])*fx, ty=q[0][1]+(q[1][1]-q[0][1])*fx, bx=q[3][0]+(q[2][0]-q[3][0])*fx, by=q[3][1]+(q[2][1]-q[3][1])*fx; it.x=CW*(tx+(bx-tx)*fy); it.y=CH*(ty+(by-ty)*fy); it.s=Math.min(D*0.2, D*(it.main ? 0.07+0.06*it.rk : 0.04)*(k===4 ? 1.5 : 1)); }); return true; }
   }
   return false; }
 /*FG9POD*/
@@ -23993,7 +24084,7 @@ function _fg9Partner(pk, A, CW, CH, D, R, items, under, comp){
   const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), m=items.filter(i=>i.main).sort((a,b)=>(b.rk-a.rk)||(a.k-b.k)), top=m[0], H=A.hr||{};
   if(!top || !items.length) return;
   if(pk==='lichtenstein'){ if(rigid) return;   // 20 Dec 10:03, his word: no strip laid over the canvas. His law is the blow-up: the picture moves in on its loudest form like a comic close-up, the canvas edge crops the rest
-    const mm=items.filter(i=>i.main), mx=mm.reduce((a,i)=>a+i.x,0)/mm.length, my=mm.reduce((a,i)=>a+i.y,0)/mm.length, f=[(top.x+mx)/2,(top.y+my)/2], z=1.25+0.5*clamp(H.loud==null ? 0.5 : H.loud,0,1), o=[CW*(top.x<mx ? 0.42 : 0.58),CH*(top.y<my ? 0.44 : 0.56)];
+    const mm=items.filter(i=>i.main), mx=mm.reduce((a,i)=>a+i.x,0)/mm.length, my=mm.reduce((a,i)=>a+i.y,0)/mm.length, f=[(top.x+mx)/2,(top.y+my)/2], z=1.08+0.3*clamp(H.loud==null ? 0.5 : H.loud,0,1), o=[CW*(top.x<mx ? 0.42 : 0.58),CH*(top.y<my ? 0.44 : 0.56)];
     for(const it of items){ it.x=o[0]+(it.x-f[0])*z; it.y=o[1]+(it.y-f[1])*z; it.s=Math.min(it.s*z*0.92, Math.max(it.s,D*0.3)); }
     return; }
   if(pk==='hokusai'){ if(rigid) return;   // his law is near and far: one corner close and large, the far corner small and still, the forms drawn into one turn of flow between them (no line added)
@@ -24026,7 +24117,7 @@ function _fgLayout(comp, A, CW, CH, D, R, v3, ff, v7, v8, pod, t9, pk){
   const N=items.length, under=[];
   const size=(it,b)=>D*b*(it.main ? 0.55+0.75*it.rk : 0.4)*(0.85+0.3*R());
   for(const it of items){ it.rot=(R()-0.5)*0.7; }
-  if(!(pod && _fg9Pod(pod,A,CW,CH,D,R,items,under,size,v7))) switch(comp){
+  if(!(pod && _fg9Pod(pod,A,CW,CH,D,R,items,under,size,v7,pk))) switch(comp){
     case 'water': { const hy=CH*0.36;   // Monet: a horizon high, the forms afloat on the water, smaller toward it, each with its reflection
       if(v7) under.push((ctx,P)=>{   // rules 7: sky and water take the piece's own colour (they were the ground greyed with the ink: a fog over half the canvas)
         const Wc=P.c(A.pcCol(A.tonic,60),0.6), lt=(P.ground[0]+P.ground[1]+P.ground[2])>=300, w=(t)=>_fgMix(P.ground,Wc,t), hi=lt ? P.light : _fgMix(Wc,[255,255,255],0.45);
@@ -24171,7 +24262,7 @@ function _fgLayout(comp, A, CW, CH, D, R, v3, ff, v7, v8, pod, t9, pk){
     for(const it of items) if(!it.hush) it.s=grow(it.s,f); }
   /*FG9TONE*/ if(t9===1){ const m=items.filter(i=>i.main && !i.hush).sort((a,b)=>(b.rk-a.rk)||(a.k-b.k)), dom=m[0];   // rules 9 (step 5): one dark, one light and a clear dominant — the loudest phrase is the darkest form and the largest, the highest voices the lightest (the canvas was all one value)
     if(dom){ dom.tone='dark'; const s2=Math.max(0,...m.slice(1).map(i=>i.s)); if(dom.s<s2*1.3) dom.s=Math.min(D*0.25, s2*1.3); m.slice(1).filter(i=>i.rk<0.95).sort((a,b)=>(b.reg-a.reg)||(a.k-b.k)).slice(0,2).forEach(it=>{ it.tone='light'; }); } }
-  if(t9 && pk) _fg9Partner(pk,A,CW,CH,D,R,items,under,pod ? '' : comp);
+  if(t9 && pk) _fg9Partner(pk,A,CW,CH,D,R,items,under,(pod && !/^v[pnqztk2sf]$/.test(pod)) ? '' : comp);
   return {items, under};
 }
 
