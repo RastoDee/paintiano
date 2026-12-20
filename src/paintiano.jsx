@@ -30270,7 +30270,7 @@ function _fu6Patch(src, p, q){
   const [dw,dh]=_fu6Dim(p), sh=5+p.r*0.03, ox=4+p.r*0.02, oy=6+p.r*0.03, pad=Math.ceil(sh*2+oy+2);
   const c=_fu6Can(Math.ceil((dw+2*pad)*q), Math.ceil((dh+2*pad)*q)), g=c.getContext('2d'); g.setTransform(q,0,0,q,0,0); g.translate(pad+dw/2, pad+dh/2);
   g.save(); g.shadowColor='rgba(8,6,12,.5)'; g.shadowBlur=sh*q; g.shadowOffsetX=ox*q; g.shadowOffsetY=oy*q; g.fillStyle='#0a080e'; _fu6Path(g,p,dw,dh); g.fill(); g.restore();
-  if(p.torn){ g.save(); g.fillStyle='#f4efe4'; _fu6Path(g,p,dw,dh); g.fill(); g.restore(); p._g=0.955; }   // torn paper: its white fibre shows at the tear
+  if(p.torn){ g.save(); g.fillStyle='#f4efe4'; _fu6Path(g,p,dw,dh); g.fill(); g.restore(); p._g=0.972; }   // torn paper: its white fibre shows at the tear
   g.save(); _fu6Path(g,p,dw,dh); g.clip(); g.drawImage(src, p.sx*q, p.sy*q, p.sw*q, p.sh*q, -dw/2, -dh/2, dw, dh); g.restore(); p._g=1;
   return {can:c, dw, dh, pad};
 }
@@ -30372,7 +30372,7 @@ function _kol6Shape(P, k, ss, keys){ const R=_fgRng((ss|0)^0x2b6e10c1);
     const w=p.w, h=p.h, Q=[];
     if(to==='torn'){ // (20 Dec 16:42, his word: "many wavy rectangles" = a stamp) torn by hand: one side, sometimes two, torn in a long uneven line; the others cut straight; the corners not square
       const tn=[0,0,0,0], t1=(R()*4)|0; tn[t1]=1; if(R()<0.35) tn[(t1+1+((R()*3)|0))%4]=1; const c=[[-w/2,-h/2],[w/2,-h/2],[w/2,h/2],[-w/2,h/2]].map(([x,y])=>[x+(R()-.5)*w*0.12, y+(R()-.5)*h*0.12]);
-      for(let e=0;e<4;e++){ const A=c[e], B=c[(e+1)%4]; Q.push(A); if(!tn[e]) continue; const L=Math.hypot(B[0]-A[0],B[1]-A[1]), nx=-(B[1]-A[1])/L, ny=(B[0]-A[0])/L, m=Math.max(18,Math.round(L/4)), amp=Math.min(w,h)*(0.05+0.06*R()), ph1=R()*6.28, ph2=R()*6.28, f1=1+R()*1.5, f2=3+R()*3, bow=(R()-.5)*0.12*Math.min(w,h);
+      for(let e=0;e<4;e++){ const A=c[e], B=c[(e+1)%4]; Q.push(A); if(!tn[e]) continue; const L=Math.hypot(B[0]-A[0],B[1]-A[1]), nx=-(B[1]-A[1])/L, ny=(B[0]-A[0])/L, m=Math.max(18,Math.round(L/4)), amp=Math.min(w,h)*(0.03+0.035*R()), ph1=R()*6.28, ph2=R()*6.28, f1=1+R()*1.5, f2=3+R()*3, bow=(R()-.5)*0.12*Math.min(w,h);
         for(let i=1;i<m;i++){ const u=i/m, env=Math.sin(Math.PI*u), off=bow*env+amp*(0.6*Math.sin(f1*6.28*u+ph1)+0.25*Math.sin(f2*6.28*u+ph2))*env+(R()-.5)*amp*0.18; Q.push([A[0]+(B[0]-A[0])*u+nx*off, A[1]+(B[1]-A[1])*u+ny*off]); } }
       p.torn=1; }
     else if(to==='quad'){ const sk=(R()-.5)*0.35*w; Q.push([-w/2+sk,-h/2],[w/2+sk*0.3,-h/2+(R()-.5)*h*0.14],[w/2-sk,h/2],[-w/2-sk*0.2,h/2+(R()-.5)*h*0.14]); }
@@ -30390,7 +30390,7 @@ function _fuCollage6(ctx,CW,CH,chords,lim,gc,ss,mode,F,noGround,seed){
   let cs=0; for(let i=0;i<n;i+=Math.max(1,(n/24)|0)){ const c=chords[i], ns=(c && (c.n||c.notes))||[]; cs=(cs*31+(ns.length ? (ns[0].m|0) : 7)+ns.length*131)>>>0; }   // the piece itself (the export paints from its own copy of the chords)
   const key0=['C6',keys.join(','),phs.join(','),seed|0,ss|0,CW,CH,mode,n,cs,(_variantCap==null ? '' : _variantCap),pk].join('|');
   let plan=_FU6_PLANS.get(key0);
-  if(!plan){ plan=_fu6Plan(chords,CW,CH,ss,keys.length,keys); if(_self) _kol6Shape(plan.P, keys[0], ss); else if(globalThis.__KOL==='mix' && (F.rv|0)>=9) _kol6Shape(plan.P, null, ss, keys); if(_FU6_PLANS.size>12) _FU6_PLANS.clear(); _FU6_PLANS.set(key0,plan); }
+  if(!plan){ plan=_fu6Plan(chords,CW,CH,ss,keys.length,keys); if(_self) _kol6Shape(plan.P, keys[0], ss); else if(globalThis.__KOL!=='old' && globalThis.__S9ALT!=='k18' && (F.rv|0)>=9) _kol6Shape(plan.P, null, ss, keys); if(_FU6_PLANS.size>12) _FU6_PLANS.clear(); _FU6_PLANS.set(key0,plan); }
   // the ground: the first member's painting, painted on as the piece plays
   _fu6Own(ctx, keys[0], CW, CH, chords, L, gc, seed, mode, phs[0], !!noGround);
   const sheet=(m,q)=>{ const src=_fu6Can(Math.ceil(CW*q), Math.ceil(CH*q)), g=src.getContext('2d'); g.setTransform(q,0,0,q,0,0); _fu6Own(g, keys[m], CW, CH, chords, n, gc, seed, mode, phs[m], false); if(!plan.cut[m]) _fu6Cut(plan, m, _fu6Look(src,CW,CH), CW, CH); return src; };
