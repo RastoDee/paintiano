@@ -457,8 +457,13 @@ Changed only where a gene was weak (audit of 55 pairs):
   Vonal's nested lines, Vega's checker, Supernovae's square-to-disc, Tridim's cube, Zebra's stripe, ruled lines, Vega-Nor's ovals, Riu-Kiu's bands), variant
   B the grid's law: its deformation F, its values V and the order T in which the piece's colours run (the song's grid drawn to the melody, Folklore's
   permutation, pyramids, a sphere, a wave, folded cubes, a pressing sphere, the tunnel, several bulges, crossing diagonals).
+  Riley NEW since his "Y" (20 Dec 17:09): ONE field of her bands over the whole canvas (`sfRil`): variant A what a band is made of (wide flat bands, Fall's
+  black line thickening and thinning, Late Morning's colour sequence, Blaze's zigzag edge, Cataract's pairs of thin lines, Crest's graded stack, the three-strand
+  ribbon, the Rhomboids' lozenges), variant B the law that carries them (the melody, Fall's growing wave, verticals narrow where loud, rings round the peak,
+  a travelling phase, a converging bundle, the braid, chevrons). Movement in Squares (7) and Hesitate (9) give their colour (as A the whole palette, as B every
+  other tone) and their fold: the bands press together toward a fold that sways with the melody; no squares, no discs.
   OLD (`_S9_OFF`, their builds stay in the code and are not entered) = Matisse. Not done yet:
-  Riley, af Klint, Haring, Mitchell, Lichtenstein, Delaunay, Thomas. His rules: (1) a figure of one variant set into the world of the other is a COLLAGE, also for the same
+  af Klint, Haring, Mitchell, Lichtenstein, Delaunay, Thomas. His rules: (1) a figure of one variant set into the world of the other is a COLLAGE, also for the same
   painter ("you paste something on something") — never again; the way that works is one composing picture taking orders from both
   variants. (2) Only TODAY's solo pictures may be used (the variant list in each `draw…Overlay` comment): no retired picture, no old
   look of a variant. (3) A copy of a protected work (`mix:1`) never shows its motif readably, only a thing or a colour of it.
