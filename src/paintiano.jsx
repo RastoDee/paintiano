@@ -30459,7 +30459,15 @@ function _kol6Lay(P, chords, CW, CH, ss, keys, phs){
     else if(L==='column'){ x=0.5+(y0-0.5)*0.34+jx; y=0.1+0.8*t; }
     else if(L==='frieze'){ x=0.08+0.84*t; y=0.5+(0.5-y0)*0.34+jy; }
     else { const a=-1.5708+t*6.2832*0.92, r=0.3+0.06*(y0-0.5); x=0.5+Math.cos(a)*r*S/CW; y=0.5+Math.sin(a)*r*S/CH; }
-    const m=Math.max(p.w,p.h)*0.3; p.x=Math.max(m*0.2,Math.min(CW-m*0.2,x*CW)); p.y=Math.max(m*0.2,Math.min(CH-m*0.2,y*CH)); });
+    p._tx=x*CW; p._ty=y*CH; });
+  // (his word 20 Dec 17:21: "not so regulated, not glued along a diagonal; some freedom, a little chaos") the piece only PULLS the free heap its way:
+  // a large cut-out moves part of the way to its place (how far: the piece's loudness of that moment, never all the way), a small one keeps
+  // where it lay on the rim of its larger one and moves with it, and every one keeps a free wobble of its own
+  const big=Q.filter(p=>p.t<2), D=new Map();
+  for(const p of big){ const pull=0.35+0.3*R(), ox=p.x, oy=p.y; p.x+= (p._tx-p.x)*pull+(R()-.5)*S*0.09; p.y+=(p._ty-p.y)*pull+(R()-.5)*S*0.09; D.set(p,[p.x-ox,p.y-oy]); }
+  for(const p of Q){ if(p.t<2) continue; let nb=null, nd=1e9; for(const q of big){ const d=Math.hypot(q.x-D.get(q)[0]-p.x, q.y-D.get(q)[1]-p.y); if(d<nd){ nd=d; nb=q; } }
+    if(nb){ const d=D.get(nb); p.x+=d[0]*(0.75+0.3*R()); p.y+=d[1]*(0.75+0.3*R()); } }
+  for(const p of Q){ const m=Math.max(p.w,p.h)*0.3; p.x=Math.max(m*0.2,Math.min(CW-m*0.2,p.x)); p.y=Math.max(m*0.2,Math.min(CH-m*0.2,p.y)); }
 }
 function _fuCollage6(ctx,CW,CH,chords,lim,gc,ss,mode,F,noGround,seed){
   const n=chords.length; if(!n) return;
