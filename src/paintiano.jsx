@@ -30287,7 +30287,7 @@ function _fu6Look(src, CW, CH){
 function _fu6Cut(plan, m, A, CW, CH){
   const used=[], box=(I,x,y,w,h)=>I[(y+h)*A.W1+x+w]-I[y*A.W1+x+w]-I[(y+h)*A.W1+x]+I[y*A.W1+x];
   let airy=false; const find=(bw,bh)=>{ const w=Math.max(1,Math.min(A.aw,Math.round(bw*A.f))), h=Math.max(1,Math.min(A.ah,Math.round(bh*A.f))); let best=null;
-    for(let y=0;y<=A.ah-h;y+=2) for(let x=0;x<=A.aw-w;x+=2){ const bare=box(A.B,x,y,w,h)/(w*h); let s=box(A.E,x,y,w,h)/(w*h)*(1-0.85*bare); if(airy) s=(bare>0.25 && bare<0.8) ? 100/(1+s) : -1;   // an airy sheet: where the strokes breathe, not bare ground
+    for(let y=0;y<=A.ah-h;y+=2) for(let x=0;x<=A.aw-w;x+=2){ const bare=box(A.B,x,y,w,h)/(w*h); let s=box(A.E,x,y,w,h)/(w*h)*(1-0.85*bare); if(airy) s=(bare>0.1 && bare<0.45) ? s : s*0.15;   // an airy sheet: where the strokes breathe, not bare ground
       for(const u of used){ const ox=Math.max(0,Math.min(x+w,u[0]+u[2])-Math.max(x,u[0])), oy=Math.max(0,Math.min(y+h,u[1]+u[3])-Math.max(y,u[1])); s-=0.9*s*(ox*oy)/(w*h); }   // not the same place twice
       if(!best || s>best[0]) best=[s,x,y,bare,w,h]; }
     return best; };
