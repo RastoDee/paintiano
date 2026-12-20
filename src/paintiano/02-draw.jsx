@@ -28142,7 +28142,7 @@ const _KOL6={pollock:'torn', mitchell:'torn', thomas:'torn', monet:'torn', bloom
   klee:{disc:'rect', poly:'rect'}, pop:{disc:'rect', poly:'rect'}, lichtenstein:{poly:'rect'}, hokusai:{disc:'rect', poly:'rect'}, gold:{poly:'rect'},
   rothko:{disc:'rect', poly:'rect'}, wave:{disc:'rect', poly:'rect'}, arcs:{poly:'rect'}, bulge:{poly:'rect'}, kusama:{poly:'disc'}, delaunay:{poly:'disc'}, spiral:{poly:'disc'}};
 function _kol6Shape(P, k, ss, keys){ const R=_fgRng((ss|0)^0x2b6e10c1);
-  for(const p of P){ if(p.kind==='strip') continue; const T=_KOL6[keys ? keys[p.m] : k]; if(!T) continue; let to=(T==='torn') ? 'torn' : (T[p.kind]||p.kind);
+  for(const p of P){ if(p.kind==='strip' || p.own) continue; const T=_KOL6[keys ? keys[p.m] : k]; if(!T) continue; let to=(T==='torn') ? 'torn' : (T[p.kind]||p.kind);
     if(to==='torn'){ if(P._tn===undefined) P._tn=(R()<0.5) ? 0 : 1; if(P._tn>=1 || R()>0.5) to='rect'; else P._tn=1; }   /* (his word 20 Dec 16:50: "not every one", "as a touch of life") one torn sheet in a whole picture at most, and only in about half of them */   // (his word 20 Dec 16:43: "not so often") a painter tears one sheet, seldom two; the rest he cuts straight if(to===p.kind) continue;
     if(to==='rect'){ if(p.kind!=='rect'){ const r=p.r; if(R()<.5){ p.w=r*1.9; p.h=r*1.9/1.618034; } else { p.w=r*1.9/1.618034; p.h=r*1.9; } p.sw=p.w; p.sh=p.h; } p.kind='rect'; p.pts=null; continue; }
     if(to==='disc'){ p.w=p.h=Math.max(p.w,p.h); p.sw=p.sh=p.w; p.kind='disc'; p.pts=null; continue; }
@@ -28291,6 +28291,29 @@ function _kol6Fr(plan, CW, CH, ss){ const R=_fgRng((ss|0)^0x6f2a19b3), big=plan.
 function _kol6NoBand(plan, ss){ const R=_fgRng((ss|0)^0x7b0a2d15);
   for(const p of plan.P){ if(p.kind!=='strip') continue; const r=Math.min(p.w,p.h)/0.62; p.kind='rect';
     if(R()<.5){ p.w=r*1.9; p.h=r*1.9/1.618034; } else { p.w=r*1.9/1.618034; p.h=r*1.9; } p.sw=p.w; p.sh=p.h; p.r=r; p.rot=(R()-.5)*0.28; } }
+/*KOL6GST*/ // A GUEST'S PAPER CUT TO THE GROUND PAINTER'S MARK (20 Dec 2026, workshop __KOL='gs'; his "something else for those 4"): not
+// rectangles of the guest laid his way, but the guest's paper cut into the shape of the leader's own stroke. Pollock: ribbons the shape of a
+// poured line; Mitchell: long narrow shreds in the run of her strokes; Monet: small torn dabs scattered as his broken touch; Rothko: one thin
+// sliver on the seam between his fields, the guest's motif unreadable in it.
+function _kol6Gst(plan, CW, CH, ss, g){ const R=_fgRng((ss|0)^0x47a51e3d), S=Math.min(CW,CH), big=plan.P.filter(p=>p.kind!=='strip').sort((a,b)=>b.r-a.r); if(!big.length) return;
+  const T=big[0], out=[], born=(i,n)=>big[Math.min(big.length-1,(i*big.length/n)|0)].born;
+  const mk=(o,i,n)=>Object.assign({own:1,t:2,m:1,kind:'rect',pts:null,rot:0,sx:0,sy:0,skip:false,born:born(i,n)},o,{sw:o.w,sh:o.h,r:Math.max(o.w,o.h)/2});
+  if(g==='pollock'){ const n=4+((R()*3)|0);
+    for(let i=0;i<n;i++){ const w=S*(0.35+0.3*R()), h=S*(0.22+0.2*R()), m=16, th=S*(0.018+0.022*R()); let a=R()*6.28, x=-w*0.42, y=(R()-.5)*h*0.6; const C=[];
+      for(let k=0;k<m;k++){ C.push([x,y]); a+=(R()-.5)*1.3; x+=w*0.84/m; y=Math.max(-h*0.42,Math.min(h*0.42,y+Math.sin(a)*h*0.12)); }
+      const Lf=[], Rt=[]; C.forEach((c,k)=>{ const q=C[Math.min(m-1,k+1)], p0=C[Math.max(0,k-1)], dx=q[0]-p0[0], dy=q[1]-p0[1], d=Math.hypot(dx,dy)||1, wv=th*(0.5+Math.abs(Math.sin(k*0.9+i))*(k===0||k===m-1?0.3:1));
+        Lf.push([c[0]-dy/d*wv, c[1]+dx/d*wv]); Rt.push([c[0]+dy/d*wv, c[1]-dx/d*wv]); });
+      out.push(mk({x:CW*(0.2+0.6*R()), y:CH*(0.12+0.76*R()), w, h, rot:(R()-.5)*1.4, pts2:Lf.concat(Rt.reverse())}, i, n)); } }
+  else if(g==='mitchell'){ const n=9+((R()*5)|0), bx=[CW*(0.3+0.15*R()), CW*(0.55+0.15*R())], by=[CH*(0.35+0.1*R()), CH*(0.6+0.1*R())], dir=(R()-.5)*0.5;
+    for(let i=0;i<n;i++){ const b=i%2, l=S*(0.28+0.22*R()), t=S*(0.035+0.03*R()), ta=0.6+0.4*R();
+      out.push(mk({x:bx[b]+(R()-.5)*S*0.25, y:by[b]+(R()-.5)*S*0.3, w:t, h:l, rot:dir+(b?0.5:-0.2)+(R()-.5)*0.5, pts2:[[-t/2,-l/2+t*R()],[t/2*ta,-l/2],[t/2,l/2-t*R()],[-t/2*ta,l/2]]}, i, n)); } }
+  else if(g==='monet'){ const n=18+((R()*10)|0), cy=CH*(0.35+0.3*R());
+    for(let i=0;i<n;i++){ const s=S*(0.05+0.06*R()), Q=[], k=7, a0=R()*6.28; for(let j=0;j<k;j++){ const a=a0+j/k*6.283, f=0.6+0.4*R(); Q.push([Math.cos(a)*s*0.9*f, Math.sin(a)*s*0.55*f]); }
+      out.push(mk({x:CW*(0.08+0.84*R()), y:cy+(R()-.5)*CH*0.45*(0.5+R()), w:s*1.9, h:s*1.2, rot:(R()-.5)*0.6, pts2:Q}, i, n)); } }
+  else if(g==='rothko'){ const w=CW*(0.62+0.2*R()), h=CH*(0.025+0.02*R());
+    out.push(mk({x:CW*(0.5+(R()-.5)*0.08), y:CH*(0.46+0.12*R()), w, h, rot:(R()-.5)*0.02, soft:1}, 0, 1)); }
+  else return;
+  plan.P=out; }
 function _fuCollage6(ctx,CW,CH,chords,lim,gc,ss,mode,F,noGround,seed){
   const n=chords.length; if(!n) return;
   if((F.rv|0)>=9 && F.keys.length>=2 && F.keys.every(q=>q===F.keys[0]) && _KOL7_SC[F.keys[0]] && F.phs[0]!==F.phs[1] && (globalThis.__KOL==='new' || (_KOL7_ON[F.keys[0]] && globalThis.__KOL!=='old'))){ _fuCollage7(ctx,CW,CH,chords,lim,gc,ss,mode,F,noGround,seed); return; }   /*KOL7HOOK*/ // workshop only, until his word
@@ -28302,7 +28325,7 @@ function _fuCollage6(ctx,CW,CH,chords,lim,gc,ss,mode,F,noGround,seed){
   let cs=0; for(let i=0;i<n;i+=Math.max(1,(n/24)|0)){ const c=chords[i], ns=(c && (c.n||c.notes))||[]; cs=(cs*31+(ns.length ? (ns[0].m|0) : 7)+ns.length*131)>>>0; }   // the piece itself (the export paints from its own copy of the chords)
   const key0=['C6',keys.join(','),phs.join(','),seed|0,ss|0,CW,CH,mode,n,cs,(_variantCap==null ? '' : _variantCap),pk].join('|');
   let plan=_FU6_PLANS.get(key0);
-  if(!plan){ plan=_fu6Plan(chords,CW,CH,ss,keys.length,keys); if(globalThis.__KOL==='dom' && (F.rv|0)>=9) _kol6Dom(plan, CW, CH, ss); /* (his picks 20 Dec 18:29-18:54: the critic's first wave, Rothko B, Monet B with light, Pollock B2, Mitchell B; Francis stays) */ if(_self && keys[0]==='rothko') _kol6Rk(plan, CW, CH, ss); if(_self && keys[0]==='monet') _kol6Mo(plan, CW, CH, ss); if(_self && keys[0]==='pollock') _kol6Pl(plan, CW, CH, ss); if(_self && keys[0]==='mitchell') _kol6Mi(plan, CW, CH, ss); if(globalThis.__KOL==='fr' && _self && keys[0]==='bloom') _kol6Fr(plan, CW, CH, ss); if(globalThis.__KOL==='wx' && !_self && (F.rv|0)>=9 && keys.length===2){ const g=keys[0]; if(g==='rothko') _kol6Rk(plan, CW, CH, ss); else if(g==='monet') _kol6Mo(plan, CW, CH, ss); else if(g==='pollock') _kol6Pl(plan, CW, CH, ss); else if(g==='mitchell') _kol6Mi(plan, CW, CH, ss); if(g==='rothko') plan.P.forEach(p=>{ p.m=1; }); }   /* workshop: the ground painter lays his guest's paper his own way */ if(globalThis.__KOL!=='old' && globalThis.__S9ALT!=='k18' && (F.rv|0)>=9) _kol6NoBand(plan, ss); /* (his "1" 20 Dec 19:40) */ if(globalThis.__KOL==='lay' && (F.rv|0)>=9) _kol6Lay(plan.P, chords, CW, CH, ss, keys, phs); if(_self) _kol6Shape(plan.P, keys[0], ss); else if(globalThis.__KOL!=='old' && globalThis.__S9ALT!=='k18' && (F.rv|0)>=9) _kol6Shape(plan.P, null, ss, keys); if(_FU6_PLANS.size>12) _FU6_PLANS.clear(); _FU6_PLANS.set(key0,plan); }
+  if(!plan){ plan=_fu6Plan(chords,CW,CH,ss,keys.length,keys); if(globalThis.__KOL==='dom' && (F.rv|0)>=9) _kol6Dom(plan, CW, CH, ss); /* (his picks 20 Dec 18:29-18:54: the critic's first wave, Rothko B, Monet B with light, Pollock B2, Mitchell B; Francis stays) */ if(_self && keys[0]==='rothko') _kol6Rk(plan, CW, CH, ss); if(_self && keys[0]==='monet') _kol6Mo(plan, CW, CH, ss); if(_self && keys[0]==='pollock') _kol6Pl(plan, CW, CH, ss); if(_self && keys[0]==='mitchell') _kol6Mi(plan, CW, CH, ss); if(globalThis.__KOL==='fr' && _self && keys[0]==='bloom') _kol6Fr(plan, CW, CH, ss); if(globalThis.__KOL==='gs' && !_self && (F.rv|0)>=9 && keys.length===2) _kol6Gst(plan, CW, CH, ss, keys[0]); if(globalThis.__KOL==='wx' && !_self && (F.rv|0)>=9 && keys.length===2){ const g=keys[0]; if(g==='rothko') _kol6Rk(plan, CW, CH, ss); else if(g==='monet') _kol6Mo(plan, CW, CH, ss); else if(g==='pollock') _kol6Pl(plan, CW, CH, ss); else if(g==='mitchell') _kol6Mi(plan, CW, CH, ss); if(g==='rothko') plan.P.forEach(p=>{ p.m=1; }); }   /* workshop: the ground painter lays his guest's paper his own way */ if(globalThis.__KOL!=='old' && globalThis.__S9ALT!=='k18' && (F.rv|0)>=9) _kol6NoBand(plan, ss); /* (his "1" 20 Dec 19:40) */ if(globalThis.__KOL==='lay' && (F.rv|0)>=9) _kol6Lay(plan.P, chords, CW, CH, ss, keys, phs); if(_self) _kol6Shape(plan.P, keys[0], ss); else if(globalThis.__KOL!=='old' && globalThis.__S9ALT!=='k18' && (F.rv|0)>=9) _kol6Shape(plan.P, null, ss, keys); if(_FU6_PLANS.size>12) _FU6_PLANS.clear(); _FU6_PLANS.set(key0,plan); }
   // the ground: the first member's painting, painted on as the piece plays
   _fu6Own(ctx, keys[0], CW, CH, chords, L, gc, seed, mode, phs[0], !!noGround);
   const sheet=(m,q)=>{ const src=_fu6Can(Math.ceil(CW*q), Math.ceil(CH*q)), g=src.getContext('2d'); g.setTransform(q,0,0,q,0,0); _fu6Own(g, keys[m], CW, CH, chords, n, gc, seed, mode, phs[m], false); if(!plan.cut[m]) _fu6Cut(plan, m, _fu6Look(src,CW,CH), CW, CH); return src; };
