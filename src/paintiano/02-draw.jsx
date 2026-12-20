@@ -24996,14 +24996,17 @@ function _fu0Place(u, pitch, F, CW, CH, r1, r2, i, n){
 }
 /* Matisse with himself (20 Dec 2026, the owner: keep the old Synthesis, but the circles read as stamps and the stars are weak): a disc becomes one of
    his own cut papers (coral, the Vence leaf, the algue, the feuille) and a star the jagged star of his Icarus, both from his solo shapes (_MT_SH) */
+const _FG9_MTPL=new WeakMap();   // where Matisse's papers lie on each canvas (with himself)
 function _fg9MtCut(g,s,cA,R,kind){ const seed=(R()*1e6)|0, fx=R()<0.5?-1:1; const P=_mtShapePolys(kind,0,kind==='lobed'?-s*0.12:0,s*(kind==='star'?1.05:kind==='coral'?0.85:0.95),kind==='star'?R()*6.28:(R()-.5)*0.6,seed,fx);
-  g.save(); g.beginPath(); for(const Q of P) _mtPoly(g,Q); g.shadowColor='rgba(28,18,8,0.18)'; g.shadowBlur=Math.max(1,s*0.06); g.shadowOffsetX=s*0.012; g.shadowOffsetY=s*0.024; g.fillStyle=cA; g.fill('nonzero'); g.restore(); }
+  g.save(); g.globalAlpha=1; g.beginPath(); for(const Q of P) _mtPoly(g,Q); g.shadowColor='rgba(28,18,8,0.18)'; g.shadowBlur=Math.max(1,s*0.06); g.shadowOffsetX=s*0.012; g.shadowOffsetY=s*0.024; g.fillStyle=cA; g.fill('nonzero'); g.restore(); }
 _FG_FORM9.v9mtcut=(g,s,cA,cB,R)=>{ const q=R(); _fg9MtCut(g,s,cA,R,q<0.34?'coral':q<0.6?'lobed':q<0.82?'algae':'feuille'); };
 _FG_FORM9.v9mtstar=(g,s,cA,cB,R)=>{ const k=5+(R()*3|0), r0=R()*6.28, P=[]; for(let i=0;i<k;i++){ const a=r0+i/k*6.2832+(R()-.5)*0.35, L=s*(0.78+0.36*R()), w=3.1416/k*(0.62+0.3*R()), ri=s*(0.36+0.12*R());
     P.push([Math.cos(a-w)*ri,Math.sin(a-w)*ri]); P.push([Math.cos(a-0.05)*L,Math.sin(a-0.05)*L]); P.push([Math.cos(a+0.06)*L*(0.9+0.1*R()),Math.sin(a+0.06)*L*(0.9+0.1*R())]); }   /* the tip a little blunt, as scissors leave it */
-  g.save(); g.beginPath(); _mtPoly(g,P); g.shadowColor='rgba(28,18,8,0.18)'; g.shadowBlur=Math.max(1,s*0.06); g.shadowOffsetX=s*0.012; g.shadowOffsetY=s*0.024; g.fillStyle=cA; g.fill('nonzero'); g.restore(); };
+  g.save(); g.globalAlpha=1; g.beginPath(); _mtPoly(g,P); g.shadowColor='rgba(28,18,8,0.18)'; g.shadowBlur=Math.max(1,s*0.06); g.shadowOffsetX=s*0.012; g.shadowOffsetY=s*0.024; g.fillStyle=cA; g.fill('nonzero'); g.restore(); };
 function _fu0Mark(ctx, kind, r, col, F, R, ang, col2){
-  col2 = col2 || col; if((F.rv|0)>=9 && globalThis.__S9ALT!=='k18' && (kind==='disc' || kind==='starburst') && F.keys.length>1 && F.keys.every(k=>k==='matisse')) kind = kind==='disc' ? 'v9mtcut' : 'v9mtstar';   // Matisse with himself: his own shapes, no stamps
+  col2 = col2 || col; if((F.rv|0)>=9 && globalThis.__S9ALT!=='k18' && (kind==='disc' || kind==='starburst') && F.keys.length>1 && F.keys.every(k=>k==='matisse')) { kind = kind==='disc' ? 'v9mtcut' : 'v9mtstar'; r*= kind==='v9mtcut' ? 1.6 : 1.3;   // Matisse with himself: his own shapes, no stamps; larger, as his papers are
+    const T=ctx.getTransform ? ctx.getTransform() : null; if(T && ctx.canvas){ const sc=Math.hypot(T.a,T.b)||1, x=T.e/sc, y=T.f/sc, k=Math.round(x)+','+Math.round(y)+','+Math.round(r), L=_FG9_MTPL.get(ctx.canvas)||[]; _FG9_MTPL.set(ctx.canvas,L);
+      if(!L.some(q=>q[3]===k)){ if(L.some(q=>Math.hypot(q[0]-x,q[1]-y)<(q[2]+r)*0.82)) return; L.push([x,y,r,k]); } } }   // no paper lies over another: one that would is not cut (the same mark painted again keeps its place)
   if((F.rv|0)>=9 && globalThis.__S9ALT!=='k18' && (globalThis.__S9ALT==='nite' || (F.keys[0]==='pollock' && (F.phs[0]|0)>0 && !F.keys.every(k=>k==='pollock')))){ if(kind==='splat') kind='v9drop'; else if(kind==='v9pour') kind='v9skein'; }   // rules 9: Pollock pours and flings, in every Synthesis (the stamped discs and the beaded skein are gone)
   /*F9SYN*/ if(_FG_FORM9[kind]){ ctx.save(); ctx.rotate(ang); ctx.globalAlpha=Math.max((F.rv|0)>=9 ? (F.edge>0.15 ? _FS9[6] : _FS9[1]) : 0, F._lf||0, Math.min(F.alpha/Math.sqrt(F.layers), F._la||1)); ctx.fillStyle=col; ctx.strokeStyle=col; const _k0=(F.rv|0)>=9 ? F.keys[0] : '';
     if(_k0==='pollock' && (kind==='v9pour' || kind==='v9skein')){ const q=R(); ctx.globalAlpha*=0.55+0.45*q; if(ctx.scale) ctx.scale(0.6+0.9*q, 0.6+0.9*q); }   // sixth pass: Pollock's skeins vary in weight and length (the review: one intensity)
