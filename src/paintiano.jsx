@@ -9642,6 +9642,48 @@ function _frnNew(ctx,CW,CH,chords,lim,gc,ss,mode,kind){
     return list; });
 }
 // === FRNEW END ===
+// RULES 9 · Francis with himself (the method after the review, 20 Dec 2026): ONE picture of soaked stains on the white. The first variant gives the paint: its colours as they
+// change through the piece, how thin it is, how it drips, spatters and bleeds (read from his real picture of this piece, stain by stain); the second where the stains lie
+// and how large (its layout: the listening colonies, the packed field, the blue balls, the edge, the great red heap, the hanging row, the matrix of bands, the mandala, the
+// thrown canvas, the cascade). Nothing is laid on anything: every stain is one stain of the second picture in the paint of the first.
+let _FR9_CAP=null;
+function _fr9List(v,CW,CH,chords,gc,ss,mode){ const cn=chords.length, D=Math.min(CW,CH), S=_frSetup(chords,gc,mode), out=[];
+  if(v===1){ const A=_kd2Analyze(chords,gc,mode), G=_frF2Geom(chords,CW,CH,ss,A), N=G.cells.length; G.cells.forEach((c,k)=>{ const col=_frWetN(A.pcCol((G.P[k] && G.P[k].pc)||0,60)); out.push({id:k,t:k/Math.max(1,N),x:c.cx,y:c.cy,r:c.r*0.92,sx:1,sy:1,col,alpha:0.8,drip:0,dripLen:0,spat:0,edge:1,bleed:0.15}); }); return out; }
+  if(v===6){ const r=_frR(87000,ss); r(); const nv=3+Math.floor(r()*2), nh=3+Math.floor(r()*2); let id=0;
+    for(let i=0;i<nv+nh;i++){ const vert=i<nv, p=vert ? CW*((i+0.5)/nv+(r()-.5)*0.12) : CH*((i-nv+0.5)/nh+(r()-.5)*0.12), w=D*(0.035+r()*0.03), col=S.pal[i%4], L=vert ? CH : CW, n=Math.round(L/(w*1.3));
+      for(let k=0;k<n;k++){ const u=(k+0.5)/n, t=_frClamp(u*0.85+i/(nv+nh)*0.15,0,1); out.push({id:id++,t,x:vert ? p+(r()-.5)*w*0.3 : u*CW,y:vert ? u*CH : p+(r()-.5)*w*0.3,r:w*0.9,sx:vert ? 0.8 : 1.6,sy:vert ? 1.6 : 0.8,col,alpha:0.5,drip:vert ? 0 : 0.25,dripLen:0.8,spat:0.3,edge:0.6,bleed:0.4}); } }
+    for(let i=0;i<nv;i++) for(let j=0;j<nh;j++){ const x=CW*((i+0.5)/nv), y=CH*((j+0.5)/nh); out.push({id:id++,t:(i*nh+j+0.5)/(nv*nh),x,y,r:D*(0.05+0.03*r()),sx:1,sy:1,col:S.col((i*nh+j)/(nv*nh)),alpha:0.6,drip:0.5,dripLen:1,spat:0.8,spatN:1.2,spatR:1.4,edge:0.8,bleed:0.5}); }
+    return out; }
+  const F=[_frListen,null,francisPhaseBlueBalls,francisPhaseEdge,francisPhaseBigRed,francisPhaseHanging,null,francisPhaseMandala][v];
+  _FR9_CAP=out; try{ if(F) F(_S9_NUL,CW,CH,chords,cn,gc,ss,mode); else _frnNew(_S9_NUL,CW,CH,chords,cn,gc,ss,mode,v===8?2:3); }catch(_){ } _FR9_CAP=null;
+  out.forEach((c,k)=>{ c.id=k; }); return out; }
+function _fs9Fr(ctx,CW,CH,chords,lim,gc,ss,mode,a,b,noGround){
+  // (his "1", 20 Dec 15:42: the first try was only the second variant's picture in the first one's paint) — now the FIRST variant is his picture of this piece, stain by stain,
+  // and the second variant's law re-orders it: its colonies, its packed field, its few great balls, its open middle, its heap, its hanging row, its bands, its mandala, its
+  // thrown splashes, its cascade. Neither of his pictures has that build; every stain stays his stain.
+  if(!lim || !chords || !chords.length) return true;
+  const isBW=mode==='bw'; if(!noGround) _frGround(ctx,CW,CH,isBW);
+  const M=_fr9List(a,CW,CH,chords,gc,ss,mode); if(!M.length){ _fu6Own(ctx,'bloom',CW,CH,chords,lim,gc,ss,mode,b,!!noGround); return true; }
+  const D=Math.min(CW,CH), R=_frR(91300+a*10+b,ss), cl=_frClamp, cx=CW/2, cy=CH*0.48, n=M.length, cn=chords.length, mix=(p,q,k)=>p+(q-p)*k;
+  const mel=[], ld=[]; for(let k=0;k<8;k++){ let s=0,c=0,v=0; for(let i=Math.floor(k*cn/8);i<Math.floor((k+1)*cn/8);i++){ const ns=(chords[i]&&(chords[i].n||chords[i].notes))||[]; for(const x of ns){ s+=(x.m!==undefined?x.m:60); v+=(x.v!==undefined?x.v:80); c++; } } mel.push(c?s/c:60); ld.push(c?v/c:0); }
+  const lo=Math.min(...mel), hi=Math.max(...mel), mh=mel.map(v=>(v-lo)/Math.max(1,hi-lo)); let pk=0; ld.forEach((v,k)=>{ if(v>ld[pk]) pk=k; });
+  let L=M.map(c=>Object.assign({},c));
+  if(b===0){ L.forEach(c=>{ const k=Math.min(7,Math.floor(c.t*8)), px=CW*(0.12+0.76*(k+0.5)/8), py=CH*(0.82-0.64*mh[k]); c.x=mix(c.x,px+(R()-0.5)*D*0.22,0.68); c.y=mix(c.y,py+(R()-0.5)*D*0.18,0.68); c.r*=0.9; }); }   // colonies along the melody's line
+  else if(b===1){ const hx=CW*(0.25+0.5*(pk+0.5)/8), hy=CH*0.47, GA=Math.PI*2*(1-1/((1+Math.sqrt(5))/2)), st=Math.max(1,Math.ceil(n/70)); L.sort((p,q)=>p.t-q.t); L=L.filter((_,k)=>k%st===0); const c0=Math.sqrt(CW*CH*0.62/Math.PI/Math.max(1,L.length));   // pressed into one tissue that grows out from the loudest place, each stain as large as its place (the Field)
+    L.forEach((c,k)=>{ const rr=c0*Math.sqrt(k+0.5), an=k*GA; c.x=hx+Math.cos(an)*rr*0.95; c.y=hy+Math.sin(an)*rr*1.25; c.r=c0*1.05; c.sx=1; c.sy=1; c.drip=(c.drip||0)*0.3; c.spat=(c.spat||0)*0.3; c.edge=1; c.alpha=Math.min(0.9,(c.alpha||0.5)+0.15); }); }
+  else if(b===2){ const G=Math.max(6,Math.min(13,Math.round(n/10))), out=[]; for(let g=0;g<G;g++){ const sub=L.filter(c=>Math.min(G-1,Math.floor(c.t*G))===g); if(!sub.length) continue; let x=0,y=0,A=0; for(const c of sub){ x+=c.x; y+=c.y; A+=c.r*c.r; } x/=sub.length; y/=sub.length; y=mix(y,CH*(0.14+0.72*(g+0.5)/G),0.55); x=mix(x,CW*(0.2+0.6*R()),0.35);   // a few great balls, each gathered from one stretch of his stains, the rest flung around it
+      out.push(Object.assign({},sub[0],{x,y,r:cl(Math.sqrt(A)*1.05,D*0.085,D*0.2),sx:1.05,sy:0.95,alpha:Math.min(0.8,(sub[0].alpha||0.5)+0.12),spat:1,spatN:2,spatR:1.8,drip:Math.max(0.35,sub[0].drip||0)})); for(const c of sub) if(R()<0.3){ const an=R()*6.28, d=Math.sqrt(A)*(0.9+R()*0.8); out.push(Object.assign({},c,{x:x+Math.cos(an)*d,y:y+Math.sin(an)*d,r:c.r*0.28,drip:0})); } } L=out; }
+  else if(b===3){ const Dm=Math.hypot(cx,cy); L.forEach(c=>{ let dx=c.x-cx, dy=c.y-cy; const d=Math.hypot(dx,dy)||1; dx/=d; dy/=d; const e=Math.min((dx>0 ? (CW-cx) : cx)/Math.max(1e-6,Math.abs(dx)), (dy>0 ? (CH-cy) : cy)/Math.max(1e-6,Math.abs(dy))), to=e*(0.8+0.22*R()); c.x=cx+dx*Math.max(d,to); c.y=cy+dy*Math.max(d,to); }); }   // pushed out to the edges: the middle is the open white
+  else if(b===4){ const hx=CW*(0.25+0.5*(pk+0.5)/8), hy=CH*0.46; let ms=0; L.forEach(c=>{ ms+=(c.x-hx)*(c.x-hx)+(c.y-hy)*(c.y-hy); }); const kk=cl(D*0.3/Math.max(1,Math.sqrt(ms/L.length)),0.3,0.85); L.forEach(c=>{ c.x=hx+(c.x-hx)*kk; c.y=hy+(c.y-hy)*kk; c.r*=1.25; }); }   // drawn together into one heap where the piece is loudest
+  else if(b===5){ const rows=2+(n>90?1:0); L.forEach(c=>{ const rr=Math.min(rows-1,Math.floor(c.t*rows)); c.y=CH*(0.05+0.2*rr)+(R()-0.5)*D*0.05; c.r*=0.85; c.drip=Math.max(0.85,c.drip||0); c.dripLen=Math.max(2.8,c.dripLen||0); }); }   // lifted into rows at the top, the paint running down
+  else if(b===6){ const nv=3, nh=4, X=[...Array(nv)].map((_,i)=>CW*((i+0.5)/nv)), Y=[...Array(nh)].map((_,j)=>CH*((j+0.5)/nh)); L.forEach(c=>{ let bx=X[0], by=Y[0]; for(const x of X) if(Math.abs(x-c.x)<Math.abs(bx-c.x)) bx=x; for(const y of Y) if(Math.abs(y-c.y)<Math.abs(by-c.y)) by=y;   // snapped onto the bands of a matrix, drawn out along them
+      if(Math.abs(bx-c.x)/CW<Math.abs(by-c.y)/CH){ c.x=bx+(R()-0.5)*D*0.02; c.sx=0.7; c.sy=1.6; } else { c.y=by+(R()-0.5)*D*0.02; c.sx=1.6; c.sy=0.7; } c.r*=0.8; }); }
+  else if(b===7){ const out=[]; L.forEach((c,i)=>{ if(i%3) return; const dx=c.x-cx, dy=c.y-cy, d=Math.min(Math.hypot(dx,dy),D*0.5), an=Math.atan2(dy,dx); for(let k=0;k<6;k++){ const a2=(k%2 ? -an : an)+Math.floor(k/2)*Math.PI*2/3; out.push(Object.assign({},c,{x:cx+Math.cos(a2)*d*0.85,y:cy+Math.sin(a2)*d*0.85,r:c.r*0.8})); } }); L=out; }   // turned into a mandala: his stains repeated three times round and mirrored
+  else if(b===8){ const out=[]; const ink=isBW ? [40,40,44] : [52,40,44]; L.forEach(c=>{ for(let k=0;k<3;k++){ const an=R()*6.28, d=c.r*(0.6+R()*2.2); out.push(Object.assign({},c,{x:c.x+Math.cos(an)*d,y:c.y+Math.sin(an)*d,r:c.r*(0.25+R()*0.25),spat:0.9,spatN:1.2,spatR:1.5,drip:0.12,col:R()<0.08 ? ink : c.col})); } }); L=out; }   // thrown: every stain broken into splashes flung across the sheet, a few dark flecks
+  else { const left=((ss>>>3)&1)===0; L.forEach(c=>{ const t=c.t, tx=CW*(0.08+0.78*Math.pow(t,1.3)), ty=CH*(0.04+0.88*t); c.x=mix(c.x,left ? tx : CW-tx,0.72); c.y=mix(c.y,ty,0.72); c.r*=cl(1.25-0.6*t,0.6,1.3); c.drip=Math.max(0.45,c.drip||0); }); }   // a cascade down one side: great above, smaller as they fall
+  L.forEach((c,i)=>{ c.id=i; });
+  _frBuild(ctx,CW,CH,chords,lim,gc,ss,mode,()=>L,_frDrawCellN);
+  return true; }
 function drawBloomOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
   if(_oneGo('bloom')) return _onePaint('bloom',ctx,CW,CH,chords,lim,gc,sessionSeed,mode,phaseIndex);   // on his own: the one painter (see ONE PAINTER)
   if(!lim || !chords || !chords.length) return;
@@ -9717,7 +9759,8 @@ function _frSetup(chords,gc,mode){ const isBW=mode==='bw'; const ch=(typeof comp
 // build: spec(S,D,CW,CH) returns cell specs with t; cells are made & drawn in time order up to the reveal
 function _frBuild(ctx,CW,CH,chords,lim,gc,ss,mode,spec,draw){
   const S=_frSetup(chords,gc,mode), D=Math.min(CW,CH), cn=S.cn; const reveal=_frClamp(Math.max(1,Math.min(cn,lim))/cn,0,1);
-  const list=spec(S,D,CW,CH); list.sort((a,b)=>(a.t-b.t)||(a.id-b.id));
+  const list=spec(S,D,CW,CH); if(_FR9_CAP){ for(const c of list) _FR9_CAP.push(c); return; }   /* Francis with himself reads his pictures stain by stain (_fs9Fr) */
+  list.sort((a,b)=>(a.t-b.t)||(a.id-b.id));
   const n=Math.ceil(list.length*reveal);
   ctx.save();
   for(let i=0;i<n;i++){ const c=list[i]; const rnd=_frR(c.id*13+70001,ss); (draw||_frDrawCell)(ctx,_frMakeCell(rnd,c,D),D); }
@@ -26215,6 +26258,7 @@ const _FG_FORM9={
       if(v>0.78 && R()<0.4){ const d=a+(R()-0.5)*1.4, r=s*(0.1+0.5*R()); spat.push([px+Math.cos(d)*r,py+Math.sin(d)*r,Math.max(0.5,w*(0.15+0.7*R()*R()))]); }
       if(px*px+py*py>lim*lim){ let t=Math.atan2(-py,-px)-a; t=Math.atan2(Math.sin(t),Math.cos(t)); da+=t*0.12; } }
     _polDrawSkeinBody(g,{pts,pools,spat},col,1,D); },
+  v9pool:(g,s,cA,cB,R)=>{ _FG_FORM9.v9drop(g,s*3.6,cA,cB,R); },   /* Pollock with himself in Genesis: the same fallen paint, as a pool the size the flat disc had */
   v9drop:(g,s,cA,cB,R)=>{ g.globalAlpha=1; const D=(g.canvas && Math.min(g.canvas.width,g.canvas.height)) || s*5, col=_fuRgb(cA), r0=s*(0.09+0.15*R()), dir=R()*6.2832;   // paint fallen from the stick: one fat uneven drop, its companions, and the fine spray thrown the way the hand moved
     _polBlobBody(g,0,0,r0,col,1,D,true);
     const m=2+(R()*4|0); for(let k=0;k<m;k++){ const t=dir+(R()-0.5)*2.2, d=r0*(1.3+2.6*R()); _polBlobBody(g,Math.cos(t)*d,Math.sin(t)*d,r0*(0.18+0.4*R()),col,1,D,true); }
@@ -27253,7 +27297,11 @@ function _fgLayout(comp, A, CW, CH, D, R, v3, ff, v7, v8, pod, t9, pk){
           ctx.fillStyle=_fgCss(q); ctx.fillRect(0,CH*r/rows,CW,CH/rows); } });
       items.forEach(it=>{ const f=clamp(it.u,0,0.9999)*rows, row=Math.floor(f); it.x=CW*(0.05+0.9*(f-row)); it.y=CH*((row+0.5)/rows); it.s=Math.min(CH/rows*0.5, size(it,0.09)); it.rot=0; }); break; }
     case 'frieze': {   // Pollock: three friezes read like a score, the forms swept along in one rhythm
-      if(v7) under.push((ctx,P)=>{   // rules 7: his thrown lines run through the three friezes, under the forms (they stood in rows on bare canvas)
+      if(v7 && pk==='self') under.push((ctx,P)=>{   /* F9POLSELF: Pollock with himself — the lines under the forms are poured with momentum (his solo line body), not an even wave */
+        const r=_fgRng(7272); for(let row=0;row<3;row++) for(let k=0;k<3;k++){ const pts=[]; let x=CW*(-0.04+0.3*r()), y=CH*((row+0.2+0.6*r())/3), a=(r()-0.5)*1.2, da=0; const n=26+(r()*22|0), st=CW*1.25/n;
+          for(let i=0;i<n;i++){ pts.push({x,y}); da=da*0.72+(r()-0.5)*0.95; a+=da; a*=0.9; if(r()<0.1) a+=(r()<0.5?-1:1)*(1.6+1.2*r()); x+=Math.cos(a)*st*(0.5+r()); y+=Math.sin(a)*st*(0.7+r())+(CH*((row+0.5)/3)-y)*0.06; }
+          _polLineBody(ctx,pts,D*(0.0035+0.006*r()), _fuRgb(k%3===1 ? P.light : k%3===2 ? P.c(A.pcCol(A.tonic,60),0.6) : P.ink), 0.85, D); } });
+      else if(v7) under.push((ctx,P)=>{   // rules 7: his thrown lines run through the three friezes, under the forms (they stood in rows on bare canvas)
         const r=_fgRng(7272); for(let row=0;row<3;row++) for(let k=0;k<4;k++){ const pts=[], y0=CH*((row+0.5)/3), amp=CH*(rowed ? 0.11 : 0.2), ph=r()*6.28, fq=2+3*r();
           for(let i=0;i<=72;i++){ const u=i/72; pts.push([CW*(-0.05+1.1*u), y0+Math.sin(u*fq*6.28+ph)*amp*(0.5+0.5*Math.sin(u*9+k))+Math.sin(u*31+ph*2)*amp*0.12, 0.7+0.5*Math.sin(u*17+k)]); }
           _pkRibbon(ctx,pts,D*(0.004+0.006*r()), k%3===1 ? P.light : k%3===2 ? P.c(A.pcCol(A.tonic,60),0.6) : P.ink, 0.5); } });
@@ -27391,10 +27439,11 @@ function _fgPaint(ctx,CW,CH,chords,lim,gc,ss,mode,F,ph,noGround){
     let form=deal.form>=0 ? gene(deal.form).form : null, hand2=null; const hand=hof(gene(deal.hand).hand)||_FG_HAND.flat, comp=gene(deal.comp).comp, PAL=((P0)=> (v7 && !bw) ? _fgPal7(P0, _g95Lead(F,V9)>0 && !(hand.glow || [_FG_HAND.glow,_FG_HAND.glow8,_FG_HAND.glowdots8].includes(hand))) : v3 ? Object.assign({}, P0, {ground:_fuPig3(P0.ground), c:(c,q)=>_fuPig3(P0.c(c,q))}) : P0)(_fg9Ground(_fgColour(gene(deal.col).col,A,bw,v7,v8), V9 && V9[fr9 ? deal.comp : deal.col], A, bw, keys.length>1 && keys.every(k=>k===keys[0])));   // rules 3: pigment, not screen light · rules 7: the palette's two rules (_fgPal7)
     if(deal.x2>=0){ const g2=gene(deal.x2); if(form && g2.form){ const f={}; for(const [k,w] of Object.entries(form)) f[k]=(f[k]||0)+w/2; for(const [k,w] of Object.entries(g2.form)) f[k]=(f[k]||0)+w/2; form=f; } else hand2=hof(g2.hand)||null; }
     /*F9MIX*/ if(V9 && form && !(V9[0] && !_g95Keep(F) && !keys.every(k=>k===keys[0]))){ const oth=keys.map((_,i)=>i).filter(i=>i!==deal.form && V9[i] && V9[i].f); if(oth.length){ const o={}; for(const [q,w] of Object.entries(form)) o[q]=(o[q]||0)+w*0.72; for(const i of oth) for(const [q,w] of Object.entries(V9[i].f)) o[q]=(o[q]||0)+w*0.28/oth.length; form=o; } }   // rules 9 (his word, 19 Dec): every member's variant shows its own forms — the member dealt the form leads, the others' variants come in at a quarter
+    /*F9POLSELF*/ if(V9 && form && keys.length>1 && keys.every(k=>k==='pollock')){ const M={splat:'v9pool',cutout:'v9pool',disc:'v9pool',v9pour:'v9skein',v9muralloop:'v9skein'}, o={}; for(const [q,w] of Object.entries(form)){ const n=M[q]||q; o[n]=(o[n]||0)+w; } form=o; }   /* Pollock with himself (his word, 20 Dec: the regular flat circles): his own paint from the solo pictures — the fallen drop with its uneven rim and the poured line with its momentum — instead of the flat round splat, the cut-out leaf and the even wavy line */
     /*F9OWNFORM*/ if(fr9){ const k0=keys[deal.comp], T0=_FG9[k0], N0=_capN(ARTIST_VARIANT_N[k0]||10), v0=((((F.phs||[])[deal.comp]|0)%N0)+N0)%N0, f0=T0 && T0[v0] && T0[v0].f; if(f0) form=Object.assign({},f0); }   // and his own forms from his variant's picture (the pours, the clumps, the pads, the soft fields), also where the audit kept the old genes: the partner's leaves and waves stood in for them
     /*F9CELL*/ if(false && form && form.cell && _g95Lead(F,V9)>0){   // off again (his word, 19 Dec 22:25: Francis's flat stones 'completely wrong'): his wet cell stays, soaked in
       form=Object.assign({},form,{v9cell:(form.v9cell||0)+form.cell}); delete form.cell; }
-    const kz9=V9!==null && keys[deal.comp]==='kusama' && (((F.phs||[])[deal.comp]|0)%_capN(ARTIST_VARIANT_N.kusama||10))!==0, L=_fgLayout(comp,A,CW,CH,D,_fgRng((ss|0)^0x5f3759df),v3,v3 ? _fgFill(form, Object.assign({},F,{edge:0,alpha:1,layers:1,fs:'A',tr:null,_S:D}), v7) : 0, v7, (v8 && kz9) ? 9+((A.hr && A.hr.pace>=0.6) ? 1 : 0) : (v8 && _g95Lead(F,V9)>0) ? 9 : v8, _fg9PodOf(F,V9,keys,deal.comp,A), _g95Lead(F,V9)>0 ? (fr9 ? 2 : 1) : 0, (_g95Lead(F,V9)>0 && keys.length===2 && keys[0]!==keys[1]) ? keys[1] : null), items=L.items.slice().sort((a,b)=>(a.t-b.t)||(a.k-b.k));
+    const kz9=V9!==null && keys[deal.comp]==='kusama' && (((F.phs||[])[deal.comp]|0)%_capN(ARTIST_VARIANT_N.kusama||10))!==0, L=_fgLayout(comp,A,CW,CH,D,_fgRng((ss|0)^0x5f3759df),v3,v3 ? _fgFill(form, Object.assign({},F,{edge:0,alpha:1,layers:1,fs:'A',tr:null,_S:D}), v7) : 0, v7, (v8 && kz9) ? 9+((A.hr && A.hr.pace>=0.6) ? 1 : 0) : (v8 && _g95Lead(F,V9)>0) ? 9 : v8, _fg9PodOf(F,V9,keys,deal.comp,A), _g95Lead(F,V9)>0 ? (fr9 ? 2 : 1) : 0, (_g95Lead(F,V9)>0 && keys.length===2 && keys[0]!==keys[1]) ? keys[1] : (V9 && keys.length>1 && keys.every(k=>k==='pollock')) ? 'self' : null), items=L.items.slice().sort((a,b)=>(a.t-b.t)||(a.k-b.k));
     if(V9 && V9[deal.comp] && V9[deal.comp].l) _fg9Lay(L, V9[deal.comp].l, CW, CH, D);   // rules 9: the composition as the comp member's variant sets it
     const big=CW*sx*CH*sy>4.2e6;   // a poster: drawn straight, not kept
     K={key, chords, A, D, form, hand, hand2, PAL, L, items, v7, v8, Fm:Object.assign({},F,{edge:0,alpha:1,layers:1,fs:'A',tr:null,_S:D}), n:0, can:null, cx:null, big, deal:{form:keys[deal.form]||'-',hand:keys[deal.hand],comp:keys[deal.comp],col:keys[deal.col],x2:deal.x2>=0 ? keys[deal.x2] : null}};
@@ -29933,6 +29982,7 @@ function _fs9Bh(ctx,CW,CH,chords,lim,gc,ss,mode,a,b,noGround){
 }
 function _fs9Self(ctx, CW, CH, chords, lim, gc, ss, mode, F, noGround){
   const k=F.keys[0];
+  if(k==='bloom'){ const a=((F.phs[0]|0)%10+10)%10, b=(((F.phs[1]===undefined ? a : F.phs[1])|0)%10+10)%10; if(a===b){ _fu6Own(ctx,k,CW,CH,chords,lim,gc,ss,mode,a,!!noGround); return true; } return _fs9Fr(ctx,CW,CH,chords,lim,gc,ss,mode,a,b,noGround); }   /* Francis with himself: one picture of stains (_fs9Fr) */
   if(k==='raffel'){ const a=((F.phs[0]|0)%10+10)%10, b=(((F.phs[1]===undefined ? a : F.phs[1])|0)%10+10)%10; if(a===b){ _fu6Own(ctx,k,CW,CH,chords,lim,gc,ss,mode,a,!!noGround); return true; } return false; }   /* RafFel with himself: one figure of his (sfRaf), the same variant twice his own picture */
   if(k==='rothko' || k==='kusama' || k==='bauhaus'){ const a=((F.phs[0]|0)%10+10)%10, b=(((F.phs[1]===undefined ? a : F.phs[1])|0)%10+10)%10; if(a===b){ _fu6Own(ctx,k,CW,CH,chords,lim,gc,ss,mode,a,!!noGround); return true; } return k==='rothko' ? (globalThis.__S9ALT==='rotf' ? _fs9Rot(ctx,CW,CH,chords,lim,gc,ss,mode,a,b,noGround) : _fs9RotK(ctx,CW,CH,chords,lim,gc,ss,mode,a,b,noGround)) : k==='kusama' ? (globalThis.__S9ALT==='obl' ? _fs9Obl(ctx,k,CW,CH,chords,lim,gc,ss,mode,a,b,noGround) : _fs9KuC(ctx,CW,CH,chords,lim,gc,ss,mode,a,b,noGround)) : (globalThis.__S9ALT==='lay' ? _fs9Lay(ctx,k,CW,CH,chords,lim,gc,ss,mode,a,b,noGround) : _fs9Bh(ctx,CW,CH,chords,lim,gc,ss,mode,a,b,noGround)); }
   if(_S9_PRE[k] || k==='kandinsky'){ const a=((F.phs[0]|0)%10+10)%10, b=(((F.phs[1]===undefined ? a : F.phs[1])|0)%10+10)%10; if(a===b){ _fu6Own(ctx,k,CW,CH,chords,lim,gc,ss,mode,a,!!noGround); return true; } if(k==='kandinsky' && (a===1 || b===1)) return false;   /* the Cosmic scatter is a transcription of the notes, the owner keeps it out of the fusions with himself: the earlier scene paints */ return k==='kandinsky' ? _fs9Kan(ctx,CW,CH,chords,lim,gc,ss,mode,a,b,noGround) : _fs9Told(ctx,k,CW,CH,chords,lim,gc,ss,mode,a,b,noGround); }
@@ -29975,7 +30025,7 @@ function _fs9Own(ctx, CW, CH, chords, lim, gc, ss, mode, F, noGround){
 }
 function _fuSynth5(ctx, CW, CH, chords, lim, gc, ss, mode, F0, noGround){
   if(!chords || !chords.length) return;
-  if((F0.rv|0)>=9 && F0.keys.length>1 && F0.keys.every(k=>k===F0.keys[0]) && globalThis.__S9ALT!=='k18'){ if(globalThis.__S9ALT==='own'){ _fs9Own(ctx,CW,CH,chords,lim,gc,ss,mode,F0,noGround); return; } if((!_S9_OFF[F0.keys[0]] || globalThis.__S9ALT==='five') && (_S9_SF[F0.keys[0]] || _S9_PRE[F0.keys[0]] || F0.keys[0]==='mondrian' || F0.keys[0]==='matisse' || F0.keys[0]==='kandinsky' || F0.keys[0]==='rothko' || F0.keys[0]==='kusama' || F0.keys[0]==='bauhaus' || F0.keys[0]==='gold' || F0.keys[0]==='raffel') && _fs9Self(ctx,CW,CH,chords,lim,gc,ss,mode,F0,noGround)) return; }
+  if((F0.rv|0)>=9 && F0.keys.length>1 && F0.keys.every(k=>k===F0.keys[0]) && globalThis.__S9ALT!=='k18'){ if(globalThis.__S9ALT==='own'){ _fs9Own(ctx,CW,CH,chords,lim,gc,ss,mode,F0,noGround); return; } if((!_S9_OFF[F0.keys[0]] || globalThis.__S9ALT==='five') && (_S9_SF[F0.keys[0]] || _S9_PRE[F0.keys[0]] || F0.keys[0]==='mondrian' || F0.keys[0]==='matisse' || F0.keys[0]==='kandinsky' || F0.keys[0]==='rothko' || F0.keys[0]==='kusama' || F0.keys[0]==='bauhaus' || F0.keys[0]==='gold' || F0.keys[0]==='raffel' || F0.keys[0]==='bloom') && _fs9Self(ctx,CW,CH,chords,lim,gc,ss,mode,F0,noGround)) return; }
   if((F0.rv|0)>=9 && F0.keys.length===2 && (globalThis.__S9ALT==='nite' || globalThis.__S9ALT==='gst') && (_S9_GST.has(F0.keys[0]) || (globalThis.__S9ALT==='gst' && F0.keys[0]!=='pollock')) && _S9_GSTM[F0.keys[1]] && F0.keys[0]!==F0.keys[1] && (F0.phs[0]|0)>0 && !(F0.keys[0]==='hokusai' && F0.keys[1]==='lichtenstein')){ _fs9Guest(ctx,CW,CH,chords,lim,gc,ss,mode,F0,noGround); return; }
   const F = _fu0Fuse(F0.keys, F0.phs, F0.rv); if(!F) return;
   const tr=(ctx.getTransform ? ctx.getTransform() : null), sx=Math.min(3,Math.max(1,tr ? Math.hypot(tr.a,tr.b) : 1)), sy=Math.min(3,Math.max(1,tr ? Math.hypot(tr.c,tr.d) : 1));

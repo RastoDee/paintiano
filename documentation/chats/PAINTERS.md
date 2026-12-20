@@ -449,8 +449,12 @@ Changed only where a gene was weak (audit of 55 pairs):
   triangles, Chladni sand, Penrose rhombs, harmonograph lines, a string's standing wave), variant B the law, each its own construction (golden spiral of
   squares, Lissajous, sky wheel of fifths, phyllotaxis, sectors and rings, the Tonnetz walk and its echoes, nodal lines, five-fold symmetry, damped
   pendulum, strings). The same variant twice = his own picture. 8+1 stays as it was (`_S9_RFOLD`, his word 14:58).
+  Francis NEW since his "1" (20 Dec 15:55): ONE picture of stains (`_fs9Fr`): variant A is his real picture of the piece, stain by stain (read through
+  `_FR9_CAP` from `_frBuild`), variant B's law re-orders it (colonies on the melody, a tissue from the loudest place, a few great balls, out to the
+  edges, one heap, rows running down, matrix bands, a mirrored mandala, thrown splashes, a cascade). His word on the first try: B's layout in A's
+  paint only looked like a Francis solo; a Synthesis must give a build none of his pictures has.
   OLD (`_S9_OFF`, their builds stay in the code and are not entered) = Matisse. Not done yet:
-  Francis, Vasarely, Riley, af Klint, Haring, Mitchell, Lichtenstein, Delaunay, Thomas. His rules: (1) a figure of one variant set into the world of the other is a COLLAGE, also for the same
+  Vasarely, Riley, af Klint, Haring, Mitchell, Lichtenstein, Delaunay, Thomas. His rules: (1) a figure of one variant set into the world of the other is a COLLAGE, also for the same
   painter ("you paste something on something") — never again; the way that works is one composing picture taking orders from both
   variants. (2) Only TODAY's solo pictures may be used (the variant list in each `draw…Overlay` comment): no retired picture, no old
   look of a variant. (3) A copy of a protected work (`mix:1`) never shows its motif readably, only a thing or a colour of it.
@@ -488,3 +492,5 @@ Changed only where a gene was weak (audit of 55 pairs):
   pointing at them; he likes Miró B. For the critic: one zip, Gymnopédie sheets + pilots, about 10 MB.
 
 - 20 Dec 2026 (the owner: "the quieting can go" for the painters whose Synthesis with himself is tuned, approved and on main): in `_ONE` such a painter carries `syn:1` — his inner fusions are a Synthesis as often as a Collage or a Genesis (a third each; the Synthesis always of two ways, as it is built). Today: kusama, picasso, matisse, pollock, miro, mondrian, bauhaus, kandinsky, gold, arcs, hokusai, klee (rothko and monet keep their own `kinds`). The other ten keep the rare Synthesis (12 %) until the Synthesis thread has tuned them and he has approved; then add `syn:1` and renew that painter's approved pictures.
+
+- **Pollock with himself in the Genesis** (20 Dec 2026, the owner saw "regular flat circles" on dev): when every member is Pollock, his flat marks become his solo paint — `splat`/`cutout`/`disc` → `v9pool` (the solo drop, large), `v9pour`/`v9muralloop` → `v9skein` (`/*F9POLSELF*/` in `_fg9Of`), and the lines under the forms in the `frieze` layout are poured through `_polLineBody` instead of an even wave (`_fgLayout` gets `pk==="self"` only then). His Genesis with other painters still has the old marks: the owner wants only those shapes changed there (discs → poured paint), nothing general, in the next Genesis round; `pollock.3.matisse` stays as it is.
