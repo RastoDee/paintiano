@@ -30560,12 +30560,12 @@ function _fu6Look(src, CW, CH){
 }
 function _fu6Cut(plan, m, A, CW, CH){
   const used=[], box=(I,x,y,w,h)=>I[(y+h)*A.W1+x+w]-I[y*A.W1+x+w]-I[(y+h)*A.W1+x]+I[y*A.W1+x];
-  const find=(bw,bh)=>{ const w=Math.max(1,Math.min(A.aw,Math.round(bw*A.f))), h=Math.max(1,Math.min(A.ah,Math.round(bh*A.f))); let best=null;
-    for(let y=0;y<=A.ah-h;y+=2) for(let x=0;x<=A.aw-w;x+=2){ const bare=box(A.B,x,y,w,h)/(w*h); let s=box(A.E,x,y,w,h)/(w*h)*(1-0.85*bare);
+  let airy=false; const find=(bw,bh)=>{ const w=Math.max(1,Math.min(A.aw,Math.round(bw*A.f))), h=Math.max(1,Math.min(A.ah,Math.round(bh*A.f))); let best=null;
+    for(let y=0;y<=A.ah-h;y+=2) for(let x=0;x<=A.aw-w;x+=2){ const bare=box(A.B,x,y,w,h)/(w*h); let s=box(A.E,x,y,w,h)/(w*h)*(1-0.85*bare); if(airy) s=(bare>0.1 && bare<0.45) ? s : s*0.15;   // an airy sheet: where the strokes breathe, not bare ground
       for(const u of used){ const ox=Math.max(0,Math.min(x+w,u[0]+u[2])-Math.max(x,u[0])), oy=Math.max(0,Math.min(y+h,u[1]+u[3])-Math.max(y,u[1])); s-=0.9*s*(ox*oy)/(w*h); }   // not the same place twice
       if(!best || s>best[0]) best=[s,x,y,bare,w,h]; }
     return best; };
-  for(const p of plan.P){ if(p.m!==m) continue;
+  for(const p of plan.P){ if(p.m!==m) continue; airy=!!p.airy;
     let bw=Math.min(CW,p.w), bh=Math.min(CH,p.h), best=find(bw,bh);
     if(p.kind==='strip' && best[3]>_FU6_BAND){   // a band of mostly bare ground is a bar across the picture: he cuts a sheet there instead
       p.kind='rect'; if(p.w>=p.h){ p.w=Math.min(CW,p.r*1.9); p.h=Math.min(CH,p.r*1.9/1.618034); } else { p.w=Math.min(CW,p.r*1.9/1.618034); p.h=Math.min(CH,p.r*1.9); } p.rot*=4;
@@ -30595,8 +30595,10 @@ function _fu6Patch(src, p, q){
   const [dw,dh]=_fu6Dim(p), sh=5+p.r*0.03, ox=4+p.r*0.02, oy=6+p.r*0.03, pad=Math.ceil(sh*2+oy+2);
   const c=_fu6Can(Math.ceil((dw+2*pad)*q), Math.ceil((dh+2*pad)*q)), g=c.getContext('2d'); g.setTransform(q,0,0,q,0,0); g.translate(pad+dw/2, pad+dh/2);
   g.save(); g.shadowColor='rgba(8,6,12,.5)'; g.shadowBlur=sh*q; g.shadowOffsetX=ox*q; g.shadowOffsetY=oy*q; g.fillStyle='#0a080e'; _fu6Path(g,p,dw,dh); g.fill(); g.restore();
-  if(p.torn){ g.save(); g.fillStyle='#f4efe4'; _fu6Path(g,p,dw,dh); g.fill(); g.restore(); p._g=0.972; }   // torn paper: its white fibre shows at the tear
-  g.save(); _fu6Path(g,p,dw,dh); g.clip(); g.drawImage(src, p.sx*q, p.sy*q, p.sw*q, p.sh*q, -dw/2, -dh/2, dw, dh); g.restore(); p._g=1;
+  if(p.torn){ g.save(); g.fillStyle='#f4efe4'; _fu6Path(g,p,dw,dh); g.fill(); g.restore(); p._g=0.972; }
+  if(p.linen){ g.save(); g.fillStyle='#e6dcc6'; _fu6Path(g,p,dw,dh); g.fill(); g.restore(); }   // torn paper: its white fibre shows at the tear
+  if(p.linen){ g.save(); g.beginPath(); const mg=Math.min(dw,dh)*0.05; g.rect(-dw/2+mg,-dh/2+mg,dw-2*mg,dh-2*mg); g.clip(); g.drawImage(src, p.sx*q, p.sy*q, p.sw*q, p.sh*q, -dw/2, -dh/2, dw, dh); g.restore(); }
+  else { g.save(); _fu6Path(g,p,dw,dh); g.clip(); g.drawImage(src, p.sx*q, p.sy*q, p.sw*q, p.sh*q, -dw/2, -dh/2, dw, dh); g.restore(); } p._g=1;
   return {can:c, dw, dh, pad};
 }
 // Lichtenstein's explosion on its own small sheet, the paper's shadow under it (painted as the fusions always painted it: his form, his dot screen, his colours)
@@ -30704,6 +30706,136 @@ function _kol6Shape(P, k, ss, keys){ const R=_fgRng((ss|0)^0x2b6e10c1);
     else if(to==='tri'){ const a0=R()*6.2832; for(let i=0;i<3;i++){ const a=a0+i*2.0944; Q.push([Math.cos(a)*w/2, Math.sin(a)*h/2]); } }
     else if(to==='blob'){ const m=14, a0=R()*6.28, f1=0.18+R()*0.12, f2=R()*6.28; for(let i=0;i<m;i++){ const a=a0+i/m*6.2832, rr=0.5*(1-f1+f1*Math.sin(2*a+f2)+0.1*Math.sin(3*a)); Q.push([Math.cos(a)*w*rr, Math.sin(a)*h*rr*0.9]); } }
     p.kind='rect'; p.pts=null; p.pts2=Q; } }
+/*KOL6LAY*/ // THE COLLAGE'S LAYOUT (20 Dec 2026, workshop __KOL='lay'): rules 6 heaped every Collage on one golden point, so they all looked
+// alike. The piece and the painter of the ground choose how the paper is laid: a heap (dense chords; Picasso, Matisse, Klimt), a scatter
+// across the sheet (big leaps; Pollock, Mitchell, Kusama), a diagonal (a piece that rises or falls; Hokusai, Monet), a column (a narrow,
+// smooth melody; Rothko, Francis), a frieze across the middle (Mondrian, Bauhaus, Klee, Stella, Vasarely, Riley), a ring round a void
+// (a quiet piece; Delaunay, af Klint, Kandinsky). Each cut-out lies where its chord is: time across, height up and down. Sizes stay.
+const _KOL6_AFF={picasso:'heap', matisse:'heap', gold:'heap', pollock:'scatter', mitchell:'scatter', kusama:'scatter', pop:'scatter', hokusai:'diag', monet:'diag', thomas:'diag',
+  rothko:'column', bloom:'column', miro:'scatter', mondrian:'frieze', bauhaus:'frieze', klee:'frieze', arcs:'frieze', bulge:'frieze', wave:'frieze', delaunay:'ring', spiral:'ring', kandinsky:'ring', lichtenstein:'diag', raffel:'ring'};
+function _kol6Lay(P, chords, CW, CH, ss, keys, phs){
+  const n=chords.length; if(!n || !P.length) return; const S=Math.min(CW,CH), R=_fgRng((ss|0)^0x1a7e0b55);
+  const top=[], vel=[]; let dens=0;
+  for(const c of chords){ const ns=(c && (c.n||c.notes))||[]; let m=-1, v=0; for(const q of ns){ if(q && q.m!==undefined && q.m>m) m=q.m; v+=(q && q.v!==undefined ? q.v : 80); } top.push(m); vel.push(ns.length ? v/ns.length : 0); dens+=ns.length; }
+  dens/=n; const T=top.filter(m=>m>=0); if(T.length<4) return;
+  const lo=Math.min(...T), hi=Math.max(...T), span=hi-lo, th=Math.max(1,Math.floor(T.length/3)), mean=(a)=>a.reduce((s,x)=>s+x,0)/Math.max(1,a.length);
+  const rise=mean(T.slice(-th))-mean(T.slice(0,th)); let lp=0; for(let i=1;i<T.length;i++) lp+=Math.abs(T[i]-T[i-1]); lp/=T.length-1; const loud=mean(vel.filter(v=>v>0));
+  let h=0; for(const v of phs) h=(Math.imul(h^(v+7),0x9E3779B1)>>>0); const hr=(i)=>((Math.imul(h^(i*0x632BE5AB),0x85EBCA6B)>>>0)/4294967296);
+  const sc={heap:0.45+(dens>3.2?0.45:0), scatter:Math.min(1,lp/5), diag:Math.min(1,Math.abs(rise)/7), column:(span<15?0.55:0)+(lp<2.2?0.25:0), frieze:0.4, ring:(loud<62?0.6:0.1)};
+  const aff=_KOL6_AFF[keys[0]]; if(aff) sc[aff]+=0.45; let i=0; for(const k in sc) sc[k]+=0.35*hr(i++);   // the piece first, then his nature; the pair itself tips a close call
+  let L='heap', best=-1; for(const k in sc) if(sc[k]>best){ best=sc[k]; L=k; }
+  try{ globalThis.__KOL6L=L; }catch(_){}
+  if(L==='heap') return;
+  const Q=P.filter(p=>p.kind!=='strip').sort((a,b)=>a.born-b.born), N=Q.length; const hs=Q.map(p=>{ let m=-1; for(let q=p.born;q>=0 && m<0;q--) m=top[q]; return m<0 ? 0.5 : (m-lo)/Math.max(1,span); });
+  const rk=hs.map((x,j)=>j).sort((a,b)=>hs[a]-hs[b]||a-b), hr2=new Array(N); rk.forEach((j,r)=>{ hr2[j]=0.6*(N>1 ? r/(N-1) : 0.5)+0.4*hs[j]; });
+  const up=rise>=0;
+  Q.forEach((p,j)=>{ const t=N>1 ? j/(N-1) : 0.5, y0=hr2[j], jx=(R()-.5)*0.06, jy=(R()-.5)*0.06; let x, y;
+    if(L==='scatter'){ x=0.12+0.76*(p.born+0.5)/n+jx; y=0.86-0.72*y0+jy; }
+    else if(L==='diag'){ x=0.16+0.68*t+(y0-0.5)*0.14; y=(up ? 0.84-0.68*t : 0.16+0.68*t)+(0.5-y0)*0.1+jy; }
+    else if(L==='column'){ x=0.5+(y0-0.5)*0.34+jx; y=0.1+0.8*t; }
+    else if(L==='frieze'){ x=0.08+0.84*t; y=0.5+(0.5-y0)*0.34+jy; }
+    else { const a=-1.5708+t*6.2832*0.92, r=0.3+0.06*(y0-0.5); x=0.5+Math.cos(a)*r*S/CW; y=0.5+Math.sin(a)*r*S/CH; }
+    p._tx=x*CW; p._ty=y*CH; });
+  // (his word 20 Dec 17:21: "not so regulated, not glued along a diagonal; some freedom, a little chaos") the piece only PULLS the free heap its way:
+  // a large cut-out moves part of the way to its place (how far: the piece's loudness of that moment, never all the way), a small one keeps
+  // where it lay on the rim of its larger one and moves with it, and every one keeps a free wobble of its own
+  const big=Q.filter(p=>p.t<2), D=new Map();
+  for(const p of big){ const pull=0.35+0.3*R(), ox=p.x, oy=p.y; p.x+= (p._tx-p.x)*pull+(R()-.5)*S*0.09; p.y+=(p._ty-p.y)*pull+(R()-.5)*S*0.09; D.set(p,[p.x-ox,p.y-oy]); }
+  for(const p of Q){ if(p.t<2) continue; let nb=null, nd=1e9; for(const q of big){ const d=Math.hypot(q.x-D.get(q)[0]-p.x, q.y-D.get(q)[1]-p.y); if(d<nd){ nd=d; nb=q; } }
+    if(nb){ const d=D.get(nb); p.x+=d[0]*(0.75+0.3*R()); p.y+=d[1]*(0.75+0.3*R()); } }
+  for(const p of Q){ const m=Math.max(p.w,p.h)*0.3; p.x=Math.max(m*0.2,Math.min(CW-m*0.2,p.x)); p.y=Math.max(m*0.2,Math.min(CH-m*0.2,p.y)); }
+}
+/*KOL6DOM*/ // FEWER, ONE DOMINANT (20 Dec 2026 17:27, his "1", workshop __KOL='dom'): ten cut-outs of one size on the ground's own texture
+// said nothing in any layout. A collage stands on the opposite: one large cut-out that rules the picture (it may run off an edge), two to
+// four small ones as its counterpoint, and open ground. The pieces are the old ones, only fewer.
+function _kol6Dom(plan, CW, CH, ss){ const P=plan.P, R=_fgRng((ss|0)^0x0d0b1e55), S=Math.min(CW,CH);
+  const dom=P.find(p=>p.t===0); if(!dom) return; const sm=P.filter(p=>p.t>=2 && p.kind!=='strip').sort((a,b)=>b.r-a.r);
+  const k=2+((R()*3)|0), keep=sm.slice(0,k);
+  const f=1.3+0.25*R(); dom.w*=f; dom.h*=f; dom.sw=dom.w; dom.sh=dom.h; dom.r*=f; if(dom.pts2) dom.pts2=dom.pts2.map(([x,y])=>[x*f,y*f]); if(dom.pts) dom.pts=dom.pts.map(([x,y])=>[x*f,y*f]);
+  const ex=R()<0.5 ? -1 : 1, ey=R()<0.5 ? -1 : 1, side=R();   // it runs off one edge (or a corner), the open ground opposite
+  dom.x=CW/2+ex*(side<0.5 ? CW*0.5-dom.w*0.38 : CW*(0.1+0.08*R())); dom.y=CH/2+ey*(side<0.5 ? CH*(0.06+0.1*R()) : CH*0.5-dom.h*0.4); dom.rot=(R()-.5)*0.18;
+  // the small ones: one bites into the dominant's rim, the others lie out in the open ground, far from it and from each other
+  keep.forEach((p,j)=>{ p.r*=0.85; p.w*=0.85; p.h*=0.85; p.sw=p.w; p.sh=p.h; if(p.pts2) p.pts2=p.pts2.map(([x,y])=>[x*0.85,y*0.85]); if(p.pts) p.pts=p.pts.map(([x,y])=>[x*0.85,y*0.85]);
+    if(j===0){ const a=Math.atan2(CH/2-dom.y, CW/2-dom.x)+(R()-.5)*1.2, d=Math.min(dom.w,dom.h)*0.48; p.x=dom.x+Math.cos(a)*d; p.y=dom.y+Math.sin(a)*d; }
+    else { let best=null; for(let c=0;c<24;c++){ const x=CW*(0.12+0.76*R()), y=CH*(0.1+0.8*R()); let sc=Math.hypot((x-dom.x)/CW,(y-dom.y)/CH); for(const q of keep.slice(0,j)) sc=Math.min(sc, 1.3*Math.hypot((x-q.x)/CW,(y-q.y)/CH)); if(!best || sc>best[0]) best=[sc,x,y]; } p.x=best[1]; p.y=best[2]; }
+    p.rot=(R()-.5)*0.5; });
+  plan.P=[dom].concat(keep); }
+/*KOL6RK*/ // ROTHKO WITH HIMSELF (20 Dec 2026, critic's first wave, his "1"; workshop __KOL='rk'): not cardboard architecture. Two to four large
+// flat papers of his other painting, laid as his fields lie (one above the other, wide, almost straight), no band, no shadow, their edge
+// soft as his: the paper breathes into the ground.
+function _kol6Rk(plan, CW, CH, ss){ const R=_fgRng((ss|0)^0x5a17c0de), big=plan.P.filter(p=>p.kind!=='strip').sort((a,b)=>b.r-a.r);
+  const k=2+((R()*3)|0), keep=big.slice(0,Math.min(k,big.length)); if(!keep.length) return;
+  const gap=CH*(0.03+0.03*R()), top=CH*(0.07+0.04*R()), usable=CH-2*top-gap*(keep.length-1);
+  const wts=keep.map(()=>0.6+R()); const tw=wts.reduce((s,x)=>s+x,0); let y=top;
+  keep.forEach((p,j)=>{ const h=usable*wts[j]/tw, w=CW*(0.7+0.14*R()); p.w=w; p.h=h; p.sw=w; p.sh=h; p.r=Math.max(w,h)/2; p.kind='rect'; p.pts=null; p.pts2=null; p.torn=0;
+    p.x=CW/2+(R()-.5)*CW*0.06; p.y=y+h/2; p.rot=(R()-.5)*0.03; p.soft=1; y+=h+gap; });
+  plan.P=keep; }
+// a soft paper: his painting inside a rectangle whose edge fades (a blurred mask made with a shadow, so every browser draws it alike)
+function _kol6SoftPatch(src, p, q){ const dw=p.w, dh=p.h, b=Math.max(4,Math.min(dw,dh)*(p.wet ? 0.16 : 0.06)), pad=Math.ceil(b*2.5);
+  const c=_fu6Can(Math.ceil((dw+2*pad)*q), Math.ceil((dh+2*pad)*q)), g=c.getContext('2d'); g.setTransform(q,0,0,q,0,0);
+  g.drawImage(src, (p.sx-pad)*q, (p.sy-pad)*q, (p.sw+2*pad)*q, (p.sh+2*pad)*q, 0, 0, dw+2*pad, dh+2*pad);
+  const m=_fu6Can(c.width, c.height), mg=m.getContext('2d'), off=c.width+50; mg.setTransform(1,0,0,1,0,0); mg.shadowColor='#000'; mg.shadowBlur=b*q; mg.shadowOffsetX=off; mg.fillStyle='#000'; if(p.wet && p.cut){ const e=3*b, [cx,cy]=p.cut; mg.fillRect((pad-(cx<0?e:0))*q-off, (pad-(cy<0?e:0))*q, (dw+e)*q, (dh+e)*q); } else mg.fillRect(pad*q-off, pad*q, dw*q, dh*q);
+  g.setTransform(1,0,0,1,0,0); g.globalCompositeOperation='destination-in'; g.drawImage(m,0,0); g.globalCompositeOperation='source-over'; m.width=1; m.height=1;
+  if(p.wet && p.cut){ const [cx,cy]=p.cut; g.save(); g.globalCompositeOperation='destination-out'; g.fillStyle='#000'; if(cx<0) g.fillRect(0,0,pad*q,c.height); else g.fillRect((pad+dw)*q,0,c.width,c.height); if(cy<0) g.fillRect(0,0,c.width,pad*q); else g.fillRect(0,(pad+dh)*q,c.width,c.height); g.restore();
+    const o=_fu6Can(c.width,c.height), og=o.getContext('2d'); og.shadowColor='rgba(30,22,14,.45)'; og.shadowBlur=5*q; og.shadowOffsetX=3*q; og.shadowOffsetY=4*q; og.drawImage(c,0,0); c.width=1; c.height=1; return {can:o, dw, dh, pad}; }   // (his word 18:51 "I don't see a collage") two sides cut straight with scissors: the paper shows, the other two stay wet
+  if(p.lt){ g.save(); g.globalCompositeOperation='source-atop'; g.globalAlpha=0.2; g.fillStyle=p.lt>0 ? '#f2b45a' : '#5a7fd0'; g.fillRect(0,0,c.width,c.height); g.restore(); }   // Monet: a plane of a warmer or a cooler hour
+  return {can:c, dw, dh, pad}; }
+/*KOL6MO*/ // MONET WITH HIMSELF (20 Dec 2026, critic's first wave; workshop __KOL='mo'): a montage of moments of light, not samples of leaves
+// and water. Two or three large planes of his other painting (another hour, another light), wide and soft-edged, laid freely across the
+// ground's own light, overlapping a little; no band, no hard shadow.
+function _kol6Mo(plan, CW, CH, ss){ const R=_fgRng((ss|0)^0x3e0a7c11), big=plan.P.filter(p=>p.kind!=='strip').sort((a,b)=>b.r-a.r);
+  const k=2+((R()*2)|0), keep=big.slice(0,Math.min(k,big.length)); if(!keep.length) return;
+  const band=R()<0.5 ? 0 : 1;   // the first plane in the upper or the lower half, the others answer it
+  keep.forEach((p,j)=>{ const w=CW*(j===0 ? 0.72+0.2*R() : 0.42+0.22*R()), h=CH*(j===0 ? 0.26+0.12*R() : 0.16+0.1*R());
+    p.w=w; p.h=h; p.sw=w; p.sh=h; p.r=Math.max(w,h)/2; p.kind='rect'; p.pts=null; p.pts2=null; p.torn=0; p.soft=1; p.m=1; p.lt=(j%2===0)===(R()<0.5) ? 1 : -1;   /* (his "1" 18:32) another hour: one plane warmer, the next cooler */
+    const yb=(j===0) ? (band ? 0.66 : 0.3) : (band ? 0.3 : 0.68)+(j-1)*(band ? 0.16 : -0.16);
+    p.y=CH*(yb+(R()-.5)*0.08); p.x=(j===0) ? CW*(0.45+(R()-.5)*0.14) : CW*(j%2 ? 0.3+0.12*R() : 0.62+0.12*R()); p.rot=(R()-.5)*0.05; });
+  plan.P=keep; }
+/*KOL6PL*/ // POLLOCK WITH HIMSELF (20 Dec 2026, critic's first wave; workshop __KOL='pl'): active discontinuity, not a screen. Fewer pieces: one
+// large sheet of his other painting and two or three smaller ones, laid freely so dense paper meets his own open field; one or two of his
+// poured lines run on out of a sheet into the ground (the gesture continues across the cut); no band.
+function _kol6Pl(plan, CW, CH, ss){ const R=_fgRng((ss|0)^0x9011c0c4), big=plan.P.filter(p=>p.kind!=='strip').sort((a,b)=>b.r-a.r);
+  const keep=big.slice(0,Math.min(3+((R()*2)|0),big.length)); if(!keep.length) return; const S=Math.min(CW,CH);
+  keep.forEach((p,j)=>{ const f=j===0 ? 1.15 : 0.8; p.w*=f; p.h*=f; p.sw=p.w; p.sh=p.h; p.r*=f; if(p.pts2) p.pts2=p.pts2.map(([x,y])=>[x*f,y*f]); if(p.pts) p.pts=p.pts.map(([x,y])=>[x*f,y*f]); p.m=1; if(j===0){ p.linen=1; }   /* (his "2" 18:36) the large sheet keeps a margin of raw canvas, so a dark net on a dark net still reads as a sheet */
+    if(j>0){ let best=null; for(let c=0;c<20;c++){ const x=CW*(0.15+0.7*R()), y=CH*(0.12+0.76*R()); let sc=1e9; for(const q of keep.slice(0,j)) sc=Math.min(sc,Math.hypot((x-q.x)/CW,(y-q.y)/CH)-0.3*q.r/S); if(!best||sc>best[0]) best=[sc,x,y]; } p.x=best[1]; p.y=best[2]; } });
+  const L=[]; for(let i=0;i<1+((R()*2)|0);i++){ const p=keep[i%keep.length], a=R()*6.283, pts=[[p.x,p.y]]; let x=p.x, y=p.y, d=a; const n=7+((R()*5)|0);
+    for(let k=0;k<n;k++){ d+=(R()-.5)*1.6; const st=S*(0.05+0.05*R()); x+=Math.cos(d)*st; y+=Math.sin(d)*st; pts.push([x,y]); } L.push({pts, w:S*(0.009+0.008*R()), born:p.born, from:keep.indexOf(p)}); }
+  plan.P=keep; plan.pour=L; }
+function _kol6Pour(ctx, plan, K, L, S){ if(!plan.pour) return;
+  for(const l of plan.pour){ if(!(l.born<L)) continue; const t=K.pat[l.from]; let col='rgba(20,18,16,.9)';
+    try{ const g=t.can.getContext('2d'), d=g.getImageData((t.can.width/2)|0,(t.can.height/2)|0,1,1).data, lu=d[0]*0.3+d[1]*0.59+d[2]*0.11; const e=l.pts[l.pts.length-1], m=ctx.getTransform(), gd=ctx.getImageData(Math.max(0,Math.round(m.a*e[0]+m.e)),Math.max(0,Math.round(m.d*e[1]+m.f)),1,1).data, gl=gd[0]*0.3+gd[1]*0.59+gd[2]*0.11;
+      col = Math.abs(lu-gl)>70 ? `rgb(${d[0]},${d[1]},${d[2]})` : (gl>120 ? '#151311' : '#efe6d2'); }catch(_){}   // his enamel, in a colour the ground can see
+    ctx.save(); ctx.strokeStyle=col; ctx.lineCap='round'; ctx.lineJoin='round'; const P=l.pts;
+    for(let i=1;i<P.length;i++){ const u=i/P.length; ctx.lineWidth=l.w*(1.3-0.9*u)*(0.7+0.6*Math.abs(Math.sin(i*1.7))); ctx.beginPath(); ctx.moveTo(P[i-1][0],P[i-1][1]);
+      const mx=(P[i-1][0]+P[i][0])/2+(P[i][1]-P[i-1][1])*0.25, my=(P[i-1][1]+P[i][1])/2-(P[i][0]-P[i-1][0])*0.25; ctx.quadraticCurveTo(mx,my,P[i][0],P[i][1]); ctx.stroke();
+      if(i%3===0){ ctx.fillStyle=col; ctx.beginPath(); ctx.arc(P[i][0]+l.w*2.5, P[i][1]+l.w*1.5, l.w*0.9, 0, 6.283); ctx.fill(); } }
+    ctx.restore(); } }
+/*KOL6MI*/ // MITCHELL WITH HIMSELF (20 Dec 2026, critic's first wave; workshop __KOL='mi'): her hand, not Pollock's. One dense bundle and one
+// airy one, not a diagonal chain: a tall sheet cut along her strokes from where they crowd, a wide one cut across them from where they
+// breathe, and one or two small scraps; no band.
+function _kol6Mi(plan, CW, CH, ss){ const R=_fgRng((ss|0)^0x41c4e11a), big=plan.P.filter(p=>p.kind!=='strip').sort((a,b)=>b.r-a.r), S=Math.min(CW,CH);
+  const keep=big.slice(0,Math.min(2+((R()*3)|0),big.length)); if(keep.length<2) return;
+  const lr=R()<0.5 ? 1 : -1;
+  keep.forEach((p,j)=>{ p.kind='rect'; p.pts=null; p.pts2=null; p.torn=0; p.m=1;
+    if(j===0){ p.w=S*(0.36+0.1*R()); p.h=CH*(0.5+0.14*R()); p.x=CW*(0.5-lr*(0.2+0.06*R())); p.y=CH*(0.56+(R()-.5)*0.1); p.rot=(R()-.5)*0.12; }   // dense, along
+    else if(j===1){ p.w=CW*(0.5+0.14*R()); p.h=S*(0.26+0.08*R()); p.x=CW*(0.5+lr*(0.16+0.06*R())); p.y=CH*(0.24+(R()-.5)*0.08); p.rot=(R()-.5)*0.2; p.airy=1; }   // airy, across
+    else { p.w=S*(0.12+0.08*R()); p.h=S*(0.1+0.1*R()); p.x=CW*(0.2+0.6*R()); p.y=CH*(0.78+0.12*R()); p.rot=(R()-.5)*0.5; }
+    p.sw=p.w; p.sh=p.h; p.r=Math.max(p.w,p.h)/2; });
+  plan.P=keep; }
+/*KOL6FR*/ // FRANCIS WITH HIMSELF (20 Dec 2026, critic's first wave; workshop __KOL='fr'): a stain soaks into white, it is never a card with an
+// outline. Two or three pieces of his other painting, wet-edged (a wide soft edge, so the colour seems to bleed into the paper), no shadow,
+// the largest one running off an edge as his edge paintings do, the middle left open and white.
+function _kol6Fr(plan, CW, CH, ss){ const R=_fgRng((ss|0)^0x6f2a19b3), big=plan.P.filter(p=>p.kind!=='strip').sort((a,b)=>b.r-a.r), S=Math.min(CW,CH);
+  const keep=big.slice(0,Math.min(2+((R()*2)|0),big.length)); if(!keep.length) return;
+  const side=(R()*4)|0;   // which edge the big stain runs off: 0 left, 1 right, 2 top, 3 bottom
+  keep.forEach((p,j)=>{ p.kind='rect'; p.pts=null; p.pts2=null; p.torn=0; p.m=1; p.soft=1; p.wet=1; p.cut=[R()<0.5?-1:1, R()<0.5?-1:1];
+    if(j===0){ if(side<2){ p.w=CW*(0.42+0.12*R()); p.h=CH*(0.5+0.2*R()); p.x=side ? CW-p.w*0.36 : p.w*0.36; p.y=CH*(0.4+0.2*R()); }
+               else { p.w=CW*(0.62+0.2*R()); p.h=CH*(0.26+0.1*R()); p.y=side===3 ? CH-p.h*0.36 : p.h*0.36; p.x=CW*(0.4+0.2*R()); } }
+    else { p.w=S*(0.22+0.14*R()); p.h=S*(0.2+0.14*R());
+      const opp=[1,0,3,2][side], ex=opp===0 ? 0.24 : opp===1 ? 0.76 : 0.3+0.4*R(), ey=opp===2 ? 0.2 : opp===3 ? 0.8 : 0.25+0.5*R();
+      p.x=CW*(ex+(R()-.5)*0.1)+(j-1)*S*0.18; p.y=CH*(ey+(R()-.5)*0.1)+(j-1)*S*0.2; }
+    p.rot=(R()-.5)*0.08; p.sw=p.w; p.sh=p.h; p.r=Math.max(p.w,p.h)/2; });
+  plan.P=keep; }
 function _fuCollage6(ctx,CW,CH,chords,lim,gc,ss,mode,F,noGround,seed){
   const n=chords.length; if(!n) return;
   if((F.rv|0)>=9 && F.keys.length>=2 && F.keys.every(q=>q===F.keys[0]) && _KOL7_SC[F.keys[0]] && F.phs[0]!==F.phs[1] && (globalThis.__KOL==='new' || (_KOL7_ON[F.keys[0]] && globalThis.__KOL!=='old'))){ _fuCollage7(ctx,CW,CH,chords,lim,gc,ss,mode,F,noGround,seed); return; }   /*KOL7HOOK*/ // workshop only, until his word
@@ -30715,7 +30847,7 @@ function _fuCollage6(ctx,CW,CH,chords,lim,gc,ss,mode,F,noGround,seed){
   let cs=0; for(let i=0;i<n;i+=Math.max(1,(n/24)|0)){ const c=chords[i], ns=(c && (c.n||c.notes))||[]; cs=(cs*31+(ns.length ? (ns[0].m|0) : 7)+ns.length*131)>>>0; }   // the piece itself (the export paints from its own copy of the chords)
   const key0=['C6',keys.join(','),phs.join(','),seed|0,ss|0,CW,CH,mode,n,cs,(_variantCap==null ? '' : _variantCap),pk].join('|');
   let plan=_FU6_PLANS.get(key0);
-  if(!plan){ plan=_fu6Plan(chords,CW,CH,ss,keys.length,keys); if(_self) _kol6Shape(plan.P, keys[0], ss); else if(globalThis.__KOL!=='old' && globalThis.__S9ALT!=='k18' && (F.rv|0)>=9) _kol6Shape(plan.P, null, ss, keys); if(_FU6_PLANS.size>12) _FU6_PLANS.clear(); _FU6_PLANS.set(key0,plan); }
+  if(!plan){ plan=_fu6Plan(chords,CW,CH,ss,keys.length,keys); if(globalThis.__KOL==='dom' && (F.rv|0)>=9) _kol6Dom(plan, CW, CH, ss); /* (his picks 20 Dec 18:29-18:54: the critic's first wave, Rothko B, Monet B with light, Pollock B2, Mitchell B; Francis stays) */ if(_self && keys[0]==='rothko') _kol6Rk(plan, CW, CH, ss); if(_self && keys[0]==='monet') _kol6Mo(plan, CW, CH, ss); if(_self && keys[0]==='pollock') _kol6Pl(plan, CW, CH, ss); if(_self && keys[0]==='mitchell') _kol6Mi(plan, CW, CH, ss); if(globalThis.__KOL==='fr' && _self && keys[0]==='bloom') _kol6Fr(plan, CW, CH, ss); if(globalThis.__KOL==='lay' && (F.rv|0)>=9) _kol6Lay(plan.P, chords, CW, CH, ss, keys, phs); if(_self) _kol6Shape(plan.P, keys[0], ss); else if(globalThis.__KOL!=='old' && globalThis.__S9ALT!=='k18' && (F.rv|0)>=9) _kol6Shape(plan.P, null, ss, keys); if(_FU6_PLANS.size>12) _FU6_PLANS.clear(); _FU6_PLANS.set(key0,plan); }
   // the ground: the first member's painting, painted on as the piece plays
   _fu6Own(ctx, keys[0], CW, CH, chords, L, gc, seed, mode, phs[0], !!noGround);
   const sheet=(m,q)=>{ const src=_fu6Can(Math.ceil(CW*q), Math.ceil(CH*q)), g=src.getContext('2d'); g.setTransform(q,0,0,q,0,0); _fu6Own(g, keys[m], CW, CH, chords, n, gc, seed, mode, phs[m], false); if(!plan.cut[m]) _fu6Cut(plan, m, _fu6Look(src,CW,CH), CW, CH); return src; };
@@ -30729,9 +30861,11 @@ function _fuCollage6(ctx,CW,CH,chords,lim,gc,ss,mode,F,noGround,seed){
   // not in the middle of the music; whoever's cut-out is already due (a still picture, the export) is made at once.
   { let ahead=true;
     for(const p of plan.P){ const m=p.m; if(K.got[m]) continue; const due=p.born<L; if(!due && !ahead) continue;
-      const src=sheet(m,q); plan.P.forEach((pp,i)=>{ if(pp.m===m && !pp.skip) K.pat[i]=_fu6Patch(src, pp, q); }); src.width=1; src.height=1; K.got[m]=true; if(!due) ahead=false; } }
+      if(plan.P.some(pp=>pp.linen && pp.m===m) && !plan._gL){ plan._gL=1; try{ const t=_fu6Can(8,8), tg=t.getContext('2d'); tg.setTransform(8/CW,0,0,8/CH,0,0); _fu6Own(tg, keys[0], CW, CH, chords, n, gc, seed, mode, phs[0], false); const d=tg.getImageData(0,0,8,8).data; let Lu=0; for(let i=0;i<d.length;i+=4) Lu+=0.3*d[i]+0.59*d[i+1]+0.11*d[i+2]; if(Lu/64>110) plan.P.forEach(pp=>{ pp.linen=0; }); }catch(_){} }   // (his word 18:38) the raw-canvas margin only on a dark ground, the dark groupings; on a light ground the sheet reads without it
+      const src=sheet(m,q); plan.P.forEach((pp,i)=>{ if(pp.m===m && !pp.skip) K.pat[i]=pp.soft ? _kol6SoftPatch(src, pp, q) : _fu6Patch(src, pp, q); }); src.width=1; src.height=1; K.got[m]=true; if(!due) ahead=false; } }
   for(let i=0;i<plan.P.length;i++){ const p=plan.P[i], t=K.pat[i]; if(!t || p.skip || !(p.born<L)) continue;
     ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot); ctx.drawImage(t.can, -t.dw/2-t.pad, -t.dh/2-t.pad, t.dw+2*t.pad, t.dh+2*t.pad); ctx.restore(); }
+  _kol6Pour(ctx, plan, K, L, Math.min(CW,CH));
   if(plan.boom){ const b=plan.boom; if(!K.boom){ try{ K.boom=_fu6Boom(b, chords, gc, mode, F, ss, CW, CH, q) || {}; }catch(_){ K.boom={}; } }
     if(K.boom.can && b.born<L) ctx.drawImage(K.boom.can, b.x-K.boom.W/2, b.y-K.boom.W/2, K.boom.W, K.boom.W); }
   _setCurE(0.5);
