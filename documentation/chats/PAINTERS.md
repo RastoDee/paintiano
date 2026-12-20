@@ -422,3 +422,21 @@ Changed only where a gene was weak (audit of 55 pairs):
   the landing pairs are untouched (checked pixel for pixel against dev). The painters' inner Syntheses (one painter, see above)
   paint with these rules as well: Rothko's and Monet's approved pictures were renewed for that. Open for a second phase: the
   depth of single pictures (always with A / B and the state before), Für Elise, and what the last review left open.
+- **Synthesis of a painter with himself (rules 9, 20 Dec 2026).** Two variants of one painter make ONE new picture by his hand; the
+  two variants only say what is in it (entry in `_fuSynth5`: all keys the same → `_fs9Self`). His verdicts, one by one, old beside
+  new: NEW = Miró, Klee (`_S9_SF`: the kinds' own functions take orders), Mondrian (`_fs9Mond`: lines the way of one variant, planes
+  the way of the other), Picasso, Hokusai, Monet (`_fs9Told` + `_S9_PRE`: his own composing picture gets orders through `_S9_Q`;
+  Monet = the motif of one variant in the light of the other, `_S9_LT`), Kandinsky (`_fs9Kan`; the Cosmic scatter stays out).
+  OLD (`_S9_OFF`, their builds stay in the code and are not entered) = Matisse, Rothko, Kusama, Bauhaus, Klimt. Not done yet: RafFel,
+  Francis, Vasarely, Riley, af Klint, Haring, Mitchell, Lichtenstein, Delaunay, Thomas, and Pollock and Stella (their scenes `sfPol` /
+  `sfSte` exist, see below). His rules: (1) a figure of one variant set into the world of the other is a COLLAGE, also for the same
+  painter ("you paste something on something") — never again; the way that works is one composing picture taking orders from both
+  variants. (2) Only TODAY's solo pictures may be used (the variant list in each `draw…Overlay` comment): no retired picture, no old
+  look of a variant. (3) A copy of a protected work (`mix:1`) never shows its motif readably, only a thing or a colour of it.
+  Same variant twice, or a pair a build does not cover, paints as before. Monet's approved pictures were renewed (his inner Syntheses).
+- **In the code, not in the app (workshop only, `__S9ALT` 'nite'):** the night shot of 19 Dec for fusions with OTHER painters — Pollock's
+  poured marks from his solo code (`v9skein`, `v9drop`), the guest scenes on Pollock's cells (`gP`: his loops filled with the guest's
+  principle), the guest print on the leader's own picture (`_fs9Guest`, `_S9_GST`) — and the self scenes `sfPol`, `sfSte`, `sfFam`.
+  None of it has his yes: fusions with other painters paint exactly as in step 18 (checked pixel for pixel). His rule for it: in a
+  Synthesis a guest is never a pasted shape or layer (that is a Collage) and never only a colour; a mark is taken from the painter's
+  solo code, not drawn anew simplified.
