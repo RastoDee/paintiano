@@ -18239,7 +18239,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   const [homeSlide, setHomeSlide] = useState(null);   // the home card comes in from a side ('l'|'r')
   const _homeCur = ()=> (homeSide && (homeArtBy[homeSide] || {k:homeSide, src:homeSide==='image'?'image':'music', u:'', t:'', l:''})) || homeArt;
   const [lhBack, setLhBack] = useState(false);   // For You switched off (its lit tab tapped): the first screen again, even over a home card, until something plays
-  const _homeCurV = ()=> (lhBack && !homeSide) ? null : _homeCur();   // the home card as For You shows it: none while it is switched off
+  const _homeCurV = ()=> null;   // the old still home (the last painting with its Music / Image label and Paintiano ⌄) is gone for good: after the intro the silent first screen plays (his word and pick "2", 20 Dec 2026: "to sme zrušili, už máme domov")
   // Clear: the painting just wiped must not wait on the home as if it were still there (with ▶ starting it again) —
   // its card goes; the home shows another card, or For you
   // how many paintings are unfinished: each way's put-aside draft, and the one on screen (Clear all shows only from two)

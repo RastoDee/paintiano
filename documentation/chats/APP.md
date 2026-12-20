@@ -154,7 +154,8 @@ Superseded rules are left out. When he decides something new, change the line he
   the title takes the painting into the Studio. ← → on the title = another random piece / the one before. ↓ from its first
   painting, or a tap on the lit For You tab, goes back to the silent first screen. His own music and pictures are in its draw.
 - **Studio:** his choices. A tap on the title opens the one panel (Music · Image · Look). There is no "Change" button anywhere.
-- **Home card:** his waiting painting with its Music / Image label and the Paintiano ⌄ menu. Only a tap works there (into the
+- **Home card: GONE (20 Dec 2026, his word "to sme zrušili, už máme domov" and his pick "2").** `_homeCurV()` returns null, so after the intro (and whenever the still home would come back) the silent first screen plays; Domov is the only home. The card's code and `paintiano_home_art` stay, unused. What it was:
+  his waiting painting with its Music / Image label and the Paintiano ⌄ menu. Only a tap works there (into the
   Studio, stopped). No swipes. A For You painting never lands on it.
 - A new painting plays at once; the same painting moved between tabs keeps play / pause; opening the app never starts sound.
 - Cancel in a picker goes one level back, into the panel — not out to the canvas.
