@@ -27858,6 +27858,7 @@ function _kol6SoftPatch(src, p, q){ const dw=p.w, dh=p.h, b=Math.max(4,Math.min(
   g.drawImage(src, (p.sx-pad)*q, (p.sy-pad)*q, (p.sw+2*pad)*q, (p.sh+2*pad)*q, 0, 0, dw+2*pad, dh+2*pad);
   const m=_fu6Can(c.width, c.height), mg=m.getContext('2d'), off=c.width+50; mg.setTransform(1,0,0,1,0,0); mg.shadowColor='#000'; mg.shadowBlur=b*q; mg.shadowOffsetX=off; mg.fillStyle='#000'; mg.fillRect(pad*q-off, pad*q, dw*q, dh*q);
   g.setTransform(1,0,0,1,0,0); g.globalCompositeOperation='destination-in'; g.drawImage(m,0,0); g.globalCompositeOperation='source-over'; m.width=1; m.height=1;
+  if(p.lt){ g.save(); g.globalCompositeOperation='source-atop'; g.globalAlpha=0.2; g.fillStyle=p.lt>0 ? '#f2b45a' : '#5a7fd0'; g.fillRect(0,0,c.width,c.height); g.restore(); }   // Monet: a plane of a warmer or a cooler hour
   return {can:c, dw, dh, pad}; }
 /*KOL6MO*/ // MONET WITH HIMSELF (20 Dec 2026, critic's first wave; workshop __KOL='mo'): a montage of moments of light, not samples of leaves
 // and water. Two or three large planes of his other painting (another hour, another light), wide and soft-edged, laid freely across the
@@ -27866,7 +27867,7 @@ function _kol6Mo(plan, CW, CH, ss){ const R=_fgRng((ss|0)^0x3e0a7c11), big=plan.
   const k=2+((R()*2)|0), keep=big.slice(0,Math.min(k,big.length)); if(!keep.length) return;
   const band=R()<0.5 ? 0 : 1;   // the first plane in the upper or the lower half, the others answer it
   keep.forEach((p,j)=>{ const w=CW*(j===0 ? 0.72+0.2*R() : 0.42+0.22*R()), h=CH*(j===0 ? 0.26+0.12*R() : 0.16+0.1*R());
-    p.w=w; p.h=h; p.sw=w; p.sh=h; p.r=Math.max(w,h)/2; p.kind='rect'; p.pts=null; p.pts2=null; p.torn=0; p.soft=1; p.m=1;
+    p.w=w; p.h=h; p.sw=w; p.sh=h; p.r=Math.max(w,h)/2; p.kind='rect'; p.pts=null; p.pts2=null; p.torn=0; p.soft=1; p.m=1; p.lt=(j%2===0)===(R()<0.5) ? 1 : -1;   /* (his "1" 18:32) another hour: one plane warmer, the next cooler */
     const yb=(j===0) ? (band ? 0.66 : 0.3) : (band ? 0.3 : 0.68)+(j-1)*(band ? 0.16 : -0.16);
     p.y=CH*(yb+(R()-.5)*0.08); p.x=(j===0) ? CW*(0.45+(R()-.5)*0.14) : CW*(j%2 ? 0.3+0.12*R() : 0.62+0.12*R()); p.rot=(R()-.5)*0.05; });
   plan.P=keep; }
