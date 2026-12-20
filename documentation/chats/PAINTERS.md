@@ -437,7 +437,10 @@ Changed only where a gene was weak (audit of 55 pairs):
   Rothko NEW since his "1": one picture, the stack of variant A (how many fields, their sizes, which is lighter) in the colour and key of
   variant B (`_fs9RotK`, `_RK9_KEY` through a hook in `_rkCss`; with the listening one the other variant paints in the Chapel's dark).
   A high-key stack (3, 4, 7) is read around its own middle light. Blue against yellow goes olive where veils overlap: No. 10 gives blue and pale.
-  OLD (`_S9_OFF`, their builds stay in the code and are not entered) = Matisse, Bauhaus. Not done yet: RafFel,
+  Bauhaus NEW since his "1": one new sheet (`_fs9Bh`): variant A gives the forms and how they are made (`_BH9_SH`), variant B the law
+  they are laid out by (`_BH9_OR`: listening, grid, bands, poster axis, nesting, woven rows, diagonal, rise from the ground); equal stretches
+  of the piece, colour from each stretch's leading tone, quiet stretches thinner, the loudest one great form. Homage gives the ground, Itten's circle the hues.
+  OLD (`_S9_OFF`, their builds stay in the code and are not entered) = Matisse. Not done yet: RafFel,
   Francis, Vasarely, Riley, af Klint, Haring, Mitchell, Lichtenstein, Delaunay, Thomas, and Pollock and Stella (their scenes `sfPol` /
   `sfSte` exist, see below). His rules: (1) a figure of one variant set into the world of the other is a COLLAGE, also for the same
   painter ("you paste something on something") — never again; the way that works is one composing picture taking orders from both
