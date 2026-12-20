@@ -23980,7 +23980,7 @@ const _FG9_POD={
   rothko:[null,['f2','f3','pace',0.7],['f2','f1','pace',-0.5],['f2','f1','loud',0.7],['fw','f3','regular',0.8],['fx','f4','pace',0.9],['fv','fv2','poly',-2.5],['fm','f3','regular',0.8],['fo','f2','energy',0.75],['f3','f1','pace',-0.5]],
   lichtenstein:[null,['p4','p3','regular',-0.6],['p1','p2','leaps',0.6],['pn','pm','pace',0.85],['p1','p3','energy',0.8],['p3','p2','pace',-0.5],['pz','p1','pace',-0.5],['p2','p4','poly',2.5],['p3','pz','regular',0.8],['p1','pm','minor',0.5]],
   arcs:[null,['G1','G4','minor',0.5],['G2','G3','poly',2.5],['G5','G1','regular',0.8],['G7','G5','pace',0.8],['G4','G4h','leaps',0.6],['G3','G3h','pace',-0.5],['G6','G5','loud',0.7],['G8','G2','pace',0.85],['G9','G2','energy',0.8]],
-  spiral:[null,['as','a0','regular',0.8],['ar','as','pace',0.8],['at','ar','minor',0.5],['ad','a0','pace',-0.5],['a0','at','loud',0.7],['as','ad','minor',0.5],['a0','ar','poly',2.5],['ar','at','leaps',0.6],['ad','as','energy',0.8]],
+  spiral:[null,['H1','H5','regular',0.8],['H2','H6','pace',0.8],['H3','H7','minor',0.5],['H4','H8','pace',-0.5],['H5','H9','loud',0.7],['H6','H1','minor',0.5],['H7','H2','poly',2.5],['H8','H3','leaps',0.6],['H9','H4','energy',0.8]],   /* K14; before: as ar at ad a0 as a0 ar ad (the pods stay in the code) */
   pollock:[null,['qd','qa','pace',0.8],['q0','qa','regular',-0.6],['qa','qd','minor',0.5],['qp','qa','poly',2.5],['qv','qa','energy',0.8],['qa','qv','loud',0.7],['qv','qd','leaps',0.6],['qd','q0','regular',0.8],['qa','qp','pace',-0.5]],
   mitchell:[null,['n0','nl','pace',-0.5],['nb','n1','loud',0.7],['n2','nl','regular',0.8],['n1','nb','minor',0.5],['nb','n0','poly',2.5],['nl','n2','leaps',0.6],['nh','n0','pace',-0.5],['n2','n1','energy',0.8],['nt','nl','minor',0.5]],
   kusama:[null,['kd','kc','pace',-0.6],['kn','kw','poly',3],['kd','kn','minor',0.5],['kv','ka','leaps',0.9],['kw','kd','regular',-0.6],['ku','kr','loud',0.7],['kc','ka','energy',0.8],['kt','ka','pace',0.8],['kd','kw','minor',0.5]],
@@ -23992,13 +23992,13 @@ const _FG9_POD={
   hokusai:[null,null,['hf','hl','minor',0.5],['hb','hf','pace',-0.2],['hw','hm','regular',0.85],['hl','hf','leaps',0.7],['hk','hw','energy',0.8],['hc','hk','minor',0.5],['ho','hl','loud',0.7],['hm','hc','pace',-0.5]],
   thomas:[null,['er','ee','minor',0.5],['ec','ek','pace',-0.5],['en','es','energy',0.8],['es','en','leaps',0.6],['ee','er','loud',0.7],['ea','eo','regular',0.8],['ek','ec','poly',2.5],['eo','ea','minor',0.5],['ew','ec','pace',0.8]],
   picasso:[null,['xl','xg','minor',0.5],['xg','xa','pace',-0.5],['xh','xt','regular',0.85],['xa','xh','energy',0.8],['xt','xa','leaps',0.7],['x3','xg','loud',0.7],['xw','xt','minor',0.5],['xv','xl','poly',2.5],['xc','xv','pace',-0.5]],
-  mondrian:[null,['ov','on','pace',0.85],['oi','op','energy',0.85],['oc','ot','poly',3],['on','ov','energy',0.85],['op','oi','energy',0.85],['oj','op','energy',0.85],['ol','oc','pace',0.85],['ot','ol','poly',3],['oh','on','pace',0.85]],
+  mondrian:[null,['M1','M9','pace',0.85],['M2','M8','energy',0.85],['M3','M1','poly',3],['M4','M5','energy',0.85],['M5','M4','energy',0.85],['M6','M2','energy',0.85],['M7','M3','pace',0.85],['M8','M6','poly',3],['M9','M7','pace',0.85]],   /* K14; K06 was ov oi oc on op oj ol ot oh (the pods stay in the code) */
   kandinsky:[null,null,null,['ip','iq','energy',0.85],null,['iq','ip','energy',0.85],null,null,null,null],
   miro:[null,['jw','jo','pace',0.85],['P1b','jt','poly',3],['jb','jn','energy',0.85],['jo','jw','poly',3],['j3','jl','pace',0.85],['jd','js','energy',0.85],['jt','jl','energy',0.85],['jn','jb','pace',0.85],['js','jd','energy',0.85]],
   pop:[null,['ys','yz','pace',0.85],['ya','yp','poly',3],['yc','ym','energy',0.85],['yp','ys','pace',0.85],['yo','ya','poly',3],['ym','yc','energy',0.85],['yh','yg','energy',0.85],['yb','yz','pace',0.85],['yz','yb','poly',3]],
   monet:[null,['zl','zv','pace',0.85],['zi','zl','poly',3],['zp','zi','pace',0.85],['zs','zm','poly',3],['wt','wr','energy',0.85],['wb','wt','energy',0.85],['zm','zs','pace',0.85],['zv','zp','poly',3],['wr','wb','energy',0.85]],
   bauhaus:[null,['bt','bm','pace',0.85],['bs','bw','pace',0.9],['by','bs','energy',0.85],['bo','bi','leaps',0.9],['bq','bt','pace',0.9],['bw','bs','poly',3],['bm','bf','energy',0.85],['bi','bo','poly',3],['bf','bm','poly',3]],
-  bulge:[null,['vf','vt','pace',0.85],['vq','vn','energy',0.85],['vp','v2','poly',3],['v2','vp','pace',0.85],['vt','vk','energy',0.85],['vz','vq','poly',3],['vn','vz','pace',0.85],['vs','vp','energy',0.85],['vk','vt','poly',3]],
+  bulge:[null,['W1','W5','pace',0.85],['W2','W9','energy',0.85],['W3','W7','poly',3],['W4','W6','pace',0.85],['W5','W1','energy',0.85],['W6','W4','poly',3],['W7','W3','pace',0.85],['W8','W2','energy',0.85],['W9','W8','poly',3]],   /* K14; K05 was vf vq vp v2 vt vz vn vs vk (the pods stay in the code) */
   wave:[null,['R1','R4','pace',0.85],['R2','R6','poly',3],['P4c','R5','energy',0.85],['R4','P4c','poly',3],['R5','R1','pace',0.85],['R6','R2','energy',0.85],['R7','R9','pace',0.85],['R8','R7','poly',3],['R9','R8','pace',0.85]],
   bloom:[null,['m0','mc','pace',-0.5],['mc','me','regular',0.8],['me','mb','minor',-0.5],['mb','mh','minor',0.5],['mh','me','pace',-0.5],['mg','m0','regular',-0.6],['mm','me','leaps',0.6],['m0','mb','loud',0.7],['mh','mg','poly',2.5]],
 };
@@ -24066,6 +24066,28 @@ function _fg9Pod(pod, A, CW, CH, D, R, items, under, size, v7, pk){
         for(let i=n+2;i>=0;i--){ const pc0=V.pcs[(i*(o.step||3))%V.nb], pcP=V.pcs[((i+1)*(o.step||3))%V.nb], tone=_fgMix(P.c(A.pcCol(pc0===pcP && i%2 ? (pc0+5)%12 : pc0,60),0.86),P.ground,0.06), outer=ring((i+1)*gap-gap*0.07), inner=i ? ring(i*gap+gap*0.07) : null;
           ctx.fillStyle=_fgCss(o.ink && i%2 ? _fgMix(P.ink,tone,0.2) : tone,0.96); ctx.beginPath(); outer.forEach((q,k)=>k ? ctx.lineTo(q[0],q[1]) : ctx.moveTo(q[0],q[1])); ctx.closePath(); if(inner){ inner.forEach((q,k)=>k ? ctx.lineTo(q[0],q[1]) : ctx.moveTo(q[0],q[1])); ctx.closePath(); } ctx.fill('evenodd'); }
         ctx.restore(); } });
+    return true; };
+  /* K14 (20 Dec, his word: faster, whole families): the same recipe for a lattice. The picture is the painter's own grid of cells; at the piece's loudest place the grid itself swells, turns or opens, and the shape of that place is the partner's law (evPrep.inside). The cell's size follows the loudness of its moment, its colour the leading tone of its moment. Nothing is set on the grid. */
+  const gd=(o)=>{ const V=evPrep(); items.length=0;
+    under.push((ctx,P)=>{ const nx=o.nx, g=CW/nx, ny=Math.ceil(CH/g)+1, dark=!!o.dark, bg=dark ? _fgMix(P.ink,P.ground,0.08) : P.ground, c2=dark ? P.light : P.ink; ctx.fillStyle=_fgCss(bg); ctx.fillRect(0,0,CW,CH);
+      for(let j=-1;j<=ny;j++) for(let i=-1;i<=nx;i++){ const st=(o.stag && (j&1)) ? 0.5 : 0; let x=(i+0.5+st)*g, y=(j+0.5)*g; const m=V.inside(x,y), dx=x-V.ex, dy=y-V.ey, d=Math.hypot(dx,dy)||1; x+=dx/d*g*(o.push||0)*m; y+=dy/d*g*(o.push||0)*m;
+        const u=clamp(x/CW,0,0.9999), e=V.E(u), pc=V.pcs[((((o.col==='row' ? j : i)*(o.step||3))%V.nb)+V.nb)%V.nb], alt=(i+j)&1;   /* the tone of a column (or row) is the leading tone of one moment of the piece, taken in steps so neighbours differ */
+        const tone=_fgMix(P.c(A.pcCol(o.col==='two' ? (alt ? (A.tonic+7)%12 : A.tonic) : pc,60),0.86),P.ground,0.06), sz=g*(o.sz ? o.sz(i,j,e,m) : 0.4)*(1+(o.mag||0)*m);
+        ctx.save(); ctx.translate(x,y); ctx.rotate((o.rot||0)*m+(o.r0||0));
+        if(o.cell){ const h=g*0.5*(1+(o.mag||0)*m*0.6); ctx.fillStyle=_fgCss(alt ? tone : _fgMix(tone,c2,0.55),0.96); ctx.fillRect(-h,-h,2*h,2*h); ctx.fillStyle=_fgCss(alt ? _fgMix(tone,c2,0.6) : tone,0.96); } else ctx.fillStyle=_fgCss(tone,0.96);
+        ctx.beginPath(); if(o.kind==='sq') ctx.rect(-sz,-sz,2*sz,2*sz); else if(o.kind==='dia'){ ctx.moveTo(0,-sz*1.3); ctx.lineTo(sz*1.3,0); ctx.lineTo(0,sz*1.3); ctx.lineTo(-sz*1.3,0); ctx.closePath(); } else if(o.kind==='el') ctx.ellipse(0,0,sz*1.15,sz*(1.15-0.75*(1-m)*(o.fl||0)),0,0,6.2832); else ctx.arc(0,0,sz,0,6.2832); ctx.fill();
+        if(o.kind==='ring'){ ctx.fillStyle=_fgCss(o.cell ? (alt ? tone : _fgMix(tone,c2,0.55)) : bg,0.96); ctx.beginPath(); ctx.arc(0,0,sz*0.55,0,6.2832); ctx.fill(); }
+        ctx.restore(); } });
+    return true; };
+  /* K14 Mondrian: the picture is his grid and nothing else. The lines crowd toward the piece's loudest place (the grid itself tightens there), and the planes that take colour are those inside the partner's shape of that place, plus a few where the piece is loud. Boogie: the lines are yellow and carry small blocks, denser where the piece is louder. */
+  const mg=(o)=>{ const V=evPrep(); items.length=0;
+    under.push((ctx,P)=>{ ctx.fillStyle=_fgCss(o.dark ? _fgMix(P.ink,P.ground,0.06) : _fgMix(P.light,P.ground,0.3)); ctx.fillRect(0,0,CW,CH);
+      const warp=(t,c,L)=>{ const x=t*L; return x+(c-x)*(o.pinch||0.5)*Math.exp(-Math.abs(x-c)/(L*0.28)); }, xs=[0], ys=[0]; for(let i=1;i<o.nv;i++) xs.push(warp(i/o.nv,V.ex,CW)); xs.push(CW); for(let j=1;j<o.nh;j++) ys.push(warp(j/o.nh,V.ey,CH)); ys.push(CH);
+      const tone=(x)=>_fgMix(P.c(A.pcCol(V.pcs[Math.floor(clamp(x/CW,0,0.9999)*V.nb)],60),0.9),P.ground,0.04);
+      for(let i=0;i<xs.length-1;i++) for(let j=0;j<ys.length-1;j++){ const mx=(xs[i]+xs[i+1])/2, my=(ys[j]+ys[j+1])/2, h=((i*7+j*13+o.nv*3)%10)/10; if(V.inside(mx,my)>0.45 || (V.E(mx/CW)>0.7 && h<(o.fill||0.25))){ ctx.fillStyle=_fgCss((i+j)%3===2 ? _fgMix(tone(mx),P.ink,0.5) : tone(mx+((i+j)%3)*CW*0.21)); ctx.fillRect(xs[i],ys[j],xs[i+1]-xs[i],ys[j+1]-ys[j]); } }
+      const lw=D*(o.lw||0.014), lc=o.boogie ? _fgMix([240,200,40],P.ground,0.1) : o.dark ? P.light : [20,20,22]; ctx.fillStyle=_fgCss(lc); xs.slice(1,-1).forEach(x=>ctx.fillRect(x-lw/2,0,lw,CH)); ys.slice(1,-1).forEach(y=>ctx.fillRect(0,y-lw/2,CW,lw));
+      if(o.boogie){ const st=lw*2.4; xs.slice(1,-1).forEach((x,q)=>{ for(let y=st*0.5,k=0;y<CH;y+=st,k++){ const h=((k*5+q*3)%7)/7; if(h<V.E(x/CW)*0.75){ ctx.fillStyle=_fgCss(k%3 ? tone(x+k*31) : [20,20,22]); ctx.fillRect(x-lw/2,y-lw/2,lw,lw); } } });
+        ys.slice(1,-1).forEach((y,q)=>{ for(let x=st*0.5,k=0;x<CW;x+=st,k++){ const h=((k*3+q*5)%7)/7; if(h<V.E(x/CW)*0.75){ ctx.fillStyle=_fgCss(k%3 ? tone(x) : [20,20,22]); ctx.fillRect(x-lw/2,y-lw/2,lw,lw); } } }); } });
     return true; };
   switch(pod){
     // Rothko — f2: No. 14, a tall field over a low one · f1: one field, the canvas round it · fw: White Center, a thin light band between two fields ·
@@ -24640,6 +24662,36 @@ function _fg9Pod(pod, A, CW, CH, D, R, items, under, size, v7, pk){
           ctx.fillStyle=_fgCss(_fgMix((i+r)%3===0 ? tone : _fgMix(P.ink,tone,0.2),P.ground,0.4*m),0.96); ctx.beginPath(); ctx.ellipse(x,y,cw*0.36*(0.8+0.2*e),Math.max(ch*0.03,cw*0.36*(0.8+0.2*e)*(1-0.72*m*(V.pk9==='lichtenstein' ? 4*m*(1-m)+0.25 : 1))),0,0,6.2832); ctx.fill(); } });
       return true; }
     /* Stella on the recipe: his bands ARE the picture — G1 concentric squares · G2 the Protractor, half rings from the foot and a full fan above · G3 two centres of rings · G4 bands grown from the edge of the canvas (the frame's own shape) · G5 the black paintings, bands across on the slant · G6 the notched Vs. At the loudest place the bands slip by a band and a half: his notch, cut by the partner's law. */
+    /* K14 af Klint: nine orders of her rings — the rosette of four corners, the one target, the rising fan, the small over the great, the upright current, … */
+    case 'H1': return rg({kind:'circle',n:8,cs:[[0,0,0,0,cx,cy,Math.hypot(cx,cy)*1.02],[CW,0,cx,0,CW,cy,Math.hypot(cx,cy)*1.02],[0,CH,0,cy,cx,CH,Math.hypot(cx,cy)*1.02],[CW,CH,cx,cy,CW,CH,Math.hypot(cx,cy)*1.02]],step:3});
+    case 'H2': return rg({kind:'circle',n:10,cs:[[cx,CH*0.4,0,0,CW,CH,Math.hypot(cx,CH*0.6)]],step:5});
+    case 'H3': return rg({kind:'circle',n:12,cs:[[cx,CH*1.02,0,0,CW,CH,Math.hypot(cx,CH)*1.02]],step:5,ink:1});
+    case 'H4': return rg({kind:'circle',n:7,cs:[[cx,CH*0.19,0,0,CW,CH*0.38,CW*0.56],[cx,CH*0.69,0,CH*0.38,CW,CH,CW*0.74]],step:7});
+    case 'H5': return rl({th:1.5708,nl:9,wave:'sin',fr:()=>6.2832*1.2,amp:()=>1.1,col:'hue',w:0.8,lag:0.5,ev:'push',push:1.6});
+    case 'H6': return rg({kind:'circle',n:14,cs:[[0,0,0,0,cx,cy,Math.hypot(cx,cy)*1.02],[CW,0,cx,0,CW,cy,Math.hypot(cx,cy)*1.02],[0,CH,0,cy,cx,CH,Math.hypot(cx,cy)*1.02],[CW,CH,cx,cy,CW,CH,Math.hypot(cx,cy)*1.02]],step:7,ink:1});
+    case 'H7': return rg({kind:'circle',n:9,cs:[[CW*0.3,CH*0.62,0,0,CW,CH,Math.hypot(CW,CH)*0.78]],step:3});
+    case 'H8': return gd({nx:6,kind:'ring',stag:1,col:'row',step:5,sz:(i,j,e)=>0.3+0.14*e,mag:0.5});
+    case 'H9': return rg({kind:'circle',n:9,cs:[[0,0,0,0,cx,CH,CH*1.0],[CW,0,cx,0,CW,CH,CH*1.0]],step:5});
+    /* K14 Mondrian: nine grids */
+    case 'M1': return mg({nv:4,nh:5,lw:0.018,pinch:0.45,fill:0.2});
+    case 'M2': return mg({nv:9,nh:12,lw:0.013,boogie:1,pinch:0.5,fill:0.15});
+    case 'M3': return mg({nv:3,nh:3,lw:0.026,pinch:0.3,fill:0.5});
+    case 'M4': return mg({nv:8,nh:2,lw:0.014,pinch:0.6,fill:0.3});
+    case 'M5': return mg({nv:2,nh:9,lw:0.014,pinch:0.6,fill:0.3});
+    case 'M6': return mg({nv:6,nh:8,lw:0.006,pinch:0.55,fill:0.6});
+    case 'M7': return mg({nv:5,nh:6,lw:0.02,dark:1,pinch:0.5,fill:0.25});
+    case 'M8': return mg({nv:13,nh:17,lw:0.009,boogie:1,pinch:0.65,fill:0.1});
+    case 'M9': return mg({nv:4,nh:4,lw:0.03,pinch:0.2,fill:0.15});
+    /* K14 Vasarely: nine laws of the lattice */
+    case 'W1': return gd({nx:11,kind:'dot',cell:1,col:'two',sz:()=>0.3,mag:0.9});
+    case 'W2': return gd({nx:13,kind:'sq',cell:1,col:'time',sz:(i,j,e)=>0.18+0.2*e,mag:0.5,rot:0.785});
+    case 'W3': return gd({nx:9,kind:'el',cell:1,col:'two',fl:1,sz:()=>0.33,mag:0.4});
+    case 'W4': return gd({nx:15,kind:'dia',dark:1,col:'time',sz:(i,j,e)=>0.14+0.22*e,mag:1.1,push:0.8});
+    case 'W5': return gd({nx:8,kind:'ring',cell:1,col:'row',step:5,sz:()=>0.36,mag:0.5});
+    case 'W6': return gd({nx:17,kind:'dot',dark:1,stag:1,col:'time',sz:(i,j,e)=>0.12+0.26*e,mag:1.2,push:1.0});
+    case 'W7': return gd({nx:10,kind:'sq',cell:1,col:'two',sz:(i,j,e,m)=>0.36-0.2*m,rot:0.4});
+    case 'W8': return gd({nx:12,kind:'el',dark:1,stag:1,col:'row',fl:1,sz:()=>0.3,mag:0.8,push:0.7});
+    case 'W9': return gd({nx:7,kind:'dia',cell:1,col:'time',sz:(i,j,e)=>0.22+0.14*e,mag:0.7,rot:0.785});
     case 'G1': return rg({kind:'square',n:9,cs:[[cx,cy,0,0,CW,CH,Math.max(CW,CH)*0.5]],step:5,ink:1});
     case 'G2': return rg({kind:'circle',n:8,cs:[[cx,CH*0.52,0,0,CW,CH*0.52,CW*0.62],[cx,CH*1.0,0,CH*0.52,CW,CH,CW*0.62]],step:3});
     case 'G3': return rg({kind:'circle',n:7,cs:[[cx,CH*0.26,0,0,CW,CH*0.5,CW*0.6],[cx,CH*0.74,0,CH*0.5,CW,CH,CW*0.6]],step:5,ink:1});
