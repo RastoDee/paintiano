@@ -27679,8 +27679,10 @@ function _fu6Patch(src, p, q){
   const [dw,dh]=_fu6Dim(p), sh=5+p.r*0.03, ox=4+p.r*0.02, oy=6+p.r*0.03, pad=Math.ceil(sh*2+oy+2);
   const c=_fu6Can(Math.ceil((dw+2*pad)*q), Math.ceil((dh+2*pad)*q)), g=c.getContext('2d'); g.setTransform(q,0,0,q,0,0); g.translate(pad+dw/2, pad+dh/2);
   g.save(); g.shadowColor='rgba(8,6,12,.5)'; g.shadowBlur=sh*q; g.shadowOffsetX=ox*q; g.shadowOffsetY=oy*q; g.fillStyle='#0a080e'; _fu6Path(g,p,dw,dh); g.fill(); g.restore();
-  if(p.torn){ g.save(); g.fillStyle='#f4efe4'; _fu6Path(g,p,dw,dh); g.fill(); g.restore(); p._g=0.972; }   // torn paper: its white fibre shows at the tear
-  g.save(); _fu6Path(g,p,dw,dh); g.clip(); g.drawImage(src, p.sx*q, p.sy*q, p.sw*q, p.sh*q, -dw/2, -dh/2, dw, dh); g.restore(); p._g=1;
+  if(p.torn){ g.save(); g.fillStyle='#f4efe4'; _fu6Path(g,p,dw,dh); g.fill(); g.restore(); p._g=0.972; }
+  if(p.linen){ g.save(); g.fillStyle='#e6dcc6'; _fu6Path(g,p,dw,dh); g.fill(); g.restore(); }   // torn paper: its white fibre shows at the tear
+  if(p.linen){ g.save(); g.beginPath(); const mg=Math.min(dw,dh)*0.05; g.rect(-dw/2+mg,-dh/2+mg,dw-2*mg,dh-2*mg); g.clip(); g.drawImage(src, p.sx*q, p.sy*q, p.sw*q, p.sh*q, -dw/2, -dh/2, dw, dh); g.restore(); }
+  else { g.save(); _fu6Path(g,p,dw,dh); g.clip(); g.drawImage(src, p.sx*q, p.sy*q, p.sw*q, p.sh*q, -dw/2, -dh/2, dw, dh); g.restore(); } p._g=1;
   return {can:c, dw, dh, pad};
 }
 // Lichtenstein's explosion on its own small sheet, the paper's shadow under it (painted as the fusions always painted it: his form, his dot screen, his colours)
@@ -27876,14 +27878,15 @@ function _kol6Mo(plan, CW, CH, ss){ const R=_fgRng((ss|0)^0x3e0a7c11), big=plan.
 // poured lines run on out of a sheet into the ground (the gesture continues across the cut); no band.
 function _kol6Pl(plan, CW, CH, ss){ const R=_fgRng((ss|0)^0x9011c0c4), big=plan.P.filter(p=>p.kind!=='strip').sort((a,b)=>b.r-a.r);
   const keep=big.slice(0,Math.min(3+((R()*2)|0),big.length)); if(!keep.length) return; const S=Math.min(CW,CH);
-  keep.forEach((p,j)=>{ const f=j===0 ? 1.15 : 0.8; p.w*=f; p.h*=f; p.sw=p.w; p.sh=p.h; p.r*=f; if(p.pts2) p.pts2=p.pts2.map(([x,y])=>[x*f,y*f]); if(p.pts) p.pts=p.pts.map(([x,y])=>[x*f,y*f]); p.m=1;
+  keep.forEach((p,j)=>{ const f=j===0 ? 1.15 : 0.8; p.w*=f; p.h*=f; p.sw=p.w; p.sh=p.h; p.r*=f; if(p.pts2) p.pts2=p.pts2.map(([x,y])=>[x*f,y*f]); if(p.pts) p.pts=p.pts.map(([x,y])=>[x*f,y*f]); p.m=1; if(j===0){ p.linen=1; }   /* (his "2" 18:36) the large sheet keeps a margin of raw canvas, so a dark net on a dark net still reads as a sheet */
     if(j>0){ let best=null; for(let c=0;c<20;c++){ const x=CW*(0.15+0.7*R()), y=CH*(0.12+0.76*R()); let sc=1e9; for(const q of keep.slice(0,j)) sc=Math.min(sc,Math.hypot((x-q.x)/CW,(y-q.y)/CH)-0.3*q.r/S); if(!best||sc>best[0]) best=[sc,x,y]; } p.x=best[1]; p.y=best[2]; } });
   const L=[]; for(let i=0;i<1+((R()*2)|0);i++){ const p=keep[i%keep.length], a=R()*6.283, pts=[[p.x,p.y]]; let x=p.x, y=p.y, d=a; const n=7+((R()*5)|0);
-    for(let k=0;k<n;k++){ d+=(R()-.5)*1.6; const st=S*(0.05+0.05*R()); x+=Math.cos(d)*st; y+=Math.sin(d)*st; pts.push([x,y]); } L.push({pts, w:S*(0.004+0.006*R()), born:p.born, from:keep.indexOf(p)}); }
+    for(let k=0;k<n;k++){ d+=(R()-.5)*1.6; const st=S*(0.05+0.05*R()); x+=Math.cos(d)*st; y+=Math.sin(d)*st; pts.push([x,y]); } L.push({pts, w:S*(0.009+0.008*R()), born:p.born, from:keep.indexOf(p)}); }
   plan.P=keep; plan.pour=L; }
 function _kol6Pour(ctx, plan, K, L, S){ if(!plan.pour) return;
   for(const l of plan.pour){ if(!(l.born<L)) continue; const t=K.pat[l.from]; let col='rgba(20,18,16,.9)';
-    try{ const g=t.can.getContext('2d'), d=g.getImageData((t.can.width/2)|0,(t.can.height/2)|0,1,1).data; col=`rgb(${d[0]},${d[1]},${d[2]})`; }catch(_){}
+    try{ const g=t.can.getContext('2d'), d=g.getImageData((t.can.width/2)|0,(t.can.height/2)|0,1,1).data, lu=d[0]*0.3+d[1]*0.59+d[2]*0.11; const e=l.pts[l.pts.length-1], m=ctx.getTransform(), gd=ctx.getImageData(Math.max(0,Math.round(m.a*e[0]+m.e)),Math.max(0,Math.round(m.d*e[1]+m.f)),1,1).data, gl=gd[0]*0.3+gd[1]*0.59+gd[2]*0.11;
+      col = Math.abs(lu-gl)>70 ? `rgb(${d[0]},${d[1]},${d[2]})` : (gl>120 ? '#151311' : '#efe6d2'); }catch(_){}   // his enamel, in a colour the ground can see
     ctx.save(); ctx.strokeStyle=col; ctx.lineCap='round'; ctx.lineJoin='round'; const P=l.pts;
     for(let i=1;i<P.length;i++){ const u=i/P.length; ctx.lineWidth=l.w*(1.3-0.9*u)*(0.7+0.6*Math.abs(Math.sin(i*1.7))); ctx.beginPath(); ctx.moveTo(P[i-1][0],P[i-1][1]);
       const mx=(P[i-1][0]+P[i][0])/2+(P[i][1]-P[i-1][1])*0.25, my=(P[i-1][1]+P[i][1])/2-(P[i][0]-P[i-1][0])*0.25; ctx.quadraticCurveTo(mx,my,P[i][0],P[i][1]); ctx.stroke();
