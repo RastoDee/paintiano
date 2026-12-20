@@ -10938,7 +10938,7 @@ function _kmListen(ctx,CW,CH,chords,lim,gc,sessionSeed,mode){
   for(let i=1;i<bands.length;i++) if(bands[i].kind===bands[i-1].kind){ const alt={tess:'ring',ring:'curl',curl:'tess',dots:'ring',loz:'tess'}; bands[i].kind=alt[bands[i].kind]||'ring'; }
   if(O && O.orn) bands.forEach((bd,i)=>{ bd.kind=O.orn[i%O.orn.length]; });   // with himself: the ornaments the variant brings, ribbon after ribbon
   // each ribbon flows from top to bottom, its lateral sway the passage's melody (the register along the passage), as wide as it is loud
-  const ribbons=bands.map((b,i)=>{ const q=b.q; const r=rr(51000+i*17); const cx=CW*((i+0.5)/bands.length)*0.92+CW*0.04; const lay=(O && O.lay)||'', nP=lay==='spiral' ? 44 : 20; const P=[]; const rgs=[];
+  const ribbons=bands.map((b,i)=>{ const q=b.q; const r=rr(51000+i*17); const cx=CW*((i+0.5)/bands.length)*0.92+CW*0.04; const lay=(O && O.lay)||'', nP=(lay==='spiral'||lay==='vine') ? 44 : 20; const P=[]; const rgs=[];
     for(let k=0;k<=nP;k++){ const u=k/nP; const a0=Math.floor(q.a+(q.b-q.a)*Math.max(0,u-0.06)), b0=Math.ceil(q.a+(q.b-q.a)*Math.min(1,u+0.06)); let sum=0,m=0; for(let j=a0;j<=b0 && j<cn;j++){ const e=A.ev[j]; if(e){ sum+=A.reg(e.top); m++; } } rgs.push(m?sum/m:0.5); }
     for(let pass=0;pass<3;pass++) for(let k=1;k<nP;k++) rgs[k]=(rgs[k-1]+rgs[k]*2+rgs[k+1])/4;   // the melody's line, smoothed to a gentle sway
     const amp=CW*(0.16+0.1*leaps)/Math.max(1,bands.length/5); const nb=bands.length, fi=(i+0.5)/nb, side=i%2 ? 1 : -1, R0=Math.min(CW*0.23, CH*1.5/nb), mel=rgs.reduce((u,v)=>u+v,0)/rgs.length; let px=CW*0.5, py=CH*1.04;
@@ -10946,10 +10946,12 @@ function _kmListen(ctx,CW,CH,chords,lim,gc,sessionSeed,mode){
       if(lay==='flow'){ const a2=CH*(0.1+0.07*leaps)/Math.max(1,nb/5); P.push([CW*(-0.03+1.06*u), CH*(0.05+0.9*fi)-(rgs[k]-0.5)*2*a2*(0.6+0.4*Math.sin(u*3.14159))]); }   // across, like water: high where the melody is high
       else if(lay==='mantle'){ const wa=(O.waist==null ? 0 : O.waist), g=Math.exp(-Math.pow((u-wa)/0.34,2)), xm=CW*(0.5+(fi-0.5)*0.2); P.push([cx+(xm-cx)*g+sw*0.5, CH*(-0.03+1.06*u)]); }   // gathered at the head (or the waist) and falling open: the bell is made of the ribbons themselves
       else if(lay==='spiral'){ const cxs=CW*0.5+side*R0*1.04, cys=CH*(0.93-0.86*fi), rr2=R0*(1-0.84*u), an=(side>0 ? 3.14159 : 0)+side*u*(1.25+1.3*mel)*6.2832; P.push([cxs+Math.cos(an)*rr2, cys+Math.sin(an)*rr2*0.92]); }   // each passage coils off the stem, the higher it sings the more turns
+      else if(lay==='vine'){ const sx=CW*(0.5+0.3*Math.sin(fi*7.2+0.6)), sy=CH*(0.95-0.9*fi), cxs=sx+side*R0*0.8, rr2=R0*0.78*(1-0.84*u), an=(side>0 ? 3.14159 : 0)+side*u*(1.1+1.1*mel)*6.2832; P.push([cxs+Math.cos(an)*rr2, sy+Math.sin(an)*rr2*0.92]); }   /* the golden vine: the coils leave one meandering stem, not a straight trunk */
       else if(lay==='crown'){ const th=(fi-0.5)*(O.open||2.2), e=u*u*(3-2*u), an=-1.5708+th*e*1.2+(rgs[k]-0.5)*0.5*u, st=CH*(0.62+0.42*q.v)/nP; if(k){ px+=Math.cos(an)*st; py+=Math.sin(an)*st; } P.push([px,py]); }   // from one root, rising and opening
       else P.push([cx+sw, CH*(-0.03+1.06*u)]); }
-    const w=Math.max(0, Math.min(CW*0.46/bands.length, D*(0.05+0.1*q.v))*(0.85+0.3*r()))*(lay==='rain' ? 0.5 : lay==='spiral' ? Math.min(1,R0*0.17/(D*0.1)) : lay==='crown' ? 0.8 : 1); const dark = b.kind==='loz' || (r()<0.25 && ground!=='bronze'); return {b,q,P,w,dark,i,tp:lay==='spiral' || lay==='crown'}; });
+    const w=Math.max(0, Math.min(CW*0.46/bands.length, D*(0.05+0.1*q.v))*(0.85+0.3*r()))*(lay==='rain' ? 0.5 : (lay==='spiral'||lay==='vine') ? Math.min(1,R0*0.17/(D*0.1)) : lay==='crown' ? 0.8 : 1); const dark = b.kind==='loz' || (r()<0.25 && ground!=='bronze'); return {b,q,P,w,dark,i,tp:lay==='spiral' || lay==='vine' || lay==='crown'}; });
   if(O && O.lay==='spiral' && bands.length){ const P=[], q0=bands[0].q; for(let k=0;k<=20;k++){ const u=k/20; P.push([CW*0.5+Math.sin(u*5.2+1)*CW*0.012, CH*(1.04-1.0*u)]); } ribbons.unshift({b:{kind:(O.orn&&O.orn[0])||'curl'}, q:Object.assign({}, q0, {t0:0.002, t1:Math.max(0.2,q0.t1)}), P, w:D*0.03, dark:false, i:bands.length, tp:true}); }   // the stem the coils grow from
+  if(O && O.lay==='vine' && bands.length){ const P=[], q0=bands[0].q, nb=bands.length; for(let k=0;k<=40;k++){ const u=k/40, f=-0.02+1.06*u; P.push([CW*(0.5+0.3*Math.sin(f*7.2+0.6)), CH*(0.95-0.9*f)]); } ribbons.unshift({b:{kind:(O.orn&&O.orn[0])||'curl'}, q:Object.assign({}, q0, {t0:0.002, t1:Math.max(0.2,q0.t1)}), P, w:D*0.026, dark:false, i:nb, tp:true}); }   /* the vine's meandering stem */
   // the leaf is laid before the ribbon that lies on it: a column of leaf laid after its ribbon had begun painted the ribbon over
   // (Silent Night lost its left third, Dec 2026)
   { const ext=ribbons.map(R=>{ let a=1e9,b=-1e9; for(const q of R.P){ if(q[0]<a) a=q[0]; if(q[0]>b) b=q[0]; } return [a-R.w*1.1,b+R.w*1.1,R.q.t0]; });
@@ -26295,7 +26297,7 @@ const _S9_PRE={
     {f:{cen:'cards',mot:['card','glass','card']}, w:{gnd:'table'}}],
   gold:[{f:{},w:{}},   // Klimt: orn = the ornaments in the ribbons (tess tesserae, ring, curl, dots, loz lozenges), fl = the meadow at the foot | gnd = the leaf of the ground
     {f:{orn:['tess','ring','loz'],lay:'mantle',waist:0.42,ros:'sq'}, w:{gnd:'gold'}},
-    {f:{orn:['curl','curl','ring'],lay:'spiral'}, w:{gnd:'gold'}},
+    {f:{orn:['curl','curl','ring'],lay:'vine'}, w:{gnd:'gold'}},
     {f:{orn:['dots'],fl:false,lay:'rain'}, w:{gnd:'night'}},
     {f:{orn:['tess','ring'],fl:true,lay:'mantle',waist:0,ros:'sq'}, w:{gnd:'bronze'}},
     {f:{orn:['curl','loz'],lay:'spiral',ros:'eye'}, w:{gnd:'cream'}},
@@ -26396,7 +26398,7 @@ function _fs9Obl(ctx,k,CW,CH,chords,lim,gc,ss,mode,a,b,noGround){ const T=_S9_LA
 // A variant that repeats a known work (Pumpkin, Flowers, Tulips) gives only a colour of its ground, never its motif.
 const _KU_MK={0:'light',2:'net',3:'eye',4:'sphere',8:'drop'};   // the rest: her dot
 const _KU_RUN={0:{lay:3,inv:true,g:[6,5,10]}, 2:{lay:1,inv:true,g:[12,12,16],sc:0.8}, 3:{lay:0,wob:0.2,g:[236,233,226]}, 4:{lay:3,inv:true,g:[18,14,30]}, 5:{lay:2,g:[204,36,44]}, 6:{g:[236,196,34]}, 7:{g:[226,64,92]}, 8:{lay:0,wob:2.4,g:[238,232,220]}, 9:{g:[214,52,40]}};
-function _fs9KuC(ctx,CW,CH,chords,lim,gc,ss,mode,a,b,noGround){ const mk=_KU_MK[a]||'dot', run=Object.assign({inv:false},_KU_RUN[b]||{}); if(mk==='light' && !run.inv){ run.inv=true; run.g=[6,5,10]; }   // a light glows only on the dark
+function _fs9KuC(ctx,CW,CH,chords,lim,gc,ss,mode,a,b,noGround){ const mk=_KU_MK[a]||'dot', run=Object.assign({inv:false},_KU_RUN[b]||{}); if(mk==='drop' && run.lay===2) run.lay=3;   /* the two condition each other: tentacle tips curl the slanting chains into a whorl round one centre */ if(mk==='light' && !run.inv){ run.inv=true; run.g=[6,5,10]; }   // a light glows only on the dark
   const q0=_S9_Q; _S9_Q={kc:Object.assign({m:mk},run)}; try{ _fu6Own(ctx,'kusama',CW,CH,chords,lim,gc,ss,mode,1,!!noGround); } finally { _S9_Q=q0; } return true; }
 // Rothko with himself: the stack of the first variant in the colour of the second (_RK9_KEY); with the listening one (0) the second variant paints in the piece's own key
 function _fs9RotK(ctx,CW,CH,chords,lim,gc,ss,mode,a,b,noGround){ if(a===0 && b!==0){ const t=a; a=b; b=t; } const K0=_RK9_KEY[b], HK={3:[0.68,2.4],4:[0.6,2.2],7:[0.6,2.6]}[a], K=K0 && HK ? Object.assign({},K0,{c:HK[0],k:HK[1]}) : K0; const q0=_S9_Q; _S9_Q=K ? {rkc:K} : null;   // a high-key stack read around its own middle
