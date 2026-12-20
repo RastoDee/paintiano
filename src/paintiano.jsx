@@ -28848,7 +28848,7 @@ function _fs9Mat(ctx,CW,CH,chords,lim,gc,ss,mode,a,b,noGround){
   else wall(isBW?[240,238,232]:[245,241,232]);
   // ── what is cut for it: one shape per passage, set where the passage sits (high passages high), apart from the others
   const N=Math.max(6,Math.min(13,Math.round(6+X.pace*7))), placed=[], lay=(k,sz,r,yb)=>{ let bx=0, by=0, bd=-1; const h=_mtHearSpan(A,...span(k,N)), y0=yb!=null ? yb : CH*(0.86-0.72*h.reg); for(let q=0;q<10;q++){ const x=CW*(0.1+0.8*r()), y=Math.max(CH*0.07,Math.min(CH*0.93,y0+(r()-.5)*CH*0.3)); let md=1e9; for(const [qx,qy,qs] of placed) md=Math.min(md,Math.hypot(x-qx,y-qy)/(qs+sz)); md-=Math.abs(y-y0)/CH*0.6; if(md>bd){ bd=md; bx=x; by=y; } } placed.push([bx,by,sz]); return [bx,by]; };
-  const cut=(t,kd,x,y,sz,rot,seed,fx,i,not)=>{ const col=colOn(i,bgAt(x,y),not); O.at(t,()=>_mtPaper(ctx,_mtShapePolys(kd,x,y,sz,rot,seed,fx),col,D,null,{shadow:0.005})); };
+  const cut=(t,kd,x,y,sz,rot,seed,fx,i,not)=>{ const bg=bgAt(x,y), own=[wallC].concat(panels.map(p=>p.c)).filter((c,j,L)=>!_mtSame(c,bg) && L.findIndex(q=>_mtSame(q,c))===j && Math.abs(_mtLum(_mtRaw(c))-_mtLum(_mtRaw(bg)))+Math.abs(((_mtHue(c)-_mtHue(bg))%360+540)%360-180)/360>0.16 && !(not&&not.some(q=>_mtSame(q,c)))), col=own.length>1 ? own[(i+placed.length)%own.length] : (own.length && placed.length%2 ? own[0] : colOn(i,bg,not)); O.at(t,()=>_mtPaper(ctx,_mtShapePolys(kd,x,y,sz,rot,seed,fx),col,D,null,{shadow:0.005})); };
   const figure=(fam,q,x,y,s,rot)=>{ const hC=_mtHearSpan(A,q.a,q.b), pose=_mtfPoseOf(fam,hC,_mtR(73150+(q.a|0),ss)), bg=bgAt(x,y), col=_mtLum(_mtRaw(bg))<0.42 ? white : black; placed.push([x,y,s*1.1]); for(let g=0;g<5;g++) O.at(Math.min(0.9,(q.a||0)/cn+0.04*g),()=>_mtfDraw(ctx,pose,x,y,s,rot,col,bg,D,1,g)); };
   const loud=PH.slice().sort((p,q)=>q.vmax-p.vmax);
   if(a===5){ const nv=Math.max(2,Math.min(4,Math.round(2+X.pace*2))); for(let k=0;k<nv;k++){ const [p,q]=span(k,nv), h=_mtHearSpan(A,p,q), r=_mtR(73500+k,ss), x0=CW*((k+0.5)/nv+(r()-.5)*0.08), amp=CW*(0.06+0.07*Math.min(1,h.leap/8)), pts=[]; for(let j=0;j<=10;j++){ const u=j/10; pts.push([x0+Math.sin(u*Math.PI*(2.2+h.leap*0.15)+k)*amp, -CH*0.02+CH*1.06*u]); }
@@ -28868,7 +28868,7 @@ function _fs9Mat(ctx,CW,CH,chords,lim,gc,ss,mode,a,b,noGround){
       else if(a===6){ kd='disc'; sz*=0.6; } else if(a===7){ kd=(h.vmax>0.6 || h.reg<0.45) ? 'fish' : (k%2 ? 'lobed' : 'feuille'); if(kd==='fish') sz*=0.9; }
       else { kd='lobed'; sz*=1.25; rot=(r()-.5)*0.5; }
       const [x,y]=lay(k,sz,r,yb), t=p/cn+0.002*k;
-      if(a===6){ const bg=bgAt(x,y), c1=colOn(p,bg), rr=_mtR(73700+k,ss); O.at(t,()=>_mtPaper(ctx,[_mtSheet(x-sz*1.1,y-sz*1.1,sz*2.2,sz*2.2,rr,D*0.008)],c1,D,rr,{shadow:0.005})); const c2=colOn(q-1,c1,[bg]); O.at(t+0.004,()=>_mtPaper(ctx,_mtShapePolys('disc',x,y,sz*0.7,0,73800+k+ss,1),c2,D,null,{shadow:0.003})); }
+      if(a===6) cut(t,k%3===1 ? 'lobed' : 'disc',x,y,sz*(1.2+0.5*(h.vmax||0.6)),rot,73800+k*7+ss,fx,Math.floor((p+q)/2));   // the snail's papers: big rounds and a lobed one, no square under them
       else cut(t,kd,x,y,sz,rot,73800+k*7+ss,fx,Math.floor((p+q)/2)); } }
   O.run(reveal); _setCurE(0.5); return true;
 }
@@ -28963,7 +28963,7 @@ const _S9_OFF={rothko:1, kusama:1, bauhaus:1, gold:1, matisse:1};   /* Matisse t
 const _S9_MIX={kusama:[6,7,9], bauhaus:[5,8]};   // the variants that repeat a known work: with himself they give the ground's colour, never the motif
 // Rothko with himself: the fields of one picture on the ground of the other
 function _fs9Rot(ctx,CW,CH,chords,lim,gc,ss,mode,a,b,noGround){ if(a===0){ const t=a; a=b; b=t; } const q0=_S9_Q;
-  try{ if(b===0) _fu6Own(ctx,'rothko',CW,CH,chords,lim,gc,ss,mode,0,!!noGround); else if(!noGround){ _S9_Q={rk:'g'}; _fu6Own(ctx,'rothko',CW,CH,chords,lim,gc,ss,mode,b,false); }
+  try{ if(b===0){ _fu6Own(ctx,'rothko',CW,CH,chords,lim,gc,ss,mode,a,!!noGround); return true; }   /* with the listening one: its patches under another picture's fields were a pile — the other picture stands alone */ else if(!noGround){ _S9_Q={rk:'g'}; _fu6Own(ctx,'rothko',CW,CH,chords,lim,gc,ss,mode,b,false); }
     _S9_Q={rk:'f'}; _fu6Own(ctx,'rothko',CW,CH,chords,lim,gc,ss,mode,a,true); } finally { _S9_Q=q0; } return true; }
 // first build for Kusama, Bauhaus, Klimt: the figures of the first variant in the world of the second
 // Kusama, Bauhaus, Klimt with themselves. Every variant was looked at with its ground taken away: some are figures that stand free (the golden rain, the spheres, the planes of the
