@@ -462,3 +462,23 @@ Changed only where a gene was weak (audit of 55 pairs):
   step 18 (checked pixel for pixel). His rule for it: in a
   Synthesis a guest is never a pasted shape or layer (that is a Collage) and never only a colour; a mark is taken from the painter's
   solo code, not drawn anew simplified.
+
+## Genesis, rules 9 — the critic's rounds K01–K06 (19–20 Dec 2026)
+
+- **What it is.** When a painter leads a Genesis of two different painters (variant 2–10), the picture is built from that
+  variant's own painting: `_FG9_POD` gives every variant a composition ("pod", drawn by `_fg9Pod`) and a second one that a trait
+  of the piece calls (pace, regularity, voices, leaps, loudness, energy, minor) — never a draw, never a quota. All 24 painters
+  have pods now. The critic's score went 8.15 → 8.67 on Gymnopédie (target 9.00; no single picture is above 8.9 yet).
+- **Not touched, checked pixel for pixel against dev:** Listens (slot 0), the landing pairs (`_FG9_OLD`), the eight exhibition
+  pieces (`_G95_KEEP`), rules 7 and 8, and `pollock.3.matisse` (`_G95_S8`, his word: the old picture stays).
+- **A painter with himself** (the one-painter swipes) is outside these rounds: `_g95Lead` returns 0 when all keys are equal.
+  Two more things are held back for him: the muting of colours on a dark ground (`_fg9Ground`, argument `self`) and Haring's
+  genes without suns (`_FG9_SELF` keeps the ones he had). Only three of his control pictures changed with the rounds
+  (bloom-v7: Francis's cell without the long stalk; kusama-v2, kusama-v5: her cluster or whole canvas by the piece's pace).
+- **His rules from these rounds.** Nothing pasted on anything: no cut-out paper, no strip across the canvas, no line thrown
+  over the forms. The partner is not shown by its motif; it must be necessary to the picture. Francis is a soaked stain on
+  white, never an outline. Rothko leading has no forms at all: the fields are the picture (`rkF`; soft edges by the shadow
+  trick, because Safari has no `ctx.filter`).
+- **Trap.** All pods share one `switch`: a name used twice silently takes the first (Riley's `wb`/`wr` once hit Monet's).
+- **Workshop only:** pilots `P1a/P1b` (Miró), `P2a/P2b` (Riley, the picture is her lines), `P3a/P3b` (Rothko) have no variant
+  pointing at them; he likes Miró B. For the critic: one zip, Gymnopédie sheets + pilots, about 10 MB.
