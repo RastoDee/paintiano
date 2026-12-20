@@ -29616,20 +29616,20 @@ const _S9_SCN={
     else if(b===7){ grd(CREAM); for(let i=0;i<nS;i++){ const t=i/(nS-1), x=W*(0.06+0.88*((i*0.618)%1)), y=H*(0.12+0.5*(1-at(ct,t))); ln([[x,H*0.98],[x+W*0.02*Math.sin(i),H*0.7],[x,y]],0.002,lit(PIG[3],0.55)); put(x,y,t,0.7); } }   // stems rising from the ground, each carrying one sign to the height of the melody
     else if(b===8){ grd(_s9mix([214,206,186],PIG[0],0.15)); for(let i=0;i<nS;i++){ const t=i/(nS-1), an=t*TAU*(nS>16 ? 2 : 1)-Math.PI/2, rr=S*(0.08+0.24*((i%2) ? 1 : 0.6)); put(W/2+Math.cos(an)*rr, H*0.5+Math.sin(an)*rr, t, 1.5, an+Math.PI/2); } }   // a rosette: large signs turned round one centre
     else { const dk=[K(0.2,1),K(0.5,3),K(0.8,5),K(0.4,2)].map(c=>_s9mix(c,[120,150,90],0.3)); for(let q=0;q<4;q++){ g.fillStyle=_s9css(dk[q]); g.beginPath(); const o0=-H+q*(W+H)/2.2, o1=o0+(W+H)/2.2; g.moveTo(0,o0); g.lineTo(W,o0+W*0.8); g.lineTo(W,o1+W*0.8); g.lineTo(0,o1); g.closePath(); g.fill(); }
-      for(let i=0;i<nS;i++){ const t=i/(nS-1), x=W*(0.08+0.84*t), y=H*(0.2+0.6*t)+(i%2 ? -1 : 1)*H*0.05; put(x,y,t,0.5+0.9*(1-Math.abs(t-kP)*1.6)); } }   // the Key: diagonal bands, the signs along them, largest at the peak of the piece
+      for(let i=0;i<nS;i++){ const t=i/(nS-1), x=W*(0.08+0.84*t), y=H*(0.2+0.6*t)+(i%2 ? -1 : 1)*H*0.05; put(x,y,t,0.8+0.7*(1-Math.abs(t-kP)*1.6)); } }   // the Key: diagonal bands, the signs along them, largest at the peak of the piece
     // ── the first variant: the signs ──
     const el=(x,y,rx,ry,rot,c,st)=>{ g.beginPath(); g.ellipse(x,y,Math.max(0.5,rx),Math.max(0.5,ry),rot,0,TAU); if(c){ g.fillStyle=_s9css(c); g.fill(); } if(st){ g.strokeStyle=_s9css(st); g.lineWidth=Math.max(0.6,S*0.0018); g.stroke(); } };
     const alm=(x,y,len,wd,rot,c)=>{ g.save(); g.translate(x,y); g.rotate(rot); g.fillStyle=_s9css(c); g.beginPath(); g.moveTo(-len,0); g.quadraticCurveTo(0,-wd*2,len,0); g.quadraticCurveTo(0,wd*2,-len,0); g.fill(); g.restore(); };
     const spir=(x,y,r,turns,w,c1,c2,rot)=>{ const n=Math.round(60*turns); for(let k=0;k<n;k++){ const t0=k/n, t1=(k+1)/n, an0=rot+t0*turns*TAU, an1=rot+t1*turns*TAU; g.strokeStyle=_s9css((Math.floor(t0*turns*4)%2) ? c1 : c2); g.lineWidth=Math.max(0.6,w*(0.4+0.6*t0)); g.beginPath(); g.moveTo(x+Math.cos(an0)*r*t0,y+Math.sin(an0)*r*t0); g.lineTo(x+Math.cos(an1)*r*t1,y+Math.sin(an1)*r*t1); g.stroke(); } };
     let big=0; L.forEach((q,i)=>{ if(Math.abs(q.t-kP)<Math.abs(L[big].t-kP)) big=i; });
-    L.sort((u,v)=>u.t-v.t).forEach((q)=>{ if(q.t>p+1e-6) return; const r=base*q.r*(0.75+0.5*at(ce,q.t))*(Math.abs(q.t-kP)<0.03 ? 1.5 : 1)*(a===6||a===7 ? 1.55 : 1)*(b===8 && (a===1||a===9) ? 0.7 : 1); let c1=K(q.t,0), c2=K(q.t,2); if(q.inv){ const z=c1; c1=_s9mix(c2,CREAM,0.35); c2=lit(z,0.6); } const x=q.x, y=q.y, rot=q.rot;
+    L.sort((u,v)=>u.t-v.t).forEach((q)=>{ if(q.t>p+1e-6) return; const r=Math.min(S*0.15,base*q.r*(0.75+0.5*at(ce,q.t))*(Math.abs(q.t-kP)<0.03 ? 1.5 : 1)*(a===7 ? 1.55 : a===6 ? 1.25 : 1)*(b===8 && (a===1||a===9) ? 0.7 : 1)*(b===9 && a===5 ? 1.5 : 1)); let c1=K(q.t,0), c2=K(q.t,2); if(q.inv){ const z=c1; c1=_s9mix(c2,CREAM,0.35); c2=lit(z,0.6); } const x=q.x, y=q.y, rot=q.rot;
       if(a===0){ el(x,y,r,r*0.72,rot,c1,INK); g.save(); g.beginPath(); g.ellipse(x,y,r,r*0.72,rot,0,TAU); g.clip(); g.fillStyle=_s9css(c2); g.fillRect(x,y-r,r*1.2,r*2); g.restore(); el(x,y,r,r*0.72,rot,null,INK); el(x+r*0.15,y,r*0.16,r*0.16,0,[250,230,120],INK); }
       else if(a===1){ spir(x,y,r*1.1,2.4,r*0.32,c1,c2,rot); }
       else if(a===2){ el(x,y,r,r*0.8,rot,_s9mix(c1,CREAM,0.25),INK); spir(x,y,r*0.62,2.6,r*0.06,lit(c2,0.6),lit(c2,0.6),rot); }
       else if(a===3){ for(let k=0;k<5;k++){ const y0=y+r*(0.9-0.42*k), w0=r*(1.1-0.2*k), w1=r*(0.9-0.2*k); g.fillStyle=_s9css(k%2 ? c1 : _s9mix(c2,CREAM,0.3)); g.beginPath(); g.moveTo(x-w0,y0); g.lineTo(x+w0,y0); g.lineTo(x+w1,y0-r*0.42); g.lineTo(x-w1,y0-r*0.42); g.closePath(); g.fill(); } el(x,y-r*1.35,r*0.16,r*0.16,0,[240,210,90],INK); }
       else if(a===4){ for(let k=0;k<5;k++){ const an=rot-Math.PI/2+(k-2)*0.42; alm(x+Math.cos(an)*r*0.55,y+Math.sin(an)*r*0.55,r*0.62,r*0.2,an,k%2 ? c1 : c2); } }
       else if(a===5){ alm(x-r*0.32,y,r*0.42,r*0.14,rot-0.6,c1); alm(x+r*0.32,y,r*0.42,r*0.14,rot+0.6,c2); }
-      else if(a===6){ g.strokeStyle=_s9css(_s9mix(c1,CREAM,0.3)); g.lineWidth=Math.max(0.6,S*0.0018); g.beginPath(); for(let k=0;k<=90;k++){ const t=k/90, an=rot+t*TAU*3; const px=x+Math.cos(an)*r*t, py=y+Math.sin(an)*r*t; k?g.lineTo(px,py):g.moveTo(px,py); } g.stroke(); el(x,y,r*0.14,r*0.14,0,c2,null); }
+      else if(a===6){ el(x,y,r*0.95,r*0.95,0,_s9mix(c2,CREAM,0.72),null); g.strokeStyle=_s9css(lit(c1,0.55)); g.lineWidth=Math.max(1,S*0.0034); g.beginPath(); for(let k=0;k<=90;k++){ const t=k/90, an=rot+t*TAU*3; const px=x+Math.cos(an)*r*t, py=y+Math.sin(an)*r*t; k?g.lineTo(px,py):g.moveTo(px,py); } g.stroke(); el(x,y,r*0.14,r*0.14,0,c2,null); }
       else if(a===7){ ln([[x,y],[x,y+r*1.2]],0.0018,lit(PIG[3],0.5)); el(x,y,r*0.34,r*0.34,0,c1,INK); el(x,y,r*0.14,r*0.14,0,c2,null); alm(x+r*0.3,y+r*0.75,r*0.3,r*0.1,0.5,lit(PIG[3],0.8)); }
       else if(a===8){ alm(x,y,r*1.3,r*0.5,rot,c1); alm(x,y,r*0.8,r*0.28,rot,_s9mix(c2,CREAM,0.3)); el(x,y,r*0.18,r*0.18,0,lit(c1,0.7),null); }
       else { spir(x,y,r*1.1,2.2,r*0.34,[28,24,26],_s9mix(c1,CREAM,0.6),rot); el(x,y,r*0.2,r*0.2,0,[226,196,80],null); }
@@ -29643,10 +29643,10 @@ const _S9_SCN={
   sfHar(g,W,H,s,p,R,G,o){ const S=Math.min(W,H), ph=o.phs||[1,2], a=(((ph[0]|0)%10)+10)%10, b=((((ph[1]===undefined ? (ph[0]|0)+3 : ph[1])|0)%10)+10)%10, TAU=Math.PI*2, cl=_s9cl;
     const m=48, ce=s.ce, ct=s.ct, pb=s.pb||new Array(m).fill(0), at=(arr,t)=>arr[Math.max(0,Math.min(m-1,Math.round(cl(t)*(m-1))))], BLK=_HR_BLK, WHT=[246,242,232];
     let sd=(a*31+b*7+1)*2654435761>>>0; const rnd=()=>{ sd=(sd+0x6D2B79F5)>>>0; let t=sd; t=Math.imul(t^(t>>>15),t|1); t^=t+Math.imul(t^(t>>>7),t|61); return ((t^(t>>>14))>>>0)/4294967296; };
-    const C=(t,k)=>_hrFlat(s.col(((pb[Math.max(0,Math.min(m-1,Math.floor(cl(t)*m)))]|0)+(k|0))%12),false), kP=s.tc;
+    const C=(t,k)=>_s9mix(_hrFlat(s.col(((pb[Math.max(0,Math.min(m-1,Math.floor(cl(t)*m)))]|0)+(k|0))%12),false),[150,120,96],0.16), kP=s.tc;
     const chalk=a===1, nI=Math.round((a===3||a===9 ? 22 : a===4 ? 3 : a===5 ? 7 : a===6 ? 10 : 9)+(a===3 ? 14 : 6)*s.em);
     // ── the second variant: the wall. It paints the ground and returns the places [x, y of the feet, height, t] ──
-    const L=[], put=(x,y,h,t)=>L.push({x,y,h,t}); let bg=_s9mix(C(0.5,[4,6,3,8,5,2,4,7,9,1][b]),WHT,0.18);
+    const L=[], put=(x,y,h,t)=>L.push({x,y,h,t}); let bg=_s9mix(C(0.5,[4,6,3,8,5,2,4,7,9,1][b]),WHT,0.3);
     const fillAll=(c)=>{ g.fillStyle=_hrCss(c); g.fillRect(0,0,W,H); };
     const thick=(pts,w,c)=>{ g.lineCap='round'; g.lineJoin='round'; g.strokeStyle=_hrCss(BLK); g.lineWidth=w*1.5; g.beginPath(); pts.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])); g.stroke(); g.strokeStyle=_hrCss(c); g.lineWidth=w; g.stroke(); };
     const N=nI, hB=S*(a===4 ? 0.42 : a===5 ? 0.16 : a===3||a===9 ? 0.11 : 0.2);
@@ -29667,14 +29667,14 @@ const _S9_SCN={
       g.strokeStyle=_hrCss(BLK); g.lineWidth=S*0.008; for(let c=0;c<=nc;c++){ g.beginPath(); g.moveTo(c*cw,0); g.lineTo(c*cw,H); g.stroke(); } for(let r=0;r<=nr;r++){ g.beginPath(); g.moveTo(0,r*chh); g.lineTo(W,r*chh); g.stroke(); } }   // the grid: one cell each
     else if(b===7){ fillAll(bg); g.fillStyle=_hrCss(_s9mix(C(0.5,5),bg,0.4)); for(let y=S*0.03;y<H;y+=S*0.05) for(let x=((y/(S*0.05))%2)*S*0.025;x<W;x+=S*0.05){ g.beginPath(); g.arc(x,y,S*0.006,0,TAU); g.fill(); }
       const hp=_hrHeart(W/2,H*0.5,S*0.46); for(let i=0;i<N;i++){ const t=(i+0.5)/N, q=hp[Math.round(t*40)%40]; put(q[0],q[1]+hB*0.4,hB*0.8,t); } }   // the heart's path: they walk round it, the dots of the ground
-    else if(b===8){ fillAll(bg); const nc=5, nr=Math.round(nc*H/W), cw=W/nc, chh=H/nr; g.strokeStyle=_hrCss(BLK); g.lineWidth=S*0.014; g.lineCap='round';
+    else if(b===8){ fillAll(bg); const nc=chalk ? 4 : 5, nr=Math.round(nc*H/W), cw=W/nc, chh=H/nr; g.strokeStyle=_hrCss(BLK); g.lineWidth=S*0.014; g.lineCap='round';
       for(let r=0;r<=nr;r++) for(let c=0;c<nc;c++){ if((r*7+c*3+pb[(r*nc+c)%m])%3===0) continue; g.beginPath(); g.moveTo(c*cw,r*chh); g.lineTo((c+1)*cw,r*chh); g.stroke(); }
       for(let c=0;c<=nc;c++) for(let r=0;r<nr;r++){ if((r*5+c*11+pb[(c*nr+r)%m])%3!==0) continue; g.beginPath(); g.moveTo(c*cw,r*chh); g.lineTo(c*cw,(r+1)*chh); g.stroke(); }
-      for(let i=0;i<N;i++){ const t=(i+0.5)/N, k=Math.floor(t*nc*nr), r=Math.floor(k/nc), c=(r%2) ? nc-1-(k%nc) : k%nc; put(c*cw+cw/2,r*chh+chh*0.88,Math.min(cw,chh)*0.75,t); } }   // the maze: they walk its corridors, cell by cell
+      for(let i=0;i<N;i++){ const t=(i+0.5)/N, k=Math.floor(t*nc*nr), r=Math.floor(k/nc), c=(r%2) ? nc-1-(k%nc) : k%nc; put(c*cw+cw/2,r*chh+chh*0.88,Math.min(cw,chh)*(chalk ? 0.92 : 0.75),t); } }   // the maze: they walk its corridors, cell by cell
     else { fillAll(bg); for(let i=0;i<N;i++){ const t=(i+0.5)/N, gx=Math.ceil(Math.sqrt(N*W/H)), r=Math.floor(i/gx), c=i%gx, nr=Math.ceil(N/gx); put(W*(c+0.5+(rnd()-0.5)*0.5)/gx,H*(r+0.85)/nr,Math.min(hB,H*0.9/nr),t); } }   // the all-over field
     // ── the first variant: who is in it and how they are drawn ──
     const CAST=[_hrDancer,_hrRunner,_hrJumper,_hrWaver];
-    const chalkDraw=(c,u)=>{ g.strokeStyle=_hrCss(WHT); g.lineWidth=u*0.42; g.lineCap='round'; g.lineJoin='round'; c.lines.forEach(l=>{ g.beginPath(); l.p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])); g.stroke(); }); c.heads.forEach(h=>{ g.beginPath(); g.arc(h[0],h[1],h[2],0,TAU); g.stroke(); });
+    const chalkDraw=(c,u)=>{ g.strokeStyle=_hrCss(WHT); g.lineWidth=u*0.8; g.lineCap='round'; g.lineJoin='round'; c.lines.forEach(l=>{ g.beginPath(); l.p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])); g.stroke(); }); c.heads.forEach(h=>{ g.beginPath(); g.arc(h[0],h[1],h[2],0,TAU); g.stroke(); });
       if(c.glow){ const [gx,gy,r0,r1,n,a0,span]=c.glow; g.lineWidth=u*0.3; for(let i=0;i<n;i++){ const an=a0+(i/(n-1||1)-0.5)*span; g.beginPath(); g.moveTo(gx+Math.cos(an)*r0,gy+Math.sin(an)*r0); g.lineTo(gx+Math.cos(an)*r1,gy+Math.sin(an)*r1); g.stroke(); } } };
     const sign=(x,y,u,k,col)=>{ g.strokeStyle=_hrCss(col); g.lineWidth=u*0.5; g.lineCap='round'; g.beginPath(); if(k===0){ g.moveTo(x-u*1.5,y-u*1.5); g.lineTo(x+u*1.5,y+u*1.5); g.moveTo(x+u*1.5,y-u*1.5); g.lineTo(x-u*1.5,y+u*1.5); }
       else if(k===1){ for(let q=0;q<3;q++){ g.moveTo(x-u*2,y-u+q*u); g.lineTo(x+u*2,y-u+q*u); } } else if(k===2){ for(let q=0;q<=12;q++){ const xx=x-u*2+q*u/3, yy=y+Math.sin(q*1.1)*u*0.8; q?g.lineTo(xx,yy):g.moveTo(xx,yy); } } else if(k===3){ g.moveTo(x-u*1.6,y); g.lineTo(x+u*1.6,y); g.moveTo(x,y-u*1.6); g.lineTo(x,y+u*1.6); }
