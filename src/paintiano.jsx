@@ -17565,8 +17565,10 @@ function kusamaPhaseChains(ctx,CW,CH,chords,lim,gc,sessionSeed){
     const ca=Math.cos(ang), sa=Math.sin(ang), Lg=Math.abs(CW*sa)+Math.abs(CH*ca), Wd=Math.abs(CW*ca)+Math.abs(CH*sa), nc=Math.ceil(Wd/s)+2;
     for(let c=0;c<nc;c++){ const xc=-Wd/2-s+c*s+s*0.5; let y=-Lg/2-s; while(y<Lg/2+s){ const t=Math.max(0,Math.min(1,(c+(y+Lg/2)/Lg)/nc)); const px0=xc+s*wobA*((KQ && KQ.wob) || 1)*Math.sin(6.2832*y/(Lg*wobL)+ph), X0=CW/2+px0*ca-y*sa, Y0=CH/2+px0*sa+y*ca; const r=size(X0/CW,Y0/CH,t); y+=r; const px=xc+s*wobA*((KQ && KQ.wob) || 1)*Math.sin(6.2832*y/(Lg*wobL)+ph); dots.push({x:CW/2+px*ca-y*sa,y:CH/2+px*sa+y*ca,r,t}); y+=r+s*0.07; } }
   }
+  if(KQ && dots.length){ let tm=0.5, vb=-1; for(let k=0;k<=60;k++){ const t=k/60, v=loud(t); if(v>vb){ vb=v; tm=t; } } let F=dots[0]; for(const d of dots) if(Math.abs(d.t-tm)<Math.abs(F.t-tm)) F=d;   // with herself: her picture gathers where the piece is loudest
+    const fx=Math.max(CW*0.2,Math.min(CW*0.8,F.x)), fy=Math.max(CH*0.2,Math.min(CH*0.8,F.y)), sg=D*0.3; for(const d of dots){ const f=Math.exp(-((d.x-fx)**2+(d.y-fy)**2)/(2*sg*sg)); d.r*=0.62+0.62*f; d.foc=f; } }
   dots.sort((p,q)=>p.t-q.t); const n=Math.ceil(dots.length*reveal);
-  for(let i=0;i<n;i++){ const d=dots[i]; if(d.x<-d.r||d.x>CW+d.r||d.y<-d.r||d.y>CH+d.r) continue; const ci=Math.max(0,Math.min(cn-1,Math.floor(d.t*cn))); const hr=_seedRnd(61950+i,ss,0,0); hr(); const acc=(isAcc(A.ev[ci]) && d.r>s*0.2) || hr()<0.035;
+  for(let i=0;i<n;i++){ const d=dots[i]; if(d.x<-d.r||d.x>CW+d.r||d.y<-d.r||d.y>CH+d.r) continue; const ci=Math.max(0,Math.min(cn-1,Math.floor(d.t*cn))); const hr=_seedRnd(61950+i,ss,0,0); hr(); const acc=(isAcc(A.ev[ci]) && d.r>s*0.2) || hr()<(KQ ? 0.02+0.2*(d.foc||0) : 0.035);
     if(KQ && KQ.m && KQ.m!=='dot'){ const c=acc ? sat(_kusChord(chords,ci,gc).rgb) : (KQ.m==='light' ? _kwVivid(_kusChord(chords,ci,gc).rgb) : ink); _kuMark(ctx,KQ.m,d.x,d.y,d.r,c,acc,ground,css,hr); continue; }   // with herself: the chains made of the other variant's mark
     if(acc){ const c=sat(_kusChord(chords,ci,gc).rgb); ctx.fillStyle=css(c); ctx.beginPath(); ctx.arc(d.x,d.y,d.r,0,6.2832); ctx.fill(); ctx.fillStyle=css(inv?ground:[10,10,12]); ctx.beginPath(); ctx.arc(d.x,d.y,d.r*0.38,0,6.2832); ctx.fill(); }
     else { ctx.fillStyle=css(ink); ctx.beginPath(); ctx.arc(d.x,d.y,d.r,0,6.2832); ctx.fill(); } }
@@ -29030,7 +29032,7 @@ function _fs9Obl(ctx,k,CW,CH,chords,lim,gc,ss,mode,a,b,noGround){ const T=_S9_LA
 // Kusama with herself (20 Dec 2026, without pasting): one picture of her Dot chains; the first variant gives the mark, the second how the chains run and their ground.
 // A variant that repeats a known work (Pumpkin, Flowers, Tulips) gives only a colour of its ground, never its motif.
 const _KU_MK={0:'light',2:'net',3:'eye',4:'sphere',8:'drop'};   // the rest: her dot
-const _KU_RUN={0:{lay:3,inv:true,g:[6,5,10]}, 2:{lay:1,inv:true,g:[12,12,16],sc:0.8}, 3:{lay:0,wob:0.2}, 4:{lay:3,inv:true,g:[18,14,30]}, 5:{lay:2,g:[240,206,40]}, 6:{g:[236,196,34]}, 7:{g:[226,64,92]}, 8:{lay:0,wob:2.4,g:[238,232,220]}, 9:{g:[214,52,40]}};
+const _KU_RUN={0:{lay:3,inv:true,g:[6,5,10]}, 2:{lay:1,inv:true,g:[12,12,16],sc:0.8}, 3:{lay:0,wob:0.2,g:[236,233,226]}, 4:{lay:3,inv:true,g:[18,14,30]}, 5:{lay:2,g:[204,36,44]}, 6:{g:[236,196,34]}, 7:{g:[226,64,92]}, 8:{lay:0,wob:2.4,g:[238,232,220]}, 9:{g:[214,52,40]}};
 function _fs9KuC(ctx,CW,CH,chords,lim,gc,ss,mode,a,b,noGround){ const mk=_KU_MK[a]||'dot', run=Object.assign({inv:false},_KU_RUN[b]||{}); if(mk==='light' && !run.inv){ run.inv=true; run.g=[6,5,10]; }   // a light glows only on the dark
   const q0=_S9_Q; _S9_Q={kc:Object.assign({m:mk},run)}; try{ _fu6Own(ctx,'kusama',CW,CH,chords,lim,gc,ss,mode,1,!!noGround); } finally { _S9_Q=q0; } return true; }
 function _fs9Self(ctx, CW, CH, chords, lim, gc, ss, mode, F, noGround){
