@@ -27723,12 +27723,16 @@ const _KOL6={pollock:'torn', mitchell:'torn', thomas:'torn', monet:'torn', bloom
   klee:{disc:'rect', poly:'rect'}, pop:{disc:'rect', poly:'rect'}, lichtenstein:{poly:'rect'}, hokusai:{disc:'rect', poly:'rect'}, gold:{poly:'rect'},
   rothko:{disc:'rect', poly:'rect'}, wave:{disc:'rect', poly:'rect'}, arcs:{poly:'rect'}, bulge:{poly:'rect'}, kusama:{poly:'disc'}, delaunay:{poly:'disc'}, spiral:{poly:'disc'}};
 function _kol6Shape(P, k, ss, keys){ const R=_fgRng((ss|0)^0x2b6e10c1);
-  for(const p of P){ if(p.kind==='strip') continue; const T=_KOL6[keys ? keys[p.m] : k]; if(!T) continue; const to=(T==='torn') ? 'torn' : (T[p.kind]||p.kind); if(to===p.kind) continue;
+  for(const p of P){ if(p.kind==='strip') continue; const T=_KOL6[keys ? keys[p.m] : k]; if(!T) continue; let to=(T==='torn') ? 'torn' : (T[p.kind]||p.kind);
+    if(to==='torn'){ const tk=keys ? keys[p.m] : k; P._tn=P._tn||{}; const nT=P._tn[tk]|0; if(nT>=2 || R()>(nT ? 0.22 : 0.45)) to='rect'; else P._tn[tk]=nT+1; }   // (his word 20 Dec 16:43: "not so often") a painter tears one sheet, seldom two; the rest he cuts straight if(to===p.kind) continue;
     if(to==='rect'){ if(p.kind!=='rect'){ const r=p.r; if(R()<.5){ p.w=r*1.9; p.h=r*1.9/1.618034; } else { p.w=r*1.9/1.618034; p.h=r*1.9; } p.sw=p.w; p.sh=p.h; } p.kind='rect'; p.pts=null; continue; }
     if(to==='disc'){ p.w=p.h=Math.max(p.w,p.h); p.sw=p.sh=p.w; p.kind='disc'; p.pts=null; continue; }
     const w=p.w, h=p.h, Q=[];
-    if(to==='torn'){ const k2=Math.min(w,h)*0.035, side=(x0,y0,x1,y1,nx,ny,m)=>{ for(let i=0;i<m;i++){ const u=i/m, a=(R()-.5)*k2*(i%3===0?2.2:1); Q.push([x0+(x1-x0)*u+nx*a, y0+(y1-y0)*u+ny*a]); } };
-      const m1=Math.max(10,Math.round(w/6)), m2=Math.max(10,Math.round(h/6)); side(-w/2,-h/2,w/2,-h/2,0,1,m1); side(w/2,-h/2,w/2,h/2,1,0,m2); side(w/2,h/2,-w/2,h/2,0,1,m1); side(-w/2,h/2,-w/2,-h/2,1,0,m2); p.torn=1; }
+    if(to==='torn'){ // (20 Dec 16:42, his word: "many wavy rectangles" = a stamp) torn by hand: one side, sometimes two, torn in a long uneven line; the others cut straight; the corners not square
+      const tn=[0,0,0,0], t1=(R()*4)|0; tn[t1]=1; if(R()<0.35) tn[(t1+1+((R()*3)|0))%4]=1; const c=[[-w/2,-h/2],[w/2,-h/2],[w/2,h/2],[-w/2,h/2]].map(([x,y])=>[x+(R()-.5)*w*0.12, y+(R()-.5)*h*0.12]);
+      for(let e=0;e<4;e++){ const A=c[e], B=c[(e+1)%4]; Q.push(A); if(!tn[e]) continue; const L=Math.hypot(B[0]-A[0],B[1]-A[1]), nx=-(B[1]-A[1])/L, ny=(B[0]-A[0])/L, m=Math.max(18,Math.round(L/4)), amp=Math.min(w,h)*(0.05+0.06*R()), ph1=R()*6.28, ph2=R()*6.28, f1=1+R()*1.5, f2=3+R()*3, bow=(R()-.5)*0.12*Math.min(w,h);
+        for(let i=1;i<m;i++){ const u=i/m, env=Math.sin(Math.PI*u), off=bow*env+amp*(0.6*Math.sin(f1*6.28*u+ph1)+0.25*Math.sin(f2*6.28*u+ph2))*env+(R()-.5)*amp*0.18; Q.push([A[0]+(B[0]-A[0])*u+nx*off, A[1]+(B[1]-A[1])*u+ny*off]); } }
+      p.torn=1; }
     else if(to==='quad'){ const sk=(R()-.5)*0.35*w; Q.push([-w/2+sk,-h/2],[w/2+sk*0.3,-h/2+(R()-.5)*h*0.14],[w/2-sk,h/2],[-w/2-sk*0.2,h/2+(R()-.5)*h*0.14]); }
     else if(to==='tri'){ const a0=R()*6.2832; for(let i=0;i<3;i++){ const a=a0+i*2.0944; Q.push([Math.cos(a)*w/2, Math.sin(a)*h/2]); } }
     else if(to==='blob'){ const m=14, a0=R()*6.28, f1=0.18+R()*0.12, f2=R()*6.28; for(let i=0;i<m;i++){ const a=a0+i/m*6.2832, rr=0.5*(1-f1+f1*Math.sin(2*a+f2)+0.1*Math.sin(3*a)); Q.push([Math.cos(a)*w*rr, Math.sin(a)*h*rr*0.9]); } }
