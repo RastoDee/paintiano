@@ -427,7 +427,11 @@ Changed only where a gene was weak (audit of 55 pairs):
   new: NEW = Miró, Klee (`_S9_SF`: the kinds' own functions take orders), Mondrian (`_fs9Mond`: lines the way of one variant, planes
   the way of the other), Picasso, Hokusai, Monet (`_fs9Told` + `_S9_PRE`: his own composing picture gets orders through `_S9_Q`;
   Monet = the motif of one variant in the light of the other, `_S9_LT`), Kandinsky (`_fs9Kan`; the Cosmic scatter stays out).
-  OLD (`_S9_OFF`, their builds stay in the code and are not entered) = Matisse, Rothko, Kusama, Bauhaus, Klimt. Not done yet: RafFel,
+  Klimt NEW since his "1" (his listening ribbons `_kmListen` take orders through `_S9_PRE.gold`: variant A how the ribbons run, B the ground).
+  Matisse OLD, but its stamped discs are his cut papers (`v9mtcut`: coral, Vence leaf, algue, feuille from `_MT_SH`) and its stars the
+  broad star of Icarus (`v9mtstar`), larger, full colour, a paper that would lie on another slides down to a free place (`_FG9_MTPL`);
+  9 + 4 and 6 + 9 he liked as they were and they are untouched.
+  OLD (`_S9_OFF`, their builds stay in the code and are not entered) = Matisse, Rothko, Kusama, Bauhaus. Not done yet: RafFel,
   Francis, Vasarely, Riley, af Klint, Haring, Mitchell, Lichtenstein, Delaunay, Thomas, and Pollock and Stella (their scenes `sfPol` /
   `sfSte` exist, see below). His rules: (1) a figure of one variant set into the world of the other is a COLLAGE, also for the same
   painter ("you paste something on something") — never again; the way that works is one composing picture taking orders from both

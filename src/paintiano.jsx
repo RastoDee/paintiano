@@ -28981,7 +28981,7 @@ function _fs9Kan(ctx,CW,CH,chords,lim,gc,ss,mode,a,b,noGround){
 const _fs9Px=(g,CW,CH,md)=>{ const full=(a)=>a[0]<=CW*0.02 && a[1]<=CH*0.02 && a[0]+a[2]>=CW*0.98 && a[1]+a[3]>=CH*0.98, fn={}, no=()=>{};
   return new Proxy(g,{ get:(t,k)=>{ const v=t[k]; if(typeof v!=='function') return v; if(k==='fillRect') return (...a)=>{ const f=full(a); if(md==='f' ? !f : f) t.fillRect(...a); }; if(k==='clearRect') return no;
     if(md==='g' && (k==='fill' || k==='stroke' || k==='fillText' || k==='strokeText' || k==='drawImage' || k==='strokeRect' || k==='putImageData')) return no; return fn[k] || (fn[k]=v.bind(t)); }, set:(t,k,v)=>{ t[k]=v; return true; } }); };
-const _S9_OFF={rothko:1, kusama:1, bauhaus:1, gold:1, matisse:1};   /* Matisse too: the owner looked at old and new side by side and kept the old */   // the owner, 20 Dec 2026: a figure of one variant set into the world of the other is a collage; these four paint with themselves as before
+const _S9_OFF={rothko:1, kusama:1, bauhaus:1, matisse:1};   /* Matisse too: the owner looked at old and new side by side and kept the old (its discs and stars are his own shapes now, his "1" 20 Dec 10:26); Klimt left the list with his "1" on the ribbons taking orders */   // the owner, 20 Dec 2026: a figure of one variant set into the world of the other is a collage; these four paint with themselves as before
 const _S9_MIX={kusama:[6,7,9], bauhaus:[5,8]};   // the variants that repeat a known work: with himself they give the ground's colour, never the motif
 // Rothko with himself: the fields of one picture on the ground of the other
 function _fs9Rot(ctx,CW,CH,chords,lim,gc,ss,mode,a,b,noGround){ if(a===0){ const t=a; a=b; b=t; } const q0=_S9_Q;
