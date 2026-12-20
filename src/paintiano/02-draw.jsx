@@ -23993,7 +23993,7 @@ const _FG9_POD={
   picasso:[null,['xl','xg','minor',0.5],['xg','xa','pace',-0.5],['xh','xt','regular',0.85],['xa','xh','energy',0.8],['xt','xa','leaps',0.7],['x3','xg','loud',0.7],['xw','xt','minor',0.5],['xv','xl','poly',2.5],['xc','xv','pace',-0.5]],
   mondrian:[null,['ov','on','pace',0.85],['oi','op','energy',0.85],['oc','ot','poly',3],['on','ov','energy',0.85],['op','oi','energy',0.85],['oj','op','energy',0.85],['ol','oc','pace',0.85],['ot','ol','poly',3],['oh','on','pace',0.85]],
   kandinsky:[null,null,null,['ip','iq','energy',0.85],null,['iq','ip','energy',0.85],null,null,null,null],
-  miro:[null,['jw','jo','pace',0.85],['jl','jt','poly',3],['jb','jn','energy',0.85],['jo','jw','poly',3],['j3','jl','pace',0.85],['jd','js','energy',0.85],['jt','jl','energy',0.85],['jn','jb','pace',0.85],['js','jd','energy',0.85]],
+  miro:[null,['jw','jo','pace',0.85],['P1b','jt','poly',3],['jb','jn','energy',0.85],['jo','jw','poly',3],['j3','jl','pace',0.85],['jd','js','energy',0.85],['jt','jl','energy',0.85],['jn','jb','pace',0.85],['js','jd','energy',0.85]],
   pop:[null,['ys','yz','pace',0.85],['ya','yp','poly',3],['yc','ym','energy',0.85],['yp','ys','pace',0.85],['yo','ya','poly',3],['ym','yc','energy',0.85],['yh','yg','energy',0.85],['yb','yz','pace',0.85],['yz','yb','poly',3]],
   monet:[null,['zl','zv','pace',0.85],['zi','zl','poly',3],['zp','zi','pace',0.85],['zs','zm','poly',3],['wt','wr','energy',0.85],['wb','wt','energy',0.85],['zm','zs','pace',0.85],['zv','zp','poly',3],['wr','wb','energy',0.85]],
   bauhaus:[null,['bt','bm','pace',0.85],['bs','bw','pace',0.9],['by','bs','energy',0.85],['bo','bi','leaps',0.9],['bq','bt','pace',0.9],['bw','bs','poly',3],['bm','bf','energy',0.85],['bi','bo','poly',3],['bf','bm','poly',3]],
@@ -24001,7 +24001,7 @@ const _FG9_POD={
   wave:[null,['wf','wc','pace',0.85],['wl','ws','poly',3],['w1','wd','energy',0.85],['wc','wf','poly',3],['w2','wc','pace',0.85],['ws','wl','energy',0.85],['wm','wk','pace',0.85],['wk','wm','poly',3],['wd','w1','pace',0.85]],
   bloom:[null,['m0','mc','pace',-0.5],['mc','me','regular',0.8],['me','mb','minor',-0.5],['mb','mh','minor',0.5],['mh','me','pace',-0.5],['mg','m0','regular',-0.6],['mm','me','leaps',0.6],['m0','mb','loud',0.7],['mh','mg','poly',2.5]],
 };
-function _fg9PodOf(F, V9, keys, ci, A){ if(!V9 || ci<0 || _g95Lead(F,V9)<=0) return null; const k=keys[ci], T=_FG9_POD[k]; if(!T) return null;
+function _fg9PodOf(F, V9, keys, ci, A){ if(!V9 || ci<0 || _g95Lead(F,V9)<=0) return null; /*PODHOOK*/ if(typeof globalThis!=='undefined' && globalThis.__PF_POD) return globalThis.__PF_POD; const k=keys[ci], T=_FG9_POD[k]; if(!T) return null;
   const N=_capN(ARTIST_VARIANT_N[k]||10), v=((((F.phs||[])[ci]|0)%N)+N)%N, e=T[v]; if(!e) return null; const H=A.hr||{}, x=e[2]==='minor' ? (H.major===false ? 1 : 0) : +H[e[2]];
   return (e[3]<0 ? x< -e[3] : x>=e[3]) ? e[1] : e[0]; }
 // the shapes themselves; false = the painter's own composition (the switch in _fgLayout) draws it
@@ -24528,6 +24528,42 @@ function _fg9Pod(pod, A, CW, CH, D, R, items, under, size, v7, pk){
         for(let l=-2;l<nl+2;l++){ const v0=(l+0.5)*gap, c1=_fgMix(P.c(A.pcCol(pcs[(l*5+nb*4)%nb],60),0.85),P.ground,0.08), dark=l%2===0;
           for(let k=0;k<160;k++){ const t0=k/160, t1=(k+1)/160, f=(t)=>{ const e=E(t), near=Math.exp(-Math.pow((v0/Wd-0.45)/0.42,2)), brk=t>quiet ? Math.PI : 0, fr=vert ? 5+16*t*t : 9; return v0+Math.sin(t*fr*(vert ? 1 : 1+0.5*e)+l*0.33+brk)*gap*(0.25+2.6*e*near); };
             const a=f(t0), b=f(t1), wd=gap*(0.34+0.3*Math.abs(Math.sin((t0*7+l*0.21)))); ctx.strokeStyle=_fgCss(dark ? _fgMix(P.ink,c1,0.25) : c1,0.95); ctx.lineWidth=Math.max(1,wd); ctx.beginPath(); if(vert){ ctx.moveTo(a,t0*L-1); ctx.lineTo(b,t1*L+1); } else { ctx.moveTo(t0*L-1,a); ctx.lineTo(t1*L+1,b); } ctx.stroke(); } } });
+      return true; }
+    /* K08 pilots (workshop only): the partner must be NECESSARY — take it away and the picture is another one. */
+    /* P4a / P4b Riley: one field of her currents and, in one place, a second field of the same lines in another phase. The lines run on unbroken; only their phase (a) or their phase, beat and tone (b) change inside. Where it happens is the piece's loudest place; the SHAPE of the place is the partner's law: Hokusai a curling lobe, Lichtenstein a hard slanted band, Matisse one wide soft oval, Picasso a wedge. */
+    case 'P4a': case 'P4b': { const nb=24, env=new Array(nb).fill(0), pcs=new Array(nb).fill(A.tonic), best=new Array(nb).fill(-1); let top=null; items.filter(i=>i.main).forEach(it=>{ const b=Math.min(nb-1,Math.floor(clamp(it.u,0,0.9999)*nb)); env[b]+=0.3+it.rk; if(it.rk>best[b]){ best[b]=it.rk; pcs[b]=it.pc; } if(!top || it.rk>top.rk) top=it; });
+      for(let pass=0;pass<3;pass++){ const e0=env.slice(); for(let i=0;i<nb;i++) env[i]=(e0[Math.max(0,i-1)]+2*e0[i]+e0[Math.min(nb-1,i+1)])/4; }
+      const mx=Math.max(...env,0.001), E=(t)=>{ const f=clamp(t,0,0.9999)*(nb-1), i=Math.floor(f), q=f-i; return (env[i]*(1-q)+env[Math.min(nb-1,i+1)]*q)/mx; }, B=pod==='P4b';
+      const ex=CW*(0.22+0.56*(top ? top.u : 0.5)), ey=CH*(0.3+0.4*(top ? 1-top.reg : 0.5)), RR=D*0.3, tpc=top ? top.pc : A.tonic; items.length=0;
+      const sm=(v,w)=>{ const q=clamp(0.5-v/w,0,1); return q*q*(3-2*q); }, inside=(x,y)=>{ const dx=x-ex, dy=y-ey, rho=Math.hypot(dx,dy), th=Math.atan2(dy,dx);
+        if(pk==='hokusai'){ const fr=0.5+0.5*Math.cos(th+0.5), lobe=RR*(0.5+0.55*Math.pow(fr,1.5)); return sm(rho-lobe,RR*(1.0-0.5*fr)); }   /* a crest: steep where it breaks, a long back behind it */
+        if(pk==='lichtenstein') return sm(dx*0.82+dy*0.57,RR*0.5);   /* one straight slanted fold across the whole field: the panel's edge, made of her lines */
+        if(pk==='picasso') return sm(Math.max(dx*0.5+dy*0.87, -dx*0.94+dy*0.34)-RR*0.1,RR*0.7);   /* two folds meeting in an angle */
+        if(pk==='matisse') return sm(Math.hypot(dx/1.5,dy/0.8)-RR*0.62,RR*1.1);
+        return sm(rho-RR*0.6,RR*0.4); };
+      under.push((ctx,P)=>{ const nl=46, gap=CH/nl, N=220, c2=_fgMix(P.c(A.pcCol((tpc+6)%12,60),0.9),P.ground,0.05); ctx.lineCap='butt';
+        for(let l=-2;l<nl+2;l++){ const v0=(l+0.5)*gap, c1=_fgMix(P.c(A.pcCol(pcs[(l*5+nb*4)%nb],60),0.85),P.ground,0.08), dark=l%2===0;
+          const f=(t)=>{ const e=E(t), x=t*CW, m=inside(x,v0), ph=t*9*(1+0.5*e)+l*0.33, a0=gap*(0.25+1.5*e), y0=Math.sin(ph)*a0, sl=Math.PI*m*(B ? 2 : 1), amp=a0+(B ? gap*0.5*m : gap*0.45*4*m*(1-m)); return [v0+Math.sin(ph+sl)*amp+(B ? gap*0.7*Math.sin(Math.PI*m) : 0), m]; };
+          let a=f(0); for(let k=0;k<N;k++){ const t0=k/N, t1=(k+1)/N, b=f(t1), m=(a[1]+b[1])/2, wd=gap*(0.34+0.3*Math.abs(Math.sin(t0*7+l*0.21)))*(1+(B ? 0.35 : 0.15)*m); let c=dark ? _fgMix(P.ink,c1,0.25) : c1; if(B && !dark) c=_fgMix(c,c2,0.55*m);
+            ctx.strokeStyle=_fgCss(c,0.95); ctx.lineWidth=Math.max(1,wd); ctx.beginPath(); ctx.moveTo(t0*CW-1,a[0]); ctx.lineTo(t1*CW+1,b[0]); ctx.stroke(); a=b; } } });
+      return true; }
+    /* P5a / P5b Rothko: two fields and ONE optical event, made by unlike edges. a: the upper light field has no lower edge, it sinks away; the deep field under it has one firm upper edge; where the sinking light reaches that edge it burns, at the piece's loudest place, and nowhere else. b: the other way up — the deep field rises like mist into a light field that ends on one firm edge. The partner's law draws the firm edge: Matisse one slow bow, Picasso a tilt, Lichtenstein a rule with the sinking side broken into rows of dots, Hokusai a level horizon with a long gradation. */
+    case 'P5a': case 'P5b': { const Bv=pod==='P5b', h=[{w:0,pc:A.tonic,top:-1},{w:0,pc:A.tonic,top:-1}]; let top=null; items.filter(i=>i.main).forEach(it=>{ const q=h[it.u<0.5 ? 0 : 1]; q.w+=0.3+it.rk; if(it.rk>q.top){ q.top=it.rk; q.pc=it.pc; } if(!top || it.rk>top.rk) top=it; }); if(h[1].pc===h[0].pc) h[1].pc=(h[1].pc+7)%12;
+      const sh=h[0].w/((h[0].w+h[1].w)||1), ye=CH*(Bv ? 0.36+0.2*(1-sh) : 0.46+0.2*sh), xp=CW*(0.2+0.6*(top ? top.u : 0.5)); items.length=0;
+      under.push((ctx,P)=>{ const X=CW*0.07, W=CW*0.86, lightC=_fgMix(_fgMix(A.pcCol(h[0].pc,60),P.c(A.pcCol(h[0].pc,60),0.9),0.55),[255,244,220],0.16), deepC=_fgMix(_fgMix(A.pcCol(h[1].pc,60),P.c(A.pcCol(h[1].pc,60),0.85),0.5),[22,18,24],0.5);
+        const tilt=pk==='picasso' ? CH*0.028 : 0, bow=pk==='matisse' ? CH*0.016 : 0, edge=(x,dir,far)=>{ /* the firm edge from left to right, then round the far side of the field */ x.moveTo(X,ye-tilt); if(bow) x.quadraticCurveTo(X+W*0.42,ye+bow*dir*2,X+W,ye-bow*0.4*dir); else x.lineTo(X+W,ye+tilt); x.lineTo(X+W,far); x.lineTo(X,far); x.closePath(); };
+        const softC=Bv ? deepC : lightC, firmC=Bv ? lightC : deepC, y0=CH*0.05, y1=CH*0.95;
+        /* the field with no edge on the meeting side: firm far from the meeting, thinning toward and past it */
+        const sFar=Bv ? y1 : y0, sgn=Bv ? -1 : 1, len=Math.abs(ye-sFar), reach=len*(pk==='hokusai' ? 1.5 : 1.22); rkSh(ctx,softC,0.4,D*0.06,x=>x.rect(X,Math.min(sFar,sFar+sgn*len*0.8),W,len*0.8));
+        { const g=ctx.createLinearGradient(0,sFar,0,sFar+sgn*reach); g.addColorStop(0,_fgCss(softC,0.6)); g.addColorStop(0.12,_fgCss(softC,0.9)); g.addColorStop(0.5,_fgCss(softC,0.72)); g.addColorStop(0.8,_fgCss(softC,0.3)); g.addColorStop(1,_fgCss(softC,0)); ctx.fillStyle=g; const n=7; for(let k=0;k<n;k++){ const ins=D*0.012*k; ctx.globalAlpha=1/n*1.6>1 ? 1 : 1/n*1.6; ctx.fillRect(X+ins,Math.min(sFar+sgn*ins,sFar+sgn*reach),W-2*ins,reach-ins); } ctx.globalAlpha=1; }
+        /* the field with the one firm edge: soft on three sides, one edge drawn firm */
+        const fFar=Bv ? y0 : y1; rkSh(ctx,firmC,0.5,D*0.06,x=>edge(x,sgn,fFar)); rkSh(ctx,firmC,0.9,D*0.028,x=>{ x.moveTo(X+D*0.03,ye-tilt+sgn*D*0.012); if(bow) x.quadraticCurveTo(X+W*0.42,ye+bow*sgn*2+sgn*D*0.012,X+W-D*0.03,ye-bow*0.4*sgn+sgn*D*0.012); else x.lineTo(X+W-D*0.03,ye+tilt+sgn*D*0.012); x.lineTo(X+W-D*0.03,fFar-sgn*D*0.05); x.lineTo(X+D*0.03,fFar-sgn*D*0.05); x.closePath(); });
+        rkSh(ctx,firmC,0.5,D*0.006,x=>{ x.moveTo(X+W*0.02,ye-tilt); if(bow) x.quadraticCurveTo(X+W*0.42,ye+bow*sgn*2,X+W*0.98,ye-bow*0.4*sgn); else x.lineTo(X+W*0.98,ye+tilt); x.lineTo(X+W*0.98,ye+(bow ? -bow*0.4*sgn : tilt)+sgn*D*0.02); x.lineTo(X+W*0.02,ye-tilt+sgn*D*0.02); x.closePath(); });
+        rkSh(ctx,_fgMix(firmC,Bv ? [255,255,255] : P.ink,0.14),0.4,D*0.06,x=>x.rect(X+W*0.14,Math.min(ye+sgn*len*0.25,ye+sgn*len*0.7),W*0.72,len*0.3));
+        if(pk==='lichtenstein'){ const g=D*0.02; ctx.fillStyle=_fgCss(softC,0.9); for(let row=0;row<5;row++){ const yy=ye-sgn*g*(row+0.6); for(let xx=X+g*0.5+((row&1) ? g/2 : 0); xx<X+W-g*0.3; xx+=g){ const d=Math.abs(xx-xp)/W; ctx.beginPath(); ctx.arc(xx,yy,g*(0.44-0.07*row)*clamp(1.15-d*1.6,0.25,1),0,6.2832); ctx.fill(); } } }
+        /* the event: where the sinking field reaches the firm edge, once */
+        const yv=(xx)=>{ const u=(xx-X)/W; return bow ? ye-tilt+(2*u*(1-u)*bow*sgn*2)+u*u*(-bow*0.4*sgn) : ye-tilt+2*tilt*u; }, ev=Bv ? _fgMix(deepC,lightC,0.5) : _fgMix(lightC,[255,240,205],0.5);
+        ctx.save(); ctx.beginPath(); ctx.rect(X+D*0.02,0,W-D*0.04,CH); ctx.clip(); for(let k=0;k<5;k++){ const hw=W*(0.7-0.13*k); rkSh(ctx,ev,0.13,D*0.035,x=>{ x.moveTo(xp-hw,yv(xp-hw)-sgn*D*0.004); for(let i=1;i<=12;i++){ const xx=xp-hw+2*hw*i/12; x.lineTo(xx,yv(xx)-sgn*D*0.004); } for(let i=12;i>=0;i--){ const xx=xp-hw+2*hw*i/12; x.lineTo(xx,yv(xx)-sgn*D*0.03); } x.closePath(); }); } ctx.restore(); });
       return true; }
     case 'P3a': return rkF([[0.07,0.05,0.86,0.57],[0.11,0.69,0.78,0.25]],'P3a');   /* Rothko pilot A: a luminous field over a deep one, the light of the ground burning in the gap between */
     case 'P3b': return rkF([[0.05,0.04,0.9,0.6],[0.13,0.47,0.74,0.47]],'P3b');   /* Rothko pilot B: the lower field rises through the upper one, the band where both lie is a third colour neither has */
