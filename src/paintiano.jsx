@@ -30497,7 +30497,7 @@ function _kol6Rk(plan, CW, CH, ss){ const R=_fgRng((ss|0)^0x5a17c0de), big=plan.
     p.x=CW/2+(R()-.5)*CW*0.06; p.y=y+h/2; p.rot=(R()-.5)*0.03; p.soft=1; y+=h+gap; });
   plan.P=keep; }
 // a soft paper: his painting inside a rectangle whose edge fades (a blurred mask made with a shadow, so every browser draws it alike)
-function _kol6SoftPatch(src, p, q){ const dw=p.w, dh=p.h, b=Math.max(4,Math.min(dw,dh)*0.06), pad=Math.ceil(b*2.5);
+function _kol6SoftPatch(src, p, q){ const dw=p.w, dh=p.h, b=Math.max(4,Math.min(dw,dh)*(p.wet ? 0.16 : 0.06)), pad=Math.ceil(b*2.5);
   const c=_fu6Can(Math.ceil((dw+2*pad)*q), Math.ceil((dh+2*pad)*q)), g=c.getContext('2d'); g.setTransform(q,0,0,q,0,0);
   g.drawImage(src, (p.sx-pad)*q, (p.sy-pad)*q, (p.sw+2*pad)*q, (p.sh+2*pad)*q, 0, 0, dw+2*pad, dh+2*pad);
   const m=_fu6Can(c.width, c.height), mg=m.getContext('2d'), off=c.width+50; mg.setTransform(1,0,0,1,0,0); mg.shadowColor='#000'; mg.shadowBlur=b*q; mg.shadowOffsetX=off; mg.fillStyle='#000'; mg.fillRect(pad*q-off, pad*q, dw*q, dh*q);
@@ -30546,6 +30546,20 @@ function _kol6Mi(plan, CW, CH, ss){ const R=_fgRng((ss|0)^0x41c4e11a), big=plan.
     else { p.w=S*(0.12+0.08*R()); p.h=S*(0.1+0.1*R()); p.x=CW*(0.2+0.6*R()); p.y=CH*(0.78+0.12*R()); p.rot=(R()-.5)*0.5; }
     p.sw=p.w; p.sh=p.h; p.r=Math.max(p.w,p.h)/2; });
   plan.P=keep; }
+/*KOL6FR*/ // FRANCIS WITH HIMSELF (20 Dec 2026, critic's first wave; workshop __KOL='fr'): a stain soaks into white, it is never a card with an
+// outline. Two or three pieces of his other painting, wet-edged (a wide soft edge, so the colour seems to bleed into the paper), no shadow,
+// the largest one running off an edge as his edge paintings do, the middle left open and white.
+function _kol6Fr(plan, CW, CH, ss){ const R=_fgRng((ss|0)^0x6f2a19b3), big=plan.P.filter(p=>p.kind!=='strip').sort((a,b)=>b.r-a.r), S=Math.min(CW,CH);
+  const keep=big.slice(0,Math.min(2+((R()*2)|0),big.length)); if(!keep.length) return;
+  const side=(R()*4)|0;   // which edge the big stain runs off: 0 left, 1 right, 2 top, 3 bottom
+  keep.forEach((p,j)=>{ p.kind='rect'; p.pts=null; p.pts2=null; p.torn=0; p.m=1; p.soft=1; p.wet=1;
+    if(j===0){ if(side<2){ p.w=CW*(0.42+0.12*R()); p.h=CH*(0.5+0.2*R()); p.x=side ? CW-p.w*0.36 : p.w*0.36; p.y=CH*(0.4+0.2*R()); }
+               else { p.w=CW*(0.62+0.2*R()); p.h=CH*(0.26+0.1*R()); p.y=side===3 ? CH-p.h*0.36 : p.h*0.36; p.x=CW*(0.4+0.2*R()); } }
+    else { p.w=S*(0.22+0.14*R()); p.h=S*(0.2+0.14*R());
+      const opp=[1,0,3,2][side], ex=opp===0 ? 0.24 : opp===1 ? 0.76 : 0.3+0.4*R(), ey=opp===2 ? 0.2 : opp===3 ? 0.8 : 0.25+0.5*R();
+      p.x=CW*(ex+(R()-.5)*0.1)+(j-1)*S*0.18; p.y=CH*(ey+(R()-.5)*0.1)+(j-1)*S*0.2; }
+    p.rot=(R()-.5)*0.08; p.sw=p.w; p.sh=p.h; p.r=Math.max(p.w,p.h)/2; });
+  plan.P=keep; }
 function _fuCollage6(ctx,CW,CH,chords,lim,gc,ss,mode,F,noGround,seed){
   const n=chords.length; if(!n) return;
   if((F.rv|0)>=9 && F.keys.length>=2 && F.keys.every(q=>q===F.keys[0]) && _KOL7_SC[F.keys[0]] && F.phs[0]!==F.phs[1] && (globalThis.__KOL==='new' || (_KOL7_ON[F.keys[0]] && globalThis.__KOL!=='old'))){ _fuCollage7(ctx,CW,CH,chords,lim,gc,ss,mode,F,noGround,seed); return; }   /*KOL7HOOK*/ // workshop only, until his word
@@ -30557,7 +30571,7 @@ function _fuCollage6(ctx,CW,CH,chords,lim,gc,ss,mode,F,noGround,seed){
   let cs=0; for(let i=0;i<n;i+=Math.max(1,(n/24)|0)){ const c=chords[i], ns=(c && (c.n||c.notes))||[]; cs=(cs*31+(ns.length ? (ns[0].m|0) : 7)+ns.length*131)>>>0; }   // the piece itself (the export paints from its own copy of the chords)
   const key0=['C6',keys.join(','),phs.join(','),seed|0,ss|0,CW,CH,mode,n,cs,(_variantCap==null ? '' : _variantCap),pk].join('|');
   let plan=_FU6_PLANS.get(key0);
-  if(!plan){ plan=_fu6Plan(chords,CW,CH,ss,keys.length,keys); if(globalThis.__KOL==='dom' && (F.rv|0)>=9) _kol6Dom(plan, CW, CH, ss); if(globalThis.__KOL==='rk' && _self && keys[0]==='rothko') _kol6Rk(plan, CW, CH, ss); if(globalThis.__KOL==='mo' && _self && keys[0]==='monet') _kol6Mo(plan, CW, CH, ss); if(globalThis.__KOL==='pl' && _self && keys[0]==='pollock') _kol6Pl(plan, CW, CH, ss); if(globalThis.__KOL==='mi' && _self && keys[0]==='mitchell') _kol6Mi(plan, CW, CH, ss); if(globalThis.__KOL==='lay' && (F.rv|0)>=9) _kol6Lay(plan.P, chords, CW, CH, ss, keys, phs); if(_self) _kol6Shape(plan.P, keys[0], ss); else if(globalThis.__KOL!=='old' && globalThis.__S9ALT!=='k18' && (F.rv|0)>=9) _kol6Shape(plan.P, null, ss, keys); if(_FU6_PLANS.size>12) _FU6_PLANS.clear(); _FU6_PLANS.set(key0,plan); }
+  if(!plan){ plan=_fu6Plan(chords,CW,CH,ss,keys.length,keys); if(globalThis.__KOL==='dom' && (F.rv|0)>=9) _kol6Dom(plan, CW, CH, ss); if(globalThis.__KOL==='rk' && _self && keys[0]==='rothko') _kol6Rk(plan, CW, CH, ss); if(globalThis.__KOL==='mo' && _self && keys[0]==='monet') _kol6Mo(plan, CW, CH, ss); if(globalThis.__KOL==='pl' && _self && keys[0]==='pollock') _kol6Pl(plan, CW, CH, ss); if(globalThis.__KOL==='mi' && _self && keys[0]==='mitchell') _kol6Mi(plan, CW, CH, ss); if(globalThis.__KOL==='fr' && _self && keys[0]==='bloom') _kol6Fr(plan, CW, CH, ss); if(globalThis.__KOL==='lay' && (F.rv|0)>=9) _kol6Lay(plan.P, chords, CW, CH, ss, keys, phs); if(_self) _kol6Shape(plan.P, keys[0], ss); else if(globalThis.__KOL!=='old' && globalThis.__S9ALT!=='k18' && (F.rv|0)>=9) _kol6Shape(plan.P, null, ss, keys); if(_FU6_PLANS.size>12) _FU6_PLANS.clear(); _FU6_PLANS.set(key0,plan); }
   // the ground: the first member's painting, painted on as the piece plays
   _fu6Own(ctx, keys[0], CW, CH, chords, L, gc, seed, mode, phs[0], !!noGround);
   const sheet=(m,q)=>{ const src=_fu6Can(Math.ceil(CW*q), Math.ceil(CH*q)), g=src.getContext('2d'); g.setTransform(q,0,0,q,0,0); _fu6Own(g, keys[m], CW, CH, chords, n, gc, seed, mode, phs[m], false); if(!plan.cut[m]) _fu6Cut(plan, m, _fu6Look(src,CW,CH), CW, CH); return src; };
