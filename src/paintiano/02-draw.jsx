@@ -27724,7 +27724,7 @@ const _KOL6={pollock:'torn', mitchell:'torn', thomas:'torn', monet:'torn', bloom
   rothko:{disc:'rect', poly:'rect'}, wave:{disc:'rect', poly:'rect'}, arcs:{poly:'rect'}, bulge:{poly:'rect'}, kusama:{poly:'disc'}, delaunay:{poly:'disc'}, spiral:{poly:'disc'}};
 function _kol6Shape(P, k, ss, keys){ const R=_fgRng((ss|0)^0x2b6e10c1);
   for(const p of P){ if(p.kind==='strip') continue; const T=_KOL6[keys ? keys[p.m] : k]; if(!T) continue; let to=(T==='torn') ? 'torn' : (T[p.kind]||p.kind);
-    if(to==='torn'){ const tk=keys ? keys[p.m] : k; P._tn=P._tn||{}; const nT=P._tn[tk]|0; if(nT>=2 || R()>(nT ? 0.22 : 0.45)) to='rect'; else P._tn[tk]=nT+1; }   // (his word 20 Dec 16:43: "not so often") a painter tears one sheet, seldom two; the rest he cuts straight if(to===p.kind) continue;
+    if(to==='torn'){ if(P._tn===undefined) P._tn=(R()<0.5) ? 0 : 1; if(P._tn>=1 || R()>0.5) to='rect'; else P._tn=1; }   /* (his word 20 Dec 16:50: "not every one", "as a touch of life") one torn sheet in a whole picture at most, and only in about half of them */   // (his word 20 Dec 16:43: "not so often") a painter tears one sheet, seldom two; the rest he cuts straight if(to===p.kind) continue;
     if(to==='rect'){ if(p.kind!=='rect'){ const r=p.r; if(R()<.5){ p.w=r*1.9; p.h=r*1.9/1.618034; } else { p.w=r*1.9/1.618034; p.h=r*1.9; } p.sw=p.w; p.sh=p.h; } p.kind='rect'; p.pts=null; continue; }
     if(to==='disc'){ p.w=p.h=Math.max(p.w,p.h); p.sw=p.sh=p.w; p.kind='disc'; p.pts=null; continue; }
     const w=p.w, h=p.h, Q=[];
