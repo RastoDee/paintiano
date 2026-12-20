@@ -27858,8 +27858,10 @@ function _kol6Rk(plan, CW, CH, ss){ const R=_fgRng((ss|0)^0x5a17c0de), big=plan.
 function _kol6SoftPatch(src, p, q){ const dw=p.w, dh=p.h, b=Math.max(4,Math.min(dw,dh)*(p.wet ? 0.16 : 0.06)), pad=Math.ceil(b*2.5);
   const c=_fu6Can(Math.ceil((dw+2*pad)*q), Math.ceil((dh+2*pad)*q)), g=c.getContext('2d'); g.setTransform(q,0,0,q,0,0);
   g.drawImage(src, (p.sx-pad)*q, (p.sy-pad)*q, (p.sw+2*pad)*q, (p.sh+2*pad)*q, 0, 0, dw+2*pad, dh+2*pad);
-  const m=_fu6Can(c.width, c.height), mg=m.getContext('2d'), off=c.width+50; mg.setTransform(1,0,0,1,0,0); mg.shadowColor='#000'; mg.shadowBlur=b*q; mg.shadowOffsetX=off; mg.fillStyle='#000'; mg.fillRect(pad*q-off, pad*q, dw*q, dh*q);
+  const m=_fu6Can(c.width, c.height), mg=m.getContext('2d'), off=c.width+50; mg.setTransform(1,0,0,1,0,0); mg.shadowColor='#000'; mg.shadowBlur=b*q; mg.shadowOffsetX=off; mg.fillStyle='#000'; if(p.wet && p.cut){ const e=3*b, [cx,cy]=p.cut; mg.fillRect((pad-(cx<0?e:0))*q-off, (pad-(cy<0?e:0))*q, (dw+e)*q, (dh+e)*q); } else mg.fillRect(pad*q-off, pad*q, dw*q, dh*q);
   g.setTransform(1,0,0,1,0,0); g.globalCompositeOperation='destination-in'; g.drawImage(m,0,0); g.globalCompositeOperation='source-over'; m.width=1; m.height=1;
+  if(p.wet && p.cut){ const [cx,cy]=p.cut; g.save(); g.globalCompositeOperation='destination-out'; g.fillStyle='#000'; if(cx<0) g.fillRect(0,0,pad*q,c.height); else g.fillRect((pad+dw)*q,0,c.width,c.height); if(cy<0) g.fillRect(0,0,c.width,pad*q); else g.fillRect(0,(pad+dh)*q,c.width,c.height); g.restore();
+    const o=_fu6Can(c.width,c.height), og=o.getContext('2d'); og.shadowColor='rgba(30,22,14,.45)'; og.shadowBlur=5*q; og.shadowOffsetX=3*q; og.shadowOffsetY=4*q; og.drawImage(c,0,0); c.width=1; c.height=1; return {can:o, dw, dh, pad}; }   // (his word 18:51 "I don't see a collage") two sides cut straight with scissors: the paper shows, the other two stay wet
   if(p.lt){ g.save(); g.globalCompositeOperation='source-atop'; g.globalAlpha=0.2; g.fillStyle=p.lt>0 ? '#f2b45a' : '#5a7fd0'; g.fillRect(0,0,c.width,c.height); g.restore(); }   // Monet: a plane of a warmer or a cooler hour
   return {can:c, dw, dh, pad}; }
 /*KOL6MO*/ // MONET WITH HIMSELF (20 Dec 2026, critic's first wave; workshop __KOL='mo'): a montage of moments of light, not samples of leaves
@@ -27910,7 +27912,7 @@ function _kol6Mi(plan, CW, CH, ss){ const R=_fgRng((ss|0)^0x41c4e11a), big=plan.
 function _kol6Fr(plan, CW, CH, ss){ const R=_fgRng((ss|0)^0x6f2a19b3), big=plan.P.filter(p=>p.kind!=='strip').sort((a,b)=>b.r-a.r), S=Math.min(CW,CH);
   const keep=big.slice(0,Math.min(2+((R()*2)|0),big.length)); if(!keep.length) return;
   const side=(R()*4)|0;   // which edge the big stain runs off: 0 left, 1 right, 2 top, 3 bottom
-  keep.forEach((p,j)=>{ p.kind='rect'; p.pts=null; p.pts2=null; p.torn=0; p.m=1; p.soft=1; p.wet=1;
+  keep.forEach((p,j)=>{ p.kind='rect'; p.pts=null; p.pts2=null; p.torn=0; p.m=1; p.soft=1; p.wet=1; p.cut=[R()<0.5?-1:1, R()<0.5?-1:1];
     if(j===0){ if(side<2){ p.w=CW*(0.42+0.12*R()); p.h=CH*(0.5+0.2*R()); p.x=side ? CW-p.w*0.36 : p.w*0.36; p.y=CH*(0.4+0.2*R()); }
                else { p.w=CW*(0.62+0.2*R()); p.h=CH*(0.26+0.1*R()); p.y=side===3 ? CH-p.h*0.36 : p.h*0.36; p.x=CW*(0.4+0.2*R()); } }
     else { p.w=S*(0.22+0.14*R()); p.h=S*(0.2+0.14*R());
