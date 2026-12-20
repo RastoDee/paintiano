@@ -29559,9 +29559,9 @@ const _S9_SCN={
     else if(b===6){ N=Math.round(9+5*s.em); sp=W*1.04/N; const tw=[]; for(let k=1;k<m-1;k++) if(ce[k]>0.55 && ce[k]>=ce[k-1] && ce[k]>=ce[k+1]) tw.push(k/(m-1)); if(tw.length<2) tw.push(0.33,0.66);
       const sm=(x)=>x<=0?0:x>=1?1:x*x*(3-2*x), side=(t,k)=>{ let f=0; for(const q of tw) f+=sm((t-q)/0.08+0.5); return (Math.floor(f)+k)%2 ? -1 : 1; }, swing=(t,k)=>{ let f=0; for(const q of tw) f+=sm((t-q)/0.08+0.5); const ph=f%2, mixq=ph<=1?ph:2-ph; return ((k%2)?-1:1)*(1-2*mixq); };
       C=(k,t)=>[(k+0.5)*sp-W*0.02+swing(t,k)*sp*0.5, t*H]; }   // the braid: neighbouring bands swap places where the piece accents
-    else if(b===7||b===9){ const vt=b===7, f0=vt ? 0.3+0.4*s.tc : 0.3+0.4*(1-s.pc); N=Math.round(vt ? 22+8*s.em : 18+6*s.em); const L0=vt ? W : H; sp=L0/N;
+    else if(b===7||b===9){ const vt=b===7, f0=vt ? 0.3+0.4*s.tc : 0.3+0.4*(1-s.pc); N=Math.round((vt ? 22+8*s.em : 18+6*s.em)*(a===6 ? 0.55 : 1)); const L0=vt ? W : H; sp=L0/N;
       const pos=(k,t)=>{ const fo=f0+0.34*(at(ct,t)-0.5)+0.06*Math.sin(Math.PI*t*2+s.tc*6)*(vt ? 1 : -1); let tw=0, ac=0; for(let j=0;j<N;j++){ const wq=0.1+Math.pow(Math.abs((j+0.5)/N-fo),1.3)*2.4; tw+=wq; if(j<k) ac+=wq; if(j===k) ac+=wq/2; } return ac/tw*L0*1.04-L0*0.02; };
-      wk=(k)=>sp*0.5+sp*1.4*Math.pow(Math.abs((k+0.5)/N-f0),1.3)*2.4; C=vt ? (k,t)=>[pos(k,t), t*H] : (k,t)=>[t*W, pos(k,t)]; }   // the fold of Movement in Squares (vertical) or Hesitate (across): the bands press together toward it, the fold sways with the melody
+      wk=(k)=>Math.max(1,Math.abs(pos(k+1,0.5)-pos(k,0.5))); C=vt ? (k,t)=>[pos(k,t), t*H] : (k,t)=>[t*W, pos(k,t)]; }   // the fold of Movement in Squares (vertical) or Hesitate (across): the bands press together toward it, the fold sways with the melody
     else { N=Math.round(10+6*s.em); sp=H*1.3/N; const nS=4+Math.round(3*s.em), sl=[]; for(let q=0;q<nS;q++) sl.push(((q+(s.pb[q*5%m]|0))%2 ? 1 : -1)*(0.35+0.4*at(ce,q/nS)));
       C=(k,t)=>{ const f=cl(t)*nS, q=Math.min(nS-1,Math.floor(f)); let y=0; for(let j=0;j<q;j++) y+=sl[j]/nS; y+=sl[q]*(f-q)/nS; return [t*W, (k+0.5)*sp-H*0.15+y*W]; }; }   // the Rhomboids: chevrons, the slope turning section by section
     // ── the first variant: what a band is made of ──
@@ -29578,7 +29578,7 @@ const _S9_SCN={
       else if(a===4){ for(const [j,dx] of [[0,-0.22],[1,0.22]]){ const wob=(t)=>w*(dx*2+0.22*Math.sin(TAU*(t*3+k*0.3+j*0.5))); band(k,(t)=>wob(t)+w*0.16,(t)=>wob(t)-w*0.16,T[(k+j*2+6)%5],t0,tE,nP); } }
       else if(a===5){ const q=Math.abs(((k+60)%8)-4)/4, col=_s9mix(lit(T[kk%3],0.45),_s9mix(T[(kk+1)%3],CREAM,0.5),q); band(k,()=>w*1.02,()=>-w*1.02,col,t0,tE,nP); band(k,()=>w*1.02,()=>w*0.9,lit(T[0],0.3),t0,tE,nP); }
       else if(a===6){ const nTw=4+(k%3), sm=(x)=>x<=0?0:x>=1?1:x*x*(3-2*x), pos=(j,t)=>{ let f=0; for(let q=0;q<nTw;q++) f+=sm((t-(q+0.5)/nTw)/0.06+0.5); const ph=f%2, mm=ph<=1?ph:2-ph; return (j+(2-j-j)*mm)-1; };
-        for(const j of [1,0,2]) band(k,(t)=>pos(j,t)*w*0.62+w*0.2,(t)=>pos(j,t)*w*0.62-w*0.2,T[(j+k+6)%4],t0,tE,nP*2); }
+        if(w*2<sp*0.6) band(k,()=>w*0.45,()=>-w*0.45,T[(k+7)%4],t0,tE,nP); else for(const j of [1,0,2]) band(k,(t)=>pos(j,t)*w*0.62+w*0.2,(t)=>pos(j,t)*w*0.62-w*0.2,T[(j+k+6)%4],t0,tE,nP*2); }   /* where the fold presses the band thin, its three strands become one */
       else { const nS=Math.max(3,Math.round((ring ? (k+0.5)*sp*TAU : (b===2||b===6||b===7) ? H : W)/(sp*1.6))), sk=0.35/nS;
         for(let q=0;q<nS;q++){ const ta=t0+(t1-t0)*q/nS, tb=t0+(t1-t0)*(q+1)/nS; if(ta>tE) break; const L=line(k,()=>w*1.02,ta+sk,Math.min(tE,tb+sk),6), Rr=line(k,()=>-w*1.02,ta-sk,Math.min(tE,tb-sk),6).reverse();
           g.fillStyle=_s9css(T[(q+k*2+60)%4]); g.beginPath(); L.concat(Rr).forEach((z,i)=>i?g.lineTo(z[0],z[1]):g.moveTo(z[0],z[1])); g.closePath(); g.fill(); } }
