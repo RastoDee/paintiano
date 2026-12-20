@@ -25980,7 +25980,7 @@ const _S9_SCN={
     g.restore(); },
   // ── Stella: bands that follow a shape; where the shape is centred, which band stays empty and how many there are comes from the song ──
   ste2(g,W,H,s,p,R,G,o){ const q=_S9_SCN._k17(g,W,H,s,p,G,o), {S,m,fx,fy,qx,qy,sd,A}=q, kd=o.k, u=o.u|0, bk=[20,18,22];
-    const pal=[[230,80,60],[240,190,50],[60,140,200],[70,170,120],[150,90,170],[236,230,214]], col=(k)=>q.c(k,pal[((k%6)+6)%6],0.5), nb=m==='M' ? 6 : 10, gapc=m==='L' ? bk : G, gw=m==='M' ? 0 : S*(m==='L' ? 0.008 : 0.004), em=Math.floor(s.tq*nb*0.999);
+    const pal=o.pal||[[230,80,60],[240,190,50],[60,140,200],[70,170,120],[150,90,170],[236,230,214]], col=(k)=>q.c(k,pal[((k%pal.length)+pal.length)%pal.length],o.pt||0.5), nb=m==='M' ? 6 : 10, gapc=m==='L' ? bk : G, gw=m==='M' ? 0 : S*(m==='L' ? 0.008 : 0.004), em=Math.floor(s.tq*nb*0.999);
     // a band's edge: L a black contour, H the edge is bent, M no line between the bands (fewer, broader), otherwise the ground shows as a pinstripe
     const edge=(P,al)=>{ if(!gw) return; g.globalAlpha=al; q.path(P,1); g.strokeStyle=_s9css(gapc); g.lineWidth=gw; g.lineJoin='miter'; g.stroke(); };
     const wob=(P)=>{ if(m!=='H') return P; const O=[]; for(let i=0;i<P.length;i++){ const a=P[i], b=P[(i+1)%P.length]; for(let t=0;t<8;t++){ const x=a[0]+(b[0]-a[0])*t/8, y=a[1]+(b[1]-a[1])*t/8; O.push([x+Math.sin(y/S*16)*S*0.008,y+Math.sin(x/S*16)*S*0.008]); } } return O; };
@@ -25996,7 +25996,7 @@ const _S9_SCN={
     else if(kd==='v'){ // the black pictures: chevrons nest away from the peak; dark bands, the ground between them; a single coloured band sits where the song is quietest; behind the point nothing
       const dir=fy<H/2 ? 1 : -1, t=S*(m==='M' ? 0.1 : 0.062), n=Math.ceil((dir>0 ? H-fy : fy)/t)+8, far=Math.hypot(W,H), ek=Math.max(1,Math.floor(s.tq*Math.min(n,9)));
       for(let k=0;k<n;k++){ if(k/Math.min(n,12)>p*1.2) break; const ay=fy+dir*k*t*1.4, P=u ? [[fx,ay],[fx+far,ay],[fx+far,ay+dir*far],[fx-far*0,ay+dir*far],[fx,ay+dir*far]] : [[fx,ay],[fx+far,ay+dir*far],[fx-far,ay+dir*far]];
-        band(u ? [[fx-sd*k*t*1.4+sd*0,ay],[fx-sd*k*t*1.4+sd*far,ay],[fx-sd*k*t*1.4+sd*far,ay+dir*far],[fx-sd*k*t*1.4,ay+dir*far]] : P,k===ek ? col(1) : (k%2 ? q.T([26,24,30]) : q.T([58,54,64])),0.98); } }
+        band(u ? [[fx-sd*k*t*1.4+sd*0,ay],[fx-sd*k*t*1.4+sd*far,ay],[fx-sd*k*t*1.4+sd*far,ay+dir*far],[fx-sd*k*t*1.4,ay+dir*far]] : P,k===ek ? col(1) : (o.vcol && k%2 ? col(k) : (k%2 ? q.T([26,24,30]) : q.T([58,54,64]))),0.98); } }
     else if(kd==='n'){ // the shaped canvas: a polygon whose corners are the melody; its bands step inwards towards the peak, not towards its middle; a notch is cut out on the side of the quiet place
       const nv=u ? 5 : 6, cx=W/2+(fx-W/2)*0.3, cy=H/2+(fy-H/2)*0.3, V=[]; for(let k=0;k<nv;k++){ const a=k/nv*6.2832+s.tq*2, r=S*(0.46+0.2*s.ct[k*7+2])*(o.z||1); V.push([cx+Math.cos(a)*r,cy+Math.sin(a)*r*1.25]); }
       for(let k=0;k<nb;k++){ if(k/nb>p*1.2) break; const f=1-k/(nb+0.6); band(V.map(t=>[fx+(t[0]-fx)*f,fy+(t[1]-fy)*f]),k===em ? G : col(k),0.97); }
@@ -26087,11 +26087,17 @@ const _S9_SCN={
   // other places of the song; the song's quiet place says where the border between them runs and which one gets more room.
   sfFam(g,W,H,s,p,R,G,o){ const T=_S9_SELFFAM[o.fam]; if(!T) return; const ph=o.phs||[1,2], a=ph[0]|0, b=(ph[1]===undefined ? a+3 : ph[1])|0, i2=(b+2)%6===a%6 ? (b+3)%6 : (b+2)%6, sb=s.lm ? Object.assign({}, s, {tc:s.lm[a%6][0], pc:s.lm[a%6][1], tq:s.lm[i2][0], pq:s.lm[i2][1], col:(k,v)=>s.col(k+a+b,v)}) : s;   // a painter with himself: one construction from his own family of scenes; which one, the two variants say; its focus and its answer are two places of the song
     _S9_SCN[T[0]](g,W,H,sb,p,R,G,Object.assign({k:T[1][(a+b*2)%T[1].length], u:(a+b)%2, z:1, cs:a+b}, T[2]||{})); },
-  sfSte(g,W,H,s,p,R,G,o){ const KM=['q','q','p','v','z','n','p','n','p','n'], ALL=['q','p','v','n','z'], ph=o.phs||[1,2], ka=KM[(ph[0]|0)%10]; let kb=KM[((ph[1]===undefined ? ph[0]+3 : ph[1])|0)%10]; if(kb===ka) kb=ALL[(ALL.indexOf(ka)+1+((ph[1]|0)%3))%5];
-    const S=Math.min(W,H), ver=((ph[0]|0)+(ph[1]|0))%2===0, cut=(ver ? W : H)*(0.36+0.3*s.tq), sb=s.lm ? Object.assign({}, s, {tc:s.lm[2][0], pc:s.lm[2][1], tq:s.lm[3][0], pq:s.lm[3][1], col:(k,v)=>s.col(k+3,v)}) : s;
-    g.save(); g.beginPath(); if(ver) g.rect(0,0,cut,H); else g.rect(0,0,W,cut); g.clip(); _S9_SCN.ste2(g,W,H,s,p,R,G,{k:ka,u:(ph[0]|0)%2}); g.restore();
-    g.save(); g.beginPath(); if(ver) g.rect(cut,0,W-cut,H); else g.rect(0,cut,W,H-cut); g.clip(); _S9_SCN.ste2(g,W,H,sb,p,R,G,{k:kb,u:((ph[1]|0)+1)%2}); g.restore();
-    g.globalAlpha=1; g.strokeStyle=_s9css(G); g.lineWidth=S*0.014; g.beginPath(); if(ver){ g.moveTo(cut,0); g.lineTo(cut,H); } else { g.moveTo(0,cut); g.lineTo(W,cut); } g.stroke(); }
+  // Stella with himself (the owner's method after the review, 20 Dec 2026): ONE construction, not two side by side: the first variant gives how his bands are made (pinstripe,
+  // the black contour, broad bands with no line, the bent edge; and their colours: Jasper's greys, the fluorescent Protractors, the Black Paintings' dark, Hyena Stomp's heat), the second
+  // the construction they make (squares in squares, protractors, chevrons, the shaped canvas). Jasper's Dilemma and Harran repeat a known work: they give only their colours.
+  sfSte(g,W,H,s,p,R,G,o){ const ph=o.phs||[1,2]; let a=(ph[0]|0)%10, b=((ph[1]===undefined ? ph[0]+3 : ph[1])|0)%10; const MIXV={1:1,8:1}; let pa=null;
+    const PAL={1:[[150,150,146],[190,188,182],[110,110,106],[214,90,60],[240,190,50],[60,140,200]], 2:[[250,90,120],[255,200,40],[60,220,140],[90,150,255],[255,140,40],[236,230,214]], 3:[[34,32,38],[52,50,58],[28,26,30],[66,64,72],[40,38,44],[210,206,196]],
+      4:[[236,96,40],[250,170,40],[90,170,80],[40,120,150],[200,50,70],[244,236,214]], 5:[[40,150,150],[40,90,170],[230,130,50],[90,190,150],[200,220,230],[236,230,214]], 7:[[200,60,80],[60,120,190],[240,200,60],[80,170,110],[236,230,214]],
+      8:[[240,90,60],[60,170,200],[250,210,60],[120,200,90],[240,240,236],[30,30,34]], 9:[[110,190,120],[60,140,160],[220,200,90],[200,80,110],[236,230,214]]};
+    if(MIXV[a] && !MIXV[b]){ pa=PAL[a]; a=b; } else if(MIXV[b] && !MIXV[a]){ pa=PAL[b]; b=a; } else if(MIXV[a] && MIXV[b]){ pa=PAL[a]; a=0; b=(b===a ? 3 : 2); }
+    const MA={0:'',2:'M',3:'L',4:'L',5:'M',6:'',7:'L',9:'H'}, KB={0:['q',0],2:['p',0],3:['v',0],4:['q',1],5:['n',0],6:['p',1],7:['v',0],9:['n',1]};
+    const kb=KB[b]||['q',0]; let m=MA[a]!==undefined ? MA[a] : ''; if(kb[0]==='v' && m==='M') m='';   /* the chevrons need their lines */
+    const pal=pa||PAL[a]||null; _S9_SCN.ste2(g,W,H,s,p,R,G,{k:kb[0],u:kb[1],m,pal,pt:pal ? (a===3 ? 0.85 : 0.6) : 0.5,vcol:a!==3}); }
 };
 const _S9_SELF={pollock:'sfPol', arcs:'sfSte'};
 const _S9_SELFFAM={picasso:['pic2',['f','t','p','c'],{m:'H'}], pop:['har2',['k','o','m','p'],{m:'H'}], kandinsky:['kan2',['s','f','z','o','2','h'],{m:'H'}], lichtenstein:['lic2',['t','r','e','y','w'],{m:'H'}], kusama:['kus2',['d','c','t','2','s'],{m:'H'}], spiral:['kli2',['c','h','y','q','n','p'],{m:'H'}]};   // painters who have a scene for the Synthesis with themselves
