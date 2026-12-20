@@ -27069,7 +27069,7 @@ const _S9_SCN={
     else if(b===2){ const l2=lm[5]||lm[1]; Z=[{x:W*(0.2+0.6*s.tc),y:H*0.36,rx:S*0.26,ry:S*0.2,an:0},{x:W*(0.2+0.6*l2[0]),y:H*0.66,rx:S*0.22,ry:S*0.17,an:0}]; if(Z[1].x>Z[0].x===false){} drip=0.35; }
     else if(b===3){ g.fillStyle=_s9css([150,140,124]); g.fillRect(W*0.52,0,S*0.012,H); Z=[{x:W*0.27,y:H*0.45,rx:W*0.22,ry:H*0.36,an:0},{x:W*0.78,y:H*0.4,rx:W*0.14,ry:H*0.3,an:Math.PI/2,sparse:1}]; drip=0.2; }
     else if(b===4){ Z=[{x:W*0.5,y:H*0.42,rx:W*0.32,ry:H*0.28,an:0}]; drip=0.2; }
-    else if(b===5){ Z=[{x:W*0.3,y:H*0.3,rx:W*0.24,ry:H*0.08,an:0},{x:W*0.72,y:H*0.29,rx:W*0.24,ry:H*0.08,an:0}]; drip=0.6; }
+    else if(b===5){ Z=[{x:W*0.3,y:H*0.34,rx:W*0.26,ry:H*0.13,an:0},{x:W*0.72,y:H*0.32,rx:W*0.24,ry:H*0.12,an:0}]; drip=0.6; }
     else if(b===6){ const t0=-0.55-0.3*s.em; Z=[{x:W*0.42,y:H*0.4,rx:S*0.5,ry:S*0.07,an:t0},{x:W*0.58,y:H*0.62,rx:S*0.42,ry:S*0.07,an:-t0*0.8}]; drip=0.12; }
     else if(b===7){ for(let i=0;i<4;i++) Z.push({x:W*0.5,y:H*(0.17+0.22*i),rx:W*0.5,ry:H*0.07,an:0}); }
     else if(b===8){ Z=[{x:W*0.5,y:H*0.52,rx:W*0.5,ry:H*0.46,an:0}]; }
@@ -27086,10 +27086,10 @@ const _S9_SCN={
     for(let i=0;i<N;i++){ const t=(i+0.5)/N; if(t>p+1e-6) break; const zi=Math.min(nz-1,Math.floor(t*nz)), z=Z[zi], pal=ZC[zi], tr=rnd(), tier=tr<HN.big ? 2 : tr<HN.big+HN.whip ? 0 : 1, out=rnd()<0.12;
       const sp=(z.sparse ? 0.6 : 1)*(a===1 ? 0.72 : 1)*(out ? 1.8 : 1)*(tier===2 ? 0.6 : 1), u=gs()*sp, v=gs()*sp, ca=Math.cos(z.an), sa=Math.sin(z.an), x=z.x+ca*u*z.rx-sa*v*z.ry, y=z.y+sa*u*z.rx+ca*v*z.ry, e=at(ce,t);
       const vert=HN.vert || b===8 || (b===3 && z.sparse), horiz=HN.horiz || b===7;
-      let an=vert ? Math.PI/2+gs()*0.25 : horiz ? gs()*0.12 : z.an+gs()*HN.an; if(HN.curve) an=Math.atan2(y-z.y,x-z.x)+Math.PI/2+gs()*0.3;
+      let an=vert ? Math.PI/2+gs()*0.25 : horiz ? gs()*0.12 : z.an+gs()*HN.an; if(HN.curve) an=Math.atan2(y-z.y,x-z.x)+Math.PI/2+gs()*0.3; if(HN.burst||HN.head) an=Math.atan2(y-z.y,x-z.x)+gs()*0.35;   /* her sunflowers: strokes radiate from the mass, only a few centres open as a burst */
       const c=(i%7===6 && !HN.dark) ? [242,238,228] : (HN.white && tier>0 && i%3) ? _s9mix(pal[i%2],[30,28,34],0.55) : pal[(i+tier)%3], c2=pal[(i+1)%3];
-      if(HN.burst && tier===1){ const n=5+Math.round(3*e); for(let k=0;k<n;k++){ const a2=k/n*TAU+rnd()*0.5, L=S*(0.05+0.05*rnd()); st(x+Math.cos(a2)*L*0.55,y+Math.sin(a2)*L*0.55,a2,L,S*0.022,k%2 ? c : c2,c2,0); } continue; }
-      if(HN.head && tier===1){ for(let k=0;k<7;k++){ const a2=k/7*TAU+rnd()*0.5, L=S*0.05; st(x+Math.cos(a2)*L*0.55,y+Math.sin(a2)*L*0.55,a2,L,S*0.026,k%2 ? _s9mix(c,OIL[2],0.5) : c,c2,0); } _jmnDrip(g,x,y+S*0.04,S*(0.12+0.25*rnd()),S*0.008,_s9mix(c,OIL[0],0.4),rnd); continue; }
+      if(HN.burst && tier===1 && i%9===0){ const n=4+Math.round(2*e); for(let k=0;k<n;k++){ const a2=k/n*TAU+rnd()*0.9, L=S*(0.08+0.07*rnd()); st(x+Math.cos(a2)*L*0.55,y+Math.sin(a2)*L*0.55,a2,L,S*0.022,k%2 ? c : c2,c2,0); } continue; }
+      if(HN.head && tier===1 && i%9===0){ for(let k=0;k<7;k++){ const a2=k/7*TAU+rnd()*0.5, L=S*0.05; st(x+Math.cos(a2)*L*0.55,y+Math.sin(a2)*L*0.55,a2,L,S*0.026,k%2 ? _s9mix(c,OIL[2],0.5) : c,c2,0); } _jmnDrip(g,x,y+S*0.04,S*(0.12+0.25*rnd()),S*0.008,_s9mix(c,OIL[0],0.4),rnd); continue; }
       if(tier===2) st(x,y,an,S*(0.2+0.14*rnd())*HN.L,S*(HN.wash ? 0.1 : 0.08)*(0.8+0.5*e),c,c2,S*0.04*gs(),!!HN.wash);
       else if(tier===1) st(x,y,an,S*(0.09+0.08*rnd())*HN.L*(0.8+0.5*e),S*(HN.wash ? 0.07 : 0.042),c,c2,S*0.03*gs(),!!HN.wash);
       else st(x,y,an+gs()*0.6,S*(0.16+0.18*rnd())*Math.min(1.6,HN.L),S*0.009,_s9mix(c,[30,28,34],0.3),c2,S*0.07*gs());
