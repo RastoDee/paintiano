@@ -26499,10 +26499,18 @@ function _fs9Bh(ctx,CW,CH,chords,lim,gc,ss,mode,a,b,noGround){
     push(c.t0,()=>{ ctx.strokeStyle=css(_BH_BLK); ctx.lineCap='butt'; ctx.lineWidth=Math.max(3,D*0.012); ctx.beginPath(); ctx.moveTo(cx-D*0.3,cy+D*0.3*0.9); ctx.lineTo(cx+D*0.3,cy-D*0.3*0.9); ctx.stroke(); ctx.lineWidth=Math.max(1,D*0.003); ctx.beginPath(); ctx.moveTo(cx-D*0.35,cy-D*0.4); ctx.lineTo(cx+D*0.4,cy+D*0.42); ctx.stroke(); }); }
   else if(OR==='rise'){ const base=CH*0.9;
     push(0.001,()=>{ ctx.fillStyle=css(isBW?[40,40,44]:mix(_pmPig(lead,0.3,0.5,0.4),[18,20,34],0.75),0.9); ctx.fillRect(0,base,CW,CH-base); });
-    G.slice().sort((p,q)=>q.top-p.top).forEach((g,k)=>{ const P=P0(g,k); P.big=g===c; P.s=D*(P.big?0.34:0.1+0.2*A.reg(g.top)*(0.6+0.4*g.v))*SZ; P.x=CW*(0.08+0.84*((G.indexOf(g)*0.618+0.2)%1)); P.y=base-P.s*(SH==='shard'?0.6:SH==='arch'?0.3:0.5)-CH*0.04*P.rr[3]; P.al=0.86; P.ink=_BH_WHT; if(SH==='fuge'||SH==='weave'||SH==='cons'||SH==='bayer'){ P.rot=-1.3+(P.rr[2]-0.5)*0.4; P.y=base-P.s*0.95; }   /* a long form rises, it does not lie */
-      push(g.t0,()=>form(P)); });
-    const ci=G.indexOf(c), cx=CW*(0.08+0.84*((ci*0.618+0.2)%1));
-    push(c.t0+0.001,()=>{ ctx.fillStyle=css([250,244,224],0.22); ctx.beginPath(); ctx.moveTo(cx,base-D*0.3); ctx.lineTo(cx+CW*0.38,0); ctx.lineTo(cx+CW*0.12,0); ctx.closePath(); ctx.fill(); }); }
+    const LONG=SH==='fuge'||SH==='weave'||SH==='cons'||SH==='bayer', TOWER=SH==='listen'||SH==='vork'||SH==='arch'; const ci=G.indexOf(c); let bx=CW*(0.08+0.84*((ci*0.618+0.2)%1)), by=base-D*0.3;
+    if(TOWER){   /* compact forms: a low town on the ground under a sky cut into crystal by crossing beams (Feininger); the climax hangs high as the sun */
+      const nb=4+Math.round(3*pace); for(let i=0;i<nb;i++){ const x0=CW*(i+0.5)/nb+(r()-0.5)*CW*0.1, x1=CW*r(), w=CW*(0.06+0.1*r()); push(0.0005+i*0.0001,()=>{ ctx.fillStyle=css([250,244,224],0.1); ctx.beginPath(); ctx.moveTo(x0-w,0); ctx.lineTo(x0+w,0); ctx.lineTo(x1,base); ctx.closePath(); ctx.fill(); ctx.strokeStyle=css([250,244,224],0.25); ctx.lineWidth=1; ctx.stroke(); }); }
+      G.forEach((g,k)=>{ const P=P0(g,k); P.big=g===c; P.al=0.92; P.ink=_BH_WHT; P.solid=true;
+        if(P.big){ P.s=D*0.34*SZ; P.x=CW*(0.3+0.4*c.t); P.y=CH*(0.16+0.12*(1-A.reg(c.top))); bx=P.x; by=P.y; }
+        else { P.s=D*(0.06+0.1*g.v)*SZ; P.x=CW*(0.06+0.88*(n>1?k/(n-1):0.5)); P.y=base-P.s*(SH==='arch'?0.3:0.5)-(A.reg(g.top)>0.6?P.s*0.9:0); }
+        push(g.t0,()=>form(P)); }); }
+    else if(LONG){ G.slice().sort((p,q)=>q.top-p.top).forEach((g,k)=>{ const P=P0(g,k); P.big=g===c; P.s=D*(P.big?0.34:0.1+0.2*A.reg(g.top)*(0.6+0.4*g.v))*SZ; P.x=CW*(0.08+0.84*((G.indexOf(g)*0.618+0.2)%1)); P.al=0.86; P.ink=_BH_WHT; P.rot=-1.3+(P.rr[2]-0.5)*0.4; P.y=base-P.s*0.95;   /* a long form rises, it does not lie */
+      push(g.t0,()=>form(P)); }); bx=CW*(0.08+0.84*((ci*0.618+0.2)%1)); by=base-D*0.3; }
+    else { G.slice().sort((p,q)=>q.top-p.top).forEach((g,k)=>{ const P=P0(g,k); P.big=g===c; P.s=D*(P.big?0.34:0.1+0.2*A.reg(g.top)*(0.6+0.4*g.v))*SZ; P.x=CW*(0.08+0.84*((G.indexOf(g)*0.618+0.2)%1)); P.y=base-P.s*0.6-CH*0.04*P.rr[3]; P.al=0.86; P.ink=_BH_WHT;
+      push(g.t0,()=>form(P)); }); }
+    push(c.t0+0.001,()=>{ ctx.fillStyle=css([250,244,224],0.22); ctx.beginPath(); ctx.moveTo(bx,by); ctx.lineTo(bx+CW*0.38,0); ctx.lineTo(bx+CW*0.12,0); ctx.closePath(); ctx.fill(); }); }
   items.sort((p,q)=>p.t-q.t); const vis=Math.ceil(items.length*reveal); for(let i=0;i<vis;i++) items[i].draw();
   _setCurE(0.5); return true;
 }
