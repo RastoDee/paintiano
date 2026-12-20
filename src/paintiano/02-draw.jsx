@@ -1357,8 +1357,8 @@ const _rkMix=(a,b,t)=>[a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t, a[2]+(b[2]-a[2])*
 const _rkCss=(c,a)=>{ if(_S9_Q && _S9_Q.rkc) c=_rk9Key(c,_S9_Q.rkc); return `rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a==null?1:a})`; };
 /* with himself: a colour of the first picture in the key of the second — its light stays (which field is lighter, which darker), the hue and the range are the other painting's */
 const _RK9_KEY={0:{d:[26,18,32],l:[128,70,98],lo:14,hi:112}, 1:{d:[34,52,112],l:[168,74,36],lo:40,hi:150}, 2:{d:[28,36,86],l:[204,72,42],lo:36,hi:160}, 3:{d:[222,112,40],l:[246,204,84],lo:130,hi:226}, 4:{d:[176,122,168],l:[246,226,146],lo:128,hi:236},
-  5:{d:[34,14,20],l:[172,32,34],lo:18,hi:92}, 6:{d:[14,8,10],l:[124,26,38],lo:8,hi:96}, 7:{d:[146,92,112],l:[236,202,160],lo:108,hi:224}, 8:{d:[24,24,28],l:[154,148,140],lo:18,hi:168}, 9:{d:[48,68,140],l:[240,210,92],lo:70,hi:218}};
-function _rk9Key(c,K){ if(!K) return c; const L=c[0]*0.299+c[1]*0.587+c[2]*0.114, t=_rkClamp((L/255-0.5)*1.7+0.5,0,1), tg=_rkMix(K.d,K.l,_rkClamp((t-0.4)/0.2,0,1)), want=K.lo+(K.hi-K.lo)*t, have=(tg[0]*0.299+tg[1]*0.587+tg[2]*0.114)||1;
+  5:{d:[34,14,20],l:[172,32,34],lo:18,hi:92}, 6:{d:[14,8,10],l:[124,26,38],lo:8,hi:96}, 7:{d:[146,92,112],l:[236,202,160],lo:108,hi:224}, 8:{d:[24,24,28],l:[154,148,140],lo:18,hi:168}, 9:{d:[40,58,138],l:[238,230,206],lo:60,hi:226}};
+function _rk9Key(c,K){ if(!K) return c; const L=c[0]*0.299+c[1]*0.587+c[2]*0.114, t=_rkClamp((L/255-(K.c||0.5))*(K.k||1.7)+0.5,0,1), tg=_rkMix(K.d,K.l,_rkClamp((t-0.4)/0.2,0,1)), want=K.lo+(K.hi-K.lo)*t, have=(tg[0]*0.299+tg[1]*0.587+tg[2]*0.114)||1;
   const q=tg.map(v=>_rkClamp(v*want/have,0,255)); return _rkMix(q,c.map(v=>_rkClamp(v*want/Math.max(1,L),0,255)),0.22); }
 // deepen: Rothko's pigment — chroma kept, value pulled toward a chosen key (0 dark .. 1 light)
 // a dark that keeps the music's hue: the chroma pushed up as the value goes down, so a deep field is plum, bottle green or indigo, never always brown
@@ -26399,7 +26399,7 @@ const _KU_RUN={0:{lay:3,inv:true,g:[6,5,10]}, 2:{lay:1,inv:true,g:[12,12,16],sc:
 function _fs9KuC(ctx,CW,CH,chords,lim,gc,ss,mode,a,b,noGround){ const mk=_KU_MK[a]||'dot', run=Object.assign({inv:false},_KU_RUN[b]||{}); if(mk==='light' && !run.inv){ run.inv=true; run.g=[6,5,10]; }   // a light glows only on the dark
   const q0=_S9_Q; _S9_Q={kc:Object.assign({m:mk},run)}; try{ _fu6Own(ctx,'kusama',CW,CH,chords,lim,gc,ss,mode,1,!!noGround); } finally { _S9_Q=q0; } return true; }
 // Rothko with himself: the stack of the first variant in the colour of the second (_RK9_KEY); with the listening one (0) the second variant paints in the piece's own key
-function _fs9RotK(ctx,CW,CH,chords,lim,gc,ss,mode,a,b,noGround){ if(a===0 && b!==0){ const t=a; a=b; b=t; } const K=_RK9_KEY[b]; const q0=_S9_Q; _S9_Q=K ? {rkc:K} : null;
+function _fs9RotK(ctx,CW,CH,chords,lim,gc,ss,mode,a,b,noGround){ if(a===0 && b!==0){ const t=a; a=b; b=t; } const K0=_RK9_KEY[b], HK={3:[0.68,2.4],4:[0.6,2.2],7:[0.6,2.6]}[a], K=K0 && HK ? Object.assign({},K0,{c:HK[0],k:HK[1]}) : K0; const q0=_S9_Q; _S9_Q=K ? {rkc:K} : null;   // a high-key stack read around its own middle
   try{ _fu6Own(ctx,'rothko',CW,CH,chords,lim,gc,ss,mode,a,!!noGround); } finally { _S9_Q=q0; } return true; }
 function _fs9Self(ctx, CW, CH, chords, lim, gc, ss, mode, F, noGround){
   const k=F.keys[0];
