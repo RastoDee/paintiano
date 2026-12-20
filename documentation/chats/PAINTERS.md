@@ -445,7 +445,11 @@ Changed only where a gene was weak (audit of 55 pairs):
   Stella NEW since his "1": ONE construction (`sfSte` → `ste2`), never two side by side: variant A how the bands are made and coloured (`MA`, `PAL`),
   variant B the construction, each its own (`KB`: squares, protractors, chevrons, turned squares, shaped canvas, interlocking rings, notched L-bands,
   relief crescents; his word: no repeated builds). Jasper's Dilemma and Harran give only colour.
-  OLD (`_S9_OFF`, their builds stay in the code and are not entered) = Matisse. Not done yet: RafFel,
+  RafFel NEW since his "1" (20 Dec 14:47): ONE figure (`sfRaf`): variant A the material (golden bands, thread, stars, seeds, wheel cells, Tonnetz
+  triangles, Chladni sand, Penrose rhombs, harmonograph lines, a string's standing wave), variant B the law, each its own construction (golden spiral of
+  squares, Lissajous, sky wheel of fifths, phyllotaxis, sectors and rings, the Tonnetz walk and its echoes, nodal lines, five-fold symmetry, damped
+  pendulum, strings). The same variant twice = his own picture. 8+1 stays as it was (`_S9_RFOLD`, his word 14:58).
+  OLD (`_S9_OFF`, their builds stay in the code and are not entered) = Matisse. Not done yet:
   Francis, Vasarely, Riley, af Klint, Haring, Mitchell, Lichtenstein, Delaunay, Thomas. His rules: (1) a figure of one variant set into the world of the other is a COLLAGE, also for the same
   painter ("you paste something on something") — never again; the way that works is one composing picture taking orders from both
   variants. (2) Only TODAY's solo pictures may be used (the variant list in each `draw…Overlay` comment): no retired picture, no old
