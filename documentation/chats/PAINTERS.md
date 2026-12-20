@@ -486,3 +486,5 @@ Changed only where a gene was weak (audit of 55 pairs):
 - **Trap.** All pods share one `switch`: a name used twice silently takes the first (Riley's `wb`/`wr` once hit Monet's).
 - **Workshop only:** pilots `P1a/P1b` (Miró), `P2a/P2b` (Riley, the picture is her lines), `P3a/P3b` (Rothko) have no variant
   pointing at them; he likes Miró B. For the critic: one zip, Gymnopédie sheets + pilots, about 10 MB.
+
+- 20 Dec 2026 (the owner: "the quieting can go" for the painters whose Synthesis with himself is tuned, approved and on main): in `_ONE` such a painter carries `syn:1` — his inner fusions are a Synthesis as often as a Collage or a Genesis (a third each; the Synthesis always of two ways, as it is built). Today: kusama, picasso, matisse, pollock, miro, mondrian, bauhaus, kandinsky, gold, arcs, hokusai, klee (rothko and monet keep their own `kinds`). The other ten keep the rare Synthesis (12 %) until the Synthesis thread has tuned them and he has approved; then add `syn:1` and renew that painter's approved pictures.
