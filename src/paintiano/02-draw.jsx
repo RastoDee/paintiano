@@ -26001,6 +26001,17 @@ const _S9_SCN={
       const nv=u ? 5 : 6, cx=W/2+(fx-W/2)*0.3, cy=H/2+(fy-H/2)*0.3, V=[]; for(let k=0;k<nv;k++){ const a=k/nv*6.2832+s.tq*2, r=S*(0.46+0.2*s.ct[k*7+2])*(o.z||1); V.push([cx+Math.cos(a)*r,cy+Math.sin(a)*r*1.25]); }
       for(let k=0;k<nb;k++){ if(k/nb>p*1.2) break; const f=1-k/(nb+0.6); band(V.map(t=>[fx+(t[0]-fx)*f,fy+(t[1]-fy)*f]),k===em ? G : col(k),0.97); }
       const na=Math.atan2(qy-cy,qx-cx), far=S*1.2; g.globalAlpha=A(0.3); g.fillStyle=_s9css(G); q.path([[cx+Math.cos(na)*S*0.2,cy+Math.sin(na)*S*0.2],[cx+Math.cos(na-0.16)*far,cy+Math.sin(na-0.16)*far],[cx+Math.cos(na+0.16)*far,cy+Math.sin(na+0.16)*far]],1); g.fill(); }
+    else if(kd==='i'){ /* interlocking rings (20 Dec 2026, Stella with himself): rings of bands chained along the melody, each passing over the one before and under the one after */
+      const nR=3, ring=(cx,cy,r1,r0)=>{ const P=[]; for(let k=0;k<=36;k++){ const a=k/36*6.2832; P.push([cx+Math.cos(a)*r1,cy+Math.sin(a)*r1]); } for(let k=36;k>=0;k--){ const a=k/36*6.2832; P.push([cx+Math.cos(a)*r0,cy+Math.sin(a)*r0]); } return P; }, nbI=m==='M' ? 3 : 5;
+      const C=[]; for(let i=0;i<nR;i++){ const t=(i+0.5)/nR, k48=Math.min(47,Math.floor(t*48)); C.push([W*(i%2 ? 0.66 : 0.34), H*(0.18+0.64*t)+(s.ct[k48]-0.5)*H*0.1, S*(0.34+0.14*s.ce[k48])]); }
+      const draw=(i)=>{ const [cx,cy,r]=C[i]; for(let k=0;k<nbI;k++){ const r1=r*(1-k/(nbI+1.2)), r0=r*(1-(k+0.82)/(nbI+1.2)); g.globalAlpha=0.98; g.fillStyle=_s9css(col(k+i*2)); q.path(ring(cx,cy,r1,r0),1); g.fill('evenodd'); if(gw){ g.strokeStyle=_s9css(gapc); g.lineWidth=gw; g.stroke(); } } };
+      for(let i=0;i<nR;i++){ if(i/nR>p*1.2) break; draw(i); if(i>0){ g.save(); g.beginPath(); const [cx,cy]=C[i-1]; g.rect(cx,0,W,H); g.clip(); g.beginPath(); g.rect(0,cy,W,H); g.clip(); draw(i-1); g.restore(); } } }
+    else if(kd==='k'){ /* the notched pictures: L-shaped bands nest round the peak, the notch cut on the side of the song's quiet place, so every band turns a corner inwards */
+      const far=Math.max(fx,W-fx,fy,H-fy)*1.05, sx=qx<fx ? -1 : 1, sy=qy<fy ? -1 : 1; for(let k=0;k<nb;k++){ if(k/nb>p*1.2) break; const h=far*(1-k/nb), P=[[-h,-h],[h,-h],[h,h],[-h,h]].map(([x,y])=>[x,y]); const L=[[-h*sx,-h*sy],[h*sx,-h*sy],[h*sx,h*0.4*sy],[h*0.4*sx,h*0.4*sy],[h*0.4*sx,h*sy],[-h*sx,h*sy]].map(([x,y])=>[fx+x,fy+y]); band(L,k===em ? G : col(k),0.97); } }
+    else if(kd==='r'){ /* the relief: broad crescents of bands, swung where the song swings, the largest at the peak */
+      const nC=3, seg=(cx,cy,r1,r0,a0,a1)=>{ const P=[]; for(let k=0;k<=24;k++){ const a=a0+(a1-a0)*k/24; P.push([cx+Math.cos(a)*r1,cy+Math.sin(a)*r1]); } for(let k=24;k>=0;k--){ const a=a0+(a1-a0)*k/24; P.push([cx+Math.cos(a)*r0,cy+Math.sin(a)*r0]); } return P; }, nbR=m==='M' ? 3 : 5;
+      for(let i=0;i<nC;i++){ if(i/nC>p*1.2) break; const t=(i+0.5)/nC, k48=Math.min(47,Math.floor(t*48)), big=Math.abs(t-s.tc)<0.5/nC, r=S*(big ? 0.62 : 0.4+0.16*s.ce[k48]), cx=big ? fx : W*(i%2 ? 0.8 : 0.2), cy=big ? fy : H*(0.2+0.6*t), a0=(i*2.1+s.pc*3)%6.2832, a1=a0+2.4+1.4*s.ce[k48];
+        for(let k=0;k<nbR;k++){ band(seg(cx,cy,r*(1-k/(nbR+1)),r*(1-(k+0.85)/(nbR+1)),a0,a1),col(k+i),0.97); } } }
     else { // one band winds in from the picture's edge to the peak in right angles; every stretch takes the next tone of the song; the last stretch stops short
       const bw=S*(m==='M' ? 0.13 : 0.085), D=[[1,0],[0,1],[-1,0],[0,-1]]; let x=bw*0.6, y=bw*0.6, lx=W-bw*1.2, ly=H-bw*1.2, k=0; const segs=[];
       while(lx>bw*1.4 && ly>bw*1.4 && k<40){ const d=D[k%4], len=d[0] ? lx : ly, nx2=x+d[0]*len, ny2=y+d[1]*len; segs.push([x,y,nx2,ny2]); x=nx2; y=ny2; if(k>0){ if(d[0]) ly-=bw*1.22; else lx-=bw*1.22; } k++; }
@@ -26095,7 +26106,7 @@ const _S9_SCN={
       4:[[236,96,40],[250,170,40],[90,170,80],[40,120,150],[200,50,70],[244,236,214]], 5:[[40,150,150],[40,90,170],[230,130,50],[90,190,150],[200,220,230],[236,230,214]], 7:[[200,60,80],[60,120,190],[240,200,60],[80,170,110],[236,230,214]],
       8:[[240,90,60],[60,170,200],[250,210,60],[120,200,90],[240,240,236],[30,30,34]], 9:[[110,190,120],[60,140,160],[220,200,90],[200,80,110],[236,230,214]]};
     if(MIXV[a] && !MIXV[b]){ pa=PAL[a]; a=b; } else if(MIXV[b] && !MIXV[a]){ pa=PAL[b]; b=a; } else if(MIXV[a] && MIXV[b]){ pa=PAL[a]; a=0; b=(b===a ? 3 : 2); }
-    const MA={0:'',2:'M',3:'L',4:'L',5:'M',6:'',7:'L',9:'H'}, KB={0:['q',0],2:['p',0],3:['v',0],4:['q',1],5:['n',0],6:['p',1],7:['v',0],9:['n',1]};
+    const MA={0:'',2:'M',3:'L',4:'L',5:'M',6:'',7:'L',9:'H'}, KB={0:['q',0],2:['p',0],3:['v',0],4:['q',1],5:['n',0],6:['i',0],7:['k',0],9:['r',0]};   /* every variant its own construction (his word: no repeated builds) */
     const kb=KB[b]||['q',0]; let m=MA[a]!==undefined ? MA[a] : ''; if(kb[0]==='v' && m==='M') m='';   /* the chevrons need their lines */
     const pal=pa||PAL[a]||null; _S9_SCN.ste2(g,W,H,s,p,R,G,{k:kb[0],u:kb[1],m,pal,pt:pal ? (a===3 ? 0.85 : 0.6) : 0.5,vcol:a!==3}); }
 };
