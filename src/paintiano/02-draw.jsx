@@ -4320,21 +4320,23 @@ function picassoListen3(ctx,CW,CH,chords,lim,gc,sessionSeed,mode){
   const A=_kd2Analyze(chords,gc,mode), X=_hear(chords,A), dens=A.ch?A.ch.density:0.3, isAcc=_mtAccOf(A);
   let live=false; try{ live=!!globalThis.__PAINT_LIVE; }catch(_){}
   let per=(!X.major && X.pace<0.5) ? 'blue' : (X.major && X.pace<0.42) ? 'rose' : (dens>0.32 && X.regular>0.6) ? 'analytic' : 'synthetic';
+  const O=_S9_Q;   // a Synthesis of Picasso with himself tells it what to paint (see _fs9Told); alone it is null
+  if(O && O.per) per=O.per;
   if(live && per==='blue') per='analytic';   // played live the blue period never comes (Compose, the Mic)
   const PP={blue:{h:218,s:0.5,l:0.42,sh:0.36},rose:{h:350,s:0.55,l:0.66,sh:0.28},analytic:{h:null,s:0.3,l:0.5,sh:0.5},synthetic:{h:null,s:0.72,l:0.54,sh:0.14}}[per];
   const grip= per==='synthetic' ? 0.35+0.2*(1-X.pace) : per==='analytic' ? 0.72 : 0.45+0.4*(1-X.pace);
   const tone=(c,full)=>{ if(isBW) return _pxGrey(c); if(full) return c; let [h,s,l]=_pxHsl(c); if(PP.h!=null){ const d=((PP.h-h)%360+540)%360-180; h=(h+d*0.5*grip+360)%360; }
     s=s*(1-grip)+Math.min(s,PP.s)*grip; l=l*(1-0.6*grip)+PP.l*0.6*grip; return _pxRgbH(h,Math.max(0,Math.min(1,s)),Math.max(0.1,Math.min(0.9,l))); };
-  const ink=[24,20,20], lw=Math.max(1.6,D*0.0055), white=[244,238,224];
+  const ink=[24,20,20], lw=Math.max(1.6,D*0.0055), white=[244,238,224]; const night=!!(O&&O.gnd==='night'), lnk=night?[246,238,214]:ink, pa=night?0.42:1;
   const G=_kd2Phrases(A,Math.max(10,Math.min(18,Math.round(10+8*dens+3*X.pace)))); const n=G.length; const H=G.map(q=>_mtHearSpan(A,q.a,q.b));
   const byLoud=G.map((q,i)=>i).sort((a,b)=>(H[b].vmax-H[a].vmax)||a-b); const full=new Set(byLoud.slice(0,Math.max(1,Math.round(n*0.15)))); const headI=byLoud[0];
   const vmed=H.map(h=>h.vmax).sort((a,b)=>a-b)[n>>1]||0.6; const prog=(q,sp)=>Math.max(0,Math.min(1,(reveal-q.t0)/Math.max(1e-6,(q.t1-q.t0)*(sp||1))));
-  const ground=_pxMix(tone(_pxCol(chords,0,gc,isBW)),[238,230,214],per==='blue'?0.35:0.66); ctx.fillStyle=_pxCss(ground); ctx.fillRect(0,0,CW,CH); _pxWash(ctx,CW,CH,ground,ss,8,0.06);
+  const ground0=_pxMix(tone(_pxCol(chords,0,gc,isBW)),[238,230,214],per==='blue'?0.35:0.66); const ground=(!O||!O.gnd) ? ground0 : night ? [13,12,16] : O.gnd==='paper' ? _pxMix(ground0,[234,226,206],0.8) : O.gnd==='brown' ? _pxMix(ground0,[52,40,32],0.82) : O.gnd==='table' ? _pxMix(ground0,[34,40,34],0.72) : ground0; ctx.fillStyle=_pxCss(ground); ctx.fillRect(0,0,CW,CH); _pxWash(ctx,CW,CH,ground,ss,8,0.06);
   // the space: large quiet planes, one per section of the piece, as the sections come
   const S=Math.max(5,Math.min(8,Math.round(n/2))); for(let k=0;k<S;k++){ const t0=k/S; if(t0>reveal) break; const r=_pxR(71000+k,ss); const c=_pxMix(ground,tone(_pxCol(chords,Math.floor((k+0.5)*cn/S),gc,isBW)),per==='blue'?0.4:0.3);
     const x=CW*((k+0.5)/S)+(r()-.5)*CW*0.1, w=CW*(0.28+0.2*r()), y0=-CH*0.05+r()*CH*0.3, y1=CH*(0.7+0.35*r()), sk=(r()-.5)*CW*0.25;
     ctx.save(); ctx.globalAlpha=0.55+0.4*Math.min(1,(reveal-t0)*S*2); _pxPoly(ctx,[[x-w/2+sk,y0],[x+w/2+sk,y0+(r()-.5)*CH*0.1],[x+w/2-sk,y1],[x-w/2-sk,y1-(r()-.5)*CH*0.1]]); ctx.fillStyle=_pxCss(c); ctx.fill(); ctx.restore();
-    ctx.strokeStyle=_pxCss(ink,0.18); ctx.lineWidth=Math.max(0.6,D*0.002); ctx.stroke(); }
+    ctx.strokeStyle=_pxCss(lnk,0.18); ctx.lineWidth=Math.max(0.6,D*0.002); ctx.stroke(); }
   // the figure: head, shoulders, body widening to the foot
   const cx=CW*0.5+(X.trend-0.5)*CW*0.06, by0=CH*0.12, by1=CH*0.9; const half=(y)=>CW*(0.16+0.26*(y-by0)/(by1-by0));
   const bcx=cx, bcy=(by0+by1)/2;
@@ -4351,48 +4353,60 @@ function picassoListen3(ctx,CW,CH,chords,lim,gc,sessionSeed,mode){
   // the planes and their facets, lit on one side and shadowed on the other
   const plane=(P,col,col2,a,x,y,R,r,pat)=>{ ctx.save(); _pxPoly(ctx,P); const nx=Math.cos(a), ny=Math.sin(a); const cut=0.3+0.4*r(), whole=r()<0.35;
     const gr=ctx.createLinearGradient(x-nx*R,y-ny*R,x+nx*R,y+ny*R); gr.addColorStop(0,_pxCss(_pxMix(col,white,PP.sh*0.7))); gr.addColorStop(cut,_pxCss(col)); if(!whole){ gr.addColorStop(cut+0.0001,_pxCss(_pxMix(col2,ink,PP.sh*0.45))); gr.addColorStop(1,_pxCss(_pxMix(col2,ink,PP.sh*0.85))); } else gr.addColorStop(1,_pxCss(_pxMix(col,ink,PP.sh*0.8)));
-    ctx.globalAlpha=per==='analytic'?0.9:1; ctx.fillStyle=per==='synthetic'&&!whole?_pxCss(col):gr; ctx.fill(); ctx.clip(); ctx.globalAlpha=1;
+    ctx.globalAlpha=(per==='analytic'?0.9:1)*pa; ctx.fillStyle=per==='synthetic'&&!whole?_pxCss(col):gr; ctx.fill(); ctx.clip(); ctx.globalAlpha=1;
     let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9; for(const p of P){ x0=Math.min(x0,p[0]); y0=Math.min(y0,p[1]); x1=Math.max(x1,p[0]); y1=Math.max(y1,p[1]); }
     if(pat==='dots'){ ctx.fillStyle=_pxCss(_pxMix(col,white,0.55),0.85); const st=D*0.026; for(let yy=y0;yy<y1;yy+=st) for(let xx=x0+((yy/st|0)%2)*st/2;xx<x1;xx+=st){ ctx.beginPath(); ctx.arc(xx,yy,st*0.17,0,6.28); ctx.fill(); } }
     else if(pat==='stripes'){ ctx.strokeStyle=_pxCss(_pxMix(col,ink,0.3),0.7); ctx.lineWidth=D*0.007; for(let xx=x0-(y1-y0);xx<x1;xx+=D*0.024){ ctx.beginPath(); ctx.moveTo(xx,y1); ctx.lineTo(xx+(y1-y0),y0); ctx.stroke(); } }
+    else if(pat==='diamonds'){ const dw=D*0.05, dh=D*0.085; let j=0; ctx.lineWidth=Math.max(0.6,D*0.0025); ctx.strokeStyle=_pxCss(ink,0.6); for(let yy=y0-dh;yy<y1+dh;yy+=dh/2,j++) for(let xx=x0-dw+(j%2)*dw/2;xx<x1+dw;xx+=dw){ ctx.beginPath(); ctx.moveTo(xx,yy-dh/2); ctx.lineTo(xx+dw/2,yy); ctx.lineTo(xx,yy+dh/2); ctx.lineTo(xx-dw/2,yy); ctx.closePath(); ctx.fillStyle=_pxCss((j%2)?_pxMix(col2,ink,0.22):_pxMix(col,white,0.62),0.92); ctx.fill(); ctx.stroke(); } }
     else if(per!=='synthetic') _pxBrushIn(ctx,x0,y0,x1-x0,y1-y0,col,r,D,6,a+Math.PI/2,0.2);
-    ctx.restore(); ctx.strokeStyle=_pxCss(ink,per==='analytic'?0.45:0.85); ctx.lineWidth=lw*(per==='synthetic'?0.75:0.5); _pxPoly(ctx,P); ctx.stroke(); };
-  L.forEach(l=>{ if(l.q.t0>reveal) return; const f=prog(l.q); const even=l.h.leap<3.5 && l.h.dur<1.2; const pat=per==='synthetic'&&even ? (l.i%2?'stripes':'dots') : null;
-    plane(l.Q,l.col,l.col2,l.a,l.x,l.y,l.w*0.6,l.r,l.i===headI?(pat||'stripes'):pat); if(l.i===headI){ ctx.strokeStyle=_pxCss(ink); ctx.lineWidth=lw*1.5; _pxDraw(ctx,l.Q.concat([l.Q[0]]),f*1.3); }
+    ctx.restore(); ctx.strokeStyle=_pxCss(lnk,per==='analytic'?0.45:0.85); ctx.lineWidth=lw*(per==='synthetic'?0.75:0.5); _pxPoly(ctx,P); ctx.stroke(); };
+  L.forEach(l=>{ if(l.q.t0>reveal) return; const f=prog(l.q); const even=l.h.leap<3.5 && l.h.dur<1.2; const pat=(O&&O.pat) ? (O.pat==='none' ? null : (even||l.i%2===0) ? (O.pat==='mix' ? (l.i%2?'stripes':'dots') : O.pat) : null) : per==='synthetic'&&even ? (l.i%2?'stripes':'dots') : null;
+    plane(l.Q,l.col,l.col2,l.a,l.x,l.y,l.w*0.6,l.r,l.i===headI?(pat||(O&&O.pat==='diamonds'?'diamonds':'stripes')):pat); if(l.i===headI){ ctx.strokeStyle=_pxCss(lnk); ctx.lineWidth=lw*1.5; _pxDraw(ctx,l.Q.concat([l.Q[0]]),f*1.3); }
     if(f>0.3) plane(l.F,_pxMix(l.col3,ink,0.12),l.col3,l.a+0.8,l.x,l.y,l.w*0.5,l.r,null);
     if(l.C && f>0.55) plane(l.C,_pxMix(l.col2,white,0.25),l.col2,l.a-0.6,l.x,l.y,l.w*0.5,l.r,null); });
   // the motifs
   const kinds={}; const motif=new Array(n).fill(null);
   byLoud.forEach(i=>{ if(i===headI) return; const h=H[i]; const k= h.leap>6 ? 'glass' : h.dur<0.4 ? 'staff' : (h.leap<3 && X.regular>0.45) ? 'paper' : null; if(!k) return; if((kinds[k]||0)>=1) return; kinds[k]=1; motif[i]=k; });
-  L.forEach(l=>{ if(motif[l.i]!=='paper'||l.q.t0>reveal) return; const r=_pxR(71500+l.i,ss), w=D*0.18, h=D*0.12, a=l.a+(r()-.5)*0.4, px=l.x+l.w*0.3, py=l.y+l.hh*0.2, ca=Math.cos(a), sa=Math.sin(a);
-    const P=[[-w/2,-h/2],[w/2,-h/2],[w/2,h/2],[-w/2,h/2]].map(([u,v])=>[px+u*ca-v*sa,py+u*sa+v*ca]); _pxPaper(ctx,P,(l.i%2)?'news':'wood',null,null,r,D); });
+  if(O && O.mot){ motif.fill(null); let j=0; byLoud.forEach(i=>{ if(i===headI || j>=O.mot.length) return; motif[i]=O.mot[j++]; }); }   // with himself: the things the variant brings, at the loudest passages
+  L.forEach(l=>{ const mk=motif[l.i]; if((mk!=='paper'&&mk!=='news'&&mk!=='wood')||l.q.t0>reveal) return; const r=_pxR(71500+l.i,ss), w=D*0.18, h=D*0.12, a=l.a+(r()-.5)*0.4, px=l.x+l.w*0.3, py=l.y+l.hh*0.2, ca=Math.cos(a), sa=Math.sin(a);
+    const P=[[-w/2,-h/2],[w/2,-h/2],[w/2,h/2],[-w/2,h/2]].map(([u,v])=>[px+u*ca-v*sa,py+u*sa+v*ca]); _pxPaper(ctx,P,mk==='paper'?((l.i%2)?'news':'wood'):mk,null,null,r,D); });
   // the scaffolding: a long line through every loud passage, running out as it plays
   L.forEach(l=>{ if(l.q.t0>reveal || (l.h.vmax||0)<vmed) return; const f=prog(l.q), len=D*(0.45+0.45*Math.min(1,l.h.vmax||0.6)), ang=Math.PI/2+l.a*1.6, dx=Math.cos(ang)*len/2, dy=Math.sin(ang)*len/2;
-    ctx.strokeStyle=_pxCss(ink,per==='analytic'?0.5:0.7); ctx.lineWidth=lw*0.5; ctx.lineCap='round'; _pxDraw(ctx,[[l.x,l.y],[l.x+dx,l.y+dy]],f); _pxDraw(ctx,[[l.x,l.y],[l.x-dx,l.y-dy]],f); });
+    ctx.strokeStyle=_pxCss(lnk,per==='analytic'?0.5:0.7); ctx.lineWidth=lw*0.5; ctx.lineCap='round'; _pxDraw(ctx,[[l.x,l.y],[l.x+dx,l.y+dy]],f); _pxDraw(ctx,[[l.x,l.y],[l.x-dx,l.y-dy]],f); });
   // the guitar, held in the middle of the body: it is drawn through the whole piece, a string for every voice
-  { const gq={t0:G[0].t0,t1:1}, f=Math.max(0,Math.min(1,reveal*1.15)), s=D*0.21, mx=cx+CW*0.02, my=CH*0.6, rot=-0.35+(X.trend-0.5)*0.3, ca=Math.cos(rot), sa=Math.sin(rot);
+  const _bot=(T,f,c)=>{ if(f>0.2){ ctx.save(); ctx.globalAlpha=Math.min(0.94,(f-0.2)*2.2); _pxPoly(ctx,T([[-0.1,-1.5],[-0.1,-0.95],[-0.32,-0.5],[-0.32,0.75],[0,0.75],[0,-1.5]])); ctx.fillStyle=_pxCss(white); ctx.fill(); _pxPoly(ctx,T([[0,-1.5],[0.1,-1.5],[0.1,-0.95],[0.32,-0.5],[0.32,0.75],[0,0.75]])); ctx.fillStyle=_pxCss(c); ctx.fill(); ctx.restore(); }
+    _pxDraw(ctx,T([[-0.1,-1.5],[-0.1,-0.95],[-0.32,-0.5],[-0.32,0.75],[0.32,0.75],[0.32,-0.5],[0.1,-0.95],[0.1,-1.5]]),f*1.4); _pxDraw(ctx,T(_pxArcP(0,-1.5,0.1,0.04,0,Math.PI*2,14)),f*1.5-0.5); _pxDraw(ctx,T([[-0.22,-0.12],[0.22,-0.12],[0.22,0.32],[-0.22,0.32],[-0.22,-0.12]]),(f-0.5)*3); _pxDraw(ctx,T([[0,-0.62],[0,0.75]]),(f-0.4)*2.5); };
+  const _crd=(T,f,c,np)=>{ const P=T([[-0.34,-0.5],[0.34,-0.5],[0.34,0.5],[-0.34,0.5]]); if(f<=0) return; ctx.save(); ctx.globalAlpha=Math.min(1,f*2.5); _pxPoly(ctx,P); ctx.fillStyle=_pxCss(white); ctx.fill(); ctx.restore(); _pxDraw(ctx,P.concat([P[0]]),f*1.6); if(f>0.5){ ctx.fillStyle=_pxCss(c); for(let j=0;j<np;j++){ const v=np===1?0:-0.26+0.52*j/(np-1); _pxPoly(ctx,T([[0,v-0.11],[0.08,v],[0,v+0.11],[-0.08,v]])); ctx.fill(); } } };
+  if(!O || !O.cen || O.cen==='guitar'){ const gq={t0:G[0].t0,t1:1}, f=Math.max(0,Math.min(1,reveal*1.15)), s=D*0.21, mx=cx+CW*0.02, my=CH*0.6, rot=-0.35+(X.trend-0.5)*0.3, ca=Math.cos(rot), sa=Math.sin(rot);
     const T=(P)=>P.map(([u,v])=>[mx+(u*ca-v*sa)*s,my+(u*sa+v*ca)*s]); const gcol=tone(_pxCol(chords,Math.floor(cn*0.5),gc,isBW),true);
-    ctx.save(); ctx.strokeStyle=_pxCss(ink); ctx.lineWidth=lw*1.1; ctx.lineCap='round'; ctx.lineJoin='round';
+    ctx.save(); ctx.strokeStyle=_pxCss(lnk); ctx.lineWidth=lw*1.1; ctx.lineCap='round'; ctx.lineJoin='round';
     const left=T(_pxArcP(0,-0.42,0.52,0.42,-Math.PI/2,-Math.PI*1.32,14).concat(_pxArcP(-0.08,0.02,0.16,0.14,-Math.PI*0.7,Math.PI*0.25,6)).concat(_pxArcP(0,0.45,0.78,0.56,-Math.PI*0.62,-Math.PI*1.5,18)));
     const right=T(_pxArcP(0.18,-0.32,0.52,0.42,-Math.PI/2,Math.PI*0.35,14).concat(_pxArcP(0.18,0.55,0.78,0.56,-Math.PI*0.4,Math.PI/2,18)));
     if(f>0.15){ ctx.save(); ctx.globalAlpha=Math.min(0.92,(f-0.15)*3); _pxPoly(ctx,T(_pxArcP(0.18,0.55,0.78,0.56,-Math.PI/2,Math.PI/2,18))); ctx.fillStyle=_pxCss(gcol); ctx.fill(); ctx.restore(); }
     _pxDraw(ctx,left,f*2.2); _pxDraw(ctx,right,f*2.2-0.4);
-    if(f>0.3){ const [hx,hy2]=T([[0.08,0.02]])[0]; ctx.fillStyle=_pxCss(ink); ctx.beginPath(); ctx.arc(hx,hy2,s*0.19*Math.min(1,(f-0.3)*4),0,6.28); ctx.fill(); }
+    if(f>0.3){ const [hx,hy2]=T([[0.08,0.02]])[0]; ctx.fillStyle=_pxCss(lnk); ctx.beginPath(); ctx.arc(hx,hy2,s*0.19*Math.min(1,(f-0.3)*4),0,6.28); ctx.fill(); }
     _pxDraw(ctx,T([[-0.03,-0.82],[-0.03,-1.9],[0.19,-1.9],[0.19,-0.82]]),(f-0.25)*2.5);
     const ns=Math.max(3,Math.min(6,Math.round(X.poly)+2)); ctx.lineWidth=Math.max(0.8,lw*0.38); for(let j=0;j<ns;j++){ const u=0.16*j/(ns-1); _pxDraw(ctx,T([[u,-1.86],[u+(j-(ns-1)/2)*0.03,0.75]]),(f-0.4-j*0.06)*2.5); } ctx.restore(); }
-  L.forEach(l=>{ const k=motif[l.i]; if(!k||k==='paper'||l.q.t0>reveal) return; const f=prog(l.q,0.9), r=_pxR(71700+l.i,ss);
+  if(O && (O.cen==='bottle' || O.cen==='cards')){ const f=Math.max(0,Math.min(1,reveal*1.15)), s=D*0.2, mx=cx+CW*0.02, my=CH*0.6, rot=-0.12+(X.trend-0.5)*0.3; const mkT=(dx,dy,sc,ro)=>{ const ca=Math.cos(ro), sa=Math.sin(ro); return (P)=>P.map(([u,v])=>[mx+dx*s+(u*ca-v*sa)*s*sc,my+dy*s+(u*sa+v*ca)*s*sc]); };
+    const gcol=tone(_pxCol(chords,Math.floor(cn*0.5),gc,isBW),true), gcol2=tone(_pxCol(chords,Math.floor(cn*0.25),gc,isBW),true); ctx.save(); ctx.strokeStyle=_pxCss(lnk); ctx.lineWidth=lw*1.1; ctx.lineCap='round'; ctx.lineJoin='round';
+    if(O.cen==='bottle'){ ctx.lineWidth=lw*1.5; _bot(mkT(0,0.25,1.75,rot),f,gcol); } else { _crd(mkT(-0.55,0.12,1.15,rot-0.45),f*1.2,gcol,3); _crd(mkT(0.55,0.14,1.15,rot+0.55),f*1.2-0.15,gcol,2); _crd(mkT(0,0,1.15,rot),f*1.2-0.3,gcol2,1); } ctx.restore(); }
+  if(O && O.one){ const pts=[]; L.forEach(l=>{ if((l.h.vmax||0)>=vmed || l.i===0 || l.i===n-1) pts.push([l.x+Math.cos(l.a)*l.w*0.7,l.y-l.hh*0.45],[l.x-Math.cos(l.a)*l.w*0.7,l.y+l.hh*0.45]); }); const sm=[]; for(let i=0;i<pts.length-1;i++){ const p0=pts[Math.max(0,i-1)], p1=pts[i], p2=pts[i+1], p3=pts[Math.min(pts.length-1,i+2)]; for(let t=0;t<1;t+=0.125){ const t2=t*t, t3=t2*t; sm.push([0,1].map(d=>0.5*(2*p1[d]+(p2[d]-p0[d])*t+(2*p0[d]-5*p1[d]+4*p2[d]-p3[d])*t2+(3*p1[d]-p0[d]-3*p2[d]+p3[d])*t3))); } }
+    ctx.save(); ctx.strokeStyle=_pxCss(lnk); ctx.lineWidth=lw*1.25; ctx.lineCap='round'; ctx.lineJoin='round'; if(night){ ctx.shadowColor='rgba(255,232,180,0.9)'; ctx.shadowBlur=D*0.022; } _pxDraw(ctx,sm,reveal*1.04); ctx.restore(); }   // the one unbroken line of the light drawings, through every passage's place
+  L.forEach(l=>{ const k=motif[l.i]; if(!k||k==='paper'||k==='news'||k==='wood'||l.q.t0>reveal) return; const f=prog(l.q,0.9), r=_pxR(71700+l.i,ss);
     const s=D*0.12*(0.85+0.3*Math.min(1,l.h.vmax||0.6)); let mx=l.x, my=Math.max(by0+s,Math.min(CH-s*1.2,l.y)); const gxm=cx+CW*0.02; if(Math.abs(mx-gxm)<D*0.3 && my>CH*0.4) mx=gxm+(mx<gxm?-1:1)*D*0.3; mx=Math.max(s*1.2,Math.min(CW-s*1.2,mx)); const rot=l.a*0.8, ca=Math.cos(rot), sa=Math.sin(rot);   // beside the guitar, never over it
-    const T=(P)=>P.map(([u,v])=>[mx+(u*ca-v*sa)*s,my+(u*sa+v*ca)*s]); ctx.save(); ctx.strokeStyle=_pxCss(ink); ctx.lineWidth=lw; ctx.lineCap='round'; ctx.lineJoin='round';
+    const T=(P)=>P.map(([u,v])=>[mx+(u*ca-v*sa)*s,my+(u*sa+v*ca)*s]); ctx.save(); ctx.strokeStyle=_pxCss(lnk); ctx.lineWidth=lw; ctx.lineCap='round'; ctx.lineJoin='round';
     if(k==='glass'){ const gcol=tone(_pxCol(chords,Math.floor((l.q.a+l.q.b)/2),gc,isBW),true); if(f>0.5){ ctx.save(); ctx.globalAlpha=Math.min(0.85,(f-0.5)*2); _pxPoly(ctx,T([[-0.38,-0.45],[0.38,-0.45],[0.2,-0.04],[0,0.03],[-0.2,-0.04]])); ctx.fillStyle=_pxCss(gcol); ctx.fill(); ctx.restore(); }
       _pxDraw(ctx,T([[-0.42,-0.7],[-0.38,-0.3],[-0.2,-0.02],[0,0.05],[0.2,-0.02],[0.38,-0.3],[0.42,-0.7]]),f*1.5); _pxDraw(ctx,T(_pxArcP(0,-0.7,0.42,0.12,0,Math.PI*2,24)),f*1.5-0.4);
       _pxDraw(ctx,T([[0,0.05],[0,0.62]]),(f-0.6)*3); _pxDraw(ctx,T(_pxArcP(0,0.66,0.3,0.07,0,Math.PI*2,20)),(f-0.75)*4); }
-    else if(k==='staff'){ const st=0.11; for(let j=0;j<5;j++) _pxDraw(ctx,T([[-1.1,-0.22+j*st],[1.1,-0.22+j*st]]),f*1.4-j*0.05); ctx.fillStyle=_pxCss(ink);
+    else if(k==='bottle') _bot(T,f,tone(_pxCol(chords,Math.floor((l.q.a+l.q.b)/2),gc,isBW),true));
+    else if(k==='card') _crd(T,f,tone(_pxCol(chords,Math.floor((l.q.a+l.q.b)/2),gc,isBW),true),1+(l.i%3));
+    else if(k==='staff'){ const st=0.11; for(let j=0;j<5;j++) _pxDraw(ctx,T([[-1.1,-0.22+j*st],[1.1,-0.22+j*st]]),f*1.4-j*0.05); ctx.fillStyle=_pxCss(lnk);
       const N=Math.min(9,l.q.b-l.q.a); for(let j=0;j<N;j++){ const ei=l.q.a+Math.floor((l.q.b-l.q.a)*j/N), e=A.ev[ei]; if(!e||ei/cn>reveal) continue; const u=-0.95+1.9*(j+0.5)/N, v=0.22-(((e.top-60)%14+14)%14)*st*0.5; const [px,py]=T([[u,v]])[0]; ctx.beginPath(); ctx.ellipse(px,py,s*0.07,s*0.05,-0.4+rot,0,6.28); ctx.fill(); _pxDraw(ctx,[[px+s*0.065,py],[px+s*0.065,py-s*0.32]],1); } }
     ctx.restore(); });
   // the accents: small black planes at the edge of the loud passages' planes
   let nb=0; const nbMax=Math.min(5,2+Math.round(n/6)); L.filter(l=>(l.h.vmax||0)>=vmed).forEach(l=>{ let last=-1e9; for(let e=l.q.a;e<l.q.b && nb<nbMax;e++){ const ev=A.ev[e]; if(!ev||!isAcc(ev)||e/cn>reveal||e-last<(l.q.b-l.q.a)) continue; last=e; nb++;
     const r=_pxR(71900+e,ss), side=(e%2)?1:-1, bx=l.x+Math.cos(l.a)*side*l.w*0.5, by=l.y+Math.sin(l.a)*side*l.w*0.5+(r()-.5)*l.hh*0.6, bw=D*(0.03+0.02*ev.v), bh=bw*(1.6+r()), ba=l.a+(r()-.5)*0.3, ca=Math.cos(ba), sa=Math.sin(ba);
-    _pxPoly(ctx,[[-bw/2,-bh/2],[bw/2,-bh/2+bw*(r()-.5)],[bw/2*(0.4+0.6*r()),bh/2],[-bw/2,bh/2*(0.5+0.5*r())]].map(([u,v])=>[bx+u*ca-v*sa,by+u*sa+v*ca])); ctx.fillStyle=_pxCss(ink); ctx.fill(); } });
+    _pxPoly(ctx,[[-bw/2,-bh/2],[bw/2,-bh/2+bw*(r()-.5)],[bw/2*(0.4+0.6*r()),bh/2],[-bw/2,bh/2*(0.5+0.5*r())]].map(([u,v])=>[bx+u*ca-v*sa,by+u*sa+v*ca])); ctx.fillStyle=_pxCss(lnk); ctx.fill(); } });
   _pxCanvas(ctx,CW,CH,ss,0.035);
   try{ globalThis.__PC_LISTEN={v:'listen3',per,grip,planes:n,motifs:motif.filter(Boolean)}; }catch(_){} _setCurE(0.5);
 }
@@ -13122,6 +13136,7 @@ function _monN(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,kind){
   const pcH=A.tonic, h0=hueOf(pcH); let pcF=top[1]!==undefined?top[1]:(pcH+7)%12, bd=-1; for(const p of top){ if(p===pcH) continue; const d=hd(hueOf(p),h0)*(0.5+A.pcW[p]/(A.pcW[top[0]]||1)); if(d>bd){ bd=d; pcF=p; } }
   const pcT=top.find(p=>p!==pcH&&p!==pcF); const cH=A.pcCol(pcH,60), cF=A.pcCol(pcF,60), cT=A.pcCol(pcT!==undefined?pcT:(pcH+4)%12,60);
   const P={ light:pg(cH,0.82,0.36), sun:pg(cT,0.74,0.55), hot:pg(cT,0.6,0.8), mid:pg(cH,0.6,0.48), deep:pg(cH,0.42,0.5), shade:_pmMix(pg(cF,0.33,0.4),pg(cH,0.3,0.4),0.35), shadeL:pg(cF,0.66,0.38), third:pg(cT,0.5,0.5), dark:_pmMix(pg(cF,0.2,0.3),pg(cH,0.2,0.3),0.4), snow:pg(cH,0.92,0.14) };
+  if(_S9_Q && _S9_Q.lt && !isBW){ const T=_S9_LT[_S9_Q.lt]; if(T) for(const key in T) P[key]=mix(P[key],T[key],0.58); }   // with himself: the motif stands in the light of his other picture (his own way: one motif, many lights); the piece's tones stay in it
   const col=(i)=>_picChord(chords,Math.max(0,Math.min(cn-1,i|0)),gc,isBW).rgb, G=_kd2Phrases(A,Math.round(5+5*X.pace)), nG=G.length;
   const E=(px,py,cx,cy,rx,ry)=>{ const dx=(px-cx)/rx, dy=(py-cy)/ry; return dx*dx+dy*dy; }, jr=()=>R()-0.5, H=1.5708;
   const S=(c,a,l,t,z,m,t0)=>({c,a,l:l||0.045,t:t||0.017,z:z||0,m:m==null?0.22:Math.max(m,0.2),t0:t0||0});
@@ -13597,13 +13612,14 @@ function _wvWood(ctx,W,H,ss){ if(_noBg) return; const R=_pmR((ss^0x51f3)>>>0), D
   ctx.globalCompositeOperation='source-over'; for(let k=0;k<160;k++){ const x=W*R(), y=H*R(), a=R()*6.28, l=D*(0.01+0.03*R()); ctx.strokeStyle=R()<0.6?`rgba(250,244,226,${0.1+0.12*R()})`:`rgba(70,56,44,${0.05+0.06*R()})`; ctx.lineWidth=Math.max(0.5,D*0.001); ctx.beginPath(); ctx.moveTo(x,y); ctx.quadraticCurveTo(x+Math.cos(a)*l*0.5+(R()-0.5)*l*0.4,y+Math.sin(a)*l*0.5+(R()-0.5)*l*0.4,x+Math.cos(a)*l,y+Math.sin(a)*l); ctx.stroke(); }
   ctx.restore(); _pmMottle(ctx,0,0,W,H,0.2,ss+71,12); _pmGrain(ctx,0,0,W,H,0.13,ss+72); }
 function _wvInk2(S,gc){ const A=S.A; let p2=(A.tonic+7)%12, b2=-1; for(let p=0;p<12;p++) if(p!==A.tonic && A.pcW[p]>b2){ b2=A.pcW[p]; p2=p; } const f=(sat,val)=>{ if(S.bw){ const v=255*val; return [v,v,v]; } const q=gc(60+p2,100), hs=_lcHsv(q); return _lcFromH(hs[0],Math.min(hs[1],sat),val); }; return {sky2:f(0.3,0.86),deep2:f(0.5,0.5)}; }
-function _wvnNew(kind,ctx,CW,CH,chords,lim,gc,ss,mode){
+function _wvnNew(kind,ctx,CW,CH,chords,lim,gc,ss,mode,o){   // o.f (a Synthesis of Hokusai with himself): only what stands in front (the hoop, the bamboo), the ground is not printed
   const S=_wvSetup(chords,lim,gc,mode); const {css,mix,paper,D,M,L,Acc,sumi,r,win}=S; const rnd=_seedRnd(83001+kind*19,ss,0,0); rnd(); const W=CW,H=CH, Dm=Math.min(W,H), A=S.A, cn=S.cn, N=Math.max(1,Math.min(cn,lim));
   const X=_wvHear(S), c=S.climax(), lw=Math.max(1,Dm*0.003);
   // the second ink: the piece's second tone, as a soft sky colour and as a deep one
   let p2=(A.tonic+7)%12, b2=-1; for(let p=0;p<12;p++) if(p!==A.tonic && A.pcW[p]>b2){ b2=A.pcW[p]; p2=p; }
   const ink2=(sat,val)=>{ if(S.bw){ const v=255*val; return [v,v,v]; } const q=gc(60+p2,100), hs=_lcHsv(q); return _lcFromH(hs[0],Math.min(hs[1],sat),val); };
   const sky2=ink2(0.3,0.86), deep2=ink2(0.5,0.5), voice=(i)=>S.bw?mix(D,paper,0.4):S.I.voice(i), white=[246,242,230];
+  const _c0=ctx; if(o&&o.f){ ctx.lineCap='round'; ctx.lineJoin='round'; ctx=_S9_NUL; }
   ctx.fillStyle=css(paper); ctx.fillRect(0,0,W,H); ctx.lineCap='round'; ctx.lineJoin='round';
   const fuji=(sx,sy,wd,by,body,snowD)=>{ const x0=sx-wd*0.5, x1=sx+wd*0.56; ctx.save(); _wv2FujiPath(ctx,sx,sy,x0,by,x1,by,false); ctx.closePath(); ctx.fillStyle=css(body); ctx.fill(); ctx.clip(); _wvBok(ctx,S,x0,sy,x1-x0,by-sy,mix(body,sumi,0.18),mix(body,paper,0.5),6); ctx.restore(); _wv2Snow(ctx,sx,sy,x0,by,x1,by,snowD,7,rnd,css(white)); };
   if(kind===0){ // ── FUJI THROUGH THE COOPER'S BARREL: the great hoop of an unfinished tub on the rice fields, and far inside it, the mountain
@@ -13614,13 +13630,14 @@ function _wvnNew(kind,ctx,CW,CH,chords,lim,gc,ss,mode){
     // inside the hoop: the far mountain, small, as high as the piece sings
     ctx.save(); ctx.beginPath(); ctx.arc(cx,cy,R0-th,0,6.2832); ctx.clip(); if(r>c.t0*0.6){ fuji(cx+R0*0.15*(rnd()-0.5),hz-R0*(0.25+0.3*S.regAll),R0*0.9,hz,S.bw?mix(D,paper,0.3):mix(M,deep2,0.4),R0*0.12); } ctx.restore();
     // the hoop: staves on end, the bamboo bands, drawn round as the piece plays
+    ctx=_c0;
     const a1=-Math.PI/2+6.2832*win(r,0,0.85), nSt=Math.round(26+10*X.pace); for(let k=0;k<nSt;k++){ const a=-Math.PI/2+6.2832*k/nSt, b=-Math.PI/2+6.2832*(k+1)/nSt; if(b>a1) break; ctx.beginPath(); ctx.arc(cx,cy,R0,a,b); ctx.arc(cx,cy,R0-th,b,a,true); ctx.closePath(); ctx.fillStyle=css(mix(k%2?L:mix(L,paper,0.35),Acc,0.12)); ctx.fill(); ctx.strokeStyle=css(sumi,0.7); ctx.lineWidth=lw; ctx.stroke(); }
     ctx.strokeStyle=css(D); ctx.lineWidth=th*0.13; for(const f of [0.25,0.75]){ ctx.beginPath(); ctx.arc(cx,cy,R0-th*f,-Math.PI/2,a1); ctx.stroke(); }
   }
   else if(kind===1){ // ── FUJI BEHIND THE BAMBOO: a stalk for every passage, a joint for every chord, leaves at the accents; the mountain pale behind
     _wvBok(ctx,S,0,0,W,H,mix(sky2,paper,0.2),mix(paper,sky2,0.5),8);
     if(r>0.15) fuji(W*(0.35+0.3*X.trend),H*(0.3+0.2*(1-S.regAll)),W*1.3,H*1.02,S.bw?mix(L,paper,0.5):mix(mix(L,sky2,0.5),paper,0.35),H*0.07);
-    const G=S.groups(Math.round(5+8*X.pace)); G.forEach((g,k)=>{ if(g.t0>r) return; const rr=_seedRnd(83100+k,ss,0,0); rr(); const x=W*(0.06+0.88*((k*0.618+rr()*0.25)%1)), wd=Dm*(0.018+0.04*g.vmax), lean=(rr()-0.5)*W*0.12, top=H*(0.02+0.25*(1-g.reg)), grow=win(r,g.t0,g.t1);
+    ctx=_c0; const G=S.groups(Math.round(5+8*X.pace)); G.forEach((g,k)=>{ if(g.t0>r) return; const rr=_seedRnd(83100+k,ss,0,0); rr(); const x=W*(0.06+0.88*((k*0.618+rr()*0.25)%1)), wd=Dm*(0.018+0.04*g.vmax), lean=(rr()-0.5)*W*0.12, top=H*(0.02+0.25*(1-g.reg)), grow=win(r,g.t0,g.t1);
       const col=k%3===0?D:(k%3===1?M:mix(M,deep2,0.5)); const n=Math.max(3,Math.min(9,g.n)); let y=H*1.02; const seg=(H*1.02-top)/n;
       for(let q=0;q<Math.ceil(n*grow);q++){ const y1=y-seg, xa=x+lean*(1-(y-top)/(H-top)), xb=x+lean*(1-(y1-top)/(H-top)); ctx.fillStyle=css(mix(col,paper,0.08*(q%2))); ctx.beginPath(); ctx.moveTo(xa-wd/2,y); ctx.lineTo(xb-wd/2*0.94,y1+wd*0.1); ctx.lineTo(xb+wd/2*0.94,y1+wd*0.1); ctx.lineTo(xa+wd/2,y); ctx.closePath(); ctx.fill();
         ctx.strokeStyle=css(mix(col,paper,0.45)); ctx.lineWidth=Math.max(1,wd*0.12); ctx.beginPath(); ctx.moveTo(xa-wd*0.2,y-seg*0.1); ctx.lineTo(xb-wd*0.2,y1+seg*0.15); ctx.stroke();
@@ -13993,6 +14010,7 @@ function _wvListen(ctx,S,W,H,Dm,rnd,ss){
   { let life=0; for(const k of ['bough','cranes','carp','plovers']){ if(el[k]){ life++; if(life>2) el[k]=false; } } }   // at most two living things over the ground, or the print is a crowd
   try{ globalThis.__HK_LISTEN={setting,sky,water,el,pace,loud,regular,leaps,energy,reg,tens,trend,major,dens}; }catch(_){}
   _wvScene(ctx,S,W,H,Dm,rnd,ss,X,{setting,sky,water,el,c});
+  if(O && O.over) O.over();
 }
 // one print from a setting, a sky, the water and a set of elements — the listening print and the standalone prints share it
 function _wvScene(ctx,S,W,H,Dm,rnd,ss,X,Q){
@@ -14019,7 +14037,7 @@ function _wvScene(ctx,S,W,H,Dm,rnd,ss,X,Q){
   const boats=(P,nmax,l0)=>{ G(nmax).forEach((g,i)=>{ if(r<g.t0+0.04) return; const x=W*(0.08+0.84*g.t); const y=seaAt(P,x); if(y<hz-H*0.1) return; boat(x,y,W*(l0+0.07*g.vmax),0.05*(i%2?-1:1),Math.max(2,Math.min(6,Math.round(g.n/8)))); }); };
   // ── the setting: the ground of the print; it says where its water is (for the boats and the carp) and where its shore is
   let hz=H*0.5, P=null, waterTop=null, waterBot=H, shoreY=null, fujiBase=null;
-  if(setting==='gorge' && _S9_Q && _S9_Q.fall){ _S9_Q.fall(); }   // with himself: the waterfall as it is painted today (the water parting like roots), not the retired column
+  if(_S9_Q && _S9_Q.base){ _S9_Q.base(); hz=H*0.34; waterTop=H*0.62; }   // with himself: the waterfall as it is painted today (the water parting like roots), not the retired column
   else if(setting==='gorge'){ // Kirifuri: a column of water per voice, the white threads the notes, the rock either side, the pool below
     skyBand(0,H*0.3,skyCol[0],skyCol[1]); const nc=Math.max(2,Math.min(5,Math.round(X.poly))); const x0=W*0.26, x1=W*0.74; const top=H*0.08, pool=H*0.78;
     ctx.fillStyle=css(mix(D,sumi,0.5)); _wvPath(ctx,[[-W*0.02,H*1.02],[-W*0.02,H*0.2],[W*0.12,H*0.14],[W*0.24,H*0.1],[x0+W*0.02,top],[x0-W*0.02,H*0.5],[x0+W*0.02,pool],[W*0.1,H*0.86]],true); ctx.fill();
@@ -26201,29 +26219,39 @@ function _fs9Mat(ctx,CW,CH,chords,lim,gc,ss,mode,a,b,noGround){
       else cut(t,kd,x,y,sz,rot,73800+k*7+ss,fx,Math.floor((p+q)/2)); } }
   O.run(reveal); _setCurE(0.5); return true;
 }
+const _S9_LT={   // the light each of Monet's pictures stands in
+  pond:{light:[206,222,226],mid:[120,160,170],deep:[66,104,128],shade:[70,78,130],shadeL:[150,160,204],sun:[236,226,200],hot:[226,120,160],dark:[40,56,84]},
+  sunrise:{light:[196,206,216],mid:[150,170,190],deep:[98,122,150],shade:[84,100,132],shadeL:[168,180,200],sun:[244,140,70],hot:[238,96,48],dark:[52,62,86]},
+  fog:{light:[188,178,200],mid:[150,140,172],deep:[112,104,146],shade:[92,84,128],shadeL:[160,150,184],sun:[240,150,90],hot:[236,110,60],dark:[66,58,94]},
+  gold:{light:[250,214,140],mid:[226,160,96],deep:[160,110,96],shade:[96,76,136],shadeL:[176,146,180],sun:[252,190,90],hot:[236,104,56],dark:[58,44,84]},
+  noon:{light:[226,238,244],mid:[150,196,150],deep:[72,128,104],shade:[60,92,120],shadeL:[150,180,204],sun:[250,238,176],hot:[232,196,70],dark:[36,62,64]},
+  green:{light:[204,226,190],mid:[110,160,110],deep:[50,100,74],shade:[40,70,66],shadeL:[130,170,150],sun:[236,236,170],hot:[214,110,150],dark:[26,48,44]},
+  summer:{light:[240,236,206],mid:[176,190,120],deep:[110,140,86],shade:[84,96,110],shadeL:[176,186,196],sun:[252,226,150],hot:[226,56,44],dark:[52,66,56]},
+  dusk:{light:[250,180,110],mid:[224,120,96],deep:[140,84,124],shade:[76,58,126],shadeL:[166,120,170],sun:[252,160,60],hot:[240,80,50],dark:[44,32,76]},
+  rose:{light:[244,226,214],mid:[214,130,150],deep:[96,130,84],shade:[70,90,84],shadeL:[190,160,180],sun:[250,200,170],hot:[220,60,90],dark:[40,58,50]} };
 let _S9_Q=null, _S9_KD=null;   // orders for a painter's composing picture / the catcher of Kandinsky's forms (only while a Synthesis of a painter with himself is painted)
 // what each variant brings: f = what is in the picture (figures, things, elements), w = the world it stands in (period and setting, sky and water, light)
 const _S9_PRE={
-  picasso:[{f:{},w:{}},
-    {f:{pose:'standing',nFig:1,attr:['bird'],head:'profile',hat:false,things:['glass','fruit']}, w:{period:'guernica',setting:'night'}},
-    {f:{hat:false,things:['pipe','glass']}, w:{period:'blue',setting:'room'}},
-    {f:{pose:'standing',nFig:1,attr:['mirror'],head:'front',hat:true,things:['fruit','glass']}, w:{period:'rose',setting:'ground'}},
-    {f:{pose:'seated',nFig:1,attr:['clarinet'],head:'double',hat:false,things:['bottle','pipe','newspaper']}, w:{period:'analytic',setting:'room'}},
-    {f:{nFig:0,things:['bottle','glass','newspaper']}, w:{period:'synthetic',setting:'room'}},
-    {f:{hat:false,nFig:1,attr:['book'],things:['bottle','fruit']}, w:{period:'synthetic',setting:'room'}},
-    {f:{nFig:0,things:['guitar','fruit','bottle']}, w:{period:'synthetic',setting:'beach'}},
-    {f:{nFig:0,things:['newspaper','glass','pipe']}, w:{period:'analytic',setting:'room'}},
-    {f:{pose:'seated',nFig:2,attr:['glass','book'],head:'profile',hat:false,things:['pipe','bottle']}, w:{period:'rose',setting:'room'}}],
+  picasso:[{f:{},w:{}},   // orders for today's listening picture (picassoListen3): cen = the thing in the middle, mot = the things beside it, pat = the planes' pattern, one = the unbroken line | per = the period, gnd = the ground
+    {f:{one:1,cen:'none',mot:['glass']}, w:{gnd:'night'}},
+    {f:{mot:['glass']}, w:{per:'blue'}},
+    {f:{pat:'diamonds',mot:['glass']}, w:{per:'rose'}},
+    {f:{pat:'none',mot:['staff','news']}, w:{per:'analytic'}},
+    {f:{cen:'bottle',mot:['news','glass','wood']}, w:{per:'synthetic',gnd:'paper'}},
+    {f:{pat:'mix',mot:['staff']}, w:{per:'synthetic',gnd:'brown'}},
+    {f:{cen:'guitar',mot:['glass','news']}, w:{per:'synthetic'}},
+    {f:{mot:['staff','wood']}, w:{per:'analytic',gnd:'paper'}},
+    {f:{cen:'cards',mot:['card','glass','card']}, w:{gnd:'table'}}],
   hokusai:[{f:{},w:{}},
-    {f:{el:{fuji:1,boats:1}}, w:{setting:'sea',sky:'day',water:'wave'}},
-    {f:{el:{fuji:1,pines:1}}, w:{setting:'lake',sky:'dawn',water:'still'}},
+    {f:{el:{fuji:1,boats:1,plovers:1}}, w:{setting:'sea',sky:'day',water:'wave'}},
+    {f:{el:{fuji:1,pines:1,cranes:1}}, w:{setting:'lake',sky:'dawn',water:'still'}},
     {f:{el:{fuji:1,lightning:1}}, w:{setting:'sea',sky:'storm',water:'swell'}},
-    {f:{el:{walkers:1}}, w:{setting:'gorge',sky:'day',water:'still'}},
-    {f:{el:{fuji:1,cranes:1}}, w:{setting:'lake',sky:'day',water:'still'}},
+    {f:{el:{walkers:1}}, w:{sky:'day'}},   // 4 the waterfall and 5 the reflection are worlds printed whole as they are today; 8 the barrel and 9 the bamboo stand in front of the other's world
+    {f:{el:{}}, w:{sky:'day'}},
     {f:{el:{carp:1}}, w:{setting:'sea',sky:'night',water:'swell'}},
     {f:{el:{bough:1,plovers:1}}, w:{setting:'lake',sky:'dawn',water:'still'}},
-    {f:{el:{fuji:1,walkers:1,boats:1}}, w:{setting:'bridge',sky:'day',water:'swell'}},
-    {f:{el:{fuji:1,pines:1,flakes:1}}, w:{setting:'snow',sky:'night',water:'still'}}],
+    {f:{el:{}}, w:{sky:'day'}},
+    {f:{el:{}}, w:{sky:'day'}}],
   monet:[{f:{},w:{}},
     {f:{ground:'pond',el:{}}, w:{light:'noon'}},
     {f:{ground:'sea',el:{boats:1}}, w:{light:'sunrise'}},
@@ -26238,14 +26266,19 @@ const _S9_PRE={
 // Picasso, Hokusai, Monet with themselves: each has a picture that composes itself from everything that is his (the listening one). Here the two variants give the orders instead of
 // the song alone: the first says what is in the picture, the second in what world it stands; the song still places, sizes, colours and times every part, as it does in that picture.
 function _fs9Told(ctx,k,CW,CH,chords,lim,gc,ss,mode,a,b,noGround){
+  if(k==='monet'){ const KN=[-1,0,-1,6,3,4,5,7,10,11], LT=[null,'pond','sunrise','fog','gold','noon','green','summer','dusk','rose']; let m=a, l=b; if(KN[a]<0 && KN[b]>=0){ m=b; l=a; }   // the motif of one (his picture as it is painted today) in the light of the other
+    if(KN[m]>=0 && LT[l]){ const q0=_S9_Q; _S9_Q={lt:LT[l]}; try{ _fu6Own(ctx,k,CW,CH,chords,lim,gc,ss,mode,m,!!noGround); } finally { _S9_Q=q0; } return true; } }
   const P=_S9_PRE[k], A=P[a], B=P[b], Q=Object.assign({}, A.f, B.w);
   if(k==='monet'){ Q.el=Object.assign({}, B.f.el||{}, A.f.el||{}); if(!A.f.ground && B.f.ground){ Q.ground=B.f.ground; } }   // Monet: the second also brings what stands in its own picture (the bridge, the poplars, the facade), where the ground can carry it
-  if(k==='hokusai' && A.f.el && B.f.el && Object.keys(A.f.el).length<2){ Q.el=Object.assign({}, A.f.el); for(const e of Object.keys(B.f.el)){ if(Object.keys(Q.el).length<3) Q.el[e]=1; } }
-  if(k==='picasso' && Q.setting==='ground' && Q.nFig===0) Q.setting='room';
-  if(k==='hokusai') Q.fall=()=>_wvnNew(5,ctx,CW,CH,chords,lim,gc,ss,mode);
+  if(k==='hokusai'){ const WH={4:5,5:4}, FG={8:0,9:1}, pr=(kind,o)=>()=>_wvnNew(kind,ctx,CW,CH,chords,lim,gc,ss,mode,o);
+    const air=(el)=>{ const z={}; for(const e of ['walkers','cranes','plovers','carp','flakes','bough','lightning']) if(el && el[e]) z[e]=1; return z; };
+    let world=b, other=a; if(FG[a]!=null){ Q.over=pr(FG[a],{f:1}); other=null; } else if(FG[b]!=null){ Q.over=pr(FG[b],{f:1}); world=a; other=null; } else if(WH[b]==null && WH[a]!=null){ world=a; other=b; }
+    delete Q.setting; delete Q.water; Q.sky=P[other!=null ? other : world].w.sky||'day';
+    if(FG[world]!=null){ Q.base=pr(FG[world]); Q.setting='gorge'; Q.el={}; Q.sky='day'; }
+    else if(WH[world]!=null){ Q.base=pr(WH[world]); Q.setting='gorge'; Q.el=other!=null ? air(P[other].f.el) : {}; if(Q.sky==='storm') Q.el.lightning=1; if(Q.sky!=='night' && Q.sky!=='storm') Q.sky='day'; }
+    else { Object.assign(Q, P[world].w); Q.el=Object.assign({}, P[world].f.el); if(other!=null){ Q.el=Object.assign({}, P[other].f.el); for(const e of Object.keys(P[world].f.el)){ if(Object.keys(Q.el).length<3) Q.el[e]=1; } } } }
   const q0=_S9_Q; _S9_Q=Q;
-  try{ if(k==='picasso'){ const sS=_artistSeed, sE=_curE, sN=_noBg; ctx.save(); try{ _setArtistSeed(ss); _setCurE(0.5); _noBg=!!noGround; _resetCtxState(ctx); _pcListen(ctx,CW,CH,chords,lim|0,gc,ss,mode); } finally { _setArtistSeed(sS); _setCurE(sE); _noBg=sN; ctx.restore(); _resetCtxState(ctx); } }
-    else _fu6Own(ctx,k,CW,CH,chords,lim,gc,ss,mode,0,!!noGround); } finally { _S9_Q=q0; }
+  try{ _fu6Own(ctx,k,CW,CH,chords,lim,gc,ss,mode,0,!!noGround); } finally { _S9_Q=q0; }
   return true;
 }
 // Kandinsky with himself: the forms of both variants on one ground. The second variant gives the ground and its great forms (its construction), the first all it has; a form that
