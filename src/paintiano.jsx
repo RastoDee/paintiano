@@ -28229,7 +28229,7 @@ function _S9L(L, u, v, t, R, asp){
 }
 const _FS9_SCALE4={ lichtenstein:{sj:7,sjf:2.4}, matisse:{sc:1.35}, picasso:{sj:6,sjf:1.8} };
 const _S9_RFOLD={'8.1':1};   /* RafFel with himself: the pairs the owner keeps as they were (20 Dec 14:58: 8+1) */
-const _fs9Cell=(F)=>{ if((F.rv|0)<9 || !F.keys || F.keys.length<2) return null; if((globalThis.__S9ALT==='nite' || ((F.keys[0]==='pollock' || F.keys[0]==='arcs' || (F.keys[0]==='bulge') || (F.keys[0]==='wave') || (F.keys[0]==='pop') || (F.keys[0]==='spiral') || (F.keys[0]==='raffel' && !_S9_RFOLD[((F.phs[0]|0)%10)+'.'+((((F.phs[1]===undefined ? F.phs[0] : F.phs[1])|0))%10)])) && globalThis.__S9ALT!=='k18')) && (_S9_SELF[F.keys[0]] || _S9_SELFFAM[F.keys[0]]) && F.keys.every(k=>k===F.keys[0]))   /* Pollock (20 Dec 13:29), Stella (14:11) and RafFel (14:47) with themselves are on since his "1"; the others stay in the workshop */ return F._self9||(F._self9={scn:[_S9_SELF[F.keys[0]] || 'sfFam',{phs:F.phs, fam:F.keys[0]}], dens:0.0005, pz:1, nog:1});   // a painter with himself
+const _fs9Cell=(F)=>{ if((F.rv|0)<9 || !F.keys || F.keys.length<2) return null; if((globalThis.__S9ALT==='nite' || ((F.keys[0]==='pollock' || F.keys[0]==='arcs' || (F.keys[0]==='bulge') || (F.keys[0]==='wave') || (F.keys[0]==='lichtenstein') || (F.keys[0]==='mitchell') || (F.keys[0]==='pop') || (F.keys[0]==='spiral') || (F.keys[0]==='raffel' && !_S9_RFOLD[((F.phs[0]|0)%10)+'.'+((((F.phs[1]===undefined ? F.phs[0] : F.phs[1])|0))%10)])) && globalThis.__S9ALT!=='k18')) && (_S9_SELF[F.keys[0]] || _S9_SELFFAM[F.keys[0]]) && F.keys.every(k=>k===F.keys[0]))   /* Pollock (20 Dec 13:29), Stella (14:11) and RafFel (14:47) with themselves are on since his "1"; the others stay in the workshop */ return F._self9||(F._self9={scn:[_S9_SELF[F.keys[0]] || 'sfFam',{phs:F.phs, fam:F.keys[0]}], dens:0.0005, pz:1, nog:1});   // a painter with himself
 const c=_FS9_CELL[F.keys[0]+'.'+(F.phs[0]|0)+'.'+F.keys[1]]; if(c && c.alt && c.alt[globalThis.__S9ALT]) return c.alt[globalThis.__S9ALT];   // a pilot of step 18: proposal a / b, or k = its picture of step 17
 if(c && c.k10 && (globalThis.__S9ALT==='0' || (c.prot && globalThis.__S9ALT!=='e'))) return c.k10; return (c && c.law2 && globalThis.__S9ALT==='b') ? Object.assign({}, c, {law:c.law2}) : c; };
 const _FS9_GROUND={ 'arcs.3':'#6a6672' };   // Stella's Black Paintings variant read as a black square in a fusion: a charcoal ground, the stripes still lighter
@@ -29694,6 +29694,111 @@ const _S9_SCN={
       if(a===2||a===5) _hrFillBody(g,c,u,rnd);
       if(a===3 && i%2) sign(q.x+h*0.42,q.y-h*0.75,u*0.8,i%5,BLK);
     }); },
+  // Mitchell with herself (the method after the review, 20 Dec 2026): ONE new painting of her oil strokes (_jmnStroke, _jmnDrip: the same hand as her solo pictures),
+  // nothing laid on anything. The first variant gives the hand, what the strokes are like (What she heard's curved strokes, the Garden's short dabs, the Bursts,
+  // the Diptych's dripping verticals, the Dark Mass, the Sunflowers' heads on their drips, the Late White's few long sweeps, the Fields' wide washes, the Two Pianos'
+  // tall verticals, the Tondo's curves); the second where the masses stand (along the melody, a garden of clusters, two great masses, the diptych's seam, one dark
+  // centre, a band with its drips, two crossing sweeps, stacked fields, the all-over field, the oval of the tondo). The song gives the time order and the colours.
+  sfMit(g,W,H,s,p,R,G,o){ const S=Math.min(W,H), ph=o.phs||[1,2], a=(((ph[0]|0)%10)+10)%10, b=((((ph[1]===undefined ? (ph[0]|0)+3 : ph[1])|0)%10)+10)%10, TAU=Math.PI*2, cl=_s9cl;
+    const m=48, ce=s.ce, ct=s.ct, pb=s.pb||new Array(m).fill(0), at=(arr,t)=>arr[Math.max(0,Math.min(m-1,Math.round(cl(t)*(m-1))))], lm=s.lm||[[s.tc,s.pc]];
+    let sd=(a*37+b*11+3)*2654435761>>>0; const rnd=()=>{ sd=(sd+0x6D2B79F5)>>>0; let t=sd; t=Math.imul(t^(t>>>15),t|1); t^=t+Math.imul(t^(t>>>7),t|61); return ((t^(t>>>14))>>>0)/4294967296; }, gs=()=>(rnd()+rnd()+rnd()-1.5)/1.5;
+    const OIL=[[52,108,64],[38,70,120],[214,170,52],[186,72,46],[96,134,58],[120,60,96],[40,40,44]], CREAM=[244,238,226];
+    const C=(t,k)=>{ const q=((pb[Math.max(0,Math.min(m-1,Math.floor(cl(t)*m)))]|0)+(k|0)); return _s9mix(_s9mix(s.col(q%12),[120,112,100],0.15),OIL[q%7],0.5); };
+    // ── the second variant: where the masses stand (zones in the order of the song) and the ground ──
+    let Z=[], drip=0, clipO=null; g.fillStyle=_s9css(CREAM); g.fillRect(0,0,W,H);
+    if(b===0){ const n=6; for(let i=0;i<n;i++){ const t=(i+0.5)/n; Z.push({x:W*(0.1+0.8*t),y:H*(0.78-0.56*at(ct,t)),rx:S*0.15,ry:S*0.13,an:0}); } drip=0.15; }
+    else if(b===1){ for(let i=0;i<Math.min(6,lm.length);i++){ const l=lm[i]; Z.push({x:W*(0.14+0.72*l[0]),y:H*(0.16+0.68*(1-l[1])),rx:S*0.12,ry:S*0.12,an:0}); } Z.sort((u,v)=>u.x-v.x); }
+    else if(b===2){ const l2=lm[5]||lm[1]; Z=[{x:W*(0.2+0.6*s.tc),y:H*0.36,rx:S*0.26,ry:S*0.2,an:0},{x:W*(0.2+0.6*l2[0]),y:H*0.66,rx:S*0.22,ry:S*0.17,an:0}]; if(Z[1].x>Z[0].x===false){} drip=0.35; }
+    else if(b===3){ g.fillStyle=_s9css([150,140,124]); g.fillRect(W*0.52,0,S*0.012,H); Z=[{x:W*0.27,y:H*0.45,rx:W*0.22,ry:H*0.36,an:0},{x:W*0.78,y:H*0.4,rx:W*0.14,ry:H*0.3,an:Math.PI/2,sparse:1}]; drip=0.2; }
+    else if(b===4){ Z=[{x:W*0.5,y:H*0.42,rx:W*0.32,ry:H*0.28,an:0}]; drip=0.2; }
+    else if(b===5){ Z=[{x:W*0.3,y:H*0.3,rx:W*0.24,ry:H*0.08,an:0},{x:W*0.72,y:H*0.29,rx:W*0.24,ry:H*0.08,an:0}]; drip=0.6; }
+    else if(b===6){ const t0=-0.55-0.3*s.em; Z=[{x:W*0.42,y:H*0.4,rx:S*0.5,ry:S*0.07,an:t0},{x:W*0.58,y:H*0.62,rx:S*0.42,ry:S*0.07,an:-t0*0.8}]; drip=0.12; }
+    else if(b===7){ for(let i=0;i<4;i++) Z.push({x:W*0.5,y:H*(0.17+0.22*i),rx:W*0.5,ry:H*0.07,an:0}); }
+    else if(b===8){ Z=[{x:W*0.5,y:H*0.52,rx:W*0.5,ry:H*0.46,an:0}]; }
+    else { g.fillStyle=_s9css([196,190,176]); g.fillRect(0,0,W,H); clipO=[W*0.5,H*0.5,W*0.42,H*0.27]; g.fillStyle=_s9css([150,142,128]); g.beginPath(); g.ellipse(clipO[0]+S*0.02,clipO[1]+S*0.025,clipO[2],clipO[3],0,0,TAU); g.fill(); g.fillStyle=_s9css(CREAM); g.beginPath(); g.ellipse(clipO[0],clipO[1],clipO[2],clipO[3],0,0,TAU); g.fill();
+      Z=[{x:W*0.5,y:H*0.5,rx:W*0.36,ry:H*0.22,an:0}]; }
+    // ── the first variant: her hand ──
+    const fac=[1,1.5,0.32,0.8,1.5,0.4,0.18,0.35,1.4,1][a], N=Math.round((150+110*s.em)*fac), nz=Z.length;
+    if(clipO){ g.save(); g.beginPath(); g.ellipse(clipO[0],clipO[1],clipO[2],clipO[3],0,0,TAU); g.clip(); }
+    const st=(x,y,an,L0,w0,c,c2,bend,thin)=>{ const L=L0*1.35, w=w0*2.6; _jmnStroke(g,x-Math.cos(an)*L/2,y-Math.sin(an)*L/2,x+Math.cos(an)*L/2,y+Math.sin(an)*L/2,bend,w,c,c2,rnd,thin); };
+    for(let i=0;i<N;i++){ const t=(i+0.5)/N; if(t>p+1e-6) break; const z=Z[Math.min(nz-1,Math.floor(t*nz))], sp=(z.sparse ? 0.6 : 1)*(rnd()<0.15 ? 1.9 : 1), u=gs()*sp, v=gs()*sp, ca=Math.cos(z.an), sa=Math.sin(z.an);
+      const x=z.x+ca*u*z.rx-sa*v*z.ry, y=z.y+sa*u*z.rx+ca*v*z.ry, e=at(ce,t); let c=(i%6===5) ? [240,236,224] : C(t,i%3), c2=C(t,(i+2)%5);
+      if(a===4){ c=_s9mix(c,[30,26,34],0.45); c2=_s9mix(c2,[20,40,60],0.4); }
+      if(a===6){ c=(i%3) ? _s9mix(c,[26,24,30],0.6) : c; }
+      const ga=b===8 || b===3&&z.sparse ? Math.PI/2+gs()*0.25 : b===7 ? gs()*0.12 : z.an+gs()*1.3;
+      if(a===0) st(x,y,ga,S*(0.08+0.07*rnd())*(0.8+0.5*e),S*0.013,c,c2,S*0.02*gs());
+      else if(a===1) st(x,y,rnd()*TAU,S*(0.035+0.035*rnd()),S*0.011,C(t,i%6),c2,S*0.008*gs());
+      else if(a===2){ const n=6+Math.round(4*e); for(let k=0;k<n;k++){ const an=k/n*TAU+rnd()*0.4, L=S*(0.04+0.05*rnd()); st(x+Math.cos(an)*L*0.6,y+Math.sin(an)*L*0.6,an,L,S*0.01,k%2 ? c : c2,c2,0); } }
+      else if(a===3){ const an=Math.PI/2+gs()*0.18, L=S*(0.12+0.1*rnd()); st(x,y,an,L,S*0.015,c,c2,S*0.01*gs()); if(rnd()<0.45) _jmnDrip(g,x,y+L*0.68,S*(0.04+0.12*rnd()),S*0.006,c,rnd); }
+      else if(a===4) st(x,y,ga,S*(0.06+0.07*rnd()),S*0.02,c,c2,S*0.02*gs());
+      else if(a===5){ const n=7; for(let k=0;k<n;k++){ const an=k/n*TAU+rnd()*0.5, L=S*0.035; st(x+Math.cos(an)*L*0.55,y+Math.sin(an)*L*0.55,an,L,S*0.012,k%2 ? _s9mix(c,OIL[2],0.5) : c,c2,0); } _jmnDrip(g,x,y+S*0.03,S*(0.1+0.25*rnd()),S*0.007,_s9mix(c,OIL[0],0.4),rnd); }
+      else if(a===6) st(x,y,ga*0.5+z.an*0.5,S*(0.28+0.2*rnd()),S*0.017,c,c2,S*0.06*gs());
+      else if(a===7) st(x,y,(b===8||b===3&&z.sparse) ? Math.PI/2+gs()*0.08 : z.an+gs()*0.08,S*(0.3+0.2*rnd()),S*(0.04+0.03*rnd()),_s9mix(c,CREAM,0.25),c2,S*0.01*gs(),true);
+      else if(a===8) st(x,y,Math.PI/2+gs()*0.1+(b===6 ? z.an : 0),S*(0.14+0.16*rnd()),S*0.012,c,c2,S*0.008*gs());
+      else { const an0=Math.atan2(y-z.y,x-z.x)+Math.PI/2; st(x,y,an0+gs()*0.3,S*(0.07+0.06*rnd()),S*0.013,c,c2,S*0.04); }
+      if(drip && a!==3 && a!==5 && a!==7 && rnd()<drip*0.5) _jmnDrip(g,x,y,S*(0.05+0.2*rnd()*drip),S*0.006,c,rnd);
+    }
+    if(clipO) g.restore(); },
+  // Lichtenstein with himself (the method after the review, 20 Dec 2026): ONE new picture in his printed language (Ben-Day dots, diagonal hatching, the black
+  // contour, flat primaries), nothing laid on anything. The first variant gives the things it is made of (the comic burst, the icon panels, hatched planes, the
+  // Mirror's bands, the Brushstroke, the dotted hills, the staff, the domes of Modern Sculpture, the water lilies); the second the composition (two panels, the grid of
+  // panels, planes cut on the diagonal, the oval mirror, three sweeps, a landscape in depth, one diagonal band, a floor in perspective, a pond with its white band).
+  // The Composition (5, his treble clef) brings only its colour: his primaries. The song places the things in its time order and gives their tones.
+  sfLic(g,W,H,s,p,R,G,o){ const S=Math.min(W,H), ph=o.phs||[1,2], a0=(((ph[0]|0)%10)+10)%10, b0=((((ph[1]===undefined ? (ph[0]|0)+3 : ph[1])|0)%10)+10)%10, TAU=Math.PI*2, cl=_s9cl;
+    let a=a0, b=b0; const mix5=(a===5||b===5); if(a===5&&b===5){ a=4; b=0; } else if(a===5) a=b; else if(b===5) b=a;
+    const m=48, ce=s.ce, pb=s.pb||new Array(m).fill(0), at=(arr,t)=>arr[Math.max(0,Math.min(m-1,Math.round(cl(t)*(m-1))))];
+    let sd=(a0*41+b0*13+5)*2654435761>>>0; const rnd=()=>{ sd=(sd+0x6D2B79F5)>>>0; let t=sd; t=Math.imul(t^(t>>>15),t|1); t^=t+Math.imul(t^(t>>>7),t|61); return ((t^(t>>>14))>>>0)/4294967296; };
+    const BLK=[22,20,24], WHT=[248,246,238], PRI=[[246,206,40],[214,44,40],[34,84,172]];
+    const song=(k)=>_s9mix(s.col(k%12),[140,150,130],0.25);
+    const C=(t,k)=>{ const q=((pb[Math.max(0,Math.min(m-1,Math.floor(cl(t)*m)))]|0)+(k|0)); if(mix5 && a0===5) return PRI[q%3]; if(mix5) return (q%2) ? PRI[q%3] : song(q); return (q%3===2) ? PRI[(q>>1)%3] : song(q); };
+    const css=_s9css, lw=Math.max(1.2,S*0.006);
+    let pat=null; try{ const cv=(typeof OffscreenCanvas!=='undefined') ? new OffscreenCanvas(8,8) : (typeof document!=='undefined' ? Object.assign(document.createElement('canvas'),{width:8,height:8}) : null); if(cv){ const q=cv.getContext('2d'); q.fillStyle='#000'; q.beginPath(); q.arc(4,4,1.6,0,TAU); q.fill(); pat=cv; } }catch(_){ pat=null; }
+    const dots=(path,c,big)=>{ g.save(); path(); g.clip(); const st=S*(big ? 0.016 : 0.011), r=st*0.32; g.fillStyle=css(c); for(let y=-st;y<H+st;y+=st){ const od=(Math.round(y/st)%2) ? st/2 : 0; for(let x=-st+od;x<W+st;x+=st){ g.beginPath(); g.arc(x,y,r,0,TAU); g.fill(); } } g.restore(); };
+    const dotsIn=(x0,y0,w,h,path,c,grad)=>{ g.save(); path(); g.clip(); const st=S*0.012; g.fillStyle=css(c); for(let y=y0-st;y<y0+h+st;y+=st){ const od=(Math.round(y/st)%2) ? st/2 : 0; for(let x=x0-st+od;x<x0+w+st;x+=st){ const k=grad ? cl(grad(x,y)) : 0.35; if(k<0.04) continue; g.beginPath(); g.arc(x,y,st*0.5*k,0,TAU); g.fill(); } } g.restore(); };
+    const hatch=(path,c,x0,y0,w,h,ang)=>{ g.save(); path(); g.clip(); g.strokeStyle=css(c); g.lineWidth=S*0.004; const st=S*0.014, D=w+h; for(let k=-D;k<D;k+=st){ g.beginPath(); g.moveTo(x0+k,y0); g.lineTo(x0+k+Math.cos(ang||0.8)*D,y0+Math.sin(ang||0.8)*D); g.stroke(); } g.restore(); };
+    const out=(path)=>{ path(); g.strokeStyle=css(BLK); g.lineWidth=lw; g.lineJoin='round'; g.stroke(); };
+    // ── the second variant: the composition. It paints the ground and returns slots [x, y, w, h, rot, t] ──
+    const SL=[], slot=(x,y,w,h,rot,t)=>SL.push({x,y,w,h,rot:rot||0,t}); let clipP=null; const bg=_s9mix(C(0.5,1),WHT,0.55);
+    g.fillStyle=css(WHT); g.fillRect(0,0,W,H);
+    const rect=(x,y,w,h)=>()=>{ g.beginPath(); g.rect(x,y,w,h); };
+    if(b===0){ const mg=S*0.03, ph=(H-mg*3)/2; [0,1].forEach(k=>{ const y=mg+k*(ph+mg), c=_s9mix(C(k*0.5+0.2,k+1),WHT,0.45); g.fillStyle=css(c); g.fillRect(mg,y,W-mg*2,ph); dots(rect(mg,y,W-mg*2,ph),_s9mix(c,BLK,0.25)); out(rect(mg,y,W-mg*2,ph));
+        if(k===0) slot(W/2,y+ph/2,W*0.7,ph*0.8,0,0.1); else for(let q=0;q<3;q++) slot(W/2,y+ph*(0.2+0.3*q),W*0.75,ph*0.24,0.06*(q-1),0.4+q*0.2); }); }
+    else if(b===1){ const nc=4, nr=7, mg=S*0.02, cw=(W-mg*(nc+1))/nc, chh=(H-mg*(nr+1))/nr; for(let r=0;r<nr;r++) for(let c=0;c<nc;c++){ const x=mg+c*(cw+mg), y=mg+r*(chh+mg), t=(r*nc+c+0.5)/(nr*nc), cc=_s9mix(C(t,c+r),WHT,0.3); g.fillStyle=css(cc); g.fillRect(x,y,cw,chh); out(rect(x,y,cw,chh)); slot(x+cw/2,y+chh/2,cw*0.82,chh*0.8,0,t); } }
+    else if(b===2){ const an=0.9+0.4*(s.tc-0.5), cx=W*(0.35+0.3*s.tc), cy=H*(0.3+0.4*(1-s.pc)), far=(W+H)*2; const lines=[an,an+1.9];
+      const quad=(a1,a2)=>()=>{ g.beginPath(); g.moveTo(cx,cy); g.lineTo(cx+Math.cos(a1)*far,cy+Math.sin(a1)*far); g.lineTo(cx+Math.cos((a1+a2)/2)*far*1.5,cy+Math.sin((a1+a2)/2)*far*1.5); g.lineTo(cx+Math.cos(a2)*far,cy+Math.sin(a2)*far); g.closePath(); };
+      const A4=[lines[0],lines[1],lines[0]+Math.PI,lines[1]+Math.PI,lines[0]+TAU]; for(let k=0;k<4;k++){ const P=quad(A4[k],A4[k+1]), c=_s9mix(C(k/4,k),WHT,0.25); P(); g.fillStyle=css(c); g.fill(); if(k%2) hatch(P,BLK,0,0,W,H,an); out(P); const mid=(A4[k]+A4[k+1])/2; slot(cx+Math.cos(mid)*S*0.32,cy+Math.sin(mid)*S*0.32,S*0.36,S*0.3,an-0.9,(k+0.5)/4); } }
+    else if(b===3){ g.fillStyle=css([226,224,218]); g.fillRect(0,0,W,H); const ox=W/2, oy=H/2, rx=W*0.44, ry=H*0.42; g.fillStyle=css([70,70,78]); g.beginPath(); g.ellipse(ox+S*0.015,oy+S*0.02,rx,ry,0,0,TAU); g.fill(); g.fillStyle=css(_s9mix(C(0.5,2),WHT,0.6)); g.beginPath(); g.ellipse(ox,oy,rx,ry,0,0,TAU); g.fill();
+      clipP=()=>{ g.beginPath(); g.ellipse(ox,oy,rx,ry,0,0,TAU); }; for(let q=0;q<5;q++){ const t=(q+0.5)/5; slot(ox+(q-2)*rx*0.38,oy,rx*0.42,ry*1.9,0.18,t); } }
+    else if(b===4){ g.fillStyle=css(bg); g.fillRect(0,0,W,H); dots(rect(0,0,W,H),_s9mix(bg,BLK,0.2)); for(let q=0;q<3;q++){ const t=(q+0.5)/3; slot(W*0.5,H*(0.2+0.3*q),W*0.95,H*0.22,(q-1)*0.12+0.1*(at(ce,t)-0.5),t); } }
+    else if(b===6){ g.fillStyle=css(WHT); g.fillRect(0,0,W,H); dotsIn(0,0,W,H*0.5,rect(0,0,W,H*0.5),PRI[2],(x,y)=>0.7-y/(H*0.5)*0.6); g.fillStyle=css(PRI[0]); g.beginPath(); g.arc(W*(0.2+0.6*s.tc),H*0.12,S*0.05,0,TAU); g.fill();
+      let k=0; for(let r=0;r<4;r++){ const y=H*(0.36+0.17*r), n=2+r%2, sz=S*(0.16+0.08*r); for(let q=0;q<n;q++){ slot(W*((q+0.5)/n)+(r%2 ? W*0.08 : 0),y,sz*1.5,sz,0,(k+0.5)/10); k++; } } }
+    else if(b===7){ g.fillStyle=css(bg); g.fillRect(0,0,W,H); const an=-0.55-0.2*s.em, cx=W/2, cy=H/2, L=Math.hypot(W,H); g.save(); g.translate(cx,cy); g.rotate(an); g.fillStyle=css(_s9mix(WHT,bg,0.2)); g.fillRect(-L,-S*0.2,L*2,S*0.4); g.strokeStyle=css(BLK); g.lineWidth=lw; g.strokeRect(-L,-S*0.2,L*2,S*0.4); g.restore();
+      for(let q=0;q<7;q++){ const t=(q+0.5)/7, d=(t-0.5)*L*0.78; slot(cx+Math.cos(an)*d,cy+Math.sin(an)*d,S*0.24,S*0.3,an,t); } }
+    else if(b===8){ const fy=H*0.58; dotsIn(0,0,W,fy,rect(0,0,W,fy),PRI[2],(x,y)=>0.25+0.3*y/fy); g.fillStyle=css([214,212,206]); g.fillRect(0,fy,W,H-fy); dotsIn(0,fy,W,H-fy,rect(0,fy,W,H-fy),BLK,(x,y)=>0.25+0.55*(y-fy)/(H-fy));
+      for(let q=0;q<3;q++){ const t=(q+0.5)/3, w=S*(0.3+0.1*at(ce,t)), x=W*(0.22+0.28*q); g.fillStyle=css(BLK); g.beginPath(); g.ellipse(x-w*0.2,fy+S*0.03+q*S*0.02,w*0.6,S*0.035,0,0,TAU); g.fill(); slot(x,fy-w*0.45+q*S*0.02,w,w*0.9,0,t); } }
+    else { g.fillStyle=css(bg); g.fillRect(0,0,W,H); dots(rect(0,0,W,H),_s9mix(bg,BLK,0.15)); g.save(); g.translate(W/2,H/2); g.rotate(-1.0); g.fillStyle=css(WHT); g.fillRect(-W*2,-S*0.05,W*4,S*0.1); g.restore();
+      for(let q=0;q<8;q++){ const t=(q+0.5)/8; slot(W*(0.12+0.76*rnd()),H*(0.08+0.84*t),S*0.26,S*0.24,rnd()*TAU*0.1,t); } }
+    // ── the first variant: the things ──
+    if(clipP){ g.save(); clipP(); g.clip(); }
+    SL.sort((u,v)=>u.t-v.t).forEach((q,i)=>{ if(q.t>p+1e-6) return; const c1=C(q.t,i), c2=C(q.t,i+2), w=q.w, h=q.h; g.save(); g.translate(q.x,q.y); g.rotate(q.rot);
+      const P=(pts)=>()=>{ g.beginPath(); pts.forEach((z,k)=>k?g.lineTo(z[0],z[1]):g.moveTo(z[0],z[1])); g.closePath(); }, fillP=(f,c)=>{ f(); g.fillStyle=css(c); g.fill(); };
+      if(a===0){ const n=12, rr=Math.max(Math.min(w,h)*0.5,Math.max(w,h)*0.24), pts=[]; for(let k=0;k<n*2;k++){ const an=k/(n*2)*TAU, r=(k%2) ? rr*0.45 : rr*(0.85+0.15*Math.sin(k*1.7)); pts.push([Math.cos(an)*r*Math.min(1.4,w/Math.min(w,h)),Math.sin(an)*r]); } const f=P(pts); fillP(f,PRI[1]); out(f); const f2=P(pts.map(z=>[z[0]*0.62,z[1]*0.62])); fillP(f2,PRI[0]); out(f2); }
+      else if(a===1){ const f=P([[-w/2,-h/2],[w/2,-h/2],[w/2,h/2],[-w/2,h/2]]); fillP(f,_s9mix(c1,WHT,0.2)); dotsIn(q.x-w,q.y-h,w*2,h*2,f,_s9mix(c1,BLK,0.3)); const k=i%3, u=Math.min(w,h)*0.35;
+        if(k===0){ const wv=P([[-u*1.2,u*0.5],[-u*0.6,-u*0.6],[0,-u*0.2],[u*0.7,-u*0.8],[u*1.2,u*0.5]]); fillP(wv,PRI[2]); out(wv); } else if(k===1){ g.beginPath(); g.arc(0,u*0.3,u*0.8,Math.PI,0); g.closePath(); g.fillStyle=css(PRI[0]); g.fill(); out(()=>{ g.beginPath(); g.arc(0,u*0.3,u*0.8,Math.PI,0); g.closePath(); }); for(let r=0;r<2;r++){ g.fillStyle=css(PRI[2]); g.fillRect(-u*1.2,u*0.45+r*u*0.3,u*2.4,u*0.14); } }
+        else { const bb=()=>{ g.beginPath(); g.ellipse(0,-u*0.1,u*1.1,u*0.7,0,0,TAU); g.moveTo(-u*0.3,u*0.5); g.lineTo(-u*0.7,u*1.0); g.lineTo(0,u*0.55); }; bb(); g.fillStyle=css(WHT); g.fill(); out(bb); }
+        out(f); }
+      else if(a===2){ const pts=[[-w/2,-h/2+h*0.2*rnd()],[w/2,-h/2],[w/2-w*0.15*rnd(),h/2],[-w/2,h/2-h*0.25*rnd()]], f=P(pts); fillP(f,c1); hatch(P([[-w/2,-h/2],[w*0.1,-h/2],[-w*0.2,h/2],[-w/2,h/2]]),BLK,-w,-h,w*2,h*2,0.8); out(f); }
+      else if(a===3){ const f=()=>{ g.beginPath(); g.ellipse(0,0,w/2,h/2,0,0,TAU); }; fillP(f,WHT); g.save(); f(); g.clip(); const nb=5; for(let k=0;k<nb;k++){ const x0=-w/2+w*k/nb; g.fillStyle=css(k%2 ? c1 : WHT); g.beginPath(); g.moveTo(x0,-h); g.lineTo(x0+w/nb,-h); g.lineTo(x0+w/nb-w*0.15,h); g.lineTo(x0-w*0.15,h); g.closePath(); g.fill(); if(k===nb-1||k===1) dotsIn(q.x-w,q.y-h,w*2,h*2,()=>{ g.beginPath(); g.rect(x0-w*0.15,-h,w/nb+w*0.15,h*2); },BLK,(x,y)=>0.6); } g.restore(); out(f); }
+      else if(a===4){ const n=24, top=[], bot=[]; for(let k=0;k<=n;k++){ const u=k/n, x=-w/2+w*u, y=Math.sin(u*Math.PI*1.4+i)*h*0.18, th=h*0.26*(1-0.5*Math.pow(u,3)); top.push([x,y-th]); bot.push([x,y+th]); } const f=P(top.concat(bot.reverse())); fillP(f,c1); out(f);
+        g.strokeStyle=css(BLK); g.lineWidth=lw*0.8; for(let r=1;r<4;r++){ g.beginPath(); for(let k=0;k<=n*0.92;k++){ const u=k/n, x=-w/2+w*u, y=Math.sin(u*Math.PI*1.4+i)*h*0.18+h*0.26*(1-0.5*Math.pow(u,3))*(r/2-1); k?g.lineTo(x,y):g.moveTo(x,y); } g.stroke(); } }
+      else if(a===6){ const n=20, pts=[[-w/2,h/2]]; for(let k=0;k<=n;k++){ const u=k/n; pts.push([-w/2+w*u,-h*0.2-h*0.3*Math.sin(u*Math.PI)*(0.6+0.4*Math.sin(u*7+i))]); } pts.push([w/2,h/2]); const f=P(pts); fillP(f,_s9mix(c1,WHT,0.55)); dotsIn(q.x-w,q.y-h,w*2,h*2,f,_s9mix(c1,BLK,0.2),(x,y)=>0.95-(y-q.y+h/2)/h*0.6); out(f); }
+      else if(a===7){ const f=P([[-w/2,-h*0.22],[w/2,-h*0.22],[w/2,h*0.22],[-w/2,h*0.22]]); fillP(f,WHT); out(f); g.strokeStyle=css(BLK); g.lineWidth=lw*0.5; for(let r=0;r<5;r++){ const y=-h*0.16+r*h*0.08; g.beginPath(); g.moveTo(-w/2,y); g.lineTo(w/2,y); g.stroke(); }
+        for(let k=0;k<5;k++){ const x=-w*0.4+w*0.2*k, y=-h*0.16+((pb[(i*5+k)%m]|0)%5)*h*0.08; g.fillStyle=css(PRI[(k+i)%3]); g.beginPath(); g.arc(x,y,h*0.05,0,TAU); g.fill(); out(()=>{ g.beginPath(); g.arc(x,y,h*0.05,0,TAU); }); } }
+      else if(a===8){ const f=()=>{ g.beginPath(); g.moveTo(-w/2,h/2); g.lineTo(-w/2,-h*0.05); g.ellipse(0,-h*0.05,w/2,h*0.45,0,Math.PI,0); g.lineTo(w/2,h/2); g.closePath(); }; fillP(f,_s9mix(c1,WHT,0.55)); dotsIn(q.x-w,q.y-h,w*2,h*2,f,_s9mix(c1,BLK,0.3),(x,y)=>0.15+0.8*Math.abs((x-q.x)/(w/2))); }
+      else { const r=Math.min(w,h)*0.42, a1=rnd()*TAU, f=()=>{ g.beginPath(); g.moveTo(0,0); g.arc(0,0,r,a1+0.5,a1+TAU-0.1); g.closePath(); }; fillP(f,c1); out(f); g.strokeStyle=css(BLK); g.lineWidth=lw*0.5; for(let k=0;k<5;k++){ const an=a1+0.8+k*1.1; g.beginPath(); g.moveTo(0,0); g.lineTo(Math.cos(an)*r*0.8,Math.sin(an)*r*0.8); g.stroke(); }
+        if(i%3===0){ for(let k=0;k<6;k++){ const an=k/6*TAU; g.fillStyle=css(WHT); g.beginPath(); g.ellipse(Math.cos(an)*r*0.18,Math.sin(an)*r*0.18,r*0.16,r*0.07,an,0,TAU); g.fill(); } } }
+      g.restore(); });
+    if(clipP) g.restore(); },
   // Vasarely with himself (the method after the review, 20 Dec 2026): ONE grid of his plastic units. The first variant gives the unit (Folklore's square with its lozenge
   // or disc, Vonal's nested lines, Vega's checker, Supernovae's square turning into a disc, Tridim's cube, Zebra's stripe, the tunnel's ruled lines, Vega-Nor's ovals,
   // Riu-Kiu's diagonal bands); the second the law that deforms the grid and sets its values (the song's own grid, Folklore's permutation along the rows, Vonal's pyramids,
@@ -29745,7 +29850,7 @@ const _S9_SCN={
       else { g.fillStyle=_s9css(lit(c2,0.42+0.25*v)); poly(Q,full); g.fill(); g.save(); poly(Q,full); g.clip(); g.fillStyle=_s9css(lit(fg,1.12)); for(let c1=-1;c1<2;c1+=0.5){ const c2b=c1+0.25, st=[[c1+1,-1],[c2b+1,-1],[c2b-2,2],[c1-2,2]]; poly(Q,alt ? st.map(q=>[1-q[0],q[1]]) : st); g.fill(); } g.restore(); }   /* Riu-Kiu: diagonal bands, one way or the other */
     } }
 };
-const _S9_SELF={pop:'sfHar', spiral:'sfAk', pollock:'sfPol', arcs:'sfSte', raffel:'sfRaf', bulge:'sfVas', wave:'sfRil'};
+const _S9_SELF={lichtenstein:'sfLic', mitchell:'sfMit', pop:'sfHar', spiral:'sfAk', pollock:'sfPol', arcs:'sfSte', raffel:'sfRaf', bulge:'sfVas', wave:'sfRil'};
 const _S9_SELFFAM={picasso:['pic2',['f','t','p','c'],{m:'H'}], pop:['har2',['k','o','m','p'],{m:'H'}], kandinsky:['kan2',['s','f','z','o','2','h'],{m:'H'}], lichtenstein:['lic2',['t','r','e','y','w'],{m:'H'}], kusama:['kus2',['d','c','t','2','s'],{m:'H'}], spiral:['kli2',['c','h','y','q','n','p'],{m:'H'}]};   // painters who have a scene for the Synthesis with themselves
 // the scene of this picture, if its cell names one — painted on a sheet of its own and kept until the piece has grown a step
 function _s9Scene(ctx, K, L, sx, sy, straight){
@@ -30197,6 +30302,8 @@ function _fs9Self(ctx, CW, CH, chords, lim, gc, ss, mode, F, noGround){
   if(k==='bloom'){ const a=((F.phs[0]|0)%10+10)%10, b=(((F.phs[1]===undefined ? a : F.phs[1])|0)%10+10)%10; if(a===b){ _fu6Own(ctx,k,CW,CH,chords,lim,gc,ss,mode,a,!!noGround); return true; } return _fs9Fr(ctx,CW,CH,chords,lim,gc,ss,mode,a,b,noGround); }   /* Francis with himself: one picture of stains (_fs9Fr) */
   if(k==='bulge'){ const a=((F.phs[0]|0)%10+10)%10, b=(((F.phs[1]===undefined ? a : F.phs[1])|0)%10+10)%10; if(a===b){ _fu6Own(ctx,k,CW,CH,chords,lim,gc,ss,mode,a,!!noGround); return true; } return false; }   /* Vasarely with himself: one grid of his units (sfVas) */
   if(k==='wave'){ const a=((F.phs[0]|0)%10+10)%10, b=(((F.phs[1]===undefined ? a : F.phs[1])|0)%10+10)%10; if(a===b){ _fu6Own(ctx,k,CW,CH,chords,lim,gc,ss,mode,a,!!noGround); return true; } return false; }   /* Riley with herself: one field of her bands (sfRil) */
+  if(k==='lichtenstein'){ const a=((F.phs[0]|0)%10+10)%10, b=(((F.phs[1]===undefined ? a : F.phs[1])|0)%10+10)%10; if(a===b){ _fu6Own(ctx,k,CW,CH,chords,lim,gc,ss,mode,a,!!noGround); return true; } return false; }   /* Lichtenstein with himself (sfLic) */
+  if(k==='mitchell'){ const a=((F.phs[0]|0)%10+10)%10, b=(((F.phs[1]===undefined ? a : F.phs[1])|0)%10+10)%10; if(a===b){ _fu6Own(ctx,k,CW,CH,chords,lim,gc,ss,mode,a,!!noGround); return true; } return false; }   /* Mitchell with herself (sfMit) */
   if(k==='pop'){ const a=((F.phs[0]|0)%10+10)%10, b=(((F.phs[1]===undefined ? a : F.phs[1])|0)%10+10)%10; if(a===b){ _fu6Own(ctx,k,CW,CH,chords,lim,gc,ss,mode,a,!!noGround); return true; } return false; }   /* Haring with himself (sfHar) */
   if(k==='spiral'){ const a=((F.phs[0]|0)%10+10)%10, b=(((F.phs[1]===undefined ? a : F.phs[1])|0)%10+10)%10; if(a===b){ _fu6Own(ctx,k,CW,CH,chords,lim,gc,ss,mode,a,!!noGround); return true; } return false; }   /* af Klint with herself (sfAk) */
   if(k==='raffel'){ const a=((F.phs[0]|0)%10+10)%10, b=(((F.phs[1]===undefined ? a : F.phs[1])|0)%10+10)%10; if(a===b){ _fu6Own(ctx,k,CW,CH,chords,lim,gc,ss,mode,a,!!noGround); return true; } return false; }   /* RafFel with himself: one figure of his (sfRaf), the same variant twice his own picture */
@@ -30241,7 +30348,7 @@ function _fs9Own(ctx, CW, CH, chords, lim, gc, ss, mode, F, noGround){
 }
 function _fuSynth5(ctx, CW, CH, chords, lim, gc, ss, mode, F0, noGround){
   if(!chords || !chords.length) return;
-  if((F0.rv|0)>=9 && F0.keys.length>1 && F0.keys.every(k=>k===F0.keys[0]) && globalThis.__S9ALT!=='k18'){ if(globalThis.__S9ALT==='own'){ _fs9Own(ctx,CW,CH,chords,lim,gc,ss,mode,F0,noGround); return; } if((!_S9_OFF[F0.keys[0]] || globalThis.__S9ALT==='five') && (_S9_SF[F0.keys[0]] || _S9_PRE[F0.keys[0]] || F0.keys[0]==='mondrian' || F0.keys[0]==='matisse' || F0.keys[0]==='kandinsky' || F0.keys[0]==='rothko' || F0.keys[0]==='kusama' || F0.keys[0]==='bauhaus' || F0.keys[0]==='gold' || F0.keys[0]==='raffel' || F0.keys[0]==='bloom' || F0.keys[0]==='bulge' || F0.keys[0]==='wave' || F0.keys[0]==='pop' || F0.keys[0]==='spiral') && _fs9Self(ctx,CW,CH,chords,lim,gc,ss,mode,F0,noGround)) return; }
+  if((F0.rv|0)>=9 && F0.keys.length>1 && F0.keys.every(k=>k===F0.keys[0]) && globalThis.__S9ALT!=='k18'){ if(globalThis.__S9ALT==='own'){ _fs9Own(ctx,CW,CH,chords,lim,gc,ss,mode,F0,noGround); return; } if((!_S9_OFF[F0.keys[0]] || globalThis.__S9ALT==='five') && (_S9_SF[F0.keys[0]] || _S9_PRE[F0.keys[0]] || F0.keys[0]==='mondrian' || F0.keys[0]==='matisse' || F0.keys[0]==='kandinsky' || F0.keys[0]==='rothko' || F0.keys[0]==='kusama' || F0.keys[0]==='bauhaus' || F0.keys[0]==='gold' || F0.keys[0]==='raffel' || F0.keys[0]==='bloom' || F0.keys[0]==='bulge' || F0.keys[0]==='wave' || F0.keys[0]==='lichtenstein' || F0.keys[0]==='mitchell' || F0.keys[0]==='pop' || F0.keys[0]==='spiral') && _fs9Self(ctx,CW,CH,chords,lim,gc,ss,mode,F0,noGround)) return; }
   if((F0.rv|0)>=9 && F0.keys.length===2 && (globalThis.__S9ALT==='nite' || globalThis.__S9ALT==='gst') && (_S9_GST.has(F0.keys[0]) || (globalThis.__S9ALT==='gst' && F0.keys[0]!=='pollock')) && _S9_GSTM[F0.keys[1]] && F0.keys[0]!==F0.keys[1] && (F0.phs[0]|0)>0 && !(F0.keys[0]==='hokusai' && F0.keys[1]==='lichtenstein')){ _fs9Guest(ctx,CW,CH,chords,lim,gc,ss,mode,F0,noGround); return; }
   const F = _fu0Fuse(F0.keys, F0.phs, F0.rv); if(!F) return;
   const tr=(ctx.getTransform ? ctx.getTransform() : null), sx=Math.min(3,Math.max(1,tr ? Math.hypot(tr.a,tr.b) : 1)), sy=Math.min(3,Math.max(1,tr ? Math.hypot(tr.c,tr.d) : 1));
