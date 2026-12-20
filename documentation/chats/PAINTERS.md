@@ -462,8 +462,15 @@ Changed only where a gene was weak (audit of 55 pairs):
   ribbon, the Rhomboids' lozenges), variant B the law that carries them (the melody, Fall's growing wave, verticals narrow where loud, rings round the peak,
   a travelling phase, a converging bundle, the braid, chevrons). Movement in Squares (7) and Hesitate (9) give their colour (as A the whole palette, as B every
   other tone) and their fold: the bands press together toward a fold that sways with the melody; no squares, no discs.
+  af Klint NEW since his "Y" (20 Dec 17:48): ONE new diagram of hers (`sfAk`): variant A the signs (split ovals, the snail, oval with inner spiral, stepped
+  triangle, lotus, leaf pairs, thin spirals, buds, almonds, the Key's ringed spiral), variant B the order (an axis that branches, two halves, a chain, a pyramid
+  with rays, a horizon and its reflection, a tree, one spiral path, stems, a rosette, diagonal bands); the song places the signs in time order, loudest largest.
+  Haring NEW since his "Y" (20 Dec 17:48): ONE new mural (`sfHar`) drawn with his own cast (_hrDancer…_hrCreature, round dog, pair under the heart): variant A
+  who is in it and how (dancers, white chalk, hatched acrobats, the crowd with signs, the poster's two radiant ones, the giant, icons, pairs under the heart,
+  pipes, signs), variant B how the wall is organised (the snake, the subway panel, the tower, a frieze, a radiant centre, the hill with its ladder, the grid,
+  the heart's path, the maze, the all-over field).
   OLD (`_S9_OFF`, their builds stay in the code and are not entered) = Matisse. Not done yet:
-  af Klint, Haring, Mitchell, Lichtenstein, Delaunay, Thomas. His rules: (1) a figure of one variant set into the world of the other is a COLLAGE, also for the same
+   Mitchell, Lichtenstein, Delaunay, Thomas. His rules: (1) a figure of one variant set into the world of the other is a COLLAGE, also for the same
   painter ("you paste something on something") — never again; the way that works is one composing picture taking orders from both
   variants. (2) Only TODAY's solo pictures may be used (the variant list in each `draw…Overlay` comment): no retired picture, no old
   look of a variant. (3) A copy of a protected work (`mix:1`) never shows its motif readably, only a thing or a colour of it.
