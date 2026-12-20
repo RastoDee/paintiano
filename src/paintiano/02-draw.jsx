@@ -1354,7 +1354,12 @@ function drawRothkoOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phas
 const _rkR=(a,ss)=>_seedRnd(a,ss,0,0);
 const _rkClamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const _rkMix=(a,b,t)=>[a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t, a[2]+(b[2]-a[2])*t];
-const _rkCss=(c,a)=>`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a==null?1:a})`;
+const _rkCss=(c,a)=>{ if(_S9_Q && _S9_Q.rkc) c=_rk9Key(c,_S9_Q.rkc); return `rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a==null?1:a})`; };
+/* with himself: a colour of the first picture in the key of the second — its light stays (which field is lighter, which darker), the hue and the range are the other painting's */
+const _RK9_KEY={0:null, 1:{d:[34,52,112],l:[168,74,36],lo:40,hi:150}, 2:{d:[28,36,86],l:[204,72,42],lo:36,hi:160}, 3:{d:[222,112,40],l:[246,204,84],lo:130,hi:226}, 4:{d:[176,122,168],l:[246,226,146],lo:128,hi:236},
+  5:{d:[34,14,20],l:[172,32,34],lo:18,hi:92}, 6:{d:[18,10,12],l:[112,24,34],lo:10,hi:62}, 7:{d:[146,92,112],l:[236,202,160],lo:108,hi:224}, 8:{d:[24,24,28],l:[154,148,140],lo:18,hi:168}, 9:{d:[48,68,140],l:[240,210,92],lo:70,hi:218}};
+function _rk9Key(c,K){ if(!K) return c; const L=c[0]*0.299+c[1]*0.587+c[2]*0.114, t=_rkClamp(L/255,0,1), tg=_rkMix(K.d,K.l,t), want=K.lo+(K.hi-K.lo)*t, have=(tg[0]*0.299+tg[1]*0.587+tg[2]*0.114)||1;
+  const q=tg.map(v=>_rkClamp(v*want/have,0,255)); return _rkMix(q,c.map(v=>_rkClamp(v*want/Math.max(1,L),0,255)),0.22); }
 // deepen: Rothko's pigment — chroma kept, value pulled toward a chosen key (0 dark .. 1 light)
 // a dark that keeps the music's hue: the chroma pushed up as the value goes down, so a deep field is plum, bottle green or indigo, never always brown
 function _rkDark(rgb,key,isBW){ if(isBW) return _rkTone(rgb,key,isBW); const g=(rgb[0]+rgb[1]+rgb[2])/3; const c=rgb.map(v=>_rkClamp(g+(v-g)*1.35,0,255)); const want=40+key*180; const have=(c[0]*0.299+c[1]*0.587+c[2]*0.114)||1; const k=want/have; return c.map(v=>_rkClamp(v*k,0,255)); }
@@ -26393,9 +26398,12 @@ const _KU_MK={0:'light',2:'net',3:'eye',4:'sphere',8:'drop'};   // the rest: her
 const _KU_RUN={0:{lay:3,inv:true,g:[6,5,10]}, 2:{lay:1,inv:true,g:[12,12,16],sc:0.8}, 3:{lay:0,wob:0.2,g:[236,233,226]}, 4:{lay:3,inv:true,g:[18,14,30]}, 5:{lay:2,g:[204,36,44]}, 6:{g:[236,196,34]}, 7:{g:[226,64,92]}, 8:{lay:0,wob:2.4,g:[238,232,220]}, 9:{g:[214,52,40]}};
 function _fs9KuC(ctx,CW,CH,chords,lim,gc,ss,mode,a,b,noGround){ const mk=_KU_MK[a]||'dot', run=Object.assign({inv:false},_KU_RUN[b]||{}); if(mk==='light' && !run.inv){ run.inv=true; run.g=[6,5,10]; }   // a light glows only on the dark
   const q0=_S9_Q; _S9_Q={kc:Object.assign({m:mk},run)}; try{ _fu6Own(ctx,'kusama',CW,CH,chords,lim,gc,ss,mode,1,!!noGround); } finally { _S9_Q=q0; } return true; }
+// Rothko with himself: the stack of the first variant in the colour of the second (_RK9_KEY); with the listening one (0) the second variant paints in the piece's own key
+function _fs9RotK(ctx,CW,CH,chords,lim,gc,ss,mode,a,b,noGround){ if(a===0 && b!==0){ const t=a; a=b; b=t; } const K=_RK9_KEY[b]; const q0=_S9_Q; _S9_Q=K ? {rkc:K} : null;
+  try{ _fu6Own(ctx,'rothko',CW,CH,chords,lim,gc,ss,mode,a,!!noGround); } finally { _S9_Q=q0; } return true; }
 function _fs9Self(ctx, CW, CH, chords, lim, gc, ss, mode, F, noGround){
   const k=F.keys[0];
-  if(k==='rothko' || k==='kusama' || k==='bauhaus'){ const a=((F.phs[0]|0)%10+10)%10, b=(((F.phs[1]===undefined ? a : F.phs[1])|0)%10+10)%10; if(a===b){ _fu6Own(ctx,k,CW,CH,chords,lim,gc,ss,mode,a,!!noGround); return true; } return k==='rothko' ? _fs9Rot(ctx,CW,CH,chords,lim,gc,ss,mode,a,b,noGround) : k==='kusama' ? (globalThis.__S9ALT==='obl' ? _fs9Obl(ctx,k,CW,CH,chords,lim,gc,ss,mode,a,b,noGround) : _fs9KuC(ctx,CW,CH,chords,lim,gc,ss,mode,a,b,noGround)) : _fs9Lay(ctx,k,CW,CH,chords,lim,gc,ss,mode,a,b,noGround); }
+  if(k==='rothko' || k==='kusama' || k==='bauhaus'){ const a=((F.phs[0]|0)%10+10)%10, b=(((F.phs[1]===undefined ? a : F.phs[1])|0)%10+10)%10; if(a===b){ _fu6Own(ctx,k,CW,CH,chords,lim,gc,ss,mode,a,!!noGround); return true; } return k==='rothko' ? (globalThis.__S9ALT==='rotf' ? _fs9Rot(ctx,CW,CH,chords,lim,gc,ss,mode,a,b,noGround) : _fs9RotK(ctx,CW,CH,chords,lim,gc,ss,mode,a,b,noGround)) : k==='kusama' ? (globalThis.__S9ALT==='obl' ? _fs9Obl(ctx,k,CW,CH,chords,lim,gc,ss,mode,a,b,noGround) : _fs9KuC(ctx,CW,CH,chords,lim,gc,ss,mode,a,b,noGround)) : _fs9Lay(ctx,k,CW,CH,chords,lim,gc,ss,mode,a,b,noGround); }
   if(_S9_PRE[k] || k==='kandinsky'){ const a=((F.phs[0]|0)%10+10)%10, b=(((F.phs[1]===undefined ? a : F.phs[1])|0)%10+10)%10; if(a===b){ _fu6Own(ctx,k,CW,CH,chords,lim,gc,ss,mode,a,!!noGround); return true; } if(k==='kandinsky' && (a===1 || b===1)) return false;   /* the Cosmic scatter is a transcription of the notes, the owner keeps it out of the fusions with himself: the earlier scene paints */ return k==='kandinsky' ? _fs9Kan(ctx,CW,CH,chords,lim,gc,ss,mode,a,b,noGround) : _fs9Told(ctx,k,CW,CH,chords,lim,gc,ss,mode,a,b,noGround); }
   if(k==='mondrian' || k==='matisse'){ const a=((F.phs[0]|0)%10+10)%10, b=(((F.phs[1]===undefined ? a : F.phs[1])|0)%10+10)%10; if(a===b){ _fu6Own(ctx,k,CW,CH,chords,lim,gc,ss,mode,a,!!noGround); return true; } return (k==='mondrian' ? _fs9Mond : _fs9Mat)(ctx,CW,CH,chords,lim,gc,ss,mode,a,b,noGround); }
   const T=_S9_SF[k]; if(!T) return false;
