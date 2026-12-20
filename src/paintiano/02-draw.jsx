@@ -7016,14 +7016,31 @@ function _fr9List(v,CW,CH,chords,gc,ss,mode){ const cn=chords.length, D=Math.min
   _FR9_CAP=out; try{ if(F) F(_S9_NUL,CW,CH,chords,cn,gc,ss,mode); else _frnNew(_S9_NUL,CW,CH,chords,cn,gc,ss,mode,v===8?2:3); }catch(_){ } _FR9_CAP=null;
   out.forEach((c,k)=>{ c.id=k; }); return out; }
 function _fs9Fr(ctx,CW,CH,chords,lim,gc,ss,mode,a,b,noGround){
+  // (his "1", 20 Dec 15:42: the first try was only the second variant's picture in the first one's paint) — now the FIRST variant is his picture of this piece, stain by stain,
+  // and the second variant's law re-orders it: its colonies, its packed field, its few great balls, its open middle, its heap, its hanging row, its bands, its mandala, its
+  // thrown splashes, its cascade. Neither of his pictures has that build; every stain stays his stain.
   if(!lim || !chords || !chords.length) return true;
   const isBW=mode==='bw'; if(!noGround) _frGround(ctx,CW,CH,isBW);
-  const M=_fr9List(a,CW,CH,chords,gc,ss,mode), L=_fr9List(b,CW,CH,chords,gc,ss,mode); if(!M.length || !L.length){ _fu6Own(ctx,'bloom',CW,CH,chords,lim,gc,ss,mode,b,!!noGround); return true; }
-  const byT=M.slice().sort((p,q)=>p.t-q.t), byR=M.slice().sort((p,q)=>p.r-q.r), lR=L.slice().sort((p,q)=>p.r-q.r), med=(A)=>A[A.length>>1].r, k=Math.pow(med(byR)/Math.max(1e-6,med(lR)),0.4);
-  const rk=new Map(); lR.forEach((c,i)=>rk.set(c,i/Math.max(1,lR.length-1)));
-  const list=L.map((c,i)=>{ const m=byR[Math.min(byR.length-1,Math.round(rk.get(c)*(byR.length-1)))], ct=byT[Math.min(byT.length-1,Math.max(0,Math.round(c.t*(byT.length-1))))];
-    return {id:i,t:c.t,x:c.x,y:c.y,r:c.r*_frClamp(k,0.7,1.45),sx:c.sx||1,sy:c.sy||1,col:ct.col,alpha:m.alpha,drip:b===5 ? Math.max(0.8,m.drip||0) : (m.drip||0),dripLen:b===5 ? Math.max(2.6,m.dripLen||0) : (m.dripLen||0),spat:m.spat||0,spatN:m.spatN,spatR:m.spatR,flick:m.flick,edge:m.edge===undefined ? 0.8 : m.edge,bleed:m.bleed||0}; });
-  _frBuild(ctx,CW,CH,chords,lim,gc,ss,mode,()=>list,_frDrawCellN);
+  const M=_fr9List(a,CW,CH,chords,gc,ss,mode); if(!M.length){ _fu6Own(ctx,'bloom',CW,CH,chords,lim,gc,ss,mode,b,!!noGround); return true; }
+  const D=Math.min(CW,CH), R=_frR(91300+a*10+b,ss), cl=_frClamp, cx=CW/2, cy=CH*0.48, n=M.length, cn=chords.length, mix=(p,q,k)=>p+(q-p)*k;
+  const mel=[], ld=[]; for(let k=0;k<8;k++){ let s=0,c=0,v=0; for(let i=Math.floor(k*cn/8);i<Math.floor((k+1)*cn/8);i++){ const ns=(chords[i]&&(chords[i].n||chords[i].notes))||[]; for(const x of ns){ s+=(x.m!==undefined?x.m:60); v+=(x.v!==undefined?x.v:80); c++; } } mel.push(c?s/c:60); ld.push(c?v/c:0); }
+  const lo=Math.min(...mel), hi=Math.max(...mel), mh=mel.map(v=>(v-lo)/Math.max(1,hi-lo)); let pk=0; ld.forEach((v,k)=>{ if(v>ld[pk]) pk=k; });
+  let L=M.map(c=>Object.assign({},c));
+  if(b===0){ L.forEach(c=>{ const k=Math.min(7,Math.floor(c.t*8)), px=CW*(0.12+0.76*(k+0.5)/8), py=CH*(0.82-0.64*mh[k]); c.x=mix(c.x,px+(R()-0.5)*D*0.22,0.68); c.y=mix(c.y,py+(R()-0.5)*D*0.18,0.68); c.r*=0.9; }); }   // colonies along the melody's line
+  else if(b===1){ const hx=CW*(0.25+0.5*(pk+0.5)/8), hy=CH*0.47, GA=Math.PI*2*(1-1/((1+Math.sqrt(5))/2)), st=Math.max(1,Math.ceil(n/70)); L.sort((p,q)=>p.t-q.t); L=L.filter((_,k)=>k%st===0); const c0=Math.sqrt(CW*CH*0.62/Math.PI/Math.max(1,L.length));   // pressed into one tissue that grows out from the loudest place, each stain as large as its place (the Field)
+    L.forEach((c,k)=>{ const rr=c0*Math.sqrt(k+0.5), an=k*GA; c.x=hx+Math.cos(an)*rr*0.95; c.y=hy+Math.sin(an)*rr*1.25; c.r=c0*1.05; c.sx=1; c.sy=1; c.drip=(c.drip||0)*0.3; c.spat=(c.spat||0)*0.3; c.edge=1; c.alpha=Math.min(0.9,(c.alpha||0.5)+0.15); }); }
+  else if(b===2){ const G=Math.max(Math.min(7,Math.ceil(n/3)),Math.min(13,Math.round(n/10))), out=[]; for(let g=0;g<G;g++){ const sub=L.filter(c=>Math.min(G-1,Math.floor(c.t*G))===g); if(!sub.length) continue; let x=0,y=0,A=0; for(const c of sub){ x+=c.x; y+=c.y; A+=c.r*c.r; } x/=sub.length; y/=sub.length;   // a few great balls, each gathered from one stretch of his stains, the rest flung around it
+      out.push(Object.assign({},sub[0],{x,y,r:Math.min(D*0.2,Math.sqrt(A)*0.75),sx:1.05,sy:0.95,alpha:Math.min(0.8,(sub[0].alpha||0.5)+0.12),spat:1,spatN:2,spatR:1.8,drip:Math.max(0.35,sub[0].drip||0)})); for(const c of sub) if(R()<0.3){ const an=R()*6.28, d=Math.sqrt(A)*(0.9+R()*0.8); out.push(Object.assign({},c,{x:x+Math.cos(an)*d,y:y+Math.sin(an)*d,r:c.r*0.28,drip:0})); } } L=out; }
+  else if(b===3){ const Dm=Math.hypot(cx,cy); L.forEach(c=>{ let dx=c.x-cx, dy=c.y-cy; const d=Math.hypot(dx,dy)||1; dx/=d; dy/=d; const e=Math.min((dx>0 ? (CW-cx) : cx)/Math.max(1e-6,Math.abs(dx)), (dy>0 ? (CH-cy) : cy)/Math.max(1e-6,Math.abs(dy))), to=e*(0.8+0.22*R()); c.x=cx+dx*Math.max(d,to); c.y=cy+dy*Math.max(d,to); }); }   // pushed out to the edges: the middle is the open white
+  else if(b===4){ const hx=CW*(0.25+0.5*(pk+0.5)/8), hy=CH*0.46; L.forEach(c=>{ c.x=hx+(c.x-hx)*0.42; c.y=hy+(c.y-hy)*0.42; c.r*=1.1; }); }   // drawn together into one heap where the piece is loudest
+  else if(b===5){ const rows=2+(n>90?1:0); L.forEach(c=>{ const rr=Math.min(rows-1,Math.floor(c.t*rows)); c.y=CH*(0.05+0.2*rr)+(R()-0.5)*D*0.05; c.r*=0.85; c.drip=Math.max(0.85,c.drip||0); c.dripLen=Math.max(2.8,c.dripLen||0); }); }   // lifted into rows at the top, the paint running down
+  else if(b===6){ const nv=3, nh=4, X=[...Array(nv)].map((_,i)=>CW*((i+0.5)/nv)), Y=[...Array(nh)].map((_,j)=>CH*((j+0.5)/nh)); L.forEach(c=>{ let bx=X[0], by=Y[0]; for(const x of X) if(Math.abs(x-c.x)<Math.abs(bx-c.x)) bx=x; for(const y of Y) if(Math.abs(y-c.y)<Math.abs(by-c.y)) by=y;   // snapped onto the bands of a matrix, drawn out along them
+      if(Math.abs(bx-c.x)/CW<Math.abs(by-c.y)/CH){ c.x=bx+(R()-0.5)*D*0.02; c.sx=0.7; c.sy=1.6; } else { c.y=by+(R()-0.5)*D*0.02; c.sx=1.6; c.sy=0.7; } c.r*=0.8; }); }
+  else if(b===7){ const out=[]; L.forEach((c,i)=>{ if(i%3) return; const dx=c.x-cx, dy=c.y-cy, d=Math.min(Math.hypot(dx,dy),D*0.5), an=Math.atan2(dy,dx); for(let k=0;k<6;k++){ const a2=(k%2 ? -an : an)+Math.floor(k/2)*Math.PI*2/3; out.push(Object.assign({},c,{x:cx+Math.cos(a2)*d*0.85,y:cy+Math.sin(a2)*d*0.85,r:c.r*0.8})); } }); L=out; }   // turned into a mandala: his stains repeated three times round and mirrored
+  else if(b===8){ const out=[]; const ink=isBW ? [40,40,44] : [52,40,44]; L.forEach(c=>{ for(let k=0;k<3;k++){ const an=R()*6.28, d=c.r*(0.6+R()*2.2); out.push(Object.assign({},c,{x:c.x+Math.cos(an)*d,y:c.y+Math.sin(an)*d,r:c.r*(0.25+R()*0.25),spat:0.9,spatN:1.2,spatR:1.5,drip:0.12,col:R()<0.08 ? ink : c.col})); } }); L=out; }   // thrown: every stain broken into splashes flung across the sheet, a few dark flecks
+  else { const left=((ss>>>3)&1)===0; L.forEach(c=>{ const t=c.t, tx=CW*(0.08+0.78*Math.pow(t,1.3)), ty=CH*(0.04+0.88*t); c.x=mix(c.x,left ? tx : CW-tx,0.72); c.y=mix(c.y,ty,0.72); c.r*=cl(1.25-0.6*t,0.6,1.3); c.drip=Math.max(0.45,c.drip||0); }); }   // a cascade down one side: great above, smaller as they fall
+  L.forEach((c,i)=>{ c.id=i; });
+  _frBuild(ctx,CW,CH,chords,lim,gc,ss,mode,()=>L,_frDrawCellN);
   return true; }
 function drawBloomOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex){
   if(_oneGo('bloom')) return _onePaint('bloom',ctx,CW,CH,chords,lim,gc,sessionSeed,mode,phaseIndex);   // on his own: the one painter (see ONE PAINTER)
