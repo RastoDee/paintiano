@@ -26738,10 +26738,10 @@ function _fg9Pod(pod, A, CW, CH, D, R, items, under, size, v7, pk){
     return true; };
   /* K16 Picasso: the picture is one plane broken into facets, nothing lies on it. Straight cuts pass through the canvas; a cut reaches only as far as its moment of the piece is loud, so contours break off and planes build one another. Each facet is shaded from its tone toward the ground along its cut (passage). The partner sets the way of breaking: Hokusai turns the cuts round the loudest place, Lichtenstein keeps two hard directions and flat planes, Matisse few wide cuts and flat colour. */
   const pf=(o)=>{ const V=evPrep(); items.length=0; if(/b$/.test(String(pod))){ o.dark=!o.dark; o.ph+=1.3; }   /* the variant's second form: the same breaking read on the other ground, the cuts elsewhere */
-    under.push((ctx,P)=>{ const pq=(typeof globalThis!=='undefined' && globalThis.__PF_PK!=null) ? globalThis.__PF_PK : pk, flat=pq==='matisse' || pq==='lichtenstein', n=Math.max(3,Math.round(o.n*(pq==='matisse' ? 0.55 : 1)));
+    under.push((ctx,P)=>{ const pq=(typeof globalThis!=='undefined' && globalThis.__PF_PK!=null) ? globalThis.__PF_PK : pk, flat=false, n=Math.max(3,Math.round(o.n*(pq==='matisse' ? 0.75 : 1)));   /* K16b: every partner keeps the passage (the shaded planes are what makes the space); flat planes read as plain geometry */
       let polys=[{p:[[0,0],[CW,0],[CW,CH],[0,CH]],g:0.6,d:0}];
       for(let k=0;k<n;k++){ const t=(k+0.5)/n, e=V.E(t), sp=D*(o.sp||0.34)*Math.sqrt((k+0.5)/n), ax=o.fan ? V.ex+(k-n/2)*D*0.012 : V.ex*0.6+cx*0.4+Math.cos(k*2.39996+o.ph)*sp, ay=o.fan ? V.ey : o.rows ? CH*(0.08+0.84*t) : V.ey*0.6+cy*0.4+Math.sin(k*2.39996+o.ph)*sp*1.3;
-        let a=o.ang(k,t,e); if(pq==='hokusai') a=Math.atan2(ay-V.ey,ax-V.ex)+1.5708+0.35*Math.sin(k); else if(pq==='lichtenstein') a=(k&1 ? 0.785 : -0.785)+(o.tilt||0); else if(pq==='matisse') a=a*0.6+0.3;
+        let a=o.ang(k,t,e); if(pq==='hokusai') a=Math.atan2(ay-V.ey,ax-V.ex)+1.5708+0.35*Math.sin(k); else if(pq==='lichtenstein') a=(k&1 ? 0.785 : -0.785)+(o.tilt||0)+(k%3-1)*0.16*e; else if(pq==='matisse') a=a*0.6+0.3;
         const nx=-Math.sin(a), ny=Math.cos(a), reach=D*(o.reach||0.5)*(0.45+0.9*e)*(pq==='matisse' ? 1.6 : 1), out=[];
         polys.forEach(q=>{ const c=q.p.reduce((m,v)=>[m[0]+v[0]/q.p.length,m[1]+v[1]/q.p.length],[0,0]); if(Math.hypot(c[0]-ax,c[1]-ay)>reach){ out.push(q); return; }
           const A_=[], B_=[], L=q.p.length; for(let i=0;i<L;i++){ const u=q.p[i], v=q.p[(i+1)%L], du=(u[0]-ax)*nx+(u[1]-ay)*ny, dv=(v[0]-ax)*nx+(v[1]-ay)*ny; (du>=0 ? A_ : B_).push(u); if((du>=0)!==(dv>=0)){ const f=du/(du-dv), w=[u[0]+(v[0]-u[0])*f,u[1]+(v[1]-u[1])*f]; A_.push(w); B_.push(w); } }
@@ -26753,7 +26753,7 @@ function _fg9Pod(pod, A, CW, CH, D, R, items, under, size, v7, pk){
         let rr=0; q.p.forEach(v=>{ rr=Math.max(rr,Math.hypot(v[0]-c[0],v[1]-c[1])); }); const gx=Math.cos(q.g+1.5708), gy=Math.sin(q.g+1.5708);
         if(flat) ctx.fillStyle=_fgCss(tone,0.98); else { const gr=ctx.createLinearGradient(c[0]-gx*rr,c[1]-gy*rr,c[0]+gx*rr,c[1]+gy*rr); gr.addColorStop(0,_fgCss(tone,0.98)); gr.addColorStop(1,_fgCss(_fgMix(tone,j&1 ? gnd : _fgMix(gnd,P.ink,0.25),0.8),0.98)); ctx.fillStyle=gr; }
         ctx.beginPath(); q.p.forEach((v,i)=>i ? ctx.lineTo(v[0],v[1]) : ctx.moveTo(v[0],v[1])); ctx.closePath(); ctx.fill();
-        ctx.strokeStyle=_fgCss(o.dark ? P.light : P.ink,pq==='lichtenstein' ? 0.95 : 0.25+0.6*near); ctx.lineWidth=D*(o.lw||0.004)*(pq==='lichtenstein' ? 1.8 : 0.5+near); ctx.lineJoin='round'; ctx.stroke(); }); });
+        ctx.strokeStyle=_fgCss(o.dark ? P.light : P.ink,pq==='lichtenstein' ? 0.95 : 0.25+0.6*near); ctx.lineWidth=D*Math.min(o.lw||0.004,0.005)*(pq==='lichtenstein' ? 1.5 : 0.5+near); ctx.lineJoin='round'; ctx.stroke(); }); });
     return true; };
   switch(pod){
     // Rothko — f2: No. 14, a tall field over a low one · f1: one field, the canvas round it · fw: White Center, a thin light band between two fields ·
