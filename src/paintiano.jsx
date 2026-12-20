@@ -7296,7 +7296,7 @@ function _pcListen(ctx,CW,CH,chords,lim,gc,ss,mode){
   // ── the things: on the table (room, night, arena) or the sand (beach); none on the bare ground
   const things=[]; if(leaps>0.45) things.push('guitar'); if(regular>0.6) things.push('bottle'); if(dens>0.35 && pace>0.55) things.push('newspaper'); if(major) things.push('fruit'); if(loud<0.55) things.push('glass'); if(pace<0.45) things.push('pipe'); if(O&&O.things){ things.length=0; things.push(...O.things); }
   const nTh = setting==='ground' ? 0 : Math.max(nFig?1:2, Math.min(3,4-nFig));
-  if(nTh){ for(const k of ['bottle','guitar','fruit','glass','newspaper','pipe']) if(things.length<nTh && !things.includes(k)) things.push(k);
+  if(nTh){ for(const k of ['bottle','guitar','fruit','glass','newspaper','pipe']) if(things.length<nTh && !things.includes(k) && !(O && k==='guitar')) things.push(k);
     let ty=floorY+CH*0.04, tb=CH*0.92; if(setting!=='beach'){ F(0.06,[[CW*0.02,tb],[CW*0.14,ty],[CW*0.9,ty-CH*0.02],[CW*1.0,tb]],_pcMix(flat(0.05,3),PAL.ground,0.2),{hatch:0.3,hang:0.15}); F(0.07,[[CW*0.14,ty],[CW*0.9,ty-CH*0.02],[CW*0.88,ty+CH*0.03],[CW*0.16,ty+CH*0.05]],_pcMix(flat(0.08,1),[255,255,255],0.25),{ink:0.8,hatch:0}); } else ty=CH*0.86;
     const G=_kd2Phrases(A,nTh); const rr=_pcR(97970,ss); rr(); const side = nFig ? (reg>0.5?0:1) : 0.5;   // the things keep away from the figures' side
     things.slice(0,nTh).forEach((kind,i)=>{ const q=G[i]||G[G.length-1]; const sc=(setting==='beach'?0.6:0.75)+0.5*q.vmax; const x=CW*(nFig ? (side?0.62:0.1)+0.3*(i+0.5)/nTh : 0.16+0.68*(i+0.5)/nTh), base=ty+CH*0.02+CH*0.03*(i%2); _pcThing(kind,{list,F,flat,PAL,D,x,base,sc,t0:q.t0,t1:Math.min(1,q.t0+0.12),q,rr,poly,isBW,id:()=>id++}); }); }
@@ -16661,7 +16661,8 @@ function _wvScene(ctx,S,W,H,Dm,rnd,ss,X,Q){
   const boats=(P,nmax,l0)=>{ G(nmax).forEach((g,i)=>{ if(r<g.t0+0.04) return; const x=W*(0.08+0.84*g.t); const y=seaAt(P,x); if(y<hz-H*0.1) return; boat(x,y,W*(l0+0.07*g.vmax),0.05*(i%2?-1:1),Math.max(2,Math.min(6,Math.round(g.n/8)))); }); };
   // ── the setting: the ground of the print; it says where its water is (for the boats and the carp) and where its shore is
   let hz=H*0.5, P=null, waterTop=null, waterBot=H, shoreY=null, fujiBase=null;
-  if(setting==='gorge'){ // Kirifuri: a column of water per voice, the white threads the notes, the rock either side, the pool below
+  if(setting==='gorge' && _S9_Q && _S9_Q.fall){ _S9_Q.fall(); }   // with himself: the waterfall as it is painted today (the water parting like roots), not the retired column
+  else if(setting==='gorge'){ // Kirifuri: a column of water per voice, the white threads the notes, the rock either side, the pool below
     skyBand(0,H*0.3,skyCol[0],skyCol[1]); const nc=Math.max(2,Math.min(5,Math.round(X.poly))); const x0=W*0.26, x1=W*0.74; const top=H*0.08, pool=H*0.78;
     ctx.fillStyle=css(mix(D,sumi,0.5)); _wvPath(ctx,[[-W*0.02,H*1.02],[-W*0.02,H*0.2],[W*0.12,H*0.14],[W*0.24,H*0.1],[x0+W*0.02,top],[x0-W*0.02,H*0.5],[x0+W*0.02,pool],[W*0.1,H*0.86]],true); ctx.fill();
     ctx.fillStyle=css(mix(D,sumi,0.4)); _wvPath(ctx,[[W*1.02,H*1.02],[W*1.02,H*0.16],[W*0.9,H*0.12],[x1-W*0.02,top],[x1+W*0.02,H*0.5],[x1-W*0.02,pool],[W*0.9,H*0.88]],true); ctx.fill();
@@ -28713,7 +28714,7 @@ const _fs9Lum=(ctx)=>{ try{ const c=ctx.canvas, w=c.width, h=c.height; let t=0, 
 // kind = the painter's own picture kinds; v = variant -> kind; sp = how much the space of a kind carries by itself, fg = how much its figures do
 const _S9_SF={
   klee:{fn:(...a)=>_klNew(...a), v:[null,null,6,5,null,0,4,2,3,1], sp:[3,3,1,2,1,1,3], fg:[0,2,3,2,3,3,1], song:(e)=>e>0.6 ? 2 : (e<0.4 ? 1 : 3)},
-  miro:{fn:(...a)=>_mrnNew(...a), v:[null,null,null,0,4,null,1,2,3,5], sp:[3,1,1,3,1,1], fg:[2,3,3,3,3,3], song:(e)=>e>0.6 ? 5 : (e<0.4 ? 0 : 2)}
+  miro:{fn:(...a)=>_mrnNew(...a), v:[null,null,null,0,4,null,1,2,3,5], sp:[0,1,1,3,1,1], fg:[2,3,3,3,3,3], song:(e)=>e>0.6 ? 5 : (e<0.4 ? 0 : 2)}
 };
 // MONDRIAN WITH HIMSELF: one field, cut by the song (an upright where a section ends, a level at each height the melody keeps to). Then two of his ways meet in it as they did in
 // his own work (the grid of 1921 and the beats of Broadway are one picture): the LINES are drawn the way the first variant draws lines, the PLANES are filled the way the second
@@ -28847,13 +28848,13 @@ let _S9_Q=null, _S9_KD=null;   // orders for a painter's composing picture / the
 const _S9_PRE={
   picasso:[{f:{},w:{}},
     {f:{pose:'standing',nFig:1,attr:['bird'],head:'profile',hat:false,things:['glass','fruit']}, w:{period:'guernica',setting:'night'}},
-    {f:{pose:'seated',nFig:1,attr:['guitar'],head:'profile',hat:false,things:['pipe','glass']}, w:{period:'blue',setting:'night'}},
+    {f:{hat:false,things:['pipe','glass']}, w:{period:'blue',setting:'room'}},
     {f:{pose:'standing',nFig:1,attr:['mirror'],head:'front',hat:true,things:['fruit','glass']}, w:{period:'rose',setting:'ground'}},
     {f:{pose:'seated',nFig:1,attr:['clarinet'],head:'double',hat:false,things:['bottle','pipe','newspaper']}, w:{period:'analytic',setting:'room'}},
     {f:{nFig:0,things:['bottle','glass','newspaper']}, w:{period:'synthetic',setting:'room'}},
-    {f:{pose:'seated',nFig:3,attr:['clarinet','guitar','book'],head:'front',hat:true,things:['bottle']}, w:{period:'synthetic',setting:'room'}},
+    {f:{hat:false,nFig:1,attr:['book'],things:['bottle','fruit']}, w:{period:'synthetic',setting:'room'}},
     {f:{nFig:0,things:['guitar','fruit','bottle']}, w:{period:'synthetic',setting:'beach'}},
-    {f:{nFig:0,things:['guitar','newspaper','glass']}, w:{period:'analytic',setting:'room'}},
+    {f:{nFig:0,things:['newspaper','glass','pipe']}, w:{period:'analytic',setting:'room'}},
     {f:{pose:'seated',nFig:2,attr:['glass','book'],head:'profile',hat:false,things:['pipe','bottle']}, w:{period:'rose',setting:'room'}}],
   hokusai:[{f:{},w:{}},
     {f:{el:{fuji:1,boats:1}}, w:{setting:'sea',sky:'day',water:'wave'}},
@@ -28883,6 +28884,7 @@ function _fs9Told(ctx,k,CW,CH,chords,lim,gc,ss,mode,a,b,noGround){
   if(k==='monet'){ Q.el=Object.assign({}, B.f.el||{}, A.f.el||{}); if(!A.f.ground && B.f.ground){ Q.ground=B.f.ground; } }   // Monet: the second also brings what stands in its own picture (the bridge, the poplars, the facade), where the ground can carry it
   if(k==='hokusai' && A.f.el && B.f.el && Object.keys(A.f.el).length<2){ Q.el=Object.assign({}, A.f.el); for(const e of Object.keys(B.f.el)){ if(Object.keys(Q.el).length<3) Q.el[e]=1; } }
   if(k==='picasso' && Q.setting==='ground' && Q.nFig===0) Q.setting='room';
+  if(k==='hokusai') Q.fall=()=>_wvnNew(5,ctx,CW,CH,chords,lim,gc,ss,mode);
   const q0=_S9_Q; _S9_Q=Q;
   try{ if(k==='picasso'){ const sS=_artistSeed, sE=_curE, sN=_noBg; ctx.save(); try{ _setArtistSeed(ss); _setCurE(0.5); _noBg=!!noGround; _resetCtxState(ctx); _pcListen(ctx,CW,CH,chords,lim|0,gc,ss,mode); } finally { _setArtistSeed(sS); _setCurE(sE); _noBg=sN; ctx.restore(); _resetCtxState(ctx); } }
     else _fu6Own(ctx,k,CW,CH,chords,lim,gc,ss,mode,0,!!noGround); } finally { _S9_Q=q0; }
