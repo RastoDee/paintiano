@@ -434,9 +434,14 @@ Changed only where a gene was weak (audit of 55 pairs):
   variants. (2) Only TODAY's solo pictures may be used (the variant list in each `draw…Overlay` comment): no retired picture, no old
   look of a variant. (3) A copy of a protected work (`mix:1`) never shows its motif readably, only a thing or a colour of it.
   Same variant twice, or a pair a build does not cover, paints as before. Monet's approved pictures were renewed (his inner Syntheses).
-- **In the code, not in the app (workshop only, `__S9ALT` 'nite'):** the night shot of 19 Dec for fusions with OTHER painters — Pollock's
-  poured marks from his solo code (`v9skein`, `v9drop`), the guest scenes on Pollock's cells (`gP`: his loops filled with the guest's
-  principle), the guest print on the leader's own picture (`_fs9Guest`, `_S9_GST`) — and the self scenes `sfPol`, `sfSte`, `sfFam`.
-  None of it has his yes: fusions with other painters paint exactly as in step 18 (checked pixel for pixel). His rule for it: in a
+- **Pollock leading a Synthesis with other painters (his yes, 20 Dec 2026):** his marks are poured and dropped with the bodies of his
+  solo code (`v9skein`, `v9drop` in `_fu0Mark`; no stamped discs, no beaded line), and with Lichtenstein, Hokusai or Matisse the guest
+  is in the picture through Pollock's own line (scene `gP` on the cells, five builds by variant, places from the piece): loops filled
+  with Lichtenstein's dots, with Matisse's flat pigment (no black contour, the plane a little off the line — it read as leaded
+  glass), waves of the pour over Hokusai's flat blues. Variants 0 (Listens), 4 and 6 keep their cells; Pollock as a guest, with
+  himself, and the landing pairs paint as before. `__S9ALT` 'k18' = the state before.
+- **In the code, not in the app (workshop only, `__S9ALT` 'nite'):** the guest print on the leader's own picture for other leaders
+  (`_fs9Guest`, `_S9_GST`) and the self scenes `sfPol`, `sfSte`, `sfFam`. None of it has his yes: those fusions paint exactly as in
+  step 18 (checked pixel for pixel). His rule for it: in a
   Synthesis a guest is never a pasted shape or layer (that is a Collage) and never only a colour; a mark is taken from the painter's
   solo code, not drawn anew simplified.
