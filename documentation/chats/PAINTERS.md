@@ -434,7 +434,10 @@ Changed only where a gene was weak (audit of 55 pairs):
   Kusama NEW since his "1": one picture of her Dot chains (`_fs9KuC`, `kusamaPhaseChains` told through `_S9_Q.kc`): variant A gives the mark
   (`_KU_MK`: the room's light, the net's loop, an eye, a dotted sphere, a tentacle tip, else her dot; `_kuMark`), variant B how the chains
   run and their ground (`_KU_RUN`); the chains swell where the piece is loudest. Pumpkin, Flowers, Tulips give only a ground colour.
-  OLD (`_S9_OFF`, their builds stay in the code and are not entered) = Matisse, Rothko, Bauhaus. Not done yet: RafFel,
+  Rothko NEW since his "1": one picture, the stack of variant A (how many fields, their sizes, which is lighter) in the colour and key of
+  variant B (`_fs9RotK`, `_RK9_KEY` through a hook in `_rkCss`; with the listening one the other variant paints in the Chapel's dark).
+  A high-key stack (3, 4, 7) is read around its own middle light. Blue against yellow goes olive where veils overlap: No. 10 gives blue and pale.
+  OLD (`_S9_OFF`, their builds stay in the code and are not entered) = Matisse, Bauhaus. Not done yet: RafFel,
   Francis, Vasarely, Riley, af Klint, Haring, Mitchell, Lichtenstein, Delaunay, Thomas, and Pollock and Stella (their scenes `sfPol` /
   `sfSte` exist, see below). His rules: (1) a figure of one variant set into the world of the other is a COLLAGE, also for the same
   painter ("you paste something on something") — never again; the way that works is one composing picture taking orders from both
