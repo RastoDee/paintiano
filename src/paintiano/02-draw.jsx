@@ -24916,7 +24916,7 @@ function _S9L(L, u, v, t, R, asp){
   for(const [pn,m] of [['lichtenstein','L'],['hokusai','H'],['matisse','M']]) for(const v of [1,2,3,5,7,8,9]){ const k='pollock.'+v+'.'+pn, a=(v*5)%6, c=_FS9_CELL[k]||{}; _FS9_CELL[k]=Object.assign({}, c, {scn:['gP',{m, k:[0,1,3,4,0,2,4,3,2,1][v], cs:v, rd:[a,(a+1+(v%4))%6]}], alt:Object.assign({}, c.alt, {k18:c})}); }   // his yes of 20 Dec; __S9ALT 'k18' = the cell as it was
 }
 const _FS9_SCALE4={ lichtenstein:{sj:7,sjf:2.4}, matisse:{sc:1.35}, picasso:{sj:6,sjf:1.8} };
-const _fs9Cell=(F)=>{ if((F.rv|0)<9 || !F.keys || F.keys.length<2) return null; if(globalThis.__S9ALT==='nite' && (_S9_SELF[F.keys[0]] || _S9_SELFFAM[F.keys[0]]) && F.keys.every(k=>k===F.keys[0])) return F._self9||(F._self9={scn:[_S9_SELF[F.keys[0]] || 'sfFam',{phs:F.phs, fam:F.keys[0]}], dens:0.0005, pz:1, nog:1});   // a painter with himself
+const _fs9Cell=(F)=>{ if((F.rv|0)<9 || !F.keys || F.keys.length<2) return null; if((globalThis.__S9ALT==='nite' || (F.keys[0]==='pollock' && globalThis.__S9ALT!=='k18')) && (_S9_SELF[F.keys[0]] || _S9_SELFFAM[F.keys[0]]) && F.keys.every(k=>k===F.keys[0]))   /* Pollock with himself is on since his "1" (20 Dec 13:29); the others stay in the workshop */ return F._self9||(F._self9={scn:[_S9_SELF[F.keys[0]] || 'sfFam',{phs:F.phs, fam:F.keys[0]}], dens:0.0005, pz:1, nog:1});   // a painter with himself
 const c=_FS9_CELL[F.keys[0]+'.'+(F.phs[0]|0)+'.'+F.keys[1]]; if(c && c.alt && c.alt[globalThis.__S9ALT]) return c.alt[globalThis.__S9ALT];   // a pilot of step 18: proposal a / b, or k = its picture of step 17
 if(c && c.k10 && (globalThis.__S9ALT==='0' || (c.prot && globalThis.__S9ALT!=='e'))) return c.k10; return (c && c.law2 && globalThis.__S9ALT==='b') ? Object.assign({}, c, {law:c.law2}) : c; };
 const _FS9_GROUND={ 'arcs.3':'#6a6672' };   // Stella's Black Paintings variant read as a black square in a fusion: a charcoal ground, the stripes still lighter
@@ -26037,27 +26037,51 @@ const _S9_SCN={
       if(o.m==='L' && qi%3!==2){ g.clip('evenodd'); g.fillStyle=_s9css(gl>150 ? [252,250,244] : [244,240,230]); g.fillRect(0,0,W,H); const pt=S*(0.02+0.012*(qi%2)), r=pt*0.3; g.fillStyle=_s9css(PAL[ci]); for(let yy=l[1]-l[2]*1.7, row=0; yy<l[1]+l[2]*1.7; yy+=pt*0.87, row++) for(let xx=l[0]-l[2]*1.7+(row%2)*pt*0.5; xx<l[0]+l[2]*1.7; xx+=pt){ g.beginPath(); g.arc(xx,yy,r*(0.9+0.2*R()),0,6.2832); g.fill(); } }
       else { g.translate(S*0.016*(qi%2 ? -1 : 1), S*0.012); trace(Q); g.fillStyle=_s9css(PAL[ci]); g.fill('evenodd'); }   // Matisse: the plane does not sit in the line (no leaded glass)
       g.restore(); body(Q, o.m==='L' ? [18,16,18] : PAL[pick(PAL,s.col(qi+2),[ci])], k, 1); }); },
-  sfPol(g,W,H,s,p,R,G,o){ const S=Math.min(W,H), ph=o.phs||[1,2], has=(v)=>ph.indexOf(v)>=0, lum=G[0]*0.3+G[1]*0.59+G[2]*0.11, dark=lum<110, ink=dark ? [238,232,216] : [18,16,18], pale=dark ? [120,124,140] : [246,242,230];
-    const fx=(0.2+0.6*s.tc)*W, fy=(0.75-0.5*s.pc)*H, agit=0.35+0.9*_s9cl(s.em||0.5), blackOnly=has(8) && !has(5), cols=[_s9mix(s.col(0),[168,110,52],0.4), _s9mix(s.col(1),[40,72,128],0.4), _s9mix(s.col(2),[206,166,60],0.4), _s9mix(s.col(3),[150,40,34],0.45)];
-    const pour=(x,y,a,len,w,c,al,curl)=>{ g.strokeStyle=_s9css(c); g.fillStyle=_s9css(c); g.lineCap='round'; g.globalAlpha=al; let v=0.6, px=x, py=y; const st=S*0.011, n=Math.round(len/st);
-      for(let i=0;i<n;i++){ a+=(R()-0.5)*curl; if(R()<0.035) a+=(R()-0.5)*2.6; v=_s9cl(v+(R()-0.5)*0.45); const nx=px+Math.cos(a)*st*(0.5+v*1.2), ny=py+Math.sin(a)*st*(0.5+v*1.2); g.lineWidth=Math.max(0.6,w*(1.55-v*1.2)*(0.7+R()*0.5)); g.beginPath(); g.moveTo(px,py); g.lineTo(nx,ny); g.stroke();
+  // Pollock with himself (the owner's method after the review, 20 Dec 2026): ONE poured picture; the first variant gives the paint (what is poured, in which colours: the
+  // Autumn browns, Full Fathom Five's greens, Convergence's primaries, Shimmering Substance's thick dabs, the Galaxy's pale drops, the black pouring), the second how the
+  // pouring is organised over the floor (all over, the Autumn Rhythm's great loops, the dense middle, Convergence's crossing diagonals, the even dabs, the Galaxy's band,
+  // islands, the greyed strata). Blue Poles repeats a known work: it gives only its colours, never the poles. The song says where and how much: loud bars pour more.
+  sfPol(g,W,H,s,p,R,G,o){ const S=Math.min(W,H), ph=o.phs||[1,2]; let a=(ph[0]|0)%10, b=((ph[1]===undefined ? ph[0]+3 : ph[1])|0)%10; let mixC=null; if(a===4 && b!==4){ mixC=4; a=b; } else if(b===4 && a!==4){ mixC=4; b=a; } else if(a===4 && b===4){ mixC=4; a=0; b=0; }
+    const lum=G[0]*0.3+G[1]*0.59+G[2]*0.11, dark=lum<110, ink=dark ? [238,232,216] : [18,16,18], pale=dark ? [120,124,140] : [246,242,230];
+    const sc=(k)=>s.col(k);
+    const MAT={0:{c:[_s9mix(sc(0),[168,110,52],0.4),_s9mix(sc(1),[40,72,128],0.4),_s9mix(sc(2),[206,166,60],0.4),_s9mix(sc(3),[150,40,34],0.45)],k:'line'},
+      1:{c:[[176,176,170],[200,150,70],[236,232,218],[90,90,86]],k:'line'}, 2:{c:[[92,62,40],[232,226,210],[150,118,84],[40,34,30]],k:'line'},
+      3:{c:[[44,70,56],[226,222,206],[212,112,40],[70,90,80]],k:'line',d:1.3}, 4:{c:[[30,50,120],[232,142,40],[240,202,62],[240,236,220]],k:'line'},
+      5:{c:[[204,40,36],[238,192,30],[30,62,152],[242,238,228]],k:'line',w:1.3}, 6:{c:[[246,240,216],[236,200,80],[204,72,40],[250,248,240]],k:'dab'},
+      7:{c:[[206,210,216],[160,172,192],[244,244,240],[96,106,126]],k:'drop'}, 8:{c:[],k:'heavy'}, 9:{c:[[124,124,122],[156,156,154],[96,96,96],[204,62,50],[60,112,172],[232,192,52]],k:'line'}};
+    const M=Object.assign({},MAT[a]); if(mixC!=null) M.c=MAT[4].c; const cols=M.c.length ? M.c.map((c,i)=>_s9mix(c,sc(i),0.18)) : [];
+    const ORG=['all','all','loops','middle','all','cross','even','band','isles','strata'], OG=ORG[b];
+    const agit=(0.35+0.9*_s9cl(s.em||0.5))*(OG==='loops' ? 0.45 : OG==='cross' ? 0.35 : 1);
+    const pour=(x,y,a0,len,w,c,al,curl)=>{ let a=a0; g.strokeStyle=_s9css(c); g.fillStyle=_s9css(c); g.lineCap='round'; g.globalAlpha=al; let v=0.6, px=x, py=y; const st=S*0.011, n=Math.round(len/st);
+      for(let i=0;i<n;i++){ a+=(R()-0.5)*curl; if(OG!=='loops' && OG!=='cross' && R()<0.035) a+=(R()-0.5)*2.6; if(OG==='loops') a+=0.06*(i%2?1:1); v=_s9cl(v+(R()-0.5)*0.45); const nx=px+Math.cos(a)*st*(0.5+v*1.2), ny=py+Math.sin(a)*st*(0.5+v*1.2); g.lineWidth=Math.max(0.6,w*(1.55-v*1.2)*(0.7+R()*0.5)); g.beginPath(); g.moveTo(px,py); g.lineTo(nx,ny); g.stroke();
         if(v<0.22 && R()<0.3){ g.beginPath(); g.ellipse(nx,ny,w*(0.9+R()*0.9),w*(0.6+R()*0.6),R()*3,0,6.2832); g.fill(); }   // the paint pools where the hand rests
         if(v>0.8 && R()<0.35){ const d=a+(R()-0.5)*1.4, r=S*(0.015+0.06*R()); g.beginPath(); g.arc(nx+Math.cos(d)*r,ny+Math.sin(d)*r,Math.max(0.5,w*0.42*R()),0,6.2832); g.fill(); }   // and flies off where it is fast
         px=nx; py=ny; if(px<-S*0.08 || px>W+S*0.08 || py<-S*0.08 || py>H+S*0.08) a+=2.2; } };
     const bars=48, lim=Math.max(1,Math.round(bars*_s9cl(p*1.04))), mel=(j)=>H*(0.82-0.64*s.ct[j]);
+    // where a pour of bar j starts and which way it sets off (the second variant)
+    const isl=[...Array(bars).keys()].sort((x,y)=>s.ce[y]-s.ce[x]).slice(0,4).map((j,k)=>[W*(0.15+0.7*((j+0.5)/bars)), H*(0.2+0.6*((k*0.618+0.3)%1))]);
+    const place=(j,layer)=>{ const xb=W*(j+0.5)/bars;
+      if(OG==='loops'){ const col=Math.floor(j/8), cx=W*(col+0.5)/6; return [cx+(R()-0.5)*W*0.1, H*(0.2+0.6*R()), R()*6.2832, 1.5]; }
+      if(OG==='middle'){ const r=Math.pow(R(),1.6)*0.5, t=R()*6.2832; return [W/2+Math.cos(t)*r*W, H*0.5+Math.sin(t)*r*H*0.8, R()*6.2832, 1]; }
+      if(OG==='cross'){ const d=(j+layer)%2 ? 0.8 : -0.8+3.1416; return [xb+(R()-0.5)*W*0.2, H*(0.15+0.7*R()), d+(R()-0.5)*0.25, 1.25]; }
+      if(OG==='even'){ return [W*R(), H*R(), R()*6.2832, 0.35]; }
+      if(OG==='band'){ const t=(j/bars)*6.2832*1.25+R()*0.4, r=S*(0.28+0.12*(R()-0.5)); return [W/2+Math.cos(t)*r*1.15, H/2+Math.sin(t)*r*1.6, t+1.5708, 0.8]; }
+      if(OG==='isles'){ const q=isl[j%isl.length]; return [q[0]+(R()-0.5)*S*0.22, q[1]+(R()-0.5)*S*0.22, R()*6.2832, 0.55]; }
+      if(OG==='strata'){ const y=layer===2 ? H*(0.68+0.26*R()) : layer===3 ? H*(0.05+0.3*R()) : H*(0.1+0.8*R()); return [xb+(R()-0.5)*W*0.08, y, (R()-0.5)*0.6+(R()<0.5?0:3.1416), 1.1]; }
+      return [xb+(R()-0.5)*W*0.08, mel(j)+(R()-0.5)*H*0.5, R()*6.2832, 1]; };
+    const mark=(j,layer,len,w,c,al,cu)=>{ const P=place(j,layer);
+      if(M.k==='dab' && layer===2){ pour(P[0],P[1],P[2],len*0.14*P[3]+S*0.04,w*1.5,c,0.9,cu*2); return; }
+      if(M.k==='drop' && layer===2){ for(let k=0;k<6;k++){ g.globalAlpha=0.92; g.fillStyle=_s9css(c); g.beginPath(); g.arc(P[0]+(R()-0.5)*S*0.12,P[1]+(R()-0.5)*S*0.12,S*(0.003+0.009*R()*R()),0,6.2832); g.fill(); } return; }
+      pour(P[0],P[1],P[2],len*P[3],w,c,al,cu); };
     g.save();
     // 1 the thin web, everywhere the song sounds
-    for(let j=0;j<lim;j++){ const e=s.ce[j]; if(e<0.2) continue; const x=W*(j+0.5)/bars; for(let k=0;k<Math.round(1+e*2.2);k++) pour(x+(R()-0.5)*W*0.08,mel(j)+(R()-0.5)*H*0.5,R()*6.2832,S*(0.5+1.1*e),S*0.0032,ink,0.85,agit*0.7); }
-    // 2 the colours, as long and as many as the bars are loud (not in a black pouring)
-    if(!blackOnly) for(let j=0;j<lim;j++){ const e=s.ce[j]; if(e<0.32) continue; const x=W*(j+0.5)/bars; for(let k=0;k<Math.round(e*3.4);k++) pour(x+(R()-0.5)*W*0.1,mel(j)+(R()-0.5)*H*0.4,R()*6.2832,S*(0.4+1.0*e),S*(0.008+0.012*e),cols[(j+k)%cols.length],0.92,agit); }
+    for(let j=0;j<lim;j++){ const e=s.ce[j]; if(e<0.2) continue; for(let k=0;k<Math.round(1.4+e*3.2);k++) mark(j,1,S*(0.5+1.1*e),S*0.0032,ink,0.85,agit*0.7); }
+    // 2 the paint of the first variant, as long and as many as the bars are loud
+    if(cols.length) for(let j=0;j<lim;j++){ const e=s.ce[j]; if(e<0.32) continue; for(let k=0;k<Math.round(e*3.4*(M.d||1)*(M.k==='dab'?1.25:M.k==='drop'?1.6:1));k++) mark(j,2,S*(0.4+1.0*e),S*(0.008+0.012*e)*(M.w||1),cols[(j+k)%cols.length],0.92,agit); }
     // 3 the pale paint over it, where the melody is high
-    for(let j=0;j<lim;j+=2){ if(s.ct[j]<0.5 || s.ce[j]<0.3) continue; pour(W*(j+0.5)/bars,mel(j)+(R()-0.5)*H*0.2,R()*6.2832,S*(0.5+0.7*s.ce[j]),S*0.012,pale,0.97,agit*0.8); }
-    // 4 the heavy black of the loud bars, and the knot at the peak
-    for(let j=0;j<lim;j++){ const e=s.ce[j]; if(e<0.62) continue; pour(W*(j+0.5)/bars+(R()-0.5)*W*0.05,mel(j)+(R()-0.5)*H*0.3,R()*6.2832,S*(0.35+0.6*e),S*(0.012+0.012*e)*(blackOnly ? 1.4 : 1),ink,0.97,agit*1.2); }
-    if(p>s.tc*0.9) for(let k=0;k<5;k++) pour(fx+(R()-0.5)*S*0.1,fy+(R()-0.5)*S*0.1,R()*6.2832,S*0.7,S*(0.006+0.004*k),k%2 ? ink : cols[k%cols.length],0.95,1.5);
-    // his ways: the poles stand at the loudest bars; the galaxy scatters drops along the melody
-    if(has(4)){ const idx=[...Array(bars).keys()].sort((a,b)=>s.ce[b]-s.ce[a]).slice(0,6); idx.forEach((j,k)=>{ if(j>=lim) return; const x=W*(j+0.5)/bars, tl=(s.ct[j]-0.5)*0.5; g.save(); g.translate(x,H/2); g.rotate(tl); pour(0,-H*0.52,1.5708,H*1.02,S*0.02,_s9mix(s.col(1),[20,30,80],0.7),0.96,0.08); g.restore(); }); }
-    if(has(7) || has(6)) for(let j=0;j<lim;j++){ for(let k=0;k<Math.round(3+s.ce[j]*8);k++){ g.globalAlpha=0.9; g.fillStyle=_s9css(k%4 ? pale : cols[k%cols.length]); g.beginPath(); g.arc(W*(j+R())/bars,mel(j)+(R()-0.5)*H*0.7,S*(0.002+0.006*R()*R()),0,6.2832); g.fill(); } }
+    for(let j=0;j<lim;j+=2){ if(s.ct[j]<0.5 || s.ce[j]<0.3) continue; mark(j,3,S*(0.5+0.7*s.ce[j]),S*0.012,pale,0.97,agit*0.8); }
+    // 4 the heavy black of the loud bars (all of it in the black pouring)
+    for(let j=0;j<lim;j++){ const e=s.ce[j]; if(e<(M.k==='heavy'?0.36:0.62)) continue; mark(j,4,S*(0.35+0.6*e),S*(0.012+0.012*e)*(M.k==='heavy' ? 1.5 : 1),ink,0.97,agit*1.2); }
     g.restore(); },
   // Stella with himself: two of his systems side by side on one canvas, as in his paired and shaped pictures — each built by its own way (the constructions of ste2), each listening to
   // other places of the song; the song's quiet place says where the border between them runs and which one gets more room.
