@@ -27788,6 +27788,37 @@ function _kol6Shape(P, k, ss, keys){ const R=_fgRng((ss|0)^0x2b6e10c1);
     else if(to==='tri'){ const a0=R()*6.2832; for(let i=0;i<3;i++){ const a=a0+i*2.0944; Q.push([Math.cos(a)*w/2, Math.sin(a)*h/2]); } }
     else if(to==='blob'){ const m=14, a0=R()*6.28, f1=0.18+R()*0.12, f2=R()*6.28; for(let i=0;i<m;i++){ const a=a0+i/m*6.2832, rr=0.5*(1-f1+f1*Math.sin(2*a+f2)+0.1*Math.sin(3*a)); Q.push([Math.cos(a)*w*rr, Math.sin(a)*h*rr*0.9]); } }
     p.kind='rect'; p.pts=null; p.pts2=Q; } }
+/*KOL6LAY*/ // THE COLLAGE'S LAYOUT (20 Dec 2026, workshop __KOL='lay'): rules 6 heaped every Collage on one golden point, so they all looked
+// alike. The piece and the painter of the ground choose how the paper is laid: a heap (dense chords; Picasso, Matisse, Klimt), a scatter
+// across the sheet (big leaps; Pollock, Mitchell, Kusama), a diagonal (a piece that rises or falls; Hokusai, Monet), a column (a narrow,
+// smooth melody; Rothko, Francis), a frieze across the middle (Mondrian, Bauhaus, Klee, Stella, Vasarely, Riley), a ring round a void
+// (a quiet piece; Delaunay, af Klint, Kandinsky). Each cut-out lies where its chord is: time across, height up and down. Sizes stay.
+const _KOL6_AFF={picasso:'heap', matisse:'heap', gold:'heap', pollock:'scatter', mitchell:'scatter', kusama:'scatter', pop:'scatter', hokusai:'diag', monet:'diag', thomas:'diag',
+  rothko:'column', bloom:'column', miro:'scatter', mondrian:'frieze', bauhaus:'frieze', klee:'frieze', arcs:'frieze', bulge:'frieze', wave:'frieze', delaunay:'ring', spiral:'ring', kandinsky:'ring', lichtenstein:'diag', raffel:'ring'};
+function _kol6Lay(P, chords, CW, CH, ss, keys, phs){
+  const n=chords.length; if(!n || !P.length) return; const S=Math.min(CW,CH), R=_fgRng((ss|0)^0x1a7e0b55);
+  const top=[], vel=[]; let dens=0;
+  for(const c of chords){ const ns=(c && (c.n||c.notes))||[]; let m=-1, v=0; for(const q of ns){ if(q && q.m!==undefined && q.m>m) m=q.m; v+=(q && q.v!==undefined ? q.v : 80); } top.push(m); vel.push(ns.length ? v/ns.length : 0); dens+=ns.length; }
+  dens/=n; const T=top.filter(m=>m>=0); if(T.length<4) return;
+  const lo=Math.min(...T), hi=Math.max(...T), span=hi-lo, th=Math.max(1,Math.floor(T.length/3)), mean=(a)=>a.reduce((s,x)=>s+x,0)/Math.max(1,a.length);
+  const rise=mean(T.slice(-th))-mean(T.slice(0,th)); let lp=0; for(let i=1;i<T.length;i++) lp+=Math.abs(T[i]-T[i-1]); lp/=T.length-1; const loud=mean(vel.filter(v=>v>0));
+  let h=0; for(const v of phs) h=(Math.imul(h^(v+7),0x9E3779B1)>>>0); const hr=(i)=>((Math.imul(h^(i*0x632BE5AB),0x85EBCA6B)>>>0)/4294967296);
+  const sc={heap:0.45+(dens>3.2?0.45:0), scatter:Math.min(1,lp/5), diag:Math.min(1,Math.abs(rise)/7), column:(span<15?0.55:0)+(lp<2.2?0.25:0), frieze:0.4, ring:(loud<62?0.6:0.1)};
+  const aff=_KOL6_AFF[keys[0]]; if(aff) sc[aff]+=0.45; let i=0; for(const k in sc) sc[k]+=0.35*hr(i++);   // the piece first, then his nature; the pair itself tips a close call
+  let L='heap', best=-1; for(const k in sc) if(sc[k]>best){ best=sc[k]; L=k; }
+  try{ globalThis.__KOL6L=L; }catch(_){}
+  if(L==='heap') return;
+  const Q=P.filter(p=>p.kind!=='strip').sort((a,b)=>a.born-b.born), N=Q.length; const hs=Q.map(p=>{ let m=-1; for(let q=p.born;q>=0 && m<0;q--) m=top[q]; return m<0 ? 0.5 : (m-lo)/Math.max(1,span); });
+  const rk=hs.map((x,j)=>j).sort((a,b)=>hs[a]-hs[b]||a-b), hr2=new Array(N); rk.forEach((j,r)=>{ hr2[j]=0.6*(N>1 ? r/(N-1) : 0.5)+0.4*hs[j]; });
+  const up=rise>=0;
+  Q.forEach((p,j)=>{ const t=N>1 ? j/(N-1) : 0.5, y0=hr2[j], jx=(R()-.5)*0.06, jy=(R()-.5)*0.06; let x, y;
+    if(L==='scatter'){ x=0.12+0.76*(p.born+0.5)/n+jx; y=0.86-0.72*y0+jy; }
+    else if(L==='diag'){ x=0.16+0.68*t+(y0-0.5)*0.14; y=(up ? 0.84-0.68*t : 0.16+0.68*t)+(0.5-y0)*0.1+jy; }
+    else if(L==='column'){ x=0.5+(y0-0.5)*0.34+jx; y=0.1+0.8*t; }
+    else if(L==='frieze'){ x=0.08+0.84*t; y=0.5+(0.5-y0)*0.34+jy; }
+    else { const a=-1.5708+t*6.2832*0.92, r=0.3+0.06*(y0-0.5); x=0.5+Math.cos(a)*r*S/CW; y=0.5+Math.sin(a)*r*S/CH; }
+    const m=Math.max(p.w,p.h)*0.3; p.x=Math.max(m*0.2,Math.min(CW-m*0.2,x*CW)); p.y=Math.max(m*0.2,Math.min(CH-m*0.2,y*CH)); });
+}
 function _fuCollage6(ctx,CW,CH,chords,lim,gc,ss,mode,F,noGround,seed){
   const n=chords.length; if(!n) return;
   if((F.rv|0)>=9 && F.keys.length>=2 && F.keys.every(q=>q===F.keys[0]) && _KOL7_SC[F.keys[0]] && F.phs[0]!==F.phs[1] && (globalThis.__KOL==='new' || (_KOL7_ON[F.keys[0]] && globalThis.__KOL!=='old'))){ _fuCollage7(ctx,CW,CH,chords,lim,gc,ss,mode,F,noGround,seed); return; }   /*KOL7HOOK*/ // workshop only, until his word
@@ -27799,7 +27830,7 @@ function _fuCollage6(ctx,CW,CH,chords,lim,gc,ss,mode,F,noGround,seed){
   let cs=0; for(let i=0;i<n;i+=Math.max(1,(n/24)|0)){ const c=chords[i], ns=(c && (c.n||c.notes))||[]; cs=(cs*31+(ns.length ? (ns[0].m|0) : 7)+ns.length*131)>>>0; }   // the piece itself (the export paints from its own copy of the chords)
   const key0=['C6',keys.join(','),phs.join(','),seed|0,ss|0,CW,CH,mode,n,cs,(_variantCap==null ? '' : _variantCap),pk].join('|');
   let plan=_FU6_PLANS.get(key0);
-  if(!plan){ plan=_fu6Plan(chords,CW,CH,ss,keys.length,keys); if(_self) _kol6Shape(plan.P, keys[0], ss); else if(globalThis.__KOL!=='old' && globalThis.__S9ALT!=='k18' && (F.rv|0)>=9) _kol6Shape(plan.P, null, ss, keys); if(_FU6_PLANS.size>12) _FU6_PLANS.clear(); _FU6_PLANS.set(key0,plan); }
+  if(!plan){ plan=_fu6Plan(chords,CW,CH,ss,keys.length,keys); if(globalThis.__KOL==='lay' && (F.rv|0)>=9) _kol6Lay(plan.P, chords, CW, CH, ss, keys, phs); if(_self) _kol6Shape(plan.P, keys[0], ss); else if(globalThis.__KOL!=='old' && globalThis.__S9ALT!=='k18' && (F.rv|0)>=9) _kol6Shape(plan.P, null, ss, keys); if(_FU6_PLANS.size>12) _FU6_PLANS.clear(); _FU6_PLANS.set(key0,plan); }
   // the ground: the first member's painting, painted on as the piece plays
   _fu6Own(ctx, keys[0], CW, CH, chords, L, gc, seed, mode, phs[0], !!noGround);
   const sheet=(m,q)=>{ const src=_fu6Can(Math.ceil(CW*q), Math.ceil(CH*q)), g=src.getContext('2d'); g.setTransform(q,0,0,q,0,0); _fu6Own(g, keys[m], CW, CH, chords, n, gc, seed, mode, phs[m], false); if(!plan.cut[m]) _fu6Cut(plan, m, _fu6Look(src,CW,CH), CW, CH); return src; };
