@@ -30364,8 +30364,8 @@ const _KOL6={pollock:'torn', mitchell:'torn', thomas:'torn', monet:'torn', bloom
   matisse:{disc:'rect', poly:'rect'}, picasso:{disc:'quad', poly:'quad', rect:'quad'}, miro:{poly:'blob'}, kandinsky:{poly:'tri'}, bauhaus:{poly:'tri'},
   klee:{disc:'rect', poly:'rect'}, pop:{disc:'rect', poly:'rect'}, lichtenstein:{poly:'rect'}, hokusai:{disc:'rect', poly:'rect'}, gold:{poly:'rect'},
   rothko:{disc:'rect', poly:'rect'}, wave:{disc:'rect', poly:'rect'}, arcs:{poly:'rect'}, bulge:{poly:'rect'}, kusama:{poly:'disc'}, delaunay:{poly:'disc'}, spiral:{poly:'disc'}};
-function _kol6Shape(P, k, ss){ const T=_KOL6[k]; if(!T) return; const R=_fgRng((ss|0)^0x2b6e10c1);
-  for(const p of P){ if(p.kind==='strip') continue; const to=(T==='torn') ? 'torn' : (T[p.kind]||p.kind); if(to===p.kind) continue;
+function _kol6Shape(P, k, ss, keys){ const R=_fgRng((ss|0)^0x2b6e10c1);
+  for(const p of P){ if(p.kind==='strip') continue; const T=_KOL6[keys ? keys[p.m] : k]; if(!T) continue; const to=(T==='torn') ? 'torn' : (T[p.kind]||p.kind); if(to===p.kind) continue;
     if(to==='rect'){ if(p.kind!=='rect'){ const r=p.r; if(R()<.5){ p.w=r*1.9; p.h=r*1.9/1.618034; } else { p.w=r*1.9/1.618034; p.h=r*1.9; } p.sw=p.w; p.sh=p.h; } p.kind='rect'; p.pts=null; continue; }
     if(to==='disc'){ p.w=p.h=Math.max(p.w,p.h); p.sw=p.sh=p.w; p.kind='disc'; p.pts=null; continue; }
     const w=p.w, h=p.h, Q=[];
@@ -30386,7 +30386,7 @@ function _fuCollage6(ctx,CW,CH,chords,lim,gc,ss,mode,F,noGround,seed){
   let cs=0; for(let i=0;i<n;i+=Math.max(1,(n/24)|0)){ const c=chords[i], ns=(c && (c.n||c.notes))||[]; cs=(cs*31+(ns.length ? (ns[0].m|0) : 7)+ns.length*131)>>>0; }   // the piece itself (the export paints from its own copy of the chords)
   const key0=['C6',keys.join(','),phs.join(','),seed|0,ss|0,CW,CH,mode,n,cs,(_variantCap==null ? '' : _variantCap),pk].join('|');
   let plan=_FU6_PLANS.get(key0);
-  if(!plan){ plan=_fu6Plan(chords,CW,CH,ss,keys.length,keys); if(_self) _kol6Shape(plan.P, keys[0], ss); if(_FU6_PLANS.size>12) _FU6_PLANS.clear(); _FU6_PLANS.set(key0,plan); }
+  if(!plan){ plan=_fu6Plan(chords,CW,CH,ss,keys.length,keys); if(_self) _kol6Shape(plan.P, keys[0], ss); else if(globalThis.__KOL==='mix' && (F.rv|0)>=9) _kol6Shape(plan.P, null, ss, keys); if(_FU6_PLANS.size>12) _FU6_PLANS.clear(); _FU6_PLANS.set(key0,plan); }
   // the ground: the first member's painting, painted on as the piece plays
   _fu6Own(ctx, keys[0], CW, CH, chords, L, gc, seed, mode, phs[0], !!noGround);
   const sheet=(m,q)=>{ const src=_fu6Can(Math.ceil(CW*q), Math.ceil(CH*q)), g=src.getContext('2d'); g.setTransform(q,0,0,q,0,0); _fu6Own(g, keys[m], CW, CH, chords, n, gc, seed, mode, phs[m], false); if(!plan.cut[m]) _fu6Cut(plan, m, _fu6Look(src,CW,CH), CW, CH); return src; };
