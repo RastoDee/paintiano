@@ -10913,14 +10913,15 @@ function _kmListen(ctx,CW,CH,chords,lim,gc,sessionSeed,mode){
   const GOLD=isBW?[150,146,136]:_KM_GOLD, DG=isBW?[110,106,98]:_KM_DGOLD, BLK=_KM_BLK, WHT=_KM_WHT, CREAM=isBW?[228,224,214]:[240,228,196];
   const jw=(t)=>_kmMix(_kmJewel(_picChord(chords,Math.max(0,Math.min(cn-1,Math.floor(t*cn))),gc,isBW).rgb,isBW),GOLD,0.12);
   const r0=_seedRnd(98,ss,0,29); r0(); const rr=(k)=>{ const f=_seedRnd(k,ss,0,0); f(); return f; };
-  const ground = (!major && pace<0.62) ? 'bronze' : (regular>0.72 && loud<0.6 && pace<0.7) ? 'cream' : 'gold';
+  const O=_S9_Q, GT={lake:[[92,128,134],[150,188,186],[56,86,98]], green:[[50,84,58],[98,142,92],[26,48,36]], night:[[46,40,62],[84,76,108],[24,22,38]]};   // a Synthesis of Klimt with himself tells it the leaf and the ornaments (see _fs9Told); alone O is null
+  const ground = (O && O.gnd) ? O.gnd : (!major && pace<0.62) ? 'bronze' : (regular>0.72 && loud<0.6 && pace<0.7) ? 'cream' : 'gold';
   try{ globalThis.__KM_LISTEN={ground,pace,loud,regular,leaps,poly,energy,reg,tens,trend,major,dens}; }catch(_){}
   const ops=[]; const push=(t,f)=>ops.push([t,f]); const leaf=[];
   // ── the gold leaf: small squares, each its own tone, seams between; laid in the piece's time, left to right
-  { const base = ground==='bronze' ? (isBW?[64,60,54]:[94,70,30]) : ground==='cream' ? (isBW?[222,218,208]:[236,220,176]) : (isBW?[150,146,136]:[190,146,52]);
+  { const base = (GT[ground] && !isBW) ? GT[ground][0] : ground==='bronze' ? (isBW?[64,60,54]:[94,70,30]) : ground==='cream' ? (isBW?[222,218,208]:[236,220,176]) : (isBW?[150,146,136]:[190,146,52]);
     ctx.fillStyle=_kmCss(_kmMix(base,BLK,0.25)); ctx.fillRect(0,0,CW,CH);
     const nx=Math.round(CW/(D*0.052)), ny=Math.round(CH/(D*0.052)); const sw=CW/nx, sh=CH/ny;
-    for(let i=0;i<nx;i++) for(let j=0;j<ny;j++){ const r=rr(50000+i*131+j); const t=(i+0.5)/nx; const k=r(); const tone=_kmMix(_kmMix(base,isBW?[210,206,196]:(ground==='bronze'?[150,112,46]:ground==='cream'?[250,242,214]:[236,196,92]),k*0.8), isBW?[90,86,80]:(ground==='cream'?[214,190,130]:[120,84,24]), r()*0.35);
+    for(let i=0;i<nx;i++) for(let j=0;j<ny;j++){ const r=rr(50000+i*131+j); const t=(i+0.5)/nx; const k=r(); const tone=(GT[ground] && !isBW) ? _kmMix(_kmMix(base,GT[ground][1],k*0.8),GT[ground][2],r()*0.35) : _kmMix(_kmMix(base,isBW?[210,206,196]:(ground==='bronze'?[150,112,46]:ground==='cream'?[250,242,214]:[236,196,92]),k*0.8), isBW?[90,86,80]:(ground==='cream'?[214,190,130]:[120,84,24]), r()*0.35);
       leaf.push([i*sw,(i+1)*sw,t*0.9,()=>{ ctx.fillStyle=_kmCss(tone); ctx.fillRect(i*sw+0.6,j*sh+0.6,sw-0.6,sh-0.6); if(r()<0.18){ ctx.fillStyle=_kmCss(WHT,0.08+0.1*r()); ctx.fillRect(i*sw+sw*0.2,j*sh+sh*0.2,sw*0.6,sh*0.6); } }]); }
     push(0.001,()=>{}); }
   // ── the passages and their ornament
@@ -10930,6 +10931,7 @@ function _kmListen(ctx,CW,CH,chords,lim,gc,sessionSeed,mode){
     let best='ring'; for(const k in sc) if(sc[k]>sc[best]) best=k; return best; };
   const bands=G.map((q)=>({q, kind:kindOf(q)}));
   for(let i=1;i<bands.length;i++) if(bands[i].kind===bands[i-1].kind){ const alt={tess:'ring',ring:'curl',curl:'tess',dots:'ring',loz:'tess'}; bands[i].kind=alt[bands[i].kind]||'ring'; }
+  if(O && O.orn) bands.forEach((bd,i)=>{ bd.kind=O.orn[i%O.orn.length]; });   // with himself: the ornaments the variant brings, ribbon after ribbon
   // each ribbon flows from top to bottom, its lateral sway the passage's melody (the register along the passage), as wide as it is loud
   const ribbons=bands.map((b,i)=>{ const q=b.q; const r=rr(51000+i*17); const cx=CW*((i+0.5)/bands.length)*0.92+CW*0.04; const nP=20; const P=[]; const rgs=[];
     for(let k=0;k<=nP;k++){ const u=k/nP; const a0=Math.floor(q.a+(q.b-q.a)*Math.max(0,u-0.06)), b0=Math.ceil(q.a+(q.b-q.a)*Math.min(1,u+0.06)); let sum=0,m=0; for(let j=a0;j<=b0 && j<cn;j++){ const e=A.ev[j]; if(e){ sum+=A.reg(e.top); m++; } } rgs.push(m?sum/m:0.5); }
@@ -10965,7 +10967,7 @@ function _kmListen(ctx,CW,CH,chords,lim,gc,sessionSeed,mode){
         [[1,GOLD],[0.9,c1],[0.66,WHT],[0.58,c2],[0.36,BLK],[0.3,c3],[0.12,GOLD]].forEach(([k,cc])=>{ ctx.fillStyle=_kmCss(cc); ctx.beginPath(); ctx.arc(x,y,rd*k,0,6.2832); ctx.fill(); });
         ctx.strokeStyle=_kmCss(BLK,0.8); ctx.lineWidth=Math.max(1,D*0.003); ctx.beginPath(); ctx.arc(x,y,rd,0,6.2832); ctx.stroke(); for(let k=0;k<16;k++){ const a=k/16*6.2832; ctx.fillStyle=_kmCss(k%2?GOLD:WHT); ctx.beginPath(); ctx.arc(x+Math.cos(a)*rd*0.78,y+Math.sin(a)*rd*0.78,rd*0.045,0,6.2832); ctx.fill(); } }); }); }
   // ── the little meadow at the foot in major: a flower per sampled note, in its colour, small and many
-  if(major){ const E=_kd2Events(A,Math.round((50+dens*120)*_dW(dens))); E.forEach((e,i)=>push(e.t,()=>{ const r=rr(i+51000); const x=CW*(0.02+0.96*((i*0.618)%1)), y=CH*(0.9+0.1*Math.pow(r(),0.7)); const cc=jw(e.t); const s2=D*(0.005+0.007*e.v); ctx.fillStyle=_kmCss(cc); for(let k=0;k<5;k++){ const a=k/5*6.2832; ctx.beginPath(); ctx.arc(x+Math.cos(a)*s2*0.7,y+Math.sin(a)*s2*0.7,s2*0.5,0,6.2832); ctx.fill(); } ctx.fillStyle=_kmCss(r()<0.5?GOLD:WHT); ctx.beginPath(); ctx.arc(x,y,s2*0.33,0,6.2832); ctx.fill(); })); }
+  if((O && O.fl!=null) ? O.fl : major){ const E=_kd2Events(A,Math.round((50+dens*120)*_dW(dens))); E.forEach((e,i)=>push(e.t,()=>{ const r=rr(i+51000); const x=CW*(0.02+0.96*((i*0.618)%1)), y=CH*(0.9+0.1*Math.pow(r(),0.7)); const cc=jw(e.t); const s2=D*(0.005+0.007*e.v); ctx.fillStyle=_kmCss(cc); for(let k=0;k<5;k++){ const a=k/5*6.2832; ctx.beginPath(); ctx.arc(x+Math.cos(a)*s2*0.7,y+Math.sin(a)*s2*0.7,s2*0.5,0,6.2832); ctx.fill(); } ctx.fillStyle=_kmCss(r()<0.5?GOLD:WHT); ctx.beginPath(); ctx.arc(x,y,s2*0.33,0,6.2832); ctx.fill(); })); }
   ops.sort((a,b)=>a[0]-b[0]); for(const [t,f] of ops){ if(t>reveal+1e-9 && t>0) break; f(); }
 }
 // ── Klimt E · The Kiss (1907–08) — the lovers as he wraps them: one golden mantle, a bell on the bronze ground flecked
@@ -26243,16 +26245,26 @@ const _S9_PRE={
     {f:{cen:'guitar',mot:['glass','news']}, w:{per:'synthetic'}},
     {f:{mot:['staff','wood']}, w:{per:'analytic',gnd:'paper'}},
     {f:{cen:'cards',mot:['card','glass','card']}, w:{gnd:'table'}}],
+  gold:[{f:{},w:{}},   // Klimt: orn = the ornaments in the ribbons (tess tesserae, ring, curl, dots, loz lozenges), fl = the meadow at the foot | gnd = the leaf of the ground
+    {f:{orn:['tess','ring','loz']}, w:{gnd:'gold'}},
+    {f:{orn:['curl','curl','ring']}, w:{gnd:'gold'}},
+    {f:{orn:['dots'],fl:false}, w:{gnd:'night'}},
+    {f:{orn:['tess','ring'],fl:true}, w:{gnd:'bronze'}},
+    {f:{orn:['curl','loz']}, w:{gnd:'cream'}},
+    {f:{orn:['ring','dots'],fl:true}, w:{gnd:'green'}},
+    {f:{orn:['dots','tess'],fl:false}, w:{gnd:'lake'}},
+    {f:{orn:['ring'],fl:true}, w:{gnd:'green'}},
+    {f:{orn:['loz','dots','curl'],fl:false}, w:{gnd:'bronze'}}],
   hokusai:[{f:{},w:{}},
-    {f:{el:{fuji:1,boats:1,plovers:1}}, w:{setting:'sea',sky:'day',water:'wave'}},
-    {f:{el:{fuji:1,pines:1,cranes:1}}, w:{setting:'lake',sky:'dawn',water:'still'}},
+    {f:{el:{fuji:1,boats:1}}, w:{setting:'sea',sky:'day',water:'wave'}},
+    {f:{el:{fuji:1,pines:1}}, w:{setting:'lake',sky:'dawn',water:'still'}},
     {f:{el:{fuji:1,lightning:1}}, w:{setting:'sea',sky:'storm',water:'swell'}},
-    {f:{el:{walkers:1}}, w:{sky:'day'}},   // 4 the waterfall and 5 the reflection are worlds printed whole as they are today; 8 the barrel and 9 the bamboo stand in front of the other's world
-    {f:{el:{}}, w:{sky:'day'}},
+    {f:{el:{walkers:1}}, w:{setting:'gorge',sky:'day',water:'still'}},
+    {f:{el:{fuji:1,cranes:1}}, w:{setting:'lake',sky:'day',water:'still'}},
     {f:{el:{carp:1}}, w:{setting:'sea',sky:'night',water:'swell'}},
     {f:{el:{bough:1,plovers:1}}, w:{setting:'lake',sky:'dawn',water:'still'}},
-    {f:{el:{}}, w:{sky:'day'}},
-    {f:{el:{}}, w:{sky:'day'}}],
+    {f:{el:{fuji:1,walkers:1,boats:1}}, w:{setting:'bridge',sky:'day',water:'swell'}},
+    {f:{el:{fuji:1,pines:1,flakes:1}}, w:{setting:'snow',sky:'night',water:'still'}}],
   monet:[{f:{},w:{}},
     {f:{ground:'pond',el:{}}, w:{light:'noon'}},
     {f:{ground:'sea',el:{boats:1}}, w:{light:'sunrise'}},
@@ -26271,13 +26283,8 @@ function _fs9Told(ctx,k,CW,CH,chords,lim,gc,ss,mode,a,b,noGround){
     if(KN[m]>=0 && LT[l]){ const q0=_S9_Q; _S9_Q={lt:LT[l]}; try{ _fu6Own(ctx,k,CW,CH,chords,lim,gc,ss,mode,m,!!noGround); } finally { _S9_Q=q0; } return true; } }
   const P=_S9_PRE[k], A=P[a], B=P[b], Q=Object.assign({}, A.f, B.w);
   if(k==='monet'){ Q.el=Object.assign({}, B.f.el||{}, A.f.el||{}); if(!A.f.ground && B.f.ground){ Q.ground=B.f.ground; } }   // Monet: the second also brings what stands in its own picture (the bridge, the poplars, the facade), where the ground can carry it
-  if(k==='hokusai'){ const WH={4:5,5:4}, FG={8:0,9:1}, pr=(kind,o)=>()=>_wvnNew(kind,ctx,CW,CH,chords,lim,gc,ss,mode,o);
-    const air=(el)=>{ const z={}; for(const e of ['walkers','cranes','plovers','carp','flakes','bough','lightning']) if(el && el[e]) z[e]=1; return z; };
-    let world=b, other=a; if(FG[a]!=null){ Q.over=pr(FG[a],{f:1}); other=null; } else if(FG[b]!=null){ Q.over=pr(FG[b],{f:1}); world=a; other=null; } else if(WH[b]==null && WH[a]!=null){ world=a; other=b; }
-    delete Q.setting; delete Q.water; Q.sky=P[other!=null ? other : world].w.sky||'day';
-    if(FG[world]!=null){ Q.base=pr(FG[world]); Q.setting='gorge'; Q.el={}; Q.sky='day'; }
-    else if(WH[world]!=null){ Q.base=pr(WH[world]); Q.setting='gorge'; Q.el=other!=null ? air(P[other].f.el) : {}; if(Q.sky==='storm') Q.el.lightning=1; if(Q.sky!=='night' && Q.sky!=='storm') Q.sky='day'; }
-    else { Object.assign(Q, P[world].w); Q.el=Object.assign({}, P[world].f.el); if(other!=null){ Q.el=Object.assign({}, P[other].f.el); for(const e of Object.keys(P[world].f.el)){ if(Object.keys(Q.el).length<3) Q.el[e]=1; } } } }
+  if(k==='hokusai' && A.f.el && B.f.el && Object.keys(A.f.el).length<2){ Q.el=Object.assign({}, A.f.el); for(const e of Object.keys(B.f.el)){ if(Object.keys(Q.el).length<3) Q.el[e]=1; } }
+  if(k==='hokusai' && Q.setting==='gorge') Q.base=()=>_wvnNew(5,ctx,CW,CH,chords,lim,gc,ss,mode);   // the waterfall as it is printed today
   const q0=_S9_Q; _S9_Q=Q;
   try{ _fu6Own(ctx,k,CW,CH,chords,lim,gc,ss,mode,0,!!noGround); } finally { _S9_Q=q0; }
   return true;
@@ -26302,6 +26309,7 @@ function _fs9Kan(ctx,CW,CH,chords,lim,gc,ss,mode,a,b,noGround){
 const _fs9Px=(g,CW,CH,md)=>{ const full=(a)=>a[0]<=CW*0.02 && a[1]<=CH*0.02 && a[0]+a[2]>=CW*0.98 && a[1]+a[3]>=CH*0.98, fn={}, no=()=>{};
   return new Proxy(g,{ get:(t,k)=>{ const v=t[k]; if(typeof v!=='function') return v; if(k==='fillRect') return (...a)=>{ const f=full(a); if(md==='f' ? !f : f) t.fillRect(...a); }; if(k==='clearRect') return no;
     if(md==='g' && (k==='fill' || k==='stroke' || k==='fillText' || k==='strokeText' || k==='drawImage' || k==='strokeRect' || k==='putImageData')) return no; return fn[k] || (fn[k]=v.bind(t)); }, set:(t,k,v)=>{ t[k]=v; return true; } }); };
+const _S9_OFF={rothko:1, kusama:1, bauhaus:1, gold:1};   // the owner, 20 Dec 2026: a figure of one variant set into the world of the other is a collage; these four paint with themselves as before
 const _S9_MIX={kusama:[6,7,9], bauhaus:[5,8]};   // the variants that repeat a known work: with himself they give the ground's colour, never the motif
 // Rothko with himself: the fields of one picture on the ground of the other
 function _fs9Rot(ctx,CW,CH,chords,lim,gc,ss,mode,a,b,noGround){ if(a===0){ const t=a; a=b; b=t; } const q0=_S9_Q;
@@ -26312,7 +26320,6 @@ function _fs9Rot(ctx,CW,CH,chords,lim,gc,ss,mode,a,b,noGround){ if(a===0){ const
 // Construction), some cover the whole canvas with their own ground (op). The one that covers is the world; among the free ones the finer field lies under the larger bodies (rank).
 const _S9_LAY={
   kusama:{op:[3], rank:{2:1,1:2,5:3,0:4,8:5,4:6}, gb:1},     // net · chains · dots · the mirrored room's lights · tentacles · spheres; the ground is the second variant's colour
-  gold:{op:[0,1,2,5], rank:{7:1,6:2,8:3,9:4,4:5,3:6}},      // Attersee's water · the garden · the apple tree · the serpents' bands · the mantle · the golden rain
   bauhaus:{op:[4,6], rank:{1:1,2:2,0:3,3:4,7:5,9:6}} };     // Vorkurs · the Fugue's bands · what it heard · the poster · the Construction's planes · Feininger's lines
 function _fs9Lay(ctx,k,CW,CH,chords,lim,gc,ss,mode,a,b,noGround){ const T=_S9_LAY[k], mx=(v)=>(_S9_MIX[k]||[]).includes(v), own=(g,v,bare)=>_fu6Own(g,k,CW,CH,chords,lim,gc,ss,mode,v,bare), fig=(v)=>own(_fs9Px(ctx,CW,CH,'f'),v,true);
   if(globalThis.__S9ALT==='fo'){ ctx.fillStyle='#ff00ff'; ctx.fillRect(0,0,CW,CH); fig(a); return true; }   // the workshop's look at one variant's figures alone
@@ -26327,7 +26334,7 @@ function _fs9Lay(ctx,k,CW,CH,chords,lim,gc,ss,mode,a,b,noGround){ const T=_S9_LA
   own(ctx,lo,!!noGround); fig(hi); return true; }
 function _fs9Self(ctx, CW, CH, chords, lim, gc, ss, mode, F, noGround){
   const k=F.keys[0];
-  if(k==='rothko' || k==='kusama' || k==='bauhaus' || k==='gold'){ const a=((F.phs[0]|0)%10+10)%10, b=(((F.phs[1]===undefined ? a : F.phs[1])|0)%10+10)%10; if(a===b){ _fu6Own(ctx,k,CW,CH,chords,lim,gc,ss,mode,a,!!noGround); return true; } return k==='rothko' ? _fs9Rot(ctx,CW,CH,chords,lim,gc,ss,mode,a,b,noGround) : _fs9Lay(ctx,k,CW,CH,chords,lim,gc,ss,mode,a,b,noGround); }
+  if(k==='rothko' || k==='kusama' || k==='bauhaus'){ const a=((F.phs[0]|0)%10+10)%10, b=(((F.phs[1]===undefined ? a : F.phs[1])|0)%10+10)%10; if(a===b){ _fu6Own(ctx,k,CW,CH,chords,lim,gc,ss,mode,a,!!noGround); return true; } return k==='rothko' ? _fs9Rot(ctx,CW,CH,chords,lim,gc,ss,mode,a,b,noGround) : _fs9Lay(ctx,k,CW,CH,chords,lim,gc,ss,mode,a,b,noGround); }
   if(_S9_PRE[k] || k==='kandinsky'){ const a=((F.phs[0]|0)%10+10)%10, b=(((F.phs[1]===undefined ? a : F.phs[1])|0)%10+10)%10; if(a===b){ _fu6Own(ctx,k,CW,CH,chords,lim,gc,ss,mode,a,!!noGround); return true; } if(k==='kandinsky' && (a===1 || b===1)) return false;   /* the Cosmic scatter is a transcription of the notes, the owner keeps it out of the fusions with himself: the earlier scene paints */ return k==='kandinsky' ? _fs9Kan(ctx,CW,CH,chords,lim,gc,ss,mode,a,b,noGround) : _fs9Told(ctx,k,CW,CH,chords,lim,gc,ss,mode,a,b,noGround); }
   if(k==='mondrian' || k==='matisse'){ const a=((F.phs[0]|0)%10+10)%10, b=(((F.phs[1]===undefined ? a : F.phs[1])|0)%10+10)%10; if(a===b){ _fu6Own(ctx,k,CW,CH,chords,lim,gc,ss,mode,a,!!noGround); return true; } return (k==='mondrian' ? _fs9Mond : _fs9Mat)(ctx,CW,CH,chords,lim,gc,ss,mode,a,b,noGround); }
   const T=_S9_SF[k]; if(!T) return false;
@@ -26368,7 +26375,7 @@ function _fs9Own(ctx, CW, CH, chords, lim, gc, ss, mode, F, noGround){
 }
 function _fuSynth5(ctx, CW, CH, chords, lim, gc, ss, mode, F0, noGround){
   if(!chords || !chords.length) return;
-  if((F0.rv|0)>=9 && F0.keys.length>1 && F0.keys.every(k=>k===F0.keys[0]) && globalThis.__S9ALT!=='k18'){ if(globalThis.__S9ALT==='own'){ _fs9Own(ctx,CW,CH,chords,lim,gc,ss,mode,F0,noGround); return; } if((_S9_SF[F0.keys[0]] || _S9_PRE[F0.keys[0]] || F0.keys[0]==='mondrian' || F0.keys[0]==='matisse' || F0.keys[0]==='kandinsky' || F0.keys[0]==='rothko' || F0.keys[0]==='kusama' || F0.keys[0]==='bauhaus' || F0.keys[0]==='gold') && _fs9Self(ctx,CW,CH,chords,lim,gc,ss,mode,F0,noGround)) return; }
+  if((F0.rv|0)>=9 && F0.keys.length>1 && F0.keys.every(k=>k===F0.keys[0]) && globalThis.__S9ALT!=='k18'){ if(globalThis.__S9ALT==='own'){ _fs9Own(ctx,CW,CH,chords,lim,gc,ss,mode,F0,noGround); return; } if(!_S9_OFF[F0.keys[0]] && (_S9_SF[F0.keys[0]] || _S9_PRE[F0.keys[0]] || F0.keys[0]==='mondrian' || F0.keys[0]==='matisse' || F0.keys[0]==='kandinsky' || F0.keys[0]==='rothko' || F0.keys[0]==='kusama' || F0.keys[0]==='bauhaus' || F0.keys[0]==='gold') && _fs9Self(ctx,CW,CH,chords,lim,gc,ss,mode,F0,noGround)) return; }
   if((F0.rv|0)>=9 && F0.keys.length===2 && globalThis.__S9ALT!=='k18' && (_S9_GST.has(F0.keys[0]) || (globalThis.__S9ALT==='gst' && F0.keys[0]!=='pollock')) && _S9_GSTM[F0.keys[1]] && F0.keys[0]!==F0.keys[1] && (F0.phs[0]|0)>0 && !(F0.keys[0]==='hokusai' && F0.keys[1]==='lichtenstein')){ _fs9Guest(ctx,CW,CH,chords,lim,gc,ss,mode,F0,noGround); return; }
   const F = _fu0Fuse(F0.keys, F0.phs, F0.rv); if(!F) return;
   const tr=(ctx.getTransform ? ctx.getTransform() : null), sx=Math.min(3,Math.max(1,tr ? Math.hypot(tr.a,tr.b) : 1)), sy=Math.min(3,Math.max(1,tr ? Math.hypot(tr.c,tr.d) : 1));
