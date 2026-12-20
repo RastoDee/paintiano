@@ -24916,7 +24916,7 @@ function _S9L(L, u, v, t, R, asp){
   for(const [pn,m] of [['lichtenstein','L'],['hokusai','H'],['matisse','M']]) for(const v of [1,2,3,5,7,8,9]){ const k='pollock.'+v+'.'+pn, a=(v*5)%6, c=_FS9_CELL[k]||{}; _FS9_CELL[k]=Object.assign({}, c, {scn:['gP',{m, k:[0,1,3,4,0,2,4,3,2,1][v], cs:v, rd:[a,(a+1+(v%4))%6]}], alt:Object.assign({}, c.alt, {k18:c})}); }   // his yes of 20 Dec; __S9ALT 'k18' = the cell as it was
 }
 const _FS9_SCALE4={ lichtenstein:{sj:7,sjf:2.4}, matisse:{sc:1.35}, picasso:{sj:6,sjf:1.8} };
-const _fs9Cell=(F)=>{ if((F.rv|0)<9 || !F.keys || F.keys.length<2) return null; if(globalThis.__S9ALT==='nite' && (_S9_SELF[F.keys[0]] || _S9_SELFFAM[F.keys[0]]) && F.keys.every(k=>k===F.keys[0])) return F._self9||(F._self9={scn:[_S9_SELF[F.keys[0]] || 'sfFam',{phs:F.phs, fam:F.keys[0]}], dens:0.0005, pz:1, nog:1});   // a painter with himself
+const _fs9Cell=(F)=>{ if((F.rv|0)<9 || !F.keys || F.keys.length<2) return null; if((globalThis.__S9ALT==='nite' || (F.keys[0]==='pollock' && globalThis.__S9ALT!=='k18')) && (_S9_SELF[F.keys[0]] || _S9_SELFFAM[F.keys[0]]) && F.keys.every(k=>k===F.keys[0]))   /* Pollock with himself is on since his "1" (20 Dec 13:29); the others stay in the workshop */ return F._self9||(F._self9={scn:[_S9_SELF[F.keys[0]] || 'sfFam',{phs:F.phs, fam:F.keys[0]}], dens:0.0005, pz:1, nog:1});   // a painter with himself
 const c=_FS9_CELL[F.keys[0]+'.'+(F.phs[0]|0)+'.'+F.keys[1]]; if(c && c.alt && c.alt[globalThis.__S9ALT]) return c.alt[globalThis.__S9ALT];   // a pilot of step 18: proposal a / b, or k = its picture of step 17
 if(c && c.k10 && (globalThis.__S9ALT==='0' || (c.prot && globalThis.__S9ALT!=='e'))) return c.k10; return (c && c.law2 && globalThis.__S9ALT==='b') ? Object.assign({}, c, {law:c.law2}) : c; };
 const _FS9_GROUND={ 'arcs.3':'#6a6672' };   // Stella's Black Paintings variant read as a black square in a fusion: a charcoal ground, the stripes still lighter
@@ -26070,14 +26070,14 @@ const _S9_SCN={
       if(OG==='strata'){ const y=layer===2 ? H*(0.68+0.26*R()) : layer===3 ? H*(0.05+0.3*R()) : H*(0.1+0.8*R()); return [xb+(R()-0.5)*W*0.08, y, (R()-0.5)*0.6+(R()<0.5?0:3.1416), 1.1]; }
       return [xb+(R()-0.5)*W*0.08, mel(j)+(R()-0.5)*H*0.5, R()*6.2832, 1]; };
     const mark=(j,layer,len,w,c,al,cu)=>{ const P=place(j,layer);
-      if(M.k==='dab' && layer===2){ pour(P[0],P[1],P[2],len*0.16*P[3]+S*0.05,w*2.2,c,0.96,cu*2); return; }
+      if(M.k==='dab' && layer===2){ pour(P[0],P[1],P[2],len*0.14*P[3]+S*0.04,w*1.5,c,0.9,cu*2); return; }
       if(M.k==='drop' && layer===2){ for(let k=0;k<6;k++){ g.globalAlpha=0.92; g.fillStyle=_s9css(c); g.beginPath(); g.arc(P[0]+(R()-0.5)*S*0.12,P[1]+(R()-0.5)*S*0.12,S*(0.003+0.009*R()*R()),0,6.2832); g.fill(); } return; }
       pour(P[0],P[1],P[2],len*P[3],w,c,al,cu); };
     g.save();
     // 1 the thin web, everywhere the song sounds
-    for(let j=0;j<lim;j++){ const e=s.ce[j]; if(e<0.2) continue; for(let k=0;k<Math.round(1+e*2.2);k++) mark(j,1,S*(0.5+1.1*e),S*0.0032,ink,0.85,agit*0.7); }
+    for(let j=0;j<lim;j++){ const e=s.ce[j]; if(e<0.2) continue; for(let k=0;k<Math.round(1.4+e*3.2);k++) mark(j,1,S*(0.5+1.1*e),S*0.0032,ink,0.85,agit*0.7); }
     // 2 the paint of the first variant, as long and as many as the bars are loud
-    if(cols.length) for(let j=0;j<lim;j++){ const e=s.ce[j]; if(e<0.32) continue; for(let k=0;k<Math.round(e*3.4*(M.d||1)*(M.k==='dab'?2.2:M.k==='drop'?1.6:1));k++) mark(j,2,S*(0.4+1.0*e),S*(0.008+0.012*e)*(M.w||1),cols[(j+k)%cols.length],0.92,agit); }
+    if(cols.length) for(let j=0;j<lim;j++){ const e=s.ce[j]; if(e<0.32) continue; for(let k=0;k<Math.round(e*3.4*(M.d||1)*(M.k==='dab'?1.25:M.k==='drop'?1.6:1));k++) mark(j,2,S*(0.4+1.0*e),S*(0.008+0.012*e)*(M.w||1),cols[(j+k)%cols.length],0.92,agit); }
     // 3 the pale paint over it, where the melody is high
     for(let j=0;j<lim;j+=2){ if(s.ct[j]<0.5 || s.ce[j]<0.3) continue; mark(j,3,S*(0.5+0.7*s.ce[j]),S*0.012,pale,0.97,agit*0.8); }
     // 4 the heavy black of the loud bars (all of it in the black pouring)
