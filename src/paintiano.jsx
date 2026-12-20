@@ -27432,7 +27432,7 @@ function _fg9Pod(pod, A, CW, CH, D, R, items, under, size, v7, pk){
     case 'T4': return mc({band:1,paper:1,fr:4,amp:0.1});
     case 'T5': return mc({diag:1,fr:4.5,amp:0.14,three:1});
     /* K17 Klimt: nine runs of the ornament bands */
-    case 'O1': return kb({n:7,dir:'h',fr:1.2,amp:0.05,k0:0,step:2,q:0.62,rest:0.5});
+    case 'O1': return kb({n:7,dir:'h',fr:1.2,amp:0.05,k0:0,step:2});
     case 'O2': return kb({n:9,dir:'r',fr:0.5,amp:0.06,k0:1,step:3});
     case 'O3': return kb({n:14,dir:'v',fr:2.2,amp:0.035,k0:4,step:1,q:0.66});
     case 'O4': return kb({n:5,dir:'d',fr:1.0,amp:0.08,k0:2,step:2});
@@ -27440,7 +27440,7 @@ function _fg9Pod(pod, A, CW, CH, D, R, items, under, size, v7, pk){
     case 'O6': return kb({n:6,dir:'r',fr:1.5,amp:0.1,k0:3,step:1,ph:0.7});
     case 'O7': return kb({n:8,dir:'r',cen:[1.02,-0.02],fr:0.9,amp:0.07,k0:2,step:3});
     case 'O8': return kb({n:8,dir:'d',fr:1.8,amp:0.05,k0:0,step:3,ph:2.2});
-    case 'O9': return kb({n:5,dir:'h',fr:0.7,amp:0.13,k0:3,step:2,ph:0.9,q:0.5,rest:0.62});
+    case 'O9': return kb({n:12,dir:'h',fr:0.7,amp:0.11,k0:3,step:2,ph:0.9});
     /* K14 Vasarely: nine laws of the lattice */
     case 'W1': return gd({nx:11,kind:'dot',cell:1,col:'two',sz:()=>0.3,mag:0.9});
     case 'W2': return gd({nx:13,kind:'sq',cell:1,col:'time',sz:(i,j,e)=>0.18+0.2*e,mag:0.5,rot:0.785});
