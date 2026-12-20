@@ -30469,6 +30469,21 @@ function _kol6Lay(P, chords, CW, CH, ss, keys, phs){
     if(nb){ const d=D.get(nb); p.x+=d[0]*(0.75+0.3*R()); p.y+=d[1]*(0.75+0.3*R()); } }
   for(const p of Q){ const m=Math.max(p.w,p.h)*0.3; p.x=Math.max(m*0.2,Math.min(CW-m*0.2,p.x)); p.y=Math.max(m*0.2,Math.min(CH-m*0.2,p.y)); }
 }
+/*KOL6DOM*/ // FEWER, ONE DOMINANT (20 Dec 2026 17:27, his "1", workshop __KOL='dom'): ten cut-outs of one size on the ground's own texture
+// said nothing in any layout. A collage stands on the opposite: one large cut-out that rules the picture (it may run off an edge), two to
+// four small ones as its counterpoint, and open ground. The pieces are the old ones, only fewer.
+function _kol6Dom(plan, CW, CH, ss){ const P=plan.P, R=_fgRng((ss|0)^0x0d0b1e55), S=Math.min(CW,CH);
+  const dom=P.find(p=>p.t===0); if(!dom) return; const sm=P.filter(p=>p.t>=2 && p.kind!=='strip').sort((a,b)=>b.r-a.r);
+  const k=2+((R()*3)|0), keep=sm.slice(0,k);
+  const f=1.3+0.25*R(); dom.w*=f; dom.h*=f; dom.sw=dom.w; dom.sh=dom.h; dom.r*=f; if(dom.pts2) dom.pts2=dom.pts2.map(([x,y])=>[x*f,y*f]); if(dom.pts) dom.pts=dom.pts.map(([x,y])=>[x*f,y*f]);
+  const ex=R()<0.5 ? -1 : 1, ey=R()<0.5 ? -1 : 1, side=R();   // it runs off one edge (or a corner), the open ground opposite
+  dom.x=CW/2+ex*(side<0.5 ? CW*0.5-dom.w*0.38 : CW*(0.1+0.08*R())); dom.y=CH/2+ey*(side<0.5 ? CH*(0.06+0.1*R()) : CH*0.5-dom.h*0.4); dom.rot=(R()-.5)*0.18;
+  // the small ones: one bites into the dominant's rim, the others lie out in the open ground, far from it and from each other
+  keep.forEach((p,j)=>{ p.r*=0.85; p.w*=0.85; p.h*=0.85; p.sw=p.w; p.sh=p.h; if(p.pts2) p.pts2=p.pts2.map(([x,y])=>[x*0.85,y*0.85]); if(p.pts) p.pts=p.pts.map(([x,y])=>[x*0.85,y*0.85]);
+    if(j===0){ const a=Math.atan2(CH/2-dom.y, CW/2-dom.x)+(R()-.5)*1.2, d=Math.min(dom.w,dom.h)*0.48; p.x=dom.x+Math.cos(a)*d; p.y=dom.y+Math.sin(a)*d; }
+    else { let best=null; for(let c=0;c<24;c++){ const x=CW*(0.12+0.76*R()), y=CH*(0.1+0.8*R()); let sc=Math.hypot((x-dom.x)/CW,(y-dom.y)/CH); for(const q of keep.slice(0,j)) sc=Math.min(sc, 1.3*Math.hypot((x-q.x)/CW,(y-q.y)/CH)); if(!best || sc>best[0]) best=[sc,x,y]; } p.x=best[1]; p.y=best[2]; }
+    p.rot=(R()-.5)*0.5; });
+  plan.P=[dom].concat(keep); }
 function _fuCollage6(ctx,CW,CH,chords,lim,gc,ss,mode,F,noGround,seed){
   const n=chords.length; if(!n) return;
   if((F.rv|0)>=9 && F.keys.length>=2 && F.keys.every(q=>q===F.keys[0]) && _KOL7_SC[F.keys[0]] && F.phs[0]!==F.phs[1] && (globalThis.__KOL==='new' || (_KOL7_ON[F.keys[0]] && globalThis.__KOL!=='old'))){ _fuCollage7(ctx,CW,CH,chords,lim,gc,ss,mode,F,noGround,seed); return; }   /*KOL7HOOK*/ // workshop only, until his word
@@ -30480,7 +30495,7 @@ function _fuCollage6(ctx,CW,CH,chords,lim,gc,ss,mode,F,noGround,seed){
   let cs=0; for(let i=0;i<n;i+=Math.max(1,(n/24)|0)){ const c=chords[i], ns=(c && (c.n||c.notes))||[]; cs=(cs*31+(ns.length ? (ns[0].m|0) : 7)+ns.length*131)>>>0; }   // the piece itself (the export paints from its own copy of the chords)
   const key0=['C6',keys.join(','),phs.join(','),seed|0,ss|0,CW,CH,mode,n,cs,(_variantCap==null ? '' : _variantCap),pk].join('|');
   let plan=_FU6_PLANS.get(key0);
-  if(!plan){ plan=_fu6Plan(chords,CW,CH,ss,keys.length,keys); if(globalThis.__KOL==='lay' && (F.rv|0)>=9) _kol6Lay(plan.P, chords, CW, CH, ss, keys, phs); if(_self) _kol6Shape(plan.P, keys[0], ss); else if(globalThis.__KOL!=='old' && globalThis.__S9ALT!=='k18' && (F.rv|0)>=9) _kol6Shape(plan.P, null, ss, keys); if(_FU6_PLANS.size>12) _FU6_PLANS.clear(); _FU6_PLANS.set(key0,plan); }
+  if(!plan){ plan=_fu6Plan(chords,CW,CH,ss,keys.length,keys); if(globalThis.__KOL==='dom' && (F.rv|0)>=9) _kol6Dom(plan, CW, CH, ss); if(globalThis.__KOL==='lay' && (F.rv|0)>=9) _kol6Lay(plan.P, chords, CW, CH, ss, keys, phs); if(_self) _kol6Shape(plan.P, keys[0], ss); else if(globalThis.__KOL!=='old' && globalThis.__S9ALT!=='k18' && (F.rv|0)>=9) _kol6Shape(plan.P, null, ss, keys); if(_FU6_PLANS.size>12) _FU6_PLANS.clear(); _FU6_PLANS.set(key0,plan); }
   // the ground: the first member's painting, painted on as the piece plays
   _fu6Own(ctx, keys[0], CW, CH, chords, L, gc, seed, mode, phs[0], !!noGround);
   const sheet=(m,q)=>{ const src=_fu6Can(Math.ceil(CW*q), Math.ceil(CH*q)), g=src.getContext('2d'); g.setTransform(q,0,0,q,0,0); _fu6Own(g, keys[m], CW, CH, chords, n, gc, seed, mode, phs[m], false); if(!plan.cut[m]) _fu6Cut(plan, m, _fu6Look(src,CW,CH), CW, CH); return src; };
