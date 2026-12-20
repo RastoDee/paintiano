@@ -27060,7 +27060,7 @@ const _S9_SCN={
   sfMit(g,W,H,s,p,R,G,o){ const S=Math.min(W,H), ph=o.phs||[1,2], a=(((ph[0]|0)%10)+10)%10, b=((((ph[1]===undefined ? (ph[0]|0)+3 : ph[1])|0)%10)+10)%10, TAU=Math.PI*2, cl=_s9cl;
     const m=48, ce=s.ce, ct=s.ct, pb=s.pb||new Array(m).fill(0), at=(arr,t)=>arr[Math.max(0,Math.min(m-1,Math.round(cl(t)*(m-1))))], lm=s.lm||[[s.tc,s.pc]];
     let sd=(a*37+b*11+3)*2654435761>>>0; const rnd=()=>{ sd=(sd+0x6D2B79F5)>>>0; let t=sd; t=Math.imul(t^(t>>>15),t|1); t^=t+Math.imul(t^(t>>>7),t|61); return ((t^(t>>>14))>>>0)/4294967296; }, gs=()=>(rnd()+rnd()+rnd()-1.5)/1.5;
-    const OIL=[[52,108,64],[38,70,120],[214,170,52],[186,72,46],[96,134,58],[120,60,96],[40,40,44]], CREAM=[244,238,226];
+    const OIL=[[52,108,64],[38,70,120],[214,170,52],[206,92,60],[96,134,58],[120,60,96],[60,120,150]], CREAM=[244,238,226];
     const C=(t,k)=>{ const q=((pb[Math.max(0,Math.min(m-1,Math.floor(cl(t)*m)))]|0)+(k|0)); return _s9mix(_s9mix(s.col(q%12),[120,112,100],0.15),OIL[q%7],0.5); };
     // ── the second variant: where the masses stand (zones in the order of the song) and the ground ──
     let Z=[], drip=0, clipO=null; g.fillStyle=_s9css(CREAM); g.fillRect(0,0,W,H);
@@ -27077,11 +27077,11 @@ const _S9_SCN={
       Z=[{x:W*0.5,y:H*0.5,rx:W*0.36,ry:H*0.22,an:0}]; }
     // ── the first variant: her hand. Every mass is built as she builds one: a few great loaded strokes, a body of medium ones, thin whips flung out of it, white
     // worked in, drips; each mass holds its own two or three colours. The variant sets the character of the hand ──
-    const HN=[{L:1,an:1.3,big:0.12,whip:0.25,dr:0.12},{L:0.6,an:3.2,big:0.04,whip:0.1,dr:0.05},{L:0.7,an:3.2,big:0.08,whip:0.35,dr:0.1,burst:1},{L:1.2,an:0.2,vert:1,big:0.15,whip:0.15,dr:0.5},{L:0.9,an:1.6,big:0.25,whip:0.12,dr:0.3,dark:1},
+    const HN=[{L:1,an:1.3,big:0.12,whip:0.25,dr:0.12},{L:0.9,an:3.2,big:0.12,whip:0.2,dr:0.08},{L:0.7,an:3.2,big:0.08,whip:0.35,dr:0.1,burst:1},{L:1.2,an:0.2,vert:1,big:0.15,whip:0.15,dr:0.5},{L:0.9,an:1.6,big:0.25,whip:0.12,dr:0.3,dark:1},
       {L:0.6,an:3.2,big:0.05,whip:0.1,dr:0.2,head:1},{L:2.2,an:0.9,big:0.25,whip:0.5,dr:0.1,white:1},{L:2.4,an:0.12,horiz:1,big:0.5,whip:0.05,dr:0,wash:1},{L:1.4,an:0.12,vert:1,big:0.1,whip:0.3,dr:0.15},{L:1,an:0.4,curve:1,big:0.12,whip:0.3,dr:0.1}][a];
     Z.forEach(z=>{ z.rx*=1.3; z.ry*=1.3; }); const N=Math.round((a===6 ? 60 : a===7 ? 50 : a===1 ? 190 : 130)+(a===6||a===7 ? 30 : 110)*s.em), nz=Z.length;
     if(clipO){ g.save(); g.beginPath(); g.ellipse(clipO[0],clipO[1],clipO[2],clipO[3],0,0,TAU); g.clip(); }
-    const st=(x,y,an,L,w,c,c2,bend,thin)=>_jmnStroke(g,x-Math.cos(an)*L/2,y-Math.sin(an)*L/2,x+Math.cos(an)*L/2,y+Math.sin(an)*L/2,bend,w,c,c2,rnd,thin);
+    const st=(x,y,an,L0,w,c,c2,bend,thin)=>{ const L=Math.max(L0,w*4.2); _jmnStroke(g,x-Math.cos(an)*L/2,y-Math.sin(an)*L/2,x+Math.cos(an)*L/2,y+Math.sin(an)*L/2,bend,w,c,c2,rnd,thin); };   /* never a stroke as wide as it is long: she has no blobs */
     const ZC=Z.map((z,k)=>{ const t=(k+0.5)/nz; let c0=C(t,0), c1=C(t,2), c3=C(t,5); if(HN.dark){ c0=_s9mix(c0,[28,26,34],0.5); c1=_s9mix(c1,[22,40,64],0.45); } return [c0,c1,c3]; });
     for(let i=0;i<N;i++){ const t=(i+0.5)/N; if(t>p+1e-6) break; const zi=Math.min(nz-1,Math.floor(t*nz)), z=Z[zi], pal=ZC[zi], tr=rnd(), tier=tr<HN.big ? 2 : tr<HN.big+HN.whip ? 0 : 1, out=rnd()<0.12;
       const sp=(z.sparse ? 0.6 : 1)*(a===1 ? 0.72 : 1)*(out ? 1.8 : 1)*(tier===2 ? 0.6 : 1), u=gs()*sp, v=gs()*sp, ca=Math.cos(z.an), sa=Math.sin(z.an), x=z.x+ca*u*z.rx-sa*v*z.ry, y=z.y+sa*u*z.rx+ca*v*z.ry, e=at(ce,t);
@@ -27102,7 +27102,7 @@ const _S9_SCN={
   // panels, planes cut on the diagonal, the oval mirror, three sweeps, a landscape in depth, one diagonal band, a floor in perspective, a pond with its white band).
   // The Composition (5, his treble clef) brings only its colour: his primaries. The song places the things in its time order and gives their tones.
   sfLic(g,W,H,s,p,R,G,o){ const S=Math.min(W,H), ph=o.phs||[1,2], a0=(((ph[0]|0)%10)+10)%10, b0=((((ph[1]===undefined ? (ph[0]|0)+3 : ph[1])|0)%10)+10)%10, TAU=Math.PI*2, cl=_s9cl;
-    let a=a0, b=b0; const mix5=(a===5||b===5); if(a===5&&b===5){ a=4; b=0; } else if(a===5) a=b; else if(b===5) b=a;
+    let a=a0, b=b0; const mix5=(a===5||b===5); if(a===5&&b===5){ a=4; b=0; } else if(a===5) a=b;   /* as the second, the Composition gives its three panels (the clef is never drawn) */
     const m=48, ce=s.ce, pb=s.pb||new Array(m).fill(0), at=(arr,t)=>arr[Math.max(0,Math.min(m-1,Math.round(cl(t)*(m-1))))];
     let sd=(a0*41+b0*13+5)*2654435761>>>0; const rnd=()=>{ sd=(sd+0x6D2B79F5)>>>0; let t=sd; t=Math.imul(t^(t>>>15),t|1); t^=t+Math.imul(t^(t>>>7),t|61); return ((t^(t>>>14))>>>0)/4294967296; };
     const BLK=[22,20,24], WHT=[248,246,238], PRI=[[246,206,40],[214,44,40],[34,84,172]];
@@ -27133,13 +27133,16 @@ const _S9_SCN={
       for(let q=0;q<7;q++){ const t=(q+0.5)/7, d=(t-0.5)*L*0.78; slot(cx+Math.cos(an)*d,cy+Math.sin(an)*d,S*0.24,S*0.3,an,t); } }
     else if(b===8){ const fy=H*0.58; dotsIn(0,0,W,fy,rect(0,0,W,fy),PRI[2],(x,y)=>0.25+0.3*y/fy); g.fillStyle=css([214,212,206]); g.fillRect(0,fy,W,H-fy); dotsIn(0,fy,W,H-fy,rect(0,fy,W,H-fy),BLK,(x,y)=>0.25+0.55*(y-fy)/(H-fy));
       for(let q=0;q<3;q++){ const t=(q+0.5)/3, w=S*(0.3+0.1*at(ce,t)), x=W*(0.22+0.28*q); g.fillStyle=css(BLK); g.beginPath(); g.ellipse(x-w*0.2,fy+S*0.03+q*S*0.02,w*0.6,S*0.035,0,0,TAU); g.fill(); slot(x,fy-w*0.45+q*S*0.02,w,w*0.9,0,t); } }
+    else if(b===5){ const mg=S*0.025, lw0=W*0.42; const pans=[[mg,mg,lw0-mg*1.5,H-mg*2],[lw0+mg*0.5,mg,W-lw0-mg*1.5,H*0.45-mg],[lw0+mg*0.5,H*0.45+mg*0.5,W-lw0-mg*1.5,H*0.55-mg*1.5]];
+      pans.forEach((r,k)=>{ const c=_s9mix(C(k/3+0.1,k*2),WHT,0.35); g.fillStyle=css(c); g.fillRect(r[0],r[1],r[2],r[3]); if(k===2){ g.save(); rect(...r)(); g.clip(); for(let q=0;q<5;q++){ g.strokeStyle=css(q%2 ? WHT : PRI[2]); g.lineWidth=S*0.03; g.beginPath(); g.arc(r[0]+r[2],r[1]+r[3],S*(0.08+q*0.06),Math.PI,Math.PI*1.5); g.stroke(); } g.restore(); } out(rect(...r)); });
+      slot(pans[0][0]+pans[0][2]/2,H*0.3,pans[0][2]*0.8,H*0.36,0,0.15); slot(pans[0][0]+pans[0][2]/2,H*0.72,pans[0][2]*0.8,H*0.36,0,0.4); slot(pans[1][0]+pans[1][2]/2,pans[1][1]+pans[1][3]/2,pans[1][2]*0.8,pans[1][3]*0.78,0,0.65); slot(pans[2][0]+pans[2][2]*0.4,pans[2][1]+pans[2][3]*0.4,pans[2][2]*0.6,pans[2][3]*0.5,0,0.9); }   // the Composition's three panels: a tall one, two beside it, his arcs in the corner
     else { g.fillStyle=css(bg); g.fillRect(0,0,W,H); dots(rect(0,0,W,H),_s9mix(bg,BLK,0.15)); g.save(); g.translate(W/2,H/2); g.rotate(-1.0); g.fillStyle=css(WHT); g.fillRect(-W*2,-S*0.05,W*4,S*0.1); g.restore();
-      for(let q=0;q<8;q++){ const t=(q+0.5)/8; slot(W*(0.12+0.76*rnd()),H*(0.08+0.84*t),S*(a===6||a===7 ? 0.42 : 0.26),S*(a===6||a===7 ? 0.3 : 0.24),rnd()*TAU*0.1,t); } }
+      for(let q=0;q<8;q++){ const t=(q+0.5)/8; slot(a===6 ? W*((q%2) ? 0.7 : 0.3) : W*(0.12+0.76*rnd()),H*(0.08+0.84*t),S*(a===6||a===7 ? 0.42 : 0.26),S*(a===6||a===7 ? 0.3 : 0.24),rnd()*TAU*0.1,t); } }
     // ── the first variant: the things ──
     if(clipP){ g.save(); clipP(); g.clip(); }
     SL.sort((u,v)=>u.t-v.t).forEach((q,i)=>{ if(q.t>p+1e-6) return; const c1=C(q.t,i), c2=C(q.t,i+2), w=q.w, h=q.h; g.save(); g.translate(q.x,q.y); g.rotate(q.rot);
       const P=(pts)=>()=>{ g.beginPath(); pts.forEach((z,k)=>k?g.lineTo(z[0],z[1]):g.moveTo(z[0],z[1])); g.closePath(); }, fillP=(f,c)=>{ f(); g.fillStyle=css(c); g.fill(); };
-      if(a===0){ const n=12, rr=Math.max(Math.min(w,h)*0.5,Math.max(w,h)*0.24), pts=[]; for(let k=0;k<n*2;k++){ const an=k/(n*2)*TAU, r=(k%2) ? rr*0.45 : rr*(0.85+0.15*Math.sin(k*1.7)); pts.push([Math.cos(an)*r*Math.min(1.4,w/Math.min(w,h)),Math.sin(an)*r]); } const f=P(pts); fillP(f,PRI[1]); out(f); const f2=P(pts.map(z=>[z[0]*0.62,z[1]*0.62])); fillP(f2,PRI[0]); out(f2); }
+      if(a===0){ const n=12, rr=Math.min(Math.max(Math.min(w,h)*0.5,Math.max(w,h)*0.24),Math.max(w,h)*0.5,w*0.7), pts=[]; for(let k=0;k<n*2;k++){ const an=k/(n*2)*TAU, r=(k%2) ? rr*0.45 : rr*(0.85+0.15*Math.sin(k*1.7)); pts.push([Math.cos(an)*r*Math.min(1.4,w/Math.min(w,h)),Math.sin(an)*r]); } const f=P(pts); fillP(f,PRI[1]); out(f); const f2=P(pts.map(z=>[z[0]*0.62,z[1]*0.62])); fillP(f2,PRI[0]); out(f2); }
       else if(a===1){ const f=P([[-w/2,-h/2],[w/2,-h/2],[w/2,h/2],[-w/2,h/2]]); fillP(f,_s9mix(c1,WHT,0.2)); dotsIn(q.x-w,q.y-h,w*2,h*2,f,_s9mix(c1,BLK,0.3)); const k=i%3, u=Math.min(w,h)*0.35;
         if(k===0){ const wv=P([[-u*1.2,u*0.5],[-u*0.6,-u*0.6],[0,-u*0.2],[u*0.7,-u*0.8],[u*1.2,u*0.5]]); fillP(wv,PRI[2]); out(wv); } else if(k===1){ g.beginPath(); g.arc(0,u*0.3,u*0.8,Math.PI,0); g.closePath(); g.fillStyle=css(PRI[0]); g.fill(); out(()=>{ g.beginPath(); g.arc(0,u*0.3,u*0.8,Math.PI,0); g.closePath(); }); for(let r=0;r<2;r++){ g.fillStyle=css(PRI[2]); g.fillRect(-u*1.2,u*0.45+r*u*0.3,u*2.4,u*0.14); } }
         else { const bb=()=>{ g.beginPath(); g.ellipse(0,-u*0.1,u*1.1,u*0.7,0,0,TAU); g.moveTo(-u*0.3,u*0.5); g.lineTo(-u*0.7,u*1.0); g.lineTo(0,u*0.55); }; bb(); g.fillStyle=css(WHT); g.fill(); out(bb); }
