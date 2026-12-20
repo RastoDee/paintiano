@@ -431,7 +431,10 @@ Changed only where a gene was weak (audit of 55 pairs):
   Matisse OLD, but its stamped discs are his cut papers (`v9mtcut`: coral, Vence leaf, algue, feuille from `_MT_SH`) and its stars the
   broad star of Icarus (`v9mtstar`), larger, full colour, a paper that would lie on another slides down to a free place (`_FG9_MTPL`);
   9 + 4 and 6 + 9 he liked as they were and they are untouched.
-  OLD (`_S9_OFF`, their builds stay in the code and are not entered) = Matisse, Rothko, Kusama, Bauhaus. Not done yet: RafFel,
+  Kusama NEW since his "1": one picture of her Dot chains (`_fs9KuC`, `kusamaPhaseChains` told through `_S9_Q.kc`): variant A gives the mark
+  (`_KU_MK`: the room's light, the net's loop, an eye, a dotted sphere, a tentacle tip, else her dot; `_kuMark`), variant B how the chains
+  run and their ground (`_KU_RUN`); the chains swell where the piece is loudest. Pumpkin, Flowers, Tulips give only a ground colour.
+  OLD (`_S9_OFF`, their builds stay in the code and are not entered) = Matisse, Rothko, Bauhaus. Not done yet: RafFel,
   Francis, Vasarely, Riley, af Klint, Haring, Mitchell, Lichtenstein, Delaunay, Thomas, and Pollock and Stella (their scenes `sfPol` /
   `sfSte` exist, see below). His rules: (1) a figure of one variant set into the world of the other is a COLLAGE, also for the same
   painter ("you paste something on something") — never again; the way that works is one composing picture taking orders from both
