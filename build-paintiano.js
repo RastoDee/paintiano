@@ -37,6 +37,7 @@ const REF  = path.join(ROOT, 'src', 'paintianoRef.jsx');
 const ORDER = [
   '01-core-head.jsx', // imports + §1 constants/math + §2 parsers
   '02-draw.jsx',      // §3 canvas draw functions
+  '02z-fusions-1215.jsx', // the painters' file of build 1215 in a closed scope: the fusions that go back to that state (see its head)
   '03-i18n.jsx',      // §4 i18n / concept / guide
   '04-songs.jsx',     // §5 song data / library / moods
   '06-demo-reel.jsx', // §6b demo-reel data + phase timeline (used by main)
