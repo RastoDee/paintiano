@@ -43,26 +43,3 @@ export const spNames = (q) => {
   const cl = (x) => String(x || '').replace(/[<>\u0000-\u001f]/g, '').trim().slice(0, 24);
   return (q.ns != null ? String(q.ns).split(',') : [q.n, q.n2]).map(cl).filter(Boolean).slice(0, 8);
 };
-
-// the built-in pictures (?img=<place>), in the app's own order (SAMPLE_IMAGES in 03-i18n.jsx): its file and its name
-export const IMAGES = [
-  ["/samples/sample-image.jpg", "The Starry Night — Van Gogh"],
-  ["/samples/sample-monet.jpg", "Water Lily Pond — Monet"],
-  ["/samples/sample-munch.jpg", "The Scream — Munch"],
-  ["/samples/sample-hokusai.jpg", "The Great Wave off Kanagawa — Hokusai"],
-  ["/samples/sample-seurat.jpg", "A Sunday on La Grande Jatte — Seurat"],
-  ["/samples/sample-renoir.jpg", "Dance at Le Moulin de la Galette — Renoir"],
-  ["/samples/sample-gauguin.jpg", "Mahana no atua — Gauguin"],
-  ["/samples/sample-klimt.jpg", "The Kiss — Klimt"],
-  ["/samples/sample-kandinsky.jpg", "Composition VII — Kandinsky"],
-  ["/samples/sample-botticelli.jpg", "The Birth of Venus — Botticelli"],
-  ["/samples/sample-bruegel.jpg", "Hunters in the Snow — Bruegel"],
-  ["/samples/sample-xmas-latour.jpg", "The Newborn — La Tour"],
-  ["/samples/sample-xmas-friedrich.jpg", "Winter Landscape — Friedrich"],
-  ["/samples/sample-xmas-johansen.jpg", "Merry Christmas — Johansen"],
-  ["/samples/sample-xmas-hiroshige.jpg", "Night Snow at Kambara — Hiroshige"],
-  ["/samples/sample-xmas-gauguin.jpg", "Christmas Night — Gauguin"],
-  ["/samples/sample-xmas-botticelli.jpg", "Mystic Nativity — Botticelli"]
-];
-// a composer's name from his key (?c=chopin,glass)
-export const CNAME = (k) => ({ tchaikovsky: 'Tchaikovsky', rachmaninov: 'Rachmaninov', hisaishi: 'Hisaishi' })[k] || (String(k).charAt(0).toUpperCase() + String(k).slice(1));

@@ -1401,11 +1401,7 @@ function pfPiano(opts){
     triggerAttackRelease(note, dur, time, gain, raw){
       const c = C || { vel:1, tail:1, piano:true };
       const g0 = (gain == null ? 1 : gain), g = Math.min(1, g0 * c.vel);
-      // a key played live (Compose) starts at Tone.now(): with a room and an echo in the chain an iPhone renders its sound in larger
-      // steps, the moment is already gone when the voice starts — the analog synth stayed silent, the Rhodes popped (his words,
-      // 17 Dec 2026, only in their own sound). The other voices start at least 80 ms ahead; a piece's notes are scheduled earlier anyway
-      if (c.extra) { try { const m = Tone.Frequency(note).toMidi(); let tx = time; try { const ac = Tone.getContext().rawContext, t0 = ac.currentTime + 0.08; if (!(typeof tx === 'number') || tx < t0) tx = t0; } catch(_) {}
-        c.extra(note, m, (typeof raw === 'number') ? raw : (typeof dur === 'number' ? dur * 0.55 : 0.5), tx, g0); } catch(_) {} }
+      if (c.extra) { try { const m = Tone.Frequency(note).toMidi(); c.extra(note, m, (typeof raw === 'number') ? raw : (typeof dur === 'number' ? dur * 0.55 : 0.5), time, g0); } catch(_) {} }
       if (!c.piano) return;
       const d = (typeof dur === 'number') ? dur * c.tail : dur;
       const v = g * 127;
