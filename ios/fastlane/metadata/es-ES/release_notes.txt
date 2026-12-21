@@ -1,6 +1,6 @@
 Novedades de la 1.6
-• Pintores: cada uno tiene 10 cuadros nuevos y cada deslizar pinta otro, sin fin.
-• Fusiones: Síntesis y Génesis pintan mejor, un pintor consigo mismo pinta de nuevo.
+• Pintores: cada uno tiene 10 cuadros nuevos.
+• Fusiones: Síntesis y Génesis pintan mejor.
 • Inicio: piezas y cuadros de hoy, lo guardado, Juntos y el menú.
 • Estudio: controles en burbujas sobre la pintura.
 • Vibe: pintores, paletas e instrumentos en una tarjeta.
