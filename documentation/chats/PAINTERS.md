@@ -598,3 +598,24 @@ Not checked on a phone: how smooth it is during playback.
 - The owner: "why is the Synthesis pastel nearly always", then "I want Syntheses that are not pastel in the build". Every Synthesis (rules 9: a painter with himself, pairs, three and four painters, also the ones the locked 1215 file paints) now passes its colours through `_vivCss` while it paints (`drawFusionOverlay` → `_VIV`, `_vivInstall` in `02-draw.jsx`): saturation back, a pale tone down to a full one; greys, black, white and near-white grounds unchanged. `globalThis.__PFVIV=0` switches it off for a comparison. Collage and Genesis are not touched.
 - Pollock leading a Synthesis keeps his new pouring only in the three pairs the owner approved (guest Matisse, Hokusai, Lichtenstein). With any other guest and with three or four painters his pouring turned every guest's mark into poured paint and the guests were gone (Pollock × af Klint × Bauhaus × Klee was a pure Pollock), so those paint through the locked 1215 file like the other fusions (his "Y", 21 Dec 09:20).
 - Not verified on a phone: the look of the stronger colours on the iPhone screen, and the growth of the picture with the music.
+
+## Rested swipes, thin layers, the full overview (21 Dec 2026)
+
+- **The overview.** All of main 1e910c9e was rendered (24 painters × Synthesis, Genesis, Collage with himself / 2 / 3 / 4, plus swipes
+  11–26: 672 pictures) and marked twice, by the thread and by the critic (A 228, B 233, C 96, X 110). Blocked (X): Synthesis of 3 and 4
+  (21, 20), Synthesis pairs (12), Genesis of 3 and 4 (14, 14), 22 solo swipes; no Collage. Lists: project files
+  `maliari-synteza-34/prehlad/` (`crit.json`, `rate.py`, the job lists). Genesis is stopped until the new year (his word 09:28).
+- **Rested, not deleted** (his yes to the 22 blocked swipes; each comes back when it is repaired). A swipe number means a different
+  picture for every piece, so what rests is the kind, in the `_ONE` table:
+  `noG:1` = no inner Genesis for now (Francis, Matisse, Klee, Haring, Riley; Monet through his own `kinds`): 13 of the 22 were an inner
+  Genesis, outlined shapes on a pale ground. A Collage takes its place.
+  `hold:1` on a way = not painted pure for now, still inside fusions: Picasso's line, Mondrian's colourA,
+  Klee's polyphony, Thomas's pond, af Klint's botany. Free is not touched (it paints his three variants directly).
+  `no:['E4.7']` = one inner fusion that is not painted (Mitchell, fields + dark).
+- **Thin layers** (`_vivA` in the full-pigment step of the Synthesis): a translucent stroke covers more (alpha 0.3 → 0.43, 0.5 → 0.65),
+  both in `rgba()` colours and under `globalAlpha`. It helps, it does not cure: Francis, Riley and Mitchell leading other painters
+  are still pale, because the locked 1215 copy paints them so; that goes with the rebuild of the Synthesis (pairs, then 3, then 4).
+- **Kusama's tentacles anew** (`_kunLife2`, his yes 21 Dec 11:39 after three rounds): her own painting "life" bends and curls, dots in even
+  rows; one tentacle has one dot colour, dark on a light body, white on a deep one (his word: the tentacles alternate, not the dots);
+  the wall is plain, no dots (his word); colours from the piece so it does not read as a copy of her red room. Inside fusions
+  (her variant 8) the first tentacles still paint, until he has seen those. `__KT=0` paints the first ones. Her `life` is not rested any more.
