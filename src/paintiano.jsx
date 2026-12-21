@@ -28937,6 +28937,22 @@ const _FU0_VAR9={
 // are a gesture — a line, a wave, a pour, a facet, a stroke; any other mark of his is painted in the leader's own form, in the guest's colour.
 const _FS9_GUEST=new Set(['wave','crest','arc','rain','stripe','wavyline','brush','drip','splat','neon','beam','zigzag','facet','tri','dot','bar','mdab','dab',
   'v9pour','v9lightline','v9inkstroke','v9longline','v9scrawl','v9lineset','v9blackcurve','v9foamwave','v9falls','v9bolt','v9cloudbar','v9crestband','v9facetline','v9bamboo','v9vstrokes','v9wide','v9strokefield','v9drips','v9clump','v9burst','v9hangdrip','v9paintband','v9pinstripe','v9diagbar','v9curveband','v9inksplat','v9willow','v9tornband','v9string','phiarc','v9harmono','v9hatchfacet']);
+// RULES 9 with THREE OR FOUR painters (21 Dec 2026, the owner's "2"): the guests were gone. Every guest mark that is not a gesture
+// was redrawn in the leader's form, and the guests shared a quarter of the marks between them, so with four painters each guest had
+// a twelfth, in the leader's shape: Francis x Riley x Haring x Rothko was Francis alone. Now, from the third painter on, every guest
+// paints his share in his own hand: the marks his solo pictures are made of, never his sign or a motif (no Haring figure, no heart, no
+// Matisse cut-out, no Monet haystack) - those would be stickers on the leader's picture. The leader keeps two marks in three,
+// a guest's hand mark is smaller than the leader's and lays no outline, a guest Rothko lays a flat, breathing field. Where the
+// picture is a scene that lays almost no marks, the guests' share still comes through. __S34P (workshop only): the same hands for
+// a guest of a pair whose mark would be redrawn in the leader's form (Haring x Rothko: Rothko's fields instead of purple figures).
+const _FS9_HAND3={ raffel:{v9harmono:.4,phiarc:.4,v9string:.2}, picasso:{v9lightline:1}, matisse:{v9arabesque:1},
+  pollock:{v9pour:1}, bloom:{blob:.7,v9hangdrip:.3}, kusama:{dot:.5,dotline:.3,v9dotring:.2}, miro:{v9inkstroke:.4,miroblob:.3,v9inksplat:.2,v9longline:.1},
+  mondrian:{gridline:.7,bar:.3}, bauhaus:{disc:.3,v9glassbar:.3,tri:.2,rect:.2}, kandinsky:{v9blackcurve:.3,v9lineset:.3,disc:.2,tri:.2},
+  gold:{v9mosaicstrip:.6,tile:.4}, rothko:{v9softfield:1}, bulge:{checker:.6,v9tiltsq:.4}, wave:{wavyline:.7,v9crestband:.3},
+  spiral:{petal:1}, arcs:{v9curveband:1}, pop:{zigzag:1},
+  mitchell:{v9clump:.5,v9vstrokes:.3,v9burst:.2}, monet:{mdab:.6,v9padcluster:.2,v9willow:.2}, hokusai:{v9foamwave:.3,crest:.3,v9cloudbar:.2,rain:.2},
+  lichtenstein:{brush:.7,wave:.3}, klee:{tile:.5,rect:.3,v9dotveil:.2}, delaunay:{orphic:.5,v9arcring:.3,facet:.2}, thomas:{dab:.6,v9dabcol:.4} };
+const _fs9Many=(F)=>(F.rv|0)>=9 && F.keys && new Set(F.keys).size>2;
 // The painters the review found weakest in the Synthesis, by what their own hand needs there:
 //   bloom   Sam Francis paints saturated stains with the white of the paper between them — they were three veils each, a pastel fog
 //   rothko  his fields lie one above the other across the canvas, few and large — they were scattered patches, a patchwork
@@ -29313,10 +29329,10 @@ function _fu0Mark(ctx, kind, r, col, F, R, ang, col2){
         if(ny===null) return; E=[x,ny,r,k]; L.push(E); }
       if(E[1]!==y){ ctx.save(); ctx.translate(0,E[1]-y); try{ _fu0Mark(ctx,kind,r,col,F,R,ang,col2); } finally { ctx.restore(); } return; } } }   // no paper lies over another: one that would is not cut (the same mark painted again keeps its place)
   if((F.rv|0)>=9 && globalThis.__S9ALT!=='k18' && (globalThis.__S9ALT==='nite' || (F.keys[0]==='pollock' && (F.phs[0]|0)>0 && !F.keys.every(k=>k==='pollock')))){ if(kind==='splat') kind='v9drop'; else if(kind==='v9pour') kind='v9skein'; }   // rules 9: Pollock pours and flings, in every Synthesis (the stamped discs and the beaded skein are gone)
-  /*F9SYN*/ if(_FG_FORM9[kind]){ ctx.save(); ctx.rotate(ang); ctx.globalAlpha=Math.max((F.rv|0)>=9 ? (F.edge>0.15 ? _FS9[6] : _FS9[1]) : 0, F._lf||0, Math.min(F.alpha/Math.sqrt(F.layers), F._la||1)); ctx.fillStyle=col; ctx.strokeStyle=col; const _k0=(F.rv|0)>=9 ? F.keys[0] : '';
+  /*F9SYN*/ if(_FG_FORM9[kind]){ ctx.save(); ctx.rotate(F._g3==='rothko' ? 0 : ang); ctx.globalAlpha=Math.max((F.rv|0)>=9 ? (F.edge>0.15 ? _FS9[6] : _FS9[1]) : 0, F._lf||0, Math.min(F.alpha/Math.sqrt(F.layers), F._la||1)); ctx.fillStyle=col; ctx.strokeStyle=col; const _k0=(F.rv|0)>=9 ? F.keys[0] : '';
     if(_k0==='pollock' && (kind==='v9pour' || kind==='v9skein')){ const q=R(); ctx.globalAlpha*=0.55+0.45*q; if(ctx.scale) ctx.scale(0.6+0.9*q, 0.6+0.9*q); }   // sixth pass: Pollock's skeins vary in weight and length (the review: one intensity)
-    const _rth=(_k0==='rothko' && _FS9_FIELD.has(kind)) ? ((_fs9Cell(F)||{}).rth||{}) : null;
-    if(_rth){ ctx.shadowBlur=Math.min(40, r*(_rth.ns ? 0.24 : 0.16)); ctx.shadowColor=col; }   // sixth pass: Rothko's edges breathe
+    const _rth=(F._g3==='rothko' && _FS9_FIELD.has(kind)) ? {ns:1, glz:1} : (_k0==='rothko' && _FS9_FIELD.has(kind)) ? ((_fs9Cell(F)||{}).rth||{}) : null; if(F._g3==='rothko') ctx.globalAlpha*=0.55;   // a guest Rothko (three or four painters): his field lies flat and breathes, it does not cut the picture
+    if(_rth){ ctx.shadowBlur=F._g3==='rothko' ? Math.min(120, r*0.6) : Math.min(40, r*(_rth.ns ? 0.24 : 0.16)); ctx.shadowColor=col; }   // sixth pass: Rothko's edges breathe
     try{ _FG_FORM9[kind](ctx, r, col, (_rth && _rth.ns) ? col : (col2===col ? _fuRgbCss(_fuRgb(col).map(v=>v*0.62)) : col2), R); }catch(_){ }   // seventh pass: a field without stripes where they read mechanical
     if(_rth){ ctx.shadowBlur=0; try{ const g2=_fuRgbCss(_fuRgb(col).map(v=>v+(255-v)*0.22)); ctx.fillStyle=g2; ctx.strokeStyle=g2; for(let q=0;q<(_rth.glz||1);q++){ ctx.globalAlpha*=(q ? 0.7 : 0.32); if(ctx.scale) ctx.scale(q ? 0.78 : 0.82, q ? 0.72 : 0.7); _FG_FORM9[kind](ctx, r, g2, g2, R); } }catch(_){ } }   // and a lighter glaze inside (two where the field was flat): depth, not a flat cut   // and a lighter glaze inside: depth, not a flat cut
     ctx.restore(); ctx.globalAlpha=1; return; }   // rules 9: the variant's own forms
@@ -29465,7 +29481,7 @@ function _fu0Mark(ctx, kind, r, col, F, R, ang, col2){
       ctx.save(); ctx.clip(); ctx.fillStyle=F.groundLum>128?'rgba(255,255,255,.55)':'rgba(0,0,0,.35)';
       const st=Math.max(3,rr*.22); for(let yy=-rr*2;yy<rr*2;yy+=st) for(let xx=-rr*2;xx<rr*2;xx+=st){ ctx.beginPath(); ctx.arc(xx,yy,st*.28,0,6.2832); ctx.fill(); } ctx.restore();
     }
-    if(p===0 && F.outline>0 && R()<F.outline && kind!=='drip' && kind!=='splat' && kind!=='dab' && kind!=='stripe'){ ctx.globalAlpha=1; ctx.strokeStyle=F.groundLum>128?'#141414':'#f4efe4'; ctx.lineWidth=Math.max(1.2,rr*.09); ctx.stroke(); }
+    if(p===0 && F.outline>0 && !F._g3 && R()<F.outline && kind!=='drip' && kind!=='splat' && kind!=='dab' && kind!=='stripe'){ ctx.globalAlpha=1; ctx.strokeStyle=F.groundLum>128?'#141414':'#f4efe4'; ctx.lineWidth=Math.max(1.2,rr*.09); ctx.stroke(); }
     ctx.restore();
   }
   ctx.globalAlpha=1;
@@ -29486,7 +29502,7 @@ function _fu0Layer(g, K, layer, i0, i1, more, grow, pos, rec){
     // breathing room: fewer marks the more painters share the canvas (crowd)
     const E=(c&&typeof c._E==='number')?c._E:0.5;
     const _C9=(K.C9===undefined) ? (K.C9=_fs9Cell(F)||{}) : K.C9;   // seventh pass: this picture's own rule (see _FS9_CELL)
-    if(R() > (_C9.dens||1)*F.density*(0.45+lf*0.55)*K.bigCap*K.crowd*more*((F.rv|0)>=9 ? Math.max(0.2,Math.min(1.7,0.25+1.6*E)) : 1)) continue;   // rules 9: a quiet passage lays less paint, a loud one more
+    if(R() > ((_C9.dens && _fs9Many(F) && ((i*7+layer*3)%3)===0) ? 0.5 : (_C9.dens||1))*F.density*(0.45+lf*0.55)*K.bigCap*K.crowd*more*((F.rv|0)>=9 ? Math.max(0.2,Math.min(1.7,0.25+1.6*E)) : 1)) continue;   // rules 9: a quiet passage lays less paint, a loud one more
     _setCurE(E);
     let mt=0; for(const q of ns) mt+=(q.m!==undefined?q.m:(typeof q==='number'?q:60));
     const pitch=Math.max(0,Math.min(1,(mt/ns.length-K.pLo)/K.pSpan));
@@ -29497,14 +29513,14 @@ function _fu0Layer(g, K, layer, i0, i1, more, grow, pos, rec){
       const note=ns[j]; const m=note.m!==undefined?note.m:(typeof note==='number'?note:60), v=note.v!==undefined?note.v:80;
       // this chord's painter — a fair round-robin, so a duo really is 50/50;
       // the painter keeps its own vocabulary and size, the hand stays fused
-      /*F9RR*/ const _mi=((F.rv|0)>=9 && F.keys.length>1) ? ((((i*7+layer*3)%4)!==0) ? 0 : 1+((i+layer)%(F.keys.length-1))) : (i+layer)%F.keys.length;   // rules 9: the painter whose variant is on screen paints two marks in three, the others share the third
+      /*F9RR*/ const _mi=((F.rv|0)>=9 && F.keys.length>1) ? ((((i*7+layer*3)%(_fs9Many(F) ? 3 : 4))!==0) ? 0 : 1+(((_fs9Many(F) ? ((i/3)|0) : i)+layer)%(F.keys.length-1))) : (i+layer)%F.keys.length;   // rules 9: the painter whose variant is on screen paints two marks in three, the others share the third
       const PD=_fu0DnaOf(F.keys[_mi], F.phs[_mi], F.rv);
       if(/^(mosaic|notes)$/.test(F.keys[_mi])){   // the Mosaic (17 Dec 2026)
         break; }   // its chords paint no mark: the Mosaic itself lies under the hand as the ground (_fuSynth5)
       const _cm9=(_fs9Cell(F)||{}).mark;   // sixth pass: a picture whose leader takes another mix of his own forms (see _FS9_CELL)
       let kind=_fu0Pick((_mi===0 && _cm9) || PD.mark,R());
       /*F9SFIX*/ if((F.rv|0)>=9 && _mi!==0 && /^v9(sheet|staff)$/.test(kind)){ const o={}; for(const [q,w] of Object.entries(PD.mark)) if(!/^v9(sheet|staff)$/.test(q)) o[q]=w; kind=Object.keys(o).length ? _fu0Pick(o,R()) : (F.keys[_mi]==='lichtenstein' ? 'benday' : 'rect'); }   // the sheet music is the picture of Picasso's and Lichtenstein's own variant: as a partner's mark it ran through every painter (the audit, 19 Dec)
-      /*S9G*/ let _gs=null, _gt=null; if((F.rv|0)>=9 && _mi!==0 && (!_FS9_GUEST.has(kind) || _C9.nog)){ const LD=_fu0DnaOf(F.keys[0], F.phs[0], F.rv); kind=_fu0Pick(_cm9 || LD.mark,R()); _gs=1; if(/^(mono|gold|dark)$/.test(LD.tone||'')) _gt=LD.tone; }   // rules 9: a guest's sign is painted in the leader's form, in the guest's colour
+      /*S9G*/ let _gs=null, _gt=null; F._g3=''; if(_mi!==0 && (_fs9Many(F) || (globalThis.__S34P && (F.rv|0)>=9 && !_C9.nog && !_FS9_GUEST.has(kind))) && _FS9_HAND3[F.keys[_mi]]){ kind=_fu0Pick(_FS9_HAND3[F.keys[_mi]],R()); F._g3=F.keys[_mi]; /* see _FS9_HAND3 */ } else if((F.rv|0)>=9 && _mi!==0 && (!_FS9_GUEST.has(kind) || _C9.nog)){ const LD=_fu0DnaOf(F.keys[0], F.phs[0], F.rv); kind=_fu0Pick(_cm9 || LD.mark,R()); _gs=1; if(/^(mono|gold|dark)$/.test(LD.tone||'')) _gt=LD.tone; }   // rules 9: a guest's sign is painted in the leader's form, in the guest's colour
       // Kusama's flat patchwork panels read as plain squares next to another
       // hand — in a crossing they become a loose drift of polka dots.
       const _kus = F.keys[_mi]==='kusama';
@@ -29515,6 +29531,7 @@ function _fu0Layer(g, K, layer, i0, i1, more, grow, pos, rec){
       F._ht=_gs ? 0 : (PD.halftone||0);   // a guest's sign painted in the leader's form takes no Ben-Day screen either
       const base=S*(sz0+(sz1-sz0)*(0.2+E*0.8))*(1.5-lf*0.7)*(j===0?1:0.6)*grow;
       let r=Math.max(_kus&&kind==='dotcluster' ? S*0.03 : 1.2, base*(0.8+R()*0.4))*(_hs&&kind==='disc' ? 0.78 : 1);   // a disc in a heart's place lays as much paint as the heart did
+      if(F._g3 && F._g3!=='rothko') r*=0.75;   // with three or four painters a guest's hand is a voice in the leader's picture, not a second picture over it
       const [cr,cg,cb]=gc(m,v);
       let col=_fu0Tone([cr,cg,cb],F,R());   // the song's own colour, through the one blended tone
       const n2=ns[(j+1)%ns.length]; const [c2r,c2g,c2b]=gc(n2.m!==undefined?n2.m:60, n2.v!==undefined?n2.v:80);
