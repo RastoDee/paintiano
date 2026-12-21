@@ -2225,7 +2225,6 @@ const GuideModal = memo(function GuideModal({pro=false, onRead=null, rdK=0, book
             const wide=(g.wide||[]).indexOf(id)>=0, a=GUIDE_TILE_ART[id], fill={position:'absolute',inset:0,width:'100%',height:'100%'};
             const art = Array.isArray(a) ? (<span aria-hidden="true" style={{...fill,display:'flex'}}>{a.map((x,i)=>(<img key={i} src={'/guide/'+x+'.webp'} alt="" loading="lazy" style={{flex:1,minWidth:0,height:'100%',objectFit:'cover'}}/>))}</span>)
               : a==='@ges' ? (<span aria-hidden="true" style={{...fill,background:GUIDE_TOPIC.studio.g,display:'flex',alignItems:'flex-start',justifyContent:'flex-end',padding:'14px 16px',fontSize:30,fontWeight:800,letterSpacing:'.08em',color:'rgba(255,255,255,.9)'}}>← → ↓</span>)
-              : a==='@two' ? (<span aria-hidden="true" style={{...fill,background:GUIDE_TOPIC.studio.g,display:'flex',alignItems:'flex-start',justifyContent:'flex-end',gap:10,padding:'14px 16px',fontSize:22,fontWeight:800,letterSpacing:'.06em',color:'rgba(255,255,255,.9)'}}><span>VIBE</span><span style={{opacity:.55}}>·</span><span>FOCUS</span></span>)   /* st_modes: the Studio's two modes */
               : a==='@vs' ? (<span aria-hidden="true" style={{...fill,background:GUIDE_TOPIC.battle.g,display:'flex',alignItems:'flex-start',justifyContent:'center',paddingTop:16,fontSize:46,fontWeight:800,color:'rgba(255,255,255,.92)'}}>VS</span>)
               : a==='@heart' ? (<span aria-hidden="true" style={{...fill,background:GUIDE_TOPIC.save.g,display:'flex',alignItems:'flex-start',justifyContent:'center',paddingTop:14,fontSize:54,lineHeight:1,color:'rgba(255,255,255,.92)'}}>♥</span>)
               : a==='@mos' ? (<span aria-hidden="true" style={{...fill,background:'#efe6d2'}}>{[[0,0,61.8,100,'#d8452f'],[61.8,0,38.2,61.8,'#f2c84b'],[61.8,61.8,23.6,38.2,'#3557b7'],[85.4,61.8,14.6,23.6,'#efe6d2'],[85.4,85.4,14.6,14.6,'#1a1408']].map(([x,y,w,h,cl],i)=>(<i key={i} style={{position:'absolute',left:x+'%',top:y+'%',width:w+'%',height:h+'%',background:cl,boxShadow:'inset 0 0 0 2px #1a1408'}}/>))}
@@ -6993,10 +6992,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     const cur = (style ? phaseIndex : shufVariant)|0;
     // IN ORDER (30 Nov 2026, his word: "no chance needed there"): ← goes 1, 2, 3 … N and round again — never a random jump. Free: his two,
     // then the third ← shows what Pro has (_varTease), then 1, 2 again
-    // ONE PAINTER (19 Dec 2026, his word: "every swipe paints a new one, as fusions do"): a painter who is one painter (_oneOn, 02-draw) has no
-    // round of ten — ← counts on and each number is a new painting of his. Free keeps its three.
-    const _one = N>FREE_VARIANTS && typeof _oneOn==='function' && _oneOn(k);
-    const next = _one ? cur+1 : ((cur % N) + 1) % N;
+    const next = ((cur % N) + 1) % N;
     if(style) setPhaseIndex(next); else setShufVariant(next);
     return true;
   };
@@ -7611,7 +7607,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       // the buyer's poster exactly.
       const _qv=parseInt(_u.get('v'),10);
       const _vN=(k)=> (typeof ARTIST_VARIANT_N!=='undefined' && ARTIST_VARIANT_N[k]) || 8;
-      if(qrArtistRef.current && Number.isInteger(_qv) && _qv>=0 && (_qv<_vN(qrArtistRef.current) || (_qv<100000 && typeof _oneOn==='function' && _oneOn(qrArtistRef.current)))){ qrVariantRef.current=_qv; }   // a one painter (02-draw) counts his swipes on past ten
+      if(qrArtistRef.current && Number.isInteger(_qv) && _qv>=0 && _qv<_vN(qrArtistRef.current)){ qrVariantRef.current=_qv; }
       // ?with=mondrian.2,miro.3 — the other members of a fusion poster, each with
       // the exact variant printed. Up to 4 (a stage holds 5).
       const _qw=_u.get('with');
@@ -18240,7 +18236,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   const [homeSlide, setHomeSlide] = useState(null);   // the home card comes in from a side ('l'|'r')
   const _homeCur = ()=> (homeSide && (homeArtBy[homeSide] || {k:homeSide, src:homeSide==='image'?'image':'music', u:'', t:'', l:''})) || homeArt;
   const [lhBack, setLhBack] = useState(false);   // For You switched off (its lit tab tapped): the first screen again, even over a home card, until something plays
-  const _homeCurV = ()=> null;   // the old still home (the last painting with its Music / Image label and Paintiano ⌄) is gone for good: after the intro the silent first screen plays (his word and pick "2", 20 Dec 2026: "to sme zrušili, už máme domov")
+  const _homeCurV = ()=> (lhBack && !homeSide) ? null : _homeCur();   // the home card as For You shows it: none while it is switched off
   // Clear: the painting just wiped must not wait on the home as if it were still there (with ▶ starting it again) —
   // its card goes; the home shows another card, or For you
   // how many paintings are unfinished: each way's put-aside draft, and the one on screen (Clear all shows only from two)
@@ -24241,7 +24237,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
               <span className="pf-st-tipw"><button type="button" className={'pf-st-act pf-st-fav'+(favHitAny?' on':'')+((stFavPend && !favReadyAny)?' pend':'')+(stTip==='fav'?' hint':'')} onClick={_go(()=>{ _tipDone('fav'); if(_live){ if(favReadyAny) _favToggleAny(); } else _stHeartTap(); })} disabled={!_stHasArt || _mfiBusy || (_live && !favReadyAny)} aria-label={favHitAny ? _favT('del') : _favT('add')} aria-pressed={!!favHitAny}>{_heart}</button></span>
               {(_stMeta && !(metaHide && !_stEmpty)) ? (<div className={'pf-st-meta pf-st-tt'+(_ttGlow?' glow':'')} role="button" tabIndex={0} aria-label={_stT('chT')} onPointerDown={_fsMarkDown} onClick={(e)=>{ if(_fsMarkTap(e)) return; _go(_stOpenP)(e); }}>
                 {_stCapSay && (<span key={_stCapSay} className="pf-st-say cap" role="status">{_stCapSay}</span>)}
-                {!_stCapSay && varDots && _vdK && varDots.k===_vdK && !(varDots.open>=varDots.n && !/^c:/.test(varDots.k) && typeof _oneOn==='function' && _oneOn(varDots.k)) /* a one painter paints a new painting on every swipe: with all of them open the dots count nothing (his word, 19 Dec 2026); in Free they stay, they show what is open */ && !stChg && !stShare && !pickMode && !stripOpen && !_stEmpty && !_mfiBusy && (<span key={varDots.t} className={'pf-st-vd'+(varDots.lock?' lk':'')}>
+                {!_stCapSay && varDots && _vdK && varDots.k===_vdK && !stChg && !stShare && !pickMode && !stripOpen && !_stEmpty && !_mfiBusy && (<span key={varDots.t} className={'pf-st-vd'+(varDots.lock?' lk':'')}>
                   {varDots.lock && (<span className="pf-st-vd-say" role="button" tabIndex={0} onPointerDown={(e)=>e.stopPropagation()} onClick={(e)=>{ e.stopPropagation(); if(/^c:/.test(varDots.k)) setPaywallReason('settings'); else _pwOpen({k:'painter', a:varDots.k}); }}>{/^c:/.test(varDots.k) ? String(_stT('varMoreC')).replace('{a}', _pfShort(COMPOSER_INSPIRED[varDots.k.slice(2)]||varDots.k.slice(2))).replace('{f}', _formName(varDots.k.slice(2), 1)) : String(_stT('varMore')).replace('{n}', varDots.n-varDots.open).replace('{a}', _pfShort(STYLE_INSPIRED[varDots.k]||varDots.k))}</span>)}
                   <span className="pf-st-vd-row" aria-hidden="true">{Array.from({length:varDots.n}, (_, i)=>(<i key={i} className={(i===varDots.cur?'on':'')+(i>=varDots.open?' pro':'')}/>))}</span>
                 </span>)}
