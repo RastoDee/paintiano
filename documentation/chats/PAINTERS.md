@@ -619,3 +619,15 @@ Not checked on a phone: how smooth it is during playback.
   rows; one tentacle has one dot colour, dark on a light body, white on a deep one (his word: the tentacles alternate, not the dots);
   the wall is plain, no dots (his word); colours from the piece so it does not read as a copy of her red room. Inside fusions
   (her variant 8) the first tentacles still paint, until he has seen those. `__KT=0` paints the first ones. Her `life` is not rested any more.
+
+## Synthesis of a pair as one picture by the leader's hand: the first six (21 Dec 2026)
+
+- The workshop system gx (branch `claude/project-thread-kn5y5s`) is in the app for pairs led by Matisse, Miró, Klee, Kandinsky, Hokusai,
+  Lichtenstein (`_GX_ON`, his pick on a sheet of 8 leaders × 6 guests). The leader paints his Synthesis with himself; the guest picks the
+  leader's variant that does what the guest does (`_GX_MAP`, `_GX_CLS`) and lays his way of making a mark over the leader's forms
+  (`_gxWrap`). The guests ride in the second variant number (`_gxCode`, multiples of 27720).
+- Not yet: Riley and Kusama (the guest often only picks another picture of theirs), and Mondrian, Klimt, Stella, RafFel, Mitchell,
+  af Klint, Thomas, Haring, Delaunay, Francis, Rothko, Monet, Picasso, Vasarely, Bauhaus (the guest disappears: their engines paint
+  past the wrapped context). Those pairs keep the locked 1215 copy (`/*LEG1215*/` skips a pair only when `_gxApp`). Pollock keeps his own.
+  Three and four painters: unchanged. `__S9ALT='gx'` paints every leader through it, `'old'` none. Sheets: project files
+  `maliari-synteza-34/princip/dvojice-*.jpg`.
