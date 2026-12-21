@@ -583,3 +583,5 @@ Changed only where a gene was weak (audit of 55 pairs):
   leading painter into the same wallpaper — a further painter needs a place; colour turned over the ground too gave neon
   grounds — turn the paint only (`_g4Tint`); Haring's line and Klimt's gold laid beside the paint read as pasted — they
   are cut into the paint.
+
+Refined after the first sheet (same day): Haring = the line carved into the paint plus regular rays around the masses (read from the picture before the cuts); Rothko = full-width soft fields, no frame; Mondrian = planes snapped towards his primaries, a black line only BETWEEN two of his planes (a boxed plane read as pasted). 96 spot checks (24 leaders × pair / trio / two quartets, three pieces) and the reviewer's PDF: project files `maliari-genofond/m4/recenzia/` (jobs.json holds every setting). Waiting for the critic and the owner's word; not on dev.
