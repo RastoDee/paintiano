@@ -30527,7 +30527,7 @@ const _S9_SCN={
   sfRil(g,W,H,s,p,R,G,o){ const S=Math.min(W,H), ph=o.phs||[1,2], a0=(((ph[0]|0)%10)+10)%10, b0=((((ph[1]===undefined ? (ph[0]|0)+3 : ph[1])|0)%10)+10)%10, TAU=Math.PI*2, cl=_s9cl;
     const mx=(q)=>q===7||q===9, mixC=mx(a0) ? a0 : mx(b0) ? b0 : -1; let a=a0, b=b0; if(mx(a)&&mx(b)){ a=a0===7 ? 2 : 4; b=a0; } else if(mx(a)){ a=b; b=a0; }   /* the other variant gives the band; the fold of Movement in Squares or Hesitate (no squares, no discs) carries it */
     const m=48, smo=(A0,r)=>A0.map((v,k)=>{ let q=0, n=0; for(let j=Math.max(0,k-r);j<=Math.min(m-1,k+r);j++){ const wq=r+1-Math.abs(j-k); q+=A0[j]*wq; n+=wq; } return q/n; }), ce=smo(s.ce,4), ct=smo(s.ct,6), at=(arr,t)=>{ const f=cl(t)*(m-1), i=Math.floor(f), r=f-i; return arr[i]*(1-r)+arr[Math.min(m-1,i+1)]*r; }, lit=(c,f)=>c.map(v=>Math.max(0,Math.min(255,v*f)));
-    const CREAM=[242,239,230], INK=[24,22,24], mute=(c)=>_s9mix(c,[128,124,116],0.18);
+    const CREAM=[242,239,230], INK=[24,22,24], mute=(c)=>_s9mix(c,[128,124,116],(_gxGuests(ph[1]).length && !globalThis.__GXPAS) ? 0.06 : 0.18);
     let T=[0,1,2,3,4,5].map(k=>mute(s.col(k)));
     let M=null; if(mixC===7) M=[INK,CREAM,[60,58,62],[210,208,200],INK,CREAM];   // Movement in Squares: black and white only
     else if(mixC===9){ const h=mute(s.col(0)); M=[lit(h,0.45),lit(h,0.8),lit(h,1.15),_s9mix(h,CREAM,0.55),lit(h,0.62),lit(h,1.0)]; }   // Hesitate: one hue in shades
@@ -31574,7 +31574,14 @@ function _gxWrap(g, GK, S, CW, CH, chords, lead){
     g.restore(); if(lead!=='bloom' && (key==='pop' || key==='lichtenstein' || key==='mondrian')){ g.save(); g.globalAlpha*=al; g.strokeStyle='rgb(16,14,16)'; g.lineJoin='round'; g.lineWidth=Math.max(1.2/r,Math.min(sm*0.12,S*(key==='pop' ? 0.011 : 0.006)/r)); g.stroke(path); g.restore(); }   /* the guest's black line runs round the leader's form, not round each band (Francis never gets an outline) */
     busy--; return true; };
   const mkGrad=(gr)=>{ const ad=gr.addColorStop.bind(gr); let best=null; gr.addColorStop=(o,cs)=>{ const c=_gxCol(cs); if(c && (!best || c[3]>best[3])){ best=c; grad.set(gr,best); } ad(o,cs); }; return gr; };
-  const colOf=(st)=>(st && typeof st==='object') ? (grad.get(st) ? grad.get(st).concat([1]).slice(0,5) : null) : _gxCol(st);
+  // full pigment (21 Dec 2026, the owner: "why is the Synthesis pastel nearly always"): the colour was dulled toward grey, lifted toward white for contrast and
+  // laid half transparent — three steps that each made sense and together gave pastel. Here a colour is dulled once at most, a pale one is taken down to a
+  // full tone instead of up to white, and a hard-edged leader's paint covers.
+  const SOFT=(lead==='bloom' || lead==='rothko' || lead==='monet' || lead==='mitchell' || lead==='pollock');
+  const viv=(c)=>{ if(!c) return c; const r=c[0]/255, g2=c[1]/255, b=c[2]/255, mx=Math.max(r,g2,b), mn=Math.min(r,g2,b), d=mx-mn; let l=(mx+mn)/2; if(d<0.03) return c; let sa=d/(1-Math.abs(2*l-1)+1e-6), h= mx===r ? ((g2-b)/d+6)%6 : mx===g2 ? (b-r)/d+2 : (r-g2)/d+4;
+    sa=Math.min(1,sa*1.25+0.14); if(l>0.62) l=0.62-(l-0.62)*0.35; const C=(1-Math.abs(2*l-1))*sa, x=C*(1-Math.abs(h%2-1)), m=l-C/2, q= h<1 ? [C,x,0] : h<2 ? [x,C,0] : h<3 ? [0,C,x] : h<4 ? [0,x,C] : h<5 ? [x,0,C] : [C,0,x];
+    return [(q[0]+m)*255,(q[1]+m)*255,(q[2]+m)*255, SOFT ? c[3] : (c[3]>0.3 ? Math.max(c[3],0.92) : c[3])]; };
+  const colOf=(st)=>(st && typeof st==='object') ? (grad.get(st) ? grad.get(st).concat([1]).slice(0,5) : null) : (globalThis.__GXPAS ? _gxCol(st) : viv(_gxCol(st)));
   const O={ __gx:true,
     createRadialGradient(...a){ return mkGrad(g.createRadialGradient(...a)); }, createLinearGradient(...a){ return mkGrad(g.createLinearGradient(...a)); },
     beginPath(){ p2=new Path2D(); sub=[]; cur=null; bb=[1e9,1e9,-1e9,-1e9]; },
@@ -31586,13 +31593,13 @@ function _gxWrap(g, GK, S, CW, CH, chords, lead){
     arcTo(x1,y1,x2,y2,r){ add(x1,y1); p2.arcTo(x1,y1,x2,y2,r); },
     rect(x,y,w,h){ cur=null; add(x,y); add(x+w,y); add(x+w,y+h); add(x,y+h); add(x,y); cur.closed=1; cur=null; p2.rect(x,y,w,h); },
     roundRect(x,y,w,h,r){ cur=null; add(x,y); add(x+w,y); add(x+w,y+h); add(x,y+h); add(x,y); cur.closed=1; cur=null; if(p2.roundRect) p2.roundRect(x,y,w,h,r); else p2.rect(x,y,w,h); },
-    fill(a,b){ if(a && typeof a==='object'){ g.fill(a,b); return; } const st=g.fillStyle, isG=(st && typeof st==='object'), c=busy ? null : colOf(st);
+    fill(a,b){ if(a && typeof a==='object'){ g.fill(a,b); return; } const st=g.fillStyle, isG=(st && typeof st==='object'), c=busy ? null : colOf(st), gaV=(!isG && c && !SOFT && !globalThis.__GXPAS && g.globalAlpha>0.3) ? Math.max(g.globalAlpha,0.92) : g.globalAlpha;
       if(c && bb[2]>bb[0]){ if(isG){ const r=rel(), w=bb[2]-bb[0], h=bb[3]-bb[1]; if(Math.min(w,h)*r>=S*0.03 && w*h*r*r<CW*CH*0.72 && !inkOf(c)){ const ga=g.globalAlpha; g.globalAlpha=ga*0.55; g.fill(p2); g.globalAlpha=ga; g.fillStyle=_s9css(c,Math.min(1,c[3]*1.2)); const ok=area(p2,bb,c,Math.min(0.8,c[3]*1.3),1); g.fillStyle=st; if(ok) return; } }
         else if(c[3]>0.2 && area(p2,bb,c,c[3])) return;
-        if(!isG && !inkOf(c)){ const f=fld((bb[0]+bb[2])/2,(bb[1]+bb[3])/2,c), ga=g.globalAlpha; g.globalAlpha=ga*f[0]; if(f[1]) g.fillStyle=_s9css(f[1],c[3]); if(f[0]>0.01){ if(a) g.fill(p2,a); else g.fill(p2); } g.globalAlpha=ga; g.fillStyle=st; return; } }
+        if(!isG && !inkOf(c)){ const f=fld((bb[0]+bb[2])/2,(bb[1]+bb[3])/2,c), ga=g.globalAlpha; g.globalAlpha=gaV*f[0]; g.fillStyle=_s9css(f[1]||c,c[3]); if(f[0]>0.01){ if(a) g.fill(p2,a); else g.fill(p2); } g.globalAlpha=ga; g.fillStyle=st; return; } }
       if(a) g.fill(p2,a); else g.fill(p2); },
-    stroke(a){ if(a && typeof a==='object'){ g.stroke(a); return; } const c=busy ? null : _gxCol(g.strokeStyle), lw=g.lineWidth, r=rel();
-      if(c && c[3]>0.05 && lw*r<S*0.02 && !inkOf(c)){ const ga=g.globalAlpha, st=g.strokeStyle; for(const P0 of sub){ const stp=Math.max(1,Math.ceil(P0.length/40)); for(let q=0;q<P0.length-1;q+=stp){ const q1=Math.min(P0.length-1,q+stp), f=fld((P0[q][0]+P0[q1][0])/2,(P0[q][1]+P0[q1][1])/2,c); if(f[0]<=0.01) continue; g.globalAlpha=ga*f[0]; g.strokeStyle=f[1] ? _s9css(f[1],c[3]) : st; g.beginPath(); g.moveTo(P0[q][0],P0[q][1]); for(let z=q+1;z<=q1;z++) g.lineTo(P0[z][0],P0[z][1]); g.stroke(); } } g.globalAlpha=ga; g.strokeStyle=st; g.beginPath(); return; }
+    stroke(a){ if(a && typeof a==='object'){ g.stroke(a); return; } const c=busy ? null : colOf(g.strokeStyle), lw=g.lineWidth, r=rel();
+      if(c && c[3]>0.05 && lw*r<S*0.02 && !inkOf(c)){ const ga=g.globalAlpha, st=g.strokeStyle; for(const P0 of sub){ const stp=Math.max(1,Math.ceil(P0.length/40)); for(let q=0;q<P0.length-1;q+=stp){ const q1=Math.min(P0.length-1,q+stp), f=fld((P0[q][0]+P0[q1][0])/2,(P0[q][1]+P0[q1][1])/2,c); if(f[0]<=0.01) continue; g.globalAlpha=ga*f[0]; g.strokeStyle=_s9css(f[1]||c,c[3]); g.beginPath(); g.moveTo(P0[q][0],P0[q][1]); for(let z=q+1;z<=q1;z++) g.lineTo(P0[z][0],P0[z][1]); g.stroke(); } } g.globalAlpha=ga; g.strokeStyle=st; g.beginPath(); return; }
       if(c && c[3]>0.2 && lw*r>=S*0.02 && !inkOf(c)){ const lw0=lw; let did=false; busy++; for(const P0 of sub){ if(P0.length<2) continue; const ds=[0]; let Lt=0; for(let q=1;q<P0.length;q++){ Lt+=Math.hypot(P0[q][0]-P0[q-1][0],P0[q][1]-P0[q-1][1]); ds.push(Lt); } if(!(Lt>lw*2)) continue; did=true;
           const at=(t)=>{ const d=Math.max(0,Math.min(1,t))*Lt; let q=1; while(q<P0.length-1 && ds[q]<d) q++; const f=(d-ds[q-1])/Math.max(1e-6,ds[q]-ds[q-1]), x=P0[q-1][0]+(P0[q][0]-P0[q-1][0])*f, y=P0[q-1][1]+(P0[q][1]-P0[q-1][1])*f, tx=P0[q][0]-P0[q-1][0], ty=P0[q][1]-P0[q-1][1], l=Math.hypot(tx,ty)||1; return [x,y,-ty/l,tx/l]; };
           const mdp=at(0.5), key=who(mdp[0],mdp[1]), hwS=Math.max(lw0/2,S*0.0045/r); g.save(); g.globalAlpha*=c[3]; try{ _gxBand(g,key,{P:(t,d)=>{ const q=at(t); return [q[0]+q[2]*d*hwS, q[1]+q[3]*d*hwS]; }, ta:0, tb:1, n:Math.max(8,Math.min(90,Math.round(Lt/hwS))), hw:()=>hwS, thin:lw0*r<S*0.02, e:(t)=>{ const q=at(t); return ceAt(uOf(q[0],q[1])); }, col:c, k:nk++, S:S/r}); }catch(_){ } g.restore(); }
@@ -31600,7 +31607,7 @@ function _gxWrap(g, GK, S, CW, CH, chords, lead){
       g.stroke(p2); },
     clip(a,b){ if(a && typeof a==='object') g.clip(a,b); else if(a) g.clip(p2,a); else g.clip(p2); },
     isPointInPath(a,b,c){ return (a && typeof a==='object') ? g.isPointInPath(a,b,c) : g.isPointInPath(p2,a,b,c); },
-    fillRect(x,y,w,h){ const c=busy ? null : _gxCol(g.fillStyle); if(c && c[3]>0.2){ const x0=Math.min(x,x+w), y0=Math.min(y,y+h), pp=new Path2D(); pp.rect(x,y,w,h); if(area(pp,[x0,y0,x0+Math.abs(w),y0+Math.abs(h)],c,c[3])) return; const r=rel(); if(!inkOf(c) && Math.abs(w*h)*r*r<CW*CH*0.72){ const f=fld(x+w/2,y+h/2,c), ga=g.globalAlpha, st=g.fillStyle; g.globalAlpha=ga*f[0]; if(f[1]) g.fillStyle=_s9css(f[1],c[3]); if(f[0]>0.01) g.fillRect(x,y,w,h); g.globalAlpha=ga; g.fillStyle=st; return; } } g.fillRect(x,y,w,h); } };
+    fillRect(x,y,w,h){ const c=busy ? null : colOf(g.fillStyle); if(c && c[3]>0.2){ const x0=Math.min(x,x+w), y0=Math.min(y,y+h), pp=new Path2D(); pp.rect(x,y,w,h); if(area(pp,[x0,y0,x0+Math.abs(w),y0+Math.abs(h)],c,c[3])) return; const r=rel(); if(!inkOf(c) && Math.abs(w*h)*r*r<CW*CH*0.72){ const f=fld(x+w/2,y+h/2,c), ga=g.globalAlpha, st=g.fillStyle; g.globalAlpha=ga*f[0]; g.fillStyle=_s9css(f[1]||c,c[3]); if(f[0]>0.01) g.fillRect(x,y,w,h); g.globalAlpha=ga; g.fillStyle=st; return; } } g.fillRect(x,y,w,h); } };
   const fc=new Map();
   return new Proxy(g,{ get(t,p){ if(p in O) return O[p]; const v=t[p]; if(typeof v==='function'){ let f=fc.get(p); if(!f){ f=v.bind(t); fc.set(p,f); } return f; } return v; }, set(t,p,v){ t[p]=v; return true; } });
 }
