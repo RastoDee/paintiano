@@ -29392,11 +29392,33 @@ function _fuCollage6(ctx,CW,CH,chords,lim,gc,ss,mode,F,noGround,seed){
     if(K.boom.can && b.born<L) ctx.drawImage(K.boom.can, b.x-K.boom.W/2, b.y-K.boom.W/2, K.boom.W, K.boom.W); }
   _setCurE(0.5);
 }
+/* FULL PIGMENT in the Synthesis (21 Dec 2026, the owner: "why is the Synthesis pastel nearly always", then "I want Syntheses that are not pastel in the build"). A colour reached
+   the canvas dulled toward grey and then lifted toward white for contrast, so every Synthesis came out pastel whatever the palette. The Synthesis now paints through this thin
+   step: a colour that has a hue gets its saturation back and a pale tone is taken down to a full one; greys, black, white and near-white grounds pass
+   unchanged, gradients and pictures too. globalThis.__PFVIV=0 switches it off (the workshop comparison). */
+const _VIV_C=new Map();
+const _vivCss=(st)=>{ if(typeof st!=='string') return st; let o=_VIV_C.get(st); if(o!==undefined) return o; o=st;
+  let m=/^rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)(?:[\s,\/]+([\d.]+))?\s*\)$/.exec(st), c=null; if(m) c=[+m[1],+m[2],+m[3],m[4]===undefined?1:+m[4]]; else { m=/^#([0-9a-f]{6})$/i.exec(st); if(m){ const v=parseInt(m[1],16); c=[v>>16,(v>>8)&255,v&255,1]; } }
+  if(c){ const r=c[0]/255, g=c[1]/255, b=c[2]/255, mx=Math.max(r,g,b), mn=Math.min(r,g,b), d=mx-mn; let l=(mx+mn)/2;
+    if(d>0.06){ let sa=d/(1-Math.abs(2*l-1)+1e-6); const h= mx===r ? ((g-b)/d+6)%6 : mx===g ? (b-r)/d+2 : (r-g)/d+4, k=Math.min(1,(d-0.06)/0.14);
+      sa=Math.min(1, sa+k*(sa*0.3+0.2)); if(l>0.6) l=l-k*(l-0.6)*0.65; const C=(1-Math.abs(2*l-1))*sa, x=C*(1-Math.abs(h%2-1)), q= h<1 ? [C,x,0] : h<2 ? [x,C,0] : h<3 ? [0,C,x] : h<4 ? [0,x,C] : h<5 ? [x,0,C] : [C,0,x], m0=l-C/2;
+      const R=Math.round((q[0]+m0)*255), G=Math.round((q[1]+m0)*255), B=Math.round((q[2]+m0)*255); o= c[3]>=1 ? `rgb(${R},${G},${B})` : `rgba(${R},${G},${B},${c[3]})`; } }
+  if(_VIV_C.size>4000) _VIV_C.clear(); _VIV_C.set(st,o); return o; };
+const _VIV={n:0, on:false};
+const _vivInstall=()=>{ if(_VIV.on) return; _VIV.on=true;   // the two colour setters of every canvas (the painters also paint on side canvases): while a Synthesis paints, a colour passes through _vivCss; at any other time they are the browser's own
+  for(const C of [typeof CanvasRenderingContext2D!=='undefined' && CanvasRenderingContext2D, typeof OffscreenCanvasRenderingContext2D!=='undefined' && OffscreenCanvasRenderingContext2D]){ if(!C) continue;
+    for(const k of ['fillStyle','strokeStyle']){ const d=Object.getOwnPropertyDescriptor(C.prototype,k); if(!d || !d.set || !d.configurable) continue;
+      Object.defineProperty(C.prototype,k,{configurable:true, enumerable:d.enumerable, get:d.get, set(v){ d.set.call(this, _VIV.n>0 ? _vivCss(v) : v); }}); } } };
 function drawFusionOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex, keys, noGround){
+  const F0 = fuseDNA(keys, phaseIndex); if(!F0 || F0.fs!=='E' || (F0.rv|0)<9 || globalThis.__PFVIV===0) return _drawFusionOverlay0(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex, keys, noGround);
+  try{ _vivInstall(); }catch(_){}
+  _VIV.n++; try{ return _drawFusionOverlay0(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex, keys, noGround); } finally{ _VIV.n--; }   /*VIV*/
+}
+function _drawFusionOverlay0(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex, keys, noGround){
   const F = fuseDNA(keys, phaseIndex); if(!F || !chords || !chords.length) return;
   const _E = F.fs==='E';   // one painter (see FUSION STYLE · A / E)
   const ss = (sessionSeed|0) ^ ((phaseIndex|0)*7919);
-  /*LEG1215*/ if((F.rv|0)>=9 && Array.isArray(keys) && ((new Set(keys).size>=3 && F.fs==='G') || (_E && new Set(keys).size>=2 && keys[0]!=='pollock' && !(keys.length===2 && /^(hokusai|lichtenstein|matisse)$/.test(keys[1]))))){ _leg1215(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,phaseIndex,keys,noGround); return; }   // his word, 21 Dec 07:17–07:19: the Genesis and the Synthesis of three and four different painters paint as in build 1215 until they are built anew. 07:20: of the Synthesis of different painters only what the critic scored stays today's — a pair with Hokusai, Lichtenstein or Matisse as the partner — and Pollock leading (approved 20 Dec); every other pair goes back too
+  /*LEG1215*/ if((F.rv|0)>=9 && Array.isArray(keys) && ((new Set(keys).size>=3 && F.fs==='G') || (_E && new Set(keys).size>=2 && !(keys.length===2 && /^(hokusai|lichtenstein|matisse)$/.test(keys[1]))))){ _leg1215(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,phaseIndex,keys,noGround); return; }   // his word, 21 Dec 07:17–07:19: the Genesis and the Synthesis of three and four different painters paint as in build 1215 until they are built anew. 07:20: of the Synthesis of different painters only what the critic scored stays today's — a pair with Hokusai, Lichtenstein or Matisse as the partner — every other pair goes back too. 21 Dec 09:20, his "Y": Pollock leading goes back as well unless he is in one of those three pairs — with any other guest, and with three or four painters, his new pouring turned every guest's mark into poured paint and the guests were gone (Pollock × af Klint × Bauhaus × Klee was a pure Pollock)
   if(F.fs==='G'){ if(_fgPaint(ctx,CW,CH,chords,lim,gc,ss,mode,F,phaseIndex|0,!!noGround)==='LEG') _leg1215(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,phaseIndex,keys,noGround); return; }   // Genesis: a new painter of the parents' best genes (see GENESIS)
   if(!_E && (F.rv|0)>=6){ _fuCollage6(ctx,CW,CH,chords,lim,gc,ss,mode,F,!!noGround,sessionSeed); return; }   // rules 6: the Collage cut from their own paintings (see RULES 6)
   if(!_E && (F.rv|0)>=4){ _fuCollage4(ctx,CW,CH,chords,lim,gc,ss,mode,F,!!noGround); return; }   // rules 4: the Collage composed (see RULES 4)
