@@ -592,3 +592,9 @@ on its own sheet `K.ucan`; the forms are laid over a copy of it. The build is wh
 lie on it, it moves on in at most twenty steps (`_UG_STEP`), because each step lays the forms again. The finished picture is
 the same to the pixel (78 + 14 renders against dev, 240 paintings). A poster and the vector export paint as before.
 Not checked on a phone: how smooth it is during playback.
+
+## Synthesis in full pigment, Pollock leading (21 Dec 2026)
+
+- The owner: "why is the Synthesis pastel nearly always", then "I want Syntheses that are not pastel in the build". Every Synthesis (rules 9: a painter with himself, pairs, three and four painters, also the ones the locked 1215 file paints) now passes its colours through `_vivCss` while it paints (`drawFusionOverlay` → `_VIV`, `_vivInstall` in `02-draw.jsx`): saturation back, a pale tone down to a full one; greys, black, white and near-white grounds unchanged. `globalThis.__PFVIV=0` switches it off for a comparison. Collage and Genesis are not touched.
+- Pollock leading a Synthesis keeps his new pouring only in the three pairs the owner approved (guest Matisse, Hokusai, Lichtenstein). With any other guest and with three or four painters his pouring turned every guest's mark into poured paint and the guests were gone (Pollock × af Klint × Bauhaus × Klee was a pure Pollock), so those paint through the locked 1215 file like the other fusions (his "Y", 21 Dec 09:20).
+- Not verified on a phone: the look of the stronger colours on the iPhone screen, and the growth of the picture with the music.
