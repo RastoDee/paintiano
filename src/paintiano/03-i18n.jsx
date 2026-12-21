@@ -70,7 +70,7 @@ const I18N = {
     proTierTitle:'Paintiano Pro',
     proTierPrice:'€9.99 · once, yours for life',
     proValueArtists:'Every style & artist \u2014 24 in all (free has 9)',proValueComposers:'All 15 composers \u2014 picture recomposition (free has 3)',proTeaser:'this song in 24 styles',proTeaserTaste:'loved it? unlock all 24',liteBridge:'discover the full Paintiano \u2192',
-    proValueTypes:'6–9 paint types per artist (free has 2)',
+    proValueTypes:'7–10 paint types per artist (free has 3)',
     proValuePalette:'Your own palette \u2014 set all 12 colours',
     proValueDpi:'Print-ready for the wall \u2014 A3, no watermark',
     proValueLife:'Yours for life \u2014 pay once',
@@ -242,7 +242,7 @@ const I18N = {
     proTierTitle:'Paintiano Pro',
     proTierPrice:'9,99 € · einmalig, für immer',
     proValueArtists:'Jeder Stil & K\u00fcnstler \u2014 24 insgesamt (Free hat 9)',proValueComposers:'Alle 15 Komponisten \u2014 Bild-Rekomposition (Free hat 3)',proTeaser:'dieser Song in 24 Stilen',proTeaserTaste:'gef\u00e4llt? alle 24 freischalten',liteBridge:'entdecke das ganze Paintiano \u2192',
-    proValueTypes:'6–9 Mal-Typen pro Künstler (Free hat 2)',
+    proValueTypes:'7–10 Mal-Typen pro Künstler (Free hat 3)',
     proValuePalette:'Deine eigene Palette \u2014 alle 12 Farben',
     proValueDpi:'Druckfertig f\u00fcr die Wand \u2014 A3, kein Wasserzeichen',
     proValueLife:'F\u00fcr immer deins \u2014 einmal zahlen',
@@ -413,7 +413,7 @@ const I18N = {
     proTierTitle:'Paintiano Pro',
     proTierPrice:'9,99 € · une fois, à vie',
     proValueArtists:'Tous les styles & artistes \u2014 24 en tout (Free en a 9)',proValueComposers:'Les 15 compositeurs \u2014 recomposition d\u2019image (Free en a 3)',proTeaser:'ce morceau en 24 styles',proTeaserTaste:'\u00e7a te pla\u00eet ? d\u00e9bloque les 24',liteBridge:'d\u00e9couvre tout Paintiano \u2192',
-    proValueTypes:'6 à 9 types de peinture par artiste (Free en a 2)',
+    proValueTypes:'7 à 10 types de peinture par artiste (Free en a 3)',
     proValuePalette:'Votre propre palette \u2014 vos 12 couleurs',
     proValueDpi:'Pr\u00eat \u00e0 imprimer pour le mur \u2014 A3, sans filigrane',
     proValueLife:'\u00c0 vous pour la vie \u2014 un seul paiement',
@@ -584,7 +584,7 @@ const I18N = {
     proTierTitle:'Paintiano Pro',
     proTierPrice:'9,99 € · pago único, para siempre',
     proValueArtists:'Todos los estilos y artistas \u2014 24 en total (Free tiene 9)',proValueComposers:'Los 15 compositores \u2014 recomposici\u00f3n de imagen (Free tiene 3)',proTeaser:'esta canci\u00f3n en 24 estilos',proTeaserTaste:'\u00bfte gusta? desbloquea los 24',liteBridge:'descubre todo Paintiano \u2192',
-    proValueTypes:'De 6 a 9 tipos de pintura por artista (Free tiene 2)',
+    proValueTypes:'De 7 a 10 tipos de pintura por artista (Free tiene 3)',
     proValuePalette:'Tu propia paleta \u2014 tus 12 colores',
     proValueDpi:'Listo para imprimir y enmarcar \u2014 A3, sin marca de agua',
     proValueLife:'Tuyo de por vida \u2014 pago \u00fanico',
@@ -754,7 +754,7 @@ const I18N = {
     proTierTitle:'Paintiano Pro',
     proTierPrice:'9,99 € · jednorazovo, navždy',
     proValueArtists:'Ka\u017ed\u00fd \u0161t\u00fdl a umelec \u2014 24 spolu (Free m\u00e1 9)',proValueComposers:'V\u0161etk\u00fdch 15 skladate\u013eov \u2014 prekomponovanie obrazu (Free m\u00e1 3)',proTeaser:'t\u00e1to skladba v 24 \u0161t\u00fdloch',proTeaserTaste:'p\u00e1\u010di sa? odomkni v\u0161etk\u00fdch 24',liteBridge:'objav cel\u00e9 Paintiano \u2192',
-    proValueTypes:'6–9 typov maľby na umelca (Free má 2)',
+    proValueTypes:'7–10 typov maľby na umelca (Free má 3)',
     proValuePalette:'Vlastn\u00e1 paleta \u2014 v\u0161etk\u00fdch 12 farieb',
     proValueDpi:'Pripraven\u00e9 na stenu \u2014 A3, bez vodoznaku',
     proValueLife:'Nav\u017edy tvoje \u2014 zaplat\u00ed\u0161 raz',
@@ -924,7 +924,7 @@ const I18N = {
     proTierTitle:'Paintiano Pro',
     proTierPrice:'€9.99 · 一次付费，终身拥有',
     proValueArtists:'\u6bcf\u79cd\u98ce\u683c\u4e0e\u827a\u672f\u5bb6 \u2014 \u5171 24 \u4f4d\uff08\u514d\u8d39\u7248 9 \u4f4d\uff09',proValueComposers:'\u5168\u90e8 15 \u4f4d\u4f5c\u66f2\u5bb6\uff0c\u56fe\u50cf\u91cd\u8c31\uff08\u514d\u8d39\u7248 3 \u4f4d\uff09',proTeaser:'\u8fd9\u9996\u66f2\u5b50\u7684 24 \u79cd\u98ce\u683c',proTeaserTaste:'\u559c\u6b22\u5417\uff1f\u89e3\u9501\u5168\u90e8 24 \u79cd',liteBridge:'\u63a2\u7d22\u5b8c\u6574\u7248 Paintiano \u2192',
-    proValueTypes:'每位艺术家 6–9 种画法(免费版 2 种)',
+    proValueTypes:'每位艺术家 7–10 种画法(免费版 3 种)',
     proValuePalette:'\u4f60\u81ea\u5df1\u7684\u8c03\u8272\u677f \u2014 \u5168\u90e8 12 \u79cd\u989c\u8272',
     proValueDpi:'\u53ef\u6253\u5370\u4e0a\u5899 \u2014 A3\uff0c\u65e0\u6c34\u5370',
     proValueLife:'\u7ec8\u8eab\u5f52\u4f60 \u2014 \u4e00\u6b21\u4ed8\u6b3e',
@@ -1088,7 +1088,7 @@ const I18N = {
     proTierTitle:'Paintiano Pro',
     proTierPrice:'€9.99 · 一次付費，終身擁有',
     proValueArtists:'\u6bcf\u7a2e\u98a8\u683c\u8207\u85dd\u8853\u5bb6 \u2014 \u5171 24 \u4f4d\uff08\u514d\u8cbb\u7248 9 \u4f4d\uff09',proValueComposers:'\u5168\u90e8 15 \u4f4d\u4f5c\u66f2\u5bb6\uff0c\u5716\u50cf\u91cd\u8b5c\uff08\u514d\u8cbb\u7248 3 \u4f4d\uff09',proTeaser:'\u9019\u9996\u66f2\u5b50\u7684 24 \u7a2e\u98a8\u683c',proTeaserTaste:'\u559c\u6b61\u55ce\uff1f\u89e3\u9396\u5168\u90e8 24 \u7a2e',liteBridge:'\u63a2\u7d22\u5b8c\u6574\u7248 Paintiano \u2192',
-    proValueTypes:'每位藝術家 6–9 種畫法（免費版 2 種）',
+    proValueTypes:'每位藝術家 7–10 種畫法（免費版 3 種）',
     proValuePalette:'\u4f60\u81ea\u5df1\u7684\u8abf\u8272\u76e4 \u2014 \u5168\u90e8 12 \u7a2e\u984f\u8272',
     proValueDpi:'\u53ef\u5217\u5370\u4e0a\u7246 \u2014 A3\uff0c\u7121\u6d6e\u6c34\u5370',
     proValueLife:'\u7d42\u8eab\u6b78\u4f60 \u2014 \u4e00\u6b21\u4ed8\u6b3e',
@@ -1263,7 +1263,7 @@ const I18N = {
     proTierTitle:'Paintiano Pro',
     proTierPrice:'€9.99 · pagamento único, para sempre',
     proValueArtists:'Todos os estilos e artistas \u2014 24 no total (Free tem 9)',proValueComposers:'Os 15 compositores \u2014 recomposi\u00e7\u00e3o de imagem (Free tem 3)',proTeaser:'esta m\u00fasica em 24 estilos',proTeaserTaste:'gostou? desbloqueie os 24',liteBridge:'descubra o Paintiano completo \u2192',
-    proValueTypes:'De 6 a 9 tipos de pintura por artista (Free tem 2)',
+    proValueTypes:'De 7 a 10 tipos de pintura por artista (Free tem 3)',
     proValuePalette:'A sua pr\u00f3pria paleta \u2014 as 12 cores',
     proValueDpi:'Pronto para imprimir e emoldurar \u2014 A3, sem marca de \u00e1gua',
     proValueLife:'Seu para sempre \u2014 pague uma vez',
@@ -1433,7 +1433,7 @@ const I18N = {
     proTierTitle:'Paintiano Pro',
     proTierPrice:'€9.99 · 一度の支払いで永久に',
     proValueArtists:'\u3059\u3079\u3066\u306e\u30b9\u30bf\u30a4\u30eb\u3068\u30a2\u30fc\u30c6\u30a3\u30b9\u30c8 \u2014 \u5168 24 \u4eba\uff08Free \u306f 9 \u4eba\uff09',proValueComposers:'15\u4eba\u306e\u4f5c\u66f2\u5bb6\u3059\u3079\u3066 \u2014 \u753b\u50cf\u306e\u518d\u4f5c\u66f2\uff08Free \u306f 3\u4eba\uff09',proTeaser:'\u3053\u306e\u66f2\u3092 24 \u30b9\u30bf\u30a4\u30eb\u3067',proTeaserTaste:'\u6c17\u306b\u5165\u3063\u305f\uff1f24 \u4eba\u3059\u3079\u3066\u89e3\u9664',liteBridge:'Paintiano \u306e\u5168\u6a5f\u80fd\u3092\u898b\u308b \u2192',
-    proValueTypes:'各アーティスト 6〜9 種類の描き方(Free は 2 種類)',
+    proValueTypes:'各アーティスト 7〜10 種類の描き方(Free は 3 種類)',
     proValuePalette:'\u81ea\u5206\u3060\u3051\u306e\u30d1\u30ec\u30c3\u30c8 \u2014 12 \u8272\u3059\u3079\u3066',
     proValueDpi:'\u58c1\u306b\u3082\u5370\u5237\u3067\u304d\u308b \u2014 A3\u3001\u30a6\u30a9\u30fc\u30bf\u30fc\u30de\u30fc\u30af\u306a\u3057',
     proValueLife:'\u4e00\u751f\u3042\u306a\u305f\u306e\u3082\u306e \u2014 \u4e00\u5ea6\u306e\u652f\u6255\u3044',
@@ -1771,3 +1771,539 @@ async function _fetchSampleDataUrl(url){
 
 
 // ─────────────────────────────────────────────────────────────────────────────
+
+// "What Paintiano can do" — the tour in the menu (17 Dec 2026). h/s: the landing's own texts for its screens 1–8 (s shortened where
+// the stories show less), ck/q/cp: its concept, title/sub: the menu row, pro: the button into the paywall, askQ/ask: the mood typed on the AI story.
+const PF_TOUR_TX = {
+ "EN": {
+  "h": [
+   [
+    "Every song has its own painting.",
+    "What’s yours?"
+   ],
+   [
+    "One song.",
+    "24 painters."
+   ],
+   [
+    "Fuse painters.",
+    "A new one is born."
+   ],
+   [
+    "Play a photo",
+    "like music."
+   ],
+   [
+    "Play the keys.",
+    "Watch it paint."
+   ],
+   [
+    "Name a mood.",
+    "AI composes the music."
+   ],
+   [
+    "Give it a picture.",
+    "AI composes its music."
+   ],
+   [
+    "Share it.",
+    "It paints itself."
+   ],
+   [
+    "Hang a song",
+    "on your wall."
+   ]
+  ],
+  "s": [
+   "Play the music and watch it paint. Every song has its ✦ Signature, the same for everyone.",
+   "Tap a painter. Same notes, a new painting.",
+   "Up to four painters on one canvas.",
+   "Upload a photo or a painting and one of 15 composers plays it. In a Jam session, up to four at once.",
+   "Play your own tune or sing into the mic. Every note has its colour.",
+   "Write how you feel, in any language, slang too. The AI composes a piece in exactly that mood and Paintiano paints it.",
+   "A photo or a painting: the AI reads its mood, composes a piece for it and Paintiano paints it.",
+   "A 9:16 video that paints itself to the music, for TikTok, Reels and Stories. Or send a link that opens exactly your painting.",
+   "A3 print with the song’s name and its colours, with no watermark in Pro."
+  ],
+  "ck": "The concept",
+  "q": "“Music always had colour. We just forgot.”",
+  "cp": "Neighbours in harmony are neighbours in colour — so a chord you can hear is a harmony you can see.",
+  "title": "What Paintiano can do",
+  "sub": "a tour of everything the app can do",
+  "pro": "Unlock Pro",
+  "askQ": "How do you feel?",
+  "ask": "a rainy evening in Tokyo"
+ },
+ "SK": {
+  "h": [
+   [
+    "Každá pieseň má svoj obraz.",
+    "Aký má tá tvoja?"
+   ],
+   [
+    "Jedna pieseň.",
+    "24 maliarov."
+   ],
+   [
+    "Spoj maliarov.",
+    "Vznikne nový."
+   ],
+   [
+    "Zahraj si fotku",
+    "ako hudbu."
+   ],
+   [
+    "Hraj na klávesy.",
+    "Pozeraj, ako maľuje."
+   ],
+   [
+    "Napíš náladu.",
+    "AI zloží hudbu."
+   ],
+   [
+    "Daj obrázok.",
+    "AI zloží jeho hudbu."
+   ],
+   [
+    "Zdieľaj.",
+    "Namaľuje sa sama."
+   ],
+   [
+    "Zaves si pieseň",
+    "na stenu."
+   ]
+  ],
+  "s": [
+   "Pusti hudbu a pozeraj, ako sa maľuje. Každá pieseň má svoju ✦ Signatúru, rovnakú pre každého.",
+   "Ťukni na maliara. Tie isté noty, nový obraz.",
+   "Až štyria maliari na jednom obraze.",
+   "Nahraj fotku alebo obraz a zahrá ho jeden z 15 skladateľov. V Jam session až štyria naraz.",
+   "Zahraj vlastnú melódiu alebo spievaj do mikrofónu. Každý tón má svoju farbu.",
+   "Napíš, ako sa cítiš, v hocijakom jazyku, aj v slangu. AI zloží skladbu presne v tej nálade a Paintiano ju namaľuje.",
+   "Fotka alebo obraz: AI prečíta jeho náladu, zloží k nemu skladbu a Paintiano ju namaľuje.",
+   "Video 9:16, ktoré sa maľuje do hudby, na TikTok, Reels aj Stories. Alebo pošli odkaz, ktorý otvorí presne tvoju maľbu.",
+   "Tlač A3 s názvom skladby a jej farbami, s Pro bez vodoznaku."
+  ],
+  "ck": "Koncept",
+  "q": "„Hudba mala vždy farbu. Len sme zabudli.“",
+  "cp": "Susedia v harmónii sú susedmi vo farbe — takže akord, ktorý počuješ, je harmónia, ktorú vidíš.",
+  "title": "Čo Paintiano vie",
+  "sub": "prehliadka všetkého, čo appka dokáže",
+  "pro": "Odomknúť Pro",
+  "askQ": "Ako sa cítiš?",
+  "ask": "dažďivý večer v Tokiu"
+ },
+ "DE": {
+  "h": [
+   [
+    "Jedes Lied hat sein eigenes Bild.",
+    "Welches hat deins?"
+   ],
+   [
+    "Ein Lied.",
+    "24 Maler."
+   ],
+   [
+    "Verbinde Maler.",
+    "Ein neuer entsteht."
+   ],
+   [
+    "Spiel ein Foto",
+    "als Musik."
+   ],
+   [
+    "Spiel auf den Tasten.",
+    "Sieh zu, wie es malt."
+   ],
+   [
+    "Schreib eine Stimmung.",
+    "Die KI komponiert."
+   ],
+   [
+    "Gib ihr ein Bild.",
+    "Die KI komponiert seine Musik."
+   ],
+   [
+    "Teile es.",
+    "Es malt sich selbst."
+   ],
+   [
+    "Häng dir ein Lied",
+    "an die Wand."
+   ]
+  ],
+  "s": [
+   "Spiel die Musik ab und sieh zu, wie es malt. Jedes Lied hat seine ✦ Signatur, für alle dieselbe.",
+   "Tipp auf einen Maler. Dieselben Noten, ein neues Bild.",
+   "Bis zu vier Maler auf einer Leinwand.",
+   "Lade ein Foto oder Bild hoch, und einer von 15 Komponisten spielt es. In der Jam session bis zu vier zugleich.",
+   "Spiel deine eigene Melodie oder sing ins Mikrofon. Jeder Ton hat seine Farbe.",
+   "Schreib, wie du dich fühlst, in jeder Sprache, auch im Slang. Die KI komponiert ein Stück genau in dieser Stimmung, und Paintiano malt es.",
+   "Ein Foto oder ein Gemälde: Die KI liest seine Stimmung, komponiert ein Stück dazu, und Paintiano malt es.",
+   "Ein 9:16-Video, das sich zur Musik malt, für TikTok, Reels und Stories. Oder schick einen Link, der genau dein Bild öffnet.",
+   "A3-Druck mit dem Namen des Stücks und seinen Farben, mit Pro ohne Wasserzeichen."
+  ],
+  "ck": "Das Konzept",
+  "q": "„Musik hatte schon immer Farbe. Wir haben es nur vergessen.“",
+  "cp": "Nachbarn in der Harmonie sind Nachbarn in der Farbe — ein Akkord, den du hörst, ist eine Harmonie, die du siehst.",
+  "title": "Was Paintiano kann",
+  "sub": "eine Tour durch alles, was die App kann",
+  "pro": "Pro freischalten",
+  "askQ": "Wie fühlst du dich?",
+  "ask": "ein verregneter Abend in Tokio"
+ },
+ "FR": {
+  "h": [
+   [
+    "Chaque chanson a sa propre peinture.",
+    "Quelle est la tienne ?"
+   ],
+   [
+    "Une chanson.",
+    "24 peintres."
+   ],
+   [
+    "Fusionne des peintres.",
+    "Un nouveau naît."
+   ],
+   [
+    "Joue une photo",
+    "comme une musique."
+   ],
+   [
+    "Joue au clavier.",
+    "Regarde-le peindre."
+   ],
+   [
+    "Écris une humeur.",
+    "L’IA compose la musique."
+   ],
+   [
+    "Donne-lui une image.",
+    "L’IA compose sa musique."
+   ],
+   [
+    "Partage-la.",
+    "Elle se peint toute seule."
+   ],
+   [
+    "Accroche une chanson",
+    "au mur."
+   ]
+  ],
+  "s": [
+   "Lance la musique et regarde la peinture naître. Chaque chanson a sa ✦ Signature, la même pour tout le monde.",
+   "Touche un peintre. Les mêmes notes, un nouveau tableau.",
+   "Jusqu’à quatre peintres sur une toile.",
+   "Ajoute une photo ou un tableau : l’un des 15 compositeurs le joue. En Jam session, jusqu’à quatre à la fois.",
+   "Joue ta propre mélodie ou chante dans le micro. Chaque note a sa couleur.",
+   "Écris ce que tu ressens, dans n’importe quelle langue, même en argot. L’IA compose un morceau exactement dans cette humeur et Paintiano le peint.",
+   "Une photo ou un tableau : l’IA lit son humeur, compose un morceau pour lui et Paintiano le peint.",
+   "Une vidéo 9:16 qui se peint en musique, pour TikTok, Reels et Stories. Ou envoie un lien qui ouvre exactement ta peinture.",
+   "Impression A3 avec le nom du morceau et ses couleurs, sans filigrane avec Pro."
+  ],
+  "ck": "Le concept",
+  "q": "« La musique a toujours eu des couleurs. Nous l'avions simplement oublié. »",
+  "cp": "Voisines en harmonie, voisines en couleur — un accord que tu entends est une harmonie que tu vois.",
+  "title": "Ce que Paintiano sait faire",
+  "sub": "la visite de tout ce que fait l’app",
+  "pro": "Débloquer Pro",
+  "askQ": "Comment tu te sens ?",
+  "ask": "un soir de pluie à Tokyo"
+ },
+ "ES": {
+  "h": [
+   [
+    "Cada canción tiene su propia pintura.",
+    "¿Cuál es la tuya?"
+   ],
+   [
+    "Una canción.",
+    "24 pintores."
+   ],
+   [
+    "Une pintores.",
+    "Nace uno nuevo."
+   ],
+   [
+    "Toca una foto",
+    "como música."
+   ],
+   [
+    "Toca el teclado.",
+    "Mira cómo pinta."
+   ],
+   [
+    "Escribe un estado de ánimo.",
+    "La IA compone la música."
+   ],
+   [
+    "Dale una imagen.",
+    "La IA compone su música."
+   ],
+   [
+    "Compártela.",
+    "Se pinta sola."
+   ],
+   [
+    "Cuelga una canción",
+    "en la pared."
+   ]
+  ],
+  "s": [
+   "Pon la música y mira cómo se pinta. Cada canción tiene su ✦ Firma, la misma para todos.",
+   "Toca un pintor. Las mismas notas, un cuadro nuevo.",
+   "Hasta cuatro pintores en un lienzo.",
+   "Sube una foto o un cuadro y uno de 15 compositores lo toca. En una Jam session, hasta cuatro a la vez.",
+   "Toca tu propia melodía o canta al micrófono. Cada nota tiene su color.",
+   "Escribe cómo te sientes, en cualquier idioma, también en jerga. La IA compone una pieza justo en ese estado de ánimo y Paintiano la pinta.",
+   "Una foto o un cuadro: la IA lee su ambiente, compone una pieza para él y Paintiano la pinta.",
+   "Un vídeo 9:16 que se pinta con la música, para TikTok, Reels y Stories. O envía un enlace que abre exactamente tu pintura.",
+   "Impresión A3 con el nombre de la pieza y sus colores, sin marca de agua con Pro."
+  ],
+  "ck": "El concepto",
+  "q": "«La música siempre tuvo color. Solo lo olvidamos.»",
+  "cp": "Vecinas en armonía, vecinas en color — un acorde que oyes es una armonía que ves.",
+  "title": "Lo que Paintiano sabe hacer",
+  "sub": "un recorrido por todo lo que hace la app",
+  "pro": "Desbloquear Pro",
+  "askQ": "¿Cómo te sientes?",
+  "ask": "una tarde lluviosa en Tokio"
+ },
+ "PT": {
+  "h": [
+   [
+    "Cada música tem a sua própria pintura.",
+    "Qual é a tua?"
+   ],
+   [
+    "Uma música.",
+    "24 pintores."
+   ],
+   [
+    "Junta pintores.",
+    "Nasce um novo."
+   ],
+   [
+    "Toca uma foto",
+    "como música."
+   ],
+   [
+    "Toca no teclado.",
+    "Vê como pinta."
+   ],
+   [
+    "Escreve um estado de espírito.",
+    "A IA compõe a música."
+   ],
+   [
+    "Dá-lhe uma imagem.",
+    "A IA compõe a sua música."
+   ],
+   [
+    "Partilha.",
+    "Pinta-se sozinha."
+   ],
+   [
+    "Pendura uma música",
+    "na parede."
+   ]
+  ],
+  "s": [
+   "Liga a música e vê como se pinta. Cada música tem a sua ✦ Assinatura, a mesma para toda a gente.",
+   "Toca num pintor. As mesmas notas, uma pintura nova.",
+   "Até quatro pintores numa tela.",
+   "Carrega uma foto ou uma pintura e um de 15 compositores toca-a. Numa Jam session, até quatro ao mesmo tempo.",
+   "Toca a tua própria melodia ou canta para o microfone. Cada nota tem a sua cor.",
+   "Escreve como te sentes, em qualquer língua, até em calão. A IA compõe uma peça exatamente nesse estado de espírito e o Paintiano pinta-a.",
+   "Uma foto ou uma pintura: a IA lê o seu ambiente, compõe uma peça para ela e o Paintiano pinta-a.",
+   "Um vídeo 9:16 que se pinta ao som da música, para TikTok, Reels e Stories. Ou envia uma ligação que abre exatamente a tua pintura.",
+   "Impressão A3 com o nome da peça e as suas cores, sem marca d'água com o Pro."
+  ],
+  "ck": "O conceito",
+  "q": "«A música sempre teve cor. Só nos esquecemos.»",
+  "cp": "Vizinhas em harmonia, vizinhas em cor — um acorde que ouves é uma harmonia que vês.",
+  "title": "O que o Paintiano faz",
+  "sub": "uma visita a tudo o que a app faz",
+  "pro": "Desbloquear o Pro",
+  "askQ": "Como te sentes?",
+  "ask": "uma noite de chuva em Tóquio"
+ },
+ "zh": {
+  "h": [
+   [
+    "每首歌都有自己的画。",
+    "你的歌是哪一幅？"
+   ],
+   [
+    "一首歌，",
+    "24 位画家。"
+   ],
+   [
+    "融合画家，",
+    "诞生新的画家。"
+   ],
+   [
+    "把照片",
+    "弹成音乐。"
+   ],
+   [
+    "弹琴键，",
+    "看它作画。"
+   ],
+   [
+    "写下一种心情，",
+    "AI 为你作曲。"
+   ],
+   [
+    "给它一张图，",
+    "AI 为它作曲。"
+   ],
+   [
+    "分享出去，",
+    "它会自己画出来。"
+   ],
+   [
+    "把一首歌",
+    "挂上墙。"
+   ]
+  ],
+  "s": [
+   "播放音乐，看它一笔笔画出来。每首歌都有自己的 ✦ 签名，对每个人都一样。",
+   "点一位画家。同样的音符，一幅新画。",
+   "一张画布上最多四位画家。",
+   "上传照片或画作，15 位作曲家中的一位来演奏它。在 Jam session 里最多四位一起。",
+   "弹你自己的旋律，或对着麦克风唱。每个音都有自己的颜色。",
+   "用任何语言写下你的感受，俚语也行。AI 会按这个心情作一首曲子，Paintiano 再把它画出来。",
+   "照片或画作都行：AI 读出它的情绪，为它作一首曲子，Paintiano 再把它画出来。",
+   "9:16 视频随音乐画出来，适合 TikTok、Reels 和 Stories。或者发一个链接，打开的正是你的这幅画。",
+   "A3 打印，附曲名和它的颜色，Pro 无水印。"
+  ],
+  "ck": "概念",
+  "q": "“音乐一直都有颜色。只是我们忘了。”",
+  "cp": "和声上的邻居，也是颜色上的邻居——你听到的和弦，就是你看到的和谐。",
+  "title": "Paintiano 能做什么",
+  "sub": "带你看遍这个应用能做的一切",
+  "pro": "解锁 Pro",
+  "askQ": "你现在感觉如何？",
+  "ask": "东京的雨夜"
+ },
+ "zhTW": {
+  "h": [
+   [
+    "每首歌都有自己的畫。",
+    "你的歌是哪一幅？"
+   ],
+   [
+    "一首歌，",
+    "24 位畫家。"
+   ],
+   [
+    "融合畫家，",
+    "誕生新的畫家。"
+   ],
+   [
+    "把照片",
+    "彈成音樂。"
+   ],
+   [
+    "彈琴鍵，",
+    "看它作畫。"
+   ],
+   [
+    "寫下一種心情，",
+    "AI 為你作曲。"
+   ],
+   [
+    "給它一張圖，",
+    "AI 為它作曲。"
+   ],
+   [
+    "分享出去，",
+    "它會自己畫出來。"
+   ],
+   [
+    "把一首歌",
+    "掛上牆。"
+   ]
+  ],
+  "s": [
+   "播放音樂，看它一筆筆畫出來。每首歌都有自己的 ✦ 簽名，對每個人都一樣。",
+   "點一位畫家。同樣的音符，一幅新畫。",
+   "一張畫布上最多四位畫家。",
+   "上傳照片或畫作，15 位作曲家中的一位來演奏它。在 Jam session 裡最多四位一起。",
+   "彈你自己的旋律，或對著麥克風唱。每個音都有自己的顏色。",
+   "用任何語言寫下你的感受，俚語也行。AI 會按這個心情作一首曲子，Paintiano 再把它畫出來。",
+   "照片或畫作都行：AI 讀出它的情緒，為它作一首曲子，Paintiano 再把它畫出來。",
+   "9:16 影片隨音樂畫出來，適合 TikTok、Reels 和 Stories。或者傳一個連結，打開的正是你的這幅畫。",
+   "A3 列印，附曲名和它的顏色，Pro 無浮水印。"
+  ],
+  "ck": "概念",
+  "q": "「音樂一直都有顏色。只是我們忘了。」",
+  "cp": "和聲上的鄰居，也是顏色上的鄰居——你聽到的和弦，就是你看到的和諧。",
+  "title": "Paintiano 能做什麼",
+  "sub": "帶你看遍這個 App 能做的一切",
+  "pro": "解鎖 Pro",
+  "askQ": "你現在感覺如何？",
+  "ask": "東京的雨夜"
+ },
+ "ja": {
+  "h": [
+   [
+    "どの曲にも、その曲だけの絵がある。",
+    "あなたの曲は？"
+   ],
+   [
+    "一曲に、",
+    "24人の画家。"
+   ],
+   [
+    "画家を融合。",
+    "新しい画家が生まれる。"
+   ],
+   [
+    "写真を",
+    "音楽として奏でる。"
+   ],
+   [
+    "鍵盤を弾けば、",
+    "絵が描かれる。"
+   ],
+   [
+    "気分を書けば、",
+    "AIが作曲する。"
+   ],
+   [
+    "画像を渡せば、",
+    "AIがその音楽を作る。"
+   ],
+   [
+    "シェアすれば、",
+    "ひとりでに描かれる。"
+   ],
+   [
+    "曲を",
+    "壁に飾ろう。"
+   ]
+  ],
+  "s": [
+   "音楽を再生して、描かれていく様子を見てください。どの曲にも ✦ 署名があり、誰にとっても同じ一枚です。",
+   "画家をタップ。同じ音符から、新しい絵。",
+   "1枚のキャンバスに最大4人の画家。",
+   "写真や絵をアップすると、15人の作曲家のひとりが演奏します。Jam sessionなら最大4人で。",
+   "自分のメロディを弾いても、マイクに向かって歌っても。どの音にも色があります。",
+   "今の気分を、どんな言語でも、スラングでも書いてください。AIがその気分どおりの曲を作り、Paintianoが描きます。",
+   "写真でも絵でも。AIがその雰囲気を読み取って曲を作り、Paintianoが描きます。",
+   "音楽に合わせて描かれる9:16の動画を、TikTok・Reels・ストーリーに。リンクを送れば、あなたの絵そのものが開きます。",
+   "曲名と色を添えたA3印刷。"
+  ],
+  "ck": "コンセプト",
+  "q": "「音楽には、ずっと色があった。私たちが忘れていただけ。」",
+  "cp": "ハーモニーで隣り合う音は、色でも隣り合う——耳で聴く和音は、目で見る調和なのです。",
+  "title": "Paintianoでできること",
+  "sub": "アプリでできることをひと通り紹介",
+  "pro": "Proを解放",
+  "askQ": "今の気分は？",
+  "ask": "雨の東京の夜"
+ }
+};

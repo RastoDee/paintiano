@@ -1,4 +1,9 @@
-New in 1.5.3
-• Sound: a new tab in the Studio. Play on Piano, Rhodes or Analog, and with Pro also on Organ B3, Organ and Vibraphone.
-• Pro: hold an instrument and fine-tune its sound with your finger, from lo-fi to bright and from dry to cathedral. Hold still to add echo.
-• Tone: tap Tone beside the palettes and set the colours of the whole painting with your finger, from saturated to pastel.
+New in 1.6
+• Painters: each has 10 new pictures and every swipe paints another, without end.
+• Fusions: Synthesis and Genesis paint better, a painter with himself paints anew.
+• Home: today's pieces and paintings, saved ones, Together and the menu.
+• Studio: controls as bubbles on the painting.
+• Vibe: painters, palettes and instruments on one card.
+• Settings: choose your instruments, like the palettes.
+• Swipes: left changes only the shape, up the colours.
+• Sir GawAIn: an AI composer.

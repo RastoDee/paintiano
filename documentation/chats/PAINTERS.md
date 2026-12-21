@@ -1,0 +1,558 @@
+# Maliari — handover (6 Dec 2026)
+
+Written by the Appka chat from the owner's recorded decisions; section 3 was filled from the code on 6 Dec 2026.
+
+## 1. What this chat owns
+The 24 painters and how they paint: variants, the "listens" (Počúva) variants, how a fusion is drawn (Collage, Synthesis,
+Genesis), the sample and showcase paintings. Code: `src/paintiano/02-draw.jsx`, pictures under `public/studio/`.
+Not the Studio's controls (Appka).
+
+## 2. State today
+- All 24 painters went through the rework of November 2026 (analysis → mockup → his pick), a second "critical" round on
+  26 Nov and a "same picture on every piece" round after it. He considers the set good; work now is single weak variants.
+- Every painter has a "listens" variant. Most have 7 or 8 variants.
+- The three fusion engines were rebuilt on 30 Nov 2026 (see Decisions) and tuned on a fixed test set per engine.
+- `tests/paintings.mjs` (6 Dec 2026) compares every painter × variant with its approved picture on every push. **A variant
+  changed on purpose needs its approved picture renewed in the same push** (`--approve <painter>`, see `tests/README.md`).
+- Open wishes, none started: Kusama's glowing points read to him as her installation, not her painting ("not now");
+  some Haring variants could use the older kind of figure from his early fusions.
+
+## 3. How it works
+
+**Keys.** A painter is a key in the code, and some keys are not the painter's name: `gold` Klimt, `pop` Haring, `spiral`
+af Klint, `wave` Riley, `bulge` Vasarely, `arcs` Stella, `bloom` Sam Francis, `thomas` Alma Thomas, `raffel` RafFel; the
+rest are plain (`picasso`, `matisse`, `pollock`, `kusama`, `miro`, `mondrian`, `bauhaus`, `kandinsky`, `rothko`,
+`mitchell`, `monet`, `hokusai`, `lichtenstein`, `klee`, `delaunay`). The list is `ALL_ARTIST_KEYS` in `05-main.jsx`
+(its first entry, `mosaicFamily`, is the Mosaic, not a painter).
+
+**One painter = one function** in `02-draw.jsx`: `draw<Name>Overlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode,
+phaseIndex)`. `chords` is the piece, `lim` how much of it has been played (the painting grows with it), `gc(midi, velocity)`
+gives a tone's colour in the current palette, `mode` is the palette, `phaseIndex` the variant, `sessionSeed` the piece's
+seed (a hash of its notes — the same piece always gives the same painting). Near the top of each function a comment headed
+`VARIANT` lists the variants in order; the variant is picked as `phaseIndex % _capN(n)` (sometimes through a small order
+table). **The "listens" variant** ("What it heard") is as a rule variant 0 — read the painter's `VARIANT` comment, do not
+assume. `_capN` is how Free gets fewer variants.
+
+**The number of variants** is `ARTIST_VARIANT_N` (10 per painter as each is reworked in the round of 18 Dec 2026; the others still 7 or 8). It must match the painter's own `_capN(n)`; the
+paintings guard, the poster links and the fusions all read it.
+
+**Fusions.** `ARTIST_DNA` reduces every painter to about twelve genes (ground, marks, size, edge, opacity, layout, outline,
+tone, wobble, lines, layers, density); `ARTIST_VARIANTS` overrides them per variant, in the same order as the solo
+variants (`ARTIST_VARIANTS_R3`: what a variant lends a crossing). `fuseDNA(keys, ph)` crosses the cast into one genome;
+`drawFusionOverlay(…, keys)` paints it, by the style letter `fs`:
+- **A = Collage** → `_fuCollage6`: cut-outs from each member's own painting of the piece, laid on the first one's;
+- **E = Synthesis** → `_fuSynth5`: one hand, built on the first fusion engine;
+- **G = Genesis** → `_fgPaint`: a new painter of the parents' best genes (form, hand, composition, colour).
+`rv` is the version of the fusion rules (`_FU_RV_NOW` = 7). **Old versions stay in the code on purpose:** a saved
+favourite, a poster's QR code and a hung Signature carry their own `rv` and must repaint exactly — never delete an old
+rule set to tidy up.
+Which variant each guest plays: `_fuVariantOf` (a hash of the first painter's variant, the guest's key and slot), unless
+an exact address pins it: `globalThis.__PAINT_FU_PHS` (↑ / ← → on a fusion, a favourite) or `__PAINT_SIG_PHS` (a hung
+Signature, a poster). The style comes from the same address, else from Settings › Ensemble (`__PAINT_FU_STYLE`).
+
+**A painting's address** (what a poster's QR code opens, and what every test and render uses):
+`/play.html?piece=<key>&artist=<key>&v=<variant>` and for a fusion `&with=<key>.<variant>,<key>.<variant>&fs=A|E|G&r=<rv>
+&sd=<seed>`; `&p=` palette, `&t=` tone. The same address paints the same picture every time. On arrival the finished
+painting stands on the screen as one `<img>` with a `data:` source — that is the image to take for a sheet or a cover.
+
+**Pictures under `public/studio/`:** `p<i>.webp` the built-in pieces' covers (their ✦ Signatures; guarded by
+`sig-covers.json`, see APP.md), `c<i>.webp` the picture covers, `s<i>.webp` the showcase paintings, `x11`–`x16.webp` the
+carols' Signatures for the first screen, `first.webp` / `home.webp` the first screen. A cover is this very painting taken
+from the app at its address and saved as WebP (the eleven: 264 × 352) — never drawn another way.
+
+## 4. Decisions (his rules as they stand)
+
+**How the work goes**
+- Painter by painter, each in his own best way. Render the variants, an honest assessment, a mockup, his pick, then build.
+  Old and new variants go on a yes / no page; he decides what is dropped. Nothing is retired without his yes.
+- 7, at most 8 variants per painter.
+
+**The quality bar**
+- The bar is "Klimt listens": a real artwork, as if the painter drew it. Simple first-idea variants are not enough.
+- A painter must stay unmistakably himself — and the colour must still come from the piece. Both, or the painter cannot stay.
+- Never a caricature: no cartoon of an iconic picture, curves truly round, an iconic motif very close to the original or
+  left out. But a variant too close to one original painting is a worry too (a copy), and it must carry the piece's colours.
+- A variant draws progressively with the music; one that appears at once and stands still is not good enough.
+- A variant's layout varies per piece, yet keeps a hand-balanced composition: the piece gives the objects and colours, then
+  they are set in balance. "The same picture on every piece, only the colours change" is a fault.
+- Variants of one painter do not keep repeating one subject; variants of two painters must not look like duplicates.
+- Shapes or browns that read as something ugly are rejected outright. No black bare areas.
+- Klimt's old robe (`klrobe`, the long rounded shape) is gone from every fusion, under every rules version, old addresses and kept
+  paintings too (9 Dec 2026: "Klimt už dávno nepoužíva tie formy"). A poster or reel rendered from a `?with=` address needs `&r=7`,
+  or it is painted under the rules of Oct 2026.
+- Rows in Genesis (Pollock's friezes, Haring's dance) follow the piece (9 Dec 2026: "v nejakej skladbe môžu byť riadky, v nejakej nie"):
+  a steady piece (`_hear().regular` ≥ `_FG_ROWED` 0.6) keeps three rows, a free one fills the canvas. Thin rows on bare canvas = bug.
+- "Listens" is a style of its own, generative — "don't repeat, create": not a selector among the other variants, not a fixed
+  list of motifs, not the painter's famous paintings again. The painter is not bound to his famous motifs.
+- Some painters keep a tone mosaic of the piece (Matisse's Frames, Vasarely): a rework must keep it.
+
+**Colour**
+- The Mosaic is the Mosaic and stays exactly as it is. A painting takes its colours from the Mosaic (its largest colour
+  families, at a middle strength — not neon). Only Mondrian, Lichtenstein, Bauhaus, Klimt, Hokusai and Picasso keep their own.
+- Mondrian is strict: only his colours, the piece decides which go where. Lichtenstein shows the piece's colours only as the
+  optical effect of his inks through Ben-Day dots. Bauhaus primaries sheets keep to the primaries.
+
+**The quality round of 18 Dec 2026** (his words: "o 2 triedy kvalitnejšie", all painters and fusions, painter by painter,
+each agreed with him; from the painters' originals, our own Paintiano versions, not copies)
+- Shared painting material `_pm*` in `02-draw.jsx` (pigment grain, uneven wash, watercolour edge, dry brush), deterministic.
+- Klee first: from his own pictures (his screenshots) five new ones (`_klNew`: Bands, Night garden, Construction, Landscape of
+  signs, Moonshine) and Castle and Polyphony reworked on the new material. He took ten: 0 Listens, 1 Klee's world,
+  2 Polyphony, 3 Castle, 4 fish garden, 5–9 the new ones. Arrows, Ad Parnassum and the old Signs retired (code kept).
+  Fusion genes of slots 5–7 still the old ones until the fusion round.
+- From now on every painter gets 10 variants: he is shown 13 candidates (old and new, numbered, one piece) with our tips
+  (artistic, quality, Gen Z) and picks ten. Free paints the first three of every painter (`FREE_VARIANTS`).
+- Free variants (his rule): 1 and 2 must be attractive, but not the most attractive ones; the best stay for Pro, so Free
+  makes people want Pro.
+- Miró (18 Dec 2026): 0 Listens, 1 Femme et oiseaux, 2 late canvases (colours no longer neon), 3 Blue field, 4 Sun,
+  5 Peinture 1933, 6 Figures, 7 Brush, 8 Night, 9 Burst (`_mrnNew` for the new ones; `_pmFinish` gives the old ones paper
+  or canvas). Miró's world, the Gold of the Azure and the Biomorphs retired (code kept).
+- Delaunay (18 Dec 2026): 0 Listens, 1 Rythme sans fin, 2 Formes circulaires, 3 Windows, 4 Rhythm, 5 Blériot, 6 Prismes,
+  7 Tower, 8 Circles in oil, 9 Premier Disque (`_dlnNew` for the new ones; the kept old ones get oil brush marks,
+  `_pmBrushFinish`). Candidates 4, 8 and 13 of his sheet retired (code kept).
+- **His rule (18 Dec 2026, angry): Paintiano translates tones into colours.** Pieces must differ above all in colour (every
+  surface and shape takes the colour of the tones sounding), not in the number of figures or the pose of the same figure
+  in the same colours. Show every proposal on several pieces, and always with pictures next to the names.
+- Matisse (18 Dec 2026): 0 Listens, 1 Polynesia, 2 Beasts of the Sea, 3 Icarus, 4 the Lagoon (each band's edge is the
+  melody), 5 Harmony in Red, 6 the frames (tone mosaic), 7 Goldfish, 8 Vence, 9 La Gerbe (`_mtnNew` for 3, 4, 5, 7: the
+  key gives the ground, every shape the chord sounding). Retired (code kept): the Snail, the Great Seaweed, Ivy in Flower,
+  Blue Nude and the Dance (his figures "gymnastics", "golems").
+- Rothko (18 Dec 2026): 0 Listens (the Chapel), 1 No. 61, 2 No. 14, 3 Orange and Yellow, 4 White Center, 5 Four Darks,
+  6 Seagram, 7 Multiform, 8 Untitled on paper (cream margin), 9 No. 10. Free 0, 1, 2. Black on Grey retired ("almost
+  the same on every piece"). The dark ones take the piece's hue (`_rkDark`, `_rkKeyHue`); only Seagram stays
+  maroon-brown, tinted by the piece (his word). All Rothko get the soft canvas (`_pmMottle` + `_pmFinish`), no brush.
+- Kusama (18 Dec 2026): 0 Listens (Infinity Mirrored Room), 1 Dot chains, 2 Infinity Net, 3 Wall of canvases, 4 Dotted
+  Spheres, 5 Infinity Dots, 6 Pumpkin, 7 Flowers That Bloom, 8 Life (tentacles), 9 Tulips (`_kunNew` kinds 1–3). Free
+  0, 1, 2. The Dot field retired (one colour on every piece). Her flowers are few, big, flat and dotted: a field of small
+  flowers on a dark ground read as Klimt's meadow to him. The Obliteration Room was not taken (kind 0, code kept).
+- ONE KUSAMA (19 Dec 2026, his idea: "the inflation of variants devalues it"). On her own she is one painter with no
+  variants: the swipe is her next attempt at the piece (`_kuOne`, attempt = the swipe, Free the first 3). The piece is
+  measured (`_kuEar`, 18 measures; `_KU_MID` = the library's middle) and decides, never a lot or a quota (his rule for every
+  fusion too): her first picture is the way the piece calls for most (`_KU_WAYS`: room, net that tightens = `_kunNew` 6,
+  dots, spheres, chains, tentacles), then all her ways once in the piece's order, and between two of them both fused inside
+  her (Kusama with Kusama, `_KU_VAR` = her variant of each way): Collage where the piece cuts, Synthesis where it flows,
+  Genesis where it grows (`_kuKinds`). A Genesis of a painter with herself crosses the genes of her two variants
+  (`_fg9Of`). Out of her language: the dotted bodies ("potatoes") and her copies (pumpkin, flowers, tulips). Inside fusions
+  with other painters her ten variants paint as before (`_kuVariant`; fusions checked pixel for pixel). The other painters
+  keep their variants until he decides.
+- ONE PAINTER for the others (19 Dec 2026, his "do the next ones"; main only when more of them are done): the table `_ONE`
+  between `/*ONEBEGIN*/` and `/*ONEEND*/` (source and injector: project files `maliari-240/jeden-maliar/`). A painter with
+  `on:1` has no variants on his own: his variants are his ways (`v`) with what in a piece calls for each (`w`), the piece
+  ranks them, and after every two he paints those two together with himself (`_onePaint`; every `draw…Overlay` starts with
+  the `_oneGo` guard, so adding a painter is a row in the table). Left out of the language: copies of protected works and
+  what he calls childish. On: Picasso (without 2, 6, 8), Matisse (without 7, the goldfish), Pollock (without 4), Sam Francis.
+  Each painter is shown to him first on a sheet of swipes (6 pieces × 10).
+- EVERY SWIPE A NEW PAINTING (19 Dec 2026 evening, his correction: "not ten fixed stops; every swipe paints a new one, as fusions do").
+  This replaces the ten stops of the two paragraphs above for every painter that is on in `_ONE`, Kusama too (`drawKusamaOverlay` → `_onePaint`;
+  `_kuOne` is the first model, kept in the code). Swipes come in rounds of 25 (`_ONE_ROUND`): in a round every way of the painter is painted
+  pure once (swipe 1 = the way the piece calls for most; his rule: all pure variants within the first 25 swipes), the other swipes are inner
+  fusions of two, three or four of his ways drawn by lot (a way that fits the piece more often; the same ways in the same kind not twice in a
+  round), and one in five of them is a pure way again, painted anew (his word: they may repeat). Synthesis only of two ways and seldom until the
+  new Synthesis is on dev (of three or four it was mud); Collage and Genesis by what the piece calls for. All of it is a function of the piece
+  and the swipe number, so a swipe can be shared and kept. In the app (`05-main.jsx`, the ← handler and the `?v=` reader) a one painter's ←
+  counts on past ten; Free keeps its three (`_variantCap`). The dots still show ten and go round. When a new Synthesis or Genesis reaches dev,
+  look at the one painters again and renew their approved pictures (kusama, picasso, matisse, pollock, bloom).
+  On since 19 Dec 2026 evening too: Miró, Mondrian, Bauhaus, Kandinsky (Kandinsky has his own signature, so his guard is written by hand).
+  Left out of their solo language with his yes: Miró's blue field (a copy of a protected work) and night figures (childish), Bauhaus's
+  Homage to the Square and Itten's star (copies). Kandinsky's Cosmic scatter is `solo:1`: painted pure, never in an inner fusion, until it
+  is repainted (neon noise; his yes to repaint it, old beside new first).
+  Corrected the same evening by him: the Cosmic scatter is NOT noise, it is the note transcript in Kandinsky's hand (as the Mosaic is: every
+  note is there, dense notes make a dense picture). It stays as it is, pure only. Beside it Kandinsky got an eleventh way, Cosmos (`_kdnNew`
+  kind 5, variant number 10, only the one painter asks for it): a night sky in the piece's colour, a body for each large stretch of the piece,
+  the loudest is the sun, triangles stand at the leaps, the density follows the tempo. A way of a one painter need not be one of the ten variants.
+  On since 19 Dec 2026 night too: Klimt (all ten), Vasarely, Riley. His rule for near-copies of one protected work: Vega and Blaze change
+  with the piece and are painted pure too; Riley's Movement in Squares and Hesitate are `mix:1` — material for inner fusions only, never
+  pure. A pure way that comes again is never within four swipes of itself. Rothko is NOT a one painter yet: his inner Genesis and Collage
+  are not Rothko (boxes with red blots, round cut-outs); he keeps his ten variants until the owner decides.
+  Later the same night (his words: "Rothko must have fusions too, what would ten go round for when it is endless" and "OK, for all"):
+  Rothko is on, with his own kinds of inner fusion (`kinds` in `_ONE`): Synthesis (his soft stacked fields) and Collage, no Genesis.
+  And the near-copies left out before are back as `mix:1` ways: Picasso 2, 6, 8, Pollock's Blue Poles, Miró's blue field, Bauhaus's square
+  and star, Kusama's pumpkin, flowers and tulips. A mix way is never painted pure, never the ground (first member) of a Collage and never
+  alone among mix ways: in a Genesis or Synthesis it dissolves, in a Collage it is cut-outs. Fusions with other painters never lost them.
+  ALL 24 painters are one painters since 19 Dec 2026 night (his yes): Stella (mix: Jasper's Dilemma, Harran), af Klint, Haring, Mitchell,
+  Monet (own kinds: Synthesis and Genesis more, Collage seldom — round cut-outs break his brushwork), Hokusai, Lichtenstein (mix: the
+  painting with the clef), Klee, Delaunay, Alma Thomas (mix: Resurrection, Eclipse), RafFel. Every painter's Listens (variant 0) is one
+  of his ways; the first swipe is the way the piece calls for most, not always Listens (his word: that is OK).
+- Alma Thomas (18 Dec 2026, the second thread, working from the end of the list): 0 Listens (her Sonata), 1 Resurrection,
+  2 Concerto, 3 Starry Night, 4 Snoopy, 5 Eclipse, 6 Red Azaleas (order unchanged, so old addresses hold), 7 Air View of a
+  Spring Nursery, 8 Snow Reflections on Pond, 9 her watercolours (`_thnNew` kinds 0, 3, 5). Free 0, 1, 2. Every dab is now
+  painted with the brush (`_thnDab`: pooled rim, hairs, a dry end, primed canvas and pencil lines between), colours muted
+  pigments, no neon. Not taken (code kept): Hydrangeas ("pompoms"), White Dogwood (blotchy white), Music Series (he:
+  "like Mitchell"). His remark: soft bleeding blots read as Sam Francis, so the watercolour keeps clear brush marks in rows.
+  Fusion genes of slots 7–9 not written yet (they borrow 0–2) until the fusion round.
+- Lichtenstein (18 Dec 2026): 0 Listens, 1 Mosaic, 2 Perfect and Imperfect, 3 Mirrors, 4 Brushstrokes, 5 Modern Painting
+  with Clef (0–5 untouched), 6 Landscape in the Chinese style (graded dots, no outline; takes the old Landscape's slot),
+  7 Composition (the staff as a flying ribbon, the piece's own notes on it), 8 Haystacks (two dot screens), 9 Water lilies
+  with reflections (`_lcnNew` kinds 1, 0, 3, 4). Free 0, 1, 2. Retired (code kept): the old outlined Landscape ("the Chinese
+  one does it better"), and not taken: the Magnifying glass, the Still life — his reason: the same bowl on every piece,
+  only the colour changes, while the Mirrors also change their number. A fixed composition loses against one the piece
+  rebuilds. He also watches that a new picture does not read as another painter of the app (Thomas: Mitchell, Sam Francis).
+  Fusion genes of slots 7–9 not written yet.
+- Hokusai (18 Dec 2026): 0 Listens, 1 the Great Wave, 2 Red Fuji, 3 Thunderstorm, 4 Kirifuri Waterfall, 5 Fuji and its
+  reflection in the lake, 6 Carp, 7 Weeping Cherry, 8 Fuji through the cooper's barrel, 9 Fuji behind the bamboo
+  (`_wvnNew` kinds 5, 4, 0, 1). Free 0, 1, 2. Every print is now a print: washi fibres and the block's grain (`_wvWood`),
+  bokashi wiped smooth (`_wvBok`, no more flat bands). The new prints and the Thunderstorm take a second ink, the piece's
+  second tone (`_wvInk2`); the Thunderstorm's sky, summit and cloud bank now follow the piece; the Waterfall was rebuilt
+  (the water parts like roots where the passages turn). He asked for the candidates ranked "from most Hokusai to least"
+  and dropped the bottom three: the Cranes (a caricature), the Bridge in the Rain (Hiroshige's motif, not Hokusai's) and
+  the Large flowers (read as modern decoration). **A candidate is judged first by how much it is the painter.**
+  Fusion genes of slots 8–9 not written yet; slots 4 and 5 keep the genes of the old waterfall and bridge.
+- Monet (18 Dec 2026, his pick of ten): 0 What he heard and 2 Impression stay as they were (the old Monet was liked as
+  impressionism). The other eight are the Paintiano set `_monN` (soft touches `_monTouch` over masses of light and shadow;
+  light = the piece's home tone, shadow = its farthest tone, hot note = its third): 1 Nymphéas, 3 the Parliament in the
+  fog, 4 Meules, 5 Peupliers, 6 Le pont japonais (he asked for the bridge drawn clearly, with wisteria, as in the old
+  one), 7 Coquelicots, 8 San Giorgio at dusk, 9 the rose path. Retired with his yes, code kept: the old Nymphéas, Rouen,
+  Meules, Peupliers, Pont. Scenes of `_monN` not taken: Impression (1), Rouen (2), Étretat (8), La Pie (9), Reflets (12).
+  Free: 0, 1, 2. Fusion genes of the new slots not written yet.
+- Joan Mitchell (18 Dec 2026, his pick of ten): 0 What she heard, 1 Garden, 2 Bursts, 4 Dark Central Mass, 5 Sunflower stay
+  as they were. He found Garden, Diptych and Late White "one picture" (knots on white): the strongest (Garden) stays, the
+  other two were rebuilt in the new oil stroke `_jmnStroke`: 3 Diptych = two separate canvases, the louder half of the
+  piece worked all over, the quieter one left white with tall strokes and drips (`_jmnNew` 6); 6 Late White = a few wide
+  strokes on white (`_jmnNew` 7). New: 7 the Fields of the 1970s (blocks of thinned colour, `_jmnNew` 0), 8 Two Pianos
+  (upright strokes: across is time, up is pitch, 2), 9 Tondo (the round canvas, 4). Not taken: Tilleul (1), Hemlock (3),
+  Ici (5). The old Diptych and Late White are kept in code. Free: 0, 1, 2. Fusion genes of the new slots not written yet.
+- Keith Haring (18 Dec 2026): the eight he once chose by vote stay untouched (0–7). Ten with 8 the Labyrinth (`_hrnNew`:
+  his all-over line, bands that turn round one another, a band a stretch of the piece) and 9 the Signs (the retired
+  Doodle brought back with his yes: without the heart, never more than four figures, the wall one of the piece's own
+  tones so that two pieces do not share a wall). Tried and refused: a pyramid on a tarp ("somebody already has one"),
+  echo lines round a burst (read as a 1960s flower, not Haring). New pictures for him without extra little figures.
+- Frank Stella (18 Dec 2026, his yes): the old eight were neon and flat; all of Stella is now painted in pigment on canvas
+  (inside `drawArcsOverlay` the painter runs with `_stSoft` and a wrapped `gc`, then `_pmFinish`; shapes and structure
+  unchanged; fusions that borrow his genes are not touched). Ten with 8 Harran (the Protractor fans woven through one
+  another, `_stnNew` 0) and 9 the Relief (French curves with scribble, standing off the wall, `_stnNew` 2). Tried and
+  dropped by me: the metallic Running V (dull). Free: 0, 1, 2.
+- Hilma af Klint (`spiral`, 18 Dec 2026, his yes): ten variants. The old ones are painted in tempera pigment on paper (the song
+  colours muted in `drawSpiralOverlay`, `_pmFinish` paper). Slots: 0 Listens, 1 Evolution (new, `_hknNew` 1: a light and a dark
+  half, mirrored shells), 2 The Ten Largest, 3 Altarpiece, 4 The Swan, 5 Tree of Knowledge, 6 Primordial Chaos, 7 Botanical,
+  8 Adulthood (new, `_hknNew` 0), 9 the Key (new, `_hknNew` 2: slanting bands and the great black and white snail). The old
+  Spiral of slot 1 (a crowd of flowers and targets) is retired, its code stays. Refused by him: a late watercolour, wet in wet
+  ("blurred like Francis") — do not propose blurred or wet techniques. Tried and dropped by the thread: the Seven-Pointed Star.
+- Bridget Riley (`wave`, 18 Dec 2026, his word "out 10 and 7"): ten variants. The old ones are painted in flat matte paint (the
+  song colours muted in `drawWaveOverlay`, `_pmFinish` canvas). Slots: 0 Listens, 1 Fall, 2 Late Morning stripes, 3 Blaze,
+  4 Cataract, 5 Crest, 6 the twisted ribbons (Zing, new, `_rynNew` 3), 7 Movement in Squares, 8 the Rhomboids of the 1990s
+  (new, `_rynNew` 0), 9 the folding discs (Hesitate, new, `_rynNew` 2; his word: one tone only, the home tone, or the strongest
+  other tone when home is red, deep at the edges and pale at the fold). The other new ones use the piece's five strongest tones as
+  flat paint. The Triangles of slot 6 are retired (code stays). Refused by him: the Curves of the 2000s.
+- Victor Vasarely (`bulge`, 18 Dec 2026, his word "6 out"): ten variants. The old ones are painted in flat matte paint (the song
+  colours muted in `drawBulgeOverlay`, `_pmFinish` canvas). Slots: 0 Listens, 1 Folklore, 2 Vonal, 3 Vega, 4 Supernovae,
+  5 Tridim (new, `_vsnNew` 0: great cubes, each face in tonal bands, some turned inside out), 6 Zebra, 7 Vonal tunnel,
+  8 Vega-Nor (new, `_vsnNew` 1: circles in squares, the grid swells where the piece is loud), 9 Riu-Kiu (new, `_vsnNew` 2:
+  great lozenges ruled with stripes). The small hexagon cubes of slot 5 are retired (code stays). Tried and dropped by the
+  thread: the Belle-Isle pebbles (read as potatoes). Listens (his yes): matte pigment, the inner form the light of its own cell instead of its complement, a calmer swell (`_vsSoft`).
+- **His rule (18 Dec 2026): a picture grows with the piece, never painted at once.** As the piece flows, the painting
+  is painted. Check every new picture at 15, 40, 70 and 100 % (`window.__pfFull(S, lim)` with the poster tool).
+
+**Single painters**
+- Pollock: variant 1 (Classic drip) never changes in structure or density. His strength is being dense and colourful; no more
+  "scribbles". The Mural is his "listens".
+- Kandinsky stays as he is.
+- Haring: his name stays ("inspired by"); his protected characters do not appear, also not in fusions; pure Haring, colourful.
+- Lichtenstein's explosion stays as a gene in the fusions although it is no longer a solo variant.
+- Mitchell keeps the old impasto stroke in oil colours; dark for minor, heavy pieces, light for major.
+
+**Fusions**
+- A fusion is one new picture, not layering, as strong as the solo variants. Three types, all kept:
+  **Collage** — cut-outs from the painters' own paintings of the piece, laid on the first painter's;
+  **Synthesis** — built on the original first fusion engine; no painter's literal motifs or explicit objects, only traits;
+  **Genesis** — one new painter bred from each parent's best genes.
+- Collage and Synthesis must not show the same shapes. Explicit shapes belong in a Collage.
+- The reference look is the fusions he put on Saatchi Art. "The paintings must be beautiful."
+- Synthesis (17 Dec 2026, his screenshot: "pills, terrible"): the first hand drew Alma Thomas's dab and Monet's touch as one round-capped stroke — a pill. Now Thomas lays short runs of her dabs (columns, rows, pieces of her rings, a dab alone; he asked for variety, not only columns) and Monet his two-tone touches (`mdab`). Haring's hearts in the Synthesis only one chord in five ("kitsch"), the others his radiant lines or a disc; the plan is told the heart, so the layout stays. Under every rules version.
+- The Mosaic (not the Notes) is a member of fusions of every type (17 Dec 2026, his Y): Collage cuts it as before; the Synthesis paints on the piece's own Mosaic under a veil of its ground (its chords paint no mark); Genesis genes `_FG.mosaic` — no form, hand `tiles` (crisp note tiles in rows), composition `grid`, colour `mosaic` (the notes' own colours on its dark).
+- Stars with five or more points, triangles, rhombuses, trapezoids and random polygons read as childish — avoid.
+- A change to the fusions must not change the landing page's pictures.
+
+**Showing them**
+- Wording everywhere: "inspired by <painter>", never "by".
+- Showcase and promo pictures: varied and colourful, no monochrome painting, not one painter in every spot, Matisse left
+  out, Hokusai not as a featured picture; a showcase fusion is a beautiful Synthesis rather than a Collage.
+
+- The Tone pad reaches Genesis and Synthesis too (16 Dec 2026, his iPhone: "no difference"): `_fgColour` lifts its colours by `_softAmt`, and the kept fusion paintings (`_FG_KEEP`, `_FU4/5/6`) are keyed by the tone, so a change on the pad repaints them. Pure is unchanged (approved pictures the same).
+
+## 5. How to test
+- `tests/paintings.mjs` for regressions (solo painters only — fusions and Signatures are not covered yet).
+- **A sheet for his pick** (variants, Signature candidates): build, serve `dist/`, open each painting's address headlessly
+  (phone size), take the `<img>`, lay the pictures out in one numbered JPG ("1a, 1b … 6c") and send it in the chat — he
+  answers with the numbers. Keep it readable on a phone: at most about twelve pictures a sheet.
+- **Candidates for a ✦ are new fusions, not templates:** draw the casts, variants and styles at random over the whole
+  space (the last round: 198 fusions for three carols, the best few of each shown), and give every piece a different
+  cast and a different look. Re-using the casts already hung on other pieces was rejected ("you repaint what you already
+  made — there are millions of combinations").
+- A fusion change is checked on a fixed set before and after (Genesis was tuned on 11 pieces × 12 casts on 30 Nov 2026).
+- Not written down by anyone yet: the yes / no voting page for old against new variants and the "7-song sheet". The
+  scripts that made the sheets lived in a cloud sandbox and were lost on 6 Dec 2026; the next ones go to `_work\` on his PC
+  the day they are written.
+
+## 6. Open
+See "State today".
+
+## Colour rules from the owner's critical review (18 Dec 2026)
+
+- Colours come from the piece's tones, but never neon: muted pigments, and with restraint ("not over-coloured"). Once he says OK to a picture, it is not changed again.
+- Klee: the Garden's night and the Construction's ground and blocks take the piece's colour; the Garden's blades stay white.
+- Miró: no round discs and no amoeba blobs. Burst (9) = a small splash with drops, approved as it is. Brush (7) = short coloured brush strokes with drops flung past the end, as plastic as the black strokes. The red, the sun and the stroke on blue take the piece's colour.
+- Delaunay: the simultaneous partner of a colour is the piece's own farthest colour family (`_DL_FAM`, set only while a solo Delaunay is painted), not the wheel's complement, so pieces no longer all show the whole rainbow; dark grounds lean to the piece; Rythme (4) is muted.
+- Matisse: Vence (8) cuts each leaf in the colour of its own tone; La Gerbe (9) uses only the piece's own papers. The frames (6) were left as they are.
+
+## Picasso: ten pictures (18 Dec 2026)
+
+- The eight he had stay as they were (the owner: Analytic cubism and the Light line stay "for sure"), in the same slots 0–7; new are 8 Violin and sheet music (papier collé of 1912) and 9 The card table (Avignon 1914: planes dotted note by note, the ace, the glass, the pipe) — `_pcnViolin`, `_pcnCards`, on the engine of Bottle and glass.
+- Turned down, do not propose again for any painter: naive figures — little hands, birds, faces, flowers, animals ("infantile, awful"). New pictures must be grown-up and as close to the painter as possible; he asks "which of these is most Picasso?" and wants that kind.
+- Decided (18 Dec): the Light line stays abstract. A motif at its end (a head, a guitar, a bull) was tried and turned down — "we would be going into something we do not fully master".
+
+## Pollock: ten pictures (18 Dec 2026)
+
+- Slots: 0 What he heard (Mural) · 1 Classic drip (never changed) · 2 Autumn Rhythm · 3 Full Fathom Five · 4 Blue Poles · 5 Convergence · 6 Shimmering Substance (left as it is, his word) · 7 Galaxy · 8 the black pouring with islands of the piece's colour (1951–52) · 9 Greyed Rainbow (1953). New ones are `_pknNew` (kinds 0, 2, 4, 6). The Deep and White Light are retired (code kept).
+- Blue Poles and Convergence throw the piece's colours a little quieter (`_pkMute`): the pure enamel read as neon.
+- The owner on the first sheet: "all of one kind" — seven of twelve were dense webs of 1947–50. Rule for every painter: the ten must differ from each other at first sight, so take them from different years and techniques of the painter, not ten takes on his best-known one.
+- Stay true to the build of the original: Summertime was shown in three rows to fill a tall canvas, he asked "did he really paint it in rows?" — he did not (one long band), and as one band it is too thin on a tall canvas, so it is out. Also out: Out of the Web, and a try at the late colour planes (Easter and the Totem) that did not read as Pollock.
+
+## Bloom (the Sam Francis engine): ten pictures (18 Dec 2026)
+
+- Slots 0–7 as they were (What he heard, Cells, Blue Balls, Edge, Big Red, Hanging, Matrix, Mandala); new are 8 the thrown canvas of the 1980s (small splashes all over, each in the tone of its note) and 9 the cascade (1958: the colour falls aslant, the corners stay white) — `_frnNew` kinds 2 and 3.
+- Blue Balls stay blue ("they are blue balls"), but which blue is the tone's (`_frBlueOf`: toward turquoise or violet, cobalt or ultramarine), with a few small spots in the piece's own colour.
+- His bright colours stay: the owner — "if he painted neon, leave it". Quieten a colour only where the painter himself did not use it. Only the lime green was drawn a touch toward viridian.
+- Left out: a field with black cells (one more cloud, like slots 0 and 4) and a zigzag trail — the owner asked "is that pure Francis?" and it was not: his bands of the 1980s cross and knot, the tidy zigzag was ours. Say for every new candidate what is the painter's own build and what is our adaptation, before he has to ask.
+
+## Mondrian: ten pictures (18 Dec 2026)
+
+- Order (his: the three pale ones apart from each other): 0 What he heard · 1 Victory Boogie Woogie · 2 Composition with Red, Yellow and Blue · 3 Composition in Colour A (1917) · 4 New York City · 5 Broadway Boogie Woogie · 6 Composition in Oval (1914, new) · 7 Lozenge (left as it is, his word) · 8 Tableau I (1921, new: lines that stop short of the edge, grey and blue-grey planes beside the primaries) · 9 Checkerboard (1919). New ones are `_mdnNew` (0 oval, 1 tableau).
+- His colours only: "those pastel colours are not Mondrian" was said of an oval in the pale of every tone (green, violet, pink). Pale is fine as long as it keeps to red, yellow and blue — the old pale ones (Colour A, Checkerboard) stay for that reason, and the oval now takes a faded rose-red, an ochre or a grey-blue, whichever its tone snaps to.
+- Not to be proposed again: the Gray Tree and Pier and Ocean (retired earlier, code kept).
+
+## Bauhaus: ten pictures (18 Dec 2026)
+
+- Order: 0 What it heard · 1 Vorkurs forms · 2 Albers' Fugue · 3 Bayer poster · 4 Arches · 5 Homage to the Square · 6 Weave (Stölzl) · 7 Construction (Moholy-Nagy) — the eight it had, in their slots — · 8 Itten's colour star (new) · 9 Feininger's shards (new). Both new ones are `_bhnNew`.
+- Itten's star: the shape and the seven steps from white to black are his; that the piece fills it is ours — a tone lights the next step of its own ray each time it sounds, so the rays of tones the piece never plays stay pale.
+- Feininger: a shard for every phrase in its own tone, as high as the phrase climbs, with a beam of light and a dark facet beside it.
+- The Weave is dyed wool: the tone's colour as a muted pigment, never a bright thread (his "mute 7").
+- The black bar across the Bayer poster is the poster's own, not an empty strip.
+
+## Genesis rules 8: the weak genes mended (18 Dec 2026, his word)
+New fusions paint under rules 8 (`_FU_RV_NOW=8`, `&r=` up to 8); rules 1–7 paint exactly as before (55 pairs checked pixel for pixel).
+The composition of today's Genesis stays (`_fgLayout`): he liked it, new engines without it were "tapety", "počmárané zemiaky".
+Changed only where a gene was weak (audit of 55 pairs):
+- Klee: forms of Castle and Sun (rectangles, roofs, now and then the sun) in place of fish and Delaunay's rainbow half-discs; his magic squares as the ground (`squares` v8).
+- Miró: his blob only (no stars or eyes — infantile).
+- Kusama: the infinity net as a sunflower body (`infinity` v8), not dots scattered like wallpaper.
+- Kusama's hand: on a night ground the glow (slow piece) or glowing dots (lively piece); on a light ground her dots. He likes the neon glow on the night.
+- **One gene per piece, never two at once** (21:53: "buď jeden alebo druhý, ale použiť"): a painter with two strong ways paints one of them, the piece decides which, so each is used. Miró: thin line, or in a loud dense piece the heavy black of the late canvases. Pollock: coloured skeins, or in a minor piece the black pourings of 1951.
+- Second round (22:27, his Y): Bauhaus without Delaunay's rainbow half-discs; Haring without hearts, his colour gene on the black of the subway drawings; Francis's cells soaked into the canvas (soft edge, no outline); Monet's ground the light on water in the piece's key (it was lilac everywhere), his touches as the short strokes of his paintings (`touches8`, `_monTouch`).
+- Francis × Hokusai keeps the woodblock look, the cells not soaked (22:40 his word: the old one was better, too soft now).
+- Stella (23:01, his Y): his protractor whole (`protractor8`, Harran II: a half-disc of touching bands, a thin line of raw canvas between them) in place of thin quarter-arcs with gaps that read as a wifi sign. Kandinsky reviewed and strong: unchanged.
+- af Klint (23:22, his Y): her petals read as little fish — in their place her disc in two halves of two colours (`klhalf8`, the Ten Largest, the Swan series); targets were tried and dropped (they read as Kandinsky).
+- Klimt (23:35, his Y): his forms edged in gold leaf whatever gives the colour (without gold his curl was a snail line, like af Klint's); gold mixed into the colour turned muddy and was dropped.
+- Riley and RafFel reviewed (23:45): strong, unchanged. Vasarely (00:03, his Y): `bulge` v8 is Vega — the grid fills from the middle outward as the piece plays, a form in every cell, swelling toward the middle (it was a few discs scattered on a chessboard).
+
+## Kandinsky: ten pictures (18 Dec 2026)
+
+- Order: 0 What he heard · 1 Cosmic scatter · 2 Composition VIII · 3 Several Circles · 4 Circles in a Circle · 5 Yellow–Red–Blue · 6 Improvisation · 7 On White II — the eight he had, in their slots — · 8 Murnau (1909, new) · 9 Dominant Curve (1936, new). Both new ones are `_kdnNew`.
+- Slot 1, the Cosmic scatter, must stay in slot 1: For You opens with the Mosaic, then Kandinsky's slot 1, then the Signature (`feedStepsRef` in `05-main.jsx`). The owner reminded us of this when it was about to be retired.
+- Colours: `_KD_MUTE` turns the piece's colours into oil pigment (strong, never neon) for every picture except the Cosmic scatter, Several Circles and Yellow–Red–Blue, which stay as they were.
+- The Improvisation stays soft (his choice over a hard-edged rework): it got the trace of a brush inside its masses, the canvas, and room to use the whole height.
+- Murnau: the village round a tower under the mountain is his; the fields take the piece's colours stretch by stretch and the mountain is as high as the piece climbs. Dominant Curve: the curve, the circles above and the steps below are his; the curve takes the piece's colours as it goes and is wide where the piece is loud.
+- Tried and not taken: a hard-edged Improvisation, Composition VII, Succession (signs on stems read as childish). Thirty (1937) was not built: it is black and white and would be the same for every piece.
+
+## Klimt: ten pictures (18 Dec 2026)
+
+- Order: 0 What he heard · 1 The ornament dress · 2 The golden vine · 3 The golden rain · 4 The Kiss · 5 Tree of Life · 6 Farm Garden — the seven he had, in their slots — · 7 On the Attersee (1900) · 8 Apple Tree I (1912) · 9 Water Serpents (1904–07, without the figures). The three new ones are `_kmnNew`, his pictures without the gold ground.
+- Attersee is a version, not a copy (the owner's word after he sent the original): his are the still pearl surface in mist and the sparse flat wavelets; ours are the far shore (its skyline is the opening's melody, the horizon as high as the piece lies, the side by its first note) and the colours, one per stretch of the piece. A loud green is pulled to his lake green.
+- Brush marks are never ellipses ("pills") and never long stripes; a new picture must not read as Monet or Mitchell. Three attempts at the lake from memory missed: get the original before coding a picture after one specific work.
+- `_KM_MUTE`: in What he heard, the ornament dress and The Kiss the rings and inlays take the piece's colours as enamel pigment, not neon.
+- What he heard: the gold leaf is laid before the ribbon that lies on it. Before, a column of leaf laid after its ribbon had begun painted the ribbon over, and Silent Night lost its left third.
+- Retired earlier and not offered again: Birch Forest, Mosaic Field.
+
+## RafFel: ten pictures (18 Dec 2026)
+
+- Order: 0 What it heard (Golden music) · 1 The Thread · 2 The Constellation · 3 The Sunflower · 4 Circle of fifths · 5 Tonnetz · 6 Chladni figures · 7 Penrose · 8 Harmonograph · 9 Strings. Free: 0, 1, 2 (unchanged).
+- 1, 2 and 3 painted again (`_rfnNew` 6, 7, 8): the Thread a ribbon as wide as the piece is loud filling the sheet (was a small wire knot), the Constellation a sky wheel of dust with a few sharp gold-rayed stars (was blurred clumps), the Sunflower real seeds pointing to the heart (was coloured ovals, "candy"). Chladni: finer sand, sharper figures.
+- New (`_rfnNew` 0, 1, 2, 4): Tonnetz (Euler's net: only the triangles the harmony passes through are lit, the other copies of a held triad half; the gold thread only between neighbouring triangles — his pick "something between" the full and the sparse version), Penrose (tiling laid outward from the heart, one colour per stretch), Harmonograph (two damped pendulums tuned to the piece's main interval), Strings (a monochord, one string per tone).
+- Colours: `_rfPig` gives his own paintings the piece's colours as pigment on his night, never neon; gold stays. Fusions sample his engine with `_RF_SAMPLING` on, so their colours stay as they were.
+- Retired (his word): the Fan (slot 5, a plain burst of rays). Tried and not taken: Epicycles, Surface (drops and rings).
+
+## Bauhaus, What it heard (18 Dec 2026)
+
+- A filled form that would lie on the great form in the great form's own colour is drawn as an outline: on Silent Night red squares ran together with the great red square into one shapeless block.
+
+## Genesis rules 9: genes by variant (19 Dec 2026, his word, overnight; not on dev until his yes)
+
+- His idea (00:13): every one of a painter's ten pictures has genes of its own; a painter comes into a fusion with his variant, and a
+  swipe up deals the next variant with its genes. The variant is the one the fusion already deals every member (`F.phs`, the same the
+  Collage cuts from), counted as his own overlay counts it (`_capN`, Free sees three).
+- `_FG9[key][slot]` in `02-draw.jsx`: f = forms, h = hand, g = ground (night, deep, tonic, pale, paper, ochre — in the piece's key),
+  l = how the composition is set (big, fine, mirror always; gather, spread, low, high, tilt, ring, edge, split, refl only where the
+  composition builds nothing under its forms). Slot 0 keeps the rules 8 genes. Only the painter's own pictures are read: no motif,
+  no other painter's form or composition. Light grounds mute the colour; glow only on the dark.
+- Not used (infantile): stem (pins), leaf (fish), star, eye, heart, the arch (Delaunay's). `_FU_RV_NOW` 9, the `&r=` clamp 9 in `05-main.jsx`.
+- Rules 1–8 repaint exactly as before.
+- The Synthesis (rules 5 engine, `_fuSynth5`) had its own variant genes from October (`_FU0_VAR`, six to eight a painter, in the
+  old order, with hearts, stars, eyes, stems). Under rules 9 it reads `_FU0_VAR9`: ten a painter, slot for slot with today's pictures;
+  a picture that stayed keeps its October entry. Rules 5–8 unchanged (38 of 38 Synthesis checks pixel-identical under rules 8).
+- REVISION (19 Dec 01:28, his word: "každý variant má svoje špecifiká… nezjednodušuj"; the first version gave Haring one figure and
+  Hokusai one wave in every variant). Every slot, Listens too, now has the concrete elements of its own picture: about 120 new
+  forms `v9*` (`_FG_FORM9`, drawn in the Genesis and, through `_fu0Mark`, in the Synthesis), each variant its ground, hand, colour
+  (mono, primary, gold, grey, pastel, dark) and layout. Brush forms are `_thnDab` strokes, never ellipses. Thrown out on review:
+  fog towers (chimneys), reeds (hair), a star-shaped rhomb, a pacman pad, lips, flowers, star-shaped ink splats (now soft blots).
+- Genesis rules 9: the member dealt the form leads (72 %), the other members' variant forms come in at 28 % (`/*F9MIX*/`).
+  Rothko's multiplying glaze burned black on a mid ground: there his fields lie flat (`/*F9VEIL*/`).
+- Synthesis rules 9: the ground is the variant's own (80 % the first member's), no longer always black (`/*F9GR*/`); the song's
+  colours are laid as pigment (`/*F9PIG*/`); the painter on screen paints two marks in three, the others share the third (`/*F9RR*/`).
+  Weak still: Monet, Mitchell and Klee Synthesis rows look alike (the engine's dense hand); to look at in the Synthesis audit.
+- 19 Dec 07:53–08:39, his word after the audit (old / new / new forms with old colour, on Pollock × Hokusai, Lichtenstein ×
+  Hokusai, Picasso × Pollock): "všetko ponechať staré". The Genesis variant genes are switched off (`_FG9_ON=false` in `_fg9Of`):
+  the Genesis paints every variant with the rules 8 genes, pixel-identical to rules 8. The table and forms stay in the code. The
+  Synthesis by variant (rules 9) stays on. 08:45 he made it precise: only the pairs on the pictures keep the old genes
+  (`_FG9_OLD`: Hokusai × Pollock, Hokusai × Lichtenstein, Picasso × Pollock); all else new, then the Genesis audit painter by painter. Lesson: every change of genes is checked against the strong pairs (landing, audit) first.
+  19 Dec Genesis audit done: for all 24 painters, each variant 2-10 x Lichtenstein, Hokusai, Matisse (Picasso where needed) was judged old vs new (his tables from an outside critic, then my objections on 17 disputed cells, his word on each). Picks in `_FG9_OLDV` (slots that keep the old genes) and `_FG9_PAIR` (per-partner exceptions); other partners and fusions of three take the slot's default. Landing pairs and slot 0 stay old.
+- How the Synthesis is made (for the audit): every member is cut to a dozen genes (marks, size, layout, edge, alpha, density, tone)
+  of his variant; they are crossed with equal weight into ONE hand that paints the whole song on black in the song's own colours,
+  each chord's mark taken in turn from a member's vocabulary. The Collage cuts the members' real paintings; the Genesis deals each
+  gene (form, hand, composition, colour) to one member.
+- **Synthesis, rules 9, after eighteen passes with an outside reviewer (19 Dec 2026; the first phase is closed with step 18, the reviewer's 8.99 — the frozen reference).** Step 17 rebuilt four families at once in forty minutes and the review called Francis a critical regression (hard strips instead of his translucent pigment): step 18 is a curated choice, picture by picture (`B17` / `F17` in the cells: 42 pictures back to step 16, 51 new ones stay). Eight proposals for four pictures (Francis L3 M4, Picasso M3, Haring H6; a cell's `alt`, painted with `__S9ALT` 'a' / 'b', 'k' = step 17) are candidates for the second phase and are not wired in. Lessons: one construction at most once or twice in a family; a new picture goes in only if it beats its strongest predecessor; Francis is pigment and translucency, Haring a living gesture, Picasso space that changes, Stella the law of the format. The work was
+  done on Gymnopédie only. A picture is addressed as leader.variant.partner (`_FS9_CELL`, read by `_fs9Cell`; the variant is the
+  link's `v`, the label on the review sheets is v + 1). A cell may name a **scene** (`scn:['name',{…}]`, `_S9_SCN` before
+  `_fuSynth5`): the picture's own space, painted on the ground before the marks, which then all but step back. Nothing in a scene
+  has a fixed place: `_s9Song` reads the piece (peak, quietest place, highest and lowest point of the melody, widest leap, second
+  peak; the contour and the loudness in 48 steps; its most frequent tones) and `rd` says which two places a picture listens to.
+  The partner changes how a picture is built (`m`: L contour and raster, H the bent line, M the cut strip), not only its colour.
+  Families of scenes: pc*, mon, vega, har*, blo, ste* (passes 11–13), kan / lic / kus / kli and their second sets (14–15), pil (16),
+  har2 / fra2 / pic2 / ste2 (17: Haring, Sam Francis, Picasso, Stella, five constructions each). `globalThis.__S9ALT='0'` paints
+  the cell as it was before its scene (for a before / after sheet). His rules that came out of it: no quota and no lot — what a
+  picture looks like is a function of the piece; a carried-over law is built anew, never a copied picture; breadth without variety
+  earns nothing; weak pictures are reworked before they are shown; no soft lumps ("potatoes"). Rules 8 and older, the Genesis and
+  the landing pairs are untouched (checked pixel for pixel against dev). The painters' inner Syntheses (one painter, see above)
+  paint with these rules as well: Rothko's and Monet's approved pictures were renewed for that. Open for a second phase: the
+  depth of single pictures (always with A / B and the state before), Für Elise, and what the last review left open.
+- **Synthesis of a painter with himself (rules 9, 20 Dec 2026).** Two variants of one painter make ONE new picture by his hand; the
+  two variants only say what is in it (entry in `_fuSynth5`: all keys the same → `_fs9Self`). His verdicts, one by one, old beside
+  new: NEW = Miró, Klee (`_S9_SF`: the kinds' own functions take orders), Mondrian (`_fs9Mond`: lines the way of one variant, planes
+  the way of the other), Picasso, Hokusai, Monet (`_fs9Told` + `_S9_PRE`: his own composing picture gets orders through `_S9_Q`;
+  Monet = the motif of one variant in the light of the other, `_S9_LT`), Kandinsky (`_fs9Kan`; the Cosmic scatter stays out).
+  Klimt NEW since his "1" (his listening ribbons `_kmListen` take orders through `_S9_PRE.gold`: variant A how the ribbons run, B the ground).
+  Matisse OLD, but its stamped discs are his cut papers (`v9mtcut`: coral, Vence leaf, algue, feuille from `_MT_SH`) and its stars the
+  broad star of Icarus (`v9mtstar`), larger, full colour, a paper that would lie on another slides down to a free place (`_FG9_MTPL`);
+  9 + 4 and 6 + 9 he liked as they were and they are untouched.
+  Kusama NEW since his "1": one picture of her Dot chains (`_fs9KuC`, `kusamaPhaseChains` told through `_S9_Q.kc`): variant A gives the mark
+  (`_KU_MK`: the room's light, the net's loop, an eye, a dotted sphere, a tentacle tip, else her dot; `_kuMark`), variant B how the chains
+  run and their ground (`_KU_RUN`); the chains swell where the piece is loudest. Pumpkin, Flowers, Tulips give only a ground colour.
+  Rothko NEW since his "1": one picture, the stack of variant A (how many fields, their sizes, which is lighter) in the colour and key of
+  variant B (`_fs9RotK`, `_RK9_KEY` through a hook in `_rkCss`; with the listening one the other variant paints in the Chapel's dark).
+  A high-key stack (3, 4, 7) is read around its own middle light. Blue against yellow goes olive where veils overlap: No. 10 gives blue and pale.
+  Bauhaus NEW since his "1": one new sheet (`_fs9Bh`): variant A gives the forms and how they are made (`_BH9_SH`), variant B the law
+  they are laid out by (`_BH9_OR`: listening, grid, bands, poster axis, nesting, woven rows, diagonal, rise from the ground); equal stretches
+  of the piece, colour from each stretch's leading tone, quiet stretches thinner, the loudest one great form. Homage gives the ground, Itten's circle the hues.
+  Pollock NEW since his "1" (20 Dec): one poured picture (`sfPol`, on in `_fs9Cell` for him only): variant A gives the paint (`MAT`), variant B how
+  the pouring is organised (`ORG`: all over, loops, dense middle, crossing diagonals, even dabs, band, islands, strata); Blue Poles gives only colour.
+  Stella NEW since his "1": ONE construction (`sfSte` → `ste2`), never two side by side: variant A how the bands are made and coloured (`MA`, `PAL`),
+  variant B the construction, each its own (`KB`: squares, protractors, chevrons, turned squares, shaped canvas, interlocking rings, notched L-bands,
+  relief crescents; his word: no repeated builds). Jasper's Dilemma and Harran give only colour.
+  RafFel NEW since his "1" (20 Dec 14:47): ONE figure (`sfRaf`): variant A the material (golden bands, thread, stars, seeds, wheel cells, Tonnetz
+  triangles, Chladni sand, Penrose rhombs, harmonograph lines, a string's standing wave), variant B the law, each its own construction (golden spiral of
+  squares, Lissajous, sky wheel of fifths, phyllotaxis, sectors and rings, the Tonnetz walk and its echoes, nodal lines, five-fold symmetry, damped
+  pendulum, strings). The same variant twice = his own picture. 8+1 stays as it was (`_S9_RFOLD`, his word 14:58).
+  Francis NEW since his "1" (20 Dec 15:55): ONE picture of stains (`_fs9Fr`): variant A is his real picture of the piece, stain by stain (read through
+  `_FR9_CAP` from `_frBuild`), variant B's law re-orders it (colonies on the melody, a tissue from the loudest place, a few great balls, out to the
+  edges, one heap, rows running down, matrix bands, a mirrored mandala, thrown splashes, a cascade). His word on the first try: B's layout in A's
+  paint only looked like a Francis solo; a Synthesis must give a build none of his pictures has.
+  Vasarely NEW since his "1" (20 Dec 16:19): ONE grid of his units (`sfVas`): variant A the unit (mixed forms, Folklore's square with lozenge or disc,
+  Vonal's nested lines, Vega's checker, Supernovae's square-to-disc, Tridim's cube, Zebra's stripe, ruled lines, Vega-Nor's ovals, Riu-Kiu's bands), variant
+  B the grid's law: its deformation F, its values V and the order T in which the piece's colours run (the song's grid drawn to the melody, Folklore's
+  permutation, pyramids, a sphere, a wave, folded cubes, a pressing sphere, the tunnel, several bulges, crossing diagonals).
+  Riley NEW since his "Y" (20 Dec 17:09): ONE field of her bands over the whole canvas (`sfRil`): variant A what a band is made of (wide flat bands, Fall's
+  black line thickening and thinning, Late Morning's colour sequence, Blaze's zigzag edge, Cataract's pairs of thin lines, Crest's graded stack, the three-strand
+  ribbon, the Rhomboids' lozenges), variant B the law that carries them (the melody, Fall's growing wave, verticals narrow where loud, rings round the peak,
+  a travelling phase, a converging bundle, the braid, chevrons). Movement in Squares (7) and Hesitate (9) give their colour (as A the whole palette, as B every
+  other tone) and their fold: the bands press together toward a fold that sways with the melody; no squares, no discs.
+  af Klint NEW since his "Y" (20 Dec 17:48): ONE new diagram of hers (`sfAk`): variant A the signs (split ovals, the snail, oval with inner spiral, stepped
+  triangle, lotus, leaf pairs, thin spirals, buds, almonds, the Key's ringed spiral), variant B the order (an axis that branches, two halves, a chain, a pyramid
+  with rays, a horizon and its reflection, a tree, one spiral path, stems, a rosette, diagonal bands); the song places the signs in time order, loudest largest.
+  Haring NEW since his "Y" (20 Dec 17:48): ONE new mural (`sfHar`) drawn with his own cast (_hrDancer…_hrCreature, round dog, pair under the heart): variant A
+  who is in it and how (dancers, white chalk, hatched acrobats, the crowd with signs, the poster's two radiant ones, the giant, icons, pairs under the heart,
+  pipes, signs), variant B how the wall is organised (the snake, the subway panel, the tower, a frieze, a radiant centre, the hill with its ladder, the grid,
+  the heart's path, the maze, the all-over field).
+  Mitchell NEW since his "Y" (20 Dec 18:30): ONE new canvas (`sfMit`) painted with her own strokes and drips (_jmnStroke, _jmnDrip) in three tiers
+  (big, medium, thin whips): variant A the hand (length, angle, bursts as radiating sunflower masses, heads, dark, white, wash, vertical, horizontal, curved),
+  variant B where the masses stand (along the melody, a garden, two masses, a diptych, the centre, a band with drips, two crossing, stacked fields, all-over,
+  a tondo). Every stroke is at least four times longer than wide ("hovienka" were short wide strokes in brown: never again).
+  Lichtenstein NEW since his "Y" (20 Dec 18:30): ONE new panel picture (`sfLic`) in his dots, hatching and black outline: variant A the motif (burst, icons,
+  hatched planes, mirror bands, brushstroke, dotted hills, the staff, domes, lily pads), variant B the order (two panels, grid, diagonal planes, oval mirror,
+  three sweeps, landscape, diagonal band, floor perspective, pond, the Composition's three panels); variant 5 gives only colour.
+  Delaunay NEW since his "Y" (20 Dec 19:14): ONE new picture of his discs of simultaneous contrast (`sfDel`, his _pmSector, each colour beside its
+  complementary): variant A how a disc is made (quadrants, half-discs, thin rings, the Windows' three rings of facets, the Rhythm's black-and-white ring, small discs,
+  transparent prisms, the Tower's red lattice, the oil's open rings sliding off centre, the First Disc's quadrants), variant B where the discs stand and how large.
+  Thomas NEW since his "Y" (20 Dec 19:14): ONE new canvas of her dabs (`sfTho`, _thnDab, colours muted toward olive): variant A the dab, variant B the order
+  (columns, arcs from beside the canvas, bending rows, columns broken briefly by the quiet, bands with a plain stripe, a fan, a step, a quilt, a fading field, wide rows).
+  Resurrection (1) and Eclipse (5) give only colour; as the second variant the order is the first's own. His rule: no two pairs may look alike (2+5 and 8+5 were).
+  OLD (`_S9_OFF`, their builds stay in the code and are not entered) = Matisse. Not done yet:
+   none. His rules: (1) a figure of one variant set into the world of the other is a COLLAGE, also for the same
+  painter ("you paste something on something") — never again; the way that works is one composing picture taking orders from both
+  variants. (2) Only TODAY's solo pictures may be used (the variant list in each `draw…Overlay` comment): no retired picture, no old
+  look of a variant. (3) A copy of a protected work (`mix:1`) never shows its motif readably, only a thing or a colour of it.
+  Same variant twice, or a pair a build does not cover, paints as before. Monet's approved pictures were renewed (his inner Syntheses).
+- **Pollock leading a Synthesis with other painters (his yes, 20 Dec 2026):** his marks are poured and dropped with the bodies of his
+  solo code (`v9skein`, `v9drop` in `_fu0Mark`; no stamped discs, no beaded line), and with Lichtenstein, Hokusai or Matisse the guest
+  is in the picture through Pollock's own line (scene `gP` on the cells, five builds by variant, places from the piece): loops filled
+  with Lichtenstein's dots, with Matisse's flat pigment (no black contour, the plane a little off the line — it read as leaded
+  glass), waves of the pour over Hokusai's flat blues. Variants 0 (Listens), 4 and 6 keep their cells; Pollock as a guest, with
+  himself, and the landing pairs paint as before. `__S9ALT` 'k18' = the state before.
+- **In the code, not in the app (workshop only, `__S9ALT` 'nite'):** the guest print on the leader's own picture for other leaders
+  (`_fs9Guest`, `_S9_GST`) and the self scenes `sfPol`, `sfSte`, `sfFam`. None of it has his yes: those fusions paint exactly as in
+  step 18 (checked pixel for pixel). His rule for it: in a
+  Synthesis a guest is never a pasted shape or layer (that is a Collage) and never only a colour; a mark is taken from the painter's
+  solo code, not drawn anew simplified.
+
+## Genesis, rules 9 — the critic's rounds K01–K06 (19–20 Dec 2026)
+
+- **What it is.** When a painter leads a Genesis of two different painters (variant 2–10), the picture is built from that
+  variant's own painting: `_FG9_POD` gives every variant a composition ("pod", drawn by `_fg9Pod`) and a second one that a trait
+  of the piece calls (pace, regularity, voices, leaps, loudness, energy, minor) — never a draw, never a quota. All 24 painters
+  have pods now. The critic's score went 8.15 → 8.67 on Gymnopédie (target 9.00; no single picture is above 8.9 yet).
+- **Not touched, checked pixel for pixel against dev:** Listens (slot 0), the landing pairs (`_FG9_OLD`), the eight exhibition
+  pieces (`_G95_KEEP`), rules 7 and 8, and `pollock.3.matisse` (`_G95_S8`, his word: the old picture stays).
+- **A painter with himself** (the one-painter swipes) is outside these rounds: `_g95Lead` returns 0 when all keys are equal.
+  Two more things are held back for him: the muting of colours on a dark ground (`_fg9Ground`, argument `self`) and Haring's
+  genes without suns (`_FG9_SELF` keeps the ones he had). Only three of his control pictures changed with the rounds
+  (bloom-v7: Francis's cell without the long stalk; kusama-v2, kusama-v5: her cluster or whole canvas by the piece's pace).
+- **His rules from these rounds.** Nothing pasted on anything: no cut-out paper, no strip across the canvas, no line thrown
+  over the forms. The partner is not shown by its motif; it must be necessary to the picture. Francis is a soaked stain on
+  white, never an outline. Rothko leading has no forms at all: the fields are the picture (`rkF`; soft edges by the shadow
+  trick, because Safari has no `ctx.filter`).
+- **Trap.** All pods share one `switch`: a name used twice silently takes the first (Riley's `wb`/`wr` once hit Monet's).
+- **Workshop only:** pilots `P1a/P1b` (Miró), `P2a/P2b` (Riley, the picture is her lines), `P3a/P3b` (Rothko) have no variant
+  pointing at them; he likes Miró B. For the critic: one zip, Gymnopédie sheets + pilots, about 10 MB.
+
+## Genesis, rules 9 — first phase closed (rounds K07–K28, 20 Dec 2026)
+
+- **State.** The owner set the bar of the first phase at 8.90 from the outside critic for every painter family, Pollock the
+  only exception (he holds Pollock himself: natural poured shapes only, not rebuilt; 8.78). All 23 other families are at
+  8.90–9.10 on Gymnopédie. On dev and main by his word of 20 Dec 22:39.
+- **How a family got there.** A family gained points only when every variant got a build of its own, taken from the
+  handwriting of its solo picture, drawn by one engine in `_fg9Pod` that clears `items` and paints the whole canvas in
+  `under`: `dl` Delaunay, `kl` Klee, `hrn` Haring, `bhs` Bauhaus (four variants), `mro` Miró, `ksm` Kusama, `ath` Thomas,
+  `mnt` Monet, `rff` RafFel, `hks` Hokusai, `mtl` Mitchell, `sfr` Francis, `lch` Lichtenstein, `mts` Matisse, `klm` Klimt
+  (four variants; the rest are the bands `kb`). Pod names are `XXn` and `XXnb` (the second form the piece calls: mirrored,
+  another ground). The song sets measures (sizes, widths, counts, where it stays bare), the leading note the colour.
+- **The partner** changes the law of the whole build, never adds its motif: Lichtenstein squares and prints, Hokusai pulls
+  the build into a current round the loudest place, Matisse leaves few large forms, Picasso folds or faults the canvas. The
+  critic's weakest mark was always the dialogue: two partner rows that share one build lose points.
+- **His words from these rounds.** Hokusai × Lichtenstein is not on the landing page and was rebuilt; only Hokusai × Pollock
+  and Picasso × Pollock stay locked (`_FG9_OLD`). Lichtenstein's Brushstrokes as smooth tubes were "artistically bad": the
+  stroke is built from the bristles of his solo picture. Lesson: render the solo variant first and build from its hand.
+  Matisse leads as a painter (flat fields edge to edge and a brush arabesque), not with cut-outs laid on paper. Kusama's
+  pumpkin, flowers and tulips are never a readable object: the form is only a change of one dot lattice.
+- **Left for a second phase** (the critic's notes are in the project files, `maliari-genofond/k19`–`k28/recenzia`): partner
+  rows that are still close (Hokusai L/P 8 and 9, Lichtenstein P4/P6/P8/P10, Matisse P4/P8), Klimt 6 as growth, Mitchell 8/9.
+- **Workshop hooks** (`__PF_POD`, `__PF_PK`, `__PF_LEAD`, `__PF_NOBIG`) and the unused Matisse pods `T1–T5` were removed
+  before dev; to render a partner row in the workshop again, put a local hook back and take it out before the push.
+
+- 20 Dec 2026 (the owner: "the quieting can go" for the painters whose Synthesis with himself is tuned, approved and on main): in `_ONE` such a painter carries `syn:1` — his inner fusions are a Synthesis as often as a Collage or a Genesis (a third each; the Synthesis always of two ways, as it is built). Today: kusama, picasso, matisse, pollock, miro, mondrian, bauhaus, kandinsky, gold, arcs, hokusai, klee (rothko and monet keep their own `kinds`). The other ten keep the rare Synthesis (12 %) until the Synthesis thread has tuned them and he has approved; then add `syn:1` and renew that painter's approved pictures.
+
+- **Pollock with himself in the Genesis** (20 Dec 2026, the owner saw "regular flat circles" on dev): when every member is Pollock, his flat marks become his solo paint — `splat`/`cutout`/`disc` → `v9pool` (the solo drop, large), `v9pour`/`v9muralloop` → `v9skein` (`/*F9POLSELF*/` in `_fg9Of`), and the lines under the forms in the `frieze` layout are poured through `_polLineBody` instead of an even wave (`_fgLayout` gets `pk==="self"` only then). His Genesis with other painters still has the old marks: the owner wants only those shapes changed there (discs → poured paint), nothing general, in the next Genesis round; `pollock.3.matisse` stays as it is.
+- **The Collage of a painter with himself** (20 Dec 2026, the owner: the old Collage's first look is better, his "2" and "1"): the old Collage (rules 6) stays, only the scissors are the painter's own (`_KOL6`, `_kol6Shape` in `_fuCollage6`, all keys equal, rv ≥ 9): torn paper with a white tear for Pollock, Mitchell, Thomas, Monet, Francis; leaning sheets for Picasso; a soft blob for Miró; triangles for Kandinsky and Bauhaus; straight sheets for Matisse (his leaves are NOT cut, his word); rectangles instead of hexagons for the rest; discs only where they are the painter's (Kusama, Delaunay, af Klint). A variant near one protected work (`mix` in `_ONE`) is never the ground. Mondrian alone gets the new Collage cut straight into his grid (`_fuCollage7`, `_KOL7_ON`); Matisse, Picasso, Thomas new-style are workshop only (`__KOL='new'`), the old look `__KOL='old'`. Sheets: project files maliari-kolaze/.
+- **Collage, torn paper and the Collage with others** (20 Dec 2026 16:50–16:55, the owner: "many wavy rectangles", "only as a touch of life, sensitively"): a torn sheet is at most ONE in a whole picture and only in about half of the Collages, torn on one side or two in a shallow uneven line, the corners not square; never regular teeth all round. In a Collage with other painters every member cuts with his own scissors too (`_kol6Shape` by the member's key, `p.m`); `__KOL='old'` paints the old look.
+- **Collage with himself, the critic's first wave** (20 Dec 2026 18:26–18:54, the owner picked each one): in `_fuCollage6`, when a painter meets himself, four painters lay their own paper. Rothko (`_kol6Rk`): 2–4 large soft-edged sheets stacked like his fields, no bands, no shadows. Monet (`_kol6Mo`): 2–3 wide soft planes, one warmer and one cooler (another hour of light). Pollock (`_kol6Pl`): 3–4 sheets, the first larger, a poured line runs out of a sheet in a colour the ground can see; the large sheet keeps a margin of raw canvas ONLY on a dark ground (his word: on the light ground it is better without). Mitchell (`_kol6Mi`): one tall dense sheet cut along her strokes, one wide sheet cut across them where the strokes still are (never bare paper), 0–2 small scraps. Francis stays as before (his "2": wet stains and collage work against each other); Matisse was left out (no cut leaves). Workshop pilots still behind `__KOL`: 'fr' (Francis wet pieces), 'lay', 'dom' (both refused).
+- **Collage: no bands across the canvas** (20 Dec 2026 19:40, the owner's "1"; the critic's second wave): rules 6 laid a thin band right across the canvas in most Collages with others and in some inner Collages, the same bar in every picture. `_kol6NoBand` turns each band into a small sheet of the same painter (rv≥9; `__KOL='old'` still shows the bands).
+- **Collage on Hokusai's print** (20 Dec 2026 20:44, the owner's "1"; the critic's review 2: "too many scraps, a stronger silhouette of the landscape"): when Hokusai is the ground (with himself or with a guest), `_kol6Hk` keeps five sheets (one large, two middle, two small), lays them wide as his prints, and slides the heap as it is to the calmer part of his print, so the wave, the mountain, the moon stay whole. The heap is not re-arranged. Review 2 (8.90, was 8.56) asks for NO further system-wide change of the Collage, only single painters; two trials of the gesture painters laying a guest's paper their own way (`__KOL='wx'`, `'gs'`) were refused by the owner and stay in the workshop.
+- **Collage, Francis with himself** (20 Dec 2026 20:52, the owner's "1"; review 2: "keep the dry cut, larger intervals of white"): `_kol6Fw` keeps six dry-cut sheets and opens the heap (each sheet moves away from the heap's middle), so white runs between them. The wet-edged trial (`__KOL='fr'`) was refused ("I do not see a collage").
+- **Collage, RafFel with himself** (20 Dec 2026 21:00, the owner's yes to the finer version; review 2: "the paper reads weakly, mark the fragment's edge, keep the dark pauses"): the cut edge of his paper catches the light, a thin dim pale rim just inside each sheet (`p.rim` in `_fu6Patch`). Thin on purpose: a strong rim reads as a drawn outline.
+- **Collage, Haring and Thomas with themselves** (20 Dec 2026 21:21, the owner's "1"; review 3, 8.95): Haring opens as Francis does (`_kol6Fw`: six sheets, the heap spread, room between his figures). Thomas cuts two scales of her mosaic (`p.zoom` read in `_fu6Cut`): the largest sheet shows her dabs close (a small window laid large), the second shows them from far (a wide window laid small). Pollock's pour leaving the sheet (`__KOL='p3'`) made no visible difference and stays in the workshop.
+- **Collage, Klee or Matisse as the ground** (20 Dec 2026 21:46, the owner's "1"; review 4: authors with themselves 9.01, pairs 8.91): a guest's sheets no longer cover his signs. `_kol6Sg` slides the heap to where less is drawn in the ground, then each sheet gives way a little. Tried on every ground (`__KOL='sg'`): no gain or worse elsewhere (Bauhaus: the heap ran into a corner), so it is on for these two only.
