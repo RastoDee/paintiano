@@ -7,6 +7,7 @@ browser; nothing leaves the local server (no analytics, no AI, no Battle).
 |---|---|---|
 | `smoke.mjs` | the app opens, a painting is on the first screen, the first tap opens For You, the landing and the concept page open | `cd tests && node smoke.mjs` |
 | `paintings.mjs` | every painter × every variant still paints the approved picture (`paintings/approved/`) | `cd tests && node paintings.mjs` |
+| `fusions.mjs` | in a Genesis of two, three and four painters every named painter is in the picture (adding a painter must change it) | `cd tests && node fusions.mjs` |
 
 First time on a machine: `cd tests && npm ci && npx playwright install chromium`.
 
@@ -28,4 +29,4 @@ the current one side by side.
 Painter keys are the ones in the sources (`ALL_ARTIST_KEYS`): Klimt is `gold`, Haring `pop`, af Klint `spiral`,
 Riley `wave`, Vasarely `bulge`, Stella `arcs`, Sam Francis `bloom`, Alma Thomas `thomas`.
 
-Not covered yet: fusions and ✦ Signatures, palettes other than the default, Image mode, payments.
+Not covered yet: how a fusion looks (only that every painter is in a Genesis), Collage and Synthesis, ✦ Signatures, palettes other than the default, Image mode, payments.

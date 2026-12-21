@@ -556,3 +556,30 @@ Changed only where a gene was weak (audit of 55 pairs):
 - **Collage, RafFel with himself** (20 Dec 2026 21:00, the owner's yes to the finer version; review 2: "the paper reads weakly, mark the fragment's edge, keep the dark pauses"): the cut edge of his paper catches the light, a thin dim pale rim just inside each sheet (`p.rim` in `_fu6Patch`). Thin on purpose: a strong rim reads as a drawn outline.
 - **Collage, Haring and Thomas with themselves** (20 Dec 2026 21:21, the owner's "1"; review 3, 8.95): Haring opens as Francis does (`_kol6Fw`: six sheets, the heap spread, room between his figures). Thomas cuts two scales of her mosaic (`p.zoom` read in `_fu6Cut`): the largest sheet shows her dabs close (a small window laid large), the second shows them from far (a wide window laid small). Pollock's pour leaving the sheet (`__KOL='p3'`) made no visible difference and stays in the workshop.
 - **Collage, Klee or Matisse as the ground** (20 Dec 2026 21:46, the owner's "1"; review 4: authors with themselves 9.01, pairs 8.91): a guest's sheets no longer cover his signs. `_kol6Sg` slides the heap to where less is drawn in the ground, then each sheet gives way a little. Tried on every ground (`__KOL='sg'`): no gain or worse elsewhere (Bauhaus: the heap ran into a corner), so it is on for these two only.
+
+## Genesis of three and four painters — every painter in the picture (21 Dec 2026, thread branch, NOT on dev)
+
+- **What went wrong (build 1210, main d5464e4b):** the builds of rounds K18–K28 paint the whole canvas from the leading
+  painter's picture and know ONE partner, and a law only for four of them (Hokusai, Lichtenstein, Matisse, Picasso). With
+  three and four painters the others vanished; in a pair with any other partner the picture was the same whoever the
+  partner was. The checks before the push painted pairs with those four and solo pictures only.
+- **The owner's word (21 Dec 05:27–05:29):** build it properly, by all the principles agreed for two and for a painter
+  with himself: nothing laid on something, no motif of a painter put in, no strip, the piece decides and never a quota.
+- **How (`_G4`, `_g4Run`, before `_fgItem` in `02-draw.jsx`):** when the leading painter's build emptied the shapes, the
+  picture is painted to its own sheet and every further painter works it by his own law: he bends it (Riley, Vasarely,
+  Kandinsky, Francis, af Klint, Hokusai, Picasso, Matisse, Monet), cuts his structure into it in the ground's own colour
+  (Riley, Stella, Thomas, Lichtenstein, Kusama, Mondrian, Klee, Haring, Klimt), turns the colour of the paint only
+  (Rothko, Delaunay, Bauhaus), or works the free ground and never crosses the paint (Pollock, Miró, RafFel, Mitchell).
+  Each has his own PLACE (the loudest place for the first, the next loud passages for the others) and fades away from it,
+  and his strength is read from the piece (`_G4_AFF`). Of several painters the first with a law the builds know stays the
+  partner (`_g4Law`). Where the leading painter still paints with shapes (Kandinsky's older builds), the fourth painter
+  shares the form or the hand (`x2` in `_fgDeal`).
+- **Not touched:** pairs with Hokusai, Lichtenstein, Matisse, Picasso (78 comparisons with dev: no change), Listens, the
+  landing's pairs, a painter with himself, rules 7 and 8, the vector export (it has no sheet: the leading painter alone).
+  **Pollock as the leading painter** stays the owner's exception: with him only the painter who gives the colour enters.
+- **The guard:** `tests/fusions.mjs` paints a Genesis of two, three and four painters for every leading painter and fails
+  when an added painter does not change the picture. Run it before every push that touches the fusions.
+- **Lessons:** a law that covers the whole canvas (Klee's squares, Thomas's net, Riley's lines everywhere) turned every
+  leading painter into the same wallpaper — a further painter needs a place; colour turned over the ground too gave neon
+  grounds — turn the paint only (`_g4Tint`); Haring's line and Klimt's gold laid beside the paint read as pasted — they
+  are cut into the paint.

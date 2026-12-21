@@ -47,6 +47,11 @@ jobs:
         working-directory: tests
         run: node paintings.mjs
 
+      - name: Fusion guard (in a Genesis of two, three and four painters every named painter is in the picture)
+        if: always()
+        working-directory: tests
+        run: node fusions.mjs
+
       - name: Keep what differs
         if: failure()
         uses: actions/upload-artifact@v4
