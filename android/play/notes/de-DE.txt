@@ -1,9 +1,4 @@
-Neu in 1.6
-• Maler: jeder hat 10 neue Bilder, jedes Wischen malt ein weiteres, ohne Ende.
-• Fusionen: Synthese und Genese malen besser, ein Maler mit sich selbst malt ein neues Bild.
-• Start: heutige Stücke und Bilder, Gespeichertes, Zusammen, Menü.
-• Studio: Bedienung als Blasen auf dem Bild.
-• Vibe: Maler, Paletten und Instrumente auf einer Karte.
-• Einstellungen: wähle deine Instrumente, wie die Paletten.
-• Wischen: links nur die Form, oben die Farben.
-• Sir GawAIn: ein KI-Komponist.
+Neu in 1.5.3
+• Klang: ein neuer Reiter im Studio. Spiel auf Klavier, Rhodes oder Analog, mit Pro auch auf Orgel B3, Orgel und Vibrafon.
+• Pro: Halte ein Instrument und stell seinen Klang mit dem Finger ein, von Lo-fi bis hell und von trocken bis Kathedrale. Länger halten gibt Echo.
+• Tönung: Tippe auf Tönung neben den Paletten und stell die Farben des ganzen Bildes mit dem Finger ein, von satt bis pastell.

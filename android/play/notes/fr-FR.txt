@@ -1,9 +1,4 @@
-Nouveautés de la 1.6
-• Peintres : chacun a 10 nouveaux tableaux, chaque glissement en peint un autre.
-• Fusions : Synthèse et Genèse peignent mieux, un peintre avec lui-même peint du neuf.
-• Accueil : morceaux et tableaux du jour, tes œuvres, Ensemble et le menu.
-• Studio : commandes en bulles.
-• Vibe : peintres, palettes et instruments sur une carte.
-• Réglages : choisis tes instruments, comme les palettes.
-• Glisser : gauche la forme, haut les couleurs.
-• Sir GawAIn : un compositeur IA.
+Nouveautés de la 1.5.3
+• Son : un nouvel onglet dans le Studio. Joue au Piano, au Rhodes ou à l’Analogique, et avec Pro aussi à l’Orgue B3, à l’Orgue et au Vibraphone.
+• Pro : maintiens un instrument et règle son son du doigt, du lo-fi au brillant et du sec à la cathédrale. Garde le doigt immobile pour ajouter de l’écho.
+• Tonalité : touche Tonalité à côté des palettes et règle les couleurs de tout le tableau du doigt, des vives au pastel.

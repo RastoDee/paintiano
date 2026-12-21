@@ -1,9 +1,4 @@
-Novidades da 1.6
-• Pintores: cada um tem 10 quadros novos e cada deslize pinta outro, sem fim.
-• Fusões: Síntese e Gênese pintam melhor, um pintor consigo mesmo pinta um quadro novo.
-• Início: peças e quadros de hoje, o que guardaste, Juntos e o menu.
-• Estúdio: controlos como bolhas sobre a pintura.
-• Vibe: pintores, paletas e instrumentos num cartão.
-• Definições: escolhe os teus instrumentos, como as paletas.
-• Deslizar: esquerda a forma, cima as cores.
-• Sir GawAIn: um compositor IA.
+Novidades da 1.5.3
+• Som: um novo separador no Estúdio. Toca com Piano, Rhodes ou Analógico e, com Pro, também com Órgão B3, Órgão e Vibrafone.
+• Pro: mantém um instrumento e ajusta o som com o dedo, de lo-fi a brilhante e de seco a catedral. Mantém o dedo parado para juntar eco.
+• Tom: toca em Tom junto às paletas e ajusta as cores de toda a pintura com o dedo, de intensas a pastel.
