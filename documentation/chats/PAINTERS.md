@@ -556,3 +556,39 @@ Changed only where a gene was weak (audit of 55 pairs):
 - **Collage, RafFel with himself** (20 Dec 2026 21:00, the owner's yes to the finer version; review 2: "the paper reads weakly, mark the fragment's edge, keep the dark pauses"): the cut edge of his paper catches the light, a thin dim pale rim just inside each sheet (`p.rim` in `_fu6Patch`). Thin on purpose: a strong rim reads as a drawn outline.
 - **Collage, Haring and Thomas with themselves** (20 Dec 2026 21:21, the owner's "1"; review 3, 8.95): Haring opens as Francis does (`_kol6Fw`: six sheets, the heap spread, room between his figures). Thomas cuts two scales of her mosaic (`p.zoom` read in `_fu6Cut`): the largest sheet shows her dabs close (a small window laid large), the second shows them from far (a wide window laid small). Pollock's pour leaving the sheet (`__KOL='p3'`) made no visible difference and stays in the workshop.
 - **Collage, Klee or Matisse as the ground** (20 Dec 2026 21:46, the owner's "1"; review 4: authors with themselves 9.01, pairs 8.91): a guest's sheets no longer cover his signs. `_kol6Sg` slides the heap to where less is drawn in the ground, then each sheet gives way a little. Tried on every ground (`__KOL='sg'`): no gain or worse elsewhere (Bauhaus: the heap ran into a corner), so it is on for these two only.
+
+## The mixed state: fusions of build 1215 beside today's (21 Dec 2026, his word 07:17–07:20)
+
+Build 1210 showed that the first phase of Genesis and of Synthesis was built and judged for a painter with himself and for
+pairs with a few partners only; with another partner and with three and four painters the pictures were broken (the leading
+painter alone, hosts gone). Until those are built anew — step by step: the remaining pairs, then trios, then quartets — the
+app paints them as build 1215 did (commit 915d0b21, 19 Dec 09:44):
+
+- **Today's code:** every solo painter, a painter with himself (Collage, Synthesis, Genesis), every Collage, the Genesis of a
+  pair whose partner is Hokusai, Lichtenstein, Matisse or Picasso, the Synthesis of a pair whose partner (second key) is
+  Hokusai, Lichtenstein or Matisse, a Synthesis led by Pollock, and everything under rules 7 and 8.
+- **Build 1215's code:** the Genesis and the Synthesis of three and four different painters, and every other pair of
+  different painters in Genesis (when the rules-9 leading is on) and in Synthesis.
+
+How: `src/paintiano/02z-fusions-1215.jsx` is the whole `02-draw.jsx` of 915d0b21 inside one closed scope (`_LEG1215`), never
+edited. `drawFusionOverlay` and `_fgPaint` in today's `02-draw.jsx` decide (marks `/*LEG1215*/`) and call `_leg1215`, which
+hands the tone, the cap and the seed over first. Checked pixel by pixel: 22 such fusions equal a build of 915d0b21, 20
+pictures that must stay equal dev d5464e4b. Cost: the app's script is about a fifth larger. When a group is built anew, take
+its case out of the two `/*LEG1215*/` conditions; when none is left, delete the fragment, its line in `build-paintiano.js`
+and `_leg1215`.
+
+- 21 Dec 2026 (his report from main, Free: "empty swipes, the Free variants are damaged"): in Free (`_variantCap` set) `_onePaint` used the swipe plan of all ten ways and the inner fusions, and the painters then cut every variant down to Free's three — two swipes gave one picture, an inner fusion became a variant with itself. Now Free paints the painter's three variants 0, 1, 2 as before the one painter (straight through `_fuRealOverlay`); the endless swipe and the inner fusions are Pro. To see Free headlessly force `_variantCap=3` at the top of `_onePaint` in a throwaway build (the painting may run in a worker: a URL hook does not reach it).
+
+## The build under a Genesis grows with the playing (21 Dec 2026, his word 08:03)
+
+He saw on the phone that fusions did not paint with the music. Found: in a Genesis the build under the forms (`K.L.under` in
+`_fgPaint` — the leader's whole build in the first-phase pairs, the pod of a painter with himself) was laid at once in `start()`;
+the music only added the forms. Not from the mixed state: so since the first phase (build 1210 too). The fusions of the locked
+copy of build 1215, the Syntheses, the Collages and the solo pictures grew as they should.
+
+Now (`/*UGROW*/`, rules 9 only): the build's drawing is taken down once (`_ugRec`, a recording Proxy over a 1 px context: every
+call and setting in order, a mark after each stroke that puts paint down) and replayed as far as the piece has come (`_ugPlay`)
+on its own sheet `K.ucan`; the forms are laid over a copy of it. The build is whole at 9/10 of the piece (`_UG_END`); once forms
+lie on it, it moves on in at most twenty steps (`_UG_STEP`), because each step lays the forms again. The finished picture is
+the same to the pixel (78 + 14 renders against dev, 240 paintings). A poster and the vector export paint as before.
+Not checked on a phone: how smooth it is during playback.
