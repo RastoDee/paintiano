@@ -14371,6 +14371,46 @@ function _kunSat(c,k){ const g=(c[0]+c[1]+c[2])/3; return c.map(v=>Math.max(0,Ma
 function _kunDot(ctx,x,y,r,c){ ctx.fillStyle=_kunCss(c); ctx.beginPath(); ctx.arc(x,y,r,0,6.2832); ctx.fill(); }
 function _kunFlower(ctx,x,y,r,c,ctr,rot){ ctx.fillStyle=_kunCss(c); for(let k=0;k<5;k++){ const a=rot+k/5*6.2832; ctx.beginPath(); ctx.ellipse(x+Math.cos(a)*r*0.55,y+Math.sin(a)*r*0.55,r*0.5,r*0.36,a,0,6.2832); ctx.fill(); }
   _kunDot(ctx,x,y,r*0.3,ctr); }
+// LIFE, her tentacles anew (21 Dec 2026, his word: "optimise the tentacles", beside photographs of her room): they bend and lean and some curl over at the tip,
+// thick at the floor and thin at the end, and her dots sit on them in even rows that follow the body and narrow toward its sides, so the tube reads as round.
+// The wall behind is plain. From the piece: how many (pace, leaps), how tall (register), how thick (loudness),
+// how far each curls (the fall or rise of its passage), its colour (the passage), and it grows row by row as its passage plays. Ours, not a copy of one work.
+let _kuLifeNew=false;
+function _kunLife2(ctx,CW,CH,D,A,X,R,col,ev,cn,N,key,ss){
+  const INK=[16,12,16], WH=[250,248,242];
+  const wall=_kunMix(key,[250,246,238],0.86), hz=CH*0.87; ctx.fillStyle=_kunCss(wall); ctx.fillRect(0,0,CW,CH);
+  // the wall is plain, as in the first version (his word 21 Dec 11:35: no dots on the wall); only a paler floor
+  ctx.fillStyle=_kunCss(_kunMix(wall,[255,255,255],0.4)); ctx.fillRect(0,hz,CW,CH-hz);
+  const nT=Math.max(5,Math.min(9,Math.round(4+X.pace*4+X.leaps*2)));
+  const T=[]; for(let k=0;k<nT;k++){ const a=Math.floor(k*cn/nT), b=Math.floor((k+1)*cn/nT); let vmax=0,top=0,n=0,f=0,l=0,nf=0,nl=0; for(let i=a;i<b;i++){ const q=A.ev[i]; if(!q) continue; vmax=Math.max(vmax,q.v); top+=q.top; n++; if(i<(a+b)/2){ f+=q.top; nf++; } else { l+=q.top; nl++; } }
+    top=n?top/n:60; const fall=(nf&&nl)?Math.max(-1,Math.min(1,(f/nf-l/nl)/7)):0;
+    T.push({k,a,b,vmax,top,fall,slot:0,dep:R(),side:R()<0.5?-1:1,lean:(R()-0.5),ph:R()*6.28,jx:(R()-0.5)}); }
+  // where they stand: spread along the floor, shuffled by lot so neighbours in the piece are not neighbours in the room
+  { const sl=T.map((t,i)=>i); for(let i=sl.length-1;i>0;i--){ const j=(R()*(i+1))|0; const x=sl[i]; sl[i]=sl[j]; sl[j]=x; } T.forEach((t,i)=>t.slot=sl[i]); }
+  T.sort((x,y)=>x.dep-y.dep);
+  for(const t of T){ if(t.a>=N) continue; const grow=Math.min(1,(N-t.a)/Math.max(1,t.b-t.a)); const dz=0.72+0.28*t.dep;   // the far ones smaller and paler
+    let body=_kunSat(col(Math.floor((t.a+t.b)/2)),1.7); const light=_kunLum(body)>0.6; if(!light){ const l=_kunLum(body); if(l>0.42) body=_kunMix(body,INK,(l-0.42)*0.8); } body=_kunMix(body,wall,(1-t.dep)*0.08);
+    // her dots: one colour on one tentacle (his word 21 Dec 11:35: a tentacle has either dark dots or white ones, the tentacles alternate, not the dots) — dark on a light body, white on a deep one
+    const dotC=light?INK:WH;
+    const W=D*(0.055+0.05*t.vmax)*dz, L=CH*(0.5+0.5*A.reg(t.top))*dz, x0=CW*((t.slot+0.5)/nT)+t.jx*CW*0.05, y0=hz+(CH-hz)*(0.1+0.75*t.dep);
+    const curl=Math.max(0,t.fall)*2.6+0.25, M=90, ds=L/M; const S=[]; let x=x0,y=y0;
+    for(let q=0;q<=M;q++){ const u=q/M; const th=-Math.PI/2 + t.side*(t.lean*0.5*u + Math.sin(u*3.1+t.ph)*0.22*u + curl*Math.pow(Math.max(0,u-0.45)/0.55,1.8)*1.7);
+      const w=W*(1-0.74*Math.pow(u,0.85))*(u>0.955?Math.sqrt(Math.max(0.03,1-Math.pow((u-0.955)/0.045,2))):1); S.push([x,y,w,th]); x+=Math.cos(th)*ds; y+=Math.sin(th)*ds; }
+    const Mg=Math.max(2,Math.round(M*grow)); const out=(sgn,k)=>{ const [px,py,w,th]=S[k]; return [px-Math.sin(th)*w*sgn, py+Math.cos(th)*w*sgn]; };
+    // its shadow on the floor
+    ctx.fillStyle='rgba(60,40,50,0.13)'; ctx.beginPath(); ctx.ellipse(x0+W*0.5,y0+W*0.1,W*1.7,W*0.38,0,0,6.2832); ctx.fill();
+    // the body: a round tube, darker to its sides, a soft light along it
+    ctx.save(); ctx.beginPath(); for(let q=0;q<=Mg;q++){ const p=out(1,q); q?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]); } for(let q=Mg;q>=0;q--){ const p=out(-1,q); ctx.lineTo(p[0],p[1]); } ctx.closePath();
+    ctx.fillStyle=_kunCss(_kunMix(body,INK,0.34)); ctx.fill(); ctx.clip(); ctx.lineCap='round'; ctx.lineJoin='round';
+    const tube=(f,off,c)=>{ ctx.strokeStyle=_kunCss(c); for(let q=0;q<Mg;q+=3){ const q2=Math.min(Mg,q+4), A0=out(off,q), B0=out(off,q2); ctx.lineWidth=Math.max(1,S[q][2]*f); ctx.beginPath(); ctx.moveTo(A0[0],A0[1]); ctx.lineTo(B0[0],B0[1]); ctx.stroke(); } };
+    tube(1.62,-0.06,_kunMix(body,INK,0.16)); tube(1.2,-0.14,body); tube(0.5,-0.36,_kunMix(body,WH,0.2));
+    // her dots: even rows across the body, the next row set between, each narrower toward the side of the tube, smaller toward the tip
+    { let q=1.2, row=0; while(q<Mg-0.5){ const k=Math.min(M-1,Math.floor(q)), f=q-k, S0=S[k], S1=S[k+1], px=S0[0]+(S1[0]-S0[0])*f, py=S0[1]+(S1[1]-S0[1])*f, w=S0[2]+(S1[2]-S0[2])*f, th=S0[3]+(S1[3]-S0[3])*f; const m=(row%2)?4:5, r=w*0.2;
+        for(let z=0;z<m;z++){ const fi=((z+0.5)/m-0.5)*2.5, cs=Math.cos(fi); if(cs<0.22) continue; const ox=Math.sin(fi)*w*0.97; ctx.fillStyle=_kunCss(_kunMix(dotC,body,Math.max(0,0.5-cs)*0.7)); ctx.beginPath(); ctx.ellipse(px-Math.sin(th)*ox,py+Math.cos(th)*ox,Math.max(0.6,r*cs),Math.max(0.8,r),th+Math.PI/2,0,6.2832); ctx.fill(); }
+        row++; q+=Math.max(0.5,(w*0.45)/ds); } }
+    ctx.restore(); }
+  _pmGrain(ctx,0,0,CW,CH,0.1,ss+3);
+}
 function _kunNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,kind){
   if(!lim||!chords||!chords.length) return;
   const ss=sessionSeed|0, isBW=mode==='bw', cn=chords.length, N=Math.max(1,Math.min(cn,lim)), D=Math.min(CW,CH);
@@ -14418,6 +14458,7 @@ function _kunNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,kind){
     _pmGrain(ctx,0,0,CW,CH,0.1,ss+3);
   }
   else if(kind===2){ // ── LIFE (Repetitive Vision): soft tentacles rising from the floor, each a passage, each covered in polka dots
+    if(_kuLifeNew && globalThis.__KT!==0) return _kunLife2(ctx,CW,CH,D,A,X,R,col,ev,cn,N,key,ss);   // her own painting: the tentacles anew (his yes 21 Dec 2026 11:39); inside fusions the first ones stay until he has seen those. __KT=0 paints the first ones.
     const g=_kunMix(key,[250,246,238],0.82); ctx.fillStyle=_kunCss(g); ctx.fillRect(0,0,CW,CH);
     const PH=A.phrases.length?A.phrases:[{a:0,b:cn,top:60,vmax:0.7}]; const nT=Math.max(4,Math.min(9,Math.round(3+X.pace*5+X.leaps*2)));
     for(let k=0;k<nT;k++){ const a=Math.floor(k*cn/nT), b=Math.floor((k+1)*cn/nT); if(a>=N) break; const grow=Math.min(1,(N-a)/Math.max(1,b-a));
@@ -14517,7 +14558,7 @@ function _kuWay(k,ctx,CW,CH,chords,lim,gc,ss){
   if(k==='spheres') return kusamaPhaseSpheres(ctx,CW,CH,chords,lim,gc,ss);
   if(k==='chains') return kusamaPhaseChains(ctx,CW,CH,chords,lim,gc,ss);
   if(k==='dots') return kusamaPhaseAccum(ctx,CW,CH,chords,lim,gc,ss);
-  return _kunNew(ctx,CW,CH,chords,lim,gc,ss,undefined,2);
+  _kuLifeNew=true; try{ return _kunNew(ctx,CW,CH,chords,lim,gc,ss,undefined,2); } finally { _kuLifeNew=false; }
 }
 // her variant for each way, so a Collage or a Synthesis of Kusama with Kusama cuts from her real paintings (the net is new, no variant)
 const _KU_VAR={room:0,chains:1,spheres:4,dots:5,life:8};
@@ -23158,17 +23199,17 @@ let _fuSampleCache = new Map();
 const _ONE={
   kusama:{on:1,syn:1,ways:{pumpkin:{v:6,mix:1,w:{major:1,regular:1,loud:1}}, flowers:{v:7,mix:1,w:{major:2,poly:1,pace:1}}, tulips:{v:9,mix:1,w:{major:1,legato:1,leaps:1}}, room:{v:0,fn:'room',w:{pace:-3,legato:2,loud:-1,dyn:-1,register:1,contrast:-1,rests:1}}, net:{v:-1,fn:'net',w:{back:2,regular:2,span:-1,rep:1,contrast:-1,major:-1}}, dots:{v:5,fn:'dots',w:{poly:3,pace:1,loud:1,rep:1}},
     spheres:{v:4,fn:'spheres',w:{leaps:3,legato:-1,major:1,regular:1}}, chains:{v:1,fn:'chains',w:{pace:2,regular:2,leaps:-2,poly:-2}}, life:{v:8,fn:'life',w:{rise:2,contrast:2,dyn:2,span:1,regular:-1,climax:1,loud:1,major:-1}}}},   // fn: her way painted by _kuWay; the net is new and has no variant, so it never joins an inner fusion
-  picasso:{on:1,syn:1,ways:{seated:{v:2,mix:1,w:{poly:1,major:-1,legato:1}}, musicians:{v:6,mix:1,w:{regular:1,loud:1,poly:1}}, stilllife:{v:8,mix:1,w:{major:1,pace:-1,rests:1}}, listen:{v:0,w:{poly:1,chroma:1,contrast:1}}, line:{v:1,w:{poly:-3,leaps:1,loud:-1}}, harlequin:{v:3,w:{regular:3,rep:1,back:1,major:1}}, analytic:{v:4,w:{chroma:2,major:-2,poly:1,contrast:-1,dyn:-1}},
+  picasso:{on:1,syn:1,ways:{seated:{v:2,mix:1,w:{poly:1,major:-1,legato:1}}, musicians:{v:6,mix:1,w:{regular:1,loud:1,poly:1}}, stilllife:{v:8,mix:1,w:{major:1,pace:-1,rests:1}}, listen:{v:0,w:{poly:1,chroma:1,contrast:1}}, line:{hold:1,v:1,w:{poly:-3,leaps:1,loud:-1}}, harlequin:{v:3,w:{regular:3,rep:1,back:1,major:1}}, analytic:{v:4,w:{chroma:2,major:-2,poly:1,contrast:-1,dyn:-1}},
     bottle:{v:5,w:{pace:-2,loud:-1,rests:1,major:1}}, guitar:{v:7,w:{major:2,legato:1,pace:-1,regular:1}}, cards:{v:9,w:{pace:2,major:1,loud:1,leaps:1}}}},
-  matisse:{on:1,syn:1,ways:{listen:{v:0,w:{major:1,regular:1,pace:1}}, polynesia:{v:1,w:{regular:2,back:2,rep:1}}, beasts:{v:2,w:{contrast:2,span:1,bass:-1}}, icarus:{v:3,w:{poly:-2,rests:2,pace:-1,leaps:1}}, lagoon:{v:4,w:{legato:2,pace:-1,dyn:-1,regular:1}},
+  matisse:{on:1,syn:1,noG:1,ways:{listen:{v:0,w:{major:1,regular:1,pace:1}}, polynesia:{v:1,w:{regular:2,back:2,rep:1}}, beasts:{v:2,w:{contrast:2,span:1,bass:-1}}, icarus:{v:3,w:{poly:-2,rests:2,pace:-1,leaps:1}}, lagoon:{v:4,w:{legato:2,pace:-1,dyn:-1,regular:1}},
     red:{v:5,w:{major:1,loud:2,poly:1,chroma:1}}, frames:{v:6,w:{pace:2,poly:1,regular:1}}, vence:{v:8,w:{pace:-2,legato:1,loud:-2,poly:1}}, gerbe:{v:9,w:{rise:2,climax:1,loud:1,dyn:1}}}},
   pollock:{on:1,syn:1,ways:{poles:{v:4,mix:1,w:{regular:2,loud:1,leaps:1}}, mural:{v:0,w:{regular:2,loud:2,bass:-1,pace:1}}, drip:{v:1,w:{pace:3,chroma:1,regular:1}}, autumn:{v:2,w:{legato:2,pace:-1,rests:1,span:1}}, fathom:{v:3,w:{major:-2,bass:-2,loud:1,register:-2}},
     convergence:{v:5,w:{major:1,loud:2,contrast:2,chroma:1}}, shimmer:{v:6,w:{register:2,loud:-2,pace:1,leaps:-1}}, galaxy:{v:7,w:{regular:1,major:-1,register:1,rep:1,span:1}}, black:{v:8,w:{pace:-2,poly:-1,rests:2,major:-1,dyn:1}}, grey:{v:9,w:{rise:-2,dyn:1,legato:1,loud:-1}}}},
-  bloom:{on:1,syn:1,ways:{listen:{v:0,w:{loud:-1,rests:1,register:1}}, cells:{v:1,w:{poly:2,legato:1,regular:1}}, balls:{v:2,w:{major:-1,rests:1,leaps:1,span:1}}, edge:{v:3,w:{rests:3,loud:-1,pace:-1}}, red:{v:4,w:{loud:3,poly:1,dyn:-1}},
+  bloom:{on:1,syn:1,noG:1,ways:{listen:{v:0,w:{loud:-1,rests:1,register:1}}, cells:{v:1,w:{poly:2,legato:1,regular:1}}, balls:{v:2,w:{major:-1,rests:1,leaps:1,span:1}}, edge:{v:3,w:{rests:3,loud:-1,pace:-1}}, red:{v:4,w:{loud:3,poly:1,dyn:-1}},
     hanging:{v:5,w:{regular:2,back:1,legato:1}}, matrix:{v:6,w:{regular:2,pace:1,contrast:1,chroma:1}}, mandala:{v:7,w:{pace:-2,back:2,rep:1,loud:-1}}, thrown:{v:8,w:{pace:3,chroma:1,poly:1}}, cascade:{v:9,w:{rise:2,major:-1,span:2,dyn:1}}}},
   miro:{on:1,syn:1,ways:{bluefield:{v:3,mix:1,w:{pace:-2,rests:2,loud:-1}}, listen:{v:0,w:{pace:2,poly:1,chroma:1}}, woman:{v:1,w:{leaps:2,legato:1,poly:-1}}, late:{v:2,w:{loud:2,dyn:1,major:1}}, sun:{v:4,w:{regular:2,back:1,major:1}}, peinture:{v:5,w:{legato:2,pace:-1,chroma:1}},
     figures:{v:6,w:{poly:2,loud:1,major:1,bass:-1}}, brush:{v:7,w:{pace:-3,rests:2,loud:-1}}, burst:{v:9,w:{contrast:2,dyn:2,leaps:1,loud:1}}}},
-  mondrian:{on:1,syn:1,ways:{listen:{v:0,w:{pace:2,regular:1,poly:1}}, victory:{v:1,w:{poly:2,chroma:1,major:1,pace:1}}, ryb:{v:2,w:{major:2,legato:1,contrast:-1}}, colourA:{v:3,w:{rests:1,leaps:1,major:-1}}, nyc:{v:4,w:{legato:2,span:1,regular:1}},
+  mondrian:{on:1,syn:1,ways:{listen:{v:0,w:{pace:2,regular:1,poly:1}}, victory:{v:1,w:{poly:2,chroma:1,major:1,pace:1}}, ryb:{v:2,w:{major:2,legato:1,contrast:-1}}, colourA:{hold:1,v:3,w:{rests:1,leaps:1,major:-1}}, nyc:{v:4,w:{legato:2,span:1,regular:1}},
     broadway:{v:5,w:{regular:3,rep:2,pace:1}}, oval:{v:6,w:{pace:-3,major:-1,loud:-1}}, lozenge:{v:7,w:{poly:-2,rests:2,register:1}}, tableau:{v:8,w:{dyn:-2,loud:-1,legato:1,major:-1}}, checker:{v:9,w:{back:3,regular:1,rep:1}}}},
   bauhaus:{on:1,syn:1,ways:{homage:{v:5,mix:1,w:{pace:-2,legato:2,poly:-1}}, star:{v:8,mix:1,w:{chroma:2,regular:1,major:1}}, listen:{v:0,w:{contrast:1,loud:1,major:-1}}, vorkurs:{v:1,w:{regular:2,back:2,rep:1}}, fugue:{v:2,w:{poly:2,regular:1,major:-1,legato:1}}, poster:{v:3,w:{poly:-2,rests:2,loud:1}}, arches:{v:4,w:{loud:2,pace:1,major:1}},
     weave:{v:6,w:{pace:2,chroma:2,regular:1}}, construction:{v:7,w:{register:2,loud:-2,legato:1}}, shards:{v:9,w:{span:2,rise:1,dyn:1,leaps:1}}}},
@@ -23180,28 +23221,28 @@ const _ONE={
     four:{v:5,w:{bass:-2,loud:2,major:-1,poly:1}}, maroon:{v:6,w:{major:-2,rests:1,legato:1,dyn:-1}}, multiform:{v:7,w:{pace:2,chroma:1,leaps:1,poly:1}}, paper:{v:8,w:{poly:-2,rests:2,pace:-1}}, n10:{v:9,w:{rise:1,climax:1,loud:1,major:1}}}},
   bulge:{on:1,syn:1,ways:{listen:{v:0,w:{poly:2,chroma:1,pace:1}}, folklore:{v:1,w:{regular:2,back:2,major:1}}, vonal:{v:2,w:{pace:-2,loud:-1,major:-1,legato:1}}, vega:{v:3,w:{climax:2,loud:1,legato:1,span:1}}, supernovae:{v:4,w:{pace:3,register:1,rep:1}}, tridim:{v:5,w:{loud:2,bass:-1,regular:1,poly:1}},
     zebra:{v:6,w:{legato:2,span:1,poly:-1,dyn:1}}, tunnel:{v:7,w:{rise:2,climax:1,rep:1,major:-1}}, veganor:{v:8,w:{leaps:2,major:1,contrast:1}}, riukiu:{v:9,w:{regular:2,pace:1,chroma:1,contrast:1}}}},
-  wave:{on:1,syn:1,ways:{listen:{v:0,w:{legato:1,chroma:1,dyn:1}}, fall:{v:1,w:{rise:-2,legato:2,major:-1,span:1}}, morning:{v:2,w:{regular:3,rep:1,major:1,poly:-1}}, blaze:{v:3,w:{rep:2,climax:1,dyn:2,contrast:1}}, cascade:{v:4,w:{major:1,loud:1,pace:1,legato:1}}, crest:{v:5,w:{poly:-2,rests:2,climax:2,pace:-1}},
+  wave:{on:1,syn:1,noG:1,ways:{listen:{v:0,w:{legato:1,chroma:1,dyn:1}}, fall:{v:1,w:{rise:-2,legato:2,major:-1,span:1}}, morning:{v:2,w:{regular:3,rep:1,major:1,poly:-1}}, blaze:{v:3,w:{rep:2,climax:1,dyn:2,contrast:1}}, cascade:{v:4,w:{major:1,loud:1,pace:1,legato:1}}, crest:{v:5,w:{poly:-2,rests:2,climax:2,pace:-1}},
     zing:{v:6,w:{pace:2,leaps:1,chroma:1,contrast:1}}, lozenges:{v:8,w:{back:2,regular:1,leaps:1,loud:1}}, squares:{v:7,mix:1,w:{regular:2,contrast:1,major:-1}}, hesitate:{v:9,mix:1,w:{pace:-1,rests:1,legato:1,loud:-1}}}},   // mix: only inside an inner fusion, never pure (too near the one work; his word 19 Dec 2026)
   arcs:{on:1,syn:1,ways:{listen:{v:0,w:{regular:1,poly:-1,major:1}}, jasper:{v:1,mix:1,w:{regular:2,contrast:1}}, protractor:{v:2,w:{legato:2,major:1,loud:1}}, black:{v:3,w:{major:-2,regular:2,loud:-1,bass:-1}}, hyena:{v:4,w:{rise:2,rep:2,climax:1}},
     polygon:{v:5,w:{poly:-2,rests:2,leaps:1}}, circles:{v:6,w:{poly:2,chroma:1,loud:1}}, notches:{v:7,w:{regular:2,pace:1,contrast:1}}, harran:{v:8,mix:1,w:{major:1,legato:1,span:1}}, relief:{v:9,w:{leaps:2,dyn:2,chroma:1,regular:-1}}}},
   spiral:{on:1,syn:1,ways:{listen:{v:0,w:{pace:1,poly:1,register:1}}, evolution:{v:1,w:{contrast:2,back:1,major:-1}}, largest:{v:2,w:{major:2,loud:1,legato:1}}, altar:{v:3,w:{rise:3,climax:1,regular:1}}, swan:{v:4,w:{contrast:2,poly:-1,rests:1,leaps:1}},
-    tree:{v:5,w:{rise:1,span:2,major:1,legato:1}}, chaos:{v:6,w:{chroma:2,major:-1,pace:1,regular:-1}}, botany:{v:7,w:{pace:-1,loud:-1,register:1,rests:1}}, adulthood:{v:8,w:{poly:2,major:1,dyn:1}}, key:{v:9,w:{regular:1,rep:1,major:-1,span:1}}}},
-  pop:{on:1,syn:1,ways:{listen:{v:0,w:{poly:1,major:1,pace:1}}, subway:{v:1,w:{major:-1,regular:1,loud:-1,rests:1}}, acrobats:{v:2,w:{rise:2,climax:1,loud:1}}, crowd:{v:3,w:{pace:2,poly:2,chroma:1}}, poster:{v:4,w:{poly:-3,rests:1,loud:1}},
+    tree:{v:5,w:{rise:1,span:2,major:1,legato:1}}, chaos:{v:6,w:{chroma:2,major:-1,pace:1,regular:-1}}, botany:{hold:1,v:7,w:{pace:-1,loud:-1,register:1,rests:1}}, adulthood:{v:8,w:{poly:2,major:1,dyn:1}}, key:{v:9,w:{regular:1,rep:1,major:-1,span:1}}}},
+  pop:{on:1,syn:1,noG:1,ways:{listen:{v:0,w:{poly:1,major:1,pace:1}}, subway:{v:1,w:{major:-1,regular:1,loud:-1,rests:1}}, acrobats:{v:2,w:{rise:2,climax:1,loud:1}}, crowd:{v:3,w:{pace:2,poly:2,chroma:1}}, poster:{v:4,w:{poly:-3,rests:1,loud:1}},
     giant:{v:5,w:{bass:-2,loud:2,pace:-1}}, mosaic:{v:6,w:{regular:2,back:2,rep:1}}, heart:{v:7,w:{major:2,legato:1,pace:-1}}, maze:{v:8,w:{legato:2,regular:1,span:1,chroma:1}}, signs:{v:9,w:{leaps:2,contrast:1,major:1}}}},
-  mitchell:{on:1,syn:1,ways:{listen:{v:0,w:{loud:2,poly:2,pace:1}}, garden:{v:1,w:{major:1,legato:1,rests:1}}, bursts:{v:2,w:{contrast:2,dyn:1,leaps:1}}, diptych:{v:3,w:{contrast:2,rests:1,back:1}}, dark:{v:4,w:{major:-2,bass:-1,loud:1}},
+  mitchell:{on:1,syn:1,no:['E4.7'],ways:{listen:{v:0,w:{loud:2,poly:2,pace:1}}, garden:{v:1,w:{major:1,legato:1,rests:1}}, bursts:{v:2,w:{contrast:2,dyn:1,leaps:1}}, diptych:{v:3,w:{contrast:2,rests:1,back:1}}, dark:{v:4,w:{major:-2,bass:-1,loud:1}},
     sunflowers:{v:5,w:{rise:-1,major:1,regular:1,rep:1}}, white:{v:6,w:{pace:-2,rests:2,loud:-2}}, fields:{v:7,w:{legato:2,pace:-1,poly:1,dyn:-1}}, pianos:{v:8,w:{regular:2,pace:1,register:1}}, tondo:{v:9,w:{back:2,rep:1,span:-1}}}},
-  monet:{on:1,syn:1,kinds:{E:0.45,G:0.35,A:0.2},ways:{listen:{v:0,w:{major:1,legato:1,rise:1}}, lilies:{v:1,w:{pace:-1,legato:2,poly:1,dyn:-1}}, impression:{v:2,w:{rests:1,register:1,loud:-1,major:1}}, parliament:{v:3,w:{major:-2,pace:-1,bass:-1,legato:1}}, stacks:{v:4,w:{regular:1,major:1,poly:-1,loud:1}},
+  monet:{on:1,syn:1,kinds:{E:0.6,A:0.4}/*RESTED 21 Dec 2026: was {E:0.45,G:0.35,A:0.2}*/,ways:{listen:{v:0,w:{major:1,legato:1,rise:1}}, lilies:{v:1,w:{pace:-1,legato:2,poly:1,dyn:-1}}, impression:{v:2,w:{rests:1,register:1,loud:-1,major:1}}, parliament:{v:3,w:{major:-2,pace:-1,bass:-1,legato:1}}, stacks:{v:4,w:{regular:1,major:1,poly:-1,loud:1}},
     poplars:{v:5,w:{regular:2,rep:2,pace:1}}, bridge:{v:6,w:{span:1,poly:1,chroma:1,major:1}}, poppies:{v:7,w:{pace:1,major:2,leaps:1}}, giorgio:{v:8,w:{pace:-2,loud:-2,rests:1}}, path:{v:9,w:{rise:1,chroma:1,dyn:1,loud:1}}}},
   hokusai:{on:1,syn:1,ways:{listen:{v:0,w:{dyn:2,contrast:1,loud:1}}, wave:{v:1,w:{rise:2,climax:2,loud:1}}, redfuji:{v:2,w:{poly:-2,major:1,rests:1,pace:-1}}, storm:{v:3,w:{major:-2,contrast:2,bass:-1}}, waterfall:{v:4,w:{rise:-2,pace:1,legato:1,span:1}},
     lake:{v:5,w:{pace:-2,back:2,loud:-1}}, carp:{v:6,w:{pace:1,legato:2,chroma:1}}, cherry:{v:7,w:{register:2,loud:-1,major:1,leaps:1}}, barrel:{v:8,w:{regular:2,rep:1,major:1}}, bamboo:{v:9,w:{regular:1,span:2,rise:1}}}},
   lichtenstein:{on:1,syn:1,ways:{listen:{v:0,w:{contrast:1,loud:1,leaps:1}}, mosaic:{v:1,w:{regular:2,back:1,rep:1}}, perfect:{v:2,w:{leaps:2,contrast:1,poly:-1}}, mirrors:{v:3,w:{back:2,rests:1,pace:-1}}, brush:{v:4,w:{loud:2,dyn:2,legato:1}},
     clef:{v:5,mix:1,w:{major:1,regular:1,poly:1}}, china:{v:6,w:{pace:-2,loud:-2,register:1}}, staff:{v:7,w:{legato:2,span:1,major:1}}, stacks:{v:8,w:{regular:1,rep:1,bass:-1}}, lilies:{v:9,w:{chroma:2,major:-1,poly:1}}}},
-  klee:{on:1,syn:1,ways:{sound:{v:0,w:{major:-1,regular:2,pace:-1,poly:1}}, world:{v:1,w:{major:1,leaps:1,register:1}}, polyphony:{v:2,w:{poly:3,legato:1,loud:-1}}, castle:{v:3,w:{regular:1,major:1,loud:1,rise:1}}, fish:{v:4,w:{legato:1,pace:1,major:1,bass:-1}},
+  klee:{on:1,syn:1,noG:1,ways:{sound:{v:0,w:{major:-1,regular:2,pace:-1,poly:1}}, world:{v:1,w:{major:1,leaps:1,register:1}}, polyphony:{hold:1,v:2,w:{poly:3,legato:1,loud:-1}}, castle:{v:3,w:{regular:1,major:1,loud:1,rise:1}}, fish:{v:4,w:{legato:1,pace:1,major:1,bass:-1}},
     bands:{v:5,w:{regular:2,rep:1,poly:-1}}, night:{v:6,w:{major:-1,rests:2,loud:-1}}, construction:{v:7,w:{leaps:2,contrast:1,regular:1}}, signs:{v:8,w:{chroma:2,rests:1,dyn:1}}, moon:{v:9,w:{pace:-2,legato:2,register:1}}}},
   delaunay:{on:1,syn:1,ways:{listen:{v:0,w:{loud:1,major:1,poly:-1}}, endless:{v:1,w:{regular:2,rep:2,legato:1}}, forms:{v:2,w:{poly:3,chroma:1,pace:1}}, windows:{v:3,w:{legato:2,poly:1,loud:-1,register:1}}, rhythm:{v:4,w:{regular:3,major:-1,contrast:1}},
     bleriot:{v:5,w:{rise:2,leaps:1,major:1}}, prisms:{v:6,w:{pace:-1,legato:1,rests:1,register:1}}, tower:{v:7,w:{span:2,climax:1,rise:1}}, oil:{v:8,w:{major:-2,bass:-1,legato:1}}, disc:{v:9,w:{back:2,rep:1,loud:1}}}},
   thomas:{on:1,syn:1,ways:{listen:{v:0,w:{regular:1,legato:1,major:1}}, resurrection:{v:1,mix:1,w:{back:2,rep:1,major:1}}, concert:{v:2,w:{regular:3,rep:1,poly:1}}, starry:{v:3,w:{major:-1,register:2,rests:1}}, snoopy:{v:4,w:{pace:1,major:2,chroma:1}},
-    eclipse:{v:5,mix:1,w:{major:-2,climax:1,contrast:1}}, azaleas:{v:6,w:{loud:1,poly:1,major:1,leaps:1}}, nursery:{v:7,w:{contrast:2,dyn:1,span:1}}, pond:{v:8,w:{back:2,legato:1,pace:-1}}, watercolour:{v:9,w:{loud:-2,pace:-1,rests:1}}}},
+    eclipse:{v:5,mix:1,w:{major:-2,climax:1,contrast:1}}, azaleas:{v:6,w:{loud:1,poly:1,major:1,leaps:1}}, nursery:{v:7,w:{contrast:2,dyn:1,span:1}}, pond:{hold:1,v:8,w:{back:2,legato:1,pace:-1}}, watercolour:{v:9,w:{loud:-2,pace:-1,rests:1}}}},
   raffel:{on:1,syn:1,ways:{golden:{v:0,w:{regular:1,span:1,rise:1}}, lissajous:{v:1,w:{legato:2,poly:-2,rep:1}}, dust:{v:2,w:{pace:2,chroma:1,regular:-1}}, sunflower:{v:3,w:{rep:2,regular:2,major:1}}, fifths:{v:4,w:{chroma:2,rests:1,major:-1,contrast:1}},
     tonnetz:{v:5,w:{poly:3,major:-1,legato:1}}, chladni:{v:6,w:{loud:-2,pace:-1,register:1,back:1}}, penrose:{v:7,w:{regular:2,back:1,dyn:-1}}, harmonograph:{v:8,w:{legato:2,span:2,dyn:1}}, strings:{v:9,w:{rests:2,poly:-1,leaps:1}}}}
 };
@@ -23211,32 +23252,36 @@ function _oneGo(k){ return !_oneIn && !_RF_SAMPLING && !_kuInFu && _oneOn(k); }
 function _oneRead(k,chords,gc,mode){
   let M=_ONE_READ.get(chords); if(!M){ M={}; _ONE_READ.set(chords,M); } if(M[k]) return M[k];
   const A=_kd2Analyze(chords,gc,mode), X=_hear(chords,A), E=_kuEar(chords,A,X); const z=f=>{ const m=_KU_MID[f]; return Math.max(-2.5,Math.min(2.5,(E[f]-m[0])/m[1])); };
-  const W=_ONE[k].ways, sc=[]; for(const n in W){ let s=0,t=0; for(const f in W[n].w){ s+=W[n].w[f]*z(f); t+=Math.abs(W[n].w[f]); } sc.push({n,v:W[n].v,fn:W[n].fn,solo:W[n].solo,mix:W[n].mix,s:t?s/t:0}); }
+  const W=_ONE[k].ways, sc=[]; for(const n in W){ let s=0,t=0; for(const f in W[n].w){ s+=W[n].w[f]*z(f); t+=Math.abs(W[n].w[f]); } sc.push({n,v:W[n].v,fn:W[n].fn,solo:W[n].solo,mix:W[n].mix,hold:W[n].hold,s:t?s/t:0}); }
   sc.sort((x,y)=>(y.s-x.s)||(x.v-y.v));
   return (M[k]={k,sc,kinds:_kuKinds(E),seed:_kuPieceSeed(chords),rounds:{}});
 }
 // A swipe is a new painting, without end. Swipes come in rounds of _ONE_ROUND: inside a round every way of the painter is
 // painted pure exactly once (the first swipe of all is the way the piece calls for most), the other swipes are his inner fusions:
 // two, three or four of his ways, drawn by lot, a way that fits the piece is drawn more often, the kind the piece calls for more often.
+// RESTED (21 Dec 2026, his yes to the critic's list of blocked swipes; nothing is deleted, each comes back when it is repaired):
+//   hold:1 on a way = it is not painted pure for now (its place in the round goes to an inner fusion; inside fusions it stays);
+//   noG:1 on a painter = no inner Genesis for now (his Genesis with himself came out as outlined shapes on a pale ground), a Collage takes its place;
+//   no:[...] on a painter = single inner fusions that are not painted, written as the kind and the variants in order ('E4.7').
 const _ONE_ROUND=25;
 function _oneRng(a){ a>>>=0; return ()=>{ a=(a+0x6D2B79F5)>>>0; let t=a; t=Math.imul(t^(t>>>15),t|1); t^=t+Math.imul(t^(t>>>7),t|61); return ((t^(t>>>14))>>>0)/4294967296; }; }
 function _oneRound(K,b){
   if(K.rounds[b]) return K.rounds[b];
   const R=_oneRng(K.seed^Math.imul(b+1,0x9E3779B1)), sc=K.sc.filter(w=>!w.mix), P=sc.length, slot=new Array(_ONE_ROUND).fill(null);
-  const ord=sc.map((w,i)=>({w,key:w.s+(R()-0.5)*1.6-((b===0&&i===0)?-99:0)})).sort((x,y)=>y.key-x.key).map(x=>x.w);   // the order of the pure ways: by the piece, shaken by lot
+  const i0=Math.max(0,sc.findIndex(w=>!w.hold)); const ord=sc.map((w,i)=>({w,key:w.s+(R()-0.5)*1.6-((b===0&&i===i0)?-99:0)})).sort((x,y)=>y.key-x.key).map(x=>x.w);   // the order of the pure ways: by the piece, shaken by lot
   const free=[]; for(let i=(b===0?1:0);i<_ONE_ROUND;i++) free.push(i); for(let i=free.length-1;i>0;i--){ const j=(R()*(i+1))|0; const x=free[i]; free[i]=free[j]; free[j]=x; }
-  const pos=(b===0?[0]:[]).concat(free.slice(0,P-(b===0?1:0)).sort((x,y)=>x-y)); for(let i=0;i<P&&i<pos.length;i++) slot[pos[i]]={kind:'pure',v:[ord[i].v],n:ord[i].n,fn:ord[i].fn};
+  const pos=(b===0?[0]:[]).concat(free.slice(0,P-(b===0?1:0)).sort((x,y)=>x-y)); for(let i=0;i<P&&i<pos.length;i++) if(!ord[i].hold) slot[pos[i]]={kind:'pure',v:[ord[i].v],n:ord[i].n,fn:ord[i].fn};
   return (K.rounds[b]=slot);
 }
 function _onePlan(K,n){
   const b=Math.floor(n/_ONE_ROUND), S=_oneRound(K,b), i=n%_ONE_ROUND; if(S[i]) return S[i];
   // Synthesis only of two ways and seldom (until the new Synthesis is here: of three or four it turns to mud); else Collage or Genesis, the one the piece calls for more, more often.
   // The same ways in the same kind of fusion do not come twice in a round.
-  const sc=K.sc.filter(w=>w.v>=0 && !w.solo), AG=K.kinds.filter(c=>c!=='E'), used=S._used||(S._used={});
+  const sc=K.sc.filter(w=>w.v>=0 && !w.solo), AG0=K.kinds.filter(c=>c!=='E'), AG=_ONE[K.k].noG ? [AG0.find(c=>c!=='G')||'A','A'] : AG0, NO=_ONE[K.k].no||[], used=S._used||(S._used={});
   for(let j=0;j<_ONE_ROUND;j++){ if(S[j]) continue; const R=_oneRng(K.seed^Math.imul(b*_ONE_ROUND+j+7,0x85EBCA6B)); let D=null;
     if(R()<0.2){ // a pure way may come again (he: "they may repeat"), painted anew — but not next to itself: none of the ways painted pure within four swipes of it
       const near={}; for(let q=Math.max(0,j-4);q<=Math.min(_ONE_ROUND-1,j+4);q++){ const d=S[q]; if(d && d.kind==='pure') near[d.n]=1; }
-      const all=K.sc.filter(w=>!near[w.n] && !w.mix); if(all.length){ let tt=0; for(const w of all) tt+=Math.exp(w.s*0.6); let x=R()*tt, q=0; for(;q<all.length-1;q++){ x-=Math.exp(all[q].s*0.6); if(x<=0) break; }
+      const all=K.sc.filter(w=>!near[w.n] && !w.mix && !w.hold); if(all.length){ let tt=0; for(const w of all) tt+=Math.exp(w.s*0.6); let x=R()*tt, q=0; for(;q<all.length-1;q++){ x-=Math.exp(all[q].s*0.6); if(x<=0) break; }
         S[j]={kind:'pure',v:[all[q].v],n:all[q].n,fn:all[q].fn,again:1}; continue; } }
     for(let t=0;t<12;t++){ let r=R(); const m=Math.min(sc.length, r<0.5?2:r<0.8?3:4);
       const pool=sc.map(w=>({w,p:Math.exp(w.s*0.6)})), mem=[];
@@ -23245,8 +23290,8 @@ function _onePlan(K,n){
       if(_ONE[K.k].syn && !own){ if(r<1/3){ kind='E'; mem.length=2; } else kind=AG[r2<0.5?0:1]; }   // (20 Dec 2026, his word) a painter whose Synthesis with himself is tuned and approved gets it as often as the Collage and the Genesis — of two ways, as it is built
       if(own){ let x=r, c=null; for(const q in own){ c=q; x-=own[q]; if(x<=0) break; } kind=c; }   // a painter's own kinds of inner fusion (Rothko: his soft stacked fields are a Synthesis; a Genesis of him is not him)
       mem.sort((x,y)=>(x.mix?1:0)-(y.mix?1:0)); if(mem[0].mix){ D=null; continue; }   // mix ways (near one protected work): cut-outs and genes only, never the ground of a Collage, never alone among themselves
-      D={kind,v:mem.map(w=>w.v),n:mem.map(w=>w.n).join('+')}; const key=kind+mem.map(w=>w.v).sort().join('.'); if(!used[key]){ used[key]=1; break; } }
-    S[j]=D||{kind:'pure',v:[K.sc.filter(w=>!w.mix)[0].v],n:K.sc.filter(w=>!w.mix)[0].n,fn:K.sc.filter(w=>!w.mix)[0].fn,again:1}; }
+      D={kind,v:mem.map(w=>w.v),n:mem.map(w=>w.n).join('+')}; const key=kind+mem.map(w=>w.v).sort().join('.'); if(NO.indexOf(key)>=0){ D=null; continue; } if(!used[key]){ used[key]=1; break; } }
+    const fb=K.sc.filter(w=>!w.mix && !w.hold)[0]; S[j]=D||{kind:'pure',v:[fb.v],n:fb.n,fn:fb.fn,again:1}; }
   return S[i];
 }
 function _onePaint(k,ctx,CW,CH,chords,lim,gc,seed,mode,ph){
@@ -29397,18 +29442,21 @@ function _fuCollage6(ctx,CW,CH,chords,lim,gc,ss,mode,F,noGround,seed){
    step: a colour that has a hue gets its saturation back and a pale tone is taken down to a full one; greys, black, white and near-white grounds pass
    unchanged, gradients and pictures too. globalThis.__PFVIV=0 switches it off (the workshop comparison). */
 const _VIV_C=new Map();
+const _vivA=(a)=>a+(1-a)*a*0.6;   // paint laid thin on a pale ground reads as pastel however full the pigment: a thin layer covers a little more (0.3 → 0.43, 0.5 → 0.65), a full one stays full
 const _vivCss=(st)=>{ if(typeof st!=='string') return st; let o=_VIV_C.get(st); if(o!==undefined) return o; o=st;
   let m=/^rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)(?:[\s,\/]+([\d.]+))?\s*\)$/.exec(st), c=null; if(m) c=[+m[1],+m[2],+m[3],m[4]===undefined?1:+m[4]]; else { m=/^#([0-9a-f]{6})$/i.exec(st); if(m){ const v=parseInt(m[1],16); c=[v>>16,(v>>8)&255,v&255,1]; } }
   if(c){ const r=c[0]/255, g=c[1]/255, b=c[2]/255, mx=Math.max(r,g,b), mn=Math.min(r,g,b), d=mx-mn; let l=(mx+mn)/2;
     if(d>0.06){ let sa=d/(1-Math.abs(2*l-1)+1e-6); const h= mx===r ? ((g-b)/d+6)%6 : mx===g ? (b-r)/d+2 : (r-g)/d+4, k=Math.min(1,(d-0.06)/0.14);
       sa=Math.min(1, sa+k*(sa*0.3+0.2)); if(l>0.6) l=l-k*(l-0.6)*0.65; const C=(1-Math.abs(2*l-1))*sa, x=C*(1-Math.abs(h%2-1)), q= h<1 ? [C,x,0] : h<2 ? [x,C,0] : h<3 ? [0,C,x] : h<4 ? [0,x,C] : h<5 ? [x,0,C] : [C,0,x], m0=l-C/2;
-      const R=Math.round((q[0]+m0)*255), G=Math.round((q[1]+m0)*255), B=Math.round((q[2]+m0)*255); o= c[3]>=1 ? `rgb(${R},${G},${B})` : `rgba(${R},${G},${B},${c[3]})`; } }
+      const R=Math.round((q[0]+m0)*255), G=Math.round((q[1]+m0)*255), B=Math.round((q[2]+m0)*255); const A=c[3]>=1 ? 1 : _vivA(c[3]); o= A>=1 ? `rgb(${R},${G},${B})` : `rgba(${R},${G},${B},${A.toFixed(3)})`; } }
   if(_VIV_C.size>4000) _VIV_C.clear(); _VIV_C.set(st,o); return o; };
 const _VIV={n:0, on:false};
 const _vivInstall=()=>{ if(_VIV.on) return; _VIV.on=true;   // the two colour setters of every canvas (the painters also paint on side canvases): while a Synthesis paints, a colour passes through _vivCss; at any other time they are the browser's own
   for(const C of [typeof CanvasRenderingContext2D!=='undefined' && CanvasRenderingContext2D, typeof OffscreenCanvasRenderingContext2D!=='undefined' && OffscreenCanvasRenderingContext2D]){ if(!C) continue;
     for(const k of ['fillStyle','strokeStyle']){ const d=Object.getOwnPropertyDescriptor(C.prototype,k); if(!d || !d.set || !d.configurable) continue;
-      Object.defineProperty(C.prototype,k,{configurable:true, enumerable:d.enumerable, get:d.get, set(v){ d.set.call(this, _VIV.n>0 ? _vivCss(v) : v); }}); } } };
+      Object.defineProperty(C.prototype,k,{configurable:true, enumerable:d.enumerable, get:d.get, set(v){ d.set.call(this, _VIV.n>0 ? _vivCss(v) : v); }}); }
+    for(const k of ['fill','stroke','fillRect','strokeRect']){ const f=C.prototype[k]; if(typeof f!=='function') continue;   // the thin layer (see _vivA): only where paint is laid, never where a picture is placed or a mask is cut
+      C.prototype[k]=function(){ const a=this.globalAlpha; if(!(_VIV.n>0) || !(a<1) || !(a>0) || this.globalCompositeOperation!=='source-over') return f.apply(this,arguments); this.globalAlpha=_vivA(a); try{ return f.apply(this,arguments); } finally{ this.globalAlpha=a; } }; } } };
 function drawFusionOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex, keys, noGround){
   const F0 = fuseDNA(keys, phaseIndex); if(!F0 || F0.fs!=='E' || (F0.rv|0)<9 || globalThis.__PFVIV===0) return _drawFusionOverlay0(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phaseIndex, keys, noGround);
   try{ _vivInstall(); }catch(_){}
