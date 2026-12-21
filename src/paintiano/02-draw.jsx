@@ -25753,10 +25753,17 @@ function _fgFill(form, Fm, own){ const kinds=form ? Object.entries(form) : [['bl
       FF[kind]=f; }
     t+=f*(/^pc/.test(kind) ? 3.61 : 1)*wt; w+=wt; }
   return w ? t/w : 0.55; }
+const _FG_LEGK=new Set();   // the Genesis pairs that go to the copy of build 1215 (by the kept picture's key)
+function _leg1215(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,phaseIndex,keys,noGround){   // paints a fusion with the locked painters' file of build 1215 (02z-fusions-1215.jsx); the tone, the cap and the seed of the moment are handed over first
+  _LEG1215.sync({artistSeed:_artistSeed, variantCap:_variantCap, noBg:_noBg, curE:_curE, curOct:_curOct, songEnergy:_songEnergy, lastImageIsPhoto:_lastImageIsPhoto, mixOn:_mixOn, pastelOn:_pastelOn, softAmt:_softAmt, gcPureNow:_gcPureNow, imgForcedBands:_imgForcedBands, imgAccent:_imgAccent});
+  try{ _LEG1215.ensure(chords,_enCausal); }catch(e){}
+  _LEG1215.draw(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,phaseIndex,keys,noGround);
+  const b=_LEG1215.back(); _curE=b.curE; _curOct=b.curOct; }
 function _fgPaint(ctx,CW,CH,chords,lim,gc,ss,mode,F,ph,noGround){
   const tr=(ctx.getTransform ? ctx.getTransform() : null), sx=Math.min(3,Math.max(1,tr ? Math.hypot(tr.a,tr.b) : 1)), sy=Math.min(3,Math.max(1,tr ? Math.hypot(tr.c,tr.d) : 1));
   const key=[F.keys.join(','),ph,ss|0,CW,CH,mode,chords.length,sx.toFixed(3),sy.toFixed(3),noGround?1:0,F.rv|0,((F.rv|0)>=9 ? (F.phs||[]).join('.')+'/'+(_variantCap==null?'':_variantCap) : ''),'t'+_softAmt.toFixed(3)+'/'+_mixOn.toFixed(3)].join('|');   // the tone too: a pastel set on the Tone pad repaints a kept Genesis (16 Dec 2026)
   let K=_FG_KEEP.find(q=>q.key===key && q.chords===chords);
+  if(!K && _FG_LEGK.has(key)) return 'LEG';
   if(!K){
     const keys=F.keys, D=Math.min(CW,CH), bw=mode==='bw', A=_kd2Analyze(chords,gc,mode); if(!A.cn) return; A.hr=_hear(chords,A);   // what the piece is like: its steadiness decides whether a frieze stands in rows
     const v3=(F.rv|0)>=3, v7=(F.rv|0)>=7, v8=(F.rv|0)>=8, V9=((F.rv|0)>=9) ? _fg9Of(F) : null, gene=(i)=>_fg9Gene(_fgGene(keys[i],v3,v7,(F.rv|0)<4,v8), V9 && V9[i]), deal=_fgDeal(keys,ph,v3,V9 ? keys.map((_,i)=>gene(i)) : null, _g95Lead(F,V9)), hof=(n)=>_FG_HAND[(v8 && _FG_HAND[n+'8']) ? n+'8' : (v7 && _FG_HAND[n+'7']) ? n+'7' : n];   // rules 7: the tuned hands (see GENESIS · RULES 7)
@@ -25770,6 +25777,7 @@ function _fgPaint(ctx,CW,CH,chords,lim,gc,ss,mode,F,ph,noGround){
     /*F9CELL*/ if(false && form && form.cell && _g95Lead(F,V9)>0){   // off again (his word, 19 Dec 22:25: Francis's flat stones 'completely wrong'): his wet cell stays, soaked in
       form=Object.assign({},form,{v9cell:(form.v9cell||0)+form.cell}); delete form.cell; }
     const kz9=V9!==null && keys[deal.comp]==='kusama' && (((F.phs||[])[deal.comp]|0)%_capN(ARTIST_VARIANT_N.kusama||10))!==0, L=_fgLayout(comp,A,CW,CH,D,_fgRng((ss|0)^0x5f3759df),v3,v3 ? _fgFill(form, Object.assign({},F,{edge:0,alpha:1,layers:1,fs:'A',tr:null,_S:D}), v7) : 0, v7, (v8 && kz9) ? 9+((A.hr && A.hr.pace>=0.6) ? 1 : 0) : (v8 && _g95Lead(F,V9)>0) ? 9 : v8, _fg9PodOf(F,V9,keys,deal.comp,A), _g95Lead(F,V9)>0 ? (fr9 ? 2 : 1) : 0, (_g95Lead(F,V9)>0 && keys.length===2 && keys[0]!==keys[1]) ? keys[1] : (V9 && keys.length>1 && (keys.every(k=>k==='pollock') || (keys.length===2 && keys.includes('pollock') && keys.includes('hokusai')))) ? 'self' /* and Pollock with Hokusai (his word, 20 Dec 16:40): this one thing only — the even grey waves under the three rows become poured lines */ : null, ((((F.phs||[])[0]|0)%10)+10)%10), items=L.items.slice().sort((a,b)=>(a.t-b.t)||(a.k-b.k));
+    /*LEG1215*/ if(_g95Lead(F,V9)>0 && keys.length===2 && keys[0]!==keys[1] && !/^(hokusai|lichtenstein|matisse|picasso)$/.test(keys[deal.comp===0 ? 1 : 0])){ if(_FG_LEGK.size>400) _FG_LEGK.clear(); _FG_LEGK.add(key); return 'LEG'; }   // a pair with a partner the first phase did not build and the critic did not see (the builds have a law for Hokusai, Lichtenstein, Matisse and Picasso; with another partner the leading painter stood alone, the same picture whoever the partner was — found 21 Dec): it paints as in build 1215 (his word, 07:20)
     if(V9 && V9[deal.comp] && V9[deal.comp].l) _fg9Lay(L, V9[deal.comp].l, CW, CH, D);   // rules 9: the composition as the comp member's variant sets it
     const big=CW*sx*CH*sy>4.2e6;   // a poster: drawn straight, not kept
     K={key, chords, A, D, form, hand, hand2, PAL, L, items, v7, v8, Fm:Object.assign({},F,{edge:0,alpha:1,layers:1,fs:'A',tr:null,_S:D}), n:0, can:null, cx:null, big, deal:{form:keys[deal.form]||'-',hand:keys[deal.hand],comp:keys[deal.comp],col:keys[deal.col],x2:deal.x2>=0 ? keys[deal.x2] : null}};
@@ -29369,7 +29377,8 @@ function drawFusionOverlay(ctx, CW, CH, chords, lim, gc, sessionSeed, mode, phas
   const F = fuseDNA(keys, phaseIndex); if(!F || !chords || !chords.length) return;
   const _E = F.fs==='E';   // one painter (see FUSION STYLE · A / E)
   const ss = (sessionSeed|0) ^ ((phaseIndex|0)*7919);
-  if(F.fs==='G'){ _fgPaint(ctx,CW,CH,chords,lim,gc,ss,mode,F,phaseIndex|0,!!noGround); return; }   // Genesis: a new painter of the parents' best genes (see GENESIS)
+  /*LEG1215*/ if((F.rv|0)>=9 && Array.isArray(keys) && ((new Set(keys).size>=3 && F.fs==='G') || (_E && new Set(keys).size>=2 && keys[0]!=='pollock' && !(keys.length===2 && /^(hokusai|lichtenstein|matisse)$/.test(keys[1]))))){ _leg1215(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,phaseIndex,keys,noGround); return; }   // his word, 21 Dec 07:17–07:19: the Genesis and the Synthesis of three and four different painters paint as in build 1215 until they are built anew. 07:20: of the Synthesis of different painters only what the critic scored stays today's — a pair with Hokusai, Lichtenstein or Matisse as the partner — and Pollock leading (approved 20 Dec); every other pair goes back too
+  if(F.fs==='G'){ if(_fgPaint(ctx,CW,CH,chords,lim,gc,ss,mode,F,phaseIndex|0,!!noGround)==='LEG') _leg1215(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,phaseIndex,keys,noGround); return; }   // Genesis: a new painter of the parents' best genes (see GENESIS)
   if(!_E && (F.rv|0)>=6){ _fuCollage6(ctx,CW,CH,chords,lim,gc,ss,mode,F,!!noGround,sessionSeed); return; }   // rules 6: the Collage cut from their own paintings (see RULES 6)
   if(!_E && (F.rv|0)>=4){ _fuCollage4(ctx,CW,CH,chords,lim,gc,ss,mode,F,!!noGround); return; }   // rules 4: the Collage composed (see RULES 4)
   if(_E && (F.rv|0)>=5){ _fuSynth5(ctx,CW,CH,chords,lim,gc,ss,mode,F,!!noGround); return; }   // rules 5: the Synthesis is the first hand again (see RULES 5)

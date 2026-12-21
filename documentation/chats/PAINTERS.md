@@ -556,3 +556,23 @@ Changed only where a gene was weak (audit of 55 pairs):
 - **Collage, RafFel with himself** (20 Dec 2026 21:00, the owner's yes to the finer version; review 2: "the paper reads weakly, mark the fragment's edge, keep the dark pauses"): the cut edge of his paper catches the light, a thin dim pale rim just inside each sheet (`p.rim` in `_fu6Patch`). Thin on purpose: a strong rim reads as a drawn outline.
 - **Collage, Haring and Thomas with themselves** (20 Dec 2026 21:21, the owner's "1"; review 3, 8.95): Haring opens as Francis does (`_kol6Fw`: six sheets, the heap spread, room between his figures). Thomas cuts two scales of her mosaic (`p.zoom` read in `_fu6Cut`): the largest sheet shows her dabs close (a small window laid large), the second shows them from far (a wide window laid small). Pollock's pour leaving the sheet (`__KOL='p3'`) made no visible difference and stays in the workshop.
 - **Collage, Klee or Matisse as the ground** (20 Dec 2026 21:46, the owner's "1"; review 4: authors with themselves 9.01, pairs 8.91): a guest's sheets no longer cover his signs. `_kol6Sg` slides the heap to where less is drawn in the ground, then each sheet gives way a little. Tried on every ground (`__KOL='sg'`): no gain or worse elsewhere (Bauhaus: the heap ran into a corner), so it is on for these two only.
+
+## The mixed state: fusions of build 1215 beside today's (21 Dec 2026, his word 07:17–07:20)
+
+Build 1210 showed that the first phase of Genesis and of Synthesis was built and judged for a painter with himself and for
+pairs with a few partners only; with another partner and with three and four painters the pictures were broken (the leading
+painter alone, hosts gone). Until those are built anew — step by step: the remaining pairs, then trios, then quartets — the
+app paints them as build 1215 did (commit 915d0b21, 19 Dec 09:44):
+
+- **Today's code:** every solo painter, a painter with himself (Collage, Synthesis, Genesis), every Collage, the Genesis of a
+  pair whose partner is Hokusai, Lichtenstein, Matisse or Picasso, the Synthesis of a pair whose partner (second key) is
+  Hokusai, Lichtenstein or Matisse, a Synthesis led by Pollock, and everything under rules 7 and 8.
+- **Build 1215's code:** the Genesis and the Synthesis of three and four different painters, and every other pair of
+  different painters in Genesis (when the rules-9 leading is on) and in Synthesis.
+
+How: `src/paintiano/02z-fusions-1215.jsx` is the whole `02-draw.jsx` of 915d0b21 inside one closed scope (`_LEG1215`), never
+edited. `drawFusionOverlay` and `_fgPaint` in today's `02-draw.jsx` decide (marks `/*LEG1215*/`) and call `_leg1215`, which
+hands the tone, the cap and the seed over first. Checked pixel by pixel: 22 such fusions equal a build of 915d0b21, 20
+pictures that must stay equal dev d5464e4b. Cost: the app's script is about a fifth larger. When a group is built anew, take
+its case out of the two `/*LEG1215*/` conditions; when none is left, delete the fragment, its line in `build-paintiano.js`
+and `_leg1215`.
