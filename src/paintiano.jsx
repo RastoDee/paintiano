@@ -25892,6 +25892,9 @@ function _onePlan(K,n){
   return S[i];
 }
 function _onePaint(k,ctx,CW,CH,chords,lim,gc,seed,mode,ph){
+  // FREE (21 Dec 2026, his report from main: "empty swipes, the Free variants are damaged"): the plan below picks among all his ways and inner fusions, and Free then
+  // cut every variant in it down to its three — two swipes became one picture, a fusion became a variant with itself. Free paints his three variants as it always did.
+  if(_variantCap!=null){ const was0=_oneIn; _oneIn=true; try{ globalThis.__ONE={k,attempt:Math.max(0,ph|0)%_variantCap,kind:'free',pick:''}; }catch(_){} try{ return _fuRealOverlay(k,ctx,CW,CH,chords,lim,gc,seed,mode,Math.max(0,ph|0)); } finally { _oneIn=was0; } }
   const K=_oneRead(k,chords,gc,mode); let n=Math.max(0,ph|0); if(_variantCap!=null) n%=_variantCap;   // Free: the first swipes only
   const D=_onePlan(K,n), sd=(n<_ONE_ROUND && !D.again) ? seed : ((seed^Math.imul(n,2654435761))>>>0);
   try{ globalThis.__ONE={k,attempt:n,kind:D.kind,pick:D.n}; }catch(_){}
