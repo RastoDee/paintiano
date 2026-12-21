@@ -1,6 +1,6 @@
 New in 1.6
 • Painters: each has 10 new pictures.
-• Fusions: Synthesis and Genesis paint better.
+• Fusions: Synthesis and Genesis paint better, a painter with himself paints anew.
 • Home: today's pieces and paintings, saved ones, Together and the menu.
 • Studio: controls as bubbles on the painting.
 • Vibe: painters, palettes and instruments on one card.

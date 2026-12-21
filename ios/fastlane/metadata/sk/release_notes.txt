@@ -1,6 +1,6 @@
 Novinky vo verzii 1.6
 • Maliari: každý má 10 nových obrazov.
-• Fúzie: Syntéza a Genéza maľujú lepšie.
+• Fúzie: Syntéza a Genéza maľujú lepšie, maliar so sebou namaľuje nový obraz.
 • Domov: dnešné skladby a obrazy, tvoje uložené, Spolu a menu.
 • Štúdio: ovládanie ako bubliny priamo na maľbe.
 • Vibe: maliari, palety a nástroje na jednej karte.

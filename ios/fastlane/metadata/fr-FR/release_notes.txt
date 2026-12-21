@@ -1,6 +1,6 @@
 Nouveautés de la 1.6
 • Peintres : chacun a 10 nouveaux tableaux.
-• Fusions : Synthèse et Genèse peignent mieux.
+• Fusions : Synthèse et Genèse peignent mieux, un peintre avec lui-même peint du neuf.
 • Accueil : morceaux et tableaux du jour, tes œuvres, Ensemble et le menu.
 • Studio : commandes en bulles.
 • Vibe : peintres, palettes et instruments sur une carte.
