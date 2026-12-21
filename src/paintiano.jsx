@@ -28404,6 +28404,15 @@ function _leg1215(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,phaseIndex,keys,noGro
   try{ _LEG1215.ensure(chords,_enCausal); }catch(e){}
   _LEG1215.draw(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,phaseIndex,keys,noGround);
   const b=_LEG1215.back(); _curE=b.curE; _curOct=b.curOct; }
+const _UG_END=0.9, _UG_STEP=1/20, _UG_PAINT={fill:1,stroke:1,fillRect:1,strokeRect:1,drawImage:1,fillText:1,strokeText:1,clearRect:1};
+function _ugRec(CW,CH,sx,sy,paint){   // takes the drawing of a build down as a list of steps (every call and every setting, in order); a mark after each stroke that puts paint on the sheet
+  const c=(typeof document!=='undefined') ? document.createElement('canvas') : new OffscreenCanvas(1,1); c.width=1; c.height=1; const t=c.getContext('2d'); t.setTransform(sx,0,0,sy,0,0);
+  const ops=[], marks=[], fake={width:Math.ceil(CW*sx), height:Math.ceil(CH*sy)}, fns={};
+  const P=new Proxy(t,{ get(o,k){ if(k==='canvas') return fake; if(k==='__vector') return undefined; const v=o[k]; if(typeof v!=='function') return v;
+      return fns[k] || (fns[k]=function(...a){ ops.push([k,a]); if(_UG_PAINT[k]) marks.push(ops.length); return o[k](...a); }); },
+    set(o,k,v){ ops.push([k,null,v]); o[k]=v; return true; } });
+  paint(P); c.width=1; if(marks.length<2) return null; return {ops,marks}; }
+function _ugPlay(g,U,a,b){ const ops=U.ops; for(let i=a;i<b;i++){ const o=ops[i]; if(o[1]) g[o[0]](...o[1]); else g[o[0]]=o[2]; } }
 function _fgPaint(ctx,CW,CH,chords,lim,gc,ss,mode,F,ph,noGround){
   const tr=(ctx.getTransform ? ctx.getTransform() : null), sx=Math.min(3,Math.max(1,tr ? Math.hypot(tr.a,tr.b) : 1)), sy=Math.min(3,Math.max(1,tr ? Math.hypot(tr.c,tr.d) : 1));
   const key=[F.keys.join(','),ph,ss|0,CW,CH,mode,chords.length,sx.toFixed(3),sy.toFixed(3),noGround?1:0,F.rv|0,((F.rv|0)>=9 ? (F.phs||[]).join('.')+'/'+(_variantCap==null?'':_variantCap) : ''),'t'+_softAmt.toFixed(3)+'/'+_mixOn.toFixed(3)].join('|');   // the tone too: a pastel set on the Tone pad repaints a kept Genesis (16 Dec 2026)
@@ -28437,8 +28446,15 @@ function _fgPaint(ctx,CW,CH,chords,lim,gc,ss,mode,F,ph,noGround){
   const cn=K.A.cn, reveal=Math.max(1,Math.min(cn,lim|0))/cn; let want=0; while(want<K.items.length && K.items[want].t<=reveal+1e-9) want++;
   const start=(g)=>{ if(!noGround){ g.fillStyle=_fgCss(K.PAL.ground); g.fillRect(0,0,CW,CH); } g.save(); for(const u of K.L.under) u(g,K.PAL); g.restore(); };
   if(K.big || ctx.__vector){ start(ctx); for(let i=0;i<want;i++) _fgItem(ctx,K,K.items[i],ss,sx); _setCurE(0.5); return; }   // a poster — or the vector export, which has no sheet to lay (it used to stop here: drawImage is not the vector canvas's)
+  /*UGROW*/ if((F.rv|0)>=9 && K.L.under.length && K.ug===undefined){ try{ K.ug=_ugRec(CW,CH,sx,sy,(g)=>{ g.save(); for(const u of K.L.under) u(g,K.PAL); g.restore(); }); }catch(_){ K.ug=null; } }   // the build under the forms grows with the playing too (his word, 21 Dec 08:03: a Genesis stood finished at the first note and the music only added dots): its drawing is taken down once, stroke by stroke, and laid as far as the piece has come; the finished picture is the same
+  if(K.ug){ const mk=(c)=>{ if(!c) c=(typeof document!=='undefined') ? document.createElement('canvas') : new OffscreenCanvas(1,1); c.width=Math.ceil(CW*sx); c.height=Math.ceil(CH*sy); return c; }, M=K.ug.marks.length, q=Math.min(1,reveal/_UG_END), uw=q>=1 ? M : Math.min(M-1,Math.floor(q*M)+1);
+    if(!K.can || want<K.n || uw<K.un){ K.can=mk(K.can); K.cx=K.can.getContext('2d'); K.ucan=mk(K.ucan); K.ux=K.ucan.getContext('2d'); K.ux.setTransform(sx,0,0,sy,0,0); if(!noGround){ K.ux.fillStyle=_fgCss(K.PAL.ground); K.ux.fillRect(0,0,CW,CH); } K.un=0; K.uo=0; K.uq=-1; K.n=0; }
+    if(K.uq<0 || (uw>K.un && (K.n===0 || uw===M || q-K.uq>=_UG_STEP))){ _ugPlay(K.ux,K.ug,K.uo,uw ? K.ug.marks[uw-1] : 0); K.uo=uw ? K.ug.marks[uw-1] : 0; if(uw===M){ _ugPlay(K.ux,K.ug,K.uo,K.ug.ops.length); K.uo=K.ug.ops.length; } K.un=uw; K.uq=q;
+      K.cx.setTransform(1,0,0,1,0,0); K.cx.globalCompositeOperation='copy'; K.cx.drawImage(K.ucan,0,0); K.cx.globalCompositeOperation='source-over'; K.cx.setTransform(sx,0,0,sy,0,0); for(let i=0;i<K.n;i++) _fgItem(K.cx,K,K.items[i],ss,sx); }
+    for(let i=K.n;i<want;i++) _fgItem(K.cx,K,K.items[i],ss,sx); K.n=want; }
+  else {
   if(!K.can || want<K.n){ if(!K.can){ K.can=(typeof document!=='undefined') ? document.createElement('canvas') : new OffscreenCanvas(1,1); } K.can.width=Math.ceil(CW*sx); K.can.height=Math.ceil(CH*sy); K.cx=K.can.getContext('2d'); K.cx.setTransform(sx,0,0,sy,0,0); start(K.cx); K.n=0; }
-  for(let i=K.n;i<want;i++) _fgItem(K.cx,K,K.items[i],ss,sx); K.n=want;
+  for(let i=K.n;i<want;i++) _fgItem(K.cx,K,K.items[i],ss,sx); K.n=want; }
   ctx.drawImage(K.can,0,0,CW,CH); _setCurE(0.5);
 }
 function _fgItem(ctx,K,it,ss,k){

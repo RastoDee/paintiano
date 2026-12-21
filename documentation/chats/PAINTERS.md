@@ -578,3 +578,17 @@ its case out of the two `/*LEG1215*/` conditions; when none is left, delete the 
 and `_leg1215`.
 
 - 21 Dec 2026 (his report from main, Free: "empty swipes, the Free variants are damaged"): in Free (`_variantCap` set) `_onePaint` used the swipe plan of all ten ways and the inner fusions, and the painters then cut every variant down to Free's three — two swipes gave one picture, an inner fusion became a variant with itself. Now Free paints the painter's three variants 0, 1, 2 as before the one painter (straight through `_fuRealOverlay`); the endless swipe and the inner fusions are Pro. To see Free headlessly force `_variantCap=3` at the top of `_onePaint` in a throwaway build (the painting may run in a worker: a URL hook does not reach it).
+
+## The build under a Genesis grows with the playing (21 Dec 2026, his word 08:03)
+
+He saw on the phone that fusions did not paint with the music. Found: in a Genesis the build under the forms (`K.L.under` in
+`_fgPaint` — the leader's whole build in the first-phase pairs, the pod of a painter with himself) was laid at once in `start()`;
+the music only added the forms. Not from the mixed state: so since the first phase (build 1210 too). The fusions of the locked
+copy of build 1215, the Syntheses, the Collages and the solo pictures grew as they should.
+
+Now (`/*UGROW*/`, rules 9 only): the build's drawing is taken down once (`_ugRec`, a recording Proxy over a 1 px context: every
+call and setting in order, a mark after each stroke that puts paint down) and replayed as far as the piece has come (`_ugPlay`)
+on its own sheet `K.ucan`; the forms are laid over a copy of it. The build is whole at 9/10 of the piece (`_UG_END`); once forms
+lie on it, it moves on in at most twenty steps (`_UG_STEP`), because each step lays the forms again. The finished picture is
+the same to the pixel (78 + 14 renders against dev, 240 paintings). A poster and the vector export paint as before.
+Not checked on a phone: how smooth it is during playback.
