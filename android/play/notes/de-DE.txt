@@ -1,9 +1,3 @@
-Neu in 1.6
-• Maler: jeder hat 10 neue Bilder.
-• Fusionen: Synthese und Genese malen besser, ein Maler mit sich selbst malt ein neues Bild.
-• Start: heutige Stücke und Bilder, Gespeichertes, Zusammen, Menü.
-• Studio: Bedienung als Blasen auf dem Bild.
-• Vibe: Maler, Paletten und Instrumente auf einer Karte.
-• Einstellungen: wähle deine Instrumente, wie die Paletten.
-• Wischen: links nur die Form, oben die Farben.
-• Sir GawAIn: ein KI-Komponist.
+Neu in 1.6.1
+• Synthese: Maler malen zusammen ein Bild, angeführt von einem der 24.
+• Genese: aus 2 bis 4 Malern entsteht ein neuer, der von jedem etwas erbt.

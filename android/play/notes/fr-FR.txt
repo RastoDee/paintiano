@@ -1,9 +1,3 @@
-Nouveautés de la 1.6
-• Peintres : chacun a 10 nouveaux tableaux.
-• Fusions : Synthèse et Genèse peignent mieux, un peintre avec lui-même peint du neuf.
-• Accueil : morceaux et tableaux du jour, tes œuvres, Ensemble et le menu.
-• Studio : commandes en bulles.
-• Vibe : peintres, palettes et instruments sur une carte.
-• Réglages : choisis tes instruments, comme les palettes.
-• Glisser : gauche la forme, haut les couleurs.
-• Sir GawAIn : un compositeur IA.
+Nouveautés de la 1.6.1
+• Synthèse : les peintres peignent un seul tableau ensemble, menés par l’un des 24.
+• Genèse : de 2 à 4 peintres naît un nouveau, qui hérite de chacun.

@@ -1,9 +1,3 @@
-New in 1.6
-• Painters: each has 10 new pictures.
-• Fusions: Synthesis and Genesis paint better, a painter with himself paints anew.
-• Home: today's pieces and paintings, saved ones, Together and the menu.
-• Studio: controls as bubbles on the painting.
-• Vibe: painters, palettes and instruments on one card.
-• Settings: choose your instruments, like the palettes.
-• Swipes: left changes only the shape, up the colours.
-• Sir GawAIn: an AI composer.
+New in 1.6.1
+• Synthesis: painters paint one picture together, led by any of the 24.
+• Genesis: 2 to 4 painters give birth to a new one who inherits something from each.
