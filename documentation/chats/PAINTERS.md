@@ -646,3 +646,13 @@ Not checked on a phone: how smooth it is during playback.
   higher in all 96. None reached 9 (best 8.6). Weakest leaders: Rothko 7.85, Klimt 7.90, Mitchell 7.95. The critic's next step: the
   guest should change the form itself (edge, rhythm, structure), not only fill it.
 - The owner, 22 Dec: copies of real works inside fusions are fine (Klimt's tree, Hokusai's wave, Delaunay's tower stay).
+
+## Genesis of two to four different painters: one new painter who inherits genes (22 Dec 2026)
+
+His word (22 Dec, main chat): the Genesis of different painters must reach at least the quality of the new Synthesis; on the card he chose "1 Na dev" after the blind review. The stop of 21 Dec ("Genesis in the new year") is lifted by that.
+
+- **What it is.** Nobody keeps a part of the picture, that is the Synthesis. The new painter inherits one gene from each parent: the first gives the build (his first-phase Genesis build for his variant and the piece; when he has none, his composition of the Synthesis), the second gives the hand that paints the whole picture (forms and space), the third gives the colour (his palette recolours everything), the fourth gives the line (the melody). With two painters the hand is the partner's and the colour stays with the pair.
+- **Code** (`02-draw.jsx`): `/*GN8*/` in `drawFusionOverlay` (before `/*LEG1215*/`) and in `_fgPaint`, `_gn8()` before `_fgPaint`, and inside `_S8`: `genScene` (plays the leader's recorded build through the recorder) and the `gen` branch of `paintAll`. Growth with the playing, Tone and black-and-white come from `_S8.draw`.
+- **What stays as it was:** pairs with Hokusai, Lichtenstein, Matisse, Picasso as the partner (first phase, scored 8.9+), every pair with Pollock as the partner (his exception; Hokusai × Pollock and Picasso × Pollock are locked), a painter with himself, Collage, Synthesis, rules 7 and 8. The locked copy of build 1215 now serves the Genesis only where `_gn8` returns false.
+- **Blind review of 48** (project files `maliari-genofond/gn8/recenzia-1/`): new 8.29, before 7.66, new higher in 43 of 48, "one new painter" 41 against 8. No picture at 8.9. Weakest leaders: Haring 7.65, Rothko and Francis 7.95; trios 8.11 (the third painter's colour reads generic). The critic asks for genes as a transformation of the shape, not a layer, and for a dramaturgy from the music.
+- Checked headlessly: 78 older renders unchanged, smoke, 240 paintings, growth, Tone, black-and-white. Not checked: phone, poster and vector export of a Genesis.
