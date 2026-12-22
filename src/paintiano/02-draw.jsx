@@ -30729,7 +30729,7 @@ const _S8=(()=>{
   };
   // N8[k] — the compositions of the painters who had none scored: a few large forms in a space, in the way his own ten variants build a picture.
   // KD8 says which construction each of the ten variants stands on. g.mode: 'own' = painted by the first painter's own hand, 'raw' = flat, no mode = a guest's form.
-  const KD8={ matisse:'salblwswdb', picasso:'tlpfmcmgfc', miro:'sbdlspbdlr', mondrian:'gbgfbbolgf', bauhaus:'tsbparsdcb', gold:'pptrstclcs', rothko:'kbaabcpcab', bulge:'sutsscztsc', wave:'rrvzrrtqdq', raffel:'nhwwwtcths',
+  const KD8={ matisse:'salblwswdb', picasso:'tlgftclgfc', miro:'sbdlspbdlr', mondrian:'gbgfbbolgf', bauhaus:'tsbparsdcb', gold:'pptrstclcs', rothko:'kbaabcpcab', bulge:'sutsscztsc', wave:'rrvzrrtqdq', raffel:'nhwwwtcths',
     delaunay:'drowrcdtcd', thomas:'vrhsvrhbhb', mitchell:'mgbdmbgfdo', monet:'llsshpbhsb', hokusai:'wwfffamvob', klee:'xwycfsnxtq', pop:'fntgffnfln', pollock:'lflfpfflfl', bloom:'mcsemhxrsd' };
   const Q8=(g,W,H,s,p,G,k,v)=>{ const S=Math.min(W,H), B=PAL[k], A=(t)=>_s9cl((p-t)*3.2), dk=lum(G)<110, ink=dk ? PAP : INK, sd=s.tc<0.5 ? 1 : -1;
     const C=(i)=>{ let c=mix(s.col(i),B[(i+v)%B.length],0.74); if(Math.hypot(c[0]-G[0],c[1]-G[1],c[2]-G[2])<75) c=mix(c,dk ? PAP : INK,0.38); return c; };
