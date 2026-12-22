@@ -666,3 +666,11 @@ His word on the card after the fourth blind review: "1 Áno, na dev".
 - **Not for every leader:** builds of pigment, growth or a delicate order keep their own proportions: af Klint, Klee, Francis, Mitchell, Miró, RafFel, Rothko, Pollock. The reviews of rounds 2 and 3 showed a loss there.
 - **Edge** (`/*GN9 edge*/`, `D.ek`): one field over the sheet redraws every edge the way the second painter draws: loose (Mitchell, Pollock, Francis, Monet, Miró, Matisse, Picasso, Rothko) or as a wave (Hokusai, Riley, af Klint, Klimt, RafFel). Steps and scallops were tried and removed (they broke arcs and dots). Leaders Kusama, Riley, Haring, Matisse, Klee, Vasarely keep their edges. The edge works only together with the measure.
 - **Reviews** (project files `maliari-genofond/gn9/recenzia-2..4/`): measure everywhere 8.28 against 8.25, with edges everywhere 8.29 against 8.25, selective (this state) 8.38 against 8.24 on the 33 fusions that differ (24 better, 7 worse, under 8: 3 against 7). No picture at 8.9; the critic: not a leap, invention stagnates. Deforming a finished build will not reach 9; that needs new builds.
+
+## No lozenges, no capsules, nothing artificial (22 Dec 2026, his word 19:03)
+
+He saw a Genesis Thomas × Rothko on the phone: "Musia to byť také lentilky?", then "Prezri všetky veci, kde sú lentilky, alebo tobolky, alebo proste umelé veci. To je škaredé." A flat, saturated oval with a clean edge is never a brush mark here.
+
+- **Found:** in the Genesis builds of Thomas (`dab` inside `ath()` in `02-draw.jsx`) every dab was a rounded quadrilateral, a pill. His own pictures use angular pats of a flat brush.
+- **Fixed** (`/*NOPILL*/`): the dab is a patch with corners, a broken end and two bristle lines, also with Lichtenstein as the partner. It changes every Genesis Thomas leads, the first-phase pairs included.
+- **Audit:** Genesis of all 24 leaders (three variants each) and all 23 hands: no other capsules. Kusama's dots stay, they are hers. Synthesis, Collage and the solo pictures were not audited for this yet.
