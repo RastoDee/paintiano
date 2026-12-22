@@ -631,3 +631,18 @@ Not checked on a phone: how smooth it is during playback.
   past the wrapped context). Those pairs keep the locked 1215 copy (`/*LEG1215*/` skips a pair only when `_gxApp`). Pollock keeps his own.
   Three and four painters: unchanged. `__S9ALT='gx'` paints every leader through it, `'old'` none. Sheets: project files
   `maliari-synteza-34/princip/dvojice-*.jpg`.
+
+## Synthesis of two to four different painters on composed scenes, all 24 leading (22 Dec 2026)
+
+- `_S8` at the end of `02-draw.jsx`; `_drawFusionOverlay0` calls it first for every Synthesis of different painters (rules 9). It
+  replaces the locked 1215 copy and `_GX_ON` there. Unchanged: a painter with himself, Collage, Genesis, and Pollock leading a pair
+  with Matisse, Hokusai or Lichtenstein (approved 20 Dec).
+- **System:** the first painter gives the composition (his variant + the song: `N8` / `KD8`, or his scored scene). The first guest paints
+  the FORMS (`HAND`, q=0), the second the SPACE around them (q=1), the third one melody line through the picture (`VOICE`). A guest's
+  variant sets his scale and the order of his colours.
+- **Growth:** `take` takes the finished picture down as steps and `draw` lays as many as the piece has come to; complete at 92 % of it.
+  A still, a poster and the vector export paint straight. Black and white and the soft tone go through `tint`.
+- **Blind reviews** (sides shuffled): 48 fusions 8.17 against 7.17, then 48 with all 24 leading 8.22 against 7.36; the new one marked
+  higher in all 96. None reached 9 (best 8.6). Weakest leaders: Rothko 7.85, Klimt 7.90, Mitchell 7.95. The critic's next step: the
+  guest should change the form itself (edge, rhythm, structure), not only fill it.
+- The owner, 22 Dec: copies of real works inside fusions are fine (Klimt's tree, Hokusai's wave, Delaunay's tower stay).
