@@ -12,6 +12,7 @@ subs = j.get('data', []) if s == 200 else []
 for d in subs: print(d['id'][:8], d['attributes'].get('state'), d['attributes'].get('submittedDate'))
 live = [d for d in subs if d['attributes'].get('state') in ('WAITING_FOR_REVIEW', 'IN_REVIEW')]
 if len(live) != 1: print('expected one submission in review, found', len(live), '- nothing was changed'); sys.exit(2)
+if os.environ.get('PF_ONLY_WAITING') and live[0]['attributes'].get('state') != 'WAITING_FOR_REVIEW': print('ALREADY', live[0]['attributes'].get('state'), '- Apple has started, nothing was changed'); sys.exit(3)
 sid = live[0]['id']
 step('cancel')
 s, r = call('PATCH', '/v1/reviewSubmissions/' + sid, {'data': {'type': 'reviewSubmissions', 'id': sid, 'attributes': {'canceled': True}}})
