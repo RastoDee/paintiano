@@ -674,3 +674,7 @@ He saw a Genesis Thomas × Rothko on the phone: "Musia to byť také lentilky?",
 - **Found:** in the Genesis builds of Thomas (`dab` inside `ath()` in `02-draw.jsx`) every dab was a rounded quadrilateral, a pill. His own pictures use angular pats of a flat brush.
 - **Fixed** (`/*NOPILL*/`): the dab is a patch with corners, a broken end and two bristle lines, also with Lichtenstein as the partner. It changes every Genesis Thomas leads, the first-phase pairs included.
 - **Audit:** Genesis of all 24 leaders (three variants each) and all 23 hands: no other capsules. Kusama's dots stay, they are hers. Synthesis, Collage and the solo pictures were not audited for this yet.
+- **Audit, same evening** (240 solo pictures, 72 Syntheses, 36 Collages, by eye on reduced renders): Collages clean. Fixed on his "Y":
+  Matisse as the last of four painters drew the melody as a fat flat band ("hrubé črevo") — now one brush line that swells and thins (`/*MLINE*/` in `VOICE.matisse`, Genesis and Synthesis);
+  Klimt's lake in a Synthesis had flat yellow ovals — now mosaic tesserae and irregular islands; Monet's poplars in a Synthesis were lens shapes ("surfboards") under a flat guest — now a ragged crown.
+- **Stays, his word:** Matisse's arched windows with vases in a Synthesis ("To sú okná Matissove. Nemeň to."). Thomas's solo variant 10 (soft oval dabs) was not changed.
