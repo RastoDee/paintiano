@@ -646,6 +646,7 @@ Not checked on a phone: how smooth it is during playback.
   higher in all 96. None reached 9 (best 8.6). Weakest leaders: Rothko 7.85, Klimt 7.90, Mitchell 7.95. The critic's next step: the
   guest should change the form itself (edge, rhythm, structure), not only fill it.
 - The owner, 22 Dec: copies of real works inside fusions are fine (Klimt's tree, Hokusai's wave, Delaunay's tower stay).
+- 22 Dec 2026, the owner on Picasso's big head of two profiles (with and without the hat): "I do not want this in there". Picasso's variants 2, 4 and 6 (`KD8.picasso`) now stand on his guitar, still life and one closed line; the head's construction (`p`, `m`) stays in the code but no variant asks for it. Do not bring it back.
 
 ## Genesis of two to four different painters: one new painter who inherits genes (22 Dec 2026)
 
