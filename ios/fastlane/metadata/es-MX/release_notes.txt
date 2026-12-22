@@ -1,9 +1,3 @@
-Novedades de la 1.6
-• Pintores: cada uno tiene 10 cuadros nuevos.
-• Fusiones: Síntesis y Génesis pintan mejor, un pintor consigo mismo pinta de nuevo.
-• Inicio: piezas y cuadros de hoy, lo guardado, Juntos y el menú.
-• Estudio: controles en burbujas sobre la pintura.
-• Vibe: pintores, paletas e instrumentos en una tarjeta.
-• Ajustes: elige tus instrumentos, como las paletas.
-• Deslizar: izquierda la forma, arriba los colores.
-• Sir GawAIn: un compositor IA.
+Novedades de la 1.6.1
+• Síntesis: los pintores pintan juntos un solo cuadro, guiados por cualquiera de los 24.
+• Génesis: de 2 a 4 pintores nace uno nuevo que hereda algo de cada uno.

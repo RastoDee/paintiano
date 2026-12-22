@@ -1,9 +1,3 @@
-Novidades da 1.6
-• Pintores: cada um tem 10 quadros novos.
-• Fusões: Síntese e Gênese pintam melhor, um pintor consigo mesmo pinta um quadro novo.
-• Início: peças e quadros de hoje, o que guardaste, Juntos e o menu.
-• Estúdio: controlos como bolhas sobre a pintura.
-• Vibe: pintores, paletas e instrumentos num cartão.
-• Definições: escolhe os teus instrumentos, como as paletas.
-• Deslizar: esquerda a forma, cima as cores.
-• Sir GawAIn: um compositor IA.
+Novidades da 1.6.1
+• Síntese: os pintores pintam juntos um só quadro, guiados por qualquer um dos 24.
+• Gênese: de 2 a 4 pintores nasce um novo, que herda algo de cada um.
