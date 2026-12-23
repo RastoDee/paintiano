@@ -722,6 +722,9 @@ He saw a Genesis Thomas × Rothko on the phone: "Musia to byť také lentilky?",
   against 8.43, but no measurable rule finds it (8.48, the same as chance), and no single picture passed 8.7.
 - Matisse 7 and 8 (three windows with vases): painted blossoms instead of balls on stems, the owner's pick on 23 Dec. New foam for Hokusai's wave
   was shown at the same time and turned down: **the round foam stays**. Miró's ladder stays too.
+- Care when merging `_S8`: on 23 Dec a Genesis push put back an older copy of the line that paints a form, and the Synthesis lost its flat light, the
+  third guest's forms and the first form's passage, with every check still green (they look only at the Genesis and the solo painters). Restored the
+  same day. After a merge render a few Syntheses and compare them with pictures from before.
 - Known small faults: af Klint 1 and Bauhaus 6 stand on empty paper, Francis on a chessboard, three lone discs in one Klimt; Kandinsky 8 (circle
   with rays) and Kusama's sun of dots keep the same composition for every guest.
 - 23 Dec, later: the new builds were tried on every variant of their 14 painters (140 pairs old / new, project files
