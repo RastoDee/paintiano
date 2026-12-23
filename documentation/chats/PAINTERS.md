@@ -678,3 +678,22 @@ He saw a Genesis Thomas × Rothko on the phone: "Musia to byť také lentilky?",
   Matisse as the last of four painters drew the melody as a fat flat band ("hrubé črevo") — now one brush line that swells and thins (`/*MLINE*/` in `VOICE.matisse`, Genesis and Synthesis);
   Klimt's lake in a Synthesis had flat yellow ovals — now mosaic tesserae and irregular islands; Monet's poplars in a Synthesis were lens shapes ("surfboards") under a flat guest — now a ragged crown.
 - **Stays, his word:** Matisse's arched windows with vases in a Synthesis ("To sú okná Matissove. Nemeň to."). Thomas's solo variant 10 (soft oval dabs) was not changed.
+
+## Genesis of different painters: the 9.5 loop with the inner critic (23 Dec)
+
+- His word (23 Dec, away): the Genesis thread optimises and sends rounds to the neutral inner critic thread until 9.5, without him, to dev at most.
+  Criteria, the 48 fixed settings and every round (pictures, marks, review, what changed): project files `maliari-genofond/oponentura/`.
+- Marks of the rounds on the same 48 settings: 8.01 (the app before), 8.00, 8.12, 8.18, 8.31, 8.34, 8.35. No picture above 9 yet.
+- What did NOT work: a focus made by fading the surroundings (reads as a spotlight or an unfinished picture); a darkened rim of the ground (reads as
+  a frame); a picture in the picture (Matisse's window, his table with a bowl); joint discs at Haring's shoulders and hips (read as anatomy).
+- What worked: a NEW leading build with ONE main form that cuts the edge of the sheet, an answer of another stuff (never a small copy of the main
+  form) and rest; the first guest's hand is the stuff the main form is made of, the third guest's hand the stuff of the answer, the second painter
+  paints the ground quietly; no line across the picture, nothing laid on top; light from one side. The first guest also sets scale, counts and where
+  the form cuts the edge, so one leader does not give one outline.
+- In the code (`_S8` in `02-draw.jsx`): `GB` (`/*GN12 builds*/`) holds the new builds, each only for the leader's variants named in `v`
+  (Vasarely 7, 4; Haring 4, not with Rothko as first guest; Klee 5; RafFel 6; Klimt 8; Rothko 1, 4; Francis 6, 8; Miró 6; af Klint 5, 6;
+  Delaunay 3, 8; Thomas 6; Riley 9; Monet 5; Picasso 2; Matisse off). All other variants paint as before. `/*GN11 focus*/`: a build with no main
+  form (a field of equal forms) gets the guest's hand only in a focus set by the song, the rest stays the leader's build in full colour.
+  Workshop switches: `globalThis.__GN11=0`, `globalThis.__GN12=0`.
+- Open: the new builds cover only the variants of the test set — widen to all variants before the critic's control set; the critic's ceiling for flat
+  filled shapes is 8.7–8.9, the next step is to paint the forms with the leader's own stroke from his solo code.
