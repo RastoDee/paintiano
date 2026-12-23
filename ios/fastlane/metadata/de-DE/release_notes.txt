@@ -1,3 +1,4 @@
-Neu in 1.6.1
+Neu in 1.6.2
+• Pro-Schlüssel schneller eingeben: „Ich habe einen Schlüssel“ steht jetzt oben auf der Pro-Seite.
 • Synthese: Maler malen zusammen ein Bild, angeführt von einem der 24.
 • Genese: aus 2 bis 4 Malern entsteht ein neuer, der von jedem etwas erbt.

@@ -1,3 +1,4 @@
-Novinky vo verzii 1.6.1
+Novinky vo verzii 1.6.2
+• Kľúč Pro zadáš rýchlo: „Mám kľúč“ je hore v ponuke Pro.
 • Syntéza: maliari spolu namaľujú jeden obraz, vedie ktorýkoľvek z 24.
 • Genéza: z 2 až 4 maliarov sa narodí nový, zdedí niečo od každého.

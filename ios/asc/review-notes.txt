@@ -25,6 +25,6 @@ AI features: a short text or a downscaled photo is sent to our server to compose
 
 Microphone: used only when the user chooses to play or hum a melody; the audio is turned into notes on the device.
 
-New in 1.6.1: new fusions (Synthesis, Genesis) of 2 to 4 painters. Since 1.6: while a piece plays in the Studio, its controls appear as bubbles on arcs right on the painting (tap the painting); the panel below has Music, Image, Vibe and More. Menu "Paintiano" at the top > "What Paintiano can do" plays a short silent video of the features.
+New in 1.6.2: the "I have a key" link sits at the top of the Pro page. 1.6.1: new fusions (Synthesis, Genesis) of 2 to 4 painters. Since 1.6: while a piece plays in the Studio, its controls appear as bubbles on arcs right on the painting (tap the painting); the panel below has Music, Image, Vibe and More. Menu "Paintiano" at the top > "What Paintiano can do" plays a short silent video of the features.
 
 Sound (since 1.5.3): six instruments, in the Studio panel > Vibe, and as the Sound bubble on the painting. Piano, Rhodes and Analog are free. Organ B3, Organ and Vibraphone, and fine-tuning the sound (hold an instrument: a surface opens, drag a finger; hold the finger still for echo), are part of Paintiano Pro. Tone of the whole app: Settings. The Rhodes sound uses recordings by Jeff Learman (CC BY 4.0); the pipe organ and the vibraphone come from the Versilian Community Sample Library (CC0). Credited in the Terms.
