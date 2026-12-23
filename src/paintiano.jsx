@@ -2977,6 +2977,33 @@ function _mixIdx(chords,idx,gc,isBW,mode){ const n=idx.length; if(!n) return [12
   if(!dw) return m; const dom=m.map((v,k)=>0.85*d[k]/dw+0.15*v); if(cr(dom)<=have) return m;
   const at=(t)=>m.map((v,k)=>v+(dom[k]-v)*t); let lo=0,hi=1; if(cr(dom)>want) for(let it=0;it<12;it++){ const t=(lo+hi)/2; if(cr(at(t))<want) lo=t; else hi=t; }
   return at(hi); }
+// TRIAL (branch only, never dev): three painterly looks of the Mosaic's tile. 1 hand-painted squares, 2 small stones, 3 glass with lead.
+function _mzArt(ctx,x,y,w,h,R,G,B,a,look){
+  let sd=((Math.round(x)*73856093)^(Math.round(y)*19349663)^(Math.round(w)*83492791))>>>0; const rnd=()=>{ sd=(sd*1664525+1013904223)>>>0; return sd/4294967296; };
+  const mix=(k)=> k>=0 ? [R+(255-R)*k, G+(255-G)*k, B+(255-B)*k] : [R*(1+k), G*(1+k), B*(1+k)];
+  const col=(k,al)=>{ const c=mix(k); return _rgbaStr(Math.round(c[0]),Math.round(c[1]),Math.round(c[2]),al); };
+  const U=Math.max(1, Math.min(w,h));
+  ctx.save(); ctx.beginPath(); ctx.rect(x,y,w,h); ctx.clip();
+  if(look===1){   // hand-painted: the colour laid in uneven coats, thinner at the edges where the dark ground shows, a soft dark joint
+    ctx.fillStyle=col(-0.55,a); ctx.fillRect(x,y,w,h);
+    const pad=Math.min(2.2, U*0.08), n=Math.max(6, Math.round(w*h/70));
+    ctx.fillStyle=col(-0.06,a*0.92); ctx.fillRect(x+pad+rnd()*0.8,y+pad+rnd()*0.8,w-pad*2-rnd()*0.8,h-pad*2-rnd()*0.8);
+    for(let i=0;i<n;i++){ const k=(rnd()-0.5)*0.34, rw=U*(0.25+rnd()*0.7), rh=Math.max(1.2, U*(0.06+rnd()*0.16)), px=x+pad+rnd()*(w-pad*2), py=y+pad+rnd()*(h-pad*2);
+      ctx.fillStyle=col(k,0.22+rnd()*0.2); ctx.beginPath(); ctx.ellipse(px,py,rw/2,rh/2,(rnd()-0.5)*0.5,0,6.283); ctx.fill(); }
+    const g=ctx.createLinearGradient(x,y,x+w,y+h); g.addColorStop(0,'rgba(255,255,255,0.10)'); g.addColorStop(0.5,'rgba(255,255,255,0)'); g.addColorStop(1,'rgba(0,0,0,0.12)'); ctx.fillStyle=g; ctx.fillRect(x,y,w,h);
+  } else if(look===2){   // small stones: every tile is set from little tesserae of its colour, each a shade apart, in dark mortar
+    ctx.fillStyle=col(-0.72,a); ctx.fillRect(x,y,w,h);
+    const s0=Math.max(3.2, Math.min(9, U/2.6)), nx=Math.max(1,Math.round(w/s0)), ny=Math.max(1,Math.round(h/s0)), sw=w/nx, sh=h/ny, gp=Math.min(0.9, s0*0.11);
+    for(let j=0;j<ny;j++) for(let i=0;i<nx;i++){ const k=(rnd()-0.5)*0.42, jx=(rnd()-0.5)*gp, jy=(rnd()-0.5)*gp, px=x+i*sw+gp+jx, py=y+j*sh+gp+jy, pw=sw-gp*2, ph=sh-gp*2;
+      if(pw<=0.5||ph<=0.5) continue; ctx.fillStyle=col(k,a); ctx.fillRect(px,py,pw,ph);
+      ctx.fillStyle='rgba(255,255,255,'+(0.10+rnd()*0.16).toFixed(3)+')'; ctx.fillRect(px,py,pw,Math.max(0.6,ph*0.22)); ctx.fillStyle='rgba(0,0,0,0.16)'; ctx.fillRect(px,py+ph*0.8,pw,ph*0.2); }
+  } else {   // glass: light comes through the middle of each pane, dark lead between the panes
+    const g=ctx.createRadialGradient(x+w*0.45,y+h*0.42,0,x+w/2,y+h/2,Math.max(w,h)*0.72); g.addColorStop(0,col(0.42,a)); g.addColorStop(0.45,col(0.05,a)); g.addColorStop(1,col(-0.42,a)); ctx.fillStyle=g; ctx.fillRect(x,y,w,h);
+    const n=Math.max(2, Math.round(w*h/260)); for(let i=0;i<n;i++){ ctx.fillStyle='rgba(255,255,255,'+(0.03+rnd()*0.06).toFixed(3)+')'; ctx.beginPath(); ctx.ellipse(x+rnd()*w,y+rnd()*h,U*(0.1+rnd()*0.3),U*(0.04+rnd()*0.1),rnd()*3.14,0,6.283); ctx.fill(); }
+    const lw=Math.min(1.6, U*0.09); ctx.strokeStyle='rgba(12,10,9,0.92)'; ctx.lineWidth=lw*2; ctx.strokeRect(x,y,w,h);
+  }
+  ctx.restore();
+}
 function drawBlockMosaic(ctx,bx,by,notes,gc,BW,BH){
   // notes are pre-sorted by caller (drawOne) when possible; sort defensively
   const sorted=notes.length>1?[...notes].sort((a,b)=>b.m-a.m):notes;
@@ -3004,6 +3031,7 @@ function drawBlockMosaic(ctx,bx,by,notes,gc,BW,BH){
     // to the tile: narrow tiles have none, larger ones a thin one in a darker shade of their own colour — the mosaic stays a mosaic
     // and a chord's voices stay readable. Whole pixels, and one pixel over to the right, so no hairline of the dark canvas shows.
     const y0=Math.round(by+i*bh), y1=Math.round(by+(i+1)*bh), h=y1-y0;
+    if(globalThis.__MZ){ _mzArt(ctx,bx,y0,BW+1,h,R,G,B,a,globalThis.__MZ|0); continue; }   // TRIAL (branch only, never dev): a painterly Mosaic
     const jx=BW<14?0:BW<28?0.5:1, jy=h<10?0:h<20?0.5:1;
     if(jx||jy){ ctx.fillStyle=_rgbaStr(Math.round(R*0.5),Math.round(G*0.5),Math.round(B*0.5),a); ctx.fillRect(bx,y0,BW+1,h);
       ctx.fillStyle=_rgbaStr(R,G,B,a); ctx.fillRect(bx+jx,y0+jy,BW-jx,h-jy); }
