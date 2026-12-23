@@ -1319,13 +1319,16 @@ const PW_CSS = `
 .pw-top>*{pointer-events:auto}
 .pw-x{width:36px;height:36px;border-radius:50%;background:rgba(10,10,16,.6);border:1px solid rgba(255,255,255,.14);color:rgba(255,255,255,.85);font-size:15px;display:grid;place-items:center;cursor:pointer;padding:0;font-family:inherit}
 .pw-rl{font-size:13px;font-weight:500;line-height:1;color:rgba(228,216,191,.55);padding:9px 12px;border-radius:20px;background:rgba(10,10,16,.6);border:0;cursor:pointer;font-family:inherit}
+.pw-rl.k{color:#f0d78a;font-size:14.5px;font-weight:600;padding:12px 14px;margin-right:-6px}
+.pw-rs{background:none;border:0;margin:-12px -6px;padding:12px 6px;color:rgba(228,216,191,.7);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.pw-rs[disabled]{opacity:.55;cursor:default}
 .pw-sc{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 150px)}
 .pw-cta{position:absolute;left:0;right:0;bottom:0;z-index:30;padding:26px 16px calc(env(safe-area-inset-bottom,0px) + 14px);background:linear-gradient(rgba(7,7,13,0),rgba(7,7,13,.94) 24%,#07070d)}
 .pw-btn{width:100%;height:62px;border:0;border-radius:19px;background:linear-gradient(180deg,#f3dc92,#d6b25c);color:#1d160a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;box-shadow:0 10px 34px rgba(214,178,92,.32),inset 0 1px 0 rgba(255,255,255,.5);cursor:pointer;font-family:inherit}
 .pw-btn b{font-size:18px;font-weight:700;line-height:1.1}.pw-btn span{font-size:12.5px;font-weight:500;line-height:1;opacity:.8}
 .pw-btn[disabled]{opacity:.55;cursor:default}
 .pw-gift{width:100%;height:48px;margin-top:10px;border-radius:16px;border:1px solid rgba(214,60,80,.6);background:linear-gradient(180deg,rgba(120,14,34,.55),rgba(60,6,18,.7));color:#fbe9c4;font:700 15.5px/1 inherit;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:9px;cursor:pointer}
-.pw-gift[disabled]{opacity:.55;cursor:default}.pw-sc.g{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 210px)}
+.pw-gift[disabled]{opacity:.55;cursor:default}.pw-sc.g{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 226px)}
 .pw-sub{margin-top:9px;text-align:center;font-size:11.5px;line-height:1.3;color:rgba(228,216,191,.46)}
 .pw-msg{margin:0 0 10px;padding:9px 12px;border-radius:12px;border:1px solid rgba(240,180,138,.35);background:rgba(240,180,138,.08);color:#f0b48a;font-size:12.5px;line-height:1.4;text-align:center}
 .pw-k{font-size:10.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#d6b25c}
@@ -1465,7 +1468,8 @@ const PW_CSS = `
 .pw-modes{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:14px auto 0;max-width:353px;text-align:left}
 .pw-modes div{padding:9px 10px;border-radius:12px;border:1px solid rgba(214,178,92,.28);background:rgba(255,255,255,.035);font-size:11px;line-height:1.3;color:rgba(228,216,191,.46)}
 .pw-modes b{display:block;font-size:12.5px;line-height:1.2;color:#e4d8bf;margin-bottom:3px}
-.pw-foot{margin:18px 20px 0;text-align:center;font-size:12.5px;line-height:1.6;color:rgba(228,216,191,.46)}
+.pw-foot{margin:8px 20px 0;text-align:center;font-size:12.5px;line-height:1.6;color:rgba(228,216,191,.46)}
+.pw-foot button{padding:11px 8px!important}
 .pw-foot button,.pw-later{background:none;border:0;padding:0 6px;color:rgba(228,216,191,.5);font-family:inherit;font-size:12.5px;font-weight:500;line-height:1.6;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(228,216,191,.25);cursor:pointer}
 .pw-later{display:block;margin:14px auto 0}
 .pw-aic{position:relative;margin:0 auto;width:206px;height:333px;border-radius:16px;overflow:hidden;background:#15131c;box-shadow:0 0 0 1px rgba(214,178,92,.35),0 24px 60px rgba(0,0,0,.65)}
@@ -1710,7 +1714,18 @@ function PwSheet({ restoreLabel, L, sit, ctx, pwPaint, pwSong, pwAi, onAiPlay, p
   if (sit === 'main' || sit === 'ai') cta = { b: T('ctaPro'), s: T('ctaProS', { p: pxPro }), go: onBuyPro, sub: sit === 'ai' ? T('subAi') : T(store === 'google' ? 'subG' : store ? 'subA' : 'subW') };
   else if (sit === 'pass' || sit === 'done') cta = { b: T('ctaPass'), s: T('ctaPassS', { p: pxPass }), go: onBuyPass, sub: T(store === 'google' ? 'subG' : store ? 'subA' : 'subW') };
   else if (sit === 'renew') { const run = !!(aiUntil && aiUntil > Date.now() && !aiExpired); cta = { b: T('ctaRen'), s: T('ctaRenS', { p: pxPass, d: day((run ? aiUntil : Date.now()) + 365 * 864e5) }), go: onBuyPass, sub: T(store === 'google' ? 'subG' : store ? 'subA' : 'subW') }; }
-  const topLink = store ? (onRestore ? <button type="button" className="pw-rl" onClick={onRestore}>{restoreLabel || 'Restore purchases'}</button> : null) : (onKey && (sit === 'main' || sit === 'ai') ? <button type="button" className="pw-rl" onClick={onKey}>{T('haveKey')}</button> : null);
+  // the page always ends above the fixed buttons: a message ("no purchases found") makes them taller, and they covered the last links on a small phone
+  const ctaRef = useRef(null);
+  useEffect(() => {
+    const c = ctaRef.current, sc = scRef.current; if (!c || !sc) return;
+    const fit = () => { sc.style.paddingBottom = (c.offsetHeight + 24) + 'px'; };
+    fit();
+    if (typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(fit); ro.observe(c);
+    return () => ro.disconnect();
+  }, [sit, msg]);
+  const keyTop = !!(onKey && (sit === 'main' || sit === 'ai'));   // "I have a key" stands at the top everywhere; in the store apps Restore purchases then sits under the buttons (his pick "2", 23 Dec 2026)
+  const topLink = keyTop ? <button type="button" className="pw-rl k" onClick={onKey}>{T('haveKey')}</button> : (store && onRestore) ? ( <button type="button" className="pw-rl" onClick={onRestore}>{restoreLabel || 'Restore purchases'}</button>) : null;
 
   return (
     <div className="pw-ov" onClick={(e) => { if (e.target === e.currentTarget) onClose && onClose(); }}>
@@ -1718,11 +1733,11 @@ function PwSheet({ restoreLabel, L, sit, ctx, pwPaint, pwSong, pwAi, onAiPlay, p
       <div className="pw-sh" role="dialog" aria-modal="true">
         <div className={'pw-sc' + (onGift && cta ? ' g' : '')} ref={scRef}>{hero}{secs}</div>
         <div className="pw-top"><button type="button" className="pw-x" aria-label="Close" onClick={onClose}>✕</button>{topLink}</div>
-        {cta && (<div className="pw-cta">
+        {cta && (<div className="pw-cta" ref={ctaRef}>
           {msg ? <p className="pw-msg">{msg}</p> : null}
           <button type="button" className="pw-btn" disabled={!!busy} onClick={() => cta.go && cta.go()}><b>{cta.b}</b><span>{cta.s}</span></button>
           {onGift ? <button type="button" className="pw-gift" disabled={!!busy} onClick={onGift}><span style={{ fontSize: 20, lineHeight: 1 }}>🎁</span>{giftLabel}</button> : null}
-          <div className="pw-sub">{cta.sub}</div>
+          <div className="pw-sub">{cta.sub}{store && keyTop && onRestore ? <> · <button type="button" className="pw-rs" disabled={!!busy} onClick={onRestore}>{restoreLabel || 'Restore purchases'}</button></> : null}</div>
         </div>)}
       </div>
     </div>
