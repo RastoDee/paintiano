@@ -76751,6 +76751,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
 
   const playNote = useCallback((midi,vel=88,durMs=500,tailScale=1,at=null,tailMs=null)=>{   // tailMs: the pedal's own tail (pfPedalTails), if the piece has one
     { const _k=keyShiftRef.current|0; if(_k) midi=Math.max(21,Math.min(108,midi+_k)); }   // a ✦ Variation sounds in its key
+    if(typeof window!=='undefined' && window.__pfDotyk && window.__pfDotyk.note){ try{ window.__pfDotyk.note(midi, vel, harmCol(midi, vel), (at!=null) ? Math.max(0, (at - Tone.now())*1000) : 0); }catch(_){} }   // TRIAL (branch only, never dev): the touch opening shows each tone of the piece
     // Spawn a visualizer ripple (skip in image mode — too busy with the photo)
     if (visualizerRef.current && viewModeRef.current !== 'image') {
       const c = visualizerRef.current;
@@ -86512,6 +86513,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     // the palette chosen in the Mosaic goes back with you (his word 11 Dec): Pollock in Harmony → Mosaic → ↑ Spectral → spread = Pollock in Spectral
     _stLookApply({ ...L, md:mode, xm:!!xmPalRef.current }); _stBuzz(10); if(studioHome) _feedFlashNow(); else _stFlashNow(); return true; };
   mzFnRef.current = { enter:_mzEnter, leave:_mzLeave };
+  if(typeof window!=='undefined' && window.__pfDotyk) { window.__pfDotyk.mz = mzFnRef.current; window.__pfDotyk.col = harmCol; }   // TRIAL (branch only, never dev): the touch opening reaches the Mosaic
   const stNavRef = useRef({});
   stNavRef.current = { next:()=>_stNext(true), prev:()=>_stPrev(true), vn:()=>_stVariant(false, true), vb:()=>_stVariant(true, true), undo:(wasUp)=>_stUndo(wasUp),
     uvn:()=>{ try{ return !!_variantNext(); }catch(_){ return false; } }, uvb:()=>{ try{ return !!_variantBack(); }catch(_){ return false; } },
@@ -89245,6 +89247,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
           if(style===null) return {h:'', by:'', n:[notesMode ? _fUp(t('notesStyle')) : (t('mosaicName') || 'Tones → colours')]};   // the look's own name, the same in the Studio: Tones → colours, Notes
           if(painterStage.length) return {h:_ensT('fusion'), by:t('inspiredByTitle')||'inspired by', n:sv};
           return {h:'', by:t('inspiredByTitle')||'inspired by', n:sv}; })();
+        if(typeof window!=='undefined' && window.__pfDotyk){ window.__pfDotyk.ready = !!(liveHomeOn && !FC && _smp); window.__pfDotyk.playing = !!(FC && _fL); window.__pfDotyk.start = ()=>{ if(!_acRunning()){ try{ unlockAudio(); }catch(_){} } if(!FC && _smp){ _feedStart(null, true); return true; } return false; }; }   // TRIAL (branch only, never dev)
         const _fTap = (e)=>{
           if(!FC && liveHomeOn && (feedCleanRef.current || lhFade)){ lhAutoRef.current=false; feedCleanRef.current=false; setFeedClean(false); setLhFade(false); setFeedCleanHint(0); _stBuzz(8); return; }   // the first screen, the painting alone: a tap brings the words back — no sound, For You stays off
           if(!_acRunning()){ try{ unlockAudio(); }catch(_){} }   // a tap is a gesture iOS accepts: the sound wakes here
