@@ -697,6 +697,13 @@ He saw a Genesis Thomas × Rothko on the phone: "Musia to byť také lentilky?",
   Workshop switches: `globalThis.__GN11=0`, `globalThis.__GN12=0`.
 - Open: the new builds cover only the variants of the test set — widen to all variants before the critic's control set; the critic's ceiling for flat
   filled shapes is 8.7–8.9, the next step is to paint the forms with the leader's own stroke from his solo code.
+- Round 8 (the owner, 23 Dec: "one more round, but so that the mark rises"), measured on the same settings as control set 2:
+  8.25 → 8.27, nothing fell. Only new builds raised marks: Mondrian variant 1 leads with one large field cut by the edges, black
+  bars, and the guest owns one whole field (8.0 → 8.5); RafFel's rings have more body and three planes (a thin far band, the rings,
+  a large front mass from the corner cut by two edges) — the planes are off when the first guest has a loose stroke (Mitchell,
+  Francis, Monet, Pollock), there the front mass turned into a tuft. The tone moving from form to form and the underpaint along
+  the shaded edge (`globalThis.__GN16=0` switches them off) are not visible at phone size: harmless, no gain. The critic's verdict:
+  three planes give +0.1 to +0.2 on weak builds and never 8.6, so this is the end of this road: level about 8.25–8.3, top 8.6.
 
 ## Synthesis of different painters: five rounds with the inner critic (23 Dec 2026)
 
