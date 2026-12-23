@@ -15,23 +15,25 @@
   const GROUND = V === 2 ? [239, 231, 214] : V === 3 ? [16, 14, 13] : [6, 6, 12];   // paper for the watercolour
 
   const wrap = document.createElement('div');
-  wrap.style.cssText = 'position:fixed;inset:0;z-index:2147483000;background:#06060c;touch-action:none;-webkit-user-select:none;user-select:none';
+  wrap.style.cssText = 'position:fixed;inset:0;z-index:2147483000;background:'+(V===2?'#efe7d6':'#06060c')+';touch-action:none;-webkit-user-select:none;user-select:none';
   const cv = document.createElement('canvas');
   cv.style.cssText = 'position:absolute;inset:0;width:100%;height:100%';
   const dot = document.createElement('div');
-  dot.style.cssText = 'position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px;border-radius:50%;background:#e4d8bf;pointer-events:none;animation:pfDotyk 1.8s ease-in-out infinite;transition:opacity .5s ease';
+  dot.style.cssText = 'position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px;border-radius:50%;background:'+(V===2?'#5a4a36':'#e4d8bf')+';pointer-events:none;animation:pfDotyk 1.8s ease-in-out infinite;transition:opacity .5s ease';
   const css = document.createElement('style');
-  css.textContent = '@keyframes pfDotyk{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(228,216,191,.45)}50%{transform:scale(1.3);box-shadow:0 0 0 26px rgba(228,216,191,0)}}';
+  css.textContent = '@keyframes pfDotyk{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba('+(V===2?'90,74,54':'228,216,191')+',.45)}50%{transform:scale(1.3);box-shadow:0 0 0 26px rgba('+(V===2?'90,74,54':'228,216,191')+',0)}}';
   wrap.append(cv, dot);
   const mount = () => { document.head.appendChild(css); document.body.appendChild(wrap); size(); requestAnimationFrame(frame); };
 
   const ctx = cv.getContext('2d');
   const keep = document.createElement('canvas'), kctx = keep.getContext('2d');   // blooms that have finished growing
   const done = document.createElement('canvas'), dctx = done.getContext('2d');   // tiles that have landed
+  const grain = document.createElement('canvas');
   let W = 0, H = 0, dpr = 1;
   const size = () => {
     dpr = Math.min(2, window.devicePixelRatio || 1); W = window.innerWidth; H = window.innerHeight;
-    for (const c of [cv, keep, done]) { c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); }
+    for (const c of [cv, keep, done, grain]) { c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); }
+    if (V === 2) { const g = grain.getContext('2d'); for (let i = 0; i < W * H / 26; i++) { const d = Math.random() < 0.5; g.fillStyle = d ? `rgba(90,70,40,${0.03 + Math.random() * 0.05})` : `rgba(255,255,255,${0.1 + Math.random() * 0.2})`; g.fillRect(Math.random() * grain.width, Math.random() * grain.height, (1 + Math.random() * 2) * dpr, (1 + Math.random() * 1.4) * dpr); } }   // the paper's tooth
   };
   window.addEventListener('resize', size);
 
@@ -73,11 +75,11 @@
     blooms.push({ x, y, r, g, b, parts, t: performance.now(), R });
   };
   const paintBloom = (c, B, k) => {
-    c.globalCompositeOperation = 'lighter';
+    c.globalCompositeOperation = V === 2 ? 'multiply' : 'lighter'; const am = V === 2 ? 1.9 : 1;
     for (const p of B.parts) { const e = Math.max(0, Math.min(1, (k - p.lag) / (1 - p.lag))); if (e <= 0) continue;
       const ease = 1 - Math.pow(1 - e, 3), rad = p.r * (0.25 + 0.75 * ease) * dpr, px = (B.x + p.x * ease) * dpr, py = (B.y + p.y * ease) * dpr;
       const gr = c.createRadialGradient(px, py, 0, px, py, rad);
-      gr.addColorStop(0, `rgba(${B.r},${B.g},${B.b},${p.a * ease})`); gr.addColorStop(0.55, `rgba(${B.r},${B.g},${B.b},${p.a * 0.45 * ease})`); gr.addColorStop(1, `rgba(${B.r},${B.g},${B.b},0)`);
+      gr.addColorStop(0, `rgba(${B.r},${B.g},${B.b},${Math.min(1, p.a * am * ease)})`); gr.addColorStop(V === 2 ? 0.8 : 0.55, `rgba(${B.r},${B.g},${B.b},${Math.min(1, p.a * am * (V === 2 ? 0.8 : 0.45) * ease)})`); gr.addColorStop(1, `rgba(${B.r},${B.g},${B.b},0)`);
       c.fillStyle = gr; c.beginPath(); c.arc(px, py, rad, 0, 6.283); c.fill(); }
     c.globalCompositeOperation = 'source-over';
   };
@@ -88,7 +90,7 @@
   const rr = (c, x, y, w, h, r) => { c.beginPath(); if (c.roundRect) c.roundRect(x, y, w, h, r); else c.rect(x, y, w, h); };
   const back = (k) => { const s = 1.70158; k = k - 1; return 1 + (s + 1) * k * k * k + s * k * k; };   // lands a little past its size, then settles
   const tile = (c, T, k, baked) => {
-    const n = T.n.length, g = 5, x0 = T.x + g / 2, y0 = T.y + g / 2, w = T.w - g, h = T.h - g, R = rnd(T.seed);
+    const n = T.n.length, g = V === 2 ? 3 : 5, x0 = T.x + g / 2, y0 = T.y + g / 2, w = T.w - g, h = T.h - g, R = rnd(T.seed);
     const hs = n === 1 ? [h] : [h * 0.56].concat(Array(n - 1).fill(h * 0.44 / (n - 1))), ys = hs.map((_, i) => hs.slice(0, i).reduce((a, b) => a + b, 0));   // a chord: the melody's tone is the tile, the tones under it are its narrow bands
     c.save(); c.setTransform(dpr, 0, 0, dpr, 0, 0);
     if (V === 1) {   // glass: a lit pane with its own glow; it flashes white the moment its tone sounds
@@ -107,10 +109,13 @@
         const pts = [[x0, yy], [x0 + w / 2, yy], [x0 + w, yy], [x0 + w, yy + bh / 2], [x0 + w, yy + bh], [x0 + w / 2, yy + bh], [x0, yy + bh], [x0, yy + bh / 2]].map(([px, py]) => [cxm + (px + j() - cxm) * (0.2 + 0.8 * e), cym + (py + j() - cym) * (0.2 + 0.8 * e)]);
         const path = (inset) => { c.beginPath(); pts.forEach(([px, py], q) => { const ax = px + (cxm - px) * inset, ay = py + (cym - py) * inset; const [nx, ny] = pts[(q + 1) % 8], bx = nx + (cxm - nx) * inset, by = ny + (cym - ny) * inset;
           if (!q) c.moveTo((ax + bx) / 2, (ay + by) / 2); const [ox, oy] = pts[(q + 2) % 8], dx = ox + (cxm - ox) * inset, dy = oy + (cym - oy) * inset; c.quadraticCurveTo(bx, by, (bx + dx) / 2, (by + dy) / 2); }); c.closePath(); };
-        path(0); c.fillStyle = css3(mix(N.c, [255, 255, 255], 0.12), 0.72 * e); c.fill();
-        path(0.12); c.fillStyle = css3(N.c, 0.6 * e); c.fill();
+        const wet = Math.sin(Math.min(1, k * 1.2) * 3.1416); if (!baked && wet > 0.02) { path(-0.22 * wet - 0.04); c.fillStyle = css3(mix(N.c, [255, 255, 255], 0.35), 0.28 * wet); c.fill(); }   // the water runs ahead of the pigment
+        path(-0.03); c.fillStyle = css3(mix(N.c, [255, 255, 255], 0.3), 0.3 * e); c.fill();
+        const rg = c.createRadialGradient(cxm, cym, 0, cxm, cym, Math.max(w, bh) * 0.62); rg.addColorStop(0, css3(mix(N.c, [255, 255, 255], 0.2), 0.62 * e)); rg.addColorStop(0.7, css3(N.c, 0.74 * e)); rg.addColorStop(1, css3(mix(N.c, [0, 0, 0], 0.12), 0.86 * e));
+        path(0); c.fillStyle = rg; c.fill();
+        path(0.16); c.fillStyle = css3(N.c, 0.3 * e); c.fill();
         path(0); c.strokeStyle = css3(mix(N.c, [0, 0, 0], 0.25), 0.4 * e); c.lineWidth = 1.4; c.stroke();
-        for (let q = 0; q < 5; q++) { c.fillStyle = css3(mix(N.c, [0, 0, 0], 0.2), 0.25 * e); c.beginPath(); c.arc(x0 + R() * w, yy + R() * bh, 0.6 + R() * 1.6, 0, 6.283); c.fill(); } });
+        for (let q = 0; q < 14; q++) { c.fillStyle = css3(mix(N.c, [0, 0, 0], 0.22), 0.22 * e); c.beginPath(); c.arc(x0 + R() * w, yy + R() * bh, 0.6 + R() * 1.6, 0, 6.283); c.fill(); } });
     } else {   // brush: each tone is one stroke, drawn from left to right while it sounds
       c.lineCap = 'round';
       T.n.forEach((N, i) => { const bh = hs[i], yy = y0 + ys[i], hairs = Math.max(5, Math.round(bh / 4.2)), lw = bh / hairs * 1.25;
@@ -129,8 +134,9 @@
     const u = dpr; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
     const k0 = t0 ? Math.max(0, Math.min(1, (now - t0 + 500) / 900)) : 0;   // the piece has joined: the ground of its Mosaic comes, the finger's blooms step back
     const out = lift ? Math.max(0, 1 - (now - lift) / 2600) : 1;            // the Mosaic lifts off the app's painting
-    ctx.globalAlpha = out; ctx.fillStyle = css3(mix([6, 6, 12], GROUND, k0), 1); ctx.fillRect(0, 0, cv.width, cv.height);
-    ctx.globalAlpha = out * (1 - k0 * (V === 2 ? 1 : 0.72)); ctx.drawImage(keep, 0, 0);
+    ctx.globalAlpha = out; ctx.fillStyle = css3(V === 2 ? GROUND : mix([6, 6, 12], GROUND, k0), 1); ctx.fillRect(0, 0, cv.width, cv.height);
+    if (V === 2) ctx.drawImage(grain, 0, 0);
+    ctx.globalAlpha = out * (1 - k0 * (V === 2 ? 0.8 : 0.72)); ctx.drawImage(keep, 0, 0);
     const still = [];
     for (const B of blooms) { const k = (now - B.t) / 900; if (k >= 1) paintBloom(kctx, B, 1); else { paintBloom(ctx, B, k); still.push(B);
         ctx.strokeStyle = `rgba(${B.r},${B.g},${B.b},${0.7 * (1 - k)})`; ctx.lineWidth = 1.5 * u; ctx.beginPath(); ctx.arc(B.x * u, B.y * u, (10 + k * B.R * 1.5) * u, 0, 6.283); ctx.stroke(); } }
