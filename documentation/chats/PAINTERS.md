@@ -713,3 +713,10 @@ He saw a Genesis Thomas × Rothko on the phone: "Musia to byť také lentilky?",
 - Learned: fine tuning gives +0.1 or nothing, a new build about +0.3.
 - Tested headlessly: 48 pictures, growth with the playing, black and white, Tone, poster, SVG, Genesis 78 unchanged, 240 solo pictures
   unchanged. Not seen on a phone yet.
+- 23 Dec, later: the new builds were tried on every variant of their 14 painters (140 pairs old / new, project files
+  `maliari-genofond/oponentura/varianty/`, the critic's table `varianty.tsv`). The new build won in 74 of 126; it is switched on only there
+  (`v` lists in `GB`), plus the variants proven on the 48 settings; Picasso 5 stays old (8.6 with RafFel). Monet and Rothko: new build only for the
+  variants of the test set. Lesson: one build for all ten variants of a painter is monotony (ten runners, ten guitars, ten pyramids) — Haring,
+  Miró, Picasso, Klee and Klimt need a second and a third build before more is switched on. Round 7 (the leader's stroke under the guest's hand,
+  wobbling edges) gave +0.01 and is not in the app. His choice on the card (23 Dec): "a new way to paint the forms" — forms laid from brush
+  strokes instead of filled outlines; workshop only (`globalThis.__GN14===1`), the first try was turned down by the critic.
