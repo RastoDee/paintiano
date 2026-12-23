@@ -678,3 +678,38 @@ He saw a Genesis Thomas × Rothko on the phone: "Musia to byť také lentilky?",
   Matisse as the last of four painters drew the melody as a fat flat band ("hrubé črevo") — now one brush line that swells and thins (`/*MLINE*/` in `VOICE.matisse`, Genesis and Synthesis);
   Klimt's lake in a Synthesis had flat yellow ovals — now mosaic tesserae and irregular islands; Monet's poplars in a Synthesis were lens shapes ("surfboards") under a flat guest — now a ragged crown.
 - **Stays, his word:** Matisse's arched windows with vases in a Synthesis ("To sú okná Matissove. Nemeň to."). Thomas's solo variant 10 (soft oval dabs) was not changed.
+
+## Genesis of different painters: the 9.5 loop with the inner critic (23 Dec)
+
+- His word (23 Dec, away): the Genesis thread optimises and sends rounds to the neutral inner critic thread until 9.5, without him, to dev at most.
+  Criteria, the 48 fixed settings and every round (pictures, marks, review, what changed): project files `maliari-genofond/oponentura/`.
+- Marks of the rounds on the same 48 settings: 8.01 (the app before), 8.00, 8.12, 8.18, 8.31, 8.34, 8.35. No picture above 9 yet.
+- What did NOT work: a focus made by fading the surroundings (reads as a spotlight or an unfinished picture); a darkened rim of the ground (reads as
+  a frame); a picture in the picture (Matisse's window, his table with a bowl); joint discs at Haring's shoulders and hips (read as anatomy).
+- What worked: a NEW leading build with ONE main form that cuts the edge of the sheet, an answer of another stuff (never a small copy of the main
+  form) and rest; the first guest's hand is the stuff the main form is made of, the third guest's hand the stuff of the answer, the second painter
+  paints the ground quietly; no line across the picture, nothing laid on top; light from one side. The first guest also sets scale, counts and where
+  the form cuts the edge, so one leader does not give one outline.
+- In the code (`_S8` in `02-draw.jsx`): `GB` (`/*GN12 builds*/`) holds the new builds, each only for the leader's variants named in `v`
+  (Vasarely 7, 4; Haring 4, not with Rothko as first guest; Klee 5; RafFel 6; Klimt 8; Rothko 1, 4; Francis 6, 8; Miró 6; af Klint 5, 6;
+  Delaunay 3, 8; Thomas 6; Riley 9; Monet 5; Picasso 2; Matisse off). All other variants paint as before. `/*GN11 focus*/`: a build with no main
+  form (a field of equal forms) gets the guest's hand only in a focus set by the song, the rest stays the leader's build in full colour.
+  Workshop switches: `globalThis.__GN11=0`, `globalThis.__GN12=0`.
+- Open: the new builds cover only the variants of the test set — widen to all variants before the critic's control set; the critic's ceiling for flat
+  filled shapes is 8.7–8.9, the next step is to paint the forms with the leader's own stroke from his solo code.
+
+## Synthesis of different painters: five rounds with the inner critic (23 Dec 2026)
+
+- The owner: "the Synthesis to 9.5 as well", without him, dev only. A neutral inner critic marks the same 48 pictures every round
+  (16 pairs, 16 triples, 16 quads): 8.23, 8.29, 8.41, 8.45, 8.47, **8.50**. His estimate: this way of painting ends at an average of
+  about 8.7–8.8, single pictures 9.0–9.2; 9.5 needs another way (several attempts and a choice, builds tuned by hand for the frequent pairs).
+- What changed in `_S8`, for the Synthesis only (behind `!gen`, `!o.gx`, `!D.gen`; the Genesis stays pixel-identical):
+  - `HS` = the guest's hand in a Synthesis: he is the stuff, the edge or the rhythm of the leader's form, never a sign put into it;
+  - `passage()`: the guest's fabric runs on past the outline in the same lattice; loose units look like confetti;
+  - `light()`: light in the leader's language, three flat steps for the flat painters, dry strokes for the brush painters. A smooth
+    grey gradient always lost marks;
+  - `scn5` = new builds (Picasso ribbon and open outline, Hokusai mountain, Monet sun over water, Miró, Riley, Stella and others);
+  - one event with a cause between the leader and the guest, its place read from the song.
+- Learned: fine tuning gives +0.1 or nothing, a new build about +0.3.
+- Tested headlessly: 48 pictures, growth with the playing, black and white, Tone, poster, SVG, Genesis 78 unchanged, 240 solo pictures
+  unchanged. Not seen on a phone yet.
