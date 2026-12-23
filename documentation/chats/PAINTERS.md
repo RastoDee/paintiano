@@ -720,3 +720,9 @@ He saw a Genesis Thomas × Rothko on the phone: "Musia to byť také lentilky?",
   Miró, Picasso, Klee and Klimt need a second and a third build before more is switched on. Round 7 (the leader's stroke under the guest's hand,
   wobbling edges) gave +0.01 and is not in the app. His choice on the card (23 Dec): "a new way to paint the forms" — forms laid from brush
   strokes instead of filled outlines; workshop only (`globalThis.__GN14===1`), the first try was turned down by the critic.
+- 23 Dec, later still: a second and a third build so that a painter's variants do not all give one outline (`s.alt` in `GB`, set cell by cell
+  from the critic's table `maliari-genofond/oponentura/stavby-2-3/tabulka-5x10.tsv`): Haring on his hands (variants 1, 9) and a dog of his own
+  drawing (2), Miró's sun cut by the edge over a horizon (3), Picasso's houses on the hill in two densities (1, 4, 6, 7, 9), Klee's road of bands
+  (6, 9), Klimt's birch trunks with one leaning trunk (3, 6, 7). Turned down and not in: Klee's balloon (a circle on a stick), Miró's two triangles.
+  Control sets drawn by the critic (24 new settings each): 8.21 and 8.25 — the true level of the Genesis is about 8.2 (8.0 before), the 48 test
+  settings were slightly overfitted (8.35). Rule from now on: measure on a freshly drawn set, never on known pictures.
