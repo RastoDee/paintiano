@@ -716,7 +716,7 @@ He saw a Genesis Thomas × Rothko on the phone: "Musia to byť také lentilky?",
 - Rounds 6–9 (the owner, 07:10: "continue to the ceiling"): the set of 48 went to 8.56, but it was over-tuned. From round 7 on only freshly
   drawn sets of 24 count: **8.38, 8.47, 8.48** (best 8.7, worst 8.2). The critic: this is the ceiling of the method, about 8.5; stop tuning rules.
   Above it lies only another way: several attempts and a choice, or builds tuned by hand. The owner decides.
-- `n6` builds (`put('painter',{variant(q,g,W,H,…)})`, they override `N5`): about 60 new builds in 21 painters; a build reads the song
+- `n6` builds (`put('painter',{variant(q,g,W,H,…)})`, they override `N5`): about 55 new builds for 18 leading painters, plus new layouts for Francis and a quieter guest for Rothko; a build reads the song
   (`q.s.ord`, `pq`, `tq`, `em`) for its place, side and size. Learned: new builds and rules carry over to unseen pictures, tuning one picture does not.
 - Known small faults: af Klint 1 and Bauhaus 6 stand on empty paper, Francis on a chessboard, three lone discs in one Klimt; Kandinsky 8 (circle
   with rays) and Kusama's sun of dots keep the same composition for every guest.
