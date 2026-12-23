@@ -9647,7 +9647,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
 
   const playNote = useCallback((midi,vel=88,durMs=500,tailScale=1,at=null,tailMs=null)=>{   // tailMs: the pedal's own tail (pfPedalTails), if the piece has one
     { const _k=keyShiftRef.current|0; if(_k) midi=Math.max(21,Math.min(108,midi+_k)); }   // a ✦ Variation sounds in its key
-    if(typeof window!=='undefined' && window.__pfDotyk && window.__pfDotyk.note){ try{ window.__pfDotyk.note(midi, vel, harmCol(midi, vel), (at!=null) ? Math.max(0, (at - Tone.now())*1000) : 0); }catch(_){} }   // TRIAL (branch only, never dev): the touch opening shows each tone of the piece
+    if(typeof window!=='undefined' && window.__pfDotyk && window.__pfDotyk.note){ try{ window.__pfDotyk.note(midi, vel, harmCol(midi, vel), (at!=null) ? Math.max(0, (at - Tone.now())*1000) : 0, durMs); }catch(_){} }   // TRIAL (branch only, never dev): the touch opening shows each tone of the piece
     // Spawn a visualizer ripple (skip in image mode — too busy with the photo)
     if (visualizerRef.current && viewModeRef.current !== 'image') {
       const c = visualizerRef.current;

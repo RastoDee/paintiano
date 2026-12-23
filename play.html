@@ -148,7 +148,7 @@
     @media (prefers-reduced-motion: reduce){#pf-boot .w{transform:none;transition:opacity .3s ease}}
   </style>
   <!-- TRIAL (branch only, never dev): the touch opening, only with ?dotyk=1 -->
-  <script>if(/[?&]dotyk=1/.test(location.search)){window.__pfDotyk={};var s=document.createElement('script');s.src='/proto-dotyk.js';document.head.appendChild(s);}</script>
+  <script>if(/[?&]dotyk=[123]/.test(location.search)){window.__pfDotyk={};var s=document.createElement('script');s.src='/proto-dotyk.js';document.head.appendChild(s);}</script>
 </head>
 <body>
     <div id="pf-boot" aria-hidden="true"><div class="w s">Paintiano</div><div class="w g">Paintiano</div><div class="t">PAINTINGS, PLAYED</div></div>
