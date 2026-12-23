@@ -697,3 +697,26 @@ He saw a Genesis Thomas × Rothko on the phone: "Musia to byť také lentilky?",
   Workshop switches: `globalThis.__GN11=0`, `globalThis.__GN12=0`.
 - Open: the new builds cover only the variants of the test set — widen to all variants before the critic's control set; the critic's ceiling for flat
   filled shapes is 8.7–8.9, the next step is to paint the forms with the leader's own stroke from his solo code.
+
+## Synthesis of different painters: five rounds with the inner critic (23 Dec 2026)
+
+- The owner: "the Synthesis to 9.5 as well", without him, dev only. A neutral inner critic marks the same 48 pictures every round
+  (16 pairs, 16 triples, 16 quads): 8.23, 8.29, 8.41, 8.45, 8.47, **8.50**. His estimate: this way of painting ends at an average of
+  about 8.7–8.8, single pictures 9.0–9.2; 9.5 needs another way (several attempts and a choice, builds tuned by hand for the frequent pairs).
+- What changed in `_S8`, for the Synthesis only (behind `!gen`, `!o.gx`, `!D.gen`; the Genesis stays pixel-identical):
+  - `HS` = the guest's hand in a Synthesis: he is the stuff, the edge or the rhythm of the leader's form, never a sign put into it;
+  - `passage()`: the guest's fabric runs on past the outline in the same lattice; loose units look like confetti;
+  - `light()`: light in the leader's language, three flat steps for the flat painters, dry strokes for the brush painters. A smooth
+    grey gradient always lost marks;
+  - `scn5` = new builds (Picasso ribbon and open outline, Hokusai mountain, Monet sun over water, Miró, Riley, Stella and others);
+  - one event with a cause between the leader and the guest, its place read from the song.
+- Learned: fine tuning gives +0.1 or nothing, a new build about +0.3.
+- Tested headlessly: 48 pictures, growth with the playing, black and white, Tone, poster, SVG, Genesis 78 unchanged, 240 solo pictures
+  unchanged. Not seen on a phone yet.
+- 23 Dec, later: the new builds were tried on every variant of their 14 painters (140 pairs old / new, project files
+  `maliari-genofond/oponentura/varianty/`, the critic's table `varianty.tsv`). The new build won in 74 of 126; it is switched on only there
+  (`v` lists in `GB`), plus the variants proven on the 48 settings; Picasso 5 stays old (8.6 with RafFel). Monet and Rothko: new build only for the
+  variants of the test set. Lesson: one build for all ten variants of a painter is monotony (ten runners, ten guitars, ten pyramids) — Haring,
+  Miró, Picasso, Klee and Klimt need a second and a third build before more is switched on. Round 7 (the leader's stroke under the guest's hand,
+  wobbling edges) gave +0.01 and is not in the app. His choice on the card (23 Dec): "a new way to paint the forms" — forms laid from brush
+  strokes instead of filled outlines; workshop only (`globalThis.__GN14===1`), the first try was turned down by the critic.
