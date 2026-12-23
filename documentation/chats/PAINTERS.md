@@ -732,6 +732,11 @@ He saw a Genesis Thomas × Rothko on the phone: "Musia to byť také lentilky?",
 - Care when merging `_S8`: on 23 Dec a Genesis push put back an older copy of the line that paints a form, and the Synthesis lost its flat light, the
   third guest's forms and the first form's passage, with every check still green (they look only at the Genesis and the solo painters). Restored the
   same day. After a merge render a few Syntheses and compare them with pictures from before.
+- 23 Dec, the outside critic on 48 Syntheses: 8.49 (the inner critic 8.48), but on the 24 pictures both marked they do not agree which are better
+  (correlation 0): do not tune by one critic's ranking. Taken from him, the owner's yes the same day (round 10): one plan that all share instead of
+  a place for each guest — new builds Matisse 2 (a dancer), Thomas 2 (a current round a stone), Mondrian 1 (the guest goes on under the streets),
+  Mitchell 6 (the guest inside the widest strokes), Klimt 0 (bands and storeys), and Klee's squares drink Francis's wet colour (`X.wet`).
+  No brush grain (`surf`) on the exact painters: `SRF` kind `f` paints nothing, Mondrian is `f`. Mode `g2` = a form in the second guest's quiet hand.
 - Known small faults: af Klint 1 and Bauhaus 6 stand on empty paper, Francis on a chessboard, three lone discs in one Klimt; Kandinsky 8 (circle
   with rays) and Kusama's sun of dots keep the same composition for every guest.
 - 23 Dec, later: the new builds were tried on every variant of their 14 painters (140 pairs old / new, project files
