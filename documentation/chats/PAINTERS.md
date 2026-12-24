@@ -792,6 +792,11 @@ He saw a Genesis Thomas × Rothko on the phone: "Musia to byť také lentilky?",
   of a comic page), Pollock 6 (strokes turn round one place of light), Mondrian 9 (one great plane among small squares; its place, shape and colour from the
   piece), RafFel 6 (strings of light bent by one bright string, the melody), Picasso 0 (a guitar in major, a violin in minor, cut by the frame), af Klint 1
   (one great shell over the line between light and dark). Blind, 12 pairs: 8.74 against 7.67, all twelve for the new. Same table `_SOLO_NEW`; fusions unchanged.
+- **Solo pictures, the third six, 24 Dec 2026** (his pick): Kusama 5 (ribs of dots out of one point), Thomas 7 (fields of arcs round a dark
+  break), Klimt 8 (a meadow with a drift of blossom going to the water), Matisse 5 (a window and a painted branch), Delaunay 7 (the broken tower in rings of
+  light), Haring 7 (one dancer cut by the frame, filled by one line; it takes the place of the heart; the maze and the signs stay: his word). Blind, three rounds, every pair for the new. The plan of each comes from `_svPlan`
+  (peak, highest passage, rise, pace, evenness, leaps, loudness): `trend` of `_hear` is one half for nearly every piece, do not place anything by it.
+  The slowest to draw is Klimt 8 (about 0.2 s a step headlessly). Fusions unchanged (36 checked).
   Dropped on the way: RafFel's plate as shaded relief (read as computer plasma), short thick rounded strokes for Pollock (capsules), af Klint's small
   second shell (a stamp). A dot screen must be drawn only inside its own panel, or the SVG grows to 24 MB.
 - 24 Dec, rounds 17 and 18 (blind set 8.73); the owner took all eleven. Light on five good builds: Delaunay 5 one road from day to night, Vasarely 0 a
@@ -834,9 +839,19 @@ He saw a Genesis Thomas × Rothko on the phone: "Musia to byť také lentilky?",
   `kl` Klimt, `li` Lichtenstein).
 - **Checked headlessly:** smoke, service buttons, 240 solo pictures, 86 older fusions pixel for pixel, the growth with the playing. Not checked: a phone,
   the poster, vector and video export of a new Genesis. `ios` and `android` are not level yet: they wait for the store build 1.6.2.
+- **24 Dec, Thomas × Pollock** (his yes on the card): the protected pair was dark and scattered on every piece. Variants 1–9 now get Thomas's rows of dabs
+  round a place where Pollock pours his paint (long looping threads, some run out between the dabs). Listens stays as it was; all other pairs with Pollock too.
+  Builds for Bauhaus (`__GN20bh`) and Stella (`__GN20st`) are in the code but OFF until his word: `===1` turns them on in the workshop.
 - 24 Dec, round 22 (fresh blind set of 24: 8.62; the six weakest were all a readable figure or thing before a ground, 8.33 against 8.72 for the rest);
   the owner took everything. Six builds (blind 8.73 against 8.26, better in all twelve pairs): Mitchell 2 a field in the wind, Matisse 4 the
   parasol seen from under, without its pole, Klee 4 two waters meet (the fish is gone), Miró 7 three lines from edge to edge and the fields change
   colour where they cross, Haring 1 two dancers cut by the frame, Bauhaus 3 one slope and the sun away from the crest. Three touched up: Picasso 1
   three unequal treads, Picasso 5 the shade on the cloth is painted by the guest, Klee 3 one guest over several houses. Rule: also look for the
   figure nobody meant; a round disc over a rounded crest is read as a head on shoulders.
+- 24 Dec, round 23: all 240 variants were listed (each once with a guest) and 35 marked as a figure or a thing before an empty ground; the owner
+  chose all of them to be rebuilt and took 32 (blind 8.61 against 8.27, better in 34 of 35). Haring 0, 2, 3, 4, 5, 6, 8, 9: his bodies stay but are
+  larger than the sheet and the frame cuts them (`b9`). Miró 0, 1, 2, 5 without faces and eyes. Matisse 1, 6, 7: the dancers stay, cut by the frame, 6 is
+  the round dance from above. Kandinsky 1, Mitchell 8, Mondrian 6, Stella 0 and 7, Bauhaus 6, Klee 5, af Klint 3, RafFel 3 and 8, Delaunay 4 and 8,
+  Riley 9, Lichtenstein 3 and 7, Thomas 3, Hokusai 5: the event goes through the whole sheet. Kept old, his word: Vasarely 0 (the ball) and Hokusai 8
+  (Fuji through the ring), there the thing is the idea; Vasarely 3 lost blind and stays too. Never two triangles point to point over one
+  another: it reads as the six-pointed star. The average of a fresh blind set stays at 8.55 to 8.73; rebuilding lifts the floor, not the ceiling.
