@@ -774,3 +774,8 @@ He saw a Genesis Thomas × Rothko on the phone: "Musia to byť také lentilky?",
   stays until a new proposal). Kusama 1: one great ball sheds its dots over an empty plain. Hokusai 1: the level bands of the sea bend into one
   breaking wave, a round sun is the third painter's. Francis 8: the stains run into one large disc. Matisse 1: two bodies and one ball.
   Vasarely 3: the net swells into a ball cut by the edge and sinks into a pit. The third and the fourth painter each hold a thing of their own.
+- 24 Dec, round 16, the six weakest of the next blind set (average 8.70, before it 8.63) and a new Rothko 3; the owner took all seven.
+  Lichtenstein 5: a beam comes down and breaks the grid. af Klint 9: a great and a small disc with one line from heart to heart (the old one read
+  as an owl). Thomas 8: the rows squeeze through one place. Kandinsky 9: a wedge cuts a disc and both change colour. Mitchell 0: a thicket of
+  strokes closes over the guest. Francis 6: colour runs along the arcs. Rothko 3: a sun on the line between his two old fields, its upper half
+  the third painter's, its lower half the fourth's. Faults to avoid: discs that read as eyes, and a sheet left mostly empty.
