@@ -797,7 +797,7 @@ He saw a Genesis Thomas × Rothko on the phone: "Musia to byť také lentilky?",
   light), Haring 7 (one dancer cut by the frame, filled by one line; it takes the place of the heart; the maze and the signs stay: his word). Blind, three rounds, every pair for the new. The plan of each comes from `_svPlan`
   (peak, highest passage, rise, pace, evenness, leaps, loudness): `trend` of `_hear` is one half for nearly every piece, do not place anything by it.
   The slowest to draw is Klimt 8 (about 0.2 s a step headlessly). Fusions unchanged (36 checked).
-- **Solo pictures, the fourth six, 24 Dec 2026** (on dev only with his pick): Lichtenstein 7 (the staff from so near that three note heads fill the sheet), Klimt 2
+- **Solo pictures, the fourth six, 24 Dec 2026** (his pick: all six): Lichtenstein 7 (the staff from so near that three note heads fill the sheet), Klimt 2
   (one gold spiral instead of nine; no eyes in it), Kandinsky 3 (matt discs, one cut by the frame, no glow), RafFel 2 (a river of light with a string in its rift),
   Stella 9 (wide cut plates), Vasarely 1 (the alphabet on a cloth that one wave lifts). Blind: every pair for the new, 8.6 to 8.8. Each keeps the subject of the
   old one: before a picture is replaced look at all ten of the painter, so that the only one of its kind does not go (Haring's maze, his remark).
