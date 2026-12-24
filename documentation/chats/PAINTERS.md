@@ -779,3 +779,10 @@ He saw a Genesis Thomas × Rothko on the phone: "Musia to byť také lentilky?",
   as an owl). Thomas 8: the rows squeeze through one place. Kandinsky 9: a wedge cuts a disc and both change colour. Mitchell 0: a thicket of
   strokes closes over the guest. Francis 6: colour runs along the arcs. Rothko 3: a sun on the line between his two old fields, its upper half
   the third painter's, its lower half the fourth's. Faults to avoid: discs that read as eyes, and a sheet left mostly empty.
+- **Solo pictures built anew, 24 Dec 2026** (the owner: "should we not raise the solo pictures too?"; he took all six from the sheets now / new). All 240 pure
+  variants were marked blind by the inner critic (average 8.55; weakest Kusama, Klimt, Thomas, af Klint, strongest Hokusai and Monet). The six weak ones done
+  first: Kusama 4 (one great sphere gives itself up to the dots of the room), Thomas 2 (the rows swell into warm light), Lichtenstein 0 (one burst cut by the
+  frame, or a sun over a cloud when the piece is quiet), Klimt 5 (a tree larger than the frame, coils of three sizes), af Klint 0 (a light and a dark disc
+  meet), Bauhaus 0 (one slanting construction). Blind, 12 pairs: 8.83 against 7.56. Code: `_SOLO_NEW` + `_soloNew` before `_ONE`, called only from `_onePaint`
+  for a pure way (Free too); every fusion, the painter with himself included, still cuts from the old variant, which stays in the code.
+  What helped: one event the frame cuts in place of a grid, a row of icons or a scatter. The SVG export now knows `miterLimit`.

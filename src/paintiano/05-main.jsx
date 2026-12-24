@@ -2604,7 +2604,7 @@ function createSvgCtx(width, height){
   // Style state — exactly the CRC2D defaults we care about.
   let state = {
     fillStyle:'#000', strokeStyle:'#000', lineWidth:1,
-    lineCap:'butt', lineJoin:'miter',
+    lineCap:'butt', lineJoin:'miter', miterLimit:10,   // 10 as on a canvas (an SVG's own default is 4: sharp points came out cut off)
     globalAlpha:1, globalCompositeOperation:'source-over',
     shadowColor:'rgba(0,0,0,0)', shadowBlur:0, shadowOffsetX:0, shadowOffsetY:0,
     font:'10px sans-serif',
@@ -2667,7 +2667,7 @@ function createSvgCtx(width, height){
   // Stroke attrs (only when stroking).
   const strokeAttrs = () => {
     const s = resolve(state.strokeStyle);
-    return ` stroke="${esc(s)}" stroke-width="${state.lineWidth}" stroke-linecap="${state.lineCap}" stroke-linejoin="${state.lineJoin}"${state.dash.length?` stroke-dasharray="${state.dash.join(' ')}"`:''} fill="none"`;
+    return ` stroke="${esc(s)}" stroke-width="${state.lineWidth}" stroke-linecap="${state.lineCap}" stroke-linejoin="${state.lineJoin}"${state.lineJoin==='miter'?` stroke-miterlimit="${state.miterLimit}"`:''}${state.dash.length?` stroke-dasharray="${state.dash.join(' ')}"`:''} fill="none"`;
   };
   const fillAttrs = () => ` fill="${esc(resolve(state.fillStyle))}"`;
   // The shim object — same shape as CanvasRenderingContext2D for the methods
@@ -2679,6 +2679,7 @@ function createSvgCtx(width, height){
     get lineWidth(){return state.lineWidth;}, set lineWidth(v){state.lineWidth=v;},
     get lineCap(){return state.lineCap;}, set lineCap(v){state.lineCap=v;},
     get lineJoin(){return state.lineJoin;}, set lineJoin(v){state.lineJoin=v;},
+    get miterLimit(){return state.miterLimit;}, set miterLimit(v){state.miterLimit=v;},
     get globalAlpha(){return state.globalAlpha;}, set globalAlpha(v){state.globalAlpha=v;},
     get globalCompositeOperation(){return state.globalCompositeOperation;}, set globalCompositeOperation(v){state.globalCompositeOperation=v;},
     get shadowColor(){return state.shadowColor;}, set shadowColor(v){state.shadowColor=v;},

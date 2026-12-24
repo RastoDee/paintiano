@@ -23196,6 +23196,185 @@ let _fuSampleCache = new Map();
 // and he paints them in that order; after every two of them he paints those two together, the painter with himself (a Collage
 // where the piece cuts, a Synthesis where it flows, a Genesis where it grows). No lot, no quota. Copies of protected works are
 // left out of his language (Picasso 2, 6, 8; Pollock 4), and what he called childish (Matisse's goldfish, 7). In fusions with other painters his variants paint as before.
+/*SOLONEW BEGIN — solo pictures built anew (24 Dec 2026, the owner's pick from sheets now / new). They are painted only when the painter
+stands alone and pure (_onePaint, Free too); every fusion, his own with himself included, still cuts from the old variant, which stays in the code.*/
+// SOLO PICTURES BUILT ANEW (24 Dec 2026): each one is one event that the frame cuts, in place of a grid, a row of icons or a scatter.
+function _svTools(chords,gc,lim,CW,CH,ss,mode,salt){
+  const H=_pmHear(chords,gc), cn=H.cn, N=Math.max(1,Math.min(cn,lim)), S=Math.min(CW,CH), isBW=mode==='bw', X=_hear(chords,_kd2Analyze(chords,gc,mode));
+  const grey=(c)=>{ const l=c[0]*0.299+c[1]*0.587+c[2]*0.114; return [l,l,l]; };
+  const P=(c,s0,s1,l)=>{ const o=_pmPig(c,s0,s1,l); return isBW?grey(o):o; };
+  const fam=(k)=>H.FF.length?H.FF[k%H.FF.length].col:[140,120,100];
+  // the family that stands farthest from the home tone among the piece's own strong ones
+  const far=(()=>{ const F=H.FF.slice(0,5); if(F.length<2) return [150,140,120]; const h=F[0].h; let b=F[1], bd=-1; for(let k=1;k<F.length;k++){ const d=Math.min(Math.abs(F[k].h-h),360-Math.abs(F[k].h-h))-k*9; if(d>bd){ bd=d; b=F[k]; } } return b.col; })();
+  // a stretch k of n of the piece: its first chord, its loudness, its height, the tone of its loudest chord
+  const seg=(k,n)=>{ const a=Math.floor(k*cn/n), b=Math.max(a+1,Math.floor((k+1)*cn/n)); let v=0,t=0,m=a,mv=-1; for(let i=a;i<b&&i<cn;i++){ v+=H.ev[i].vel; t+=H.ev[i].top; if(H.ev[i].vel>mv){ mv=H.ev[i].vel; m=i; } } const q=Math.max(1,Math.min(b,cn)-a); return {a,b,vel:v/q,top:t/q,m,on:a<N,k:Math.max(0,Math.min(1,(N-a)/(b-a)))}; };
+  return {H,cn,N,S,isBW,X,P,fam,far,seg,R:_pmR((ss^salt)>>>0),rev:N/cn};
+}
+const _svE=(t)=>{ t=Math.max(0,Math.min(1,t)); return t*t*(3-2*t); };
+
+// KUSAMA, spheres: one great sphere, larger than the frame, whose body is nothing but dots — they swell where the light is and
+// shrink to the edge; the same dots run over the wall and the floor in the other colour, and a small sphere has just left the great one.
+function _svKuSphere(ctx,CW,CH,chords,lim,gc,ss,mode){
+  const T=_svTools(chords,gc,lim,CW,CH,ss,mode,0x51a7), {H,cn,N,S,P,fam,far,R,X,isBW,rev}=T;
+  const A=P(fam(0),0.72,0.92,X.major?0.52:0.4), B=P(far,0.6,0.85,X.major?0.8:0.72), ink=_pmMix(P(fam(0),0.4,0.6,0.09),[14,12,18],0.45), wall=X.loud>0.62?B:_pmMix(ink,P(fam(0),0.6,0.8,0.16),0.5), wdot=X.loud>0.62?ink:B;
+  ctx.fillStyle=_pmCss(wall); ctx.fillRect(0,0,CW,CH);
+  const left=R()<0.5, cx=CW*(left?0.3:0.7)+(R()-0.5)*CW*0.12, cy=CH*(0.6-0.34*Math.max(0,Math.min(1,X.trend))+0.08*(R()-0.5)), Q=S*(0.44+0.24*X.loud), hz=CH*(0.72+0.08*R());
+  // one side of the sphere stands in the light, the other gives itself up to the room: there its ground is gone and the room's dots go on over it
+  const lx=left?-0.72:0.72, ly=-0.69, side=(x,y)=>((x-cx)*lx+(y-cy)*ly)/Q, inBall=(x,y)=>Math.hypot(x-cx,y-cy)<Q&&side(x,y)>-0.42;
+  // the wall: rows of dots, small far from the sphere and pressed small again right beside it
+  const st=S*0.075; let q=0; const nW=Math.ceil(hz/st*1.2)*Math.ceil(CW/st+1);
+  for(let j=0;j*st*0.86<hz;j++) for(let i=-1;i*st<CW+st;i++){ q++; if(q/nW>rev*1.5) break; const x=i*st+(j%2?st/2:0), y=j*st*0.86+st*0.3; if(y>hz) continue; if(inBall(x,y)) continue; const D0=Math.hypot(x-cx,y-cy), d=Math.max(0,(D0-Q)/S)+0.34*_svE((-side(x,y)*Q/(D0||1)-0.2)*2), sh=D0<Q?0.55+0.45*_svE((-0.42-side(x,y))*2.4):1; const e=H.ev[(q*7)%cn], r=st*(0.12+0.3*Math.min(1,d*2.2))*(0.75+0.5*e.vel)*sh*(1-0.6*_svE((y-hz+st*3)/(st*3))); if(r<1) continue; ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.fillStyle=_pmCss(wdot); ctx.fill(); }
+  // the floor: the same dots lying down, coming nearer
+  const fl=_pmMix(wall,ink,X.loud>0.62?0.1:0.35); { const g=ctx.createLinearGradient(0,hz-S*0.03,0,CH); g.addColorStop(0,_pmCss(wall,0)); g.addColorStop(0.12,_pmCss(_pmMix(fl,ink,0.55),0.9)); g.addColorStop(1,_pmCss(fl)); ctx.fillStyle=g; ctx.fillRect(0,hz-S*0.03,CW,CH-hz+S*0.03); }
+  for(let j=0,y=hz+S*0.012,h=S*0.012;y<CH+h&&j<40;j++){ const z=(y-hz)/(CH-hz), w=S*(0.05+0.17*z); for(let i=-1;(i-1)*w<CW;i++){ const x=CW/2+(i-Math.ceil(CW/w/2))*w+(j%2?w/2:0); if(rev<0.15+0.5*z||inBall(x,y)) continue; ctx.beginPath(); ctx.ellipse(x,y,w*0.33,h*0.42,0,0,7); ctx.fillStyle=_pmCss(wdot); ctx.fill(); } h=S*(0.014+0.075*z); y+=h; }
+  // a sphere of dots: Fibonacci's order on a ball, each dot foreshortened and as large as it is lit
+  { const dx=lx*Q, dy=ly*Q, g=ctx.createLinearGradient(cx+dx,cy+dy,cx-dx,cy-dy); g.addColorStop(0,_pmCss(_pmMix(A,[255,246,226],0.16))); g.addColorStop(0.4,_pmCss(A)); g.addColorStop(0.55,_pmCss(_pmMix(A,wall,0.4),0.9)); g.addColorStop(0.66,_pmCss(_pmMix(A,wall,0.8),0.45)); g.addColorStop(0.715,_pmCss(wall,0)); g.addColorStop(1,_pmCss(wall,0)); ctx.beginPath(); ctx.arc(cx,cy,Q,0,7); ctx.fillStyle=g; ctx.fill();
+    ctx.save(); ctx.beginPath(); ctx.arc(cx,cy,Q,0,7); ctx.clip(); const n=230+Math.round(260*X.pace), GA=Math.PI*(3-Math.sqrt(5)), tilt=-0.5+R(), ct=Math.cos(tilt), sn=Math.sin(tilt), lz=0.25;
+    for(let m=0;m<n*Math.min(1,rev*1.25);m++){ const yy=1-2*(m+0.5)/n, rr=Math.sqrt(1-yy*yy), a=m*GA, x0=Math.cos(a)*rr, z0=Math.sin(a)*rr, y1=yy*ct-z0*sn, z1=yy*sn+z0*ct; if(z1<=0.03) continue;
+      const px=cx+x0*Q, py=cy+y1*Q, p=side(px,py); if(p<-0.42) continue; const e=H.ev[Math.floor(m*cn/n)%cn], L=Math.max(0,Math.min(1,0.5+0.5*p+lz*z1)), r=Q*Math.sqrt(4/n)*(0.3+0.52*L)*(0.72+0.42*e.vel)*(0.6+0.4*_svE((p+0.42)*2.2)), an=Math.atan2(y1,x0);
+      ctx.beginPath(); ctx.ellipse(px,py,Math.max(0.8,r*z1),r,an,0,7); ctx.fillStyle=_pmCss(_pmMix(wdot,B,_svE((p+0.45)*1.6))); ctx.fill(); }
+    ctx.restore(); }
+  _pmFinish(ctx,CW,CH,'canvas',ss);
+}
+
+// ALMA THOMAS, Concerto: the rows of her dabs are courses of sound; the loudest passage swells them, they grow wide and full of
+// light round it. Each course has its own ruling tone, the chords flash in it.
+function _svThomas(ctx,CW,CH,chords,lim,gc,ss,mode){
+  const T=_svTools(chords,gc,lim,CW,CH,ss,mode,0x7c31), {H,cn,N,S,P,fam,far,R,X,isBW}=T;
+  ctx.fillStyle=isBW?'#efefef':'#f4eee0'; ctx.fillRect(0,0,CW,CH); _pmMottle(ctx,0,0,CW,CH,0.25,ss,9);
+  let im=0,bm=-1; const w=Math.max(2,Math.round(cn/14)); for(let i=0;i<cn;i++){ let v=0; for(let k=-w;k<=w;k++) v+=H.ev[Math.max(0,Math.min(cn-1,i+k))].vel+0.6*H.ev[Math.max(0,Math.min(cn-1,i+k))].top; if(v>bm){ bm=v; im=i; } }
+  const rows=26+Math.round(8*X.pace), fy=CH*(0.24+0.5*im/cn), side=R()<0.5?-1:1, fx=CW*(0.5+side*0.62), open=S*(0.15+0.12*X.loud), wide=S*(0.6+0.25*(1-X.regular)), tilt=(R()<0.5?-1:1)*S*0.1, sw=S*(0.03+0.05*X.leaps), ph=R()*6;
+  const gh=CH*1.06/rows, yOf=(r,x)=>{ const y=-CH*0.03+(r+0.5)*gh, d=(y-fy)/(CH*0.36), g=Math.exp(-(((x-fx)/wide)**2)); return y+CH*0.36*(1.3+4*open/S)*g*d*Math.exp(-Math.abs(d)*2.6)+tilt*(x/CW-0.5)+sw*Math.sin(x/CW*3.6+ph+r*0.05); };
+  for(let r=0;r<rows;r++){ const a=Math.floor(r*cn/rows), b=Math.max(a+1,Math.floor((r+1)*cn/rows)); if(a>=N) break;
+    const I=[]; for(let i=a;i<b;i++) I.push(i); const r0=_mzSpan(chords,gc,I,H.FF), rule=(Math.max(r0[0],r0[1],r0[2])-Math.min(r0[0],r0[1],r0[2])<34)?fam((r/rows*4)|0):_pmMix(r0,fam((r/rows*4)|0),0.3), nD=11+((r*5)%3), near=Math.exp(-Math.pow(((r+0.5)*gh-CH*0.03-fy)/(CH*0.13),2));
+    for(let k=0;k<nD;k++){ const i=a+Math.floor(k*(b-a)/nD); if(i>=N) break; const u0=CW*(k-0.5+0.18*(R()-0.5))/(nD-1.6), len=CW/(nD-1.6)*(0.72+0.22*R()), x=u0+len*0.5-CW*0.03, y=yOf(r,x), hu=yOf(r+1,x)-y, hd=y-yOf(r-1,x), th=Math.max(S*0.008,Math.min(hu,hd)*0.8), an=Math.atan2(yOf(r,x+4)-yOf(r,x-4),8);
+      const g=Math.exp(-(((x-fx)/(wide*1.25))**2))*near, hot=R()<0.2+0.25*H.ev[i].vel, c1=hot?H.tone(i):rule, hu0=_mzHue(c1), warm=hu0<75||hu0>325, c0=_pmMix(warm&&hot&&g<0.12?rule:c1,[255,196,30],isBW?0:0.86*_svE(g*1.9)), l=Math.min(0.8,0.26+0.2*H.ev[i].top+0.42*g), c=P(c0,0.5+0.1*g,0.8+0.1*g,l);
+      _thnDab(ctx,x,y,len,th,an,c,R,0.95); } }
+  _pmGrain(ctx,0,0,CW,CH,0.12,ss+3);
+}
+
+// LICHTENSTEIN hears: a light too near for the frame. A loud piece bursts, a quiet one rises — a sun with its long rays behind a
+// cloud. The black line holds it, the colour has slipped out of the line, the dots are only shadow; every ray is a stretch of the piece.
+function _svLichten(ctx,CW,CH,chords,lim,gc,ss,mode){
+  const T=_svTools(chords,gc,lim,CW,CH,ss,mode,0x2f95), {cn,N,S,R,X,isBW,rev,seg}=T, Q=_lcSetup(chords,gc,mode), BLK=_lcCss(_LC_BLK), WHT=_lcCss(_LC_WHT), lw=Math.max(3,S*0.013);
+  // the inks as the piece brings them: the air is its first ink, the light and the rays the next ones that differ from it
+  const got=[], add=(c)=>{ if(!got.some(q=>_lcCss(q)===_lcCss(c))) got.push(c); }; for(const t of [0.1,0.5,0.9,0.3,0.7,0.2,0.6,0.4,0.8]) add(Q.col(t)); const pr=isBW?_LC_GREY:_LC_PRIM; const air=got[0], flats=[]; const fl=(c)=>{ if(_lcCss(c)!==_lcCss(air)&&!flats.some(q=>_lcCss(q)===_lcCss(c))) flats.push(c); }; for(const c of got.slice(1)) fl(_lcFlat(c)); for(const c of pr) fl(c);
+  const lum=(c)=>c[0]*0.299+c[1]*0.587+c[2]*0.114, A=flats[0], B=flats[1]||A, C=flats.slice().sort((a,b)=>lum(b)-lum(a))[0], in2=A===C?B:A, in0=flats.find(q=>q!==C&&q!==in2)||B, turn=X.trend>0.5, in1=turn?in2:in0, in3=turn?in0:in2;
+  const left=R()<0.5, loud=X.energy>0.56, cx=CW*(0.5+(left?-1:1)*(0.04+0.44*X.regular)), cy=CH*(loud?0.1+0.75*(1-X.trend):0.34+0.2*(1-X.trend)), D=Math.hypot(CW,CH), sl=[S*0.018,-S*0.014], ph=R()*6, k1=_svE(rev*2.6); let P1=null;
+  const path=(P)=>{ ctx.beginPath(); P.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])); ctx.closePath(); };
+  const ink=(shape,col,shade)=>{ shape(); ctx.fillStyle=WHT; ctx.fill(); ctx.save(); shape(); ctx.clip(); ctx.translate(sl[0],sl[1]); shape(); ctx.fillStyle=_lcCss(col); ctx.fill(); ctx.restore();
+    if(shade){ ctx.save(); shape(); ctx.clip(); _lcBenday(ctx,0,0,CW,CH,S*0.021,shade,(x,y)=>_lcClamp(((x-cx)*0.55+(y-cy)*0.8)/(S*0.5)-0.02,0,0.95)); ctx.restore(); }
+    shape(); ctx.strokeStyle=BLK; ctx.lineWidth=lw; ctx.lineJoin='miter'; ctx.miterLimit=6; ctx.stroke(); };
+  ctx.fillStyle=WHT; ctx.fillRect(0,0,CW,CH);
+  if(loud){
+    ctx.fillStyle=_lcCss(air); ctx.fillRect(0,0,CW,CH);
+    const star=(n,r0,r1,ph,k0)=>{ const P=[]; for(let k=0;k<n;k++){ const s=seg(k,n), a=ph+(k+(R()-0.5)*0.5)/n*Math.PI*2, len=r0+(r1-r0)*(0.2+0.8*Math.pow(Math.min(1,s.vel*1.1),1.6))*(k%2?0.55:1)*(0.7+0.5*R())*_svE((rev-k0)*3), v=ph+(k+0.5)/n*Math.PI*2, rv=r0*(0.8+0.3*R()); P.push([cx+Math.cos(a)*len,cy+Math.sin(a)*len]); P.push([cx+Math.cos(v)*rv,cy+Math.sin(v)*rv]); } return P; };
+    const n1=8+Math.round(9*X.pace), big=0.55+0.9*X.leaps; P1=star(n1,S*0.34*big,S*1.25*big,ph,0); ink(()=>path(P1),in1,null);
+    if(rev>0.25){ const P2=star(n1-1,S*0.25*big,S*0.72*big,ph+0.3,0.2); ink(()=>path(P2),in3,null); }
+    if(rev>0.45){ const P3=star(Math.max(7,n1-3),S*0.16*big,S*0.4*big,ph+0.55,0.4); ink(()=>path(P3),C,in3); }
+  } else {
+    // the long rays: every second one is air, every other an ink, and they widen as the passage is loud
+    const n=7+Math.round(6*X.pace), W=[]; for(let k=0;k<n;k++) W.push(0.4+seg(k,n).vel); const tw=W.reduce((a,b)=>a+b,0)*2; let a=ph; ctx.fillStyle=_lcCss(air); ctx.fillRect(0,0,CW,CH);
+    for(let k=0;k<n;k++){ const w=W[k]/tw*Math.PI*2, on=seg(k,n).on, g=seg(k,n).k; a+=w; if(on){ const a0=a, a1=a+w, L=D*1.1*_svE(g); ink(()=>path([[cx,cy],[cx+Math.cos(a0)*L,cy+Math.sin(a0)*L],[cx+Math.cos(a1)*L,cy+Math.sin(a1)*L]]),k%2?in1:in3,null); } a+=w; }
+    const r=S*(0.27+0.08*X.loud)*k1; ink(()=>{ ctx.beginPath(); ctx.arc(cx,cy,r,0,7); },C,in3);
+  }
+  // the smoke or the cloud: one heavy body of round billows, drawn by his swinging lines; the piece decides where it lies
+  const low=!loud||X.loud>0.6; if(rev>0.55&&low){ const sx=left?1:-1, k=_svE((rev-0.55)*2.6), nB=5+Math.round(4*X.poly/4), BB=[], corner=loud; for(let q=0;q<nB;q++){ const t=q/(nB-1), s=seg(q,nB); if(corner) BB.push([left?CW*(1.04-0.62*t):CW*(-0.04+0.62*t),CH*(0.7+0.32*t)+S*0.05*(R()-0.5)+(1-k)*S*0.4,S*(0.16+0.12*s.vel)*(1-0.3*t)]); else BB.push([CW*(-0.02+1.04*t),CH*(0.8-0.16*Math.sin(t*3.1+(left?0.6:-0.3))*(0.6+0.6*s.top))+(1-k)*S*0.5,S*(0.12+0.14*s.vel)]); }
+    ctx.fillStyle=BLK; ctx.beginPath(); for(const b of BB){ ctx.moveTo(b[0]+b[2]+lw,b[1]); ctx.arc(b[0],b[1],b[2]+lw*0.6,0,7); } ctx.fill(); 
+    const body=()=>{ ctx.beginPath(); for(const b of BB){ ctx.moveTo(b[0]+b[2],b[1]); ctx.arc(b[0],b[1],b[2]-lw*0.4,0,7); } if(!corner){ ctx.moveTo(-9,CH*1.1); for(const b of BB) ctx.lineTo(b[0],b[1]); ctx.lineTo(CW+9,CH*1.1); ctx.closePath(); } else { const e=left?CW*1.1:-CW*0.1; ctx.moveTo(e,CH*1.1); ctx.lineTo(e,BB[0][1]); for(const b of BB) ctx.lineTo(b[0],b[1]); ctx.lineTo(BB[nB-1][0],CH*1.1); ctx.closePath(); } };
+    ctx.save(); body(); ctx.fillStyle=WHT; ctx.fill(); body(); ctx.clip(); _lcBenday(ctx,0,CH*0.55,CW,CH*0.45,S*0.021,in1,(x,y)=>_lcClamp((y-CH*(corner?0.8:0.84))/(CH*0.2),0,0.95));
+    ctx.strokeStyle=BLK; ctx.lineCap='round'; BB.forEach((b,q)=>{ const n=2+((q*7)%3); for(let j=0;j<n;j++){ ctx.lineWidth=lw*(0.95-0.24*j); ctx.beginPath(); ctx.arc(b[0]+sx*b[2]*0.08,b[1]+b[2]*0.04*j,b[2]*(0.8-0.18*j),sx>0?3.4+0.15*q%0.5:4.8,sx>0?4.5+0.2*j:6-0.2*j); ctx.stroke(); } });
+    ctx.restore(); }
+  ctx.strokeStyle=BLK; ctx.lineWidth=lw*1.3; ctx.strokeRect(lw*0.65,lw*0.65,CW-lw*1.3,CH-lw*1.3);
+}
+
+// KLIMT, the tree: it stands off the middle and the frame cuts it; every bough is a passage and winds up into its own coil, the
+// coils fill the sky as large as the passage is loud. Leaf gold with one slanting light; the flowers only at the foot.
+function _svKlimt(ctx,CW,CH,chords,lim,gc,ss,mode){
+  const T=_svTools(chords,gc,lim,CW,CH,ss,mode,0x6e13), {H,cn,N,S,P,fam,far,R,X,isBW,rev,seg}=T, G=(l)=>{ const c=l<0.5?_pmMix([74,46,16],[190,138,48],l*2):_pmMix([190,138,48],[250,222,140],l*2-1); return isBW?[l*230+20,l*230+20,l*230+20]:c; };
+  const night=!X.major, dk=_pmMix(P(fam(0),0.35,0.55,0.14),[30,20,14],0.5);
+  // the ground: leaves of gold of several sizes, one band of light on the slant; toward the foot it goes into the piece's shade
+  const lt=CW*(0.2+0.6*R()), sk=0.55; ctx.fillStyle=_pmCss(night?dk:G(0.45)); ctx.fillRect(0,0,CW,CH);
+  for(let y=0;y<CH;){ const h=S*(0.035+0.035*R()); for(let x=-S*0.05*R();x<CW;){ const w=S*(0.03+0.06*R()), b=Math.exp(-(((x+y*sk*0.6-lt)/(CW*0.28))**2)), l=night?0.08+0.2*R()*b+0.12*b:0.36+0.12*(R()-0.5)+0.56*b, c=night?_pmMix(_pmMix(P(fam(1),0.4,0.6,0.16),dk,0.4),G(0.55),0.1+0.55*b*R()):_pmMix(G(l),P(fam(1),0.4,0.6,0.6),0.12); ctx.fillStyle=_pmCss(c); ctx.fillRect(x,y,w+1,h+1); ctx.fillStyle=_pmCss(_pmMix(c,[255,236,170],night?0.12:0.4),0.5); ctx.fillRect(x,y,w,Math.max(1,S*0.0018)); ctx.fillRect(x,y,Math.max(1,S*0.0018),h); x+=w; } y+=h*0.93; }
+  _pmMottle(ctx,0,0,CW,CH,0.35,ss,7);
+  // where the coils sit: large ones first, none over another
+  const left=R()<0.5, bx=CW*(left?0.26:0.74), foot=CH*0.93, crown=CH*0.42, nC=11+Math.round(6*X.pace), C=[]; const order=[...Array(nC).keys()].map(k=>({k,s:seg(k,nC)})).sort((a,b)=>b.s.vel-a.s.vel);
+  order.forEach((o,q)=>{ let r=S*(q<2?0.27-0.03*q:q<nC*0.45?0.135-0.02*q/nC:0.07); for(let t=0;t<260;t++){ const x=CW*(-0.04+1.08*R()), y=CH*(0.02+0.68*R()); if(Math.abs(x-bx)<r*1.02+S*0.06&&y>crown*0.72) continue; if(C.every(c=>Math.hypot(c.x-x,c.y-y)>(c.r+r)*1.02)){ C.push({x,y,r,s:o.s,k:o.k}); return; } if(t%40===39) r*=0.86; } });
+  const line=(pts,w0,w1,col)=>{ const L=[],Rr=[]; for(let i=0;i<pts.length;i++){ const p=pts[i], a=pts[Math.max(0,i-1)], b=pts[Math.min(pts.length-1,i+1)], dx=b[0]-a[0], dy=b[1]-a[1], d=Math.hypot(dx,dy)||1, w=(w0+(w1-w0)*Math.pow(i/(pts.length-1),0.7))/2; L.push([p[0]-dy/d*w,p[1]+dx/d*w]); Rr.push([p[0]+dy/d*w,p[1]-dx/d*w]); } ctx.beginPath(); L.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])); for(let i=Rr.length-1;i>=0;i--) ctx.lineTo(Rr[i][0],Rr[i][1]); ctx.closePath(); ctx.fillStyle=_pmCss(col); ctx.fill(); };
+  const sway=(left?1:-1)*S*(0.05+0.06*R()), tk=(t)=>[bx+sway*Math.sin(t*2.6)+(left?1:-1)*S*0.04*t, foot+(crown-foot)*t], edge=isBW?[30,30,30]:night?[16,10,8]:[62,36,14], boughs=[];
+  for(const c of C){ const t0=0.42+0.58*Math.max(0,Math.min(1,1-(c.y-CH*0.05)/(CH*0.7))), p0=tk(Math.min(1,t0)), dir=c.x>p0[0]?1:-1, pts=[], up=Math.max(S*0.05,Math.abs(c.x-p0[0])*0.35), turns=2.3+0.7*c.s.top, sg=dir;
+    // the bough comes in along the coil's outer edge from below and winds inward
+    const a0=Math.PI/2, ex=c.x+Math.cos(a0)*c.r, ey=c.y+Math.sin(a0)*c.r; for(let i=0;i<=22;i++){ const t=i/22,u=1-t; const q1=[p0[0]+sway*0.1,p0[1]-up*0.5], q2=[ex-sg*Math.max(c.r*0.9,Math.abs(ex-p0[0])*0.45),ey+S*0.005]; pts.push([u*u*u*p0[0]+3*u*u*t*q1[0]+3*u*t*t*q2[0]+t*t*t*ex, u*u*u*p0[1]+3*u*u*t*q1[1]+3*u*t*t*q2[1]+t*t*t*ey]); }
+    const nT=Math.round(46*turns); for(let i=1;i<=nT;i++){ const t=i/nT, a=a0-sg*t*turns*Math.PI*2, r=c.r*(1-0.9*Math.pow(t,0.82)); pts.push([c.x+Math.cos(a)*r,c.y+Math.sin(a)*r]); } boughs.push({c,pts:pts.slice(0,Math.max(3,Math.ceil(pts.length*c.s.k))),on:c.s.on}); }
+  const wB=(c)=>S*0.02+c.r*0.17;
+  // the trunk first in dark, then its gold; the boughs grow out of it
+  const tr=[]; for(let i=0;i<=26;i++) tr.push(tk(i/26*Math.min(1,0.35+rev*1.2))); tr[0][1]+=S*0.05;
+  const shine=(b)=>{ for(let i=2;i<b.pts.length-6;i+=5){ if(R()<0.5) continue; const p=b.pts[i],q=b.pts[Math.min(b.pts.length-1,i+4)], w=wB(b.c)*(1-i/b.pts.length); ctx.strokeStyle=_pmCss(G(0.8+0.15*R()),0.7); ctx.lineWidth=Math.max(1,w*0.1); ctx.beginPath(); ctx.moveTo(p[0]-w*0.16,p[1]-w*0.16); ctx.lineTo(q[0]-w*0.16,q[1]-w*0.16); ctx.stroke(); } };
+  // each bough is laid over the one before it, so where they cross one goes under
+  for(const b of boughs.slice().reverse()) if(b.on){ line(b.pts,wB(b.c)+S*0.012,S*0.012,edge); line(b.pts,wB(b.c),S*0.006,G((night?0.6:0.28)+0.1*(R()-0.5))); shine(b); }
+  line(tr,S*0.165,S*0.07,edge); line(tr,S*0.15,S*0.06,G(night?0.56:0.33));
+  for(let i=0;i<46*rev;i++){ const t=R()*0.96, p=tk(t), w=S*(0.15-0.09*t); ctx.fillStyle=_pmCss(R()<0.25?P(H.tone((i*13)%cn),0.5,0.75,0.5):G(0.25+0.7*R()),0.9); const h=S*(0.012+0.022*R()); ctx.fillRect(p[0]+(R()-0.5)*w*0.72,p[1]-h/2,S*(0.006+0.012*R()),h); }
+  // inside each coil a single enamel in the tone of its passage: a leaf that lies along the winding
+  for(const b of boughs) if(b.on&&b.c.s.k>0.9){ const c=b.c, col=P(H.tone(c.s.m),0.5,0.74,0.4+0.2*c.s.top), n=2+Math.round(3*c.s.vel); for(let j=0;j<n;j++){ const a=j*2.1+c.k, r=c.r*(0.42+0.3*((j*0.37)%1)); ctx.save(); ctx.translate(c.x+Math.cos(a)*r,c.y+Math.sin(a)*r); ctx.rotate(a+1.2); const l=c.r*0.15; ctx.beginPath(); ctx.moveTo(-l,0); ctx.quadraticCurveTo(0,-l*0.75,l,0); ctx.quadraticCurveTo(0,l*0.75,-l,0); ctx.closePath(); ctx.fillStyle=_pmCss(col); ctx.fill(); ctx.strokeStyle=_pmCss(edge,0.8); ctx.lineWidth=Math.max(1,S*0.0025); ctx.stroke(); ctx.restore(); } }
+  // the meadow at the foot: thick, in the chords' tones, thinning upward
+  const nF=Math.round(900*rev); for(let i=0;i<nF;i++){ const d=Math.pow(R(),0.55), x=CW*R(), y=CH*(0.83+0.18*d)+S*0.02*Math.sin(x/CW*7), i2=Math.min(N-1,Math.floor(R()*N)), fl=R()>0.9, r=S*(fl?0.005+0.009*d*R():0.008+0.012*R()), c=fl?P(H.tone(i2),0.45,0.7,0.5+0.26*R()):_pmMix(P(fam(2),0.3,0.5,0.1+0.1*R()),[26,34,22],0.5); ctx.beginPath(); ctx.ellipse(x,y,r*(fl?1.1:2.1),r*(fl?1:0.6),fl?0:-1.57+(R()-0.5)*1.3,0,7); ctx.fillStyle=_pmCss(c,0.95); ctx.fill(); }
+  _pmFinish(ctx,CW,CH,'canvas',ss);
+}
+
+// AF KLINT hears: a light circle and a dark one come together and go through each other; every ring is a passage and changes its
+// tone on the line where they meet. One thread winds out of the meeting. No signs, no letters.
+function _svKlint(ctx,CW,CH,chords,lim,gc,ss,mode){
+  const T=_svTools(chords,gc,lim,CW,CH,ss,mode,0x3d0b), {H,cn,N,S,P,fam,far,R,X,isBW,rev,seg}=T;
+  const gA=_pmMix(P(fam(0),0.3,0.45,0.74),[238,224,200],0.35), gB=P(far,0.35,0.55,0.27); ctx.fillStyle=_pmCss(gA); ctx.fillRect(0,0,CW,CH);
+  const rise=X.trend>=0.5, an=(0.08+1.05*Math.min(1,X.leaps*1.3))*(R()<0.5?1:-1), hor=CH*(0.5+0.08*(R()-0.5)), sl=Math.tan(Math.max(-1.2,Math.min(1.2,an)));
+  ctx.beginPath(); const L=CW+CH, nx=Math.cos(an), ny=Math.sin(an); ctx.moveTo(CW/2-nx*L,hor-ny*L); ctx.lineTo(CW/2+nx*L,hor+ny*L); ctx.lineTo(CW/2+nx*L-ny*L,hor+ny*L+nx*L); ctx.lineTo(CW/2-nx*L-ny*L,hor-ny*L+nx*L); ctx.closePath(); ctx.fillStyle=_pmCss(gB); ctx.fill(); _pmMottle(ctx,0,0,CW,CH,0.5,ss,10);
+  const mx=CW*(0.5+0.1*(R()-0.5)), Ra=S*(0.44+0.08*X.loud), Rb=S*(0.34+0.1*(1-X.pace)), up=[-Math.sin(an),Math.cos(an)], da=Ra*0.62, db=Rb*0.7;
+  const A={x:mx-up[0]*da,y:hor-up[1]*da,r:Ra}, B={x:mx+up[0]*db+(rise?1:-1)*S*0.07,y:hor+up[1]*db,r:Rb};
+  // rings: a wash in several thin coats, the pigment lying thicker at one edge
+  const disc=(c,n,k0,k1,lit)=>{ for(let k=n-1;k>=0;k--){ const s=seg(k0+k,k1), w=c.r*(k+1)/n; if(!s.on) continue; const col=P(k%3===1?far:H.tone(s.m),0.28,0.5,lit?0.6+0.24*s.top-(k%2)*0.12:0.24+0.22*s.top+(k%2)*0.1), g=_svE(s.k);
+      const pt=[]; for(let i=0;i<56;i++){ const a=i/56*Math.PI*2; pt.push([c.x+Math.cos(a)*w*g*(1+0.006*Math.sin(a*3+k)),c.y+Math.sin(a)*w*g*(1+0.006*Math.cos(a*2+k))]); } _pmWash(ctx,pt,col,R,1,S*0.004,0.35,ss+k*7+(lit?1:90)); 
+      { const c2=P(k%3===1?H.tone(s.m):far,0.28,0.5,lit?0.44+0.2*s.top+(k%2)*0.1:0.42+0.2*s.top-(k%2)*0.1); ctx.save(); ctx.beginPath(); ctx.arc(c.x,c.y,w*g,Math.atan2(up[1],up[0])+(k%2?0:0.28*(s.top-0.5)*4)*0-Math.PI,Math.atan2(up[1],up[0])); ctx.closePath(); ctx.clip(); ctx.fillStyle=_pmCss(c2); ctx.fillRect(c.x-w-2,c.y-w-2,w*2+4,w*2+4); _pmMottle(ctx,c.x-w,c.y-w,w*2,w*2,0.5,ss+k*11,8); ctx.restore(); } } };
+  const nA=5+Math.round(3*X.pace), nB=4+Math.round(2*X.leaps), all=nA+nB;
+  disc(A,nA,0,all,true); disc(B,nB,nA,all,false);
+  // the meeting: inside both circles every ring turns to its opposite tone and the light comes through
+  if(rev>0.55){ const k=_svE((rev-0.55)*3); ctx.save(); ctx.beginPath(); ctx.arc(A.x,A.y,A.r,0,7); ctx.clip(); ctx.beginPath(); ctx.arc(B.x,B.y,B.r,0,7); ctx.clip(); ctx.fillStyle=_pmCss(_pmMix(P(fam(0),0.6,0.8,0.7),[255,236,190],0.35),k); ctx.fillRect(0,0,CW,CH);
+    for(let q=0;q<11;q++){ const s=seg(q,11), r=B.r*(0.3+0.075*q); ctx.beginPath(); ctx.arc(B.x,B.y,r,0,7); ctx.strokeStyle=_pmCss(P(q%2?far:H.tone(s.m),0.4,0.62,0.42+0.2*(q%3)),0.85*k); ctx.lineWidth=S*(0.008+0.02*s.vel); ctx.stroke(); } _pmMottle(ctx,0,0,CW,CH,0.4,ss+5,14); ctx.restore(); }
+  // the thread: out of the meeting it winds round and leaves through the frame; beads sit on it, one for each passage, large where it is loud
+  { const ox=mx, oy=hor, tn=2.4+X.pace, nP=260, m=Math.floor(nP*Math.min(1,rev*1.05)), sg=rise?-1:1, pt=(t)=>{ const a=sg*t*tn*Math.PI*2+an, r=S*(0.02+0.92*Math.pow(t,1.5)); return [ox+Math.cos(a)*r,oy+Math.sin(a)*r*1.12]; };
+    const under=(p,t)=>t>0.4&&Math.hypot(p[0]-B.x,p[1]-B.y)<B.r&&Math.hypot(p[0]-A.x,p[1]-A.y)>A.r; for(const pass of [0,1]){ let up0=1; ctx.beginPath(); for(let i=0;i<=m;i++){ const p=pt(i/nP); if(under(p,i/nP)){ up0=1; continue; } up0?ctx.moveTo(p[0],p[1]):ctx.lineTo(p[0],p[1]); up0=0; } ctx.lineCap='round'; ctx.strokeStyle=pass?_pmCss([250,240,216],0.95):_pmCss(_pmMix(gB,[20,14,20],0.6),0.55); ctx.lineWidth=S*(pass?0.0065:0.013); ctx.stroke(); }
+    const nL=4+Math.round(5*X.pace); for(let q=0;q<nL;q++){ const s=seg(q,nL), t=0.3+0.66*q/nL; if(t>rev) break; const p=pt(t), r=S*(0.011+0.02*s.vel); if(under(p,t)) continue; ctx.beginPath(); ctx.arc(p[0],p[1],r,0,7); ctx.fillStyle=_pmCss(q%2?gB:P(H.tone(s.m),0.4,0.6,0.55)); ctx.fill(); ctx.strokeStyle=_pmCss([250,240,216],0.95); ctx.lineWidth=S*0.0065; ctx.stroke(); } }
+  _pmFinish(ctx,CW,CH,'paper',ss);
+}
+
+// BAUHAUS hears: one construction on one slanting axis. A great disc the frame cuts, the beam that holds it, and across the beam
+// the piece itself as bars, each as long as its passage is loud; where planes cross, the colour changes. Paper, black and the primaries.
+function _svBauhaus(ctx,CW,CH,chords,lim,gc,ss,mode){
+  const T=_svTools(chords,gc,lim,CW,CH,ss,mode,0x19c7), {H,cn,N,S,R,X,isBW,rev,seg}=T, PAP=[239,231,214], INK=[24,22,24], GR=[150,146,138];
+  const pri=isBW?[[70,70,70],[190,190,190],[110,110,110]]:[[206,48,36],[236,186,30],[32,72,150]];
+  // which primary leads: the one nearest to the piece's home tone, then the farthest
+  const hd=(a,b)=>{ const d=Math.abs(_mzHue(a)-_mzHue(b)); return Math.min(d,360-d); }, f0=H.FF.length?H.FF[0].col:pri[0], ord=pri.slice().sort((a,b)=>hd(a,f0)-hd(b,f0)), c1=ord[0], c3=ord[1], c2=ord[2];
+  ctx.fillStyle=_pmCss(X.major?PAP:_pmMix(PAP,GR,0.35)); ctx.fillRect(0,0,CW,CH);
+  const sg=X.trend>=0.5?-1:1, th=sg*(0.5+0.45*X.leaps+0.15*R()), L=Math.hypot(CW,CH), ox=CW*(0.5+0.12*(R()-0.5)), oy=CH*(0.52+0.1*(R()-0.5)), Q=S*(0.36+0.14*X.loud);
+  ctx.save(); ctx.translate(ox,oy); ctx.rotate(th+Math.PI/2);   // along x runs the axis, y is across it
+  const box=(x,y,w,h,c,a)=>{ ctx.fillStyle=_pmCss(c,a); ctx.fillRect(x,y,w,h); }, dx=-S*(0.42+0.12*R()), dy=(R()<0.5?-1:1)*Q*0.42, k1=_svE(rev*4);
+  // the large plane behind, grey, and the disc
+  box(-L*0.12,dy>0?-L:0,S*0.62,L,_pmMix(PAP,GR,0.55),k1); ctx.beginPath(); ctx.arc(dx,dy,Q*k1,0,7); ctx.fillStyle=_pmCss(c1); ctx.fill();
+  // inside the disc: the half beyond the beam is black, with rings of paper as many as the piece has voices
+  if(rev>0.15){ ctx.save(); ctx.beginPath(); ctx.arc(dx,dy,Q,0,7); ctx.clip(); box(-L,dy>0?-L:0,L*2,L,INK,1); ctx.restore(); }
+  // the bars across the beam: the piece from one end to the other
+  const nB=9+Math.round(8*X.pace), x0=dx+Q*1.03, x1=S*1.02, bw=(x1-x0)/nB; for(let k=0;k<nB;k++){ const s=seg(k,nB); if(!s.on) break; const len=S*(0.1+0.62*Math.pow(s.vel,1.5))*(0.55+0.9*s.top)*_svE(s.k), wB=bw*(k%3===1?0.3:0.56), sq=k/nB>0.4&&k/nB<0.75, x=x0+k*bw, side=dy>0?-1:1, back=len*0.28, c=(sq?[c3,INK,c1,c3,c1]:[INK,c2,INK,c3,c1])[(k+(s.top>0.5?1:0))%5]; box(x,side>0?-back:-len,wB,len+back,c,1); }
+  // the beam
+  box(-L*0.5+(1-_svE(rev*2))*L,-S*0.022,L,S*0.044,INK,1); box(-L*0.5,-S*0.062,L*_svE(rev*1.6),S*0.008,INK,1);
+  if(rev>0.15){ const nR=2+Math.round(Math.min(4,X.poly)); ctx.save(); ctx.beginPath(); ctx.rect(-L,dy>0?-L-S*0.085:S*0.045,L*2,L); ctx.clip(); ctx.strokeStyle=_pmCss(PAP); ctx.lineWidth=S*0.007; for(let q=0;q<nR;q++){ ctx.beginPath(); ctx.arc(dx,dy,Q*(0.9-0.17*q),0,7); ctx.stroke(); } ctx.restore(); }
+  // one transparent square stands across the bars: under it every colour turns
+  if(rev>0.5){ const q=S*(0.26+0.1*X.loud), x=x0+(x1-x0)*0.42, y=dy>0?-q*1.15:q*0.15; ctx.save(); ctx.globalCompositeOperation='multiply'; box(x,y,q,q,c2,0.8*_svE((rev-0.5)*4)); ctx.restore(); }
+  // the counterweight: a quarter of a circle on the other side of the beam, and one small full point
+  if(rev>0.7){ const y=dy>0?S*0.022:-S*0.022, x=S*0.38, r=S*0.24*_svE((rev-0.7)*5); ctx.beginPath(); ctx.moveTo(x,y); ctx.arc(x,y,r,dy>0?0:-Math.PI/2,dy>0?Math.PI/2:0); ctx.closePath(); ctx.fillStyle=_pmCss(c3); ctx.fill(); ctx.beginPath(); ctx.arc(x-S*0.12,y+(dy>0?1:-1)*S*0.2,S*0.032,0,7); ctx.fillStyle=_pmCss(INK); ctx.fill(); }
+  ctx.restore(); _pmFinish(ctx,CW,CH,'paper',ss);
+}
+const _SOLO_NEW={'kusama4':_svKuSphere,'thomas2':_svThomas,'lichtenstein0':_svLichten,'gold5':_svKlimt,'spiral0':_svKlint,'bauhaus0':_svBauhaus};
+function _soloNew(k,v,ctx,CW,CH,chords,lim,gc,seed,mode){ const f=_SOLO_NEW[k+v]; if(!f) return false; if(lim&&chords&&chords.length){ ctx.save(); try{ f(ctx,CW,CH,chords,lim,gc,seed|0,mode); } finally { ctx.restore(); } } return true; }
+/*SOLONEW END*/
 const _ONE={
   kusama:{on:1,syn:1,ways:{pumpkin:{v:6,mix:1,w:{major:1,regular:1,loud:1}}, flowers:{v:7,mix:1,w:{major:2,poly:1,pace:1}}, tulips:{v:9,mix:1,w:{major:1,legato:1,leaps:1}}, room:{v:0,fn:'room',w:{pace:-3,legato:2,loud:-1,dyn:-1,register:1,contrast:-1,rests:1}}, net:{v:-1,fn:'net',w:{back:2,regular:2,span:-1,rep:1,contrast:-1,major:-1}}, dots:{v:5,fn:'dots',w:{poly:3,pace:1,loud:1,rep:1}},
     spheres:{v:4,fn:'spheres',w:{leaps:3,legato:-1,major:1,regular:1}}, chains:{v:1,fn:'chains',w:{pace:2,regular:2,leaps:-2,poly:-2}}, life:{v:8,fn:'life',w:{rise:2,contrast:2,dyn:2,span:1,regular:-1,climax:1,loud:1,major:-1}}}},   // fn: her way painted by _kuWay; the net is new and has no variant, so it never joins an inner fusion
@@ -23297,12 +23476,13 @@ function _onePlan(K,n){
 function _onePaint(k,ctx,CW,CH,chords,lim,gc,seed,mode,ph){
   // FREE (21 Dec 2026, his report from main: "empty swipes, the Free variants are damaged"): the plan below picks among all his ways and inner fusions, and Free then
   // cut every variant in it down to its three — two swipes became one picture, a fusion became a variant with itself. Free paints his three variants as it always did.
-  if(_variantCap!=null){ const was0=_oneIn; _oneIn=true; try{ globalThis.__ONE={k,attempt:Math.max(0,ph|0)%_variantCap,kind:'free',pick:''}; }catch(_){} try{ return _fuRealOverlay(k,ctx,CW,CH,chords,lim,gc,seed,mode,Math.max(0,ph|0)); } finally { _oneIn=was0; } }
+  if(_variantCap!=null){ const was0=_oneIn; _oneIn=true; try{ globalThis.__ONE={k,attempt:Math.max(0,ph|0)%_variantCap,kind:'free',pick:''}; }catch(_){} try{ if(_soloNew(k,Math.max(0,ph|0)%_variantCap,ctx,CW,CH,chords,lim,gc,seed,mode)) return; return _fuRealOverlay(k,ctx,CW,CH,chords,lim,gc,seed,mode,Math.max(0,ph|0)); } finally { _oneIn=was0; } }
   const K=_oneRead(k,chords,gc,mode); let n=Math.max(0,ph|0); if(_variantCap!=null) n%=_variantCap;   // Free: the first swipes only
   const D=_onePlan(K,n), sd=(n<_ONE_ROUND && !D.again) ? seed : ((seed^Math.imul(n,2654435761))>>>0);
   try{ globalThis.__ONE={k,attempt:n,kind:D.kind,pick:D.n}; }catch(_){}
   const was=_oneIn; _oneIn=true;
   try{
+    if(D.kind==='pure' && _soloNew(k,D.v[0],ctx,CW,CH,chords,lim,gc,sd,mode)) return;
     if(D.kind==='pure') return D.fn ? _kuWay(D.fn,ctx,CW,CH,chords,lim,gc,sd) : _fuRealOverlay(k,ctx,CW,CH,chords,lim,gc,sd,mode,D.v[0]);
     const G=globalThis, keep=G.__PAINT_FU_PHS, keys=D.v.map(()=>k);
     G.__PAINT_FU_PHS={keys,phs:D.v,fs:D.kind,rv:9};
