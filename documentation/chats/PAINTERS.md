@@ -786,6 +786,8 @@ He saw a Genesis Thomas × Rothko on the phone: "Musia to byť také lentilky?",
   meet), Bauhaus 0 (one slanting construction). Blind, 12 pairs: 8.83 against 7.56. Code: `_SOLO_NEW` + `_soloNew` before `_ONE`, called only from `_onePaint`
   for a pure way (Free too); every fusion, the painter with himself included, still cuts from the old variant, which stays in the code.
   What helped: one event the frame cuts in place of a grid, a row of icons or a scatter. The SVG export now knows `miterLimit`.
+  The same day, his yes to three touches: no red rays behind Lichtenstein's red sun (it read as the rising sun flag; keep it so), Klimt's trunk wider with
+  a denser mosaic, Kusama's sphere flat in colour, its volume only from the size of the dots.
 - 24 Dec, rounds 17 and 18 (blind set 8.73); the owner took all eleven. Light on five good builds: Delaunay 5 one road from day to night, Vasarely 0 a
   lamp over the ball and a pale corner, Monet 2 a warm glow and a reflection narrow and brightest at the shore, Picasso 8 one lit plane and a shade,
   Matisse 2 the white of the paper between the cuts. Six new builds: Stella 2 two unequal flights of stripes, Thomas 4 a curtain drawn aside, Bauhaus 3

@@ -23228,7 +23228,7 @@ function _svKuSphere(ctx,CW,CH,chords,lim,gc,ss,mode){
   const fl=_pmMix(wall,ink,X.loud>0.62?0.1:0.35); { const g=ctx.createLinearGradient(0,hz-S*0.03,0,CH); g.addColorStop(0,_pmCss(wall,0)); g.addColorStop(0.12,_pmCss(_pmMix(fl,ink,0.55),0.9)); g.addColorStop(1,_pmCss(fl)); ctx.fillStyle=g; ctx.fillRect(0,hz-S*0.03,CW,CH-hz+S*0.03); }
   for(let j=0,y=hz+S*0.012,h=S*0.012;y<CH+h&&j<40;j++){ const z=(y-hz)/(CH-hz), w=S*(0.05+0.17*z); for(let i=-1;(i-1)*w<CW;i++){ const x=CW/2+(i-Math.ceil(CW/w/2))*w+(j%2?w/2:0); if(rev<0.15+0.5*z||inBall(x,y)) continue; ctx.beginPath(); ctx.ellipse(x,y,w*0.33,h*0.42,0,0,7); ctx.fillStyle=_pmCss(wdot); ctx.fill(); } h=S*(0.014+0.075*z); y+=h; }
   // a sphere of dots: Fibonacci's order on a ball, each dot foreshortened and as large as it is lit
-  { const dx=lx*Q, dy=ly*Q, g=ctx.createLinearGradient(cx+dx,cy+dy,cx-dx,cy-dy); g.addColorStop(0,_pmCss(_pmMix(A,[255,246,226],0.16))); g.addColorStop(0.4,_pmCss(A)); g.addColorStop(0.55,_pmCss(_pmMix(A,wall,0.4),0.9)); g.addColorStop(0.66,_pmCss(_pmMix(A,wall,0.8),0.45)); g.addColorStop(0.715,_pmCss(wall,0)); g.addColorStop(1,_pmCss(wall,0)); ctx.beginPath(); ctx.arc(cx,cy,Q,0,7); ctx.fillStyle=g; ctx.fill();
+  { const dx=lx*Q, dy=ly*Q, g=ctx.createLinearGradient(cx+dx,cy+dy,cx-dx,cy-dy); g.addColorStop(0,_pmCss(A)); g.addColorStop(0.5,_pmCss(A)); g.addColorStop(0.62,_pmCss(_pmMix(A,wall,0.35),0.6)); g.addColorStop(0.715,_pmCss(wall,0)); g.addColorStop(1,_pmCss(wall,0)); ctx.beginPath(); ctx.arc(cx,cy,Q,0,7); ctx.fillStyle=g; ctx.fill();
     ctx.save(); ctx.beginPath(); ctx.arc(cx,cy,Q,0,7); ctx.clip(); const n=230+Math.round(260*X.pace), GA=Math.PI*(3-Math.sqrt(5)), tilt=-0.5+R(), ct=Math.cos(tilt), sn=Math.sin(tilt), lz=0.25;
     for(let m=0;m<n*Math.min(1,rev*1.25);m++){ const yy=1-2*(m+0.5)/n, rr=Math.sqrt(1-yy*yy), a=m*GA, x0=Math.cos(a)*rr, z0=Math.sin(a)*rr, y1=yy*ct-z0*sn, z1=yy*sn+z0*ct; if(z1<=0.03) continue;
       const px=cx+x0*Q, py=cy+y1*Q, p=side(px,py); if(p<-0.42) continue; const e=H.ev[Math.floor(m*cn/n)%cn], L=Math.max(0,Math.min(1,0.5+0.5*p+lz*z1)), r=Q*Math.sqrt(4/n)*(0.3+0.52*L)*(0.72+0.42*e.vel)*(0.6+0.4*_svE((p+0.42)*2.2)), an=Math.atan2(y1,x0);
@@ -23274,8 +23274,8 @@ function _svLichten(ctx,CW,CH,chords,lim,gc,ss,mode){
     if(rev>0.45){ const P3=star(Math.max(7,n1-3),S*0.16*big,S*0.4*big,ph+0.55,0.4); ink(()=>path(P3),C,in3); }
   } else {
     // the long rays: every second one is air, every other an ink, and they widen as the passage is loud
-    const n=7+Math.round(6*X.pace), W=[]; for(let k=0;k<n;k++) W.push(0.4+seg(k,n).vel); const tw=W.reduce((a,b)=>a+b,0)*2; let a=ph; ctx.fillStyle=_lcCss(air); ctx.fillRect(0,0,CW,CH);
-    for(let k=0;k<n;k++){ const w=W[k]/tw*Math.PI*2, on=seg(k,n).on, g=seg(k,n).k; a+=w; if(on){ const a0=a, a1=a+w, L=D*1.1*_svE(g); ink(()=>path([[cx,cy],[cx+Math.cos(a0)*L,cy+Math.sin(a0)*L],[cx+Math.cos(a1)*L,cy+Math.sin(a1)*L]]),k%2?in1:in3,null); } a+=w; }
+    const n=7+Math.round(6*X.pace), W=[]; for(let k=0;k<n;k++) W.push(seg(k,n).vel); { const a=Math.min(...W), b=Math.max(...W); for(let k=0;k<n;k++) W[k]=0.3+1.9*(W[k]-a)/((b-a)||1); } const tw=W.reduce((a,b)=>a+b,0)*2; let a=ph; ctx.fillStyle=_lcCss(air); ctx.fillRect(0,0,CW,CH);
+    for(let k=0;k<n;k++){ const w=W[k]/tw*Math.PI*2, on=seg(k,n).on, g=seg(k,n).k; a+=w; if(on){ const a0=a, a1=a+w, L=D*1.1*_svE(g); ink(()=>path([[cx,cy],[cx+Math.cos(a0)*L,cy+Math.sin(a0)*L],[cx+Math.cos(a1)*L,cy+Math.sin(a1)*L]]),in2,null); } a+=w*(0.6+0.8*((k*5)%3)/2); }
     const r=S*(0.27+0.08*X.loud)*k1; ink(()=>{ ctx.beginPath(); ctx.arc(cx,cy,r,0,7); },C,in3);
   }
   // the smoke or the cloud: one heavy body of round billows, drawn by his swinging lines; the piece decides where it lies
@@ -23312,8 +23312,8 @@ function _svKlimt(ctx,CW,CH,chords,lim,gc,ss,mode){
   const shine=(b)=>{ for(let i=2;i<b.pts.length-6;i+=5){ if(R()<0.5) continue; const p=b.pts[i],q=b.pts[Math.min(b.pts.length-1,i+4)], w=wB(b.c)*(1-i/b.pts.length); ctx.strokeStyle=_pmCss(G(0.8+0.15*R()),0.7); ctx.lineWidth=Math.max(1,w*0.1); ctx.beginPath(); ctx.moveTo(p[0]-w*0.16,p[1]-w*0.16); ctx.lineTo(q[0]-w*0.16,q[1]-w*0.16); ctx.stroke(); } };
   // each bough is laid over the one before it, so where they cross one goes under
   for(const b of boughs.slice().reverse()) if(b.on){ line(b.pts,wB(b.c)+S*0.012,S*0.012,edge); line(b.pts,wB(b.c),S*0.006,G((night?0.6:0.28)+0.1*(R()-0.5))); shine(b); }
-  line(tr,S*0.165,S*0.07,edge); line(tr,S*0.15,S*0.06,G(night?0.56:0.33));
-  for(let i=0;i<46*rev;i++){ const t=R()*0.96, p=tk(t), w=S*(0.15-0.09*t); ctx.fillStyle=_pmCss(R()<0.25?P(H.tone((i*13)%cn),0.5,0.75,0.5):G(0.25+0.7*R()),0.9); const h=S*(0.012+0.022*R()); ctx.fillRect(p[0]+(R()-0.5)*w*0.72,p[1]-h/2,S*(0.006+0.012*R()),h); }
+  line(tr,S*0.215,S*0.072,edge); line(tr,S*0.2,S*0.06,G(night?0.56:0.33));
+  for(let i=0;i<150*rev;i++){ const t=Math.pow(R(),0.6)*0.94, p=tk(t), w=S*(0.2-0.14*Math.pow(t,0.7)); if(t>0.35+rev*1.2) continue; ctx.fillStyle=_pmCss(R()<0.25?P(H.tone((i*13)%cn),0.5,0.75,0.5):G(0.25+0.7*R()),0.9); const h=S*(0.012+0.022*R()); ctx.fillRect(p[0]+(R()-0.5)*w*0.72,p[1]-h/2,S*(0.006+0.012*R()),h); }
   // inside each coil a single enamel in the tone of its passage: a leaf that lies along the winding
   for(const b of boughs) if(b.on&&b.c.s.k>0.9){ const c=b.c, col=P(H.tone(c.s.m),0.5,0.74,0.4+0.2*c.s.top), n=2+Math.round(3*c.s.vel); for(let j=0;j<n;j++){ const a=j*2.1+c.k, r=c.r*(0.42+0.3*((j*0.37)%1)); ctx.save(); ctx.translate(c.x+Math.cos(a)*r,c.y+Math.sin(a)*r); ctx.rotate(a+1.2); const l=c.r*0.15; ctx.beginPath(); ctx.moveTo(-l,0); ctx.quadraticCurveTo(0,-l*0.75,l,0); ctx.quadraticCurveTo(0,l*0.75,-l,0); ctx.closePath(); ctx.fillStyle=_pmCss(col); ctx.fill(); ctx.strokeStyle=_pmCss(edge,0.8); ctx.lineWidth=Math.max(1,S*0.0025); ctx.stroke(); ctx.restore(); } }
   // the meadow at the foot: thick, in the chords' tones, thinning upward
