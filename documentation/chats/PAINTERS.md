@@ -796,3 +796,7 @@ He saw a Genesis Thomas × Rothko on the phone: "Musia to byť také lentilky?",
   Miró 3 two forms pass through each other, Miró 6 sails on three knots, Bauhaus 2 one road of quarter turns, Picasso 4 a bottle cut into three shards,
   Picasso 6 the harlequin's cloth, Thomas 5 rows torn open with the light in the tear. Rule: the thing is cut by the sheet and the guest changes its
   edge, he does not fill it. A line drawn with `q.l` must start before t 0.68, later it stays half transparent.
+- 24 Dec, round 20 (round 19 judged blind: 8.74 against 8.43, only Thomas 5 lost to its older self, 8.6 to 8.8); the owner took all five: Picasso 0 one
+  beam through a room of planes, Picasso 7 the side of a guitar seen close, Picasso 9 five sheets of paper with a third colour where they overlap,
+  Matisse 9 noon light through shutters over wall, table and floor, Mitchell 1 two slopes with the light in the notch. Francis 3 stays: hung from
+  the upper edge the colour made icicles or tongues, twice weaker than the old one.
