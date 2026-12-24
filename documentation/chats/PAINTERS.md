@@ -788,6 +788,12 @@ He saw a Genesis Thomas × Rothko on the phone: "Musia to byť také lentilky?",
   What helped: one event the frame cuts in place of a grid, a row of icons or a scatter. The SVG export now knows `miterLimit`.
   The same day, his yes to three touches: no red rays behind Lichtenstein's red sun (it read as the rising sun flag; keep it so), Klimt's trunk wider with
   a denser mosaic, Kusama's sphere flat in colour, its volume only from the size of the dots.
+- **Solo pictures, the second six, 24 Dec 2026** (his pick: all six, with three touches shown on a sheet): Lichtenstein 1 (one landscape through all the panels
+  of a comic page), Pollock 6 (strokes turn round one place of light), Mondrian 9 (one great plane among small squares; its place, shape and colour from the
+  piece), RafFel 6 (strings of light bent by one bright string, the melody), Picasso 0 (a guitar in major, a violin in minor, cut by the frame), af Klint 1
+  (one great shell over the line between light and dark). Blind, 12 pairs: 8.74 against 7.67, all twelve for the new. Same table `_SOLO_NEW`; fusions unchanged.
+  Dropped on the way: RafFel's plate as shaded relief (read as computer plasma), short thick rounded strokes for Pollock (capsules), af Klint's small
+  second shell (a stamp). A dot screen must be drawn only inside its own panel, or the SVG grows to 24 MB.
 - 24 Dec, rounds 17 and 18 (blind set 8.73); the owner took all eleven. Light on five good builds: Delaunay 5 one road from day to night, Vasarely 0 a
   lamp over the ball and a pale corner, Monet 2 a warm glow and a reflection narrow and brightest at the shore, Picasso 8 one lit plane and a shade,
   Matisse 2 the white of the paper between the cuts. Six new builds: Stella 2 two unequal flights of stripes, Thomas 4 a curtain drawn aside, Bauhaus 3
@@ -802,3 +808,24 @@ He saw a Genesis Thomas × Rothko on the phone: "Musia to byť také lentilky?",
   beam through a room of planes, Picasso 7 the side of a guitar seen close, Picasso 9 five sheets of paper with a third colour where they overlap,
   Matisse 9 noon light through shutters over wall, table and floor, Mitchell 1 two slopes with the light in the notch. Francis 3 stays: hung from
   the upper edge the colour made icicles or tongues, twice weaker than the old one.
+
+## Genesis: new builds for the leaders (24 Dec 2026, his word on the card: "Áno, na dev")
+
+- **What it is.** In a Genesis of two to four different painters the leader gets a build of his own that holds places for the guests. The guest is
+  never a second object laid on the picture: his form is seen only through what it does to the leader's own matter (Rothko's veil, Monet's reflection,
+  RafFel's strings, Vasarely's net, Klimt's gold that comes off). The second painter paints with his hand, the third is the colour and a place, the
+  fourth the ground or a second place.
+- **Blind set of 24 newly drawn fusions** (inner critic, `ext-kritik-2/sada11-24/` in the project files): the app 8.34, the new one 8.62; the 18 fusions
+  that changed 8.32 to 8.69; 16 better, 2 worse (Bauhaus v1, Kandinsky v9 × Pollock). Two tuned pictures reached 9.5. The goal of 9.0 on average is NOT
+  reached. Stella, Riley, Bauhaus and Miró have no strong new build yet.
+- **Unchanged, on purpose** (`_gnOn` in `02-draw.jsx`, set by `paintAll` for each picture): the variant Listens (0), a Genesis led by Pollock, the
+  protected pairs (Hokusai, Lichtenstein, Matisse, Picasso, Pollock as the only partner), a painter with himself, Synthesis, Collage, solo. His word of
+  24 Dec: Listens and the protected pairs are not counted in the average of 9.0.
+- **Rules learnt:** no closed outline of the guest on an empty ground (a stamp), no short strokes across an edge (fur, twigs), no row of one thing from
+  small to large, no crossing soft lumps, the ground is one plane; the poster painters may stay flat. After the main form of a fusion of three or more
+  call `s.plain()` before further raw forms, or the third painter's colour muddies them.
+- **Switches for the workshop only:** `globalThis.__GN20=0` before the first painting shows the Genesis without the new builds; `globalThis.__GN20xx=0`
+  one leader's (`ho` Hokusai, `va` Vasarely, `ma` Matisse, `ra` RafFel, `ak` af Klint, `mo` Monet, `mi` Mitchell, `th` Thomas, `fr` Francis, `pk` Picasso,
+  `kl` Klimt, `li` Lichtenstein).
+- **Checked headlessly:** smoke, service buttons, 240 solo pictures, 86 older fusions pixel for pixel, the growth with the playing. Not checked: a phone,
+  the poster, vector and video export of a new Genesis. `ios` and `android` are not level yet: they wait for the store build 1.6.2.
