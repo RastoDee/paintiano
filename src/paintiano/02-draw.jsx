@@ -7588,7 +7588,7 @@ function _lcPattern(c,step){ const k=c.key+'|'+step; let p=_lcPatMemo.get(k); if
   x.fillStyle=`rgb(${G[0]},${G[1]},${G[2]})`; x.fillRect(0,0,step,step);
   const dots=(ink,cov,pts)=>{ if(!ink||!cov) return; const C=I[ink]; const r=step*Math.sqrt(cov/(2*Math.PI)); x.fillStyle=`rgb(${C[0]},${C[1]},${C[2]})`; x.beginPath(); for(const [px,py] of pts){ x.moveTo(px+r,py); x.arc(px,py,r,0,6.2832); } x.fill(); };
   const h=step/2; dots(s.d,s.c,[[0,0],[step,0],[0,step],[step,step],[h,h]]); dots(s.d2,s.c2,[[h,0],[h,step],[0,h],[step,h]]);
-  p=x.createPattern(cv,'repeat'); _lcPatMemo.set(k,p); return p; }
+  p=x.createPattern(cv,'repeat'); p.__cv=cv; _lcPatMemo.set(k,p); return p; }
 // snap a chord colour to red / yellow / blue by hue (grey steps in B&W); returns the palette entry itself
 function _lcPrim(rgb,isBW){ if(isBW){ const l=rgb[0]*0.299+rgb[1]*0.587+rgb[2]*0.114; return l>150?_LC_GREY[1]:l>90?_LC_GREY[2]:_LC_GREY[0]; }
   const mx=Math.max(rgb[0],rgb[1],rgb[2]), mn=Math.min(rgb[0],rgb[1],rgb[2]), d=mx-mn; if(d<18) return _LC_PRIM[0]; let h= mx===rgb[0]?((rgb[1]-rgb[2])/d)%6 : mx===rgb[1]?(rgb[2]-rgb[0])/d+2 : (rgb[0]-rgb[1])/d+4; h*=60; if(h<0) h+=360;
