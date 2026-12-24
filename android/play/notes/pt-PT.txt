@@ -1,4 +1,3 @@
-Novidades da 1.6.2
-• Introduz a tua chave Pro mais depressa: «Tenho uma chave» está agora no topo da página Pro.
-• Síntese: os pintores pintam juntos um só quadro, guiados por qualquer um dos 24.
-• Gênese: de 2 a 4 pintores nasce um novo, que herda algo de cada um.
+Novidades da 1.6.3
+• Um pintor consigo mesmo: Gênese e Síntese pintam um quadro novo pela sua própria mão.
+• A Gênese cresce com a música, nota a nota.

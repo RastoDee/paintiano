@@ -1,4 +1,3 @@
-Nouveautés de la 1.6.2
-• Saisis ta clé Pro plus vite : « J’ai une clé » est maintenant en haut de la page Pro.
-• Synthèse : les peintres peignent un seul tableau ensemble, menés par l’un des 24.
-• Genèse : de 2 à 4 peintres naît un nouveau, qui hérite de chacun.
+Nouveautés de la 1.6.3
+• Un peintre avec lui-même : Genèse et Synthèse peignent un nouveau tableau de sa propre main.
+• La Genèse grandit avec la musique, note après note.
