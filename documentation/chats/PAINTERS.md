@@ -743,7 +743,11 @@ He saw a Genesis Thomas × Rothko on the phone: "Musia to byť také lentilky?",
 - 24 Dec, round 12, the owner took all six from the old/new sheets; each stood on a twin's plan before: Vasarely 8 (one net round two pillars),
   Vasarely 1 (stripes that swell, no disc), RafFel 4 (frames that lean on each other and wind into an eye), Riley 5 (the striped cloth folded),
   Monet 6 (the bridge and its picture in the water close one round), Stella 1 (two frames linked like a chain).
-  Twins still there: Vasarely 0/3/4 (ball on a net), Riley 0/1/4 (waves), Monet 9 (the old bridge).
+- 24 Dec, round 13, the owner took all but Haring 7 (the old one stays): Monet 9 (a sea gate with the sun in it), Klimt 9 (an orchard of mosaic
+  rounds), Delaunay 1 (one disc over a wall of windows, each window turns its colours), Vasarely 4 (the net over a disc), Hokusai 2 (a waterfall).
+  Twins still there: Vasarely 0/3, Riley 0/1/4, Klimt 2/5, Hokusai 3/4, Delaunay 5/8 and 6/9, Haring 0/5.
+- 24 Dec, the owner on material and light: every picture that lacks them should get them. A picture led by Mondrian or Bauhaus may stay flat like
+  a poster (its art is the concept), but not when a painter of the hand is in it: then the flat one has to answer him.
 - Known small faults: af Klint 1 and Bauhaus 6 stand on empty paper, Francis on a chessboard, three lone discs in one Klimt; Kandinsky 8 (circle
   with rays) and Kusama's sun of dots keep the same composition for every guest.
 - 23 Dec, later: the new builds were tried on every variant of their 14 painters (140 pairs old / new, project files
