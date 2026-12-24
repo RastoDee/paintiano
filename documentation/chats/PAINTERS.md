@@ -834,3 +834,6 @@ He saw a Genesis Thomas × Rothko on the phone: "Musia to byť také lentilky?",
   `kl` Klimt, `li` Lichtenstein).
 - **Checked headlessly:** smoke, service buttons, 240 solo pictures, 86 older fusions pixel for pixel, the growth with the playing. Not checked: a phone,
   the poster, vector and video export of a new Genesis. `ios` and `android` are not level yet: they wait for the store build 1.6.2.
+- **24 Dec, Thomas × Pollock** (his yes on the card): the protected pair was dark and scattered on every piece. Variants 1–9 now get Thomas's rows of dabs
+  round a place where Pollock pours his paint (long looping threads, some run out between the dabs). Listens stays as it was; all other pairs with Pollock too.
+  Builds for Bauhaus (`__GN20bh`) and Stella (`__GN20st`) are in the code but OFF until his word: `===1` turns them on in the workshop.
