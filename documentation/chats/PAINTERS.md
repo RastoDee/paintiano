@@ -850,8 +850,10 @@ He saw a Genesis Thomas × Rothko on the phone: "Musia to byť také lentilky?",
   **Pollock as the first painter** (`__GN20po`, all ten variants, Listens too) is ON since his yes of 24 Dec (critic 8.74): he had asked why his Synthesis and
   his Genesis are the same. Nothing is closed or filled: one web of threads, and in the place of a guest the thread runs the way the guest's hand runs. With
   Hokusai, Lichtenstein, Matisse or Picasso as the only guest the first-phase pair stays.
-  Still OFF until his word, `===1` turns them on: Miro `__GN20mr` (8.68), Thomas x Pollock in four places `__GN20tq` (8.83), two repairs `__GN20fx`
-  (Klimt with Matisse, Rothko with Kandinsky).
+  Touch-ups ON since his yes of 24 Dec: Matisse with Lichtenstein alone (`__GN20ml`, variants 1-9: paint turns into print, critic 7.62 to 8.79) and `__GN20fx`:
+  Klimt with Matisse (a flooded colour and one thin line under the gold), no eyes in any Genesis led by Klimt (small triangles), Rothko with Kandinsky without
+  the triangle.
+  Still OFF until his word, `===1` turns them on: Miro `__GN20mr` (8.68), Thomas x Pollock in four places `__GN20tq` (8.83).
 - 24 Dec, round 22 (fresh blind set of 24: 8.62; the six weakest were all a readable figure or thing before a ground, 8.33 against 8.72 for the rest);
   the owner took everything. Six builds (blind 8.73 against 8.26, better in all twelve pairs): Mitchell 2 a field in the wind, Matisse 4 the
   parasol seen from under, without its pole, Klee 4 two waters meet (the fish is gone), Miró 7 three lines from edge to edge and the fields change
