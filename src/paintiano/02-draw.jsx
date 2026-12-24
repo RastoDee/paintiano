@@ -23654,7 +23654,7 @@ function _svHarMaze(ctx,CW,CH,chords,lim,gc,ss,mode){
   ctx.restore();
   _pmFinish(ctx,CW,CH,'paper',ss);
 }
-const _SOLO_NEW={'kusama5':_svKuRibs,'thomas7':_svThomasBend,'gold8':_svKlimtMeadow,'matisse5':_svMatWindow,'delaunay7':_svDelTower,'pop5':_svHarMaze,
+const _SOLO_NEW={'kusama5':_svKuRibs,'thomas7':_svThomasBend,'gold8':_svKlimtMeadow,'matisse5':_svMatWindow,'delaunay7':_svDelTower,'pop7':_svHarMaze,
   'kusama4':_svKuSphere,'thomas2':_svThomas,'lichtenstein0':_svLichten,'gold5':_svKlimt,'spiral0':_svKlint,'bauhaus0':_svBauhaus,
   'lichtenstein1':_svLcPage,'pollock6':_svPollShim,'mondrian9':_svMonCheck,'raffel6':_svChladni,'picasso0':_svPicGuitar,'spiral1':_svKlintShell};
 function _soloNew(k,v,ctx,CW,CH,chords,lim,gc,seed,mode){ const f=_SOLO_NEW[k+v]; if(!f) return false; if(lim&&chords&&chords.length){ ctx.save(); try{ f(ctx,CW,CH,chords,lim,gc,seed|0,mode); } finally { ctx.restore(); } } return true; }
