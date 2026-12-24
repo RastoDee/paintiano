@@ -891,3 +891,12 @@ He saw a Genesis Thomas × Rothko on the phone: "Musia to byť také lentilky?",
   the Synthesis of 20 Dec (the inner critic marked their new one higher, 8.6 against 8.1 and 8.3; the owner's pick stands). It replaces the forms he
   picked one by one on 20 Dec, he was told. Blind, 24 pairs: 8.00 to 8.54, better in 22. `globalThis.__SYSELF=0` shows the old one (workshop only).
   26 guard pictures renewed, all 26 a swipe of the kind Synthesis.
+- **Second round of the self Genesis**, the same day (his cards "Najprv viac kompozicii", "Este doladit", then "Ano, vsetko na dev"; then "Main
+  testflight"). `_GN8_SELF` (by `_gn8`) names, for a painter, which variants may lead their own build (`own`), which lead the place build (`lead`)
+  and how many builds of `GB.self` he has (`neu`). Gone: Lichtenstein's star, lying L with a disc and mirror, the mountain, the tunnel, the wavy band.
+- **`GB.self`** = more builds for a painter with himself, because on one song three came back with one skeleton: Lichtenstein (bands broken along a
+  fault; two fans that meet at a jagged seam), Vasarely (a great cube in a lattice of cubes; a disc printed on a folded screen), Miro (a black band with
+  two cells; bent wedges with an oval in which the colours change, on his rubbed ground, `MR`). The lot of the swipe picks the build AND moves the
+  layout (`F.sv` = 2 + build + 16 x lot; build 15 = the place build). Workshop: `globalThis.__GNV=2|3` forces a new build.
+- Blind, 40 pairs, dev against new: Miro 8.46 to 8.57, Lichtenstein 8.19 to 8.55, Vasarely 8.34 to 8.53. What the critic still names: Miro's
+  bent wedges share one layout. The owner wants the marks sent together with the sheets. 39 guard pictures renewed, all 39 a swipe of the kind Genesis.
