@@ -797,6 +797,10 @@ He saw a Genesis Thomas × Rothko on the phone: "Musia to byť také lentilky?",
   light), Haring 7 (one dancer cut by the frame, filled by one line; it takes the place of the heart; the maze and the signs stay: his word). Blind, three rounds, every pair for the new. The plan of each comes from `_svPlan`
   (peak, highest passage, rise, pace, evenness, leaps, loudness): `trend` of `_hear` is one half for nearly every piece, do not place anything by it.
   The slowest to draw is Klimt 8 (about 0.2 s a step headlessly). Fusions unchanged (36 checked).
+- **Solo pictures, the fourth six, 24 Dec 2026** (his pick: all six): Lichtenstein 7 (the staff from so near that three note heads fill the sheet), Klimt 2
+  (one gold spiral instead of nine; no eyes in it), Kandinsky 3 (matt discs, one cut by the frame, no glow), RafFel 2 (a river of light with a string in its rift),
+  Stella 9 (wide cut plates), Vasarely 1 (the alphabet on a cloth that one wave lifts). Blind: every pair for the new, 8.6 to 8.8. Each keeps the subject of the
+  old one: before a picture is replaced look at all ten of the painter, so that the only one of its kind does not go (Haring's maze, his remark).
   Dropped on the way: RafFel's plate as shaded relief (read as computer plasma), short thick rounded strokes for Pollock (capsules), af Klint's small
   second shell (a stamp). A dot screen must be drawn only inside its own panel, or the SVG grows to 24 MB.
 - 24 Dec, rounds 17 and 18 (blind set 8.73); the owner took all eleven. Light on five good builds: Delaunay 5 one road from day to night, Vasarely 0 a
@@ -841,7 +845,10 @@ He saw a Genesis Thomas × Rothko on the phone: "Musia to byť také lentilky?",
   the poster, vector and video export of a new Genesis. `ios` and `android` are not level yet: they wait for the store build 1.6.2.
 - **24 Dec, Thomas × Pollock** (his yes on the card): the protected pair was dark and scattered on every piece. Variants 1–9 now get Thomas's rows of dabs
   round a place where Pollock pours his paint (long looping threads, some run out between the dabs). Listens stays as it was; all other pairs with Pollock too.
-  Builds for Bauhaus (`__GN20bh`) and Stella (`__GN20st`) are in the code but OFF until his word: `===1` turns them on in the workshop.
+  **Bauhaus** (`__GN20bh`: the light throws one thing three times), **Stella** (`__GN20st`: only bands and bare canvas, two families meet at a seam)
+  and **Riley** (`__GN20ry`: over the guest's thing the bands grow thin, break and become his unit) are ON since his yes of 24 Dec (critic 8.67, 8.75, 8.77).
+  Still OFF until his word, `===1` turns them on: Miro `__GN20mr` (8.68), Thomas x Pollock in four places `__GN20tq` (8.83), two repairs `__GN20fx`
+  (Klimt with Matisse, Rothko with Kandinsky).
 - 24 Dec, round 22 (fresh blind set of 24: 8.62; the six weakest were all a readable figure or thing before a ground, 8.33 against 8.72 for the rest);
   the owner took everything. Six builds (blind 8.73 against 8.26, better in all twelve pairs): Mitchell 2 a field in the wind, Matisse 4 the
   parasol seen from under, without its pole, Klee 4 two waters meet (the fish is gone), Miró 7 three lines from edge to edge and the fields change
@@ -855,3 +862,7 @@ He saw a Genesis Thomas × Rothko on the phone: "Musia to byť také lentilky?",
   Riley 9, Lichtenstein 3 and 7, Thomas 3, Hokusai 5: the event goes through the whole sheet. Kept old, his word: Vasarely 0 (the ball) and Hokusai 8
   (Fuji through the ring), there the thing is the idea; Vasarely 3 lost blind and stays too. Never two triangles point to point over one
   another: it reads as the six-pointed star. The average of a fresh blind set stays at 8.55 to 8.73; rebuilding lifts the floor, not the ceiling.
+- 24 Dec, round 24 (blind set on 7e7eaa09: 8.62, lowest 8.3): the six weakest made anew, blind better in 11 of 12 pairs (8.69 against 8.39). Rothko 5: the veils
+  come apart along the seam and the guest burns in the gap, a wedge and never a lens (a lens reads as an eye). Klee 3: a lane with the light at its end, no
+  little town and no moon. Riley 5: the folds go flat towards the foot. Kusama 8: the light stands behind the dots at the edge of the sheet. Af Klint 6:
+  planes from beyond the corner, no blossom. Monet 2: with a drawing guest (Haring, Mondrian, Miró, Matisse, Kandinsky, Picasso) the sun is made of touches and the guest keeps the far bank.
