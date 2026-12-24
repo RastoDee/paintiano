@@ -874,3 +874,15 @@ He saw a Genesis Thomas × Rothko on the phone: "Musia to byť také lentilky?",
   come apart along the seam and the guest burns in the gap, a wedge and never a lens (a lens reads as an eye). Klee 3: a lane with the light at its end, no
   little town and no moon. Riley 5: the folds go flat towards the foot. Kusama 8: the light stands behind the dots at the edge of the sheet. Af Klint 6:
   planes from beyond the corner, no blossom. Monet 2: with a drawing guest (Haring, Mondrian, Miró, Matisse, Kandinsky, Picasso) the sun is made of touches and the guest keeps the far bank.
+
+## Genesis of a painter with himself (24 Dec 2026)
+
+- The owner looked at the self fusions ("A solo somsebou su ok?"): the Synthesis and Collage were as before, the inner Genesis was weak (scattered
+  signs, tiles, noodles), because `_gn8` was asked only for two or more DIFFERENT painters and a painter with himself fell to the old Genesis.
+- Now `_gn8` takes him too: the first non-zero variant leads, another variant of his is the guest (`SELF` in `paintAll`). The lot of the swipe
+  picks his "place" build or the build of his variant, so he does not come with one skeleton; Mitchell always gets the new build.
+  `globalThis.__GNSELF=0` shows the old one (workshop only).
+- It holds for the 17 painters whose swipe has an inner Genesis. Matisse, Riley, Klee, Haring and Francis (`noG`), Rothko and Monet stay without it.
+- Blind, 34 pairs: 7.78 to 8.55, better in 34 of 34. His choice on the card: dev first, main and TestFlight wait. To be repaired in a second round:
+  Lichtenstein's star on an empty ground, Hokusai's mountain with a zigzag path, Vasarely's tunnel of frames, Klimt's smooth wavy band.
+- 73 approved pictures of the guard were renewed: all 73 are a swipe of the kind Genesis; the other 167 did not change.
