@@ -748,6 +748,13 @@ He saw a Genesis Thomas × Rothko on the phone: "Musia to byť také lentilky?",
   Twins still there: Vasarely 0/3, Riley 0/1/4, Klimt 2/5, Hokusai 3/4, Delaunay 5/8 and 6/9, Haring 0/5.
 - 24 Dec, the owner on material and light: every picture that lacks them should get them. A picture led by Mondrian or Bauhaus may stay flat like
   a poster (its art is the concept), but not when a painter of the hand is in it: then the flat one has to answer him.
+- 24 Dec, round 14, the owner took all seven. Hokusai 2: the stripes of the fall turn at the foot and run off as the pool (one shape), the walls take
+  their light from it (`g.src`: gold and Kusama grow away from that point; mode `g2l` = the second guest holds a whole wall), the inner critic's
+  first 9.5 with Klimt on Gymnopédie: leave that build alone. RafFel 4: the arms brighten inwards. Monet 9: the gate melts into strokes.
+  Material in `light()`: Stella and Mondrian a flat brush, RafFel hatching, Lichtenstein dots, Bauhaus grain; Mondrian and Bauhaus only beside a
+  painter of the hand. Strokes of one tone are ONE path: thousands of clipped strokes made a poster take 11 s. Tried and dropped: a marker for
+  Haring, steps of tone for Riley and Vasarely. A fresh blind set of 24: 8.63 (before 8.38, 8.47, 8.48); the goal is 9.0. The weak ones lack a
+  job for the third and fourth painter, mostly in groups of four.
 - Known small faults: af Klint 1 and Bauhaus 6 stand on empty paper, Francis on a chessboard, three lone discs in one Klimt; Kandinsky 8 (circle
   with rays) and Kusama's sun of dots keep the same composition for every guest.
 - 23 Dec, later: the new builds were tried on every variant of their 14 painters (140 pairs old / new, project files
