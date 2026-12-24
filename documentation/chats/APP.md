@@ -340,3 +340,4 @@ Superseded rules are left out. When he decides something new, change the line he
   Synthesis (`_vivCss`, on a canvas it sits in the setters). `_lcPattern` (02-draw.jsx) leaves its tile on the pattern (`__cv`).
   **A canvas method or a step newly used by a painter must be known to `createSvgCtx` too.** Checked in the browser against the canvas on
   24 solos and 11 fusions; not opened in Illustrator or at a print shop. Monet and Rothko make files of about 10 MB.
+- 24 Dec 2026: Home's opening reel could come up blurred and squashed (iPhone, for a while after opening): it measured its frame while the page was still low and only a window resize put it right. It now watches its own frame (ResizeObserver beside `setLhRz` in 05-main.jsx).
