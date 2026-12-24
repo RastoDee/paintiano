@@ -23517,7 +23517,145 @@ function _svKlintShell(ctx,CW,CH,chords,lim,gc,ss,mode){
   ctx.strokeStyle=_pmCss(CR,0.9); ctx.lineWidth=S*0.005; ctx.beginPath(); ctx.moveTo(ln-tilt,-9); ctx.lineTo(ln-tilt+2*tilt*rev,CH*rev); ctx.stroke();
   _pmFinish(ctx,CW,CH,'paper',ss);
 }
-const _SOLO_NEW={'kusama4':_svKuSphere,'thomas2':_svThomas,'lichtenstein0':_svLichten,'gold5':_svKlimt,'spiral0':_svKlint,'bauhaus0':_svBauhaus,
+// What sets the plan of a picture: where in the piece its loudest and its highest passage lie, whether the melody ends above its beginning, and the
+// piece's pace, evenness, leaps and loudness stretched over the range the library really has. (`trend` of _hear is one half for nearly every piece.)
+function _svPlan(T){
+  const n=9, t=[], v=[], st=(x,a,b)=>Math.max(0,Math.min(1,(x-a)/(b-a))), X=T.X; for(let k=0;k<n;k++){ const s=T.seg(k,n); t.push(s.top); v.push(s.vel); } const lo=Math.min(...t), hi=Math.max(...t), rg=(hi-lo)||1, mean=(a,b)=>{ let q=0; for(let k=a;k<b;k++) q+=t[k]; return q/(b-a); };
+  return { rise:st((mean(6,9)-mean(0,3))/rg,-0.55,0.55), peak:v.indexOf(Math.max(...v))/(n-1), high:t.indexOf(hi)/(n-1), pace:st(X.pace,0.3,0.92), even:st(X.regular,0.42,0.95), leap:st(X.leaps,0.25,0.95), loud:st(X.loud,0.45,0.76) };
+}
+// KUSAMA, dots: a body of ribs, so near that only its skin is seen. The dots swell on the back of every rib and shrink into the folds; the ribs
+// come out of one point beyond the frame. The loudest passage turns its rib to the other colour.
+function _svKuRibs(ctx,CW,CH,chords,lim,gc,ss,mode){
+  const T=_svTools(chords,gc,lim,CW,CH,ss,mode,0x6d21), {H,cn,N,S,P,fam,far,seg,R,X,isBW,rev}=T, Z=_svPlan(T), sd=Z.rise>0.5?1:-1, ins=Z.leap>0.8, nR=(ins?9:5)+Math.round(4*Z.pace), phi=6.283*(0.13+0.41*Z.high+0.33*Z.peak+0.2*Z.even), rd=ins?0.3:0.64+0.1*Z.even, ox=CW*0.5+Math.cos(phi)*CW*rd, oy=CH*0.5+Math.sin(phi)*CH*rd, ba=Math.atan2(CW*0.5-ox,CH*0.5-oy);
+  const A=_pmMix(P(fam(0),0.75,0.95,0.56),isBW?[225,225,225]:[250,206,40],0.3), INK=isBW?[14,14,14]:_pmMix(P(fam(0),0.5,0.8,0.06),[8,6,12],0.6), B=P(far,0.75,0.95,0.52); let ld=0; for(let k=0;k<nR;k++) if(seg(k,nR).vel>seg(ld,nR).vel) ld=k;
+  // the borders of the ribs: angles from the point, uneven; each bends as the piece rises and falls
+  const w=[]; for(let k=0;k<nR;k++) w.push(0.55+0.9*seg(k,nR).vel+0.25*R()); const sw=w.reduce((a,b)=>a+b,0), span=ins?6.2832:2.6+0.5*Math.abs(Math.cos(phi)), e=[-span/2]; w.forEach(q=>e.push(e[e.length-1]+q/sw*span)); const bend=[]; for(let k=0;k<=nR;k++) bend.push(ins&&k===nR?bend[0]:sd*(0.1+0.34*(1-Z.even))+(seg(Math.min(nR-1,k),nR).top-0.5)*0.2+0.04*(R()-0.5)); const L=CH*1.5;
+  const pt=(a,t)=>[ox+Math.sin(ba+a)*t*L,oy+Math.cos(ba+a)*t*L], edge=(k,t)=>e[k]+bend[k]*Math.sin(t*4.4+0.2)*1.25;
+  ctx.fillStyle=_pmCss(INK); ctx.fillRect(0,0,CW,CH); const M=26;
+  for(let k=0;k<nR;k++){ const s=seg(k,nR), gr=Math.min(1,0.16+Math.pow(rev,0.8)*(0.86+0.5*s.vel)); const inv=k===ld, C=inv?INK:_pmMix(A,k%2?[255,255,255]:INK,0.05), D=inv?B:INK, gp=0.035; const t1=rev>=1?1.1:0.05+1.05*gr;
+    ctx.beginPath(); for(let i=0;i<=M;i++){ const t=0.012+(t1-0.012)*i/M, p=pt(edge(k,t)+gp*0.5,t); i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]); } for(let i=M;i>=0;i--){ const t=0.012+(t1-0.012)*i/M, p=pt(edge(k+1,t)-gp*0.5,t); ctx.lineTo(p[0],p[1]); } ctx.closePath(); ctx.fillStyle=_pmCss(C); ctx.fill();
+    // the rows: largest in the middle of the rib, five to nine across; a row is a chord, its loudness the size
+    const nC=3+Math.round(1.4*w[k]+X.poly/3), ctr=(nC-1)/2; ctx.fillStyle=_pmCss(D); ctx.beginPath(); let t=0.03, j=0; while(t<t1&&j<420){ const a0=edge(k,t), a1=edge(k+1,t), W=(a1-a0)*t*L, ev=H.ev[(s.a+j)%cn]; const st=W/(nC+1.4); for(let q=0;q<nC*2-1;q++){ const u=(q/2-ctr)/(ctr+0.5), half=q%2, prof=Math.cos(u*Math.PI/2*0.98); const x=0.5+0.5*Math.sin(u*Math.PI/2)*0.93, r=st*(0.12+0.52*prof*prof)*(half?0.5:0.86+0.3*ev.vel); const tt=t+(half?st*0.55/L:0), p=pt(a0+(a1-a0)*x,tt); if(r<0.6) continue; ctx.moveTo(p[0]+r,p[1]); ctx.arc(p[0],p[1],r,0,7); } t+=Math.max(0.006,st*1.12/L); j++; } ctx.fill(); }
+  _pmFinish(ctx,CW,CH,'canvas',ss);
+}
+
+// ALMA THOMAS, panels: one current of short strokes goes round a bend; the ground shows between them as light. Two weathers meet in it, and
+// where the piece breathes out the current parts and leaves the ground bare.
+function _svThomasBend(ctx,CW,CH,chords,lim,gc,ss,mode){
+  const T=_svTools(chords,gc,lim,CW,CH,ss,mode,0x19b7), {H,cn,N,S,P,fam,far,seg,R,X,isBW,rev}=T, Z=_svPlan(T), sd=Z.peak>0.5?-1:1, ox=sd<0?-CW*(0.1+0.4*Z.even):CW*(1.1+0.4*Z.even), oy=CH*(1.05-1.1*Z.rise), PAP=isBW?[240,240,240]:X.major?[250,244,228]:P(fam(0),0.3,0.5,0.16);
+  ctx.fillStyle=_pmCss(PAP); ctx.fillRect(0,0,CW,CH); _pmMottle(ctx,0,0,CW,CH,0.4,ss,9);
+  const dx0=Math.max(0,-ox,ox-CW), dy0=Math.max(0,-oy,oy-CH), r0=Math.hypot(dx0,dy0)+S*0.02, r1=Math.hypot(Math.max(Math.abs(ox),Math.abs(CW-ox)),Math.max(Math.abs(oy),Math.abs(CH-oy))), nK=15+Math.round(14*Z.pace), wk=[]; for(let k=0;k<nK;k++) wk.push(0.5+1.1*seg(k,nK).vel+0.25*R()); const tw=wk.reduce((a,b)=>a+b,0); let r=r0; const pa=Math.atan2(CH*(0.2+0.6*Z.high)-oy,CW*0.5-ox), wid=0.06+0.2*Z.leap;
+  const mel=(k)=>seg(k,nK).top, C=[fam(0),fam(1),fam(2),far];
+  for(let k=0;k<nK;k++){ const w=(r1-r0)*wk[k]/tw, s=seg(k,nK), rm=r+w/2; r+=w; if(!s.on) continue; const nA=Math.max(8,Math.round(rm*Math.PI*2/(w*0.52+S*0.006))), g=s.k; const warm=C[s.top>0.62?3:k%3];
+    for(let i=0;i<nA;i++){ const a=(i+0.5*(k%2))/nA*Math.PI*2, x=ox+Math.cos(a)*rm, y=oy+Math.sin(a)*rm, u=[R(),R(),R(),R(),R()]; if(x<-w||x>CW+w||y<-w||y>CH+w) continue; const v=sd<0?a>Math.PI?(2*Math.PI-a)/1.5:a/1.5:Math.abs(a-Math.PI)/1.5; if(v>0.02+g*1.4) continue;
+      // the parting: a bay of bare ground that runs across the current
+      let da=Math.atan2(Math.sin(a-pa-0.5*(mel(k)-0.5)),Math.cos(a-pa-0.5*(mel(k)-0.5))); const op=wid*(0.35+1.1*Math.sin(Math.PI*Math.min(1,k/nK*1.1))); const near=Math.abs(da)/op; if(near<0.75+0.3*u[4]) continue;
+      const side=da>0, base=u[0]<0.12?far:side?warm:H.tone(s.m), l=(X.major?0.4:0.5)+(side?0.1:-0.08)+0.12*(u[1]-0.5), c=P(base,0.55,0.88,l), h=w*(0.36+0.1*u[2])*(near<1.6?0.8:1), b=Math.min(rm*Math.PI*2/nA*0.4,w*0.3+S*0.002)*(0.85+0.3*u[3]);
+      const ca=Math.cos(a), sa=Math.sin(a), q=(dr,dt)=>[x+ca*dr-sa*dt,y+sa*dr+ca*dt], j=()=>(R()-0.5)*w*0.13, P4=[[-h,-b],[-h*0.2,-b*1.12],[h,-b*0.9],[h*1.05,b*0.9],[h*0.1,b*1.1],[-h*0.96,b]].map(z=>q(z[0]+j(),z[1]+j()));
+      ctx.beginPath(); P4.forEach((p,n)=>n?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])); ctx.closePath(); ctx.fillStyle=_pmCss(c,0.95); ctx.fill(); if(u[2]>0.6){ const m0=q(-h*0.7,b*(u[3]-0.5)), m1=q(h*0.7,b*(u[3]-0.4)); ctx.strokeStyle=_pmCss(_pmMix(c,PAP,0.35),0.45); ctx.lineWidth=b*0.35; ctx.beginPath(); ctx.moveTo(m0[0],m0[1]); ctx.lineTo(m1[0],m1[1]); ctx.stroke(); } } }
+  _pmFinish(ctx,CW,CH,'canvas',ss);
+}
+
+// KLIMT, the meadow: no tree, no horizon to speak of. A slope of small touches, large at the feet and like dust far away; through it runs one drift
+// of blossom, the melody, and high up a strip of water keeps the light.
+function _svKlimtMeadow(ctx,CW,CH,chords,lim,gc,ss,mode){
+  const T=_svTools(chords,gc,lim,CW,CH,ss,mode,0x2fe9), {H,cn,N,S,P,fam,far,seg,R,X,isBW,rev}=T, Z=_svPlan(T), sd=Z.rise>0.5?1:-1, hz=CH*(0.05+0.33*(1-Z.pace)), xa=0.08+0.84*Z.high, xb0=0.08+0.84*Z.peak, xb=Math.abs(xa-xb0)<0.25?(xa>0.5?xa-0.5:xa+0.5):xb0, sway=(0.04+0.5*Z.leap*Z.leap)*sd, GO=isBW?[190,190,190]:[214,170,72], dk=P(fam(0),0.4,0.6,0.14), mid=P(fam(0),0.4,0.65,0.32), wat=_pmMix(P(far,0.25,0.45,0.72),GO,0.25);
+  ctx.fillStyle=_pmCss(dk); ctx.fillRect(0,0,CW,CH); ctx.fillStyle=_pmCss(wat); ctx.fillRect(0,0,CW,hz*1.25); ctx.lineCap='round';
+  for(let i=0;i<150;i++){ const y=R()*hz*1.15, x=R()*CW, w=S*(0.04+0.12*R()), c=_pmMix(wat,R()<0.3?GO:R()<0.5?[250,246,230]:mid,0.3+0.35*R()); if(i/150>rev*2) continue; ctx.strokeStyle=_pmCss(isBW?[c[0],c[0],c[0]]:c,0.8); ctx.lineWidth=S*(0.003+0.006*y/hz); ctx.beginPath(); ctx.moveTo(x-w/2,y); ctx.lineTo(x+w/2,y); ctx.stroke(); }
+  const K=9, ys=[]; for(let k=0;k<=K;k++) ys.push(seg(Math.min(K-1,k),K).top); const lp=(t)=>{ const q=Math.max(0,Math.min(K-1e-6,t*K)), i=Math.floor(q), f=q-i, e=f*f*(3-2*f); return ys[i]+(ys[i+1]-ys[i])*e; };
+  // the drift: from the far corner to the feet, wide where the piece is loud
+  const cx=(d)=>CW*(xa+(xb-xa)*Math.pow(d,1.25)+sway*Math.sin(Math.pow(d,0.8)*Math.PI*(1.1+0.9*Z.pace))+0.3*(lp(d)-0.5)*d), hw=(d)=>CW*(0.045+(0.16+0.36*Z.loud)*d*d+0.07*seg(Math.min(8,Math.floor(d*9)),9).vel), top=(x)=>hz*(1+0.25*Math.sin(x/CW*4+sd)-0.1*Math.sin(x/CW*11));
+  // the drift dies away in the water as its own reflection
+  for(let i=0;i<60;i++){ const q=R(), y=hz*(1.02-0.85*q), w=S*(0.012+0.05*R())*(1-0.5*q), x=cx(0)+(R()-0.5)*CW*(0.1+0.24*q), c=P(i%4?far:H.tone(Math.floor(R()*cn)),0.5,0.75,0.6); if(i/60>rev*1.6) continue; ctx.strokeStyle=_pmCss(i%5?c:[250,244,226],0.75*(1-q*0.75)); ctx.lineWidth=S*(0.008-0.004*q); ctx.beginPath(); ctx.moveTo(x-w/2,y); ctx.lineTo(x+w/2,y); ctx.stroke(); }
+  const n=4900, M=[]; for(let i=0;i<n;i++){ const d=Math.pow(R(),0.8); M.push([d,R(),R(),R(),R(),R()]); } M.sort((a,b)=>a[0]-b[0]);
+  M.forEach((q,i)=>{ const [d,u1,u2,u3,u4,u5]=q, x=u1*CW*1.06-CW*0.03, y=top(x)+(CH*1.03-top(x))*d; if(u5>rev*1.15) return; const sz=S*(0.0074+0.0205*d*d+0.004*d), e=H.ev[Math.floor(u4*cn)], ds=(x-cx(d))/hw(d), inn=Math.abs(ds)<1?1-Math.abs(ds):0, ht=H.tone(Math.floor(u4*cn));
+    if(u2<inn*1.5){ // a blossom: a few round touches round a dark or golden heart
+      const big=sz*(1.0+0.75*e.vel)*(0.75+0.5*u3), base=u3<0.62?far:u3<0.86?ht:[250,244,226], c=u3>=0.86?(isBW?[238,238,238]:base):P(base,0.6,0.88,0.44+0.22*e.top); const nP=d>0.35?5:3; ctx.fillStyle=_pmCss(_pmMix(c,dk,0.42),0.9); ctx.beginPath(); ctx.ellipse(x+big*0.16,y+big*0.2,big*1.25,big*0.98,0,0,7); ctx.fill(); for(let g=0;g<2;g++){ ctx.fillStyle=_pmCss(g?_pmMix(c,[255,250,235],0.16):c); ctx.beginPath(); for(let k=g;k<nP;k+=2){ const a=k/nP*6.283+u4*6, px=x+Math.cos(a)*big*0.58, py=y+Math.sin(a)*big*0.46; ctx.moveTo(px+Math.cos(a)*big*0.56,py+Math.sin(a)*big*0.56); ctx.ellipse(px,py,big*0.56,big*0.4,a,0,7); } ctx.fill(); } ctx.fillStyle=_pmCss(u5<0.5?GO:dk); ctx.beginPath(); ctx.arc(x,y,big*0.24,0,7); ctx.fill(); }
+    else { // grass and leaves: upright touches, now and then a grain of gold
+      const g=u3<0.09?GO:u3<0.3?P(ht,0.35,0.6,0.3+0.2*e.top):_pmMix(P(fam(u3<0.65?0:1),0.38,0.62,0.2+0.24*u4),wat,0.35*(1-d)*(1-d)), h=sz*(1.3+1.7*u2), a=-Math.PI/2+(u4-0.5)*0.9+sd*0.18; ctx.strokeStyle=_pmCss(isBW?[g[0],g[0],g[0]]:g,0.93); ctx.lineWidth=sz*(0.55+0.4*u4); ctx.beginPath(); ctx.moveTo(x,y); ctx.quadraticCurveTo(x+Math.cos(a)*h*0.5+sz*0.3,y+Math.sin(a)*h*0.5,x+Math.cos(a)*h,y+Math.sin(a)*h); ctx.stroke(); } });
+  _pmFinish(ctx,CW,CH,'canvas',ss);
+}
+
+// MATISSE, the window: one open window and one branch before it. The leaves are cut large; where a leaf passes over the frame it changes its colour with
+// the light behind it. Outside lie three bands, the sea by the piece's height.
+function _svMatWindow(ctx,CW,CH,chords,lim,gc,ss,mode){
+  const T=_svTools(chords,gc,lim,CW,CH,ss,mode,0x5e83), {H,cn,N,S,P,fam,far,seg,R,X,isBW,rev}=T, Z=_svPlan(T), sd=Z.peak>0.5?1:-1, hang=Z.rise<0.42, WHT=isBW?[244,244,244]:[250,244,230], INK=isBW?[24,24,24]:[26,26,44];
+  const wall=P(fam(0),0.7,0.9,0.45), wall2=P(fam(1),0.62,0.85,0.34), sky=P(far,0.45,0.7,0.7), sea=P(far,0.6,0.85,0.4), sand=_pmMix(P(fam(2),0.5,0.75,0.72),WHT,0.2), lf=P(far,0.5,0.75,0.2);
+  const cut=(p,c)=>{ ctx.beginPath(); p.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])); ctx.closePath(); ctx.fillStyle=_pmCss(c); ctx.fill(); };
+  ctx.fillStyle=_pmCss(wall); ctx.fillRect(0,0,CW,CH);
+  const ww=0.5+0.36*(1-Z.pace), wc=0.16+0.68*Z.high, x0=CW*(wc-ww/2), x1=CW*(wc+ww/2), y0=CH*(hang?0.12+0.16*Z.even:-0.04+0.1*Z.even), y1=CH*(hang?0.76+0.1*Z.loud:0.48+0.24*Z.loud), tl=S*0.035*sd, win=[[x0+tl,y0],[x1,y0-tl*0.6],[x1-tl*0.4,y1],[x0,y1+tl]];
+  if(rev>0.04) cut(sd>0?[[-9,-9],[x0*0.55,-9],[x0*0.42,CH+9],[-9,CH+9]]:[[CW+9,-9],[x1+(CW-x1)*0.45,-9],[x1+(CW-x1)*0.6,CH+9],[CW+9,CH+9]],wall2);
+  if(rev>0.08){ ctx.save(); ctx.beginPath(); win.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])); ctx.closePath(); ctx.clip(); ctx.fillStyle=_pmCss(sky); ctx.fillRect(0,0,CW,CH); const h1=y0+(y1-y0)*(0.62-0.3*X.regular+0.1*X.leaps), h2=h1+(y1-h1)*0.5, K=6, ln=(h,a)=>{ const p=[]; for(let k=0;k<=24;k++){ const q=k/24*K, i=Math.min(K-1,Math.floor(q)), f=q-i, e=f*f*(3-2*f), v=seg(i,K).top+(seg(Math.min(K-1,i+1),K).top-seg(i,K).top)*e; p.push([x0-9+(x1-x0+18)*k/24,h-(v-0.5)*a]); } return p; }; if(rev>0.14) cut([...ln(h1,S*0.07),[x1+9,y1+20],[x0-9,y1+20]],sea); if(rev>0.2) cut([...ln(h2,-S*0.16),[x1+9,y1+20],[x0-9,y1+20]],sand);
+    // the light on the sea: a few cut scraps
+    if(rev>0.26) for(let k=0;k<5;k++){ const x=x0+(x1-x0)*(0.12+0.18*k+0.05*R()), y=h1+(h2-h1)*(0.35+0.3*R()), w=S*(0.05+0.07*seg(k,5).vel); cut([[x-w,y],[x,y-w*0.16],[x+w,y+w*0.04],[x+w*0.2,y+w*0.15]],WHT); } ctx.restore();
+    // frame, sill, and the one bar
+    const b=S*0.034; ctx.strokeStyle=_pmCss(WHT); ctx.lineJoin='miter'; ctx.lineWidth=b; ctx.beginPath(); win.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])); ctx.closePath(); ctx.stroke(); const mx=x0+(x1-x0)*(sd>0?0.42:0.58); cut([[mx-b*0.4,y0],[mx+b*0.5,y0],[mx+b*0.35-tl*0.4,y1],[mx-b*0.5-tl*0.4,y1]],WHT); cut([[x0-S*0.05,y1-b*0.2],[x1+S*0.05,y1-b*0.5],[x1+S*0.04,y1+b*1.5],[x0-S*0.04,y1+b*1.9]],_pmMix(WHT,wall,0.12)); }
+  if(rev>0.3) cut([[-9,CH*0.9-tl],[CW+9,CH*0.86+tl],[CW+9,CH+9],[-9,CH+9]],sand);
+  // the branch: from the lower corner on the wall's side up across the window
+  const m1=(x)=>CW*(sd>0?x:1-x), bx0=m1(0.04+0.22*Z.leap), by0=hang?-CH*0.04:CH*1.04, bx1=m1(0.5+0.46*Z.peak), by1=hang?CH*(0.5+0.36*Z.loud):CH*(0.1+0.4*(1-Z.rise)), cxx=m1(hang?0.02+0.3*Z.leap:0.02), cyy=hang?CH*(0.5+0.2*Z.even):CH*(0.3+0.24*Z.even), bp=(t)=>[(1-t)*(1-t)*bx0+2*t*(1-t)*cxx+t*t*bx1,(1-t)*(1-t)*by0+2*t*(1-t)*cyy+t*t*by1], k0=Math.max(0,Math.min(1,(rev-0.32)/0.6));
+  const inWin=(x,y)=>y<y1&&y>y0&&(sd>0?x>x0:x<x1), nL=6+Math.round(7*Z.pace);
+  // a leaf is nothing but loaded strokes: 0 a palm (strokes off the rib), 1 a blade (strokes along it), 2 a fan (strokes out of the stalk)
+  const dab=(p,q,b,w,c)=>{ const dx=q[0]-p[0], dy=q[1]-p[1], d=Math.hypot(dx,dy)||1, nx=-dy/d, ny=dx/d, m=[(p[0]+q[0])/2+nx*b,(p[1]+q[1])/2+ny*b], e=w*(0.25+0.35*R()), f=w*(0.8+0.35*R()); ctx.fillStyle=_pmCss(c); ctx.beginPath(); ctx.moveTo(p[0]+nx*e,p[1]+ny*e); ctx.quadraticCurveTo(m[0]+nx*f,m[1]+ny*f,q[0]+nx*w*0.2,q[1]+ny*w*0.2); ctx.lineTo(q[0]+dx/d*w*0.35*R(),q[1]+dy/d*w*0.35*R()); ctx.lineTo(q[0]-nx*w*0.35,q[1]-ny*w*0.35); ctx.quadraticCurveTo(m[0]-nx*f,m[1]-ny*f,p[0]-nx*e,p[1]-ny*e); ctx.closePath(); ctx.fill(); };
+  const leaf=(x,y,a,l,col,kind,vein)=>{ const c=Math.cos(a), s=Math.sin(a), pp=(u,v)=>[x+(c*u-s*v)*l,y+(s*u+c*v)*l], tone=()=>_pmMix(col,R()<0.5?[255,248,226]:[20,16,40],0.03+0.17*R());
+    if(kind===0){ const n=9; for(let i=0;i<n;i++) for(const g of [-1,1]){ const u=0.08+0.8*i/(n-1), w=0.44*Math.sin(Math.PI*Math.pow(0.1+0.86*i/(n-1),0.8))*(0.8+0.35*R()); dab(pp(u,0),pp(u+0.2+0.08*R(),g*w),g*l*0.03,l*(0.042+0.02*R()),tone()); } dab(pp(0.7,0),pp(1.05,0.02),0,l*0.05,tone()); }
+    else if(kind===1){ const n=7; for(let i=0;i<n;i++){ const v=(i-(n-1)/2)/((n-1)/2); dab(pp(0.02+0.06*R(),v*0.03),pp(1.02-0.16*Math.abs(v)-0.08*R(),v*0.05),v*l*0.2,l*(0.04+0.016*R()),tone()); } }
+    else { const n=9; for(let i=0;i<n;i++){ const v=(i-(n-1)/2)/((n-1)/2), an=v*1.15, r=(0.86-0.24*v*v)*(0.86+0.2*R()); dab(pp(0,0),pp(Math.cos(an)*r,Math.sin(an)*r),v*l*0.03,l*(0.062+0.025*R()),tone()); } }
+    if(vein&&kind<2){ ctx.strokeStyle=_pmCss(vein); ctx.lineCap='round'; ctx.lineWidth=l*0.018; const a0=pp(0.04,0), a1=pp(0.8,0.01), am=pp(0.42,0.02); ctx.beginPath(); ctx.moveTo(a0[0],a0[1]); ctx.quadraticCurveTo(am[0],am[1],a1[0],a1[1]); ctx.stroke(); } };
+  if(k0>0){ ctx.strokeStyle=_pmCss(INK); ctx.lineCap='round'; for(let i=0;i<40*k0;i++){ const a=bp(i/40), b=bp((i+1)/40); ctx.lineWidth=S*(0.022-0.015*i/40); ctx.beginPath(); ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]); ctx.stroke(); }
+    for(let k=0;k<nL;k++){ const t=0.16+0.84*k/(nL-1), s=seg(k,nL), g=_svE((k0*1.15-t)*7), u=R(); if(g<=0) continue; const p=bp(t), q=bp(Math.min(1,t+0.02)), z=bp(t-0.02), a=Math.atan2(q[1]-z[1],q[0]-z[0])+(k===nL-1?0:(k%2?1:-1)*(0.75+0.35*u)), l=S*(0.36-0.12*Z.pace+0.18*s.vel)*(1-0.25*t)*g, cx=p[0]+Math.cos(a)*l*0.55, cy=p[1]+Math.sin(a)*l*0.55, inn=inWin(cx,cy); leaf(p[0],p[1],a,l,inn?(k%4===1?wall:lf):(k%4===2?WHT:k%2?sky:lf),s.vel>0.62?(k%3===2?1:0):s.top>0.5?1:(k%3===0?0:2),inn?sky:wall); } }
+  _pmFinish(ctx,CW,CH,'paper',ss);
+}
+
+// DELAUNAY, the tower: the light breaks it. Rings of colour go out from one place in the sky; the tower, taller than the sheet, stands in them, and in every
+// ring it takes the opposite colour and a step aside. The piece builds it from the ground up.
+function _svDelTower(ctx,CW,CH,chords,lim,gc,ss,mode){
+  const T=_svTools(chords,gc,lim,CW,CH,ss,mode,0x7c15), {H,cn,N,S,P,fam,far,seg,R,X,isBW,rev}=T, Z=_svPlan(T), sd=Z.high>0.5?-1:1, fx=CW*(0.5+sd*(0.12+0.34*Z.leap)), fy=CH*(0.1+0.6*Z.peak), zm=1+0.75*Z.loud, two=X.poly>1.95, nR=6+Math.round(2*X.pace), nS=8, lean=(Z.rise-0.5)*0.42, RR=[S*0.1]; let w=[]; for(let k=0;k<nR;k++) w.push(0.6+seg(k,nR).vel+0.3*R()); const tw=w.reduce((a,b)=>a+b,0), Rm=Math.hypot(CW,CH)*1.0; w.forEach(q=>RR.push(RR[RR.length-1]+q/tw*Rm)); const ph=R()*6.28, rot=[]; for(let k=0;k<=nR;k++) rot.push(ph+(R()-0.5)*0.9);
+  const cells=[]; for(let k=0;k<=nR;k++) for(let i=0;i<nS;i++) cells.push([k,i,H.tone(((k*nS+i)*7)%cn),R(),R()]);
+  const T0=P(fam(0),0.55,0.8,0.5); const col=(c,k,i,twr)=>{ const lt=(k+i)%2; const b=c[3]<0.42?fam(0):c[3]<0.72?far:c[2]; return twr?P((k+i)%3===0?far:isBW?far:[206,64,44],0.62,0.86,lt?0.3:0.46):_pmMix(P(b,0.45,0.72,lt?0.7:0.5),isBW?[250,250,250]:[255,246,222],lt?0.24:0.04); };
+  const rings=(twr,rv)=>{ for(const c of cells){ const k=c[0], i=c[1], r0=k?RR[k-1]:0, r1=RR[k], a0=rot[k]+i/nS*6.2832, a1=a0+6.2832/nS+0.004; if(k/nR>rv*1.25) continue; ctx.beginPath(); ctx.arc(fx,fy,r1,a0,a1); if(r0>0) ctx.arc(fx,fy,r0,a1,a0,true); else ctx.lineTo(fx,fy); ctx.closePath(); ctx.fillStyle=_pmCss(col(c,k,i,twr)); ctx.fill(); ctx.strokeStyle=ctx.fillStyle; ctx.lineWidth=0.7; ctx.stroke(); } };
+  ctx.fillStyle=_pmCss(_pmMix(T0,isBW?[250,250,250]:[255,246,222],0.72)); ctx.fillRect(0,0,CW,CH); rings(false,0.25+rev);
+  // a second light, smaller, when the piece has many voices
+  if(two&&rev>0.2){ const qx=CW*(0.5-sd*0.36), qy=CH*(0.88-0.6*Z.peak), g=_svE((rev-0.2)*4), rr=S*(0.2+0.14*Z.pace)*g; for(let k=3;k>=1;k--) for(let i=0;i<6;i++){ const a0=rot[k]*1.7+i/6*6.2832; ctx.beginPath(); ctx.moveTo(qx,qy); ctx.arc(qx,qy,rr*k/3,a0,a0+1.0502); ctx.closePath(); ctx.fillStyle=_pmCss(P((i+k)%3===0?far:(i+k)%3===1?fam(0):H.tone((i*5+k)%cn),0.55,0.8,(i+k)%2?0.68:0.44)); ctx.fill(); } }
+  // the tower: half width at a height t (0 ground, 1 beyond the top)
+  const bx=CW*(0.5-sd*(0.02+0.26*Z.leap))-lean*CH*0.45, hw=(t)=>CW*(0.8+0.5*Z.loud)*(0.022+0.44*Math.pow(1-t,3.1)+0.075*(1-t)), Y=(t)=>CH*(1.04+0.14*Z.loud-1.1*zm*t), cxT=(t)=>bx+lean*CH*t*1.0, cutT=[0,0.24,0.45,0.7,1.02], nb=cutT.length-1;
+  for(let b=0;b<nb;b++){ const g=_svE((rev-0.08-b*0.17)*6); if(g<=0) continue; const t0=cutT[b], t1=t0+(cutT[b+1]-t0)*g, s=seg(b,nb), off=(b%2?1:-1)*hw((t0+t1)/2)*(0.16+0.3*s.vel)*(b?1:0.2), tilt=(b%2?1:-1)*(0.03+0.05*s.vel)*(b?1:0); ctx.save(); const mx=cxT((t0+t1)/2)+off, my=Y((t0+t1)/2); ctx.translate(mx,my); ctx.rotate(tilt); ctx.translate(-mx+off*0.5,-my);
+    const M=8, Lp=[], Rp=[]; for(let i=0;i<=M;i++){ const t=t0+(t1-t0)*i/M; Lp.push([cxT(t)-hw(t),Y(t)]); Rp.push([cxT(t)+hw(t),Y(t)]); } const body=()=>{ ctx.beginPath(); Lp.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])); for(let i=M;i>=0;i--) ctx.lineTo(Rp[i][0],Rp[i][1]); ctx.closePath(); };
+    ctx.save(); body(); ctx.clip(); ctx.save(); ctx.translate(-off*0.6,0); rings(true,9); ctx.restore();
+    // the iron: legs left standing, the light through the lattice
+    const inner=0.52, lat=b<1?0:b<2?2:b<3?4:5; for(let i=0;i<lat;i++){ const u0=t0+(cutT[b+1]-t0)*(i+0.12)/lat, u1=t0+(cutT[b+1]-t0)*(i+0.88)/lat, c0=cxT(u0), c1=cxT(u1), w0=hw(u0)*inner, w1=hw(u1)*inner; const lt=_pmMix(P(far,0.35,0.6,0.78),isBW?[250,250,250]:[255,246,222],0.45), dk=P(fam(0),0.5,0.75,0.24); [[[c0-w0,Y(u0)],[c0+w0,Y(u0)],[(c0+c1)/2,Y((u0+u1)/2)]],[[c1-w1,Y(u1)],[c1+w1,Y(u1)],[(c0+c1)/2,Y((u0+u1)/2)-S*0.012]],[[c0-w0,Y(u0)-S*0.012],[c1-w1,Y(u1)+S*0.012],[(c0+c1)/2-S*0.012,Y((u0+u1)/2)]],[[c0+w0,Y(u0)-S*0.012],[c1+w1,Y(u1)+S*0.012],[(c0+c1)/2+S*0.012,Y((u0+u1)/2)]]].forEach((p,q)=>{ ctx.beginPath(); p.forEach((z,m)=>m?ctx.lineTo(z[0],z[1]):ctx.moveTo(z[0],z[1])); ctx.closePath(); ctx.fillStyle=_pmCss(q%2?lt:q?dk:_pmMix(lt,far,0.25)); ctx.fill(); }); }
+    if(!b){ // the arch: through it one sees the rings again
+      const c=cxT(0.02), aw=hw(0.02)*0.62, yy=Y(-0.02), ah=CH*0.19*g; ctx.beginPath(); ctx.moveTo(c-aw,yy); ctx.bezierCurveTo(c-aw*0.95,yy-ah*1.32,c+aw*0.95,yy-ah*1.32,c+aw,yy); ctx.closePath(); ctx.save(); ctx.clip(); ctx.fillStyle=_pmCss(_pmMix(T0,isBW?[250,250,250]:[255,246,222],0.72)); ctx.fillRect(0,0,CW,CH); rings(false,9); ctx.restore(); ctx.strokeStyle=_pmCss(P(fam(0),0.5,0.75,0.2)); ctx.lineWidth=S*0.022; ctx.stroke(); }
+    ctx.restore(); if(b){ const u=t0+0.004, c=cxT(u), ww=hw(u)*(b<3?1.13:1.3); ctx.fillStyle=_pmCss(P(fam(0),0.5,0.75,0.2)); ctx.fillRect(c-ww,Y(u)-S*0.007,ww*2,S*0.011); } ctx.restore(); }
+  _pmFinish(ctx,CW,CH,'canvas',ss);
+}
+
+// HARING, the maze: one dancer, larger than the sheet, and one line that never leaves off: it runs through the whole body from hand to foot. The line
+// goes closer where the piece is quick. Few strokes of movement stand on the bare ground.
+function _svHarMaze(ctx,CW,CH,chords,lim,gc,ss,mode){
+  const T=_svTools(chords,gc,lim,CW,CH,ss,mode,0x0a93), {H,cn,N,S,P,fam,far,seg,R,X,isBW,rev}=T, INK=isBW?[16,16,16]:[18,14,18], Z=_svPlan(T), sd=Z.rise>0.5?1:-1, spin=Z.leap>0.9, zm=0.86+0.34*Z.loud, W=S*(0.2-0.02*Z.pace)*zm, ol=S*0.03;
+  const g0=P(fam(0),0.75,0.95,X.major?0.56:0.44), bd=X.major?(isBW?[245,245,245]:[252,246,232]):P(far,0.8,0.95,0.6); ctx.fillStyle=_pmCss(g0); ctx.fillRect(0,0,CW,CH); ctx.save(); ctx.translate(CW*(0.5+(Z.high>0.5?1:-1)*(0.14+0.2*Math.abs(Z.high-0.5))),CH*(spin?0.47:0.5)); ctx.rotate(spin?Math.PI-sd*0.35:(Z.peak>0.5?1:-1)*(0.16+0.4*Math.abs(Z.peak-0.5)));
+  const tx=0, ty=0, tp=[0,1,2,3,4,5].map(k=>seg(k,6).top), tl=Math.min(...tp), th=Math.max(...tp), a=(k)=>(tp[k]-tl)/((th-tl)||1), U=S*0.385*zm, ln=sd*U*(0.05+0.5*Z.leap), sh=[tx+ln,ty-U*0.62], hp=[tx-ln*0.45,ty+U*0.66];
+  const lb=[ // each limb: shoulder or hip, elbow or knee, hand or foot — bent by the height of its passage
+    [sh,[sh[0]-U*0.98,sh[1]+U*(0.22-0.7*a(0))],[sh[0]-U*(1.0+0.75*a(1)*(1-a(0))),sh[1]+U*(0.22-0.7*a(0))+U*(a(1)>0.45?-0.95:0.66)]],
+    [sh,[sh[0]+U*0.98,sh[1]+U*(0.22-0.7*a(2))],[sh[0]+U*(1.0+0.75*a(3)*(1-a(2))),sh[1]+U*(0.22-0.7*a(2))+U*(a(3)>0.45?-0.95:0.66)]],
+    [hp,[hp[0]-U*(0.5+0.55*a(4)),hp[1]+U*(0.85-0.6*a(4))],[hp[0]-U*(0.5+0.35*a(4))+U*0.5*(a(4)>0.6?1:0),hp[1]+U*(1.95-0.55*a(4))]],
+    [hp,[hp[0]+U*(0.5+0.55*a(5)),hp[1]+U*(0.85-0.6*a(5))],[hp[0]+U*(0.55+1.0*a(5)),hp[1]+U*(1.95-0.75*a(5))]]];
+  const hd=[sh[0]+sd*U*0.2,sh[1]-U*0.66], hr=U*(0.33+0.05*X.loud), k1=_svE(rev*5);
+  // round the elbows: a smooth way through three points
+  const way=(p)=>{ const o=[], n=30; for(let i=0;i<=n;i++){ const t=i/n, u=t*2, A=p[0], B=p[1], C=p[2]; const f=0.32; let x,y; if(t<0.5-f/2){ const q=t/0.5; x=A[0]+(B[0]-A[0])*q; y=A[1]+(B[1]-A[1])*q; } else if(t>0.5+f/2){ const q=(t-0.5)/0.5; x=B[0]+(C[0]-B[0])*q; y=B[1]+(C[1]-B[1])*q; } else { const q=(t-0.5+f/2)/f, s0=1-f, a0=[A[0]+(B[0]-A[0])*s0,A[1]+(B[1]-A[1])*s0], c0=[B[0]+(C[0]-B[0])*f,B[1]+(C[1]-B[1])*f]; x=(1-q)*(1-q)*a0[0]+2*q*(1-q)*B[0]+q*q*c0[0]; y=(1-q)*(1-q)*a0[1]+2*q*(1-q)*B[1]+q*q*c0[1]; } o.push([x,y]); } return o; };
+  const ways=[[sh,[(sh[0]+hp[0])/2+sd*U*0.06,(sh[1]+hp[1])/2],hp],...lb].map(way), wd=[1.25,0.86,0.86,0.98,0.98]; ctx.lineCap='round'; ctx.lineJoin='round';
+  // the movement: short strokes beside the hands, the knees and the head, on the ground only
+  if(rev>0.45){ ctx.strokeStyle=_pmCss(INK); ctx.lineWidth=ol*0.85; [[hd,hr*1.5,-1.57],...lb.map(p=>[p[1],W*1.02,Math.atan2(p[1][1]-(p[0][1]+p[2][1])/2,p[1][0]-(p[0][0]+p[2][0])/2)])].forEach((m,q)=>{ if(q/6>(rev-0.45)*2.2) return; const nT=3+(q%2); for(let k=0;k<nT;k++){ const an=m[2]+(k-(nT-1)/2)*0.34, l=S*(0.055+0.05*seg(q,5).vel); ctx.beginPath(); ctx.moveTo(m[0][0]+Math.cos(an)*m[1],m[0][1]+Math.sin(an)*m[1]); ctx.lineTo(m[0][0]+Math.cos(an)*(m[1]+l),m[0][1]+Math.sin(an)*(m[1]+l)); ctx.stroke(); } }); }
+  const body=(c,ex)=>{ ctx.strokeStyle=ctx.fillStyle=_pmCss(c); ways.forEach((o,q)=>{ ctx.lineWidth=W*wd[q]+ex; ctx.beginPath(); o.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])); ctx.stroke(); }); ctx.beginPath(); ctx.arc(hd[0],hd[1],hr+ex/2,0,7); ctx.fill(); };
+  body(INK,ol*2); body(bd,0);
+  // the one line: it goes from edge to edge across the limb and never leaves off; its colour is the ground's
+  const lw=S*(0.017-0.004*X.pace), gap=lw*(3.1-0.7*X.pace); const pat=Z.even>0.7?0:Z.even>0.36?1:2; ctx.lineCap='round'; ctx.lineJoin='round';
+  ways.forEach((o,q)=>{ const L=[0]; for(let i=1;i<o.length;i++) L.push(L[i-1]+Math.hypot(o[i][0]-o[i-1][0],o[i][1]-o[i-1][1])); const len=L[L.length-1], at=(s)=>{ let i=1; while(i<L.length-1&&L[i]<s) i++; const f=Math.max(0,Math.min(1,(s-L[i-1])/((L[i]-L[i-1])||1))), dx=o[i][0]-o[i-1][0], dy=o[i][1]-o[i-1][1], d=Math.hypot(dx,dy)||1; return [o[i-1][0]+dx*f,o[i-1][1]+dy*f,-dy/d,dx/d]; }; const h=W*wd[q]/2-lw*1.7, s0=q?W*0.88:W*0.12, n=Math.floor((len-s0-(q?0:W*0.1))/gap), rv=Math.max(0,Math.min(1,(rev-0.12-q*0.16)*5)); if(rv<=0) return; ctx.strokeStyle=_pmCss(X.major?_pmMix(g0,INK,0.12):INK); ctx.lineWidth=lw; ctx.beginPath(); let sg=1; for(let i=0;i<=n*rv;i++){ const p=at(s0+i*gap), e=H.ev[(q*31+i)%cn], hh=h*(0.82+0.18*e.vel), hi=pat===0?(i%6===3?h*0.1:hh):pat===1?hh:(i%4<2?hh:h*0.35); const A=[p[0]+p[2]*hi*sg,p[1]+p[3]*hi*sg], p2=at(s0+(i+1)*gap); if(!i) ctx.moveTo(p[0]-p[2]*h*sg,p[1]-p[3]*h*sg); if(pat===1) ctx.lineTo(A[0],A[1]); else { ctx.lineTo(A[0],A[1]); ctx.lineTo(p2[0]+p2[2]*hi*sg,p2[1]+p2[3]*hi*sg); } sg=-sg; } ctx.stroke(); });
+  ctx.restore();
+  _pmFinish(ctx,CW,CH,'paper',ss);
+}
+const _SOLO_NEW={'kusama5':_svKuRibs,'thomas7':_svThomasBend,'gold8':_svKlimtMeadow,'matisse5':_svMatWindow,'delaunay7':_svDelTower,'pop8':_svHarMaze,
+  'kusama4':_svKuSphere,'thomas2':_svThomas,'lichtenstein0':_svLichten,'gold5':_svKlimt,'spiral0':_svKlint,'bauhaus0':_svBauhaus,
   'lichtenstein1':_svLcPage,'pollock6':_svPollShim,'mondrian9':_svMonCheck,'raffel6':_svChladni,'picasso0':_svPicGuitar,'spiral1':_svKlintShell};
 function _soloNew(k,v,ctx,CW,CH,chords,lim,gc,seed,mode){ const f=_SOLO_NEW[k+v]; if(!f) return false; if(lim&&chords&&chords.length){ ctx.save(); try{ f(ctx,CW,CH,chords,lim,gc,seed|0,mode); } finally { ctx.restore(); } } return true; }
 /*SOLONEW END*/
