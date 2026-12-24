@@ -20653,7 +20653,10 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     const px=(v)=>Math.max(0, Math.min(1, v*S/H)); let sh=g.createLinearGradient(0,0,0,H); PF_SHADE.top.forEach(x=>sh.addColorStop(px(x[0]), 'rgba(5,5,12,'+x[1]+')')); g.fillStyle=sh; g.fillRect(0,0,W,H);
     sh=g.createLinearGradient(0,H,0,0); PF_SHADE.foot.forEach(x=>sh.addColorStop(px(x[0]), 'rgba(5,5,12,'+x[1]+')')); g.fillStyle=sh; g.fillRect(0,0,W,H);
     if(c && rec) rec.f=o; return o; };
-  useEffect(()=>{ if(!liveHomeOn) return; let tm=null; const f=()=>{ clearTimeout(tm); tm=setTimeout(()=>setLhRz(x=>x+1), 220); }; window.addEventListener('resize', f); return ()=>{ window.removeEventListener('resize', f); clearTimeout(tm); }; },[liveHomeOn]);   // the frame changed (the phone turned): the reel goes on in the new size
+  useEffect(()=>{ if(!liveHomeOn) return; let tm=null; const f=()=>{ clearTimeout(tm); tm=setTimeout(()=>setLhRz(x=>x+1), 220); }; window.addEventListener('resize', f);
+    // the frame can also grow without a resize of the window (measured too low while the page was still coming up): the reel then painted into a flat sheet, pulled over the whole screen, blurred and squashed
+    let ro=null; try{ const cv=liveCvRef.current, bx=cv && cv.parentElement; if(bx && window.ResizeObserver){ ro=new ResizeObserver(()=>{ const S=Math.min(1.5, window.devicePixelRatio||1); if(Math.abs(cv.width-bx.clientWidth*S)>2 || Math.abs(cv.height-bx.clientHeight*S)>2) f(); }); ro.observe(bx); } }catch(_){}
+    return ()=>{ window.removeEventListener('resize', f); clearTimeout(tm); if(ro) ro.disconnect(); }; },[liveHomeOn]);   // the frame changed (the phone turned): the reel goes on in the new size
   useEffect(()=>{
     if(!liveHomeOn){ liveHomeRef.current=null; return; }
     const cv=liveCvRef.current, box=cv && cv.parentElement; if(!cv || !box) return;
