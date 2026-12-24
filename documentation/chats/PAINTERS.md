@@ -788,6 +788,12 @@ He saw a Genesis Thomas × Rothko on the phone: "Musia to byť také lentilky?",
   What helped: one event the frame cuts in place of a grid, a row of icons or a scatter. The SVG export now knows `miterLimit`.
   The same day, his yes to three touches: no red rays behind Lichtenstein's red sun (it read as the rising sun flag; keep it so), Klimt's trunk wider with
   a denser mosaic, Kusama's sphere flat in colour, its volume only from the size of the dots.
+- **Solo pictures, the second six, 24 Dec 2026** (his pick: all six, with three touches shown on a sheet): Lichtenstein 1 (one landscape through all the panels
+  of a comic page), Pollock 6 (strokes turn round one place of light), Mondrian 9 (one great plane among small squares; its place, shape and colour from the
+  piece), RafFel 6 (strings of light bent by one bright string, the melody), Picasso 0 (a guitar in major, a violin in minor, cut by the frame), af Klint 1
+  (one great shell over the line between light and dark). Blind, 12 pairs: 8.74 against 7.67, all twelve for the new. Same table `_SOLO_NEW`; fusions unchanged.
+  Dropped on the way: RafFel's plate as shaded relief (read as computer plasma), short thick rounded strokes for Pollock (capsules), af Klint's small
+  second shell (a stamp). A dot screen must be drawn only inside its own panel, or the SVG grows to 24 MB.
 - 24 Dec, rounds 17 and 18 (blind set 8.73); the owner took all eleven. Light on five good builds: Delaunay 5 one road from day to night, Vasarely 0 a
   lamp over the ball and a pale corner, Monet 2 a warm glow and a reflection narrow and brightest at the shore, Picasso 8 one lit plane and a shade,
   Matisse 2 the white of the paper between the cuts. Six new builds: Stella 2 two unequal flights of stripes, Thomas 4 a curtain drawn aside, Bauhaus 3
@@ -802,3 +808,8 @@ He saw a Genesis Thomas × Rothko on the phone: "Musia to byť také lentilky?",
   beam through a room of planes, Picasso 7 the side of a guitar seen close, Picasso 9 five sheets of paper with a third colour where they overlap,
   Matisse 9 noon light through shutters over wall, table and floor, Mitchell 1 two slopes with the light in the notch. Francis 3 stays: hung from
   the upper edge the colour made icicles or tongues, twice weaker than the old one.
+- 24 Dec, round 21 (round 20 judged blind: 8.76 against 8.45); the owner took all nine. Four of the new builds tuned (8.86 against 8.71): Miró 6,
+  Picasso 4, 6 and 9. Five built anew (8.73 against 8.30, better in all ten pairs): Picasso 1 a stair down through the sheet, Picasso 5 the ring
+  half in the sun and half in the shade, Bauhaus 0 circle, square and triangle through one another with the light where all three meet, Klee 3 the
+  town climbs through the whole sheet to the moon, Mitchell 4 a willow over water. Learnt: one guest goes through several houses at once, he does
+  not get a house of his own; a smooth plane put between painted bands reads as a cut-out, so a shade is painted by the guest in a darker colour.
