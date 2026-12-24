@@ -855,7 +855,8 @@ He saw a Genesis Thomas × Rothko on the phone: "Musia to byť také lentilky?",
   the triangle.
   How a Genesis grows with the piece (`pace` in `_S8`): a step gets time by the detail of the finished picture that comes to stand with it, not by the count of
   strokes; before, a ground of many steps left Bauhaus empty for half of the piece. The finished picture is untouched.
-  Still OFF until his word, `===1` turns them on: Miro `__GN20mr` (8.68), Thomas x Pollock in four places `__GN20tq` (8.83).
+  Also on since 24. 12. on his word: Miro as leader `__GN20mr` (8.68), Thomas x Pollock with the poured colour in four places
+  `__GN20tq` (8.83). `=0` turns either off.
 - 24 Dec, round 22 (fresh blind set of 24: 8.62; the six weakest were all a readable figure or thing before a ground, 8.33 against 8.72 for the rest);
   the owner took everything. Six builds (blind 8.73 against 8.26, better in all twelve pairs): Mitchell 2 a field in the wind, Matisse 4 the
   parasol seen from under, without its pole, Klee 4 two waters meet (the fish is gone), Miró 7 three lines from edge to edge and the fields change
