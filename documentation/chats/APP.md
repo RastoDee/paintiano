@@ -332,3 +332,11 @@ Superseded rules are left out. When he decides something new, change the line he
   apps "Restore purchases" moved under the purchase buttons, beside "No subscription". The old pair of links at the page's end
   stays. Why it could not be pressed: a message ("no purchases found") makes the fixed buttons taller and they covered the last
   links. The page's bottom padding now follows the real height of those buttons (ResizeObserver).
+
+- 24 Dec 2026 (fix, Save › Gallery, the vector file): the SVG now shows the painting that is on the screen. Before, eight painters
+  on their own could not be saved at all ("createPattern is not a function"), cuts moved with the turned element (black floors,
+  missing stones in fusions), and a Synthesis came out paler. In `createSvgCtx` (05-main.jsx): a clip stays where it was made and
+  nested clips add up, `evenodd`, repeated tiles as `<pattern>`, dashes, a path that starts with a line, and the full pigment of a
+  Synthesis (`_vivCss`, on a canvas it sits in the setters). `_lcPattern` (02-draw.jsx) leaves its tile on the pattern (`__cv`).
+  **A canvas method or a step newly used by a painter must be known to `createSvgCtx` too.** Checked in the browser against the canvas on
+  24 solos and 11 fusions; not opened in Illustrator or at a print shop. Monet and Rothko make files of about 10 MB.

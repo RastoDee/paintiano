@@ -2608,6 +2608,7 @@ function createSvgCtx(width, height){
     globalAlpha:1, globalCompositeOperation:'source-over',
     shadowColor:'rgba(0,0,0,0)', shadowBlur:0, shadowOffsetX:0, shadowOffsetY:0,
     font:'10px sans-serif',
+    dash:[],
     transform:[1,0,0,1,0,0],   // a,b,c,d,e,f (identity)
     clipPath:null
   };
@@ -2616,8 +2617,19 @@ function createSvgCtx(width, height){
   const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   // Resolve fill/stroke style — if it's a gradient object created by us, emit
   // it into <defs> and return url(#id); otherwise pass the colour string.
+  // A repeated tile (grain, weave, dots) becomes an SVG pattern holding the tile's picture; one definition per tile.
+  const tiles = new Map();
+  const tile = cv => {
+    let id=tiles.get(cv);
+    if(!id){
+      id='p'+(tiles.size+1); tiles.set(cv,id);
+      defs.push(`<pattern id="${id}" patternUnits="userSpaceOnUse" width="${cv.width}" height="${cv.height}"><image width="${cv.width}" height="${cv.height}" href="${cv.toDataURL('image/png')}"/></pattern>`);
+    }
+    return 'url(#'+id+')';
+  };
   const resolve = v => {
     if(!v || typeof v === 'string') return v||'none';
+    if(v.__cv){ try{ return tile(v.__cv); }catch(_){ return 'none'; } }
     if(v.__svgGrad){
       const id='g'+(++gradId);
       if(v.kind==='linear'){
@@ -2629,14 +2641,22 @@ function createSvgCtx(width, height){
     }
     return 'none';
   };
+  // A Synthesis paints in full pigment (_VIV in 02-draw.jsx): there it is a step in every canvas's own setters, here the same step by hand.
+  const viv = v => _VIV.n>0 ? _vivCss(v) : v;
+  const alpha = laid => { const a=state.globalAlpha; return (laid && _VIV.n>0 && a>0 && a<1 && state.globalCompositeOperation==='source-over') ? _vivA(a) : a; };
+  const moved = () => { const t=state.transform; return !(t[0]===1&&t[1]===0&&t[2]===0&&t[3]===1&&t[4]===0&&t[5]===0); };
+  // A clip-path on a moved or turned element would move and turn with it (the cut must stay where it was made),
+  // so there the clip sits on a group around the element.
+  const emit = el => { out.push(state.clipPath && moved() ? `<g clip-path="url(#${state.clipPath})">${el}</g>` : el); };
+  const ruleAttr = (n,a,b) => (a==='evenodd'||b==='evenodd') ? ` ${n}="evenodd"` : '';
   // Build the attributes block all draw calls share (transform/opacity/clip/blend).
-  const commonAttrs = () => {
+  const commonAttrs = laid => {   // laid: paint (fill, stroke), not a picture or a text
     const a = [];
     const [m0,m1,m2,m3,m4,m5] = state.transform;
     if(!(m0===1&&m1===0&&m2===0&&m3===1&&m4===0&&m5===0))
       a.push(`transform="matrix(${m0} ${m1} ${m2} ${m3} ${m4} ${m5})"`);
-    if(state.globalAlpha!==1) a.push(`opacity="${state.globalAlpha}"`);
-    if(state.clipPath) a.push(`clip-path="url(#${state.clipPath})"`);
+    const al=alpha(laid); if(al!==1) a.push(`opacity="${al}"`);
+    if(state.clipPath && !moved()) a.push(`clip-path="url(#${state.clipPath})"`);
     if(state.globalCompositeOperation && state.globalCompositeOperation!=='source-over'){
       // best-effort mapping; unsupported ops just fall back to normal blend.
       const mode = ({'multiply':'multiply','screen':'screen','overlay':'overlay','darken':'darken','lighten':'lighten','color-dodge':'color-dodge','color-burn':'color-burn','soft-light':'soft-light','hard-light':'hard-light','difference':'difference','exclusion':'exclusion'})[state.globalCompositeOperation];
@@ -2647,15 +2667,15 @@ function createSvgCtx(width, height){
   // Stroke attrs (only when stroking).
   const strokeAttrs = () => {
     const s = resolve(state.strokeStyle);
-    return ` stroke="${esc(s)}" stroke-width="${state.lineWidth}" stroke-linecap="${state.lineCap}" stroke-linejoin="${state.lineJoin}" fill="none"`;
+    return ` stroke="${esc(s)}" stroke-width="${state.lineWidth}" stroke-linecap="${state.lineCap}" stroke-linejoin="${state.lineJoin}"${state.dash.length?` stroke-dasharray="${state.dash.join(' ')}"`:''} fill="none"`;
   };
   const fillAttrs = () => ` fill="${esc(resolve(state.fillStyle))}"`;
   // The shim object — same shape as CanvasRenderingContext2D for the methods
   // and properties the painting renderer touches.
   const ctx = {
     // ── style properties (getters/setters via defineProperty so x.fillStyle='...' works) ──
-    get fillStyle(){return state.fillStyle;}, set fillStyle(v){state.fillStyle=v;},
-    get strokeStyle(){return state.strokeStyle;}, set strokeStyle(v){state.strokeStyle=v;},
+    get fillStyle(){return state.fillStyle;}, set fillStyle(v){state.fillStyle=viv(v);},
+    get strokeStyle(){return state.strokeStyle;}, set strokeStyle(v){state.strokeStyle=viv(v);},
     get lineWidth(){return state.lineWidth;}, set lineWidth(v){state.lineWidth=v;},
     get lineCap(){return state.lineCap;}, set lineCap(v){state.lineCap=v;},
     get lineJoin(){return state.lineJoin;}, set lineJoin(v){state.lineJoin=v;},
@@ -2666,9 +2686,10 @@ function createSvgCtx(width, height){
     get shadowOffsetX(){return state.shadowOffsetX;}, set shadowOffsetX(v){state.shadowOffsetX=v;},
     get shadowOffsetY(){return state.shadowOffsetY;}, set shadowOffsetY(v){state.shadowOffsetY=v;},
     get font(){return state.font;}, set font(v){state.font=v;},
+    setLineDash(a){ state.dash=Array.from(a||[]); },
     imageSmoothingEnabled:true,  // no-op for vector
     // ── state stack ──
-    save(){ stack.push(JSON.parse(JSON.stringify(state))); },
+    save(){ stack.push({...state, transform:state.transform.slice()}); },
     restore(){ if(stack.length) state=stack.pop(); },
     // ── transforms (compose into the current matrix) ──
     translate(x,y){
@@ -2687,7 +2708,7 @@ function createSvgCtx(width, height){
     beginPath(){ path.length=0; },
     closePath(){ path.push('Z'); },
     moveTo(x,y){ path.push(`M${x} ${y}`); },
-    lineTo(x,y){ path.push(`L${x} ${y}`); },
+    lineTo(x,y){ path.push(`${path.length?'L':'M'}${x} ${y}`); },   // a path may start with a line: on a canvas that is a move
     bezierCurveTo(x1,y1,x2,y2,x,y){ path.push(`C${x1} ${y1} ${x2} ${y2} ${x} ${y}`); },
     quadraticCurveTo(x1,y1,x,y){ path.push(`Q${x1} ${y1} ${x} ${y}`); },
     arc(cx,cy,r,a0,a1,ccw){
@@ -2737,32 +2758,32 @@ function createSvgCtx(width, height){
       path.push(`M${x} ${y}h${w}v${h}h${-w}Z`);
     },
     // ── paint ──
-    fill(){
+    fill(a,b){
       const d = path.join(' ');
       if(!d) return;
-      out.push(`<path d="${d}"${fillAttrs()}${commonAttrs()}/>`);
+      emit(`<path d="${d}"${ruleAttr('fill-rule',a,b)}${fillAttrs()}${commonAttrs(true)}/>`);
     },
     stroke(){
       const d = path.join(' ');
       if(!d) return;
-      out.push(`<path d="${d}"${strokeAttrs()}${commonAttrs()}/>`);
+      emit(`<path d="${d}"${strokeAttrs()}${commonAttrs(true)}/>`);
     },
     fillRect(x,y,w,h){
-      out.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}"${fillAttrs()}${commonAttrs()}/>`);
+      emit(`<rect x="${x}" y="${y}" width="${w}" height="${h}"${fillAttrs()}${commonAttrs(true)}/>`);
     },
     strokeRect(x,y,w,h){
-      out.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}"${strokeAttrs()}${commonAttrs()}/>`);
+      emit(`<rect x="${x}" y="${y}" width="${w}" height="${h}"${strokeAttrs()}${commonAttrs(true)}/>`);
     },
     clearRect(x,y,w,h){
       // SVG has no clear; emit a white rect (the background is set up that way).
-      out.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#04040a"${commonAttrs()}/>`);
+      emit(`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#04040a"${commonAttrs()}/>`);
     },
     fillText(text,x,y){
       // Best-effort font parsing.
       const f = String(state.font||'10px sans-serif');
       const sizeM = f.match(/([\d.]+)px/), fam = f.replace(/^.*px\s*/,'')||'sans-serif';
       const size = sizeM?sizeM[1]:'10';
-      out.push(`<text x="${x}" y="${y}" font-size="${size}" font-family="${esc(fam)}"${fillAttrs()}${commonAttrs()}>${esc(text)}</text>`);
+      emit(`<text x="${x}" y="${y}" font-size="${size}" font-family="${esc(fam)}"${fillAttrs()}${commonAttrs()}>${esc(text)}</text>`);
     },
     // ── this is the vector canvas: the fusions paint straight on it (no kept sheets) ──
     __vector:true,
@@ -2773,17 +2794,18 @@ function createSvgCtx(width, height){
         if(a.length>=8){ [sx,sy,sw,sh,dx,dy,dw,dh]=a; } else if(a.length>=4){ [dx,dy,dw,dh]=a; } else { [dx,dy]=a; dw=sw; dh=sh; }
         let src=img;
         if(sx || sy || sw!==img.width || sh!==img.height){ const c=document.createElement('canvas'); c.width=Math.max(1,Math.round(sw)); c.height=Math.max(1,Math.round(sh)); c.getContext('2d').drawImage(img,sx,sy,sw,sh,0,0,c.width,c.height); src=c; }
-        out.push(`<image x="${dx}" y="${dy}" width="${dw}" height="${dh}" preserveAspectRatio="none" href="${src.toDataURL('image/png')}"${commonAttrs()}/>`);
+        emit(`<image x="${dx}" y="${dy}" width="${dw}" height="${dh}" preserveAspectRatio="none" href="${src.toDataURL('image/png')}"${commonAttrs()}/>`);
       }catch(_){}
     },
     // ── clip (used by Klimt etc.) ──
-    clip(){
+    clip(a,b){   // cuts add up: a new one holds only inside the one before
       const id='c'+(++clipId);
       const d=path.join(' ');
-      defs.push(`<clipPath id="${id}">${d?`<path d="${d}"/>`:''}</clipPath>`);
+      defs.push(`<clipPath id="${id}"${state.clipPath?` clip-path="url(#${state.clipPath})"`:''}>${d?`<path d="${d}"${ruleAttr('clip-rule',a,b)}${moved()?` transform="matrix(${state.transform.join(' ')})"`:''}/>`:''}</clipPath>`);
       state.clipPath=id;
     },
     // ── gradients ──
+    createPattern(cv){ return {__cv:cv}; },
     createLinearGradient(x0,y0,x1,y1){
       const g={__svgGrad:true,kind:'linear',x0,y0,x1,y1,stops:[],addColorStop(o,c){this.stops.push({off:o,col:c});}};
       return g;
