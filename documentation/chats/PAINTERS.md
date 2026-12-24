@@ -837,3 +837,9 @@ He saw a Genesis Thomas × Rothko on the phone: "Musia to byť také lentilky?",
 - **24 Dec, Thomas × Pollock** (his yes on the card): the protected pair was dark and scattered on every piece. Variants 1–9 now get Thomas's rows of dabs
   round a place where Pollock pours his paint (long looping threads, some run out between the dabs). Listens stays as it was; all other pairs with Pollock too.
   Builds for Bauhaus (`__GN20bh`) and Stella (`__GN20st`) are in the code but OFF until his word: `===1` turns them on in the workshop.
+- 24 Dec, round 22 (fresh blind set of 24: 8.62; the six weakest were all a readable figure or thing before a ground, 8.33 against 8.72 for the rest);
+  the owner took everything. Six builds (blind 8.73 against 8.26, better in all twelve pairs): Mitchell 2 a field in the wind, Matisse 4 the
+  parasol seen from under, without its pole, Klee 4 two waters meet (the fish is gone), Miró 7 three lines from edge to edge and the fields change
+  colour where they cross, Haring 1 two dancers cut by the frame, Bauhaus 3 one slope and the sun away from the crest. Three touched up: Picasso 1
+  three unequal treads, Picasso 5 the shade on the cloth is painted by the guest, Klee 3 one guest over several houses. Rule: also look for the
+  figure nobody meant; a round disc over a rounded crest is read as a head on shoulders.
