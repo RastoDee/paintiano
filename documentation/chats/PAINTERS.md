@@ -792,3 +792,7 @@ He saw a Genesis Thomas × Rothko on the phone: "Musia to byť také lentilky?",
   a wave with day above and night below, Kusama 8 the dots eat the wall, Mitchell 3 one gesture (three courses, the song picks), Pollock 4 three
   unequal poles that part the sheet (with Matisse the approved Pollock stays). Light that is part of the build (a dark wedge, a core, a glow) adds; a
   grey cast shade takes away (tried on Kandinsky 2 and dropped, he stays). `g.nl=1` switches `light()` off while a build lights itself.
+- 24 Dec, round 19 (blind set 8.69; seven of the 24 were a thing set before a ground, mean 8.5 against 8.76 for the rest); the owner took all six:
+  Miró 3 two forms pass through each other, Miró 6 sails on three knots, Bauhaus 2 one road of quarter turns, Picasso 4 a bottle cut into three shards,
+  Picasso 6 the harlequin's cloth, Thomas 5 rows torn open with the light in the tear. Rule: the thing is cut by the sheet and the guest changes its
+  edge, he does not fill it. A line drawn with `q.l` must start before t 0.68, later it stays half transparent.
