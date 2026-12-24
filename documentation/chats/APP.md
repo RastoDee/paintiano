@@ -35,6 +35,8 @@ on), `jamAll` + `jamPins` + `jamFixed` (the draw, the gold pins, the 📌 lock),
 E Synthesis, G Genesis; `rv` the fusion rules' version; `sd` the seed). `ISIG_CURATED` — one line per built-in picture, by
 its title: `{keys:[composers], fms:[each composer's form, 0 or 1], fs, mode}`; in a Synthesis the first composer is the
 ground (the accompaniment), the second the tune. A user's picture gets its ✦ from `_isig5Rank` (pixels only).
+24 Dec 2026: the eleven pieces (not the carols) got new Signatures, `rv:9`, chosen from 308 fresh fusions; the critic marked them blind
+8.7 against 7.5 for the old ones (no Collage among them: the critic found pasted pieces the weakest first impression). His word: dev, main, build.
 The covers in the Music sheet (`public/studio/p<i>.webp`) are pictures of the eleven pieces' Signatures:
 `check-paintiano.js` refuses a build whose `SIG_CURATED` line differs from `sig-covers.json` — re-make the cover, then
 `node check-paintiano.js --covers-made`. The carols' covers (p11–p16) and the first screen's carol pictures
@@ -340,3 +342,4 @@ Superseded rules are left out. When he decides something new, change the line he
   Synthesis (`_vivCss`, on a canvas it sits in the setters). `_lcPattern` (02-draw.jsx) leaves its tile on the pattern (`__cv`).
   **A canvas method or a step newly used by a painter must be known to `createSvgCtx` too.** Checked in the browser against the canvas on
   24 solos and 11 fusions; not opened in Illustrator or at a print shop. Monet and Rothko make files of about 10 MB.
+- 24 Dec 2026: Home's opening reel could come up blurred and squashed (iPhone, for a while after opening): it measured its frame while the page was still low and only a window resize put it right. It now watches its own frame (ResizeObserver beside `setLhRz` in 05-main.jsx).
