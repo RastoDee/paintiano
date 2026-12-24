@@ -886,3 +886,8 @@ He saw a Genesis Thomas × Rothko on the phone: "Musia to byť také lentilky?",
 - Blind, 34 pairs: 7.78 to 8.55, better in 34 of 34. His choice on the card: dev first, main and TestFlight wait. To be repaired in a second round:
   Lichtenstein's star on an empty ground, Hokusai's mountain with a zigzag path, Vasarely's tunnel of frames, Klimt's smooth wavy band.
 - 73 approved pictures of the guard were renewed: all 73 are a swipe of the kind Genesis; the other 167 did not change.
+- **Synthesis of a painter with himself**, the same day ("Plus synteza optim", his card "Ano, okrem Rothka a Moneta"): `_S8.on` takes a painter with
+  himself too, so he gets the builds of the Synthesis of different painters, another variant of his is the guest. 22 painters; Rothko and Monet keep
+  the Synthesis of 20 Dec (the inner critic marked their new one higher, 8.6 against 8.1 and 8.3; the owner's pick stands). It replaces the forms he
+  picked one by one on 20 Dec, he was told. Blind, 24 pairs: 8.00 to 8.54, better in 22. `globalThis.__SYSELF=0` shows the old one (workshop only).
+  26 guard pictures renewed, all 26 a swipe of the kind Synthesis.
