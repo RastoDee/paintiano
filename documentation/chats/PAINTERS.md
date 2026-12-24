@@ -770,3 +770,7 @@ He saw a Genesis Thomas × Rothko on the phone: "Musia to byť také lentilky?",
   (6, 9), Klimt's birch trunks with one leaning trunk (3, 6, 7). Turned down and not in: Klee's balloon (a circle on a stick), Miró's two triangles.
   Control sets drawn by the critic (24 new settings each): 8.21 and 8.25 — the true level of the Genesis is about 8.2 (8.0 before), the 48 test
   settings were slightly overfitted (8.35). Rule from now on: measure on a freshly drawn set, never on known pictures.
+- 24 Dec, round 15, the six weakest of that blind set; the owner took five, not Rothko 3 (its row of little people looked childish; the old one
+  stays until a new proposal). Kusama 1: one great ball sheds its dots over an empty plain. Hokusai 1: the level bands of the sea bend into one
+  breaking wave, a round sun is the third painter's. Francis 8: the stains run into one large disc. Matisse 1: two bodies and one ball.
+  Vasarely 3: the net swells into a ball cut by the edge and sinks into a pit. The third and the fourth painter each hold a thing of their own.
