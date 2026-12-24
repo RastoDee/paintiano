@@ -1,4 +1,3 @@
-Novedades de la 1.6.2
-• Introduce tu clave Pro más rápido: «Tengo una clave» está ahora arriba en la página Pro.
-• Síntesis: los pintores pintan juntos un solo cuadro, guiados por cualquiera de los 24.
-• Génesis: de 2 a 4 pintores nace uno nuevo que hereda algo de cada uno.
+Novedades de la 1.6.3
+• Un pintor consigo mismo: Génesis y Síntesis pintan un cuadro nuevo con su propia mano.
+• La Génesis crece con la música, nota a nota.

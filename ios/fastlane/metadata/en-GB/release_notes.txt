@@ -1,4 +1,3 @@
-New in 1.6.2
-• Enter your Pro key faster: “I have a key” is now at the top of the Pro page.
-• Synthesis: painters paint one picture together, led by any of the 24.
-• Genesis: 2 to 4 painters give birth to a new one who inherits something from each.
+New in 1.6.3
+• A painter with themselves: Genesis and Synthesis paint a new picture in their own hand.
+• Genesis grows with the music, note by note.
