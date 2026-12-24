@@ -732,6 +732,29 @@ He saw a Genesis Thomas × Rothko on the phone: "Musia to byť také lentilky?",
 - Care when merging `_S8`: on 23 Dec a Genesis push put back an older copy of the line that paints a form, and the Synthesis lost its flat light, the
   third guest's forms and the first form's passage, with every check still green (they look only at the Genesis and the solo painters). Restored the
   same day. After a merge render a few Syntheses and compare them with pictures from before.
+- 23 Dec, the outside critic on 48 Syntheses: 8.49 (the inner critic 8.48), but on the 24 pictures both marked they do not agree which are better
+  (correlation 0): do not tune by one critic's ranking. Taken from him, the owner's yes the same day (round 10): one plan that all share instead of
+  a place for each guest — new builds Matisse 2 (a dancer), Thomas 2 (a current round a stone), Mondrian 1 (the guest goes on under the streets),
+  Mitchell 6 (the guest inside the widest strokes), Klimt 0 (bands and storeys), and Klee's squares drink Francis's wet colour (`X.wet`).
+  No brush grain (`surf`) on the exact painters: `SRF` kind `f` paints nothing, Mondrian is `f`. Mode `g2` = a form in the second guest's quiet hand.
+- 24 Dec, round 11, the owner's pick from the old/new sheets: Kusama 6 (a river of dots), Thomas 7 (bands that turn at one corner), Klee 7 (one great
+  square, the small ones press against it), RafFel 2 (a plait of strings), and Lichtenstein's dots inside a Rothko field grow towards its edge.
+  The new af Klint 8 (rounds on a winding axis) was not taken: the old one stays.
+- 24 Dec, round 12, the owner took all six from the old/new sheets; each stood on a twin's plan before: Vasarely 8 (one net round two pillars),
+  Vasarely 1 (stripes that swell, no disc), RafFel 4 (frames that lean on each other and wind into an eye), Riley 5 (the striped cloth folded),
+  Monet 6 (the bridge and its picture in the water close one round), Stella 1 (two frames linked like a chain).
+- 24 Dec, round 13, the owner took all but Haring 7 (the old one stays): Monet 9 (a sea gate with the sun in it), Klimt 9 (an orchard of mosaic
+  rounds), Delaunay 1 (one disc over a wall of windows, each window turns its colours), Vasarely 4 (the net over a disc), Hokusai 2 (a waterfall).
+  Twins still there: Vasarely 0/3, Riley 0/1/4, Klimt 2/5, Hokusai 3/4, Delaunay 5/8 and 6/9, Haring 0/5.
+- 24 Dec, the owner on material and light: every picture that lacks them should get them. A picture led by Mondrian or Bauhaus may stay flat like
+  a poster (its art is the concept), but not when a painter of the hand is in it: then the flat one has to answer him.
+- 24 Dec, round 14, the owner took all seven. Hokusai 2: the stripes of the fall turn at the foot and run off as the pool (one shape), the walls take
+  their light from it (`g.src`: gold and Kusama grow away from that point; mode `g2l` = the second guest holds a whole wall), the inner critic's
+  first 9.5 with Klimt on Gymnopédie: leave that build alone. RafFel 4: the arms brighten inwards. Monet 9: the gate melts into strokes.
+  Material in `light()`: Stella and Mondrian a flat brush, RafFel hatching, Lichtenstein dots, Bauhaus grain; Mondrian and Bauhaus only beside a
+  painter of the hand. Strokes of one tone are ONE path: thousands of clipped strokes made a poster take 11 s. Tried and dropped: a marker for
+  Haring, steps of tone for Riley and Vasarely. A fresh blind set of 24: 8.63 (before 8.38, 8.47, 8.48); the goal is 9.0. The weak ones lack a
+  job for the third and fourth painter, mostly in groups of four.
 - Known small faults: af Klint 1 and Bauhaus 6 stand on empty paper, Francis on a chessboard, three lone discs in one Klimt; Kandinsky 8 (circle
   with rays) and Kusama's sun of dots keep the same composition for every guest.
 - 23 Dec, later: the new builds were tried on every variant of their 14 painters (140 pairs old / new, project files
@@ -747,3 +770,35 @@ He saw a Genesis Thomas × Rothko on the phone: "Musia to byť také lentilky?",
   (6, 9), Klimt's birch trunks with one leaning trunk (3, 6, 7). Turned down and not in: Klee's balloon (a circle on a stick), Miró's two triangles.
   Control sets drawn by the critic (24 new settings each): 8.21 and 8.25 — the true level of the Genesis is about 8.2 (8.0 before), the 48 test
   settings were slightly overfitted (8.35). Rule from now on: measure on a freshly drawn set, never on known pictures.
+- 24 Dec, round 15, the six weakest of that blind set; the owner took five, not Rothko 3 (its row of little people looked childish; the old one
+  stays until a new proposal). Kusama 1: one great ball sheds its dots over an empty plain. Hokusai 1: the level bands of the sea bend into one
+  breaking wave, a round sun is the third painter's. Francis 8: the stains run into one large disc. Matisse 1: two bodies and one ball.
+  Vasarely 3: the net swells into a ball cut by the edge and sinks into a pit. The third and the fourth painter each hold a thing of their own.
+- 24 Dec, round 16, the six weakest of the next blind set (average 8.70, before it 8.63) and a new Rothko 3; the owner took all seven.
+  Lichtenstein 5: a beam comes down and breaks the grid. af Klint 9: a great and a small disc with one line from heart to heart (the old one read
+  as an owl). Thomas 8: the rows squeeze through one place. Kandinsky 9: a wedge cuts a disc and both change colour. Mitchell 0: a thicket of
+  strokes closes over the guest. Francis 6: colour runs along the arcs. Rothko 3: a sun on the line between his two old fields, its upper half
+  the third painter's, its lower half the fourth's. Faults to avoid: discs that read as eyes, and a sheet left mostly empty.
+- **Solo pictures built anew, 24 Dec 2026** (the owner: "should we not raise the solo pictures too?"; he took all six from the sheets now / new). All 240 pure
+  variants were marked blind by the inner critic (average 8.55; weakest Kusama, Klimt, Thomas, af Klint, strongest Hokusai and Monet). The six weak ones done
+  first: Kusama 4 (one great sphere gives itself up to the dots of the room), Thomas 2 (the rows swell into warm light), Lichtenstein 0 (one burst cut by the
+  frame, or a sun over a cloud when the piece is quiet), Klimt 5 (a tree larger than the frame, coils of three sizes), af Klint 0 (a light and a dark disc
+  meet), Bauhaus 0 (one slanting construction). Blind, 12 pairs: 8.83 against 7.56. Code: `_SOLO_NEW` + `_soloNew` before `_ONE`, called only from `_onePaint`
+  for a pure way (Free too); every fusion, the painter with himself included, still cuts from the old variant, which stays in the code.
+  What helped: one event the frame cuts in place of a grid, a row of icons or a scatter. The SVG export now knows `miterLimit`.
+  The same day, his yes to three touches: no red rays behind Lichtenstein's red sun (it read as the rising sun flag; keep it so), Klimt's trunk wider with
+  a denser mosaic, Kusama's sphere flat in colour, its volume only from the size of the dots.
+- 24 Dec, rounds 17 and 18 (blind set 8.73); the owner took all eleven. Light on five good builds: Delaunay 5 one road from day to night, Vasarely 0 a
+  lamp over the ball and a pale corner, Monet 2 a warm glow and a reflection narrow and brightest at the shore, Picasso 8 one lit plane and a shade,
+  Matisse 2 the white of the paper between the cuts. Six new builds: Stella 2 two unequal flights of stripes, Thomas 4 a curtain drawn aside, Bauhaus 3
+  a wave with day above and night below, Kusama 8 the dots eat the wall, Mitchell 3 one gesture (three courses, the song picks), Pollock 4 three
+  unequal poles that part the sheet (with Matisse the approved Pollock stays). Light that is part of the build (a dark wedge, a core, a glow) adds; a
+  grey cast shade takes away (tried on Kandinsky 2 and dropped, he stays). `g.nl=1` switches `light()` off while a build lights itself.
+- 24 Dec, round 19 (blind set 8.69; seven of the 24 were a thing set before a ground, mean 8.5 against 8.76 for the rest); the owner took all six:
+  Miró 3 two forms pass through each other, Miró 6 sails on three knots, Bauhaus 2 one road of quarter turns, Picasso 4 a bottle cut into three shards,
+  Picasso 6 the harlequin's cloth, Thomas 5 rows torn open with the light in the tear. Rule: the thing is cut by the sheet and the guest changes its
+  edge, he does not fill it. A line drawn with `q.l` must start before t 0.68, later it stays half transparent.
+- 24 Dec, round 20 (round 19 judged blind: 8.74 against 8.43, only Thomas 5 lost to its older self, 8.6 to 8.8, and the owner took the old spiral back); the owner took all five: Picasso 0 one
+  beam through a room of planes, Picasso 7 the side of a guitar seen close, Picasso 9 five sheets of paper with a third colour where they overlap,
+  Matisse 9 noon light through shutters over wall, table and floor, Mitchell 1 two slopes with the light in the notch. Francis 3 stays: hung from
+  the upper edge the colour made icicles or tongues, twice weaker than the old one.
