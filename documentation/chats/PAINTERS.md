@@ -737,6 +737,9 @@ He saw a Genesis Thomas × Rothko on the phone: "Musia to byť také lentilky?",
   a place for each guest — new builds Matisse 2 (a dancer), Thomas 2 (a current round a stone), Mondrian 1 (the guest goes on under the streets),
   Mitchell 6 (the guest inside the widest strokes), Klimt 0 (bands and storeys), and Klee's squares drink Francis's wet colour (`X.wet`).
   No brush grain (`surf`) on the exact painters: `SRF` kind `f` paints nothing, Mondrian is `f`. Mode `g2` = a form in the second guest's quiet hand.
+- 24 Dec, round 11, the owner's pick from the old/new sheets: Kusama 6 (a river of dots), Thomas 7 (bands that turn at one corner), Klee 7 (one great
+  square, the small ones press against it), RafFel 2 (a plait of strings), and Lichtenstein's dots inside a Rothko field grow towards its edge.
+  The new af Klint 8 (rounds on a winding axis) was not taken: the old one stays.
 - Known small faults: af Klint 1 and Bauhaus 6 stand on empty paper, Francis on a chessboard, three lone discs in one Klimt; Kandinsky 8 (circle
   with rays) and Kusama's sun of dots keep the same composition for every guest.
 - 23 Dec, later: the new builds were tried on every variant of their 14 painters (140 pairs old / new, project files
