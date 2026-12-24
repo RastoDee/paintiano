@@ -853,6 +853,8 @@ He saw a Genesis Thomas × Rothko on the phone: "Musia to byť také lentilky?",
   Touch-ups ON since his yes of 24 Dec: Matisse with Lichtenstein alone (`__GN20ml`, variants 1-9: paint turns into print, critic 7.62 to 8.79) and `__GN20fx`:
   Klimt with Matisse (a flooded colour and one thin line under the gold), no eyes in any Genesis led by Klimt (small triangles), Rothko with Kandinsky without
   the triangle.
+  How a Genesis grows with the piece (`pace` in `_S8`): a step gets time by the detail of the finished picture that comes to stand with it, not by the count of
+  strokes; before, a ground of many steps left Bauhaus empty for half of the piece. The finished picture is untouched.
   Still OFF until his word, `===1` turns them on: Miro `__GN20mr` (8.68), Thomas x Pollock in four places `__GN20tq` (8.83).
 - 24 Dec, round 22 (fresh blind set of 24: 8.62; the six weakest were all a readable figure or thing before a ground, 8.33 against 8.72 for the rest);
   the owner took everything. Six builds (blind 8.73 against 8.26, better in all twelve pairs): Mitchell 2 a field in the wind, Matisse 4 the
