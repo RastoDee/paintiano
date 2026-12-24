@@ -792,6 +792,11 @@ He saw a Genesis Thomas × Rothko on the phone: "Musia to byť také lentilky?",
   of a comic page), Pollock 6 (strokes turn round one place of light), Mondrian 9 (one great plane among small squares; its place, shape and colour from the
   piece), RafFel 6 (strings of light bent by one bright string, the melody), Picasso 0 (a guitar in major, a violin in minor, cut by the frame), af Klint 1
   (one great shell over the line between light and dark). Blind, 12 pairs: 8.74 against 7.67, all twelve for the new. Same table `_SOLO_NEW`; fusions unchanged.
+- **Solo pictures, the third six, 24 Dec 2026** (his pick): Kusama 5 (ribs of dots out of one point), Thomas 7 (fields of arcs round a dark
+  break), Klimt 8 (a meadow with a drift of blossom going to the water), Matisse 5 (a window and a painted branch), Delaunay 7 (the broken tower in rings of
+  light), Haring 7 (one dancer cut by the frame, filled by one line; it takes the place of the heart; the maze and the signs stay: his word). Blind, three rounds, every pair for the new. The plan of each comes from `_svPlan`
+  (peak, highest passage, rise, pace, evenness, leaps, loudness): `trend` of `_hear` is one half for nearly every piece, do not place anything by it.
+  The slowest to draw is Klimt 8 (about 0.2 s a step headlessly). Fusions unchanged (36 checked).
   Dropped on the way: RafFel's plate as shaded relief (read as computer plasma), short thick rounded strokes for Pollock (capsules), af Klint's small
   second shell (a stamp). A dot screen must be drawn only inside its own panel, or the SVG grows to 24 MB.
 - 24 Dec, rounds 17 and 18 (blind set 8.73); the owner took all eleven. Light on five good builds: Delaunay 5 one road from day to night, Vasarely 0 a
