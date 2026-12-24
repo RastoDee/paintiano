@@ -9,14 +9,14 @@ const pad=i=>String(i).padStart(3,'0');
 const Z=s=>(s-8.57)/.94+.4;
 const SH=[ // painting, start, end, build length, steps (0 = one of the app's Christmas pictures), camera from/to [cx,cy,zoom]
  {n:'m1',s:0,e:Z(17.14)-.2,N:0,c0:[.4,.5,1.0],c1:[.6,.47,1.16]},
- {n:'m4',s:Z(17.14)-.2,e:Z(21.43)-.2,N:0,c0:[.35,.5,1.14],c1:[.6,.5,1.02]},
+ {n:'b1',s:Z(17.14)-.2,e:Z(21.43)-.2,b:2.4,N:30,c0:[.5,.3,1.0],c1:[.5,.33,1.32]},
  {n:'m2',s:Z(21.43)-.2,e:Z(25.71)-.2,N:0,c0:[.5,.5,1.0],c1:[.6,.38,1.16]},
  {n:'n1',s:Z(25.71)-.2,e:Z(34.29)-.2,b:6.4,N:40,c0:[.42,.58,1.35],c1:[.5,.5,1.0]},
  {n:'m3',s:Z(34.29)-.2,e:Z(38.57)-.2,N:0,c0:[.55,.36,1.16],c1:[.52,.45,1.02]},
  {n:'m5',s:Z(38.57)-.2,e:Z(42.86)-.75,N:0,c0:[.5,.62,1.22],c1:[.5,.4,1.0]}];
-const TX=[[1.2,Z(16.6),'Počúvate','Tichú noc.'],[Z(17.4),Z(21.1),'Vonku','padá sneh,'],[Z(21.7),Z(25.3),'doma','svieti stromček.'],[Z(26.2),Z(33.7),'A Tichá noc','má tieto farby.'],
+const TX=[[1.2,Z(16.6),'Počúvate','Tichú noc.'],[Z(17.4),Z(21.1),'Vonku','síce prší,'],[Z(21.7),Z(25.3),'no doma','svieti stromček.'],[Z(26.2),Z(33.7),'A Tichá noc','má tieto farby.'],
  [Z(34.5),Z(38.2),'Nech je vo vás','pokoj'],[Z(38.8),Z(41.8),'a nad vami','anjeli.']];
-const CR=[['ic',.5,.56,.36],['m2',.57,.3,.3],['n1',.35,.62,.36],['n3',.5,.55,.42],['m4',.45,.52,.44],['g1',.6,.3,.5],['m1',.62,.4,.34],['n1',.6,.25,.42],['m3',.5,.37,.42],['n2',.5,.35,.42],['n4',.5,.42,.46],['m6',.32,.3,.32],['m5',.5,.2,.42],['w4',.62,.32,.46],['n3',.35,.8,.36]];
+const CR=[['ic',.5,.56,.36],['m2',.57,.3,.3],['n1',.35,.62,.36],['n3',.5,.55,.42],['b1',.5,.36,.4],['g1',.6,.3,.5],['m1',.62,.4,.34],['n1',.6,.25,.42],['m3',.5,.37,.42],['n2',.5,.35,.42],['n4',.5,.42,.46],['m6',.32,.3,.32],['m5',.5,.2,.42],['w4',.62,.32,.46],['n3',.35,.8,.36]];
 const ROW=[[0],[1,2],[3,4,5],[6,7,8,9],[10,11,12,13,14]], R0=[74,79,84,89,94], Y0=[366,526,696,874,1060], BL=[]; ROW.forEach((r,k)=>r.forEach((i,j)=>BL.push({i,k,x:540+(j-(r.length-1)/2)*(R0[k]*2+13),y:Y0[k]+Math.pow(j-(r.length-1)/2,2)*-5,r:R0[k]})));
 const FIRST=12; const ON=[42.86,43.57,43.93,44.29,44.64,45,45.36,45.71,46.07,46.43,46.79,47.14,47.5,47.68,47.86].map(Z);
 { const ord=[12,11,13,10,14,7,8,6,9,4,3,5,1,2,0]; ord.forEach((i,q)=>BL.find(b=>b.i===i).t=ON[q]); }
@@ -28,6 +28,9 @@ const spark=mk(64,64,x=>{x.translate(32,32);x.fillStyle='#fff1c4';x.beginPath();
 const veil=mk(W,H,x=>{let g=x.createLinearGradient(0,1130,0,H);g.addColorStop(0,'rgba(5,7,18,0)');g.addColorStop(.42,'rgba(5,7,18,.74)');g.addColorStop(1,'rgba(5,7,18,.9)');x.fillStyle=g;x.fillRect(0,1130,W,H-1130);g=x.createLinearGradient(0,0,0,330);g.addColorStop(0,'rgba(5,7,18,.78)');g.addColorStop(.5,'rgba(5,7,18,.5)');g.addColorStop(1,'rgba(5,7,18,0)');x.fillStyle=g;x.fillRect(0,0,W,330);g=x.createRadialGradient(540,860,700,540,960,1200);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(3,5,14,.5)');x.fillStyle=g;x.fillRect(0,0,W,H)});
 const night=mk(W,H,x=>{const g=x.createRadialGradient(540,800,60,540,900,1300);g.addColorStop(0,'#1d3156');g.addColorStop(.5,'#0e1a36');g.addColorStop(1,'#060a18');x.fillStyle=g;x.fillRect(0,0,W,H);const gg=x.createRadialGradient(540,860,0,540,860,620);gg.addColorStop(0,'rgba(255,190,90,.16)');gg.addColorStop(1,'rgba(255,190,90,0)');x.fillStyle=gg;x.fillRect(0,0,W,H)});
 const SN=[...Array(150)].map(()=>({x:rnd()*W,y:rnd()*H,z:rnd(),p:rnd()*7,w:.3+rnd()*.7})).sort((a,b)=>a.z-b.z);
+const RN=[...Array(170)].map(()=>({x:rnd()*W*1.2,y:rnd()*H,v:1500+rnd()*900,l:50+rnd()*90,a:.16+rnd()*.34}));
+function rain(t,k){ X.lineCap='round'; for(const q of RN){ const y=((q.y+t*q.v)%(H+240))-140,x=q.x-y*.07; X.globalAlpha=q.a*k; X.strokeStyle=q.a>.32?'#f4f8ff':'#5d7086'; X.lineWidth=1.5+q.a*4; X.beginPath(); X.moveTo(x,y); X.lineTo(x-q.l*.07,y+q.l); X.stroke(); } X.globalAlpha=1; }
+function dust(t,k){ X.globalCompositeOperation='lighter'; for(const s of SN){ const y=H+30-((s.y+t*(16+34*s.z))%(H+60)),x=(s.x+Math.sin(t*s.w+s.p)*30+W)%W,r=6+15*s.z*s.z; X.globalAlpha=k*(.25+.5*s.z)*(.6+.4*Math.sin(t*1.9+s.p*3)); X.drawImage(glow,x-r*1.6,y-r*1.6,r*3.2,r*3.2); } X.globalAlpha=1; X.globalCompositeOperation='source-over'; }
 function snow(t,k){ for(const s of SN){ const v=50+130*s.z,r=4+13*Math.pow(s.z,2.2); const y=((s.y+t*v)%(H+60))-30,x=((s.x+Math.sin(t*s.w+s.p)*34+W+t*9)%W); X.globalAlpha=k*(.35+.5*s.z); X.drawImage(flake[s.z>.9?2:s.z>.5?1:0],x-r,y-r,2*r,2*r);} X.globalAlpha=1; }
 // gold dust thrown up by the melody
 const HIT=[8.57,9.64,10,10.71,12.86,13.93,14.29,15,17.14,18.57,19.29,21.43,22.86,25.71,27.14,27.86,28.93,29.29,30,31.07,31.43,32.14,34.29,35.71,36.43,37.5,37.86,38.57,39.64,40,40.71].map(Z);
@@ -51,7 +54,7 @@ function star(t){ const u=t-STAR; if(u<0) return; const s=Math.max(0,back(u/.6))
 function lights(t){ // strings of small lights between the rows
   for(let k=0;k<5;k++){ const hw=(k+1)*(R0[k]+7)+(k?6:20), y=Y0[k]+R0[k]*.92, n=7+k*5; for(let i=0;i<n;i++){ const v=i/(n-1)*2-1,x=540+v*hw,yy=y+30*(1-v*v)-14; const on=cl((t-ON[Math.max(0,(4-k)*3)]-.2-Math.abs(v)*.3)/.5); if(on<=0) continue; const r=15+5*Math.sin(t*2.4+i*2.1+k); X.globalAlpha=on*(.6+.35*Math.sin(t*2.4+i*2.1+k));X.globalCompositeOperation='lighter';X.drawImage(glow,x-r*1.6,yy-r*1.6,r*3.2,r*3.2);X.globalCompositeOperation='source-over'; } } X.globalAlpha=1; }
 const IRIS=Z(42.86)-.75;
-function finale(t){ X.drawImage(night,0,0); snow(t,.75); lights(t); BL.forEach(b=>{ if(b.i!==FIRST) bauble(b,t) }); const f=BL.find(b=>b.i===FIRST); const u=cl((t-IRIS)/.75);
+function finale(t){ X.drawImage(night,0,0); dust(t,.9); lights(t); BL.forEach(b=>{ if(b.i!==FIRST) bauble(b,t) }); const f=BL.find(b=>b.i===FIRST); const u=cl((t-IRIS)/.75);
   if(u<1){ const e=u*u*(3-2*u),r=Math.exp(mix(Math.log(1130),Math.log(f.r),e)),cx=mix(540,f.x,e),cy=mix(960,f.y,e),[n,px,py,pr]=CR[FIRST]; const z=Math.min(1.02,r/(pr*IM[n+'/full'].width*Math.max(W/IM[n+'/full'].width,H/IM[n+'/full'].height))),I0=IM[n+'/full'],K0=Math.max(W/I0.width,H/I0.height)*z,w=I0.width*K0,h=I0.height*K0,ax=mix(.52,px,e),ay=mix(.5,py,e),fit=(c,a,L,M)=>2*r<=L?cl(c-a*L,c+r-L,c-r):cl(c-a*L,Math.min(0,M-L),Math.max(0,M-L)),ox=fit(cx,ax,w,W),oy=fit(cy,ay,h,H); X.save();X.beginPath();X.arc(cx,cy,r,0,7);X.clip();X.drawImage(IM[n+'/full'],ox,oy,w,h);X.globalAlpha=cl((e-.8)/.2);X.drawImage(ball[FIRST],cx-r,cy-r,2*r,2*r);X.globalAlpha=1-cl(u*3);X.drawImage(veil,0,0);X.restore(); } else bauble(f,t);
   star(t);
   const T=(s,f,y,c,a,d,dy=26)=>{const p=eo((t-a)/d);if(t<a)return;X.globalAlpha=p;X.fillStyle=c;X.font=f;X.textAlign='center';X.fillText(s,540,y+(1-p)*dy)};
@@ -61,7 +64,7 @@ function finale(t){ X.drawImage(night,0,0); snow(t,.75); lights(t); BL.forEach(b
 function brand(y,ic,fs,al){ const img=IM['ic/full']; X.save(); X.globalAlpha=al; X.font='600 '+fs+'px "Cormorant Garamond"'; X.textAlign='left'; const tw=X.measureText('Paintiano').width,gp=ic*.24,x=540-(ic+gp+tw)/2; X.save(); X.beginPath(); X.roundRect(x,y-ic/2,ic,ic,ic*.23); X.clip(); X.drawImage(img,x,y-ic/2,ic,ic); X.restore(); X.strokeStyle='rgba(240,205,132,.45)'; X.lineWidth=2; X.beginPath(); X.roundRect(x,y-ic/2,ic,ic,ic*.23); X.stroke(); X.shadowColor='rgba(0,0,0,.5)'; X.shadowBlur=14; X.fillStyle='#f3cc72'; X.fillText('Paintiano',x+ic+gp,y+fs*.27); X.restore(); }
 window.draw=t=>{ X.globalAlpha=1;X.fillStyle='#050812';X.fillRect(0,0,W,H);
   if(t>=IRIS) finale(t); else { let i=SH.findIndex(s=>t<s.e); const s=SH[i]; const xf=1; if(i>0&&t-s.s<xf){ shot(SH[i-1],t,1); shot(s,t,io((t-s.s)/xf)); } else shot(s,t,1);
-    X.drawImage(veil,0,0); snow(t,s.hit?(s.n==='m2'?0:.4):s.n==='m3'||s.n==='m2'||s.n==='m5'?0:s.n==='m1'?1:.55); }
+    if(s.n==='b1') rain(t,io((t-s.s)/.8)); else if(t-s.s<1&&SH[i-1]&&SH[i-1].n==='b1') rain(t,1-io((t-s.s)/1)); X.drawImage(veil,0,0); }
   sparks(t); if(t<IRIS+.3) text(t); if(t<IRIS+.4) brand(132,84,78,io((t-.5)/.8)*(1-cl((t-IRIS)/.4)));
   if(t<.8){X.globalAlpha=1-io(t/.8);X.fillStyle='#050812';X.fillRect(0,0,W,H)} if(t>END-.7){X.globalAlpha=io((t-END+.7)/.7);X.fillStyle='#050812';X.fillRect(0,0,W,H);} X.globalAlpha=1; };
 window.ready=(async()=>{ const L=[]; for(const s of SH){ for(let i=0;i<s.N;i++) L.push(s.n+'/b'+pad(i)); L.push(s.n+'/full'); } for(const e of ['g1','n2','n3','n4','w4','m6','ic']) L.push(e+'/full'); await Promise.all(L.map(load)); await Promise.all(['700 60px Inter','600 60px Inter','500 60px Inter','italic 600 60px "Cormorant Garamond"','600 60px "Cormorant Garamond"','400 60px "Great Vibes"'].map(f=>document.fonts.load(f,'Krásne žčľšýáíé'))); BL.forEach(b=>ball[b.i]=mkBall(b)); })();
