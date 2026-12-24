@@ -146,7 +146,7 @@ Render: `node build.cjs name=<address> ...` (poster renderer, needs `npx vite pr
 ## Slovak Christmas greeting "Krásne Vianoce" (24 Dec 2026, v1, waiting for his verdict)
 - His words: a Slovak Christmas video greeting from the app, beautiful; "a tasteful mix"; "with Paintiano branding". Not a reel: to be sent to people, nothing published. `paintiano-krasne-vianoce-v1.mp4` (44.5 s), project files `promo/vianocny-pozdrav/` (recordings and tools in `recipe/`).
 - Sound (`greeting-2026-audio.py`, recordings by `sound-rec.cjs`, notes on time, −16 LUFS): Silent Night lines 1–4 (score 8.57–23.9 s, F major) → We Wish You, the whole tune (0–10.4 s, C major) → Silent Night from "sleep in heavenly peace" (42.86–59.98 s), which starts on C and comes home to F. A short silence at both joins.
-- Paintings (dev cd5e030, `build.cjs`, turned to jpg, drawn by `greeting-2026.cjs`; fusion rules `r=9`):
+- Paintings (dev cd5e030, `build.cjs`, turned to jpg, drawn by `recipe/pozdrav.cjs`; fusion rules `r=9`):
   - `v1` `/play.html?piece=silentnight&p=xmas&r=9&fs=E&artist=hokusai&v=4&with=gold.0,kusama.0` (NB=40)
   - `v2` `/play.html?piece=silentnight&p=xmas&r=9&fs=E&artist=hokusai&v=6&with=gold.0` (NB=40)
   - `w1` `/play.html?piece=wewishyou&p=xmas&r=9&artist=matisse&v=1` (NB=20)
@@ -158,3 +158,10 @@ Render: `node build.cjs name=<address> ...` (poster renderer, needs `npx vite pr
   - `e2` `/play.html?piece=wewishyou&p=xmas&r=9&fs=E&artist=delaunay&v=0&with=kandinsky.0` (NB=0)
   - `e3` `/play.html?piece=silentnight&p=xmas&r=9&fs=E&artist=hokusai&v=1&with=gold.0` (NB=0)
 - Finale: the last painting closes into a bauble, 15 baubles cut from these paintings fall into a tree on the melody's notes, the app's icon is the top one, a star, then the greeting and the logo.
+- **v2 (24 Dec, his "Rasťo must be there too, and nicer pictures"), the current one:** `paintiano-krasne-vianoce-v2.mp4` (and a lighter `-v2-whatsapp.mp4`); same sound, `greeting-2026.cjs` is now v2. Signed "Rasťo" (Great Vibes) above the logo. A mix of the app's three Christmas pictures (`public/samples/sample-xmas-friedrich|johansen|latour.jpg`, cut to portrait, brightened 1.12 / 1.55 / 1.05) and paintings of the app:
+  - `n1` "A takto vyzerá" = Silent Night's own ✦ `/play.html?piece=silentnight&p=spectral&fs=G&artist=gold&v=3&with=kusama.0&r=7`
+  - `n2` "Každý tón má svoju farbu" `/play.html?piece=silentnight&r=9&p=harmony&artist=gold&v=5`
+  - `n3` "svetla" `/play.html?piece=wewishyou&p=spectral&fs=G&artist=kusama&v=6&with=raffel.4&r=7`
+  - `n4` "farieb" `/play.html?piece=silentnight&r=9&p=spectral&artist=monet&v=2`
+  - `n5` "hudby" `/play.html?piece=wewishyou&r=9&p=xmas&fs=E&artist=raffel&v=4&with=gold.0`
+  - only on the tree: `g1` `/play.html?piece=silentnight&r=9&p=xmas&fs=E&artist=gold&v=2&with=monet.0`, `g2` `/play.html?piece=silentnight&r=9&p=xmas&fs=E&artist=gold&v=3&with=monet.0`, `g3` `/play.html?piece=silentnight&r=9&p=harmony&artist=monet&v=2`, `w1` from v1
