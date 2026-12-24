@@ -105,17 +105,17 @@ function _fuSeedOf(keys, seed){
 // A Signature hung anew here needs its cover made anew: the music sheet shows public/studio/p<i>.webp, a picture of this very painting (the test
 // preview paints the eleven, 264×352 from them). check-paintiano.js refuses a build whose covers were made for other Signatures (sig-covers.json).
 const SIG_CURATED = {
-  [SAMPLE_MIDI_NAME]:                {keys:['gold','spiral'], ph:3, phs:[3,1], mode:'harmony', fs:'A', rv:7, sd:0},   // Liebestraum: Klimt × af Klint, a Collage — the two he hung in Oct 2026, cut from their own paintings now
-  [SAMPLE_MIDI_NAME_2]:              {keys:['gold','pollock'], ph:4, phs:[4,0], mode:'harmony', fs:'A', rv:7, sd:0},   // Bumble-Bee: Klimt × Pollock, a Collage (4 Dec 2026: his pick of the artistically strongest of 80 painted for it — gold and black, the bee's colours, on the landing's first screen; before: Kandinsky × Pollock × Haring, which looked like a children's colouring book; Hokusai × Mitchell was too like the landing's fusion below)
-  [SAMPLE_MIDI_NAME_3]:              {keys:['pollock','picasso','kandinsky'], ph:0, phs:[0,3,0], mode:'spectral', fs:'A', rv:7, sd:0},   // the Mountain King: Pollock × Picasso × Kandinsky, a Collage (was Delaunay × Kandinsky)
-  [SAMPLE_MIDI_NAME_CLAIRDELUNE]:    {keys:['bloom','matisse','delaunay'], ph:0, phs:[0,1,0], mode:'spectral', fs:'A', rv:7, sd:0},   // Clair de lune: Sam Francis × Matisse × Delaunay, a Collage (the computed one, hung)
-  [SAMPLE_MIDI_NAME_GYMNOPEDIE]:     {keys:['rothko','raffel'], ph:0, phs:[0,0], mode:'phi', fs:'G', rv:7, sd:0},   // Gymnopédie: Rothko × RafFel, a Genesis
-  [SAMPLE_MIDI_NAME_FURELISE]:       {keys:['kandinsky','pop','kusama'], ph:1, phs:[1,1,4], mode:'kontra', fs:'G', rv:7, sd:0},   // Für Elise: Kandinsky × Haring × Kusama, a Genesis
-  [SAMPLE_MIDI_NAME_ENTERTAINER]:    {keys:['pop','pollock','bauhaus','kandinsky'], ph:3, phs:[3,6,7,2], mode:'harmony', fs:'A', rv:7, sd:0},   // The Entertainer: Haring × Pollock × Bauhaus × Kandinsky, a Collage (the computed one, hung)
-  [SAMPLE_MIDI_NAME_TOCCATA]:        {keys:['arcs','kandinsky','mitchell'], ph:7, phs:[7,4,1], mode:'kontra', fs:'A', rv:7, sd:0},   // Toccata: Stella × Kandinsky × Mitchell, a Collage (the computed one, hung)
-  [SAMPLE_MIDI_NAME_FANTAISIE]:      {keys:['kandinsky','pop','pollock'], ph:4, phs:[4,1,3], mode:'spectral', fs:'E', rv:7, sd:0},   // Fantaisie-Impromptu: Kandinsky × Haring × Pollock, a Synthesis
-  [SAMPLE_MIDI_NAME_PROMENADE]:      {keys:['bulge','spiral','hokusai','mondrian'], ph:2, phs:[2,0,0,1], mode:'phi', fs:'A', rv:7, sd:0},   // Promenade: Vasarely × af Klint × Hokusai × Mondrian, a Collage (the computed one, hung)
-  [SAMPLE_MIDI_NAME_FIFTH]:          {keys:['pollock','kandinsky','picasso'], ph:0, phs:[0,1,0], mode:'spectral', fs:'G', rv:7, sd:0},   // the Fifth: Pollock × Kandinsky × Picasso, a Genesis
+  [SAMPLE_MIDI_NAME]:                {keys:['arcs','raffel'], ph:1, phs:[1,2], mode:'spectral', fs:'E', rv:9, sd:0},   // Liebestraum: Stella × RafFel, a Synthesis (24 Dec 2026)
+  [SAMPLE_MIDI_NAME_2]:              {keys:['lichtenstein','delaunay'], ph:2, phs:[2,6], mode:'harmony', fs:'E', rv:9, sd:0},   // Bumble-Bee: Lichtenstein × Delaunay, a Synthesis (24 Dec 2026)
+  [SAMPLE_MIDI_NAME_3]:              {keys:['raffel','monet','lichtenstein'], ph:0, phs:[0,0,7], mode:'harmony', fs:'E', rv:9, sd:0},   // the Mountain King: RafFel × Monet × Lichtenstein, a Synthesis (24 Dec 2026)
+  [SAMPLE_MIDI_NAME_CLAIRDELUNE]:    {keys:['monet','klee','bulge'], ph:2, phs:[2,0,2], mode:'kontra', fs:'G', rv:9, sd:0},   // Clair de lune: Monet × Klee × Vasarely, a Genesis (24 Dec 2026)
+  [SAMPLE_MIDI_NAME_GYMNOPEDIE]:     {keys:['spiral','thomas','pop'], ph:2, phs:[2,1,7], mode:'harmony', fs:'G', rv:9, sd:0},   // Gymnopédie: af Klint × Alma Thomas × Haring, a Genesis (24 Dec 2026)
+  [SAMPLE_MIDI_NAME_FURELISE]:       {keys:['miro','pollock'], ph:3, phs:[3,1], mode:'spectral', fs:'E', rv:9, sd:0},   // Für Elise: Miró × Pollock, a Synthesis (24 Dec 2026)
+  [SAMPLE_MIDI_NAME_ENTERTAINER]:    {keys:['thomas','miro'], ph:9, phs:[9,2], mode:'harmony', fs:'E', rv:9, sd:0},   // The Entertainer: Alma Thomas × Miró, a Synthesis (24 Dec 2026)
+  [SAMPLE_MIDI_NAME_TOCCATA]:        {keys:['raffel','matisse','kandinsky'], ph:4, phs:[4,4,8], mode:'harmony', fs:'E', rv:9, sd:0},   // Toccata: RafFel × Matisse × Kandinsky, a Synthesis (24 Dec 2026)
+  [SAMPLE_MIDI_NAME_FANTAISIE]:      {keys:['kusama','spiral','bulge'], ph:0, phs:[0,8,1], mode:'harmony', fs:'E', rv:9, sd:0},   // Fantaisie-Impromptu: Kusama × af Klint × Vasarely, a Synthesis (24 Dec 2026)
+  [SAMPLE_MIDI_NAME_PROMENADE]:      {keys:['kandinsky','bloom','delaunay'], ph:9, phs:[9,5,2], mode:'harmony', fs:'E', rv:9, sd:0},   // Promenade: Kandinsky × Sam Francis × Delaunay, a Synthesis (24 Dec 2026)
+  [SAMPLE_MIDI_NAME_FIFTH]:          {keys:['lichtenstein','monet'], ph:6, phs:[6,6], mode:'spectral', fs:'G', rv:9, sd:0},   // the Fifth: Lichtenstein × Monet, a Genesis (24 Dec 2026)
   // the six carols (5 Dec 2026): his picks from two rounds over 216 different fusions, each carol in the key that gives it its Christmas colours
   [XMAS_NAME_SILENTNIGHT]: {keys:['gold','kusama'], ph:3, phs:[3,0], mode:'spectral', fs:'G', rv:7, sd:0},   // Tichá noc: Klimt × Kusama, a Genesis — gold with red and green globes (his pick 5 Dec 2026 for the nocturne writing; before: Miró × Bridget Riley)
   [XMAS_NAME_JINGLEBELLS]: {keys:['matisse','delaunay'], ph:1, phs:[1,5], mode:'spectral', fs:'A', rv:7, sd:0},   // Jingle Bells: Matisse × Delaunay, a Collage — green with white cut-outs and a wreath of rings (his pick 5 Dec 2026 for the rag writing; before: Hokusai × Pollock)
