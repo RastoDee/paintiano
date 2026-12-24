@@ -808,3 +808,8 @@ He saw a Genesis Thomas × Rothko on the phone: "Musia to byť také lentilky?",
   beam through a room of planes, Picasso 7 the side of a guitar seen close, Picasso 9 five sheets of paper with a third colour where they overlap,
   Matisse 9 noon light through shutters over wall, table and floor, Mitchell 1 two slopes with the light in the notch. Francis 3 stays: hung from
   the upper edge the colour made icicles or tongues, twice weaker than the old one.
+- 24 Dec, round 21 (round 20 judged blind: 8.76 against 8.45); the owner took all nine. Four of the new builds tuned (8.86 against 8.71): Miró 6,
+  Picasso 4, 6 and 9. Five built anew (8.73 against 8.30, better in all ten pairs): Picasso 1 a stair down through the sheet, Picasso 5 the ring
+  half in the sun and half in the shade, Bauhaus 0 circle, square and triangle through one another with the light where all three meet, Klee 3 the
+  town climbs through the whole sheet to the moon, Mitchell 4 a willow over water. Learnt: one guest goes through several houses at once, he does
+  not get a house of his own; a smooth plane put between painted bands reads as a cut-out, so a shade is painted by the guest in a darker colour.
