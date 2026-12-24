@@ -841,7 +841,10 @@ He saw a Genesis Thomas × Rothko on the phone: "Musia to byť také lentilky?",
   the poster, vector and video export of a new Genesis. `ios` and `android` are not level yet: they wait for the store build 1.6.2.
 - **24 Dec, Thomas × Pollock** (his yes on the card): the protected pair was dark and scattered on every piece. Variants 1–9 now get Thomas's rows of dabs
   round a place where Pollock pours his paint (long looping threads, some run out between the dabs). Listens stays as it was; all other pairs with Pollock too.
-  Builds for Bauhaus (`__GN20bh`) and Stella (`__GN20st`) are in the code but OFF until his word: `===1` turns them on in the workshop.
+  **Bauhaus** (`__GN20bh`: the light throws one thing three times), **Stella** (`__GN20st`: only bands and bare canvas, two families meet at a seam)
+  and **Riley** (`__GN20ry`: over the guest's thing the bands grow thin, break and become his unit) are ON since his yes of 24 Dec (critic 8.67, 8.75, 8.77).
+  Still OFF until his word, `===1` turns them on: Miro `__GN20mr` (8.68), Thomas x Pollock in four places `__GN20tq` (8.83), two repairs `__GN20fx`
+  (Klimt with Matisse, Rothko with Kandinsky).
 - 24 Dec, round 22 (fresh blind set of 24: 8.62; the six weakest were all a readable figure or thing before a ground, 8.33 against 8.72 for the rest);
   the owner took everything. Six builds (blind 8.73 against 8.26, better in all twelve pairs): Mitchell 2 a field in the wind, Matisse 4 the
   parasol seen from under, without its pole, Klee 4 two waters meet (the fish is gone), Miró 7 three lines from edge to edge and the fields change
