@@ -813,3 +813,30 @@ He saw a Genesis Thomas × Rothko on the phone: "Musia to byť také lentilky?",
   half in the sun and half in the shade, Bauhaus 0 circle, square and triangle through one another with the light where all three meet, Klee 3 the
   town climbs through the whole sheet to the moon, Mitchell 4 a willow over water. Learnt: one guest goes through several houses at once, he does
   not get a house of his own; a smooth plane put between painted bands reads as a cut-out, so a shade is painted by the guest in a darker colour.
+
+## Genesis: new builds for the leaders (24 Dec 2026, his word on the card: "Áno, na dev")
+
+- **What it is.** In a Genesis of two to four different painters the leader gets a build of his own that holds places for the guests. The guest is
+  never a second object laid on the picture: his form is seen only through what it does to the leader's own matter (Rothko's veil, Monet's reflection,
+  RafFel's strings, Vasarely's net, Klimt's gold that comes off). The second painter paints with his hand, the third is the colour and a place, the
+  fourth the ground or a second place.
+- **Blind set of 24 newly drawn fusions** (inner critic, `ext-kritik-2/sada11-24/` in the project files): the app 8.34, the new one 8.62; the 18 fusions
+  that changed 8.32 to 8.69; 16 better, 2 worse (Bauhaus v1, Kandinsky v9 × Pollock). Two tuned pictures reached 9.5. The goal of 9.0 on average is NOT
+  reached. Stella, Riley, Bauhaus and Miró have no strong new build yet.
+- **Unchanged, on purpose** (`_gnOn` in `02-draw.jsx`, set by `paintAll` for each picture): the variant Listens (0), a Genesis led by Pollock, the
+  protected pairs (Hokusai, Lichtenstein, Matisse, Picasso, Pollock as the only partner), a painter with himself, Synthesis, Collage, solo. His word of
+  24 Dec: Listens and the protected pairs are not counted in the average of 9.0.
+- **Rules learnt:** no closed outline of the guest on an empty ground (a stamp), no short strokes across an edge (fur, twigs), no row of one thing from
+  small to large, no crossing soft lumps, the ground is one plane; the poster painters may stay flat. After the main form of a fusion of three or more
+  call `s.plain()` before further raw forms, or the third painter's colour muddies them.
+- **Switches for the workshop only:** `globalThis.__GN20=0` before the first painting shows the Genesis without the new builds; `globalThis.__GN20xx=0`
+  one leader's (`ho` Hokusai, `va` Vasarely, `ma` Matisse, `ra` RafFel, `ak` af Klint, `mo` Monet, `mi` Mitchell, `th` Thomas, `fr` Francis, `pk` Picasso,
+  `kl` Klimt, `li` Lichtenstein).
+- **Checked headlessly:** smoke, service buttons, 240 solo pictures, 86 older fusions pixel for pixel, the growth with the playing. Not checked: a phone,
+  the poster, vector and video export of a new Genesis. `ios` and `android` are not level yet: they wait for the store build 1.6.2.
+- 24 Dec, round 22 (fresh blind set of 24: 8.62; the six weakest were all a readable figure or thing before a ground, 8.33 against 8.72 for the rest);
+  the owner took everything. Six builds (blind 8.73 against 8.26, better in all twelve pairs): Mitchell 2 a field in the wind, Matisse 4 the
+  parasol seen from under, without its pole, Klee 4 two waters meet (the fish is gone), Miró 7 three lines from edge to edge and the fields change
+  colour where they cross, Haring 1 two dancers cut by the frame, Bauhaus 3 one slope and the sun away from the crest. Three touched up: Picasso 1
+  three unequal treads, Picasso 5 the shade on the cloth is painted by the guest, Klee 3 one guest over several houses. Rule: also look for the
+  figure nobody meant; a round disc over a rounded crest is read as a head on shoulders.
