@@ -786,3 +786,9 @@ He saw a Genesis Thomas × Rothko on the phone: "Musia to byť také lentilky?",
   meet), Bauhaus 0 (one slanting construction). Blind, 12 pairs: 8.83 against 7.56. Code: `_SOLO_NEW` + `_soloNew` before `_ONE`, called only from `_onePaint`
   for a pure way (Free too); every fusion, the painter with himself included, still cuts from the old variant, which stays in the code.
   What helped: one event the frame cuts in place of a grid, a row of icons or a scatter. The SVG export now knows `miterLimit`.
+- 24 Dec, rounds 17 and 18 (blind set 8.73); the owner took all eleven. Light on five good builds: Delaunay 5 one road from day to night, Vasarely 0 a
+  lamp over the ball and a pale corner, Monet 2 a warm glow and a reflection narrow and brightest at the shore, Picasso 8 one lit plane and a shade,
+  Matisse 2 the white of the paper between the cuts. Six new builds: Stella 2 two unequal flights of stripes, Thomas 4 a curtain drawn aside, Bauhaus 3
+  a wave with day above and night below, Kusama 8 the dots eat the wall, Mitchell 3 one gesture (three courses, the song picks), Pollock 4 three
+  unequal poles that part the sheet (with Matisse the approved Pollock stays). Light that is part of the build (a dark wedge, a core, a glow) adds; a
+  grey cast shade takes away (tried on Kandinsky 2 and dropped, he stays). `g.nl=1` switches `light()` off while a build lights itself.
