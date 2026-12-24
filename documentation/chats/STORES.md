@@ -168,3 +168,15 @@ Done: main 3030a369, TestFlight Paintiano 926 / Beta 927, Android 485 internal. 
 discs instead of initials, the same as in Look" + "Gift: a clearer hint in the To field") in ios fastlane metadata and
 android/play/notes. App Store Connect 1.5.3 made (MANUAL) with build 926 and the text ([asc-notes153]); not submitted.
 On "Odošli": [asc-submit153] [build:926], then [asc-auto153] if he wants it out on approval; Google: [play-release] [vc:485].
+
+## State 24 Dec 2026 (1.6.1 out, 1.6.2 in review)
+- 1.6.1 is out: App Store build 1264, Google Play 728. 1.6.2 ("I have a key" at the top of the Pro page) is in review:
+  App Store build 1283 (released by itself on approval), Google Play 741. Both are web from main a6e0f7fd.
+- **Before any new store build:** the ios and android branches were brought level with dev (cc55cbec: new Syntheses that are
+  not on main). A build from them now would ship fusions he has not let onto main. So first take the web files from main
+  (a6e0f7fd or newer) onto ios/android, or wait for his "main y".
+- The ↻ nudge for 1.6.1 is on dev only (22c541bd). It goes to main alone, never with the rest of dev, and only on his y.
+- New workflow marks: [asc-state] (read-only: versions, their build, submissions), [asc-cancel-waiting] (takes the
+  version out of review only while it is still WAITING_FOR_REVIEW; IN_REVIEW is left alone).
+- Do not push to ios while a TestFlight is queued or running (the concurrency group cancels it); an [asc-notes] run waits
+  for Apple to process the new build, so wait for that run to finish (by its head_sha) before the next push.
