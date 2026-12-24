@@ -839,3 +839,9 @@ He saw a Genesis Thomas × Rothko on the phone: "Musia to byť také lentilky?",
   `kl` Klimt, `li` Lichtenstein).
 - **Checked headlessly:** smoke, service buttons, 240 solo pictures, 86 older fusions pixel for pixel, the growth with the playing. Not checked: a phone,
   the poster, vector and video export of a new Genesis. `ios` and `android` are not level yet: they wait for the store build 1.6.2.
+- 24 Dec, round 22 (fresh blind set of 24: 8.62; the six weakest were all a readable figure or thing before a ground, 8.33 against 8.72 for the rest);
+  the owner took everything. Six builds (blind 8.73 against 8.26, better in all twelve pairs): Mitchell 2 a field in the wind, Matisse 4 the
+  parasol seen from under, without its pole, Klee 4 two waters meet (the fish is gone), Miró 7 three lines from edge to edge and the fields change
+  colour where they cross, Haring 1 two dancers cut by the frame, Bauhaus 3 one slope and the sun away from the crest. Three touched up: Picasso 1
+  three unequal treads, Picasso 5 the shade on the cloth is painted by the guest, Klee 3 one guest over several houses. Rule: also look for the
+  figure nobody meant; a round disc over a rounded crest is read as a head on shoulders.
