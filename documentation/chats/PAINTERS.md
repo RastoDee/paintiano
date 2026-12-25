@@ -909,3 +909,16 @@ He saw a Genesis Thomas × Rothko on the phone: "Musia to byť také lentilky?",
   layout (`F.sv` = 2 + build + 16 x lot; build 15 = the place build). Workshop: `globalThis.__GNV=2|3` forces a new build.
 - Blind, 40 pairs, dev against new: Miro 8.46 to 8.57, Lichtenstein 8.19 to 8.55, Vasarely 8.34 to 8.53. What the critic still names: Miro's
   bent wedges share one layout. The owner wants the marks sent together with the sheets. 39 guard pictures renewed, all 39 a swipe of the kind Genesis.
+- **Fusions with the Mosaic and the new Collage** (25 Dec 2026, his card "Vsetko" after sheets old beside new). The Mosaic enters the Synthesis and
+  the Genesis through the new engines (`_S8.moz`) in any of its five forms: 0 tiles, 1 veil, 2 smoke, 3 rings, 4 ridges (its variant number;
+  Pro is dealt 0-4 by a swipe, Free 0-2). Internal critic: Synthesis 8.53, Genesis 8.45.
+- **Every Collage of different painters** (rules 9) is laid out by `_kol9`: one large sheet cut by the frame, the other painters in whole stretches
+  from one edge of the picture, the skyline is the melody, at most three loose pieces, the rest is the first painter's ground. Never a heap of scraps
+  in the middle, never a smooth painter as a straight card on top. `_KOL9_ON` = 0 gives the Collage without the Mosaic its old layout (workshop:
+  `globalThis.__KOL9=0`, `__KOLF`).
+- **In such a Collage a variant that is one readable thing or a field of noise gives its place** to another variant of the same painter: `_KOL9V`
+  (all), `_KOL9W` (without the Mosaic, stricter). Haring there is his thick contour and colour seen close (`_KOL9G` for the ground), no whole figures:
+  he said yes to it. Everywhere else every variant stays.
+- Unchanged: a Collage of a painter with himself, Collages of older rules (the hung Signatures carry rv 7), Synthesis and Genesis without the Mosaic.
+- Blind marks on fresh draws: with the Mosaic 8.31 (before 7.68), without it 8.19, 8.22, 8.27 (before 7.65). Still weak: a curved sheet that reads as
+  a bird, Matisse's leaves in frames, two patterns on a loud ground. The critic expects only hundredths from more tuning of the layout.
