@@ -919,6 +919,14 @@ He saw a Genesis Thomas × Rothko on the phone: "Musia to byť také lentilky?",
 - **In such a Collage a variant that is one readable thing or a field of noise gives its place** to another variant of the same painter: `_KOL9V`
   (all), `_KOL9W` (without the Mosaic, stricter). Haring there is his thick contour and colour seen close (`_KOL9G` for the ground), no whole figures:
   he said yes to it. Everywhere else every variant stays.
-- Unchanged: a Collage of a painter with himself, Collages of older rules (the hung Signatures carry rv 7), Synthesis and Genesis without the Mosaic.
+- **The Collage of few long cuts** (25 Dec 2026 evening, his card "Ano, vsetky na dev"; the outer critic's three rounds 8.12, 8.19, 8.37). Every
+  Collage of rules 9, with others, with the Mosaic and of a painter with himself, is parted by `_kolA`: a few long cuts from edge to edge, one large
+  sheet, the ground about two fifths and calm, the first cut leaning as the melody climbs or falls, one phrase step on the large sheet's longest edge,
+  and with two papers of one painter his pattern comes back turned and nearer. `_kol9` tries 32 cuts of the song and `_kol9Thin` keeps the one
+  without beaks, necks and two halves side by side. Same song + swipe = same picture. Rothko and Mondrian with themselves keep their own paper
+  (`_KOLS_OWN`). `_KOLX` / `_KOLXS` say which variants a painter may bring (fields of pattern, line or colour; no gloss balls, no things to read).
+  Switches: `_KOLA_ON`, `_KOLS_ON`, `_KOL9N_ON`. The 53 changed approved pictures are all Collages of a painter with himself.
+- The outer critic's open fault: too many leaning cuts of one kind. The owner wants 8.5 from him next; main only after that round.
+- Older note, before the evening of 25 Dec: Unchanged: a Collage of a painter with himself, Collages of older rules (the hung Signatures carry rv 7), Synthesis and Genesis without the Mosaic.
 - Blind marks on fresh draws: with the Mosaic 8.31 (before 7.68), without it 8.19, 8.22, 8.27 (before 7.65). Still weak: a curved sheet that reads as
   a bird, Matisse's leaves in frames, two patterns on a loud ground. The critic expects only hundredths from more tuning of the layout.
