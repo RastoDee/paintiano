@@ -87,6 +87,12 @@ from the app at its address and saved as WebP (the eleven: 264 × 352) — never
 - Some painters keep a tone mosaic of the piece (Matisse's Frames, Vasarely): a rework must keep it.
 
 **Colour**
+- **The Mosaic has four more forms (25 Dec 2026, his pick and "Dev main tflight")**: Závoj, Dym, Letokruhy, Krajina (`_MZF`,
+  `drawMosaicForm` in `02-draw.jsx`). ← on the Mosaic: Mosaic → the forms → Notes; Free has Závoj and Dym. Today's Mosaic is untouched,
+  opens first, and is the one in fusions, the pinch, Compose and the Mic. A form is a variant number of the plain Mosaic
+  (`_MZ_BASE`+1…4), kept in `shufVariant`. His rules: the order of the tones is kept, each tone keeps its colour and is visible, a form
+  paints itself tone by tone, and it must not look like one of the painters (thin lines on black are RafFel's: Dym is a surface).
+  Never redraw a form whole on every note: a new chord lays only its own marks.
 - The Mosaic is the Mosaic and stays exactly as it is. A painting takes its colours from the Mosaic (its largest colour
   families, at a middle strength — not neon). Only Mondrian, Lichtenstein, Bauhaus, Klimt, Hokusai and Picasso keep their own.
 - Mondrian is strict: only his colours, the piece decides which go where. Lichtenstein shows the piece's colours only as the

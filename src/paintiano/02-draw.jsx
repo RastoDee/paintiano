@@ -369,6 +369,257 @@ function drawBlockMosaic(ctx,bx,by,notes,gc,BW,BH){
   }
 }
 
+// ═══ THE MOSAIC'S OTHER FORMS (25 Dec 2026, his pick) ═══════════════════════════════════════════════════════════════════════════════
+// Today's Mosaic stays exactly as it is (drawBlockMosaic). ← on it goes on to four more: Závoj (a tall veil of strokes), Dym (smoke),
+// Letokruhy (rings), Krajina (a land). They have no painter: like the Mosaic they write every tone down in its own colour, in the order
+// of the piece, and they grow tone by tone as it plays; a tone that others would cover gets a touch of its own on top.
+// A form is a variant number of the plain Mosaic: _MZ_BASE+1 … _MZ_BASE+4, so that no number an older look carries can open one.
+// Drawn on a virtual sheet _MZW wide (the same painting at every size), kept between frames: a new chord only adds what is its own.
+const _MZ_BASE = 9000, _MZ_N = 4;
+function _mzFormOf(ph){ const f=(ph|0)-_MZ_BASE; return f>=1 && f<=_MZ_N ? f : 0; }
+const _MZF = (()=>{
+  const TAU=Math.PI*2, cl=(x,a,b)=>x<a?a:x>b?b:x, W0=720;
+  const mx3=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];
+  const ss=(a,b,x)=>{ x=cl((x-a)/(b-a),0,1); return x*x*(3-2*x); };
+  const lum=c=>.3*c[0]+.59*c[1]+.11*c[2];
+  const cs=(c,a=1)=>`rgba(${cl(c[0],0,255)|0},${cl(c[1],0,255)|0},${cl(c[2],0,255)|0},${a})`;
+  const h2=(x,y)=>{ let n=Math.imul(x|0,374761393)+Math.imul(y|0,668265263)|0; n=Math.imul(n^n>>>13,1274126177); return ((n^n>>>16)>>>0)/4294967296; };
+  const rng=E=>{ let sd=(E.length*2654435761^Math.round(E[0].top*977))>>>0; return ()=>{ sd=(sd+0x6D2B79F5)|0; let t=Math.imul(sd^sd>>>15,1|sd); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; };
+  const sheet=(w,h)=>{ const c=document.createElement('canvas'); c.width=Math.max(1,Math.round(w)); c.height=Math.max(1,Math.round(h)); return c; };
+  const pix=(cv,f)=>{ const g=cv.getContext('2d'), W=cv.width, H=cv.height, I=g.createImageData(W,H), d=I.data; for(let y=0,p=0;y<H;y++) for(let x=0;x<W;x++,p+=4){ const c=f(x,y); d[p]=c[0]; d[p+1]=c[1]; d[p+2]=c[2]; d[p+3]=255; } g.putImageData(I,0,0); return cv; };
+  const paper=(W,H,c)=>pix(sheet(W,H),(x,y)=>{ const q=(h2(x,y)-.5)*7+(h2(x>>1,y>>3)-.5)*5; return [c[0]+q,c[1]+q,c[2]+q]; });
+
+  // ── what the piece says: one entry a chord — its tones from the top, their colours, how long, how loud, how high
+  function prep(chords, gc){ const E=[], T=chords.map(c=>c && c.t!=null ? c.t : null);
+    for(let i=0;i<chords.length;i++){ const c=chords[i]; if(!c || !c.n || !c.n.length) continue;
+      const s=new Map(); for(const n of c.n){ const v=n.v||80; if(!s.has(n.m) || s.get(n.m).v<v) s.set(n.m,{m:n.m, v, p:n._paintPc}); }
+      const N=[...s.values()].sort((a,b)=>b.m-a.m).map(n=>{ const k=gc(typeof n.p==='number' ? Math.floor(n.m/12)*12+n.p : n.m, n.v), a=k[3]==null ? 1 : k[3]; let q=[k[0],k[1],k[2]];
+        if(_mixOn){ const keep=1-_mixOn*(1-(.25+cl((n.v-30)/90,0,1)*.75)), g=.299*q[0]+.587*q[1]+.114*q[2]; q=q.map(v=>g+(v-g)*keep); }   // the Tone, as the Mosaic's own tiles take it
+        return {m:n.m, v:n.v, c:q.map(v=>v*a+6*(1-a))}; });
+      let nx=null; for(let j=i+1;j<chords.length && nx===null;j++) nx=T[j];
+      const own=Math.max(...c.n.map(n=>n.durMs||n.d||250));
+      E.push({i, g:cl(nx!==null && T[i]!==null ? nx-T[i] : own,60,6000), N, top:N[0].m, v:Math.max(...N.map(n=>n.v))}); }
+    if(!E.length) return E;
+    const srt=a=>[...a].sort((x,y)=>x-y), q=(a,p)=>{ const s=srt(a); return s[Math.floor(p*(s.length-1))]; };
+    const tops=E.map(e=>e.top), vs=E.map(e=>e.v), md=q(E.map(e=>e.g),.5), a=q(tops,.04), b=Math.max(a+7,q(tops,.96)), v0=q(vs,.05), v1=Math.max(v0+10,q(vs,.95));
+    for(const e of E){ e.q=cl(e.g/md,.35,8); e.h=cl((e.top-a)/(b-a),0,1); e.l=cl((e.v-v0)/(v1-v0),0,1); }
+    return E; }
+
+  // ── the colours: each tone keeps its hue, its lightness from its height; A = the colour of the passage around it
+  function tune(E,o){
+    const sm=(f,n)=>{ const P=[[0,0,0]]; E.forEach(e=>{ const c=f(e),p=P[P.length-1]; P.push([p[0]+c[0],p[1]+c[1],p[2]+c[2]]); }); return E.map((_,i)=>{ const a=Math.max(0,i-n),b=Math.min(E.length,i+n+1); return [0,1,2].map(k=>(P[b][k]-P[a][k])/(b-a)); }); };
+    const n=Math.max(4,Math.round(E.length/26)), hold=(c,ch,l)=>{ const L=lum(c),mx=Math.max(...c),mn=Math.min(...c),k=Math.min(1,ch/((mx-mn)||1)); return c.map(v=>cl(l+(v-L)*k,0,255)); };
+    const av=sm(e=>[0,1,2].map(k=>e.N.reduce((s,q)=>s+q.c[k],0)/e.N.length),n);
+    E.forEach((e,i)=>{ e.A=hold(av[i],o.ga,o.gl); e.C=e.N.map(q=>{ const r=cl((q.m-36)/54,0,1), c=hold(q.c,o.ch,o.l0+o.l1*r); return mx3(c,e.A,o.un); }); });
+    lead(E,o); }
+  // The leading tone: where the notes run too fast for the eye, one tone of each passage (the one most its own, compared with the whole
+  // piece) keeps full light, the others stay in their hue and step back — a dense piece shows passages of clear colour, not one brown average
+  function lead(E,o){ const dens=E.reduce((a,e)=>a+e.N.length,0), am=cl((dens-500)/1600,0,1); if(am<=0) return;
+    const W=e=>Math.pow(e.q,.6), pc=m=>((m%12)+12)%12, all=new Float64Array(12); E.forEach(e=>e.N.forEach(n=>all[pc(n.m)]+=W(e)));
+    const sum=all.reduce((a,b)=>a+b,0), n=Math.max(6,Math.round(E.length/34)), P=[]; let prev=-1;
+    for(let s=0;s<E.length;s+=n){ const loc=new Float64Array(12); let t=0;
+      for(let i=Math.max(0,s-(n>>2));i<Math.min(E.length,s+n+(n>>2));i++) E[i].N.forEach((q,k)=>{ const z=W(E[i])*(k?1:1.5); loc[pc(q.m)]+=z; t+=z; });
+      let b=0,bs=-1; for(let p=0;p<12;p++){ const sh=loc[p]/t,sc=sh*Math.pow(sh/(all[p]/sum+.03),.75)*(p===prev?.8:1); if(sc>bs){ bs=sc; b=p; } } P.push(b); prev=b; }
+    E.forEach((e,i)=>{ const p=P[Math.min(P.length-1,i/n|0)]; e.C=e.C.map((c,k)=>{ const L=lum(c); if(pc(e.N[k].m)===p) return c.map(v=>cl(L+(v-L)*(1+.35*am)+14*am,0,255));
+      return o.pale ? mx3(c,[232,220,202],.30*am) : mx3(c,[32,25,51],(o.back||.42)*am); }); }); }
+
+  // ── lines through the piece
+  const contour=(row,wf,sg,Q)=>{ const t=row.reduce((a,e)=>a+wf(e),0); let x=0; const P=row.map(e=>{ const w=wf(e)/t,o=[x+w/2,w,e.h]; x+=w; return o; }), R=5*sg, out=[]; let a0=0;
+    for(let i=0;i<=Q;i++){ const u=i/Q; while(a0<P.length-1 && P[a0][0]<u-R) a0++; let a=0,b=0; for(let j=a0;j<P.length;j++){ const p=P[j]; if(p[0]>u+R) break; const k=p[1]*Math.exp(-((p[0]-u)**2)/(2*sg*sg)); a+=k*p[2]; b+=k; }
+      if(!b) for(const p of P){ const k=p[1]*Math.exp(-((p[0]-u)**2)/(2*sg*sg)); a+=k*p[2]; b+=k; }
+      out.push(b ? a/b : .5); } return out; };
+  const at1=(A,u)=>{ const n=A.length-1,x=cl(u,0,1)*n,i=Math.min(n-1,x|0),f=x-i; return A[i]*(1-f)+A[i+1]*f; };
+  const uni=C=>{ const a=Math.min(...C),b=Math.max(...C)-a||1; return u=>(at1(C,u)-a)/b; };
+  const timeOf=(E,wf)=>{ const t=E.reduce((a,e)=>a+wf(e),0); let x=0; return E.map(e=>{ const o={e,u0:x/t,u1:0}; x+=wf(e); o.u1=x/t; return o; }); };
+  const rise=(E,wf)=>{ const h=E.length>>1,m=a=>a.reduce((x,e)=>x+e.h*wf(e),0)/a.reduce((x,e)=>x+wf(e),0); return m(E.slice(h))>=m(E.slice(0,h)) ? 1 : -1; };
+  const minorKey=E=>{ const h=new Array(12).fill(0); for(const e of E) for(const q of e.N) h[((q.m%12)+12)%12]+=Math.min(3,e.q)*(.5+q.v/127);
+    const M=[6.35,2.23,3.48,2.33,4.38,4.09,2.52,5.19,2.39,3.66,2.29,2.88],m=[6.33,2.68,3.52,5.38,2.6,3.53,2.54,4.75,3.98,2.69,3.34,3.17];
+    const co=(P,k)=>{ let a=0,b=0,c=0; const mp=P.reduce((x,y)=>x+y)/12,mh=h.reduce((x,y)=>x+y)/12; for(let i=0;i<12;i++){ const x=P[i]-mp,y=h[(i+k)%12]-mh; a+=x*y; b+=x*x; c+=y*y; } return a/Math.sqrt(b*c||1); };
+    let bM=-1,bm=-1; for(let k=0;k<12;k++){ bM=Math.max(bM,co(M,k)); bm=Math.max(bm,co(m,k)); } return bm>bM; };
+  // Phrases: the piece cut where the music itself breaks (a long held gap, a jump in loudness or in register). Every form is built from these.
+  const phrases=E=>{ const n=E.length,wf=e=>Math.pow(e.q,.6),tot=E.reduce((a,e)=>a+wf(e),0),w=Math.max(3,Math.round(n/16)),av=(a,b,f)=>{ a=Math.max(0,a); b=Math.min(n,b); let s=0,c=0; for(let i=a;i<b;i++){ s+=f(E[i]); c++; } return c?s/c:0; };
+    let x=0; const U=E.map(e=>{ const u=x/tot; x+=wf(e); return u; }); U.push(1);
+    const sc=E.map((e,i)=>i<2||i>n-2 ? 0 : .55*Math.log(E[i-1].q/(av(i-w,i-1,z=>z.q)||1)+.3)+1.7*Math.abs(av(i,i+w,z=>z.l)-av(i-w,i,z=>z.l))+1.4*Math.abs(av(i,i+w,z=>z.h)-av(i-w,i,z=>z.h)));
+    const o=[...sc.keys()].sort((a,b)=>sc[b]-sc[a]),m=sc.reduce((a,b)=>a+b,0)/n,sd=Math.sqrt(sc.reduce((a,b)=>a+(b-m)**2,0)/n),B=[];
+    for(const i of o){ if(B.length>=5 || (B.length>=2 && sc[i]<m+1.9*sd)) break; if(U[i]>.085 && U[i]<.915 && B.every(b=>Math.abs(U[b]-U[i])>.085)) B.push(i); } B.sort((a,b)=>a-b);
+    const C=[0,...B,n],mx=Math.max(...B.map(b=>sc[b]),.001),F=[];
+    for(let k=0;k<C.length-1;k++){ const a=C[k],b=C[k+1],h=(a+b)>>1; F.push({k,a,b,u0:U[a],u1:U[b],h:av(a,b,z=>z.h),l:av(a,b,z=>z.l),dir:av(h,b,z=>z.h)-av(a,h,z=>z.h),q:av(a,b,z=>Math.log(z.q)),br:k ? sc[a]/mx : 0}); }
+    for(const f of ['h','l','q']){ const v=F.map(q=>q[f]),a=Math.min(...v),b=Math.max(...v)-a||1; F.forEach(q=>q[f+'n']=(q[f]-a)/b); }
+    F.top=F.reduce((a,b)=>b.l+.25*b.h+.6*(b.u1-b.u0)>a.l+.25*a.h+.6*(a.u1-a.u0) ? b : a); F.at=u=>F.find(f=>u<f.u1)||F[F.length-1]; return F; };
+
+  // Each form: plan(E,W,H) → { ground(g) , add(g,a,b) — the marks of the chords a … b-1 , top(g,a,b) — touches that lie over everything ,
+  // whole — draw it anew each time (few marks, laid by weight) , part(g,a,b,box) — instead of add: marks that later chords may lie under }
+
+  // 1 · Závoj: a tall sheet of strokes, opened where the phrases part; loud and long tones carry it, quiet ones are hairlines
+  function zavoj(E,W,H){ tune(E,{ch:136,un:.10,l0:44,l1:104,ga:80,gl:110,pale:true});
+    const F=phrases(E),rnd=rng(E),wf=e=>Math.pow(e.q,.5),T=timeOf(E,wf),bg=mx3(E[0].A,[243,236,223],.95);
+    const m=uni(contour(E,wf,.05,300)),b=uni(contour(E.map(e=>({q:e.q,h:e.N[e.N.length-1].m/90})),wf,.06,300)),ld=contour(E.map(e=>({q:e.q,h:e.l})),wf,.012,500),ph=rnd()*6;
+    for(const f of F){ f.t0=T[f.a].u0; f.t1=T[f.b-1].u1; }
+    let X=0; F.forEach(f=>{ X+=f.k ? .022+.050*f.br : 0; f.x=X; f.w=(f.t1-f.t0)*(.72+.45*f.ln+(f===F.top?.30:0)); X+=f.w; });
+    const S=[]; let fi=0;
+    T.forEach((o,ix)=>{ while(ix>=F[fi].b) fi++; const f=F[fi],c=Math.max(1,Math.round((o.u1-o.u0)*560));
+      for(let i=0;i<c;i++){ const u=o.u0+(o.u1-o.u0)*(i+.5)/c,v=(u-f.t0)/(f.t1-f.t0),l=.55*at1(ld,u)+.45*o.e.l,x=.1+.8*(f.x+f.w*v)/X,lean=.05*cl(f.dir*4,-1,1),hh=.80+.20*f.ln+(f===F.top?.07:0);
+        const top=.5-hh*(.14+.25*m(u)+.06*l),bot=.5+hh*(.16+.22*(1-b(u))+.06*l);
+        S.push([o.e,l,[W*(x+.115*Math.sin(u*6.5+ph)+lean),H*top],[W*(x-.115*Math.sin(u*5.1+ph+1.4)-lean),H*bot]]); } });
+    let a0=1e9,a1=-1e9,b0=1e9,b1=-1e9; for(const q of S) for(const p of [q[2],q[3]]){ a0=Math.min(a0,p[0]); a1=Math.max(a1,p[0]); b0=Math.min(b0,p[1]); b1=Math.max(b1,p[1]); }
+    const kx=W*.83/Math.max(W*.05,a1-a0),ky=Math.min(H*.85/(b1-b0),kx*1.35),fit=p=>[W/2+(p[0]-(a0+a1)/2)*kx,H/2+(p[1]-(b0+b1)/2)*ky],pw=s=>s[1]*Math.min(1.5,.55+.45*s[0].q);
+    const whole=S.length<800; if(whole) S.sort((p,q)=>pw(q)-pw(p));
+    const thin=Math.min(1,Math.pow(620/S.length,.75)),big=new Set([...E].sort((a,b)=>b.q*(.4+b.l)-a.q*(.4+a.l)).slice(0,3));
+    const Q=S.map(s=>{ const e=s[0],a=fit(s[2]),b=fit(s[3]),bx=-(b[1]-a[1])*.05,by=(b[0]-a[0])*.05,p=pw(s); return {e,p,lw:W*(.0008+.0026*p*p*(big.has(e)?1.6:1))*thin,P:t=>[a[0]+(b[0]-a[0])*t+bx*4*t*(1-t),a[1]+(b[1]-a[1])*t+by*4*t*(1-t)]}; });
+    // no tone may be lost: whose pixel is on top is counted, and a tone that the others cover gets its own short stitch on its own
+    // stroke, taken only from a tone that has plenty
+    const w0=Math.round(W),h0=Math.round(H),I=new Int32Array(w0*h0).fill(-1),n=new Map(),px=W/900,NEED=Math.round(9*px*px)+2;
+    const put=(x,y,id)=>{ if(x<0||y<0||x>=w0||y>=h0) return; const o=I[y*w0+x]; if(o===id) return; if(o>=0) n.set(o,n.get(o)-1); I[y*w0+x]=id; n.set(id,(n.get(id)||0)+1); }, own=new Map();
+    for(const q of Q){ const N=q.e.C.length,A=q.P(0),B=q.P(1),L=Math.ceil(Math.hypot(B[0]-A[0],B[1]-A[1])*1.05),r=Math.max(0,(q.lw-1)/2);
+      for(let i=0;i<=L;i++){ const t=i/L,p=q.P(t),id=q.e.i*64+Math.min(N-1,t*N|0); for(let x=Math.round(p[0]-r);x<=Math.round(p[0]+r);x++) put(x,Math.round(p[1]),id); }
+      for(let k=0;k<N;k++){ const id=q.e.i*64+k; (own.get(id)||own.set(id,[]).get(id)).push(q); if(!n.has(id)) n.set(id,0); } }
+    const X9=[],len=11*px;
+    for(let pass=0;pass<30;pass++){ let miss=0;
+      for(const [id,qs] of own){ if(n.get(id)>=NEED) continue; miss++; const k=id&63; let best=null,bs=-1e9;
+        for(const q of qs){ const N=q.e.C.length,A=q.P(0),B=q.P(1),D0=Math.hypot(B[0]-A[0],B[1]-A[1]),dt=Math.min(.9/N,len/D0);
+          for(let m=0;m<14;m++){ const t=(k+.05)/N+(.9/N-dt)*((m+h2(id,pass))/14); let lo=1e9;
+            for(let i=0;i<=12;i++){ const p=q.P(t+dt*i/12),x=Math.round(p[0]),y=Math.round(p[1]); if(x<1||y<0||x>=w0-1||y>=h0) continue; for(const xx of [x,x+1]){ const o=I[y*w0+xx]; if(o>=0 && o!==id) lo=Math.min(lo,n.get(o)); } }
+            if(lo>bs){ bs=lo; best=[q,t,dt]; } } }
+        if(!best) continue; const [q,t,dt]=best; X9.push({id,q,t,dt}); for(let i=0;i<=26;i++){ const p=q.P(t+dt*i/26),x=Math.round(p[0]),y=Math.round(p[1]); put(x,y,id); if(px>=.75) put(x+1,y,id); } }
+      if(!miss) break; }
+    X9.sort((p,q)=>p.q.e.i-q.q.e.i);
+    // a stroke through its tones, melody first, each tone clean in its middle and only touching the next
+    const nit=(g,e,P,a)=>{ const N=e.C.length,A=P(0),B=P(1),G=g.createLinearGradient(A[0],A[1],B[0],B[1]); for(let k=0;k<N;k++){ G.addColorStop(cl((k+(k?.18:0))/N,0,1),cs(e.C[k],a)); G.addColorStop(cl((k+(k<N-1?.82:1))/N,0,1),cs(e.C[k],a)); } return G; };
+    let pap=null;
+    return { whole, bg, ground:g=>{ g.drawImage(pap||(pap=paper(W,H,bg)),0,0,W,H); },
+      add:(g,a,b)=>{ g.lineCap='round'; for(const q of Q){ if(q.e.i<a || q.e.i>=b) continue; g.lineWidth=q.lw; g.strokeStyle=nit(g,q.e,q.P,.62+.33*Math.min(1,q.p)); g.beginPath(); for(let j=0;j<=16;j++){ const c=q.P(j/16); j ? g.lineTo(c[0],c[1]) : g.moveTo(c[0],c[1]); } g.stroke(); } },
+      top:(g,a,b)=>{ g.lineCap='butt'; for(const {id,q,t,dt} of X9){ if(q.e.i<a || q.e.i>=b) continue; g.lineWidth=1.7*Math.max(px,.8); g.strokeStyle=cs(q.e.C[id&63]); g.beginPath(); for(let i=0;i<=4;i++){ const p=q.P(t+dt*i/4); i ? g.lineTo(p[0]+.5,p[1]) : g.moveTo(p[0]+.5,p[1]); } g.stroke(); } } }; }
+
+  // 2 · Dym: smoke as a surface, no threads. Every tone is a soft patch of the veil; the veil is denser where it is seen from its edge,
+  // and light falls on it from one side
+  function dym(E,W,H){ tune(E,{ch:140,un:.10,l0:84,l1:116,ga:90,gl:80,back:.50});
+    const rnd=rng(E),bg=mx3(E[0].A,[14,15,28],.87),wf=e=>Math.pow(e.q,.55),T=timeOf(E,wf),m=uni(contour(E,wf,.035,300)),ld=contour(E.map(e=>({q:e.q,h:e.l})),wf,.03,300),ph=[...Array(12)].map(()=>rnd()*TAU),sg=rise(E,wf),K=3,J=20;
+    const P=(t,s,j)=>{ const l=at1(ld,t),op=Math.pow(ss(-.02,.18,t),1.1),A=W*(.004+.32*l*op+.06*op)*(1-.35*ss(.86,1,t)),X=W*.5+sg*W*.17*Math.sin(t*4.4+ph[0])*op+W*.18*(m(t)-.5)*op,tw=ph[1+s]+t*(5+1.6*s)+j*(1.7+1.2*Math.sin(t*3+ph[6+s]));
+      return [X+A*Math.sin(tw)*(.62+.38*Math.cos(j*3+t*7+ph[5])),H*(.95-.875*t)+H*.05*op*Math.sin(tw*.9+s+j*2)*l+H*.018*Math.cos(tw)*op-H*.03*ss(.9,1,t)*Math.sin(j*5+s*2)]; };
+    let a0=1e9,a1=-1e9,b0=1e9,b1=-1e9; for(let s=0;s<K;s++) for(let j=0;j<=6;j++) for(let t=0;t<=1;t+=.01){ const p=P(t,s,j/6-.5); a0=Math.min(a0,p[0]); a1=Math.max(a1,p[0]); b0=Math.min(b0,p[1]); b1=Math.max(b1,p[1]); }
+    const kx=Math.min(1.25,W*.84/(a1-a0)),ky=Math.min(1,H*.90/(b1-b0)),fx=p=>[W/2+(p[0]-(a0+a1)/2)*kx,H/2+(p[1]-(b0+b1)/2)*ky];
+    const M=700,J1=J+1,G=[]; for(let s=0;s<K;s++){ const A=new Float32Array((M+1)*J1*2); for(let i=0;i<=M;i++) for(let j=0;j<=J;j++){ const p=fx(P(i/M,s,j/J-.5)); A[(i*J1+j)*2]=p[0]; A[(i*J1+j)*2+1]=p[1]; } G.push(A); }
+    const w=Math.round(W),h=Math.round(H),D=new Float32Array(w*h),C=new Float32Array(w*h*3),cv=sheet(w,h),cx=cv.getContext('2d'); let done=0;
+    const area=w*h/(900*1458);   // the grain was tuned on a sheet 900 × 1458
+    const lay=(a,b,B)=>{ for(const o of T){ if(o.e.i<a || o.e.i>=b) continue; const e=o.e,N=e.C.length,na=Math.max(2,Math.ceil((o.u1-o.u0)*1900*Math.max(.7,Math.sqrt(area)))),nb=Math.max(4,Math.ceil(230*Math.max(.7,Math.sqrt(area))/N)),z0=(.55+.9*e.l)*(o.u1-o.u0)/na*2600/(nb*N)*330*area;
+      for(let s=0;s<K;s++){ const A=G[s]; for(let k=0;k<N;k++){ const c=e.C[N-1-k]; for(let i=0;i<na;i++){ const x9=cl(o.u0+(o.u1-o.u0)*(i+.5)/na,0,1)*M,ii=Math.min(M-1,x9|0),f=x9-ii,r0=ii*J1,r1=r0+J1;
+        for(let q=0;q<nb;q++){ const v=(k+(q+h2(i+s*7,q+e.i))/nb)/N,y9=v*J,j=Math.min(J-1,y9|0),g=y9-j,w00=(1-g)*(1-f),w01=g*(1-f),w10=(1-g)*f,w11=g*f,p=(r0+j)*2,r=(r1+j)*2;
+          const X=A[p]*w00+A[p+2]*w01+A[r]*w10+A[r+2]*w11,Y=A[p+1]*w00+A[p+3]*w01+A[r+1]*w10+A[r+3]*w11,x=X|0,y=Y|0; if(x<0||y<0||x>=w-1||y>=h-1) continue;
+          if(x<B[0]) B[0]=x; if(y<B[1]) B[1]=y; if(x>B[2]) B[2]=x; if(y>B[3]) B[3]=y;
+          const fa=X-x,fb=Y-y,wt=z0*ss(0,.10,Math.min(v,1-v)+.02);
+          for(let d=0;d<4;d++){ const dx=d&1,dy=d>>1,n=(y+dy)*w+x+dx,z=wt*(dx?fa:1-fa)*(dy?fb:1-fb); D[n]+=z; C[n*3]+=c[0]*z; C[n*3+1]+=c[1]*z; C[n*3+2]+=c[2]*z; } } } } } } };
+    // the box the new tones touched: a soft blur of what lies there, then its light
+    const soft=(S,ch,X,Y,w1,h1)=>{ let A=new Float32Array(w1*h1*ch),Z=new Float32Array(w1*h1*ch); for(let y=0;y<h1;y++) A.set(S.subarray(((Y+y)*w+X)*ch,((Y+y)*w+X+w1)*ch),y*w1*ch);
+      for(let pass=0;pass<2;pass++){ for(let y=0;y<h1;y++) for(let x=0;x<w1;x++){ const n=(y*w1+x)*ch,l=x?n-ch:n,r=x<w1-1?n+ch:n; for(let c=0;c<ch;c++) Z[n+c]=(A[l+c]+A[n+c]+A[r+c])/3; }
+        const R=w1*ch; for(let y=0;y<h1;y++) for(let x=0;x<R;x++){ const n=y*R+x; A[n]=(Z[y?n-R:n]+Z[n]+Z[y<h1-1?n+R:n])/3; } } return A; };
+    const light=(B)=>{ const X=Math.max(0,B[0]-9),Y=Math.max(0,B[1]-6),w1=Math.min(w,B[2]+11)-X,h1=Math.min(h,B[3]+8)-Y; if(w1<1||h1<1) return; const d0=soft(D,1,X,Y,w1,h1),c0=soft(C,3,X,Y,w1,h1);
+      // three pixels at the rim only fed the blur and the slope: they are not written unless they are the sheet's own edge
+      const xa=X?3:0,ya=Y?3:0,xb=X+w1<w?w1-3:w1,yb=Y+h1<h?h1-3:h1,I=cx.createImageData(Math.max(1,xb-xa),Math.max(1,yb-ya)),out=I.data; let p=0;
+      for(let y=ya;y<yb;y++) for(let x=xa;x<xb;x++,p+=4){ const n=y*w1+x,d=d0[n],q=(h2(X+x,Y+y)-.5)*7; let r0=bg[0],g0=bg[1],l0=bg[2],al=255;
+        if(d>1e-4){ const a=(1-Math.exp(-d*.42))*.94,e=.34*(1-Math.exp(-d*.09)),gx=x>2&&x<w1-3 ? (d0[n+3]-d0[n-3])/(d+1.5) : 0,k=Math.min(.22,Math.abs(gx)*.22),U=gx>0 ? [255,246,228] : [16,14,40];
+          let u=c0[n*3]/d,v=c0[n*3+1]/d,z=c0[n*3+2]/d; u+=(255-u)*e; v+=(246-v)*e; z+=(228-z)*e; u+=(U[0]-u)*k; v+=(U[1]-v)*k; z+=(U[2]-z)*k;
+          if(_noBg){ r0=u; g0=v; l0=z; al=255*a; } else { r0+=(u-r0)*a; g0+=(v-g0)*a; l0+=(z-l0)*a; } } else if(_noBg) al=0;
+        out[p]=r0+q; out[p+1]=g0+q; out[p+2]=l0+q; out[p+3]=al; }
+      cx.putImageData(I,X+xa,Y+ya); };
+    return { bg, picture:(b)=>{ let B=[w,h,-1,-1]; if(b<done || !done){ D.fill(0); C.fill(0); done=0; light([0,0,w-1,h-1]); }
+      if(b>done){ lay(done,b,B); if(B[2]>=0) light(B); done=b; } return cv; } }; }
+
+  // 3 · Letokruhy: one line wound from the heart outwards, the heart where the piece breaks the most; a slow phrase grows wide rings,
+  // a fast one narrow; quiet phrases sink into one tone, a pause leaves the ring open
+  function letokruhy(E,W,H){ tune(E,{ch:116,un:.22,l0:50,l1:116,ga:84,gl:112});
+    const F=phrases(E),rnd=rng(E),wf=e=>Math.pow(e.q,.6),bk=F.slice(1).reduce((a,b)=>b.br>a.br?b:a,F[1]||F[0]),up=bk.h>=F[Math.max(0,bk.k-1)].h,cx=W*(up ? .52+.34*bk.br*bk.u0 : .48-.34*bk.br*(1-bk.u0)),cy=H*(.80-.60*bk.u0),el=1.25;
+    const far=Math.max(...[[0,0],[W,0],[0,H],[W,H]].map(p=>Math.hypot(p[0]-cx,(p[1]-cy)/el)))*1.45,base=far/cl(Math.sqrt(E.length)/1.45,8,27),ph=[rnd()*6,rnd()*6,rnd()*6,rnd()*6],dr=E.reduce((a,e)=>a+e.l,0)/E.length;
+    const Rc=[0],ln=F.map(f=>Math.exp(.55*(f.qn-.5)*1.7)*(1+.35*(f.ln-.5))); while(Rc[Rc.length-1]<far){ const r=Rc[Rc.length-1],f=F.at(Math.min(.999,Math.pow(r/far*1.18,1.7))); Rc.push(r+base*ln[f.k]); }
+    const n=Rc.length-1,amp=.10+.14*dr;
+    const pos=(k,v)=>{ const s=Math.sqrt(k)*n,th=ph[3]+s*TAU,q=at1(Rc,Math.max(0,s-v)/n),z=q/far,wb=1+amp*Math.sin(th*2+ph[0]+z*1.8)*ss(0,.25,z)+.09*Math.sin(th*3+ph[1]-z*4)*ss(0,.2,z)+.05*Math.sin(th+ph[2])*ss(.1,.5,z); return [cx+Math.cos(th)*q*wb,cy+Math.sin(th)*q*wb*el]; };
+    const inn=q=>q[0]>W*.006&&q[0]<W*.994&&q[1]>H*.004&&q[1]<H*.996,cu=[0]; for(let i=1;i<=9000;i++){ const k=i/9000,a=pos(k,.5),b=pos(k-1/9000,.5); cu.push(cu[i-1]+(inn(a)&&inn(pos(k,.08))&&inn(pos(k,.92)) ? Math.hypot(a[0]-b[0],a[1]-b[1]) : 0)); }
+    const w=u=>{ const t=cl(u,0,1)*cu[9000]; if(u>=1) return 1; let a=0,b=9000; while(b-a>1){ const m=(a+b)>>1; if(cu[m]<=t) a=m; else b=m; } return (a+(t-cu[a])/((cu[b]-cu[a])||1))/9000; };
+    const gp=new Map(F.filter(f=>f.k).map(f=>[f.a,.008*(.4+.6*f.br)])),tot=E.reduce((a,e)=>a+wf(e),0),gt=[...gp.values()].reduce((a,b)=>a+b,0),bg=mx3(E[0].A,[30,22,24],.66);
+    let x=0; const S=E.map((e,i)=>{ x+=gp.get(i)||0; const k0=w(x); x+=wf(e)/tot*(1-gt); return {e,k0,k1:w(x),f:F.find(q=>i<q.b)}; });
+    return { bg, ground:g=>{ g.fillStyle=cs(bg); g.fillRect(0,0,W,H); },
+      add:(g,a,b)=>{ for(const {e,k0,k1,f} of S){ if(e.i<a || e.i>=b) continue; const N=e.C.length,st=Math.max(2,Math.ceil((k1-k0)*n*n*14)),ca=.55*(1-f.ln)*(1-e.l*.7);
+        for(let k=0;k<N;k++) for(let h=0;h<3;h++){ const v0=.035+.93*(k+h/3)/N,v1=.035+.93*(k+(h+1)/3)/N; let c=mx3(e.C[k],e.A,ca*.7); c=h===0 ? mx3(c,[255,240,212],.14+.16*e.l) : h===2 ? mx3(c,[30,18,34],.14) : c; c=mx3(c,[26,20,44],.36*(1-f.ln)*(1-e.l*.5));
+          g.fillStyle=cs(c); g.strokeStyle=cs(c); g.lineWidth=.6*W/900; g.beginPath(); for(let q=0;q<=st;q++){ const p=pos(k0+(k1-k0)*q/st,v0); q ? g.lineTo(p[0],p[1]) : g.moveTo(p[0],p[1]); } for(let q=st;q>=0;q--){ const p=pos(k0+(k1-k0)*q/st,v1); g.lineTo(p[0],p[1]); } g.closePath(); g.fill(); g.stroke(); } } } }; }
+
+  // 4 · Krajina: one land for every phrase, unequal, high where the phrase is loud; its hills are the melody, its touches the tones
+  function krajina(E,W,H){ tune(E,{ch:150,un:.16,l0:42,l1:126,ga:95,gl:132});
+    const vat=(e,v)=>{ const n=e.C.length,x=cl(v*n-.5,0,n-1),i=Math.min(n-1,x|0),j=Math.min(n-1,i+1); return mx3(e.C[i],e.C[j],ss(.2,.8,x-i)); };
+    const cols=(row,wf,soft)=>{ const t=row.reduce((a,e)=>a+wf(e),0),B=[0]; row.forEach(e=>B.push(B[B.length-1]+W*wf(e)/t)); const o=[]; let k=0; for(let x=0;x<W;x++){ while(k<row.length-1&&x>=B[k+1]) k++; const w=B[k+1]-B[k],u=(x-B[k])/w,s=soft/2; let j=k,f=0; if(u>1-s&&k<row.length-1){ j=k+1; f=.5*ss(1-s,1+s*.0001,u); } else if(u<s&&k>0){ j=k-1; f=.5*(1-ss(0,s,u)); } o.push([row[k],row[j],f]); } return o; };
+    const night=minorKey(E),wf=e=>Math.pow(e.q,.6),F0=phrases(E),F=F0.map(f=>({...f}));
+    while(F.length<6 && Math.max(...F.map(f=>f.b-f.a))>240){ const i=F.reduce((m,f,k)=>f.b-f.a>F[m].b-F[m].a?k:m,0),f=F[i],h=(f.a+f.b)>>1,u=(f.u0+f.u1)/2; F.splice(i,1,{...f,b:h,u1:u},{...f,a:h,u0:u,ln:f.ln*.6+.15}); }
+    const L=F.map(f=>E.slice(f.a,f.b)),n=L.length,Q=200,rnd=rng(E),cs0=F.map(f=>.35+1.2*(f.u1-f.u0)*n+.4*f.ln).reduce((a,b)=>(a.push(a[a.length-1]+b),a),[0]);
+    const hz=H*(.40-.26*F[0].hn+.05*(1-F[0].l)),base=r=>hz+(H-hz)*Math.pow((r>=n ? cs0[n]*(1+.04*(r-n)) : cs0[Math.max(0,r|0)])/(cs0[n]*1.03),1.12),CC=L.map(r=>cols(r,wf,.7));
+    const A=L.map(r=>contour(r,wf,Math.max(.07,1.5/r.length),Q)),B=L.map(r=>contour(r,wf,Math.max(.022,.7/r.length),Q)),al=A.flat(),mn=Math.min(...al),md=(Math.max(...al)-mn)||1,st=r=>base(r+1)-base(r),wob=L.map(()=>[rnd()*7,rnd()*7,rnd()*7]);
+    const Y=L.map((row,r)=>{ const lift=st(r)*(.30+.55*F[r].ln)+H*.02,lo=Math.min(...A[r]),hi=Math.max(...A[r]),sc=.35/md+.65/Math.max(md*.35,hi-lo),c0=(hi+lo)/2; return Float32Array.from({length:W+1},(_,x)=>{ const u=x/W,w=wob[r]; return base(r)+st(r)*.12-lift*((at1(A[r],u)-c0)*sc*1.05+(at1(B[r],u)-at1(A[r],u))*1.1/md*.5)+lift*.10*Math.sin(u*9+w[0])+lift*.05*Math.sin(u*23+w[1]); }); });
+    for(let x=0;x<=W;x++){ Y[0][x]=Math.max(Y[0][x],H*.1); for(let r=1;r<n;r++) Y[r][x]=Math.max(Y[r][x],Y[r-1][x]+st(r-1)*.42); for(let r=n-1;r>0;r--) Y[r][x]=Math.min(Y[r][x],(r===n-1?H:Y[r+1][x])-st(r)*.3); }
+    const sl=Y.map(y=>{ const k=Math.round(W*.07); return Float32Array.from({length:W+1},(_,x)=>(y[Math.min(W,x+k)]-y[Math.max(0,x-k)])/(2*k)); });
+    let pk=E[0]; E.forEach(e=>{ if(e.v+e.top*.5>pk.v+pk.top*.5) pk=e; }); const pi=E.indexOf(pk)/E.length,sr=W*(.045+.03*pk.l),sx=W*(.18+.64*pi),sy=Math.max(sr*1.9,Y[0][Math.round(sx)]-sr*1.5);
+    // the hour: the light has the colour of the loudest tone, the air that of the first passage
+    const a0=L[0][0].A,warm=night ? mx3(pk.C[0],[214,222,255],.6) : mx3(pk.C[0],[255,206,140],.55),air=night ? mx3(a0,[44,52,104],.66) : mx3(a0,[236,232,232],.5),low=night ? mx3(warm,mx3(a0,[92,100,170],.6),.72) : mx3(warm,[255,238,206],.55),zen=night ? mx3(L[n-1][0].A,[10,12,38],.84) : mx3(mx3(a0,L[n-1][0].A,.35),[70,84,140],.3),hal=night ? [196,206,250] : [255,240,210];
+    // where a point lies: which hill, whose chord, how deep under its crest
+    const where=(x,y)=>{ x=cl(x,0,W-1); y=cl(y,0,H-1); const X=x|0; let r=n-1; while(r>=0&&y<Y[r][X]) r--; if(r<0) return null;
+      const y1=r===n-1 ? Math.max(H,Y[r][X]+st(r)) : Y[r+1][X],v=cl((y-Y[r][X])/(y1-Y[r][X]),0,1),dp=y-Y[r][X],xs=cl(x-Math.tanh(sl[r][X]*1.1)*W*.05*(1-Math.exp(-dp/(W*.12)))+W*.0045*Math.sin(dp*27/W+x*9/W+r*2)*Math.min(1,dp*20/W)+W*.0022*Math.sin(dp*71/W-x*13/W+r)*Math.min(1,dp*20/W),0,W-1)|0;
+      return {r,X,v,dp,q:CC[r][xs]}; };
+    const look=(x,y)=>{ x=cl(x,0,W-1); y=cl(y,0,H-1); const gd=Math.hypot(x-sx,(y-sy)*1.15),glow=Math.exp(-gd/(W*.26)),z=where(x,y);
+      if(!z){ const t=cl(y/(hz*1.15),0,1); let c=mx3(zen,air,ss(0,.75,t)); c=mx3(c,low,ss(.35,1.1,t)*.55); return [mx3(c,hal,(night?.42:.62)*glow),-1,0,0,null]; }
+      const {r,X,v,dp}=z,[a,b,k]=z.q; let c=mx3(vat(a,v),vat(b,v),k); if(a.C.length===1){ const ex=.12+.6*a.l+.18*(a.i*.618%1); c=mx3(c,mx3(a.A,c,.25),ss(ex,ex+.42,v)); } const far=Math.pow(1-r/(n-1||1),1.15);
+      const lit=cl(.5-sl[r][X]*Math.tanh((sx-x)/(W*.16))*-.9,0,1); if(night) c=mx3(c,[14,16,48],.26); c=mx3(c,[26,28,70],(.34-.2*far)*(1-lit)*(1-.4*v)); c=mx3(c,low,.2*lit*(1-v)*(.4+.6*far));
+      const mist=mx3(mx3(air,a.A,.3),low,.35*glow+.15); c=mx3(c,mist,cl(.52*far+ss(.3,1,v)*(.5*far+.16),0,.82)); c=mx3(c,night?hal:[255,243,214],Math.exp(-dp/(H*.0035))*((night?.12:.2)+.38*glow));
+      const p=.55*(a.L9||0)+.45*a.l,j=Math.min(a.C.length-1,v*a.C.length|0); let t=a.C[j]; t=mx3(t,[22,24,62],.42*(1-p)); t=mx3(t,[255,236,200],.34*p*p); return [mx3(t,c,.30+.42*(1-r/(n-1||1))),r,v,sl[r][X],a]; };
+    { const w=Math.max(4,Math.round(E.length/26)),lv=E.map((_,i)=>{ let s=0,c=0; for(let j=Math.max(0,i-w);j<Math.min(E.length,i+w+1);j++){ s+=E[j].l*.6+E[j].h*.4; c++; } return s/c; }),a=Math.min(...lv),b=Math.max(...lv); E.forEach((e,i)=>e.L9=(lv[i]-a)/((b-a)||1)); }
+    // the sky belongs to the first phrase: it comes with its chords, from the left
+    const n0=F0[0].b/(n>F0.length?2:1),owner=(x,y,a)=>a ? a.i : E[Math.min(E.length-1,Math.floor(n0*(.86*x/W+.14*h2(x|0,y|0))))].i,raw=mx3(E[0].A,[236,228,214],.93);
+    const w0=108,h0=Math.round(w0*H/W),under=sheet(w0,h0),uw=under.getContext('2d'),uq=[]; for(let y=0;y<h0;y++) for(let x=0;x<w0;x++){ const X=(x+.5)*W/w0,Yy=(y+.5)*H/h0,q=look(X,Yy); uq.push([owner(X,Yy,q[4]),q[0]]); }
+    const P=[]; const add=(x,y,pr,id)=>{ const q=look(x,y); P.push([q[1],pr,x,y,q,id]); }; for(let i=0;i<16500;i++) add(rnd()*W,rnd()*H,rnd());
+    // every tone at least one touch of its own, at a place where it is seen; a tone hidden behind the next hill beside its nearest neighbour
+    const own=new Map(); for(let y=1;y<H;y+=2) for(let x=0;x<W;x+=2){ const w=where(x,y); if(!w) continue; const a=w.q[0],id=a.i*64+Math.min(a.C.length-1,w.v*a.C.length|0),z=own.get(id); if(!z) own.set(id,[1,x,y]); else if(rnd()<1/++z[0]){ z[1]=x; z[2]=y; } }
+    E.forEach((e,i)=>e.C.forEach((_,q)=>{ const id=e.i*64+q; if(own.has(id)) return; for(let d=0;d<E.length;d++) for(const j of d?[i-d,i+d]:[i]){ const f=E[j]; if(!f) continue; for(let m=f.C.length-1;m>=0;m--){ const z=own.get(f.i*64+m); if(z&&z[0]>0){ own.set(id,[0,cl(z[1]+(h2(id,1)-.5)*W*.014,1,W-2),cl(z[2]+(h2(id,2)-.5)*W*.014,1,H-2)]); return; } } } }));
+    for(const [id,z] of own) add(z[1],z[2],1+rnd()*.3,id);
+    P.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+    const Z=[]; for(const [r,pr,x,y,[c0,,v,s,a],id] of P){ const sky=r<0,z=sky ? 1 : (.62+.6*a.l)*(.72+.38*r/n),j=rnd()-.5; const c=j>0 ? mx3(c0,[255,240,212],j*(sky?.22:.34)) : mx3(c0,[26,26,70],-j*(sky?.24:.4));
+      const l=W*.024*z*(.6+.9*rnd())*(pr>=1?.75:1),w=W*.0078*z*(.8+.45*rnd())*(pr>=1?.85:1),an=(sky ? .16*Math.sin(x/W*5+y/H*9) : Math.atan(s)*(1-.35*v))+(rnd()-.5)*.42;
+      Z.push([id===undefined ? owner(x,y,a) : id>>6,x,y,l,w,an,c,sky?.7:.82,id===undefined ? (a ? a.i*64+Math.min(a.C.length-1,v*a.C.length|0) : -1) : id]); }
+    // no tone may be lost: a tone whose touches the others cover gets a small one of its own on top
+    const w1=Math.round(W),h1=Math.round(H),I=new Int32Array(w1*h1).fill(-1),nn=new Map(),byI=new Map(E.map(e=>[e.i,e]));
+    const stamp=([,x,y,l,w,an,,,id])=>{ const c=Math.cos(an),s=Math.sin(an),R=l/2; for(let yy=Math.max(0,Math.ceil(y-R));yy<=Math.min(h1-1,y+R);yy++) for(let xx=Math.max(0,Math.ceil(x-R));xx<=Math.min(w1-1,x+R);xx++){ const a=((xx-x)*c+(yy-y)*s)/R,b=(-(xx-x)*s+(yy-y)*c)/(w/2); if(a*a+b*b>1) continue; const o=I[yy*w1+xx]; if(o===id) continue; if(o>=0) nn.set(o,nn.get(o)-1); I[yy*w1+xx]=id; if(id>=0) nn.set(id,(nn.get(id)||0)+1); } };
+    Z.forEach(stamp); const NEED=Math.round(9*W*W/810000)+2;
+    for(let pass=0;pass<12;pass++){ let miss=0; for(const [id,z] of own){ if((nn.get(id)||0)>=NEED) continue; miss++; const e=byI.get(id>>6),j=pass ? 1.2*pass*W/900 : 0,q=[id>>6,z[1]+(h2(id,pass)-.5)*j,z[2]+(h2(pass,id)-.5)*j,W*.0085,W*.0042,(h2(id,3)-.5)*.5,e.C[id&63],.95,id]; Z.push(q); stamp(q); } if(!miss) break; }
+    const dab=(g,[,x,y,l,w,an,c,a])=>{ const co=Math.cos(an),si=Math.sin(an),el=(dx,dy,rx,ry,col)=>{ g.fillStyle=col; g.beginPath(); g.ellipse(x+dx*co-dy*si,y+dx*si+dy*co,rx,ry,an,0,TAU); g.fill(); };
+      el(0,0,l/2,w/2,cs(c,a)); el(-l*.03,-w*.16,l*.36,w*.17,cs(mx3(c,[255,250,236],.22),a*.5)); el(l*.02,w*.25,l*.34,w*.1,cs(mx3(c,[24,22,52],.2),a*.35)); };
+    const base0=b=>{ const M=uw.createImageData(w0,h0),d=M.data; uq.forEach(([o,c],i)=>{ if(o>=b) c=raw; d[i*4]=c[0]; d[i*4+1]=c[1]; d[i*4+2]=c[2]; d[i*4+3]=255; }); uw.putImageData(M,0,0); };
+    // what the chords a … b-1 touch: their boxes, a small margin around
+    const boxes=(a,b)=>{ const m=new Map(),gr=(o,x0,y0,x1,y1)=>{ const q=m.get(o); if(!q) m.set(o,[x0,y0,x1,y1]); else { q[0]=Math.min(q[0],x0); q[1]=Math.min(q[1],y0); q[2]=Math.max(q[2],x1); q[3]=Math.max(q[3],y1); } },k=W/w0;
+      for(const z of Z) if(z[0]>=a && z[0]<b){ const R=z[3]/2+1; gr(z[0],z[1]-R,z[2]-R,z[1]+R,z[2]+R); }
+      uq.forEach(([o],i)=>{ if(o>=a && o<b){ const x=i%w0,y=i/w0|0; gr(o,(x-1.5)*k,(y-1.5)*k,(x+2.5)*k,(y+2.5)*k); } }); return [...m.values()]; };
+    return { bg:raw, boxes, part:(g,b,box)=>{ base0(b); g.imageSmoothingEnabled=true; g.imageSmoothingQuality='high'; g.drawImage(under,0,0,W,H);
+      for(const z of Z){ if(z[0]>=b) continue; if(box){ const R=z[3]/2+1; if(z[1]+R<box[0]||z[1]-R>box[2]||z[2]+R<box[1]||z[2]-R>box[3]) continue; } dab(g,z); } } }; }
+
+  const FORMS=[null,zavoj,dym,letokruhy,krajina], KEEP=[];
+  const planOf=(chords,gc,f,CW,CH)=>{ const key=[f,CW,CH,chords.length,_mixOn.toFixed(3),_softAmt.toFixed(3),_noBg?1:0].join('|');
+    let R=KEEP.find(q=>q.key===key && q.chords===chords && q.gc===gc); if(R){ KEEP.splice(KEEP.indexOf(R),1); KEEP.unshift(R); return R; }
+    const E=prep(chords,gc), H0=Math.round(W0*CH/CW); R={key,chords,gc,H0,p:E.length ? FORMS[f](E,W0,H0) : null,cv:null,top:null,done:-1}; KEEP.unshift(R); if(KEEP.length>3) KEEP.pop(); return R; };
+  // the form on the canvas as far as chord `lim`; on the screen it goes through its own sheet (R.cv) and only the new chords are laid
+  function draw(ctx,CW,CH,chords,lim,gc,f){ const R=planOf(chords,gc,f,CW,CH), p=R.p, H=R.H0; if(!p) return; lim=Math.min(chords.length,Math.max(0,lim|0));
+    if(p.picture){ const s=ctx.imageSmoothingQuality; ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality='high'; ctx.drawImage(p.picture(lim),0,0,CW,CH); if(s) ctx.imageSmoothingQuality=s; return; }
+    const live=typeof HTMLCanvasElement!=='undefined' && ctx.canvas instanceof HTMLCanvasElement && ctx.getTransform, sc=live ? Math.abs(ctx.getTransform().a)||1 : 0, pw=Math.round(CW*sc), ph=Math.round(CH*sc);
+    const all=(g)=>{ if(p.part){ p.part(g,lim,null); return; } if(!_noBg) p.ground(g); p.add(g,0,lim); if(p.top) p.top(g,0,lim); };
+    if(!live || pw*ph>5e6){ ctx.save(); ctx.scale(CW/W0,CH/H); all(ctx); ctx.restore(); return; }   // a print or a vector file: straight onto it
+    if(!R.cv || R.cv.width!==pw || R.cv.height!==ph){ R.cv=sheet(pw,ph); R.top=p.top && !p.whole ? sheet(pw,ph) : null; R.done=-1; }
+    const kx=pw/W0, ky=ph/H, g=R.cv.getContext('2d'), t=R.top && R.top.getContext('2d'); g.setTransform(kx,0,0,ky,0,0); if(t) t.setTransform(kx,0,0,ky,0,0);
+    if(R.done!==lim){ const fresh=R.done<0 || lim<R.done;
+      if(p.whole){ g.clearRect(0,0,W0,H); all(g); }
+      else if(p.part){ const bx=fresh ? null : p.boxes(R.done,lim), ar=bx ? bx.reduce((a,b)=>a+(b[2]-b[0])*(b[3]-b[1]),0) : 1e12;
+        if(ar>W0*H*.6){ g.clearRect(0,0,W0,H); p.part(g,lim,null); }
+        else for(const b of bx){ const x0=Math.max(0,Math.floor(b[0]*kx)),y0=Math.max(0,Math.floor(b[1]*ky)),x1=Math.min(pw,Math.ceil(b[2]*kx)),y1=Math.min(ph,Math.ceil(b[3]*ky)); if(x1<=x0||y1<=y0) continue;
+          g.save(); g.setTransform(1,0,0,1,0,0); g.beginPath(); g.rect(x0,y0,x1-x0,y1-y0); g.clip(); g.setTransform(kx,0,0,ky,0,0); p.part(g,lim,[x0/kx,y0/ky,x1/kx,y1/ky]); g.restore(); } }
+      else { if(fresh){ g.clearRect(0,0,W0,H); if(t) t.clearRect(0,0,W0,H); if(!_noBg) p.ground(g); } const a=fresh ? 0 : R.done; p.add(g,a,lim); if(t) p.top(t,a,lim); }
+      R.done=lim; }
+    ctx.drawImage(R.cv,0,0,CW,CH); if(R.top) ctx.drawImage(R.top,0,0,CW,CH); }
+  return { draw };
+})();
+// The Mosaic in a form (1 … 4), the whole canvas up to chord `lim`.
+function drawMosaicForm(ctx, CW, CH, chords, lim, gc, ph){ const f=_mzFormOf(ph); if(!f || !chords || !chords.length || !(CW>0) || !(CH>0)) return false; _resetCtxState(ctx); _MZF.draw(ctx, CW, CH, chords, lim, gc, f); return true; }
+
 // Notes mode: instead of colour blocks, write each note's NAME (with octave,
 // e.g. "C4", "D♯5") stacked in the cell exactly where the colour voices would
 // sit — top voice highest. Text is tinted with the note's own colour (from gc)
