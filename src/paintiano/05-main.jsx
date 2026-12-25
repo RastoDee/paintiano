@@ -6629,7 +6629,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     const cur=_fusionAddr(ks, (phaseIndexRef.current|0)); const curS=cur ? cur.phs.join(',') : '';
     let phs=null;
     for(let t=0;t<8;t++){
-      phs=ks.map(k=>{ if(keep && keep[k]!=null) return keep[k]|0; const n=Math.max(1,(typeof ARTIST_VARIANT_N!=='undefined' && ARTIST_VARIANT_N[k])||1); return (Math.random()*(free?Math.min(FREE_VARIANTS,n):n))|0; });
+      phs=ks.map(k=>{ if(keep && keep[k]!=null) return keep[k]|0; const n=Math.max(1,k==='mosaic' ? _MZ_N+1 : (typeof ARTIST_VARIANT_N!=='undefined' && ARTIST_VARIANT_N[k])||1); /* the Mosaic: its five forms, 0 = the tiles */ return (Math.random()*(free?Math.min(FREE_VARIANTS,n):n))|0; });
       if(phs.join(',')!==curS) break;
     }
     setPhaseIndex(phs[0]); _setFuRoll({ keys:ks, phs });
@@ -6868,7 +6868,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   // a random variant, the others derive theirs.
   // a pinned fusion 📌 with a gold palette: ↑ has no colours to bring — it is the next fusion type (Collage → Synthesis → Genesis) with new variants (his picks, 17 Dec 2026)
   const _fuUpGold = ()=>{ if(!palGoldRef.current || proStatus==='free') return false; const fa=_fusionAddr(_jamStage(), phaseIndexRef.current|0); if(!fa) return false;
-    const ks=fa.keys.slice(), cur=fa.phs.join(','); let phs=null; for(let t=0;t<8;t++){ phs=ks.map(k=>{ const n=Math.max(1,(typeof ARTIST_VARIANT_N!=='undefined' && ARTIST_VARIANT_N[k])||1); return (Math.random()*n)|0; }); if(phs.join(',')!==cur) break; }
+    const ks=fa.keys.slice(), cur=fa.phs.join(','); let phs=null; for(let t=0;t<8;t++){ phs=ks.map(k=>{ const n=Math.max(1,k==='mosaic' ? _MZ_N+1 : (typeof ARTIST_VARIANT_N!=='undefined' && ARTIST_VARIANT_N[k])||1); /* the Mosaic: its five forms, 0 = the tiles */ return (Math.random()*n)|0; }); if(phs.join(',')!==cur) break; }
     setPhaseIndex(phs[0]); _setFuRoll({ keys:ks, phs, fs:_fsNext(_fsNorm(fa.fs),'art') }); try{ _fireInspiredFlash(true); }catch(_){} return true; };
   const _jamAllRoll = ()=>{
     const pins=jamPinsRef.current.filter(k=>k && k!=='mosaic' && !_fuOut(k));
