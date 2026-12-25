@@ -926,7 +926,12 @@ He saw a Genesis Thomas × Rothko on the phone: "Musia to byť také lentilky?",
   without beaks, necks and two halves side by side. Same song + swipe = same picture. Rothko and Mondrian with themselves keep their own paper
   (`_KOLS_OWN`). `_KOLX` / `_KOLXS` say which variants a painter may bring (fields of pattern, line or colour; no gloss balls, no things to read).
   Switches: `_KOLA_ON`, `_KOLS_ON`, `_KOL9N_ON`. The 53 changed approved pictures are all Collages of a painter with himself.
-- The outer critic's open fault: too many leaning cuts of one kind. The owner wants 8.5 from him next; main only after that round.
+- **Collages of different painters, rounds four and five** (25 Dec 2026 late evening, his "Ok dev main tflight"; the outer critic 8.43 on round four, round
+  five not yet marked). `_kolB` deals one of three schemes by song and cast: the leaning cuts, a large sheet round a bay, and the melody itself as the
+  edge of the sheet. `_KOLM`: the cast meets in one motif (rings, waves, uprights, blocks, facets, leaves) by the choice of variants. `_kolGlz`: the
+  guests' papers take a thin glaze of the ground's colour. `_kolVel`: under a calm sheet the ground's drawing shows through along the edge; Rothko is a
+  veil altogether. No loose corners and no scraps; four painters only in the two calmer schemes. A painter with himself is unchanged by all this.
+  Switches: `_KOLM_ON`, `_KOLC_ON`, `_KOLV_ON`. Weakest still: four painters (8.24).
 - Older note, before the evening of 25 Dec: Unchanged: a Collage of a painter with himself, Collages of older rules (the hung Signatures carry rv 7), Synthesis and Genesis without the Mosaic.
 - Blind marks on fresh draws: with the Mosaic 8.31 (before 7.68), without it 8.19, 8.22, 8.27 (before 7.65). Still weak: a curved sheet that reads as
   a bird, Matisse's leaves in frames, two patterns on a loud ground. The critic expects only hundredths from more tuning of the layout.
