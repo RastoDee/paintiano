@@ -1115,6 +1115,8 @@ function _favPaint(cv, fav, piece, S, liveTone, lay){
       _setCurE(0.5);
       _resetCtxState(ctx);
       _fuRealOverlay(style, ctx, CW, CH, cp, lim, gc, seed, mode, ph);
+    } else if(!style && _mzFormOf(ph)){   // the Mosaic in one of its other forms
+      drawMosaicForm(ctx, CW, CH, chords, lim, gc, ph);
     } else {
       ctx.fillStyle='#04040a'; ctx.fillRect(0,0,CW,CH); lines(g);
       for(let i=0;i<lim;i++){
@@ -6285,6 +6287,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   //    only READ them — drawing is a pure function of (seed, artist, variant),
   //    so re-landing on the same address repaints identically.
   const paintPhase = (style ? phaseIndex : shufVariant) | 0;
+  // a look put back with no painter: the Mosaic's form it had (or today's Mosaic) — see _mzFormOf in 02-draw
+  const _mzPut = (st, ph)=>{ if(!st) setShufVariant(v=>_mzFormOf(ph) ? (ph|0) : (_mzFormOf(v) ? 0 : v)); };
   // Effective number of style-variants per artist for the current tier
   // (free users only see 2). The dice picks a variant in this range.
   // Exception: during a taste preview the tasted artist shows its FULL
@@ -7003,14 +7007,18 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   const _variantRoll = ()=>{
     if(viewMode==='image') return false;
     if(style!==null && painterStage.length){ return !!_fuRollAll(_jamStage()); }   // a Fusion: every member a new variant of its own
-    if(style===null && !randomMode){ setNotesMode(n=>!n); return true; }   // the Mosaic: Mosaic ⇆ Notes
+    // the Mosaic (25 Dec 2026): ← goes Mosaic → its other forms (Závoj, Dym, Letokruhy, Krajina; Free: the first two, as a painter's three) →
+    // Notes → Mosaic. A form is a variant number of the plain Mosaic (_mzFormOf, 02-draw). While composing or at the Mic: Mosaic ⇆ Notes
+    const _mzNext = ()=>{ if(composeMode || micActive) return false; const f=_mzFormOf(shufVariant), n=proStatus==='free' ? Math.min(_MZ_N, FREE_VARIANTS-1) : _MZ_N; if(f>=n) return false; _artQuiet(''); setShufVariant(_MZ_BASE+f+1); return true; };
+    if(style===null && !randomMode){ if(!notesMode && _mzNext()) return true; setShufVariant(0); setNotesMode(n=>!n); return true; }
     // the Mosaic drawn or chosen (🔀): Mosaic ⇆ Notes — a drawn Notes is the Mosaic's other side, so ← brings the Mosaic; the painting
     // must not count as a new painter (the new-song roll drew someone else on ←, and a chosen Mosaic tapped could land on Notes)
     const k = style || shuffleStyle;
     if(!k || k==='mosaic' || (k==='notes' && style===null)){
       if(k==='notes'){ const ix = mosaicShuffleLock ? (shuffleArtistIndex|0)+1 : _shuffleIndexFor('mosaic'); if(ix<0) return false;
-        _artQuiet(''); setShuffleArtistIndex(ix); setNotesMode(false); return true; }
-      const nt=!notesMode; _artQuiet(nt ? 'notes' : ''); setNotesMode(nt); return true; }
+        _artQuiet(''); setShuffleArtistIndex(ix); setShufVariant(0); setNotesMode(false); return true; }
+      if(!notesMode && _mzNext()) return true;
+      setShufVariant(0); const nt=!notesMode; _artQuiet(nt ? 'notes' : ''); setNotesMode(nt); return true; }
     const N = (proStatus==='free' && k!==artistOfDay && !(tastePreviewKeyRef.current && k===tastePreviewKeyRef.current)) ? FREE_VARIANTS : ((typeof ARTIST_VARIANT_N!=='undefined' && ARTIST_VARIANT_N[k]>1) ? ARTIST_VARIANT_N[k] : 6);
     if(N<2) return false;
     const cur = (style ? phaseIndex : shufVariant)|0;
@@ -8855,8 +8863,11 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     const _jamAll = (styleRef.current!==null ? [styleRef.current] : []).concat(_jamExtra||[]);
     const _jamKeys = (_jamAll.length>=2 && viewMode!=='image') ? _jamAll : null;
     const _jamSig = _jamKeys ? _jamKeys.map(k=>k||'mosaic').join('+')+(fuRoll ? '|'+fuRoll.phs.join(',')+(fuRoll.fs ? '|'+fuRoll.fs : '') : '')+(fuStyleNow!=='A' ? '|'+fuStyleNow : '') : '';
+    // the Mosaic in one of its other forms: the whole canvas is the form, and it lays only the chords that are new (_MZF, 02-draw)
+    const _mzF = (!style && !_jamKeys && viewMode!=='image' && !composeMode && !micActive) ? _mzFormOf(paintPhase) : 0;
     const canAppend =
-      !_jamKeys &&
+      !_jamKeys && !_mzF &&
+      (style || !_mzFormOf(prev.phaseIndex)) &&      // the last frame was a form: the tiles start afresh
       (prev.jamSig||'')==='' &&      // the last frame was a Jam (stage just went down): repaint, don't append onto it
       (playing||anim) &&
       prev.chords===chords &&
@@ -8890,7 +8901,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         || prev.phaseIndex !== paintPhase
         || prev.shuffleArtistIndex !== shuffleArtistIndex
         || (prev.jamSig||'') !== _jamSig;
-      if((isOverlayStyle||_jamKeys) && playing && !seedChanged && lim<chords.length && (nowMs-lastOverlayPaintRef.current)<110){
+      if((isOverlayStyle||_jamKeys||_mzF) && playing && !seedChanged && lim<chords.length && (nowMs-lastOverlayPaintRef.current)<110){
         // Skip this overlay repaint — keep last frame on canvas. Record disp so
         // the next allowed repaint covers the gap.
         prev.disp = lim; prev.pending = pending;
@@ -8905,6 +8916,11 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         ctx.clearRect(0,0,CW,CH);
         { const _jg=_takeGrid('ensemble', chords) || grid;
           _jamPaint(ctx, CW, CH, _jg.N, _jg.BW, _jg.BH, _jg, _chordsPaint, lim, gc, _jamKeys, pollockSessionSeed, mode, paintPhase, false, SS); }
+        paintGenRef.current++; lastPaintRef.current={disp:lim,chords,grid,gc,style,viewMode,pending,info,anim,playing,stamp,mode,holdPaused,pollockSessionSeed,phaseIndex:paintPhase,shuffleArtistIndex,jamSig:_jamSig};
+        return;
+      }
+      if(_mzF && lim>0){
+        drawMosaicForm(ctx, CW, CH, chords, lim, gc, paintPhase);
         paintGenRef.current++; lastPaintRef.current={disp:lim,chords,grid,gc,style,viewMode,pending,info,anim,playing,stamp,mode,holdPaused,pollockSessionSeed,phaseIndex:paintPhase,shuffleArtistIndex,jamSig:_jamSig};
         return;
       }
@@ -10002,7 +10018,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         const grid = gridRef.current;
         const gc = gcRef.current;
         const style = lastPaintRef.current?.style ?? null;
-        const isOverlay = style==='raffel'||style==='lichtenstein'||style==='klee'||style==='delaunay'||style==='pollock'||style==='picasso'||style==='kusama'||style==='miro'||style==='kandinsky'||style==='rothko'||style==='matisse'||style==='mondrian'||style==='bauhaus'||style==='bulge'||style==='arcs'||style==='bloom'||style==='spiral'||style==='gold'||style==='pop'||style==='wave'||style==='mitchell'||style==='monet'||style==='hokusai'||style==='thomas';
+        const isOverlay = style==='raffel'||style==='lichtenstein'||style==='klee'||style==='delaunay'||style==='pollock'||style==='picasso'||style==='kusama'||style==='miro'||style==='kandinsky'||style==='rothko'||style==='matisse'||style==='mondrian'||style==='bauhaus'||style==='bulge'||style==='arcs'||style==='bloom'||style==='spiral'||style==='gold'||style==='pop'||style==='wave'||style==='mitchell'||style==='monet'||style==='hokusai'||style==='thomas'||(!style && _mzFormOf(lastPaintRef.current?.phaseIndex)>0);
         if (viewModeRef.current === 'image') {
           const pix = pixelRef.current;
           if (d > 0 && chords.length && grid && pix && pix.nc) {
@@ -11165,7 +11181,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   // picker effect (deps: …,loadedSource,moodFromImg) is not retriggered.
   const restoreMode = useCallback((mode)=>{
     // a draft read back after a relaunch comes with the look it had — the app starts on the default one
-    const _hydLook = (s)=>{ const L=_lookMigrate(s._look); if(!L || L.sig) return; setRandomMode(false); randomModeRef.current=false; setStyle(L.st||null); setPainterStage(Array.isArray(L.sg) ? L.sg.slice() : []); setPhaseIndex(L.ph|0); setNotesMode(!!L.nt); if(L.md) setMode(L.md); if(L.tn) setTone(L.tn); if(L.ks && L.kp) setKsMap(m=>({...m, [L.kp]:L.ks|0})); };
+    const _hydLook = (s)=>{ const L=_lookMigrate(s._look); if(!L || L.sig) return; setRandomMode(false); randomModeRef.current=false; setStyle(L.st||null); setPainterStage(Array.isArray(L.sg) ? L.sg.slice() : []); setPhaseIndex(L.ph|0); _mzPut(L.st, L.ph); setNotesMode(!!L.nt); if(L.md) setMode(L.md); if(L.tn) setTone(L.tn); if(L.ks && L.kp) setKsMap(m=>({...m, [L.kp]:L.ks|0})); };
     // Restoring INTO `mode` means leaving whatever source is currently live →
     // stash it first (stashOutgoing self-skips if the live mode == `mode`, e.g.
     // a wiped same-mode canvas) so switching between drafts never loses one.
@@ -11706,7 +11722,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     // …the surprise on the home goes too (its piece was just wiped: it would stay a black card with a title), every mode's last card, and the first time's
     // arc and hints — after Reset the home is the first screen again, as for someone new
     _volBack(0);
-    try{ const F=feedLookRef.current; feedLookRef.current=null; if(F){ setStyle(F.style); setPainterStage(F.stage); setMode(F.mode); setPhaseIndex(F.phase); setJamOn(F.jamOn); setNotesMode(F.notesMode); if(F.comp!==undefined){ imgComposerRef.current=F.comp||null; setImgComposer(F.comp||null); setComposerStage(F.cstage||[]); } } }catch(_){}
+    try{ const F=feedLookRef.current; feedLookRef.current=null; if(F){ setStyle(F.style); setPainterStage(F.stage); setMode(F.mode); setPhaseIndex(F.phase); _mzPut(F.style, F.phase); setJamOn(F.jamOn); setNotesMode(F.notesMode); if(F.comp!==undefined){ imgComposerRef.current=F.comp||null; setImgComposer(F.comp||null); setComposerStage(F.cstage||[]); } } }catch(_){}
     try{ feedTokRef.current++; feedPieceRef.current=false; feedStartRef.current=null; feedStepsRef.current=[]; setFeedCards([]); setFeedAt(-1); setFeedLoaded(null); setFeedHiRes(false); setFeedIntro(null); setFeedUpCue(false); setFeedUpDone(false); }catch(_){}
     try{ setHomeArtBy({}); setHomeSide(null); }catch(_){}
     try{ ['paintiano_home_art_by','paintiano_feed_arc','paintiano_swiped_up','paintiano_swiped_side','paintiano_tip_up','paintiano_tip_chg','paintiano_tip_fav','paintiano_tip_studio','paintiano_tip_up_n','paintiano_tip_chg_n','paintiano_tip_fav_n','paintiano_tip_studio_n','paintiano_fu_intro3_n','paintiano_mosaic_intro_n','paintiano_img_intro_n','paintiano_sig_intro_n','paintiano_isig_intro_n','paintiano_painter_intro_n'].forEach(k=>localStorage.removeItem(k)); }catch(_){}
@@ -14926,7 +14942,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       _liteNextKRef.current = _arc ? _k : null;
       _liteNextIsSigRef.current = _hasSig;
       setRandomMode(false); randomModeRef.current=false;
-      setStyle(null); setPhaseIndex(0); setNotesMode(false);
+      setStyle(null); setPhaseIndex(0); _mzPut(null, 0); setNotesMode(false);
       _liteJamStyleRef.current = null; setPainterStage(p=>p.length?[]:p);
       return;
     }
@@ -15026,7 +15042,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       _liteNextIsMosaicRef.current = false;
       setRandomMode(false); randomModeRef.current=false;
       // NOTE: no setSetupArtists here — Surprise is read-only over the setup.
-      setStyle(null); setPhaseIndex(0); setNotesMode(false);
+      setStyle(null); setPhaseIndex(0); _mzPut(null, 0); setNotesMode(false);
       // a Signature / Jam stage leaves together with its lead — never one frame of the rest without it
       _liteJamStyleRef.current = null; setPainterStage(p=>p.length?[]:p);
       return;
@@ -16932,6 +16948,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
           // JAM export: the same layered render as the live canvas, at export resolution.
           { const _jg=_takeGrid('ensemble', chords) || grid;
             _jamPaint(hctx, CW, CH, _jg.N, _jg.BW, _jg.BH, _jg, _expChords, chords.length, gc, _jamX, pollockSessionSeed, mode, paintPhase, !!noBg, _isGallery?1:SCALE); }
+        } else if(!style && !composeMode && _mzFormOf(paintPhase)){
+          drawMosaicForm(hctx, CW, CH, chords, chords.length, gc, paintPhase);   // the Mosaic in one of its other forms
         } else {
         let _cellsHidden = false;
         if(noBg){
@@ -17623,7 +17641,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     if(keys){ setNotesMode(false); setStyle(keys[0]); setPainterStage(keys.slice(1)); if(ensembleActive) setJamOn(true); }
     else if(f.style==='notes'){ setStyle(null); setPainterStage([]); setNotesMode(true); setJamOn(false); }
     else { setNotesMode(false); setStyle(f.style && f.style!=='mosaic' ? f.style : null); setPainterStage([]); setJamOn(false); }
-    setPhaseIndex(f.phase|0);
+    setPhaseIndex(f.phase|0); _mzPut(!keys && f.style && f.style!=='mosaic' ? f.style : null, keys ? 0 : f.phase);
     if(keys && f.fa && Array.isArray(f.fa.keys) && Array.isArray(f.fa.phs)) _setFuRoll({ keys:f.fa.keys.slice(), phs:f.fa.phs.slice(), fs:_fsNorm(f.fa.fs), rv:(f.fa.rv|0)||1, ...(f.fa.sd!=null ? {sd:f.fa.sd>>>0} : {}) });   // the fusion exactly as kept: each painter's variant, its style and rules
     if(f.mode) setMode(f.mode);
     if(f.mode==='custom' && f.pal && f.pal.join()===PF_XMAS_PAL.join()) _xmPalSet(true); else if(f.mode==='custom' && f.pal && proStatus!=='free'){ try{ setCustomPalette(f.pal.slice()); }catch(_){} }   // (kept in the Christmas palette: it comes back in it — the user's own Custom stays theirs)
@@ -19422,7 +19440,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     if(jamOn) setJamOn(false); if(jamAll) setJamAll(false); if((jamPinsRef.current||[]).length){ jamPinsRef.current=[]; setJamPins([]); }
     _liteJamStyleRef.current = null; setPainterStage(p=>p.length?[]:p); _setFuRoll(null);
     if(studioHome){ _feedApply({style:null, phase:0, mode, notes:false, stage:[], sig:false}); }   // For You's own Mosaic (as its first ↑ shows it)
-    else { _artQuiet(''); setStyle(null); setRandomMode(true); randomModeRef.current=true; setMosaicShuffleLock(true); setShuffleArtistIndex(0); setNotesMode(false); diceBagRef.current=[]; diceBagKeyRef.current=''; }   // the Studio: the Mosaic chosen, as its chip does
+    else { _artQuiet(''); setStyle(null); setRandomMode(true); randomModeRef.current=true; setMosaicShuffleLock(true); setShuffleArtistIndex(0); setShufVariant(0); setNotesMode(false); diceBagRef.current=[]; diceBagKeyRef.current=''; }   // the Studio: the Mosaic chosen, as its chip does
     mzOnRef.current = true; setMzOn(true); _stBuzz(10);
     if(studioHome) _feedFlashNow(); else _stFlashNow();
     return true; };
@@ -19958,7 +19976,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     if(sel.look && !sel.sig){ nextRollInProgressRef.current = true; setTimeout(()=>{ nextRollInProgressRef.current = false; }, 600); _stLookApply({...sel.look, tk:false}); return; }   // a card seen before: exactly as it was
     setRandomMode(false); randomModeRef.current=false;
     if(sel.sig && songSigRef.current && applySigRef.current){ try{ applySigRef.current(songSigRef.current); }catch(_){} return; }   // in this same batch: the latch and 🔀 off land together
-    setStyle(sel.style); setPhaseIndex(sel.phase|0); setNotesMode(!!sel.notes); setPainterStage(sel.stage ? sel.stage.slice() : []);
+    setStyle(sel.style); setPhaseIndex(sel.phase|0); _mzPut(sel.style, sel.phase); setNotesMode(!!sel.notes); setPainterStage(sel.stage ? sel.stage.slice() : []);
     // the palette. A carol's Christmas palette (xm) is the carol's alone: a look that only carries "the palette that was on" — Custom, because
     // the Christmas one was — takes the palette held before For You instead, and the Christmas one goes
     const _md = (sel.mode==='custom' && !sel.xm && xmPalRef.current) ? ((feedLookRef.current && feedLookRef.current.mode) || 'harmony') : sel.mode;
@@ -19975,7 +19993,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     setTimeout(()=>{ if(!_acRunning()) setFeedNeedTap(true); }, 450);   // still asleep (a swipe on iOS): ▶ asks for one tap
     if(!feedLookRef.current){
       if(feedAt>=0 && feedCards[feedAt] && feedCards[feedAt].piece==='own') feedPieceRef.current = false;   // your own painting (brought from the Studio) is yours: it is put aside as a draft like any other
-      feedLookRef.current = { style, stage:painterStage.slice(), mode, xm:!!xmPalRef.current, phase:phaseIndex|0, jamOn, notesMode, comp:imgComposer, cstage:composerStage.slice() };
+      feedLookRef.current = { style, stage:painterStage.slice(), mode, xm:!!xmPalRef.current, phase:(style===null && _mzFormOf(shufVariant) ? shufVariant : phaseIndex)|0, jamOn, notesMode, comp:imgComposer, cstage:composerStage.slice() };
       try{ stashMode('image'); }catch(_){}       // your picture keeps its place too
       try{ stashOutgoing('music'); }catch(_){}   // what you had (a picture, a mood …) waits in its own place
       try{ stashMode('music'); }catch(_){}       // … and your music in the Music slot
@@ -20031,7 +20049,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   };
   // the feed's piece leaves the player (the cards keep their pictures); your painter and palette come back
   const _feedRest = ()=>{ const L=feedLookRef.current; feedLookRef.current=null; if(!L) return;
-    setStyle(L.style); setPainterStage(L.stage); setMode(L.mode); _xmPalSet(!!L.xm && L.mode==='custom'); setPhaseIndex(L.phase); setJamOn(L.jamOn); setNotesMode(L.notesMode);
+    setStyle(L.style); setPainterStage(L.stage); setMode(L.mode); _xmPalSet(!!L.xm && L.mode==='custom'); setPhaseIndex(L.phase); _mzPut(L.style, L.phase); setJamOn(L.jamOn); setNotesMode(L.notesMode);
     if(L.comp!==undefined){ imgComposerRef.current=L.comp||null; setImgComposer(L.comp||null); setComposerStage(L.cstage||[]); } };
   const _feedStop = ()=>{ _volBack(0); feedTokRef.current++; if(feedLoaded!==null){ try{ stopAll(); }catch(_){} } setFeedLoaded(null); setFeedHiRes(false); feedStartRef.current=null; };
   // leaving the feed for a source circle, the menu or the favorites: the home card is on top again
@@ -22127,7 +22145,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
           lookOwnLoadRef.current = Date.now();   // the home card opens as it was kept, never in another look
           // the card's own look (a home saved before the look was kept, or a ✦ Signature card: the piece opens on its Signature as before)
           if(_rp.s==='midi'){ const L=_lookMigrate(H.lk); if(L && !L.sig){ loadSampleMidi(_rp.i, {noSig:true});
-              setRandomMode(false); randomModeRef.current=false; setStyle(L.st||null); setPainterStage(Array.isArray(L.sg) ? L.sg.slice() : []); setPhaseIndex(L.ph|0); setNotesMode(!!L.nt); if(L.md) setMode(L.md); if(L.tn) setTone(L.tn);
+              setRandomMode(false); randomModeRef.current=false; setStyle(L.st||null); setPainterStage(Array.isArray(L.sg) ? L.sg.slice() : []); setPhaseIndex(L.ph|0); _mzPut(L.st, L.ph); setNotesMode(!!L.nt); if(L.md) setMode(L.md); if(L.tn) setTone(L.tn);
             } else loadSampleMidi(_rp.i);
             setForceSetup(false); return; }
           if(_rp.s==='img'){ loadSampleImage(_rp.i); setForceSetup(false); return; }
@@ -22676,7 +22694,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                 // the new draft for reuse.
                 try{
                   _hearMosaicRowsRef.current=null;
-                  if(!effectiveStyle && gridRef.current && gridRef.current.cells && gridRef.current.cells.length){
+                  if(!effectiveStyle && !_mzFormOf(paintPhase) && gridRef.current && gridRef.current.cells && gridRef.current.cells.length){
                     const _ys=new Set();
                     for(const _c of gridRef.current.cells){ _ys.add(Math.round(_c.y)); }
                     if(_ys.size>=1){ _hearMosaicRowsRef.current=_ys.size; }
@@ -23467,7 +23485,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
               }
               if(jamOn){ if(jamAll) _jamPinTap('mosaic'); else if(studioFs && _jamStage().length===1 && _jamStage()[0]==='mosaic') _stAllOn(); else _jamTap('mosaic'); return; }   // the Mosaic joins a Fusion like a painter (his word, 17 Dec 2026)
               // choosing Mosaic = choosing a painter: 🔀 goes off, and its variants (Mosaic ↔ Notes) come on Next — never ALL
-              const _mosaicOwn = ()=>{ _artQuiet(''); setRandomMode(true); randomModeRef.current=true; setMosaicShuffleLock(true); setShuffleArtistIndex(0); setNotesMode(false); diceBagRef.current=[]; diceBagKeyRef.current=''; };   // the Mosaic itself (not a roll to Notes)
+              const _mosaicOwn = ()=>{ _artQuiet(''); setRandomMode(true); randomModeRef.current=true; setMosaicShuffleLock(true); setShuffleArtistIndex(0); setShufVariant(0); setNotesMode(false); diceBagRef.current=[]; diceBagKeyRef.current=''; };   // the Mosaic itself (not a roll to Notes)
               if(style!==null){ selectStyle(style); _mosaicOwn(); return; }
               // the Studio: the Mosaic is a painter like the others, with two sides (Mosaic, Notes — ← flips them). Gold tapped = let go
               // (white: ↑ draws from your set again); white tapped = chosen (gold). The side on screen stays either way.
@@ -25021,6 +25039,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
           // an info still up fades so the two never sit on each other.
           if(immersive && _swipeFlashKey && !String(_swipeFlashKey).startsWith('out')){ if(_swipeFlashTimerRef.current) clearTimeout(_swipeFlashTimerRef.current); _setSwipeFlashKey('out-'+Date.now()); _swipeFlashTimerRef.current=setTimeout(()=>{ _swipeFlashTimerRef.current=null; _setSwipeFlashKey(null); },420); }
           if(playing||!chords.length)return;
+          if(!effectiveStyle && !composeMode && _mzFormOf(paintPhase)) return;   // a form of the Mosaic has no tiles to tap
           const cv=canvasRef.current;if(!cv)return;
           const rect=cv.getBoundingClientRect();
           const scaleX=CW/rect.width, scaleY=CH/rect.height;

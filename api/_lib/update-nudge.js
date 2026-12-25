@@ -3,4 +3,4 @@
 // (Obchody asks him with every such release, then writes it here and it goes out with main).
 //   ios:     the App Store version the ↻ asks for: apps older than it see the ↻ (once the App Store has it)
 //   android: the Google Play build (versionCode) the ↻ asks for: apps with a lower build see the ↻ (once Play offers it to them)
-export const NUDGE = { ios: '1.5.3', android: 532 };
+export const NUDGE = { ios: '1.6.3', android: 770 };
