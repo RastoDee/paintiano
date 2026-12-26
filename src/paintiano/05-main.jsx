@@ -1053,12 +1053,14 @@ function _takePadM(arr){
 // velocity (harmless for the painters, exact in binary); the colour function made here reads it back. A colour asked for a
 // bare tone (a ground, a family) is a tone of the take's first chord, then one near it in its key.
 const _MIC_P = 384;
-const _isMicTake = (arr)=> !!(arr && arr[0] && arr[0].recorded && arr[0].mic);
+// … AND SO IS A COMPOSITION (26 Dec 2026, his word: Compose "as with a music file" too): every take, except one played from an older Compose ♥ (old:1), which
+// keeps the painting it was saved with.
+const _isScoreTake = (arr)=> !!(arr && arr[0] && arr[0].recorded && !arr[0].old);
 const _micAt = (n)=> Math.min(_MIC_P, Math.round(_MIC_P*n/(n+24)));   // score chords covered by the first n heard ones
 const _micScores = new Map();
 function _micScore(c0){
-  const n0=(c0.n||[])[0]||{m:60,v:80}, key=(n0.m|0)+'.'+(n0.v|0)+'.'+Math.round(n0.durMs||0); const hit=_micScores.get(key); if(hit) return hit;
-  let a=2166136261>>>0; for(const x of [n0.m|0, n0.v|0, Math.round(n0.durMs||0)]) a=Math.imul(a^(x&0xffff),16777619)>>>0;
+  const n0=(c0.n||[])[0]||{m:60,v:80}, d0=c0.mic ? Math.round(n0.durMs||0) : 0, key=(n0.m|0)+'.'+(n0.v|0)+'.'+d0;   /* a key's length is known only once it is let go: it is not in the seed, or the first painting would change under the finger */ const hit=_micScores.get(key); if(hit) return hit;
+  let a=2166136261>>>0; for(const x of [n0.m|0, n0.v|0, d0]) a=Math.imul(a^(x&0xffff),16777619)>>>0;
   const R=()=>{ a=(a+0x6D2B79F5)>>>0; let t=a; t=Math.imul(t^(t>>>15),t|1); t^=t+Math.imul(t^(t>>>7),t|61); return ((t^(t>>>14))>>>0)/4294967296; };
   const SC=R()<0.68 ? [0,2,4,5,7,9,11] : [0,2,3,5,7,8,10], step=(d)=>{ const o=Math.floor(d/7); return SC[((d%7)+7)%7]+12*o; };
   const beat=170+230*R(), loud=62+26*R(), swell=10+16*R(), wide=0.8+1.4*R(), thick=0.25+0.5*R(), top0=66+5*R(), peak=0.5+0.35*R(), rise=(R()-0.3)*8;
@@ -1137,7 +1139,7 @@ function _favPaint(cv, fav, piece, S, liveTone, lay){
     const gc = _gcMake(fav.mode, fav.tone, fav.pal, (fav.ks|0)+_kd);
     const style = fav.style || null, seed = fav.seed>>>0, mode = _paintModeOf(fav.mode, fav.pal), ph = fav.phase|0, lim = (fav.lim>0) ? Math.min(chords.length, fav.lim|0) : chords.length;   // fav.lim: a partly painted picture (the first screen painting itself)
     const cp0 = chords;   // See music paints what plays, as on screen: every tone in its own colour
-    const mic = ((fav.mf|0)>=2 && _isMicTake(chords) && (fav.keys || (style && _FAV_OVERLAY.includes(style)))) ? _micPaint(chords, lim, gc) : null;   // mf 2: a Mic take painted on its score (an older Mic favorite keeps its old way)
+    const mic = ((fav.mf|0)>=2 && _isScoreTake(chords) && (fav.keys || (style && _FAV_OVERLAY.includes(style)))) ? _micPaint(chords, lim, gc) : null;   // mf 2: a Mic take painted on its score (an older Mic favorite keeps its old way)
     const cp = mic ? mic.chords : fav.skip ? cp0 : _takePadM(cp0), plim = mic ? mic.lim : lim, pgc = mic ? mic.gc : gc;
     if(cp!==cp0 && cp._livePad && fav.compose){ cp._exactTone = true; cp._objFirst = true; }
     _ensureEnergies(chords, !!fav.liveE);
@@ -6364,7 +6366,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     // the take still replays and exports as that same painting.
     // Kandinsky and the tile painters, when chosen, keep their original take:
     // hashed over every note in Compose (see _TAKE_ORIG / _takeSkip); a Mic take is painted on its score.
-    const _hashTo = (chords[0] && chords[0].recorded && (chords[0].mic || !_TAKE_ORIG.includes(style))) ? 1 : chords.length;   // the Mic: every painter keeps one painting (see _micScore)
+    const _hashTo = (chords[0] && chords[0].recorded && (!chords[0].old || !_TAKE_ORIG.includes(style))) ? 1 : chords.length;   // every painter keeps one painting (see _micScore)
     // Seed is derived ONLY from chord content — same song = same painting
     // for any given artist style. VARY changes tones → chord hash changes →
     // painting changes (legitimately, because the song itself is different).
@@ -6480,7 +6482,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   const fuStyle = fuPick;
   const fuStyleNow = proStatus!=='free' ? fuStyle : 'A';
   try{ globalThis.__PAINT_FU_STYLE = fuStyleNow; }catch(_){}
-  try{ globalThis.__PAINT_LIVE = !!composeMode; }catch(_){}   // the painters know the notes come as you play them (Compose): Picasso listens leaves out the blue period there. A Mic take is painted on a whole score (_micScore), as a file
+  try{ globalThis.__PAINT_LIVE = false; }catch(_){}   // Compose and the Mic are painted on a whole score (_micScore), as a file: no painter has to know that the notes are still coming
   // the composers' own Fusion style (Jam session) — a separate switch; until it is first touched it follows the painters' value
   const [jamFlipN, setJamFlipN] = useState(0);
   const [, setJamTick] = useState(0);
@@ -8651,11 +8653,12 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     return { liveMode:true };   // the frame follows the take's length (landscape, then portrait from its 41st chord)
   };
   const _takePainter = (st)=> !!(st && st!=='mosaic' && st!=='notes') || (painterStage && painterStage.length>0);
+  // (Since 26 Dec 2026 only for an older Compose ♥, old:1: a new composition has its score, see _micScore.)
   // Kandinsky and the tile painters (_TAKE_ORIG) painting alone keep their ORIGINAL
   // take: the live grid / tiles that reflow over the whole canvas as you play, no
   // plan, no take frame, re-seeded on every note when chosen. In a Jam they follow
   // the take plan like everyone on stage. Compose only: a Mic take has its score (_micScore).
-  const _takeSkip = (st)=> _TAKE_ORIG.includes(st) && !_isMicTake(chords) && ((styleRef.current!==null ? 1 : 0) + ((painterStageRef.current||[]).length)) < 2;
+  const _takeSkip = (st)=> _TAKE_ORIG.includes(st) && !_isScoreTake(chords) && ((styleRef.current!==null ? 1 : 0) + ((painterStageRef.current||[]).length)) < 2;
   // The cells under a painter (Kandinsky's, Miró's, Picasso's… blocks). The live
   // grid reflows on every note — one note filled the whole canvas with a single
   // giant block — so a take's painter sits on a grid laid out once for the PLAN:
@@ -8665,7 +8668,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   const _takeGridRef = useRef({ key:'', g:null });
   const _takeGrid = (st, arr)=>{
     const ti=_takeInfo(arr); if(!ti || !_takePainter(st) || _takeSkip(st) || !_takeFrame()) return null;
-    return _planGrid(_isMicTake(arr) ? _MIC_P : ti.nv, true);
+    return _planGrid(_isScoreTake(arr) ? _MIC_P : ti.nv, true);
   };
   const _planGrid = (nv, portrait)=>{
     const vp=(typeof window!=='undefined' && window.innerWidth) ? window.innerWidth : 540;
@@ -9069,7 +9072,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       }
       lastOverlayPaintRef.current = nowMs;
       // A Mic take: painted on its score, as a piece from a file (see _micScore)
-      const _mic = (lim>0 && (_jamKeys || isOverlayStyle) && _isMicTake(chords)) ? _micPaint(chords, lim, gc) : null;
+      const _mic = (lim>0 && (_jamKeys || isOverlayStyle) && _isScoreTake(chords)) ? _micPaint(chords, lim, gc) : null;
       const _pc = _mic ? _mic.chords : _chordsPaint, _pl = _mic ? _mic.lim : lim, _pg = _mic ? _mic.gc : gc;
       if(_jamKeys && lim>0){
         _setArtistSeed(pollockSessionSeed);
@@ -9376,7 +9379,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       else { try{ const c=computeSongCharacter(chords); se=c ? c.energy : 0.5; }catch(_){} }
     }
     const own=draftOwnerRef.current;
-    const fav={ id:'f'+Date.now().toString(36)+Math.random().toString(36).slice(2,7), at:Date.now(), ak, ...addr, se, own: own||null, mf: _isMicTake(chords) ? 2 : _isMicOwn(own) ? 1 : 0,
+    const fav={ id:'f'+Date.now().toString(36)+Math.random().toString(36).slice(2,7), at:Date.now(), ak, ...addr, se, own: own||null, mf: _isScoreTake(chords) ? 2 : _isMicOwn(own) ? 1 : 0,
       dna: globalThis.__PAINT_MUSIC_DNA ? clone(globalThis.__PAINT_MUSIC_DNA) : null,
       skip:_takeSkip(st), liveE:seLive, compose: own==='compose', sig: !!sigActive,
       src: own==='compose' ? 'compose' : (own==='sing'||own==='listen') ? 'mic' : (chords[0] && chords[0].recorded) ? 'compose' : (loadedSource || (moodContext ? 'mood' : '')),
@@ -9410,7 +9413,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     if(!g) return null;
     let CW=g.CW, CH=g.CH, pg=null;
     const painter = !!fv.keys || !!(fv.style && fv.style!=='mosaic' && fv.style!=='notes');
-    if(ti && painter && !fv.skip){ const _lg=_isMicOwn(fv.own) && !fv.mf; const tf=_takeFrame(fv.own||null, _lg, ti); if(tf){ CW=tf.CW; CH=tf.CH; pg=_planGrid((_isMicTake(chords) && (fv.mf|0)>=2) ? _MIC_P : ti.nv, !_lg); } }
+    if(ti && painter && !fv.skip){ const _lg=_isMicOwn(fv.own) && !fv.mf; const tf=_takeFrame(fv.own||null, _lg, ti); if(tf){ CW=tf.CW; CH=tf.CH; pg=_planGrid((_isScoreTake(chords) && (fv.mf|0)>=2) ? _MIC_P : ti.nv, !_lg); } }
     return { g, pg, CW, CH };
   };
   const [favDim, setFavDim] = useState(null);   // {id, CW, CH} of the favorite on screen, as laid out here
@@ -12254,8 +12257,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     events.forEach(ev=>{
       if(ev.durQ==null){const md=Math.max(...ev.n.map(n=>n.durMs||0),0);ev.durQ=md>0?snapDurQ(md/500):1;}
       // Pre-sort notes high→low so draw functions (mosaic, dim, etc.) skip the sort
-      // (not a Mic take: its first note is the seed of its painting, see _micScore)
-      if(ev.n.length>1 && !ev.mic) ev.n=[...ev.n].sort((a,b)=>b.m-a.m);
+      // (not a take, Mic or Compose: its first note is the seed of its painting, see _micScore)
+      if(ev.n.length>1 && !(ev.recorded && !ev.old)) ev.n=[...ev.n].sort((a,b)=>b.m-a.m);
     });
     // MUSIC DNA — one deterministic vector per piece; 02-draw choosers read it.
     try{ globalThis.__PAINT_MUSIC_DNA = computeMusicDNA(events); }catch(_){}
@@ -16765,7 +16768,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       const{BW,BH}=grid; let{CW,CH}=grid;
       // A recorded take exports exactly the painting on screen: its frame and its plan (see _takePad).
       if(_takeInfo(chords) && _takePainter(style) && !_takeSkip(style)){ const _tf=_takeFrame(); if(_tf){ CW=_tf.CW; CH=_tf.CH; } }
-      const _mic=(_isMicTake(chords) && _takePainter(style) && style!=='notes' && !(X.mf!==undefined && X.mf<2)) ? _micPaint(chords, chords.length, gc) : null;   // a Mic take: on its score, as on screen
+      const _mic=(_isScoreTake(chords) && _takePainter(style) && style!=='notes' && !(X.mf!==undefined && X.mf<2)) ? _micPaint(chords, chords.length, gc) : null;   // a Mic take: on its score, as on screen
       const _expChords=_mic ? _mic.chords : _takeSkip(style) ? chords : _takePad(chords), _expLim=_mic ? _mic.lim : chords.length, _expGc=_mic ? _mic.gc : gc;
       if(_expChords!==chords && _expChords._livePad && draftOwnerRef.current==='compose'){ _expChords._exactTone = true; _expChords._objFirst = true; }   // as on screen
       const _liveE = !!(_takeInfo(chords) && !_takeSkip(style));   // live take: causal note energies, as on screen
@@ -17685,7 +17688,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     if(how==='notes'){
       if(!pc || !pc.chords || !pc.chords.length){ setFavBad(true); return; }
       _favClose(); favMusicRestoreRef.current=f; favPkAliasRef.current={ to:f.pk, armed:true, prev:chords };
-      try{ setMicArmed(false); setMicContext(false); stopAll(); wipeCanvasNow(); applyEvents(JSON.parse(JSON.stringify(pc.chords)), f.title||(f.src==='mic' ? _favTitle(f) : '')); if(f.src==='mic') globalThis.__PAINT_MUSIC_DNA=f.dna||null;   /* a take was painted without the notes' DNA: the same painting again */ setLoadedSource(f.src==='score' ? 'score' : f.src==='midi' ? 'midi' : null); }catch(_){ favMusicRestoreRef.current=null; }
+      try{ setMicArmed(false); setMicContext(false); stopAll(); wipeCanvasNow(); { const cs=JSON.parse(JSON.stringify(pc.chords)), tk=f.src==='mic' || f.src==='compose', old=tk && (f.mf|0)<2; if(old) cs.forEach(c=>{ c.old=1; }); applyEvents(cs, f.title||(f.src==='mic' ? _favTitle(f) : '')); if(tk && !old) globalThis.__PAINT_MUSIC_DNA=f.dna||null; }   /* a take was painted without the notes' DNA: the same painting again */ setLoadedSource(f.src==='score' ? 'score' : f.src==='midi' ? 'midi' : null); }catch(_){ favMusicRestoreRef.current=null; }
       return;
     }
     if(!pc || !pc.chords || !pc.chords.length){ setFavBad(true); return; }
@@ -17987,13 +17990,13 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       R.done[k] = 1;
       try{
         const st = k==='mosaic' ? null : k;
-        const skip = !!(st && _TAKE_ORIG.includes(st) && !_isMicTake(cs));
+        const skip = !!(st && _TAKE_ORIG.includes(st) && !_isScoreTake(cs));
         const seLive = !!(_takeInfo(cs) && !skip);
         let se = 0.5;
         if(!seLive){ const sc=_songEnergyCacheRef.current; if(sc && sc.src===cs) se=sc.e; else { try{ const c=computeSongCharacter(cs); se=c ? c.energy : 0.5; }catch(_){} } }
         const fv = { style:st, keys:null, fa:null, phase:0, seed:pollockSessionSeed>>>0,
           cap:(proStatus==='free' && st!==artistOfDay) ? FREE_VARIANTS : null, mode, tone, pal: mode==='custom' ? activePalette : null, ks:keyShift,
-          se, dna: globalThis.__PAINT_MUSIC_DNA || null, skip, liveE:seLive, compose: own==='compose', own, mf: _isMicTake(cs) ? 2 : 0 };
+          se, dna: globalThis.__PAINT_MUSIC_DNA || null, skip, liveE:seLive, compose: own==='compose', own, mf: _isScoreTake(cs) ? 2 : 0 };
         const lay = _favLayout(fv, cs);
         const cv = document.createElement('canvas');
         if(lay && _favPaint(cv, fv, {chords:cs}, 1, tone, lay)){
@@ -18024,11 +18027,11 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   const pwPaintRef = useRef(null);
   pwPaintRef.current = (o)=>{   // o: {st, ph, fa, w, h, pal} → a JPEG data URL, or null
     const S0=_pwSong(); if(!S0 || !S0.cs || !S0.cs.length) return null;
-    const cs=S0.cs, st=o.st||null, skip=!!(st && _TAKE_ORIG.includes(st) && !_isMicTake(cs)), seLive=!!(_takeInfo(cs) && !skip);
+    const cs=S0.cs, st=o.st||null, skip=!!(st && _TAKE_ORIG.includes(st) && !_isScoreTake(cs)), seLive=!!(_takeInfo(cs) && !skip);
     let se=0.5; if(!seLive){ try{ const c=computeSongCharacter(cs); se=c ? c.energy : 0.5; }catch(_){} }
     const md=o.pal || mode, pal=md==='custom' ? activePalette : null;
     const fv={ style:st, keys:(o.fa && o.fa.keys) || null, fa:o.fa || null, phase:o.ph|0, seed:pollockSessionSeed>>>0, cap:null, mode:md, tone, pal, ks:keyShift,
-      se, dna: globalThis.__PAINT_MUSIC_DNA || null, skip, liveE:seLive, compose: S0.own==='compose', own:S0.own, mf: _isMicTake(cs) ? 2 : 0 };
+      se, dna: globalThis.__PAINT_MUSIC_DNA || null, skip, liveE:seLive, compose: S0.own==='compose', own:S0.own, mf: _isScoreTake(cs) ? 2 : 0 };
     const lay=_favLayout(fv, cs), cv=document.createElement('canvas'), W=o.w|0, H=o.h|0;
     if(!(lay && _favPaint(cv, fv, {chords:cs}, (W>420 || H>560) ? 2 : 1, tone, lay))) return null;
     const w=cv.width, h=cv.height, r=W/H, cw=Math.min(w, h*r), ch=cw/r, out=document.createElement('canvas'); out.width=W; out.height=H;
@@ -18048,7 +18051,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       const fa0=_fusionAddr(keys, paintPhase|0); if(!fa0) return;
       const fa={ keys:fa0.keys.slice(), phs:fa0.phs.slice(), fs:v, rv:fa0.rv };
       const fv={ style:keys[0], keys:fa.keys, fa, phase:fa.phs[0]|0, seed:pollockSessionSeed>>>0, cap:null, mode, tone, pal: mode==='custom' ? activePalette : null, ks:keyShift,
-        se:0.5, dna:globalThis.__PAINT_MUSIC_DNA || null, skip:false, liveE:false, compose:false, own:null, mf: _isMicTake(cs) ? 2 : 0 };
+        se:0.5, dna:globalThis.__PAINT_MUSIC_DNA || null, skip:false, liveE:false, compose:false, own:null, mf: _isScoreTake(cs) ? 2 : 0 };
       const lay=_favLayout(fv, cs), cv=document.createElement('canvas');
       if(lay && _favPaint(cv, fv, {chords:cs}, 1, tone, lay)){ cvs[v]=cv;
         const w=cv.width, h=cv.height, tw=Math.min(w, h*0.66), th=tw/0.66, o=document.createElement('canvas'); o.width=200; o.height=303;
@@ -18347,7 +18350,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     if(!seLive){ const sc=_songEnergyCacheRef.current; if(sc && sc.src===chords && sc.live===seLive) se=sc.e; else { const m=_fvSeRef.current; if(m && m.src===chords) se=m.e; else { try{ const c=computeSongCharacter(chords); se=c ? c.energy : 0.5; }catch(_){} _fvSeRef.current={src:chords, e:se}; } } }
     const fv={ style:st||null, keys, fa: keys ? _fusionAddr(keys, paintPhase) : null, phase:paintPhase|0, seed:pollockSessionSeed>>>0, ks:keyShift,
       cap:(proStatus==='free' && !sigActiveRef.current && !(fuRollRef.current && fuRollRef.current.sig) && !feedFirstRef.current && (style||shuffleStyle)!==artistOfDay && !(tastePreviewKeyRef.current && style===tastePreviewKeyRef.current)) ? FREE_VARIANTS : null,
-      mode, tone, pal: mode==='custom' ? JSON.parse(JSON.stringify(activePalette||null)) : null, se, own: own||null, mf: _isMicTake(chords) ? 2 : _isMicOwn(own) ? 1 : 0,
+      mode, tone, pal: mode==='custom' ? JSON.parse(JSON.stringify(activePalette||null)) : null, se, own: own||null, mf: _isScoreTake(chords) ? 2 : _isMicOwn(own) ? 1 : 0,
       dna: globalThis.__PAINT_MUSIC_DNA ? JSON.parse(JSON.stringify(globalThis.__PAINT_MUSIC_DNA)) : null, skip:_takeSkip(st), liveE:seLive, compose: own==='compose', sig: !!sigActive };
     return fv; };
   const _fullPaintCanvas = (S, lim, anyMode)=>{ try{   // anyMode: also in Compose and at the Mic — the take as it stands (Battle)
@@ -18795,7 +18798,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   useEffect(()=>{ if(!studioFs || studioHome) return;   // Music, Compose and the Mic alike: spread two fingers = full screen (For You has its own: the painting alone)
     let d0=0, done=false; const dist=(t)=>Math.hypot(t[0].clientX-t[1].clientX, t[0].clientY-t[1].clientY);
     const st=(e)=>{ if(e.touches.length===2 && !document.querySelector('[role="dialog"]')){ d0=dist(e.touches); done=false; } };
-    const mv=(e)=>{ if(e.touches.length!==2 || !d0 || done) return; const r=dist(e.touches)/d0; if(studioLive){ if(r>1.22){ done=true; if(mzOnRef.current && mzFnRef.current && !stLiveLvRef.current){ mzFnRef.current.leave(); return; } _stLiveSet(stLiveLvRef.current+1); } else if(r<0.82){ done=true; if(stLiveLvRef.current) _stLiveSet(stLiveLvRef.current-1); else if(mzFnRef.current) mzFnRef.current.enter(); } return; }   /* the Mic: a pinch at the normal size = its Mosaic too, also while it listens (26 Dec 2026; Compose has none, see _mzEnter) */ if(r>1.22){ done=true; if(mzOnRef.current && mzFnRef.current){ mzFnRef.current.leave(); return; } if(!stFillNowRef.current) _stFillSet(true); else if(!studioLive) _stQuietSet(true); } else if(r<0.82){ done=true; if(stQuietRef.current) _stQuietSet(false); else if(stFillNowRef.current) _stFillSet(false); else if(mzFnRef.current) mzFnRef.current.enter(); } };   // spread = full screen, spread again = without the words; a pinch goes back a step — and at the painting's normal size it goes into the Mosaic (spread: back)
+    const mv=(e)=>{ if(e.touches.length!==2 || !d0 || done) return; const r=dist(e.touches)/d0; if(studioLive){ if(r>1.22){ done=true; if(mzOnRef.current && mzFnRef.current && !stLiveLvRef.current){ mzFnRef.current.leave(); return; } _stLiveSet(stLiveLvRef.current+1); } else if(r<0.82){ done=true; if(stLiveLvRef.current) _stLiveSet(stLiveLvRef.current-1); else if(mzFnRef.current) mzFnRef.current.enter(); } return; }   /* the Mic and Compose: a pinch at the normal size = its Mosaic too, also while it listens or you play (26 Dec 2026) */ if(r>1.22){ done=true; if(mzOnRef.current && mzFnRef.current){ mzFnRef.current.leave(); return; } if(!stFillNowRef.current) _stFillSet(true); else if(!studioLive) _stQuietSet(true); } else if(r<0.82){ done=true; if(stQuietRef.current) _stQuietSet(false); else if(stFillNowRef.current) _stFillSet(false); else if(mzFnRef.current) mzFnRef.current.enter(); } };   // spread = full screen, spread again = without the words; a pinch goes back a step — and at the painting's normal size it goes into the Mosaic (spread: back)
     const en=(e)=>{ if(e.touches.length<2) d0=0; };
     document.addEventListener('touchstart', st, {passive:true}); document.addEventListener('touchmove', mv, {passive:true}); document.addEventListener('touchend', en, {passive:true}); document.addEventListener('touchcancel', en, {passive:true});
     return ()=>{ document.removeEventListener('touchstart', st); document.removeEventListener('touchmove', mv); document.removeEventListener('touchend', en); document.removeEventListener('touchcancel', en); };
@@ -19115,7 +19118,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   // q: quiet — a finger drags the painting (no slide, no buzz, no name: they come when it lands). True = it changed.
   stNextRef.current = (q)=>_stNext(q);
   const _stPrev = (q)=>{
-    if(!((disp>0||playing||holdPaused) && !anim && !working && !demoReelOn && !recording)) return false;
+    if(!((disp>0||playing||holdPaused||composeMode) && !anim && !working && !demoReelOn && !recording)) return false;
     const H=stLookHistRef.current; if(H.key===_stHistKey() && H.st.length && !_stHoldOk(H.st[H.st.length-1])) H.st=[];
     if(H.key!==_stHistKey() || !H.st.length){ if(!q) _stBuzz(6); return false; }
     nextRollInProgressRef.current = true; setTimeout(()=>{ nextRollInProgressRef.current = false; }, 600);   // the look comes back as it was: the shuffle must not draw again on the artist change
@@ -19433,7 +19436,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   // the Mosaic by a pinch (see mzFnRef): in the Studio the Mosaic chosen (as its chip in Look: gold, ↑ palettes, ← Notes); in For You the feed's own Mosaic
   const _mzIn = ()=> style===null && !painterStage.length && (!randomMode || mosaicShuffleLock || shuffleStyle==='mosaic' || shuffleStyle==='notes');
   const _mzEnter = ()=>{
-    if(viewMode==='image' || composeMode || working || anim || recording || demoReelOn || cockpitEdit || !chords.length) return false;
+    if(viewMode==='image' || working || anim || recording || demoReelOn || cockpitEdit || !chords.length || (composeMode && stChEditRef.current==='sel')) return false;   /* Compose with its notes shown: that is an edit, not a look */
     if(studioHome ? !(feedAt>=0 && feedLoaded!==null && !lhOnRef.current) : !studioFs) return false;
     if(_mzIn()) return false;   // it is the Mosaic already
     mzBackRef.current = _stLookNow(); mzCardRef.current = studioHome ? ((feedCards[feedAt]||{}).id || null) : null;
