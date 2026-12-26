@@ -152,6 +152,9 @@ Superseded rules are left out. When he decides something new, change the line he
 - **Silent first screen:** no tabs, no menu, one action — a tap starts For You with sound on the painting shown. Left alone it
   goes full screen by itself. The opening is one piece: first its Mosaic, then painter after painter takes it over.
   The very first picture of the app is the wordmark "Paintiano" with "PAINTINGS, PLAYED" under it (English in every language).
+- **The opening wordmark (26 Dec 2026, his idea, his pick "blue and pink"):** the two dots fly in from the sides, meet above the word,
+  bounce off each other, turn gold and land on the two i's; then the word rises (`dots()` in `play.html`; the word waits 1.75 s, before 0.8).
+  Not at Christmas (the snowflake), not with reduced motion; a tap skips it.
 - **After "Tap to hear it" (26 Dec 2026, his word: relatives heard a "background track" and did not connect it with the painting):**
   the tapped piece starts as the Mosaic of its opening bars, a tile per tone as it sounds, in the upper half; the caption "Every note
   has its colour" stands on the dark under it. At 6.6 s the very same cloth goes over into the Mosaic's Smoke form (Dym), at 12.2 s it
