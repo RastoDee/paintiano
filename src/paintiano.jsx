@@ -26823,7 +26823,7 @@ function _fuSample(k, chords, gc, seed, mode, ph){
   // the chord's energy, so the same sample was painted again and again), and the tier's variant cap (the same number is
   // another painting on Free)
   let _pk=''; const _e0=_curE; try{ _setCurE(0.5); for(let q=60;q<72;q++) _pk+=String(gc(q,100))+';'; }catch(_){} _setCurE(_e0);
-  const key=k+'|'+(ph|0)+'|'+(seed|0)+'|'+(chords.length)+'|'+(mode||'')+'|'+(_variantCap==null?'':_variantCap)+'|'+_pk+'|'+(chords[0]&&chords[0].n&&chords[0].n[0]?chords[0].n[0].m:0);
+  const key=k+'|'+(ph|0)+'|'+(seed|0)+'|'+(chords.length)+'|'+(mode||'')+'|'+(_variantCap==null?'':_variantCap)+'|'+_pk+'|'+(chords[0]&&chords[0].n&&chords[0].n[0]?chords[0].n[0].m:0)+(chords._sig ? '|'+chords._sig : '');
   const hit=_fuSampleCache.get(key); if(hit) return hit;
   let out={ground:null, pal:[]};
   try{
@@ -31894,7 +31894,7 @@ function _fs9Guest(ctx, CW, CH, chords, lim, gc, ss, mode, F, noGround){
   _fu6Own(ctx, k, CW, CH, chords, lim, gc, ss, mode, a, !!noGround);
   if(typeof document==='undefined') return;
   let pk=''; const tone=[]; { const e0=_curE; try{ _setCurE(0.5); for(let q=60;q<72;q+=3) pk+=String(gc(q,100))+';'; }catch(_){} _setCurE(e0); }
-  const key=[k,gm,a,lim|0,ss,CW,CH,mode,n,pk].join('|');
+  const key=[k,gm,a,lim|0,ss,CW,CH,mode,n,pk,chords._sig||''].join('|');
   if(!_S9_GST_C || _S9_GST_C.key!==key){
     const q=Math.min(1, 760/Math.max(CW,CH)), tw=Math.max(8,Math.round(CW*q)), th=Math.max(8,Math.round(CH*q));
     const cv=(_S9_GST_C && _S9_GST_C.cv) || document.createElement('canvas'); cv.width=tw; cv.height=th; const g=cv.getContext('2d',{willReadFrequently:true}); g.setTransform(q,0,0,q,0,0);
@@ -32343,7 +32343,7 @@ function _fs9Own(ctx, CW, CH, chords, lim, gc, ss, mode, F, noGround){
   if(a===b || typeof document==='undefined') return;
   const tr=(ctx.getTransform ? ctx.getTransform() : null), sx=Math.min(3,Math.max(1,tr ? Math.hypot(tr.a,tr.b) : 1)), sy=Math.min(3,Math.max(1,tr ? Math.hypot(tr.c,tr.d) : 1));
   let pk=''; { const e0=_curE; try{ _setCurE(0.5); for(let q=60;q<72;q+=3) pk+=String(gc(q,100))+';'; }catch(_){} _setCurE(e0); }
-  const key=[k,a,b,lim|0,ss,CW,CH,sx,mode,n,pk].join('|');
+  const key=[k,a,b,lim|0,ss,CW,CH,sx,mode,n,pk,chords._sig||''].join('|');
   if(!_S9_OWN_C || _S9_OWN_C.key!==key){
     const cv=(_S9_OWN_C && _S9_OWN_C.cv) || document.createElement('canvas'); cv.width=Math.ceil(CW*sx); cv.height=Math.ceil(CH*sy); const g=cv.getContext('2d'); g.setTransform(sx,0,0,sy,0,0);
     _fu6Own(g, k, CW, CH, chords, lim, gc, ss, mode, b, false);
@@ -32691,6 +32691,8 @@ function _fuSynth5(ctx, CW, CH, chords, lim, gc, ss, mode, F0, noGround){
 // cut through an outline cannot be told in vectors: the painters clip their own shapes).
 const _FU6_TIERS=[1,2,3,4], _FU6_BORN=[0.02,0.09,0.16,0.26,0.36,0.46,0.56,0.66,0.76,0.86], _FU6_R0=0.37, _FU6_BARE=0.75, _FU6_BAND=0.35, _FU6_FLAT=[1.6,6], _FU6_WIDE=[6,2.5,1.8,2.8,4];
 const _FU6_PLANS=new Map(), _FU6_KEEP=[];
+// the cut-outs kept for this painting; while a take is being played the last ones of the same take do, until the app finds a breath to repaint them
+function _fu6Kept(key, base){ let K=_FU6_KEEP.find(o=>o.key===key); if(!K && globalThis.__PAINT_TAKE_HOLD){ K=_FU6_KEEP.find(o=>o.base===base); if(K) globalThis.__PAINT_TAKE_STALE=true; } return K; }
 function _fu6Can(w,h){ const c=(typeof document!=='undefined') ? document.createElement('canvas') : new OffscreenCanvas(1,1); c.width=Math.max(1,w|0); c.height=Math.max(1,h|0); return c; }
 // how many pixels a member's sheet may have (a phone's browser holds far less canvas than a desktop's)
 function _fu6Budget(){ try{ const ua=(typeof navigator!=='undefined' && navigator.userAgent)||''; if(/iPad|iPhone|iPod|Android/.test(ua) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1)) return 9e6; }catch(_){} return 24e6; }
@@ -32768,6 +32770,9 @@ function _fu6Own(g, k, CW, CH, chords, lim, gc, seed, mode, ph, bare){
   } finally { _setArtistSeed(sS); _setCurE(sE); _noBg=sN; _RF_SAMPLING=0; g.restore(); _resetCtxState(g); }
 }
 // where a painting is busy (E: edges and colour) and where it is its own bare ground (B), as running sums over a small copy of it
+// a take's sheet is cut where its bare score says, not where today's colours do: the cut-outs stay the same pieces while the tones come in
+function _fu6TakeLook(k, chords, CW, CH, seed, mode, ph){ if(!chords._score || !chords._raw) return null; const q=Math.min(1,360/Math.max(CW,CH)), c=_fu6Can(Math.ceil(CW*q),Math.ceil(CH*q)), g=c.getContext('2d'); g.setTransform(q,0,0,q,0,0);
+  _fu6Own(g, k, CW, CH, chords._score, chords.length, chords._raw, seed, mode, ph, false); const A=_fu6Look(c,CW,CH); c.width=1; c.height=1; return A; }
 function _fu6Look(src, CW, CH){
   const f=120/Math.max(CW,CH), aw=Math.max(16,Math.round(CW*f)), ah=Math.max(16,Math.round(CH*f));
   const c=_fu6Can(aw,ah), g=c.getContext('2d',{willReadFrequently:true}); g.drawImage(src,0,0,aw,ah); const d=g.getImageData(0,0,aw,ah).data;
@@ -32903,10 +32908,11 @@ function _fuCollage7(ctx,CW,CH,chords,lim,gc,ss,mode,F,noGround,seed){
   let plan=_FU6_PLANS.get(key0); if(!plan){ plan=_kol7Plan(chords,CW,CH,ss,k,phs.length); if(_FU6_PLANS.size>12) _FU6_PLANS.clear(); _FU6_PLANS.set(key0,plan); }
   _fu6Own(ctx, k, CW, CH, chords, L, gc, seed, mode, phs[0], !!noGround);
   const q=Math.max(1, Math.min(sc, Math.sqrt(_fu6Budget()/(CW*CH)))), key=key0+'|'+q.toFixed(3);
-  let K=_FU6_KEEP.find(o=>o.key===key);
-  if(!K){ K={key, pat:new Array(plan.P.length).fill(null), got:new Array(phs.length).fill(false)}; _FU6_KEEP.unshift(K); while(_FU6_KEEP.length>2){ const old=_FU6_KEEP.pop(); for(const t of old.pat) if(t){ t.can.width=1; t.can.height=1; } } }
-  for(let m=0;m<phs.length;m++){ if(K.got[m] || !plan.P.some(pp=>pp.m===m)) continue; const src=_fu6Can(Math.ceil(CW*q), Math.ceil(CH*q)), g=src.getContext('2d'); g.setTransform(q,0,0,q,0,0); _fu6Own(g, k, CW, CH, chords, n, gc, seed, mode, phs[m], false);
-    if(!plan.cut[m]) _fu6Cut(plan, m, _fu6Look(src,CW,CH), CW, CH); plan.P.forEach((pp,i)=>{ if(pp.m===m) K.pat[i]=_kol7Patch(src, pp, q); }); src.width=1; src.height=1; K.got[m]=true; }
+  const _hd=chords._held ? chords._held() : null, hc=_hd ? _hd.chords : chords, hg=_hd ? _hd.gc : gc, hk=key+(_hd ? '|'+hc._sig : '');   // a take, Mic or Compose: the cut-outs in the colours it has now (see _micPaint)
+  let K=_fu6Kept(hk,key);
+  if(!K){ K={key:hk, base:key, pat:new Array(plan.P.length).fill(null), got:new Array(phs.length).fill(false)}; _FU6_KEEP.unshift(K); while(_FU6_KEEP.length>2){ const old=_FU6_KEEP.pop(); for(const t of old.pat) if(t){ t.can.width=1; t.can.height=1; } } }
+  for(let m=0;m<phs.length;m++){ if(K.got[m] || !plan.P.some(pp=>pp.m===m)) continue; const src=_fu6Can(Math.ceil(CW*q), Math.ceil(CH*q)), g=src.getContext('2d'); g.setTransform(q,0,0,q,0,0); _fu6Own(g, k, CW, CH, hc, n, hg, seed, mode, phs[m], false);
+    if(!plan.cut[m]) _fu6Cut(plan, m, _fu6TakeLook(k,chords,CW,CH,seed,mode,phs[m])||_fu6Look(src,CW,CH), CW, CH); plan.P.forEach((pp,i)=>{ if(pp.m===m) K.pat[i]=_kol7Patch(src, pp, q); }); src.width=1; src.height=1; K.got[m]=true; }
   for(let i=0;i<plan.P.length;i++){ const p=plan.P[i], t=K.pat[i]; if(!t || !(p.born<L)) continue;
     ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot); ctx.drawImage(t.can, -t.dw/2-t.pad, -t.dh/2-t.pad, t.dw+2*t.pad, t.dh+2*t.pad); ctx.restore(); }
   if(plan.lines && L>=n*0.5){ ctx.save(); ctx.strokeStyle='rgba(24,20,18,.82)'; ctx.lineCap='round'; ctx.lineWidth=Math.max(1.2,Math.min(CW,CH)*0.0045); for(const l of plan.lines){ ctx.beginPath(); ctx.moveTo(l[0],l[1]); ctx.lineTo(l[2],l[3]); ctx.stroke(); } ctx.restore(); }
@@ -33293,7 +33299,7 @@ function _fuCollage6(ctx,CW,CH,chords,lim,gc,ss,mode,F,noGround,seed){
   if(_self){ const W=(_ONE[keys[0]]&&_ONE[keys[0]].ways)||{}, mix=(v)=>Object.values(W).some(w=>w.v===v && w.mix); if(mix(phs[0])){ const j=phs.findIndex(v=>!mix(v)); if(j>0){ phs=phs.slice(); const t=phs[0]; phs[0]=phs[j]; phs[j]=t; } } }
   if(!_self && (F.rv|0)>=9 && (keys.includes('mosaic') || _kol9All())) phs=_kol9Phs(keys,phs); else if(_self && _kol9Self(keys[0])) phs=_kol9SelfPhs(keys,phs);
   const tr=(ctx.getTransform ? ctx.getTransform() : null), sc=ctx.__vector ? 6 : Math.max(1, tr ? Math.max(Math.hypot(tr.a,tr.b), Math.hypot(tr.c,tr.d)) : 1);   // the vector export: the ground in vectors, the cut-outs laid in as sharp sheets
-  let pk=''; { const e0=_curE; try{ _setCurE(0.5); for(let q=60;q<72;q++) pk+=String(gc(q,100))+';'; }catch(_){} _setCurE(e0); }   // the palette's twelve colours: another palette or tone is another painting
+  let pk=''; if(!chords._sig){ /*a take: its colours are in _sig, its plan stays*/ const e0=_curE; try{ _setCurE(0.5); for(let q=60;q<72;q++) pk+=String(gc(q,100))+';'; }catch(_){} _setCurE(e0); }   // the palette's twelve colours: another palette or tone is another painting
   let cs=0; for(let i=0;i<n;i+=Math.max(1,(n/24)|0)){ const c=chords[i], ns=(c && (c.n||c.notes))||[]; cs=(cs*31+(ns.length ? (ns[0].m|0) : 7)+ns.length*131)>>>0; }   // the piece itself (the export paints from its own copy of the chords)
   const key0=['C6',keys.join(','),phs.join(','),seed|0,ss|0,CW,CH,mode,n,cs,(_variantCap==null ? '' : _variantCap),pk].join('|');
   let plan=_FU6_PLANS.get(key0);
@@ -33305,11 +33311,12 @@ function _fuCollage6(ctx,CW,CH,chords,lim,gc,ss,mode,F,noGround,seed){
   if(_FU6_MZ) _FU6_MZ=2; const gnd=()=>_fu6Own(ctx, keys[0], CW, CH, chords, L, gc, seed, mode, phs[0], !!noGround); if((!_self || _kol9Self(keys[0])) && (F.rv|0)>=9) _kol9Gnd(ctx, keys, phs, CW, CH, ss, gnd); else gnd(); if(_FU6_MZ) _FU6_MZ=1;   // as the ground the Mosaic keeps quiet under the cut-outs
   if(globalThis.__KOL==='kv' && !_self && (F.rv|0)>=9 && !plan.gl){ const gw=40, gh=Math.max(8,Math.round(40*CH/CW)), t=_fu6Can(gw,gh), tg=t.getContext('2d',{willReadFrequently:true}); tg.setTransform(gw/CW,0,0,gh/CH,0,0); _fu6Own(tg, keys[0], CW, CH, chords, n, gc, seed, mode, phs[0], false); const d=tg.getImageData(0,0,gw,gh).data; t.width=1; t.height=1;
     plan.gl=(x,y,r)=>{ const x0=Math.max(0,Math.floor((x-r*0.7)/CW*gw)), x1=Math.min(gw-1,Math.ceil((x+r*0.7)/CW*gw)), y0=Math.max(0,Math.floor((y-r*0.7)/CH*gh)), y1=Math.min(gh-1,Math.ceil((y+r*0.7)/CH*gh)); let sm=0, c=0; for(let yy=y0;yy<=y1;yy++) for(let xx=x0;xx<=x1;xx++){ const i=(yy*gw+xx)*4; sm+=(d[i]+d[i+1]+d[i+2])/3; c++; } return c ? sm/c : 128; }; }
-  const sheet=(m,q)=>{ const src=_fu6Can(Math.ceil(CW*q), Math.ceil(CH*q)), g=src.getContext('2d'); g.setTransform(q,0,0,q,0,0); _fu6Own(g, keys[m], CW, CH, chords, n, gc, seed, mode, phs[m], false); if(!plan.cut[m]) _fu6Cut(plan, m, _fu6Look(src,CW,CH), CW, CH); return src; };
+  const _hd=chords._held ? chords._held() : null, hc=_hd ? _hd.chords : chords, hg=_hd ? _hd.gc : gc;   // a take, Mic or Compose: the cut-outs in the colours it has now (see _micPaint)
+  const sheet=(m,q)=>{ const src=_fu6Can(Math.ceil(CW*q), Math.ceil(CH*q)), g=src.getContext('2d'); g.setTransform(q,0,0,q,0,0); _fu6Own(g, keys[m], CW, CH, hc, n, hg, seed, mode, phs[m], false); if(!plan.cut[m]) _fu6Cut(plan, m, _fu6TakeLook(keys[m],chords,CW,CH,seed,mode,phs[m])||_fu6Look(src,CW,CH), CW, CH); return src; };
   // the cut-outs at this canvas's own sharpness
-  const q=Math.max(1, Math.min(sc, Math.sqrt(_fu6Budget()/(CW*CH)))), key=key0+'|'+q.toFixed(3)+'|'+'t'+_softAmt.toFixed(3)+'/'+_mixOn.toFixed(3);
-  let K=_FU6_KEEP.find(o=>o.key===key);
-  if(!K){ K={key, pat:new Array(plan.P.length).fill(null), got:new Array(keys.length).fill(false), boom:null}; _FU6_KEEP.unshift(K);
+  const q=Math.max(1, Math.min(sc, Math.sqrt(_fu6Budget()/(CW*CH)))), key=key0+'|'+q.toFixed(3)+'|'+'t'+_softAmt.toFixed(3)+'/'+_mixOn.toFixed(3), hk=key+(_hd ? '|'+hc._sig : '');
+  let K=_fu6Kept(hk,key);
+  if(!K){ K={key:hk, base:key, pat:new Array(plan.P.length).fill(null), got:new Array(keys.length).fill(false), boom:null}; _FU6_KEEP.unshift(K);
     while(_FU6_KEEP.length>2){ const old=_FU6_KEEP.pop(); for(const t of old.pat) if(t){ t.can.width=1; t.can.height=1; } if(old.boom && old.boom.can){ old.boom.can.width=1; old.boom.can.height=1; } } }
   // a member's sheet: his whole painting, painted once, cut, and let go. A painting takes its time (Klimt's, on a long piece,
   // a second and more), so the sheets are made AHEAD, one member a frame from the first frame on — at the start of the piece,
@@ -33318,12 +33325,12 @@ function _fuCollage6(ctx,CW,CH,chords,lim,gc,ss,mode,F,noGround,seed){
     for(const p of plan.P){ const m=p.m; if(K.got[m]) continue; const due=p.born<L; if(!due && !ahead) continue;
       if(plan.P.some(pp=>pp.linen && pp.m===m) && !plan._gL){ plan._gL=1; try{ const t=_fu6Can(8,8), tg=t.getContext('2d'); tg.setTransform(8/CW,0,0,8/CH,0,0); _fu6Own(tg, keys[0], CW, CH, chords, n, gc, seed, mode, phs[0], false); const d=tg.getImageData(0,0,8,8).data; let Lu=0; for(let i=0;i<d.length;i+=4) Lu+=0.3*d[i]+0.59*d[i+1]+0.11*d[i+2]; if(Lu/64>110) plan.P.forEach(pp=>{ pp.linen=0; }); }catch(_){} }   // (his word 18:38) the raw-canvas margin only on a dark ground, the dark groupings; on a light ground the sheet reads without it
       const qs=plan.P.some(pp=>(pp.near || pp.fine) && pp.m===m) ? Math.max(q,Math.min(q*2.2,Math.sqrt(_fu6Budget()/(CW*CH)))) : q, src=sheet(m,qs); plan.P.forEach((pp,i)=>{ if(pp.m===m && !pp.skip) K.pat[i]=pp.soft ? _kol6SoftPatch(src, pp, q) : _fu6Patch(src, pp, q, qs); }); src.width=1; src.height=1; K.got[m]=true; if(!due) ahead=false; } }
-  if(plan.k9 && !_self) _kolVel(plan, K, CW, CH, q, (g)=>_kol9Gnd(g, keys, phs, CW, CH, ss, ()=>_fu6Own(g, keys[0], CW, CH, chords, n, gc, seed, mode, phs[0], false)));
+  if(plan.k9 && !_self) _kolVel(plan, K, CW, CH, q, (g)=>_kol9Gnd(g, keys, phs, CW, CH, ss, ()=>_fu6Own(g, keys[0], CW, CH, hc, n, hg, seed, mode, phs[0], false)));
   for(let i=0;i<plan.P.length;i++){ const p=plan.P[i], t=K.pat[i]; if(!t || p.skip || !(p.born<L)) continue;
     ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot); ctx.drawImage(t.can, -t.dw/2-t.pad, -t.dh/2-t.pad, t.dw+2*t.pad, t.dh+2*t.pad); ctx.restore(); }
   _kol6Pour(ctx, plan, K, L, Math.min(CW,CH));
   if(globalThis.__KOL==='op' && !_self && (F.rv|0)>=9){ _kol6Over(ctx, plan, K, L, CW, CH, q, ss, (g)=>_fu6Own(g, keys[0], CW, CH, chords, L, gc, seed, mode, phs[0], true)); }   /*KOL6OP workshop*/
-  if(plan.boom){ const b=plan.boom; if(!K.boom){ try{ K.boom=_fu6Boom(b, chords, gc, mode, F, ss, CW, CH, q) || {}; }catch(_){ K.boom={}; } }
+  if(plan.boom){ const b=plan.boom; if(!K.boom){ try{ K.boom=_fu6Boom(b, hc, hg, mode, F, ss, CW, CH, q) || {}; }catch(_){ K.boom={}; } }
     if(K.boom.can && b.born<L) ctx.drawImage(K.boom.can, b.x-K.boom.W/2, b.y-K.boom.W/2, K.boom.W, K.boom.W); }
   _setCurE(0.5);
 }
@@ -70395,7 +70402,7 @@ function _takePadM(arr){
 // and there every note is laid in its real colour. Which score note stands for which real one travels in the fraction of the
 // velocity (harmless for the painters, exact in binary); the colour function made here reads it back. A colour asked for a
 // bare tone (a ground, a family) is one of the tones the take is made of, the most played ones first.
-const _MIC_P = 384;
+const _MIC_P = 384, _MIC_HOLD = 48;
 // … AND SO IS A COMPOSITION (26 Dec 2026, his word: Compose "as with a music file" too): every take, except one played from an older Compose ♥ (old:1), which
 // keeps the painting it was saved with.
 const _isScoreTake = (arr)=> !!(arr && arr[0] && arr[0].recorded && !arr[0].old);
@@ -70423,14 +70430,20 @@ function _micScore(c0){
 // what a painter gets for the first `lim` chords of a take: the score with the heard notes tied in, how far it is painted, its colours
 function _micPaint(chords, lim, gc){
   const {T,rank}=_micScore(chords[0]), n=Math.max(0,Math.min(chords.length,lim|0)), L=n ? Math.max(1,_micAt(n)) : 0, own=new Array(L), out=T.slice(); out._score=T;
+  // … and a long take goes on painting (26 Dec 2026, his "?" on 327 and 485 chords with one and the same picture): after the first _MIC_HOLD chords a new one
+  // also takes over its fair share of the places already painted, picked by its number — so every chord of the take holds about the same part of the painting,
+  // the last one as much as the first, and one tone changes a place or two, never the whole.
+  const lay=(j,c,ns,r)=>{ own[j]={c, ns, r}; const t=T[j]; if(out[j]===t) out[j]={...t, n:t.n.map((q,k)=>({...q, v:q.v+(j*4+k+1)/4096}))}; };
   for(let i=0;i<n;i++){ const a=_micAt(i), b=Math.min(L,_micAt(i+1)), ns=(chords[i]&&chords[i].n)||[]; if(!ns.length) continue;
-    for(let j=a;j<b;j++){ own[j]={c:chords[i], ns, r:j-a}; const c=T[j]; out[j]={...c, n:c.n.map((q,k)=>({...q, v:q.v+(j*4+k+1)/4096}))}; } }
+    for(let j=a;j<b;j++) lay(j,chords[i],ns,j-a);
+    if(i>=_MIC_HOLD && b>0){ const fair=b/(i+1)-(b-a); let h=Math.imul(i+1,0x9E3779B1)>>>0; const R=()=>{ h=(h+0x6D2B79F5)>>>0; let t=Math.imul(h^(h>>>15),h|1); t^=t+Math.imul(t^(t>>>7),t|61); return ((t^(t>>>14))>>>0)/4294967296; };
+      const k=Math.floor(Math.max(0,fair)+R()); for(let q=0;q<k;q++) lay(Math.min(b-1,Math.floor(R()*b)),chords[i],ns,q); } }
   // the bare tones a painter's palette is made of: the tones of the take itself, the most played first (26 Dec 2026, his word: a painting only in green and blue
   // for red, pink and violet tones is wrong). A tone moves up only when it is clearly played more than the one it replaces, so the colours settle after the
   // first tones and do not flicker. All the chords are read, not only the painted ones: played again, the painting keeps one palette from its first tone.
   const ord=[], wt=new Array(12).fill(0);
   for(const c of chords) for(const q of ((c&&c.n)||[])){ const pc=((Math.round(q.m)%12)+12)%12; wt[pc]++; if(!ord.includes(pc)) ord.push(pc);
-    for(let i=0,at=ord.indexOf(pc);i<at;i++) if(wt[pc]>1.5*wt[ord[i]]+1.5){ ord[at]=ord[i]; ord[i]=pc; break; } }
+    for(let i=0,at=ord.indexOf(pc);i<at;i++) if(wt[pc]>1.25*wt[ord[i]]+1.5){ ord[at]=ord[i]; ord[i]=pc; break; } }
   const heard=ord.length; if(heard>2) for(let i=heard;i<12;i++) ord.push(ord[i%heard]);   // no colour that was not played …
   else for(const d of [0,7,4,9,2,5,11,3,10,8,1,6]){ const pc=((ord.length ? ord[0] : 0)+d)%12; if(!ord.includes(pc)) ord.push(pc); }   // … but one or two tones borrow their neighbours in the key, or there would be nothing to tell a figure from its ground
   const pcs=rank.map(r=>ord[r]);
@@ -70438,6 +70451,12 @@ function _micPaint(chords, lim, gc){
     if(typeof v==='number'){ const f=(v-Math.floor(v))*4096, k=Math.round(f)-1; if(k>=0 && Math.abs(f-k-1)<1e-6){ const j=k>>2, o=own[j], q=o && T[j].n[k&3];
       if(q){ const x=o.ns[(o.r+(k&3))%o.ns.length], e0=_curE; if(o.c._E!==undefined) _setCurE(o.c._E); try{ return gc(x.m+Math.round(m-q.m), x.v===undefined ? 80 : x.v); } finally { _setCurE(e0); } } } }
     const r=Math.round(m), pc=((r%12)+12)%12, to=pcs[pc]; return gc(r-pc+to, v); };
+  // what a painter may keep between two paintings of a take (02-draw: the cut-outs of a Collage, a second layer) is kept only as long as its colours hold: _sig says
+  // which tones they come from. The cut-outs are whole sheets, in the colours of the whole take (_held), so its replay, its ♥ and its poster show the same ones; while
+  // you play they wait for a breath (see __PAINT_TAKE_HOLD). Where they are cut is read on the bare score (_score, _raw), once.
+  let sg=2166136261>>>0; const mx=(x)=>{ sg=Math.imul(sg^(x|0),16777619)>>>0; }; mx(n); for(const c of chords) for(const q of ((c&&c.n)||[])){ mx(q.m); mx(q.v===undefined ? 80 : q.v); } { const e0=_curE; try{ _setCurE(0.5); for(let q=60;q<72;q++) for(const x of gc(q,100)) mx(x); } finally { _setCurE(e0); } }
+  out._sig=sg.toString(36); out._raw=gc;
+  let hd=null; out._held=()=>hd||(hd=n===chords.length ? {chords:out, gc:g} : _micPaint(chords, chords.length, gc));
   return {chords:out, lim:L, gc:g}; }
 // Song key of a Favorite: a hash over everything in the notes that reaches the paint.
 function _favHash(arr){
@@ -74473,6 +74492,7 @@ function PaintianoApp() {
   // reveal still looks smooth but the main thread stays free for audio. Audio
   // timing itself is untouched (separate setTimeout chain).
   const lastOverlayPaintRef = useRef(0);
+  const [takeTick, setTakeTick] = useState(0), takeHoldRef = useRef({t:0, at:0});   // a take being played: the cut-outs of a Collage take its new colours in a breath between two tones
   // ── OFFSCREEN SUBSTRATE CACHE ──────────────────────────────────────────────
   // For overlay styles (pollock/picasso/kusama/miro/kandinsky/rothko/matisse)
   // the per-cell substrate underneath the canvas-wide overlay is IDENTICAL from
@@ -78420,6 +78440,10 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       lastOverlayPaintRef.current = nowMs;
       // A Mic take: painted on its score, as a piece from a file (see _micScore)
       const _mic = (lim>0 && (_jamKeys || isOverlayStyle) && _isScoreTake(chords)) ? _micPaint(chords, lim, gc) : null;
+      // a tone has just come in: the cut-outs of a Collage keep their colours for now, a whole sheet painted here would hold up the next key; they get them
+      // when nothing has been played for a moment (or after eight seconds without one)
+      { const h=takeHoldRef.current, live=!!(_mic && !playing && !anim && prev.chords && prev.chords!==chords && prev.style===style && chords.length>prev.chords.length && prev.chords.length>0); clearTimeout(h.t); if(!live || nowMs-h.at>8000) h.at=nowMs;
+        try{ globalThis.__PAINT_TAKE_HOLD=live && h.at!==nowMs; }catch(_){} if(live) h.t=setTimeout(()=>{ if(globalThis.__PAINT_TAKE_STALE){ globalThis.__PAINT_TAKE_STALE=false; setTakeTick(t=>t+1); } }, 700); }
       const _pc = _mic ? _mic.chords : _chordsPaint, _pl = _mic ? _mic.lim : lim, _pg = _mic ? _mic.gc : gc;
       if(_jamKeys && lim>0){
         _setArtistSeed(pollockSessionSeed);
@@ -78630,7 +78654,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       }
     }
     paintGenRef.current++; lastPaintRef.current={disp:lim,chords,grid,gc,style,viewMode,pending,info,anim,playing,stamp,mode,holdPaused,pollockSessionSeed,phaseIndex:paintPhase,shuffleArtistIndex,jamSig:_jamSig};
-  },[chords,paintChords,disp,pending,mode,grid,info,gc,paintGc,viewMode,playing,stamp,anim,style,effectiveStyle,holdPaused,pollockSessionSeed,composeMode,paintPhase,shuffleArtistIndex,immersive,feedHiRes,painterStage,fuRoll,fuStyleNow,isDesktop,basicMode,micActive]);
+  },[chords,paintChords,disp,pending,mode,grid,info,gc,paintGc,viewMode,playing,stamp,anim,style,effectiveStyle,holdPaused,pollockSessionSeed,composeMode,paintPhase,shuffleArtistIndex,immersive,feedHiRes,painterStage,fuRoll,fuStyleNow,isDesktop,basicMode,micActive,takeTick]);
 
   // ── FAVORITES (♥) ───────────────────────────────────────────────────────────
   // ♥ at the top left of a FINISHED painting saves its address (favAdd in

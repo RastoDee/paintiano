@@ -1052,7 +1052,7 @@ function _takePadM(arr){
 // and there every note is laid in its real colour. Which score note stands for which real one travels in the fraction of the
 // velocity (harmless for the painters, exact in binary); the colour function made here reads it back. A colour asked for a
 // bare tone (a ground, a family) is one of the tones the take is made of, the most played ones first.
-const _MIC_P = 384;
+const _MIC_P = 384, _MIC_HOLD = 48;
 // … AND SO IS A COMPOSITION (26 Dec 2026, his word: Compose "as with a music file" too): every take, except one played from an older Compose ♥ (old:1), which
 // keeps the painting it was saved with.
 const _isScoreTake = (arr)=> !!(arr && arr[0] && arr[0].recorded && !arr[0].old);
@@ -1080,14 +1080,20 @@ function _micScore(c0){
 // what a painter gets for the first `lim` chords of a take: the score with the heard notes tied in, how far it is painted, its colours
 function _micPaint(chords, lim, gc){
   const {T,rank}=_micScore(chords[0]), n=Math.max(0,Math.min(chords.length,lim|0)), L=n ? Math.max(1,_micAt(n)) : 0, own=new Array(L), out=T.slice(); out._score=T;
+  // … and a long take goes on painting (26 Dec 2026, his "?" on 327 and 485 chords with one and the same picture): after the first _MIC_HOLD chords a new one
+  // also takes over its fair share of the places already painted, picked by its number — so every chord of the take holds about the same part of the painting,
+  // the last one as much as the first, and one tone changes a place or two, never the whole.
+  const lay=(j,c,ns,r)=>{ own[j]={c, ns, r}; const t=T[j]; if(out[j]===t) out[j]={...t, n:t.n.map((q,k)=>({...q, v:q.v+(j*4+k+1)/4096}))}; };
   for(let i=0;i<n;i++){ const a=_micAt(i), b=Math.min(L,_micAt(i+1)), ns=(chords[i]&&chords[i].n)||[]; if(!ns.length) continue;
-    for(let j=a;j<b;j++){ own[j]={c:chords[i], ns, r:j-a}; const c=T[j]; out[j]={...c, n:c.n.map((q,k)=>({...q, v:q.v+(j*4+k+1)/4096}))}; } }
+    for(let j=a;j<b;j++) lay(j,chords[i],ns,j-a);
+    if(i>=_MIC_HOLD && b>0){ const fair=b/(i+1)-(b-a); let h=Math.imul(i+1,0x9E3779B1)>>>0; const R=()=>{ h=(h+0x6D2B79F5)>>>0; let t=Math.imul(h^(h>>>15),h|1); t^=t+Math.imul(t^(t>>>7),t|61); return ((t^(t>>>14))>>>0)/4294967296; };
+      const k=Math.floor(Math.max(0,fair)+R()); for(let q=0;q<k;q++) lay(Math.min(b-1,Math.floor(R()*b)),chords[i],ns,q); } }
   // the bare tones a painter's palette is made of: the tones of the take itself, the most played first (26 Dec 2026, his word: a painting only in green and blue
   // for red, pink and violet tones is wrong). A tone moves up only when it is clearly played more than the one it replaces, so the colours settle after the
   // first tones and do not flicker. All the chords are read, not only the painted ones: played again, the painting keeps one palette from its first tone.
   const ord=[], wt=new Array(12).fill(0);
   for(const c of chords) for(const q of ((c&&c.n)||[])){ const pc=((Math.round(q.m)%12)+12)%12; wt[pc]++; if(!ord.includes(pc)) ord.push(pc);
-    for(let i=0,at=ord.indexOf(pc);i<at;i++) if(wt[pc]>1.5*wt[ord[i]]+1.5){ ord[at]=ord[i]; ord[i]=pc; break; } }
+    for(let i=0,at=ord.indexOf(pc);i<at;i++) if(wt[pc]>1.25*wt[ord[i]]+1.5){ ord[at]=ord[i]; ord[i]=pc; break; } }
   const heard=ord.length; if(heard>2) for(let i=heard;i<12;i++) ord.push(ord[i%heard]);   // no colour that was not played …
   else for(const d of [0,7,4,9,2,5,11,3,10,8,1,6]){ const pc=((ord.length ? ord[0] : 0)+d)%12; if(!ord.includes(pc)) ord.push(pc); }   // … but one or two tones borrow their neighbours in the key, or there would be nothing to tell a figure from its ground
   const pcs=rank.map(r=>ord[r]);
@@ -1095,6 +1101,12 @@ function _micPaint(chords, lim, gc){
     if(typeof v==='number'){ const f=(v-Math.floor(v))*4096, k=Math.round(f)-1; if(k>=0 && Math.abs(f-k-1)<1e-6){ const j=k>>2, o=own[j], q=o && T[j].n[k&3];
       if(q){ const x=o.ns[(o.r+(k&3))%o.ns.length], e0=_curE; if(o.c._E!==undefined) _setCurE(o.c._E); try{ return gc(x.m+Math.round(m-q.m), x.v===undefined ? 80 : x.v); } finally { _setCurE(e0); } } } }
     const r=Math.round(m), pc=((r%12)+12)%12, to=pcs[pc]; return gc(r-pc+to, v); };
+  // what a painter may keep between two paintings of a take (02-draw: the cut-outs of a Collage, a second layer) is kept only as long as its colours hold: _sig says
+  // which tones they come from. The cut-outs are whole sheets, in the colours of the whole take (_held), so its replay, its ♥ and its poster show the same ones; while
+  // you play they wait for a breath (see __PAINT_TAKE_HOLD). Where they are cut is read on the bare score (_score, _raw), once.
+  let sg=2166136261>>>0; const mx=(x)=>{ sg=Math.imul(sg^(x|0),16777619)>>>0; }; mx(n); for(const c of chords) for(const q of ((c&&c.n)||[])){ mx(q.m); mx(q.v===undefined ? 80 : q.v); } { const e0=_curE; try{ _setCurE(0.5); for(let q=60;q<72;q++) for(const x of gc(q,100)) mx(x); } finally { _setCurE(e0); } }
+  out._sig=sg.toString(36); out._raw=gc;
+  let hd=null; out._held=()=>hd||(hd=n===chords.length ? {chords:out, gc:g} : _micPaint(chords, chords.length, gc));
   return {chords:out, lim:L, gc:g}; }
 // Song key of a Favorite: a hash over everything in the notes that reaches the paint.
 function _favHash(arr){
@@ -5130,6 +5142,7 @@ function PaintianoApp() {
   // reveal still looks smooth but the main thread stays free for audio. Audio
   // timing itself is untouched (separate setTimeout chain).
   const lastOverlayPaintRef = useRef(0);
+  const [takeTick, setTakeTick] = useState(0), takeHoldRef = useRef({t:0, at:0});   // a take being played: the cut-outs of a Collage take its new colours in a breath between two tones
   // ── OFFSCREEN SUBSTRATE CACHE ──────────────────────────────────────────────
   // For overlay styles (pollock/picasso/kusama/miro/kandinsky/rothko/matisse)
   // the per-cell substrate underneath the canvas-wide overlay is IDENTICAL from
@@ -9077,6 +9090,10 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       lastOverlayPaintRef.current = nowMs;
       // A Mic take: painted on its score, as a piece from a file (see _micScore)
       const _mic = (lim>0 && (_jamKeys || isOverlayStyle) && _isScoreTake(chords)) ? _micPaint(chords, lim, gc) : null;
+      // a tone has just come in: the cut-outs of a Collage keep their colours for now, a whole sheet painted here would hold up the next key; they get them
+      // when nothing has been played for a moment (or after eight seconds without one)
+      { const h=takeHoldRef.current, live=!!(_mic && !playing && !anim && prev.chords && prev.chords!==chords && prev.style===style && chords.length>prev.chords.length && prev.chords.length>0); clearTimeout(h.t); if(!live || nowMs-h.at>8000) h.at=nowMs;
+        try{ globalThis.__PAINT_TAKE_HOLD=live && h.at!==nowMs; }catch(_){} if(live) h.t=setTimeout(()=>{ if(globalThis.__PAINT_TAKE_STALE){ globalThis.__PAINT_TAKE_STALE=false; setTakeTick(t=>t+1); } }, 700); }
       const _pc = _mic ? _mic.chords : _chordsPaint, _pl = _mic ? _mic.lim : lim, _pg = _mic ? _mic.gc : gc;
       if(_jamKeys && lim>0){
         _setArtistSeed(pollockSessionSeed);
@@ -9287,7 +9304,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       }
     }
     paintGenRef.current++; lastPaintRef.current={disp:lim,chords,grid,gc,style,viewMode,pending,info,anim,playing,stamp,mode,holdPaused,pollockSessionSeed,phaseIndex:paintPhase,shuffleArtistIndex,jamSig:_jamSig};
-  },[chords,paintChords,disp,pending,mode,grid,info,gc,paintGc,viewMode,playing,stamp,anim,style,effectiveStyle,holdPaused,pollockSessionSeed,composeMode,paintPhase,shuffleArtistIndex,immersive,feedHiRes,painterStage,fuRoll,fuStyleNow,isDesktop,basicMode,micActive]);
+  },[chords,paintChords,disp,pending,mode,grid,info,gc,paintGc,viewMode,playing,stamp,anim,style,effectiveStyle,holdPaused,pollockSessionSeed,composeMode,paintPhase,shuffleArtistIndex,immersive,feedHiRes,painterStage,fuRoll,fuStyleNow,isDesktop,basicMode,micActive,takeTick]);
 
   // ── FAVORITES (♥) ───────────────────────────────────────────────────────────
   // ♥ at the top left of a FINISHED painting saves its address (favAdd in
