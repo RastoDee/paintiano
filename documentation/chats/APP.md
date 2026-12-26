@@ -95,7 +95,7 @@ every change in Free.
 `_variantBack` (← →, through `varHistRef`; pictures: `_jamVarStep`). `_stLookNow()` / `_stLookApply()` save and restore a
 whole look; `_stHoldOk()` decides which earlier looks ↓ may return to.
 
-**Season.** `pfXmasSeason()` (`03-i18n.jsx`) is true from 1 to 26 December. `play.html` sets `window.__pfXm = {on, c}` in
+**Season.** `pfXmasSeason()` (`03-i18n.jsx`) is true from 1 to 26 December. In 2026 it ends on the 25th: he had it switched off on the 26th itself (same line in `play.html`). `play.html` sets `window.__pfXm = {on, c}` in
 its head script (`c` = which of the six carols, counted in `localStorage.pf_xm_n`). The carols are built-in pieces 11–16
 (`PF_XMAS_PIECES`), the Christmas pictures sample pictures 11–16 (`PF_XMAS_IMGS`); the piece of the day and today's three
 are drawn only from the first eleven (`PF_CORE_PIECES`, `PF_CORE_IMGS`). `_dayOf()` gives the first three one day and the
