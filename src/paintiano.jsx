@@ -72855,7 +72855,7 @@ void main(){ float s=b.z, age=T-d.x, as=R.y; col=c.rgb; uv=a.zw;
 const PF_OPEN_FS=`precision highp float; varying vec3 col; varying vec4 ed; varying vec4 st; varying vec3 nr; varying vec2 uv; varying vec2 sm; uniform sampler2D pic; uniform float px;
 float h(float x){ return fract(sin(x*91.7)*4375.5); } float n1(float x){ float i=floor(x), f=fract(x); f=f*f*(3.-2.*f); return mix(h(i),h(i+1.),f); }
 void main(){ float e1=st.x, e2=st.y; vec2 m=min(ed.xy,1.-ed.xy)*ed.zw; float seam=smoothstep(.25*px,1.1*px,min(m.x,m.y));
-  vec3 t=col*(.90+.14*(1.-ed.y)); t=mix(t,vec3(1.,.97,.88),.20*st.w*st.w); t*=1.+.40*st.w+.22*sm.y; t*=mix(.16,1.,seam);
+  vec3 t=col*(.90+.14*(1.-ed.y)); t=mix(t,vec3(1.,.97,.88),.20*st.w*st.w); t*=1.+.40*st.w+.22*sm.y; t/=max(1.,max(t.r,max(t.g,t.b))); t*=mix(.16,1.,seam);
   vec3 N=normalize(nr); float nz=abs(N.z), L=max(0.,dot(N,normalize(vec3(-.55,-.5,.67)))), sp=pow(max(0.,dot(N,normalize(vec3(-.32,-.3,.9)))),26.);
   float lu=dot(col,vec3(.3,.59,.11)); vec3 b=col+(vec3(.62)-lu)*.42; float fil=.72+.28*n1(sm.x*46.)+.14*(n1(sm.x*150.)-.5); vec3 k=b*(.34+.92*L)*fil+vec3(1.,.95,.86)*sp*.42; k=mix(k,b*1.5,.35*pow(1.-nz,3.)); k*=1.+.24*sm.y+.7*st.w; k*=1.24; k=k/(1.+.42*max(0.,max(k.r,max(k.g,k.b))-.95));
   float al=1.-exp(-.95/(nz+.13)); al*=smoothstep(0.,.07,min(sm.x,1.-sm.x));
@@ -72867,7 +72867,7 @@ function pfOpenGL(cv, W, H, mesh, px){
   const pr=(v,f)=>{ const p=gl.createProgram(); [[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]].forEach(([t,s])=>{ const o=gl.createShader(t); gl.shaderSource(o,s); gl.compileShader(o); if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)) throw new Error('opening: '+gl.getShaderInfoLog(o)); gl.attachShader(p,o); }); gl.linkProgram(p); if(!gl.getProgramParameter(p,gl.LINK_STATUS)) throw new Error('opening: '+gl.getProgramInfoLog(p)); const c={}; return {p, u:(n)=>(n in c ? c[n] : (c[n]=gl.getUniformLocation(p,n)))}; };
   const A=pr(PF_OPEN_VS,PF_OPEN_FS), BG=pr(PF_OPEN_QS,`precision highp float; varying vec2 u; uniform sampler2D was; uniform float fd; uniform vec3 gl; uniform float g; void main(){ vec2 p=u-vec2(.5,.52); float d=length(p*vec2(.8,1.)); vec3 c=vec3(.016,.015,.036)+gl*g*exp(-d*d*5.); c+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.98,78.2)))*43758.5)-.5)/200.; gl_FragColor=vec4(mix(c,texture2D(was,vec2(u.x,1.-u.y)).rgb,fd),1.); }`),
     BL=pr(PF_OPEN_QS,`precision highp float; varying vec2 u; uniform sampler2D t; uniform vec2 d; uniform float th; void main(){ vec3 c=vec3(0.); float w=0.; for(int i=-6;i<=6;i++){ float k=exp(-float(i*i)/14.); vec3 q=texture2D(t,u+d*float(i)).rgb; if(th>0.){ float l=max(q.r,max(q.g,q.b)); q*=smoothstep(th,1.15,l); } c+=q*k; w+=k; } gl_FragColor=vec4(c/w,1.); }`),
-    OUT=pr(PF_OPEN_QS,`precision highp float; varying vec2 u; uniform sampler2D t,b; uniform float k; void main(){ gl_FragColor=vec4(texture2D(t,u).rgb+texture2D(b,u).rgb*k,1.); }`);
+    OUT=pr(PF_OPEN_QS,`precision highp float; varying vec2 u; uniform sampler2D t,b; uniform float k; void main(){ vec3 c=texture2D(t,u).rgb+texture2D(b,u).rgb*k; gl_FragColor=vec4(c/max(1.,max(c.r,max(c.g,c.b))),1.); }`);
   const vb=gl.createBuffer(), ib=gl.createBuffer(), qb=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,vb); gl.bufferData(gl.ARRAY_BUFFER,mesh.V,gl.STATIC_DRAW); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,big ? new Uint32Array(mesh.I) : new Uint16Array(mesh.I),gl.STATIC_DRAW); gl.bindBuffer(gl.ARRAY_BUFFER,qb); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
   const tex=(w,h,src)=>{ const t=gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D,t); [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]].forEach(([k,v])=>gl.texParameteri(gl.TEXTURE_2D,k,v)); if(src) gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src); else gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null); return t; };
   const fb=(w,h)=>{ const t=tex(w,h), f=gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER,f); gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0); return {t,f,w,h}; }, w4=Math.max(8,W>>2), h4=Math.max(8,H>>2), F=fb(W,H), B1=fb(w4,h4), B2=fb(w4,h4); let was=null, pic=null; const none=tex(1,1);
@@ -72880,7 +72880,7 @@ function pfOpenGL(cv, W, H, mesh, px){
       gl.useProgram(BL.p); gl.uniform1i(BL.u('t'),0); if(s.bloom>0){ to(B1); bind(0,F.t); gl.uniform2f(BL.u('d'),1.6/w4,0); gl.uniform1f(BL.u('th'),.62); quad(BL); to(B2); bind(0,B1.t); gl.uniform2f(BL.u('d'),0,1.6/h4); gl.uniform1f(BL.u('th'),0); quad(BL); }
       to(null); gl.useProgram(OUT.p); bind(0,F.t); bind(1,B2.t); gl.uniform1i(OUT.u('t'),0); gl.uniform1i(OUT.u('b'),1); gl.uniform1f(OUT.u('k'),s.bloom); quad(OUT); } }; }
 function PfOpening({was, src, chords, disp, gc, go, full, onPic, onDone}){
-  const cvRef=useRef(null), P=useRef({}); const [st, setSt]=useState(0);   // 0: the tones · 1: the painting stands · 2: it melts into the live one
+  const cvRef=useRef(null), P=useRef({}); const [st, setSt]=useState(0), [rdy, setRdy]=useState(false);   // 0: the tones · 1: the painting stands · 2: it melts into the live one; rdy: the cloth is drawn (till then the tapped picture stands)
   Object.assign(P.current, {disp, gc, full, onPic, onDone, chords});
   useEffect(()=>{ if(!go) return; const cv=cvRef.current; if(!cv) return; let alive=true, raf=0, G=null; const tms=[], done=()=>{ if(alive) P.current.onDone(); };
     const S=Math.min(2, window.devicePixelRatio||1), W=Math.round((cv.clientWidth||360)*S), H=Math.round((cv.clientHeight||640)*S); cv.width=W; cv.height=H; const cl=(v)=>Math.max(0, Math.min(1, v));
@@ -72888,18 +72888,19 @@ function PfOpening({was, src, chords, disp, gc, go, full, onPic, onDone}){
     const load=(u)=>{ const o={c:null, bad:!u}; if(!u) return o; const im=new Image(); im.onload=()=>{ const c=document.createElement('canvas'); c.width=W; c.height=H; const q=c.getContext('2d'), k=Math.max(W/im.naturalWidth, H/im.naturalHeight); q.fillStyle='#0a0814'; q.fillRect(0,0,W,H); q.drawImage(im, (W-im.naturalWidth*k)/2, (H-im.naturalHeight*k)/2, im.naturalWidth*k, im.naturalHeight*k); o.c=c; }; im.onerror=()=>{ o.bad=true; }; im.src=u; return o; };
     const A=load(was), B=load(src), all=P.current.chords, SP=pfOpenSpan(all); if(!SP){ done(); return; }
     let mesh=null; try{ mesh=pfOpenMesh(all, SP, P.current.gc, H/W); G=pfOpenGL(cv, W, H, mesh, S); }catch(e){ try{ console.warn(e); }catch(_){} G=null; } if(!G){ done(); return; }
-    const t0=performance.now(), pu=new Float32Array(12), glow=[0,0,0]; let zs=0, fin=0, D=-1, tD=t0, sy=0, q0=0, wasIn=false, picIn=false, prev=t0, TM=0, err=0;
+    let t0=performance.now(), up=0; const pu=new Float32Array(12), glow=[0,0,0]; let zs=0, fin=0, D=-1, tD=t0, sy=0, q0=0, wasIn=false, picIn=false, prev=t0, TM=0, err=0;
     const frame=()=>{ if(!alive) return; try{ const now=performance.now(), dt=Math.min(60, now-prev); prev=now; const d=Math.max(0, P.current.disp|0); if(d!==D){ if(d>0 && d<=SP.b+400) for(const x of (all[Math.min(all.length-1, d-1)].n||[])) pu[((x.m%12)+12)%12]=1; D=d; tD=now; }
         // the place in the music: from the chord that sounds on, up to the next one — paused, it stands
         const i=Math.max(0, Math.min(SP.b, d)-1), T=d ? Math.min(mesh.S0[i]+(now-tD), mesh.S0[i+1]-.5) : -1, mov=d && (d>SP.b || mesh.S0[i]+(now-tD)<mesh.S0[i+1]+400); if(mov || q0) TM+=dt/1000;
         for(let k=0;k<12;k++) pu[k]*=Math.exp(-dt/380);
-        if(!wasIn && A.c){ G.was(A.c); wasIn=true; } if(!picIn && !fin && B.c){ G.pic(B.c); picIn=true; }
+        if(!wasIn && A.c){ G.was(A.c); wasIn=true; t0=now; } if(!picIn && !fin && B.c){ G.pic(B.c); picIn=true; }
         // the frame opens with the Mosaic: the first tones are great fields, then the rows close up
         const e=cl((T-mesh.tA+900)/1100), want=d ? Math.max(1, .60/mesh.deep[Math.min(SP.a, Math.max(1, d))-1]) : 3, w1=want+(1-want)*e*e*(3-2*e); sy=sy ? sy+(w1-sy)*(1-Math.exp(-dt/170)) : w1;
         if(!q0 && d>=SP.b && (picIn || B.bad)){ if(B.bad && !picIn){ setSt(2); tms.push(setTimeout(done, 6400)); return; } q0=now; P.current.onPic(); }
         if(d){ const c=P.current.gc(all[i].n[0].m, 100); for(let k=0;k<3;k++) glow[k]+=(c[k]/255-glow[k])*(1-Math.exp(-dt/260)); }
         const Q=q0 ? now-q0 : -1, z=q0 ? cl((Q-900)/1000) : 0, sm=cl((T-mesh.tA)/900); const zt=1+.62*Math.pow(1-cl((T-mesh.tA)/(mesh.tB-mesh.tA)),1.2); if(!q0) zs=zs ? zs+(zt-zs)*(1-Math.exp(-dt/260)) : zt; if(!fin && !q0 && d>=SP.b-3 && P.current.full){ const f=P.current.full(); if(f && f.width){ const c=document.createElement('canvas'); c.width=W; c.height=H; const r=Math.max(W/f.width, H/f.height); c.getContext('2d').drawImage(f,(W-f.width*r)/2,(H-f.height*r)/2,f.width*r,f.height*r); G.pic(c); picIn=true; fin=1; } }
         G.draw({zs, T:q0 ? 1e6 : T, Q:Q<0 ? -1e4 : Q, TM, tA:mesh.tA, sy, calm, pu, glow, g:(.05+.17*sm)*(1-z), fade:1-cl((now-t0)/700), bloom:(.5+.2*sm)*(1-(q0 ? cl((Q-150)/650) : 0))});
+        if(!up && (wasIn || A.bad)){ up=1; setRdy(true); }
         if(q0 && !tms.length && Q>2100){ tms.push(setTimeout(()=>{ if(alive) setSt(2); }, 1500)); tms.push(setTimeout(done, 8000)); }
       }catch(e2){ if(++err>3){ done(); return; } }
       raf=requestAnimationFrame(frame); };
@@ -72907,7 +72908,7 @@ function PfOpening({was, src, chords, disp, gc, go, full, onPic, onDone}){
     return ()=>{ alive=false; cancelAnimationFrame(raf); tms.forEach(clearTimeout); if(G) G.end(); };
   // eslint-disable-next-line react-hooks/exhaustive-deps
   },[go]);
-  return (<>{!go && (<img className="pf-sh-poster" src={was} alt="" aria-hidden="true"/>)}<canvas ref={cvRef} className={'pf-sh-poster pf-opening'+(st===2 ? ' go' : '')} style={go ? undefined : {opacity:0}} aria-hidden="true"/></>);
+  return (<>{!(go && rdy) && (<img className="pf-sh-poster" src={was} alt="" decoding="sync" aria-hidden="true"/>)}<canvas ref={cvRef} className={'pf-sh-poster pf-opening'+(st===2 ? ' go' : '')} style={(go && rdy) ? undefined : {opacity:0}} aria-hidden="true"/></>);
 }
 function PfBrushPoster({was, src, go}){
   const cvRef=useRef(null); const [st, setSt]=useState(0);   // 0: the brush is on its way · 1: the ✦ stands · 2: its picture cannot be had
