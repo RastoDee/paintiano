@@ -107,7 +107,7 @@
        (below) and the app read it. -->
   <script>
   (function(){ var X={on:false,c:null};
-    try{ var d=new Date(); X.on=d.getMonth()===11 && d.getDate()<=26; }catch(e){}
+    try{ var d=new Date(); X.on=d.getMonth()===11 && d.getDate()<=(d.getFullYear()===2026 ? 25 : 26);   /* 2026: switched off on the 26th itself */ }catch(e){}
     if(X.on){ var n=-1; try{ n=parseInt(window.localStorage.getItem('pf_xm_n'),10); }catch(e){}
       if(!(n>=0)) n=Math.floor(Math.random()*6);
       X.c=n%6; try{ window.localStorage.setItem('pf_xm_n', String(n+1)); }catch(e){} }   // (nothing can be kept here: a carol of chance each time)
