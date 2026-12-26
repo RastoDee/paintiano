@@ -88623,7 +88623,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   // q: quiet — a finger drags the painting (no slide, no buzz, no name: they come when it lands). True = it changed.
   stNextRef.current = (q)=>_stNext(q);
   const _stPrev = (q)=>{
-    if(!((disp>0||playing||holdPaused) && !anim && !working && !demoReelOn && !recording && !micActive)) return false;
+    if(!((disp>0||playing||holdPaused) && !anim && !working && !demoReelOn && !recording)) return false;
     const H=stLookHistRef.current; if(H.key===_stHistKey() && H.st.length && !_stHoldOk(H.st[H.st.length-1])) H.st=[];
     if(H.key!==_stHistKey() || !H.st.length){ if(!q) _stBuzz(6); return false; }
     nextRollInProgressRef.current = true; setTimeout(()=>{ nextRollInProgressRef.current = false; }, 600);   // the look comes back as it was: the shuffle must not draw again on the artist change
@@ -88649,7 +88649,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     { const H=stLookHistRef.current, k=_stHistKey();
       if(H.key!==k){ H.key=k; H.st=[]; H.fw=[]; }
       if(H.fw && H.fw.length && !_stHoldOk(H.fw[H.fw.length-1])) H.fw=[];
-      if(_back0 && H.fw && H.fw.length && _stUpWorks() && (disp>0||playing||holdPaused||composeMode||_stPosterOn) && !anim && !working && !demoReelOn && !recording && !micActive){
+      if(_back0 && H.fw && H.fw.length && _stUpWorks() && (disp>0||playing||holdPaused||composeMode||_stPosterOn) && !anim && !working && !demoReelOn && !recording){
         nextRollInProgressRef.current = true; setTimeout(()=>{ nextRollInProgressRef.current = false; }, 600);
         _stAnyApply(H.fw.pop()); H.st.push(_back0); if(H.st.length>20) H.st.shift();
         setStFavPend(false); if(!q){ _stBuzz(12); if(viewMode!=='image') _stSlide(); _stFlashNow(); }
@@ -88706,7 +88706,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
           else if(!palGoldRef.current){ rolled = _fuRollPal(true)===true; }
           else { rolled = _soloFormStep(1, false)===true; }   /* a gold composer with a gold palette: ↑ = his other form, the colours kept (his pick 4, 18 Dec 2026; as a gold painter) */   // a gold composer in Solo stays: ↑ = a new palette, as for a chosen painter
         }
-      } else if((disp>0||playing||holdPaused||composeMode||_stPosterOn) && !anim && !working && !demoReelOn && !recording && !micActive){
+      } else if((disp>0||playing||holdPaused||composeMode||_stPosterOn) && !anim && !working && !demoReelOn && !recording){
         stUpPalRef.current = Date.now();
         // ↑ in the Studio = someone else from your set — unless you chose (gold): a chosen painter or Fusion stays, ↑ does nothing (← its variants);
         // with the Ensemble drawing, the gold (pinned) painters stay and ↑ draws new guests
@@ -88909,7 +88909,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   // eslint-disable-next-line react-hooks/exhaustive-deps
   },[composeMode, studioFs]);
   const _stVariant = (back, q)=>{
-    if(!((disp>0||playing||holdPaused||composeMode||_stPosterOn) && !anim && !working && !demoReelOn && !recording && !micActive)) return false;
+    if(!((disp>0||playing||holdPaused||composeMode||_stPosterOn) && !anim && !working && !demoReelOn && !recording)) return false;
     let ok=false; try{ ok = back ? _variantBack() : _variantNext(true); }catch(_){} if(!ok) return false;
     setStFavPend(false); if(!q){ _stBuzz(10); _stFlashNow(); }
     return true;
