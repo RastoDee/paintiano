@@ -1,3 +1,5 @@
-Novinky vo verzii 1.6.3
-• Maliar sám so sebou: Genéza aj Syntéza namaľujú nový obraz jeho rukou.
-• Genéza rastie s hudbou, nota po note.
+Novinky vo verzii 1.6.4
+• Mikrofón: počúva a hneď maľuje, zvuk sa nenahráva.
+• Mikrofón aj Komponovať: jeden obraz, ktorý rastie vo farbách tvojich tónov. Potiahnutím zmeníš maliara, stiahnutím prstov uvidíš Mozaiku.
+• Koláže maliarov majú nové rozloženie.
+• Mozaika má štyri nové podoby.

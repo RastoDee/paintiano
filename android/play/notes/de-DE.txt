@@ -1,3 +1,5 @@
-Neu in 1.6.3
-• Ein Maler mit sich selbst: Genese und Synthese malen ein neues Bild in seiner eigenen Handschrift.
-• Die Genese wächst mit der Musik, Note für Note.
+Neu in 1.6.4
+• Mikrofon: Es hört zu und malt sofort, der Ton wird nicht aufgenommen.
+• Mikrofon und Komponieren: ein Bild, das in den Farben deiner Töne wächst. Wischen wechselt den Maler, zwei Finger zusammen zeigen das Mosaik.
+• Collagen der Maler haben ein neues Layout.
+• Das Mosaik hat vier neue Formen.
