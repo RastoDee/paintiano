@@ -3454,6 +3454,54 @@ function pfBrushOver(g, tmp, im, W, H, u, S){
 // way every painting comes on the first screen — with the brush, .95 s — stands a moment, and only then melts into the live painting (`go`).
 // (6 Dec 2026, his word on the first build — "moc blikavé": the ✦ was simply there at the tap, the old painting showed through it for half a
 // second as it began to melt, then vanished.) was: the painting that was showing; src: the ✦'s picture; no picture to be had: the old way
+// THE OPENING OF THE TAPPED PAINTING (26 Dec 2026, his word: people heard a background track and saw something being painted, and did not connect the two).
+// "Tap to hear it" no longer starts on the finished painting: the piece begins as its MOSAIC — every tone lays its tile, in its colour, the moment it
+// sounds — goes on in one of the Mosaic's other forms (_MZF, 02-draw), and then the brush brings the very painting the first screen showed, which melts
+// into the live one as it always did. A cover over the card only: under it the piece plays and paints exactly as before (its look, the Studio, ↑ and ♥
+// know nothing of it). The Mosaic here is of the opening bars alone, so its tiles are large and fill the frame while they are played (the whole piece's
+// Mosaic is a thin strip after seven seconds). It follows the music (`disp`), not a clock: paused, it waits.
+// PF_OPEN_A / _B: how far into the piece (ms) the Mosaic goes, and its other form.
+const PF_OPEN_A = 7400, PF_OPEN_B = 13200, PF_OPEN_FORM = 2;
+function pfOpenSpan(chords){ const n=chords.length, at=(ms, from)=>{ const t0=+chords[0].startMs||0; let i=from; while(i<n && (+chords[i].startMs||0)-t0<ms) i++; return i; };
+  if(n<24) return null; const a=Math.max(6, at(PF_OPEN_A, 0)), b=Math.max(a+4, at(PF_OPEN_B, a)); return b<n-4 ? {a, b} : null; }
+// the tiles of the first n chords: rows of the portrait frame, each tile as long as its tone, going on in the next row as the Mosaic's do
+function pfOpenTiles(chords, n, W, H){ const d=[]; for(let i=0;i<n;i++){ const c=chords[i], x=chords[i+1]; d.push(Math.max(90, Math.min(1500, x ? (+x.startMs||0)-(+c.startMs||0) : 400))); }
+  const T=d.reduce((a,b)=>a+b,0), R=Math.max(4, Math.min(11, Math.round(Math.sqrt(n*(H/W)/1.5)))), L=T/R, h=H/R, out=[]; let at=0;
+  for(let i=0;i<n;i++){ const seg=[]; let a=at; const e=at+d[i]; while(e-a>1e-6){ const row=Math.min(R-1, Math.floor(a/L+1e-9)), end=row===R-1 ? e : Math.min(e, (row+1)*L); const x0=Math.round((a/L-row)*W), x1=Math.round((end/L-row)*W), y0=Math.round(row*h), y1=Math.round((row+1)*h); if(x1-x0>=1) seg.push({x:x0, y:y0, w:x1-x0, h:y1-y0}); a=end; } out.push(seg); at=e; }
+  return out; }
+function PfOpening({was, src, chords, disp, gc, go, form, onPic, onDone}){
+  const cvRef=useRef(null), P=useRef({}); const [st, setSt]=useState(0);   // 0: the tones · 1: the painting stands · 2: it melts into the live one
+  Object.assign(P.current, {disp, gc, onPic, onDone, chords});
+  useEffect(()=>{ if(!go) return; const cv=cvRef.current; if(!cv) return; let alive=true, raf=0; const tms=[];
+    const S=Math.min(2, window.devicePixelRatio||1), cw=cv.clientWidth||360, ch=cv.clientHeight||640, W=Math.round(cw*S), H=Math.round(ch*S); cv.width=W; cv.height=H;
+    const mk=()=>{ const c=document.createElement('canvas'); c.width=W; c.height=H; return c; }, g=cv.getContext('2d'), cl=(v)=>Math.max(0, Math.min(1, v));
+    let reduce=false; try{ reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(_){}
+    const load=(u)=>{ const o={c:null, bad:!u}; if(!u) return o; const im=new Image(); im.onload=()=>{ const c=mk(), q=c.getContext('2d'), k=Math.max(W/im.naturalWidth, H/im.naturalHeight); q.fillStyle='#0a0814'; q.fillRect(0,0,W,H); q.drawImage(im, (W-im.naturalWidth*k)/2, (H-im.naturalHeight*k)/2, im.naturalWidth*k, im.naturalHeight*k); o.c=c; }; im.onerror=()=>{ o.bad=true; }; im.src=u; return o; };
+    const A=load(was), B=load(src), all=P.current.chords, SP=pfOpenSpan(all); if(!SP){ P.current.onDone(); return; }
+    const tiles=pfOpenTiles(all, SP.a, cw, ch), part=all.slice(0, SP.b), M=mk(), mg=M.getContext('2d'), Q=mk(), qg=Q.getContext('2d'), tmp=mk(); mg.fillStyle='#04040a'; mg.fillRect(0,0,W,H); mg.setTransform(S,0,0,S,0,0);
+    const t0=performance.now(), born=[]; let laid=0, qAt=0, qLim=-1, t1=0, t2=0, last=null, err=0;
+    const tile=(c, i, k)=>{ for(const q of tiles[i]){ if(k<1){ c.save(); c.translate(q.x+q.w/2, q.y+q.h/2); c.scale(k,k); c.translate(-q.x-q.w/2, -q.y-q.h/2); } drawBlock(c, q.x, q.y, all[i].n, P.current.gc, q.w, q.h, null); if(k<1) c.restore(); } };
+    const frame=()=>{ if(!alive) return; try{ const now=performance.now(), d=Math.max(0, P.current.disp|0);
+        while(born.length<Math.min(d, SP.a)) born.push(now);
+        // the tones, each a tile the moment it sounds (a short spring, as on the first screen)
+        while(laid<born.length && (reduce || now-born[laid]>=190)){ tile(mg, laid, 1); laid++; }
+        if(!t2){ g.setTransform(1,0,0,1,0,0); g.globalAlpha=1; g.drawImage(M,0,0);
+          const fade=1-cl((now-t0)/420); if(fade>0 && A.c){ g.globalAlpha=fade; g.drawImage(A.c,0,0); g.globalAlpha=1; }
+          g.setTransform(S,0,0,S,0,0); for(let i=laid;i<born.length;i++){ const u=cl((now-born[i])/190); tile(g, i, .7+.3*(1-Math.pow(1-u,3))); } g.setTransform(1,0,0,1,0,0);
+          if(d>=SP.a){ if(!t1) t1=now; const lim=Math.min(d, SP.b);   // the same tones in the Mosaic's other form
+            if(qLim!==lim && now-qAt>90){ qg.setTransform(S,0,0,S,0,0); drawMosaicForm(qg, cw, ch, part, lim, P.current.gc, form); qLim=lim; qAt=now; }
+            if(qLim>=0){ g.globalAlpha=reduce ? 1 : cl((now-t1)/800); g.drawImage(Q,0,0); g.globalAlpha=1; } }
+          if(d>=SP.b && (B.c || B.bad)){ t2=now; if(B.bad){ setSt(2); tms.push(setTimeout(()=>{ if(alive) P.current.onDone(); }, 6400)); return; } last=mk(); last.getContext('2d').drawImage(cv,0,0); P.current.onPic(); } }
+        else { const u=reduce ? 1 : cl((now-t2)/950); g.drawImage(last,0,0);   // … and the painting itself, with the brush
+          if(u>=1){ g.drawImage(B.c,0,0); setSt(1); tms.push(setTimeout(()=>{ if(alive) setSt(2); }, 1800)); tms.push(setTimeout(()=>{ if(alive) P.current.onDone(); }, 8300)); return; } pfBrushOver(g, tmp, B.c, W, H, u, S); }
+      }catch(e){ if(++err>3){ P.current.onDone(); return; } }
+      raf=requestAnimationFrame(frame); };
+    raf=requestAnimationFrame(frame);
+    return ()=>{ alive=false; cancelAnimationFrame(raf); tms.forEach(clearTimeout); };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  },[go]);
+  return (<>{!go && (<img className="pf-sh-poster" src={was} alt="" aria-hidden="true"/>)}<canvas ref={cvRef} className={'pf-sh-poster pf-opening'+(st===2 ? ' go' : '')} style={go ? undefined : {opacity:0}} aria-hidden="true"/></>);
+}
 function PfBrushPoster({was, src, go}){
   const cvRef=useRef(null); const [st, setSt]=useState(0);   // 0: the brush is on its way · 1: the ✦ stands · 2: its picture cannot be had
   useEffect(()=>{ const cv=cvRef.current; if(!cv) return; let alive=true, raf=0;
@@ -20108,9 +20156,12 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       // showing (pu0, see PfBrushPoster) and the piece plays on its ✦; ↑ then goes through the picked paintings, as it does from the ✦
       if(_xc && !F.sel.sig){ const u='/studio/x'+F.piece+'.webp', im=(lhImgsRef.current||{})[u]; F={piece:F.piece, sel:{sig:true}}; if(!(im && im.bad)){ pu0=pu; pu=u; } }
       if(!F.sel.sig){ firstLookRef.current={s:F.sel.style, p:F.sel.phase|0, pc:F.piece}; try{ localStorage.setItem('pf_first_look', JSON.stringify(firstLookRef.current)); }catch(_){} }
+      // tapped on the reel's Mosaic: the painting the reel shows next is the one the opening leads to
+      let op=true; if(!F.sel.sig && F.sel.style===null){ try{ const j=(lhStepRef.current|0)+1, it=_lhStep(j), box=liveCvRef.current && liveCvRef.current.parentElement, c=(it && it.piece===F.piece && it.style) ? _lhMake(j, box) : null;
+        if(c){ F={piece:F.piece, sel:{...F.sel, style:it.style, phase:it.phase|0}}; pu0=pu; pu=c.toDataURL('image/jpeg',0.86); firstLookRef.current={s:F.sel.style, p:F.sel.phase, pc:F.piece}; try{ localStorage.setItem('pf_first_look', JSON.stringify(firstLookRef.current)); }catch(_){} } else op=false; }catch(_){ op=false; } }
       feedStepsRef.current = _xc ? [] : arc ? (F.sel.style===null ? ['kandinsky','sig'] : ['mosaic','kandinsky','sig']) : ['sig']; surpriseArtistBagRef.current = [];   // tapped on the Mosaic itself: ↑ goes straight on to Kandinsky
-      const c={ id:'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6), piece:F.piece, sel:F.sel, u:null, l:'', dir:'none', first:true, pu, pu0 };
-      setFeedCards([c]); setFeedAt(0); _feedLoad(F.piece, F.sel); _feedHintBump(); return;
+      const c={ id:'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6), piece:F.piece, sel:F.sel, u:null, l:'', dir:'none', first:true, pu, pu0, op };
+      setFeedCards([c]); setFeedAt(0); _feedLoad(F.piece, F.sel); setFeedIntro({k:'m', t:Date.now()}); _feedHintBump(); return;
     }
     const piece=_feedPiece(); if(typeof piece==='string') arc=false;
     if(arc && _xmOf(piece)){ arc=false; try{ localStorage.removeItem('paintiano_feed_arc'); }catch(_){} }   // a carol opens on its ✦ Signature: the arc waits for another piece
@@ -20530,9 +20581,11 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   // … and when its look changes while it stands still (a variant, a palette, a painter on a paused painting): the picture taken of it
   // would cover the new look for good — the swipe went on, the painting on the screen stayed the one before
   const feedLookSigRef = useRef({id:null, sig:''});
-  useEffect(()=>{ if(feedAt<0) return; const c=feedCards[feedAt]; if(!c || !c.pu || feedPosterGo===c.id) return;
+  useEffect(()=>{ if(feedAt<0) return; const c=feedCards[feedAt]; if(!c || !c.pu || (feedPosterGo===c.id && !c.op) || feedPosterCut===c.id) return;
     const sig=[style||'', phaseIndex|0, shufVariant|0, painterStage.join('+'), mode||'', notesMode?1:0, randomMode?1:0, shuffleStyle||'', (()=>{ try{ return JSON.stringify(fuRoll||''); }catch(_){ return ''; } })()].join('|'), R=feedLookSigRef.current;
-    if(R.id!==c.id){ R.id=c.id; R.sig=sig; return; } if(R.sig!==sig){ setFeedPosterCut(c.id); setFeedPosterGo(c.id); }
+    if(R.id!==c.id){ R.id=c.id; R.sig=sig; R.g=0; if(!c.op) return; }
+    if(c.op){ if(feedPosterGo===c.id && !R.g) R.g=Date.now(); if(!R.g || Date.now()-R.g<1200){ R.sig=sig; return; } }   // the tapped painting's opening: its own look is still landing
+    if(R.sig!==sig){ setFeedPosterCut(c.id); setFeedPosterGo(c.id); if(c.op && feedPosterGo===c.id) setFeedIntro(null); }
   // eslint-disable-next-line react-hooks/exhaustive-deps
   },[feedAt, feedCards, feedPosterGo, style, phaseIndex, shufVariant, painterStage, mode, notesMode, randomMode, shuffleStyle, fuRoll]);
   useEffect(()=>{ if(playing && feedNeedTap) setFeedNeedTap(false); if(playing && !feedSoundOk) setFeedSoundOk(true); },[playing]);
@@ -20540,6 +20593,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   // any plain tap wakes a sleeping sound (iOS gives none to a swipe): then a swipe can start the card at once
   useEffect(()=>{ const f=()=>{ if(!_acRunning()){ try{ unlockAudio(); }catch(_){} setTimeout(()=>{ if(_acRunning()) setFeedSoundOk(true); }, 400); } else setFeedSoundOk(true); }; document.addEventListener('click', f, true); return ()=>document.removeEventListener('click', f, true); },[]);
   // the card shows the canvas as it paints
+  const _opOn = studioHome && feedAt>=0 && !!feedCards[feedAt] && !!feedCards[feedAt].op && feedLoaded!==null && feedPosterCut!==feedCards[feedAt].id;   // the tapped painting's opening is on (PfOpening): the first minute's card waits for its end
   const _feedLiveOn = studioHome && feedAt>=0 && !!feedCards[feedAt] && feedLoaded!==null;
   // ── the first screen (28 Nov 2026): one piece of music — first its tones in their colours (the Mosaic, tone by tone), then painter after
   //    painter takes it over with the brush: a few broad strokes and it is his painting of the same piece. After its painters the next piece
@@ -21090,7 +21144,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       )}
       {(()=>{ lvGuardRef.current = { on:studioOn, home:studioHome, fs:studioFs && chords.length>0, strip:stripOpen,
           busy: !!(stChg || favView || btlTab || showGuide || showSetupModal || showMine || stShare || stGuide || showOnboarding || showIntro || paywallReason || recording || demoReelOn || ((pfStepEff===0 || zcReplay) && zcK>0)) }; return null; })()}
-      {studioOn && (pfStepEff===0 || zcReplay) && zcK>0 && (studioHome || (studioFs && chords.length>0)) && !(spQ && !spOff) && !liveHomeOn && !stChg && !favView && !btlTab && !showGuide && !showSetupModal && !showMine && !stShare && !stGuide && !showOnboarding && !showIntro && (()=>{
+      {studioOn && !_opOn && (pfStepEff===0 || zcReplay) && zcK>0 && (studioHome || (studioFs && chords.length>0)) && !(spQ && !spOff) && !liveHomeOn && !stChg && !favView && !btlTab && !showGuide && !showSetupModal && !showMine && !stShare && !stGuide && !showOnboarding && !showIntro && (()=>{
         // ZAČNI — the first minute: one line at a time over the painting that plays (1 swipe up · 2 ♥ · 3 your turn) — from For You on: the first screen has its own words and one gesture, the tap
         const h=_stT('zc'+zcK+'h'), b=_stT('zc'+zcK);
         return (<div className="pf-zc" role="status" style={{position:'fixed',left:'max(22px, env(safe-area-inset-left, 0px))',right:'max(22px, env(safe-area-inset-right, 0px))',bottom:'calc(env(safe-area-inset-bottom, 0px) + 152px)',zIndex:10003,maxWidth:420,margin:'0 auto',borderRadius:22,padding:'18px 18px 12px',background:'rgba(12,10,18,.86)',border:'1px solid rgba(226,196,119,.55)',boxShadow:'0 10px 30px rgba(0,0,0,.45)',textAlign:'center',color:'#e4d8bf',pointerEvents:'none',fontFamily:"'Outfit',system-ui,sans-serif"}}>
@@ -22273,8 +22327,9 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                   {feedUpCue && (<span className="pf-sh-up" aria-hidden="true">{[0,1].map(i=>(<svg key={i} width="26" height="14" viewBox="0 0 26 14"><path d="M3 12L13 3l10 9" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"/></svg>))}</span>)}
                   {_fL && FC.u && (<img src={FC.u} alt="" aria-hidden="true" style={{position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'cover'}}/>)}
                   {_fL ? (<canvas ref={feedCvRef} className="pf-sh-live" aria-label={_fTitle}/>) : (FC.u ? (<img src={FC.u} alt={_fTitle}/>) : null)}
-                  {FC.pu && FC.pu0 && feedPosterCut!==FC.id && (<PfBrushPoster was={FC.pu0} src={FC.pu} go={feedPosterGo===FC.id}/>)}   {/* a carol tapped past its ✦: the ✦'s picture comes with the brush over the painting that was showing */}
-                  {FC.pu && !FC.pu0 && feedPosterCut!==FC.id && (<img className={'pf-sh-poster'+((feedPosterGo===FC.id) ? ' go' : '')} src={FC.pu} alt="" aria-hidden="true"/>)}   {/* the first screen's picture stays until the piece starts, then melts into it */}
+                  {FC.pu && FC.op && _fL && feedPosterCut!==FC.id && (<PfOpening was={FC.pu0 || FC.pu} src={FC.pu} chords={chords} disp={disp} gc={gc} go={feedPosterGo===FC.id} form={_MZ_BASE+PF_OPEN_FORM} onPic={()=>{ feedGhostRef.current.t0=0; setFeedIntro({k:sigActive ? 's' : 'p', t:Date.now()}); }} onDone={()=>setFeedPosterCut(FC.id)}/>)}   {/* the tapped painting's opening: Mosaic, its other form, then the painting */}
+                  {FC.pu && FC.pu0 && !FC.op && feedPosterCut!==FC.id && (<PfBrushPoster was={FC.pu0} src={FC.pu} go={feedPosterGo===FC.id}/>)}   {/* a carol tapped past its ✦: the ✦'s picture comes with the brush over the painting that was showing */}
+                  {FC.pu && !FC.pu0 && !(FC.op && _fL) && feedPosterCut!==FC.id && (<img className={'pf-sh-poster'+((feedPosterGo===FC.id) ? ' go' : '')} src={FC.pu} alt="" aria-hidden="true"/>)}   {/* the first screen's picture stays until the piece starts, then melts into it */}
                   <div className="pf-sh-cap"><div className="pf-sh-cap-t">{_fTitle}</div><div className="pf-sh-cap-l">{_fLine}</div></div>
                   {_fL && feedIntro && _fPlay && (()=>{
                     // a caption: the label, two short lines sized to the card as the opening's words are (the longer line fills the width at most), what follows them

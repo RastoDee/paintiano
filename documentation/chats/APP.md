@@ -152,6 +152,12 @@ Superseded rules are left out. When he decides something new, change the line he
 - **Silent first screen:** no tabs, no menu, one action — a tap starts For You with sound on the painting shown. Left alone it
   goes full screen by itself. The opening is one piece: first its Mosaic, then painter after painter takes it over.
   The very first picture of the app is the wordmark "Paintiano" with "PAINTINGS, PLAYED" under it (English in every language).
+- **After "Tap to hear it" (26 Dec 2026, his word: relatives heard a "background track" and did not connect it with the painting):**
+  the tapped piece starts as today's Mosaic of its opening bars, a tile per tone as it sounds, with the caption "Every note has its
+  colour"; at 7.4 s it turns into the Mosaic's Smoke form (Dym), at 13.2 s the brush brings the very painting the first screen showed,
+  which melts into the live one. Nothing new was to be invented: only what the app already has. `PfOpening` in 05-main.jsx, a cover
+  over the card (`op`); it follows the music, so a pause stops it; ↑ or a changed look ends it. The first minute's card waits for its end.
+  Rejected on the way: brush, ink, silk, big single tiles, a 3D wall of tones, no Fifth in the opening videos.
 - **For You:** the app chooses, nothing can be chosen there and no panel opens. ↑ brings something completely new. A tap on
   the title takes the painting into the Studio. ← → on the title = another random piece / the one before. ↓ from its first
   painting, or a tap on the lit For You tab, goes back to the silent first screen. His own music and pictures are in its draw.
