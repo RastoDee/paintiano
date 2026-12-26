@@ -4065,6 +4065,11 @@ html body .pf-app-root .pf-sx-d.on>i{border-color:transparent!important;box-shad
 /* Music / Picture as round discs in one row (his A, 17 Dec 2026): like Vibe, AI with a pink ring, room left at the bottom for the iPhone's own round buttons, the same height for Music and Picture */
 .pf-chg.pnl .pf-chg-rows.src:has(>.pic){display:flex;flex-direction:row;flex-wrap:nowrap;align-items:flex-start;justify-content:center;gap:22px;padding:18px 0 64px;min-height:186px;box-sizing:border-box}
 .pf-chg.pnl .pf-chg-rows.src:has(>.pic:nth-child(5)){gap:10px}
+/* save to My Music / My Images: a line of its own under the circles (26 Dec 2026, his screenshot: squeezed in beside Mic it read "Sa t…") */
+.pf-chg.pnl .pf-chg-rows.src:has(>.pic):has(>.pf-chg-row:not(.pic)){flex-wrap:wrap;padding-bottom:22px}
+@media (max-width:350px){.pf-chg.pnl .pf-chg-rows.src:has(>.pic):has(>.pf-chg-row:not(.pic)){column-gap:10px}}
+.pf-chg.pnl .pf-chg-rows.src:has(>.pic)>.pf-chg-row:not(.pic){flex:1 0 100%;justify-content:center}
+.pf-chg.pnl .pf-chg-rows.src:has(>.pic)>.pf-chg-row:not(.pic) .pf-chg-tx{flex:0 1 auto}
 .pf-chg.pnl .pf-chg-rows.src>.pf-chg-row.pic{flex:0 0 62px;width:62px;min-width:0;height:62px;min-height:0;margin:0 0 26px;padding:0;border:0;border-radius:50%;overflow:visible;background-size:cover;background-position:center;box-shadow:0 0 0 3px #0e0b16,0 0 0 5px rgba(255,255,255,.18)}
 .pf-chg.pnl .pf-chg-rows.src>.pf-chg-row.pic.on{box-shadow:0 0 0 3px #0e0b16,0 0 0 5.5px #e2bd5e}
 .pf-chg.pnl .pf-chg-rows.src>.pf-chg-row.pic.ai{box-shadow:0 0 0 3px #0e0b16,0 0 0 5.5px #ff6fc8}
