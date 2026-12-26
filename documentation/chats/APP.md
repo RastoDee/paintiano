@@ -153,17 +153,21 @@ Superseded rules are left out. When he decides something new, change the line he
   goes full screen by itself. The opening is one piece: first its Mosaic, then painter after painter takes it over.
   The very first picture of the app is the wordmark "Paintiano" with "PAINTINGS, PLAYED" under it (English in every language).
 - **After "Tap to hear it" (26 Dec 2026, his word: relatives heard a "background track" and did not connect it with the painting):**
-  the tapped piece starts as today's Mosaic of its opening bars, a tile per tone as it sounds, with the caption "Every note has its
-  colour"; at 6.4 s the very same tiles fold into the Mosaic's Smoke form (Dym), at 11.8 s that cloth unrolls into the painting the
-  first screen showed, which goes over into the live one without a seam and stays faintly under its strokes. Nothing new was to be
-  invented: only what the app already has, made perfect (his word on the first build: "takto nejako, ale do dokonalosti").
-  `PfOpening` in 05-main.jsx (WebGL, one sheet of cloth, no libraries; no WebGL = straight to the painting), a cover over the card
-  (`op`); it follows the music, so a pause stops it; ↑ or a changed look ends it. The first minute's card waits for its end.
-  Rejected on the way: brush, ink, silk, big single tiles, a 3D wall of tones, no Fifth in the opening videos.
-- **The painting on the first screen and the one the tap starts must be ONE painting** (26 Dec 2026, a bug found on the way): the reel
-  read the chords in the file's order of tones, the player from the top tone down, and the painter's lot is drawn from the first tone:
-  Kusama and others came out different. And Klimt's picture `first.webp` is his "listen", swipe 6 of his plan for the Fifth
-  (`PF_FIRST.phase`): change his ways in 02-draw and look here.
+  the tapped piece starts as the Mosaic of its opening bars, a tile per tone as it sounds, in the upper half; the caption "Every note
+  has its colour" stands on the dark under it. At 6.6 s the very same cloth goes over into the Mosaic's Smoke form (Dym), at 12.2 s it
+  unfurls in one piece into the painting the first screen showed, which goes over into the live one without a seam and stays under its
+  strokes. Nothing new was to be invented: only what the app already has, made perfect. To the second build he said no for main, then
+  "smer ok, krajšie, viac profi, atraktívnejšie": the third is silk and light (`pfOpenCloth`, `pfOpenGL`, `PfOpening` in 05-main.jsx;
+  WebGL, no libraries; no WebGL = straight to the painting; a slow phone gets two veils of smoke instead of four). A cover over the
+  card (`op`); it follows the music, so a pause stops it; ↑ or a changed look ends it. The first minute's card waits for its end.
+  Rejected on the way: brush, ink, big single tiles, a 3D wall of tones, hard strips, the Fifth.
+- **The first screen shows paintings full of colour, never two or three colours** (26 Dec 2026, his word). How many colours come out
+  is the music's doing as much as the painter's, so each built-in piece has its own list (`PF_REEL_OF`; yours: `PF_REEL`), picked by
+  counting the hues in every painter × variant. A new built-in piece needs its list. The Promenade opens instead of the Fifth ("Osudovú
+  už nie"): it begins with single tones. Its picture is `public/studio/first-promenade.webp`, painted by the app (`PF_FIRST`).
+- **The painting on the first screen and the one the tap starts must be ONE painting** (26 Dec 2026): the reel paints in the player's
+  own frame (`_lhPrep`), with the tones from the top down (`_liveChords`) and the player's own seed (`_noteSeed`). When Vasarely's
+  cubes or the frame change, make the first picture anew.
 - **For You:** the app chooses, nothing can be chosen there and no panel opens. ↑ brings something completely new. A tap on
   the title takes the painting into the Studio. ← → on the title = another random piece / the one before. ↓ from its first
   painting, or a tap on the lit For You tab, goes back to the silent first screen. His own music and pictures are in its draw.
