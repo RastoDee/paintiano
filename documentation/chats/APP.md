@@ -168,6 +168,9 @@ Superseded rules are left out. When he decides something new, change the line he
 - **The painting on the first screen and the one the tap starts must be ONE painting** (26 Dec 2026): the reel paints in the player's
   own frame (`_lhPrep`), with the tones from the top down (`_liveChords`) and the player's own seed (`_noteSeed`). When Vasarely's
   cubes or the frame change, make the first picture anew.
+- **The paint comes with its own tone** (26 Dec 2026, a bug found on the way): the player's step set the painted count after the index
+  had moved on, so the picture and the lit names were one chord ahead of the sound everywhere. Now the chord's own number, at the
+  sound's moment (`_atMoment` in `startPlay`).
 - **For You:** the app chooses, nothing can be chosen there and no panel opens. ↑ brings something completely new. A tap on
   the title takes the painting into the Studio. ← → on the title = another random piece / the one before. ↓ from its first
   painting, or a tap on the lit For You tab, goes back to the silent first screen. His own music and pictures are in its draw.
