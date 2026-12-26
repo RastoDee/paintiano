@@ -70394,7 +70394,7 @@ function _takePadM(arr){
 // the first ones a wide stretch, later ones ever smaller, so the picture never has to be laid out anew however long you sing)
 // and there every note is laid in its real colour. Which score note stands for which real one travels in the fraction of the
 // velocity (harmless for the painters, exact in binary); the colour function made here reads it back. A colour asked for a
-// bare tone (a ground, a family) is a tone of the take's first chord, then one near it in its key.
+// bare tone (a ground, a family) is one of the tones the take is made of, the most played ones first.
 const _MIC_P = 384;
 // … AND SO IS A COMPOSITION (26 Dec 2026, his word: Compose "as with a music file" too): every take, except one played from an older Compose ♥ (old:1), which
 // keeps the painting it was saved with.
@@ -70425,10 +70425,14 @@ function _micPaint(chords, lim, gc){
   const {T,rank}=_micScore(chords[0]), n=Math.max(0,Math.min(chords.length,lim|0)), L=n ? Math.max(1,_micAt(n)) : 0, own=new Array(L), out=T.slice(); out._score=T;
   for(let i=0;i<n;i++){ const a=_micAt(i), b=Math.min(L,_micAt(i+1)), ns=(chords[i]&&chords[i].n)||[]; if(!ns.length) continue;
     for(let j=a;j<b;j++){ own[j]={c:chords[i], ns, r:j-a}; const c=T[j]; out[j]={...c, n:c.n.map((q,k)=>({...q, v:q.v+(j*4+k+1)/4096}))}; } }
-  // the bare tones: the first chord's own, then the tones nearest to them in its key — settled at the first note, so a ground never changes under the painting
-  const ord=[], pc0=((Math.round((((chords[0]&&chords[0].n)||[])[0]||{m:60}).m)%12)+12)%12;
-  for(const q of ((chords[0]&&chords[0].n)||[])){ const pc=((Math.round(q.m)%12)+12)%12; if(!ord.includes(pc)) ord.push(pc); }
-  for(const d of [7,4,9,2,5,11,3,10,8,1,6,0]){ const pc=(pc0+d)%12; if(!ord.includes(pc)) ord.push(pc); }
+  // the bare tones a painter's palette is made of: the tones of the take itself, the most played first (26 Dec 2026, his word: a painting only in green and blue
+  // for red, pink and violet tones is wrong). A tone moves up only when it is clearly played more than the one it replaces, so the colours settle after the
+  // first tones and do not flicker. All the chords are read, not only the painted ones: played again, the painting keeps one palette from its first tone.
+  const ord=[], wt=new Array(12).fill(0);
+  for(const c of chords) for(const q of ((c&&c.n)||[])){ const pc=((Math.round(q.m)%12)+12)%12; wt[pc]++; if(!ord.includes(pc)) ord.push(pc);
+    for(let i=0,at=ord.indexOf(pc);i<at;i++) if(wt[pc]>1.5*wt[ord[i]]+1.5){ ord[at]=ord[i]; ord[i]=pc; break; } }
+  const heard=ord.length; if(heard>2) for(let i=heard;i<12;i++) ord.push(ord[i%heard]);   // no colour that was not played …
+  else for(const d of [0,7,4,9,2,5,11,3,10,8,1,6]){ const pc=((ord.length ? ord[0] : 0)+d)%12; if(!ord.includes(pc)) ord.push(pc); }   // … but one or two tones borrow their neighbours in the key, or there would be nothing to tell a figure from its ground
   const pcs=rank.map(r=>ord[r]);
   const g=(m,v)=>{
     if(typeof v==='number'){ const f=(v-Math.floor(v))*4096, k=Math.round(f)-1; if(k>=0 && Math.abs(f-k-1)<1e-6){ const j=k>>2, o=own[j], q=o && T[j].n[k&3];
