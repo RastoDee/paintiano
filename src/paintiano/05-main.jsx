@@ -3406,6 +3406,8 @@ const PF_REEL_OF = {
   9:[['delaunay',2],['gold',0],['spiral',2],['kandinsky',1],['thomas',3],['klee',2],['arcs',2],['matisse',2]],
   10:[['delaunay',3],['pollock',0],['miro',3],['gold',3],['matisse',0],['spiral',0],['arcs',0],['monet',2]] };
 // the same for a piece of yours: the painters who keep many colours in every music
+// what Free paints full of colour in every piece, out of its painters and its three variants (measured the same way): for the first ↑ after the opening
+const PF_REEL_FREE = (piece)=>[['pollock',1],['bulge',0],['spiral',[3,8,10].includes(piece) ? 2 : 0]];
 // the seed of a piece's form (FNV over its notes, the key taken out): the player's painting and the first screen's are laid out by the same one
 function _noteSeed(chords, kd, to){ let h=2166136261>>>0; for(let i=0;i<to;i++){ const ch=chords[i], notes=ch.n || ch.notes || (Array.isArray(ch) ? ch : null); if(!notes) continue; h=Math.imul(h^(i+1),16777619); for(const x of notes){ h=Math.imul(h^(((x.m!==undefined ? x.m : x)-kd)&0xff),16777619); h=Math.imul(h^((x.v!==undefined ? x.v : 100)&0xff),16777619); } } return h>>>0; }
 const PF_REEL = [['delaunay',0],['bulge',3],['wave',2],['arcs',2],['gold',1],['pop',2],['spiral',3],['klee',2],['thomas',3],['mitchell',1],['matisse',3],['bloom',0]];
@@ -19970,7 +19972,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   const feedLookRef = useRef(null);   // your painter · palette before the feed, back when you return to the home card
   const feedStartRef = useRef(null);
   const feedTokRef = useRef(0);       // bumped when a feed piece is loaded or stopped — a late retry only starts the piece it was for  // {t, title}: start the piece once it is in
-  const feedStepsRef = useRef([]);    // the fixed opening: 'mosaic', 'kandinsky', 'sig' — then the shuffle
+  const feedStepsRef = useRef([]);    // the fixed opening: 'color', 'sig' — then the shuffle
   const feedCvRef = useRef(null);
   const feedCardRef = useRef(null);      // the card on top: it follows the finger
   const feedOutRef = useRef(null);       // the other card while a finger drags: a copy of the painting you leave, or the picture of the one you go to
@@ -20049,14 +20051,14 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   const feedGhostRef = useRef({k:null, cv:null, tm:null});
   const _feedGhostKey = ()=>{ try{ if(!chords.length || viewMode==='image' || composeMode || micActive || notesMode) return null; return [chords.length, (chords[0]&&chords[0].t)|0, (chords[chords.length-1]&&chords[chords.length-1].t)|0, effectiveStyle||'', (painterStage||[]).join(','), paintPhase|0, mode, tone, mode==='custom' ? JSON.stringify(activePalette||null) : '', sigActive?1:0, keyShift|0, pollockSessionSeed>>>0].join('|'); }catch(_){ return null; } };
   const _feedGhost = ()=>{ const G=feedGhostRef.current, k=_feedGhostKey(); if(!k) return null; if(G.k===k) return G.cv;
-    if(!G.tm){ G.tm=setTimeout(()=>{ G.tm=null; try{ const kk=_feedGhostKey(); if(!kk || kk===G.k) return; G.cv=_fullPaintCanvas(feedCards[feedAt] && feedCards[feedAt].op ? Math.min(2, window.devicePixelRatio||1) : 1); G.k=kk; }catch(_){ G.cv=null; } }, 0); } return null; };
+    if(!G.tm){ G.tm=setTimeout(()=>{ G.tm=null; try{ const kk=_feedGhostKey(); if(!kk || kk===G.k) return; G.cv=_fullPaintCanvas(feedCards[feedAt] && (feedCards[feedAt].op || feedCards[feedAt].full) ? Math.min(2, window.devicePixelRatio||1) : 1); G.k=kk; }catch(_){ G.cv=null; } }, 0); } return null; };
   const _FEED_GHOST_A = 0.12, _FEED_GHOST_MS = 15000;   // only for the opening: it fades out over the first seconds, by when the strokes have reached the screen
   const _feedDraw = ()=>{ try{ const c=feedCvRef.current, s=canvasRef.current; if(!c || !s || !s.width || !s.height) return; const w=c.clientWidth, h=c.clientHeight; if(!w || !h) return; const d=Math.min(2, window.devicePixelRatio||1); const W=Math.round(w*d), Hh=Math.round(h*d); if(c.width!==W) c.width=W; if(c.height!==Hh) c.height=Hh; const x=c.getContext('2d'); x.fillStyle='#04040a'; x.fillRect(0,0,W,Hh);
     // a picture: the picture itself, the scan's light over it (screen) — as on the stage
     if(viewMode==='image' && originalImgUrl){ const F=feedImgElRef.current; if(F.u!==imgShowUrl){ const im=new Image(); im.src=imgShowUrl; F.u=imgShowUrl; F.el=im; } const im=F.el; if(im && im.complete && im.naturalWidth){ if(!F.cv || F.cw!==W || F.ch!==Hh || F.cu!==F.u){ const o=document.createElement('canvas'); o.width=W; o.height=Hh; const ri=Math.max(W/im.naturalWidth, Hh/im.naturalHeight), iw=im.naturalWidth*ri, ih=im.naturalHeight*ri; o.getContext('2d').drawImage(im,(W-iw)/2,(Hh-ih)/2,iw,ih); F.cv=o; F.cw=W; F.ch=Hh; F.cu=F.u; } x.drawImage(F.cv,0,0);
         if(playing || anim || holdPaused){ const r=Math.max(W/s.width, Hh/s.height), dw=s.width*r, dh=s.height*r; x.globalCompositeOperation='screen'; x.globalAlpha=.7; x.drawImage(s,(W-dw)/2,(Hh-dh)/2,dw,dh); x.globalCompositeOperation='source-over'; x.globalAlpha=1; } return; } }
     const r=Math.max(W/s.width, Hh/s.height), dw=s.width*r, dh=s.height*r; x.drawImage(s,(W-dw)/2,(Hh-dh)/2,dw,dh);
-    if((playing || anim || holdPaused) && (disp|0)<chords.length){ const G=feedGhostRef.current, now=performance.now(); if((disp|0)<=1 || !G.t0) G.t0=now; const op=feedCards[feedAt] && feedCards[feedAt].op, a=(op ? .5 : _FEED_GHOST_A)*Math.max(0, 1-(now-G.t0)/(op ? 60000 : _FEED_GHOST_MS));   /* after the opening the painting stays under the strokes: the tones light it up again */ if(a>0.004){ const g=_feedGhost(); if(g && g.width && g.height){ const rg=Math.max(W/g.width, Hh/g.height), gw=g.width*rg, gh=g.height*rg; x.globalAlpha=a; x.drawImage(g,(W-gw)/2,(Hh-gh)/2,gw,gh); x.globalAlpha=1; } } } }catch(_){} };   // the underpainting over the live strokes: the same picture, so painted places stay as they are
+    if((playing || anim || holdPaused) && (disp|0)<chords.length){ const G=feedGhostRef.current, now=performance.now(); if((disp|0)<=1 || !G.t0) G.t0=now; const op=feedCards[feedAt] && (feedCards[feedAt].op || feedCards[feedAt].full), a=(op ? .5 : _FEED_GHOST_A)*Math.max(0, 1-(now-G.t0)/(op ? 60000 : _FEED_GHOST_MS));   /* after the opening the painting stays under the strokes: the tones light it up again */ if(a>0.004){ const g=_feedGhost(); if(g && g.width && g.height){ const rg=Math.max(W/g.width, Hh/g.height), gw=g.width*rg, gh=g.height*rg; x.globalAlpha=a; x.drawImage(g,(W-gw)/2,(Hh-gh)/2,gw,gh); x.globalAlpha=1; } } } }catch(_){} };   // the underpainting over the live strokes: the same picture, so painted places stay as they are
   // the look on screen, to keep with a card
   feedDrawRef.current = _feedDraw;
   const _feedSelNow = ()=> viewMode==='image' ? ({ img:true, comp:imgComposer, cstage:composerStage.slice(), isig:!!imgSigActive }) : ({ style, phase:phaseIndex|0, mode, ...(xmPalRef.current ? {xm:true} : {}), notes:notesMode, stage:painterStage.slice(), sig:!!sigActive, look:_stLookNow() });   // look: the whole look (a drawn painter, its variant, a fusion's members and variants) — back and forth it comes back the same
@@ -20151,11 +20153,11 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     if(jamFixedRef.current){ jamFixedRef.current=false; setJamFixed(false); } if(stTakenRef.current){ stTakenRef.current=false; setStTaken(false); }
     { const FCx=feedCards[feedAt], xs=(FCx && !FCx.kind) ? _xmNextSel(FCx.piece) : null;   // a carol: its own round (see _xmNextSel)
       if(xs){ feedStepsRef.current=[]; _liteNextKRef.current=null; _liteNextIsMosaicRef.current=false; _liteNextIsSigRef.current=false; _feedApply(xs); return; } }
-    const k = setupArtists.includes('kandinsky') && !styleIsLocked('kandinsky') ? 'kandinsky' : (setupArtists.find(x=>x!=='mosaicFamily' && !styleIsLocked(x)) || 'kandinsky');
     while(feedStepsRef.current.length){
       const st = feedStepsRef.current.shift();
-      if(st==='mosaic'){ _feedApply({style:null, phase:0, mode, notes:false, stage:[], sig:false}); setFeedIntro({k:'m', t:Date.now()}); return; }
-      if(st==='kandinsky'){ if(style===k && !painterStage.length && !sigActive) continue; _feedApply({style:k, phase:1, mode, notes:false, stage:[], sig:false}); setFeedIntro({k:'p', t:Date.now()}); return; }   // phase 1: the painter's own first painting (0 is his "What he heard")
+      // another painting full of colour of the same piece (its list, see PF_REEL_OF): not the painter on screen, on Free only what is open there
+      if(st==='color'){ const P=feedCards[feedAt] && feedCards[feedAt].piece, L=(proStatus==='free' ? PF_REEL_FREE(P) : (PF_REEL_OF[P] || PF_REEL)).filter(x=>x[0]!==style && setupArtists.includes(x[0]) && !styleIsLocked(x[0]));
+        if(!L.length) continue; const x=L[Math.floor(Math.random()*L.length)]; _feedApply({style:x[0], phase:x[1], mode, notes:false, stage:[], sig:false}); return; }
       if(st==='sig'){ const sg=songSigRef.current; if(sg && sg.keys && sg.keys.length && applySigRef.current){ _feedApply({sig:true}); setFeedIntro({k:'s', t:Date.now()}); return; } continue; }
     }
     _liteNextKRef.current=null; _liteNextIsMosaicRef.current=false; _liteNextIsSigRef.current=false;
@@ -20203,7 +20205,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     if(c && c.piece==='own' && feedLoaded!==null) _feedExit(); else { _feedStop(); _feedRest(); setFeedAt(-1); setFeedCards([]); feedStepsRef.current=[]; }
     setHomeSide(null); setLhBack(true); _stBuzz(8); return kq; };
   const _feedStart = (want, first)=>{
-    // like Lite: the very first time, the arc with its lines — the bare Mosaic, Kandinsky, ✦ Signature; every later time the piece opens on its ✦ Signature, then the shuffle
+    // like Lite: the very first time, the arc with its lines — the bare Mosaic, a painting full of colour, ✦ Signature; every later time the piece opens on its ✦ Signature, then the shuffle
     let arc=true; try{ arc=localStorage.getItem('paintiano_feed_arc')!=='1'; localStorage.setItem('paintiano_feed_arc','1'); }catch(_){}
     const kind=(typeof want==='string' && want) || _feedKind();
     if(kind==='img'){   // a picture: it opens on its ✦ Signature (or its scan), then Lite's composer shuffle
@@ -20211,7 +20213,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       const c={ id:'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6), kind:'img', piece, sel:null, u:null, l:'' };
       setFeedCards([c]); setFeedAt(0); _feedLoad(piece, {img:true}, 'img'); _feedFlashNow(); _feedHintBump(); return;
     }
-    if(first===true){   // the first screen tapped: the painting it shows starts where it is — no intro, no slide; up brings the Mosaic, Kandinsky, ✦ (or ✦ at once after the first time). A carol: always its ✦, see below
+    if(first===true){   // the first screen tapped: the painting it shows starts where it is — no intro, no slide; up brings another painting full of colour, then ✦. A carol: always its ✦, see below
       const LH=liveHomeRef.current; let F=LH ? {piece:LH.piece, sel:LH.sel} : _FEED_FIRST, pu=(LH && LH.snap()) || PF_FIRST.u, pu0=null;   // the painting the first screen shows right now, as it is there
       const _xc=!!_xmOf(F.piece);   // a carol (Christmas): ↑ is its own round — the arc waits for another piece
       if(_xc && arc){ arc=false; try{ localStorage.removeItem('paintiano_feed_arc'); }catch(_){} }
@@ -20225,7 +20227,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       // tapped on the reel's Mosaic: the painting the reel shows next is the one the opening leads to
       let op=true; if(!F.sel.sig && F.sel.style===null){ try{ const j=(lhStepRef.current|0)+1, it=_lhStep(j), box=liveCvRef.current && liveCvRef.current.parentElement, c=(it && it.piece===F.piece && it.style) ? _lhMake(j, box) : null;
         if(c){ F={piece:F.piece, sel:{...F.sel, style:it.style, phase:it.phase|0}}; pu0=pu; pu=c.toDataURL('image/jpeg',0.86); firstLookRef.current={s:F.sel.style, p:F.sel.phase, pc:F.piece}; try{ localStorage.setItem('pf_first_look', JSON.stringify(firstLookRef.current)); }catch(_){} } else op=false; }catch(_){ op=false; } }
-      feedStepsRef.current = _xc ? [] : arc ? (F.sel.style===null ? ['kandinsky','sig'] : ['mosaic','kandinsky','sig']) : ['sig']; surpriseArtistBagRef.current = [];   // tapped on the Mosaic itself: ↑ goes straight on to Kandinsky
+      feedStepsRef.current = _xc ? [] : ['color','sig']; surpriseArtistBagRef.current = [];   // the opening has shown the Mosaic: ↑ goes straight on to a new painting (his pick, 26 Dec 2026; before: the Mosaic again, Kandinsky, ✦)
       const c={ id:'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6), piece:F.piece, sel:F.sel, u:null, l:'', dir:'none', first:true, pu, pu0, op };
       setFeedCards([c]); setFeedAt(0); _feedLoad(F.piece, F.sel); setFeedIntro({k:'m', t:Date.now()}); _feedHintBump(); return;
     }
@@ -20233,7 +20235,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     if(arc && _xmOf(piece)){ arc=false; try{ localStorage.removeItem('paintiano_feed_arc'); }catch(_){} }   // a carol opens on its ✦ Signature: the arc waits for another piece
     const _day = feedDayRef.current==='now'; if(_day){ feedDayRef.current=true; arc=false; }
     const sel = _day ? {style:artistOfDay, phase:dayVariant, mode, notes:false, stage:[], sig:false} : arc ? {style:null, phase:0, mode, notes:false, stage:[], sig:false} : {sig:true};   // the painting of the day opens as itself: its painter, its variant
-    feedStepsRef.current = arc ? ['kandinsky','sig'] : [];
+    feedStepsRef.current = arc ? ['color','sig'] : [];
     surpriseArtistBagRef.current = [];
     const c={ id:'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6), piece, sel, u:null, l:'' };
     setFeedCards([c]); setFeedAt(0);
@@ -20256,7 +20258,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     if(feedAt < feedCards.length-1){ const nx=feedCards[feedAt+1]; setFeedCards(cs=>cs.map(c=>c.id===nx.id ? {...c, dir:q ? 'none' : 'u'} : c)); setFeedAt(feedAt+1); _feedGo(nx); }
     else {
       const piece=feedCards[feedAt].piece, kind=feedCards[feedAt].kind;
-      const c={ id:'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6), kind, piece, sel:null, u:null, l:'', ...(q ? {dir:'none'} : {}) };
+      const c={ id:'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6), kind, piece, sel:null, u:null, l:'', ...(q ? {dir:'none'} : {}), full:feedLoaded!==null && feedStepsRef.current.length>0 };   // full: the first ↑ after the opening — the finished painting stands under the strokes from the start (see _feedDraw)
       setFeedCards(cs=>{ const arr=cs.concat([c]); return arr.length>10 ? arr.slice(arr.length-10) : arr; });
       setFeedAt(Math.min(10, feedCards.length+1)-1);
       if(feedLoaded===null) _feedLoad(piece, kind==='img' ? {img:true} : (_xmNextSel(piece) || {style:_feedOpener(), phase:1, mode, notes:false, stage:[], sig:false}), kind); else _feedNextLook();   // phase 1: the opener's own first painting
@@ -21210,7 +21212,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       )}
       {(()=>{ lvGuardRef.current = { on:studioOn, home:studioHome, fs:studioFs && chords.length>0, strip:stripOpen,
           busy: !!(stChg || favView || btlTab || showGuide || showSetupModal || showMine || stShare || stGuide || showOnboarding || showIntro || paywallReason || recording || demoReelOn || ((pfStepEff===0 || zcReplay) && zcK>0)) }; return null; })()}
-      {studioOn && !_opOn && (pfStepEff===0 || zcReplay) && zcK>0 && (studioHome || (studioFs && chords.length>0)) && !(spQ && !spOff) && !liveHomeOn && !stChg && !favView && !btlTab && !showGuide && !showSetupModal && !showMine && !stShare && !stGuide && !showOnboarding && !showIntro && (()=>{
+      {studioOn && !_opOn && !(feedIntro && playing) && (pfStepEff===0 || zcReplay) && zcK>0 && (studioHome || (studioFs && chords.length>0)) && !(spQ && !spOff) && !liveHomeOn && !stChg && !favView && !btlTab && !showGuide && !showSetupModal && !showMine && !stShare && !stGuide && !showOnboarding && !showIntro && (()=>{
         // ZAČNI — the first minute: one line at a time over the painting that plays (1 swipe up · 2 ♥ · 3 your turn) — from For You on: the first screen has its own words and one gesture, the tap
         const h=_stT('zc'+zcK+'h'), b=_stT('zc'+zcK);
         return (<div className="pf-zc" role="status" style={{position:'fixed',left:'max(22px, env(safe-area-inset-left, 0px))',right:'max(22px, env(safe-area-inset-right, 0px))',bottom:'calc(env(safe-area-inset-bottom, 0px) + 152px)',zIndex:10003,maxWidth:420,margin:'0 auto',borderRadius:22,padding:'18px 18px 12px',background:'rgba(12,10,18,.86)',border:'1px solid rgba(226,196,119,.55)',boxShadow:'0 10px 30px rgba(0,0,0,.45)',textAlign:'center',color:'#e4d8bf',pointerEvents:'none',fontFamily:"'Outfit',system-ui,sans-serif"}}>
