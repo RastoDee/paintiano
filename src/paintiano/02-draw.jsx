@@ -11865,7 +11865,7 @@ function _hgRoundDogFit(ctx,mx,my,W,H,dir,col,ink,O,pose){ const b=_RDOG_BOX[pos
   _hgRoundDog(ctx,mx+(0.4-b[2])*u*dir,my-2.25*u-b[3]*u,s,dir,col,ink,O,null,pose); }
 function _hgChild(ctx,x,y,u,col,ink,O){ const P=[{e:[x,y,0.42*u,0.46*u,0]},{e:[x,y-0.78*u,0.36*u,0.36*u,0]},{c:[x-0.22*u,y-0.25*u,x-0.62*u,y-0.72*u,0.18*u]},{c:[x+0.22*u,y-0.25*u,x+0.62*u,y-0.72*u,0.18*u]},{c:[x-0.25*u,y+0.36*u,x-0.62*u,y+0.52*u,0.2*u]},{c:[x+0.25*u,y+0.36*u,x+0.62*u,y+0.52*u,0.2*u]}]; _hgParts(ctx,P,col,ink,O); }
 // ── the colours of a piece, the most used first, and the one that stands out on a ground
-function _hgStats(chords,gc,isBW){ const cnt=new Map(), key=new Map(); const cn=chords.length, step=Math.max(1,Math.floor(cn/90));
+function _hgStats(chords,gc,isBW){ if(chords._score) chords=chords._score;   /* a Mic take: its score's own colours, so the ground stays as the notes come in (_micPaint, 05-main) */ const cnt=new Map(), key=new Map(); const cn=chords.length, step=Math.max(1,Math.floor(cn/90));
   for(let i=0;i<cn;i+=step){ const c=chords[i]; if(!c||!c.n||!c.n.length) continue; const p=_hgPalOf(_picChord(chords,i,gc,isBW).rgb,isBW); const k=p.join(','); cnt.set(k,(cnt.get(k)||0)+1); key.set(k,p); }
   const out=[...cnt.keys()].sort((x,y)=>cnt.get(y)-cnt.get(x)).map(k=>key.get(k)); return out.length?out:[_hgPastel(_HG_PAL[0])]; }
 function _hgAt(chords,i,gc,isBW){ const cn=chords.length; return _hgPalOf(_picChord(chords,Math.max(0,Math.min(cn-1,i|0)),gc,isBW).rgb,isBW); }
