@@ -84248,8 +84248,10 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
           if(_pfSteadyMiss(_miss)){ _pfSteadySet(); _steady(i, _now+AHEAD); return; } }
         if(_now-_tgt>1500) _tgt=_now+AHEAD;
         const _wait=Math.max(0,_tgt-_now), _at=Tone.now()+_wait/1000;
-        const _atMoment=(fn)=>{ if(_wait>4) pushTimer(fn,_wait); else fn(); };
-        _atMoment(()=>setDisp(i+1));
+        // the paint comes with its own tone: with the sound's moment (Tone.now() stands a little ahead of the clock), and with this chord's number, not the next one's
+        let _lead=0; try{ _lead=Math.max(0, Math.min(150, (Tone.now()-Tone.immediate())*1000)); }catch(_){}
+        const _show=i+1, _atMoment=(fn)=>{ const w=_wait+_lead; if(w>4) pushTimer(fn,w); else fn(); };
+        _atMoment(()=>setDisp(_show));
         try{
           const midis=n.map(({m,v,durMs,tl})=>{
             const scaledDur=Math.round((durMs||300)/playbackSpeedRef.current);
