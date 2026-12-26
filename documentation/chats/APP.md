@@ -154,10 +154,16 @@ Superseded rules are left out. When he decides something new, change the line he
   The very first picture of the app is the wordmark "Paintiano" with "PAINTINGS, PLAYED" under it (English in every language).
 - **After "Tap to hear it" (26 Dec 2026, his word: relatives heard a "background track" and did not connect it with the painting):**
   the tapped piece starts as today's Mosaic of its opening bars, a tile per tone as it sounds, with the caption "Every note has its
-  colour"; at 7.4 s it turns into the Mosaic's Smoke form (Dym), at 13.2 s the brush brings the very painting the first screen showed,
-  which melts into the live one. Nothing new was to be invented: only what the app already has. `PfOpening` in 05-main.jsx, a cover
-  over the card (`op`); it follows the music, so a pause stops it; ↑ or a changed look ends it. The first minute's card waits for its end.
+  colour"; at 6.4 s the very same tiles fold into the Mosaic's Smoke form (Dym), at 11.8 s that cloth unrolls into the painting the
+  first screen showed, which goes over into the live one without a seam and stays faintly under its strokes. Nothing new was to be
+  invented: only what the app already has, made perfect (his word on the first build: "takto nejako, ale do dokonalosti").
+  `PfOpening` in 05-main.jsx (WebGL, one sheet of cloth, no libraries; no WebGL = straight to the painting), a cover over the card
+  (`op`); it follows the music, so a pause stops it; ↑ or a changed look ends it. The first minute's card waits for its end.
   Rejected on the way: brush, ink, silk, big single tiles, a 3D wall of tones, no Fifth in the opening videos.
+- **The painting on the first screen and the one the tap starts must be ONE painting** (26 Dec 2026, a bug found on the way): the reel
+  read the chords in the file's order of tones, the player from the top tone down, and the painter's lot is drawn from the first tone:
+  Kusama and others came out different. And Klimt's picture `first.webp` is his "listen", swipe 6 of his plan for the Fifth
+  (`PF_FIRST.phase`): change his ways in 02-draw and look here.
 - **For You:** the app chooses, nothing can be chosen there and no panel opens. ↑ brings something completely new. A tap on
   the title takes the painting into the Studio. ← → on the title = another random piece / the one before. ↓ from its first
   painting, or a tap on the lit For You tab, goes back to the silent first screen. His own music and pictures are in its draw.
