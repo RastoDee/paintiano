@@ -72729,15 +72729,29 @@ const STUDIO_HOME_SAMPLE = { u:'/studio/home.webp', src:'sample' };
 // read on a Pro AI device 5 Nov 2026; the Atmosphere's title in the 9 languages (_atmoTitleL)
 const SAMPLE_IMG_BAKE = {"The Starry Night — Van Gogh":{"atmo":{"v":0.35,"e":0.82,"root":0,"title":{"EN":"Swirl of the night sky","SK":"Vírenie nočnej oblohy","DE":"Wirbel des Nachthimmels","FR":"Tourbillon du ciel nocturne","ES":"Remolino del cielo nocturno","PT":"Redemoinho do céu noturno","zh":"夜空的漩涡","zhTW":"夜空的漩渦","ja":"夜空の渦"}},"mel":{"notes":[["E5",1,0,108],["D5",0.5,1,104],["E5",0.5,1.5,106],["F5",1,2,110],["E5",1,3,105],["D5",1,4,102],["C5",0.5,5,100],["D5",0.5,5.5,103],["E5",1,6,108],["A5",1,7,112],["G5",1,8,110],["F5",0.5,9,106],["E5",0.5,9.5,104],["D5",1,10,100],["C5",0.5,11,98],["B4",0.5,11.5,96],["A4",1,12,102],["C5",0.5,13,104],["B4",0.5,13.5,100],["A4",1,14,98],["G4",0.5,15,96],["A4",0.5,15.5,98],["B4",0.5,16,100],["C5",0.5,16.5,103],["D5",1,17,106],["E5",1,18,110],["D5",0.5,19,105],["C5",0.5,19.5,102],["D5",1,20,104],["E5",1,21,108],["F5",0.5,22,106],["E5",0.5,22.5,104],["D5",1,23,100]],"chords":[[["D3","F3","A3","D4"],1,0,80],[["D3","F3","A3","D4"],1,1,76],[["D3","F3","A3","F4"],1,2,78],[["A2","E3","A3","C4"],1,3,75],[["G2","D3","G3","B3"],1,4,74],[["G2","D3","G3","B3"],1,5,72],[["A2","E3","A3","C4"],1,6,76],[["A2","E3","A3","E4"],1,7,80],[["D3","F3","A3","D4"],1,8,78],[["D3","F3","A3","D4"],1,9,75],[["E3","G3","B3","E4"],1,10,74],[["A2","E3","A3","C4"],1,11,72],[["D3","F3","A3","D4"],1,12,76],[["E3","G3","B3","E4"],1,13,74],[["A2","C3","E3","A3"],1,14,72],[["G2","D3","G3","B3"],1,15,70],[["G2","D3","G3","B3"],1,16,72],[["A2","E3","A3","C4"],1,17,75],[["D3","F3","A3","D4"],1,18,78],[["D3","F3","A3","D4"],1,19,76],[["G2","D3","G3","B3"],1,20,74],[["A2","E3","A3","C4"],1,21,76],[["A2","C3","E3","G3"],1,22,78],[["D3","F3","A3","D4"],1,23,82]],"tempo":90,"title":"Swirl of the night sky"}},"Water Lily Pond — Monet":{"atmo":{"v":0.42,"e":0.1,"root":0,"title":{"EN":"A quiet pond in summer","SK":"Tichý rybník v lete","DE":"Stiller Teich im Sommer","FR":"Étang paisible en été","ES":"Estanque tranquilo en verano","PT":"Lago tranquilo no verão","zh":"夏日静谧的池塘","zhTW":"夏日靜謐的池塘","ja":"夏の静かな池"}},"mel":{"notes":[["E5",1,0,100],["D5",1,1,98],["C5",1,2,96],["D5",1,3,98],["E5",1,4,102],["G5",1,5,104],["A5",2,6,108],["G5",1,8,100],["E5",1,9,98],["D5",1,10,96],["E5",1,11,98],["G5",1,12,102],["A5",1,13,104],["G5",1,14,100],["E5",1,15,98],["D5",1,16,96],["C5",1,17,98],["A4",1,18,100],["G4",1,19,98],["A4",1,20,100],["C5",1,21,102],["E5",2,22,110]],"chords":[[["C3","G3","C4","E4"],1,0,78],[["C3","G3","C4","E4"],1,1,76],[["C3","G3","C4","E4"],1,2,75],[["D3","A3","D4","F4"],1,3,76],[["C3","G3","C4","E4"],1,4,78],[["C3","E3","G3","E4"],1,5,78],[["A2","E3","A3","C4"],2,6,80],[["C3","G3","C4","E4"],1,8,78],[["C3","G3","C4","E4"],1,9,76],[["D3","A3","D4","F4"],1,10,76],[["C3","G3","C4","E4"],1,11,78],[["A2","E3","A3","C4"],1,12,80],[["D3","A3","D4","F4"],1,13,80],[["G2","D3","G3","D4"],1,14,82],[["G2","D3","G3","D4"],1,15,80],[["A2","E3","A3","E4"],1,16,82],[["A2","C3","E3","A3"],1,17,80],[["D3","A3","D4","F4"],1,18,80],[["G2","D3","G3","B3"],1,19,82],[["G2","D3","G3","B3"],1,20,84],[["G2","D3","G3","B3"],1,21,86],[["C3","G3","C4","E4"],2,22,85]],"tempo":90,"title":"A quiet pond in summer"}},"The Scream — Munch":{"atmo":{"v":-0.85,"e":0.95,"root":0,"title":{"EN":"A scream of existential dread","SK":"Výkrik existenciálnej hrôzy","DE":"Schrei existenzieller Angst","FR":"Cri d’angoisse existentielle","ES":"Grito de angustia existencial","PT":"Grito de angústia existencial","zh":"存在之恐惧的呐喊","zhTW":"存在之恐懼的吶喊","ja":"実存の恐怖の叫び"}},"mel":{"notes":[["G#5",1,0,112],["G#5",0.5,1,108],["A#5",0.5,1.5,114],["G#5",1,2,110],["F5",1,3,106],["D#5",1,4,112],["D#5",0.5,5,108],["F5",0.5,5.5,114],["G#5",1,6,116],["C5",1,7,104],["G#5",1,8,118],["A#5",0.5,9,112],["G#5",0.5,9.5,110],["F5",1,10,108],["D#5",0.5,11,106],["C5",0.5,11.5,104],["D#5",1,12,112],["F5",0.5,13,110],["D#5",0.5,13.5,108],["C5",1,14,118],["G#4",1,15,116]],"chords":[[["G#2","D#3","G#3","D#4"],1,0,88],[["G#2","D#3","G#3","D#4"],1,1,84],[["C3","G#3","C4","D#4"],1,2,86],[["F2","C3","A#3","F4"],1,3,82],[["D#2","A#2","G#3","D#4"],1,4,88],[["D#2","A#2","G#3","D#4"],1,5,84],[["G#2","D#3","G#3","D#4"],1,6,90],[["C3","G#3","C4","G#4"],1,7,86],[["G#2","D#3","G#3","D#4"],1,8,92],[["A#2","F3","A#3","D#4"],1,9,88],[["F2","C3","A#3","F4"],1,10,86],[["D#2","A#2","G#3","D#4"],1,11,90],[["G#2","D#3","G#3","D#4"],1,12,88],[["A#2","F3","A#3","D#4"],1,13,86],[["D#2","A#2","F3","G#3"],1,14,92],[["G#1","D#2","G#2","D#3"],1,15,96]],"tempo":132,"title":"A scream of existential dread"}}};
 function _atmoTitleL(t, lang){ return (t && typeof t==='object') ? (t[lang] || t.EN || '') : (t || ''); }
-// The opening (28 Nov 2026; before: Stella's interlace painting itself, one of twelve after it, then the painting of the day): one piece
-// of music — Beethoven's Fifth — first as its tones in their colours (the Mosaic), then painter after painter takes it over with the brush.
-// PF_FIRST is the first of them: Klimt's "What he heard" of the Fifth. The picture is this very painting, made in the app — it stands at
-// once (his gold takes far longer to paint than a brush stroke lasts).
-const PF_FIRST = { piece:10, style:'gold', phase:6, u:'/studio/first.webp' };   // the swipe on which his plan for the Fifth paints this way (listen): the picture and what the tap starts must be one painting
-// The reel's painters, each in the variant that fills the screen and is quick to paint (chosen on the Fifth from every painter's every
-// variant). On the Fifth the first seven follow Klimt in this order; every later piece draws seven from all of them, none again before
-// all have had their turn.
-const PF_REEL = [['kusama',4],['mondrian',0],['mitchell',0],['hokusai',0],['lichtenstein',4],['spiral',4],['kandinsky',7],['delaunay',1],['klee',4],['matisse',6],['miro',4],['pop',3],['thomas',1],['bulge',3],['picasso',6],['wave',0],['pollock',5],['monet',2],['bauhaus',4],['raffel',3],['bloom',1],['rothko',3],['arcs',1],['gold',2]];
+// The opening: one piece of music, first as its tones in their colours (the Mosaic), then painter after painter takes it over with the brush.
+// The Promenade opens (26 Dec 2026; before: Beethoven's Fifth, Klimt first): it begins with single tones, one after another, so every tone is
+// heard and seen to have its colour. PF_FIRST is the first painting: Vasarely's cubes. The picture is this very painting, made in the app.
+const PF_FIRST = { piece:9, style:'bulge', phase:3, u:'/studio/first-promenade.webp' };
+// THE FIRST SCREEN SHOWS PAINTINGS FULL OF COLOUR (26 Dec 2026, his word: never two or three colours). How many colours a painting has is
+// the music's doing as much as the painter's, so every built-in piece has its own list: the painter and the variant, picked from all
+// painters by the hues counted in the painting (five families at least). Seven of a piece's list are shown each time, in a new order.
+const PF_REEL_OF = {
+  0:[['bulge',0],['spiral',0],['matisse',3],['delaunay',1],['wave',1],['klee',0],['mitchell',1],['kusama',1]],
+  1:[['delaunay',2],['thomas',3],['matisse',2],['pollock',0],['bulge',0],['arcs',0],['klee',0],['monet',3]],
+  2:[['bulge',1],['spiral',3],['wave',2],['gold',1],['klee',0],['arcs',0],['kusama',0],['delaunay',3]],
+  3:[['delaunay',3],['spiral',3],['thomas',0],['kandinsky',1],['matisse',3],['bulge',0],['klee',0],['wave',1]],
+  4:[['kandinsky',2],['delaunay',1],['raffel',3],['spiral',1],['arcs',3],['wave',1],['thomas',2],['bloom',0]],
+  5:[['pollock',1],['delaunay',3],['spiral',2],['matisse',1],['thomas',0],['pop',0],['picasso',1],['bulge',1]],
+  6:[['delaunay',1],['raffel',3],['matisse',1],['wave',3],['pollock',2],['bulge',2],['klee',3],['pop',2]],
+  7:[['gold',1],['miro',0],['delaunay',2],['bulge',0],['arcs',0],['matisse',3],['bloom',1],['klee',3]],
+  8:[['pollock',3],['gold',3],['bulge',3],['thomas',0],['bauhaus',3],['bloom',3],['mitchell',3],['spiral',3]],
+  9:[['delaunay',2],['gold',0],['spiral',2],['kandinsky',1],['thomas',3],['klee',2],['arcs',2],['matisse',2]],
+  10:[['delaunay',3],['pollock',0],['miro',3],['gold',3],['matisse',0],['spiral',0],['arcs',0],['monet',2]] };
+// the same for a piece of yours: the painters who keep many colours in every music
+// the seed of a piece's form (FNV over its notes, the key taken out): the player's painting and the first screen's are laid out by the same one
+function _noteSeed(chords, kd, to){ let h=2166136261>>>0; for(let i=0;i<to;i++){ const ch=chords[i], notes=ch.n || ch.notes || (Array.isArray(ch) ? ch : null); if(!notes) continue; h=Math.imul(h^(i+1),16777619); for(const x of notes){ h=Math.imul(h^(((x.m!==undefined ? x.m : x)-kd)&0xff),16777619); h=Math.imul(h^((x.v!==undefined ? x.v : 100)&0xff),16777619); } } return h>>>0; }
+const PF_REEL = [['delaunay',0],['bulge',3],['wave',2],['arcs',2],['gold',1],['pop',2],['spiral',3],['klee',2],['thomas',3],['mitchell',1],['matisse',3],['bloom',0]];
 // The shade over the first screen's painting, in px: under the name at the top (from the top edge) and under the words at the foot (from
 // the bottom edge) — [px, opacity]. The words stand on the dark, never on the painting; the painting is clear between the two.
 const PF_SHADE = { top:[[0,.9],[55,.66],[144,0]], foot:[[0,1],[288,1],[354,.82],[472,0]] };
@@ -72804,81 +72818,78 @@ function pfBrushOver(g, tmp, im, W, H, u, S){
 // know nothing of it). The Mosaic here is of the opening bars alone, so its tiles are large and fill the frame while they are played (the whole piece's
 // Mosaic is a thin strip after seven seconds). It follows the music (`disp`), not a clock: paused, it waits.
 // PF_OPEN_A / _B: how far into the piece (ms) the Mosaic goes, and its other form.
-const PF_OPEN_A = 6400, PF_OPEN_B = 11800;
+const PF_OPEN_A = 6600, PF_OPEN_B = 12200;
 function pfOpenSpan(chords){ const n=chords.length, at=(ms, from)=>{ const t0=+chords[0].startMs||0; let i=from; while(i<n && (+chords[i].startMs||0)-t0<ms) i++; return i; };
   if(n<24) return null; const a=Math.max(6, at(PF_OPEN_A, 0)), b=Math.max(a+4, at(PF_OPEN_B, a)); return b<n-4 ? {a, b} : null; }
-// the Mosaic of the first n chords in rows of the portrait frame (0…1 both ways): each tile as long as its tone, going on in the next row
-function pfOpenRows(D, n, asp){ const T=D.slice(0,n).reduce((a,b)=>a+b,0), R=Math.max(4, Math.min(11, Math.round(Math.sqrt(n*asp/1.5)))); return {R, L:T/R}; }
-// one sheet of cloth for the whole opening: every tone is a patch of it, with three places — its tile in the Mosaic (a), its stretch of the smoke
-// (t along it, v across it; the smoke is the Mosaic's own form Dym, _MZF 2, given depth and a slow drift) and its piece of the painting (c)
-function pfOpenMesh(chords, SP, gc, asp){
-  const n=SP.b, t0=+chords[0].startMs||0, S0=[], D=[]; for(let i=0;i<=n;i++) S0.push((+chords[i].startMs||0)-t0);
-  for(let i=0;i<n;i++) D.push(Math.max(90, Math.min(1500, S0[i+1]-S0[i])));
-  const cum=[0]; D.forEach(d=>cum.push(cum[cum.length-1]+d)); const LA=pfOpenRows(D, SP.a, asp), LC=pfOpenRows(D, n, asp);
-  const Tw=[0]; D.forEach(d=>Tw.push(Tw[Tw.length-1]+Math.pow(d,.55))); const TT=Tw[n];
-  // the melody's line and the loudness along the smoke, smoothed
-  const hi=[], lo=[]; for(let i=0;i<n;i++){ const c=chords[i].n; hi.push(Math.max(...c.map(x=>x.m))); lo.push(Math.max(...c.map(x=>x.v||80))); }
-  const nz=(A)=>{ const a=Math.min(...A), b=Math.max(...A)-a||1; return A.map(x=>(x-a)/b); }, line=(A, sg)=>{ const o=[]; for(let q=0;q<=200;q++){ let s=0, w=0; for(let i=0;i<n;i++){ const u=(Tw[i]+Tw[i+1])/2/TT, k=(Tw[i+1]-Tw[i])*Math.exp(-((u-q/200)**2)/(2*sg*sg)); s+=k*A[i]; w+=k; } o.push(w ? s/w : .5); } return o; };
-  const M=nz(line(nz(hi), .05)), Lq=line(nz(lo), .05), at=(A,u)=>{ const x=Math.max(0, Math.min(.9999, u))*200, i=x|0; return A[i]+(A[i+1]-A[i])*(x-i); };
-  const V=[], I=[]; let nv=0;
-  for(let s=0;s<3;s++) for(let i=0;i<n;i++){
-    const N=[...chords[i].n].sort((a,b)=>b.m-a.m).filter((x,j,A)=>!j || A[j-1].m!==x.m), K=N.length, cuts=[0,1];
-    const br=(L)=>{ for(let r=1;r<L.R;r++){ const u=(r*L.L-cum[i])/D[i]; if(u>1e-4 && u<1-1e-4) cuts.push(u); } }; if(i<SP.a) br(LA); br(LC); cuts.sort((a,b)=>a-b);
-    for(let q=0;q<cuts.length-1;q++){ const u0=cuts[q], u1=cuts[q+1]; if(u1-u0<1e-4) continue;
-      const cell=(L)=>{ const m=cum[i]+D[i]*(u0+u1)/2, r=Math.min(L.R-1, Math.floor(m/L.L)); return [(cum[i]+D[i]*u0)/L.L-r, (cum[i]+D[i]*u1)/L.L-r, r/L.R, 1/L.R]; };
-      const A=i<SP.a ? cell(LA) : [0,0,0,0], C=cell(LC), rC=Math.round(C[2]*LC.R), nx=Math.max(3, Math.ceil((Tw[i+1]-Tw[i])/TT*(u1-u0)*190)), ny=Math.max(3, Math.ceil(22/K));
-      for(let k=0;k<K;k++){ const g=gc(typeof N[k]._paintPc==='number' ? Math.floor(N[k].m/12)*12+N[k]._paintPc : N[k].m, N[k].v), al=g[3]==null ? 1 : g[3], pc=((N[k].m%12)+12)%12;
-        for(let y=0;y<=ny;y++) for(let x=0;x<=nx;x++){ const fx=x/nx, fy=y/ny, u=u0+(u1-u0)*fx, t=(Tw[i]+(Tw[i+1]-Tw[i])*u)/TT, v=(k+fy)/K;
-          const cx=C[0]+(C[1]-C[0])*fx; V.push(A[0]+(A[1]-A[0])*fx, A[2]+A[3]*v, rC%2 ? 1-cx : cx, 1-C[2]-C[3]*(1-v),   t, 1-v, s, pc,   g[0]/255*al, g[1]/255*al, g[2]/255*al, i<SP.a ? 1 : 0,   S0[i], S0[i]+(S0[i+1]-S0[i])*u, fx, fy,   A[1]-A[0], A[3]/K, C[1]-C[0], C[3]/K,   at(M,t), at(Lq,t), (at(M,t+.01)-at(M,t-.01))/.02, (at(Lq,t+.01)-at(Lq,t-.01))/.02); }
-        for(let y=0;y<ny;y++) for(let x=0;x<nx;x++){ const p=nv+y*(nx+1)+x, w=nx+1; I.push(p,p+1,p+w,p+1,p+w+1,p+w); } nv+=(nx+1)*(ny+1); } } }
-  // how far down the Mosaic reaches after each chord (0…1): the frame opens with it
-  const deep=[]; for(let i=0;i<SP.a;i++) deep.push((Math.min(LA.R-1, Math.floor((cum[i+1]-1e-6)/LA.L))+1)/LA.R);
-  let h=2166136261; for(let i=0;i<n;i++) h=Math.imul(h^(hi[i]+i*31), 16777619); const ph=[]; for(let i=0;i<9;i++){ h=Math.imul(h^(h>>>13), 1540483477); ph.push(((h>>>0)%6283)/1000); }
-  const hf=hi.length>>1, av=(a,b)=>hi.slice(a,b).reduce((x,y)=>x+y,0)/(b-a); return {V:new Float32Array(V), I, nv, S0, deep, ph, sg:av(hf,n)>=av(0,hf) ? 1 : -1, tA:S0[SP.a], tB:S0[SP.b], c0:gc(chords[0].n[0].m, 90)}; }
-const PF_OPEN_VS=`precision highp float; attribute vec4 a,b,c,d,e,f; uniform vec2 R; uniform float T,Q,TM,tA,sy,sg,calm,zs; uniform float ph[9]; uniform float pu[12]; varying vec3 col; varying vec4 ed; varying vec4 st; varying vec3 nr; varying vec2 uv; varying vec2 sm;
+// The opening is ONE cloth, woven of the tones: rows of tiles as the Mosaic lays them, each as long as its tone. Three pictures of it are made once:
+// tex — every tile in its colour (a: how far to the tile's edge), when — the moment (ms) each place of it sounds and its tone, soft — the colours run into one another
+function pfOpenCloth(chords, SP, gc, asp){
+  const n=SP.b+1, t0=+chords[0].startMs||0, S0=[], D=[]; for(let i=0;i<=n;i++) S0.push((+chords[i].startMs||0)-t0); for(let i=0;i<n;i++) D.push(Math.max(90, Math.min(1500, S0[i+1]-S0[i])));
+  const cum=[0]; D.forEach(d=>cum.push(cum[cum.length-1]+d)); const A=cum[SP.a], R=Math.max(4, Math.min(8, Math.round(Math.sqrt(SP.a*asp/1.7)))), L=A/R, N=Math.ceil(cum[n]/L), X=768, Y=64;
+  const tex=new Uint8Array(X*Y*N*4), when=new Uint8Array(X*Y*N*4), sx=64, sy=12, soft=new Float32Array(sx*sy*N*3), hi=[];
+  const mx=chords.slice(0,n).map(c=>Math.max(...c.n.map(x=>x.m))), a0=Math.min(...mx), a1=Math.max(...mx)-a0||1;
+  for(let i=0;i<n;i++){ const V=[...chords[i].n].sort((a,b)=>b.m-a.m).filter((x,j,B)=>!j || B[j-1].m!==x.m), K=V.length;
+    const C=V.map(x=>{ const g=gc(typeof x._paintPc==='number' ? Math.floor(x.m/12)*12+x._paintPc : x.m, x.v), al=g[3]==null ? 1 : g[3]; let c=[g[0]*al/255,g[1]*al/255,g[2]*al/255]; const m=Math.max(...c,.01), k=Math.max(m,.46+.4*m)/m; return c.map(v=>v*k); });   // a low tone is a deep colour, never a dirty one: its hue stays, its light does not fall under a half
+    for(let r=Math.floor(cum[i]/L); r<N && r*L<cum[i+1]-1e-6; r++){ const u0=Math.max(0,cum[i]/L-r), u1=Math.min(1,cum[i+1]/L-r), x0=Math.round(u0*X), x1=Math.round(u1*X), first=cum[i]/L-r>=0, last=cum[i+1]/L-r<=1;
+      for(let y=0;y<Y;y++){ const k=Math.min(K-1, Math.floor(y*K/Y)), y0=k*Y/K, y1=(k+1)*Y/K, c=C[k], pc=((V[k].m%12)+12)%12, ey=Math.min(y+.5-y0, y1-y-.5)*4.2; for(let x=x0;x<x1;x++){ const q=((r*Y+y)*X+x)*4, ex=Math.min(first||r===0 ? x+.5-x0 : 99, last ? x1-x-.5 : 99), ms=S0[i]+Math.min(D[i]*.7,300)*(((r+(x+.5)/X)*L-cum[i])/D[i]);
+        tex[q]=c[0]*255; tex[q+1]=c[1]*255; tex[q+2]=c[2]*255; tex[q+3]=Math.min(255, Math.max(0, Math.min(ex,ey))*18); when[q]=ms/256; when[q+1]=ms%256; when[q+2]=pc*20; when[q+3]=Math.min(255,(y-y0)/(y1-y0)*255); } } } }
+  for(let y=0;y<sy*N;y++) for(let x=0;x<sx;x++){ const q=(Math.floor((y+.5)/sy*Y)*X+Math.floor((x+.5)/sx*X))*4; for(let k=0;k<3;k++) soft[(y*sx+x)*3+k]=(tex[q+k]/255)**2; }
+  const H=sy*N, blur=(dx,dy,r)=>{ const S=soft.slice(); for(let y=0;y<H;y++) for(let x=0;x<sx;x++) for(let k=0;k<3;k++){ let s=0, w=0; for(let i=-r;i<=r;i++){ const X1=x+dx*i, Y1=y+dy*i; if(X1<0||X1>=sx||Y1<0||Y1>=H) continue; const z=Math.exp(-2.2*i*i/(r*r)); s+=S[(Y1*sx+X1)*3+k]*z; w+=z; } soft[(y*sx+x)*3+k]=s/w; } }; blur(1,0,9); blur(0,1,5);
+  const so=new Uint8Array(sx*H*4); for(let i=0;i<sx*H;i++){ const c=[0,1,2].map(k=>Math.sqrt(soft[i*3+k])), m=Math.max(...c,.01), g=(c[0]+c[1]+c[2])/3, k=Math.max(.86,m)/m; for(let j=0;j<3;j++) so[i*4+j]=Math.max(0,Math.min(255,(g+(c[j]-g)*1.35)*k*255)); so[i*4+3]=255; }
+  for(let r=0;r<=N;r++){ let s=0, w=0; for(let i=0;i<n;i++){ const z=D[i]*Math.exp(-(((cum[i]+cum[i+1])/2/L-r)**2)/.8); s+=z*(mx[i]-a0)/a1; w+=z; } hi.push(w ? s/w : .5); }
+  let h=2166136261; for(const m of mx) h=Math.imul(h^m, 16777619); const ph=[]; for(let i=0;i<6;i++){ h=Math.imul(h^(h>>>13), 1540483477); ph.push(((h>>>0)%6283)/1000); }
+  const rowAt=(ms)=>{ let i=0; while(i<n-1 && S0[i+1]<=ms) i++; return (cum[i]+D[i]*Math.max(0,Math.min(1,(ms-S0[i])/Math.max(1,S0[i+1]-S0[i]))))/L; };
+  return {tex, when, so, X, Y:Y*N, sx, sy:H, N, R, S0, hi, ph, rowAt, tA:S0[SP.a], tB:S0[SP.b]}; }
+const PF_OPEN_VS=`precision highp float; attribute vec3 a; uniform vec2 R; uniform float T,Q,TM,row,rh,e1,e2,calm,span,beat; uniform vec2 hit; uniform float ph[6]; uniform float hi[18]; varying vec2 m; varying vec3 nr; varying vec4 st; varying vec2 uv;
 float S(float x,float y,float t){ t=clamp((t-x)/(y-x),0.,1.); return t*t*(3.-2.*t); }
-vec3 smoke(float t,float v,float s,float m,float l){ float j=v-.5, w=TM*calm, op=pow(S(-.02,.2,t),1.1), p1=s<.5?ph[1]:s<1.5?ph[2]:ph[3], p6=s<.5?ph[6]:s<1.5?ph[7]:ph[8], A=(.006+.36*l*op+.12*op)*(1.-.3*S(.86,1.,t));
-  float X=sg*.17*sin(t*4.4+ph[0]-w*.45)*op+.2*(m-.5)*op+.02*sin(t*9.-w*1.1)*op, tw=p1+t*(5.+1.6*s)-w*(.32+.09*s)+j*(1.7+1.2*sin(t*3.+p6-w*.2));
-  float x=X+A*sin(tw)*(.62+.38*cos(j*3.+t*7.+ph[5]-w*.3)), as=R.y/R.x, y=as*(.955-.93*t)+as*.05*op*sin(tw*.9+s+j*2.)*l+as*.02*cos(tw)*op-as*.03*S(.9,1.,t)*sin(j*5.+s*2.);
-  return vec3((x*.98*zs+.5)*R.x,(as+(y-as)*zs)*R.x,A*cos(tw)*R.x*.8*zs); }
-void main(){ float s=b.z, age=T-d.x, as=R.y; col=c.rgb; uv=a.zw;
-  float e1=c.w>.5 ? clamp((T-tA+240.-b.x*820.)/1150.,0.,1.) : 1.; e1=e1*e1*(3.-2.*e1);
-  float e2=clamp((Q-b.x*620.-abs(b.y-.5)*160.)/1150.,0.,1.); e2=e2*e2*(3.-2.*e2);
-  float pop=1.-S(0.,170.,age), sc=1.-.05*pop; vec2 ce=(a.xy-vec2((d.z-.5)*e.x,(d.w-.5)*e.y)); vec2 pa=ce+(a.xy-ce)*sc; pa=vec2(pa.x*R.x,pa.y*R.y*sy);
-  vec3 p=smoke(b.x,b.y,s,f.x,f.y), q=smoke(b.x+.006,b.y,s,f.x+f.z*.006,f.y+f.w*.006), r=smoke(b.x,b.y+.03,s,f.x,f.y); nr=normalize(cross(q-p,r-p)+vec3(0.,0.,1e-5)); if(nr.z<0.) nr=-nr;
-  vec3 z=mix(vec3(pa,0.),p,e1); z.z+=sin(e1*3.1416)*R.x*(.18+.1*sin(b.x*21.+b.y*3.)); z.x+=sin(e1*3.1416)*R.x*.05*sin(b.x*17.);
-  vec3 pc=vec3(a.z*R.x,a.w*R.y,0.); z=mix(z,pc,e2); z.z+=sin(e2*3.1416)*R.x*.12*sin(b.x*9.+s);
-  float k=1.+z.z/(R.x*3.4); vec2 g=(z.xy-R*.5)*k+R*.5; gl_Position=vec4(g.x/R.x*2.-1.,1.-g.y/R.y*2.,0.,1.);
-  float on=step(0.,age), grow=c.w>.5 ? on : S(-20.,260.,T-d.y); float side=s<.5 ? 1. : S(.02,.5,e1); if(on<.5||side<=0.) gl_Position=vec4(3.,3.,0.,1.);
-  float P=0.; for(int i=0;i<12;i++) if(abs(float(i)-b.w)<.5) P=pu[i];
-  st=vec4(e1,e2,grow*side,exp(-max(age,0.)/300.)); sm=vec2(b.y,P); ed=vec4(d.z,d.w,mix(e.x,e.z,e2)*R.x,mix(e.y*sy,e.w,e2)*R.y); }`;
-const PF_OPEN_FS=`precision highp float; varying vec3 col; varying vec4 ed; varying vec4 st; varying vec3 nr; varying vec2 uv; varying vec2 sm; uniform sampler2D pic; uniform float px;
+float M(float r){ r=clamp(r,0.,16.9); int i=int(r); float f=fract(r), p=0., q=0.; for(int k=0;k<18;k++){ if(k==i) p=hi[k]; if(k==i+1) q=hi[k]; } return mix(p,q,f*f*(3.-2.*f)); }
+vec3 at(float t,float x,float s){ float w=TM*calm, as=R.y/R.x, r=row+.42-t*span, j=x-.5;
+  vec3 wall=vec3(x,r*rh/R.x,0.); { float d=distance(vec2(x,wall.y),hit); wall.z=.030*sin(x*4.2+wall.y*3.1-w*.9+ph[0])+.018*sin(x*7.3-wall.y*5.7+w*.7)+.030*beat*cos(d*13.-beat*9.)*exp(-d*3.2); wall.z*=calm; }
+  float op=S(-.22,.36,t), tw=ph[1]+t*3.6-w*.42+s*.34+j*(1.15+.7*sin(t*2.6+ph[2]-w*.25)), A=(.10+.40*op)*(1.+.22*sin(t*5.+ph[3]-w*.5));
+  float X=.085*sin(t*3.9+ph[4]-w*.5)*op+.16*(M(r)-.5)*op+.03*sin(t*8.-w*.9+s)*op;
+  vec3 k=vec3(.5+X+A*.62*sin(tw)*(1.+.12*s*j)+j*(.16+.62*op), as*(1.13-1.22*t)+.07*op*sin(tw*1.2+j*3.+s*.5)+.035*sin(j*9.+t*7.-w*.7+s)*op, A*cos(tw)*.9+.05*sin(j*14.+t*11.+w*.6+s*1.7)*op);
+  float q=S(0.,1.,e1*1.5-.5*(1.-t)); vec3 p=mix(wall,k,q); p.z+=sin(q*3.1416)*.16*(.6+.4*sin(x*3.+t*4.));
+  float g=S(0.,1.,e2*1.55-.55*t); vec3 f=vec3(x,as*(1.-t),0.); f.z=(1.-g)*g*.5*sin(x*4.+t*6.-w)+.02*(1.-S(.75,1.,e2))*sin(x*9.+t*13.-w*2.); return mix(p,f,g); }
+void main(){ float t=a.x, x=a.y, s=a.z; vec3 p=at(t,x,s), dx=at(t,x+.012,s)-p, dt=at(t+.008,x,s)-p; nr=normalize(cross(dx,-dt)+vec3(0.,0.,1e-6)); m=vec2(x,row+.42-t*span); uv=vec2(x,1.-t);
+  float q=S(0.,1.,e1*1.5-.5*(1.-t)), g=S(0.,1.,e2*1.55-.55*t); st=vec4(q,g,s,t);
+  float k=1.+p.z*.42; vec2 c=vec2(.5,.5*R.y/R.x), z=(p.xy-c)*k+c; gl_Position=vec4(z.x*2.-1.,1.-z.y*R.x/R.y*2.,0.,1.); if(s>.5&&q<=0.) gl_Position=vec4(3.,3.,0.,1.); }`;
+const PF_OPEN_FS=`precision highp float; varying vec2 m; varying vec3 nr; varying vec4 st; varying vec2 uv; uniform sampler2D tex,wen,sof,pic; uniform float T,N,TM,e2,row; uniform float pu[12];
 float h(float x){ return fract(sin(x*91.7)*4375.5); } float n1(float x){ float i=floor(x), f=fract(x); f=f*f*(3.-2.*f); return mix(h(i),h(i+1.),f); }
-void main(){ float e1=st.x, e2=st.y; vec2 m=min(ed.xy,1.-ed.xy)*ed.zw; float seam=smoothstep(.25*px,1.1*px,min(m.x,m.y));
-  vec3 t=col*(.90+.14*(1.-ed.y)); t=mix(t,vec3(1.,.97,.88),.20*st.w*st.w); t*=1.+.40*st.w+.22*sm.y; t/=max(1.,max(t.r,max(t.g,t.b))); t*=mix(.16,1.,seam);
-  vec3 N=normalize(nr); float nz=abs(N.z), L=max(0.,dot(N,normalize(vec3(-.55,-.5,.67)))), sp=pow(max(0.,dot(N,normalize(vec3(-.32,-.3,.9)))),26.);
-  float lu=dot(col,vec3(.3,.59,.11)); vec3 b=col+(vec3(.62)-lu)*.42; float fil=.72+.28*n1(sm.x*46.)+.14*(n1(sm.x*150.)-.5); vec3 k=b*(.34+.92*L)*fil+vec3(1.,.95,.86)*sp*.42; k=mix(k,b*1.5,.35*pow(1.-nz,3.)); k*=1.+.24*sm.y+.7*st.w; k*=1.24; k=k/(1.+.42*max(0.,max(k.r,max(k.g,k.b))-.95));
-  float al=1.-exp(-.95/(nz+.13)); al*=smoothstep(0.,.07,min(sm.x,1.-sm.x));
-  float w=smoothstep(.12,.8,e1); vec3 o=mix(t,k,w); float A=mix(1.,al,w);
-  float f=smoothstep(.25,.95,e2); vec3 P=texture2D(pic,uv).rgb; o=mix(o,P*(1.+.14*sm.y),f); A=mix(A,1.,smoothstep(.1,.75,e2)); A*=st.z; gl_FragColor=vec4(o*A,A); }`;
+void main(){ float w=st.x, g=st.y, s=st.z, t=st.w; if(m.y<0. || m.y>N) { if(g<.02) discard; } vec2 c=vec2(clamp(m.x,.001,.999),clamp(m.y/N,0.,.999)); vec4 W=texture2D(wen,c), X=texture2D(tex,c); float ms=floor(W.r*255.+.5)*256.+W.g*255., age=T-ms, on=smoothstep(0.,16.,age); int pc=int(floor(W.b*255./20.+.5)); float P=0.; for(int i=0;i<12;i++) if(i==pc) P=pu[i];
+  vec3 n=normalize(nr), V=vec3(0.,0.,1.); float nz=abs(n.z); if(n.z<0.) n=-n; vec3 L1=normalize(vec3(-.55,-.62,.56)), H1=normalize(L1+V), H2=normalize(normalize(vec3(.8,.25,.5))+V); float df=max(0.,dot(n,L1)), sp=pow(max(0.,dot(n,H1)),42.), sp2=pow(max(0.,dot(n,H2)),18.);
+  // the Mosaic: lacquered silk — the colour of the tone, light running over it, a fine joint with a lit rim
+  float fresh=exp(-max(age,0.)/520.), edge=exp(-max(age,0.)/55.), sm=smoothstep(.10,.30,X.a), rim=smoothstep(.30,.42,X.a)*(1.-smoothstep(.42,.72,X.a)); vec3 a=X.rgb;
+  vec3 A=a*(1.14-.50*W.a)*(.52+.72*df); A+=mix(a,vec3(1.),.35)*(sp*.55+sp2*.16); A+=a*rim*.30*(1.-W.a); A*=1.+.55*fresh+.22*P; A=mix(A,vec3(1.,.96,.88),.75*edge); A/=max(1.,max(A.r,max(A.g,A.b))); { A*=.95+.10*n1(m.x*260.+m.y*3.)*n1(m.y*46.+m.x*5.); A+=a*pow(max(0.,1.-abs(fract(m.x*.55+m.y*.21-TM*.11)-.5)*7.),2.)*.20; } A*=mix(.16,1.,sm); float aA=on;
+  // the smoke: the same colours run together, thousands of fine threads, light from within
+  vec3 b=mix(texture2D(sof,c).rgb,X.rgb,.10); float fl=n1(m.x*70.+sin(m.y*1.7)*3.+s*31.), f2=n1(m.x*210.+s*17.), th=.50+.55*fl*fl+.30*(f2-.35); float fr=pow(1.-nz,2.2);
+  vec3 B=b*(.30+.95*df)*th+b*fr*1.15+mix(b,vec3(1.,.95,.88),.38)*(sp*.55+sp2*.22)*th; B*=1.+.45*exp(-max(age,0.)/900.)+.18*P; float dn=1.-exp(-.62*th/(nz+.16)), aB=dn*smoothstep(0.,.10,m.x)*smoothstep(1.,.90,m.x)*smoothstep(-.40,.55,row-m.y)*(s<.5 ? .92 : .5);
+  float k=smoothstep(.10,.85,w); vec3 o=mix(A,B,k); float al=mix(aA*(s<.5 ? 1. : 0.),aB,k);
+  // the painting: it comes up in the cloth while the cloth still falls
+  vec3 I=texture2D(pic,clamp(uv,0.,1.)).rgb; float pr=smoothstep(.22,.92,g), fold=mix(1.,.45+.75*df,1.-smoothstep(.55,1.,g)); I=I*fold*(1.+.10*P*(1.-pr*.0))+vec3(1.,.96,.9)*(sp*.5+sp2*.2)*(1.-smoothstep(.7,1.,g)); o=mix(o,I,pr); al=s<.5 ? mix(al,1.,smoothstep(.12,.7,g)) : al*(1.-smoothstep(.1,.6,g));
+  gl_FragColor=vec4(o*al,al*(1.-.35*k*(1.-pr))); }`;
 const PF_OPEN_QS=`attribute vec2 a; varying vec2 u; void main(){ u=a*.5+.5; gl_Position=vec4(a,0.,1.); }`;
-function pfOpenGL(cv, W, H, mesh, px){
-  const gl=cv.getContext('webgl', {alpha:false, antialias:false, preserveDrawingBuffer:true, powerPreference:'high-performance'}); if(!gl) return null; const big=mesh.nv>65535; if(big && !gl.getExtension('OES_element_index_uint')) return null;
-  const pr=(v,f)=>{ const p=gl.createProgram(); [[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]].forEach(([t,s])=>{ const o=gl.createShader(t); gl.shaderSource(o,s); gl.compileShader(o); if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)) throw new Error('opening: '+gl.getShaderInfoLog(o)); gl.attachShader(p,o); }); gl.linkProgram(p); if(!gl.getProgramParameter(p,gl.LINK_STATUS)) throw new Error('opening: '+gl.getProgramInfoLog(p)); const c={}; return {p, u:(n)=>(n in c ? c[n] : (c[n]=gl.getUniformLocation(p,n)))}; };
-  const A=pr(PF_OPEN_VS,PF_OPEN_FS), BG=pr(PF_OPEN_QS,`precision highp float; varying vec2 u; uniform sampler2D was; uniform float fd; uniform vec3 gl; uniform float g; void main(){ vec2 p=u-vec2(.5,.52); float d=length(p*vec2(.8,1.)); vec3 c=vec3(.016,.015,.036)+gl*g*exp(-d*d*5.); c+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.98,78.2)))*43758.5)-.5)/200.; gl_FragColor=vec4(mix(c,texture2D(was,vec2(u.x,1.-u.y)).rgb,fd),1.); }`),
-    BL=pr(PF_OPEN_QS,`precision highp float; varying vec2 u; uniform sampler2D t; uniform vec2 d; uniform float th; void main(){ vec3 c=vec3(0.); float w=0.; for(int i=-6;i<=6;i++){ float k=exp(-float(i*i)/14.); vec3 q=texture2D(t,u+d*float(i)).rgb; if(th>0.){ float l=max(q.r,max(q.g,q.b)); q*=smoothstep(th,1.15,l); } c+=q*k; w+=k; } gl_FragColor=vec4(c/w,1.); }`),
-    OUT=pr(PF_OPEN_QS,`precision highp float; varying vec2 u; uniform sampler2D t,b; uniform float k; void main(){ vec3 c=texture2D(t,u).rgb+texture2D(b,u).rgb*k; gl_FragColor=vec4(c/max(1.,max(c.r,max(c.g,c.b))),1.); }`);
-  const vb=gl.createBuffer(), ib=gl.createBuffer(), qb=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,vb); gl.bufferData(gl.ARRAY_BUFFER,mesh.V,gl.STATIC_DRAW); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,big ? new Uint32Array(mesh.I) : new Uint16Array(mesh.I),gl.STATIC_DRAW); gl.bindBuffer(gl.ARRAY_BUFFER,qb); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
-  const tex=(w,h,src)=>{ const t=gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D,t); [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]].forEach(([k,v])=>gl.texParameteri(gl.TEXTURE_2D,k,v)); if(src) gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src); else gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null); return t; };
-  const fb=(w,h)=>{ const t=tex(w,h), f=gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER,f); gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0); return {t,f,w,h}; }, w4=Math.max(8,W>>2), h4=Math.max(8,H>>2), F=fb(W,H), B1=fb(w4,h4), B2=fb(w4,h4); let was=null, pic=null; const none=tex(1,1);
-  const to=(o)=>{ gl.bindFramebuffer(gl.FRAMEBUFFER,o ? o.f : null); gl.viewport(0,0,o ? o.w : W,o ? o.h : H); }, bind=(i,t)=>{ gl.activeTexture(gl.TEXTURE0+i); gl.bindTexture(gl.TEXTURE_2D,t||none); };
-  const quad=(P)=>{ gl.bindBuffer(gl.ARRAY_BUFFER,qb); for(let i=1;i<6;i++) gl.disableVertexAttribArray(i); const l=gl.getAttribLocation(P.p,'a'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0); gl.drawArrays(gl.TRIANGLES,0,3); if(l) gl.disableVertexAttribArray(l); };
+function pfOpenGL(cv, W, H, M){
+  const gl=cv.getContext('webgl', {alpha:false, antialias:false, preserveDrawingBuffer:true, powerPreference:'high-performance'}); if(!gl || gl.getParameter(gl.MAX_TEXTURE_SIZE)<M.Y) return null;
+  const pr=(v,f)=>{ const p=gl.createProgram(); [[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]].forEach(([t,s])=>{ const o=gl.createShader(t); gl.shaderSource(o,s); gl.compileShader(o); if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)) throw new Error('opening: '+gl.getShaderInfoLog(o)); gl.attachShader(p,o); }); gl.bindAttribLocation(p,0,'a'); gl.linkProgram(p); if(!gl.getProgramParameter(p,gl.LINK_STATUS)) throw new Error('opening: '+gl.getProgramInfoLog(p)); const c={}; return {p, u:(n)=>(n in c ? c[n] : (c[n]=gl.getUniformLocation(p,n)))}; };
+  const A=pr(PF_OPEN_VS,PF_OPEN_FS), BG=pr(PF_OPEN_QS,`precision highp float; varying vec2 u; uniform sampler2D was; uniform float fd,g; uniform vec3 gl; void main(){ vec2 p=u-vec2(.5,.46); float d=length(p*vec2(.75,1.)); vec3 c=vec3(.014,.013,.030)+gl*g*exp(-d*d*6.); vec3 w=texture2D(was,vec2(u.x,1.-u.y)).rgb; gl_FragColor=vec4(mix(c,w*(.35+.65*fd),smoothstep(0.,.8,fd)),1.); }`),
+    BL=pr(PF_OPEN_QS,`precision highp float; varying vec2 u; uniform sampler2D t; uniform vec2 d; uniform float th; void main(){ vec3 c=vec3(0.); float w=0.; for(int i=-7;i<=7;i++){ float k=exp(-float(i*i)/18.); vec3 q=texture2D(t,u+d*float(i)).rgb; if(th>0.) q*=smoothstep(th,1.2,max(q.r,max(q.g,q.b))); c+=q*k; w+=k; } gl_FragColor=vec4(c/w,1.); }`),
+    OUT=pr(PF_OPEN_QS,`precision highp float; varying vec2 u; uniform sampler2D t,b; uniform float k,cap; void main(){ vec3 c=texture2D(t,u).rgb+texture2D(b,u).rgb*k; c/=max(1.,max(c.r,max(c.g,c.b))); c+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.98,78.2)))*43758.5)-.5)/150.*step(.001,k); gl_FragColor=vec4(c,1.); }`);
+  // the cloth: four veils of one weave
+  const nx=36, nt=130, V=[], I=[]; for(let s=3;s>=0;s--) for(let y=0;y<=nt;y++) for(let x=0;x<=nx;x++) V.push(-.04+1.12*y/nt, x/nx, s); for(let s=0;s<4;s++) for(let y=0;y<nt;y++) for(let x=0;x<nx;x++){ const w=nx+1, p=s*w*(nt+1)+y*w+x; I.push(p,p+1,p+w,p+1,p+w+1,p+w); }
+  const vb=gl.createBuffer(), ib=gl.createBuffer(), qb=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,vb); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(V),gl.STATIC_DRAW); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(I),gl.STATIC_DRAW); gl.bindBuffer(gl.ARRAY_BUFFER,qb); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW); gl.enableVertexAttribArray(0);
+  const tex=(w,h,src,f)=>{ const t=gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D,t); f=f||gl.LINEAR; [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,f],[gl.TEXTURE_MAG_FILTER,f]].forEach(([k,v])=>gl.texParameteri(gl.TEXTURE_2D,k,v)); if(src && !src.length) gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src); else gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,src||null); return t; };
+  const fb=(w,h)=>{ const t=tex(w,h), f=gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER,f); gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0); return {t,f,w,h}; }, w4=Math.max(8,W>>2), h4=Math.max(8,H>>2), F=fb(W,H), B1=fb(w4,h4), B2=fb(w4,h4), t1=tex(M.X,M.Y,M.tex), t2=tex(M.X,M.Y,M.when,gl.NEAREST), t3=tex(M.sx,M.sy,M.so), none=tex(1,1); let was=null, pic=null;
+  const to=(o)=>{ gl.bindFramebuffer(gl.FRAMEBUFFER,o ? o.f : null); gl.viewport(0,0,o ? o.w : W,o ? o.h : H); }, bind=(i,t)=>{ gl.activeTexture(gl.TEXTURE0+i); gl.bindTexture(gl.TEXTURE_2D,t||none); }, quad=()=>{ gl.bindBuffer(gl.ARRAY_BUFFER,qb); gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0); gl.drawArrays(gl.TRIANGLES,0,3); };
+  const hi=new Float32Array(18); for(let i=0;i<18;i++) hi[i]=M.hi[Math.min(M.hi.length-1,i)];
   return { was:(c)=>{ was=tex(0,0,c); }, pic:(c)=>{ pic=tex(0,0,c); }, end:()=>{ try{ const x=gl.getExtension('WEBGL_lose_context'); if(x) x.loseContext(); }catch(_){} },
-    draw:(s)=>{ to(F); gl.disable(gl.BLEND); gl.useProgram(BG.p); bind(0,was); gl.uniform1i(BG.u('was'),0); gl.uniform1f(BG.u('fd'),was ? s.fade : 0); gl.uniform3fv(BG.u('gl'),s.glow); gl.uniform1f(BG.u('g'),s.g); quad(BG);
-      gl.useProgram(A.p); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA); bind(0,pic); gl.uniform1i(A.u('pic'),0); gl.uniform2f(A.u('R'),W,H); for(const k of ['T','Q','TM','tA','sy','calm','zs']) gl.uniform1f(A.u(k),s[k]); gl.uniform1f(A.u('px'),px); gl.uniform1f(A.u('sg'),mesh.sg); gl.uniform1fv(A.u('ph[0]'),mesh.ph); gl.uniform1fv(A.u('pu[0]'),s.pu);
-      gl.bindBuffer(gl.ARRAY_BUFFER,vb); ['a','b','c','d','e','f'].forEach((k,i)=>{ const l=gl.getAttribLocation(A.p,k); if(l<0) return; gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l,4,gl.FLOAT,false,96,i*16); }); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib); gl.drawElements(gl.TRIANGLES,mesh.I.length,big ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT,0); gl.disable(gl.BLEND); for(let i=0;i<6;i++) gl.disableVertexAttribArray(i);
-      gl.useProgram(BL.p); gl.uniform1i(BL.u('t'),0); if(s.bloom>0){ to(B1); bind(0,F.t); gl.uniform2f(BL.u('d'),1.6/w4,0); gl.uniform1f(BL.u('th'),.62); quad(BL); to(B2); bind(0,B1.t); gl.uniform2f(BL.u('d'),0,1.6/h4); gl.uniform1f(BL.u('th'),0); quad(BL); }
-      to(null); gl.useProgram(OUT.p); bind(0,F.t); bind(1,B2.t); gl.uniform1i(OUT.u('t'),0); gl.uniform1i(OUT.u('b'),1); gl.uniform1f(OUT.u('k'),s.bloom); quad(OUT); } }; }
+    draw:(s)=>{ to(F); gl.disable(gl.BLEND); gl.useProgram(BG.p); bind(0,was); gl.uniform1i(BG.u('was'),0); gl.uniform1f(BG.u('fd'),was ? s.fade : 0); gl.uniform3fv(BG.u('gl'),s.glow); gl.uniform1f(BG.u('g'),s.g); quad();
+      gl.useProgram(A.p); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA); [t1,t2,t3,pic].forEach((t,i)=>bind(i,t)); ['tex','wen','sof','pic'].forEach((k,i)=>gl.uniform1i(A.u(k),i)); gl.uniform2f(A.u('R'),W,H); gl.uniform2f(A.u('hit'),s.hit[0],s.hit[1]); for(const k of ['T','Q','TM','row','rh','e1','e2','calm','beat']) gl.uniform1f(A.u(k),s[k]); gl.uniform1f(A.u('span'),M.R*1.02); gl.uniform1f(A.u('N'),M.N); gl.uniform1fv(A.u('ph[0]'),M.ph); gl.uniform1fv(A.u('hi[0]'),hi); gl.uniform1fv(A.u('pu[0]'),s.pu);
+      gl.bindBuffer(gl.ARRAY_BUFFER,vb); gl.vertexAttribPointer(0,3,gl.FLOAT,false,0,0); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib); const each=nx*nt*6, from=s.e1>0 && s.e2<1 ? (s.few ? 2 : 0) : 3;   // (a slow phone: two veils)
+      gl.drawElements(gl.TRIANGLES,each*(4-from),gl.UNSIGNED_SHORT,each*from*2); gl.disable(gl.BLEND);
+      if(s.bloom>0){ gl.useProgram(BL.p); gl.uniform1i(BL.u('t'),0); to(B1); bind(0,F.t); gl.uniform2f(BL.u('d'),1.7/w4,0); gl.uniform1f(BL.u('th'),.55); quad(); to(B2); bind(0,B1.t); gl.uniform2f(BL.u('d'),0,1.7/h4); gl.uniform1f(BL.u('th'),0); quad(); }
+      to(null); gl.useProgram(OUT.p); bind(0,F.t); bind(1,B2.t); gl.uniform1i(OUT.u('t'),0); gl.uniform1i(OUT.u('b'),1); gl.uniform1f(OUT.u('k'),s.bloom); quad(); } }; }
+// what the cloth does at a moment of the music (T ms; Q ms since it began to turn into the painting, or -1)
+function pfOpenPose(M, T, Q){ const cl=(v)=>Math.max(0,Math.min(1,v)), es=(v)=>{ v=cl(v); return v*v*(3-2*v); }, row=M.rowAt(Math.max(0,T)); return { row, rows:Math.max(4, Math.ceil(row-1e-6)), e1:Q>=0 ? 1 : cl((T-M.tA+350)/1900), e2:Q>=0 ? cl(Q/2100) : 0, sm:es((T-M.tA)/1200) }; }
 function PfOpening({was, src, chords, disp, gc, go, full, onPic, onDone}){
   const cvRef=useRef(null), P=useRef({}); const [st, setSt]=useState(0), [rdy, setRdy]=useState(false);   // 0: the tones · 1: the painting stands · 2: it melts into the live one; rdy: the cloth is drawn (till then the tapped picture stands)
   Object.assign(P.current, {disp, gc, full, onPic, onDone, chords});
@@ -72887,19 +72898,22 @@ function PfOpening({was, src, chords, disp, gc, go, full, onPic, onDone}){
     let calm=1; try{ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) calm=0; }catch(_){}
     const load=(u)=>{ const o={c:null, bad:!u}; if(!u) return o; const im=new Image(); im.onload=()=>{ const c=document.createElement('canvas'); c.width=W; c.height=H; const q=c.getContext('2d'), k=Math.max(W/im.naturalWidth, H/im.naturalHeight); q.fillStyle='#0a0814'; q.fillRect(0,0,W,H); q.drawImage(im, (W-im.naturalWidth*k)/2, (H-im.naturalHeight*k)/2, im.naturalWidth*k, im.naturalHeight*k); o.c=c; }; im.onerror=()=>{ o.bad=true; }; im.src=u; return o; };
     const A=load(was), B=load(src), all=P.current.chords, SP=pfOpenSpan(all); if(!SP){ done(); return; }
-    let mesh=null; try{ mesh=pfOpenMesh(all, SP, P.current.gc, H/W); G=pfOpenGL(cv, W, H, mesh, S); }catch(e){ try{ console.warn(e); }catch(_){} G=null; } if(!G){ done(); return; }
-    let t0=performance.now(), up=0; const pu=new Float32Array(12), glow=[0,0,0]; let zs=0, fin=0, D=-1, tD=t0, sy=0, q0=0, wasIn=false, picIn=false, prev=t0, TM=0, err=0;
+    let M=null; try{ M=pfOpenCloth(all, SP, P.current.gc, H/W); G=pfOpenGL(cv, W, H, M); }catch(e){ try{ console.warn(e); }catch(_){} G=null; } if(!G){ done(); return; }
+    let t0=performance.now(), up=0; const pu=new Float32Array(12), glow=[0,0,0], hit=[0,0]; let fin=0, slow=16, few=false, o0=false, D=-1, tD=t0, rh=0, q0=0, wasIn=false, picIn=false, prev=t0, TM=0, err=0;
     const frame=()=>{ if(!alive) return; try{ const now=performance.now(), dt=Math.min(60, now-prev); prev=now; const d=Math.max(0, P.current.disp|0); if(d!==D){ if(d>0 && d<=SP.b+400) for(const x of (all[Math.min(all.length-1, d-1)].n||[])) pu[((x.m%12)+12)%12]=1; D=d; tD=now; }
         // the place in the music: from the chord that sounds on, up to the next one — paused, it stands
-        const i=Math.max(0, Math.min(SP.b, d)-1), T=d ? Math.min(mesh.S0[i]+(now-tD), mesh.S0[i+1]-.5) : -1, mov=d && (d>SP.b || mesh.S0[i]+(now-tD)<mesh.S0[i+1]+400); if(mov || q0) TM+=dt/1000;
+        const i=Math.max(0, Math.min(SP.b, d)-1), T=d ? Math.min(M.S0[i]+(now-tD), M.S0[i+1]-.5) : -1, mov=d && (d>SP.b || M.S0[i]+(now-tD)<M.S0[i+1]+400); if(mov || q0) TM+=dt/1000;
         for(let k=0;k<12;k++) pu[k]*=Math.exp(-dt/380);
         if(!wasIn && A.c){ G.was(A.c); wasIn=true; t0=now; } if(!picIn && !fin && B.c){ G.pic(B.c); picIn=true; }
-        // the frame opens with the Mosaic: the first tones are great fields, then the rows close up
-        const e=cl((T-mesh.tA+900)/1100), want=d ? Math.max(1, .60/mesh.deep[Math.min(SP.a, Math.max(1, d))-1]) : 3, w1=want+(1-want)*e*e*(3-2*e); sy=sy ? sy+(w1-sy)*(1-Math.exp(-dt/170)) : w1;
         if(!q0 && d>=SP.b && (picIn || B.bad)){ if(B.bad && !picIn){ setSt(2); tms.push(setTimeout(done, 6400)); return; } q0=now; P.current.onPic(); }
         if(d){ const c=P.current.gc(all[i].n[0].m, 100); for(let k=0;k<3;k++) glow[k]+=(c[k]/255-glow[k])*(1-Math.exp(-dt/260)); }
-        const Q=q0 ? now-q0 : -1, z=q0 ? cl((Q-900)/1000) : 0, sm=cl((T-mesh.tA)/900); const zt=1+.62*Math.pow(1-cl((T-mesh.tA)/(mesh.tB-mesh.tA)),1.2); if(!q0) zs=zs ? zs+(zt-zs)*(1-Math.exp(-dt/260)) : zt; if(!fin && !q0 && d>=SP.b-3 && P.current.full){ const f=P.current.full(); if(f && f.width){ const c=document.createElement('canvas'); c.width=W; c.height=H; const r=Math.max(W/f.width, H/f.height); c.getContext('2d').drawImage(f,(W-f.width*r)/2,(H-f.height*r)/2,f.width*r,f.height*r); G.pic(c); picIn=true; fin=1; } }
-        G.draw({zs, T:q0 ? 1e6 : T, Q:Q<0 ? -1e4 : Q, TM, tA:mesh.tA, sy, calm, pu, glow, g:(.05+.17*sm)*(1-z), fade:1-cl((now-t0)/700), bloom:(.5+.2*sm)*(1-(q0 ? cl((Q-150)/650) : 0))});
+        // the live painting, already finished under the cover, is what the cloth turns into: nothing changes when the cover goes
+        if(!fin && !q0 && d>=SP.b-3 && P.current.full){ const f=P.current.full(); if(f && f.width){ const c=document.createElement('canvas'); c.width=W; c.height=H; const r=Math.max(W/f.width, H/f.height); c.getContext('2d').drawImage(f,(W-f.width*r)/2,(H-f.height*r)/2,f.width*r,f.height*r); G.pic(c); picIn=true; fin=1; } }
+        // the Mosaic keeps to the upper half (the words stand on the dark under it): a new row and the others make room for it, softly
+        slow+=(dt-slow)*.05; if(o0 && slow>34) few=true;
+        const Q=q0 ? now-q0 : -1, o=pfOpenPose(M, Math.min(T, M.tB), Q), r1=.56/o.rows, want=H*(r1+(1/M.R-r1)*Math.min(1, o.e1*1.3)), beat=d ? Math.exp(-(now-tD)/420) : 0; rh=rh ? rh+(want-rh)*(1-Math.exp(-dt/190)) : want;
+        o0=o.e1>.2; if(d && beat>.9){ hit[0]=o.row%1; hit[1]=Math.floor(o.row)*rh/W; }
+        G.draw({...o, few, T:q0 ? 1e6 : T, Q, TM, rh, calm, beat:beat*(1-o.e1), hit, pu, glow, g:.05+.16*o.sm*(1-o.e2), fade:1-cl((now-t0)/700), bloom:(.42+.25*o.sm)*(1-Math.min(1, o.e2*1.6))});
         if(!up && (wasIn || A.bad)){ up=1; setRdy(true); }
         if(q0 && !tms.length && Q>2100){ tms.push(setTimeout(()=>{ if(alive) setSt(2); }, 1500)); tms.push(setTimeout(done, 8000)); }
       }catch(e2){ if(++err>3){ done(); return; } }
@@ -75647,29 +75661,12 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     // Kandinsky and the tile painters, when chosen, keep their original take:
     // hashed over every note (see _TAKE_ORIG / _takeSkip).
     const _hashTo = (chords[0] && chords[0].recorded && !_TAKE_ORIG.includes(style)) ? 1 : chords.length;
-    // FNV-1a-ish hash over each chord's pitches and velocities.
-    let h = 2166136261 >>> 0;
-    for(let i=0; i<_hashTo; i++){
-      const ch = chords[i];
-      const notes = ch.n || ch.notes || (Array.isArray(ch) ? ch : null);
-      if(!notes) continue;
-      h ^= (i+1);
-      h = Math.imul(h, 16777619);
-      for(const note of notes){
-        const m = (note.m !== undefined ? note.m : note) - _kd;
-        const v = note.v !== undefined ? note.v : 100;
-        h ^= (m & 0xff);
-        h = Math.imul(h, 16777619);
-        h ^= (v & 0xff);
-        h = Math.imul(h, 16777619);
-      }
-    }
     // Seed is derived ONLY from chord content — same song = same painting
     // for any given artist style. VARY changes tones → chord hash changes →
     // painting changes (legitimately, because the song itself is different).
     // SHUFFLE changes only the artist → chord hash stays → painting stays
     // identical for that song in the new artist's style.
-    return (h >>> 0);
+    return _noteSeed(chords, _kd, _hashTo);
   }, [chords, structureSeedLock, style, paintKeyD, phaseIndex, loadedSource, info]);
   // The shuffle draw's seed. A recorded take (Compose / Mic) keeps the draw of the
   // empty canvas it started on: keys played never pick another artist — only
@@ -89400,7 +89397,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     if(viewMode==='image' && originalImgUrl){ const F=feedImgElRef.current; if(F.u!==imgShowUrl){ const im=new Image(); im.src=imgShowUrl; F.u=imgShowUrl; F.el=im; } const im=F.el; if(im && im.complete && im.naturalWidth){ if(!F.cv || F.cw!==W || F.ch!==Hh || F.cu!==F.u){ const o=document.createElement('canvas'); o.width=W; o.height=Hh; const ri=Math.max(W/im.naturalWidth, Hh/im.naturalHeight), iw=im.naturalWidth*ri, ih=im.naturalHeight*ri; o.getContext('2d').drawImage(im,(W-iw)/2,(Hh-ih)/2,iw,ih); F.cv=o; F.cw=W; F.ch=Hh; F.cu=F.u; } x.drawImage(F.cv,0,0);
         if(playing || anim || holdPaused){ const r=Math.max(W/s.width, Hh/s.height), dw=s.width*r, dh=s.height*r; x.globalCompositeOperation='screen'; x.globalAlpha=.7; x.drawImage(s,(W-dw)/2,(Hh-dh)/2,dw,dh); x.globalCompositeOperation='source-over'; x.globalAlpha=1; } return; } }
     const r=Math.max(W/s.width, Hh/s.height), dw=s.width*r, dh=s.height*r; x.drawImage(s,(W-dw)/2,(Hh-dh)/2,dw,dh);
-    if((playing || anim || holdPaused) && (disp|0)<chords.length){ const G=feedGhostRef.current, now=performance.now(); if((disp|0)<=1 || !G.t0) G.t0=now; const op=feedCards[feedAt] && feedCards[feedAt].op, a=(op ? .36 : _FEED_GHOST_A)*Math.max(0, 1-(now-G.t0)/(op ? 60000 : _FEED_GHOST_MS));   /* after the opening the painting stays under the strokes: the tones light it up again */ if(a>0.004){ const g=_feedGhost(); if(g && g.width && g.height){ const rg=Math.max(W/g.width, Hh/g.height), gw=g.width*rg, gh=g.height*rg; x.globalAlpha=a; x.drawImage(g,(W-gw)/2,(Hh-gh)/2,gw,gh); x.globalAlpha=1; } } } }catch(_){} };   // the underpainting over the live strokes: the same picture, so painted places stay as they are
+    if((playing || anim || holdPaused) && (disp|0)<chords.length){ const G=feedGhostRef.current, now=performance.now(); if((disp|0)<=1 || !G.t0) G.t0=now; const op=feedCards[feedAt] && feedCards[feedAt].op, a=(op ? .5 : _FEED_GHOST_A)*Math.max(0, 1-(now-G.t0)/(op ? 60000 : _FEED_GHOST_MS));   /* after the opening the painting stays under the strokes: the tones light it up again */ if(a>0.004){ const g=_feedGhost(); if(g && g.width && g.height){ const rg=Math.max(W/g.width, Hh/g.height), gw=g.width*rg, gh=g.height*rg; x.globalAlpha=a; x.drawImage(g,(W-gw)/2,(Hh-gh)/2,gw,gh); x.globalAlpha=1; } } } }catch(_){} };   // the underpainting over the live strokes: the same picture, so painted places stay as they are
   // the look on screen, to keep with a card
   feedDrawRef.current = _feedDraw;
   const _feedSelNow = ()=> viewMode==='image' ? ({ img:true, comp:imgComposer, cstage:composerStage.slice(), isig:!!imgSigActive }) : ({ style, phase:phaseIndex|0, mode, ...(xmPalRef.current ? {xm:true} : {}), notes:notesMode, stage:painterStage.slice(), sig:!!sigActive, look:_stLookNow() });   // look: the whole look (a drawn painter, its variant, a fusion's members and variants) — back and forth it comes back the same
@@ -90061,8 +90058,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   const liveHomeRef = useRef(null);   // {piece, sel, snap} — what the first screen shows now: a tap starts this one
   // lhStepRef: the step on the screen; lhHistRef: per step, its painting once made (c) and the same under the screen's shade (f);
   // lhNowRef: For You handed the screen back under a finger (the painting stands at once); lhPaintedRef: the last one on the screen;
-  // lhBagRef: the painters still to come before any comes again; lhFirstImgRef: Klimt's Fifth, the picture (see PF_FIRST)
-  const lhStepRef = useRef(0); const lhHistRef = useRef({}); const lhNowRef = useRef(null); const lhPaintedRef = useRef(null); const lhBagRef = useRef(null); const lhToneRef = useRef(null); const lhFirstImgRef = useRef(null); const lhImgsRef = useRef({}); const [lhRz, setLhRz] = useState(0);
+  // lhFirstImgRef: the first painting, the picture (see PF_FIRST)
+  const lhStepRef = useRef(0); const lhHistRef = useRef({}); const lhNowRef = useRef(null); const lhPaintedRef = useRef(null); const lhToneRef = useRef(null); const lhFirstImgRef = useRef(null); const lhImgsRef = useRef({}); const [lhRz, setLhRz] = useState(0);
   const liveCvRef = useRef(null); const liveOutRef = useRef(null); const liveListRef = useRef(null); const liveChordsRef = useRef({});
   // your My Music too: the pieces whose notes are at hand (a MIDI, or an audio already read once), long enough for a painting
   const liveMineRef = useRef([]);
@@ -90076,12 +90073,11 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       return r.blob.arrayBuffer().then(ab=>{ const {raw,div,temps}=parseMidi(ab); const cs=toChords(raw,div,temps).map((c,i)=>({...c,n:[...c.n].sort((a,b)=>b.m-a.m),idx:i})); C[idx]=cs; return cs; }); }
     const ab=b64ToArrayBuffer(BUILTIN_PIECES[idx].b64); const {raw,div,temps}=parseMidi(ab); const ev=toChords(raw,div,temps); const cs=ev.map((c,i)=>({...c,n:[...c.n].sort((a,b)=>b.m-a.m),idx:i})); C[idx]=cs; return cs; };   // the tones from the top, as the player keeps them: a painting's lot is drawn from the first tone of each chord — in another order the reel showed another painting than the tap started
   const _liveName = (idx)=>{ if(typeof idx==='string'){ const r=liveMineRef.current.find(x=>'m'+x.id===idx); return pfSongTitle(String((r && r.name)||'')); } return String(BUILTIN_NAMES[idx]||''); };
-  // a painting of the first screen made ready for its frame (box): what the painting is and how large
-  const _lhPrep = (it, cs, box)=>{ const st=it.style; const skip=!!(st && _TAKE_ORIG.includes(st)); let se=0.5; try{ const c=computeSongCharacter(cs); se=c ? c.energy : 0.5; }catch(_){}
-    const fv={ style:st, keys:null, fa:null, phase:it.phase|0, seed:(it.sd!=null ? it.sd : pollockSessionSeed)>>>0, cap:null, mode:it.mode||'harmony', tone, pal:it.pal||null, ks:0, se, dna:null, skip, liveE:false, compose:false, own:null, lim:1 };   // a carol's painters: its palette (see PF_XMAS_LOOKS)
+  // a painting of the first screen made ready: what the painting is, in the frame the player paints it in
+  const _lhPrep = (it, cs)=>{ const st=it.style; const skip=!!(st && _TAKE_ORIG.includes(st)); let se=0.5; try{ const c=computeSongCharacter(cs); se=c ? c.energy : 0.5; }catch(_){}
+    const fv={ style:st, keys:null, fa:null, phase:it.phase|0, seed:(it.sd!=null ? it.sd : _noteSeed(cs, _keyD(cs), cs.length))>>>0, cap:null, mode:it.mode||'harmony', tone, pal:it.pal||null, ks:0, se, dna:null, skip, liveE:false, compose:false, own:null, lim:1 };   // a carol's painters: its palette (see PF_XMAS_LOOKS)
     const lay=_favLayout(fv, cs); if(!lay) return null;
-    const bw=box ? box.clientWidth : 0, bh=box ? box.clientHeight : 0; if(bw>40 && bh>40){ lay.CW=bw; lay.CH=bh; }   // painted in the card's own frame, as the Studio paints (a painter's picture, not the mosaic grid)
-    return {st, fv, lay, bw, bh}; };
+    return {fv, lay}; };
   // the place j in the list: its painting (drawn from the hat once, then kept)
   // The list grows piece by piece: a piece's Mosaic, then its painters — the Fifth's are Klimt and the reel's first seven in their order,
   // every later piece draws seven from the bag (all of PF_REEL, shuffled; no painter twice in one piece).
@@ -90099,14 +90095,15 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       try{ const N=_xmAfter(X.piece), u=N && ('/studio/x'+N.piece+'.webp'), M=lhImgsRef.current; if(u && M && !M[u]){ const im=new Image(); im.onerror=()=>{ im.bad=true; }; im.src=u; M[u]=im; } }catch(_){} };
     while(L.length<=j){
       if(!L.length){ const X=_xmOpen();   // Christmas: this launch's carol
-        if(X){ carol(X); lhBagRef.current=PF_REEL.slice(); continue; }
-        L.push({piece:PF_FIRST.piece, mos:true}, {piece:PF_FIRST.piece, style:PF_FIRST.style, phase:PF_FIRST.phase, first:true}); PF_REEL.slice(0,7).forEach(x=>L.push({piece:PF_FIRST.piece, style:x[0], phase:x[1]})); lhBagRef.current=PF_REEL.slice(7);
+        if(X){ carol(X); continue; }
+        L.push({piece:PF_FIRST.piece, mos:true}, {piece:PF_FIRST.piece, style:PF_FIRST.style, phase:PF_FIRST.phase, first:true}); PF_REEL_OF[PF_FIRST.piece].slice(0,7).forEach(x=>L.push({piece:PF_FIRST.piece, style:x[0], phase:x[1]}));
         try{ const N=_xmAfter(PF_FIRST.piece), u=N && ('/studio/x'+N.piece+'.webp'), M=lhImgsRef.current; if(u && M && !M[u]){ const im=new Image(); im.onerror=()=>{ im.bad=true; }; im.src=u; M[u]=im; } }catch(_){}   // (the carol that follows the Fifth: its picture is sent for)
         continue; }
       { const X=_xmAfter(L[L.length-1].piece); if(X){ carol(X); continue; } }   // Christmas: the next carol — the reel does not leave the carols
-      const piece=_livePick(L[L.length-1].piece), had={}; L.push({piece, mos:true});
-      for(let n=0;n<7;n++){ let B=lhBagRef.current; if(!B || !B.length){ B=PF_REEL.slice(); for(let i=B.length-1;i>0;i--){ const q=Math.floor(Math.random()*(i+1)); const x=B[i]; B[i]=B[q]; B[q]=x; } lhBagRef.current=B; }
-        let at=B.findIndex(x=>!had[x[0]]); if(at<0) at=0; const x=B.splice(at,1)[0]; had[x[0]]=1; L.push({piece, style:x[0], phase:x[1]}); } }
+      const piece=_livePick(L[L.length-1].piece), B=(PF_REEL_OF[piece] || PF_REEL).slice(); L.push({piece, mos:true});
+      for(let i=B.length-1;i>0;i--){ const q=Math.floor(Math.random()*(i+1)); [B[i],B[q]]=[B[q],B[i]]; }
+      { const l=[...L].reverse().find(x=>x.style); if(l && B[0][0]===l.style) B.push(B.shift()); }   // (not the painter who has just been there)
+      B.slice(0,7).forEach(x=>L.push({piece, style:x[0], phase:x[1]})); }
     return L[j]; };
   // the step j as it will stand on the screen, the size of its frame: made once, kept while it is near (the reel and a finger coming
   // down from For You show the same picture). null: not at hand yet (one of yours still being read, Klimt's picture on its way) or,
@@ -90121,10 +90118,10 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     let cs=null; try{ cs=_liveChords(it.piece); }catch(_){ cs=null; }
     if(cs && typeof cs.then==='function'){ if(!rec.w){ rec.w=1; cs.then((x)=>{ rec.w=0; if(!x || !x.length) rec.bad=1; }).catch(()=>{ rec.w=0; rec.bad=1; }); } return null; }
     if(!cs || !cs.length){ rec.bad=1; return null; }
-    // a painter paints in the card's frame. The Mosaic keeps its own (its grid is laid out for that one) and covers the card from the middle,
-    // exactly as For You shows it once it plays (_feedDraw) — painted at the size it is shown at, so its blocks stay sharp
-    const P=_lhPrep(it.mos ? {piece:it.piece, style:null, phase:0, mode:it.mode, pal:it.pal} : it, cs, it.mos ? null : box); if(!P){ rec.bad=1; return null; }
-    const S1=it.mos ? Math.min(4, S*Math.max(bw/Math.max(1,P.lay.CW), bh/Math.max(1,P.lay.CH))) : S;
+    // painted in the player's own frame, covering the card from the middle, exactly as For You shows it once it plays (_feedDraw): the tap starts
+    // the very painting that stands here (26 Dec 2026; a painter used to fill the card's frame and came out laid differently once it played)
+    const P=_lhPrep(it.mos ? {piece:it.piece, style:null, phase:0, mode:it.mode, pal:it.pal} : it, cs); if(!P){ rec.bad=1; return null; }
+    const S1=Math.min(4, S*Math.max(bw/Math.max(1,P.lay.CW), bh/Math.max(1,P.lay.CH)));
     P.fv.lim=cs.length; const c=document.createElement('canvas'); try{ _favPaint(c, P.fv, {chords:cs}, S1, tone, P.lay); }catch(_){ rec.bad=1; return null; }
     rec.c = (c.width===W && c.height===H) ? c : fit(c, c.width||1, c.height||1); rec.f=null; return rec.c; };
   // the step j under the first screen's shade (PF_SHADE), as a finger coming down from For You's first painting brings it
