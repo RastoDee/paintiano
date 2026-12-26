@@ -14507,7 +14507,7 @@ function _hgRoundDogFit(ctx,mx,my,W,H,dir,col,ink,O,pose){ const b=_RDOG_BOX[pos
   _hgRoundDog(ctx,mx+(0.4-b[2])*u*dir,my-2.25*u-b[3]*u,s,dir,col,ink,O,null,pose); }
 function _hgChild(ctx,x,y,u,col,ink,O){ const P=[{e:[x,y,0.42*u,0.46*u,0]},{e:[x,y-0.78*u,0.36*u,0.36*u,0]},{c:[x-0.22*u,y-0.25*u,x-0.62*u,y-0.72*u,0.18*u]},{c:[x+0.22*u,y-0.25*u,x+0.62*u,y-0.72*u,0.18*u]},{c:[x-0.25*u,y+0.36*u,x-0.62*u,y+0.52*u,0.2*u]},{c:[x+0.25*u,y+0.36*u,x+0.62*u,y+0.52*u,0.2*u]}]; _hgParts(ctx,P,col,ink,O); }
 // ── the colours of a piece, the most used first, and the one that stands out on a ground
-function _hgStats(chords,gc,isBW){ const cnt=new Map(), key=new Map(); const cn=chords.length, step=Math.max(1,Math.floor(cn/90));
+function _hgStats(chords,gc,isBW){ if(chords._score) chords=chords._score;   /* a Mic take: its score's own colours, so the ground stays as the notes come in (_micPaint, 05-main) */ const cnt=new Map(), key=new Map(); const cn=chords.length, step=Math.max(1,Math.floor(cn/90));
   for(let i=0;i<cn;i+=step){ const c=chords[i]; if(!c||!c.n||!c.n.length) continue; const p=_hgPalOf(_picChord(chords,i,gc,isBW).rgb,isBW); const k=p.join(','); cnt.set(k,(cnt.get(k)||0)+1); key.set(k,p); }
   const out=[...cnt.keys()].sort((x,y)=>cnt.get(y)-cnt.get(x)).map(k=>key.get(k)); return out.length?out:[_hgPastel(_HG_PAL[0])]; }
 function _hgAt(chords,i,gc,isBW){ const cn=chords.length; return _hgPalOf(_picChord(chords,Math.max(0,Math.min(cn-1,i|0)),gc,isBW).rgb,isBW); }
@@ -70387,6 +70387,53 @@ function _takePadM(arr){
   pad._livePad=true;
   return pad;
 }
+// A MIC TAKE IS PAINTED LIKE A PIECE FROM A FILE (26 Dec 2026, his report: with a painter or a fusion "the variants change with
+// every tone"). The painters read the whole piece to choose the way they paint and the shapes; a take has no end while it is
+// sung, so every new note changed that reading and with it the picture. So the shapes of a take come from a SCORE of a full
+// piece's length (_MIC_P chords), written once from the take's first note and never touched again: one take = one composition,
+// which fills in as with a file. The colours are the take's own: every heard chord owns the next stretch of the score (_micAt:
+// the first ones a wide stretch, later ones ever smaller, so the picture never has to be laid out anew however long you sing)
+// and there every note is laid in its real colour. Which score note stands for which real one travels in the fraction of the
+// velocity (harmless for the painters, exact in binary); the colour function made here reads it back. A colour asked for a
+// bare tone (a ground, a family) is a tone of the take's first chord, then one near it in its key.
+const _MIC_P = 384;
+const _isMicTake = (arr)=> !!(arr && arr[0] && arr[0].recorded && arr[0].mic);
+const _micAt = (n)=> Math.min(_MIC_P, Math.round(_MIC_P*n/(n+24)));   // score chords covered by the first n heard ones
+const _micScores = new Map();
+function _micScore(c0){
+  const n0=(c0.n||[])[0]||{m:60,v:80}, key=(n0.m|0)+'.'+(n0.v|0)+'.'+Math.round(n0.durMs||0); const hit=_micScores.get(key); if(hit) return hit;
+  let a=2166136261>>>0; for(const x of [n0.m|0, n0.v|0, Math.round(n0.durMs||0)]) a=Math.imul(a^(x&0xffff),16777619)>>>0;
+  const R=()=>{ a=(a+0x6D2B79F5)>>>0; let t=a; t=Math.imul(t^(t>>>15),t|1); t^=t+Math.imul(t^(t>>>7),t|61); return ((t^(t>>>14))>>>0)/4294967296; };
+  const SC=R()<0.68 ? [0,2,4,5,7,9,11] : [0,2,3,5,7,8,10], step=(d)=>{ const o=Math.floor(d/7); return SC[((d%7)+7)%7]+12*o; };
+  const beat=170+230*R(), loud=62+26*R(), swell=10+16*R(), wide=0.8+1.4*R(), thick=0.25+0.5*R(), top0=66+5*R(), peak=0.5+0.35*R(), rise=(R()-0.3)*8;
+  // a tune: a motif of eight steps with its rhythm, led through the harmony, varied, with a breath at the end of a line
+  const mot=[], mo=()=>{ let d=0; const m=[]; for(let i=0;i<8;i++){ m.push({d, q:R()<0.62?1:R()<0.6?2:0.5}); d+=Math.round((R()-0.5)*4*wide); } return m; };
+  for(let i=0;i<3;i++) mot.push(mo());
+  const HM=[0,3,4,0,5,3,4,0], T=[]; let t=0;
+  for(let p=0;T.length<_MIC_P;p++){ const m=mot[[0,0,1,0,2,1,0,2][p%8]], h=HM[p%8], turn=R()<0.3 ? -1 : 1, arc=1-Math.min(1,Math.abs(p*8/_MIC_P-peak)/0.6);
+    for(let i=0;i<8 && T.length<_MIC_P;i++){ const e=m[i], ms=e.q*beat, v=Math.round(Math.max(38,Math.min(112,loud+swell*(arc*2-0.8)+(i===0?7:0)+(R()-0.5)*12)));
+      const top=Math.max(52,Math.min(93,60+step(Math.round((top0-60)*7/12)+h%4+turn*e.d+Math.round(rise*arc)))), n=[{m:top,v,durMs:Math.round(ms*0.95)}];
+      if(i%4===0) n.push({m:Math.max(33,36+step(h)+(R()<0.4?12:0)),v:Math.max(34,v-10),durMs:Math.round(beat*3)});
+      if(R()<thick) n.push({m:Math.max(45,top-(SC[2]===3?3:4)-(R()<0.5?5:0)),v:Math.max(34,v-14),durMs:Math.round(ms)});
+      n.sort((x,y)=>y.m-x.m); T.push({n, idx:T.length, startMs:Math.round(t), durQ:Math.max(0.25,ms/500), _E:0.5}); t+=ms; }
+    if(p%4===3) t+=beat*(1+2*R()); }
+  const w=new Array(12).fill(0); for(const c of T) for(const q of c.n) w[((q.m%12)+12)%12]+=q.durMs*q.v; const rank=new Array(12); [...Array(12).keys()].sort((x,y)=>w[y]-w[x]||x-y).forEach((pc,i)=>{ rank[pc]=i; });
+  if(_micScores.size>24) _micScores.clear(); const S={T,rank}; _micScores.set(key,S); return S; }
+// what a painter gets for the first `lim` chords of a take: the score with the heard notes tied in, how far it is painted, its colours
+function _micPaint(chords, lim, gc){
+  const {T,rank}=_micScore(chords[0]), n=Math.max(0,Math.min(chords.length,lim|0)), L=n ? Math.max(1,_micAt(n)) : 0, own=new Array(L), out=T.slice(); out._score=T;
+  for(let i=0;i<n;i++){ const a=_micAt(i), b=Math.min(L,_micAt(i+1)), ns=(chords[i]&&chords[i].n)||[]; if(!ns.length) continue;
+    for(let j=a;j<b;j++){ own[j]={c:chords[i], ns, r:j-a}; const c=T[j]; out[j]={...c, n:c.n.map((q,k)=>({...q, v:q.v+(j*4+k+1)/4096}))}; } }
+  // the bare tones: the first chord's own, then the tones nearest to them in its key — settled at the first note, so a ground never changes under the painting
+  const ord=[], pc0=((Math.round((((chords[0]&&chords[0].n)||[])[0]||{m:60}).m)%12)+12)%12;
+  for(const q of ((chords[0]&&chords[0].n)||[])){ const pc=((Math.round(q.m)%12)+12)%12; if(!ord.includes(pc)) ord.push(pc); }
+  for(const d of [7,4,9,2,5,11,3,10,8,1,6,0]){ const pc=(pc0+d)%12; if(!ord.includes(pc)) ord.push(pc); }
+  const pcs=rank.map(r=>ord[r]);
+  const g=(m,v)=>{
+    if(typeof v==='number'){ const f=(v-Math.floor(v))*4096, k=Math.round(f)-1; if(k>=0 && Math.abs(f-k-1)<1e-6){ const j=k>>2, o=own[j], q=o && T[j].n[k&3];
+      if(q){ const x=o.ns[(o.r+(k&3))%o.ns.length], e0=_curE; if(o.c._E!==undefined) _setCurE(o.c._E); try{ return gc(x.m+Math.round(m-q.m), x.v===undefined ? 80 : x.v); } finally { _setCurE(e0); } } } }
+    const r=Math.round(m), pc=((r%12)+12)%12, to=pcs[pc]; return gc(r-pc+to, v); };
+  return {chords:out, lim:L, gc:g}; }
 // Song key of a Favorite: a hash over everything in the notes that reaches the paint.
 function _favHash(arr){
   let h=2166136261>>>0;
@@ -70434,7 +70481,8 @@ function _favPaint(cv, fav, piece, S, liveTone, lay){
     const gc = _gcMake(fav.mode, fav.tone, fav.pal, (fav.ks|0)+_kd);
     const style = fav.style || null, seed = fav.seed>>>0, mode = _paintModeOf(fav.mode, fav.pal), ph = fav.phase|0, lim = (fav.lim>0) ? Math.min(chords.length, fav.lim|0) : chords.length;   // fav.lim: a partly painted picture (the first screen painting itself)
     const cp0 = chords;   // See music paints what plays, as on screen: every tone in its own colour
-    const cp = fav.skip ? cp0 : _takePadM(cp0);
+    const mic = ((fav.mf|0)>=2 && _isMicTake(chords) && (fav.keys || (style && _FAV_OVERLAY.includes(style)))) ? _micPaint(chords, lim, gc) : null;   // mf 2: a Mic take painted on its score (an older Mic favorite keeps its old way)
+    const cp = mic ? mic.chords : fav.skip ? cp0 : _takePadM(cp0), plim = mic ? mic.lim : lim, pgc = mic ? mic.gc : gc;
     if(cp!==cp0 && cp._livePad && fav.compose){ cp._exactTone = true; cp._objFirst = true; }
     _ensureEnergies(chords, !!fav.liveE);
     ctx.clearRect(0,0,CW,CH);
@@ -70442,22 +70490,22 @@ function _favPaint(cv, fav, piece, S, liveTone, lay){
       for(let i=0;i<=q.N;i++){ ctx.beginPath(); ctx.moveTo(i*q.BW,0); ctx.lineTo(i*q.BW,CH); ctx.stroke(); ctx.beginPath(); ctx.moveTo(0,i*q.BH); ctx.lineTo(CW,i*q.BH); ctx.stroke(); } };
     if(fav.keys){
       const jg = pg || g;
-      _jamPaint(ctx, CW, CH, jg.N, jg.BW, jg.BH, jg, cp, lim, gc, fav.keys, seed, mode, ph, false, S);
+      _jamPaint(ctx, CW, CH, jg.N, jg.BW, jg.BH, jg, cp, plim, pgc, fav.keys, seed, mode, ph, false, S);
     } else if(style && _FAV_OVERLAY.includes(style)){
       const sg = pg || g;
       if(style==='pollock'){ ctx.fillStyle='#f2ede0'; ctx.fillRect(0,0,CW,CH); }
       else if(!_FAV_FULL.includes(style)){
         ctx.fillStyle='#04040a'; ctx.fillRect(0,0,CW,CH); lines(sg);
-        for(let i=0;i<lim;i++){
-          const chord=chords[i]; if(!chord) break; _setCurE(chord._E);
+        for(let i=0;i<plim;i++){
+          const chord=(mic ? cp : chords)[i]; if(!chord) break; _setCurE(chord._E);
           const cell=sg.cells && sg.cells[chord.idx];
-          if(cell){ if(cell.segments) cell.segments.forEach(s=>drawBlock(ctx,s.x,s.y,chord.n,gc,s.w,s.h,style)); else drawBlock(ctx,cell.x,cell.y,chord.n,gc,cell.w,cell.h,style); }
-          else{ const si=chord.idx%(sg.N*sg.N), col=si%sg.N, row=Math.floor(si/sg.N); drawBlock(ctx,col*sg.BW,row*sg.BH,chord.n,gc,sg.BW,sg.BH,style); }
+          if(cell){ if(cell.segments) cell.segments.forEach(s=>drawBlock(ctx,s.x,s.y,chord.n,pgc,s.w,s.h,style)); else drawBlock(ctx,cell.x,cell.y,chord.n,pgc,cell.w,cell.h,style); }
+          else{ const si=chord.idx%(sg.N*sg.N), col=si%sg.N, row=Math.floor(si/sg.N); drawBlock(ctx,col*sg.BW,row*sg.BH,chord.n,pgc,sg.BW,sg.BH,style); }
         }
       }
       _setCurE(0.5);
       _resetCtxState(ctx);
-      _fuRealOverlay(style, ctx, CW, CH, cp, lim, gc, seed, mode, ph);
+      _fuRealOverlay(style, ctx, CW, CH, cp, plim, pgc, seed, mode, ph);
     } else if(!style && _mzFormOf(ph)){   // the Mosaic in one of its other forms
       drawMosaicForm(ctx, CW, CH, chords, lim, gc, ph);
     } else {
@@ -75643,7 +75691,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   // It's set by VARY (Random off), and cleared when Random turns on, on a new
   // mood/source, or on Clear.
   const [structureSeedLock, setStructureSeedLock] = useState(null);
-  // Painters that keep their ORIGINAL Compose / Mic take (no take plan — see
+  // Painters that keep their ORIGINAL Compose take (no take plan — see
   // _takeSkip): Kandinsky, and the tile painters, whose tiles must always fill the
   // whole canvas — Kusama, Vasarely, Klimt, Haring, Klee, Lichtenstein.
   const _TAKE_ORIG = ['kandinsky','kusama','bulge','gold','pop','klee','lichtenstein'];
@@ -75661,8 +75709,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     // look) while you played. One take keeps one painting that grows, like Music;
     // the take still replays and exports as that same painting.
     // Kandinsky and the tile painters, when chosen, keep their original take:
-    // hashed over every note (see _TAKE_ORIG / _takeSkip).
-    const _hashTo = (chords[0] && chords[0].recorded && !_TAKE_ORIG.includes(style)) ? 1 : chords.length;
+    // hashed over every note in Compose (see _TAKE_ORIG / _takeSkip); a Mic take is painted on its score.
+    const _hashTo = (chords[0] && chords[0].recorded && (chords[0].mic || !_TAKE_ORIG.includes(style))) ? 1 : chords.length;   // the Mic: every painter keeps one painting (see _micScore)
     // Seed is derived ONLY from chord content — same song = same painting
     // for any given artist style. VARY changes tones → chord hash changes →
     // painting changes (legitimately, because the song itself is different).
@@ -75778,7 +75826,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   const fuStyle = fuPick;
   const fuStyleNow = proStatus!=='free' ? fuStyle : 'A';
   try{ globalThis.__PAINT_FU_STYLE = fuStyleNow; }catch(_){}
-  try{ globalThis.__PAINT_LIVE = !!(composeMode || micActive); }catch(_){}   // the painters know the notes come as you play them (Compose, the Mic): Picasso listens leaves out the blue period there
+  try{ globalThis.__PAINT_LIVE = !!composeMode; }catch(_){}   // the painters know the notes come as you play them (Compose): Picasso listens leaves out the blue period there. A Mic take is painted on a whole score (_micScore), as a file
   // the composers' own Fusion style (Jam session) — a separate switch; until it is first touched it follows the painters' value
   const [jamFlipN, setJamFlipN] = useState(0);
   const [, setJamTick] = useState(0);
@@ -77952,8 +78000,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   // Kandinsky and the tile painters (_TAKE_ORIG) painting alone keep their ORIGINAL
   // take: the live grid / tiles that reflow over the whole canvas as you play, no
   // plan, no take frame, re-seeded on every note when chosen. In a Jam they follow
-  // the take plan like everyone on stage.
-  const _takeSkip = (st)=> _TAKE_ORIG.includes(st) && ((styleRef.current!==null ? 1 : 0) + ((painterStageRef.current||[]).length)) < 2;
+  // the take plan like everyone on stage. Compose only: a Mic take has its score (_micScore).
+  const _takeSkip = (st)=> _TAKE_ORIG.includes(st) && !_isMicTake(chords) && ((styleRef.current!==null ? 1 : 0) + ((painterStageRef.current||[]).length)) < 2;
   // The cells under a painter (Kandinsky's, Miró's, Picasso's… blocks). The live
   // grid reflows on every note — one note filled the whole canvas with a single
   // giant block — so a take's painter sits on a grid laid out once for the PLAN:
@@ -77963,7 +78011,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   const _takeGridRef = useRef({ key:'', g:null });
   const _takeGrid = (st, arr)=>{
     const ti=_takeInfo(arr); if(!ti || !_takePainter(st) || _takeSkip(st) || !_takeFrame()) return null;
-    return _planGrid(ti.nv, true);
+    return _planGrid(_isMicTake(arr) ? _MIC_P : ti.nv, true);
   };
   const _planGrid = (nv, portrait)=>{
     const vp=(typeof window!=='undefined' && window.innerWidth) ? window.innerWidth : 540;
@@ -78366,13 +78414,16 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         return;
       }
       lastOverlayPaintRef.current = nowMs;
+      // A Mic take: painted on its score, as a piece from a file (see _micScore)
+      const _mic = (lim>0 && (_jamKeys || isOverlayStyle) && _isMicTake(chords)) ? _micPaint(chords, lim, gc) : null;
+      const _pc = _mic ? _mic.chords : _chordsPaint, _pl = _mic ? _mic.lim : lim, _pg = _mic ? _mic.gc : gc;
       if(_jamKeys && lim>0){
         _setArtistSeed(pollockSessionSeed);
         _setVariantCap((proStatus==='free' && !sigActiveRef.current && !(fuRollRef.current && fuRollRef.current.sig) && !feedFirstRef.current && (style||shuffleStyle)!==artistOfDay && !(tastePreviewKeyRef.current && style===tastePreviewKeyRef.current)) ? FREE_VARIANTS : null);
         _ensureEnergies(chords, _liveE);
         ctx.clearRect(0,0,CW,CH);
         { const _jg=_takeGrid('ensemble', chords) || grid;
-          _jamPaint(ctx, CW, CH, _jg.N, _jg.BW, _jg.BH, _jg, _chordsPaint, lim, gc, _jamKeys, pollockSessionSeed, mode, paintPhase, false, SS); }
+          _jamPaint(ctx, CW, CH, _jg.N, _jg.BW, _jg.BH, _jg, _pc, _pl, _pg, _jamKeys, pollockSessionSeed, mode, paintPhase, false, SS); }
         paintGenRef.current++; lastPaintRef.current={disp:lim,chords,grid,gc,style,viewMode,pending,info,anim,playing,stamp,mode,holdPaused,pollockSessionSeed,phaseIndex:paintPhase,shuffleArtistIndex,jamSig:_jamSig};
         return;
       }
@@ -78391,7 +78442,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         // is intentionally NOT in the key — growth is handled incrementally.
         // A recorded take's painter sits on its plan grid (see _takeGrid).
         const _sg=_takeGrid(style, chords) || grid;
-        const subKey=`${CW}x${CH}|${style}|${mode}|${tone}|${stamp}|${pollockSessionSeed}|${_sg===grid?'g':'plan'+_sg.cells.length}`;
+        const subKey=`${_mic ? 'mic'+_favHash(chords.slice(0,1)) : ''}${CW}x${CH}|${style}|${mode}|${tone}|${stamp}|${pollockSessionSeed}|${_sg===grid?'g':'plan'+_sg.cells.length}`;
         let sctx=sub.ctx;
         if(sub.key!==subKey||sub.CW!==CW||sub.CH!==CH||sub.SS!==SS||!sub.canvas){
           if(!sub.canvas||sub.CW!==CW||sub.CH!==CH||sub.SS!==SS){
@@ -78412,7 +78463,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         // stale-but-harmless — they're hidden under the overlay which only
         // paints up to `lim`. But to be correct on scrub-back we rebuild when
         // lim drops below what we've drawn.
-        if(lim<sub.builtTo){
+        if(_pl<sub.builtTo){
           sctx.fillStyle='#04040a';sctx.fillRect(0,0,CW,CH);
           sctx.strokeStyle='rgba(255,255,255,0.025)';sctx.lineWidth=.5;
           for(let i=0;i<=_sg.N;i++){sctx.beginPath();sctx.moveTo(i*_sg.BW,0);sctx.lineTo(i*_sg.BW,CH);sctx.stroke();sctx.beginPath();sctx.moveTo(0,i*_sg.BH);sctx.lineTo(CW,i*_sg.BH);sctx.stroke();}
@@ -78429,21 +78480,21 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         _setVariantCap((proStatus==='free' && !sigActiveRef.current && !(fuRollRef.current && fuRollRef.current.sig) && !feedFirstRef.current && (style||shuffleStyle)!==artistOfDay && !(tastePreviewKeyRef.current && style===tastePreviewKeyRef.current)) ? FREE_VARIANTS : null);
         _ensureEnergies(chords, _liveE);
         if(!fullCanvasOverlay){
-          for(let i=sub.builtTo;i<lim;i++){
-            const chord=chords[i];if(!chord)break; _setCurE(chord._E); // stale disp / lim past chords → bail, don't destructure undefined
+          for(let i=sub.builtTo;i<_pl;i++){
+            const chord=(_mic ? _pc : chords)[i];if(!chord)break; _setCurE(chord._E); // stale disp / lim past chords → bail, don't destructure undefined
             const{n:notes,idx}=chord;
             const cell=_sg.cells&&_sg.cells[idx];
             if(cell){
-              if(cell.segments) cell.segments.forEach(s=>drawBlock(sctx,s.x,s.y,notes,gc,s.w,s.h,style));
-              else drawBlock(sctx,cell.x,cell.y,notes,gc,cell.w,cell.h,style);
+              if(cell.segments) cell.segments.forEach(s=>drawBlock(sctx,s.x,s.y,notes,_pg,s.w,s.h,style));
+              else drawBlock(sctx,cell.x,cell.y,notes,_pg,cell.w,cell.h,style);
             }else{
               const si=idx%(_sg.N*_sg.N),col=si%_sg.N,row=Math.floor(si/_sg.N);
-              drawBlock(sctx,col*_sg.BW,row*_sg.BH,notes,gc,_sg.BW,_sg.BH,style);
+              drawBlock(sctx,col*_sg.BW,row*_sg.BH,notes,_pg,_sg.BW,_sg.BH,style);
             }
           }
         }
         _setCurE(0.5);
-        sub.builtTo=Math.max(sub.builtTo,lim);
+        sub.builtTo=Math.max(sub.builtTo,_pl);
         // Blit the cached substrate to the visible canvas in one operation.
         ctx.clearRect(0,0,CW,CH);
         if(style==='pollock'){
@@ -78457,30 +78508,30 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         // Run the canvas-wide overlay on top (this is the only per-frame cost
         // that legitimately scales with lim).
         _resetCtxState(ctx);
-        if(style==='pollock')   drawPollockOverlay(ctx, CW, CH, _chordsPaint, lim, gc, pollockSessionSeed, mode, paintPhase);
-        else if(style==='picasso')  drawPicassoOverlay(ctx, CW, CH, _chordsPaint, lim, gc, pollockSessionSeed, mode, paintPhase);
-        else if(style==='kusama')   drawKusamaOverlay(ctx, CW, CH, _chordsPaint, lim, gc, pollockSessionSeed, paintPhase);
-        else if(style==='miro')     drawMiroOverlay(ctx, CW, CH, _chordsPaint, lim, gc, pollockSessionSeed, mode, paintPhase);
-        else if(style==='kandinsky')drawKandinskyOverlay(ctx, CW, CH, lim, pollockSessionSeed, mode, gc, paintPhase, _chordsPaint.length, _chordsPaint);
-        else if(style==='rothko')   drawRothkoOverlay(ctx, CW, CH, _chordsPaint, lim, gc, pollockSessionSeed, mode, paintPhase);
-        else if(style==='matisse')  drawMatisseOverlay(ctx, CW, CH, _chordsPaint, lim, gc, pollockSessionSeed, mode, paintPhase);
-        else if(style==='mondrian') drawMondrianOverlay(ctx, CW, CH, _chordsPaint, lim, gc, pollockSessionSeed, mode, paintPhase);
-        else if(style==='bauhaus') drawBauhausOverlay(ctx, CW, CH, _chordsPaint, lim, gc, pollockSessionSeed, mode, paintPhase);
-        else if(style==='bulge') drawBulgeOverlay(ctx, CW, CH, _chordsPaint, lim, gc, pollockSessionSeed, mode, paintPhase);
-        else if(style==='arcs') drawArcsOverlay(ctx, CW, CH, _chordsPaint, lim, gc, pollockSessionSeed, mode, paintPhase);
-        else if(style==='bloom') drawBloomOverlay(ctx, CW, CH, _chordsPaint, lim, gc, pollockSessionSeed, mode, paintPhase);
-        else if(style==='spiral') drawSpiralOverlay(ctx, CW, CH, _chordsPaint, lim, gc, pollockSessionSeed, mode, paintPhase);
-        else if(style==='gold') drawGoldOverlay(ctx, CW, CH, _chordsPaint, lim, gc, pollockSessionSeed, mode, paintPhase);
-        else if(style==='pop') drawPopOverlay(ctx, CW, CH, _chordsPaint, lim, gc, pollockSessionSeed, mode, paintPhase);
-        else if(style==='wave') drawWaveOverlay(ctx, CW, CH, _chordsPaint, lim, gc, pollockSessionSeed, mode, paintPhase);
-        else if(style==='mitchell') drawMitchellOverlay(ctx, CW, CH, _chordsPaint, lim, gc, pollockSessionSeed, mode, paintPhase);
-        else if(style==='monet') drawMonetOverlay(ctx, CW, CH, _chordsPaint, lim, gc, pollockSessionSeed, mode, paintPhase);
-        else if(style==='hokusai') drawHokusaiOverlay(ctx, CW, CH, _chordsPaint, lim, gc, pollockSessionSeed, mode, paintPhase);
-        else if(style==='raffel') drawRaffelOverlay(ctx, CW, CH, _chordsPaint, lim, gc, pollockSessionSeed, mode, paintPhase);
-        else if(style==='lichtenstein') drawLichtensteinOverlay(ctx, CW, CH, _chordsPaint, lim, gc, pollockSessionSeed, mode, paintPhase);
-        else if(style==='klee') drawKleeOverlay(ctx, CW, CH, _chordsPaint, lim, gc, pollockSessionSeed, mode, paintPhase);
-        else if(style==='delaunay') drawDelaunayOverlay(ctx, CW, CH, _chordsPaint, lim, gc, pollockSessionSeed, mode, paintPhase);
-        else if(style==='thomas') drawThomasOverlay(ctx, CW, CH, _chordsPaint, lim, gc, pollockSessionSeed, mode, paintPhase);
+        if(style==='pollock')   drawPollockOverlay(ctx, CW, CH, _pc, _pl, _pg, pollockSessionSeed, mode, paintPhase);
+        else if(style==='picasso')  drawPicassoOverlay(ctx, CW, CH, _pc, _pl, _pg, pollockSessionSeed, mode, paintPhase);
+        else if(style==='kusama')   drawKusamaOverlay(ctx, CW, CH, _pc, _pl, _pg, pollockSessionSeed, paintPhase);
+        else if(style==='miro')     drawMiroOverlay(ctx, CW, CH, _pc, _pl, _pg, pollockSessionSeed, mode, paintPhase);
+        else if(style==='kandinsky')drawKandinskyOverlay(ctx, CW, CH, _pl, pollockSessionSeed, mode, _pg, paintPhase, _pc.length, _pc);
+        else if(style==='rothko')   drawRothkoOverlay(ctx, CW, CH, _pc, _pl, _pg, pollockSessionSeed, mode, paintPhase);
+        else if(style==='matisse')  drawMatisseOverlay(ctx, CW, CH, _pc, _pl, _pg, pollockSessionSeed, mode, paintPhase);
+        else if(style==='mondrian') drawMondrianOverlay(ctx, CW, CH, _pc, _pl, _pg, pollockSessionSeed, mode, paintPhase);
+        else if(style==='bauhaus') drawBauhausOverlay(ctx, CW, CH, _pc, _pl, _pg, pollockSessionSeed, mode, paintPhase);
+        else if(style==='bulge') drawBulgeOverlay(ctx, CW, CH, _pc, _pl, _pg, pollockSessionSeed, mode, paintPhase);
+        else if(style==='arcs') drawArcsOverlay(ctx, CW, CH, _pc, _pl, _pg, pollockSessionSeed, mode, paintPhase);
+        else if(style==='bloom') drawBloomOverlay(ctx, CW, CH, _pc, _pl, _pg, pollockSessionSeed, mode, paintPhase);
+        else if(style==='spiral') drawSpiralOverlay(ctx, CW, CH, _pc, _pl, _pg, pollockSessionSeed, mode, paintPhase);
+        else if(style==='gold') drawGoldOverlay(ctx, CW, CH, _pc, _pl, _pg, pollockSessionSeed, mode, paintPhase);
+        else if(style==='pop') drawPopOverlay(ctx, CW, CH, _pc, _pl, _pg, pollockSessionSeed, mode, paintPhase);
+        else if(style==='wave') drawWaveOverlay(ctx, CW, CH, _pc, _pl, _pg, pollockSessionSeed, mode, paintPhase);
+        else if(style==='mitchell') drawMitchellOverlay(ctx, CW, CH, _pc, _pl, _pg, pollockSessionSeed, mode, paintPhase);
+        else if(style==='monet') drawMonetOverlay(ctx, CW, CH, _pc, _pl, _pg, pollockSessionSeed, mode, paintPhase);
+        else if(style==='hokusai') drawHokusaiOverlay(ctx, CW, CH, _pc, _pl, _pg, pollockSessionSeed, mode, paintPhase);
+        else if(style==='raffel') drawRaffelOverlay(ctx, CW, CH, _pc, _pl, _pg, pollockSessionSeed, mode, paintPhase);
+        else if(style==='lichtenstein') drawLichtensteinOverlay(ctx, CW, CH, _pc, _pl, _pg, pollockSessionSeed, mode, paintPhase);
+        else if(style==='klee') drawKleeOverlay(ctx, CW, CH, _pc, _pl, _pg, pollockSessionSeed, mode, paintPhase);
+        else if(style==='delaunay') drawDelaunayOverlay(ctx, CW, CH, _pc, _pl, _pg, pollockSessionSeed, mode, paintPhase);
+        else if(style==='thomas') drawThomasOverlay(ctx, CW, CH, _pc, _pl, _pg, pollockSessionSeed, mode, paintPhase);
         paintGenRef.current++; lastPaintRef.current={disp:lim,chords,grid,gc,style,viewMode,pending,info,anim,playing,stamp,mode,holdPaused,pollockSessionSeed,phaseIndex:paintPhase,shuffleArtistIndex,jamSig:_jamSig};
         return;
       }
@@ -78671,7 +78722,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       else { try{ const c=computeSongCharacter(chords); se=c ? c.energy : 0.5; }catch(_){} }
     }
     const own=draftOwnerRef.current;
-    const fav={ id:'f'+Date.now().toString(36)+Math.random().toString(36).slice(2,7), at:Date.now(), ak, ...addr, se, own: own||null, mf: _isMicOwn(own) ? 1 : 0,
+    const fav={ id:'f'+Date.now().toString(36)+Math.random().toString(36).slice(2,7), at:Date.now(), ak, ...addr, se, own: own||null, mf: _isMicTake(chords) ? 2 : _isMicOwn(own) ? 1 : 0,
       dna: globalThis.__PAINT_MUSIC_DNA ? clone(globalThis.__PAINT_MUSIC_DNA) : null,
       skip:_takeSkip(st), liveE:seLive, compose: own==='compose', sig: !!sigActive,
       src: own==='compose' ? 'compose' : (own==='sing'||own==='listen') ? 'mic' : (chords[0] && chords[0].recorded) ? 'compose' : (loadedSource || (moodContext ? 'mood' : '')),
@@ -78705,7 +78756,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     if(!g) return null;
     let CW=g.CW, CH=g.CH, pg=null;
     const painter = !!fv.keys || !!(fv.style && fv.style!=='mosaic' && fv.style!=='notes');
-    if(ti && painter && !fv.skip){ const _lg=_isMicOwn(fv.own) && !fv.mf; const tf=_takeFrame(fv.own||null, _lg, ti); if(tf){ CW=tf.CW; CH=tf.CH; pg=_planGrid(ti.nv, !_lg); } }
+    if(ti && painter && !fv.skip){ const _lg=_isMicOwn(fv.own) && !fv.mf; const tf=_takeFrame(fv.own||null, _lg, ti); if(tf){ CW=tf.CW; CH=tf.CH; pg=_planGrid((_isMicTake(chords) && (fv.mf|0)>=2) ? _MIC_P : ti.nv, !_lg); } }
     return { g, pg, CW, CH };
   };
   const [favDim, setFavDim] = useState(null);   // {id, CW, CH} of the favorite on screen, as laid out here
@@ -78856,7 +78907,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       sigActiveRef: {current:!!fv.sig}, draftOwnerRef: {current: fv.compose ? 'compose' : null},
       originalImgUrl: null, imgMoodThumb: null, currentMood: fv.mood || '',
       _takeInfo: _takeInfoM, _takeGrid: ()=> lay.pg, _takeFrame: ()=>({CW:lay.CW, CH:lay.CH}), _takePainter: ()=>true, _takeSkip: ()=>!!fv.skip,
-      cap: fv.cap || null,
+      cap: fv.cap || null, mf: fv.mf|0,
       insp: insp0 ? ((fv.sig ? '✦ '+_sigT('label')+' · ' : '') + insp0) : null,
       caption: _favCaption(fv),
       enter: ()=>{
@@ -86222,7 +86273,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       const{BW,BH}=grid; let{CW,CH}=grid;
       // A recorded take exports exactly the painting on screen: its frame and its plan (see _takePad).
       if(_takeInfo(chords) && _takePainter(style) && !_takeSkip(style)){ const _tf=_takeFrame(); if(_tf){ CW=_tf.CW; CH=_tf.CH; } }
-      const _expChords=_takeSkip(style) ? chords : _takePad(chords);
+      const _mic=(_isMicTake(chords) && _takePainter(style) && style!=='notes' && !(X.mf!==undefined && X.mf<2)) ? _micPaint(chords, chords.length, gc) : null;   // a Mic take: on its score, as on screen
+      const _expChords=_mic ? _mic.chords : _takeSkip(style) ? chords : _takePad(chords), _expLim=_mic ? _mic.lim : chords.length, _expGc=_mic ? _mic.gc : gc;
       if(_expChords!==chords && _expChords._livePad && draftOwnerRef.current==='compose'){ _expChords._exactTone = true; _expChords._objFirst = true; }   // as on screen
       const _liveE = !!(_takeInfo(chords) && !_takeSkip(style));   // live take: causal note energies, as on screen
       // sizeMode: 'web' = 4× (good for screens/social), 'print' = A1 print
@@ -86321,77 +86373,77 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         // _octx is already scaled; pass canvas-space CW/CH so the splatters
         // span the painting at export resolution.
         if(style==='pollock' && chords.length>0){
-          drawPollockOverlay(_octx, CW, CH, _expChords, chords.length, gc, pollockSessionSeed, mode, paintPhase);
+          drawPollockOverlay(_octx, CW, CH, _expChords, _expLim, _expGc, pollockSessionSeed, mode, paintPhase);
         }
         if(style==='picasso' && chords.length>0){
-          drawPicassoOverlay(_octx, CW, CH, _expChords, chords.length, gc, pollockSessionSeed, mode, paintPhase);
+          drawPicassoOverlay(_octx, CW, CH, _expChords, _expLim, _expGc, pollockSessionSeed, mode, paintPhase);
         }
         if(style==='kusama' && chords.length>0){
-          drawKusamaOverlay(_octx, CW, CH, _expChords, chords.length, gc, pollockSessionSeed, paintPhase);
+          drawKusamaOverlay(_octx, CW, CH, _expChords, _expLim, _expGc, pollockSessionSeed, paintPhase);
         }
         if(style==='miro' && chords.length>0){
-          drawMiroOverlay(_octx, CW, CH, _expChords, chords.length, gc, pollockSessionSeed, mode, paintPhase);
+          drawMiroOverlay(_octx, CW, CH, _expChords, _expLim, _expGc, pollockSessionSeed, mode, paintPhase);
         }
         // Kandinsky canvas-wide contour overlay.
         if(style==='kandinsky' && chords.length>0){
-          drawKandinskyOverlay(_octx, CW, CH, chords.length, pollockSessionSeed, mode, gc, paintPhase, _expChords.length, _expChords);
+          drawKandinskyOverlay(_octx, CW, CH, _expLim, pollockSessionSeed, mode, _expGc, paintPhase, _expChords.length, _expChords);
         }
         if(style==='rothko' && chords.length>0){
-          drawRothkoOverlay(_octx, CW, CH, _expChords, chords.length, gc, pollockSessionSeed, mode, paintPhase);
+          drawRothkoOverlay(_octx, CW, CH, _expChords, _expLim, _expGc, pollockSessionSeed, mode, paintPhase);
         }
         if(style==='matisse' && chords.length>0){
-          drawMatisseOverlay(_octx, CW, CH, _expChords, chords.length, gc, pollockSessionSeed, mode, paintPhase);
+          drawMatisseOverlay(_octx, CW, CH, _expChords, _expLim, _expGc, pollockSessionSeed, mode, paintPhase);
         }
         if(style==='mondrian' && chords.length>0){
-          drawMondrianOverlay(_octx, CW, CH, _expChords, chords.length, gc, pollockSessionSeed, mode, paintPhase);
+          drawMondrianOverlay(_octx, CW, CH, _expChords, _expLim, _expGc, pollockSessionSeed, mode, paintPhase);
         }
         if(style==='bauhaus' && chords.length>0){
-          drawBauhausOverlay(_octx, CW, CH, _expChords, chords.length, gc, pollockSessionSeed, mode, paintPhase);
+          drawBauhausOverlay(_octx, CW, CH, _expChords, _expLim, _expGc, pollockSessionSeed, mode, paintPhase);
         }
         if(style==='bulge' && chords.length>0){
-          drawBulgeOverlay(_octx, CW, CH, _expChords, chords.length, gc, pollockSessionSeed, mode, paintPhase);
+          drawBulgeOverlay(_octx, CW, CH, _expChords, _expLim, _expGc, pollockSessionSeed, mode, paintPhase);
         }
         if(style==='arcs' && chords.length>0){
-          drawArcsOverlay(_octx, CW, CH, _expChords, chords.length, gc, pollockSessionSeed, mode, paintPhase);
+          drawArcsOverlay(_octx, CW, CH, _expChords, _expLim, _expGc, pollockSessionSeed, mode, paintPhase);
         }
         if(style==='bloom' && chords.length>0){
-          drawBloomOverlay(_octx, CW, CH, _expChords, chords.length, gc, pollockSessionSeed, mode, paintPhase);
+          drawBloomOverlay(_octx, CW, CH, _expChords, _expLim, _expGc, pollockSessionSeed, mode, paintPhase);
         }
         if(style==='spiral' && chords.length>0){
-          drawSpiralOverlay(_octx, CW, CH, _expChords, chords.length, gc, pollockSessionSeed, mode, paintPhase);
+          drawSpiralOverlay(_octx, CW, CH, _expChords, _expLim, _expGc, pollockSessionSeed, mode, paintPhase);
         }
         if(style==='gold' && chords.length>0){
-          drawGoldOverlay(_octx, CW, CH, _expChords, chords.length, gc, pollockSessionSeed, mode, paintPhase);
+          drawGoldOverlay(_octx, CW, CH, _expChords, _expLim, _expGc, pollockSessionSeed, mode, paintPhase);
         }
         if(style==='pop' && chords.length>0){
-          drawPopOverlay(_octx, CW, CH, _expChords, chords.length, gc, pollockSessionSeed, mode, paintPhase);
+          drawPopOverlay(_octx, CW, CH, _expChords, _expLim, _expGc, pollockSessionSeed, mode, paintPhase);
         }
         if(style==='wave' && chords.length>0){
-          drawWaveOverlay(_octx, CW, CH, _expChords, chords.length, gc, pollockSessionSeed, mode, paintPhase);
+          drawWaveOverlay(_octx, CW, CH, _expChords, _expLim, _expGc, pollockSessionSeed, mode, paintPhase);
         }
         if(style==='mitchell' && chords.length>0){
-          drawMitchellOverlay(_octx, CW, CH, _expChords, chords.length, gc, pollockSessionSeed, mode, paintPhase);
+          drawMitchellOverlay(_octx, CW, CH, _expChords, _expLim, _expGc, pollockSessionSeed, mode, paintPhase);
         }
         if(style==='monet' && chords.length>0){
-          drawMonetOverlay(_octx, CW, CH, _expChords, chords.length, gc, pollockSessionSeed, mode, paintPhase);
+          drawMonetOverlay(_octx, CW, CH, _expChords, _expLim, _expGc, pollockSessionSeed, mode, paintPhase);
         }
         if(style==='hokusai' && chords.length>0){
-          drawHokusaiOverlay(_octx, CW, CH, _expChords, chords.length, gc, pollockSessionSeed, mode, paintPhase);
+          drawHokusaiOverlay(_octx, CW, CH, _expChords, _expLim, _expGc, pollockSessionSeed, mode, paintPhase);
         }
         if(style==='raffel' && chords.length>0){
-          drawRaffelOverlay(_octx, CW, CH, _expChords, chords.length, gc, pollockSessionSeed, mode, paintPhase);
+          drawRaffelOverlay(_octx, CW, CH, _expChords, _expLim, _expGc, pollockSessionSeed, mode, paintPhase);
         }
         if(style==='lichtenstein' && chords.length>0){
-          drawLichtensteinOverlay(_octx, CW, CH, _expChords, chords.length, gc, pollockSessionSeed, mode, paintPhase);
+          drawLichtensteinOverlay(_octx, CW, CH, _expChords, _expLim, _expGc, pollockSessionSeed, mode, paintPhase);
         }
         if(style==='klee' && chords.length>0){
-          drawKleeOverlay(_octx, CW, CH, _expChords, chords.length, gc, pollockSessionSeed, mode, paintPhase);
+          drawKleeOverlay(_octx, CW, CH, _expChords, _expLim, _expGc, pollockSessionSeed, mode, paintPhase);
         }
         if(style==='delaunay' && chords.length>0){
-          drawDelaunayOverlay(_octx, CW, CH, _expChords, chords.length, gc, pollockSessionSeed, mode, paintPhase);
+          drawDelaunayOverlay(_octx, CW, CH, _expChords, _expLim, _expGc, pollockSessionSeed, mode, paintPhase);
         }
         if(style==='thomas' && chords.length>0){
-          drawThomasOverlay(_octx, CW, CH, _expChords, chords.length, gc, pollockSessionSeed, mode, paintPhase);
+          drawThomasOverlay(_octx, CW, CH, _expChords, _expLim, _expGc, pollockSessionSeed, mode, paintPhase);
         }
         };
         // Transparent export = exactly what the live canvas shows, minus the
@@ -86406,7 +86458,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         if(_jamX){
           // JAM export: the same layered render as the live canvas, at export resolution.
           { const _jg=_takeGrid('ensemble', chords) || grid;
-            _jamPaint(hctx, CW, CH, _jg.N, _jg.BW, _jg.BH, _jg, _expChords, chords.length, gc, _jamX, pollockSessionSeed, mode, paintPhase, !!noBg, _isGallery?1:SCALE); }
+            _jamPaint(hctx, CW, CH, _jg.N, _jg.BW, _jg.BH, _jg, _expChords, _expLim, _expGc, _jamX, pollockSessionSeed, mode, paintPhase, !!noBg, _isGallery?1:SCALE); }
         } else if(!style && !composeMode && _mzFormOf(paintPhase)){
           drawMosaicForm(hctx, CW, CH, chords, chords.length, gc, paintPhase);   // the Mosaic in one of its other forms
         } else {
@@ -86422,12 +86474,12 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         // Pollock on screen is one raw cream canvas, no cells; a take's plan grid is
         // only partly filled, so export that same cream ground instead of cells.
         if(_eg!==grid && style==='pollock'){ if(!(noBg && _cellsHidden)){ hctx.fillStyle='#f2ede0'; hctx.fillRect(0,0,CW,CH); } }
-        else if(!(noBg && _cellsHidden))         chords.forEach((chord)=>{
+        else if(!(noBg && _cellsHidden))         (_mic ? _expChords.slice(0,_expLim) : chords).forEach((chord)=>{
           const {n:notes,idx}=chord; _setCurE(chord._E);
           const cell=_eg.cells&&_eg.cells[idx];
-          if(cell&&cell.segments)cell.segments.forEach(s=>drawBlock(hctx,s.x,s.y,notes,gc,s.w,s.h,style));
-          else if(cell)drawBlock(hctx,cell.x,cell.y,notes,gc,cell.w,cell.h,style);
-          else{const si=idx%(_eg.N*_eg.N),col=si%_eg.N,row=Math.floor(si/_eg.N);drawBlock(hctx,col*_eg.BW,row*_eg.BH,notes,gc,_eg.BW,_eg.BH,style);}
+          if(cell&&cell.segments)cell.segments.forEach(s=>drawBlock(hctx,s.x,s.y,notes,_expGc,s.w,s.h,style));
+          else if(cell)drawBlock(hctx,cell.x,cell.y,notes,_expGc,cell.w,cell.h,style);
+          else{const si=idx%(_eg.N*_eg.N),col=si%_eg.N,row=Math.floor(si/_eg.N);drawBlock(hctx,col*_eg.BW,row*_eg.BH,notes,_expGc,_eg.BW,_eg.BH,style);}
         });
         _setCurE(0.5);
         _runOverlays(hctx);
@@ -87443,13 +87495,13 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       R.done[k] = 1;
       try{
         const st = k==='mosaic' ? null : k;
-        const skip = !!(st && _TAKE_ORIG.includes(st));
+        const skip = !!(st && _TAKE_ORIG.includes(st) && !_isMicTake(cs));
         const seLive = !!(_takeInfo(cs) && !skip);
         let se = 0.5;
         if(!seLive){ const sc=_songEnergyCacheRef.current; if(sc && sc.src===cs) se=sc.e; else { try{ const c=computeSongCharacter(cs); se=c ? c.energy : 0.5; }catch(_){} } }
         const fv = { style:st, keys:null, fa:null, phase:0, seed:pollockSessionSeed>>>0,
           cap:(proStatus==='free' && st!==artistOfDay) ? FREE_VARIANTS : null, mode, tone, pal: mode==='custom' ? activePalette : null, ks:keyShift,
-          se, dna: globalThis.__PAINT_MUSIC_DNA || null, skip, liveE:seLive, compose: own==='compose', own };
+          se, dna: globalThis.__PAINT_MUSIC_DNA || null, skip, liveE:seLive, compose: own==='compose', own, mf: _isMicTake(cs) ? 2 : 0 };
         const lay = _favLayout(fv, cs);
         const cv = document.createElement('canvas');
         if(lay && _favPaint(cv, fv, {chords:cs}, 1, tone, lay)){
@@ -87480,11 +87532,11 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   const pwPaintRef = useRef(null);
   pwPaintRef.current = (o)=>{   // o: {st, ph, fa, w, h, pal} → a JPEG data URL, or null
     const S0=_pwSong(); if(!S0 || !S0.cs || !S0.cs.length) return null;
-    const cs=S0.cs, st=o.st||null, skip=!!(st && _TAKE_ORIG.includes(st)), seLive=!!(_takeInfo(cs) && !skip);
+    const cs=S0.cs, st=o.st||null, skip=!!(st && _TAKE_ORIG.includes(st) && !_isMicTake(cs)), seLive=!!(_takeInfo(cs) && !skip);
     let se=0.5; if(!seLive){ try{ const c=computeSongCharacter(cs); se=c ? c.energy : 0.5; }catch(_){} }
     const md=o.pal || mode, pal=md==='custom' ? activePalette : null;
     const fv={ style:st, keys:(o.fa && o.fa.keys) || null, fa:o.fa || null, phase:o.ph|0, seed:pollockSessionSeed>>>0, cap:null, mode:md, tone, pal, ks:keyShift,
-      se, dna: globalThis.__PAINT_MUSIC_DNA || null, skip, liveE:seLive, compose: S0.own==='compose', own:S0.own };
+      se, dna: globalThis.__PAINT_MUSIC_DNA || null, skip, liveE:seLive, compose: S0.own==='compose', own:S0.own, mf: _isMicTake(cs) ? 2 : 0 };
     const lay=_favLayout(fv, cs), cv=document.createElement('canvas'), W=o.w|0, H=o.h|0;
     if(!(lay && _favPaint(cv, fv, {chords:cs}, (W>420 || H>560) ? 2 : 1, tone, lay))) return null;
     const w=cv.width, h=cv.height, r=W/H, cw=Math.min(w, h*r), ch=cw/r, out=document.createElement('canvas'); out.width=W; out.height=H;
@@ -87504,7 +87556,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       const fa0=_fusionAddr(keys, paintPhase|0); if(!fa0) return;
       const fa={ keys:fa0.keys.slice(), phs:fa0.phs.slice(), fs:v, rv:fa0.rv };
       const fv={ style:keys[0], keys:fa.keys, fa, phase:fa.phs[0]|0, seed:pollockSessionSeed>>>0, cap:null, mode, tone, pal: mode==='custom' ? activePalette : null, ks:keyShift,
-        se:0.5, dna:globalThis.__PAINT_MUSIC_DNA || null, skip:false, liveE:false, compose:false, own:null };
+        se:0.5, dna:globalThis.__PAINT_MUSIC_DNA || null, skip:false, liveE:false, compose:false, own:null, mf: _isMicTake(cs) ? 2 : 0 };
       const lay=_favLayout(fv, cs), cv=document.createElement('canvas');
       if(lay && _favPaint(cv, fv, {chords:cs}, 1, tone, lay)){ cvs[v]=cv;
         const w=cv.width, h=cv.height, tw=Math.min(w, h*0.66), th=tw/0.66, o=document.createElement('canvas'); o.width=200; o.height=303;
@@ -87803,7 +87855,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     if(!seLive){ const sc=_songEnergyCacheRef.current; if(sc && sc.src===chords && sc.live===seLive) se=sc.e; else { const m=_fvSeRef.current; if(m && m.src===chords) se=m.e; else { try{ const c=computeSongCharacter(chords); se=c ? c.energy : 0.5; }catch(_){} _fvSeRef.current={src:chords, e:se}; } } }
     const fv={ style:st||null, keys, fa: keys ? _fusionAddr(keys, paintPhase) : null, phase:paintPhase|0, seed:pollockSessionSeed>>>0, ks:keyShift,
       cap:(proStatus==='free' && !sigActiveRef.current && !(fuRollRef.current && fuRollRef.current.sig) && !feedFirstRef.current && (style||shuffleStyle)!==artistOfDay && !(tastePreviewKeyRef.current && style===tastePreviewKeyRef.current)) ? FREE_VARIANTS : null,
-      mode, tone, pal: mode==='custom' ? JSON.parse(JSON.stringify(activePalette||null)) : null, se, own: own||null, mf: _isMicOwn(own) ? 1 : 0,
+      mode, tone, pal: mode==='custom' ? JSON.parse(JSON.stringify(activePalette||null)) : null, se, own: own||null, mf: _isMicTake(chords) ? 2 : _isMicOwn(own) ? 1 : 0,
       dna: globalThis.__PAINT_MUSIC_DNA ? JSON.parse(JSON.stringify(globalThis.__PAINT_MUSIC_DNA)) : null, skip:_takeSkip(st), liveE:seLive, compose: own==='compose', sig: !!sigActive };
     return fv; };
   const _fullPaintCanvas = (S, lim, anyMode)=>{ try{   // anyMode: also in Compose and at the Mic — the take as it stands (Battle)
