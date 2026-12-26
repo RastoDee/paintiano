@@ -20440,6 +20440,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     let fd=null; fdQuietRef.current=true; try{ fd=_fdLock('x', 1, {img:false, meta:fdMetaNowRef.current}); }catch(_){ fd=null; } fdQuietRef.current=false;
     if(!fd) return false; if(fd.mode!=='pre'){ _fdClear(fd); return false; }   // no other variant to show: no nudge
     const pk=Math.min(window.innerWidth*0.14, 64), N={fd, raf:0, t0:0, tw:performance.now(), done:false};
+    for(const k of fd.out.children) k.style.pointerEvents='none';   // the finger holds the layer, not the copy in it: the copy goes away when the nudge is put back, and the rest of the touch would go with it
     fd.out.style.pointerEvents='auto';   // the copy lies over the card meanwhile: a finger on it is a finger on the card (its touches go to the card's own handlers)
     const e3=(x)=>1-Math.pow(1-x,3), eio=(x)=> x<.5 ? 4*x*x*x : 1-Math.pow(-2*x+2,3)/2;
     N.end=()=>{ if(N.done) return; N.done=true; cancelAnimationFrame(N.raf); fdNudgeRef.current=null; fd.out.style.pointerEvents=''; try{ _fdSet(fd, 0); _fdEnd(fd, 0, true); }catch(_){ _fdClear(fd); } };
@@ -22333,7 +22334,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
           if(st.S){ const now=performance.now(); st.S.push([now, tt.clientX, tt.clientY]); while(st.S.length>2 && now-st.S[0][0]>100) st.S.shift(); }
           if(!st.ax && st.S && (Math.abs(dx)>10 || Math.abs(dy)>10)){ st.ax = Math.abs(dy)>=Math.abs(dx) ? 'y' : 'x';
             { const NG=fdNudgeRef.current;   // a finger during the side nudge: to the left it takes the nudge's own drag over (the variant shown is the one it gets); any other way the nudge goes back first
-              if(NG){ if(st.ax==='x' && dx<0){ NG.take(); st.fd=NG.fd; st.x=tt.clientX-NG.fd.d; try{ _sideDone(); }catch(_){} _fdMove(st.fd, NG.fd.d); return; } NG.end(); st.e=true; return; } }
+              if(NG){ if(st.ax==='x' && dx<0){ NG.take(); st.fd=NG.fd; st.x=tt.clientX-NG.fd.d; try{ _sideDone(); }catch(_){} _fdMove(st.fd, NG.fd.d); return; } NG.end(); if(st.ax==='y') _fdFinish(); else st.e=true; return; } }   // ↑ ↓ still count: the nudge is put back at once and the lift takes the swipe (before: it was lost)
             if(FC && _fL && !st.b && !metaHoldRef.current.on && st.ax==='y' && dy>0 && feedAt===0 && !_canHome){ let cv=null; try{ cv=_lhFrame((lhStepRef.current|0)+1); }catch(_){ cv=null; }   // ↓ from the first painting, nothing of yours behind it: the quiet first screen comes down with the finger — its next painter's painting
               const R={k:null}; st.fd = cv ? _fdLock('y', -1, {cv, onGo:()=>{ R.k=_feedOff(true); }, until:()=>R.k!=null && lhPaintedRef.current===R.k}) : null; }
             else if(FC && _fL && !st.b && !metaHoldRef.current.on){ const dir = st.ax==='y' ? (dy<0 ? 1 : -1) : (dx<0 ? 1 : -1), up = st.ax==='y' && dir>0, dn = st.ax==='y' && dir<0;
