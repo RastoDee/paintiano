@@ -1,3 +1,5 @@
-New in 1.6.3
-• A painter with themselves: Genesis and Synthesis paint a new picture in their own hand.
-• Genesis grows with the music, note by note.
+New in 1.6.4
+• Mic: it listens and paints right away, no sound is recorded.
+• Mic and Compose: one painting that grows in the colors of your notes. Swipe to change the painter, pinch to see the Mosaic.
+• Collages of painters have a new layout.
+• The Mosaic has four new forms.

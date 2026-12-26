@@ -1,3 +1,5 @@
-Novedades de la 1.6.3
-• Un pintor consigo mismo: Génesis y Síntesis pintan un cuadro nuevo con su propia mano.
-• La Génesis crece con la música, nota a nota.
+Novedades de la 1.6.4
+• Micrófono: escucha y pinta al momento, el sonido no se graba.
+• Micrófono y Componer: un solo cuadro que crece con los colores de tus notas. Desliza para cambiar de pintor, pellizca para ver el Mosaico.
+• Los Collages de pintores tienen una nueva composición.
+• El Mosaico tiene cuatro formas nuevas.

@@ -1,3 +1,5 @@
-Nouveautés de la 1.6.3
-• Un peintre avec lui-même : Genèse et Synthèse peignent un nouveau tableau de sa propre main.
-• La Genèse grandit avec la musique, note après note.
+Nouveautés de la 1.6.4
+• Micro : il écoute et peint aussitôt, le son n’est pas enregistré.
+• Micro et Composer : un seul tableau qui grandit dans les couleurs de tes notes. Balaie pour changer de peintre, pince pour voir la Mosaïque.
+• Les Collages de peintres ont une nouvelle composition.
+• La Mosaïque a quatre nouvelles formes.
