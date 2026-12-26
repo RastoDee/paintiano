@@ -11359,7 +11359,7 @@ function _klConstruct(ctx,CW,CH,H,N,P,fam,R,J,S,ss,isBW,o){ const cn=H.cn; const
 function _klSignsLand(ctx,CW,CH,H,N,P,fam,R,J,S,ss,isBW,o){ const cn=H.cn; const _c0=ctx, _th=(o&&o.th)||1; if(o&&o.f) ctx=_S9_NUL;
   ctx.fillStyle=isBW?'#cfcfcf':_pmCss(_pmMix(P(fam(0),0.3,0.45,0.66),[214,190,170],0.5)); ctx.fillRect(0,0,CW,CH);
   // the mottled patches: one per chord group, soft round washes in the piece's families
-  const nB=Math.min(70,Math.max(26,cn)); for(let b=0;b<nB;b++){ const ci=Math.min(cn-1,Math.floor(b*cn/nB)); if(ci>=N) break; const e=H.ev[ci];
+  const nB=Math.min(70,Math.max(26,cn)); for(let b=0;b<nB;b++){ const ci=Math.min(cn-1,Math.floor(b*cn/nB)); if(ci>=N){ for(let q=0;q<6;q++) R(); continue; }   /* a wash still to come takes its numbers too: without it every new wash moved all the signs */ const e=H.ev[ci];
     const c=P(H.tone(ci),0.32,0.55,0.3+0.36*e.top), x=CW*R(), y=CH*R(), r=S*(0.08+0.12*R()); const gg=ctx.createRadialGradient(x,y,r*0.1,x,y,r); gg.addColorStop(0,_pmCss(c,0.75)); gg.addColorStop(0.7,_pmCss(c,0.45)); gg.addColorStop(1,_pmCss(c,0));
     ctx.fillStyle=gg; ctx.beginPath(); ctx.ellipse(x,y,r*(1+R()*0.6),r*(0.7+R()*0.5),R()*3,0,7); ctx.fill(); }
   _pmMottle(ctx,0,0,CW,CH,0.6,ss,12);
