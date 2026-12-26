@@ -161,6 +161,8 @@ Superseded rules are left out. When he decides something new, change the line he
   WebGL, no libraries; no WebGL = straight to the painting; a slow phone gets two veils of smoke instead of four). A cover over the
   card (`op`); it follows the music, so a pause stops it; ↑ or a changed look ends it. The first minute's card waits for its end.
   Rejected on the way: brush, ink, big single tiles, a 3D wall of tones, hard strips, the Fifth.
+- **↑ after the opening: a new painting full of colour at once, then ✦, then the shuffle** (his pick, 26 Dec 2026). Before: the Mosaic
+  again, Kandinsky, ✦. Step `color` in `_feedNextLook`, from the piece's own list.
 - **The first screen shows paintings full of colour, never two or three colours** (26 Dec 2026, his word). How many colours come out
   is the music's doing as much as the painter's, so each built-in piece has its own list (`PF_REEL_OF`; yours: `PF_REEL`), picked by
   counting the hues in every painter × variant. A new built-in piece needs its list. The Promenade opens instead of the Fifth ("Osudovú
