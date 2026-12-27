@@ -39,7 +39,7 @@ const PF = {
 // Built once at module load — referenced by the render so the style string
 // isn't re-interpolated on every React render (which thrashes during playback
 // when setDisp fires many times per second).
-const PF_STYLE = `
+const PF_STYLE_ALL = `
         /* Stop iOS Safari from auto-inflating rem-based text in landscape
            orientation (which blew up the version footer on mobile-landscape).
            100% = no change to desktop; just disables automatic text scaling. */
@@ -1064,6 +1064,8 @@ const PF_STYLE = `
           }
         }
 `;
+// In the computer's frame (PfDeskFrame) the app is a phone at every width: a wide frame (the wide format) takes none of the big screen's rules
+const PF_STYLE = (()=>{ try{ if(window.top!==window.self && window.frameElement && window.frameElement.id==='pf-desk-frame') return PF_STYLE_ALL.replace(/\(min-width: 769px\)/g,'(min-width: 99999px)').replace(/\(orientation: landscape\)/g,'(orientation: landscape) and (max-width: 1px)'); }catch(_){} return PF_STYLE_ALL; })();
 // Anthropic model used by aiCompose. Pinned to the version prescribed by the
 // "API in artifacts" feature; bump here when Anthropic publishes a newer one.
 const CLAUDE_MODEL = 'claude-sonnet-4-20250514';
@@ -2437,10 +2439,27 @@ function _computeSongCharacter(chords, kdR=0){
 // and landscape φ for short pieces before that). Print and story exports keep their own frames.
 // Music decides once by its chord count (as the Mic: 41); a take (Compose, Mic) grows — it starts landscape and flips ONCE to portrait
 // when its plan first doubles (Mic 48→96 at its 41st chord, Compose 96→192 at its 82nd), never back.
-const PF_PORT = PHI;       // the portrait frame's height / width
+// TWO FORMATS (27 Dec 2026, his word): upright (1 : φ, as ever) and wide (φ : 1), chosen in Settings › Format, never by how the device is held. A painter
+// composes afresh for each. PF_FMT.set = the setting, .as = the format of the painting in hand when it has its own (a ♥, a link), .pend = a link's, waiting for its piece.
+const PF_FMT = { set:(()=>{ try{ return localStorage.getItem('paintiano_format')==='wide'; }catch(_){ return false; } })(), as:null, pend:null, on:null };
+function pfWide(){ return PF_FMT.as!=null ? PF_FMT.as : PF_FMT.set; }
+function _pfFmtTell(){ try{ PF_FMT.on && PF_FMT.on(pfWide()); }catch(_){} }
+function _pfFmtSet(w){ PF_FMT.set=!!w; PF_FMT.as=null; try{ localStorage.setItem('paintiano_format', w ? 'wide' : 'tall'); }catch(_){} _pfFmtTell(); }   // Settings: from now on, and the painting in hand too
+function _pfFmtAs(w){ PF_FMT.as=(w==null || !!w===PF_FMT.set) ? null : !!w; _pfFmtTell(); }        // the painting in hand has this format (null: the setting's)
+function _pfFmtNew(){ const w=PF_FMT.pend; PF_FMT.pend=null; _pfFmtAs(w); }                       // a new piece: the setting's format — or the one its link says
+function _pfFmtIn(w, fn){ const k=PF_FMT.as; if(w!=null) PF_FMT.as=!!w; try{ return fn(); } finally { PF_FMT.as=k; } }   // lay something out in a given format
+// A painting on a screen (or a sheet) of another shape: covering it from the middle — but a WIDE painting on an upright one stays whole, in the middle, over its own blurred colours
+function _pfCover(x, src, W, H, sw, sh){ sw=sw||src.width; sh=sh||src.height; if(!sw || !sh) return;
+  const cv=(g,w,h)=>{ const k=Math.max(w/sw, h/sh); g.drawImage(src, (w-sw*k)/2, (h-sh*k)/2, sw*k, sh*k); };
+  if(!(sw>sh*1.2 && W/H<1.35)){ cv(x,W,H); return; }
+  const B=_pfCover.b||(_pfCover.b=[document.createElement('canvas'),document.createElement('canvas')]), a=B[0], b=B[1], h1=Math.max(6,Math.round(9*H/W)); if(a.width!==9||a.height!==h1){ a.width=9; a.height=h1; } if(b.width!==54||b.height!==h1*6){ b.width=54; b.height=h1*6; }   // small and stretched in two steps: a soft blur in every browser
+  const ga=a.getContext('2d'), gb=b.getContext('2d'); ga.imageSmoothingEnabled=gb.imageSmoothingEnabled=true; try{ ga.imageSmoothingQuality=gb.imageSmoothingQuality='high'; }catch(_){}
+  ga.fillStyle='#07060c'; ga.fillRect(0,0,9,h1); cv(ga,9,h1); gb.drawImage(a,0,0,54,h1*6);
+  x.save(); x.globalAlpha=1; x.imageSmoothingEnabled=true; try{ x.imageSmoothingQuality='high'; }catch(_){} x.drawImage(b,-W*.06,-H*.06,W*1.12,H*1.12); x.fillStyle='rgba(6,6,12,.5)'; x.fillRect(0,0,W,H);
+  const h=W*sh/sw; x.drawImage(src, 0, Math.round((H-h)*0.47), W, h); x.restore(); }
 // ONE frame everywhere (Nov 2026): the Studio, Battle (its picture and stages), the QR poster's art, the song a scanned poster
 // opens and every print and vector — a painting never changes shape between Paintiano, Battle and the wall (prints were 3:4 before).
-function pfPort(evs){ return PF_PORT; }
+function pfPort(evs){ return pfWide() ? 1/PHI : PHI; }   // the frame's height / width
 const PF_LONG_SONG = 41;   // ONE rule for Music and the Mic: up to 40 chords landscape φ, from the 41st portrait φ (Compose: twice — from its 82nd)
 // the Mic's take starts on a plan of 48, Compose's on 96 (twice as long on the landscape frame); each flips at the first doubling
 function _pfTakeBase(arr){ return (arr && arr[0] && arr[0].mic) ? 48 : 96; }
@@ -13928,15 +13947,15 @@ function _kmListen(ctx,CW,CH,chords,lim,gc,sessionSeed,mode){
 //   the meadow   at the foot, a flower for every chord in a major piece, sparser and darker in a minor one
 // It grows with the piece: the mantle filling from the foot up as the notes sound, the meadow flowering as it goes.
 function klimtPhaseMeadow(ctx,CW,CH,chords,lim,gc,sessionSeed,mode){
-  const ss=sessionSeed|0,isBW=mode==='bw',cn=chords.length,N=Math.max(1,Math.min(cn,lim)), reveal=Math.max(0,Math.min(1,N/cn)), D=Math.min(CW,CH);
+  const ss=sessionSeed|0,isBW=mode==='bw',cn=chords.length,N=Math.max(1,Math.min(cn,lim)), reveal=Math.max(0,Math.min(1,N/cn)), wide=CW>CH, D=wide?CH/PHI:Math.min(CW,CH), FW=wide?CH/PHI:CW;   // on a wide sheet the pair keeps its slender bell; the bronze and the meadow go on at its sides
   const A=_kd2Analyze(chords,gc,mode); const X=_hear(chords,A); const {pace,major}=X; const dens=A.ch?A.ch.density:0.3;
   const rr=(k)=>{ const f=_seedRnd(k,ss,0,0); f(); return f; };
   const GOLD=isBW?[200,196,186]:_KM_GOLD, LG=isBW?[236,232,224]:[246,220,128], DG=isBW?[120,116,108]:_KM_DGOLD, BLK=_KM_BLK, WHT=_KM_WHT, SIL=isBW?[170,170,170]:[176,178,182];
   const jw=(i)=>_kmJewel(_picChord(chords,Math.max(0,Math.min(cn-1,i)),gc,isBW).rgb,isBW);
   // the bronze ground, flecked with gold
-  { ctx.fillStyle=isBW?'#3a3630':'#5e4a26'; ctx.fillRect(0,0,CW,CH); const r=rr(58000); for(let i=0;i<900;i++){ ctx.fillStyle=_kmCss(_kmMix(GOLD,DG,r()),0.18+0.4*r()); ctx.beginPath(); ctx.arc(r()*CW,r()*CH*0.9,D*(0.0015+0.005*r()),0,6.2832); ctx.fill(); } }
+  { ctx.fillStyle=isBW?'#3a3630':'#5e4a26'; ctx.fillRect(0,0,CW,CH); const r=rr(58000); for(let i=0;i<(wide?2350:900);i++){ ctx.fillStyle=_kmCss(_kmMix(GOLD,DG,r()),0.18+0.4*r()); ctx.beginPath(); ctx.arc(r()*CW,r()*CH*0.9,D*(0.0015+0.005*r()),0,6.2832); ctx.fill(); } }
   // the mantle: a bell, narrow at the top, wide at the foot, gently leaning
-  const r0=rr(58010); const mx=CW*(0.5+(r0()-.5)*0.04), top=CH*0.1, foot=CH*0.84, wTop=CW*0.13, wFoot=CW*0.42, lean=(r0()-.5)*CW*0.05;
+  const r0=rr(58010); const mx=CW*(0.5+(r0()-.5)*(wide?0.12:0.04)), top=CH*0.1, foot=CH*0.84, wTop=FW*0.13, wFoot=FW*0.42, lean=(r0()-.5)*FW*0.05;
   const edge=(u,side)=>{ const y=top+(foot-top)*u, w=wTop+(wFoot-wTop)*Math.pow(u,0.7); return [mx+lean*u+side*w*(1+0.04*Math.sin(u*8+side)), y]; };
   const mantle=()=>{ ctx.beginPath(); const a=edge(0,-1), b=edge(0,1); ctx.moveTo(b[0],b[1]); ctx.bezierCurveTo(b[0],top-CH*0.05, a[0],top-CH*0.05, a[0],a[1]); for(let i=1;i<=60;i++){ const p=edge(i/60,-1); ctx.lineTo(p[0],p[1]); } for(let i=60;i>=0;i--){ const p=edge(i/60,1); ctx.lineTo(p[0],p[1]); } ctx.closePath(); };
   // its halo
@@ -13944,8 +13963,8 @@ function klimtPhaseMeadow(ctx,CW,CH,chords,lim,gc,sessionSeed,mode){
   { const gg=ctx.createLinearGradient(0,top,0,foot); gg.addColorStop(0,_kmCss(LG)); gg.addColorStop(0.5,_kmCss(GOLD)); gg.addColorStop(1,_kmCss(_kmMix(GOLD,DG,0.5))); mantle(); ctx.fillStyle=gg; ctx.fill(); }
   ctx.save(); mantle(); ctx.clip();
   // the gold leaf of the mantle
-  { const r=rr(58020); const s=D*0.022; for(let y=top-CH*0.06;y<foot;y+=s) for(let x=mx-CW*0.5;x<mx+CW*0.5;x+=s){ ctx.fillStyle=_kmCss(_kmMix(GOLD,r()<0.5?LG:DG,r()*0.35),0.55); ctx.fillRect(x+0.5,y+0.5,s-1,s-1); } }
-  const seam=(u)=>mx+lean*u+(Math.sin(u*7.5+ss*0.01)*0.05)*CW;   // the line between his side and hers
+  { const r=rr(58020); const s=D*0.022; for(let y=top-CH*0.06;y<foot;y+=s) for(let x=mx-FW*0.5;x<mx+FW*0.5;x+=s){ ctx.fillStyle=_kmCss(_kmMix(GOLD,r()<0.5?LG:DG,r()*0.35),0.55); ctx.fillRect(x+0.5,y+0.5,s-1,s-1); } }
+  const seam=(u)=>mx+lean*u+(Math.sin(u*7.5+ss*0.01)*0.05)*FW;   // the line between his side and hers
   // fill each side with its pieces, from the foot up, in time
   const lows=[], highs=[]; let med=0; { const tops=A.ev.filter(Boolean).map(e=>e.top).sort((a,b)=>a-b); med=tops[Math.floor(tops.length/2)]||60; }
   const step=Math.max(1,Math.ceil(cn/420)); for(let i=0;i<cn;i+=step){ const e=A.ev[i]; if(!e) continue; (e.top<med?lows:highs).push(i); }
@@ -13964,7 +13983,7 @@ function klimtPhaseMeadow(ctx,CW,CH,chords,lim,gc,sessionSeed,mode){
   mantle(); ctx.strokeStyle=_kmCss(DG,0.8); ctx.lineWidth=Math.max(1,D*0.003); ctx.stroke();
   // the meadow at the foot: a flower for every chord in a major piece, sparser and darker in a minor one
   { const g=ctx.createLinearGradient(0,CH*0.8,0,CH); g.addColorStop(0,isBW?'rgba(60,60,60,0)':'rgba(30,60,30,0)'); g.addColorStop(0.35,isBW?'#3c3c3c':'#21401f'); g.addColorStop(1,isBW?'#262626':'#16301a'); ctx.fillStyle=g; ctx.fillRect(0,CH*0.8,CW,CH*0.2);
-    const step2=Math.max(1,Math.ceil(cn/(major?380:200))); for(let i=0;i<N;i+=step2){ const e=A.ev[i]; if(!e) continue; const r=rr(58300+i); const x=((i/step2)*0.618034%1)*CW, y=CH*(0.83+0.17*Math.pow(r(),0.6)); const s=D*(0.006+0.009*(e.v||0.5));
+    const step2=Math.max(1,Math.ceil(cn/(major?380:200))); const PM=wide?3:1; for(let w=0;w<PM;w++) for(let i=0;i<N;i+=step2){ const e=A.ev[i]; if(!e) continue; const r=rr(58300+i+w*70001); const x=(((i/step2)*PM+w)*0.618034%1)*CW, y=CH*(0.83+0.17*Math.pow(r(),0.6)); const s=D*(0.006+0.009*(e.v||0.5));
       const c0=jw(i); const gg=(c0[0]+c0[1]+c0[2])/3; const c=_kmMix(c0.map(v=>gg+(v-gg)*0.7),[236,230,214],major?0.28:0.45); ctx.fillStyle=_kmCss(major?c:_kmMix(c,[30,40,30],0.3)); for(let q=0;q<5;q++){ const a=q*1.2566; ctx.beginPath(); ctx.arc(x+Math.cos(a)*s,y+Math.sin(a)*s,s*0.62,0,6.2832); ctx.fill(); } ctx.fillStyle=_kmCss(GOLD); ctx.beginPath(); ctx.arc(x,y,s*0.4,0,6.2832); ctx.fill(); } }
   try{ globalThis.__KM_KISS={lows:L.length,highs:H.length}; }catch(_){}
 }
@@ -19582,7 +19601,7 @@ function _thnNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,kind){
     _pmFinish(ctx,CW,CH,'canvas',ss);
   }
   else { // ── ATMOSPHERIC EFFECTS (her watercolours): her dab in watercolour, a clear brush mark with pigment at its edge, in rows on paper
-    _thnGround(ctx,CW,CH,ss,isBW,[246,243,236]); const nr=Math.round(18+8*X.pace), rh=CH/nr, per=Math.max(1,Math.ceil(cn/nr)), nPer=Math.max(6,Math.min(9,per)), cw=CW/nPer;
+    _thnGround(ctx,CW,CH,ss,isBW,[246,243,236]); const wide=CW>CH, nr=Math.round((18+8*X.pace)*(wide?0.7:1)), rh=CH/nr, per=Math.max(1,Math.ceil(cn/nr)), nPer=wide?Math.max(12,Math.min(16,per)):Math.max(6,Math.min(9,per)), cw=CW/nPer;
     for(let r=0;r<nr;r++){ for(let k=0;k<nPer;k++){ const i=Math.min(cn-1,r*per+Math.floor(k*per/nPer)); if(i>=N) break; const c=col(i), l=loud(i), x=(k+0.5)*cw+(R()-0.5)*cw*0.08, y=(r+0.5)*rh+(R()-0.5)*rh*0.08;
       const hw=cw*(0.4+0.1*l), hh=rh*(0.3+0.08*l), t=(R()-0.5)*0.14, T=(u,v)=>[x+u*Math.cos(t)-v*Math.sin(t), y+u*Math.sin(t)+v*Math.cos(t)];
       _pmWash(ctx,[T(-hw*0.86,-hh),T(-hw*0.3,-hh*1.08),T(hw*0.4,-hh*0.98),T(hw*0.82,-hh*0.8),T(hw*1.05,-hh*0.1),T(hw*0.86,hh*0.7),T(hw*0.35,hh*1.02),T(-hw*0.4,hh*1.06),T(-hw*0.88,hh*0.85),T(-hw*1.04,0)],c,R,0.72,D*0.007,0.26,ss+i); } }
@@ -36118,7 +36137,20 @@ const _S8=(()=>{
   // black and white, and the soft half of the Tone pad: every colour is turned on its way to the sheet, so all the hands follow alike
   const soft=()=>(typeof _pastelOn!=='undefined' && _pastelOn) ? 1 : _softAmt, tint=(g,bw,k)=>{ const M=new Map(), f=(v)=>{ if(typeof v!=='string') return v; let o=M.get(v); if(o===undefined){ const m=/^rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(,[^)]*)?\)$/.exec(v), h=!m && /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(v); let c=m ? [+m[1],+m[2],+m[3]] : h ? (h[1].length===3 ? [...h[1]].map(x=>parseInt(x+x,16)) : [0,2,4].map(i=>parseInt(h[1].substr(i,2),16))) : null; if(!c) o=v; else { if(bw){ const l=lum(c); c=[l,l,l]; } else c=c.map(x=>x+(250-x)*0.4*k); c=c.map(Math.round); o=m&&m[4] ? `rgba(${c}${m[4]})` : `rgb(${c})`; } M.set(v,o); } return o; };
     return new Proxy(g,{get:(o,n)=>{ const v=o[n]; return typeof v==='function' ? v.bind(o) : v; },set:(o,n,v)=>{ o[n]=(n==='fillStyle'||n==='strokeStyle') ? f(v) : v; return true; }}); };
+  // A WIDE SHEET (27 Dec 2026, the landscape format): the builds of a painter's Genesis with himself measure their forms by the width, which on an upright sheet is
+  // the short side. On a wide sheet that made them half as large again and cut them off, so they are built on a narrower field in the middle, and whatever
+  // reaches the field's edge (the ground, a plane, a band) goes on to the edge of the sheet. The others keep their own wide composition.
+  const WIDE9=1.4, wideOn=(F)=>{ const k=F.keys||[]; return !!F.gen && /^(bauhaus|delaunay|hokusai|kandinsky|thomas)$/.test(k[0]) && k.every(q=>q===k[0]) && !(k[0]==='thomas' && (F.phs||[]).length>2); };
   const paintAll=(ctx, CW, CH, chords, lim, gc, F, noGround, tick)=>{
+    if(CW<CH*1.1 || !wideOn(F)) return paintSheet(ctx, CW, CH, chords, lim, gc, F, noGround, tick);
+    const W1=CW/WIDE9, ox=(CW-W1)/2; ctx.save(); try{ ctx.translate(ox,0); return paintSheet(wideCtx(ctx,W1,ox), W1, CH, chords, lim, gc, F, noGround, tick); } finally { ctx.restore(); } };
+  const wideCtx=(g,W1,ox)=>{ const L=-ox-2, Q=W1+ox+2, e=1.5; let T=[1,0,0,1,0,0]; const st=[], flat=()=>T[0]===1&&T[1]===0&&T[2]===0&&T[3]===1&&!T[4]&&!T[5];
+    const mx=(x)=>!flat() ? x : Math.abs(x)<1e-3 ? L : Math.abs(x-W1)<1e-3 ? Q : x, box=(n)=>(x,y,w,h,...r)=>{ if(!flat()) return g[n](x,y,w,h,...r); const a=(x<=e && x>-e && x+w>0) || (x<=e && x+w>=W1-e) ? Math.min(x,L) : x, b=(x<W1 && Math.abs(x+w-W1)<e) || (x<=e && x+w>=W1-e) ? Math.max(x+w,Q) : x+w; return g[n](a,y,b-a,h,...r); };
+    const mul=(a,b,c,d,p,q)=>{ const t=T; T=[t[0]*a+t[2]*b,t[1]*a+t[3]*b,t[0]*c+t[2]*d,t[1]*c+t[3]*d,t[0]*p+t[2]*q+t[4],t[1]*p+t[3]*q+t[5]]; };
+    const M={fillRect:box('fillRect'),rect:box('rect'),clearRect:box('clearRect'),moveTo:(x,y)=>g.moveTo(mx(x),y),lineTo:(x,y)=>g.lineTo(mx(x),y),save:()=>{ st.push(T); g.save(); },restore:()=>{ if(st.length) T=st.pop(); g.restore(); },
+      translate:(x,y)=>{ mul(1,0,0,1,x,y); g.translate(x,y); },scale:(x,y)=>{ mul(x,0,0,y,0,0); g.scale(x,y); },rotate:(a)=>{ const c=Math.cos(a), s=Math.sin(a); mul(c,s,-s,c,0,0); g.rotate(a); },transform:(...a)=>{ mul(...a); g.transform(...a); }};
+    return new Proxy(g,{get:(o,k)=>{ if(M[k]) return M[k]; const v=o[k]; return typeof v==='function' ? v.bind(o) : v; },set:(o,k,v)=>{ o[k]=v; return true; }}); };
+  const paintSheet=(ctx, CW, CH, chords, lim, gc, F, noGround, tick)=>{
     { const k=soft(); if(F.bw8 || k>0) ctx=tint(ctx,F.bw8,k); }
     const ctx0=ctx;
     const gen=F.gen||null, keys=F.keys, k0=gen ? gen.lead : keys[0], v=k0==='mosaic' ? mozVar(F,chords.length) : ((F.phs[gen ? gen.li : 0]|0)%10+10)%10, n=chords.length; _gnOn=!!(gen && globalThis.__GN20!==0 && (k0==='pollock' ? globalThis.__GN20po!==0 : (v!==0 || k0==='mosaic'))); const al=[]; for(const c of chords) for(const q of ((c&&(c.n||c.notes))||[])) al.push(q.m!==undefined ? q.m : (typeof q==='number' ? q : 60)); al.sort((a,b)=>a-b); const lo=al.length ? al[Math.floor(al.length*0.05)] : 40, hi=Math.max(lo+8,al.length ? al[Math.floor(al.length*0.95)] : 80);
@@ -65358,7 +65390,7 @@ const GUIDE_I18N = {
     overview:{t:`Music ⇄ painting`, b:`One colour wheel, both ways: music becomes a painting, a picture becomes music.`, m:`[[crop:panelM#song]] Music → painting — A mood, piano, voice, MIDI, MP3 or sheet music. The canvas fills as it plays. ◆ [[crop:panelI#picture]] Picture → music — Played by Scan or a composer. ◆ [[icon:=]] Always the same — Same piece, same painting. ↑ = another painter. ◆ [[icon:⬇]] Take both home — Save the painting, record the music.`},
     appmodes:{t:`Studio and Atelier`, b:`Free paints in the Studio. Pro chooses the Studio or the Atelier — Lite or Advanced.`, m:`[[crop:studio@0,0,390,844~tall]] Studio — The painting full screen, gestures. On a computer in the middle, shaped like a phone. ◆ [[icon:↔]] Phone sideways — The painting on the left, Vibe stays open on the right. ◆ [[icon:▦]] Atelier — Every tool in sight, with Pro: Lite or Advanced. ◆ [[icon:◧]] Advanced — Mood, Compose, Mic, Music, Image, five palettes, every painter. ◆ [[icon:↻]] Lite — Paints by itself: the piece as Mosaic, then ✦ Signature and painters through ↻ Surprise me. ◆ [[icon:⇄]] The switch — Pro: Settings → View. Lite / Advanced with the chip next to the menu. ◆ [[gi:up]] Lite full screen — ↑ a new surprise, tap the controls, hold: who painted it.`},
     daily:{t:`Artist of the day`, b:`24 painters and 15 composers. Nine are always yours — and every day one more painter and one more composer.`, m:`[[badge:✦ TODAY]] Where — ✦ today by the name in the painters' or composers' row. A tap on it says who it is today. ◆ [[icon:☾]] Midnight — The pair changes at midnight and that day it is the same for everyone in the world. ◆ [[icon:▣]] In full — They come with every variant, not as a sample. ◆ [[icon:⚡]] All of them, always — That is Paintiano Pro.`},
-    setup:{t:`Settings`, b:`All on one screen: who you see in the Studio, the colour tone, Ensemble and Battle.`, m:`[[crop:menu#settings]] Where — Home → Menu → Settings. ◆ [[crop:look#cardGold]] Painters · Composers · Palettes · Instruments — The row shows how many are in your Studio, e.g. 20 of 24. Tap › to see them all. ◆ [[icon:☑]] On · off — Tap a face: on is in colour, off is grey. All / None at the top switches everyone at once. Free sees the Pro painters with 🔒. ◆ [[n:1]] Minimum — At least 1 palette and 1 painter. ↑ draws only from your pick. ◆ [[icon:🎹]] Instruments — Which instruments you see in Vibe and in the Sound bubble. The one playing is always there. ◆ [[icon:◐]] Tone — Pure, Vivid (the colours change with how loud the music plays) or Pastel. It holds for the whole app; a saved painting and a link keep their own. ◆ [[icon:🎭]] Ensemble — Fusion and Jam session (Pro) and their styles: Collage, Synthesis, Genesis. ◆ [[icon:VS]] Battle — Show or hide the Battle tab. ◆ [[icon:↗]] Steps — Start · Play · Create · Experiment: Paintiano opens up step by step. Everything now: Guide → Show me everything now.`},
+    setup:{t:`Settings`, b:`All on one screen: who you see in the Studio, the colour tone, Ensemble and Battle.`, m:`[[crop:menu#settings]] Where — Home → Menu → Settings. ◆ [[crop:look#cardGold]] Painters · Composers · Palettes · Instruments — The row shows how many are in your Studio, e.g. 20 of 24. Tap › to see them all. ◆ [[icon:☑]] On · off — Tap a face: on is in colour, off is grey. All / None at the top switches everyone at once. Free sees the Pro painters with 🔒. ◆ [[n:1]] Minimum — At least 1 palette and 1 painter. ↑ draws only from your pick. ◆ [[icon:🎹]] Instruments — Which instruments you see in Vibe and in the Sound bubble. The one playing is always there. ◆ [[icon:◐]] Tone — Pure, Vivid (the colours change with how loud the music plays) or Pastel. It holds for the whole app; a saved painting and a link keep their own. ◆ [[icon:▭]] Format — Portrait or landscape, for every new painting. The painter composes each one its own way. Turning the phone doesn’t change it; a saved painting and a link keep their own. ◆ [[icon:🎭]] Ensemble — Fusion and Jam session (Pro) and their styles: Collage, Synthesis, Genesis. ◆ [[icon:VS]] Battle — Show or hide the Battle tab. ◆ [[icon:↗]] Steps — Start · Play · Create · Experiment: Paintiano opens up step by step. Everything now: Guide → Show me everything now.`},
     modes:{t:`5 palettes, one song`, b:`The same notes, five colour languages. Switch and the painting repaints at once.`, m:`[[crop:pal_harmony#canvas~tall]] Harmony — The order of the circle of fifths: related keys cluster. ◆ [[crop:pal_spectral#canvas~tall]] Spectrum — 12 equal steps for 12 semitones. B leads back to C. ◆ [[crop:pal_phi#canvas~tall]] φ Phi — The golden angle of 137.5°: colours as far apart as possible. ◆ [[crop:pal_kontra#canvas~tall]] Kontra — Harmony reversed. Free for everyone. ◆ [[crop:pal_custom#canvas~tall]] Custom — Scriabin's map from 1910. Pro edits every colour. ◆ [[ring:gray]] B/W — Only with a picture in shades of grey. Custom is always there with it: it can be your own black-and-white palette too. ◆ [[icon:♯]] Key — The music gives the shapes, the key the colours: the same piece in another key has the same shapes, other colours. ◆ [[icon:△]] ✦ A rarity — In some Kandinsky and Bauhaus sheets colour gives the shape: yellow a triangle, red a square, blue a circle. There another palette changes the shapes too. ◆ [[crop:look#pal]] Where — Tap the title ✦ → Vibe. Full screen: the Palette bubble.`},
     harmony:{t:`Harmony = circle of fifths`, b:`C and G are close in music — so their colours are close too.`, m:`[[crop:pal_harmony#canvas~tall]] Hue — From the tone, round the circle of fifths. ◆ [[icon:🌗]] Lightness — From the octave: low tones darker, high ones lighter. ◆ [[icon:●]] Saturation — From how hard the tone was played. ◆ [[icon:↺]] Why — ii–V–I glides smoothly round the wheel, a far modulation jumps across it. Close in the score, close on the canvas.`},
     spectral:{t:`Spectral = 12 equal steps`, b:`Twelve semitones, twelve equal steps of colour. B leads back to C.`, m:`[[crop:pal_spectral#canvas~tall]] Even — Every semitone moves the colour by the same step. ◆ [[icon:↻]] The wheel closes — B returns to C in colour, as it resolves in music. ◆ [[icon:≈]] By the way — A tone ~40 octaves higher is light: A4 at 440 Hz is ~484 THz, a red-orange. Spectrum picks balance over physics.`},
@@ -65400,7 +65432,7 @@ const GUIDE_I18N = {
     overview:{t:`Hudba ⇄ maľba`, b:`To isté farebné koleso, oboma smermi: z hudby maľba, z obrázka hudba.`, m:`[[crop:panelM#song]] Hudba → maľba — Nálada, klavír, spev, MIDI, MP3 či noty. Plátno sa plní, ako hrá. ◆ [[crop:panelI#picture]] Obrázok → hudba — Zahrá ho Sken alebo skladateľ. ◆ [[icon:=]] Vždy rovnako — Tá istá skladba, tá istá maľba. ↑ = iný maliar. ◆ [[icon:⬇]] Odnes si oboje — Maľbu ulož, hudbu nahraj.`},
     appmodes:{t:`Štúdio a Ateliér`, b:`Free maľuje v Štúdiu. Pro si vyberie Štúdio alebo Ateliér — Lite či Rozšírený.`, m:`[[crop:studio@0,0,390,844~tall]] Štúdio — Maľba na celú obrazovku, ovládanie gestami. Na počítači v strede, v tvare telefónu. ◆ [[icon:↔]] Telefón na šírku — Maľba vľavo, Vibe ostáva otvorený vpravo. ◆ [[icon:▦]] Ateliér — Všetko náradie na očiach, s Pro: Lite alebo Rozšírený. ◆ [[icon:◧]] Rozšírený — Nálada, Komponovať, Mikro, Hudba, Obraz, päť paliet, každý maliar. ◆ [[icon:↻]] Lite — Maľuje sám: skladba ako Mozaika, potom ✦ Signatúra a maliari cez ↻ Prekvap ma. ◆ [[icon:⇄]] Prepínač — Pro: Nastavenia → Zobrazenie. Lite / Rozšírený čipom vedľa menu. ◆ [[gi:up]] Lite na celej obrazovke — ↑ nové prekvapenie, ťuk ovládanie, podrž: kto maľoval.`},
     daily:{t:`Umelec dňa`, b:`24 maliarov a 15 skladateľov. Deväť máš vždy — a každý deň pribudne jeden maliar a jeden skladateľ.`, m:`[[badge:✦ DNES]] Kde — ✦ dnes pri mene v rade maliarov či skladateľov. Ťuk naň povie, kto je dnes. ◆ [[icon:☾]] Polnoc — Pár sa mení o polnoci a v ten deň je rovnaký pre všetkých na svete. ◆ [[icon:▣]] Celí — Prídu so všetkými variantmi, nie ako ukážka. ◆ [[icon:⚡]] Všetci, vždy — To je Paintiano Pro.`},
-    setup:{t:`Nastavenia`, b:`Všetko na jednej obrazovke: koho vidíš v Štúdiu, tón farieb, Ensemble a Battle.`, m:`[[crop:menu#settings]] Kde — Domov → Menu → Nastavenia. ◆ [[crop:look#cardGold]] Maliari · Skladatelia · Palety · Nástroje — Riadok ukáže, koľko ich máš v Štúdiu, napr. 20 z 24. Ťuk › otvorí všetkých. ◆ [[icon:☑]] Zapni · vypni — Ťuk na tvár: zapnutý je farebný, vypnutý sivý. Všetko / Nič hore zapne alebo vypne všetkých naraz. Free vidí Pro maliarov so 🔒. ◆ [[n:1]] Minimum — Aspoň 1 paleta a 1 maliar. ↑ žrebuje len z tvojho výberu. ◆ [[icon:🎹]] Nástroje — Ktoré nástroje vidíš vo Vibe a v bubline Zvuk. Ten, čo hrá, je tam vždy. ◆ [[icon:◐]] Tón — Čisté, Živé (farby sa menia s hlasitosťou hudby) alebo Pastel. Platí pre celú appku; uložená maľba aj odkaz si nechajú svoj. ◆ [[icon:🎭]] Ensemble — Fúzia a Jam session (Pro) a ich štýly: Koláž, Syntéza, Genéza. ◆ [[icon:VS]] Battle — Ukáž alebo skry kartu Battle. ◆ [[icon:↗]] Kroky — Začni · Hraj sa · Tvor · Experimentuj: Paintiano sa ti otvára postupne. Všetko hneď: Príručka → Ukáž mi hneď všetko.`},
+    setup:{t:`Nastavenia`, b:`Všetko na jednej obrazovke: koho vidíš v Štúdiu, tón farieb, Ensemble a Battle.`, m:`[[crop:menu#settings]] Kde — Domov → Menu → Nastavenia. ◆ [[crop:look#cardGold]] Maliari · Skladatelia · Palety · Nástroje — Riadok ukáže, koľko ich máš v Štúdiu, napr. 20 z 24. Ťuk › otvorí všetkých. ◆ [[icon:☑]] Zapni · vypni — Ťuk na tvár: zapnutý je farebný, vypnutý sivý. Všetko / Nič hore zapne alebo vypne všetkých naraz. Free vidí Pro maliarov so 🔒. ◆ [[n:1]] Minimum — Aspoň 1 paleta a 1 maliar. ↑ žrebuje len z tvojho výberu. ◆ [[icon:🎹]] Nástroje — Ktoré nástroje vidíš vo Vibe a v bubline Zvuk. Ten, čo hrá, je tam vždy. ◆ [[icon:◐]] Tón — Čisté, Živé (farby sa menia s hlasitosťou hudby) alebo Pastel. Platí pre celú appku; uložená maľba aj odkaz si nechajú svoj. ◆ [[icon:▭]] Formát — Na výšku alebo na šírku, pre všetky nové obrazy. Maliar každý z nich skladá inak. Otočenie telefónu ho nezmení; uložená maľba aj odkaz si nechajú svoj. ◆ [[icon:🎭]] Ensemble — Fúzia a Jam session (Pro) a ich štýly: Koláž, Syntéza, Genéza. ◆ [[icon:VS]] Battle — Ukáž alebo skry kartu Battle. ◆ [[icon:↗]] Kroky — Začni · Hraj sa · Tvor · Experimentuj: Paintiano sa ti otvára postupne. Všetko hneď: Príručka → Ukáž mi hneď všetko.`},
     modes:{t:`5 paliet, jedna skladba`, b:`Tie isté tóny, päť farebných jazykov. Prepni a maľba sa hneď premaľuje.`, m:`[[crop:pal_harmony#canvas~tall]] Harmónia — Poradie kvintového kruhu: príbuzné tóniny sa zhlukujú. ◆ [[crop:pal_spectral#canvas~tall]] Spektrum — 12 rovnakých krokov pre 12 poltónov. H vedie späť k C. ◆ [[crop:pal_phi#canvas~tall]] φ Phi — Zlatý uhol 137,5°: farby čo najďalej od seba. ◆ [[crop:pal_kontra#canvas~tall]] Kontra — Obrátená Harmónia. Zadarmo pre všetkých. ◆ [[crop:pal_custom#canvas~tall]] Vlastná — Skriabinova mapa z roku 1910. Pro upraví každú farbu. ◆ [[ring:gray]] Č/B — Len pri obrázku v odtieňoch sivej. Vlastná je pri ňom vždy: môže byť aj tvoja vlastná čiernobiela paleta. ◆ [[icon:♯]] Tónina — Hudba dáva tvary, tónina farby: tá istá skladba v inej tónine má rovnaké tvary, iné farby. ◆ [[icon:△]] ✦ Rarita — V niektorých obrazoch Kandinského a Bauhausu dáva farba tvar: žltá trojuholník, červená štvorec, modrá kruh. Tam iná paleta zmení aj tvary. ◆ [[crop:look#pal]] Kde — Ťuk na názov ✦ → Vibe. Na celom displeji bublina Paleta.`},
     harmony:{t:`Harmónia = kvintový kruh`, b:`C a G sú si blízko v hudbe — tak majú aj blízku farbu.`, m:`[[crop:pal_harmony#canvas~tall]] Odtieň — Z tónu, po kvintovom kruhu. ◆ [[icon:🌗]] Svetlosť — Z oktávy: nízke tóny tmavšie, vysoké svetlejšie. ◆ [[icon:●]] Sýtosť — Z toho, ako silno tón zaznel. ◆ [[icon:↺]] Prečo — ii–V–I plynule kĺže po kolese, vzdialená modulácia cezeň skočí. Čo je blízko v partitúre, je blízko na plátne.`},
     spectral:{t:`Spektrum = 12 rovnakých krokov`, b:`Dvanásť poltónov, dvanásť rovnakých krokov farby. H vedie späť k C.`, m:`[[crop:pal_spectral#canvas~tall]] Rovnomerne — Každý poltón posunie farbu o rovnaký kus. ◆ [[icon:↻]] Koleso sa uzatvára — H sa farebne vracia k C, tak ako sa v hudbe rozvádza. ◆ [[icon:≈]] Na okraj — Tón o ~40 oktáv vyššie je svetlo: A4 s 440 Hz je ~484 THz, červenooranžová. Spektrum volí rovnováhu pred fyzikou.`},
@@ -65442,7 +65474,7 @@ const GUIDE_I18N = {
     overview:{t:`Musik ⇄ Malerei`, b:`Ein Farbkreis, in beide Richtungen: Musik wird zum Bild, ein Foto wird zu Musik.`, m:`[[crop:panelM#song]] Musik → Bild — Eine Stimmung, Klavier, Stimme, MIDI, MP3 oder Noten. Die Leinwand füllt sich, während es spielt. ◆ [[crop:panelI#picture]] Foto → Musik — Gespielt von Scan oder einem Komponisten. ◆ [[icon:=]] Immer gleich — Dasselbe Stück, dasselbe Bild. ↑ = ein anderer Maler. ◆ [[icon:⬇]] Nimm beides mit — Sichere das Bild, nimm die Musik auf.`},
     appmodes:{t:`Studio und Atelier`, b:`Free malt im Studio. Pro wählt Studio oder Atelier — Lite oder Advanced.`, m:`[[crop:studio@0,0,390,844~tall]] Studio — Das Bild im Vollbild, Gesten. Am Computer in der Mitte, geformt wie ein Handy. ◆ [[icon:↔]] Handy quer — Das Bild links, Vibe bleibt rechts offen. ◆ [[icon:▦]] Atelier — Jedes Werkzeug im Blick, mit Pro: Lite oder Advanced. ◆ [[icon:◧]] Advanced — Stimmung, Komponieren, Mikro, Musik, Bild, fünf Paletten, alle Maler. ◆ [[icon:↻]] Lite — Malt von selbst: das Stück als Mosaik, dann ✦ Signatur und Maler über ↻ Überrasch mich. ◆ [[icon:⇄]] Der Umschalter — Pro: Einstellungen → Ansicht. Lite / Advanced mit dem Chip neben dem Menü. ◆ [[gi:up]] Lite im Vollbild — ↑ eine neue Überraschung, Tippen die Steuerung, Halten: wer es gemalt hat.`},
     daily:{t:`Künstler des Tages`, b:`24 Maler und 15 Komponisten. Neun gehören immer dir — und jeden Tag ein Maler und ein Komponist mehr.`, m:`[[badge:✦ HEUTE]] Wo — ✦ heute beim Namen in der Reihe der Maler oder Komponisten. Ein Tippen darauf sagt, wer es heute ist. ◆ [[icon:☾]] Mitternacht — Das Paar wechselt um Mitternacht und ist an dem Tag für alle auf der Welt gleich. ◆ [[icon:▣]] Komplett — Sie kommen mit allen Varianten, nicht als Kostprobe. ◆ [[icon:⚡]] Alle, immer — Das ist Paintiano Pro.`},
-    setup:{t:`Einstellungen`, b:`Alles auf einem Bildschirm: wen du im Studio siehst, die Farbtönung, Ensemble und Battle.`, m:`[[crop:menu#settings]] Wo — Start → Menü → Einstellungen. ◆ [[crop:look#cardGold]] Maler · Komponisten · Paletten · Instrumente — Die Zeile zeigt, wie viele in deinem Studio sind, z. B. 20 von 24. Tippe › und du siehst alle. ◆ [[icon:☑]] An · aus — Tippe auf ein Gesicht: an ist farbig, aus ist grau. Alle / Keine oben schaltet alle auf einmal. Free sieht die Pro-Maler mit 🔒. ◆ [[n:1]] Minimum — Mindestens 1 Palette und 1 Maler. ↑ zieht nur aus deiner Auswahl. ◆ [[icon:🎹]] Instrumente — Welche Instrumente du in Vibe und in der Blase Klang siehst. Das, das gerade spielt, ist immer da. ◆ [[icon:◐]] Tönung — Pur, Lebendig (die Farben ändern sich mit der Lautstärke der Musik) oder Pastell. Gilt für die ganze App; ein gespeichertes Bild und ein Link behalten ihre. ◆ [[icon:🎭]] Ensemble — Fusion und Jam session (Pro) und ihre Stile: Collage, Synthese, Genese. ◆ [[icon:VS]] Battle — Den Tab Battle zeigen oder verbergen. ◆ [[icon:↗]] Schritte — Los · Spiel · Gestalte · Experimentiere: Paintiano öffnet sich Schritt für Schritt. Alles sofort: Anleitung → Zeig mir sofort alles.`},
+    setup:{t:`Einstellungen`, b:`Alles auf einem Bildschirm: wen du im Studio siehst, die Farbtönung, Ensemble und Battle.`, m:`[[crop:menu#settings]] Wo — Start → Menü → Einstellungen. ◆ [[crop:look#cardGold]] Maler · Komponisten · Paletten · Instrumente — Die Zeile zeigt, wie viele in deinem Studio sind, z. B. 20 von 24. Tippe › und du siehst alle. ◆ [[icon:☑]] An · aus — Tippe auf ein Gesicht: an ist farbig, aus ist grau. Alle / Keine oben schaltet alle auf einmal. Free sieht die Pro-Maler mit 🔒. ◆ [[n:1]] Minimum — Mindestens 1 Palette und 1 Maler. ↑ zieht nur aus deiner Auswahl. ◆ [[icon:🎹]] Instrumente — Welche Instrumente du in Vibe und in der Blase Klang siehst. Das, das gerade spielt, ist immer da. ◆ [[icon:◐]] Tönung — Pur, Lebendig (die Farben ändern sich mit der Lautstärke der Musik) oder Pastell. Gilt für die ganze App; ein gespeichertes Bild und ein Link behalten ihre. ◆ [[icon:▭]] Format — Hochformat oder Querformat, für alle neuen Bilder. Der Maler komponiert jedes auf eigene Art. Das Drehen des Handys ändert es nicht; ein gespeichertes Bild und ein Link behalten ihres. ◆ [[icon:🎭]] Ensemble — Fusion und Jam session (Pro) und ihre Stile: Collage, Synthese, Genese. ◆ [[icon:VS]] Battle — Den Tab Battle zeigen oder verbergen. ◆ [[icon:↗]] Schritte — Los · Spiel · Gestalte · Experimentiere: Paintiano öffnet sich Schritt für Schritt. Alles sofort: Anleitung → Zeig mir sofort alles.`},
     modes:{t:`5 Paletten, ein Song`, b:`Dieselben Töne, fünf Farbsprachen. Umschalten, und das Bild malt sich sofort neu.`, m:`[[crop:pal_harmony#canvas~tall]] Harmonie — Die Ordnung des Quintenzirkels: verwandte Tonarten liegen beieinander. ◆ [[crop:pal_spectral#canvas~tall]] Spektral — 12 gleiche Schritte für 12 Halbtöne. H führt zurück zu C. ◆ [[crop:pal_phi#canvas~tall]] φ Phi — Der goldene Winkel von 137,5°: Farben so weit auseinander wie möglich. ◆ [[crop:pal_kontra#canvas~tall]] Kontra — Harmonie umgekehrt. Für alle frei. ◆ [[crop:pal_custom#canvas~tall]] Eigen — Skrjabins Karte von 1910. Pro bearbeitet jede Farbe. ◆ [[ring:gray]] S/W — Nur bei einem Foto, in Grautönen. Eigen ist dabei immer da: Sie kann auch deine eigene Schwarzweiß-Palette sein. ◆ [[icon:♯]] Tonart — Die Musik gibt die Formen, die Tonart die Farben: Dasselbe Stück in einer anderen Tonart hat dieselben Formen, andere Farben. ◆ [[icon:△]] ✦ Eine Rarität — In manchen Kandinsky- und Bauhaus-Blättern gibt die Farbe die Form: Gelb ein Dreieck, Rot ein Quadrat, Blau einen Kreis. Dort ändert eine andere Palette auch die Formen. ◆ [[crop:look#pal]] Wo — Titel ✦ antippen → Vibe. Im Vollbild: die Blase Palette.`},
     harmony:{t:`Harmonie = Quintenzirkel`, b:`C und G liegen in der Musik nah beieinander — also auch ihre Farben.`, m:`[[crop:pal_harmony#canvas~tall]] Farbton — Aus dem Ton, rund um den Quintenzirkel. ◆ [[icon:🌗]] Helligkeit — Aus der Oktave: tiefe Töne dunkler, hohe heller. ◆ [[icon:●]] Sättigung — Daraus, wie stark der Ton angeschlagen wurde. ◆ [[icon:↺]] Warum — ii–V–I gleitet sanft um den Kreis, eine ferne Modulation springt quer hinüber. Nah in der Partitur, nah auf der Leinwand.`},
     spectral:{t:`Spektral = 12 gleiche Schritte`, b:`Zwölf Halbtöne, zwölf gleiche Farbschritte. H führt zurück zu C.`, m:`[[crop:pal_spectral#canvas~tall]] Gleichmäßig — Jeder Halbton rückt die Farbe um denselben Schritt weiter. ◆ [[icon:↻]] Das Rad schließt sich — H kehrt in der Farbe zu C zurück, so wie es sich in der Musik auflöst. ◆ [[icon:≈]] Nebenbei — Ein Ton ~40 Oktaven höher ist Licht: A4 mit 440 Hz entspricht ~484 THz, einem Rotorange. Spektral wählt Balance statt Physik.`},
@@ -65484,7 +65516,7 @@ const GUIDE_I18N = {
     overview:{t:`Musique ⇄ peinture`, b:`Un seul cercle de couleurs, dans les deux sens : la musique devient peinture, une image devient musique.`, m:`[[crop:panelM#song]] Musique → peinture — Une humeur, un piano, une voix, MIDI, MP3 ou une partition. La toile se remplit pendant la lecture. ◆ [[crop:panelI#picture]] Image → musique — Jouée par Scan ou par un compositeur. ◆ [[icon:=]] Toujours pareil — Même morceau, même peinture. ↑ = un autre peintre. ◆ [[icon:⬇]] Garde les deux — Enregistre la peinture, enregistre la musique.`},
     appmodes:{t:`Studio et Atelier`, b:`Free peint dans le Studio. Pro choisit le Studio ou l’Atelier — Lite ou Avancé.`, m:`[[crop:studio@0,0,390,844~tall]] Studio — La peinture en plein écran, des gestes. Sur ordinateur au centre, en forme de téléphone. ◆ [[icon:↔]] Téléphone à l’horizontale — La peinture à gauche, Vibe reste ouvert à droite. ◆ [[icon:▦]] Atelier — Tous les outils sous les yeux, avec Pro : Lite ou Avancé. ◆ [[icon:◧]] Avancé — Humeur, Composer, Micro, Musique, Image, cinq palettes, tous les peintres. ◆ [[icon:↻]] Lite — Peint tout seul : le morceau en Mosaïque, puis ✦ Signature et des peintres via ↻ Surprends-moi. ◆ [[icon:⇄]] La bascule — Pro : Réglages → Affichage. Lite / Avancé avec la puce à côté du menu. ◆ [[gi:up]] Lite en plein écran — ↑ une nouvelle surprise, toucher les commandes, maintenir : qui l’a peinte.`},
     daily:{t:`Artiste du jour`, b:`24 peintres et 15 compositeurs. Neuf sont toujours à toi — et chaque jour un peintre et un compositeur de plus.`, m:`[[badge:✦ AUJOURD’HUI]] Où — ✦ aujourd’hui près du nom, dans la rangée des peintres ou des compositeurs. Un toucher dessus dit qui c’est aujourd’hui. ◆ [[icon:☾]] Minuit — Le duo change à minuit, et ce jour-là il est le même pour tout le monde. ◆ [[icon:▣]] En entier — Ils viennent avec toutes leurs variantes, pas en échantillon. ◆ [[icon:⚡]] Tous, toujours — C’est Paintiano Pro.`},
-    setup:{t:`Réglages`, b:`Tout sur un seul écran : qui tu vois dans le Studio, la tonalité des couleurs, Ensemble et Battle.`, m:`[[crop:menu#settings]] Où — Accueil → Menu → Réglages. ◆ [[crop:look#cardGold]] Peintres · Compositeurs · Palettes · Instruments — La ligne montre combien sont dans ton Studio, par ex. 20 sur 24. Touche › pour les voir tous. ◆ [[icon:☑]] On · off — Touche un visage : actif en couleur, inactif en gris. Tout / Aucun en haut les change tous d’un coup. Free voit les peintres Pro avec 🔒. ◆ [[n:1]] Minimum — Au moins 1 palette et 1 peintre. ↑ ne tire que dans ta sélection. ◆ [[icon:🎹]] Instruments — Les instruments que tu vois dans Vibe et dans la bulle Son. Celui qui joue est toujours là. ◆ [[icon:◐]] Tonalité — Pur, Vif (les couleurs suivent le volume de la musique) ou Pastel. Valable pour toute l’app ; une peinture enregistrée et un lien gardent la leur. ◆ [[icon:🎭]] Ensemble — Fusion et Jam session (Pro) et leurs styles : Collage, Synthèse, Genèse. ◆ [[icon:VS]] Battle — Afficher ou masquer l’onglet Battle. ◆ [[icon:↗]] Étapes — Commence · Joue · Crée · Expérimente : Paintiano s’ouvre pas à pas. Tout de suite : Guide → Montre-moi tout.`},
+    setup:{t:`Réglages`, b:`Tout sur un seul écran : qui tu vois dans le Studio, la tonalité des couleurs, Ensemble et Battle.`, m:`[[crop:menu#settings]] Où — Accueil → Menu → Réglages. ◆ [[crop:look#cardGold]] Peintres · Compositeurs · Palettes · Instruments — La ligne montre combien sont dans ton Studio, par ex. 20 sur 24. Touche › pour les voir tous. ◆ [[icon:☑]] On · off — Touche un visage : actif en couleur, inactif en gris. Tout / Aucun en haut les change tous d’un coup. Free voit les peintres Pro avec 🔒. ◆ [[n:1]] Minimum — Au moins 1 palette et 1 peintre. ↑ ne tire que dans ta sélection. ◆ [[icon:🎹]] Instruments — Les instruments que tu vois dans Vibe et dans la bulle Son. Celui qui joue est toujours là. ◆ [[icon:◐]] Tonalité — Pur, Vif (les couleurs suivent le volume de la musique) ou Pastel. Valable pour toute l’app ; une peinture enregistrée et un lien gardent la leur. ◆ [[icon:▭]] Format — Portrait ou paysage, pour toutes les nouvelles peintures. Le peintre compose chacun à sa façon. Tourner le téléphone ne le change pas ; une peinture enregistrée et un lien gardent le leur. ◆ [[icon:🎭]] Ensemble — Fusion et Jam session (Pro) et leurs styles : Collage, Synthèse, Genèse. ◆ [[icon:VS]] Battle — Afficher ou masquer l’onglet Battle. ◆ [[icon:↗]] Étapes — Commence · Joue · Crée · Expérimente : Paintiano s’ouvre pas à pas. Tout de suite : Guide → Montre-moi tout.`},
     modes:{t:`5 palettes, un morceau`, b:`Les mêmes notes, cinq langages de couleur. Change, et la peinture se repeint aussitôt.`, m:`[[crop:pal_harmony#canvas~tall]] Harmonie — L’ordre du cycle des quintes : les tonalités voisines se regroupent. ◆ [[crop:pal_spectral#canvas~tall]] Spectral — 12 pas égaux pour 12 demi-tons. Si ramène à do. ◆ [[crop:pal_phi#canvas~tall]] φ Phi — L’angle d’or de 137,5° : des couleurs aussi éloignées que possible. ◆ [[crop:pal_kontra#canvas~tall]] Contre — L’harmonie inversée. Libre pour tous. ◆ [[crop:pal_custom#canvas~tall]] Perso — La carte de Scriabine de 1910. Pro modifie chaque couleur. ◆ [[ring:gray]] N/B — Seulement avec une image, en nuances de gris. Perso est toujours là avec elle : elle peut aussi être ta propre palette en noir et blanc. ◆ [[icon:♯]] Tonalité — La musique donne les formes, la tonalité les couleurs : le même morceau dans une autre tonalité a les mêmes formes, d’autres couleurs. ◆ [[icon:△]] ✦ Une rareté — Dans certaines planches Kandinsky et Bauhaus, la couleur donne la forme : le jaune un triangle, le rouge un carré, le bleu un cercle. Là, une autre palette change aussi les formes. ◆ [[crop:look#pal]] Où — Touche le titre ✦ → Vibe. En plein écran : la bulle Palette.`},
     harmony:{t:`Harmonie = cycle des quintes`, b:`Do et sol sont proches en musique — leurs couleurs le sont donc aussi.`, m:`[[crop:pal_harmony#canvas~tall]] Teinte — Selon la note, autour du cycle des quintes. ◆ [[icon:🌗]] Luminosité — Selon l’octave : les notes graves plus sombres, les aiguës plus claires. ◆ [[icon:●]] Saturation — Selon la force avec laquelle la note a été jouée. ◆ [[icon:↺]] Pourquoi — ii–V–I glisse doucement autour du cercle, une modulation lointaine saute de l’autre côté. Proche sur la partition, proche sur la toile.`},
     spectral:{t:`Spectral = 12 pas égaux`, b:`Douze demi-tons, douze pas de couleur égaux. Si ramène à do.`, m:`[[crop:pal_spectral#canvas~tall]] Régulier — Chaque demi-ton déplace la couleur du même pas. ◆ [[icon:↻]] La roue se ferme — Si revient à do en couleur, comme il se résout en musique. ◆ [[icon:≈]] Au passage — Une note ~40 octaves plus haut, c’est de la lumière : le la4 à 440 Hz donne ~484 THz, un rouge-orangé. Spectral préfère l’équilibre à la physique.`},
@@ -65526,7 +65558,7 @@ const GUIDE_I18N = {
     overview:{t:`Música ⇄ pintura`, b:`Una sola rueda de color, en los dos sentidos: la música se vuelve pintura, una imagen se vuelve música.`, m:`[[crop:panelM#song]] Música → pintura — Un ánimo, piano, voz, MIDI, MP3 o partitura. El lienzo se llena mientras suena. ◆ [[crop:panelI#picture]] Imagen → música — La toca Lectura o un compositor. ◆ [[icon:=]] Siempre igual — Misma pieza, misma pintura. ↑ = otro pintor. ◆ [[icon:⬇]] Llévate las dos — Guarda la pintura, graba la música.`},
     appmodes:{t:`Estudio y Taller`, b:`Free pinta en el Estudio. Pro elige el Estudio o el Taller: Lite o Avanzado.`, m:`[[crop:studio@0,0,390,844~tall]] Estudio — La pintura a pantalla completa, gestos. En el ordenador, en el centro y con forma de móvil. ◆ [[icon:↔]] Móvil en horizontal — La pintura a la izquierda, Vibe queda abierto a la derecha. ◆ [[icon:▦]] Taller — Todas las herramientas a la vista, con Pro: Lite o Avanzado. ◆ [[icon:◧]] Avanzado — Ánimo, Componer, Micro, Música, Imagen, cinco paletas, todos los pintores. ◆ [[icon:↻]] Lite — Pinta solo: la pieza como Mosaico, luego ✦ Firma y pintores con ↻ Sorpréndeme. ◆ [[icon:⇄]] El interruptor — Pro: Ajustes → Vista. Lite / Avanzado con la etiqueta junto al menú. ◆ [[gi:up]] Lite a pantalla completa — ↑ una nueva sorpresa, toca los controles, mantén: quién la pintó.`},
     daily:{t:`Artista del día`, b:`24 pintores y 15 compositores. Nueve son siempre tuyos, y cada día un pintor y un compositor más.`, m:`[[badge:✦ HOY]] Dónde — ✦ hoy junto al nombre en la fila de pintores o compositores. Un toque dice quién es hoy. ◆ [[icon:☾]] Medianoche — La pareja cambia a medianoche y ese día es la misma para todo el mundo. ◆ [[icon:▣]] Completos — Llegan con todas sus variantes, no como muestra. ◆ [[icon:⚡]] Todos, siempre — Eso es Paintiano Pro.`},
-    setup:{t:`Ajustes`, b:`Todo en una pantalla: a quién ves en el Estudio, el tono de los colores, Ensemble y Battle.`, m:`[[crop:menu#settings]] Dónde — Inicio → Menú → Ajustes. ◆ [[crop:look#cardGold]] Pintores · Compositores · Paletas · Instrumentos — La fila dice cuántos hay en tu Estudio, p. ej. 20 de 24. Toca › para verlos todos. ◆ [[icon:☑]] Sí · no — Toca una cara: activo en color, apagado en gris. Todo / Nada arriba los cambia todos a la vez. Free ve los pintores Pro con 🔒. ◆ [[n:1]] Mínimo — Al menos 1 paleta y 1 pintor. ↑ elige solo de tu selección. ◆ [[icon:🎹]] Instrumentos — Qué instrumentos ves en Vibe y en la burbuja Sonido. El que suena siempre está. ◆ [[icon:◐]] Tono — Puro, Vivo (los colores siguen el volumen de la música) o Pastel. Vale para toda la app; una pintura guardada y un enlace guardan el suyo. ◆ [[icon:🎭]] Ensemble — Fusión y Jam session (Pro) y sus estilos: Collage, Síntesis, Génesis. ◆ [[icon:VS]] Battle — Mostrar u ocultar la pestaña Battle. ◆ [[icon:↗]] Pasos — Empieza · Juega · Crea · Experimenta: Paintiano se abre paso a paso. Todo ya: Guía → Muéstramelo todo.`},
+    setup:{t:`Ajustes`, b:`Todo en una pantalla: a quién ves en el Estudio, el tono de los colores, Ensemble y Battle.`, m:`[[crop:menu#settings]] Dónde — Inicio → Menú → Ajustes. ◆ [[crop:look#cardGold]] Pintores · Compositores · Paletas · Instrumentos — La fila dice cuántos hay en tu Estudio, p. ej. 20 de 24. Toca › para verlos todos. ◆ [[icon:☑]] Sí · no — Toca una cara: activo en color, apagado en gris. Todo / Nada arriba los cambia todos a la vez. Free ve los pintores Pro con 🔒. ◆ [[n:1]] Mínimo — Al menos 1 paleta y 1 pintor. ↑ elige solo de tu selección. ◆ [[icon:🎹]] Instrumentos — Qué instrumentos ves en Vibe y en la burbuja Sonido. El que suena siempre está. ◆ [[icon:◐]] Tono — Puro, Vivo (los colores siguen el volumen de la música) o Pastel. Vale para toda la app; una pintura guardada y un enlace guardan el suyo. ◆ [[icon:▭]] Formato — Vertical u horizontal, para todas las pinturas nuevas. El pintor compone cada uno a su manera. Girar el móvil no lo cambia; una pintura guardada y un enlace guardan el suyo. ◆ [[icon:🎭]] Ensemble — Fusión y Jam session (Pro) y sus estilos: Collage, Síntesis, Génesis. ◆ [[icon:VS]] Battle — Mostrar u ocultar la pestaña Battle. ◆ [[icon:↗]] Pasos — Empieza · Juega · Crea · Experimenta: Paintiano se abre paso a paso. Todo ya: Guía → Muéstramelo todo.`},
     modes:{t:`5 paletas, una canción`, b:`Las mismas notas, cinco lenguajes de color. Cambia y la pintura se repinta al instante.`, m:`[[crop:pal_harmony#canvas~tall]] Armonía — El orden del círculo de quintas: las tonalidades vecinas se agrupan. ◆ [[crop:pal_spectral#canvas~tall]] Espectral — 12 pasos iguales para 12 semitonos. Si lleva de vuelta a do. ◆ [[crop:pal_phi#canvas~tall]] φ Phi — El ángulo áureo de 137,5°: colores lo más separados posible. ◆ [[crop:pal_kontra#canvas~tall]] Contra — La armonía al revés. Libre para todos. ◆ [[crop:pal_custom#canvas~tall]] Personal — El mapa de Scriabin de 1910. Pro edita cada color. ◆ [[ring:gray]] B/N — Solo con una imagen, en tonos de gris. Personal siempre está con ella: también puede ser tu propia paleta en blanco y negro. ◆ [[icon:♯]] Tonalidad — La música da las formas, la tonalidad los colores: la misma pieza en otra tonalidad tiene las mismas formas y otros colores. ◆ [[icon:△]] ✦ Una rareza — En algunas láminas de Kandinsky y Bauhaus el color da la forma: amarillo un triángulo, rojo un cuadrado, azul un círculo. Ahí otra paleta cambia también las formas. ◆ [[crop:look#pal]] Dónde — Toca el título ✦ → Vibe. En pantalla completa: la burbuja Paleta.`},
     harmony:{t:`Armonía = círculo de quintas`, b:`Do y sol están cerca en la música, así que sus colores también.`, m:`[[crop:pal_harmony#canvas~tall]] Matiz — Del tono, alrededor del círculo de quintas. ◆ [[icon:🌗]] Luminosidad — De la octava: los tonos graves más oscuros, los agudos más claros. ◆ [[icon:●]] Saturación — De la fuerza con que se tocó el tono. ◆ [[icon:↺]] Por qué — ii–V–I se desliza suave por la rueda, una modulación lejana salta al otro lado. Cerca en la partitura, cerca en el lienzo.`},
     spectral:{t:`Espectral = 12 pasos iguales`, b:`Doce semitonos, doce pasos de color iguales. Si lleva de vuelta a do.`, m:`[[crop:pal_spectral#canvas~tall]] Uniforme — Cada semitono mueve el color el mismo paso. ◆ [[icon:↻]] La rueda se cierra — Si vuelve a do en color, igual que resuelve en la música. ◆ [[icon:≈]] Un apunte — Un tono ~40 octavas más agudo es luz: el la4 a 440 Hz son ~484 THz, un rojo anaranjado. Espectral elige equilibrio antes que física.`},
@@ -65568,7 +65600,7 @@ const GUIDE_I18N = {
     overview:{t:`Música ⇄ pintura`, b:`Uma só roda de cores, nos dois sentidos: a música torna-se pintura, uma imagem torna-se música.`, m:`[[crop:panelM#song]] Música → pintura — Um humor, piano, voz, MIDI, MP3 ou partitura. A tela enche-se enquanto toca. ◆ [[crop:panelI#picture]] Imagem → música — Tocada por Digitalizar ou por um compositor. ◆ [[icon:=]] Sempre igual — A mesma peça, a mesma pintura. ↑ = outro pintor. ◆ [[icon:⬇]] Leva as duas — Guarda a pintura, grava a música.`},
     appmodes:{t:`Estúdio e Atelier`, b:`O Free pinta no Estúdio. O Pro escolhe o Estúdio ou o Atelier — Lite ou Avançado.`, m:`[[crop:studio@0,0,390,844~tall]] Estúdio — A pintura em ecrã inteiro, gestos. No computador ao centro, com forma de telemóvel. ◆ [[icon:↔]] Telemóvel na horizontal — A pintura à esquerda, Vibe fica aberto à direita. ◆ [[icon:▦]] Atelier — Todas as ferramentas à vista, com Pro: Lite ou Avançado. ◆ [[icon:◧]] Avançado — Humor, Compor, Micro, Música, Imagem, cinco paletas, todos os pintores. ◆ [[icon:↻]] Lite — Pinta sozinho: a peça como Mosaico, depois ✦ Assinatura e pintores com ↻ Surpreende-me. ◆ [[icon:⇄]] Alternar — Pro: Definições → Vista. Lite / Avançado com a etiqueta ao lado do menu. ◆ [[gi:up]] Lite em ecrã inteiro — ↑ uma nova surpresa, toca nos controlos, mantém: quem a pintou.`},
     daily:{t:`Artista do dia`, b:`24 pintores e 15 compositores. Nove são sempre teus — e todos os dias mais um pintor e mais um compositor.`, m:`[[badge:✦ HOJE]] Onde — ✦ hoje junto ao nome, na fila dos pintores ou dos compositores. Um toque diz quem é hoje. ◆ [[icon:☾]] Meia-noite — O par muda à meia-noite e nesse dia é o mesmo para todos no mundo. ◆ [[icon:▣]] Completos — Chegam com todas as variantes, não como amostra. ◆ [[icon:⚡]] Todos, sempre — Isso é o Paintiano Pro.`},
-    setup:{t:`Definições`, b:`Tudo num só ecrã: quem vês no Estúdio, o tom das cores, Ensemble e Battle.`, m:`[[crop:menu#settings]] Onde — Início → Menu → Definições. ◆ [[crop:look#cardGold]] Pintores · Compositores · Paletas · Instrumentos — A linha diz quantos há no teu Estúdio, por ex. 20 de 24. Toca › para ver todos. ◆ [[icon:☑]] On · off — Toca numa cara: ligado a cores, desligado a cinzento. Tudo / Nenhum em cima muda todos de uma vez. Free vê os pintores Pro com 🔒. ◆ [[n:1]] Mínimo — Pelo menos 1 paleta e 1 pintor. ↑ escolhe só da tua seleção. ◆ [[icon:🎹]] Instrumentos — Que instrumentos vês no Vibe e na bolha Som. O que está a tocar está sempre lá. ◆ [[icon:◐]] Tom — Puro, Vivo (as cores seguem o volume da música) ou Pastel. Vale para toda a app; uma pintura guardada e um link mantêm o seu. ◆ [[icon:🎭]] Ensemble — Fusão e Jam session (Pro) e os estilos: Colagem, Síntese, Gênese. ◆ [[icon:VS]] Battle — Mostrar ou esconder o separador Battle. ◆ [[icon:↗]] Passos — Começa · Joga · Cria · Experimenta: o Paintiano abre-se passo a passo. Tudo já: Guia → Mostra-me tudo.`},
+    setup:{t:`Definições`, b:`Tudo num só ecrã: quem vês no Estúdio, o tom das cores, Ensemble e Battle.`, m:`[[crop:menu#settings]] Onde — Início → Menu → Definições. ◆ [[crop:look#cardGold]] Pintores · Compositores · Paletas · Instrumentos — A linha diz quantos há no teu Estúdio, por ex. 20 de 24. Toca › para ver todos. ◆ [[icon:☑]] On · off — Toca numa cara: ligado a cores, desligado a cinzento. Tudo / Nenhum em cima muda todos de uma vez. Free vê os pintores Pro com 🔒. ◆ [[n:1]] Mínimo — Pelo menos 1 paleta e 1 pintor. ↑ escolhe só da tua seleção. ◆ [[icon:🎹]] Instrumentos — Que instrumentos vês no Vibe e na bolha Som. O que está a tocar está sempre lá. ◆ [[icon:◐]] Tom — Puro, Vivo (as cores seguem o volume da música) ou Pastel. Vale para toda a app; uma pintura guardada e um link mantêm o seu. ◆ [[icon:▭]] Formato — Vertical ou horizontal, para todas as novas pinturas. O pintor compõe cada um à sua maneira. Rodar o telemóvel não o muda; uma pintura guardada e um link mantêm o seu. ◆ [[icon:🎭]] Ensemble — Fusão e Jam session (Pro) e os estilos: Colagem, Síntese, Gênese. ◆ [[icon:VS]] Battle — Mostrar ou esconder o separador Battle. ◆ [[icon:↗]] Passos — Começa · Joga · Cria · Experimenta: o Paintiano abre-se passo a passo. Tudo já: Guia → Mostra-me tudo.`},
     modes:{t:`5 paletas, uma canção`, b:`As mesmas notas, cinco linguagens de cor. Muda e a pintura repinta-se logo.`, m:`[[crop:pal_harmony#canvas~tall]] Harmonia — A ordem do círculo de quintas: as tonalidades vizinhas juntam-se. ◆ [[crop:pal_spectral#canvas~tall]] Espectral — 12 passos iguais para 12 meios-tons. Si leva de volta a dó. ◆ [[crop:pal_phi#canvas~tall]] φ Phi — O ângulo dourado de 137,5°: cores o mais afastadas possível. ◆ [[crop:pal_kontra#canvas~tall]] Contra — A harmonia ao contrário. Livre para todos. ◆ [[crop:pal_custom#canvas~tall]] Personalizada — O mapa de Scriabin de 1910. O Pro edita cada cor. ◆ [[ring:gray]] P&B — Só com uma imagem, em tons de cinzento. A Personalizada está sempre lá com ela: também pode ser a tua própria paleta a preto e branco. ◆ [[icon:♯]] Tonalidade — A música dá as formas, a tonalidade as cores: a mesma peça noutra tonalidade tem as mesmas formas e outras cores. ◆ [[icon:△]] ✦ Uma raridade — Em algumas folhas de Kandinsky e Bauhaus a cor dá a forma: amarelo um triângulo, vermelho um quadrado, azul um círculo. Aí outra paleta muda também as formas. ◆ [[crop:look#pal]] Onde — Toca no título ✦ → Vibe. No ecrã inteiro: a bolha Paleta.`},
     harmony:{t:`Harmonia = círculo de quintas`, b:`Dó e sol estão perto na música — por isso as suas cores também.`, m:`[[crop:pal_harmony#canvas~tall]] Matiz — Do tom, à volta do círculo de quintas. ◆ [[icon:🌗]] Luminosidade — Da oitava: tons graves mais escuros, agudos mais claros. ◆ [[icon:●]] Saturação — Da força com que o tom foi tocado. ◆ [[icon:↺]] Porquê — ii–V–I desliza suave pela roda, uma modulação distante salta para o outro lado. Perto na partitura, perto na tela.`},
     spectral:{t:`Espectral = 12 passos iguais`, b:`Doze meios-tons, doze passos de cor iguais. Si leva de volta a dó.`, m:`[[crop:pal_spectral#canvas~tall]] Uniforme — Cada meio-tom move a cor o mesmo passo. ◆ [[icon:↻]] A roda fecha-se — Si volta a dó na cor, tal como resolve na música. ◆ [[icon:≈]] À parte — Um tom ~40 oitavas acima é luz: o lá4 a 440 Hz são ~484 THz, um vermelho-alaranjado. O Espectral prefere o equilíbrio à física.`},
@@ -65610,7 +65642,7 @@ const GUIDE_I18N = {
     overview:{t:`音乐 ⇄ 绘画`, b:`一个色轮，双向使用：音乐变成画，图片变成音乐。`, m:`[[crop:panelM#song]] 音乐 → 绘画 — 一种心情、钢琴、人声、MIDI、MP3 或乐谱。边播放边填满画布。 ◆ [[crop:panelI#picture]] 图片 → 音乐 — 由扫描或一位作曲家来演奏。 ◆ [[icon:=]] 始终如一 — 同一首曲子，同一幅画。↑ = 另一位画家。 ◆ [[icon:⬇]] 两样都带走 — 保存画作，录下音乐。`},
     appmodes:{t:`工作室与画室`, b:`Free 在工作室里画。Pro 可选工作室或画室——Lite 或高级。`, m:`[[crop:studio@0,0,390,844~tall]] 工作室 — 画作全屏，用手势操作。在电脑上居中显示，像一部手机。 ◆ [[icon:↔]] 手机横放 — 画作在左边，Vibe 在右边一直打开。 ◆ [[icon:▦]] 画室 — 所有工具一目了然，需要 Pro：Lite 或高级。 ◆ [[icon:◧]] 高级 — 心情、作曲、麦克风、音乐、图像、五种调色板、所有画家。 ◆ [[icon:↻]] Lite — 自己会画：先把曲子画成马赛克，再通过 ↻ 给我惊喜 带来 ✦ 签名和画家。 ◆ [[icon:⇄]] 切换 — Pro：设置 → 显示。Lite / 高级用菜单旁的标签切换。 ◆ [[gi:up]] Lite 全屏 — ↑ 新的惊喜，轻点显示控制，长按：看是谁画的。`},
     daily:{t:`今日艺术家`, b:`24 位画家和 15 位作曲家。九位永远属于你——每天再多一位画家和一位作曲家。`, m:`[[badge:✦ 今日]] 在哪里 — 画家或作曲家那一排里，名字旁的 ✦ 今日。点它会告诉你今天是谁。 ◆ [[icon:☾]] 午夜 — 这一对在午夜更换，当天全世界的人都一样。 ◆ [[icon:▣]] 完整版 — 带着所有变体，不是试听版。 ◆ [[icon:⚡]] 全部，永远 — 那就是 Paintiano Pro。`},
-    setup:{t:`设置`, b:`全部在一个屏幕上：工作室里出现谁、颜色的色调、合奏和 Battle。`, m:`[[crop:menu#settings]] 在哪里 — 首页 → 菜单 → 设置。 ◆ [[crop:look#cardGold]] 画家 · 作曲家 · 调色板 · 乐器 — 这一行显示你的工作室里有多少，比如 24 中的 20。点 › 看全部。 ◆ [[icon:☑]] 开 · 关 — 点一张脸：开是彩色，关是灰色。顶部的 全部 / 无 一次切换全部。Free 会看到带 🔒 的 Pro 画家。 ◆ [[n:1]] 最少 — 至少 1 种调色板和 1 位画家。↑ 只从你选中的里面抽。 ◆ [[icon:🎹]] 乐器 — 你在 Vibe 和“声音”气泡里看到哪些乐器。正在演奏的那个一直都在。 ◆ [[icon:◐]] 色调 — 纯净、鲜活（颜色随音乐的音量变化）或柔和。对整个应用有效；保存的画和链接保留自己的色调。 ◆ [[icon:🎭]] 合奏 — 融合和 Jam session（Pro）及其风格：拼贴、合成、创生。 ◆ [[icon:VS]] Battle — 显示或隐藏 Battle 标签。 ◆ [[icon:↗]] 步骤 — 开始 · 玩 · 创作 · 实验：Paintiano 一步步展开。想马上全看：指南 → 马上给我看全部。`},
+    setup:{t:`设置`, b:`全部在一个屏幕上：工作室里出现谁、颜色的色调、合奏和 Battle。`, m:`[[crop:menu#settings]] 在哪里 — 首页 → 菜单 → 设置。 ◆ [[crop:look#cardGold]] 画家 · 作曲家 · 调色板 · 乐器 — 这一行显示你的工作室里有多少，比如 24 中的 20。点 › 看全部。 ◆ [[icon:☑]] 开 · 关 — 点一张脸：开是彩色，关是灰色。顶部的 全部 / 无 一次切换全部。Free 会看到带 🔒 的 Pro 画家。 ◆ [[n:1]] 最少 — 至少 1 种调色板和 1 位画家。↑ 只从你选中的里面抽。 ◆ [[icon:🎹]] 乐器 — 你在 Vibe 和“声音”气泡里看到哪些乐器。正在演奏的那个一直都在。 ◆ [[icon:◐]] 色调 — 纯净、鲜活（颜色随音乐的音量变化）或柔和。对整个应用有效；保存的画和链接保留自己的色调。 ◆ [[icon:▭]] 画幅 — 竖幅或横幅，用于所有新画作。画家为每种画幅各自构图。转动手机不会改变它；保存的画和链接保留自己的画幅。 ◆ [[icon:🎭]] 合奏 — 融合和 Jam session（Pro）及其风格：拼贴、合成、创生。 ◆ [[icon:VS]] Battle — 显示或隐藏 Battle 标签。 ◆ [[icon:↗]] 步骤 — 开始 · 玩 · 创作 · 实验：Paintiano 一步步展开。想马上全看：指南 → 马上给我看全部。`},
     modes:{t:`5 种调色板，一首曲子`, b:`同样的音，五种色彩语言。一切换，画就立刻重画。`, m:`[[crop:pal_harmony#canvas~tall]] 和声 — 五度圈的顺序：相近的调聚在一起。 ◆ [[crop:pal_spectral#canvas~tall]] 光谱 — 12 个半音对应 12 个相等的色阶。B 又回到 C。 ◆ [[crop:pal_phi#canvas~tall]] φ Phi — 137.5° 的黄金角：颜色尽可能分开。 ◆ [[crop:pal_kontra#canvas~tall]] 反向 — 和声反过来。人人可用。 ◆ [[crop:pal_custom#canvas~tall]] 自定义 — 斯克里亚宾 1910 年的色彩图。Pro 可以编辑每一种颜色。 ◆ [[ring:gray]] 黑白 — 只用于图片，灰度显示。自定义一直和它在一起：也可以是你自己的黑白调色板。 ◆ [[icon:♯]] 调 — 音乐决定形状，调决定颜色：同一首曲子换个调，形状不变，颜色不同。 ◆ [[icon:△]] ✦ 稀有之处 — 在某些 Kandinsky 和 Bauhaus 画作里，颜色决定形状：黄色是三角形，红色是正方形，蓝色是圆形。在那里换调色板连形状也会变。 ◆ [[crop:look#pal]] 在哪里 — 点标题 ✦ → Vibe。全屏时：调色板气泡。`},
     harmony:{t:`和声 = 五度圈`, b:`C 和 G 在音乐上很近——所以它们的颜色也近。`, m:`[[crop:pal_harmony#canvas~tall]] 色相 — 由音高决定，沿五度圈排列。 ◆ [[icon:🌗]] 明度 — 由八度决定：低音更暗，高音更亮。 ◆ [[icon:●]] 饱和度 — 由弹奏的力度决定。 ◆ [[icon:↺]] 为什么 — ii–V–I 沿着色轮平滑滑过，远关系转调则跳到对面。乐谱上近，画布上也近。`},
     spectral:{t:`光谱 = 12 个等距色阶`, b:`十二个半音，十二个相等的色阶。B 又回到 C。`, m:`[[crop:pal_spectral#canvas~tall]] 均匀 — 每个半音让颜色移动同样一步。 ◆ [[icon:↻]] 色轮闭合 — B 在颜色上回到 C，就像它在音乐里解决到 C。 ◆ [[icon:≈]] 顺带一提 — 一个音升高约 40 个八度就成了光：440 Hz 的 A4 约等于 484 THz，是一种橙红色。光谱选择了平衡，而不是物理。`},
@@ -65652,7 +65684,7 @@ const GUIDE_I18N = {
     overview:{t:`音樂 ⇄ 繪畫`, b:`一個色輪，雙向使用：音樂變成畫，圖片變成音樂。`, m:`[[crop:panelM#song]] 音樂 → 繪畫 — 一種心情、鋼琴、人聲、MIDI、MP3 或樂譜。邊播放邊填滿畫布。 ◆ [[crop:panelI#picture]] 圖片 → 音樂 — 由掃描或一位作曲家來演奏。 ◆ [[icon:=]] 始終如一 — 同一首曲子，同一幅畫。↑ = 另一位畫家。 ◆ [[icon:⬇]] 兩樣都帶走 — 儲存畫作，錄下音樂。`},
     appmodes:{t:`工作室與畫室`, b:`Free 在工作室裡畫。Pro 可選工作室或畫室——Lite 或進階。`, m:`[[crop:studio@0,0,390,844~tall]] 工作室 — 畫作全螢幕，用手勢操作。在電腦上置中顯示，像一支手機。 ◆ [[icon:↔]] 手機橫放 — 畫作在左邊，Vibe 在右邊一直開著。 ◆ [[icon:▦]] 畫室 — 所有工具一目了然，需要 Pro：Lite 或進階。 ◆ [[icon:◧]] 進階 — 心情、作曲、麥克風、音樂、圖像、五種調色盤、所有畫家。 ◆ [[icon:↻]] Lite — 自己會畫：先把曲子畫成馬賽克，再透過 ↻ 給我驚喜 帶來 ✦ 簽名和畫家。 ◆ [[icon:⇄]] 切換 — Pro：設定 → 顯示。Lite / 進階用選單旁的標籤切換。 ◆ [[gi:up]] Lite 全螢幕 — ↑ 新的驚喜，輕點顯示控制，長按：看是誰畫的。`},
     daily:{t:`今日藝術家`, b:`24 位畫家和 15 位作曲家。九位永遠屬於你——每天再多一位畫家和一位作曲家。`, m:`[[badge:✦ 今日]] 在哪裡 — 畫家或作曲家那一排裡，名字旁的 ✦ 今日。點它會告訴你今天是誰。 ◆ [[icon:☾]] 午夜 — 這一對在午夜更換，當天全世界的人都一樣。 ◆ [[icon:▣]] 完整版 — 帶著所有變體，不是試聽版。 ◆ [[icon:⚡]] 全部，永遠 — 那就是 Paintiano Pro。`},
-    setup:{t:`設定`, b:`全部在一個螢幕上：工作室裡出現誰、顏色的色調、合奏和 Battle。`, m:`[[crop:menu#settings]] 在哪裡 — 首頁 → 選單 → 設定。 ◆ [[crop:look#cardGold]] 畫家 · 作曲家 · 調色盤 · 樂器 — 這一行顯示你的工作室裡有多少，例如 24 中的 20。點 › 看全部。 ◆ [[icon:☑]] 開 · 關 — 點一張臉：開是彩色，關是灰色。頂部的 全部 / 無 一次切換全部。Free 會看到帶 🔒 的 Pro 畫家。 ◆ [[n:1]] 最少 — 至少 1 種調色盤和 1 位畫家。↑ 只會從你選的裡面抽。 ◆ [[icon:🎹]] 樂器 — 你在 Vibe 和「聲音」氣泡裡看到哪些樂器。正在演奏的那個一直都在。 ◆ [[icon:◐]] 色調 — 純淨、鮮活（顏色隨音樂的音量變化）或柔和。對整個應用有效；儲存的畫和連結保留自己的色調。 ◆ [[icon:🎭]] 合奏 — 融合和 Jam session（Pro）及其風格：拼貼、合成、創生。 ◆ [[icon:VS]] Battle — 顯示或隱藏 Battle 分頁。 ◆ [[icon:↗]] 步驟 — 開始 · 玩 · 創作 · 實驗：Paintiano 一步步展開。想馬上全看：指南 → 馬上給我看全部。`},
+    setup:{t:`設定`, b:`全部在一個螢幕上：工作室裡出現誰、顏色的色調、合奏和 Battle。`, m:`[[crop:menu#settings]] 在哪裡 — 首頁 → 選單 → 設定。 ◆ [[crop:look#cardGold]] 畫家 · 作曲家 · 調色盤 · 樂器 — 這一行顯示你的工作室裡有多少，例如 24 中的 20。點 › 看全部。 ◆ [[icon:☑]] 開 · 關 — 點一張臉：開是彩色，關是灰色。頂部的 全部 / 無 一次切換全部。Free 會看到帶 🔒 的 Pro 畫家。 ◆ [[n:1]] 最少 — 至少 1 種調色盤和 1 位畫家。↑ 只會從你選的裡面抽。 ◆ [[icon:🎹]] 樂器 — 你在 Vibe 和「聲音」氣泡裡看到哪些樂器。正在演奏的那個一直都在。 ◆ [[icon:◐]] 色調 — 純淨、鮮活（顏色隨音樂的音量變化）或柔和。對整個應用有效；儲存的畫和連結保留自己的色調。 ◆ [[icon:▭]] 畫幅 — 直幅或橫幅，用於所有新畫作。畫家為每種畫幅各自構圖。轉動手機不會改變它；儲存的畫和連結保留自己的畫幅。 ◆ [[icon:🎭]] 合奏 — 融合和 Jam session（Pro）及其風格：拼貼、合成、創生。 ◆ [[icon:VS]] Battle — 顯示或隱藏 Battle 分頁。 ◆ [[icon:↗]] 步驟 — 開始 · 玩 · 創作 · 實驗：Paintiano 一步步展開。想馬上全看：指南 → 馬上給我看全部。`},
     modes:{t:`5 種調色盤，一首曲子`, b:`同樣的音，五種色彩語言。一切換，畫就立刻重畫。`, m:`[[crop:pal_harmony#canvas~tall]] 和聲 — 五度圈的順序：相近的調聚在一起。 ◆ [[crop:pal_spectral#canvas~tall]] 光譜 — 12 個半音對應 12 個相等的色階。B 又回到 C。 ◆ [[crop:pal_phi#canvas~tall]] φ Phi — 137.5° 的黃金角：顏色盡可能分開。 ◆ [[crop:pal_kontra#canvas~tall]] 反向 — 和聲反過來。人人可用。 ◆ [[crop:pal_custom#canvas~tall]] 自訂 — 史克里亞賓 1910 年的色彩圖。Pro 可以編輯每一種顏色。 ◆ [[ring:gray]] 黑白 — 只用於圖片，以灰階顯示。自訂一直和它在一起：也可以是你自己的黑白調色盤。 ◆ [[icon:♯]] 調 — 音樂決定形狀，調決定顏色：同一首曲子換個調，形狀不變，顏色不同。 ◆ [[icon:△]] ✦ 稀有之處 — 在某些 Kandinsky 和 Bauhaus 畫作裡，顏色決定形狀：黃色是三角形，紅色是正方形，藍色是圓形。在那裡換調色盤連形狀也會變。 ◆ [[crop:look#pal]] 在哪裡 — 點標題 ✦ → Vibe。全螢幕時：調色盤泡泡。`},
     harmony:{t:`和聲 = 五度圈`, b:`C 和 G 在音樂上很近——所以它們的顏色也近。`, m:`[[crop:pal_harmony#canvas~tall]] 色相 — 由音高決定，沿五度圈排列。 ◆ [[icon:🌗]] 明度 — 由八度決定：低音較暗，高音較亮。 ◆ [[icon:●]] 飽和度 — 由彈奏的力度決定。 ◆ [[icon:↺]] 為什麼 — ii–V–I 沿著色輪平順滑過，遠關係轉調則跳到對面。樂譜上近，畫布上也近。`},
     spectral:{t:`光譜 = 12 個等距色階`, b:`十二個半音，十二個相等的色階。B 又回到 C。`, m:`[[crop:pal_spectral#canvas~tall]] 均勻 — 每個半音讓顏色移動同樣一步。 ◆ [[icon:↻]] 色輪閉合 — B 在顏色上回到 C，就像它在音樂裡解決到 C。 ◆ [[icon:≈]] 題外話 — 一個音升高約 40 個八度就成了光：440 Hz 的 A4 約等於 484 THz，是一種橘紅色。光譜選擇了平衡，而不是物理。`},
@@ -65694,7 +65726,7 @@ const GUIDE_I18N = {
     overview:{t:`音楽 ⇄ 絵画`, b:`ひとつの色の輪を、両方向に：音楽が絵になり、画像が音楽になる。`, m:`[[crop:panelM#song]] 音楽 → 絵画 — ムード、ピアノ、声、MIDI、MP3、楽譜。流れるあいだにキャンバスが埋まっていく。 ◆ [[crop:panelI#picture]] 画像 → 音楽 — スキャンか作曲家が演奏する。 ◆ [[icon:=]] いつも同じ — 同じ曲なら同じ絵。↑ = 別の画家。 ◆ [[icon:⬇]] 両方持ち帰る — 絵を保存し、音楽を録音。`},
     appmodes:{t:`スタジオとアトリエ`, b:`Free はスタジオで描く。Pro はスタジオかアトリエを選べる——Lite かアドバンス。`, m:`[[crop:studio@0,0,390,844~tall]] スタジオ — 絵を全画面で、ジェスチャーで。パソコンでは中央に、スマホの形で。 ◆ [[icon:↔]] スマホを横に — 絵は左、Vibe は右に開いたまま。 ◆ [[icon:▦]] アトリエ — すべての道具が見える。Pro で：Lite かアドバンス。 ◆ [[icon:◧]] アドバンス — ムード、作曲、マイク、音楽、画像、5 つのパレット、すべての画家。 ◆ [[icon:↻]] Lite — ひとりでに描く：まず曲をモザイクで、それから ↻ おまかせ で ✦ 署名と画家たち。 ◆ [[icon:⇄]] 切替 — Pro：設定 → 表示。Lite / アドバンスはメニュー横のチップで。 ◆ [[gi:up]] Lite 全画面 — ↑ で新しいサプライズ、タップで操作、長押し：誰が描いたか。`},
     daily:{t:`今日のアーティスト`, b:`24 人の画家と 15 人の作曲家。9 人はいつでもあなたのもの——そして毎日、画家と作曲家がひとりずつ増える。`, m:`[[badge:✦ 今日]] どこに — 画家や作曲家の列で、名前の横に ✦ 今日。タップすると今日は誰かがわかる。 ◆ [[icon:☾]] 深夜0時 — 0 時にペアが入れ替わり、その日は世界中で同じ。 ◆ [[icon:▣]] まるごと — すべてのバリアントつきで。お試し版ではない。 ◆ [[icon:⚡]] 全員をいつでも — それが Paintiano Pro。`},
-    setup:{t:`設定`, b:`ひとつの画面ですべて：スタジオに出る人、色のトーン、アンサンブル、Battle。`, m:`[[crop:menu#settings]] どこに — ホーム → メニュー → 設定。 ◆ [[crop:look#cardGold]] 画家 · 作曲家 · パレット · 楽器 — その行に、スタジオに何人いるかが出る。例：24 人中 20 人。› をタップで全員。 ◆ [[icon:☑]] オン · オフ — 顔をタップ：オンはカラー、オフはグレー。上の すべて / なし で全員まとめて切り替え。Free では Pro の画家に 🔒。 ◆ [[n:1]] 最低限 — パレット 1 つと画家 1 人以上。↑ は選んだ中からだけ引く。 ◆ [[icon:🎹]] 楽器 — Vibe と「サウンド」バブルに出る楽器。いま鳴っている楽器はいつも出る。 ◆ [[icon:◐]] トーン — ピュア、ビビッド（音楽の音量で色が変わる）、パステル。アプリ全体に効く。保存した絵とリンクは自分のトーンのまま。 ◆ [[icon:🎭]] アンサンブル — フュージョンと Jam session（Pro）、そのスタイル：コラージュ、合成、創生。 ◆ [[icon:VS]] Battle — Battle タブを表示・非表示。 ◆ [[icon:↗]] ステップ — はじめる · あそぶ · つくる · ためす：Paintiano は少しずつひらいていく。今すぐ全部：ガイド → 今すぐ全部見せて。`},
+    setup:{t:`設定`, b:`ひとつの画面ですべて：スタジオに出る人、色のトーン、アンサンブル、Battle。`, m:`[[crop:menu#settings]] どこに — ホーム → メニュー → 設定。 ◆ [[crop:look#cardGold]] 画家 · 作曲家 · パレット · 楽器 — その行に、スタジオに何人いるかが出る。例：24 人中 20 人。› をタップで全員。 ◆ [[icon:☑]] オン · オフ — 顔をタップ：オンはカラー、オフはグレー。上の すべて / なし で全員まとめて切り替え。Free では Pro の画家に 🔒。 ◆ [[n:1]] 最低限 — パレット 1 つと画家 1 人以上。↑ は選んだ中からだけ引く。 ◆ [[icon:🎹]] 楽器 — Vibe と「サウンド」バブルに出る楽器。いま鳴っている楽器はいつも出る。 ◆ [[icon:◐]] トーン — ピュア、ビビッド（音楽の音量で色が変わる）、パステル。アプリ全体に効く。保存した絵とリンクは自分のトーンのまま。 ◆ [[icon:▭]] 向き — 縦長か横長、これから描くすべての絵に効く。画家はそれぞれ別の構図で描く。スマホを回しても変わらない。保存した絵とリンクは自分の向きのまま。 ◆ [[icon:🎭]] アンサンブル — フュージョンと Jam session（Pro）、そのスタイル：コラージュ、合成、創生。 ◆ [[icon:VS]] Battle — Battle タブを表示・非表示。 ◆ [[icon:↗]] ステップ — はじめる · あそぶ · つくる · ためす：Paintiano は少しずつひらいていく。今すぐ全部：ガイド → 今すぐ全部見せて。`},
     modes:{t:`5 パレット、一曲`, b:`同じ音、5 つの色の言葉。切り替えると絵がすぐ描き直される。`, m:`[[crop:pal_harmony#canvas~tall]] ハーモニー — 五度圏の順番：近い調どうしが集まる。 ◆ [[crop:pal_spectral#canvas~tall]] スペクトル — 12 の半音に 12 の等しいステップ。シはドへ戻る。 ◆ [[crop:pal_phi#canvas~tall]] φ Phi — 137.5° の黄金角：色ができるだけ離れる。 ◆ [[crop:pal_kontra#canvas~tall]] 反転 — ハーモニーの逆。誰でも使える。 ◆ [[crop:pal_custom#canvas~tall]] カスタム — 1910 年のスクリャービンの対応表。Pro ならどの色も編集できる。 ◆ [[ring:gray]] 白黒 — 画像のときだけ、グレーの濃淡で。カスタムはいつも一緒にある：自分だけの白黒パレットにもできる。 ◆ [[icon:♯]] 調 — 形は音楽が、色は調が決める：同じ曲を別の調で弾くと、形は同じで色が変わる。 ◆ [[icon:△]] ✦ 珍しい仕掛け — Kandinsky や Bauhaus の一部の作品では、色が形を決める：黄は三角、赤は四角、青は円。そこではパレットを変えると形も変わる。 ◆ [[crop:look#pal]] どこに — タイトル ✦ をタップ → Vibe。全画面では：パレットのバブル。`},
     harmony:{t:`ハーモニー = 五度圏`, b:`音楽でドとソは近い——だから色も近い。`, m:`[[crop:pal_harmony#canvas~tall]] 色相 — 音から、五度圏をぐるりと。 ◆ [[icon:🌗]] 明度 — オクターブから：低い音は暗く、高い音は明るく。 ◆ [[icon:●]] 彩度 — 音をどれだけ強く弾いたかから。 ◆ [[icon:↺]] なぜ — ii–V–I は輪の上をなめらかに進み、遠い転調は向こう側へ跳ぶ。楽譜で近いものは、キャンバスでも近い。`},
     spectral:{t:`スペクトル = 12 等分`, b:`12 の半音、12 の等しい色のステップ。シはドへ戻る。`, m:`[[crop:pal_spectral#canvas~tall]] 均等 — どの半音も色を同じだけ動かす。 ◆ [[icon:↻]] 輪が閉じる — シは色の上でもドへ戻る。音楽で解決するように。 ◆ [[icon:≈]] 余談 — 約 40 オクターブ上の音は光になる：440 Hz の A4 は約 484 THz、赤みのあるオレンジ。スペクトルは物理よりバランスを選んだ。`},
@@ -70129,9 +70161,9 @@ const PF_A3_W=2806, PF_A3_LONG=3969;   // A3 (297 × 420 mm) at 240 DPI
 // a slightly deeper margin below than above, wide margins at the sides (a passe-partout). White paper (only the painting is printed)
 // or the dark sheet with its gold hairline. The sheet holds as many pixels as the painting had (a phone's canvas limit still holds);
 // A3 is 2806 × 3969 (240 DPI).
-function _paperSheet(hi, sheetW, dark){
-  const Wf=sheetW || Math.round(Math.sqrt(hi.width*hi.height*594/841)), Hf=Math.round(Wf*841/594);
-  const top=Math.round(Hf*0.065), bw=Math.round(Wf*0.76), bh=Math.round(Hf*0.86);
+function _paperSheet(hi, sheetW, dark, pic){   // pic: a picture of the user's own (its sheet stays upright)
+  const L=!pic && hi.width>hi.height*1.2, Ws=sheetW || Math.round(Math.sqrt(hi.width*hi.height*594/841)), Hs=Math.round(Ws*841/594), Wf=L ? Hs : Ws, Hf=L ? Ws : Hs;   // a wide painting: the sheet lies on its side
+  const top=Math.round(Hf*(L ? 0.09 : 0.065)), bw=Math.round(Wf*(L ? 0.86 : 0.76)), bh=Math.round(Hf*(L ? 0.8 : 0.86));
   const k=Math.min(bw/hi.width, bh/hi.height), pw=Math.round(hi.width*k), ph=Math.round(hi.height*k);
   const cv=document.createElement('canvas'); cv.width=Wf; cv.height=Hf; const cx=cv.getContext('2d');
   cx.fillStyle=dark ? '#0b0b10' : '#ffffff'; cx.fillRect(0,0,Wf,Hf);
@@ -70148,30 +70180,30 @@ function _frameExport(hi, kind, o){
   // Web and Print share ONE layout (painting in a dark mat, the caption centred under it); Print keeps the A-sheet ratio, Web hugs the painting
   {
     const isP=(kind==='print');
-    const area=hi.width*hi.height; const Wf=isP ? (o.sheetW || Math.round(Math.sqrt(area*594/841))) : hi.width;
-    const m=Math.round(Wf*(isP ? 0.094 : 0.07));
-    const cb0=Math.round(Wf*(o.bare ? 0.24 : o.src ? 0.46 : 0.36));
-    const Hf=isP ? Math.round(Wf*841/594) : (m + Math.round(hi.height*(Wf-2*m)/hi.width) + cb0);
+    const area=hi.width*hi.height, L=!o.pic && hi.width>hi.height*1.2; const Ws=o.sheetW || Math.round(Math.sqrt(area*594/841)), Wf=isP ? (L ? Math.round(Ws*841/594) : Ws) : hi.width, U=L ? Wf*0.62 : Wf;   // L: a wide painting — the sheet lies on its side; U: what the caption is measured by
+    const m=Math.round(U*(isP ? 0.094 : 0.07));
+    const cb0=Math.round(U*(o.bare ? 0.24 : o.src ? 0.46 : 0.36));
+    const Hf=isP ? (L ? Ws : Math.round(Wf*841/594)) : (m + Math.round(hi.height*(Wf-2*m)/hi.width) + cb0);
     cv.width=Wf; cv.height=Hf; cx=cv.getContext('2d');
     cx.fillStyle=WH ? '#ffffff' : '#0b0b10'; cx.fillRect(0,0,Wf,Hf);
-    const cb=isP ? Math.round(Hf*((o.src && !o.bare) ? 0.30 : 0.25)) : cb0;
+    const cb=isP ? Math.round(Hf*(L ? ((o.src && !o.bare) ? 0.36 : 0.31) : (o.src && !o.bare) ? 0.30 : 0.25)) : cb0;
     const bw=Wf-2*m, bh=Hf-m-cb; const k=Math.min(bw/hi.width, bh/hi.height); const pw=Math.round(hi.width*k), ph=Math.round(hi.height*k);
     const px=Math.round((Wf-pw)/2), py=m+Math.round((bh-ph)/2);
     const rr = isP ? 0 : Math.round(Math.min(pw,ph)*0.045);   // Web: the painting's corners round, as in the app — a print keeps them sharp
     cx.save(); _rrPath(cx,px,py,pw,ph,rr); cx.clip(); cx.imageSmoothingQuality='high'; cx.drawImage(hi,px,py,pw,ph); cx.restore();
     if(!WH){ cx.strokeStyle='rgba(201,168,76,.78)'; cx.lineWidth=Math.max(2,Wf*0.0017); _rrPath(cx,px,py,pw,ph,rr); cx.stroke(); }
     let bw2=bw;
-    if(o.bare){ if(o.src){ const r=_srcBox(o.src, Math.round(Wf*0.22), Math.round(cb*0.6)); _drawSrc(cx, o.src, Math.round((Wf-r.w)/2), Hf-cb+Math.round((cb-r.h)/2), r.w, r.h, Wf); } return cv; }
-    let y=Hf-cb+Math.round(Wf*0.07);
+    if(o.bare){ if(o.src){ const r=_srcBox(o.src, Math.round(U*0.22), Math.round(cb*0.6)); _drawSrc(cx, o.src, Math.round((Wf-r.w)/2), Hf-cb+Math.round((cb-r.h)/2), r.w, r.h, Wf); } return cv; }
+    let y=Hf-cb+Math.round(U*0.07);
     // the source: a small badge centred under the painting, the caption below it
-    if(o.src){ const r=_srcBox(o.src, Math.round(Wf*0.09), Math.round(Wf*0.09)); _drawSrc(cx, o.src, Math.round((Wf-r.w)/2), Hf-cb+Math.round(Wf*0.03), r.w, r.h, Wf); y+=r.h+Math.round(Wf*0.01); }
+    if(o.src){ const r=_srcBox(o.src, Math.round(U*0.09), Math.round(U*0.09)); _drawSrc(cx, o.src, Math.round((Wf-r.w)/2), Hf-cb+Math.round(U*0.03), r.w, r.h, Wf); y+=r.h+Math.round(U*0.01); }
     cx.textAlign='center';
-    if(o.title){ cx.fillStyle=CREAM; const t=_fitText(cx,o.title,bw2,Math.round(Wf*0.044),Math.round(Wf*0.02),serifI); cx.fillText(t,Wf/2,y); y+=Math.round(Wf*0.036); }
-    if(o.composer){ cx.fillStyle=SOFT; const t=_fitText(cx,o.composer,bw2,Math.round(Wf*0.02),Math.round(Wf*0.012),sans); cx.fillText(t,Wf/2,y); y+=Math.round(Wf*0.034); }
+    if(o.title){ cx.fillStyle=CREAM; const t=_fitText(cx,o.title,bw2,Math.round(U*0.044),Math.round(U*0.02),serifI); cx.fillText(t,Wf/2,y); y+=Math.round(U*0.036); }
+    if(o.composer){ cx.fillStyle=SOFT; const t=_fitText(cx,o.composer,bw2,Math.round(U*0.02),Math.round(U*0.012),sans); cx.fillText(t,Wf/2,y); y+=Math.round(U*0.034); }
     const _il=o.insp ? (o.palN ? o.insp+'  |  '+o.palN : o.insp) : (o.pal||'');
-    if(_il){ cx.fillStyle=GOLD; const t=_fitText(cx,_il,bw2,Math.round(Wf*0.025),Math.round(Wf*0.014),serifI5); cx.fillText(t,Wf/2,y); y+=Math.round(Wf*0.03); }
-    const sw=Math.min(Math.round(Wf*0.54), bw2); _drawPcStrip(cx, Math.round((Wf-sw)/2), y, sw, Math.round(Wf*0.092), o.wts, o.gc, o.names, {font:Math.round(Wf*0.015), labelColor:(WH ? 'rgba(29,26,20,.6)' : null)});
-    cx.textAlign='center'; cx.fillStyle=WH ? 'rgba(154,122,46,.9)' : 'rgba(201,168,76,.7)'; cx.font=sans(Math.round(Wf*0.017)); cx.fillText('Paintiano · '+(o.tag||'music → φ painting'), Wf/2, Hf-Math.round(m*0.5));   // a picture's export: φ painting → music
+    if(_il){ cx.fillStyle=GOLD; const t=_fitText(cx,_il,bw2,Math.round(U*0.025),Math.round(U*0.014),serifI5); cx.fillText(t,Wf/2,y); y+=Math.round(U*0.03); }
+    const sw=Math.min(Math.round(U*0.54), bw2); _drawPcStrip(cx, Math.round((Wf-sw)/2), y, sw, Math.round(U*0.092), o.wts, o.gc, o.names, {font:Math.round(U*0.015), labelColor:(WH ? 'rgba(29,26,20,.6)' : null)});
+    cx.textAlign='center'; cx.fillStyle=WH ? 'rgba(154,122,46,.9)' : 'rgba(201,168,76,.7)'; cx.font=sans(Math.round(U*0.017)); cx.fillText('Paintiano · '+(o.tag||'music → φ painting'), Wf/2, Hf-Math.round(m*0.5));   // a picture's export: φ painting → music
     return cv;
   }
 }
@@ -70474,7 +70506,7 @@ function _favHash(arr){
 // The painting's identity: same key = the same painting, so ♥ shows it is saved.
 function _favAddrKey(o){
   return [o.pk, o.style||'', (o.keys||[]).map(k=>k||'mosaic').join('+'), o.phase|0, o.seed>>>0, o.mode, o.tone,
-          o.mode==='custom' ? JSON.stringify(o.pal||null) : '', o.fa ? o.fa.phs.join(',') : '', o.cap||0].concat(o.ks ? ['k'+(o.ks|0)] : []).concat(o.fa && (o.fa.fs==='E' || o.fa.fs==='G') ? [o.fa.fs] : []).concat(o.fa && (o.fa.rv|0)>=2 ? ['r'+(o.fa.rv|0)] : []).concat(o.fa && o.fa.sd!=null ? ['s'+(o.fa.sd>>>0)] : []).join('|');   // … and a painting under the new shape rules is another painting too   // an E fusion is another painting (an A one keeps the old key)
+          o.mode==='custom' ? JSON.stringify(o.pal||null) : '', o.fa ? o.fa.phs.join(',') : '', o.cap||0].concat(o.ks ? ['k'+(o.ks|0)] : []).concat(o.wd ? ['w'] : []).concat(o.fa && (o.fa.fs==='E' || o.fa.fs==='G') ? [o.fa.fs] : []).concat(o.fa && (o.fa.rv|0)>=2 ? ['r'+(o.fa.rv|0)] : []).concat(o.fa && o.fa.sd!=null ? ['s'+(o.fa.sd>>>0)] : []).join('|');   // … and a painting under the new shape rules is another painting too   // an E fusion is another painting (an A one keeps the old key)
 }
 const _FAV_OVERLAY = ['raffel','lichtenstein','klee','delaunay','pollock','kandinsky','picasso','kusama','miro','rothko','matisse','mondrian','bauhaus','bulge','arcs','bloom','spiral','gold','pop','wave','mitchell','monet','hokusai','thomas'];
 const _FAV_FULL = ['raffel','lichtenstein','klee','delaunay','mondrian','bauhaus','rothko','matisse','kusama','bulge','arcs','bloom','spiral','gold','pop','wave','mitchell','monet','hokusai','thomas'];
@@ -71892,7 +71924,7 @@ const PF_TOUCH_DEV = (()=>{ try{ return typeof window!=='undefined' && (navigato
 // phone on its side stays a phone). Upright → a touchscreen gets the Studio like a tablet; a computer without
 // touch (a monitor turned upright, a window snapped to half the screen) keeps the Atelier. The CSS grid in
 // 01-core-head asks the same questions ((any-pointer: coarse) = a touchscreen is there), so the two never disagree.
-const _pfShape = ()=>{ try{ if(typeof window==='undefined' || !window.matchMedia) return {desk:false,notPhone:false,five:false};
+const _pfShape = ()=>{ try{ if(typeof window==='undefined' || !window.matchMedia || _pfInFrame()) return {desk:false,notPhone:false,five:false};   // in the computer's frame: a phone, however wide the frame is
   const m=(q)=>window.matchMedia(q).matches; const wide=m('(min-width: 769px)'), tall=m('(min-height: 501px)'), land=m('(orientation: landscape)'), touch=m('(any-pointer: coarse)');
   const desk = wide && (land ? (tall || !touch) : !touch);
   return { desk, notPhone: desk && tall, five: wide && tall && land }; }catch(_){ return {desk:false,notPhone:false,five:false}; } };
@@ -72981,7 +73013,7 @@ function PfOpening({was, src, chords, disp, gc, go, full, onPic, onDone}){
   useEffect(()=>{ if(!go) return; const cv=cvRef.current; if(!cv) return; let alive=true, raf=0, G=null; const tms=[], done=()=>{ if(alive) P.current.onDone(); };
     const S=Math.min(2, window.devicePixelRatio||1), W=Math.round((cv.clientWidth||360)*S), H=Math.round((cv.clientHeight||640)*S); cv.width=W; cv.height=H; const cl=(v)=>Math.max(0, Math.min(1, v));
     let calm=1; try{ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) calm=0; }catch(_){}
-    const load=(u)=>{ const o={c:null, bad:!u}; if(!u) return o; const im=new Image(); im.onload=()=>{ const c=document.createElement('canvas'); c.width=W; c.height=H; const q=c.getContext('2d'), k=Math.max(W/im.naturalWidth, H/im.naturalHeight); q.fillStyle='#0a0814'; q.fillRect(0,0,W,H); q.drawImage(im, (W-im.naturalWidth*k)/2, (H-im.naturalHeight*k)/2, im.naturalWidth*k, im.naturalHeight*k); o.c=c; }; im.onerror=()=>{ o.bad=true; }; im.src=u; return o; };
+    const load=(u)=>{ const o={c:null, bad:!u}; if(!u) return o; const im=new Image(); im.onload=()=>{ const c=document.createElement('canvas'); c.width=W; c.height=H; const q=c.getContext('2d'); q.fillStyle='#0a0814'; q.fillRect(0,0,W,H); _pfCover(q, im, W, H, im.naturalWidth, im.naturalHeight); o.c=c; }; im.onerror=()=>{ o.bad=true; }; im.src=u; return o; };
     const A=load(was), B=load(src), all=P.current.chords, SP=pfOpenSpan(all); if(!SP){ done(); return; }
     let M=null; try{ M=pfOpenCloth(all, SP, P.current.gc, H/W); G=pfOpenGL(cv, W, H, M); }catch(e){ try{ console.warn(e); }catch(_){} G=null; } if(!G){ done(); return; }
     let t0=performance.now(), up=0; const pu=new Float32Array(12), glow=[0,0,0], hit=[0,0]; let fin=0, slow=16, few=false, o0=false, D=-1, tD=t0, rh=0, q0=0, wasIn=false, picIn=false, prev=t0, TM=0, err=0;
@@ -72993,7 +73025,7 @@ function PfOpening({was, src, chords, disp, gc, go, full, onPic, onDone}){
         if(!q0 && d>=SP.b && (picIn || B.bad)){ if(B.bad && !picIn){ setSt(2); tms.push(setTimeout(done, 6400)); return; } q0=now; P.current.onPic(); }
         if(d){ const c=P.current.gc(all[i].n[0].m, 100); for(let k=0;k<3;k++) glow[k]+=(c[k]/255-glow[k])*(1-Math.exp(-dt/260)); }
         // the live painting, already finished under the cover, is what the cloth turns into: nothing changes when the cover goes
-        if(!fin && !q0 && d>=SP.b-3 && P.current.full){ const f=P.current.full(); if(f && f.width){ const c=document.createElement('canvas'); c.width=W; c.height=H; const r=Math.max(W/f.width, H/f.height); c.getContext('2d').drawImage(f,(W-f.width*r)/2,(H-f.height*r)/2,f.width*r,f.height*r); G.pic(c); picIn=true; fin=1; } }
+        if(!fin && !q0 && d>=SP.b-3 && P.current.full){ const f=P.current.full(); if(f && f.width){ const c=document.createElement('canvas'); c.width=W; c.height=H; _pfCover(c.getContext('2d'), f, W, H); G.pic(c); picIn=true; fin=1; } }
         // the Mosaic keeps to the upper half (the words stand on the dark under it): a new row and the others make room for it, softly
         slow+=(dt-slow)*.05; if(o0 && slow>34) few=true;
         const Q=q0 ? now-q0 : -1, o=pfOpenPose(M, Math.min(T, M.tB), Q), r1=.56/o.rows, want=H*(r1+(1/M.R-r1)*Math.min(1, o.e1*1.3)), beat=d ? Math.exp(-(now-tD)/420) : 0; rh=rh ? rh+(want-rh)*(1-Math.exp(-dt/190)) : want;
@@ -73016,8 +73048,8 @@ function PfBrushPoster({was, src, go}){
     const g=cv.getContext('2d'), tmp=document.createElement('canvas'); tmp.width=W; tmp.height=H;
     let reduce=false; try{ reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(_){}
     const im=new Image();
-    im.onload=()=>{ if(!alive) return; const B=document.createElement('canvas'); B.width=W; B.height=H; const q=B.getContext('2d'), k=Math.max(W/im.naturalWidth, H/im.naturalHeight);
-      q.fillStyle='#0a0814'; q.fillRect(0,0,W,H); q.drawImage(im, (W-im.naturalWidth*k)/2, (H-im.naturalHeight*k)/2, im.naturalWidth*k, im.naturalHeight*k);
+    im.onload=()=>{ if(!alive) return; const B=document.createElement('canvas'); B.width=W; B.height=H; const q=B.getContext('2d');
+      q.fillStyle='#0a0814'; q.fillRect(0,0,W,H); _pfCover(q, im, W, H, im.naturalWidth, im.naturalHeight);
       const t0=performance.now()+140;   // (a breath: the painting that was showing is seen in its new frame first)
       const frame=()=>{ if(!alive) return; const u=reduce ? 1 : Math.max(0, Math.min(1, (performance.now()-t0)/950)); g.clearRect(0,0,W,H);
         if(u>=1){ g.drawImage(B,0,0); setSt(1); return; } if(u>0) pfBrushOver(g, tmp, B, W, H, u, S); raf=requestAnimationFrame(frame); };
@@ -74262,11 +74294,18 @@ const PF_DESK_CSS = `
 .pf-desk-keys kbd{justify-self:start;font:600 11.5px/1 inherit;font-family:inherit;color:rgba(228,216,191,.82);padding:5px 8px;border-radius:7px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);min-width:14px;text-align:center}
 .pf-desk-keys span.k{display:flex;gap:4px}
 @media (max-width:1100px){ .pf-desk-keys{display:none} }
+.pf-desk-shell{--dh:min(calc(100dvh - 28px),1000px)}
+.pf-desk-shell.wide{--dw:min(calc(100vw - 460px),calc(var(--dh) * 1.2))}
+.pf-desk-shell.wide iframe{width:var(--dw)}
+.pf-desk-shell.wide .pf-desk-keys{left:calc(50% + var(--dw) / 2 + 18px)}
+@media (max-width:1100px){ .pf-desk-shell.wide{--dw:min(calc(100vw - 28px),calc(var(--dh) * 1.2))} }
 `;
 function PfDeskFrame(){
   const ref = useRef(null);
   const _lg = ()=>{ try{ const l=localStorage.getItem('paintiano_lang'); if(l && PF_DESK_KEYS[l]) return l; const n=(navigator.language||'en').toLowerCase(); if(n.startsWith('zh')) return /tw|hk|hant/.test(n) ? 'zhTW' : 'zh'; const u=n.slice(0,2).toUpperCase(); return PF_DESK_KEYS[u] ? u : (n.startsWith('ja') ? 'ja' : 'EN'); }catch(_){ return 'EN'; } };
   const [lg, setLg] = useState(_lg);
+  const [wide, setWide] = useState(()=>pfWide());   // the wide format: the window is as wide as the painting likes (the app in it tells)
+  useEffect(()=>{ window.__pfDeskWide=(w)=>setWide(!!w); return ()=>{ try{ delete window.__pfDeskWide; }catch(_){} }; },[]);
   const src = useState(()=>{ try{ return window.location.href; }catch(_){ return '/play'; } })[0];
   useEffect(()=>{ const fr=ref.current; if(!fr) return;
     try{ const B=window.__pfBoot; if(B && !B.done){ B.ready(); B.finish(); } }catch(_){}   // the opening plays in the frame, not twice
@@ -74278,7 +74317,7 @@ function PfDeskFrame(){
     return ()=>{ fr.removeEventListener('load', focus); window.removeEventListener('keydown', key); window.removeEventListener('keyup', key); window.removeEventListener('storage', st); window.removeEventListener('mouseup', focus); };
   },[]);
   const K = PF_DESK_KEYS[lg] || PF_DESK_KEYS.EN;
-  return (<div className="pf-desk-shell"><style>{PF_DESK_CSS}</style>
+  return (<div className={'pf-desk-shell'+(wide ? ' wide' : '')}><style>{PF_DESK_CSS}</style>
     <iframe id="pf-desk-frame" ref={ref} title="Paintiano" src={src} allow="microphone; camera; clipboard-write; autoplay; midi; web-share"/>
     <div className="pf-desk-keys" aria-hidden="true">
       <span className="k"><kbd>{K[5]}</kbd></span><span>{K[0]}</span>
@@ -76814,7 +76853,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         _artQ=_fa.keys[0];
         _withQ='&with='+_fa.keys.slice(1).map((k,i)=>k+'.'+_fa.phs[i+1]).join(',')+((_fa.fs==='E' || _fa.fs==='G') ? '&fs='+_fa.fs : '')+((_fa.rv|0)>=2 ? '&r='+(_fa.rv|0) : '')+(_fa.sd!=null ? '&sd='+(_fa.sd>>>0) : '');
       }
-      return 'https://paintiano.app/play?piece='+pieceKey+'&artist='+_artQ+'&v='+vNow+_withQ+(mode!=='custom' ? '&p='+mode : (xmPalRef.current ? '&p=xmas' : ''))+'&t='+tone;   // (the Christmas palette has an address — the user's own Custom has none)
+      return 'https://paintiano.app/play?piece='+pieceKey+'&artist='+_artQ+'&v='+vNow+_withQ+(mode!=='custom' ? '&p='+mode : (xmPalRef.current ? '&p=xmas' : ''))+'&t='+tone+(pfWide() ? '&wide=1' : '');   // (the Christmas palette has an address — the user's own Custom has none)
     }catch(_){ return null; }
   };
   const _paintAddrRef = useRef(null); _paintAddrRef.current = _paintAddr;
@@ -76841,7 +76880,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         _artQ=_fa.keys[0];
         _withQ='&with='+_fa.keys.slice(1).map((k,i)=>k+'.'+_fa.phs[i+1]).join(',')+((_fa.fs==='E' || _fa.fs==='G') ? '&fs='+_fa.fs : '')+((_fa.rv|0)>=2 ? '&r='+(_fa.rv|0) : '')+(_fa.sd!=null ? '&sd='+(_fa.sd>>>0) : '');
       }
-      const url='https://paintiano.app/play?piece='+pieceKey+'&artist='+_artQ+'&v='+vNow+_withQ+'&p='+mode+'&t='+tone;
+      const url='https://paintiano.app/play?piece='+pieceKey+'&artist='+_artQ+'&v='+vNow+_withQ+'&p='+mode+'&t='+tone+(pfWide() ? '&wide=1' : '');
       // fonts first (Cormorant is already imported by the app shell)
       try{ await document.fonts.load('italic 600 84px "Cormorant Garamond"'); await document.fonts.load('600 120px "Cormorant Garamond"'); }catch(_){}
       // QR (H error correction) fetched, then recoloured gold-on-transparent
@@ -76852,8 +76891,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       // A standard A sheet (1 : √2, any A size prints it), the painting as large as it can be: the same margin M on top and at both
       // sides, the footer row (Paintiano + its line on the left, the QR on the right, flush with the painting's edges) in F below it.
       const W=2160, H=Math.round(W*Math.SQRT2), F=500;
-      const R=Math.max(1.3, Math.min(1.75, (srcCv && srcCv.width) ? srcCv.height/srcCv.width : PHI));   // the art's height / width (φ)
-      const M=Math.round((H-F-R*W)/(1-2*R)), AX=M, AY=M, AW=W-2*M, AH=Math.round(AW*R);
+      const _wd=!!(srcCv && srcCv.width>srcCv.height), R=_wd ? 1/PHI : Math.max(1.3, Math.min(1.75, (srcCv && srcCv.width) ? srcCv.height/srcCv.width : PHI));   // the art's height / width (φ)
+      const M=_wd ? 150 : Math.round((H-F-R*W)/(1-2*R)), AX=M, AY=_wd ? Math.round((H-F-(W-2*M)*R)/2) : M, AW=W-2*M, AH=Math.round(AW*R);
       const cv=document.createElement('canvas'); cv.width=W; cv.height=H;
       const cx=cv.getContext('2d');
       cx.fillStyle='#0b0b10'; cx.fillRect(0,0,W,H);
@@ -77198,6 +77237,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       const _qm=_u.get('p');
       if(['harmony','spectral','phi','kontra','bw','xmas'].indexOf(_qm)>=0){ qrModeRef.current=_qm; }   // xmas: the Christmas palette of a carol's picked painting (see _qrMode)
       const _qt=_u.get('t');
+      if(_qp && _qa) PF_FMT.pend=_u.get('wide')==='1';   // the link's format; without a word it is upright
       if(_isToneKey(_qt)){ qrToneRef.current=_qt; }   // a named tone or a point of the Tone pad
       // ?img=3&c=chopin,bach&p=harmony — a built-in picture and who plays it (a Spolu link); no piece with it
       const _qi=parseInt(_u.get('img'),10);
@@ -78051,7 +78091,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   };
   const _planGrid = (nv, portrait)=>{
     const vp=(typeof window!=='undefined' && window.innerWidth) ? window.innerWidth : 540;
-    const key=nv+'|'+vp+'|'+((typeof window!=='undefined' && window.innerHeight)||0)+(portrait ? '|p' : '');
+    const key=nv+'|'+vp+'|'+((typeof window!=='undefined' && window.innerHeight)||0)+(portrait ? '|p' : '')+(pfWide() ? '|w' : '');
     if(_takeGridRef.current.key!==key){
       const evs=Array.from({length:nv},(_,i)=>({ n:[{m:60,v:64,durMs:250}], idx:i, startMs:i*250, durQ:1 }));
       let g=null; try{ g=computeGrid(evs,{liveMode:true, livePortrait:!!portrait}); }catch(_){ g=null; }
@@ -78727,7 +78767,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     return { pk:_favPk, style:effectiveStyle||null, keys: keys ? keys.slice() : null, fa: keys ? _fusionAddr(keys, paintPhase) : null,
              phase:paintPhase|0, seed:pollockSessionSeed>>>0,
              cap:(proStatus==='free' && !sigActiveRef.current && !(fuRollRef.current && fuRollRef.current.sig) && !feedFirstRef.current && (style||shuffleStyle)!==artistOfDay && !(tastePreviewKeyRef.current && style===tastePreviewKeyRef.current)) ? FREE_VARIANTS : null,
-             mode, tone, pal: mode==='custom' ? JSON.parse(JSON.stringify(activePalette||null)) : null, ...(keyShift ? {ks:keyShift} : {}) };
+             mode, tone, pal: mode==='custom' ? JSON.parse(JSON.stringify(activePalette||null)) : null, ...(keyShift ? {ks:keyShift} : {}), ...(pfWide() ? {wd:1} : {}) };
   };
   const _favCurAddr = favReady ? _favAddrNow() : null;
   const _favCurKey = _favCurAddr ? _favAddrKey(_favCurAddr) : null;
@@ -78782,7 +78822,9 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   // canvas would give that piece here, in Lite or Advanced: a played piece is
   // laid out like a loaded song, a Compose / Mic take like a take (its frame and
   // plan grid when a painter paints it). So it paints as it would live, here.
-  const _favLayout = (fv, chords)=>{
+  // Its format: what it says (wd); a ♥ without a word is from before the formats — upright; a preview without one is painted in today's format
+  const _favLayout = (fv, chords)=> _pfFmtIn(fv.wd!=null ? !!fv.wd : (fv.id!=null ? false : null), ()=>_favLayout0(fv, chords));
+  const _favLayout0 = (fv, chords)=>{
     const ti=_takeInfoM(chords);
     let g=null;
     try{
@@ -79214,6 +79256,16 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     window.addEventListener('resize',onResize);
     return ()=>{ if(t)clearTimeout(t); window.removeEventListener('resize',onResize); };
   },[]);
+  // the format changed (Settings, a ♥ or a link of the other format): the piece in hand is laid out — and composed — anew
+  const [fmtWide, setFmtWide] = useState(()=>pfWide()), [, setFmtTick] = useState(0);
+  useEffect(()=>{ PF_FMT.on=(w)=>{ setFmtWide(w); try{ if(window.parent!==window && _pfInFrame() && window.parent.__pfDeskWide) window.parent.__pfDeskWide(w); }catch(_){} }; PF_FMT.on(pfWide()); return ()=>{ PF_FMT.on=null; }; },[]);
+  const fmtWideRef = useRef(fmtWide);
+  useEffect(()=>{ if(fmtWideRef.current===fmtWide) return; fmtWideRef.current=fmtWide;
+    const evs=chordsRef.current, g=gridRef.current; if(!evs || !evs.length || (viewModeRef.current==='image' && !moodFromImgRef.current)) return;
+    if(g && g.CW && g.CH && (g.CW>g.CH)===fmtWide) return;
+    try{ const own=draftOwnerRef.current, ng=own ? computeGrid(evs.map((c,i)=>({...c, idx:i, durQ: c.durQ!=null ? c.durQ : snapDurQ(Math.max(...c.n.map(n=>n.durMs||250),250)/500)})), _liveGridOpts(own)) : computeGrid(evs); gridRef.current=ng; setGrid(ng); }catch(_){}
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  },[fmtWide]);
   // Center the keyboard scroll on middle C (MIDI 60) whenever the keyboard
   // becomes visible (compose mode toggles on, or first mount with it already on).
   // Display:none zeroes clientWidth, so the calculation must happen post-paint.
@@ -80729,7 +80781,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   // picker effect (deps: …,loadedSource,moodFromImg) is not retriggered.
   const restoreMode = useCallback((mode)=>{
     // a draft read back after a relaunch comes with the look it had — the app starts on the default one
-    const _hydLook = (s)=>{ const L=_lookMigrate(s._look); if(!L || L.sig) return; setRandomMode(false); randomModeRef.current=false; setStyle(L.st||null); setPainterStage(Array.isArray(L.sg) ? L.sg.slice() : []); setPhaseIndex(L.ph|0); _mzPut(L.st, L.ph); setNotesMode(!!L.nt); if(L.md) setMode(L.md); if(L.tn) setTone(L.tn); if(L.ks && L.kp) setKsMap(m=>({...m, [L.kp]:L.ks|0})); };
+    const _hydLook = (s)=>{ const L=_lookMigrate(s._look); if(L) _pfFmtAs(!!L.wd); if(!L || L.sig) return; setRandomMode(false); randomModeRef.current=false; setStyle(L.st||null); setPainterStage(Array.isArray(L.sg) ? L.sg.slice() : []); setPhaseIndex(L.ph|0); _mzPut(L.st, L.ph); setNotesMode(!!L.nt); if(L.md) setMode(L.md); if(L.tn) setTone(L.tn); if(L.ks && L.kp) setKsMap(m=>({...m, [L.kp]:L.ks|0})); };
     // Restoring INTO `mode` means leaving whatever source is currently live →
     // stash it first (stashOutgoing self-skips if the live mode == `mode`, e.g.
     // a wiped same-mode canvas) so switching between drafts never loses one.
@@ -81680,7 +81732,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     }catch(_){}
     { const _fr=favMusicRestoreRef.current; if(_fr){ favMusicRestoreRef.current=null; setTimeout(()=>{ try{ favApplyLookRef.current && favApplyLookRef.current(_fr); }catch(_){} }, 260); } }   // ♥ → Open: as it was kept (after the new piece's own deferred picks)
     const wi=events.map((c,i)=>({...c,idx:i}));
-    const g=computeGrid(wi),lastMs=wi[wi.length-1]?.startMs||0;
+    _pfFmtNew(); const g=computeGrid(wi),lastMs=wi[wi.length-1]?.startMs||0;
     pixelRef.current=null;imgComposeRef.current=false;setViewMode('paint');setOriginalImgUrl(null);
     setGrid(g);setChords(wi);setDisp(0);
     setInfo({title,count:wi.length,dur:Math.round(lastMs/1000)});
@@ -82537,7 +82589,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         if(c.n.length>1) c.n=[...c.n].sort((a,b)=>b.m-a.m);
         return {...c,idx:i};
       });
-      const _grid=computeGrid(_events); const _lastMs=_events[_events.length-1]?.startMs||0;
+      _pfFmtNew(); const _grid=computeGrid(_events); const _lastMs=_events[_events.length-1]?.startMs||0;
       pixelRef.current=null;
       setGrid(_grid); setChords(_events); setDisp(0);
       setInfo({title,count:_events.length,dur:Math.round(_lastMs/1000)});
@@ -84985,7 +85037,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       inf={title:'Für Elise · Beethoven',count:wi.length,dur:Math.round(t/1000)};
       setCurrentMood(null); setVarySource(null);
     }
-    const g=computeGrid(wi);
+    _pfFmtNew(); const g=computeGrid(wi);
     pendingRef.current=[];setPending([]);pressInfo.current={};sessionStart.current=0;gridSigRef.current='';
     setChords(wi);chordsRef.current=wi;
     setGrid(g);gridRef.current=g;
@@ -86428,13 +86480,13 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
           try{ await document.fonts.load('italic 600 64px "Cormorant Garamond"'); await document.fonts.load('500 32px "Outfit"'); }catch(_){}
           const _palNm=_PAL_KEYS.test(mode||'') ? _palCap(t(mode)) : '';
           const _palLn=_palNm ? String(_miT('palLine')).replace('{P}',_palNm).replace('{p}',t(mode)) : '';
-          outCanvas=_frameExport(hi, sizeMode, {tag:(viewMode==='image' ? 'φ painting → music' : null), title:_title, composer:_comp, insp:_insp, pal:_palLn, palN:_palNm, wts:(X.pcRealW || _pcWeights(chords)), gc:(X.gcReal || gc), names:_miT('names'), src:_srcForBand, sheetW:(_a3 ? PF_A3_W : 0), white:(paper==='white')});
-          if(sizeMode==='print') dpi=Math.round(outCanvas.width/(_a3 ? 11.693 : 23.386));
+          outCanvas=_frameExport(hi, sizeMode, {pic:viewMode==='image', tag:(viewMode==='image' ? 'φ painting → music' : null), title:_title, composer:_comp, insp:_insp, pal:_palLn, palN:_palNm, wts:(X.pcRealW || _pcWeights(chords)), gc:(X.gcReal || gc), names:_miT('names'), src:_srcForBand, sheetW:(_a3 ? PF_A3_W : 0), white:(paper==='white')});
+          if(sizeMode==='print') dpi=Math.round(Math.min(outCanvas.width,outCanvas.height)/(_a3 ? 11.693 : 23.386));
         }catch(_){ outCanvas=hi; }
       }
-      else if(_srcForBand){ try{ outCanvas=_frameExport(hi, sizeMode, {bare:true, src:_srcForBand, sheetW:(_a3 ? PF_A3_W : 0), white:(paper==='white')}); if(sizeMode==='print') dpi=Math.round(outCanvas.width/(_a3 ? 11.693 : 23.386)); }catch(_){ outCanvas=hi; } }
+      else if(_srcForBand){ try{ outCanvas=_frameExport(hi, sizeMode, {pic:viewMode==='image', bare:true, src:_srcForBand, sheetW:(_a3 ? PF_A3_W : 0), white:(paper==='white')}); if(sizeMode==='print') dpi=Math.round(Math.min(outCanvas.width,outCanvas.height)/(_a3 ? 11.693 : 23.386)); }catch(_){ outCanvas=hi; } }
       // a print without the caption: the painting on an A sheet — white paper or the dark sheet, as picked — a margin around it (a standard A3 / A1 frame takes it)
-      else if(sizeMode==='print' && !noBg){ try{ outCanvas=_paperSheet(hi, (_a3 ? PF_A3_W : 0), paper==='dark'); dpi=Math.round(outCanvas.width/(_a3 ? 11.693 : 23.386)); }catch(_){ outCanvas=hi; } }
+      else if(sizeMode==='print' && !noBg){ try{ outCanvas=_paperSheet(hi, (_a3 ? PF_A3_W : 0), paper==='dark', viewMode==='image'); dpi=Math.round(Math.min(outCanvas.width,outCanvas.height)/(_a3 ? 11.693 : 23.386)); }catch(_){ outCanvas=hi; } }
       if(sizeMode==='story'){
         const SW=1080, SH=1920;
         const st=document.createElement('canvas'); st.width=SW; st.height=SH;
@@ -87021,7 +87073,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   const _favToggleAny = ()=>{ if(favReady) _favToggle(); else _favToggleImg(); };
   // Open (Favorites): the picture back in Image, exactly as saved — palette, reading, composers, ✦, AI piece — and it plays
   // a ♥'s look on the live canvas: its painter (or Fusion), variant and palette — ✦ steps aside
-  const _favApplyLook = (f)=>{ try{
+  const _favApplyLook = (f)=>{ try{ if(f) _pfFmtAs(!!f.wd);
     if(!f) return;
     if(sigActiveRef.current){ sigActiveRef.current=false; setSigActive(false); sigPrevRef.current=null; }
     nextRollInProgressRef.current = true; setTimeout(()=>{ nextRollInProgressRef.current = false; }, 600);
@@ -87620,8 +87672,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   // to the end, so the app opens on it next time.
   const studioHome = studioOn && isSetupView && !favView;
   // a phone or tablet on its side: the Studio's painting goes left, its look stays open in a column on the right (3B)
-  const [winLand, setWinLand] = useState(()=>{ try{ return window.innerWidth > window.innerHeight*1.15; }catch(_){ return false; } });
-  useEffect(()=>{ const on=()=>{ try{ setWinLand(window.innerWidth > window.innerHeight*1.15); }catch(_){} }; window.addEventListener('resize', on); window.addEventListener('orientationchange', on); return ()=>{ window.removeEventListener('resize', on); window.removeEventListener('orientationchange', on); }; },[]);
+  const [winLand, setWinLand] = useState(()=>{ try{ return !_pfInFrame() && window.innerWidth > window.innerHeight*1.15; }catch(_){ return false; } });
+  useEffect(()=>{ const on=()=>{ try{ setWinLand(!_pfInFrame() && window.innerWidth > window.innerHeight*1.15); }catch(_){} }; window.addEventListener('resize', on); window.addEventListener('orientationchange', on); return ()=>{ window.removeEventListener('resize', on); window.removeEventListener('orientationchange', on); }; },[]);
   const stLand = !!(studioFs && winLand && !studioHome && !studioLive && !favView);
   const stLandRef = useRef(false); stLandRef.current = stLand;
   // The swipe / hold flash sits on the PAINTING (not the screen): centred on it and scaled down until it fits inside it —
@@ -87734,7 +87786,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     const fv={ style:st||null, keys, fa: keys ? _fusionAddr(keys, paintPhase) : null, phase:paintPhase|0, seed:pollockSessionSeed>>>0, ks:keyShift,
       cap:(proStatus==='free' && !sigActiveRef.current && !(fuRollRef.current && fuRollRef.current.sig) && !feedFirstRef.current && (style||shuffleStyle)!==artistOfDay && !(tastePreviewKeyRef.current && style===tastePreviewKeyRef.current)) ? FREE_VARIANTS : null,
       mode, tone, pal: mode==='custom' ? JSON.parse(JSON.stringify(activePalette||null)) : null, se, own: own||null, mf: _isScoreTake(chords) ? 2 : _isMicOwn(own) ? 1 : 0,
-      dna: globalThis.__PAINT_MUSIC_DNA ? JSON.parse(JSON.stringify(globalThis.__PAINT_MUSIC_DNA)) : null, skip:_takeSkip(st), liveE:seLive, compose: own==='compose', sig: !!sigActive };
+      dna: globalThis.__PAINT_MUSIC_DNA ? JSON.parse(JSON.stringify(globalThis.__PAINT_MUSIC_DNA)) : null, skip:_takeSkip(st), liveE:seLive, compose: own==='compose', sig: !!sigActive, wd: pfWide() ? 1 : 0 };
     return fv; };
   const _fullPaintCanvas = (S, lim, anyMode)=>{ try{   // anyMode: also in Compose and at the Mic — the take as it stands (Battle)
     if(!chords.length || ((composeMode || micActive) && !anyMode) || viewMode==='image') return null;
@@ -87745,7 +87797,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   }catch(_){ return null; } };
   const _fullPaintUrl = ()=>{ const c=_fullPaintCanvas(); if(!c || !c.width || !c.height) return null; try{ const W=Math.min(720, c.width), H=Math.round(c.height*W/c.width); const o=document.createElement('canvas'); o.width=W; o.height=H; const x=o.getContext('2d'); x.fillStyle='#04040a'; x.fillRect(0,0,W,H); x.drawImage(c,0,0,W,H); return o.toDataURL('image/jpeg',0.82); }catch(_){ return null; } };
   _lookRef.current = (()=>{ try{ const _st = style || ((randomMode && shuffleStyle && shuffleStyle!=='mosaic' && shuffleStyle!=='notes') ? shuffleStyle : null);
-    return { st:_st, sg:painterStage.slice(), ph:(style ? phaseIndex : shufVariant)|0, md:mode, tn:tone, nt:!!notesMode && !_st, sig:!!sigActive, ...(keyShift ? {ks:keyShift, kp:_ksPk} : {}) }; }catch(_){ return null; } })();
+    return { st:_st, sg:painterStage.slice(), ph:(style ? phaseIndex : shufVariant)|0, md:mode, tn:tone, wd:pfWide() ? 1 : 0, nt:!!notesMode && !_st, sig:!!sigActive, ...(keyShift ? {ks:keyShift, kp:_ksPk} : {}) }; }catch(_){ return null; } })();
   const _captureHomeArt = ()=>{
     try{
       if(!chords.length && !(viewMode==='image' && originalImgUrl)) return;   // an empty canvas is not a painting
@@ -87761,7 +87813,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       }catch(_){}
       // the look on the card (painter, fusion, variant, palette, tone): after a reload ▶ brings THIS painting back, not the piece's ✦ Signature
       let _lk=null; try{ if(!isImg){ const _st = style || ((randomMode && shuffleStyle && shuffleStyle!=='mosaic' && shuffleStyle!=='notes') ? shuffleStyle : null);
-        _lk={ st:_st, sg:painterStage.slice(), ph:(style ? phaseIndex : shufVariant)|0, md:mode, tn:tone, nt:!!notesMode && !_st, sig:!!sigActive, ...(keyShift ? {ks:keyShift, kp:_ksPk} : {}) }; } }catch(_){ _lk=null; }
+        _lk={ st:_st, sg:painterStage.slice(), ph:(style ? phaseIndex : shufVariant)|0, md:mode, tn:tone, wd:pfWide() ? 1 : 0, nt:!!notesMode && !_st, sig:!!sigActive, ...(keyShift ? {ks:keyShift, kp:_ksPk} : {}) }; } }catch(_){ _lk=null; }
       const save = (u)=>{ if(!u) return; const o={ u, src:isImg?'image':'music', k:_k, t:_t, l:_l, r:_r, lk:_lk }; setHomeArt(o); setHomeSide(null); try{ localStorage.setItem('paintiano_home_art', JSON.stringify(o)); }catch(_){}
         _homeBySave(_k, o); try{ const im=new Image(); im.src=u; return im.decode ? im.decode().catch(()=>{}) : null; }catch(_){ return null; } };
       const shrink = (el, w0, h0)=>{ if(!w0 || !h0) return null; const W=Math.min(720, w0), H=Math.round(h0*W/w0); const c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d'); x.fillStyle='#04040a'; x.fillRect(0,0,W,H); x.drawImage(el,0,0,W,H); return c.toDataURL('image/jpeg',0.8); };
@@ -87988,10 +88040,11 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   const [stShare, setStShare] = useState(false);
   useEffect(()=>{ if(stShare) _stepNote('share'); },[stShare]);   // sharing: a weak signal
   // Battle: the WHOLE painting at once in its φ frame (the Studio's — one shape in Paintiano and in Battle; 720 × 1165)
-  const _btlImg = ()=>{ let img=null;
+  const _btlImg = (own)=>{ let img=null;   // own: in the painting's own shape (the still on the Studio's canvas), else Battle's upright sheet
     try{ const c=_fullPaintCanvas(2, 0, true);
+      if(own && c && c.width>c.height){ const W=1165, H=Math.round(W/PHI), o=document.createElement('canvas'); o.width=W; o.height=H; o.getContext('2d').drawImage(c,0,0,W,H); return o.toDataURL('image/jpeg',0.86); }
       if(c && c.width && c.height){ const W=720, H=Math.round(720*PHI), o=document.createElement('canvas'); o.width=W; o.height=H; const x=o.getContext('2d'); x.fillStyle='#04040a'; x.fillRect(0,0,W,H);
-        const k=Math.max(W/c.width, H/c.height), w=c.width*k, h=c.height*k; x.drawImage(c,(W-w)/2,(H-h)/2,w,h); img=o.toDataURL('image/jpeg',0.86); } }catch(_){ img=null; }
+        _pfCover(x,c,W,H); img=o.toDataURL('image/jpeg',0.86); } }catch(_){ img=null; }
     return img; };
   // …and how it GREW: eight stages of the same painting (as far as the 1st … 8th ninth of the song) on one sheet, 4 × 2 —
   // Battle's shared video lets the painting grow from them. One stage a tick, so the sheet stays alive; no stages → Battle only unveils it.
@@ -88000,15 +88053,15 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     const step=()=>{ try{ if(i>=N){ done(o.toDataURL('image/jpeg',0.72)); return; }
       const c=_fullPaintCanvas(1, Math.max(1, Math.round(chords.length*(i+1)/(N+1))), true);
       if(!c || !c.width || !c.height){ done(null); return; }
-      const k=Math.max(FW/c.width, FH/c.height), w=c.width*k, h=c.height*k, dx=(i%C)*FW, dy=Math.floor(i/C)*FH;
-      x.save(); x.beginPath(); x.rect(dx,dy,FW,FH); x.clip(); x.drawImage(c, dx+(FW-w)/2, dy+(FH-h)/2, w, h); x.restore(); i++; setTimeout(step, 0);
+      const dx=(i%C)*FW, dy=Math.floor(i/C)*FH;
+      x.save(); x.beginPath(); x.rect(dx,dy,FW,FH); x.clip(); x.translate(dx,dy); _pfCover(x,c,FW,FH); x.restore(); i++; setTimeout(step, 0);
     }catch(_){ done(null); } }; setTimeout(step, 30); }catch(_){ done(null); } });
   // while a take is being made (Compose, the Mic) the whole painting cannot be laid out afresh: the canvas as it stands goes
   const _btlSnap = ()=>{ try{ const c=canvasRef.current; if(!c || !c.width || !c.height || _canvasBlank(c)) return null; const W=720, H=Math.round(720*PHI), o=document.createElement('canvas'); o.width=W; o.height=H; const x=o.getContext('2d'); x.fillStyle='#04040a'; x.fillRect(0,0,W,H);
-    const k=Math.max(W/c.width, H/c.height), w=c.width*k, h=c.height*k; x.drawImage(c,(W-w)/2,(H-h)/2,w,h); return o.toDataURL('image/jpeg',0.86); }catch(_){ return null; } };
+    _pfCover(x,c,W,H); return o.toDataURL('image/jpeg',0.86); }catch(_){ return null; } };
   // the same painting from a stored source (what Battle keeps): its look and its notes, laid out and painted afresh in φ
   const _btlFromSource = (src, S)=>{ try{ const fv=src && src.look && src.look.fv, ch=src && src.chords; if(!fv || !Array.isArray(ch) || !ch.length) return null;
-    const lay=_favLayout(fv, ch); if(!lay) return null;
+    const lay=_favLayout(fv.wd!=null ? fv : {...fv, wd:0}, ch); if(!lay) return null;
     const c=document.createElement('canvas'); return _favPaint(c, fv, {chords:ch}, (S>0 ? S : 1), fv.tone || tone, lay) ? c : null; }catch(_){ return null; } };
   try{ if(typeof window!=='undefined' && posterMaker){ window.__pfBtlKey = ()=>_btlKey(); window.__pfBtlCheck = ()=>{ const a=_fullPaintCanvas(1, 0, true);
     if(!a) return {ok:false, why:'no painting'}; const src=JSON.parse(JSON.stringify({chords, look:{fv:btlFvRef.current}})); const b=_btlFromSource(src, 1); if(!b) return {ok:false, why:'no repaint'};
@@ -88018,7 +88071,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   // (what it is PAINTED from, nothing about where the Studio's controls stand — those move while the same painting stays)
   const _btlKey = ()=>{ try{ let h=0x811c9dc5; const add=(x)=>{ const t=String(x); for(let i=0;i<t.length;i++){ h^=t.charCodeAt(i); h=Math.imul(h,0x01000193)>>>0; } };
     const n=chords.length; add(n); for(let i=0;i<n;i+=Math.max(1, Math.floor(n/64))){ const c=chords[i]; add((c.startMs|0)+':'+((c.n||[]).map(x=>x.m|0).join('.'))); }
-    const fv=_fvNow(); add(JSON.stringify([fv.style, fv.keys, fv.fa, fv.phase, fv.seed, fv.ks, fv.cap, fv.mode, fv.tone, fv.pal, Math.round((fv.se||0)*1000), fv.own, fv.mf, fv.dna, fv.skip, fv.liveE, fv.compose, fv.sig]));
+    const fv=_fvNow(); add(JSON.stringify([fv.style, fv.keys, fv.fa, fv.phase, fv.seed, fv.ks, fv.cap, fv.mode, fv.tone, fv.pal, Math.round((fv.se||0)*1000), fv.own, fv.mf, fv.dna, fv.skip, fv.liveE, fv.compose, fv.sig].concat(fv.wd ? ['w'] : [])));
     return h.toString(36); }catch(_){ return ''; } };
   const _btlHas = (k)=>{ const m=btlMine; return m.sent.some(x=>x.k===k) ? 'in' : (m.wait.some(x=>x.k===k) ? 'wait' : null); };
   // the BATTLE place: Battle's page under the tab — with the tickets that wait for the sign-in, if any
@@ -89022,7 +89075,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   const _stGuideOk = stGuide>0 && studioFs && !studioHome && chords.length>0 && viewMode!=='image' && !stChg && !stShare && !stripOpen && !btlTab && !recording && !studioLive;
   // 1: the whole painting, as it will be when the music has finished (painted once, when the notes are there)
   useEffect(()=>{ if(stGuide!==1 || !_stGuideOk || stGuideImg) return; if(playing){ setStGuide(2); return; }
-    const tm=setTimeout(()=>{ try{ setStGuideImg(_btlImg() || ''); }catch(_){ setStGuideImg(''); } }, 350); return ()=>clearTimeout(tm);
+    const tm=setTimeout(()=>{ try{ setStGuideImg(_btlImg(true) || ''); }catch(_){ setStGuideImg(''); } }, 350); return ()=>clearTimeout(tm);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   },[stGuide, _stGuideOk, playing]);
   const _stGuideGo = ()=>{ setStGuideImg(null); stGuideRef.current={key:'', t:Date.now()}; setStGuide(2); try{ if(!playing) _stTapOne(); }catch(_){} };
@@ -89035,7 +89088,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   useEffect(()=>{ if(!stPosterWant.current) return;
     if(playing || stGuide>0){ stPosterWant.current=false; if(stPoster) setStPoster(null); return; }   // it plays, or the guide has it: the still is over
     if(!_stPosterOk || !stPosterKey || (stPoster && stPoster.key===stPosterKey)) return;
-    let n=0, tm=null; const go=()=>{ let im=null; try{ im=_btlImg(); }catch(_){ im=null; } if(im){ setStPoster({img:im, key:stPosterKey}); return; } if(++n<25) tm=setTimeout(go, 300); };   // the notes may still be settling: try until the painting is there
+    let n=0, tm=null; const go=()=>{ let im=null; try{ im=_btlImg(true); }catch(_){ im=null; } if(im){ setStPoster({img:im, key:stPosterKey}); return; } if(++n<25) tm=setTimeout(go, 300); };   // the notes may still be settling: try until the painting is there
     tm=setTimeout(go, 200); return ()=>clearTimeout(tm);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   },[_stPosterOk, playing, stGuide, stPosterKey]);
@@ -89304,7 +89357,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   const feedImgElRef = useRef({u:null, el:null});   // the picture under a feed picture's scan, for the card
   // the painting on the canvas, small, for a card that is left
   const feedDrawRef = useRef(()=>{});   // the interval draws with today's picture, not the one it started with
-  const _feedSnap = ()=>{ try{ if(viewMode==='image' && feedCvRef.current && feedCvRef.current.width){ return feedCvRef.current.toDataURL('image/jpeg',0.82); } const s=canvasRef.current; if(!s || !s.width || !s.height) return null; const W=Math.min(720, s.width), Hh=Math.round(s.height*W/s.width); const c=document.createElement('canvas'); c.width=W; c.height=Hh; const x=c.getContext('2d'); x.fillStyle='#04040a'; x.fillRect(0,0,W,Hh); x.drawImage(s,0,0,W,Hh); const u=c.toDataURL('image/jpeg',0.8); c.width=0; c.height=0; return u; }catch(_){ return null; } };
+  const _feedSnap = ()=>{ try{ if(viewMode==='image' && feedCvRef.current && feedCvRef.current.width){ return feedCvRef.current.toDataURL('image/jpeg',0.82); } const s=canvasRef.current; if(!s || !s.width || !s.height) return null; const wd=s.width>s.height*1.2, W=wd ? 720 : Math.min(720, s.width), Hh=wd ? Math.round(720*(window.innerHeight||844)/(window.innerWidth||390)) : Math.round(s.height*W/s.width); const c=document.createElement('canvas'); c.width=W; c.height=Hh; const x=c.getContext('2d'); x.fillStyle='#04040a'; x.fillRect(0,0,W,Hh); _pfCover(x,s,W,Hh); const u=c.toDataURL('image/jpeg',0.8); c.width=0; c.height=0; return u; }catch(_){ return null; } };
   // the live canvas, mirrored into the card (cover)
   // For You paints full screen, so the first strokes often land in the part the crop leaves out — and the screen stays bare for long seconds.
   // So the finished painting lies under the live one as a faint underpainting (a pencil sketch under the oil): where the strokes have
@@ -89318,8 +89371,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     // a picture: the picture itself, the scan's light over it (screen) — as on the stage
     if(viewMode==='image' && originalImgUrl){ const F=feedImgElRef.current; if(F.u!==imgShowUrl){ const im=new Image(); im.src=imgShowUrl; F.u=imgShowUrl; F.el=im; } const im=F.el; if(im && im.complete && im.naturalWidth){ if(!F.cv || F.cw!==W || F.ch!==Hh || F.cu!==F.u){ const o=document.createElement('canvas'); o.width=W; o.height=Hh; const ri=Math.max(W/im.naturalWidth, Hh/im.naturalHeight), iw=im.naturalWidth*ri, ih=im.naturalHeight*ri; o.getContext('2d').drawImage(im,(W-iw)/2,(Hh-ih)/2,iw,ih); F.cv=o; F.cw=W; F.ch=Hh; F.cu=F.u; } x.drawImage(F.cv,0,0);
         if(playing || anim || holdPaused){ const r=Math.max(W/s.width, Hh/s.height), dw=s.width*r, dh=s.height*r; x.globalCompositeOperation='screen'; x.globalAlpha=.7; x.drawImage(s,(W-dw)/2,(Hh-dh)/2,dw,dh); x.globalCompositeOperation='source-over'; x.globalAlpha=1; } return; } }
-    const r=Math.max(W/s.width, Hh/s.height), dw=s.width*r, dh=s.height*r; x.drawImage(s,(W-dw)/2,(Hh-dh)/2,dw,dh);
-    if((playing || anim || holdPaused) && (disp|0)<chords.length){ const G=feedGhostRef.current, now=performance.now(); if((disp|0)<=1 || !G.t0) G.t0=now; const op=feedCards[feedAt] && (feedCards[feedAt].op || feedCards[feedAt].full), a=(op ? .5 : _FEED_GHOST_A)*Math.max(0, 1-(now-G.t0)/(op ? 60000 : _FEED_GHOST_MS));   /* after the opening the painting stays under the strokes: the tones light it up again */ if(a>0.004){ const g=_feedGhost(); if(g && g.width && g.height){ const rg=Math.max(W/g.width, Hh/g.height), gw=g.width*rg, gh=g.height*rg; x.globalAlpha=a; x.drawImage(g,(W-gw)/2,(Hh-gh)/2,gw,gh); x.globalAlpha=1; } } } }catch(_){} };   // the underpainting over the live strokes: the same picture, so painted places stay as they are
+    _pfCover(x,s,W,Hh);
+    if((playing || anim || holdPaused) && (disp|0)<chords.length){ const G=feedGhostRef.current, now=performance.now(); if((disp|0)<=1 || !G.t0) G.t0=now; const op=feedCards[feedAt] && (feedCards[feedAt].op || feedCards[feedAt].full), a=(op ? .5 : _FEED_GHOST_A)*Math.max(0, 1-(now-G.t0)/(op ? 60000 : _FEED_GHOST_MS));   /* after the opening the painting stays under the strokes: the tones light it up again */ if(a>0.004){ const g=_feedGhost(); if(g && g.width && g.height){ x.globalAlpha=a; if(g.width>g.height*1.2 && W/Hh<1.35){ const gh=W*g.height/g.width; x.drawImage(g,0,Math.round((Hh-gh)*0.47),W,gh); } else { const rg=Math.max(W/g.width, Hh/g.height), gw=g.width*rg, gh=g.height*rg; x.drawImage(g,(W-gw)/2,(Hh-gh)/2,gw,gh); } x.globalAlpha=1; } } } }catch(_){} };   // the underpainting over the live strokes: the same picture, so painted places stay as they are
   // the look on screen, to keep with a card
   feedDrawRef.current = _feedDraw;
   const _feedSelNow = ()=> viewMode==='image' ? ({ img:true, comp:imgComposer, cstage:composerStage.slice(), isig:!!imgSigActive }) : ({ style, phase:phaseIndex|0, mode, ...(xmPalRef.current ? {xm:true} : {}), notes:notesMode, stage:painterStage.slice(), sig:!!sigActive, look:_stLookNow() });   // look: the whole look (a drawn painter, its variant, a fusion's members and variants) — back and forth it comes back the same
@@ -90034,10 +90087,10 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   const _lhMake = (j, box)=>{ if(!box) return null; const bw=box.clientWidth, bh=box.clientHeight; if(!(bw>40 && bh>40)) return null;
     const S=Math.min(1.5, window.devicePixelRatio||1), W=Math.round(bw*S), H=Math.round(bh*S), H0=lhHistRef.current, it=_lhStep(j), rec=H0[j] || (H0[j]={});
     if(rec.c && rec.c.width===W && rec.c.height===H) return rec.c; if(rec.bad) return null;
-    const fit=(src, sw, sh)=>{ const o=document.createElement('canvas'); o.width=W; o.height=H; const g=o.getContext('2d'); g.fillStyle='#0a0814'; g.fillRect(0,0,W,H); const k=Math.max(W/sw, H/sh); g.drawImage(src, (W-sw*k)/2, (H-sh*k)/2, sw*k, sh*k); return o; };
+    const fit=(src, sw, sh)=>{ const o=document.createElement('canvas'); o.width=W; o.height=H; const g=o.getContext('2d'); g.fillStyle='#0a0814'; g.fillRect(0,0,W,H); _pfCover(g, src, W, H, sw, sh); return o; };
     if(it.sig){ const M=lhImgsRef.current; let im=M[it.u]; if(!im){ im=new Image(); im.onerror=()=>{ im.bad=true; }; im.src=it.u; M[it.u]=im; }   // a carol's ✦ Signature: its picture
       if(im.complete && im.naturalWidth>0){ rec.c=fit(im, im.naturalWidth, im.naturalHeight); rec.f=null; return rec.c; } if(im.bad) rec.bad=1; return null; }   // it cannot be had: the ✦ is left out (the carol goes on with its Mosaic)
-    if(it.first){ const im=lhFirstImgRef.current; if(im && im.complete && im.naturalWidth>0){ rec.c=fit(im, im.naturalWidth, im.naturalHeight); rec.f=null; return rec.c; } if(!im || !im.bad) return null; }   // Klimt's Fifth: its picture — painted here only if the picture cannot be had
+    if(it.first && !pfWide()){ const im=lhFirstImgRef.current; if(im && im.complete && im.naturalWidth>0){ rec.c=fit(im, im.naturalWidth, im.naturalHeight); rec.f=null; return rec.c; } if(!im || !im.bad) return null; }   // Klimt's Fifth: its picture — painted here only if the picture cannot be had
     let cs=null; try{ cs=_liveChords(it.piece); }catch(_){ cs=null; }
     if(cs && typeof cs.then==='function'){ if(!rec.w){ rec.w=1; cs.then((x)=>{ rec.w=0; if(!x || !x.length) rec.bad=1; }).catch(()=>{ rec.w=0; rec.bad=1; }); } return null; }
     if(!cs || !cs.length){ rec.bad=1; return null; }
@@ -91528,7 +91581,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         const _replay = ()=>{
           lookOwnLoadRef.current = Date.now();   // the home card opens as it was kept, never in another look
           // the card's own look (a home saved before the look was kept, or a ✦ Signature card: the piece opens on its Signature as before)
-          if(_rp.s==='midi'){ const L=_lookMigrate(H.lk); if(L && !L.sig){ loadSampleMidi(_rp.i, {noSig:true});
+          if(_rp.s==='midi'){ const L=_lookMigrate(H.lk); if(L) PF_FMT.pend=!!L.wd; if(L && !L.sig){ loadSampleMidi(_rp.i, {noSig:true});
               setRandomMode(false); randomModeRef.current=false; setStyle(L.st||null); setPainterStage(Array.isArray(L.sg) ? L.sg.slice() : []); setPhaseIndex(L.ph|0); _mzPut(L.st, L.ph); setNotesMode(!!L.nt); if(L.md) setMode(L.md); if(L.tn) setTone(L.tn);
             } else loadSampleMidi(_rp.i);
             setForceSetup(false); return; }
@@ -94296,7 +94349,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
           </div>
         );
       })()}
-      <div ref={canvasWrapRef} className="pf-stage-part" style={{'--pf-ar':(()=>{ const m=(moodFromImg && typeof mfiImgAspect==='string') ? mfiImgAspect.split('/').map(Number) : null; return (m && m[0]>0 && m[1]>0) ? m[0]/m[1] : (CH>0 ? CW/CH : 1); })(),...(favView?{display:'none'}:{}),...((studioFs && working && !_stHasArt)?{opacity:0}:{}),position:'relative',touchAction:immersive?'none':undefined,maxWidth:'100%',boxSizing:'border-box',border:(basicMode||_stEmpty)?'none':(varyFlash?'1px solid rgba(201,168,76,.8)':'1px solid rgba(201,168,76,.12)'),boxShadow:(basicMode||_stEmpty)?'none':(varyFlash?'0 0 40px rgba(201,168,76,.25), 0 0 40px rgba(0,0,0,.6)':'0 0 40px rgba(0,0,0,.6)'),marginBottom:basicMode?4:8,transition:'border-color .15s ease, box-shadow .15s ease',transform:micVolActive?`scale(${1+micVolLevel*0.04})`:'none',transformOrigin:'center center',WebkitTouchCallout:'none',WebkitUserSelect:'none',userSelect:'none',...((basicMode&&isDesktop&&(composeMode||micActive))?{width:'auto',minWidth:0,maxWidth:'100%',maxHeight:'calc(100dvh - 210px)',marginLeft:'auto',marginRight:'auto'}:(composeMode||micActive)?(atLiveMax ? {width:'fit-content',minWidth:0,maxWidth:'100%',maxHeight:atLiveMax+'px',marginLeft:'auto',marginRight:'auto'} : {width:'100%',minWidth:0,maxWidth:`min(100%, ${CW}px)`,maxHeight:'calc(100dvh - 210px)',marginLeft:'auto',marginRight:'auto'}):(viewMode==='image'&&originalImgUrl)?{width:'100%',minWidth:0,maxWidth:`min(100%, 560px)`,marginLeft:'auto',marginRight:'auto'}:(basicMode&&!isDesktop)?{width:'auto',minWidth:0,maxWidth:`min(100%, ${CW}px)`,maxHeight:'calc(100dvh - 250px)',marginLeft:'auto',marginRight:'auto'}:{width:'100%',minWidth:0,maxWidth:`min(100%, ${CW}px)`}),...(immersive?{position:'fixed',top:(studioLive && !stFill)?`calc(env(safe-area-inset-top, 0px) + ${_lvTop}px + (100dvh - env(safe-area-inset-top, 0px) - ${_micGap}px - ${stDockH}px) / 2)`:(studioFs && stFill)?'50%':studioFs?'calc(env(safe-area-inset-top, 0px) + 60px + (100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 152px) / 2)':'50%',left:'50%',transform:'translate(-50%,-50%)',width:(studioLive && !stFill)?`min(calc(100vw - ${stLiveLv===1 ? 16 : 32}px), calc((100dvh - env(safe-area-inset-top, 0px) - ${_micGap}px - ${stDockH}px) * ${CW} / ${CH}))`:(studioFs && stFill)?`max(100vw, calc(100dvh * ${CW} / ${CH}))`:studioFs?`min(100vw, calc((100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 152px) * ${CW} / ${CH}))`:`min(98vw, calc(98dvh * ${CW} / ${CH}))`,maxWidth:'none',maxHeight:'none',height:'auto',margin:0,zIndex:9999,border:(_stEmpty || (studioFs && stFill))?'none':'1px solid rgba(201,168,76,.25)',...(studioFs && !studioLive ? {transition:'width .35s cubic-bezier(.2,.8,.2,1), top .35s cubic-bezier(.2,.8,.2,1)'} : {}),...(studioFs && (!stFill || stripOpen) ? {borderRadius:18, clipPath:'inset(0 round 18px)'} : {})}:{}),...((studioLive && !chords.length)?{visibility:'hidden'}:{})}}
+      <div ref={canvasWrapRef} className="pf-stage-part" style={{'--pf-ar':(()=>{ const m=(moodFromImg && typeof mfiImgAspect==='string') ? mfiImgAspect.split('/').map(Number) : null; return (m && m[0]>0 && m[1]>0) ? m[0]/m[1] : (CH>0 ? CW/CH : 1); })(),...(favView?{display:'none'}:{}),...((studioFs && working && !_stHasArt)?{opacity:0}:{}),position:'relative',touchAction:immersive?'none':undefined,maxWidth:'100%',boxSizing:'border-box',border:(basicMode||_stEmpty)?'none':(varyFlash?'1px solid rgba(201,168,76,.8)':'1px solid rgba(201,168,76,.12)'),boxShadow:(basicMode||_stEmpty)?'none':(varyFlash?'0 0 40px rgba(201,168,76,.25), 0 0 40px rgba(0,0,0,.6)':'0 0 40px rgba(0,0,0,.6)'),marginBottom:basicMode?4:8,transition:'border-color .15s ease, box-shadow .15s ease',transform:micVolActive?`scale(${1+micVolLevel*0.04})`:'none',transformOrigin:'center center',WebkitTouchCallout:'none',WebkitUserSelect:'none',userSelect:'none',...((basicMode&&isDesktop&&(composeMode||micActive))?{width:'auto',minWidth:0,maxWidth:'100%',maxHeight:'calc(100dvh - 210px)',marginLeft:'auto',marginRight:'auto'}:(composeMode||micActive)?(atLiveMax ? {width:'fit-content',minWidth:0,maxWidth:'100%',maxHeight:atLiveMax+'px',marginLeft:'auto',marginRight:'auto'} : {width:'100%',minWidth:0,maxWidth:`min(100%, ${CW}px)`,maxHeight:'calc(100dvh - 210px)',marginLeft:'auto',marginRight:'auto'}):(viewMode==='image'&&originalImgUrl)?{width:'100%',minWidth:0,maxWidth:`min(100%, 560px)`,marginLeft:'auto',marginRight:'auto'}:(basicMode&&!isDesktop)?{width:'auto',minWidth:0,maxWidth:`min(100%, ${CW}px)`,maxHeight:'calc(100dvh - 250px)',marginLeft:'auto',marginRight:'auto'}:{width:'100%',minWidth:0,maxWidth:`min(100%, ${CW}px)`}),...(immersive?{position:'fixed',top:(studioLive && !stFill)?`calc(env(safe-area-inset-top, 0px) + ${_lvTop}px + (100dvh - env(safe-area-inset-top, 0px) - ${_micGap}px - ${stDockH}px) / 2)`:(studioFs && stFill)?'50%':studioFs?'calc(env(safe-area-inset-top, 0px) + 60px + (100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 152px) / 2)':'50%',left:'50%',transform:'translate(-50%,-50%)',width:(studioLive && !stFill)?`min(calc(100vw - ${stLiveLv===1 ? 16 : 32}px), calc((100dvh - env(safe-area-inset-top, 0px) - ${_micGap}px - ${stDockH}px) * ${CW} / ${CH}))`:(studioFs && stFill)?((CW>CH*1.2 && typeof window!=='undefined' && window.innerWidth<window.innerHeight*1.35) ? '100vw' : `max(100vw, calc(100dvh * ${CW} / ${CH}))`):studioFs?`min(100vw, calc((100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 152px) * ${CW} / ${CH}))`:`min(98vw, calc(98dvh * ${CW} / ${CH}))`,maxWidth:'none',maxHeight:'none',height:'auto',margin:0,zIndex:9999,border:(_stEmpty || (studioFs && stFill))?'none':'1px solid rgba(201,168,76,.25)',...(studioFs && !studioLive ? {transition:'width .35s cubic-bezier(.2,.8,.2,1), top .35s cubic-bezier(.2,.8,.2,1)'} : {}),...(studioFs && (!stFill || stripOpen) ? {borderRadius:18, clipPath:'inset(0 round 18px)'} : {})}:{}),...((studioLive && !chords.length)?{visibility:'hidden'}:{})}}
         onContextMenu={e=>e.preventDefault()}
         onPointerMove={(e)=>{ if(e.pointerType==='mouse' && _holdTimerRef.current && _holdPosRef.current && Math.abs(e.clientX-_holdPosRef.current.x)+Math.abs(e.clientY-_holdPosRef.current.y)>14) _holdCancel(); if(studioFs && e.pointerType==='mouse' && e.buttons===1 && _btlDragMove(e.clientX, e.clientY)) return; if(_swipeStartRef.current) return; if(_holdingRef.current) return; if(playing||immersive) wakeControls(); }}
         onPointerDown={(e)=>{ if(immersive && e.pointerType==='mouse' && e.button===0){ _holdStart(e.clientX, e.clientY); if(studioFs) _btlDragDown(e.clientX, e.clientY, true); } }}
@@ -96250,7 +96303,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                 const _sub = {display:'block',marginTop:2,fontSize:_px(12.5),color:'rgba(228,216,191,.55)'};
                 const _inSt = (n,m)=> (({EN:'{n} of {m} in the Studio',SK:'{n} z {m} v Štúdiu',DE:'{n} von {m} im Studio',FR:'{n} sur {m} dans le Studio',ES:'{n} de {m} en el Estudio',PT:'{n} de {m} no Estúdio',zh:'工作室中 {n} / {m}',zhTW:'工作室中 {n} / {m}',ja:'スタジオに {n} / {m}'})[lang]||'{n} of {m} in the Studio').replace('{n}',n).replace('{m}',m);
                 const _chev = (<span aria-hidden="true" style={{flex:'0 0 auto',color:'rgba(228,216,191,.35)',fontSize:22,lineHeight:1,marginLeft:2}}>›</span>);
-                const _gate = (lv)=> (studioOn && !_stepAt(lv) ? {style:{opacity:.4}, onClickCapture:(e)=>{ e.preventDefault(); e.stopPropagation(); _stepSet(lv); }} : {});
+                const _gate = (lv)=> (studioOn && !_stepAt(lv) ? {style:{..._rowS, opacity:.4}, onClickCapture:(e)=>{ e.preventDefault(); e.stopPropagation(); _stepSet(lv); }} : {});
                 const _cmpL = ['glass','satie','chopin','vine','gershwin','yiruma','bach','beethoven','debussy','rachmaninov','einaudi','hisaishi','mozart','schubert','tchaikovsky'];
                 const _tnOpt = [['pure',({EN:'Pure',SK:'Čisté',DE:'Pur',FR:'Pur',ES:'Puro',PT:'Puro',zh:'纯净',zhTW:'純淨',ja:'ピュア'})[lang]||'Pure','none'],['real',({EN:'Vivid',SK:'Živé',DE:'Lebendig',FR:'Vif',ES:'Vivo',PT:'Vivo',zh:'鲜活',zhTW:'鮮活',ja:'ビビッド'})[lang]||'Vivid','saturate(.7) brightness(1.05)'],['pastel',({EN:'Pastel',SK:'Pastel',DE:'Pastell',FR:'Pastel',ES:'Pastel',PT:'Pastel',zh:'柔和',zhTW:'柔和',ja:'パステル'})[lang]||'Pastel','saturate(.38) brightness(1.3)']];
                 const _tnOn = (k)=> (_isToneKey(tone) && String(tone)===k) || (k==='pure' && !['pure','real','pastel'].includes(String(tone)) && false);
@@ -96290,6 +96343,20 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                       {_tnOpt.map(([k,lb,fl])=>{ const on=_tnOn(k); return (
                         <button key={k} type="button" role="radio" aria-checked={on} onClick={()=>setTone(k)} style={_optB}>
                           <span style={{..._circ(on),overflow:'hidden',display:'grid',gridTemplateColumns:'repeat(4,1fr)',gridTemplateRows:'repeat(4,1fr)'}}>{_tnCells.map((c,i)=>(<i key={i} style={{background:c,filter:(k==='pastel' || (k==='real' && _tnSoft[i])) ? 'saturate(.42) brightness(1.32)' : 'none'}}/>))}</span>
+                          <span style={_optL(on)}>{lb}</span>
+                        </button>); })}
+                    </div>
+                  </div>
+                  {/* Format: upright or wide, for every new painting (27 Dec 2026, his Y); a ♥ and a link keep their own */}
+                  <div className="pf-setup-format" style={{padding:'14px 2px 16px',borderBottom:'1px solid rgba(255,255,255,.06)'}}>
+                    <div style={{display:'flex',alignItems:'center',gap:12}}>
+                      {_icoS((<><rect x="4" y="3" width="9" height="14" rx="1.6"/><path d="M13 11h6.4A1.6 1.6 0 0 1 21 12.6v6.8a1.6 1.6 0 0 1-1.6 1.6H8.6A1.6 1.6 0 0 1 7 19.4V17"/></>), 0, 'linear-gradient(135deg,#f0d78a,#c9a84c)')}
+                      <span style={{flex:1,minWidth:0}}><span style={_ttl}>{({EN:'Format',SK:'Formát',DE:'Format',FR:'Format',ES:'Formato',PT:'Formato',zh:'画幅',zhTW:'畫幅',ja:'向き'})[lang]||'Format'}</span><span style={_sub}>{({EN:'the shape of every new painting',SK:'tvar všetkých nových obrazov',DE:'die Form aller neuen Bilder',FR:'la forme de toutes les nouvelles peintures',ES:'la forma de todas las pinturas nuevas',PT:'a forma de todas as novas pinturas',zh:'所有新画作的形状',zhTW:'所有新畫作的形狀',ja:'これから描くすべての絵の形'})[lang]||'the shape of every new painting'}</span></span>
+                    </div>
+                    <div role="radiogroup" style={{display:'flex',gap:30,padding:'14px 0 0 46px',alignItems:'flex-end'}}>
+                      {[[false,({EN:'Portrait',SK:'Na výšku',DE:'Hochformat',FR:'Portrait',ES:'Vertical',PT:'Vertical',zh:'竖幅',zhTW:'直幅',ja:'縦長'})[lang]||'Portrait',36,58,'tall'],[true,({EN:'Landscape',SK:'Na šírku',DE:'Querformat',FR:'Paysage',ES:'Horizontal',PT:'Horizontal',zh:'横幅',zhTW:'橫幅',ja:'横長'})[lang]||'Landscape',72,45,'wide']].map(([w,lb,bw,bh,im])=>{ const on=PF_FMT.set===w; return (
+                        <button key={im} type="button" role="radio" aria-checked={on} onClick={()=>{ _pfFmtSet(w); setFmtTick(x=>x+1); }} style={{..._optB,justifyContent:'flex-end',gap:8}}>
+                          <span style={{width:bw,height:bh,borderRadius:7,background:'url(/studio/format-'+im+'.webp) center/cover',...(on ? {boxShadow:'0 0 0 2px #07060c, 0 0 0 4px #d8b35a'} : {opacity:.6})}}/>
                           <span style={_optL(on)}>{lb}</span>
                         </button>); })}
                     </div>

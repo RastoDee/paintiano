@@ -28,7 +28,7 @@ export default async function handler(req, res) {
     : (piece && piece !== 'today' && artist) ? `${SITE}/og/${piece}-${artist}.jpg` : `${SITE}/og-cover.png`;
   // the address itself, cleaned to what we know
   const qs = new URLSearchParams();
-  for (const k of ['piece', 'artist', 'v', 'with', 'fs', 'r', 'p', 't', 'sp', 'ns', 'n', 'n2']) if (q[k] != null && String(q[k]).length < 80) qs.set(k, String(q[k]));
+  for (const k of ['piece', 'artist', 'v', 'with', 'fs', 'r', 'p', 't', 'wide', 'sp', 'ns', 'n', 'n2']) if (q[k] != null && String(q[k]).length < 80) qs.set(k, String(q[k]));
   const url = `${SITE}/play?${qs.toString()}`;
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <title>${esc(title)}</title>

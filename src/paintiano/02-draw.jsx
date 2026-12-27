@@ -11286,15 +11286,15 @@ function _kmListen(ctx,CW,CH,chords,lim,gc,sessionSeed,mode){
 //   the meadow   at the foot, a flower for every chord in a major piece, sparser and darker in a minor one
 // It grows with the piece: the mantle filling from the foot up as the notes sound, the meadow flowering as it goes.
 function klimtPhaseMeadow(ctx,CW,CH,chords,lim,gc,sessionSeed,mode){
-  const ss=sessionSeed|0,isBW=mode==='bw',cn=chords.length,N=Math.max(1,Math.min(cn,lim)), reveal=Math.max(0,Math.min(1,N/cn)), D=Math.min(CW,CH);
+  const ss=sessionSeed|0,isBW=mode==='bw',cn=chords.length,N=Math.max(1,Math.min(cn,lim)), reveal=Math.max(0,Math.min(1,N/cn)), wide=CW>CH, D=wide?CH/PHI:Math.min(CW,CH), FW=wide?CH/PHI:CW;   // on a wide sheet the pair keeps its slender bell; the bronze and the meadow go on at its sides
   const A=_kd2Analyze(chords,gc,mode); const X=_hear(chords,A); const {pace,major}=X; const dens=A.ch?A.ch.density:0.3;
   const rr=(k)=>{ const f=_seedRnd(k,ss,0,0); f(); return f; };
   const GOLD=isBW?[200,196,186]:_KM_GOLD, LG=isBW?[236,232,224]:[246,220,128], DG=isBW?[120,116,108]:_KM_DGOLD, BLK=_KM_BLK, WHT=_KM_WHT, SIL=isBW?[170,170,170]:[176,178,182];
   const jw=(i)=>_kmJewel(_picChord(chords,Math.max(0,Math.min(cn-1,i)),gc,isBW).rgb,isBW);
   // the bronze ground, flecked with gold
-  { ctx.fillStyle=isBW?'#3a3630':'#5e4a26'; ctx.fillRect(0,0,CW,CH); const r=rr(58000); for(let i=0;i<900;i++){ ctx.fillStyle=_kmCss(_kmMix(GOLD,DG,r()),0.18+0.4*r()); ctx.beginPath(); ctx.arc(r()*CW,r()*CH*0.9,D*(0.0015+0.005*r()),0,6.2832); ctx.fill(); } }
+  { ctx.fillStyle=isBW?'#3a3630':'#5e4a26'; ctx.fillRect(0,0,CW,CH); const r=rr(58000); for(let i=0;i<(wide?2350:900);i++){ ctx.fillStyle=_kmCss(_kmMix(GOLD,DG,r()),0.18+0.4*r()); ctx.beginPath(); ctx.arc(r()*CW,r()*CH*0.9,D*(0.0015+0.005*r()),0,6.2832); ctx.fill(); } }
   // the mantle: a bell, narrow at the top, wide at the foot, gently leaning
-  const r0=rr(58010); const mx=CW*(0.5+(r0()-.5)*0.04), top=CH*0.1, foot=CH*0.84, wTop=CW*0.13, wFoot=CW*0.42, lean=(r0()-.5)*CW*0.05;
+  const r0=rr(58010); const mx=CW*(0.5+(r0()-.5)*(wide?0.12:0.04)), top=CH*0.1, foot=CH*0.84, wTop=FW*0.13, wFoot=FW*0.42, lean=(r0()-.5)*FW*0.05;
   const edge=(u,side)=>{ const y=top+(foot-top)*u, w=wTop+(wFoot-wTop)*Math.pow(u,0.7); return [mx+lean*u+side*w*(1+0.04*Math.sin(u*8+side)), y]; };
   const mantle=()=>{ ctx.beginPath(); const a=edge(0,-1), b=edge(0,1); ctx.moveTo(b[0],b[1]); ctx.bezierCurveTo(b[0],top-CH*0.05, a[0],top-CH*0.05, a[0],a[1]); for(let i=1;i<=60;i++){ const p=edge(i/60,-1); ctx.lineTo(p[0],p[1]); } for(let i=60;i>=0;i--){ const p=edge(i/60,1); ctx.lineTo(p[0],p[1]); } ctx.closePath(); };
   // its halo
@@ -11302,8 +11302,8 @@ function klimtPhaseMeadow(ctx,CW,CH,chords,lim,gc,sessionSeed,mode){
   { const gg=ctx.createLinearGradient(0,top,0,foot); gg.addColorStop(0,_kmCss(LG)); gg.addColorStop(0.5,_kmCss(GOLD)); gg.addColorStop(1,_kmCss(_kmMix(GOLD,DG,0.5))); mantle(); ctx.fillStyle=gg; ctx.fill(); }
   ctx.save(); mantle(); ctx.clip();
   // the gold leaf of the mantle
-  { const r=rr(58020); const s=D*0.022; for(let y=top-CH*0.06;y<foot;y+=s) for(let x=mx-CW*0.5;x<mx+CW*0.5;x+=s){ ctx.fillStyle=_kmCss(_kmMix(GOLD,r()<0.5?LG:DG,r()*0.35),0.55); ctx.fillRect(x+0.5,y+0.5,s-1,s-1); } }
-  const seam=(u)=>mx+lean*u+(Math.sin(u*7.5+ss*0.01)*0.05)*CW;   // the line between his side and hers
+  { const r=rr(58020); const s=D*0.022; for(let y=top-CH*0.06;y<foot;y+=s) for(let x=mx-FW*0.5;x<mx+FW*0.5;x+=s){ ctx.fillStyle=_kmCss(_kmMix(GOLD,r()<0.5?LG:DG,r()*0.35),0.55); ctx.fillRect(x+0.5,y+0.5,s-1,s-1); } }
+  const seam=(u)=>mx+lean*u+(Math.sin(u*7.5+ss*0.01)*0.05)*FW;   // the line between his side and hers
   // fill each side with its pieces, from the foot up, in time
   const lows=[], highs=[]; let med=0; { const tops=A.ev.filter(Boolean).map(e=>e.top).sort((a,b)=>a-b); med=tops[Math.floor(tops.length/2)]||60; }
   const step=Math.max(1,Math.ceil(cn/420)); for(let i=0;i<cn;i+=step){ const e=A.ev[i]; if(!e) continue; (e.top<med?lows:highs).push(i); }
@@ -11322,7 +11322,7 @@ function klimtPhaseMeadow(ctx,CW,CH,chords,lim,gc,sessionSeed,mode){
   mantle(); ctx.strokeStyle=_kmCss(DG,0.8); ctx.lineWidth=Math.max(1,D*0.003); ctx.stroke();
   // the meadow at the foot: a flower for every chord in a major piece, sparser and darker in a minor one
   { const g=ctx.createLinearGradient(0,CH*0.8,0,CH); g.addColorStop(0,isBW?'rgba(60,60,60,0)':'rgba(30,60,30,0)'); g.addColorStop(0.35,isBW?'#3c3c3c':'#21401f'); g.addColorStop(1,isBW?'#262626':'#16301a'); ctx.fillStyle=g; ctx.fillRect(0,CH*0.8,CW,CH*0.2);
-    const step2=Math.max(1,Math.ceil(cn/(major?380:200))); for(let i=0;i<N;i+=step2){ const e=A.ev[i]; if(!e) continue; const r=rr(58300+i); const x=((i/step2)*0.618034%1)*CW, y=CH*(0.83+0.17*Math.pow(r(),0.6)); const s=D*(0.006+0.009*(e.v||0.5));
+    const step2=Math.max(1,Math.ceil(cn/(major?380:200))); const PM=wide?3:1; for(let w=0;w<PM;w++) for(let i=0;i<N;i+=step2){ const e=A.ev[i]; if(!e) continue; const r=rr(58300+i+w*70001); const x=(((i/step2)*PM+w)*0.618034%1)*CW, y=CH*(0.83+0.17*Math.pow(r(),0.6)); const s=D*(0.006+0.009*(e.v||0.5));
       const c0=jw(i); const gg=(c0[0]+c0[1]+c0[2])/3; const c=_kmMix(c0.map(v=>gg+(v-gg)*0.7),[236,230,214],major?0.28:0.45); ctx.fillStyle=_kmCss(major?c:_kmMix(c,[30,40,30],0.3)); for(let q=0;q<5;q++){ const a=q*1.2566; ctx.beginPath(); ctx.arc(x+Math.cos(a)*s,y+Math.sin(a)*s,s*0.62,0,6.2832); ctx.fill(); } ctx.fillStyle=_kmCss(GOLD); ctx.beginPath(); ctx.arc(x,y,s*0.4,0,6.2832); ctx.fill(); } }
   try{ globalThis.__KM_KISS={lows:L.length,highs:H.length}; }catch(_){}
 }
@@ -16940,7 +16940,7 @@ function _thnNew(ctx,CW,CH,chords,lim,gc,sessionSeed,mode,kind){
     _pmFinish(ctx,CW,CH,'canvas',ss);
   }
   else { // ── ATMOSPHERIC EFFECTS (her watercolours): her dab in watercolour, a clear brush mark with pigment at its edge, in rows on paper
-    _thnGround(ctx,CW,CH,ss,isBW,[246,243,236]); const nr=Math.round(18+8*X.pace), rh=CH/nr, per=Math.max(1,Math.ceil(cn/nr)), nPer=Math.max(6,Math.min(9,per)), cw=CW/nPer;
+    _thnGround(ctx,CW,CH,ss,isBW,[246,243,236]); const wide=CW>CH, nr=Math.round((18+8*X.pace)*(wide?0.7:1)), rh=CH/nr, per=Math.max(1,Math.ceil(cn/nr)), nPer=wide?Math.max(12,Math.min(16,per)):Math.max(6,Math.min(9,per)), cw=CW/nPer;
     for(let r=0;r<nr;r++){ for(let k=0;k<nPer;k++){ const i=Math.min(cn-1,r*per+Math.floor(k*per/nPer)); if(i>=N) break; const c=col(i), l=loud(i), x=(k+0.5)*cw+(R()-0.5)*cw*0.08, y=(r+0.5)*rh+(R()-0.5)*rh*0.08;
       const hw=cw*(0.4+0.1*l), hh=rh*(0.3+0.08*l), t=(R()-0.5)*0.14, T=(u,v)=>[x+u*Math.cos(t)-v*Math.sin(t), y+u*Math.sin(t)+v*Math.cos(t)];
       _pmWash(ctx,[T(-hw*0.86,-hh),T(-hw*0.3,-hh*1.08),T(hw*0.4,-hh*0.98),T(hw*0.82,-hh*0.8),T(hw*1.05,-hh*0.1),T(hw*0.86,hh*0.7),T(hw*0.35,hh*1.02),T(-hw*0.4,hh*1.06),T(-hw*0.88,hh*0.85),T(-hw*1.04,0)],c,R,0.72,D*0.007,0.26,ss+i); } }
@@ -33476,7 +33476,20 @@ const _S8=(()=>{
   // black and white, and the soft half of the Tone pad: every colour is turned on its way to the sheet, so all the hands follow alike
   const soft=()=>(typeof _pastelOn!=='undefined' && _pastelOn) ? 1 : _softAmt, tint=(g,bw,k)=>{ const M=new Map(), f=(v)=>{ if(typeof v!=='string') return v; let o=M.get(v); if(o===undefined){ const m=/^rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(,[^)]*)?\)$/.exec(v), h=!m && /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(v); let c=m ? [+m[1],+m[2],+m[3]] : h ? (h[1].length===3 ? [...h[1]].map(x=>parseInt(x+x,16)) : [0,2,4].map(i=>parseInt(h[1].substr(i,2),16))) : null; if(!c) o=v; else { if(bw){ const l=lum(c); c=[l,l,l]; } else c=c.map(x=>x+(250-x)*0.4*k); c=c.map(Math.round); o=m&&m[4] ? `rgba(${c}${m[4]})` : `rgb(${c})`; } M.set(v,o); } return o; };
     return new Proxy(g,{get:(o,n)=>{ const v=o[n]; return typeof v==='function' ? v.bind(o) : v; },set:(o,n,v)=>{ o[n]=(n==='fillStyle'||n==='strokeStyle') ? f(v) : v; return true; }}); };
+  // A WIDE SHEET (27 Dec 2026, the landscape format): the builds of a painter's Genesis with himself measure their forms by the width, which on an upright sheet is
+  // the short side. On a wide sheet that made them half as large again and cut them off, so they are built on a narrower field in the middle, and whatever
+  // reaches the field's edge (the ground, a plane, a band) goes on to the edge of the sheet. The others keep their own wide composition.
+  const WIDE9=1.4, wideOn=(F)=>{ const k=F.keys||[]; return !!F.gen && /^(bauhaus|delaunay|hokusai|kandinsky|thomas)$/.test(k[0]) && k.every(q=>q===k[0]) && !(k[0]==='thomas' && (F.phs||[]).length>2); };
   const paintAll=(ctx, CW, CH, chords, lim, gc, F, noGround, tick)=>{
+    if(CW<CH*1.1 || !wideOn(F)) return paintSheet(ctx, CW, CH, chords, lim, gc, F, noGround, tick);
+    const W1=CW/WIDE9, ox=(CW-W1)/2; ctx.save(); try{ ctx.translate(ox,0); return paintSheet(wideCtx(ctx,W1,ox), W1, CH, chords, lim, gc, F, noGround, tick); } finally { ctx.restore(); } };
+  const wideCtx=(g,W1,ox)=>{ const L=-ox-2, Q=W1+ox+2, e=1.5; let T=[1,0,0,1,0,0]; const st=[], flat=()=>T[0]===1&&T[1]===0&&T[2]===0&&T[3]===1&&!T[4]&&!T[5];
+    const mx=(x)=>!flat() ? x : Math.abs(x)<1e-3 ? L : Math.abs(x-W1)<1e-3 ? Q : x, box=(n)=>(x,y,w,h,...r)=>{ if(!flat()) return g[n](x,y,w,h,...r); const a=(x<=e && x>-e && x+w>0) || (x<=e && x+w>=W1-e) ? Math.min(x,L) : x, b=(x<W1 && Math.abs(x+w-W1)<e) || (x<=e && x+w>=W1-e) ? Math.max(x+w,Q) : x+w; return g[n](a,y,b-a,h,...r); };
+    const mul=(a,b,c,d,p,q)=>{ const t=T; T=[t[0]*a+t[2]*b,t[1]*a+t[3]*b,t[0]*c+t[2]*d,t[1]*c+t[3]*d,t[0]*p+t[2]*q+t[4],t[1]*p+t[3]*q+t[5]]; };
+    const M={fillRect:box('fillRect'),rect:box('rect'),clearRect:box('clearRect'),moveTo:(x,y)=>g.moveTo(mx(x),y),lineTo:(x,y)=>g.lineTo(mx(x),y),save:()=>{ st.push(T); g.save(); },restore:()=>{ if(st.length) T=st.pop(); g.restore(); },
+      translate:(x,y)=>{ mul(1,0,0,1,x,y); g.translate(x,y); },scale:(x,y)=>{ mul(x,0,0,y,0,0); g.scale(x,y); },rotate:(a)=>{ const c=Math.cos(a), s=Math.sin(a); mul(c,s,-s,c,0,0); g.rotate(a); },transform:(...a)=>{ mul(...a); g.transform(...a); }};
+    return new Proxy(g,{get:(o,k)=>{ if(M[k]) return M[k]; const v=o[k]; return typeof v==='function' ? v.bind(o) : v; },set:(o,k,v)=>{ o[k]=v; return true; }}); };
+  const paintSheet=(ctx, CW, CH, chords, lim, gc, F, noGround, tick)=>{
     { const k=soft(); if(F.bw8 || k>0) ctx=tint(ctx,F.bw8,k); }
     const ctx0=ctx;
     const gen=F.gen||null, keys=F.keys, k0=gen ? gen.lead : keys[0], v=k0==='mosaic' ? mozVar(F,chords.length) : ((F.phs[gen ? gen.li : 0]|0)%10+10)%10, n=chords.length; _gnOn=!!(gen && globalThis.__GN20!==0 && (k0==='pollock' ? globalThis.__GN20po!==0 : (v!==0 || k0==='mosaic'))); const al=[]; for(const c of chords) for(const q of ((c&&(c.n||c.notes))||[])) al.push(q.m!==undefined ? q.m : (typeof q==='number' ? q : 60)); al.sort((a,b)=>a-b); const lo=al.length ? al[Math.floor(al.length*0.05)] : 40, hi=Math.max(lo+8,al.length ? al[Math.floor(al.length*0.95)] : 80);
