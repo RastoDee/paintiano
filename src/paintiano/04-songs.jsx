@@ -4,10 +4,10 @@
 // Reusable FFT buffers — sized for the largest caller (mic-listen uses N=4096).
 // fftMag is always run synchronously by a single caller that consumes the
 // returned `mag` before the next fftMag call, so module-level sharing is safe.
-// Buffers are lazily allocated on first fftMag call (~48 KB total) so users
+// Buffers are lazily allocated on first fftMag call (~80 KB total) so users
 // who never trigger mic-listen / mic-paint / audio import pay zero memory cost
 // for them on page load.
-const _FFT_MAX = 4096;
+const _FFT_MAX = 8192;
 let _FFT_RE  = null;
 let _FFT_IM  = null;
 let _FFT_MAG = null;
@@ -66,6 +66,72 @@ function fftMag(buf) {
 // hiHz (videos): pitches only up to it, the loudest one counted within it — a phone's speaker or its camera lifts the highs and drops the bass, and the
 // upper partials (B's 5th → D♯, E's 4th → E) would otherwise be read as notes of their own
 function pickPitches(mag,sr,minMag=0.12,hiHz=0){const N=mag.length*2,bin=sr/N,lo=Math.floor(27.5/bin),hi=Math.min(mag.length-2,Math.ceil((hiHz||4200)/bin));let mx=0;if(hiHz){for(let i=Math.max(1,lo);i<=hi;i++)if(mag[i]>mx)mx=mag[i];}else{for(let i=0;i<mag.length;i++)if(mag[i]>mx)mx=mag[i];}if(mx<0.0005)return[];const hits=[];for(let i=Math.max(1,lo);i<hi;i++){if(mag[i]>mag[i-1]&&mag[i]>mag[i+1]&&mag[i]/mx>minMag){const d=mag[i-1]-2*mag[i]+mag[i+1],freq=(i+(Math.abs(d)>1e-6?0.5*(mag[i-1]-mag[i+1])/d:0))*bin,midi=Math.round(69+12*Math.log2(freq/440));if(midi>=21&&midi<=108)hits.push({midi,mag:mag[i]/mx,freq});}}return hits.filter((p,_,a)=>!a.some(q=>q!==p&&p.freq/q.freq>1.8&&Math.abs(p.freq/q.freq-Math.round(p.freq/q.freq))<0.06&&q.mag>=p.mag*0.6)).sort((a,b)=>b.mag-a.mag).slice(0,4);}
+
+// THE MIC'S EAR (27 Dec 2026, his "Ok vylepsi": whole chords, up to six tones). A chord's tones share their overtones, so they are not simply the loudest
+// peaks: each round takes the tone whose own row of overtones is the strongest, takes that row away and looks again at what is left. All the numbers
+// were found by measuring on chords, melodies and a voice mixed from recorded piano and guitar tones (see documentation/chats/APP.md).
+const _EAR = {cp:0.676, w:0.403, K:7, tol:0.0289, thr:0.246, sub:0.76, sm:1.443, smL:1.413, own:0.45, oct:0.713, octL:0.84, miss:0.82, tilt:0.133, dec:0.998, alone:1.315, f1:0.005};
+function pickChord(mag, sr){
+  const o=_EAR, bin=sr/(mag.length*2), lo=Math.max(2,Math.floor(50/bin)), hi=Math.min(mag.length-2,Math.ceil(5500/bin)), F=[], A=[]; let mx=0;
+  for(let i=lo;i<=hi;i++) if(mag[i]>mx) mx=mag[i];
+  if(mx<0.0005) return [];
+  for(let i=lo;i<=hi;i++){ const v=mag[i]; if(v>mag[i-1] && v>=mag[i+1] && v>mx*0.006){
+    const l=Math.log(mag[i-1]+1e-9), c=Math.log(v), h=Math.log(mag[i+1]+1e-9), q=l-2*c+h, d=Math.abs(q)>1e-6 ? Math.max(-0.5,Math.min(0.5,0.5*(l-h)/q)) : 0; F.push((i+d)*bin); A.push(v/mx); } }
+  const n=F.length, org=A.map((a,i)=>Math.pow(a,o.cp)*Math.pow(Math.min(4,Math.max(0.12,F[i]/400)),o.tilt)), res=org.slice(), out=[];
+  const near=(f,tol)=>{ let a=0,z=n; while(a<z){ const m=(a+z)>>1; if(F[m]<f) a=m+1; else z=m; } let k=-1, bd=tol; for(const j of [a-1,a]) if(j>=0 && j<n){ const d=Math.abs(F[j]/f-1); if(d<bd){ bd=d; k=j; } } return k; };
+  const midi=(f)=>Math.round(69+12*Math.log2(f/440)), cand=new Map();   // tone → {f, a}: every peak may be a tone; a low one may miss its own first partial (a phone hears no bass)
+  for(let i=0;i<n;i++){ const f=F[i], a=A[i];
+    if(f<2100 && a>0.015){ const m=midi(f); if(m>=28 && m<=96 && (!cand.has(m) || cand.get(m).a<a)) cand.set(m,{f,a}); }
+    if(f<262 && a>0.05){ const m=midi(f/2); if(m>=28 && !cand.has(m)) cand.set(m,{f:f/2,a:0}); } }
+  const rows=new Map();   // tone → the peaks of its overtones (-1 = none there), a string's slight sharpness followed
+  for(const [m,c] of cand){ const h=[]; let B=0; for(let k=1;k<=o.K;k++){ const f=k*c.f*(1+B*k*k); if(f>5400) break; const j=near(f, k===1 ? 0.03 : o.tol); h.push(j); if(j>=0 && k>=2 && k<=5){ const e=F[j]/(k*c.f)-1; if(e>0 && e<0.02) B=Math.max(B,0.5*e/(k*k)); } } rows.set(m,h); }
+  let first=0;
+  for(let it=0; it<6 && rows.size; it++){
+    let bm=-1, bs=0;
+    for(const [m,h] of rows){ let s=0; for(let k=0;k<h.length;k++) if(h[k]>=0) s+=res[h[k]]*Math.pow(k+1,-o.w); const j=h[0];
+      if(j<0){ if(cand.get(m).f>131 || !(h[1]>=0) || !(h[2]>=0) || res[h[2]]<0.5*org[h[2]]) continue; s*=o.miss; } else if(org[j]<o.f1 || res[j]<o.own*org[j]) continue;
+      if(s>bs){ bs=s; bm=m; } }
+    if(bm<0) break; if(!first) first=bs;
+    if(bs<o.thr*first*Math.pow(o.dec,Math.max(0,it-1))*(out.length===1 ? o.alone : 1)) break;
+    const h=rows.get(bm); rows.delete(bm); if(h[0]>=0 && A[h[0]]<0.01){ it--; continue; }
+    out.push({midi:bm, a:(h[0]>=0 ? A[h[0]] : A[h[1]]*0.5)*mx});
+    const low=cand.get(bm).f<200, am=h.map(j=>j<0 ? 0 : res[j]);
+    for(let k=0;k<h.length;k++){ const j=h[k]; if(j<0) continue; const l=k ? am[k-1] : am[k], q=k+1<h.length ? am[k+1] : am[k];
+      let e=k===0 ? am[k] : Math.min(am[k],(low ? o.smL : o.sm)*(l+am[k]+q)/3); if(k>0 && h[0]>=0) e=Math.max(e,Math.min(am[k],(low ? o.octL : o.oct)*am[0]*Math.pow(k+1,-0.5))); res[j]=Math.max(0,res[j]-o.sub*e); }
+  }
+  return out;
+}
+// What the ear hears, cut into blocks: a block begins with a stroke (a sharp rise in the sound) or with a tone that was not there, and holds every tone heard in
+// a good part of it — those struck then, and those still as loud. A tone that flickers for a moment neither joins nor cuts. step() about every 50 ms with
+// the last 8192 samples' spectrum and the last 4096 samples' one (quicker, for the strokes); emit(notes, start, end) at the end of each block.
+function micEar(emit){
+  let blk=null, prev=null, avg=0, cutAt=-1e9, last=new Map(); const seen=new Map(), pc=(m)=>m%12;
+  const close=(now)=>{ const b=blk; blk=null; if(!b || now-b.t0<100) return;
+    const L=[...b.y].filter(([,q])=>q.n>=Math.max(1,0.34*b.f)); if(!L.length) return; const mx=Math.max(...L.map(([,q])=>q.a));
+    const N=L.filter(([m,q])=>!b.old.has(m) || q.a>1.612*b.old.get(m) || q.a>=0.357*mx);
+    emit((N.length ? N : L).sort((x,y)=>y[1].a-x[1].a).slice(0,6).map(([m,q])=>({m, v:Math.max(45,Math.min(115,Math.round(40+75*q.a/mx)))})).sort((x,y)=>x.m-y.m), b.t0, now); };
+  return {
+    // silence: what sounded is a block, and the next sound starts afresh
+    rest(now){ close(now); prev=null; seen.clear(); if(last.size) last=new Map(); },
+    drop(){ blk=null; prev=null; seen.clear(); last=new Map(); avg=0; },
+    step(now, quick, mag, sr){
+      let hit=false;
+      if(prev && prev.length===quick.length){ let f=0; for(let i=0;i<quick.length;i++){ const d=quick[i]-prev[i]; if(d>0) f+=d; } hit=avg>0 && f>avg*2.143 && now-cutAt>=141; avg=avg*0.9+f*0.1; }
+      if(prev && prev.length===quick.length) prev.set(quick); else prev=Float32Array.from(quick);
+      const L=pickChord(mag, sr), now1=new Set(L.map(q=>q.midi)), was=last; last=new Map(L.map(q=>[q.midi,q.a]));
+      for(const m of [...seen.keys()]) if(!now1.has(m)) seen.delete(m);
+      for(const m of now1) seen.set(m,(seen.get(m)||0)+1);
+      const S=L.filter(q=>seen.get(q.midi)>=2);
+      if(hit && blk) close(now);
+      if(!blk){ if(!S.length && !hit) return; blk={t0:now, y:new Map(), f:0, old:hit ? was : new Map()}; cutAt=now; }
+      else { let top=-1, ta=0; for(const [m,q] of blk.y) if(q.a*q.n>ta){ ta=q.a*q.n; top=m; }
+        const gone=top>=0 && !L.some(q=>pc(q.midi)===pc(top));   // its loudest tone is over: a new one may take its place sooner
+        if(S.length && now-blk.t0>(gone ? 101 : 260)){ const has=new Set([...blk.y].filter(([,q])=>q.n>=(gone ? 3 : 1)).map(([m])=>pc(m))), sa=0.3*Math.max(...S.map(q=>q.a));
+          if(S.some(q=>seen.get(q.midi)>=(gone ? 2 : 3) && !has.has(pc(q.midi)) && q.a>sa)){ const at=now-121, neu=S.filter(q=>!has.has(pc(q.midi))); for(const q of neu) blk.y.delete(q.midi); close(at);
+            blk={t0:at, y:new Map(), f:0, old:new Map(was)}; cutAt=now; for(const q of neu) blk.old.delete(q.midi); } } }
+      if(now-blk.t0>=71){ blk.f++; for(const q of S){ const y=blk.y.get(q.midi)||{n:0,a:0}; y.n++; if(q.a>y.a) y.a=q.a; blk.y.set(q.midi,y); } }
+    } };
+}
 
 // === Mic/Music chord-transcribe helpers ===
 // computeChroma: fold FFT magnitude into 12-bin pitch-class profile.
