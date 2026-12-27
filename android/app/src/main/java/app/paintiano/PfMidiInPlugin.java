@@ -35,7 +35,7 @@ public class PfMidiInPlugin extends Plugin {
             MidiDevice d = open.remove(info.getId());
             if (d == null) return;
             close(d);
-            send("");
+            tell("");
         }
     };
 
@@ -92,14 +92,14 @@ public class PfMidiInPlugin extends Plugin {
                             if (i > 0) b.append(',');
                             b.append(v);
                         }
-                        if (more) main.post(() -> send(b.toString()));
+                        if (more) main.post(() -> tell(b.toString()));
                     }
                 });
             }
         }, main);
     }
 
-    private void send(String bytes) {
+    private void tell(String bytes) {
         if (on && bridge != null) bridge.getWebView().evaluateJavascript("window.__pfMidi&&window.__pfMidi([" + bytes + "])", null);
     }
 }
