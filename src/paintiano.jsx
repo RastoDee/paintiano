@@ -72321,6 +72321,17 @@ const _ARTIST_SHORT = {'Sam Francis':'Francis','Hilma af Klint':'af Klint','Keit
 // A = two hands taking turns (alternating bars), E = one new painter / composer (two hues merged)
 // the three fusion styles: A Collage (each painter in turn) · E Synthesis (one shared painting) · G Genesis (a new painter born of their genes)
 const _fsNorm = (v)=> v==='E' ? 'E' : v==='G' ? 'G' : 'A';
+// SPOLU (27 Dec 2026, his "the app itself gives the type", "with a focus on more Syntheses and Geneses"): nine in ten are a Synthesis or a Genesis, one a Collage as painted today; nobody
+// is asked which. The app picks it from the piece (picture) and the cast, so everyone who opens the link gets the same. _spStyle writes it into the link.
+const _spStyle = (u, L)=>{ const img=u.get('img'), ks=(img ? String(u.get('c')||'') : [u.get('artist')||''].concat(String(u.get('with')||'').split(',').map(x=>x.split('.')[0])).join(',')).split(',').filter(Boolean);
+  if(ks.length<2){ u.delete('fs'); if(!img) u.delete('r'); return; }
+  const vs=img ? [] : [u.get('v')||0].concat(String(u.get('with')||'').split(',').map(x=>x.split('.')[1]||0));
+  u.set('fs', _fuCoinOf((img ? 'img'+img : (u.get('piece')||''))+'|'+ks.join(), vs, L||'EGEGEGEGEA')); if(!img) u.set('r', String(_FU_RV_NOW)); };
+// links made before that day (and by store builds that do not have it yet) carry no style and the rules of 11 Dec, which paint the old Collage:
+// opened now, they get a Synthesis or a Genesis. A link with a seed (&sd=, a hung Signature) or a style of its own stays exactly as it was sent.
+const _spFresh = ()=>{ try{ const u=new URLSearchParams(window.location.search); if(!(parseInt(u.get('sp')||'',10)>=1) || u.has('fs') || u.has('sd')) return;
+  if(u.get('img') ? String(u.get('c')||'').indexOf(',')<0 : !(u.get('with') && u.get('r')==='7')) return;
+  _spStyle(u,'EG'); window.history.replaceState(window.history.state, '', window.location.pathname+'?'+u.toString()+window.location.hash); }catch(_){} };
 // a line that does not fit runs slowly to its end and back (as a sound's name on TikTok); a line that fits stands still
 // For You's fusions (Nov 2026: "far too few"): not a 25 % coin on every draw — that left 15–20 solo painters in a row —
 // but a deck: one fusion in every three draws, shuffled, never two fusions running across a deck's edge (so at most four solos in a row).
@@ -77154,6 +77165,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   const builtinPieceRef = useRef(null);
   if(qrPieceRef.current===undefined){
     let _qidx=null;
+    _spFresh();
     try{
       const _u=new URLSearchParams(window.location.search);
       const _qp=_u.get('piece');
@@ -77191,7 +77203,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       const _qi=parseInt(_u.get('img'),10);
       if(_qidx==null && Number.isInteger(_qi) && _qi>=0 && typeof SAMPLE_IMAGES!=='undefined' && _qi<SAMPLE_IMAGES.length){
         const _qc=String(_u.get('c')||'').split(',').filter((k,i,a)=>ALL_COMPOSER_KEYS.includes(k) && a.indexOf(k)===i).slice(0, STAGE_MAX);
-        qrImgRef.current={ i:_qi, keys:_qc, p:(['harmony','spectral','phi','kontra','bw'].indexOf(_qm)>=0 ? _qm : null) }; }
+        qrImgRef.current={ i:_qi, keys:_qc, p:(['harmony','spectral','phi','kontra','bw'].indexOf(_qm)>=0 ? _qm : null), fs:(/^[AEG]$/.test(_u.get('fs')||'') ? _u.get('fs') : null) }; }   // &fs= — the Jam's style
       // ?postermaker=<secret> — internal production tool (alternate enabler;
       // the primary switch is 7 quick taps on the Paintiano wordmark).
       if(_u.get('postermaker')==='raffel2026'){ try{ localStorage.setItem('paintiano_postermaker','1'); }catch(_){} }
@@ -83379,7 +83391,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
           let _isg=null; try{ _isg=computeImageSignature(img, file.name.replace(/\.[^.]+$/,'')); }catch(_){}
           // a Spolu link: its composers play this picture, as its ✦ does (so a Pro composer plays for anyone, as a link's painter does)
           try{ const _sp=spImgPendRef.current; spImgPendRef.current=null;
-            if(_sp && _isg && (SAMPLE_IMAGES[_sp.i]||{}).t+'.jpg'===file.name) _isg={ ..._isg, keys:_sp.keys.slice(), fs:null, fms:null, sf:0, mode:(_sp.p || _isg.mode) }; }catch(_){}
+            if(_sp && _isg && (SAMPLE_IMAGES[_sp.i]||{}).t+'.jpg'===file.name) _isg={ ..._isg, keys:_sp.keys.slice(), fs:(_sp.keys.length>1 ? _sp.fs : null), fms:null, sf:0, mode:(_sp.p || _isg.mode) }; }catch(_){}
           if(_isg){ if(autoMode==='bw') _isg.mode='bw'; else if(_isg.mode==='bw') _isg.mode='harmony'; }   // the canvas's own colour reading decides B/W
           // GOLD HOLDS — also when you pick another picture (26 Nov 2026, as for a piece of music): a composer or a Jam you chose (gold) plays
           // the new picture too — the composer, his form, the Jam and its 📌 stay; everything white (the app chose it) or a ✦: the picture opens
@@ -87175,7 +87187,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     if(!qrStudioRef.current || !studioOn) return;
     qrStudioRef.current = false;
     if(qrImgRef.current){ const I=qrImgRef.current; qrImgRef.current=null;   // a picture's link: the picture, on exactly its composers (as its ✦)
-      spImgPendRef.current = I.keys.length ? { i:I.i, keys:I.keys.slice(), p:I.p } : null;
+      spImgPendRef.current = I.keys.length ? { i:I.i, keys:I.keys.slice(), p:I.p, fs:I.fs } : null;
       loadSampleImage(I.i); setForceSetup(false);
       try{ window.posthog && window.posthog.capture('qr_open', { where:'studio', img:I.i, jam:I.keys.length }); }catch(_){}
       return; }
@@ -87940,7 +87952,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   const _spSet = (L, step, k)=>{ try{ const u=new URLSearchParams(window.location.search); if(!L.length) return;
     if(u.get('img')) u.set('c', L.slice(0, STAGE_MAX).map(x=>x.k).join(','));
     else { const L2=L.slice(0, STAGE_MAX); u.set('artist', L2[0].k); if(L2[0].v!=null && L2[0].v!=='') u.set('v', L2[0].v); else u.delete('v');
-      const w=L2.slice(1).map(x=>x.k+(x.v!=null && x.v!=='' ? '.'+x.v : '')).join(','); if(w) u.set('with', w); else u.delete('with'); if(!u.get('r')) u.set('r','7'); }
+      const w=L2.slice(1).map(x=>x.k+(x.v!=null && x.v!=='' ? '.'+x.v : '')).join(','); if(w) u.set('with', w); else u.delete('with'); u.delete('sd'); }
+    _spStyle(u);   // mostly a Synthesis or a Genesis, under today's rules (27 Dec 2026; before: always the Collage of 11 Dec)
     try{ window.posthog && window.posthog.capture('spolu', { step, k, n:L.length, round:(spQ ? spQ.st+1 : 0) }); }catch(_){}
     window.location.assign(window.location.pathname+'?'+u.toString()); }catch(_){} };
   const _spAdd = (k)=>{ const L=_spCast(); if(L.some(x=>x.k===k) || L.length>=STAGE_MAX) return;
