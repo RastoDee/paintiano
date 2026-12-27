@@ -390,3 +390,10 @@ off (`lineHum`). In Safari on the web nothing can be done about the bug. Tried o
 The screen stays on while the Mic listens (his "Y", for a guitar in and a projector out): `_keepAwake`, natively `PfAudioIn.awake` (iPhone)
 and `PfNative.awake` (Android), a wake lock in a browser. With two inputs connected the iPhone app keeps the one the phone itself chose.
 For a projector: Settings › Format wide, the phone on its side, two spreads = the painting alone on the screen, still listening.
+
+**MIDI keyboard at the Mic (27 Dec 2026, his "Daj midi do app"):** a digital piano by USB (or paired Bluetooth) paints exactly the keys
+pressed, all of them, at once; keys within 45 ms are one chord, its length is put right on letting go. No button: the Mic listens, the
+first key takes over and the microphone is not painted until the instrument is unplugged. `_micMidi` in 05-main.jsx; the bytes come from
+the native `PfMidiIn` (iPhone: AppDelegate.swift, CoreMIDI; Android: PfMidiInPlugin.java, MidiManager) through `window.__pfMidi`. Store
+apps only: a browser would ask everyone for a MIDI permission, and Safari has none. The first chord's own `durMs` is never changed (it
+names the painting, see `_micScore`). Compose does not take MIDI. Tried only with simulated bytes.
