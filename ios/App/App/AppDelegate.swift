@@ -3,6 +3,7 @@ import Capacitor
 import StoreKit
 import WebKit
 import AVFoundation
+import CoreMIDI
 
 @UIApplicationMain
 class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -77,6 +78,7 @@ class PfBridgeViewController: CAPBridgeViewController {
     override open func capacitorDidLoad() {
         bridge?.registerPluginInstance(PfRefundPlugin())
         bridge?.registerPluginInstance(PfAudioInPlugin())
+        bridge?.registerPluginInstance(PfMidiInPlugin())
         // The moment the app stops being the active one (the swipe home, the app switcher, the lock button) the page hears
         // "pfresign" and hushes its sound at once, instead of waiting for the later "hidden" while the last notes ring on;
         // active again ("pfactive"), it gives the sound back if it never left (see 05-main.jsx).
@@ -340,5 +342,73 @@ private final class PfRing {
         count = 0
         os_unfair_lock_unlock(lock)
         return d
+    }
+}
+
+// PfMidiIn: the keys of a MIDI keyboard (a digital piano by USB, or Bluetooth once it is paired) for the page's Mic.
+// start(): the page gets window.__pfMidi([bytes…]) as they are played, and window.__pfMidi([]) when no instrument is left. stop().
+@objc(PfMidiInPlugin)
+public class PfMidiInPlugin: CAPPlugin, CAPBridgedPlugin {
+    public let identifier = "PfMidiInPlugin"
+    public let jsName = "PfMidiIn"
+    public let pluginMethods: [CAPPluginMethod] = [
+        CAPPluginMethod(name: "start", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "stop", returnType: CAPPluginReturnPromise)
+    ]
+    private var client = MIDIClientRef()
+    private var port = MIDIPortRef()
+    private var on = false
+    private var linked = Set<MIDIEndpointRef>()
+
+    @objc func start(_ call: CAPPluginCall) {
+        DispatchQueue.main.async {
+            if self.client == 0 {
+                MIDIClientCreateWithBlock("Paintiano" as CFString, &self.client) { [weak self] note in
+                    guard note.pointee.messageID == .msgSetupChanged else { return }
+                    DispatchQueue.main.async { self?.link() }   // plugged in or out
+                }
+            }
+            if self.port == 0 && self.client != 0 {
+                MIDIInputPortCreateWithBlock(self.client, "Keys" as CFString, &self.port) { [weak self] list, _ in
+                    var bytes: [UInt8] = []
+                    for p in list.unsafeSequence() {
+                        let n = Int(p.pointee.length)
+                        let at = UnsafeRawPointer(p).advanced(by: MemoryLayout<MIDIPacket>.offset(of: \MIDIPacket.data)!)
+                        bytes.append(contentsOf: UnsafeRawBufferPointer(start: at, count: n))
+                    }
+                    guard bytes.contains(where: { $0 < 0xF8 }) else { return }   // only the clock: not worth a call
+                    DispatchQueue.main.async { self?.send(bytes) }
+                }
+            }
+            self.on = true
+            self.link()
+            call.resolve(["ok": self.port != 0, "count": self.linked.count])
+        }
+    }
+
+    @objc func stop(_ call: CAPPluginCall) {
+        DispatchQueue.main.async {
+            self.on = false
+            for s in self.linked { MIDIPortDisconnectSource(self.port, s) }
+            self.linked.removeAll()
+            call.resolve()
+        }
+    }
+
+    // every instrument that is there now; the ones that are gone are let go
+    private func link() {
+        guard on, port != 0 else { return }
+        var now = Set<MIDIEndpointRef>()
+        for i in 0..<MIDIGetNumberOfSources() { let s = MIDIGetSource(i); if s != 0 { now.insert(s) } }
+        for s in linked.subtracting(now) { MIDIPortDisconnectSource(port, s) }
+        for s in now.subtracting(linked) { MIDIPortConnectSource(port, s, nil) }
+        let fewer = !linked.subtracting(now).isEmpty
+        linked = now
+        if fewer { send([]) }
+    }
+
+    private func send(_ bytes: [UInt8]) {
+        guard on else { return }
+        bridge?.webView?.evaluateJavaScript("window.__pfMidi&&window.__pfMidi([" + bytes.map { String($0) }.joined(separator: ",") + "])", completionHandler: nil)
     }
 }
