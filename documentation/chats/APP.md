@@ -271,6 +271,11 @@ Superseded rules are left out. When he decides something new, change the line he
   shows "Round N", who sent it before ("Rasto → Jana → now you"), the painters on it as circles with ✕ (take out, at least
   one stays) and + (put one in, at most 4 = STAGE_MAX); every change reloads the painting at once; "Send it back" adds your
   name. Link: `&sp=<times sent>&ns=<names, comma-separated>`; older links with `&n=`/`&n2=` still open. Same for composers.
+- 27 Dec 2026 (his "it still makes old collages", "not too many choices, the app itself gives the type", "more Syntheses and Geneses", "the Collage stays,
+  reduced, the new one of course"): the card gets no style choice. Every change of the cast writes the style into the link (`_spStyle`, `&fs=`): about nine in
+  ten a Synthesis or a Genesis, one a Collage, always under today's rules (`&r=_FU_RV_NOW`; before: always `r=7` without a style = the Collage of 11 Dec).
+  The app picks it from the piece (picture) and the cast, so everyone who opens the link gets the same. Pictures with composers the same (`&fs=` = the Jam's style).
+  A Spolu link made before (`r=7`, no `fs`, no `sd`) opens as a Synthesis or a Genesis (`_spFresh`); links with a style or a seed stay as sent.
 - Links open in the apps (his wish 11 Dec): whoever has the iOS or Android app gets paintiano.app/play links in the app,
   everyone else in the browser. paintiano.app serves `/.well-known/apple-app-site-association` (both iOS bundle ids,
   `/play*`) and `/.well-known/assetlinks.json` (the Play app-signing certificate, SHA-256 from `play.py certs`). iOS: Associated
