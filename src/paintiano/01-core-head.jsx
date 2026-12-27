@@ -39,7 +39,7 @@ const PF = {
 // Built once at module load — referenced by the render so the style string
 // isn't re-interpolated on every React render (which thrashes during playback
 // when setDisp fires many times per second).
-const PF_STYLE = `
+const PF_STYLE_ALL = `
         /* Stop iOS Safari from auto-inflating rem-based text in landscape
            orientation (which blew up the version footer on mobile-landscape).
            100% = no change to desktop; just disables automatic text scaling. */
@@ -1064,6 +1064,8 @@ const PF_STYLE = `
           }
         }
 `;
+// In the computer's frame (PfDeskFrame) the app is a phone at every width: a wide frame (the wide format) takes none of the big screen's rules
+const PF_STYLE = (()=>{ try{ if(window.top!==window.self && window.frameElement && window.frameElement.id==='pf-desk-frame') return PF_STYLE_ALL.replace(/\(min-width: 769px\)/g,'(min-width: 99999px)').replace(/\(orientation: landscape\)/g,'(orientation: landscape) and (max-width: 1px)'); }catch(_){} return PF_STYLE_ALL; })();
 // Anthropic model used by aiCompose. Pinned to the version prescribed by the
 // "API in artifacts" feature; bump here when Anthropic publishes a newer one.
 const CLAUDE_MODEL = 'claude-sonnet-4-20250514';
@@ -2437,10 +2439,27 @@ function _computeSongCharacter(chords, kdR=0){
 // and landscape φ for short pieces before that). Print and story exports keep their own frames.
 // Music decides once by its chord count (as the Mic: 41); a take (Compose, Mic) grows — it starts landscape and flips ONCE to portrait
 // when its plan first doubles (Mic 48→96 at its 41st chord, Compose 96→192 at its 82nd), never back.
-const PF_PORT = PHI;       // the portrait frame's height / width
+// TWO FORMATS (27 Dec 2026, his word): upright (1 : φ, as ever) and wide (φ : 1), chosen in Settings › Format, never by how the device is held. A painter
+// composes afresh for each. PF_FMT.set = the setting, .as = the format of the painting in hand when it has its own (a ♥, a link), .pend = a link's, waiting for its piece.
+const PF_FMT = { set:(()=>{ try{ return localStorage.getItem('paintiano_format')==='wide'; }catch(_){ return false; } })(), as:null, pend:null, on:null };
+function pfWide(){ return PF_FMT.as!=null ? PF_FMT.as : PF_FMT.set; }
+function _pfFmtTell(){ try{ PF_FMT.on && PF_FMT.on(pfWide()); }catch(_){} }
+function _pfFmtSet(w){ PF_FMT.set=!!w; PF_FMT.as=null; try{ localStorage.setItem('paintiano_format', w ? 'wide' : 'tall'); }catch(_){} _pfFmtTell(); }   // Settings: from now on, and the painting in hand too
+function _pfFmtAs(w){ PF_FMT.as=(w==null || !!w===PF_FMT.set) ? null : !!w; _pfFmtTell(); }        // the painting in hand has this format (null: the setting's)
+function _pfFmtNew(){ const w=PF_FMT.pend; PF_FMT.pend=null; _pfFmtAs(w); }                       // a new piece: the setting's format — or the one its link says
+function _pfFmtIn(w, fn){ const k=PF_FMT.as; if(w!=null) PF_FMT.as=!!w; try{ return fn(); } finally { PF_FMT.as=k; } }   // lay something out in a given format
+// A painting on a screen (or a sheet) of another shape: covering it from the middle — but a WIDE painting on an upright one stays whole, in the middle, over its own blurred colours
+function _pfCover(x, src, W, H, sw, sh){ sw=sw||src.width; sh=sh||src.height; if(!sw || !sh) return;
+  const cv=(g,w,h)=>{ const k=Math.max(w/sw, h/sh); g.drawImage(src, (w-sw*k)/2, (h-sh*k)/2, sw*k, sh*k); };
+  if(!(sw>sh*1.2 && W/H<1.35)){ cv(x,W,H); return; }
+  const B=_pfCover.b||(_pfCover.b=[document.createElement('canvas'),document.createElement('canvas')]), a=B[0], b=B[1], h1=Math.max(6,Math.round(9*H/W)); if(a.width!==9||a.height!==h1){ a.width=9; a.height=h1; } if(b.width!==54||b.height!==h1*6){ b.width=54; b.height=h1*6; }   // small and stretched in two steps: a soft blur in every browser
+  const ga=a.getContext('2d'), gb=b.getContext('2d'); ga.imageSmoothingEnabled=gb.imageSmoothingEnabled=true; try{ ga.imageSmoothingQuality=gb.imageSmoothingQuality='high'; }catch(_){}
+  ga.fillStyle='#07060c'; ga.fillRect(0,0,9,h1); cv(ga,9,h1); gb.drawImage(a,0,0,54,h1*6);
+  x.save(); x.globalAlpha=1; x.imageSmoothingEnabled=true; try{ x.imageSmoothingQuality='high'; }catch(_){} x.drawImage(b,-W*.06,-H*.06,W*1.12,H*1.12); x.fillStyle='rgba(6,6,12,.5)'; x.fillRect(0,0,W,H);
+  const h=W*sh/sw; x.drawImage(src, 0, Math.round((H-h)*0.47), W, h); x.restore(); }
 // ONE frame everywhere (Nov 2026): the Studio, Battle (its picture and stages), the QR poster's art, the song a scanned poster
 // opens and every print and vector — a painting never changes shape between Paintiano, Battle and the wall (prints were 3:4 before).
-function pfPort(evs){ return PF_PORT; }
+function pfPort(evs){ return pfWide() ? 1/PHI : PHI; }   // the frame's height / width
 const PF_LONG_SONG = 41;   // ONE rule for Music and the Mic: up to 40 chords landscape φ, from the 41st portrait φ (Compose: twice — from its 82nd)
 // the Mic's take starts on a plan of 48, Compose's on 96 (twice as long on the landscape frame); each flips at the first doubling
 function _pfTakeBase(arr){ return (arr && arr[0] && arr[0].mic) ? 48 : 96; }

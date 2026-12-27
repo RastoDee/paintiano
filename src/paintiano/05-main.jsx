@@ -779,9 +779,9 @@ const PF_A3_W=2806, PF_A3_LONG=3969;   // A3 (297 × 420 mm) at 240 DPI
 // a slightly deeper margin below than above, wide margins at the sides (a passe-partout). White paper (only the painting is printed)
 // or the dark sheet with its gold hairline. The sheet holds as many pixels as the painting had (a phone's canvas limit still holds);
 // A3 is 2806 × 3969 (240 DPI).
-function _paperSheet(hi, sheetW, dark){
-  const Wf=sheetW || Math.round(Math.sqrt(hi.width*hi.height*594/841)), Hf=Math.round(Wf*841/594);
-  const top=Math.round(Hf*0.065), bw=Math.round(Wf*0.76), bh=Math.round(Hf*0.86);
+function _paperSheet(hi, sheetW, dark, pic){   // pic: a picture of the user's own (its sheet stays upright)
+  const L=!pic && hi.width>hi.height*1.2, Ws=sheetW || Math.round(Math.sqrt(hi.width*hi.height*594/841)), Hs=Math.round(Ws*841/594), Wf=L ? Hs : Ws, Hf=L ? Ws : Hs;   // a wide painting: the sheet lies on its side
+  const top=Math.round(Hf*(L ? 0.09 : 0.065)), bw=Math.round(Wf*(L ? 0.86 : 0.76)), bh=Math.round(Hf*(L ? 0.8 : 0.86));
   const k=Math.min(bw/hi.width, bh/hi.height), pw=Math.round(hi.width*k), ph=Math.round(hi.height*k);
   const cv=document.createElement('canvas'); cv.width=Wf; cv.height=Hf; const cx=cv.getContext('2d');
   cx.fillStyle=dark ? '#0b0b10' : '#ffffff'; cx.fillRect(0,0,Wf,Hf);
@@ -798,30 +798,30 @@ function _frameExport(hi, kind, o){
   // Web and Print share ONE layout (painting in a dark mat, the caption centred under it); Print keeps the A-sheet ratio, Web hugs the painting
   {
     const isP=(kind==='print');
-    const area=hi.width*hi.height; const Wf=isP ? (o.sheetW || Math.round(Math.sqrt(area*594/841))) : hi.width;
-    const m=Math.round(Wf*(isP ? 0.094 : 0.07));
-    const cb0=Math.round(Wf*(o.bare ? 0.24 : o.src ? 0.46 : 0.36));
-    const Hf=isP ? Math.round(Wf*841/594) : (m + Math.round(hi.height*(Wf-2*m)/hi.width) + cb0);
+    const area=hi.width*hi.height, L=!o.pic && hi.width>hi.height*1.2; const Ws=o.sheetW || Math.round(Math.sqrt(area*594/841)), Wf=isP ? (L ? Math.round(Ws*841/594) : Ws) : hi.width, U=L ? Wf*0.62 : Wf;   // L: a wide painting — the sheet lies on its side; U: what the caption is measured by
+    const m=Math.round(U*(isP ? 0.094 : 0.07));
+    const cb0=Math.round(U*(o.bare ? 0.24 : o.src ? 0.46 : 0.36));
+    const Hf=isP ? (L ? Ws : Math.round(Wf*841/594)) : (m + Math.round(hi.height*(Wf-2*m)/hi.width) + cb0);
     cv.width=Wf; cv.height=Hf; cx=cv.getContext('2d');
     cx.fillStyle=WH ? '#ffffff' : '#0b0b10'; cx.fillRect(0,0,Wf,Hf);
-    const cb=isP ? Math.round(Hf*((o.src && !o.bare) ? 0.30 : 0.25)) : cb0;
+    const cb=isP ? Math.round(Hf*(L ? ((o.src && !o.bare) ? 0.36 : 0.31) : (o.src && !o.bare) ? 0.30 : 0.25)) : cb0;
     const bw=Wf-2*m, bh=Hf-m-cb; const k=Math.min(bw/hi.width, bh/hi.height); const pw=Math.round(hi.width*k), ph=Math.round(hi.height*k);
     const px=Math.round((Wf-pw)/2), py=m+Math.round((bh-ph)/2);
     const rr = isP ? 0 : Math.round(Math.min(pw,ph)*0.045);   // Web: the painting's corners round, as in the app — a print keeps them sharp
     cx.save(); _rrPath(cx,px,py,pw,ph,rr); cx.clip(); cx.imageSmoothingQuality='high'; cx.drawImage(hi,px,py,pw,ph); cx.restore();
     if(!WH){ cx.strokeStyle='rgba(201,168,76,.78)'; cx.lineWidth=Math.max(2,Wf*0.0017); _rrPath(cx,px,py,pw,ph,rr); cx.stroke(); }
     let bw2=bw;
-    if(o.bare){ if(o.src){ const r=_srcBox(o.src, Math.round(Wf*0.22), Math.round(cb*0.6)); _drawSrc(cx, o.src, Math.round((Wf-r.w)/2), Hf-cb+Math.round((cb-r.h)/2), r.w, r.h, Wf); } return cv; }
-    let y=Hf-cb+Math.round(Wf*0.07);
+    if(o.bare){ if(o.src){ const r=_srcBox(o.src, Math.round(U*0.22), Math.round(cb*0.6)); _drawSrc(cx, o.src, Math.round((Wf-r.w)/2), Hf-cb+Math.round((cb-r.h)/2), r.w, r.h, Wf); } return cv; }
+    let y=Hf-cb+Math.round(U*0.07);
     // the source: a small badge centred under the painting, the caption below it
-    if(o.src){ const r=_srcBox(o.src, Math.round(Wf*0.09), Math.round(Wf*0.09)); _drawSrc(cx, o.src, Math.round((Wf-r.w)/2), Hf-cb+Math.round(Wf*0.03), r.w, r.h, Wf); y+=r.h+Math.round(Wf*0.01); }
+    if(o.src){ const r=_srcBox(o.src, Math.round(U*0.09), Math.round(U*0.09)); _drawSrc(cx, o.src, Math.round((Wf-r.w)/2), Hf-cb+Math.round(U*0.03), r.w, r.h, Wf); y+=r.h+Math.round(U*0.01); }
     cx.textAlign='center';
-    if(o.title){ cx.fillStyle=CREAM; const t=_fitText(cx,o.title,bw2,Math.round(Wf*0.044),Math.round(Wf*0.02),serifI); cx.fillText(t,Wf/2,y); y+=Math.round(Wf*0.036); }
-    if(o.composer){ cx.fillStyle=SOFT; const t=_fitText(cx,o.composer,bw2,Math.round(Wf*0.02),Math.round(Wf*0.012),sans); cx.fillText(t,Wf/2,y); y+=Math.round(Wf*0.034); }
+    if(o.title){ cx.fillStyle=CREAM; const t=_fitText(cx,o.title,bw2,Math.round(U*0.044),Math.round(U*0.02),serifI); cx.fillText(t,Wf/2,y); y+=Math.round(U*0.036); }
+    if(o.composer){ cx.fillStyle=SOFT; const t=_fitText(cx,o.composer,bw2,Math.round(U*0.02),Math.round(U*0.012),sans); cx.fillText(t,Wf/2,y); y+=Math.round(U*0.034); }
     const _il=o.insp ? (o.palN ? o.insp+'  |  '+o.palN : o.insp) : (o.pal||'');
-    if(_il){ cx.fillStyle=GOLD; const t=_fitText(cx,_il,bw2,Math.round(Wf*0.025),Math.round(Wf*0.014),serifI5); cx.fillText(t,Wf/2,y); y+=Math.round(Wf*0.03); }
-    const sw=Math.min(Math.round(Wf*0.54), bw2); _drawPcStrip(cx, Math.round((Wf-sw)/2), y, sw, Math.round(Wf*0.092), o.wts, o.gc, o.names, {font:Math.round(Wf*0.015), labelColor:(WH ? 'rgba(29,26,20,.6)' : null)});
-    cx.textAlign='center'; cx.fillStyle=WH ? 'rgba(154,122,46,.9)' : 'rgba(201,168,76,.7)'; cx.font=sans(Math.round(Wf*0.017)); cx.fillText('Paintiano · '+(o.tag||'music → φ painting'), Wf/2, Hf-Math.round(m*0.5));   // a picture's export: φ painting → music
+    if(_il){ cx.fillStyle=GOLD; const t=_fitText(cx,_il,bw2,Math.round(U*0.025),Math.round(U*0.014),serifI5); cx.fillText(t,Wf/2,y); y+=Math.round(U*0.03); }
+    const sw=Math.min(Math.round(U*0.54), bw2); _drawPcStrip(cx, Math.round((Wf-sw)/2), y, sw, Math.round(U*0.092), o.wts, o.gc, o.names, {font:Math.round(U*0.015), labelColor:(WH ? 'rgba(29,26,20,.6)' : null)});
+    cx.textAlign='center'; cx.fillStyle=WH ? 'rgba(154,122,46,.9)' : 'rgba(201,168,76,.7)'; cx.font=sans(Math.round(U*0.017)); cx.fillText('Paintiano · '+(o.tag||'music → φ painting'), Wf/2, Hf-Math.round(m*0.5));   // a picture's export: φ painting → music
     return cv;
   }
 }
@@ -1124,7 +1124,7 @@ function _favHash(arr){
 // The painting's identity: same key = the same painting, so ♥ shows it is saved.
 function _favAddrKey(o){
   return [o.pk, o.style||'', (o.keys||[]).map(k=>k||'mosaic').join('+'), o.phase|0, o.seed>>>0, o.mode, o.tone,
-          o.mode==='custom' ? JSON.stringify(o.pal||null) : '', o.fa ? o.fa.phs.join(',') : '', o.cap||0].concat(o.ks ? ['k'+(o.ks|0)] : []).concat(o.fa && (o.fa.fs==='E' || o.fa.fs==='G') ? [o.fa.fs] : []).concat(o.fa && (o.fa.rv|0)>=2 ? ['r'+(o.fa.rv|0)] : []).concat(o.fa && o.fa.sd!=null ? ['s'+(o.fa.sd>>>0)] : []).join('|');   // … and a painting under the new shape rules is another painting too   // an E fusion is another painting (an A one keeps the old key)
+          o.mode==='custom' ? JSON.stringify(o.pal||null) : '', o.fa ? o.fa.phs.join(',') : '', o.cap||0].concat(o.ks ? ['k'+(o.ks|0)] : []).concat(o.wd ? ['w'] : []).concat(o.fa && (o.fa.fs==='E' || o.fa.fs==='G') ? [o.fa.fs] : []).concat(o.fa && (o.fa.rv|0)>=2 ? ['r'+(o.fa.rv|0)] : []).concat(o.fa && o.fa.sd!=null ? ['s'+(o.fa.sd>>>0)] : []).join('|');   // … and a painting under the new shape rules is another painting too   // an E fusion is another painting (an A one keeps the old key)
 }
 const _FAV_OVERLAY = ['raffel','lichtenstein','klee','delaunay','pollock','kandinsky','picasso','kusama','miro','rothko','matisse','mondrian','bauhaus','bulge','arcs','bloom','spiral','gold','pop','wave','mitchell','monet','hokusai','thomas'];
 const _FAV_FULL = ['raffel','lichtenstein','klee','delaunay','mondrian','bauhaus','rothko','matisse','kusama','bulge','arcs','bloom','spiral','gold','pop','wave','mitchell','monet','hokusai','thomas'];
@@ -2542,7 +2542,7 @@ const PF_TOUCH_DEV = (()=>{ try{ return typeof window!=='undefined' && (navigato
 // phone on its side stays a phone). Upright → a touchscreen gets the Studio like a tablet; a computer without
 // touch (a monitor turned upright, a window snapped to half the screen) keeps the Atelier. The CSS grid in
 // 01-core-head asks the same questions ((any-pointer: coarse) = a touchscreen is there), so the two never disagree.
-const _pfShape = ()=>{ try{ if(typeof window==='undefined' || !window.matchMedia) return {desk:false,notPhone:false,five:false};
+const _pfShape = ()=>{ try{ if(typeof window==='undefined' || !window.matchMedia || _pfInFrame()) return {desk:false,notPhone:false,five:false};   // in the computer's frame: a phone, however wide the frame is
   const m=(q)=>window.matchMedia(q).matches; const wide=m('(min-width: 769px)'), tall=m('(min-height: 501px)'), land=m('(orientation: landscape)'), touch=m('(any-pointer: coarse)');
   const desk = wide && (land ? (tall || !touch) : !touch);
   return { desk, notPhone: desk && tall, five: wide && tall && land }; }catch(_){ return {desk:false,notPhone:false,five:false}; } };
@@ -3631,7 +3631,7 @@ function PfOpening({was, src, chords, disp, gc, go, full, onPic, onDone}){
   useEffect(()=>{ if(!go) return; const cv=cvRef.current; if(!cv) return; let alive=true, raf=0, G=null; const tms=[], done=()=>{ if(alive) P.current.onDone(); };
     const S=Math.min(2, window.devicePixelRatio||1), W=Math.round((cv.clientWidth||360)*S), H=Math.round((cv.clientHeight||640)*S); cv.width=W; cv.height=H; const cl=(v)=>Math.max(0, Math.min(1, v));
     let calm=1; try{ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) calm=0; }catch(_){}
-    const load=(u)=>{ const o={c:null, bad:!u}; if(!u) return o; const im=new Image(); im.onload=()=>{ const c=document.createElement('canvas'); c.width=W; c.height=H; const q=c.getContext('2d'), k=Math.max(W/im.naturalWidth, H/im.naturalHeight); q.fillStyle='#0a0814'; q.fillRect(0,0,W,H); q.drawImage(im, (W-im.naturalWidth*k)/2, (H-im.naturalHeight*k)/2, im.naturalWidth*k, im.naturalHeight*k); o.c=c; }; im.onerror=()=>{ o.bad=true; }; im.src=u; return o; };
+    const load=(u)=>{ const o={c:null, bad:!u}; if(!u) return o; const im=new Image(); im.onload=()=>{ const c=document.createElement('canvas'); c.width=W; c.height=H; const q=c.getContext('2d'); q.fillStyle='#0a0814'; q.fillRect(0,0,W,H); _pfCover(q, im, W, H, im.naturalWidth, im.naturalHeight); o.c=c; }; im.onerror=()=>{ o.bad=true; }; im.src=u; return o; };
     const A=load(was), B=load(src), all=P.current.chords, SP=pfOpenSpan(all); if(!SP){ done(); return; }
     let M=null; try{ M=pfOpenCloth(all, SP, P.current.gc, H/W); G=pfOpenGL(cv, W, H, M); }catch(e){ try{ console.warn(e); }catch(_){} G=null; } if(!G){ done(); return; }
     let t0=performance.now(), up=0; const pu=new Float32Array(12), glow=[0,0,0], hit=[0,0]; let fin=0, slow=16, few=false, o0=false, D=-1, tD=t0, rh=0, q0=0, wasIn=false, picIn=false, prev=t0, TM=0, err=0;
@@ -3643,7 +3643,7 @@ function PfOpening({was, src, chords, disp, gc, go, full, onPic, onDone}){
         if(!q0 && d>=SP.b && (picIn || B.bad)){ if(B.bad && !picIn){ setSt(2); tms.push(setTimeout(done, 6400)); return; } q0=now; P.current.onPic(); }
         if(d){ const c=P.current.gc(all[i].n[0].m, 100); for(let k=0;k<3;k++) glow[k]+=(c[k]/255-glow[k])*(1-Math.exp(-dt/260)); }
         // the live painting, already finished under the cover, is what the cloth turns into: nothing changes when the cover goes
-        if(!fin && !q0 && d>=SP.b-3 && P.current.full){ const f=P.current.full(); if(f && f.width){ const c=document.createElement('canvas'); c.width=W; c.height=H; const r=Math.max(W/f.width, H/f.height); c.getContext('2d').drawImage(f,(W-f.width*r)/2,(H-f.height*r)/2,f.width*r,f.height*r); G.pic(c); picIn=true; fin=1; } }
+        if(!fin && !q0 && d>=SP.b-3 && P.current.full){ const f=P.current.full(); if(f && f.width){ const c=document.createElement('canvas'); c.width=W; c.height=H; _pfCover(c.getContext('2d'), f, W, H); G.pic(c); picIn=true; fin=1; } }
         // the Mosaic keeps to the upper half (the words stand on the dark under it): a new row and the others make room for it, softly
         slow+=(dt-slow)*.05; if(o0 && slow>34) few=true;
         const Q=q0 ? now-q0 : -1, o=pfOpenPose(M, Math.min(T, M.tB), Q), r1=.56/o.rows, want=H*(r1+(1/M.R-r1)*Math.min(1, o.e1*1.3)), beat=d ? Math.exp(-(now-tD)/420) : 0; rh=rh ? rh+(want-rh)*(1-Math.exp(-dt/190)) : want;
@@ -3666,8 +3666,8 @@ function PfBrushPoster({was, src, go}){
     const g=cv.getContext('2d'), tmp=document.createElement('canvas'); tmp.width=W; tmp.height=H;
     let reduce=false; try{ reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(_){}
     const im=new Image();
-    im.onload=()=>{ if(!alive) return; const B=document.createElement('canvas'); B.width=W; B.height=H; const q=B.getContext('2d'), k=Math.max(W/im.naturalWidth, H/im.naturalHeight);
-      q.fillStyle='#0a0814'; q.fillRect(0,0,W,H); q.drawImage(im, (W-im.naturalWidth*k)/2, (H-im.naturalHeight*k)/2, im.naturalWidth*k, im.naturalHeight*k);
+    im.onload=()=>{ if(!alive) return; const B=document.createElement('canvas'); B.width=W; B.height=H; const q=B.getContext('2d');
+      q.fillStyle='#0a0814'; q.fillRect(0,0,W,H); _pfCover(q, im, W, H, im.naturalWidth, im.naturalHeight);
       const t0=performance.now()+140;   // (a breath: the painting that was showing is seen in its new frame first)
       const frame=()=>{ if(!alive) return; const u=reduce ? 1 : Math.max(0, Math.min(1, (performance.now()-t0)/950)); g.clearRect(0,0,W,H);
         if(u>=1){ g.drawImage(B,0,0); setSt(1); return; } if(u>0) pfBrushOver(g, tmp, B, W, H, u, S); raf=requestAnimationFrame(frame); };
@@ -4912,11 +4912,18 @@ const PF_DESK_CSS = `
 .pf-desk-keys kbd{justify-self:start;font:600 11.5px/1 inherit;font-family:inherit;color:rgba(228,216,191,.82);padding:5px 8px;border-radius:7px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);min-width:14px;text-align:center}
 .pf-desk-keys span.k{display:flex;gap:4px}
 @media (max-width:1100px){ .pf-desk-keys{display:none} }
+.pf-desk-shell{--dh:min(calc(100dvh - 28px),1000px)}
+.pf-desk-shell.wide{--dw:min(calc(100vw - 460px),calc(var(--dh) * 1.2))}
+.pf-desk-shell.wide iframe{width:var(--dw)}
+.pf-desk-shell.wide .pf-desk-keys{left:calc(50% + var(--dw) / 2 + 18px)}
+@media (max-width:1100px){ .pf-desk-shell.wide{--dw:min(calc(100vw - 28px),calc(var(--dh) * 1.2))} }
 `;
 function PfDeskFrame(){
   const ref = useRef(null);
   const _lg = ()=>{ try{ const l=localStorage.getItem('paintiano_lang'); if(l && PF_DESK_KEYS[l]) return l; const n=(navigator.language||'en').toLowerCase(); if(n.startsWith('zh')) return /tw|hk|hant/.test(n) ? 'zhTW' : 'zh'; const u=n.slice(0,2).toUpperCase(); return PF_DESK_KEYS[u] ? u : (n.startsWith('ja') ? 'ja' : 'EN'); }catch(_){ return 'EN'; } };
   const [lg, setLg] = useState(_lg);
+  const [wide, setWide] = useState(()=>pfWide());   // the wide format: the window is as wide as the painting likes (the app in it tells)
+  useEffect(()=>{ window.__pfDeskWide=(w)=>setWide(!!w); return ()=>{ try{ delete window.__pfDeskWide; }catch(_){} }; },[]);
   const src = useState(()=>{ try{ return window.location.href; }catch(_){ return '/play'; } })[0];
   useEffect(()=>{ const fr=ref.current; if(!fr) return;
     try{ const B=window.__pfBoot; if(B && !B.done){ B.ready(); B.finish(); } }catch(_){}   // the opening plays in the frame, not twice
@@ -4928,7 +4935,7 @@ function PfDeskFrame(){
     return ()=>{ fr.removeEventListener('load', focus); window.removeEventListener('keydown', key); window.removeEventListener('keyup', key); window.removeEventListener('storage', st); window.removeEventListener('mouseup', focus); };
   },[]);
   const K = PF_DESK_KEYS[lg] || PF_DESK_KEYS.EN;
-  return (<div className="pf-desk-shell"><style>{PF_DESK_CSS}</style>
+  return (<div className={'pf-desk-shell'+(wide ? ' wide' : '')}><style>{PF_DESK_CSS}</style>
     <iframe id="pf-desk-frame" ref={ref} title="Paintiano" src={src} allow="microphone; camera; clipboard-write; autoplay; midi; web-share"/>
     <div className="pf-desk-keys" aria-hidden="true">
       <span className="k"><kbd>{K[5]}</kbd></span><span>{K[0]}</span>
@@ -7464,7 +7471,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         _artQ=_fa.keys[0];
         _withQ='&with='+_fa.keys.slice(1).map((k,i)=>k+'.'+_fa.phs[i+1]).join(',')+((_fa.fs==='E' || _fa.fs==='G') ? '&fs='+_fa.fs : '')+((_fa.rv|0)>=2 ? '&r='+(_fa.rv|0) : '')+(_fa.sd!=null ? '&sd='+(_fa.sd>>>0) : '');
       }
-      return 'https://paintiano.app/play?piece='+pieceKey+'&artist='+_artQ+'&v='+vNow+_withQ+(mode!=='custom' ? '&p='+mode : (xmPalRef.current ? '&p=xmas' : ''))+'&t='+tone;   // (the Christmas palette has an address — the user's own Custom has none)
+      return 'https://paintiano.app/play?piece='+pieceKey+'&artist='+_artQ+'&v='+vNow+_withQ+(mode!=='custom' ? '&p='+mode : (xmPalRef.current ? '&p=xmas' : ''))+'&t='+tone+(pfWide() ? '&wide=1' : '');   // (the Christmas palette has an address — the user's own Custom has none)
     }catch(_){ return null; }
   };
   const _paintAddrRef = useRef(null); _paintAddrRef.current = _paintAddr;
@@ -7491,7 +7498,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         _artQ=_fa.keys[0];
         _withQ='&with='+_fa.keys.slice(1).map((k,i)=>k+'.'+_fa.phs[i+1]).join(',')+((_fa.fs==='E' || _fa.fs==='G') ? '&fs='+_fa.fs : '')+((_fa.rv|0)>=2 ? '&r='+(_fa.rv|0) : '')+(_fa.sd!=null ? '&sd='+(_fa.sd>>>0) : '');
       }
-      const url='https://paintiano.app/play?piece='+pieceKey+'&artist='+_artQ+'&v='+vNow+_withQ+'&p='+mode+'&t='+tone;
+      const url='https://paintiano.app/play?piece='+pieceKey+'&artist='+_artQ+'&v='+vNow+_withQ+'&p='+mode+'&t='+tone+(pfWide() ? '&wide=1' : '');
       // fonts first (Cormorant is already imported by the app shell)
       try{ await document.fonts.load('italic 600 84px "Cormorant Garamond"'); await document.fonts.load('600 120px "Cormorant Garamond"'); }catch(_){}
       // QR (H error correction) fetched, then recoloured gold-on-transparent
@@ -7502,8 +7509,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       // A standard A sheet (1 : √2, any A size prints it), the painting as large as it can be: the same margin M on top and at both
       // sides, the footer row (Paintiano + its line on the left, the QR on the right, flush with the painting's edges) in F below it.
       const W=2160, H=Math.round(W*Math.SQRT2), F=500;
-      const R=Math.max(1.3, Math.min(1.75, (srcCv && srcCv.width) ? srcCv.height/srcCv.width : PHI));   // the art's height / width (φ)
-      const M=Math.round((H-F-R*W)/(1-2*R)), AX=M, AY=M, AW=W-2*M, AH=Math.round(AW*R);
+      const _wd=!!(srcCv && srcCv.width>srcCv.height), R=_wd ? 1/PHI : Math.max(1.3, Math.min(1.75, (srcCv && srcCv.width) ? srcCv.height/srcCv.width : PHI));   // the art's height / width (φ)
+      const M=_wd ? 150 : Math.round((H-F-R*W)/(1-2*R)), AX=M, AY=_wd ? Math.round((H-F-(W-2*M)*R)/2) : M, AW=W-2*M, AH=Math.round(AW*R);
       const cv=document.createElement('canvas'); cv.width=W; cv.height=H;
       const cx=cv.getContext('2d');
       cx.fillStyle='#0b0b10'; cx.fillRect(0,0,W,H);
@@ -7848,6 +7855,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       const _qm=_u.get('p');
       if(['harmony','spectral','phi','kontra','bw','xmas'].indexOf(_qm)>=0){ qrModeRef.current=_qm; }   // xmas: the Christmas palette of a carol's picked painting (see _qrMode)
       const _qt=_u.get('t');
+      if(_qp && _qa) PF_FMT.pend=_u.get('wide')==='1';   // the link's format; without a word it is upright
       if(_isToneKey(_qt)){ qrToneRef.current=_qt; }   // a named tone or a point of the Tone pad
       // ?img=3&c=chopin,bach&p=harmony — a built-in picture and who plays it (a Spolu link); no piece with it
       const _qi=parseInt(_u.get('img'),10);
@@ -8701,7 +8709,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   };
   const _planGrid = (nv, portrait)=>{
     const vp=(typeof window!=='undefined' && window.innerWidth) ? window.innerWidth : 540;
-    const key=nv+'|'+vp+'|'+((typeof window!=='undefined' && window.innerHeight)||0)+(portrait ? '|p' : '');
+    const key=nv+'|'+vp+'|'+((typeof window!=='undefined' && window.innerHeight)||0)+(portrait ? '|p' : '')+(pfWide() ? '|w' : '');
     if(_takeGridRef.current.key!==key){
       const evs=Array.from({length:nv},(_,i)=>({ n:[{m:60,v:64,durMs:250}], idx:i, startMs:i*250, durQ:1 }));
       let g=null; try{ g=computeGrid(evs,{liveMode:true, livePortrait:!!portrait}); }catch(_){ g=null; }
@@ -9377,7 +9385,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     return { pk:_favPk, style:effectiveStyle||null, keys: keys ? keys.slice() : null, fa: keys ? _fusionAddr(keys, paintPhase) : null,
              phase:paintPhase|0, seed:pollockSessionSeed>>>0,
              cap:(proStatus==='free' && !sigActiveRef.current && !(fuRollRef.current && fuRollRef.current.sig) && !feedFirstRef.current && (style||shuffleStyle)!==artistOfDay && !(tastePreviewKeyRef.current && style===tastePreviewKeyRef.current)) ? FREE_VARIANTS : null,
-             mode, tone, pal: mode==='custom' ? JSON.parse(JSON.stringify(activePalette||null)) : null, ...(keyShift ? {ks:keyShift} : {}) };
+             mode, tone, pal: mode==='custom' ? JSON.parse(JSON.stringify(activePalette||null)) : null, ...(keyShift ? {ks:keyShift} : {}), ...(pfWide() ? {wd:1} : {}) };
   };
   const _favCurAddr = favReady ? _favAddrNow() : null;
   const _favCurKey = _favCurAddr ? _favAddrKey(_favCurAddr) : null;
@@ -9432,7 +9440,9 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   // canvas would give that piece here, in Lite or Advanced: a played piece is
   // laid out like a loaded song, a Compose / Mic take like a take (its frame and
   // plan grid when a painter paints it). So it paints as it would live, here.
-  const _favLayout = (fv, chords)=>{
+  // Its format: what it says (wd); a ♥ without a word is from before the formats — upright; a preview without one is painted in today's format
+  const _favLayout = (fv, chords)=> _pfFmtIn(fv.wd!=null ? !!fv.wd : (fv.id!=null ? false : null), ()=>_favLayout0(fv, chords));
+  const _favLayout0 = (fv, chords)=>{
     const ti=_takeInfoM(chords);
     let g=null;
     try{
@@ -9864,6 +9874,16 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     window.addEventListener('resize',onResize);
     return ()=>{ if(t)clearTimeout(t); window.removeEventListener('resize',onResize); };
   },[]);
+  // the format changed (Settings, a ♥ or a link of the other format): the piece in hand is laid out — and composed — anew
+  const [fmtWide, setFmtWide] = useState(()=>pfWide()), [, setFmtTick] = useState(0);
+  useEffect(()=>{ PF_FMT.on=(w)=>{ setFmtWide(w); try{ if(window.parent!==window && _pfInFrame() && window.parent.__pfDeskWide) window.parent.__pfDeskWide(w); }catch(_){} }; PF_FMT.on(pfWide()); return ()=>{ PF_FMT.on=null; }; },[]);
+  const fmtWideRef = useRef(fmtWide);
+  useEffect(()=>{ if(fmtWideRef.current===fmtWide) return; fmtWideRef.current=fmtWide;
+    const evs=chordsRef.current, g=gridRef.current; if(!evs || !evs.length || (viewModeRef.current==='image' && !moodFromImgRef.current)) return;
+    if(g && g.CW && g.CH && (g.CW>g.CH)===fmtWide) return;
+    try{ const own=draftOwnerRef.current, ng=own ? computeGrid(evs.map((c,i)=>({...c, idx:i, durQ: c.durQ!=null ? c.durQ : snapDurQ(Math.max(...c.n.map(n=>n.durMs||250),250)/500)})), _liveGridOpts(own)) : computeGrid(evs); gridRef.current=ng; setGrid(ng); }catch(_){}
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  },[fmtWide]);
   // Center the keyboard scroll on middle C (MIDI 60) whenever the keyboard
   // becomes visible (compose mode toggles on, or first mount with it already on).
   // Display:none zeroes clientWidth, so the calculation must happen post-paint.
@@ -11379,7 +11399,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   // picker effect (deps: …,loadedSource,moodFromImg) is not retriggered.
   const restoreMode = useCallback((mode)=>{
     // a draft read back after a relaunch comes with the look it had — the app starts on the default one
-    const _hydLook = (s)=>{ const L=_lookMigrate(s._look); if(!L || L.sig) return; setRandomMode(false); randomModeRef.current=false; setStyle(L.st||null); setPainterStage(Array.isArray(L.sg) ? L.sg.slice() : []); setPhaseIndex(L.ph|0); _mzPut(L.st, L.ph); setNotesMode(!!L.nt); if(L.md) setMode(L.md); if(L.tn) setTone(L.tn); if(L.ks && L.kp) setKsMap(m=>({...m, [L.kp]:L.ks|0})); };
+    const _hydLook = (s)=>{ const L=_lookMigrate(s._look); if(L) _pfFmtAs(!!L.wd); if(!L || L.sig) return; setRandomMode(false); randomModeRef.current=false; setStyle(L.st||null); setPainterStage(Array.isArray(L.sg) ? L.sg.slice() : []); setPhaseIndex(L.ph|0); _mzPut(L.st, L.ph); setNotesMode(!!L.nt); if(L.md) setMode(L.md); if(L.tn) setTone(L.tn); if(L.ks && L.kp) setKsMap(m=>({...m, [L.kp]:L.ks|0})); };
     // Restoring INTO `mode` means leaving whatever source is currently live →
     // stash it first (stashOutgoing self-skips if the live mode == `mode`, e.g.
     // a wiped same-mode canvas) so switching between drafts never loses one.
@@ -12330,7 +12350,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     }catch(_){}
     { const _fr=favMusicRestoreRef.current; if(_fr){ favMusicRestoreRef.current=null; setTimeout(()=>{ try{ favApplyLookRef.current && favApplyLookRef.current(_fr); }catch(_){} }, 260); } }   // ♥ → Open: as it was kept (after the new piece's own deferred picks)
     const wi=events.map((c,i)=>({...c,idx:i}));
-    const g=computeGrid(wi),lastMs=wi[wi.length-1]?.startMs||0;
+    _pfFmtNew(); const g=computeGrid(wi),lastMs=wi[wi.length-1]?.startMs||0;
     pixelRef.current=null;imgComposeRef.current=false;setViewMode('paint');setOriginalImgUrl(null);
     setGrid(g);setChords(wi);setDisp(0);
     setInfo({title,count:wi.length,dur:Math.round(lastMs/1000)});
@@ -13187,7 +13207,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         if(c.n.length>1) c.n=[...c.n].sort((a,b)=>b.m-a.m);
         return {...c,idx:i};
       });
-      const _grid=computeGrid(_events); const _lastMs=_events[_events.length-1]?.startMs||0;
+      _pfFmtNew(); const _grid=computeGrid(_events); const _lastMs=_events[_events.length-1]?.startMs||0;
       pixelRef.current=null;
       setGrid(_grid); setChords(_events); setDisp(0);
       setInfo({title,count:_events.length,dur:Math.round(_lastMs/1000)});
@@ -15635,7 +15655,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       inf={title:'Für Elise · Beethoven',count:wi.length,dur:Math.round(t/1000)};
       setCurrentMood(null); setVarySource(null);
     }
-    const g=computeGrid(wi);
+    _pfFmtNew(); const g=computeGrid(wi);
     pendingRef.current=[];setPending([]);pressInfo.current={};sessionStart.current=0;gridSigRef.current='';
     setChords(wi);chordsRef.current=wi;
     setGrid(g);gridRef.current=g;
@@ -17078,13 +17098,13 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
           try{ await document.fonts.load('italic 600 64px "Cormorant Garamond"'); await document.fonts.load('500 32px "Outfit"'); }catch(_){}
           const _palNm=_PAL_KEYS.test(mode||'') ? _palCap(t(mode)) : '';
           const _palLn=_palNm ? String(_miT('palLine')).replace('{P}',_palNm).replace('{p}',t(mode)) : '';
-          outCanvas=_frameExport(hi, sizeMode, {tag:(viewMode==='image' ? 'φ painting → music' : null), title:_title, composer:_comp, insp:_insp, pal:_palLn, palN:_palNm, wts:(X.pcRealW || _pcWeights(chords)), gc:(X.gcReal || gc), names:_miT('names'), src:_srcForBand, sheetW:(_a3 ? PF_A3_W : 0), white:(paper==='white')});
-          if(sizeMode==='print') dpi=Math.round(outCanvas.width/(_a3 ? 11.693 : 23.386));
+          outCanvas=_frameExport(hi, sizeMode, {pic:viewMode==='image', tag:(viewMode==='image' ? 'φ painting → music' : null), title:_title, composer:_comp, insp:_insp, pal:_palLn, palN:_palNm, wts:(X.pcRealW || _pcWeights(chords)), gc:(X.gcReal || gc), names:_miT('names'), src:_srcForBand, sheetW:(_a3 ? PF_A3_W : 0), white:(paper==='white')});
+          if(sizeMode==='print') dpi=Math.round(Math.min(outCanvas.width,outCanvas.height)/(_a3 ? 11.693 : 23.386));
         }catch(_){ outCanvas=hi; }
       }
-      else if(_srcForBand){ try{ outCanvas=_frameExport(hi, sizeMode, {bare:true, src:_srcForBand, sheetW:(_a3 ? PF_A3_W : 0), white:(paper==='white')}); if(sizeMode==='print') dpi=Math.round(outCanvas.width/(_a3 ? 11.693 : 23.386)); }catch(_){ outCanvas=hi; } }
+      else if(_srcForBand){ try{ outCanvas=_frameExport(hi, sizeMode, {pic:viewMode==='image', bare:true, src:_srcForBand, sheetW:(_a3 ? PF_A3_W : 0), white:(paper==='white')}); if(sizeMode==='print') dpi=Math.round(Math.min(outCanvas.width,outCanvas.height)/(_a3 ? 11.693 : 23.386)); }catch(_){ outCanvas=hi; } }
       // a print without the caption: the painting on an A sheet — white paper or the dark sheet, as picked — a margin around it (a standard A3 / A1 frame takes it)
-      else if(sizeMode==='print' && !noBg){ try{ outCanvas=_paperSheet(hi, (_a3 ? PF_A3_W : 0), paper==='dark'); dpi=Math.round(outCanvas.width/(_a3 ? 11.693 : 23.386)); }catch(_){ outCanvas=hi; } }
+      else if(sizeMode==='print' && !noBg){ try{ outCanvas=_paperSheet(hi, (_a3 ? PF_A3_W : 0), paper==='dark', viewMode==='image'); dpi=Math.round(Math.min(outCanvas.width,outCanvas.height)/(_a3 ? 11.693 : 23.386)); }catch(_){ outCanvas=hi; } }
       if(sizeMode==='story'){
         const SW=1080, SH=1920;
         const st=document.createElement('canvas'); st.width=SW; st.height=SH;
@@ -17671,7 +17691,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   const _favToggleAny = ()=>{ if(favReady) _favToggle(); else _favToggleImg(); };
   // Open (Favorites): the picture back in Image, exactly as saved — palette, reading, composers, ✦, AI piece — and it plays
   // a ♥'s look on the live canvas: its painter (or Fusion), variant and palette — ✦ steps aside
-  const _favApplyLook = (f)=>{ try{
+  const _favApplyLook = (f)=>{ try{ if(f) _pfFmtAs(!!f.wd);
     if(!f) return;
     if(sigActiveRef.current){ sigActiveRef.current=false; setSigActive(false); sigPrevRef.current=null; }
     nextRollInProgressRef.current = true; setTimeout(()=>{ nextRollInProgressRef.current = false; }, 600);
@@ -18270,8 +18290,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   // to the end, so the app opens on it next time.
   const studioHome = studioOn && isSetupView && !favView;
   // a phone or tablet on its side: the Studio's painting goes left, its look stays open in a column on the right (3B)
-  const [winLand, setWinLand] = useState(()=>{ try{ return window.innerWidth > window.innerHeight*1.15; }catch(_){ return false; } });
-  useEffect(()=>{ const on=()=>{ try{ setWinLand(window.innerWidth > window.innerHeight*1.15); }catch(_){} }; window.addEventListener('resize', on); window.addEventListener('orientationchange', on); return ()=>{ window.removeEventListener('resize', on); window.removeEventListener('orientationchange', on); }; },[]);
+  const [winLand, setWinLand] = useState(()=>{ try{ return !_pfInFrame() && window.innerWidth > window.innerHeight*1.15; }catch(_){ return false; } });
+  useEffect(()=>{ const on=()=>{ try{ setWinLand(!_pfInFrame() && window.innerWidth > window.innerHeight*1.15); }catch(_){} }; window.addEventListener('resize', on); window.addEventListener('orientationchange', on); return ()=>{ window.removeEventListener('resize', on); window.removeEventListener('orientationchange', on); }; },[]);
   const stLand = !!(studioFs && winLand && !studioHome && !studioLive && !favView);
   const stLandRef = useRef(false); stLandRef.current = stLand;
   // The swipe / hold flash sits on the PAINTING (not the screen): centred on it and scaled down until it fits inside it —
@@ -18384,7 +18404,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     const fv={ style:st||null, keys, fa: keys ? _fusionAddr(keys, paintPhase) : null, phase:paintPhase|0, seed:pollockSessionSeed>>>0, ks:keyShift,
       cap:(proStatus==='free' && !sigActiveRef.current && !(fuRollRef.current && fuRollRef.current.sig) && !feedFirstRef.current && (style||shuffleStyle)!==artistOfDay && !(tastePreviewKeyRef.current && style===tastePreviewKeyRef.current)) ? FREE_VARIANTS : null,
       mode, tone, pal: mode==='custom' ? JSON.parse(JSON.stringify(activePalette||null)) : null, se, own: own||null, mf: _isScoreTake(chords) ? 2 : _isMicOwn(own) ? 1 : 0,
-      dna: globalThis.__PAINT_MUSIC_DNA ? JSON.parse(JSON.stringify(globalThis.__PAINT_MUSIC_DNA)) : null, skip:_takeSkip(st), liveE:seLive, compose: own==='compose', sig: !!sigActive };
+      dna: globalThis.__PAINT_MUSIC_DNA ? JSON.parse(JSON.stringify(globalThis.__PAINT_MUSIC_DNA)) : null, skip:_takeSkip(st), liveE:seLive, compose: own==='compose', sig: !!sigActive, wd: pfWide() ? 1 : 0 };
     return fv; };
   const _fullPaintCanvas = (S, lim, anyMode)=>{ try{   // anyMode: also in Compose and at the Mic — the take as it stands (Battle)
     if(!chords.length || ((composeMode || micActive) && !anyMode) || viewMode==='image') return null;
@@ -18395,7 +18415,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   }catch(_){ return null; } };
   const _fullPaintUrl = ()=>{ const c=_fullPaintCanvas(); if(!c || !c.width || !c.height) return null; try{ const W=Math.min(720, c.width), H=Math.round(c.height*W/c.width); const o=document.createElement('canvas'); o.width=W; o.height=H; const x=o.getContext('2d'); x.fillStyle='#04040a'; x.fillRect(0,0,W,H); x.drawImage(c,0,0,W,H); return o.toDataURL('image/jpeg',0.82); }catch(_){ return null; } };
   _lookRef.current = (()=>{ try{ const _st = style || ((randomMode && shuffleStyle && shuffleStyle!=='mosaic' && shuffleStyle!=='notes') ? shuffleStyle : null);
-    return { st:_st, sg:painterStage.slice(), ph:(style ? phaseIndex : shufVariant)|0, md:mode, tn:tone, nt:!!notesMode && !_st, sig:!!sigActive, ...(keyShift ? {ks:keyShift, kp:_ksPk} : {}) }; }catch(_){ return null; } })();
+    return { st:_st, sg:painterStage.slice(), ph:(style ? phaseIndex : shufVariant)|0, md:mode, tn:tone, wd:pfWide() ? 1 : 0, nt:!!notesMode && !_st, sig:!!sigActive, ...(keyShift ? {ks:keyShift, kp:_ksPk} : {}) }; }catch(_){ return null; } })();
   const _captureHomeArt = ()=>{
     try{
       if(!chords.length && !(viewMode==='image' && originalImgUrl)) return;   // an empty canvas is not a painting
@@ -18411,7 +18431,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       }catch(_){}
       // the look on the card (painter, fusion, variant, palette, tone): after a reload ▶ brings THIS painting back, not the piece's ✦ Signature
       let _lk=null; try{ if(!isImg){ const _st = style || ((randomMode && shuffleStyle && shuffleStyle!=='mosaic' && shuffleStyle!=='notes') ? shuffleStyle : null);
-        _lk={ st:_st, sg:painterStage.slice(), ph:(style ? phaseIndex : shufVariant)|0, md:mode, tn:tone, nt:!!notesMode && !_st, sig:!!sigActive, ...(keyShift ? {ks:keyShift, kp:_ksPk} : {}) }; } }catch(_){ _lk=null; }
+        _lk={ st:_st, sg:painterStage.slice(), ph:(style ? phaseIndex : shufVariant)|0, md:mode, tn:tone, wd:pfWide() ? 1 : 0, nt:!!notesMode && !_st, sig:!!sigActive, ...(keyShift ? {ks:keyShift, kp:_ksPk} : {}) }; } }catch(_){ _lk=null; }
       const save = (u)=>{ if(!u) return; const o={ u, src:isImg?'image':'music', k:_k, t:_t, l:_l, r:_r, lk:_lk }; setHomeArt(o); setHomeSide(null); try{ localStorage.setItem('paintiano_home_art', JSON.stringify(o)); }catch(_){}
         _homeBySave(_k, o); try{ const im=new Image(); im.src=u; return im.decode ? im.decode().catch(()=>{}) : null; }catch(_){ return null; } };
       const shrink = (el, w0, h0)=>{ if(!w0 || !h0) return null; const W=Math.min(720, w0), H=Math.round(h0*W/w0); const c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d'); x.fillStyle='#04040a'; x.fillRect(0,0,W,H); x.drawImage(el,0,0,W,H); return c.toDataURL('image/jpeg',0.8); };
@@ -18638,10 +18658,11 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   const [stShare, setStShare] = useState(false);
   useEffect(()=>{ if(stShare) _stepNote('share'); },[stShare]);   // sharing: a weak signal
   // Battle: the WHOLE painting at once in its φ frame (the Studio's — one shape in Paintiano and in Battle; 720 × 1165)
-  const _btlImg = ()=>{ let img=null;
+  const _btlImg = (own)=>{ let img=null;   // own: in the painting's own shape (the still on the Studio's canvas), else Battle's upright sheet
     try{ const c=_fullPaintCanvas(2, 0, true);
+      if(own && c && c.width>c.height){ const W=1165, H=Math.round(W/PHI), o=document.createElement('canvas'); o.width=W; o.height=H; o.getContext('2d').drawImage(c,0,0,W,H); return o.toDataURL('image/jpeg',0.86); }
       if(c && c.width && c.height){ const W=720, H=Math.round(720*PHI), o=document.createElement('canvas'); o.width=W; o.height=H; const x=o.getContext('2d'); x.fillStyle='#04040a'; x.fillRect(0,0,W,H);
-        const k=Math.max(W/c.width, H/c.height), w=c.width*k, h=c.height*k; x.drawImage(c,(W-w)/2,(H-h)/2,w,h); img=o.toDataURL('image/jpeg',0.86); } }catch(_){ img=null; }
+        _pfCover(x,c,W,H); img=o.toDataURL('image/jpeg',0.86); } }catch(_){ img=null; }
     return img; };
   // …and how it GREW: eight stages of the same painting (as far as the 1st … 8th ninth of the song) on one sheet, 4 × 2 —
   // Battle's shared video lets the painting grow from them. One stage a tick, so the sheet stays alive; no stages → Battle only unveils it.
@@ -18650,15 +18671,15 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     const step=()=>{ try{ if(i>=N){ done(o.toDataURL('image/jpeg',0.72)); return; }
       const c=_fullPaintCanvas(1, Math.max(1, Math.round(chords.length*(i+1)/(N+1))), true);
       if(!c || !c.width || !c.height){ done(null); return; }
-      const k=Math.max(FW/c.width, FH/c.height), w=c.width*k, h=c.height*k, dx=(i%C)*FW, dy=Math.floor(i/C)*FH;
-      x.save(); x.beginPath(); x.rect(dx,dy,FW,FH); x.clip(); x.drawImage(c, dx+(FW-w)/2, dy+(FH-h)/2, w, h); x.restore(); i++; setTimeout(step, 0);
+      const dx=(i%C)*FW, dy=Math.floor(i/C)*FH;
+      x.save(); x.beginPath(); x.rect(dx,dy,FW,FH); x.clip(); x.translate(dx,dy); _pfCover(x,c,FW,FH); x.restore(); i++; setTimeout(step, 0);
     }catch(_){ done(null); } }; setTimeout(step, 30); }catch(_){ done(null); } });
   // while a take is being made (Compose, the Mic) the whole painting cannot be laid out afresh: the canvas as it stands goes
   const _btlSnap = ()=>{ try{ const c=canvasRef.current; if(!c || !c.width || !c.height || _canvasBlank(c)) return null; const W=720, H=Math.round(720*PHI), o=document.createElement('canvas'); o.width=W; o.height=H; const x=o.getContext('2d'); x.fillStyle='#04040a'; x.fillRect(0,0,W,H);
-    const k=Math.max(W/c.width, H/c.height), w=c.width*k, h=c.height*k; x.drawImage(c,(W-w)/2,(H-h)/2,w,h); return o.toDataURL('image/jpeg',0.86); }catch(_){ return null; } };
+    _pfCover(x,c,W,H); return o.toDataURL('image/jpeg',0.86); }catch(_){ return null; } };
   // the same painting from a stored source (what Battle keeps): its look and its notes, laid out and painted afresh in φ
   const _btlFromSource = (src, S)=>{ try{ const fv=src && src.look && src.look.fv, ch=src && src.chords; if(!fv || !Array.isArray(ch) || !ch.length) return null;
-    const lay=_favLayout(fv, ch); if(!lay) return null;
+    const lay=_favLayout(fv.wd!=null ? fv : {...fv, wd:0}, ch); if(!lay) return null;
     const c=document.createElement('canvas'); return _favPaint(c, fv, {chords:ch}, (S>0 ? S : 1), fv.tone || tone, lay) ? c : null; }catch(_){ return null; } };
   try{ if(typeof window!=='undefined' && posterMaker){ window.__pfBtlKey = ()=>_btlKey(); window.__pfBtlCheck = ()=>{ const a=_fullPaintCanvas(1, 0, true);
     if(!a) return {ok:false, why:'no painting'}; const src=JSON.parse(JSON.stringify({chords, look:{fv:btlFvRef.current}})); const b=_btlFromSource(src, 1); if(!b) return {ok:false, why:'no repaint'};
@@ -18668,7 +18689,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   // (what it is PAINTED from, nothing about where the Studio's controls stand — those move while the same painting stays)
   const _btlKey = ()=>{ try{ let h=0x811c9dc5; const add=(x)=>{ const t=String(x); for(let i=0;i<t.length;i++){ h^=t.charCodeAt(i); h=Math.imul(h,0x01000193)>>>0; } };
     const n=chords.length; add(n); for(let i=0;i<n;i+=Math.max(1, Math.floor(n/64))){ const c=chords[i]; add((c.startMs|0)+':'+((c.n||[]).map(x=>x.m|0).join('.'))); }
-    const fv=_fvNow(); add(JSON.stringify([fv.style, fv.keys, fv.fa, fv.phase, fv.seed, fv.ks, fv.cap, fv.mode, fv.tone, fv.pal, Math.round((fv.se||0)*1000), fv.own, fv.mf, fv.dna, fv.skip, fv.liveE, fv.compose, fv.sig]));
+    const fv=_fvNow(); add(JSON.stringify([fv.style, fv.keys, fv.fa, fv.phase, fv.seed, fv.ks, fv.cap, fv.mode, fv.tone, fv.pal, Math.round((fv.se||0)*1000), fv.own, fv.mf, fv.dna, fv.skip, fv.liveE, fv.compose, fv.sig].concat(fv.wd ? ['w'] : [])));
     return h.toString(36); }catch(_){ return ''; } };
   const _btlHas = (k)=>{ const m=btlMine; return m.sent.some(x=>x.k===k) ? 'in' : (m.wait.some(x=>x.k===k) ? 'wait' : null); };
   // the BATTLE place: Battle's page under the tab — with the tickets that wait for the sign-in, if any
@@ -19672,7 +19693,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   const _stGuideOk = stGuide>0 && studioFs && !studioHome && chords.length>0 && viewMode!=='image' && !stChg && !stShare && !stripOpen && !btlTab && !recording && !studioLive;
   // 1: the whole painting, as it will be when the music has finished (painted once, when the notes are there)
   useEffect(()=>{ if(stGuide!==1 || !_stGuideOk || stGuideImg) return; if(playing){ setStGuide(2); return; }
-    const tm=setTimeout(()=>{ try{ setStGuideImg(_btlImg() || ''); }catch(_){ setStGuideImg(''); } }, 350); return ()=>clearTimeout(tm);
+    const tm=setTimeout(()=>{ try{ setStGuideImg(_btlImg(true) || ''); }catch(_){ setStGuideImg(''); } }, 350); return ()=>clearTimeout(tm);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   },[stGuide, _stGuideOk, playing]);
   const _stGuideGo = ()=>{ setStGuideImg(null); stGuideRef.current={key:'', t:Date.now()}; setStGuide(2); try{ if(!playing) _stTapOne(); }catch(_){} };
@@ -19685,7 +19706,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   useEffect(()=>{ if(!stPosterWant.current) return;
     if(playing || stGuide>0){ stPosterWant.current=false; if(stPoster) setStPoster(null); return; }   // it plays, or the guide has it: the still is over
     if(!_stPosterOk || !stPosterKey || (stPoster && stPoster.key===stPosterKey)) return;
-    let n=0, tm=null; const go=()=>{ let im=null; try{ im=_btlImg(); }catch(_){ im=null; } if(im){ setStPoster({img:im, key:stPosterKey}); return; } if(++n<25) tm=setTimeout(go, 300); };   // the notes may still be settling: try until the painting is there
+    let n=0, tm=null; const go=()=>{ let im=null; try{ im=_btlImg(true); }catch(_){ im=null; } if(im){ setStPoster({img:im, key:stPosterKey}); return; } if(++n<25) tm=setTimeout(go, 300); };   // the notes may still be settling: try until the painting is there
     tm=setTimeout(go, 200); return ()=>clearTimeout(tm);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   },[_stPosterOk, playing, stGuide, stPosterKey]);
@@ -19954,7 +19975,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   const feedImgElRef = useRef({u:null, el:null});   // the picture under a feed picture's scan, for the card
   // the painting on the canvas, small, for a card that is left
   const feedDrawRef = useRef(()=>{});   // the interval draws with today's picture, not the one it started with
-  const _feedSnap = ()=>{ try{ if(viewMode==='image' && feedCvRef.current && feedCvRef.current.width){ return feedCvRef.current.toDataURL('image/jpeg',0.82); } const s=canvasRef.current; if(!s || !s.width || !s.height) return null; const W=Math.min(720, s.width), Hh=Math.round(s.height*W/s.width); const c=document.createElement('canvas'); c.width=W; c.height=Hh; const x=c.getContext('2d'); x.fillStyle='#04040a'; x.fillRect(0,0,W,Hh); x.drawImage(s,0,0,W,Hh); const u=c.toDataURL('image/jpeg',0.8); c.width=0; c.height=0; return u; }catch(_){ return null; } };
+  const _feedSnap = ()=>{ try{ if(viewMode==='image' && feedCvRef.current && feedCvRef.current.width){ return feedCvRef.current.toDataURL('image/jpeg',0.82); } const s=canvasRef.current; if(!s || !s.width || !s.height) return null; const wd=s.width>s.height*1.2, W=wd ? 720 : Math.min(720, s.width), Hh=wd ? Math.round(720*(window.innerHeight||844)/(window.innerWidth||390)) : Math.round(s.height*W/s.width); const c=document.createElement('canvas'); c.width=W; c.height=Hh; const x=c.getContext('2d'); x.fillStyle='#04040a'; x.fillRect(0,0,W,Hh); _pfCover(x,s,W,Hh); const u=c.toDataURL('image/jpeg',0.8); c.width=0; c.height=0; return u; }catch(_){ return null; } };
   // the live canvas, mirrored into the card (cover)
   // For You paints full screen, so the first strokes often land in the part the crop leaves out — and the screen stays bare for long seconds.
   // So the finished painting lies under the live one as a faint underpainting (a pencil sketch under the oil): where the strokes have
@@ -19968,8 +19989,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     // a picture: the picture itself, the scan's light over it (screen) — as on the stage
     if(viewMode==='image' && originalImgUrl){ const F=feedImgElRef.current; if(F.u!==imgShowUrl){ const im=new Image(); im.src=imgShowUrl; F.u=imgShowUrl; F.el=im; } const im=F.el; if(im && im.complete && im.naturalWidth){ if(!F.cv || F.cw!==W || F.ch!==Hh || F.cu!==F.u){ const o=document.createElement('canvas'); o.width=W; o.height=Hh; const ri=Math.max(W/im.naturalWidth, Hh/im.naturalHeight), iw=im.naturalWidth*ri, ih=im.naturalHeight*ri; o.getContext('2d').drawImage(im,(W-iw)/2,(Hh-ih)/2,iw,ih); F.cv=o; F.cw=W; F.ch=Hh; F.cu=F.u; } x.drawImage(F.cv,0,0);
         if(playing || anim || holdPaused){ const r=Math.max(W/s.width, Hh/s.height), dw=s.width*r, dh=s.height*r; x.globalCompositeOperation='screen'; x.globalAlpha=.7; x.drawImage(s,(W-dw)/2,(Hh-dh)/2,dw,dh); x.globalCompositeOperation='source-over'; x.globalAlpha=1; } return; } }
-    const r=Math.max(W/s.width, Hh/s.height), dw=s.width*r, dh=s.height*r; x.drawImage(s,(W-dw)/2,(Hh-dh)/2,dw,dh);
-    if((playing || anim || holdPaused) && (disp|0)<chords.length){ const G=feedGhostRef.current, now=performance.now(); if((disp|0)<=1 || !G.t0) G.t0=now; const op=feedCards[feedAt] && (feedCards[feedAt].op || feedCards[feedAt].full), a=(op ? .5 : _FEED_GHOST_A)*Math.max(0, 1-(now-G.t0)/(op ? 60000 : _FEED_GHOST_MS));   /* after the opening the painting stays under the strokes: the tones light it up again */ if(a>0.004){ const g=_feedGhost(); if(g && g.width && g.height){ const rg=Math.max(W/g.width, Hh/g.height), gw=g.width*rg, gh=g.height*rg; x.globalAlpha=a; x.drawImage(g,(W-gw)/2,(Hh-gh)/2,gw,gh); x.globalAlpha=1; } } } }catch(_){} };   // the underpainting over the live strokes: the same picture, so painted places stay as they are
+    _pfCover(x,s,W,Hh);
+    if((playing || anim || holdPaused) && (disp|0)<chords.length){ const G=feedGhostRef.current, now=performance.now(); if((disp|0)<=1 || !G.t0) G.t0=now; const op=feedCards[feedAt] && (feedCards[feedAt].op || feedCards[feedAt].full), a=(op ? .5 : _FEED_GHOST_A)*Math.max(0, 1-(now-G.t0)/(op ? 60000 : _FEED_GHOST_MS));   /* after the opening the painting stays under the strokes: the tones light it up again */ if(a>0.004){ const g=_feedGhost(); if(g && g.width && g.height){ x.globalAlpha=a; if(g.width>g.height*1.2 && W/Hh<1.35){ const gh=W*g.height/g.width; x.drawImage(g,0,Math.round((Hh-gh)*0.47),W,gh); } else { const rg=Math.max(W/g.width, Hh/g.height), gw=g.width*rg, gh=g.height*rg; x.drawImage(g,(W-gw)/2,(Hh-gh)/2,gw,gh); } x.globalAlpha=1; } } } }catch(_){} };   // the underpainting over the live strokes: the same picture, so painted places stay as they are
   // the look on screen, to keep with a card
   feedDrawRef.current = _feedDraw;
   const _feedSelNow = ()=> viewMode==='image' ? ({ img:true, comp:imgComposer, cstage:composerStage.slice(), isig:!!imgSigActive }) : ({ style, phase:phaseIndex|0, mode, ...(xmPalRef.current ? {xm:true} : {}), notes:notesMode, stage:painterStage.slice(), sig:!!sigActive, look:_stLookNow() });   // look: the whole look (a drawn painter, its variant, a fusion's members and variants) — back and forth it comes back the same
@@ -20684,10 +20705,10 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   const _lhMake = (j, box)=>{ if(!box) return null; const bw=box.clientWidth, bh=box.clientHeight; if(!(bw>40 && bh>40)) return null;
     const S=Math.min(1.5, window.devicePixelRatio||1), W=Math.round(bw*S), H=Math.round(bh*S), H0=lhHistRef.current, it=_lhStep(j), rec=H0[j] || (H0[j]={});
     if(rec.c && rec.c.width===W && rec.c.height===H) return rec.c; if(rec.bad) return null;
-    const fit=(src, sw, sh)=>{ const o=document.createElement('canvas'); o.width=W; o.height=H; const g=o.getContext('2d'); g.fillStyle='#0a0814'; g.fillRect(0,0,W,H); const k=Math.max(W/sw, H/sh); g.drawImage(src, (W-sw*k)/2, (H-sh*k)/2, sw*k, sh*k); return o; };
+    const fit=(src, sw, sh)=>{ const o=document.createElement('canvas'); o.width=W; o.height=H; const g=o.getContext('2d'); g.fillStyle='#0a0814'; g.fillRect(0,0,W,H); _pfCover(g, src, W, H, sw, sh); return o; };
     if(it.sig){ const M=lhImgsRef.current; let im=M[it.u]; if(!im){ im=new Image(); im.onerror=()=>{ im.bad=true; }; im.src=it.u; M[it.u]=im; }   // a carol's ✦ Signature: its picture
       if(im.complete && im.naturalWidth>0){ rec.c=fit(im, im.naturalWidth, im.naturalHeight); rec.f=null; return rec.c; } if(im.bad) rec.bad=1; return null; }   // it cannot be had: the ✦ is left out (the carol goes on with its Mosaic)
-    if(it.first){ const im=lhFirstImgRef.current; if(im && im.complete && im.naturalWidth>0){ rec.c=fit(im, im.naturalWidth, im.naturalHeight); rec.f=null; return rec.c; } if(!im || !im.bad) return null; }   // Klimt's Fifth: its picture — painted here only if the picture cannot be had
+    if(it.first && !pfWide()){ const im=lhFirstImgRef.current; if(im && im.complete && im.naturalWidth>0){ rec.c=fit(im, im.naturalWidth, im.naturalHeight); rec.f=null; return rec.c; } if(!im || !im.bad) return null; }   // Klimt's Fifth: its picture — painted here only if the picture cannot be had
     let cs=null; try{ cs=_liveChords(it.piece); }catch(_){ cs=null; }
     if(cs && typeof cs.then==='function'){ if(!rec.w){ rec.w=1; cs.then((x)=>{ rec.w=0; if(!x || !x.length) rec.bad=1; }).catch(()=>{ rec.w=0; rec.bad=1; }); } return null; }
     if(!cs || !cs.length){ rec.bad=1; return null; }
@@ -22178,7 +22199,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         const _replay = ()=>{
           lookOwnLoadRef.current = Date.now();   // the home card opens as it was kept, never in another look
           // the card's own look (a home saved before the look was kept, or a ✦ Signature card: the piece opens on its Signature as before)
-          if(_rp.s==='midi'){ const L=_lookMigrate(H.lk); if(L && !L.sig){ loadSampleMidi(_rp.i, {noSig:true});
+          if(_rp.s==='midi'){ const L=_lookMigrate(H.lk); if(L) PF_FMT.pend=!!L.wd; if(L && !L.sig){ loadSampleMidi(_rp.i, {noSig:true});
               setRandomMode(false); randomModeRef.current=false; setStyle(L.st||null); setPainterStage(Array.isArray(L.sg) ? L.sg.slice() : []); setPhaseIndex(L.ph|0); _mzPut(L.st, L.ph); setNotesMode(!!L.nt); if(L.md) setMode(L.md); if(L.tn) setTone(L.tn);
             } else loadSampleMidi(_rp.i);
             setForceSetup(false); return; }
@@ -24946,7 +24967,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
           </div>
         );
       })()}
-      <div ref={canvasWrapRef} className="pf-stage-part" style={{'--pf-ar':(()=>{ const m=(moodFromImg && typeof mfiImgAspect==='string') ? mfiImgAspect.split('/').map(Number) : null; return (m && m[0]>0 && m[1]>0) ? m[0]/m[1] : (CH>0 ? CW/CH : 1); })(),...(favView?{display:'none'}:{}),...((studioFs && working && !_stHasArt)?{opacity:0}:{}),position:'relative',touchAction:immersive?'none':undefined,maxWidth:'100%',boxSizing:'border-box',border:(basicMode||_stEmpty)?'none':(varyFlash?'1px solid rgba(201,168,76,.8)':'1px solid rgba(201,168,76,.12)'),boxShadow:(basicMode||_stEmpty)?'none':(varyFlash?'0 0 40px rgba(201,168,76,.25), 0 0 40px rgba(0,0,0,.6)':'0 0 40px rgba(0,0,0,.6)'),marginBottom:basicMode?4:8,transition:'border-color .15s ease, box-shadow .15s ease',transform:micVolActive?`scale(${1+micVolLevel*0.04})`:'none',transformOrigin:'center center',WebkitTouchCallout:'none',WebkitUserSelect:'none',userSelect:'none',...((basicMode&&isDesktop&&(composeMode||micActive))?{width:'auto',minWidth:0,maxWidth:'100%',maxHeight:'calc(100dvh - 210px)',marginLeft:'auto',marginRight:'auto'}:(composeMode||micActive)?(atLiveMax ? {width:'fit-content',minWidth:0,maxWidth:'100%',maxHeight:atLiveMax+'px',marginLeft:'auto',marginRight:'auto'} : {width:'100%',minWidth:0,maxWidth:`min(100%, ${CW}px)`,maxHeight:'calc(100dvh - 210px)',marginLeft:'auto',marginRight:'auto'}):(viewMode==='image'&&originalImgUrl)?{width:'100%',minWidth:0,maxWidth:`min(100%, 560px)`,marginLeft:'auto',marginRight:'auto'}:(basicMode&&!isDesktop)?{width:'auto',minWidth:0,maxWidth:`min(100%, ${CW}px)`,maxHeight:'calc(100dvh - 250px)',marginLeft:'auto',marginRight:'auto'}:{width:'100%',minWidth:0,maxWidth:`min(100%, ${CW}px)`}),...(immersive?{position:'fixed',top:(studioLive && !stFill)?`calc(env(safe-area-inset-top, 0px) + ${_lvTop}px + (100dvh - env(safe-area-inset-top, 0px) - ${_micGap}px - ${stDockH}px) / 2)`:(studioFs && stFill)?'50%':studioFs?'calc(env(safe-area-inset-top, 0px) + 60px + (100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 152px) / 2)':'50%',left:'50%',transform:'translate(-50%,-50%)',width:(studioLive && !stFill)?`min(calc(100vw - ${stLiveLv===1 ? 16 : 32}px), calc((100dvh - env(safe-area-inset-top, 0px) - ${_micGap}px - ${stDockH}px) * ${CW} / ${CH}))`:(studioFs && stFill)?`max(100vw, calc(100dvh * ${CW} / ${CH}))`:studioFs?`min(100vw, calc((100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 152px) * ${CW} / ${CH}))`:`min(98vw, calc(98dvh * ${CW} / ${CH}))`,maxWidth:'none',maxHeight:'none',height:'auto',margin:0,zIndex:9999,border:(_stEmpty || (studioFs && stFill))?'none':'1px solid rgba(201,168,76,.25)',...(studioFs && !studioLive ? {transition:'width .35s cubic-bezier(.2,.8,.2,1), top .35s cubic-bezier(.2,.8,.2,1)'} : {}),...(studioFs && (!stFill || stripOpen) ? {borderRadius:18, clipPath:'inset(0 round 18px)'} : {})}:{}),...((studioLive && !chords.length)?{visibility:'hidden'}:{})}}
+      <div ref={canvasWrapRef} className="pf-stage-part" style={{'--pf-ar':(()=>{ const m=(moodFromImg && typeof mfiImgAspect==='string') ? mfiImgAspect.split('/').map(Number) : null; return (m && m[0]>0 && m[1]>0) ? m[0]/m[1] : (CH>0 ? CW/CH : 1); })(),...(favView?{display:'none'}:{}),...((studioFs && working && !_stHasArt)?{opacity:0}:{}),position:'relative',touchAction:immersive?'none':undefined,maxWidth:'100%',boxSizing:'border-box',border:(basicMode||_stEmpty)?'none':(varyFlash?'1px solid rgba(201,168,76,.8)':'1px solid rgba(201,168,76,.12)'),boxShadow:(basicMode||_stEmpty)?'none':(varyFlash?'0 0 40px rgba(201,168,76,.25), 0 0 40px rgba(0,0,0,.6)':'0 0 40px rgba(0,0,0,.6)'),marginBottom:basicMode?4:8,transition:'border-color .15s ease, box-shadow .15s ease',transform:micVolActive?`scale(${1+micVolLevel*0.04})`:'none',transformOrigin:'center center',WebkitTouchCallout:'none',WebkitUserSelect:'none',userSelect:'none',...((basicMode&&isDesktop&&(composeMode||micActive))?{width:'auto',minWidth:0,maxWidth:'100%',maxHeight:'calc(100dvh - 210px)',marginLeft:'auto',marginRight:'auto'}:(composeMode||micActive)?(atLiveMax ? {width:'fit-content',minWidth:0,maxWidth:'100%',maxHeight:atLiveMax+'px',marginLeft:'auto',marginRight:'auto'} : {width:'100%',minWidth:0,maxWidth:`min(100%, ${CW}px)`,maxHeight:'calc(100dvh - 210px)',marginLeft:'auto',marginRight:'auto'}):(viewMode==='image'&&originalImgUrl)?{width:'100%',minWidth:0,maxWidth:`min(100%, 560px)`,marginLeft:'auto',marginRight:'auto'}:(basicMode&&!isDesktop)?{width:'auto',minWidth:0,maxWidth:`min(100%, ${CW}px)`,maxHeight:'calc(100dvh - 250px)',marginLeft:'auto',marginRight:'auto'}:{width:'100%',minWidth:0,maxWidth:`min(100%, ${CW}px)`}),...(immersive?{position:'fixed',top:(studioLive && !stFill)?`calc(env(safe-area-inset-top, 0px) + ${_lvTop}px + (100dvh - env(safe-area-inset-top, 0px) - ${_micGap}px - ${stDockH}px) / 2)`:(studioFs && stFill)?'50%':studioFs?'calc(env(safe-area-inset-top, 0px) + 60px + (100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 152px) / 2)':'50%',left:'50%',transform:'translate(-50%,-50%)',width:(studioLive && !stFill)?`min(calc(100vw - ${stLiveLv===1 ? 16 : 32}px), calc((100dvh - env(safe-area-inset-top, 0px) - ${_micGap}px - ${stDockH}px) * ${CW} / ${CH}))`:(studioFs && stFill)?((CW>CH*1.2 && typeof window!=='undefined' && window.innerWidth<window.innerHeight*1.35) ? '100vw' : `max(100vw, calc(100dvh * ${CW} / ${CH}))`):studioFs?`min(100vw, calc((100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 152px) * ${CW} / ${CH}))`:`min(98vw, calc(98dvh * ${CW} / ${CH}))`,maxWidth:'none',maxHeight:'none',height:'auto',margin:0,zIndex:9999,border:(_stEmpty || (studioFs && stFill))?'none':'1px solid rgba(201,168,76,.25)',...(studioFs && !studioLive ? {transition:'width .35s cubic-bezier(.2,.8,.2,1), top .35s cubic-bezier(.2,.8,.2,1)'} : {}),...(studioFs && (!stFill || stripOpen) ? {borderRadius:18, clipPath:'inset(0 round 18px)'} : {})}:{}),...((studioLive && !chords.length)?{visibility:'hidden'}:{})}}
         onContextMenu={e=>e.preventDefault()}
         onPointerMove={(e)=>{ if(e.pointerType==='mouse' && _holdTimerRef.current && _holdPosRef.current && Math.abs(e.clientX-_holdPosRef.current.x)+Math.abs(e.clientY-_holdPosRef.current.y)>14) _holdCancel(); if(studioFs && e.pointerType==='mouse' && e.buttons===1 && _btlDragMove(e.clientX, e.clientY)) return; if(_swipeStartRef.current) return; if(_holdingRef.current) return; if(playing||immersive) wakeControls(); }}
         onPointerDown={(e)=>{ if(immersive && e.pointerType==='mouse' && e.button===0){ _holdStart(e.clientX, e.clientY); if(studioFs) _btlDragDown(e.clientX, e.clientY, true); } }}
@@ -26900,7 +26921,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                 const _sub = {display:'block',marginTop:2,fontSize:_px(12.5),color:'rgba(228,216,191,.55)'};
                 const _inSt = (n,m)=> (({EN:'{n} of {m} in the Studio',SK:'{n} z {m} v Štúdiu',DE:'{n} von {m} im Studio',FR:'{n} sur {m} dans le Studio',ES:'{n} de {m} en el Estudio',PT:'{n} de {m} no Estúdio',zh:'工作室中 {n} / {m}',zhTW:'工作室中 {n} / {m}',ja:'スタジオに {n} / {m}'})[lang]||'{n} of {m} in the Studio').replace('{n}',n).replace('{m}',m);
                 const _chev = (<span aria-hidden="true" style={{flex:'0 0 auto',color:'rgba(228,216,191,.35)',fontSize:22,lineHeight:1,marginLeft:2}}>›</span>);
-                const _gate = (lv)=> (studioOn && !_stepAt(lv) ? {style:{opacity:.4}, onClickCapture:(e)=>{ e.preventDefault(); e.stopPropagation(); _stepSet(lv); }} : {});
+                const _gate = (lv)=> (studioOn && !_stepAt(lv) ? {style:{..._rowS, opacity:.4}, onClickCapture:(e)=>{ e.preventDefault(); e.stopPropagation(); _stepSet(lv); }} : {});
                 const _cmpL = ['glass','satie','chopin','vine','gershwin','yiruma','bach','beethoven','debussy','rachmaninov','einaudi','hisaishi','mozart','schubert','tchaikovsky'];
                 const _tnOpt = [['pure',({EN:'Pure',SK:'Čisté',DE:'Pur',FR:'Pur',ES:'Puro',PT:'Puro',zh:'纯净',zhTW:'純淨',ja:'ピュア'})[lang]||'Pure','none'],['real',({EN:'Vivid',SK:'Živé',DE:'Lebendig',FR:'Vif',ES:'Vivo',PT:'Vivo',zh:'鲜活',zhTW:'鮮活',ja:'ビビッド'})[lang]||'Vivid','saturate(.7) brightness(1.05)'],['pastel',({EN:'Pastel',SK:'Pastel',DE:'Pastell',FR:'Pastel',ES:'Pastel',PT:'Pastel',zh:'柔和',zhTW:'柔和',ja:'パステル'})[lang]||'Pastel','saturate(.38) brightness(1.3)']];
                 const _tnOn = (k)=> (_isToneKey(tone) && String(tone)===k) || (k==='pure' && !['pure','real','pastel'].includes(String(tone)) && false);
@@ -26940,6 +26961,20 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                       {_tnOpt.map(([k,lb,fl])=>{ const on=_tnOn(k); return (
                         <button key={k} type="button" role="radio" aria-checked={on} onClick={()=>setTone(k)} style={_optB}>
                           <span style={{..._circ(on),overflow:'hidden',display:'grid',gridTemplateColumns:'repeat(4,1fr)',gridTemplateRows:'repeat(4,1fr)'}}>{_tnCells.map((c,i)=>(<i key={i} style={{background:c,filter:(k==='pastel' || (k==='real' && _tnSoft[i])) ? 'saturate(.42) brightness(1.32)' : 'none'}}/>))}</span>
+                          <span style={_optL(on)}>{lb}</span>
+                        </button>); })}
+                    </div>
+                  </div>
+                  {/* Format: upright or wide, for every new painting (27 Dec 2026, his Y); a ♥ and a link keep their own */}
+                  <div className="pf-setup-format" style={{padding:'14px 2px 16px',borderBottom:'1px solid rgba(255,255,255,.06)'}}>
+                    <div style={{display:'flex',alignItems:'center',gap:12}}>
+                      {_icoS((<><rect x="4" y="3" width="9" height="14" rx="1.6"/><path d="M13 11h6.4A1.6 1.6 0 0 1 21 12.6v6.8a1.6 1.6 0 0 1-1.6 1.6H8.6A1.6 1.6 0 0 1 7 19.4V17"/></>), 0, 'linear-gradient(135deg,#f0d78a,#c9a84c)')}
+                      <span style={{flex:1,minWidth:0}}><span style={_ttl}>{({EN:'Format',SK:'Formát',DE:'Format',FR:'Format',ES:'Formato',PT:'Formato',zh:'画幅',zhTW:'畫幅',ja:'向き'})[lang]||'Format'}</span><span style={_sub}>{({EN:'the shape of every new painting',SK:'tvar všetkých nových obrazov',DE:'die Form aller neuen Bilder',FR:'la forme de toutes les nouvelles peintures',ES:'la forma de todas las pinturas nuevas',PT:'a forma de todas as novas pinturas',zh:'所有新画作的形状',zhTW:'所有新畫作的形狀',ja:'これから描くすべての絵の形'})[lang]||'the shape of every new painting'}</span></span>
+                    </div>
+                    <div role="radiogroup" style={{display:'flex',gap:30,padding:'14px 0 0 46px',alignItems:'flex-end'}}>
+                      {[[false,({EN:'Portrait',SK:'Na výšku',DE:'Hochformat',FR:'Portrait',ES:'Vertical',PT:'Vertical',zh:'竖幅',zhTW:'直幅',ja:'縦長'})[lang]||'Portrait',36,58,'tall'],[true,({EN:'Landscape',SK:'Na šírku',DE:'Querformat',FR:'Paysage',ES:'Horizontal',PT:'Horizontal',zh:'横幅',zhTW:'橫幅',ja:'横長'})[lang]||'Landscape',72,45,'wide']].map(([w,lb,bw,bh,im])=>{ const on=PF_FMT.set===w; return (
+                        <button key={im} type="button" role="radio" aria-checked={on} onClick={()=>{ _pfFmtSet(w); setFmtTick(x=>x+1); }} style={{..._optB,justifyContent:'flex-end',gap:8}}>
+                          <span style={{width:bw,height:bh,borderRadius:7,background:'url(/studio/format-'+im+'.webp) center/cover',...(on ? {boxShadow:'0 0 0 2px #07060c, 0 0 0 4px #d8b35a'} : {opacity:.6})}}/>
                           <span style={_optL(on)}>{lb}</span>
                         </button>); })}
                     </div>
