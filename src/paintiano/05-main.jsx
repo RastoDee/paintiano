@@ -847,9 +847,9 @@ const _fmtDateTime = (lang, d)=>{ try{ return new Intl.DateTimeFormat(FAV_LOCALE
 // suppression, automatic gain) whenever a page asks for the microphone plainly: music then pumps, warbles and
 // loses its highs. We ask for the raw microphone step by step (the full request, then fewer constraints) and only
 // as the very last resort plainly — and even then we try to switch the processing off on the live track.
-async function _micStreamRaw(){
+async function _micStreamRaw(deviceId){
   const md = navigator.mediaDevices;
-  const raw = { echoCancellation:false, noiseSuppression:false, autoGainControl:false };
+  const raw = { echoCancellation:false, noiseSuppression:false, autoGainControl:false, ...(deviceId ? {deviceId:{exact:deviceId}} : {}) };
   const tries = [
     { ...raw, voiceIsolation:false, sampleRate:{ideal:48000}, channelCount:{ideal:2} },
     { ...raw, sampleRate:{ideal:48000} },
@@ -864,6 +864,35 @@ async function _micStreamRaw(){
   const st = await md.getUserMedia({ audio:true, video:false });
   try{ const tr=st.getAudioTracks()[0]; if(tr && tr.applyConstraints) await tr.applyConstraints(raw); }catch(_){}
   return st;
+}
+// AN ADAPTER OR A MICROPHONE ON THE PHONE'S SOCKET (a guitar's USB interface, a USB-C microphone — any make). The iPhone app reads it
+// itself (PfAudioIn in ios/App/App/AppDelegate.swift): the web view often stays on the built-in microphone (WebKit bug 211192). null = no
+// such input, or no sound data came from it → the built-in microphone as ever. Input = {stream, read(buf), sr(), line, lost(), stop()}.
+const _pfAudioIn = ()=>{ try{ const C=window.Capacitor, P=C && C.Plugins && C.Plugins.PfAudioIn; return (P && P.start) ? P : null; }catch(_){ return null; } };
+async function _micLineIn(){
+  const P=_pfAudioIn(); if(!P) return null;
+  const N=4096, ring=new Float32Array(N); let last=0, over=false;
+  const feed=(b64)=>{ try{
+    const bin=atob(b64), n=Math.min(N, bin.length>>1), off=(bin.length>>1)-n; ring.copyWithin(0, n);
+    for(let i=0;i<n;i++){ const j=(off+i)*2, v=bin.charCodeAt(j)|(bin.charCodeAt(j+1)<<8); ring[N-n+i]=(v>32767 ? v-65536 : v)/32768; }
+    last=performance.now(); }catch(_){} };
+  const stop=()=>{ if(over) return; over=true; if(window.__pfIn===feed) window.__pfIn=null; try{ const q=P.stop(); if(q && q.catch) q.catch(()=>{}); }catch(_){} };
+  try{
+    if(P.available && !((await P.available())||{}).ok) return null;
+    try{ if(navigator.audioSession) navigator.audioSession.type='ambient'; }catch(_){}   // the page's own (silent) sound must not take the input away
+    window.__pfIn=feed;
+    const res=await P.start(); if(!res || !res.ok){ stop(); return null; }
+    for(let i=0;i<24 && !last;i++) await new Promise(f=>setTimeout(f,50));
+    if(!last){ stop(); return null; }
+    const sr=+res.rate>1000 ? +res.rate : 48000;
+    return { stream:{getTracks:()=>[{stop}]}, read:(b)=>b.set(ring.subarray(N-b.length)), sr:()=>sr, line:true, lost:()=>over || performance.now()-last>1500, stop };
+  }catch(_){ stop(); return null; }
+}
+// Android gives the page its USB inputs by name; the page only has to ask for that one (once the microphone is allowed the names are known).
+const _isAndroid = ()=>{ try{ return /Android/i.test(navigator.userAgent); }catch(_){ return false; } };
+async function _micUsbId(){
+  if(!_isAndroid()) return null;
+  try{ const d=(await navigator.mediaDevices.enumerateDevices()).find(x=>x.kind==='audioinput' && /usb/i.test(x.label||'')); return d ? d.deviceId : null; }catch(_){ return null; }
 }
 // the take's file: a generous bitrate (the browser's own default is often thin)
 // after STOP the phone goes back to media playback — left in record mode, iOS plays the take through its call path
@@ -5124,6 +5153,7 @@ function PaintianoApp() {
   const micVolRef        = useRef(null);
   const micAcRef         = useRef(null); // AudioContext for mic-paint, closed on stop
   const listenStreamRef  = useRef(null);
+  const listenRouteRef   = useRef(null);   // lets go of the "an input was plugged in or out" listeners while the Mic listens
   const listenRafRef     = useRef(null);
   const listenAcRef      = useRef(null); // AudioContext for mic-listen, closed on stop
   // Raw audio capture during Mic/Music: MediaRecorder + collected chunks +
@@ -16197,6 +16227,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   const stopMicListening=useCallback(()=>{
     if(draftOwnerRef.current==='sing'||draftOwnerRef.current==='listen') stashDraft(draftOwnerRef.current);
     if(listenRafRef.current){cancelAnimationFrame(listenRafRef.current);listenRafRef.current=null;}
+    if(listenRouteRef.current) listenRouteRef.current();
     if(listenStreamRef.current){listenStreamRef.current.getTracks().forEach(t=>t.stop());listenStreamRef.current=null;}
     _micSessionPlayback();   // the take plays back as media, not through the call path
     if(listenAcRef.current){listenAcRef.current=null;} // shared Tone context — release ref only, never close
@@ -16219,7 +16250,6 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     if(fuRollRef.current) _setFuRoll(null);
     if(micListeningRef.current){stopMicListening();return;}
     if(!navigator.mediaDevices?.getUserMedia){setErr(t('micUnavailable'));setErrInfo(false);return;}
-    try{ if(navigator.audioSession){ navigator.audioSession.type='play-and-record'; } }catch(_){} // allow mic input (playback type blocks it)
     const prevOwner = draftOwnerRef.current;
     // Continuation: re-entering listen, OR switching from sing (sibling preset
     // within the unified MIC mode). In both cases we preserve the canvas.
@@ -16233,23 +16263,47 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       // etc.) with OverconstrainedError/NotReadableError even though the mic is
       // available and permitted. Try the detailed request first, then fall back to
       // a plain {audio:true} request which iOS always accepts.
-      let stream=await _micStreamRaw();   // the raw microphone, not iOS's call processing (see _micStreamRaw)
-      listenStreamRef.current=stream;
-      const ac=await getSharedAC();
-      listenAcRef.current=ac;
-      const src=ac.createMediaStreamSource(stream);
-      const analyser=ac.createAnalyser();
-      analyser.fftSize=4096; // higher resolution for better pitch detection on complex music
-      // Analyser stays on the raw source — no compressor / HP — so the FFT
-      // sees a true magnitude spectrum without DSP-induced peaks.
-      src.connect(analyser);
-      const buf=new Float32Array(analyser.fftSize);
-      const sr=ac.sampleRate;
+      // The input: a USB interface or microphone when one is connected, else the phone's own microphone. Plugged in or pulled out
+      // while it listens, the sound moves over by itself and the painting goes on (see swapIn).
+      let lineOk=true;   // false once the connected one failed again and again: this session then stays on the built-in one
+      const openIn=async()=>{
+        if(lineOk){ const l=await _micLineIn(); if(l) return l; }
+        try{ if(navigator.audioSession){ navigator.audioSession.type='play-and-record'; } }catch(_){} // allow mic input (playback type blocks it)
+        let stream=await _micStreamRaw(), line=false;   // the raw microphone, not iOS's call processing (see _micStreamRaw)
+        const usb=lineOk ? await _micUsbId() : null;
+        if(usb){ const tr=stream.getAudioTracks()[0]; let cur=''; try{ cur=tr.getSettings().deviceId||''; }catch(_){}
+          if(cur===usb) line=true;
+          else{ stream.getTracks().forEach(x=>x.stop()); try{ stream=await _micStreamRaw(usb); line=true; }catch(_){ stream=await _micStreamRaw(); } } }
+        try{
+          const ac=await getSharedAC();
+          listenAcRef.current=ac;
+          const src=ac.createMediaStreamSource(stream);
+          const analyser=ac.createAnalyser();
+          analyser.fftSize=4096; // higher resolution for better pitch detection on complex music
+          // Analyser stays on the raw source — no compressor / HP — so the FFT
+          // sees a true magnitude spectrum without DSP-induced peaks.
+          src.connect(analyser);
+          const tr=stream.getAudioTracks()[0], sr0=ac.sampleRate;
+          return { stream, read:(b)=>analyser.getFloatTimeDomainData(b), sr:()=>(ac.sampleRate && ac.sampleRate>1000) ? ac.sampleRate : (sr0 && sr0>1000 ? sr0 : 44100), line,
+            lost:()=>!!tr && tr.readyState==='ended', stop:()=>{ try{ src.disconnect(); }catch(_){} stream.getTracks().forEach(x=>x.stop()); } };
+        }catch(e){ stream.getTracks().forEach(x=>x.stop()); throw e; }
+      };
+      let input=await openIn();
+      listenStreamRef.current=input.stream;
+      const buf=new Float32Array(4096);
       // The Mic only listens and paints: no sound is recorded (his word, 26 Dec 2026). An older take's own recording lets go here.
       if(listenBlobRef.current?.url){ try{ URL.revokeObjectURL(listenBlobRef.current.url); }catch(_){} }
       listenBlobRef.current=null; listenPCMRef.current=null; listenSegsRef.current=[];
       setMicListening(true);setMicArmed(false);setMicContext(true);
-      startMicVol();
+      // the level's rings: the phone's microphone as before; a connected input shows its own level against its loudest moment
+      let lineLv=0, lineEnv=0.01, volP=Promise.resolve();
+      const meter=()=>{
+        if(!input.line){ volP=startMicVol(); return; }
+        setMicVolActive(true);
+        const lvTick=()=>{ if(!micVolRef.current) return; setMicVolLevel(Math.min(1, lineLv)); micVolRef.current.raf=requestAnimationFrame(lvTick); };
+        micVolRef.current={raf:requestAnimationFrame(lvTick), stream:{getTracks:()=>[]}, ac:null};
+      };
+      meter();
       stopAll();
       // Continuation (sibling preset or re-entering): preserve canvas.
       // Fresh entry: restore listen stash or start blank.
@@ -16338,14 +16392,62 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         const notes=steady.map(p=>({m:p.midi, v:Math.max(45,Math.min(115,Math.round(40+p.mag*75)))})).sort((a,b)=>a.m-b.m);
         return { sig:pcSig(notes), notes };
       };
+      // ANOTHER INPUT — the connected one was pulled out or fell silent for good, or one was just plugged in: what sounded is painted,
+      // the old one is let go, the right one opened, and the same painting goes on.
+      let swapping=false; const fails=[];
+      const swapIn=async()=>{
+        if(swapping) return; swapping=true;
+        const hold={getTracks:()=>[]}, now=performance.now(), old=input;
+        if(pendingNotes && now-prevChordStart>=MIN_HOLD_MS) emitChord(pendingNotes, now-prevChordStart);
+        pendingNotes=null;pendingSig='';candSig='';candNotes=null;candCount=0;pendStreak=0;prevMag=null;fluxAvg=0;seen.clear();
+        if(old.lost()){ fails.push(now); while(fails.length && now-fails[0]>20000) fails.shift(); if(fails.length>=3) lineOk=false; if(fails.length>=6){ swapping=false; stopMicListening(); return; } }
+        listenStreamRef.current=hold;
+        try{ await volP; }catch(_){}
+        const here=()=>listenStreamRef.current===hold;
+        try{ old.stop(); }catch(_){}
+        if(!here()){ swapping=false; return; }
+        stopMicVol();
+        try{
+          const next=await openIn();
+          if(!here()){ next.stop(); if(!listenStreamRef.current) _micSessionPlayback(); return; }
+          input=next; listenStreamRef.current=next.stream; noiseFloor=0.002; lineFloor=0; lineHum=null; lineEnv=0.01; lineLv=0; meter();
+        }catch(e){ if(here()){ stopMicListening(); setErr(micErrMsg(e)); setErrInfo(false); } }
+        finally{ swapping=false; }
+      };
+      let routeT=null;
+      const onRoute=()=>{ clearTimeout(routeT); routeT=setTimeout(async()=>{   // a moment for the phone to get to know it
+        if(!listenStreamRef.current || listenStreamRef.current!==input.stream || swapping) return;
+        let has=false; const P=_pfAudioIn();
+        try{ has = P ? !!((await P.available())||{}).ok : !!(await _micUsbId()); }catch(_){ return; }
+        if(!listenStreamRef.current || listenStreamRef.current!==input.stream) return;
+        if(has!==input.line && (has ? lineOk : true)) swapIn();
+      }, 600); };
+      if(listenRouteRef.current) listenRouteRef.current();
+      window.addEventListener('pfaudioroute', onRoute); try{ navigator.mediaDevices.addEventListener('devicechange', onRoute); }catch(_){}
+      listenRouteRef.current=()=>{ clearTimeout(routeT); window.removeEventListener('pfaudioroute', onRoute); try{ navigator.mediaDevices.removeEventListener('devicechange', onRoute); }catch(_){} listenRouteRef.current=null; };
+      let lineFloor=0, lineAt=0, lineHum=null, humAt=0;   // lineHum: the cable's own hum (50/60 Hz and its overtones) while nobody plays, taken off what is heard
       const tick=()=>{
         if(!listenStreamRef.current){stopMicListening();return;}
-        analyser.getFloatTimeDomainData(buf);
+        if(swapping){ listenRafRef.current=requestAnimationFrame(tick); return; }
+        if(input.lost()){ swapIn(); listenRafRef.current=requestAnimationFrame(tick); return; }
+        input.read(buf);
         let rms=0;for(let i=0;i<buf.length;i++)rms+=buf[i]*buf[i];rms=Math.sqrt(rms/buf.length);
         const now=performance.now();
-        if(rms < noiseFloor*1.5) noiseFloor = noiseFloor*0.95 + rms*0.05;
-        const gate = Math.max(RMS_FLOOR_MIN, noiseFloor*NOISE_GATE_MULT);
+        let gate;
+        if(input.line){
+          // A cable is quieter or louder than the air, each guitar and adapter in its own way: no fixed threshold. Its own hum and hiss is
+          // learned — the quietest it has been, creeping up (twice in 3 s), so a steady hum falls silent and a ringing string does not.
+          const dt=Math.min(100, now-(lineAt||now)); lineAt=now;
+          lineFloor = !lineFloor ? Math.max(0.0001, Math.min(rms, 0.004)) : (rms<lineFloor ? Math.max(0.0001, lineFloor*0.7+rms*0.3) : lineFloor*Math.pow(2, dt/3000));
+          gate = Math.max(0.0005, lineFloor*NOISE_GATE_MULT);
+          lineEnv = Math.max(rms, lineEnv*Math.pow(0.5, dt/8000), 0.004); lineLv = lineLv*0.75 + 0.25*(rms<gate ? 0 : 0.85*rms/lineEnv);
+        } else {
+          if(rms < noiseFloor*1.5) noiseFloor = noiseFloor*0.95 + rms*0.05;
+          gate = Math.max(RMS_FLOOR_MIN, noiseFloor*NOISE_GATE_MULT);
+        }
         if(rms<gate){
+          if(input.line && now-humAt>COMMIT_INTERVAL){ humAt=now; const m=fftMag(buf);
+            if(!lineHum) lineHum=Float32Array.from(m); else for(let i=0;i<m.length;i++) lineHum[i]+=(m[i]-lineHum[i])*(m[i]<lineHum[i] ? 0.4 : 0.08); }
           if(pendingNotes){
             const heldMs=now-prevChordStart;
             if(heldMs>=MIN_HOLD_MS) emitChord(pendingNotes,heldMs);
@@ -16358,7 +16460,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         if(now-lastCommit>COMMIT_INTERVAL){
           lastCommit=now;
           const mag=fftMag(buf);
-          const liveSr = (ac.sampleRate && ac.sampleRate>1000) ? ac.sampleRate : (sr && sr>1000 ? sr : 44100);
+          if(input.line && lineHum) for(let i=0;i<mag.length;i++) mag[i]=Math.max(0, mag[i]-1.6*lineHum[i]);
+          const liveSr = input.sr();
           // Spectral flux: sum of positive magnitude increases vs the previous
           // commit. An onset is flux ≥ 2.2× its running average, at most one
           // per 220ms. Cuts the pending block immediately — the painting

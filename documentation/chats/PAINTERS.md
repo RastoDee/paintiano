@@ -87,6 +87,15 @@ from the app at its address and saved as WebP (the eleven: 264 × 352) — never
 - Some painters keep a tone mosaic of the piece (Matisse's Frames, Vasarely): a rework must keep it.
 
 **Colour**
+- **The Mosaic in a Synthesis (25 Dec 2026, his report: a black screen)**: the Synthesis of 22–24 Dec has pigments (`CHD`) for the 24 painters
+  only; the Mosaic among them threw and took the whole app down. `on(keys)` now asks that every member is in `CHD`; a Fusion with the Mosaic
+  (or Notes) keeps its earlier build. A new engine must ask the same before it takes a stage.
+- **The Mosaic has four more forms (25 Dec 2026, his pick and "Dev main tflight")**: Závoj, Dym, Letokruhy, Krajina (`_MZF`,
+  `drawMosaicForm` in `02-draw.jsx`). ← on the Mosaic: Mosaic → the forms → Notes; Free has Závoj and Dym. Today's Mosaic is untouched,
+  opens first, and is the one in fusions, the pinch, Compose and the Mic. A form is a variant number of the plain Mosaic
+  (`_MZ_BASE`+1…4), kept in `shufVariant`. His rules: the order of the tones is kept, each tone keeps its colour and is visible, a form
+  paints itself tone by tone, and it must not look like one of the painters (thin lines on black are RafFel's: Dym is a surface).
+  Never redraw a form whole on every note: a new chord lays only its own marks.
 - The Mosaic is the Mosaic and stays exactly as it is. A painting takes its colours from the Mosaic (its largest colour
   families, at a middle strength — not neon). Only Mondrian, Lichtenstein, Bauhaus, Klimt, Hokusai and Picasso keep their own.
 - Mondrian is strict: only his colours, the piece decides which go where. Lichtenstein shows the piece's colours only as the
@@ -847,8 +856,16 @@ He saw a Genesis Thomas × Rothko on the phone: "Musia to byť také lentilky?",
   round a place where Pollock pours his paint (long looping threads, some run out between the dabs). Listens stays as it was; all other pairs with Pollock too.
   **Bauhaus** (`__GN20bh`: the light throws one thing three times), **Stella** (`__GN20st`: only bands and bare canvas, two families meet at a seam)
   and **Riley** (`__GN20ry`: over the guest's thing the bands grow thin, break and become his unit) are ON since his yes of 24 Dec (critic 8.67, 8.75, 8.77).
-  Still OFF until his word, `===1` turns them on: Miro `__GN20mr` (8.68), Thomas x Pollock in four places `__GN20tq` (8.83), two repairs `__GN20fx`
-  (Klimt with Matisse, Rothko with Kandinsky).
+  **Pollock as the first painter** (`__GN20po`, all ten variants, Listens too) is ON since his yes of 24 Dec (critic 8.74): he had asked why his Synthesis and
+  his Genesis are the same. Nothing is closed or filled: one web of threads, and in the place of a guest the thread runs the way the guest's hand runs. With
+  Hokusai, Lichtenstein, Matisse or Picasso as the only guest the first-phase pair stays.
+  Touch-ups ON since his yes of 24 Dec: Matisse with Lichtenstein alone (`__GN20ml`, variants 1-9: paint turns into print, critic 7.62 to 8.79) and `__GN20fx`:
+  Klimt with Matisse (a flooded colour and one thin line under the gold), no eyes in any Genesis led by Klimt (small triangles), Rothko with Kandinsky without
+  the triangle.
+  How a Genesis grows with the piece (`pace` in `_S8`): a step gets time by the detail of the finished picture that comes to stand with it, not by the count of
+  strokes; before, a ground of many steps left Bauhaus empty for half of the piece. The finished picture is untouched.
+  Also on since 24. 12. on his word: Miro as leader `__GN20mr` (8.68), Thomas x Pollock with the poured colour in four places
+  `__GN20tq` (8.83). `=0` turns either off.
 - 24 Dec, round 22 (fresh blind set of 24: 8.62; the six weakest were all a readable figure or thing before a ground, 8.33 against 8.72 for the rest);
   the owner took everything. Six builds (blind 8.73 against 8.26, better in all twelve pairs): Mitchell 2 a field in the wind, Matisse 4 the
   parasol seen from under, without its pole, Klee 4 two waters meet (the fish is gone), Miró 7 three lines from edge to edge and the fields change
@@ -866,3 +883,55 @@ He saw a Genesis Thomas × Rothko on the phone: "Musia to byť také lentilky?",
   come apart along the seam and the guest burns in the gap, a wedge and never a lens (a lens reads as an eye). Klee 3: a lane with the light at its end, no
   little town and no moon. Riley 5: the folds go flat towards the foot. Kusama 8: the light stands behind the dots at the edge of the sheet. Af Klint 6:
   planes from beyond the corner, no blossom. Monet 2: with a drawing guest (Haring, Mondrian, Miró, Matisse, Kandinsky, Picasso) the sun is made of touches and the guest keeps the far bank.
+
+## Genesis of a painter with himself (24 Dec 2026)
+
+- The owner looked at the self fusions ("A solo somsebou su ok?"): the Synthesis and Collage were as before, the inner Genesis was weak (scattered
+  signs, tiles, noodles), because `_gn8` was asked only for two or more DIFFERENT painters and a painter with himself fell to the old Genesis.
+- Now `_gn8` takes him too: the first non-zero variant leads, another variant of his is the guest (`SELF` in `paintAll`). The lot of the swipe
+  picks his "place" build or the build of his variant, so he does not come with one skeleton; Mitchell always gets the new build.
+  `globalThis.__GNSELF=0` shows the old one (workshop only).
+- It holds for the 17 painters whose swipe has an inner Genesis. Matisse, Riley, Klee, Haring and Francis (`noG`), Rothko and Monet stay without it.
+- Blind, 34 pairs: 7.78 to 8.55, better in 34 of 34. His choice on the card: dev first, main and TestFlight wait. To be repaired in a second round:
+  Lichtenstein's star on an empty ground, Hokusai's mountain with a zigzag path, Vasarely's tunnel of frames, Klimt's smooth wavy band.
+- 73 approved pictures of the guard were renewed: all 73 are a swipe of the kind Genesis; the other 167 did not change.
+- **Synthesis of a painter with himself**, the same day ("Plus synteza optim", his card "Ano, okrem Rothka a Moneta"): `_S8.on` takes a painter with
+  himself too, so he gets the builds of the Synthesis of different painters, another variant of his is the guest. 22 painters; Rothko and Monet keep
+  the Synthesis of 20 Dec (the inner critic marked their new one higher, 8.6 against 8.1 and 8.3; the owner's pick stands). It replaces the forms he
+  picked one by one on 20 Dec, he was told. Blind, 24 pairs: 8.00 to 8.54, better in 22. `globalThis.__SYSELF=0` shows the old one (workshop only).
+  26 guard pictures renewed, all 26 a swipe of the kind Synthesis.
+- **Second round of the self Genesis**, the same day (his cards "Najprv viac kompozicii", "Este doladit", then "Ano, vsetko na dev"; then "Main
+  testflight"). `_GN8_SELF` (by `_gn8`) names, for a painter, which variants may lead their own build (`own`), which lead the place build (`lead`)
+  and how many builds of `GB.self` he has (`neu`). Gone: Lichtenstein's star, lying L with a disc and mirror, the mountain, the tunnel, the wavy band.
+- **`GB.self`** = more builds for a painter with himself, because on one song three came back with one skeleton: Lichtenstein (bands broken along a
+  fault; two fans that meet at a jagged seam), Vasarely (a great cube in a lattice of cubes; a disc printed on a folded screen), Miro (a black band with
+  two cells; bent wedges with an oval in which the colours change, on his rubbed ground, `MR`). The lot of the swipe picks the build AND moves the
+  layout (`F.sv` = 2 + build + 16 x lot; build 15 = the place build). Workshop: `globalThis.__GNV=2|3` forces a new build.
+- Blind, 40 pairs, dev against new: Miro 8.46 to 8.57, Lichtenstein 8.19 to 8.55, Vasarely 8.34 to 8.53. What the critic still names: Miro's
+  bent wedges share one layout. The owner wants the marks sent together with the sheets. 39 guard pictures renewed, all 39 a swipe of the kind Genesis.
+- **Fusions with the Mosaic and the new Collage** (25 Dec 2026, his card "Vsetko" after sheets old beside new). The Mosaic enters the Synthesis and
+  the Genesis through the new engines (`_S8.moz`) in any of its five forms: 0 tiles, 1 veil, 2 smoke, 3 rings, 4 ridges (its variant number;
+  Pro is dealt 0-4 by a swipe, Free 0-2). Internal critic: Synthesis 8.53, Genesis 8.45.
+- **Every Collage of different painters** (rules 9) is laid out by `_kol9`: one large sheet cut by the frame, the other painters in whole stretches
+  from one edge of the picture, the skyline is the melody, at most three loose pieces, the rest is the first painter's ground. Never a heap of scraps
+  in the middle, never a smooth painter as a straight card on top. `_KOL9_ON` = 0 gives the Collage without the Mosaic its old layout (workshop:
+  `globalThis.__KOL9=0`, `__KOLF`).
+- **In such a Collage a variant that is one readable thing or a field of noise gives its place** to another variant of the same painter: `_KOL9V`
+  (all), `_KOL9W` (without the Mosaic, stricter). Haring there is his thick contour and colour seen close (`_KOL9G` for the ground), no whole figures:
+  he said yes to it. Everywhere else every variant stays.
+- **The Collage of few long cuts** (25 Dec 2026 evening, his card "Ano, vsetky na dev"; the outer critic's three rounds 8.12, 8.19, 8.37). Every
+  Collage of rules 9, with others, with the Mosaic and of a painter with himself, is parted by `_kolA`: a few long cuts from edge to edge, one large
+  sheet, the ground about two fifths and calm, the first cut leaning as the melody climbs or falls, one phrase step on the large sheet's longest edge,
+  and with two papers of one painter his pattern comes back turned and nearer. `_kol9` tries 32 cuts of the song and `_kol9Thin` keeps the one
+  without beaks, necks and two halves side by side. Same song + swipe = same picture. Rothko and Mondrian with themselves keep their own paper
+  (`_KOLS_OWN`). `_KOLX` / `_KOLXS` say which variants a painter may bring (fields of pattern, line or colour; no gloss balls, no things to read).
+  Switches: `_KOLA_ON`, `_KOLS_ON`, `_KOL9N_ON`. The 53 changed approved pictures are all Collages of a painter with himself.
+- **Collages of different painters, rounds four and five** (25 Dec 2026 late evening, his "Ok dev main tflight"; the outer critic 8.43 on round four, round
+  five not yet marked). `_kolB` deals one of three schemes by song and cast: the leaning cuts, a large sheet round a bay, and the melody itself as the
+  edge of the sheet. `_KOLM`: the cast meets in one motif (rings, waves, uprights, blocks, facets, leaves) by the choice of variants. `_kolGlz`: the
+  guests' papers take a thin glaze of the ground's colour. `_kolVel`: under a calm sheet the ground's drawing shows through along the edge; Rothko is a
+  veil altogether. No loose corners and no scraps; four painters only in the two calmer schemes. A painter with himself is unchanged by all this.
+  Switches: `_KOLM_ON`, `_KOLC_ON`, `_KOLV_ON`. Weakest still: four painters (8.24).
+- Older note, before the evening of 25 Dec: Unchanged: a Collage of a painter with himself, Collages of older rules (the hung Signatures carry rv 7), Synthesis and Genesis without the Mosaic.
+- Blind marks on fresh draws: with the Mosaic 8.31 (before 7.68), without it 8.19, 8.22, 8.27 (before 7.65). Still weak: a curved sheet that reads as
+  a bird, Matisse's leaves in frames, two patterns on a loud ground. The critic expects only hundredths from more tuning of the layout.
