@@ -20541,7 +20541,7 @@ function _cLoop(D,n,inScale,tonic,dom,idiom){ const seen=[]; for(const r of D.re
 const _cBars=(secs,lo,hi)=>secs.map(sec=>lo+Math.round((1-sec.homog)*(hi-lo)));
 const _cFit=(bars,maxBars,minB)=>{ const tot=bars.reduce((a,b)=>a+b,0); return tot>maxBars ? bars.map(b=>Math.max(minB,Math.round(b*maxBars/tot))) : bars; };
 // the final chord of every piece: tonic, spread, long
-function _cFinal(evts,ix,base,gl,gc2,sec,tonic,third,t,v,dur){ _ev(evts,ix,[{m:24+tonic,v:v,durMs:dur,bass:true},{m:36+tonic,v:v-6,durMs:dur,bass:true},{m:52+third+(third<tonic?12:0),v:v-12,durMs:dur},{m:55+((tonic+7)%12)+(((tonic+7)%12)<tonic?12:0),v:v-14,durMs:dur},{m:72+tonic,v:v-8,durMs:dur}],t,{cg:base[0].cg,band:base[0].band,_lum:gl,_chroma:gc2},sec,tonic); }
+function _cFinal(evts,ix,base,gl,gc2,sec,tonic,third,t,v,dur){ _ev(evts,ix,[{m:24+tonic,v:v,durMs:dur,bass:true},{m:36+tonic,v:v-6,durMs:dur,bass:true},{m:_fmIn(third,52),v:v-12,durMs:dur},{m:_fmIn((tonic+7)%12,55),v:v-14,durMs:dur},{m:72+tonic,v:v-8,durMs:dur}],t,{cg:base[0].cg,band:base[0].band,_lum:gl,_chroma:gc2},sec,tonic); }
 
 // ── GLASS — additive cells, pendulum arpeggio, pedal bass; the cell's notes are the colour field the
 // reading is in, the register its light, the tempo the picture's energy; the chorale falls on the
@@ -20704,7 +20704,7 @@ function composeImageChopin(px,nc,nr,table,colorMode){
       }
       const cadence=(barNo%8===7);
       const restP=0.04+(1-D.texture)*0.2;
-      if(cadence){ const c5=_clampK(64+fifth,60,88,kit); const c1=_clampK((64+root)>c5?(64+root-12):(64+root),58,86,kit);
+      if(cadence){ const c5=_fmIn(fifth,64), c1=c5-((fifth-root+12)%12);
         _ev(evts,ix,[{m:c5,v:Math.round(56*env),durMs:Math.round(eighth*2.6),mel:true}],t+Math.round((rb()-0.5)*80),sc,sec,fifth);
         _ev(evts,ix,[{m:c1,v:Math.round(60*env),durMs:Math.round(eighth*4.6),mel:true}],t+3*eighth,sc,sec,root); prevMel=c1; }
       if(!cadence && jr()>restP){
@@ -20755,7 +20755,7 @@ function composeImageVine(px,nc,nr,table,colorMode){
       const fPos=barNo/Math.max(1,totBars-1); const u=_cU(D,fPos);
       const swell=0.8+0.3*Math.exp(-((fPos-clim)*(fPos-clim))/(2*0.12*0.12));
       const root=roots[Math.min(totBars-1,barNo)];
-      if(barNo>=brStart && barNo<brEnd){ const r0=snap(52+root); const cl=[r0,stepSc(r0,2),stepSc(r0,4),stepSc(r0,1)+12]; const scB=_srcOfSec(sec,root);
+      if(barNo>=brStart && barNo<brEnd){ const r0=snap(_fmIn(root,52)); const cl=[r0,stepSc(r0,2),stepSc(r0,4),stepSc(r0,1)+12]; const scB=_srcOfSec(sec,root);
         for(let q=0;q<cl.length;q++) _ev(evts,ix,[{m:cl[q],v:Math.round(34-q*2),durMs:Math.round(barMs*1.15),bass:q===0}],t+q*Math.round(six*0.9),scB,sec,((cl[q]%12)+12)%12);
         t+=barMs; continue; }
       const phV = barNo<4 ? 'build' : ((barNo%12>=10 && fPos<0.8) ? 'half' : 'motor');
@@ -20830,8 +20830,8 @@ function composeImageGershwin(px,nc,nr,table,colorMode){
         _ev(evts,ix,[{m:mm,v:vM,durMs:Math.round(longN?q*2.2:swA*1.4),mel:true}],t0+offMs,scM,sec,pcM); } }
   }
   let tE=totBars*barMs; const scT={cg:base[0].cg,band:base[0].band,_lum:gl,_chroma:gc2};
-  for(const [dg,k] of [[1,0],[4,1],[0,2]]){ const r2=dPc(dg); _ev(evts,ix,[{m:36+r2,v:58,durMs:Math.round(q*1.8),bass:true},{m:snap(52+dPc(dg+2)),v:44,durMs:Math.round(q*1.8)},{m:snap(55+dPc(dg+6)),v:40,durMs:Math.round(q*1.8)}],tE+k*q*2,_srcOfSec(secs[secs.length-1],r2),secs[secs.length-1],r2); }
-  _ev(evts,ix,[{m:24+tonic,v:70,durMs:3800,bass:true},{m:36+tonic,v:62,durMs:3800,bass:true},{m:snap(52+dPc(2)),v:50,durMs:3800},{m:snap(57+dPc(5)),v:46,durMs:3800},{m:snap(64+tonic),v:52,durMs:3800}],tE+q*6,scT,secs[0],tonic);
+  for(const [dg,k] of [[1,0],[4,1],[0,2]]){ const r2=dPc(dg); _ev(evts,ix,[{m:36+r2,v:58,durMs:Math.round(q*1.8),bass:true},{m:snap(_fmIn(dPc(dg+2),52)),v:44,durMs:Math.round(q*1.8)},{m:snap(_fmIn(dPc(dg+6),55)),v:40,durMs:Math.round(q*1.8)}],tE+k*q*2,_srcOfSec(secs[secs.length-1],r2),secs[secs.length-1],r2); }
+  _ev(evts,ix,[{m:24+tonic,v:70,durMs:3800,bass:true},{m:36+tonic,v:62,durMs:3800,bass:true},{m:snap(_fmIn(dPc(2),52)),v:50,durMs:3800},{m:snap(_fmIn(dPc(5),57)),v:46,durMs:3800},{m:snap(_fmIn(tonic,64)),v:52,durMs:3800}],tE+q*6,scT,secs[0],tonic);
   return evts;
 }
 
@@ -20862,7 +20862,7 @@ function composeImageYiruma(px,nc,nr,table,colorMode){
     const root=loop[(bar>>1)%4]; const third=inScale((root+4)%12), fifth=inScale((root+7)%12);
     const t0=bar*barMs; const sc=_srcOfSec(sec,root);
     const last8=bar>=totBars-2; const rit=last8?1.12:1;
-    let r0=snap(40+root); let t5=r0+1; while(((t5%12)+12)%12!==fifth) t5++; let t3=t5+1; while(((t3%12)+12)%12!==third) t3++;
+    let r0=snap(_fmIn(root,40)); let t5=r0+1; while(((t5%12)+12)%12!==fifth) t5++; let t3=t5+1; while(((t3%12)+12)%12!==third) t3++;
     _ev(evts,ix,[{m:r0-12,v:Math.round(50*env),durMs:Math.round(barMs*0.62*rit),bass:true},{m:r0,v:Math.round(44*env),durMs:Math.round(barMs*0.62*rit),bass:true}],t0,sc,sec,root);
     _ev(evts,ix,[{m:t5-12,v:Math.round(42*env),durMs:Math.round(barMs*0.55*rit),bass:true}],t0+Math.round(4*eighth*rit),sc,sec,fifth);
     const half=(bar%2)*8; const melMap={};
@@ -20878,9 +20878,9 @@ function composeImageYiruma(px,nc,nr,table,colorMode){
         _ev(evts,ix,[{m:fm,v:Math.round((under?26:33)*env),durMs:Math.round(eighth*1.7*rit)}],t1,_srcOfSec(sec,pcF),sec,pcF); } }
   }
   let tE=totBars*barMs; const scT={cg:base[0].cg,band:base[0].band,_lum:gl,_chroma:gc2}; const iv=dPc(3);
-  _ev(evts,ix,[{m:snap(40+iv),v:44,durMs:Math.round(barMs*0.9),bass:true},{m:snap(52+dPc(5)),v:36,durMs:Math.round(barMs*0.9)},{m:snap(57+iv),v:34,durMs:Math.round(barMs*0.9)}],tE,scT,secs[0],iv);
+  _ev(evts,ix,[{m:snap(_fmIn(iv,40)),v:44,durMs:Math.round(barMs*0.9),bass:true},{m:snap(_fmIn(dPc(5),52)),v:36,durMs:Math.round(barMs*0.9)},{m:snap(_fmIn(iv,57)),v:34,durMs:Math.round(barMs*0.9)}],tE,scT,secs[0],iv);
   tE+=Math.round(barMs*0.9);
-  _ev(evts,ix,[{m:snap(28+tonic),v:46,durMs:4600,bass:true},{m:snap(40+tonic),v:40,durMs:4600,bass:true},{m:snap(55+dPc(2)),v:34,durMs:4600},{m:snap(59+dPc(4)),v:32,durMs:4600},{m:snap(76+tonic),v:38,durMs:4600}],tE+300,scT,secs[0],tonic);
+  _ev(evts,ix,[{m:snap(_fmIn(tonic,28)),v:46,durMs:4600,bass:true},{m:snap(_fmIn(tonic,40)),v:40,durMs:4600,bass:true},{m:snap(_fmIn(dPc(2),55)),v:34,durMs:4600},{m:snap(_fmIn(dPc(4),59)),v:32,durMs:4600},{m:snap(_fmIn(tonic,76)),v:38,durMs:4600}],tE+300,scT,secs[0],tonic);
   return evts;
 }
 
@@ -20935,7 +20935,7 @@ function composeImageBach(px,nc,nr,table,colorMode){
     }
   }
   const T=secs[secs.length-1];
-  for(const [dg,k] of [[1,0],[4,1]]){ const r=dPc(dg); _ev(evts,ix,[{m:snap(36+r),v:60,durMs:Math.round(six*7),bass:true},{m:snap(55+dPc(dg+2)),v:52,durMs:Math.round(six*7)},{m:snap(60+dPc(dg+4)),v:50,durMs:Math.round(six*7)}],t+k*8*six,_srcOfSec(T,r),T,r); }
+  for(const [dg,k] of [[1,0],[4,1]]){ const r=dPc(dg); _ev(evts,ix,[{m:snap(36+r),v:60,durMs:Math.round(six*7),bass:true},{m:snap(_fmIn(dPc(dg+2),55)),v:52,durMs:Math.round(six*7)},{m:snap(60+dPc(dg+4)),v:50,durMs:Math.round(six*7)}],t+k*8*six,_srcOfSec(T,r),T,r); }
   _cFinal(evts,ix,base,gl,gc2,T,tonic,(tonic+4)%12,t+16*six,66,3200);   // Picardy third
   return evts;
 }
@@ -20979,7 +20979,7 @@ function composeImageBeethoven(px,nc,nr,table,colorMode){
         t+=barMs; continue; }
       if(ph==='coda'){ for(let k=0;k<8;k+=2){
           _ev(evts,ix,[{m:snap(36+root),v:Math.round(92*(k===0?1:0.9)),durMs:Math.round(eighth*1.5),bass:true},{m:snap(24+root),v:84,durMs:Math.round(eighth*1.5),bass:true}],t+k*eighth,sc,sec,root);
-          _ev(evts,ix,[{m:snap(60+root),v:92,durMs:Math.round(eighth*1.5)},{m:snap(64+third+(third<root?12:0)),v:86,durMs:Math.round(eighth*1.5)},{m:snap(67+fifth+(fifth<root?12:0)),v:88,durMs:Math.round(eighth*1.5)},{m:snap(72+root),v:94,durMs:Math.round(eighth*1.5)}],t+k*eighth,sc,sec,root); }
+          _ev(evts,ix,[{m:snap(60+root),v:92,durMs:Math.round(eighth*1.5)},{m:snap(_fmIn(third,64)),v:86,durMs:Math.round(eighth*1.5)},{m:snap(_fmIn(fifth,67)),v:88,durMs:Math.round(eighth*1.5)},{m:snap(72+root),v:94,durMs:Math.round(eighth*1.5)}],t+k*eighth,sc,sec,root); }
         t+=barMs; continue; }
       const storm=ph==='storm';
       const subito=(!storm && barNo%4===3)?0.55:1;
@@ -20999,8 +20999,8 @@ function composeImageBeethoven(px,nc,nr,table,colorMode){
     }
   }
   const T=secs[secs.length-1], scT={cg:base[0].cg,band:base[0].band,_lum:gl,_chroma:gc2};
-  for(let k=0;k<3;k++) _ev(evts,ix,[{m:24+tonic,v:96,durMs:Math.round(eighth*1.4),bass:true},{m:36+tonic,v:92,durMs:Math.round(eighth*1.4),bass:true},{m:snap(55+dPc(2)),v:84,durMs:Math.round(eighth*1.4)},{m:snap(60+tonic),v:88,durMs:Math.round(eighth*1.4)}],t+k*2*eighth,scT,T,tonic);
-  _ev(evts,ix,[{m:24+tonic,v:100,durMs:3600,bass:true},{m:36+tonic,v:96,durMs:3600,bass:true},{m:snap(52+dPc(2)),v:86,durMs:3600},{m:snap(55+dPc(4)),v:84,durMs:3600},{m:snap(72+tonic),v:92,durMs:3600}],t+7*eighth,scT,T,tonic);
+  for(let k=0;k<3;k++) _ev(evts,ix,[{m:24+tonic,v:96,durMs:Math.round(eighth*1.4),bass:true},{m:36+tonic,v:92,durMs:Math.round(eighth*1.4),bass:true},{m:snap(_fmIn(dPc(2),55)),v:84,durMs:Math.round(eighth*1.4)},{m:snap(60+tonic),v:88,durMs:Math.round(eighth*1.4)}],t+k*2*eighth,scT,T,tonic);
+  _ev(evts,ix,[{m:24+tonic,v:100,durMs:3600,bass:true},{m:36+tonic,v:96,durMs:3600,bass:true},{m:snap(_fmIn(dPc(2),52)),v:86,durMs:3600},{m:snap(_fmIn(dPc(4),55)),v:84,durMs:3600},{m:snap(72+tonic),v:92,durMs:3600}],t+7*eighth,scT,T,tonic);
   return evts;
 }
 
@@ -21057,7 +21057,7 @@ function composeImageDebussy(px,nc,nr,table,colorMode){
   }
   const scT={cg:base[0].cg,band:base[0].band,_lum:gl,_chroma:gc2}, T=secs[secs.length-1]; const s0=kitH.snap(48+tonic);
   for(let k=0;k<6;k++) _ev(evts,ix,[{m:Math.min(100,kitH.stepSc(s0,k*2)),v:36+k,durMs:Math.round(q*3),bass:k===0}],t+k*Math.round(q*0.24),scT,T,tonic);
-  _ev(evts,ix,[{m:24+tonic,v:38,durMs:5200,bass:true},{m:36+tonic,v:36,durMs:5200,bass:true},{m:kitH.snap(55+home[2]),v:32,durMs:5200},{m:kitH.snap(59+home[3]),v:30,durMs:5200},{m:kitH.snap(62+home[1]),v:30,durMs:5200},{m:kitH.snap(76+tonic),v:34,durMs:5200}],t+q*2,scT,T,tonic);
+  _ev(evts,ix,[{m:24+tonic,v:38,durMs:5200,bass:true},{m:36+tonic,v:36,durMs:5200,bass:true},{m:kitH.snap(_fmIn(home[2],55)),v:32,durMs:5200},{m:kitH.snap(_fmIn(home[3],59)),v:30,durMs:5200},{m:kitH.snap(_fmIn(home[1],62)),v:30,durMs:5200},{m:kitH.snap(_fmIn(tonic,76)),v:34,durMs:5200}],t+q*2,scT,T,tonic);
   return evts;
 }
 
@@ -21088,10 +21088,10 @@ function composeImageRachmaninov(px,nc,nr,table,colorMode){
       const sc=_srcOfSec(sec,root); const vB=Math.min(120,(60+Math.min(26,sec.chr*0.7))*env);
       if(ph==='bells'||ph==='coda'){
         _ev(evts,ix,[{m:24+root,v:Math.round((ph==='coda'?48:70)*env),durMs:Math.round(barMs*1.1),bass:true},{m:36+root,v:Math.round((ph==='coda'?42:62)*env),durMs:Math.round(barMs*1.1),bass:true}],t,sc,sec,root);
-        _ev(evts,ix,[{m:snap(52+root),v:Math.round(40*env),durMs:Math.round(eighth*5)},{m:snap(55+third+(third<root?12:0)),v:Math.round(36*env),durMs:Math.round(eighth*5)},{m:snap(59+fifth+(fifth<root?12:0)),v:Math.round(36*env),durMs:Math.round(eighth*5)}],t+3*eighth,sc,sec,root);
+        _ev(evts,ix,[{m:snap(_fmIn(root,52)),v:Math.round(40*env),durMs:Math.round(eighth*5)},{m:snap(_fmIn(third,55)),v:Math.round(36*env),durMs:Math.round(eighth*5)},{m:snap(_fmIn(fifth,59)),v:Math.round(36*env),durMs:Math.round(eighth*5)}],t+3*eighth,sc,sec,root);
         if(ph==='coda' || f>=0.1){ const hi=_cMel(D,kit,u,76,91,prevMel); _ev(evts,ix,[{m:hi,v:Math.round(40*env),durMs:Math.round(eighth*6),mel:true}],t+4*eighth,_srcOfSec(sec,((hi%12)+12)%12),sec,((hi%12)+12)%12); prevMel=hi; }
         t+=barMs; continue; }
-      const r0=snap(28+root); let t5=r0+1; while(((t5%12)+12)%12!==fifth) t5++; let t10=t5+1; while(((t10%12)+12)%12!==third) t10++;
+      const r0=snap(_fmIn(root,28)); let t5=r0+1; while(((t5%12)+12)%12!==fifth) t5++; let t10=t5+1; while(((t10%12)+12)%12!==third) t10++;
       const sweep=[r0,t5,t10,r0+24,t10+12,t5+12,t10,t5];
       for(let k=0;k<8;k++){ const pcm=((sweep[k]%12)+12)%12; _ev(evts,ix,[{m:sweep[k],v:Math.round((ph==='climax'?62:48)*env*(k===0?1.15:1)+(k%2?-3:0)),durMs:Math.round(eighth*1.9),bass:k===0||k===1}],t+k*eighth,_srcOfSec(sec,pcm),sec,pcm); }
       if(ph==='climax'){ for(let k=0;k<8;k+=2){ const top=snap(79+[root,fifth,third,root][k>>1]+((k>>1)===3?12:0));
@@ -21109,7 +21109,7 @@ function composeImageRachmaninov(px,nc,nr,table,colorMode){
   }
   const scT={cg:base[0].cg,band:base[0].band,_lum:gl,_chroma:gc2}, T=secs[secs.length-1];
   _ev(evts,ix,[{m:21+((tonic+3)%12),v:60,durMs:1400,bass:true}],t,scT,T,tonic);
-  _ev(evts,ix,[{m:24+tonic,v:74,durMs:5200,bass:true},{m:36+tonic,v:68,durMs:5200,bass:true},{m:snap(52+dPc(2)),v:56,durMs:5200},{m:snap(55+dPc(4)),v:54,durMs:5200},{m:snap(64+tonic),v:58,durMs:5200},{m:snap(76+tonic),v:52,durMs:5200}],t+eighth*3,scT,T,tonic);
+  _ev(evts,ix,[{m:24+tonic,v:74,durMs:5200,bass:true},{m:36+tonic,v:68,durMs:5200,bass:true},{m:snap(_fmIn(dPc(2),52)),v:56,durMs:5200},{m:snap(_fmIn(dPc(4),55)),v:54,durMs:5200},{m:snap(_fmIn(tonic,64)),v:58,durMs:5200},{m:snap(_fmIn(tonic,76)),v:52,durMs:5200}],t+eighth*3,scT,T,tonic);
   return evts;
 }
 
@@ -21133,7 +21133,7 @@ function composeImageEinaudi(px,nc,nr,table,colorMode){
     const env=(f<clim ? 0.62+0.5*(f/clim) : 1.12-0.6*((f-clim)/Math.max(0.05,1-clim)))*(0.85+0.3*_dnaLight(D,u));
     const blk=Math.floor(f*6);
     const root=loop[(bar>>1)%4]; const third=inScale((root+scale[2])%12);
-    const t0=bar*barMs; const sc=_srcOfSec(sec,root); const r0=snap(40+root);
+    const t0=bar*barMs; const sc=_srcOfSec(sec,root); const r0=snap(_fmIn(root,40));
     for(let k=0;k<8;k++){ const m=stepSc(r0,shape[k]); const pcm=((m%12)+12)%12; _ev(evts,ix,[{m,v:Math.round((40+(k===0?10:0))*env),durMs:Math.round(eighth*1.6),bass:k===0}],t0+k*eighth,_srcOfSec(sec,pcm),sec,pcm); }
     if(blk===4){ for(let k=0;k<8;k++){ const m=stepSc(r0,shape[k])+12; _ev(evts,ix,[{m,v:Math.round(30*env),durMs:Math.round(eighth*1.4)}],t0+k*eighth,sc,sec,((m%12)+12)%12); } }
     if(blk===0 || (blk===5 && bar>=totBars-3)) continue;
@@ -21144,8 +21144,8 @@ function composeImageEinaudi(px,nc,nr,table,colorMode){
     if(two){ push(mm,0,4.2); const m2=_cMel(D,kit,_cU(D,(bar+0.5)/totBars),64,89,mm); push(m2,4,4.2); prevMel=m2; } else { push(mm,0,8.4); prevMel=mm; }
   }
   const tE=totBars*barMs; const scT={cg:base[0].cg,band:base[0].band,_lum:gl,_chroma:gc2}, T=secs[secs.length-1];
-  _ev(evts,ix,[{m:snap(40+tonic),v:40,durMs:Math.round(barMs*0.8),bass:true}],tE,scT,T,tonic);
-  _ev(evts,ix,[{m:snap(28+tonic),v:44,durMs:5000,bass:true},{m:snap(40+tonic),v:40,durMs:5000,bass:true},{m:snap(55+dPc(4)),v:32,durMs:5000},{m:snap(59+dPc(2)),v:30,durMs:5000},{m:snap(72+tonic),v:36,durMs:5000}],tE+Math.round(barMs*0.8),scT,T,tonic);
+  _ev(evts,ix,[{m:snap(_fmIn(tonic,40)),v:40,durMs:Math.round(barMs*0.8),bass:true}],tE,scT,T,tonic);
+  _ev(evts,ix,[{m:snap(_fmIn(tonic,28)),v:44,durMs:5000,bass:true},{m:snap(_fmIn(tonic,40)),v:40,durMs:5000,bass:true},{m:snap(_fmIn(dPc(4),55)),v:32,durMs:5000},{m:snap(_fmIn(dPc(2),59)),v:30,durMs:5000},{m:snap(72+tonic),v:36,durMs:5000}],tE+Math.round(barMs*0.8),scT,T,tonic);
   return evts;
 }
 
@@ -21174,7 +21174,7 @@ function composeImageHisaishi(px,nc,nr,table,colorMode){
     const root=(ph==='chorus'?chorus:verse)[bar%8]; const third=inScale((root+4)%12), fifth=inScale((root+7)%12), ninth=inScale((root+2)%12);
     const t0=bar*barMs; const sc=_srcOfSec(sec,root);
     _ev(evts,ix,[{m:snap(36+root),v:Math.round((52+(ph==='chorus'?6:0))*env),durMs:Math.round(q*1.3),bass:true}],t0,sc,sec,root);
-    const r=snap(52+root); const ch=[r,snap(r+(third-root+12)%12),snap(r+(fifth-root+12)%12),snap(r+(ninth-root+12)%12+12)];
+    const r=snap(_fmIn(root,52)); const ch=[r,snap(r+(third-root+12)%12),snap(r+(fifth-root+12)%12),snap(r+(ninth-root+12)%12+12)];
     for(const hb of [1,2]) _ev(evts,ix,ch.map((m,i2)=>({m,v:Math.round((34-i2*2+(hb===1?2:0))*env),durMs:Math.round(q*0.9)})),t0+hb*q,sc,sec,root);
     if(ph==='intro'){ const a0=snap(64+root); for(let k=0;k<3;k++){ const m=stepSc(a0,k*2); _ev(evts,ix,[{m,v:Math.round(40*env),durMs:Math.round(q*1.8),mel:true}],t0+k*q,_srcOfSec(sec,((m%12)+12)%12),sec,((m%12)+12)%12); } continue; }
     if(ph==='outro' && bar>=totBars-2) continue;
@@ -21193,8 +21193,8 @@ function composeImageHisaishi(px,nc,nr,table,colorMode){
     else { push(mm,0,3.1,vM-2); prevMel=mm; }
   }
   const tE=totBars*barMs; const scT={cg:base[0].cg,band:base[0].band,_lum:gl,_chroma:gc2}, T=secs[secs.length-1]; const iv=dPc(3);
-  _ev(evts,ix,[{m:snap(36+iv),v:48,durMs:Math.round(barMs*0.95),bass:true},{m:snap(52+iv),v:38,durMs:Math.round(barMs*0.95)},{m:snap(55+dPc(5)),v:36,durMs:Math.round(barMs*0.95)},{m:snap(59+dPc(4)),v:34,durMs:Math.round(barMs*0.95)}],tE,scT,T,iv);
-  _ev(evts,ix,[{m:snap(24+tonic),v:52,durMs:5000,bass:true},{m:snap(36+tonic),v:48,durMs:5000,bass:true},{m:snap(55+dPc(2)),v:38,durMs:5000},{m:snap(59+dPc(4)),v:36,durMs:5000},{m:snap(62+dPc(1)),v:34,durMs:5000},{m:snap(76+tonic),v:42,durMs:5000}],tE+barMs,scT,T,tonic);
+  _ev(evts,ix,[{m:snap(36+iv),v:48,durMs:Math.round(barMs*0.95),bass:true},{m:snap(_fmIn(iv,52)),v:38,durMs:Math.round(barMs*0.95)},{m:snap(_fmIn(dPc(5),55)),v:36,durMs:Math.round(barMs*0.95)},{m:snap(_fmIn(dPc(4),59)),v:34,durMs:Math.round(barMs*0.95)}],tE,scT,T,iv);
+  _ev(evts,ix,[{m:snap(24+tonic),v:52,durMs:5000,bass:true},{m:snap(36+tonic),v:48,durMs:5000,bass:true},{m:snap(_fmIn(dPc(2),55)),v:38,durMs:5000},{m:snap(_fmIn(dPc(4),59)),v:36,durMs:5000},{m:snap(_fmIn(dPc(1),62)),v:34,durMs:5000},{m:snap(_fmIn(tonic,76)),v:42,durMs:5000}],tE+barMs,scT,T,tonic);
   return evts;
 }
 
