@@ -183,4 +183,5 @@ On "Odošli": [asc-submit153] [build:926], then [asc-auto153] if he wants it out
 
 **1.6.4 (26 Dec 2026, his "Odosli", What's New his "Y"):** web = main 8518f455 (Mic only listens and paints, Mic and Compose paint
 one picture in the colours of the notes). App Store build 1364 WAITING_FOR_REVIEW, AFTER_APPROVAL. Google Play 804 in production,
-in Google's review. `NUDGE` in `api/_lib/update-nudge.js` still says 1.6.3 / 774: the ↻ for 1.6.4 only on his yes, once both are out.
+in Google's review. The ↻ for 1.6.4: his "Y" 27 Dec, `NUDGE` = 1.6.4 / 804; each phone sees it only once
+its own store has the version.
