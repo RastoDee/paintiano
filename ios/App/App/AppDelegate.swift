@@ -167,6 +167,7 @@ public class PfRefundPlugin: CAPPlugin, CAPBridgedPlugin {
 //   available() → { ok }                 is such an input connected?
 //   start()     → { ok, rate, name }     the page then gets window.__pfIn(base64) about 25 times a second: 16-bit mono samples
 //   stop()
+//   awake({ on })                        the screen does not go dark while the Mic listens
 // The page hears "pfaudioroute" when something is plugged in or out. Nothing is recorded or sent anywhere.
 @objc(PfAudioInPlugin)
 public class PfAudioInPlugin: CAPPlugin, CAPBridgedPlugin {
@@ -175,7 +176,8 @@ public class PfAudioInPlugin: CAPPlugin, CAPBridgedPlugin {
     public let pluginMethods: [CAPPluginMethod] = [
         CAPPluginMethod(name: "available", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "start", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "stop", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "stop", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "awake", returnType: CAPPluginReturnPromise)
     ]
     private typealias Kept = (category: AVAudioSession.Category, mode: AVAudioSession.Mode, options: AVAudioSession.CategoryOptions)
     private var engine: AVAudioEngine?
@@ -231,6 +233,11 @@ public class PfAudioInPlugin: CAPPlugin, CAPBridgedPlugin {
         }
     }
 
+    @objc func awake(_ call: CAPPluginCall) {
+        let on = call.getBool("on") ?? false
+        DispatchQueue.main.async { UIApplication.shared.isIdleTimerDisabled = on; call.resolve() }
+    }
+
     @objc func stop(_ call: CAPPluginCall) {
         DispatchQueue.main.async { self.close(); call.resolve() }
     }
@@ -257,8 +264,9 @@ public class PfAudioInPlugin: CAPPlugin, CAPBridgedPlugin {
     private func open() throws -> (rate: Double, name: String)? {
         let s = AVAudioSession.sharedInstance()
         try openCategory()
-        guard let port = s.availableInputs?.first(where: Self.isLine) else { return nil }
+        guard let first = s.availableInputs?.first(where: Self.isLine) else { return nil }
         try s.setActive(true)
+        let port = s.currentRoute.inputs.first(where: Self.isLine) ?? first   // two connected: the one the phone itself chose
         let e = AVAudioEngine()
         engine = e   // from here close() also lets the session go
         try s.setPreferredInput(port)

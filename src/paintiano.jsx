@@ -70270,6 +70270,16 @@ async function _micLineIn(){
     return { stream:{getTracks:()=>[{stop}]}, read:(b)=>b.set(ring.subarray(N-b.length)), sr:()=>sr, line:true, lost:()=>over || performance.now()-last>1500, stop };
   }catch(_){ stop(); return null; }
 }
+// The screen stays on while the Mic listens: who plays does not touch the phone (and a projector shows its screen). The store apps do it
+// themselves, a browser by its wake lock (given back by the phone whenever the page is hidden, so asked for again).
+function _keepAwake(){
+  let over=false, lock=null; let P=null;
+  try{ const L=window.Capacitor && window.Capacitor.Plugins; P=L && ((L.PfAudioIn && L.PfAudioIn.awake && L.PfAudioIn) || (L.PfNative && L.PfNative.awake && L.PfNative)) || null; }catch(_){}
+  const nat=(on)=>{ try{ const q=P.awake({on}); if(q && q.catch) q.catch(()=>{}); }catch(_){} };
+  const ask=async()=>{ if(over || document.visibilityState!=='visible') return; try{ const l=await navigator.wakeLock.request('screen'); if(over) l.release().catch(()=>{}); else lock=l; }catch(_){} };
+  if(P) nat(true); else if(navigator.wakeLock){ ask(); document.addEventListener('visibilitychange', ask); }
+  return ()=>{ over=true; if(P) nat(false); document.removeEventListener('visibilitychange', ask); try{ if(lock) lock.release().catch(()=>{}); }catch(_){} lock=null; };
+}
 // Android gives the page its USB inputs by name; the page only has to ask for that one (once the microphone is allowed the names are known).
 const _isAndroid = ()=>{ try{ return /Android/i.test(navigator.userAgent); }catch(_){ return false; } };
 async function _micUsbId(){
@@ -75504,6 +75514,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   const micListeningRef = useRef(false);
   const micPaintingRef = useRef(false);
   useEffect(()=>{ micListeningRef.current = micListening; },[micListening]);
+  useEffect(()=>{ if(micListening) return _keepAwake(); },[micListening]);
   useEffect(()=>{ micPaintingRef.current = micPainting; },[micPainting]);
   // Combined mic-mode preset — selects which behavior the single 🎙 MIC button
   // activates. 'voice' = sing-style (monophonic, snap-to-C-major, piano echo),
