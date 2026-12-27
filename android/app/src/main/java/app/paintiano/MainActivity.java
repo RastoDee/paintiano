@@ -13,6 +13,7 @@ public class MainActivity extends BridgeActivity {
     public void onCreate(Bundle savedInstanceState) {
         pfRestored = savedInstanceState != null;   // brought back by the system: the link was opened already
         registerPlugin(PfNativePlugin.class);   // the share sheet with "Save to gallery" (the WebView has no navigator.share), and leave()
+        registerPlugin(PfMidiInPlugin.class);   // a MIDI keyboard for the Mic
         super.onCreate(savedInstanceState);
         // Back goes one step back inside the app (the web app hears 'pfback'); only from its first screen it leaves (PfNative.leave)
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {

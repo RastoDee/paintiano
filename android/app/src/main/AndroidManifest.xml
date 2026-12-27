@@ -61,4 +61,6 @@
     <!-- the Mic modes (voice and live music painting) -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <!-- a MIDI keyboard for the Mic, where the phone can; no phone is left out for it -->
+    <uses-feature android:name="android.software.midi" android:required="false" />
 </manifest>

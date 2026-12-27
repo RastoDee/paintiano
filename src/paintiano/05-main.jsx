@@ -888,6 +888,28 @@ async function _micLineIn(){
     return { stream:{getTracks:()=>[{stop}]}, read:(b)=>b.set(ring.subarray(N-b.length)), sr:()=>sr, line:true, lost:()=>over || performance.now()-last>1500, stop };
   }catch(_){ stop(); return null; }
 }
+// A MIDI KEYBOARD (a digital piano by USB or Bluetooth): the store apps hand over its raw bytes (PfMidiIn on the iPhone and on Android) while the Mic
+// listens. on(midi, velocity) with velocity 0 = let go; gone() = no such instrument is connected any more. Returns the way to let go of it.
+function _micMidi(on, gone){
+  let P=null; try{ const L=window.Capacitor && window.Capacitor.Plugins; P=(L && L.PfMidiIn && L.PfMidiIn.start) ? L.PfMidiIn : null; }catch(_){}
+  if(!P) return null;
+  let st=0, a=-1, sx=false;   // a message may come in pieces, or without its first byte when it repeats the one before
+  const feed=(bytes)=>{ try{
+    if(!bytes || !bytes.length){ st=0; a=-1; sx=false; gone(); return; }
+    for(const b of bytes){
+      if(b>=0xF8) continue;                                   // the clock
+      if(b>=0x80){ sx=b===0xF0; st=b<0xF0 ? b : 0; a=-1; continue; }
+      if(sx || !st) continue;
+      const k=st&0xF0; if(k===0xC0 || k===0xD0) continue;      // messages with one byte
+      if(a<0){ a=b; continue; }
+      if((k===0x90 || k===0x80) && (st&0x0F)!==9) on(a, k===0x90 ? b : 0);   // channel 10 is the drums
+      a=-1;
+    } }catch(_){} };
+  window.__pfMidi=feed;
+  const call=(f)=>{ try{ const q=P[f](); if(q && q.catch) q.catch(()=>{}); }catch(_){} };
+  call('start');
+  return ()=>{ if(window.__pfMidi===feed){ window.__pfMidi=null; call('stop'); } };
+}
 // The screen stays on while the Mic listens: who plays does not touch the phone (and a projector shows its screen). The store apps do it
 // themselves, a browser by its wake lock (given back by the phone whenever the page is hidden, so asked for again).
 function _keepAwake(){
@@ -16307,9 +16329,9 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       listenBlobRef.current=null; listenPCMRef.current=null; listenSegsRef.current=[];
       setMicListening(true);setMicArmed(false);setMicContext(true);
       // the level's rings: the phone's microphone as before; a connected input shows its own level against its loudest moment
-      let lineLv=0, lineEnv=0.01, volP=Promise.resolve();
+      let lineLv=0, lineEnv=0.01, volP=Promise.resolve(), midiOn=false;   // midiOn: a keyboard plays, its keys are painted and the sound is left alone
       const meter=()=>{
-        if(!input.line){ volP=startMicVol(); return; }
+        if(!input.line && !midiOn){ volP=startMicVol(); return; }
         setMicVolActive(true);
         const lvTick=()=>{ if(!micVolRef.current) return; setMicVolLevel(Math.min(1, lineLv)); micVolRef.current.raf=requestAnimationFrame(lvTick); };
         micVolRef.current={raf:requestAnimationFrame(lvTick), stream:{getTracks:()=>[]}, ac:null};
@@ -16431,15 +16453,47 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         let has=false; const P=_pfAudioIn();
         try{ has = P ? !!((await P.available())||{}).ok : !!(await _micUsbId()); }catch(_){ return; }
         if(!listenStreamRef.current || listenStreamRef.current!==input.stream) return;
-        if(has!==input.line && (has ? lineOk : true)) swapIn();
+        if(has!==input.line && !midiOn && (has ? lineOk : true)) swapIn();
       }, 600); };
       if(listenRouteRef.current) listenRouteRef.current();
       window.addEventListener('pfaudioroute', onRoute); try{ navigator.mediaDevices.addEventListener('devicechange', onRoute); }catch(_){}
       listenRouteRef.current=()=>{ clearTimeout(routeT); window.removeEventListener('pfaudioroute', onRoute); try{ navigator.mediaDevices.removeEventListener('devicechange', onRoute); }catch(_){} listenRouteRef.current=null; };
+      // THE KEYS OF A MIDI KEYBOARD — every key pressed, exactly, at once: those struck together (45 ms) are one chord, and its length is put right
+      // when they are let go. From its first tone the microphone is not painted (it would hear the same music again), until it is unplugged.
+      let keyGrp=null, keyT=null; const keyHeld=new Map();   // tone → {idx, t0}
+      const keysOut=()=>{ clearTimeout(keyT); keyT=null; const g=keyGrp; keyGrp=null; if(!g || !listenStreamRef.current) return;
+        if(!sessionStart.current) sessionStart.current=g.t0;
+        const idx=idxRef.current++, now=performance.now(), notes=[...g.n].map(([m,v])=>({m, v, durMs:300})).sort((x,y)=>x.m-y.m);
+        for(const [m] of g.n){ const h=keyHeld.get(m); if(h) h.idx=idx; }
+        setChords(p=>[...p,{n:notes,idx,startMs:Math.max(0,g.t0-sessionStart.current),recorded:true,mic:1,durQ:0.6}]);
+        setDisp(p=>p+1);
+        for(const [m,t1] of g.off) keyLen(idx, m, t1-g.t0);
+      };
+      const keyLen=(idx,m,ms)=>{ const d=Math.round(Math.max(120,Math.min(4000,ms)));
+        setChords(p=>{ let i=p.length-1; while(i>=0 && p[i].idx!==idx) i--; if(i<0) return p; const c=p[i], q=p.slice();
+          // the take's first chord names its painting by its tone and length: that one's own length is left as it was
+          q[i]={...c, n:i===0 ? c.n : c.n.map(x=>x.m===m ? {...x, durMs:d} : x), durQ:Math.max(c._k ? c.durQ : 0.25, Math.min(4, d/500)), _k:1}; return q; }); };
+      const midiOff=_micMidi((m,v)=>{
+        if(!listenStreamRef.current || m<21 || m>108) return; const now=performance.now();
+        if(v>0){
+          if(!midiOn){ midiOn=true; pendingNotes=null;pendingSig='';candSig='';candNotes=null;candCount=0; const at=listenStreamRef.current;
+            volP.catch(()=>{}).then(()=>{ if(listenStreamRef.current===at && midiOn){ stopMicVol(); meter(); } }); }
+          if(keyGrp && (now-keyGrp.t0>45 || keyGrp.n.has(m))) keysOut();
+          if(!keyGrp){ keyGrp={t0:now, n:new Map(), off:new Map()}; keyT=setTimeout(keysOut,45); }
+          keyGrp.n.set(m, Math.max(30,Math.min(118,v))); keyHeld.set(m,{idx:-1,t0:now}); lineLv=Math.max(lineLv, 0.25+0.7*v/127);
+          setActive(p=>{const s=new Set(p);s.add(m);return s;});
+        } else {
+          const h=keyHeld.get(m); keyHeld.delete(m); setActive(p=>{const s=new Set(p);s.delete(m);return s;});
+          if(!h) return; if(h.idx<0){ if(keyGrp && keyGrp.n.has(m)) keyGrp.off.set(m,now); } else keyLen(h.idx, m, now-h.t0);
+        }
+      }, ()=>{ if(!midiOn || !listenStreamRef.current) return; keysOut(); for(const m of keyHeld.keys()) setActive(p=>{const s=new Set(p);s.delete(m);return s;}); keyHeld.clear();
+        midiOn=false; lineLv=0; if(!input.line && !swapping){ stopMicVol(); meter(); } });
+      if(midiOff){ const letGo=listenRouteRef.current; listenRouteRef.current=()=>{ midiOff(); clearTimeout(keyT); for(const m of keyHeld.keys()) setActive(p=>{const s=new Set(p);s.delete(m);return s;}); letGo(); }; }
       let lineFloor=0, lineAt=0, lineHum=null, humAt=0;   // lineHum: the cable's own hum (50/60 Hz and its overtones) while nobody plays, taken off what is heard
       const tick=()=>{
         if(!listenStreamRef.current){stopMicListening();return;}
         if(swapping){ listenRafRef.current=requestAnimationFrame(tick); return; }
+        if(midiOn){ lineLv*=0.965; listenRafRef.current=requestAnimationFrame(tick); return; }
         if(input.lost()){ swapIn(); listenRafRef.current=requestAnimationFrame(tick); return; }
         input.read(buf);
         let rms=0;for(let i=0;i<buf.length;i++)rms+=buf[i]*buf[i];rms=Math.sqrt(rms/buf.length);
