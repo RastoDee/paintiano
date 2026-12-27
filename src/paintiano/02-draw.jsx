@@ -22130,6 +22130,8 @@ function _tClean(evts){ const L=[]; for(const e of evts) for(const n of e.n) L.p
   for(let i=0;i<L.length;i++){ const a=L[i]; if(a.x) continue; for(let j=i+1;j<L.length&&L[j].t<a.t+Math.max(a.n.durMs,40);j++){ const b=L[j]; if(b.x) continue; const same=b.t-a.t<40, d=Math.abs(a.n.m-b.n.m);
       if(d===0){ if(same){ const keep=(b.n.mel&&!a.n.mel)?b:a, drop=keep===a?b:a; keep.n.v=Math.max(keep.n.v,drop.n.v); keep.n.durMs=Math.max(keep.n.durMs,drop.n.durMs); if(drop.n.bass&&!keep.n.mel) keep.n.bass=true; drop.x=true; if(drop===a) break; } else a.n.durMs=Math.max(40,b.t-a.t-10); }
       else if((d===1||d===13)&&!!a.n.mel!==!!b.n.mel){ const o=a.n.mel?b:a; if(o.n.bass) continue; if(o===a&&!same) a.n.durMs=Math.max(60,b.t-a.t-10); else { o.x=true; if(o===a) break; } } } }
+  // two neighbours a semitone apart never sound together: the first one lets go when the second is struck
+  for(let i=0;i<L.length;i++){ const p=L[i]; if(p.x) continue; for(let j=i+1;j<L.length&&L[j].t<p.t+p.n.durMs;j++) if(!L[j].x&&L[j].t-p.t>=40&&Math.abs(L[j].n.m-p.n.m)===1){ p.n.durMs=L[j].t-p.t; break; } }
   for(const r of L) if(r.x) r.e.n=r.e.n.filter(n=>n!==r.n); const out=evts.filter(e=>e.n.length); out.forEach((e,i)=>{e.idx=i;}); return out; }
 // the theme when it comes back: the long notes answer with a neighbour or walk to the next note; the first two bars keep their beginning
 function _tVary(th,K,ch,B,x){ const o=[]; for(let i=0;i<th.length;i++){ const n=th[i], z=th[i+1]; if(!z||n.l<3||(n.b===0&&n.o===0)||(n.b===7)){ o.push(n); continue; } const a=n.d,b=z.d, g=b-a; const end=n.b*B+n.o+n.l; const put=(k,d,l)=>o.push({b:Math.floor((end-k)/B),o:(end-k)%B,l,d});
