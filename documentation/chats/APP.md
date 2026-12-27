@@ -397,3 +397,11 @@ first key takes over and the microphone is not painted until the instrument is u
 the native `PfMidiIn` (iPhone: AppDelegate.swift, CoreMIDI; Android: PfMidiInPlugin.java, MidiManager) through `window.__pfMidi`. Store
 apps only: a browser would ask everyone for a MIDI permission, and Safari has none. The first chord's own `durMs` is never changed (it
 names the painting, see `_micScore`). Compose does not take MIDI. Tried only with simulated bytes.
+
+**Whole chords at the Mic (27 Dec 2026, his "Ok vylepsi"):** a chord from sound used to give its three loudest peaks, often cut into two or
+three blocks. `pickChord` + `micEar` (04-songs.jsx) take the tones one by one, each with its overtones (up to six), from the last 8192
+samples, find the strokes in the last 4096, and keep a chord as one block until the next stroke or a new tone. Measured on chords, melodies
+and a voice mixed from recorded piano and guitar tones (a tone counts by its name, not its octave): tones of a guitar chord heard 62 -> 98 %,
+of a piano chord 67 -> 82 %, blocks for one chord 2.2 -> 1.0, melodies and a voice as good as before. The numbers in `_EAR` were searched
+for, do not change them by feel. Limits: an octave doubled in the chord is often heard as one tone; a piano chord that lies exactly on the
+overtones of its loud bass (F2 + C4 F4 A4) may be heard as the bass alone. MP3s and videos keep `pickPitches`. Not tried on a real instrument.

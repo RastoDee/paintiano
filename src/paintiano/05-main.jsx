@@ -871,7 +871,7 @@ async function _micStreamRaw(deviceId){
 const _pfAudioIn = ()=>{ try{ const C=window.Capacitor, P=C && C.Plugins && C.Plugins.PfAudioIn; return (P && P.start) ? P : null; }catch(_){ return null; } };
 async function _micLineIn(){
   const P=_pfAudioIn(); if(!P) return null;
-  const N=4096, ring=new Float32Array(N); let last=0, over=false;
+  const N=8192, ring=new Float32Array(N); let last=0, over=false;
   const feed=(b64)=>{ try{
     const bin=atob(b64), n=Math.min(N, bin.length>>1), off=(bin.length>>1)-n; ring.copyWithin(0, n);
     for(let i=0;i<n;i++){ const j=(off+i)*2, v=bin.charCodeAt(j)|(bin.charCodeAt(j+1)<<8); ring[N-n+i]=(v>32767 ? v-65536 : v)/32768; }
@@ -16312,7 +16312,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
           listenAcRef.current=ac;
           const src=ac.createMediaStreamSource(stream);
           const analyser=ac.createAnalyser();
-          analyser.fftSize=4096; // higher resolution for better pitch detection on complex music
+          analyser.fftSize=8192; // two frames are read from it: the long one tells the tones of a chord apart, its newer half catches the strokes
           // Analyser stays on the raw source — no compressor / HP — so the FFT
           // sees a true magnitude spectrum without DSP-induced peaks.
           src.connect(analyser);
@@ -16323,7 +16323,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       };
       let input=await openIn();
       listenStreamRef.current=input.stream;
-      const buf=new Float32Array(4096);
+      const big=new Float32Array(8192), buf=big.subarray(4096);   // buf: the newer half
       // The Mic only listens and paints: no sound is recorded (his word, 26 Dec 2026). An older take's own recording lets go here.
       if(listenBlobRef.current?.url){ try{ URL.revokeObjectURL(listenBlobRef.current.url); }catch(_){} }
       listenBlobRef.current=null; listenPCMRef.current=null; listenSegsRef.current=[];
@@ -16349,8 +16349,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         composedModeRef.current=true;
       }
       let lastCommit=performance.now();
-      const COMMIT_INTERVAL=50; // a tone must be heard in two commits in a row (~100 ms) before it is painted
-      const MIN_HOLD_MS=100;     // very short — catch quick changes; only filter very brief flickers
+      const COMMIT_INTERVAL=50; // the ear looks about twenty times a second
       // Adaptive noise gate is the ONLY filter — distinguishes silence/room
       // noise from any audio. Everything that gets past it gets painted, even
       // distorted or rough detections. The point is "I hear something" → paint,
@@ -16358,28 +16357,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       let noiseFloor=0.002;
       const NOISE_GATE_MULT=1.8;  // signal must be 1.8× the noise floor
       const RMS_FLOOR_MIN=0.003;  // absolute floor — true silence
-      let pendingSig='';
-      let pendingNotes=null;
-      let prevChordStart=performance.now();
-      // Stability gate 2-of-2: a CHANGE of event must be seen on 2 consecutive
-      // commits (~240ms) before it replaces the pending block. Single-frame
-      // harmonic flickers die here. Onset from silence is NOT gated — the
-      // first sound paints immediately (responsiveness preserved).
-      let candSig='';
-      let candNotes=null;
-      let candCount=0;
-      let candAt=0;
-      let pendStreak=0; // consecutive commits where the PENDING sig re-appeared
-      // ONSET DETECTION (spectral flux): a sharp rise of NEW spectral energy
-      // between commits = a note attack. Attacks cut blocks directly, so the
-      // painting follows the RHYTHM of the song, not just spectral identity
-      // drift. Detection sensitivity (noise gate etc.) is untouched.
-      let prevMag=null;
-      let fluxAvg=0;
-      let lastOnsetAt=0;
-      // CHROMA SMOOTHING: average the last 3 chroma frames before chord
-      // detection — kills single-frame template flapping.
-      const chromaHist=[];
+      // The chords and tones come from micEar (04-songs.jsx): whole chords, up to six tones, a new block with each stroke.
       const emitChord=(notes,heldMs)=>{
         // Silent painting — highlight + record, but NO playback during the
         // capture session (the user is already hearing the source audio).
@@ -16397,42 +16375,14 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         setChords(p=>{const next=[...p,{n:paintedNotes,idx,startMs,recorded:true,mic:1,durQ}];return next;});
         setDisp(p=>p+1);
       };
-      // Hybrid event builder:
-      //  • A triad really heard (3+ distinct tones fitting it) → triadic voicing (root + 3 + 5 + bass)
-      //  • Otherwise, if a dominant pitch is clearly above the rest → single note (melody)
-      //  • Otherwise, if multiple comparable peaks → 2–3 raw pitches as-is
-      // Returns {sig, notes} or null.
-      // TRANSCRIPTION FIX (music mode): sig is a sorted pitch-class set, NOT
-      // the raw midi list. Octave harmonics flicker between frames (C4↔C5)
-      // and the chord detector flaps around its 0.60 threshold (C-maj ↔ raw
-      // C,E,G) — both are the SAME musical content, so they must produce the
-      // SAME sig. Detection sensitivity (noise gate, pickPitches minMag,
-      // detectChord threshold) is untouched — only the block-identity changed.
-      const pcSig=(notes)=>{const s=[...new Set(notes.map(n=>((n.m%12)+12)%12))].sort((a,b)=>a-b);return s.join(',');};
-      // ONE MIC FOR EVERYTHING — the tones a frame holds, picked the way an MP3 is read (pickPitches: peaks over
-      // 12 % of the loudest, octave harmonics folded out, up to four): a voice or a whistle gives one tone, a band
-      // or a piano its melody, bass and chord — each with its own loudness. No fixed four-note voicing any more.
-      // A tone counts once it has sounded in two commits in a row (~100 ms) — a flicker, a reverb tail or room noise
-      // does not; the strongest three, and nothing under a quarter of the loudest. Fewer, truer blocks.
-      const seen=new Map();   // midi → consecutive commits heard
-      const buildEvent=(mag,liveSr)=>{
-        const peaks=pickPitches(mag,liveSr,0.25);
-        const now=new Set(peaks.map(p=>p.midi));
-        for(const k of [...seen.keys()]) if(!now.has(k)) seen.delete(k);
-        for(const p of peaks) seen.set(p.midi,(seen.get(p.midi)||0)+1);
-        const steady=peaks.filter(p=>(seen.get(p.midi)||0)>=2).slice(0,3);
-        if(!steady.length) return null;
-        const notes=steady.map(p=>({m:p.midi, v:Math.max(45,Math.min(115,Math.round(40+p.mag*75)))})).sort((a,b)=>a.m-b.m);
-        return { sig:pcSig(notes), notes };
-      };
+      const ear=micEar((notes,t0,t1)=>emitChord(notes, t1-t0));
       // ANOTHER INPUT — the connected one was pulled out or fell silent for good, or one was just plugged in: what sounded is painted,
       // the old one is let go, the right one opened, and the same painting goes on.
       let swapping=false; const fails=[];
       const swapIn=async()=>{
         if(swapping) return; swapping=true;
         const hold={getTracks:()=>[]}, now=performance.now(), old=input;
-        if(pendingNotes && now-prevChordStart>=MIN_HOLD_MS) emitChord(pendingNotes, now-prevChordStart);
-        pendingNotes=null;pendingSig='';candSig='';candNotes=null;candCount=0;pendStreak=0;prevMag=null;fluxAvg=0;seen.clear();
+        ear.rest(now); ear.drop();
         if(old.lost()){ fails.push(now); while(fails.length && now-fails[0]>20000) fails.shift(); if(fails.length>=3) lineOk=false; if(fails.length>=6){ swapping=false; stopMicListening(); return; } }
         listenStreamRef.current=hold;
         try{ await volP; }catch(_){}
@@ -16443,7 +16393,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         try{
           const next=await openIn();
           if(!here()){ next.stop(); if(!listenStreamRef.current) _micSessionPlayback(); return; }
-          input=next; listenStreamRef.current=next.stream; noiseFloor=0.002; lineFloor=0; lineHum=null; lineEnv=0.01; lineLv=0; meter();
+          input=next; listenStreamRef.current=next.stream; noiseFloor=0.002; lineFloor=0; lineHum=null; lineHum8=null; lineEnv=0.01; lineLv=0; meter();
         }catch(e){ if(here()){ stopMicListening(); setErr(micErrMsg(e)); setErrInfo(false); } }
         finally{ swapping=false; }
       };
@@ -16476,7 +16426,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       const midiOff=_micMidi((m,v)=>{
         if(!listenStreamRef.current || m<21 || m>108) return; const now=performance.now();
         if(v>0){
-          if(!midiOn){ midiOn=true; pendingNotes=null;pendingSig='';candSig='';candNotes=null;candCount=0; const at=listenStreamRef.current;
+          if(!midiOn){ midiOn=true; ear.drop(); const at=listenStreamRef.current;
             volP.catch(()=>{}).then(()=>{ if(listenStreamRef.current===at && midiOn){ stopMicVol(); meter(); } }); }
           if(keyGrp && (now-keyGrp.t0>45 || keyGrp.n.has(m))) keysOut();
           if(!keyGrp){ keyGrp={t0:now, n:new Map(), off:new Map()}; keyT=setTimeout(keysOut,45); }
@@ -16489,13 +16439,13 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       }, ()=>{ if(!midiOn || !listenStreamRef.current) return; keysOut(); for(const m of keyHeld.keys()) setActive(p=>{const s=new Set(p);s.delete(m);return s;}); keyHeld.clear();
         midiOn=false; lineLv=0; if(!input.line && !swapping){ stopMicVol(); meter(); } });
       if(midiOff){ const letGo=listenRouteRef.current; listenRouteRef.current=()=>{ midiOff(); clearTimeout(keyT); for(const m of keyHeld.keys()) setActive(p=>{const s=new Set(p);s.delete(m);return s;}); letGo(); }; }
-      let lineFloor=0, lineAt=0, lineHum=null, humAt=0;   // lineHum: the cable's own hum (50/60 Hz and its overtones) while nobody plays, taken off what is heard
+      let lineFloor=0, lineAt=0, lineHum=null, lineHum8=null, humAt=0, heardAt=0;   // lineHum: the cable's own hum (50/60 Hz and its overtones) while nobody plays, taken off what is heard
       const tick=()=>{
         if(!listenStreamRef.current){stopMicListening();return;}
         if(swapping){ listenRafRef.current=requestAnimationFrame(tick); return; }
         if(midiOn){ lineLv*=0.965; listenRafRef.current=requestAnimationFrame(tick); return; }
         if(input.lost()){ swapIn(); listenRafRef.current=requestAnimationFrame(tick); return; }
-        input.read(buf);
+        input.read(big);
         let rms=0;for(let i=0;i<buf.length;i++)rms+=buf[i]*buf[i];rms=Math.sqrt(rms/buf.length);
         const now=performance.now();
         let gate;
@@ -16511,76 +16461,18 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
           gate = Math.max(RMS_FLOOR_MIN, noiseFloor*NOISE_GATE_MULT);
         }
         if(rms<gate){
-          if(input.line && now-humAt>COMMIT_INTERVAL){ humAt=now; const m=fftMag(buf);
-            if(!lineHum) lineHum=Float32Array.from(m); else for(let i=0;i<m.length;i++) lineHum[i]+=(m[i]-lineHum[i])*(m[i]<lineHum[i] ? 0.4 : 0.08); }
-          if(pendingNotes){
-            const heldMs=now-prevChordStart;
-            if(heldMs>=MIN_HOLD_MS) emitChord(pendingNotes,heldMs);
-            pendingNotes=null;pendingSig='';
-          }
-          candSig='';candNotes=null;candCount=0;pendStreak=0;
-          prevMag=null;chromaHist.length=0;seen.clear();
+          if(input.line && now-humAt>COMMIT_INTERVAL){ humAt=now;
+            const learn=(h,m)=>{ if(!h) return Float32Array.from(m); for(let i=0;i<m.length;i++) h[i]+=(m[i]-h[i])*(m[i]<h[i] ? 0.4 : 0.08); return h; };
+            lineHum=learn(lineHum, fftMag(buf)); if(now-heardAt>200) lineHum8=learn(lineHum8, fftMag(big)); }   // the long frame: once the last tone has left it
+          ear.rest(now);
           listenRafRef.current=requestAnimationFrame(tick);return;
         }
+        heardAt=now;
         if(now-lastCommit>COMMIT_INTERVAL){
           lastCommit=now;
-          const mag=fftMag(buf);
-          if(input.line && lineHum) for(let i=0;i<mag.length;i++) mag[i]=Math.max(0, mag[i]-1.6*lineHum[i]);
-          const liveSr = input.sr();
-          // Spectral flux: sum of positive magnitude increases vs the previous
-          // commit. An onset is flux ≥ 2.2× its running average, at most one
-          // per 220ms. Cuts the pending block immediately — the painting
-          // follows note attacks (rhythm), not just spectral identity.
-          let isOnset=false;
-          if(prevMag&&prevMag.length===mag.length){
-            let flux=0;
-            for(let i=0;i<mag.length;i++){const d=mag[i]-prevMag[i];if(d>0)flux+=d;}
-            if(fluxAvg>0&&flux>fluxAvg*2.2&&(now-lastOnsetAt)>=220)isOnset=true;
-            fluxAvg=fluxAvg*0.9+flux*0.1;
-          }
-          prevMag=mag;
-          const ev=buildEvent(mag,liveSr);
-          if(ev){
-            if(isOnset&&pendingNotes){
-              // Note attack — cut now, even if the pitch content is the same
-              // (the same chord struck twice IS two musical events).
-              lastOnsetAt=now;
-              const heldMs=now-prevChordStart;
-              if(heldMs>=MIN_HOLD_MS) emitChord(pendingNotes,heldMs);
-              pendingSig=ev.sig;
-              pendingNotes=ev.notes;
-              prevChordStart=now;
-              candSig='';candNotes=null;candCount=0;pendStreak=0;
-            } else if(ev.sig===pendingSig){
-              // Same event still sounding. Wipe the candidate only after a
-              // SUSTAINED return (2 consecutive commits) — a single re-appearance
-              // between candidate frames must NOT eat quieter alternating content
-              // (loud chord + soft melody alternate frame-by-frame in real music).
-              pendStreak++;
-              if(pendStreak>=2){ candSig='';candNotes=null;candCount=0; }
-            } else if(!pendingNotes){
-              // Onset from silence — paint immediately, no gate.
-              lastOnsetAt=now;
-              pendingSig=ev.sig;
-              pendingNotes=ev.notes;
-              prevChordStart=now;
-              candSig='';candNotes=null;candCount=0;pendStreak=0;
-            } else {
-              // Differs from the pending event — needs 2 sightings (not
-              // necessarily consecutive) before it replaces the block.
-              pendStreak=0;
-              if(ev.sig===candSig){ candCount++; candNotes=ev.notes; }
-              else { candSig=ev.sig; candNotes=ev.notes; candCount=1; candAt=now; }
-              if(candCount>=2){
-                const heldMs=candAt-prevChordStart;
-                if(heldMs>=MIN_HOLD_MS) emitChord(pendingNotes,heldMs);
-                pendingSig=candSig;
-                pendingNotes=candNotes;
-                prevChordStart=candAt; // block starts when the new sound was first seen
-                candSig='';candNotes=null;candCount=0;
-              }
-            }
-          }
+          const clean=(m,h)=>{ if(input.line && h) for(let i=0;i<m.length;i++) m[i]=Math.max(0, m[i]-1.6*h[i]); return m; };
+          const quick=Float32Array.from(clean(fftMag(buf),lineHum));   // a copy: fftMag gives the same memory every time
+          ear.step(now, quick, clean(fftMag(big),lineHum8), input.sr());
         }
         listenRafRef.current=requestAnimationFrame(tick);
       };
