@@ -387,3 +387,6 @@ samples to `window.__pfIn`, because the web view often stays on the built-in mic
 input named "USB" (`_micUsbId`). Plugged in or out while listening, the sound moves over and the painting goes on (`swapIn`); no data
 from the adapter = the built-in microphone. For a connected input the threshold adapts (`lineFloor`) and its hum is learned and taken
 off (`lineHum`). In Safari on the web nothing can be done about the bug. Tried only with a simulated adapter; a real one is still to try.
+The screen stays on while the Mic listens (his "Y", for a guitar in and a projector out): `_keepAwake`, natively `PfAudioIn.awake` (iPhone)
+and `PfNative.awake` (Android), a wake lock in a browser. With two inputs connected the iPhone app keeps the one the phone itself chose.
+For a projector: Settings › Format wide, the phone on its side, two spreads = the painting alone on the screen, still listening.

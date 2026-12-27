@@ -44,6 +44,17 @@ public class PfNativePlugin extends Plugin {
         call.resolve();
     }
 
+    // The screen does not go dark while the Mic listens (who plays does not touch the phone)
+    @PluginMethod
+    public void awake(PluginCall call) {
+        final boolean on = Boolean.TRUE.equals(call.getBoolean("on", false));
+        getActivity().runOnUiThread(() -> {
+            if (on) getActivity().getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+            else getActivity().getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        });
+        call.resolve();
+    }
+
     // Text straight to one app (Spolu's "Send back" to WhatsApp, when the link came from there): its own chat list, no app picker.
     // Not installed any more: rejected, and the web app opens the share sheet instead
     @PluginMethod
