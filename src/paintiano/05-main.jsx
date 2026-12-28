@@ -18121,14 +18121,13 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       if(pr && pr.px && pr.nc){ px=pr.px; nc=pr.nc; nr=pr.nr; }
       else { const src=cvs.E || cvs.A || cvs.G; if(!src) return; nc=96; nr=Math.max(60,Math.min(200,Math.round(nc*src.height/src.width))); const c=document.createElement('canvas'); c.width=nc; c.height=nr; const x=c.getContext('2d'); x.drawImage(src,0,0,nc,nr);
         const raw=x.getImageData(0,0,nc,nr).data; px=[]; for(let i=0;i<nc*nr;i++) px.push({r:raw[i*4],g:raw[i*4+1],b:raw[i*4+2]}); }
-      const J=composeJamPreview(px,nc,nr,COF,'harmony',_fsCStage); if(!J || dead) return;
       const COL=[[127,168,255],[255,179,92],[143,220,150],[240,140,180],[196,160,255]], GOLD=[233,207,126];
-      const strip=(ev,st)=>{ const W=240, H=52, c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d'); x.fillStyle='#100d17'; x.fillRect(0,0,W,H);
+      const strip=(ev,st,J)=>{ const W=240, H=52, c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d'); x.fillStyle='#100d17'; x.fillRect(0,0,W,H);
         const T0=(ev[0]&&ev[0].startMs)||0, T=30000; let lo=127, hi=0; for(const e of ev){ if((e.startMs||0)-T0>T) break; for(const o of e.n){ lo=Math.min(lo,o.m); hi=Math.max(hi,o.m); } } if(hi<lo){ lo=48; hi=84; } const span=Math.max(12,hi-lo);
         for(const e of ev){ const t=(e.startMs||0)-T0; if(t>T) break; const ci=Math.max(0,J.keys.indexOf(e._who)), base=COL[ci%COL.length], cc=st==='G' ? base.map((q,i)=>Math.round(GOLD[i]*0.62+q*0.38)) : base;
           for(const o of e.n){ const X=4+t/T*(W-8), w=Math.max(2,(o.durMs||200)/T*(W-8)), Y=4+(1-(o.m-lo)/span)*(H-10); x.fillStyle='rgba('+cc[0]+','+cc[1]+','+cc[2]+','+(o.mel ? 1 : 0.6)+')'; x.fillRect(X,Y,w,2.6); } }
         return c.toDataURL('image/png'); };
-      setFsThumbs(m=>({...m, mA:strip(J.A,'A'), mE:strip(J.E,'E'), mG:strip(J.G,'G')}));
+      ['A','E','G'].forEach((st,i)=>tms.push(setTimeout(()=>{ if(dead) return; try{ const J=composeJamPreview(px,nc,nr,COF,'harmony',_fsCStage,st); if(!J || dead) return; const u=strip(J[st],st,J); setFsThumbs(m=>({...m, ['m'+st]:u})); }catch(_){} }, i*60)));   // one style at a time: each is a whole piece
     }catch(_){} }, 320+3*80+60));
     return ()=>{ dead=true; tms.forEach(clearTimeout); };
   },[_fsThumbKey]);
