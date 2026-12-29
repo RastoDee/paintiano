@@ -932,14 +932,14 @@ function ProBadge({ t, readScale = 1, size = 'md', tier = 'pro' }) {
 // {t} title · {m} the millions · {p} a price · {n} a number · {a} {b} names · {d} a date · {x} names
 const PW_TX = {
 EN:{sndH:'instruments and a fine-tuned sound',sndS:'Piano, Rhodes and Analog play in Free too. Pro adds the Organ B3, a real pipe organ and a real vibraphone. And you fine-tune every instrument with a finger: from lo-fi to bright, from a dry room to a cathedral, with an echo.',kSong:'Your song · {t}',kImg:'Your picture · {t}',h1a:'One song.',h1b:'{m} paintings.',
-rowFree:'9 painters, 2 versions each',rowPro:'24 painters, 7–8 versions each',rowFu:'2–4 painters together on one painting',rowBook:'The Book of Golden Music, 9 languages',rowBookN:'14 chapters',bookIn:'+ The Book of Golden Music included',bookInS:'14 chapters · 9 languages',bookAlone:'on its own',
+rowFree:'9 painters, endless swipes',rowPro:'24 painters, endless swipes',rowFu:'2–4 painters together on one painting',rowBook:'The Book of Golden Music, 9 languages',rowBookN:'14 chapters',bookIn:'+ The Book of Golden Music included',bookInS:'14 chapters · 9 languages',bookAlone:'on its own',
 chFu:'Fusion',chFuS:'2–4 painters on 1 painting',chJam:'Jam',chJamS:'2–4 composers play your photo',chA3S:'on your wall, no watermark',more:'See everything you get ↓',
 fuH:'Fusion — 2 to 4 painters on one painting',fuS:'Pick painters and they paint your song together.',fuStyles:'One song in the 3 ways of fusing:',
 stA:'Collage',stAs:'each their own way',stE:'Synthesis',stEs:'one shared work',stG:'Genesis',stGs:'a new artist from their genes',
 bigN:'different paintings from one song: 2–4 of the 24 painters, each one’s version and 3 ways of fusing',
 jamH:'Jam — 2 to 4 composers at once',jamS:'Paintiano works the other way too: it turns a photo into music. In a Jam 2 to 4 composers play it together. Pro adds 12 composers to the 3 you have.',photo:'your photo',haveC:'{x} — you have these',
 wallH:'Your song on the wall',wallS:'A3 export without a watermark — ready to print.',wallN:'3 songs',
-pntH:'painters',pntS:'For example these — each paints your song their own way.',varH:'versions of each',varS:'Swipe sideways and {a} paints it again — differently.',dotsFree:'Free {n} + painter of the day (a different one each day)',
+pntH:'painters',pntS:'For example these — each paints your song their own way.',varH:'versions of each',varS:'Swipe sideways and {a} paints it again — differently.',dotsFree:'Free {n} painters + painter of the day (a different one each day)',
 palH:'Your own palette',palS:'Each of the 12 notes has its colour. In Pro you set them your way.',
 all:'All of this',once:'Once. And it’s yours for good.',why:'For every song and every photo you ever open. No monthly payments, nothing renews by itself.',
 t1:'No subscription',t1s:'you pay once',t2a:'Paid via the App Store',t2g:'Paid via Google Play',t2s:'restore it on a new device',t2w:'14 days to get your money back',t2ws:'with one tap in the app',t3:'2 to 4 together',t3s:'painters on a painting, composers on a photo',t4:'Independent project',t4s:'made by one person',
@@ -958,14 +958,14 @@ ctaRen:'AI Pass for another year',ctaRenS:'{p} · until {d}',later:'Not now',
 doneK:'✓ Done',doneH1:'Pro is yours.',doneH2:'For good.',doneLead:'All 24 painters, fusions, Jam and 15 composers are unlocked.',offH:'Add the AI Pass too?',offS:'Write a mood or give a photo, AI composes music and your painters paint it. 30 pieces & melodies a day, for 12 months. Nothing renews by itself.',laterPaint:'Not now — let’s paint',
 passOkH:'The AI Pass is on',passOkS:'Up to 30 AI pieces & melodies a day, for 12 months.'},
 SK:{sndH:'nástroje a doladený zvuk',sndS:'Klavír, Rhodes a Analog hrajú aj vo Free. V Pro pribudne Organ B3, skutočný píšťalový organ a skutočný vibrafón. A každý nástroj doladíš prstom: od lo-fi po jasný, od suchej izby po katedrálu, k tomu ozvena.',kSong:'Tvoja pieseň · {t}',kImg:'Tvoj obrázok · {t}',h1a:'Jedna pieseň.',h1b:'{m} obrazov.',
-rowFree:'9 maliarov, každý 2 podoby',rowPro:'24 maliarov, každý 7–8 podôb',rowFu:'2–4 maliari spolu na jednom obraze',rowBook:'Kniha o zlatej hudbe, 9 jazykov',rowBookN:'14 kapitol',bookIn:'+ Kniha o zlatej hudbe v cene',bookInS:'14 kapitol · 9 jazykov',bookAlone:'samostatne',
+rowFree:'9 maliarov, swipe bez konca',rowPro:'24 maliarov, swipe bez konca',rowFu:'2–4 maliari spolu na jednom obraze',rowBook:'Kniha o zlatej hudbe, 9 jazykov',rowBookN:'14 kapitol',bookIn:'+ Kniha o zlatej hudbe v cene',bookInS:'14 kapitol · 9 jazykov',bookAlone:'samostatne',
 chFu:'Fúzia',chFuS:'2–4 maliari na 1 obraze',chJam:'Jam',chJamS:'2–4 skladatelia hrajú tvoju fotku',chA3S:'na stenu, bez watermarku',more:'Pozri, čo všetko dostaneš ↓',
 fuH:'Fúzia — 2 až 4 maliari na jednom obraze',fuS:'Vyber maliarov a namaľujú tvoju pieseň spolu.',fuStyles:'Jedna pieseň v 3 spôsoboch fúzie:',
 stA:'Koláž',stAs:'každý po svojom',stE:'Syntéza',stEs:'spoločné dielo',stG:'Genéza',stGs:'nový umelec z génov',
 bigN:'rôznych obrazov z jednej piesne: 2–4 z 24 maliarov, podoba každého a 3 spôsoby spojenia',
 jamH:'Jam — 2 až 4 skladatelia naraz',jamS:'Paintiano vie aj opačne: z fotky urobí hudbu. V Jame ju zahrajú 2 až 4 skladatelia naraz. V Pro máš 12 skladateľov navyše k trom, ktorých máš.',photo:'tvoja fotka',haveC:'{x} máš',
 wallH:'Tvoja pieseň na stene',wallS:'Export A3 bez watermarku — pripravený na tlač.',wallN:'3 piesne',
-pntH:'maliarov',pntS:'Napríklad títo — každý maľuje tvoju pieseň po svojom.',varH:'podôb každého',varS:'Potiahni do boku a {a} ju namaľuje znova — inak.',dotsFree:'Free {n} + maliar dňa (každý deň iný)',
+pntH:'maliarov',pntS:'Napríklad títo — každý maľuje tvoju pieseň po svojom.',varH:'podôb každého',varS:'Potiahni do boku a {a} ju namaľuje znova — inak.',dotsFree:'Free {n} maliarov + maliar dňa (každý deň iný)',
 palH:'Vlastná paleta',palS:'Každý z 12 tónov má svoju farbu. V Pro si ich nastavíš po svojom.',
 all:'Všetko toto',once:'Raz. A je to tvoje navždy.',why:'Na každú pieseň a každú fotku, ktorú kedy otvoríš. Žiadne mesačné platby, nič sa samo neobnoví.',
 t1:'Bez predplatného',t1s:'zaplatíš raz',t2a:'Platba cez App Store',t2g:'Platba cez Google Play',t2s:'obnovíš ju na novom zariadení',t2w:'14 dní na vrátenie',t2ws:'jedným ťuknutím v appke',t3:'Spolu 2 až 4',t3s:'maliari na obraze, skladatelia na fotke',t4:'Nezávislý projekt',t4s:'robí ho jeden človek',
@@ -984,14 +984,14 @@ ctaRen:'AI Pass na ďalší rok',ctaRenS:'{p} · do {d}',later:'Teraz nie',
 doneK:'✓ Hotovo',doneH1:'Pro je tvoje.',doneH2:'Navždy.',doneLead:'Všetkých 24 maliarov, fúzie, Jam a 15 skladateľov máš odomknutých.',offH:'Pridať aj AI Pass?',offS:'Napíšeš náladu alebo dáš fotku, AI zloží hudbu a tvoji maliari ju namaľujú. 30 skladieb a melódií denne, 12 mesiacov. Nič sa samo neobnoví.',laterPaint:'Teraz nie — ideme maľovať',
 passOkH:'AI Pass je zapnutý',passOkS:'Až 30 AI skladieb a melódií denne, 12 mesiacov.'},
 DE:{sndH:'Instrumente und fein abgestimmter Klang',sndS:'Klavier, Rhodes und Analog spielen auch in Free. Pro bringt die Orgel B3, eine echte Pfeifenorgel und ein echtes Vibrafon dazu. Und jedes Instrument stimmst du mit dem Finger ab: von Lo-fi bis hell, vom trockenen Raum bis zur Kathedrale, dazu ein Echo.',kSong:'Dein Song · {t}',kImg:'Dein Bild · {t}',h1a:'Ein Song.',h1b:'{m} Bilder.',
-rowFree:'9 Maler, je 2 Fassungen',rowPro:'24 Maler, je 7–8 Fassungen',rowFu:'2–4 Maler zusammen auf einem Bild',rowBook:'Das Buch der goldenen Musik, 9 Sprachen',rowBookN:'14 Kapitel',bookIn:'+ Das Buch der goldenen Musik inklusive',bookInS:'14 Kapitel · 9 Sprachen',bookAlone:'einzeln',
+rowFree:'9 Maler, Swipen ohne Ende',rowPro:'24 Maler, Swipen ohne Ende',rowFu:'2–4 Maler zusammen auf einem Bild',rowBook:'Das Buch der goldenen Musik, 9 Sprachen',rowBookN:'14 Kapitel',bookIn:'+ Das Buch der goldenen Musik inklusive',bookInS:'14 Kapitel · 9 Sprachen',bookAlone:'einzeln',
 chFu:'Fusion',chFuS:'2–4 Maler auf 1 Bild',chJam:'Jam',chJamS:'2–4 Komponisten spielen dein Foto',chA3S:'für die Wand, ohne Wasserzeichen',more:'Sieh dir an, was du bekommst ↓',
 fuH:'Fusion — 2 bis 4 Maler auf einem Bild',fuS:'Wähle Maler, und sie malen deinen Song gemeinsam.',fuStyles:'Ein Song auf die 3 Arten der Fusion:',
 stA:'Collage',stAs:'jeder auf seine Art',stE:'Synthese',stEs:'ein gemeinsames Werk',stG:'Genese',stGs:'ein neuer Künstler aus ihren Genen',
 bigN:'verschiedene Bilder aus einem Song: 2–4 der 24 Maler, die Fassung jedes einzelnen und 3 Arten der Fusion',
 jamH:'Jam — 2 bis 4 Komponisten zugleich',jamS:'Paintiano geht auch umgekehrt: Aus einem Foto wird Musik. In einer Jam spielen es 2 bis 4 Komponisten zusammen. Pro bringt 12 Komponisten zu deinen 3 dazu.',photo:'dein Foto',haveC:'{x} hast du schon',
 wallH:'Dein Song an der Wand',wallS:'A3-Export ohne Wasserzeichen — bereit zum Drucken.',wallN:'3 Songs',
-pntH:'Maler',pntS:'Zum Beispiel diese — jeder malt deinen Song auf seine Art.',varH:'Fassungen von jedem',varS:'Wisch zur Seite, und {a} malt ihn neu — anders.',dotsFree:'Free {n} + Maler des Tages (jeden Tag ein anderer)',
+pntH:'Maler',pntS:'Zum Beispiel diese — jeder malt deinen Song auf seine Art.',varH:'Fassungen von jedem',varS:'Wisch zur Seite, und {a} malt ihn neu — anders.',dotsFree:'Free {n} Maler + Maler des Tages (jeden Tag ein anderer)',
 palH:'Eigene Palette',palS:'Jeder der 12 Töne hat seine Farbe. In Pro stellst du sie selbst ein.',
 all:'Das alles',once:'Einmal. Und es gehört dir für immer.',why:'Für jeden Song und jedes Foto, das du je öffnest. Keine Monatszahlungen, nichts verlängert sich von selbst.',
 t1:'Kein Abo',t1s:'du zahlst einmal',t2a:'Bezahlt über den App Store',t2g:'Bezahlt über Google Play',t2s:'auf einem neuen Gerät wiederherstellbar',t2w:'14 Tage Geld zurück',t2ws:'mit einem Tippen in der App',t3:'2 bis 4 zusammen',t3s:'Maler auf einem Bild, Komponisten auf einem Foto',t4:'Unabhängiges Projekt',t4s:'von einem einzigen Menschen gemacht',
@@ -1010,14 +1010,14 @@ ctaRen:'AI Pass für ein weiteres Jahr',ctaRenS:'{p} · bis {d}',later:'Jetzt ni
 doneK:'✓ Fertig',doneH1:'Pro gehört dir.',doneH2:'Für immer.',doneLead:'Alle 24 Maler, Fusionen, Jam und 15 Komponisten sind freigeschaltet.',offH:'Auch den AI Pass dazu?',offS:'Schreib eine Stimmung oder gib ein Foto, die KI komponiert Musik, und deine Maler malen sie. 30 Stücke & Melodien am Tag, 12 Monate. Nichts verlängert sich von selbst.',laterPaint:'Jetzt nicht — lass uns malen',
 passOkH:'Der AI Pass ist aktiv',passOkS:'Bis zu 30 KI-Stücke & Melodien am Tag, 12 Monate lang.'},
 FR:{sndH:'instruments et un son réglé',sndS:'Le piano, le Rhodes et l’Analogique jouent aussi en Free. Pro ajoute l’Orgue B3, un vrai orgue à tuyaux et un vrai vibraphone. Et tu règles chaque instrument du doigt : du lo-fi au brillant, d’une pièce sèche à une cathédrale, avec un écho.',kSong:'Ta chanson · {t}',kImg:'Ton image · {t}',h1a:'Une chanson.',h1b:'{m} millions de tableaux.',
-rowFree:'9 peintres, 2 versions chacun',rowPro:'24 peintres, 7–8 versions chacun',rowFu:'2–4 peintres ensemble sur un seul tableau',rowBook:'Le Livre de la musique dorée, 9 langues',rowBookN:'14 chapitres',bookIn:'+ Le Livre de la musique dorée inclus',bookInS:'14 chapitres · 9 langues',bookAlone:'à l’unité',
+rowFree:'9 peintres, swipe sans fin',rowPro:'24 peintres, swipe sans fin',rowFu:'2–4 peintres ensemble sur un seul tableau',rowBook:'Le Livre de la musique dorée, 9 langues',rowBookN:'14 chapitres',bookIn:'+ Le Livre de la musique dorée inclus',bookInS:'14 chapitres · 9 langues',bookAlone:'à l’unité',
 chFu:'Fusion',chFuS:'2–4 peintres sur 1 tableau',chJam:'Jam',chJamS:'2–4 compositeurs jouent ta photo',chA3S:'pour ton mur, sans filigrane',more:'Vois tout ce que tu obtiens ↓',
 fuH:'Fusion — 2 à 4 peintres sur un tableau',fuS:'Choisis des peintres, et ils peignent ta chanson ensemble.',fuStyles:'Une chanson, de 3 façons de fusionner :',
 stA:'Collage',stAs:'chacun à sa façon',stE:'Synthèse',stEs:'une œuvre commune',stG:'Genèse',stGs:'un nouvel artiste né de leurs gènes',
 bigN:'tableaux différents d’une seule chanson : 2–4 des 24 peintres, la version de chacun et 3 façons de fusionner',
 jamH:'Jam — 2 à 4 compositeurs à la fois',jamS:'Paintiano marche aussi dans l’autre sens : une photo devient musique. Dans une Jam, 2 à 4 compositeurs la jouent ensemble. Pro ajoute 12 compositeurs aux 3 que tu as.',photo:'ta photo',haveC:'{x} : tu les as déjà',
 wallH:'Ta chanson au mur',wallS:'Export A3 sans filigrane — prêt à imprimer.',wallN:'3 chansons',
-pntH:'peintres',pntS:'Par exemple ceux-ci — chacun peint ta chanson à sa façon.',varH:'versions de chacun',varS:'Glisse sur le côté et {a} la repeint — autrement.',dotsFree:'Free {n} + peintre du jour (un autre chaque jour)',
+pntH:'peintres',pntS:'Par exemple ceux-ci — chacun peint ta chanson à sa façon.',varH:'versions de chacun',varS:'Glisse sur le côté et {a} la repeint — autrement.',dotsFree:'Free {n} peintres + peintre du jour (un autre chaque jour)',
 palH:'Ta propre palette',palS:'Chacune des 12 notes a sa couleur. Dans Pro, tu les règles à ta façon.',
 all:'Tout ceci',once:'Une fois. Et c’est à toi pour toujours.',why:'Pour chaque chanson et chaque photo que tu ouvriras. Pas de paiement mensuel, rien ne se renouvelle tout seul.',
 t1:'Sans abonnement',t1s:'tu paies une fois',t2a:'Payé via l’App Store',t2g:'Payé via Google Play',t2s:'à restaurer sur un nouvel appareil',t2w:'14 jours pour être remboursé',t2ws:'d’une touche dans l’app',t3:'2 à 4 ensemble',t3s:'peintres sur un tableau, compositeurs sur une photo',t4:'Projet indépendant',t4s:'fait par une seule personne',
@@ -1036,14 +1036,14 @@ ctaRen:'AI Pass pour une année de plus',ctaRenS:'{p} · jusqu’au {d}',later:'
 doneK:'✓ C’est fait',doneH1:'Pro est à toi.',doneH2:'Pour toujours.',doneLead:'Les 24 peintres, les fusions, la Jam et les 15 compositeurs sont débloqués.',offH:'Ajouter aussi l’AI Pass ?',offS:'Écris une ambiance ou donne une photo, l’IA compose la musique et tes peintres la peignent. 30 morceaux & mélodies par jour, pendant 12 mois. Rien ne se renouvelle tout seul.',laterPaint:'Pas maintenant — on peint',
 passOkH:'L’AI Pass est actif',passOkS:'Jusqu’à 30 morceaux & mélodies IA par jour, pendant 12 mois.'},
 ES:{sndH:'instrumentos y un sonido ajustado',sndS:'El piano, el Rhodes y el Analógico suenan también en Free. Pro añade el Órgano B3, un órgano de tubos real y un vibráfono real. Y ajustas cada instrumento con el dedo: del lo-fi al brillante, de una sala seca a una catedral, con eco.',kSong:'Tu canción · {t}',kImg:'Tu imagen · {t}',h1a:'Una canción.',h1b:'{m} millones de cuadros.',
-rowFree:'9 pintores, 2 versiones cada uno',rowPro:'24 pintores, 7–8 versiones cada uno',rowFu:'2–4 pintores juntos en un solo cuadro',rowBook:'El libro de la música dorada, 9 idiomas',rowBookN:'14 capítulos',bookIn:'+ El libro de la música dorada incluido',bookInS:'14 capítulos · 9 idiomas',bookAlone:'por separado',
+rowFree:'9 pintores, swipe sin fin',rowPro:'24 pintores, swipe sin fin',rowFu:'2–4 pintores juntos en un solo cuadro',rowBook:'El libro de la música dorada, 9 idiomas',rowBookN:'14 capítulos',bookIn:'+ El libro de la música dorada incluido',bookInS:'14 capítulos · 9 idiomas',bookAlone:'por separado',
 chFu:'Fusión',chFuS:'2–4 pintores en 1 cuadro',chJam:'Jam',chJamS:'2–4 compositores tocan tu foto',chA3S:'para tu pared, sin marca de agua',more:'Mira todo lo que obtienes ↓',
 fuH:'Fusión — de 2 a 4 pintores en un cuadro',fuS:'Elige pintores y pintan tu canción juntos.',fuStyles:'Una canción en las 3 formas de fusión:',
 stA:'Collage',stAs:'cada uno a su manera',stE:'Síntesis',stEs:'una obra común',stG:'Génesis',stGs:'un artista nuevo de sus genes',
 bigN:'cuadros distintos de una sola canción: 2–4 de los 24 pintores, la versión de cada uno y 3 formas de fusión',
 jamH:'Jam — de 2 a 4 compositores a la vez',jamS:'Paintiano también funciona al revés: convierte una foto en música. En una Jam la tocan juntos de 2 a 4 compositores. Pro suma 12 compositores a los 3 que tienes.',photo:'tu foto',haveC:'{x}: ya los tienes',
 wallH:'Tu canción en la pared',wallS:'Exportación A3 sin marca de agua — lista para imprimir.',wallN:'3 canciones',
-pntH:'pintores',pntS:'Por ejemplo estos — cada uno pinta tu canción a su manera.',varH:'versiones de cada uno',varS:'Desliza de lado y {a} la vuelve a pintar — distinta.',dotsFree:'Free {n} + pintor del día (cada día otro)',
+pntH:'pintores',pntS:'Por ejemplo estos — cada uno pinta tu canción a su manera.',varH:'versiones de cada uno',varS:'Desliza de lado y {a} la vuelve a pintar — distinta.',dotsFree:'Free {n} pintores + pintor del día (cada día otro)',
 palH:'Tu propia paleta',palS:'Cada una de las 12 notas tiene su color. En Pro los eliges a tu manera.',
 all:'Todo esto',once:'Una vez. Y es tuyo para siempre.',why:'Para cada canción y cada foto que abras. Sin pagos mensuales, nada se renueva solo.',
 t1:'Sin suscripción',t1s:'pagas una vez',t2a:'Pago con el App Store',t2g:'Pago con Google Play',t2s:'lo recuperas en un dispositivo nuevo',t2w:'14 días para devolverte el dinero',t2ws:'con un toque en la app',t3:'De 2 a 4 juntos',t3s:'pintores en un cuadro, compositores en una foto',t4:'Proyecto independiente',t4s:'lo hace una sola persona',
@@ -1062,14 +1062,14 @@ ctaRen:'AI Pass por otro año',ctaRenS:'{p} · hasta el {d}',later:'Ahora no',
 doneK:'✓ Listo',doneH1:'Pro es tuyo.',doneH2:'Para siempre.',doneLead:'Los 24 pintores, las fusiones, la Jam y los 15 compositores están desbloqueados.',offH:'¿Añadir también el AI Pass?',offS:'Escribe un estado de ánimo o da una foto, la IA compone música y tus pintores la pintan. 30 piezas y melodías al día, 12 meses. Nada se renueva solo.',laterPaint:'Ahora no — a pintar',
 passOkH:'El AI Pass está activo',passOkS:'Hasta 30 piezas y melodías IA al día, durante 12 meses.'},
 PT:{sndH:'instrumentos e um som afinado',sndS:'O piano, o Rhodes e o Analógico tocam também no Free. O Pro junta o Órgão B3, um órgão de tubos verdadeiro e um vibrafone verdadeiro. E afinas cada instrumento com o dedo: do lo-fi ao brilhante, de uma sala seca a uma catedral, com eco.',kSong:'Sua música · {t}',kImg:'Sua imagem · {t}',h1a:'Uma música.',h1b:'{m} milhões de pinturas.',
-rowFree:'9 pintores, 2 versões cada',rowPro:'24 pintores, 7–8 versões cada',rowFu:'2–4 pintores juntos numa só pintura',rowBook:'O Livro da Música Dourada, 9 idiomas',rowBookN:'14 capítulos',bookIn:'+ O Livro da Música Dourada incluído',bookInS:'14 capítulos · 9 idiomas',bookAlone:'em separado',
+rowFree:'9 pintores, swipe sem fim',rowPro:'24 pintores, swipe sem fim',rowFu:'2–4 pintores juntos numa só pintura',rowBook:'O Livro da Música Dourada, 9 idiomas',rowBookN:'14 capítulos',bookIn:'+ O Livro da Música Dourada incluído',bookInS:'14 capítulos · 9 idiomas',bookAlone:'em separado',
 chFu:'Fusão',chFuS:'2–4 pintores em 1 pintura',chJam:'Jam',chJamS:'2–4 compositores tocam sua foto',chA3S:'para a parede, sem marca d’água',more:'Veja tudo o que você ganha ↓',
 fuH:'Fusão — de 2 a 4 pintores numa pintura',fuS:'Escolha pintores e eles pintam sua música juntos.',fuStyles:'Uma música nos 3 jeitos de fundir:',
 stA:'Colagem',stAs:'cada um à sua maneira',stE:'Síntese',stEs:'uma obra em comum',stG:'Gênese',stGs:'um artista novo dos seus genes',
 bigN:'pinturas diferentes de uma só música: 2–4 dos 24 pintores, a versão de cada um e 3 jeitos de fundir',
 jamH:'Jam — de 2 a 4 compositores de uma vez',jamS:'O Paintiano também funciona ao contrário: transforma uma foto em música. Numa Jam, de 2 a 4 compositores a tocam juntos. O Pro soma 12 compositores aos 3 que você tem.',photo:'sua foto',haveC:'{x}: você já tem',
 wallH:'Sua música na parede',wallS:'Exportação A3 sem marca d’água — pronta para imprimir.',wallN:'3 músicas',
-pntH:'pintores',pntS:'Por exemplo estes — cada um pinta sua música do seu jeito.',varH:'versões de cada um',varS:'Deslize para o lado e {a} a pinta de novo — diferente.',dotsFree:'Free {n} + pintor do dia (um diferente a cada dia)',
+pntH:'pintores',pntS:'Por exemplo estes — cada um pinta sua música do seu jeito.',varH:'versões de cada um',varS:'Deslize para o lado e {a} a pinta de novo — diferente.',dotsFree:'Free {n} pintores + pintor do dia (um diferente a cada dia)',
 palH:'Paleta própria',palS:'Cada uma das 12 notas tem sua cor. No Pro você as define do seu jeito.',
 all:'Tudo isso',once:'Uma vez. E é seu para sempre.',why:'Para cada música e cada foto que você abrir. Sem mensalidade, nada se renova sozinho.',
 t1:'Sem assinatura',t1s:'você paga uma vez',t2a:'Pago pela App Store',t2g:'Pago pelo Google Play',t2s:'restaure num aparelho novo',t2w:'14 dias para ter o dinheiro de volta',t2ws:'com um toque no app',t3:'De 2 a 4 juntos',t3s:'pintores numa pintura, compositores numa foto',t4:'Projeto independente',t4s:'feito por uma só pessoa',
@@ -1088,14 +1088,14 @@ ctaRen:'AI Pass por mais um ano',ctaRenS:'{p} · até {d}',later:'Agora não',
 doneK:'✓ Pronto',doneH1:'O Pro é seu.',doneH2:'Para sempre.',doneLead:'Os 24 pintores, as fusões, a Jam e os 15 compositores estão desbloqueados.',offH:'Adicionar também o AI Pass?',offS:'Escreva um clima ou dê uma foto, a IA compõe a música e seus pintores a pintam. 30 peças e melodias por dia, 12 meses. Nada se renova sozinho.',laterPaint:'Agora não — vamos pintar',
 passOkH:'O AI Pass está ativo',passOkS:'Até 30 peças e melodias de IA por dia, durante 12 meses.'},
 ja:{sndH:'つの楽器と、細かく調整できる音',sndS:'ピアノ、ローズ、アナログは Free でも弾けます。Pro では B3 オルガン、本物のパイプオルガン、本物のビブラフォンが加わります。どの楽器も指で調整できます：lo-fi から明るい音まで、響かない部屋から大聖堂まで、エコーも。',kSong:'あなたの曲 · {t}',kImg:'あなたの画像 · {t}',h1a:'ひとつの曲。',h1b:'{m}枚の絵。',
-rowFree:'画家9人、それぞれ2つの表現',rowPro:'画家24人、それぞれ7〜8の表現',rowFu:'2〜4人の画家が1枚の絵をいっしょに',rowBook:'黄金の音楽の書・9言語',rowBookN:'全14章',bookIn:'+ 黄金の音楽の書つき',bookInS:'全14章・9言語',bookAlone:'単品',
+rowFree:'画家9人、スワイプは無限',rowPro:'画家24人、スワイプは無限',rowFu:'2〜4人の画家が1枚の絵をいっしょに',rowBook:'黄金の音楽の書・9言語',rowBookN:'全14章',bookIn:'+ 黄金の音楽の書つき',bookInS:'全14章・9言語',bookAlone:'単品',
 chFu:'フュージョン',chFuS:'2〜4人の画家で1枚の絵',chJam:'ジャム',chJamS:'2〜4人の作曲家があなたの写真を演奏',chA3S:'壁に飾れる、透かしなし',more:'手に入るものをすべて見る ↓',
 fuH:'フュージョン — 1枚の絵に2〜4人の画家',fuS:'画家を選ぶと、あなたの曲をいっしょに描きます。',fuStyles:'1曲を3つの融合のしかたで：',
 stA:'コラージュ',stAs:'それぞれのやり方で',stE:'合成',stEs:'ひとつの共同作品',stG:'創生',stGs:'遺伝子から生まれた新しい作家',
 bigN:'通りの異なる絵がひとつの曲から：24人から2〜4人、それぞれの表現、3つの融合のしかた',
 jamH:'ジャム — 2〜4人の作曲家がいっしょに',jamS:'Paintianoは逆もできます。写真を音楽にします。ジャムでは2〜4人の作曲家がいっしょに演奏します。Proなら、今の3人に12人の作曲家が加わります。',photo:'あなたの写真',haveC:'{x}はもう使えます',
 wallH:'あなたの曲を壁に',wallS:'透かしなしのA3書き出し — そのまま印刷できます。',wallN:'3曲',
-pntH:'人の画家',pntS:'たとえばこの画家たち — それぞれのやり方であなたの曲を描きます。',varH:'つの表現、ひとりずつ',varS:'横にスワイプすると、{a}がもう一度描きます — 別のやり方で。',dotsFree:'Free {n} + 今日の画家（毎日ちがう画家）',
+pntH:'人の画家',pntS:'たとえばこの画家たち — それぞれのやり方であなたの曲を描きます。',varH:'つの表現、ひとりずつ',varS:'横にスワイプすると、{a}がもう一度描きます — 別のやり方で。',dotsFree:'Free 画家{n}人 + 今日の画家（毎日ちがう画家）',
 palH:'自分のパレット',palS:'12の音にはそれぞれ色があります。Proでは自分の好みに設定できます。',
 all:'これがすべて',once:'一度だけ。ずっとあなたのもの。',why:'これから開くすべての曲と写真に。月額払いなし、自動更新もありません。',
 t1:'サブスクなし',t1s:'支払いは一度だけ',t2a:'App Storeで支払い',t2g:'Google Playで支払い',t2s:'新しい端末で復元できます',t2w:'14日以内なら返金',t2ws:'アプリでワンタップ',t3:'2〜4人いっしょに',t3s:'絵には画家、写真には作曲家',t4:'インディープロジェクト',t4s:'ひとりで作っています',
@@ -1114,14 +1114,14 @@ ctaRen:'AI Passをもう1年',ctaRenS:'{p} · {d}まで',later:'今はしない'
 doneK:'✓ 完了',doneH1:'Proはあなたのもの。',doneH2:'ずっと。',doneLead:'24人の画家、フュージョン、ジャム、15人の作曲家がすべて使えます。',offH:'AI Passも追加しますか？',offS:'ムードを書くか写真を渡すと、AIが音楽を作り、あなたの画家たちがそれを描きます。1日30曲とメロディー、12か月。自動更新はありません。',laterPaint:'今はしない — 描こう',
 passOkH:'AI Passが有効になりました',passOkS:'1日最大30曲とメロディーのAI作曲、12か月。'},
 zh:{sndH:'件乐器，加上细调的声音',sndS:'钢琴、Rhodes 和模拟合成器在 Free 里也能弹。Pro 加入 B3 风琴、真实的管风琴和真实的颤音琴。每件乐器都能用手指细调：从 lo-fi 到明亮，从干燥的小房间到大教堂，还有回声。',kSong:'你的歌 · {t}',kImg:'你的图片 · {t}',h1a:'一首歌。',h1b:'{m}幅画。',
-rowFree:'9 位画家，每位 2 种画法',rowPro:'24 位画家，每位 7–8 种画法',rowFu:'2–4 位画家合画一幅',rowBook:'《金色音乐之书》，9 种语言',rowBookN:'14 章',bookIn:'+ 含《金色音乐之书》',bookInS:'14 章 · 9 种语言',bookAlone:'单独购买',
+rowFree:'9 位画家，无限滑动',rowPro:'24 位画家，无限滑动',rowFu:'2–4 位画家合画一幅',rowBook:'《金色音乐之书》，9 种语言',rowBookN:'14 章',bookIn:'+ 含《金色音乐之书》',bookInS:'14 章 · 9 种语言',bookAlone:'单独购买',
 chFu:'融合',chFuS:'2–4 位画家画 1 幅画',chJam:'Jam',chJamS:'2–4 位作曲家演奏你的照片',chA3S:'挂上墙，无水印',more:'看看你能得到的一切 ↓',
 fuH:'融合 — 一幅画 2 到 4 位画家',fuS:'选好画家，他们一起画你的歌。',fuStyles:'同一首歌，3 种融合方式：',
 stA:'拼贴',stAs:'各展所长',stE:'合成',stEs:'一件共同的作品',stG:'创生',stGs:'由基因诞生的新艺术家',
 bigN:'种不同的画，来自一首歌：24 位画家中选 2–4 位，每位的画法，再加 3 种融合方式',
 jamH:'Jam — 2 到 4 位作曲家同时演奏',jamS:'Paintiano 也能反过来：把照片变成音乐。在 Jam 里，2 到 4 位作曲家一起演奏它。Pro 在你已有的 3 位之外再加 12 位作曲家。',photo:'你的照片',haveC:'{x}：你已经有了',
 wallH:'把你的歌挂上墙',wallS:'A3 导出，无水印 — 可直接打印。',wallN:'3首歌',
-pntH:'位画家',pntS:'比如这些 — 每位都用自己的方式画你的歌。',varH:'种画法，每位都有',varS:'左右滑动，{a} 就重画一遍 — 换一种画法。',dotsFree:'Free {n} + 每日画家（每天不同）',
+pntH:'位画家',pntS:'比如这些 — 每位都用自己的方式画你的歌。',varH:'种画法，每位都有',varS:'左右滑动，{a} 就重画一遍 — 换一种画法。',dotsFree:'Free {n} 位画家 + 每日画家（每天不同）',
 palH:'自己的调色板',palS:'12 个音各有颜色。在 Pro 里你可以按自己的喜好设定。',
 all:'这一切',once:'一次付款。永远属于你。',why:'适用于你打开的每一首歌和每一张照片。没有月费，也不会自动续费。',
 t1:'无订阅',t1s:'只付一次',t2a:'通过 App Store 支付',t2g:'通过 Google Play 支付',t2s:'换新设备可恢复',t2w:'14 天内可退款',t2ws:'在应用里一键完成',t3:'2 到 4 位一起',t3s:'画家合画一幅，作曲家合奏一张照片',t4:'独立项目',t4s:'由一个人制作',
@@ -1140,14 +1140,14 @@ ctaRen:'AI Pass 再续一年',ctaRenS:'{p} · 到 {d}',later:'以后再说',
 doneK:'✓ 完成',doneH1:'Pro 是你的了。',doneH2:'永远。',doneLead:'全部 24 位画家、融合、Jam 和 15 位作曲家都已解锁。',offH:'也加上 AI Pass 吗？',offS:'写下一种心情或给一张照片，AI 作曲，你的画家们把它画出来。每天 30 首曲子和旋律，12 个月。不会自动续费。',laterPaint:'以后再说 — 去画画',
 passOkH:'AI Pass 已开启',passOkS:'每天最多 30 首 AI 曲子和旋律，为期 12 个月。'},
 zhTW:{sndH:'件樂器，加上細調的聲音',sndS:'鋼琴、Rhodes 和類比合成器在 Free 裡也能彈。Pro 加入 B3 風琴、真實的管風琴和真實的顫音琴。每件樂器都能用手指細調：從 lo-fi 到明亮，從乾燥的小房間到大教堂，還有回聲。',kSong:'你的歌 · {t}',kImg:'你的圖片 · {t}',h1a:'一首歌。',h1b:'{m}幅畫。',
-rowFree:'9 位畫家，每位 2 種畫法',rowPro:'24 位畫家，每位 7–8 種畫法',rowFu:'2–4 位畫家合畫一幅',rowBook:'《金色音樂之書》，9 種語言',rowBookN:'14 章',bookIn:'+ 含《金色音樂之書》',bookInS:'14 章 · 9 種語言',bookAlone:'單獨購買',
+rowFree:'9 位畫家，無限滑動',rowPro:'24 位畫家，無限滑動',rowFu:'2–4 位畫家合畫一幅',rowBook:'《金色音樂之書》，9 種語言',rowBookN:'14 章',bookIn:'+ 含《金色音樂之書》',bookInS:'14 章 · 9 種語言',bookAlone:'單獨購買',
 chFu:'融合',chFuS:'2–4 位畫家畫 1 幅畫',chJam:'Jam',chJamS:'2–4 位作曲家演奏你的照片',chA3S:'掛上牆，無浮水印',more:'看看你能得到的一切 ↓',
 fuH:'融合 — 一幅畫 2 到 4 位畫家',fuS:'選好畫家，他們一起畫你的歌。',fuStyles:'同一首歌，3 種融合方式：',
 stA:'拼貼',stAs:'各展所長',stE:'合成',stEs:'一件共同的作品',stG:'創生',stGs:'由基因誕生的新藝術家',
 bigN:'種不同的畫，來自一首歌：24 位畫家中選 2–4 位，每位的畫法，再加 3 種融合方式',
 jamH:'Jam — 2 到 4 位作曲家同時演奏',jamS:'Paintiano 也能反過來：把照片變成音樂。在 Jam 裡，2 到 4 位作曲家一起演奏它。Pro 在你已有的 3 位之外再加 12 位作曲家。',photo:'你的照片',haveC:'{x}：你已經有了',
 wallH:'把你的歌掛上牆',wallS:'A3 匯出，無浮水印 — 可直接列印。',wallN:'3首歌',
-pntH:'位畫家',pntS:'例如這些 — 每位都用自己的方式畫你的歌。',varH:'種畫法，每位都有',varS:'左右滑動，{a} 就重畫一遍 — 換一種畫法。',dotsFree:'Free {n} + 每日畫家（每天不同）',
+pntH:'位畫家',pntS:'例如這些 — 每位都用自己的方式畫你的歌。',varH:'種畫法，每位都有',varS:'左右滑動，{a} 就重畫一遍 — 換一種畫法。',dotsFree:'Free {n} 位畫家 + 每日畫家（每天不同）',
 palH:'自己的調色盤',palS:'12 個音各有顏色。在 Pro 裡你可以照自己的喜好設定。',
 all:'這一切',once:'一次付款。永遠屬於你。',why:'適用於你打開的每一首歌和每一張照片。沒有月費，也不會自動續訂。',
 t1:'無訂閱',t1s:'只付一次',t2a:'透過 App Store 付款',t2g:'透過 Google Play 付款',t2s:'換新裝置可恢復',t2w:'14 天內可退款',t2ws:'在 App 裡一鍵完成',t3:'2 到 4 位一起',t3s:'畫家合畫一幅，作曲家合奏一張照片',t4:'獨立專案',t4s:'由一個人製作',
@@ -1194,12 +1194,12 @@ const PW_CN = { bach:'J. S. Bach', beethoven:'Beethoven', mozart:'Mozart', debus
 const PW_LOCALE = { EN:'en', SK:'sk', DE:'de', FR:'fr', ES:'es', PT:'pt-BR', ja:'ja', zh:'zh-CN', zhTW:'zh-TW' };
 const PW_IMG = new Map();   // song|picture → data URL ('' = could not paint) — kept while the app is open
 const _pwVN = (k) => (typeof ARTIST_VARIANT_N !== 'undefined' && ARTIST_VARIANT_N[k]) || 8;
-// how many paintings: 9 × 2 on Free, every variant of the 24 on Pro, and the fusions — 2 to 4 of the 24, each in any of
+// how many painters on Free and on Pro (a painter alone paints without end on both, 29 Dec 2026) — and how many fusions — 2 to 4 of the 24, each in any of
 // its variants, in 3 styles (the elementary sums of the variant counts, 2nd to 4th)
 function pwCounts() {
   let e1 = 0, e2 = 0, e3 = 0, e4 = 0;
   for (const k of PW_FREE.concat(PW_LOCK)) { const x = _pwVN(k); e4 += e3 * x; e3 += e2 * x; e2 += e1 * x; e1 += x; }
-  return { free: PW_FREE.length * 2, solo: e1, fu: (e2 + e3 + e4) * 3 };
+  return { free: PW_FREE.length, solo: PW_FREE.length + PW_LOCK.length, fu: (e2 + e3 + e4) * 3 };
 }
 function pwMil(L, n) {   // the millions as the sentence wants them
   const m = Math.floor(n / 1e6);
@@ -1423,7 +1423,7 @@ const PW_CSS = `
 .pw-dc i{width:9px;height:9px;border-radius:50%}
 .pw-dc i.on{background:rgba(228,216,191,.46)}.pw-dc i.pro{background:#f0d78a;box-shadow:0 0 6px rgba(240,215,138,.45)}.pw-dc i.no{visibility:hidden}
 .pw-dl{display:flex;justify-content:space-between;gap:8px;margin-top:10px;font-size:12px;line-height:1.25;color:rgba(228,216,191,.46)}
-.pw-dl b{color:#e4d8bf}.pw-dl .g b{color:#f0d78a}
+.pw-dl b{color:#e4d8bf}.pw-dl .g{white-space:nowrap}.pw-dl .g b{color:#f0d78a}
 .pw-pal{display:flex;gap:6px;margin-top:14px}.pw-pal i{flex:1;height:34px;border-radius:7px}
 [data-pw-sound],[data-pw-first]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 34px)}
 .pw-snd{margin-top:14px;padding:14px 12px 12px;border-radius:18px;border:1px solid rgba(240,215,138,.18);background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.01))}
@@ -1662,7 +1662,7 @@ function PwSheet({ restoreLabel, L, sit, ctx, pwPaint, pwSong, pwAi, onAiPlay, p
   const showSecs = sit === 'main' || sit === 'ai';
   const lockedC = Object.keys(PW_CN).filter((k) => !(typeof FREE_COMPOSER_KEYS !== 'undefined' ? FREE_COMPOSER_KEYS : ['chopin', 'satie', 'gershwin']).includes(k));
   const freeC = (typeof FREE_COMPOSER_KEYS !== 'undefined' ? FREE_COMPOSER_KEYS : ['chopin', 'satie', 'gershwin']).map((k) => PW_CN[k] || k).join(' · ');
-  const dots = []; for (const k of PW_FREE.concat(PW_LOCK)) { const n = _pwVN(k), cs = []; for (let i = 0; i < 8; i++) cs.push(<i key={i} className={i >= n ? 'no' : (PW_FREE.includes(k) && i < 2) ? 'on' : 'pro'} />); dots.push(<div className="pw-dc" key={k}>{cs}</div>); }
+  const dots = []; for (const k of PW_FREE.concat(PW_LOCK)) { const n = _pwVN(k), cs = []; for (let i = 0; i < 8; i++) cs.push(<i key={i} className={i >= n ? 'no' : PW_FREE.includes(k) ? 'on' : 'pro'} />); dots.push(<div className="pw-dc" key={k}>{cs}</div>); }
   const secs = showSecs ? (<>
     <div className="pw-sec" data-pw-first="1"><div className="pw-sh2"><h2>{T('fuH')}</h2></div>
       <p className="pw-sp">{T('fuS')}</p>
@@ -2069,7 +2069,7 @@ function ProPaywall({ t, reason, proStatus, onClose, onActivated, openCheckout, 
                 [tr('tierRowArtists', 'Artists'),       '9',     '24',     '24',  null],
                 [tr('tierRowComposers', 'Composers'),   '3',     '15',     '15',  null],
                 [tr('tierRowDaily', 'Artist & composer of the day'), yes,   no,       no,    '✦'],
-                [tr('tierRowTypes', 'Paint types'),     '2',     allWord,  allWord, null],
+                [tr('tierRowTypes', 'Paint types'),     '∞',     '∞',  '∞', null],
                 [tr('tierRowSig', 'Signature'),         yes,     yes,      yes,   null],
                 [tr('tierRowFusion', 'Fusion & Jam session'), no, yes,     yes,   null],
                 [tr('tierRowPalette', 'Custom palette'),ronly,   yes,      yes,   null],
