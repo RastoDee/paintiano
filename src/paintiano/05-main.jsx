@@ -646,16 +646,17 @@ function _isig5Rank(m){ const out=[]; for(const k in ISIG5_FORMS){ if(typeof COM
     ISIG5_FORMS[k].forEach((P,f)=>{ const N=ISIG5_FN[k][f]; const s=(_isig5Raw(m,P)-N[0])/N[1]; if(!b || s>b.s) b={k,f,s}; }); out.push(b); }
   return out.sort((a,b)=>(b.s-a.s) || (a.k<b.k?-1:1)); }
 const ISIG_CURATED = {
+  // h: which of the jam's pieces for this picture, sm: the chords at its summit, fix: the last look at its notes (all three chosen blind, with two critics, 29 Dec 2026)
   // by what the picture shows (the app reads light, colour and line — not that a family dances round a tree): keys, each composer's form (fms: 0 first, 1 second), the Jam's style
-  'The Starry Night — Van Gogh': {keys:['debussy','rachmaninov'], fs:'A', mode:'harmony'},   // the swirling sky in Debussy's colours, the dark village and cypress in Rachmaninov's — taking turns
-  'Water Lily Pond — Monet':     {keys:['debussy'], mode:'harmony'},                          // Monet's pond is Debussy's own water
+  'The Starry Night — Van Gogh': {keys:['debussy','rachmaninov'], fs:'A', h:3, fix:1, mode:'harmony'},   // the swirling sky in Debussy's colours, the dark village and cypress in Rachmaninov's — taking turns
+  'Water Lily Pond — Monet':     {keys:['debussy'], fix:1, mode:'harmony'},                          // Monet's pond is Debussy's own water
   'The Scream — Munch':          {keys:['beethoven','schubert'], fs:'A', mode:'harmony'},     // Beethoven's storm and Schubert's lonely wanderer — taking turns
-  'The Great Wave off Kanagawa — Hokusai': {keys:['debussy','beethoven'], fms:[0,0], fs:'G', mode:'harmony'},            // the sea (Debussy's Images) and the wave's force (a Beethoven sonata)
-  'A Sunday on La Grande Jatte — Seurat':  {keys:['debussy','bach'], fms:[1,1], fs:'E', mode:'harmony'},                 // a still sunny afternoon made of ordered dots: Arabesque and a Bach prelude
-  'Dance at Le Moulin de la Galette — Renoir': {keys:['chopin','hisaishi'], fms:[1,0], fs:'E', mode:'harmony'},          // people dancing in dappled light: two waltzes
+  'The Great Wave off Kanagawa — Hokusai': {keys:['debussy','beethoven'], fms:[0,0], fs:'E', sm:1, fix:1, mode:'harmony'},   // the sea (Debussy's Images) over the wave's force (a Beethoven sonata)
+  'A Sunday on La Grande Jatte — Seurat':  {keys:['bach','debussy'], fms:[1,1], fs:'E', h:1, fix:1, mode:'harmony'},      // a still sunny afternoon made of ordered dots: a Bach prelude and Arabesque
+  'Dance at Le Moulin de la Galette — Renoir': {keys:['chopin','hisaishi'], fms:[1,0], fs:'A', h:65, sm:3, fix:1, mode:'harmony'},   // people dancing in dappled light: two waltzes, taking turns
   'Mahana no atua — Gauguin':    {keys:['debussy','gershwin'], fms:[0,1], fs:'G', mode:'harmony'},                       // island colour and a warm, earthy rite
   'The Kiss — Klimt':            {keys:['rachmaninov','yiruma'], fms:[1,0], fs:'E', mode:'harmony'},                     // an embrace in gold: the Vocalise and a ballad
-  'Composition VII — Kandinsky': {keys:['vine','rachmaninov','gershwin'], fms:[0,0,0], fs:'G', mode:'harmony'},          // a storm of colour: Toccata, a Rachmaninov prelude, stride
+  'Composition VII — Kandinsky': {keys:['gershwin','vine'], fms:[0,0], fs:'A', h:2, fix:1, mode:'harmony'},   // a storm of colour: stride and a Toccata, answering each other
   'The Birth of Venus — Botticelli': {keys:['mozart','debussy'], fms:[0,1], fs:'E', mode:'harmony'},                     // grace on a sea breeze
   'Hunters in the Snow — Bruegel': {keys:['schubert','bach'], fms:[1,1], fs:'A', mode:'harmony'},                        // the tired way home through the cold, and the village's order below
   'The Newborn — La Tour':       {keys:['chopin','schubert'], fms:[0,1], fs:'E', mode:'harmony'},                        // one candle, two women, a sleeping child: a nocturne and a serenade
@@ -682,7 +683,7 @@ function computeImageSignature(img, title){
       const [,ss,ll]=toHsl(p.r,p.g,p.b); if(ss>25 && ll<85 && ll>6) vivid++; }
     const cur=(title && ISIG_CURATED[title]) ? ISIG_CURATED[title] : null;
     const bw=(vivid/(nc*nr))<0.05;
-    if(cur) return { keys:cur.keys.slice(), ...(cur.fms ? {fms:cur.fms.slice()} : {}), fs:cur.fs||null, mode:bw?'bw':(cur.mode||'harmony'), h:0, ...(cur.sf!=null ? {sf:cur.sf} : {}) };
+    if(cur) return { keys:cur.keys.slice(), ...(cur.fms ? {fms:cur.fms.slice()} : {}), fs:cur.fs||null, mode:bw?'bw':(cur.mode||'harmony'), h:cur.h|0, sm:cur.sm|0, fix:cur.fix|0, ...(cur.sf!=null ? {sf:cur.sf} : {}) };
     const base=pixelsToImageEvents(px,nc,nr,COF,'harmony','lr',0); const D=_imgDNA(px,nc,nr,base,COF);
     const hues=new Set(D.regions.filter(r=>!r.grey).map(r=>Math.round(r.hue/30)%12));
     const f={E:D.energy,L:D.lightness,W:D.warmth,C:D.chroma,K:D.contrast,T:D.texture,S:D.symmetry,R:Math.log(1+D.regions.length),H:hues.size,M:D.modeIdx};
@@ -8574,7 +8575,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   const favRestorePostRef = useRef(null);        // … and once it is loaded: AI compose / atmosphere / melody, then Play
   const imgReturnLoadRef = useRef(false);        // the next loadImage is "← image": the picture comes back as it was, not on ✦
   const _liteImgNextIsSigRef = useRef(false);   // Lite: the first picture ever opens on Scan, its first Surprise is ✦
-  const _setImgSigPin = (s)=>{ try{ globalThis.__IMG_SIG = s ? { keys:s.keys.slice(), fs:s.fs||null, h:(s.h|0), fms:(Array.isArray(s.fms) ? s.fms.slice() : null) } : null; }catch(_){} };
+  const _setImgSigPin = (s)=>{ try{ globalThis.__IMG_SIG = s ? { keys:s.keys.slice(), fs:s.fs||null, h:(s.h|0), sm:(s.sm|0), fix:(s.fix|0), fms:(Array.isArray(s.fms) ? s.fms.slice() : null) } : null; }catch(_){} };
   const _cOk = (k)=> !!k && (setupComposers.includes(k) || isDailyComposer(k)) && !composerIsLocked(k);
   // a composer the signature seated without Setup / Pro behind it leaves with the latch
   const _imgSigRelease = ()=>{
@@ -14124,7 +14125,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
           let _isg=null; try{ _isg=computeImageSignature(img, file.name.replace(/\.[^.]+$/,'')); }catch(_){}
           // a Spolu link: its composers play this picture, as its ✦ does (so a Pro composer plays for anyone, as a link's painter does)
           try{ const _sp=spImgPendRef.current; spImgPendRef.current=null;
-            if(_sp && _isg && (SAMPLE_IMAGES[_sp.i]||{}).t+'.jpg'===file.name) _isg={ ..._isg, keys:_sp.keys.slice(), fs:(_sp.keys.length>1 ? _sp.fs : null), fms:null, sf:0, mode:(_sp.p || _isg.mode) }; }catch(_){}
+            if(_sp && _isg && (SAMPLE_IMAGES[_sp.i]||{}).t+'.jpg'===file.name) _isg={ ..._isg, keys:_sp.keys.slice(), fs:(_sp.keys.length>1 ? _sp.fs : null), fms:null, h:0, sm:0, fix:0, sf:0, mode:(_sp.p || _isg.mode) }; }catch(_){}
           if(_isg){ if(autoMode==='bw') _isg.mode='bw'; else if(_isg.mode==='bw') _isg.mode='harmony'; }   // the canvas's own colour reading decides B/W
           // GOLD HOLDS — also when you pick another picture (26 Nov 2026, as for a piece of music): a composer or a Jam you chose (gold) plays
           // the new picture too — the composer, his form, the Jam and its 📌 stay; everything white (the app chose it) or a ✦: the picture opens
@@ -14221,7 +14222,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
             ? composeImageCallResponse(px,nc,nr,hueTable,startMode,_crKeys0)
             : _sf0 ? _sf0(px,nc,nr,hueTable,startMode)
             : COMPOSER_ENGINES[imgComposerRef.current]
-            ? COMPOSER_ENGINES[imgComposerRef.current](px,nc,nr,hueTable,startMode)
+            ? _imgSigClean(COMPOSER_ENGINES[imgComposerRef.current](px,nc,nr,hueTable,startMode), imgComposerRef.current)
             : scanImageEvents(px,nc,nr,hueTable,startMode,imgDirRef.current));
           try{ _setImgForcedBands(0); }catch(_){}
           if(loadTokenRef.current!==myToken)return; // user left during processing — abandon
@@ -14347,7 +14348,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       ? composeImageCallResponse(px,nc,nr,hueTable,mode,_crKeys)
       : _sf1 ? _sf1(px,nc,nr,hueTable,mode)
       : COMPOSER_ENGINES[imgComposerRef.current]
-      ? COMPOSER_ENGINES[imgComposerRef.current](px,nc,nr,hueTable,mode)
+      ? _imgSigClean(COMPOSER_ENGINES[imgComposerRef.current](px,nc,nr,hueTable,mode), imgComposerRef.current)
       : scanImageEvents(px,nc,nr,hueTable,mode,imgDirRef.current,_atmoBias);
     try{ _setImgForcedBands(0); }catch(_){}
     const _evtsT=_composerTimeline(_evtsLit);
