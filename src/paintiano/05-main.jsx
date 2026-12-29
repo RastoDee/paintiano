@@ -3729,7 +3729,7 @@ function pfGlowPic(src, W, H){ const c=document.createElement('canvas'); c.width
   return {W, H, px:p, hue, sat, lum, hist, all, part:all/n}; }
 // how a colour may glow (hue → strength, halo, how much of the painting's own pigment stays): orange and red glow in full; pink, blue and yellow would turn
 // into a neon filter over the painting, so more of its own paint shows through them and their halo is smaller (the outside critic, 29 Dec 2026)
-const PF_GLOW_HUE=[[0,1,.85,.12],[28,1,.9,.10],[54,.94,.52,.34],[90,.9,.6,.4],[160,.88,.6,.45],[205,.84,.55,.55],[240,.8,.5,.62],[274,.96,.75,.25],[300,.88,.6,.38],[328,.8,.48,.58],[348,.94,.7,.3],[360,1,.85,.12]];
+const PF_GLOW_HUE=[[0,1,.85,.12],[28,1,.9,.10],[54,.94,.52,.34],[90,.9,.6,.4],[160,.88,.6,.45],[205,.84,.55,.55],[240,.8,.5,.62],[274,.96,.75,.25],[300,.84,.42,.80],[328,.8,.48,.58],[348,.94,.7,.3],[360,1,.85,.12]];
 function pfGlowHue(h){ const T=PF_GLOW_HUE; let i=0; while(i<T.length-2 && h>T[i+1][0]) i++; const a=T[i], b=T[i+1], u=Math.max(0, Math.min(1, (h-a[0])/(b[0]-a[0]))); return [1,2,3].map(k=>a[k]+(b[k]-a[k])*u); }
 function pfGlowLayer(P, rgb, others){ if(P.part<.03) return null; const {W,H}=P, n=W*H, M=Math.max(...rgb), m=Math.min(...rgb), d=M-m; if(d<8) return null; const [r,g,b]=rgb, h0=(60*(M===r ? ((g-b)/d+6)%6 : M===g ? (b-r)/d+2 : (r-g)/d+4))%360, far=(a,z)=>{ const q=Math.abs(a-z)%360; return q>180 ? 360-q : q; };
   // the painting's own shade of the tone: the tone's hue if it has it, else the nearest one it does have
@@ -4859,6 +4859,9 @@ const STUDIO_HOME_CSS = `
 .pf-sh-intro.op,.pf-sh-intro.op>*,.pf-sh-intro.op>b em{animation-delay:.35s}
 .pf-sh-intro.op>b em{animation-delay:.75s}
 .pf-sh-intro.op.m{animation-duration:4.3s}   /* the tones' own words go with the tiles, as they turn into the smoke */
+.pf-sh-intro.op.m::before{height:52%;background:linear-gradient(to top,rgba(6,5,12,.97) 0%,rgba(6,5,12,.95) 68%,rgba(6,5,12,.6) 84%,rgba(6,5,12,0) 100%)}   /* a tile landing under the words fades out before it reaches them */
+.pf-sh-intro.op.m>*{animation:pfShCapIn .5s cubic-bezier(.2,.7,.2,1) .35s backwards,pfShCapOut .35s ease 3.75s forwards}   /* and the words leave before their shade does */
+@keyframes pfShCapOut{to{opacity:0}}
 .pf-sh-intro>small.g{color:#e2c477}
 .pf-sh-intro>b{display:block;margin-top:12px;font-family:'Cormorant Garamond','Songti SC','Noto Serif SC','Hiragino Mincho ProN','Yu Mincho',Georgia,serif;font-weight:600;font-size:min(var(--pf-cap),10.8cqw);line-height:1.04;color:#fff8ea;white-space:nowrap;text-shadow:0 2px 18px rgba(0,0,0,.6);animation-delay:1.62s}
 .pf-sh-intro>b em{display:block;font-style:normal;padding-bottom:.12em;background:linear-gradient(95deg,#ffd96e,#f6e7b8 50%,#f0c040);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;animation:pfShCapIn .5s cubic-bezier(.2,.7,.2,1) 1.78s both}
