@@ -80,5 +80,29 @@ if(K=='lull'){const b=60/84,L=.2,P=await seq(K),C=await pal(K),M=MEL[K];D=23.6;
   if(t>Z0-.1){const op=sm(Z0-.1,Z0+.9,t),hw=(dw/2-q/2-4)*k,hh=(dh/2-q/2-4)*k;x.save();if(z<1){x.beginPath();x.roundRect(px-hw,py-hh,2*hw,2*hh,14*k);x.clip();const s=Math.max(2*hw/W,2*hh/H,.0);const e=Math.min(1,s);x.translate(px,py);x.scale(e,e);x.translate(-W/2,-H/2)}form(P,cl(at(P,(t-L)*1000),24,29),op,1.12-.09*sm(Z0,19.5,t)+.006*Math.sin((t-Z0)*2.93),.5,.45);x.restore()}
   txt('3:07 am.','2027 is|187 minutes old.',t,0,3.3);txt('And it','won’t sleep.',t,3.75,6.7);txt('So we play it','a lullaby.',t,7.15,10.7);
   txt('3:08 am.','It’s asleep.',t,L+21*b+.1,19.2,{sh:.5,y1:700});pill('Brahms, Lullaby · inspired by Paul Klee',t,L+21*b+.4,19.2);end(t,19.5,'Your song is','a painting too.','Send it to whoever’s still up.')}}
+if(K=='noct'){const b=60/138,L=.2,P=await seq('noct_c'),C=await pal(K),M=MEL[K];D=27.4;
+ const HZ=930,NX=[.5,.26,.72,.4,.62,.18,.82,.34,.66,.5,.22,.78,.44,.6,.3,.7,.15,.85,.5];
+ const N=M.map((m,i)=>({t:L+m[0]*b,x:W*(i>26?(i==27?.43:.57):NX[(i*7)%19]),c:C[i],s:i*1.7,z:.62+.5*((i*37%11)/11),v:34+(m[2]-58)*1.5}));
+ N[28].z=N[27].z=1;
+ const lamp=(X,Y,z,c,al,fl,flip,sw=0)=>{const dim=flip?.34+.66*sw:1-.62*sw;x.save();x.translate(X,Y);x.scale(z,flip?-z*.9:z);x.globalCompositeOperation='lighter';x.globalAlpha=al*(flip?.22+.2*sw:(.42+.4*fl)*dim);let g=x.createRadialGradient(0,0,10,0,0,210+90*fl);g.addColorStop(0,c);g.addColorStop(1,'transparent');x.fillStyle=g;x.fillRect(-300,-300,600,600);x.globalCompositeOperation='source-over';x.globalAlpha=al*dim;
+  x.beginPath();x.moveTo(-34,58);x.bezierCurveTo(-62,0,-60,-66,-26,-74);x.lineTo(26,-74);x.bezierCurveTo(60,-66,62,0,34,58);x.closePath();x.fillStyle=c;x.fill();g=x.createRadialGradient(0,44,4,0,20,105);g.addColorStop(0,'rgba(255,250,225,.98)');g.addColorStop(.45,'rgba(255,222,150,.55)');g.addColorStop(1,'rgba(255,190,110,0)');x.fillStyle=g;x.fill();x.strokeStyle='rgba(60,20,10,.28)';x.lineWidth=2;for(const k of[-.45,0,.45]){x.beginPath();x.moveTo(k*40,-73);x.quadraticCurveTo(k*105,-10,k*58,58);x.stroke()}x.fillStyle='rgba(70,30,15,.65)';x.fillRect(-34,56,68,5);x.restore()};
+ const tz=[[0,0],[5.65,58],[10.87,121],[16.09,166],[18.9,187]];const clock=t=>{let i=0;while(i<3&&t>tz[i+1][0])i++;const[a,p]=tz[i],[c2,q]=tz[i+1];const m=Math.floor(p+(q-p)*cl((t-a)/(c2-a))+1e-6);return[(Math.floor(m/60)||12),String(m%60).padStart(2,'0')]};
+ const Q=34,dw=172,dh=300,S={a:[-dw/2,-dh/2,dw,0],g:[-dw/2,0,dw,0],d:[-dw/2,dh/2,dw,0],f:[-dw/2,-dh/2,dh/2,1],b:[dw/2,-dh/2,dh/2,1],e:[-dw/2,0,dh/2,1],c:[dw/2,0,dh/2,1]};
+ const seg=(X,k)=>{const[a,o,l,v]=S[k];x.save();x.translate(X+a,o);if(v)x.rotate(Math.PI/2);const h=Q/2,g=4;x.beginPath();x.moveTo(g,0);x.lineTo(g+h,-h);x.lineTo(l-g-h,-h);x.lineTo(l-g,0);x.lineTo(l-g-h,h);x.lineTo(g+h,h);x.closePath();x.fill();x.restore()};
+ const clk=(t,th)=>{const m=eo((t-18.9)/.8);if(t<18.9)return;const V=sm(22.0,22.5,t),pop=Math.exp(-Math.max(0,t-22.37)*2.6)*(t>22.37?1:0),px=905+(540-905)*m,py=1295+(960-1295)*m,k=(.13+.87*m)*(1+.05*pop);x.save();x.translate(px,py);x.rotate(th);x.scale(k,k);
+  const G=(c,bl,al)=>{x.globalAlpha=al;x.fillStyle=c;x.shadowColor='#ff8a3c';x.shadowBlur=bl;const s=(p,q)=>p+(q-p)*V,A=s(-262,-372),B2=s(38,124),C2=s(272,372),O=s(-118,-124);for(const q of'abgcd')seg(A,q);for(const q of'abcdef')seg(B2,q);for(const q of'abc')seg(C2,q);
+   // the colon opens into a V (drawn upside down, the picture is turned by then)
+   const top=-dh/2,bot=dh/2;if(V<=0){for(const y of[-62,62]){x.beginPath();x.roundRect(O-20,y-20,40,40,9);x.fill()}}else{const h=dw/2*V,a=[O,-62+(top+62)*V],l=[O-h,62+(bot-62)*V],r2=[O+h,62+(bot-62)*V];x.strokeStyle=c;x.lineWidth=Q;x.lineCap='round';x.lineJoin='round';x.beginPath();x.moveTo(...l);x.lineTo(...a);x.lineTo(...r2);x.stroke()}};
+  G('#ffb067',46+60*pop,1);G('#fff3df',0,.35+.5*pop);x.restore()};
+ F=t=>{const f=at(P,(t-L)*1000),day=.42*sm(18.9,20.6,t),R=sm(20.15,21.75,t),th=Math.PI*R;bg('#0a0d22');x.save();if(R>0){const k=Math.max(1,Math.abs(Math.cos(th))+H/W*Math.abs(Math.sin(th)));x.translate(W/2,H/2);x.rotate(th);x.scale(k,k);x.translate(-W/2,-H/2)}form(P,Math.max(1,f),1,1.1-.08*sm(0,22,t),.5,.45);
+  x.save();x.globalCompositeOperation='multiply';let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1a2358');g.addColorStop(.5,'#5a4a86');g.addColorStop(1,'#1b1c50');x.fillStyle=g;x.globalAlpha=1-.8*day;x.fillRect(0,0,W,H);x.restore();
+  const A=[...N].filter(n=>t>=n.t-.01).sort((p,q)=>p.z-q.z);
+  for(const n of A){const u=t-n.t,p=eo(u/.35),Y=HZ+110-(n.v*u*1.55+90*eo(u/1.6))*(.75+.4*n.z)*1.1,X=n.x+16*Math.sin(u*.9+n.s),z=n.z*(.45+.55*p)*Math.pow(.955,u),al=p*(1-sm(-150,-60,-Y-0)*0),fl=Math.exp(-u*3.2);const ry=2*(HZ+150)-Y;if(ry<H+100&&u>.05)lamp(X,ry,z,n.c,al*.8,fl,1,R);lamp(X,Y,z,n.c,al,fl,0,R)}
+  for(const[X,e]of[[492,0],[588,1]]){const Y=HZ+40-34*t+8*Math.sin(t+e*2),z=.3-.004*t,al=1-sm(18,19.5,t);lamp(X,Y,z,'#ffb04a',al,.25,0);lamp(X,2*(HZ+110)-Y,z,'#ffb04a',al*.8,0,1)}x.restore();
+  shade(860,.42*(1-sm(18.8,19.3,t)));
+  txt('No fireworks.','Just Chopin.',t,0,5.2);txt('Every note','lets a light go.',t,5.75,10.5);txt('And the song','paints the night.',t,11,15.8);txt('First night','of 2027.',t,16.2,18.75);
+  x.fillStyle='rgba(6,6,24,'+.36*sm(18.95,19.6,t)+')';x.fillRect(0,0,W,H);clk(t,th);
+  const[hh,mm]=clock(t);x.save();x.globalAlpha=1-sm(18.9,19.15,t);x.textAlign='right';x.font='600 46px "Courier New",monospace';x.letterSpacing='2px';x.shadowColor='rgba(255,90,20,.9)';x.shadowBlur=16;x.fillStyle='#ffb067';x.fillText(`1 1 '27  ${hh}:${mm} AM`,1000,1310);x.restore();
+  pill('Chopin, Nocturne op. 9/2 · inspired by Hokusai',t,19.6,23.9);end(t,24.2,'Your song is','a painting too.','What was your first song of 2027?')}}
 window.DUR=D;window.shot=t=>{x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.shadowBlur=0;x.shadowColor='transparent';F(t);return c.toDataURL('image/jpeg',.93)};window.ready=1;
 </script>
