@@ -173,6 +173,11 @@ Superseded rules are left out. When he decides something new, change the line he
   (the yellow is D's, not half G's), the brush strokes stay to be seen in the light, a fast run and a painting nearly all in one colour
   glow softer (no flashing), reduced motion too. A painting without colour just stands. "Swipe up" stands under the title from the
   reveal on, for whoever has not swiped yet. Pictures (images) are not touched.
+- **Shorter, and a light that fits each colour** (29 Dec 2026, his pick after the outside critic's 7.9: all three). The painting stands
+  8-9 s after the tap (`PF_OPEN_A/_B` 3.3 / 6 s, before 6.6 / 12.2). `PF_GLOW_HUE`: orange and red glow in full, pink, blue and yellow keep
+  more of their own paint and a smaller halo (they looked like a neon filter). For You has no first-minute card 1 over the painting:
+  the line under the title says "Swipe up", its arrow moves a little (cards 2 and 3, and the Studio's, stay). Slovak declines the
+  name: "inšpirované Robertom Delaunayom" (`pfInsp`, `PF_SK_BY`; a new painter or composer needs a line there).
 - **↑ after the opening: a new painting full of colour at once, then ✦, then the shuffle** (his pick, 26 Dec 2026). Before: the Mosaic
   again, Kandinsky, ✦. Step `color` in `_feedNextLook`, from the piece's own list.
 - **The first screen shows paintings full of colour, never two or three colours** (26 Dec 2026, his word). How many colours come out
