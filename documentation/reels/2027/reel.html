@@ -55,5 +55,30 @@ if(K=='cancan'){const T=await import('three');const b=60/152,L=.3,E=48*b+L;D=26;
   cam.position.set(X*(1-u),Y+(top-Y)*u,z*(1-u));cam.up.set(Math.sin(t*15+1.2)*.2*(1-u),1,-u*60);cam.lookAt((X+Math.cos(t*13)*.6)*(1-u),(Y-.75)*(1-u),(z-1.7)*(1-u)-.001);m.scale.z=1-u*.97;scn.fog.near=4+40*u;scn.fog.far=11+60*u;R3.render(scn,cam);x.drawImage(R3.domElement,0,0)}
   const a=sm(E-.25,E+.12,tt);if(a>0)cover(i,a,1+.03*(1-eo((tt-E)/1.2)));const fl=tt-E;if(fl>0&&fl<.35){x.globalAlpha=.5*(1-fl/.35);bg('#fff');x.globalAlpha=1}
   txt('POV: you are','one note.',tt,0,3.4,{sh:.75});txt('This is all','one painting.',tt,16*b+L,16*b+L+3.6,{sh:.75});txt('You just flew','through a song.',tt,E+.35,22.6,{sh:.85,y1:820});pill('Offenbach, Can-can · inspired by Hokusai and Klimt',tt,E+.5,22.6);end(tt,22.8,'What does your song','look like inside?','Tag someone who’d ride it.')}}
+
+if(K=='lull'){const b=60/84,L=.2,P=await seq(K),C=await pal(K),M=MEL[K];D=23.6;
+ const DX=[250,540,830],cy=1075,dw=200,dh=330,q=40,Zc=[540,cy];
+ // segments: a top, b upper right, c lower right, d bottom, e lower left, f upper left, g middle
+ const S={a:[-dw/2,-dh/2,dw,0],g:[-dw/2,0,dw,0],d:[-dw/2,dh/2,dw,0],f:[-dw/2,-dh/2,dh/2,1],b:[dw/2,-dh/2,dh/2,1],e:[-dw/2,0,dh/2,1],c:[dw/2,0,dh/2,1]};
+ const seg=(X,k,col,al,glow)=>{const[a,o,l,v]=S[k];x.save();x.translate(X+a,cy+o);if(v)x.rotate(Math.PI/2);x.globalAlpha=al;x.fillStyle=col;x.shadowColor=col;x.shadowBlur=glow;const h=q/2,g=5;x.beginPath();x.moveTo(g,0);x.lineTo(g+h,-h);x.lineTo(l-g-h,-h);x.lineTo(l-g,0);x.lineTo(l-g-h,h);x.lineTo(g+h,h);x.closePath();x.fill();x.restore()};
+ const O=[];for(const k of 'abgcd')O.push([DX[0]-40,k]);O.push([0,'t'],[0,'u']);for(const k of 'abcdef')O.push([DX[1]-8,k]);for(const k of 'abc')O.push([DX[2]+20,k]);
+ const CX=(DX[0]-40+dw/2+DX[1]-8-dw/2)/2;const AM='#ff9b3d';let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;const CF=[...Array(90)].map(()=>[rnd()*W,1330+Math.pow(rnd(),.8)*520,rnd()*6.3,10+rnd()*16,C[Math.floor(rnd()*C.length)],rnd()]);
+ const lit=t=>{let r=AM,a=.5;for(let i=0;i<16;i++){const u=t-(L+M[i][0]*b);if(u>=0){r=C[i];a=.5+.5*Math.exp(-u*3)}}return[r,a]};
+ const room=t=>{const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0b1230');g.addColorStop(.62,'#121a3c');g.addColorStop(1,'#080a18');x.fillStyle=g;x.fillRect(-W,-H,3*W,3*H);
+  x.fillStyle='#1b1626';x.fillRect(-W,1290,3*W,2*H);x.fillStyle='rgba(255,255,255,.07)';x.fillRect(-W,1290,3*W,3);
+  const[lc,la]=lit(t);x.save();x.globalAlpha=.34*la;let r=x.createRadialGradient(540,cy,60,540,cy,900);r.addColorStop(0,lc);r.addColorStop(1,'transparent');x.fillStyle=r;x.fillRect(-W,-H,3*W,3*H);x.restore();
+  for(const f of CF){x.save();x.translate(f[0],f[1]);x.scale(1,.55);x.rotate(f[2]);x.globalAlpha=.55;x.fillStyle=f[4];if(f[5]<.35){x.beginPath();x.arc(0,0,f[3]*.5,0,7);x.fill()}else x.fillRect(-f[3]/2,-f[3]/4,f[3],f[3]/2);x.restore()}
+  // the clock
+  x.save();x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=60;x.shadowOffsetY=24;x.fillStyle='#262234';x.beginPath();x.roundRect(40,810,1000,520,74);x.fill();x.restore();x.fillStyle='rgba(255,255,255,.10)';x.beginPath();x.roundRect(90,814,900,5,3);x.fill();x.fillStyle='#07060c';x.beginPath();x.roundRect(82,850,916,440,44);x.fill();
+  // party hat on the corner
+  x.save();x.translate(868,820);x.rotate(.24+.02*Math.sin(t*2.2));x.scale(.86,.86);const hg=x.createLinearGradient(-90,0,90,0);hg.addColorStop(0,'#e0356f');hg.addColorStop(1,'#8c1f6b');x.fillStyle=hg;x.beginPath();x.moveTo(-92,0);x.lineTo(0,-226);x.lineTo(92,0);x.quadraticCurveTo(0,26,-92,0);x.fill();x.save();x.clip();x.strokeStyle='#ffd257';x.lineWidth=17;for(let i=0;i<5;i++){x.beginPath();x.moveTo(-130,-20-i*62);x.lineTo(130,-84-i*62);x.stroke()}x.restore();x.fillStyle='#fff1c9';for(let i=0;i<11;i++){const a=i/11*6.283;x.beginPath();x.arc(Math.cos(a)*15,-226+Math.sin(a)*15,13,0,7);x.fill()}x.restore();
+  for(const[X,k]of[[DX[0]-40,'fe'],[DX[1]-8,'g'],[DX[2]+20,'defg']])for(const s of k)seg(X,s,'#ffffff',.045,0);
+  O.forEach(([X,k],i)=>{const u=t-(L+M[i][0]*b),br=.80+.12*Math.sin(t*1.6),on=u>=0,col=on?C[i]:AM,fl=on?Math.max(0,1-u/.4):0;const put=(c,al,gl)=>{if(k=='t'||k=='u'){x.save();x.globalAlpha=al;x.fillStyle=c;x.shadowColor=c;x.shadowBlur=gl;x.beginPath();x.roundRect(CX-21,cy+(k=='t'?-92:50),42,42,11);x.fill();x.restore()}else seg(X,k,c,al,gl)};put(col,on?1:br,on?34+50*fl:26);if(fl>0)put('#ffffff',fl*.8,40)});
+  x.save();x.globalAlpha=.8;x.fillStyle=AM;x.font='800 34px I';x.textAlign='right';x.fillText('AM',976,1272);x.restore()};
+ const Z0=L+15*b,Z1=L+20.2*b;
+ F=t=>{const z=sm(Z0,Z1,t),k=Math.pow(13,Math.pow(z,1.25)),hx=DX[1]-8;bg('#06050b');x.save();const px=hx+(540-hx)*z,py=cy+(960-cy)*z;x.translate(px,py);x.scale(k,k);x.translate(-hx,-cy);if(z<1)room(t);x.restore();
+  if(t>Z0-.1){const op=sm(Z0-.1,Z0+.9,t),hw=(dw/2-q/2-4)*k,hh=(dh/2-q/2-4)*k;x.save();if(z<1){x.beginPath();x.roundRect(px-hw,py-hh,2*hw,2*hh,14*k);x.clip();const s=Math.max(2*hw/W,2*hh/H,.0);const e=Math.min(1,s);x.translate(px,py);x.scale(e,e);x.translate(-W/2,-H/2)}form(P,cl(at(P,(t-L)*1000),24,29),op,1.12-.09*sm(Z0,19.5,t)+.006*Math.sin((t-Z0)*2.93),.5,.45);x.restore()}
+  txt('3:07 am.','2027 is|187 minutes old.',t,0,3.3);txt('And it','won’t sleep.',t,3.75,6.7);txt('So we play it','a lullaby.',t,7.15,10.7);
+  txt('3:08 am.','It’s asleep.',t,L+21*b+.1,19.2,{sh:.5,y1:700});pill('Brahms, Lullaby · inspired by Paul Klee',t,L+21*b+.4,19.2);end(t,19.5,'Your song is','a painting too.','Send it to whoever’s still up.')}}
 window.DUR=D;window.shot=t=>{x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.shadowBlur=0;x.shadowColor='transparent';F(t);return c.toDataURL('image/jpeg',.93)};window.ready=1;
 </script>
