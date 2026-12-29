@@ -3721,6 +3721,48 @@ function PfOpening({was, src, chords, disp, gc, go, full, onPic, onDone}){
   },[go]);
   return (<>{!(go && rdy) && (<img className="pf-sh-poster" src={was} alt="" decoding="sync" aria-hidden="true"/>)}<canvas ref={cvRef} className={'pf-sh-poster pf-opening'+(st===2 ? ' go' : '')} style={(go && rdy) ? undefined : {opacity:0}} aria-hidden="true"/></>);
 }
+// After the opening the painting stands in full (29 Dec 2026, his pick "1 Celá farba", "ale musí to žiariť"): every place of it in the colour of the tone
+// that sounds lights up like neon and its light falls on what is around. The melody's tone leads, one at a time — a tone, its colour.
+// full(): the finished painting (null till it is ready); layers are made once per tone and painting: core (the lit places), halo (the light around them)
+function pfGlowPic(src, W, H){ const c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d', {willReadFrequently:true}); x.fillStyle='#04040a'; x.fillRect(0,0,W,H); _pfCover(x, src, W, H); const p=x.getImageData(0,0,W,H).data, n=W*H, hue=new Float32Array(n), sat=new Float32Array(n), lum=new Float32Array(n), hist=new Float32Array(72); let all=0;
+  for(let i=0;i<n;i++){ const r=p[i*4]/255, g=p[i*4+1]/255, b=p[i*4+2]/255, M=Math.max(r,g,b), d=M-Math.min(r,g,b), s=M>0 ? d/M : 0; let h=0; if(d>0) h=60*(M===r ? ((g-b)/d+6)%6 : M===g ? (b-r)/d+2 : (r-g)/d+4); const st=(a,z,v)=>{ v=Math.max(0,Math.min(1,(v-a)/(z-a))); return v*v*(3-2*v); }, k=st(.26,.5,s)*st(.16,.36,M); hue[i]=h; sat[i]=k; lum[i]=M; hist[Math.floor(h/5)%72]+=k; all+=k; }
+  return {W, H, hue, sat, lum, hist, all, part:all/n}; }
+function pfGlowLayer(P, rgb, others){ if(P.part<.03) return null; const {W,H}=P, n=W*H, M=Math.max(...rgb), m=Math.min(...rgb), d=M-m; if(d<8) return null; const [r,g,b]=rgb, h0=(60*(M===r ? ((g-b)/d+6)%6 : M===g ? (b-r)/d+2 : (r-g)/d+4))%360, far=(a,z)=>{ const q=Math.abs(a-z)%360; return q>180 ? 360-q : q; };
+  // the painting's own shade of the tone: the tone's hue if it has it, else the nearest one it does have
+  let at=-1, best=1e9; for(let i=0;i<72;i++){ let s=0; for(let j=-2;j<=2;j++) s+=P.hist[(i+j+72)%72]; const q=far(i*5+2.5, h0); if(s/P.all>.03 && q<best){ best=q; at=i*5+2.5; } } if(at<0) return null;
+  if(best<15) at=h0; const hc=best>45 ? at : h0, c=[5,3,1].map(k=>{ const q=(k+hc/60)%6; return 1-.95*Math.max(0, Math.min(q, 4-q, 1)); });
+  const top=H*.12, low=H*.86, fall=(y)=>y<top ? .3+.7*y/top : y>low ? Math.max(.12, 1-.88*(y-low)/(H*.08)) : 1;
+  others=others.filter(o=>far(o, h0)>8 && far(o, at)>8);   // a place belongs to one tone: the yellow is D's, never half G's
+  const k=new Float32Array(n), z=6, w=Math.ceil(W/z), h=Math.ceil(H/z), s0=new Float32Array(w*h), cnt=new Float32Array(w*h); let sum=0;
+  for(let i=0;i<n;i++){ if(P.sat[i]<=0) continue; const q=far(P.hue[i], at); if(q<27){ let v=Math.max(0, Math.min(1, (27-q)/11)); v=v*v*(3-2*v)*P.sat[i]; for(const z1 of others){ const e=far(P.hue[i], z1)-q; if(e<4) v*=Math.max(0, (e+4)/8); } k[i]=v; sum+=v; } } if(sum/n<.002) return null;
+  for(let y=0,i=0;y<H;y++) for(let x=0;x<W;x++,i++){ const j=Math.floor(y/z)*w+Math.floor(x/z); s0[j]+=k[i]; cnt[j]++; } for(let j=0;j<w*h;j++) s0[j]/=cnt[j]||1;
+  const box=(a,R)=>{ let A=a; for(let t=0;t<2;t++) for(const v of [0,1]){ const B=new Float32Array(w*h), L=v ? h : w, O=v ? w : h, st=v ? w : 1, so=v ? 1 : w; for(let o=0;o<O;o++){ let q=0; for(let i=-R;i<=R;i++) if(i>=0&&i<L) q+=A[o*so+i*st]; for(let i=0;i<L;i++){ B[o*so+i*st]=q/(2*R+1); if(i+R+1<L) q+=A[o*so+(i+R+1)*st]; if(i-R>=0) q-=A[o*so+(i-R)*st]; } } A=B; } return A; };
+  const e0=box(s0,1); for(let y=0,i=0;y<H;y++) for(let x=0;x<W;x++,i++) if(k[i]>0){ const v=Math.max(0, Math.min(1, (e0[Math.floor(y/z)*w+Math.floor(x/z)]-.16)/.16)); k[i]*=v*v*(3-2*v); }   // a hairline where two colours only meet is no place of its own
+  for(let j=0;j<w*h;j++){ const v=Math.max(0, Math.min(1, (e0[j]-.16)/.16)); s0[j]*=v*v*(3-2*v); } const near=box(s0,1), mid=box(s0,4), wide=box(s0,10), lm=new Float32Array(w*h); for(let y=0,i=0;y<H;y++) for(let x=0;x<W;x++,i++) lm[Math.floor(y/z)*w+Math.floor(x/z)]+=P.lum[i]*k[i]; for(let j=0;j<w*h;j++) lm[j]/=cnt[j]||1; const lb=box(lm,3), kb=box(s0,3), mk=(W1,H1,f)=>{ const cv=document.createElement('canvas'); cv.width=W1; cv.height=H1; const x=cv.getContext('2d'), I=x.createImageData(W1,H1); f(I.data); x.putImageData(I,0,0); return cv; };
+  const core=mk(W,H,(D)=>{ for(let y=0,i=0;y<H;y++){ const fy=Math.min(h-1.001, Math.max(0,(y+.5)/z-.5)), y0=Math.floor(fy), ty=fy-y0, F=fall(y); for(let x=0;x<W;x++,i++){ let a=k[i]; if(x>0&&x<W-1&&y>0&&y<H-1) a=(a*4+k[i-1]+k[i+1]+k[i-W]+k[i+W])/8; if(a<=.004) continue; const fx=Math.min(w-1.001, Math.max(0,(x+.5)/z-.5)), x0=Math.floor(fx), tx=fx-x0, j=y0*w+x0, v=(mid[j]*(1-tx)+mid[j+1]*tx)*(1-ty)+(mid[Math.min(w*h-1,j+w)]*(1-tx)+mid[Math.min(w*h-1,j+w+1)]*tx)*ty, hot=.06+.26*Math.max(0,Math.min(1,(v-.45)/.5))*(1-Math.min(.6, sum/n*2.2)), jn=Math.floor(y/z)*w+Math.floor(x/z), mean=kb[jn]>.05 ? lb[jn]/kb[jn] : P.lum[i], tx1=Math.max(-.34, Math.min(.12, (P.lum[i]-mean)*2.6)), L=.60+.45*P.lum[i]+tx1, q=i*4;   // tx1: the strokes of the brush stay to be seen in the light
+      for(let t=0;t<3;t++){ const u=Math.min(1,c[t]*L); D[q+t]=255*(u+(1-u)*Math.max(0, hot+tx1*.5)*(t===2 ? .8 : 1)); } D[q+3]=255*Math.min(1,a*F); } } });
+  const halo=mk(w,h,(D)=>{ for(let y=0,i=0;y<h;y++) for(let x=0;x<w;x++,i++){ for(let t=0;t<3;t++) D[i*4+t]=c[t]*255; D[i*4+3]=255*Math.min(.85,(.5*near[i]+.6*mid[i]+.55*wide[i])*fall(y*z)); } });
+  return {core, halo, amt:Math.min(1, .4/(sum/n))}; }   // a painting nearly all in one colour: softer, the whole screen never flashes
+function PfGlow({chords, disp, gc, full, on}){
+  const cvRef=useRef(null), P=useRef({}); Object.assign(P.current, {chords, disp, gc, full, on});
+  useEffect(()=>{ const cv=cvRef.current; if(!cv) return; const x=cv.getContext('2d'); let raf=0, src=null, pic=null, L={}, lit={}, D=-1, dim=0, prev=performance.now(), built=0, clean=true, calm=1; try{ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) calm=.45; }catch(_){}
+    const tone=(ch)=>{ const N=ch && ch.n; if(!N || !N.length) return null; let t=N[0]; for(const q of N) if(q.m>t.m) t=q; const pc=typeof t._paintPc==='number' ? t._paintPc : ((Math.round(t.m)%12)+12)%12; return {t, pc}; };
+    const hues=()=>{ const O=[]; for(let i=0;i<12;i++){ const [a,b,c]=P.current.gc(72+i, 110), M=Math.max(a,b,c), d=M-Math.min(a,b,c); if(d>8) O.push((60*(M===a ? ((b-c)/d+6)%6 : M===b ? (c-a)/d+2 : (a-b)/d+4))%360); } return O; };
+    const layer=(o)=>{ if(!(o.pc in L)){ let r=null; try{ const c=P.current.gc(72+o.pc, 110); r=pfGlowLayer(pic, [c[0],c[1],c[2]], hues()); }catch(_){} L[o.pc]=r; built=performance.now(); } return L[o.pc]; };
+    const frame=()=>{ raf=requestAnimationFrame(frame); try{ const p=P.current, now=performance.now(), dt=Math.min(80, now-prev), d=Math.max(0, p.disp|0); prev=now;
+        const f=p.full(); if(!f || !f.width){ if(!clean){ x.clearRect(0,0,cv.width,cv.height); clean=true; } D=d; return; }
+        const w=cv.clientWidth, h=cv.clientHeight, S=Math.min(2, window.devicePixelRatio||1); if(!w || !h) return; if(cv.width!==Math.round(w*S) || cv.height!==Math.round(h*S)){ cv.width=Math.round(w*S); cv.height=Math.round(h*S); src=null; }
+        if(src!==f){ src=f; const k=Math.min(1, 430/w); pic=pfGlowPic(f, Math.round(w*k), Math.round(h*k)); L={}; lit={}; built=now; return; }
+        if(d!==D){ D=d; const o=p.on && d>0 && d<=p.chords.length ? tone(p.chords[d-1]) : null; if(o){ const G=layer(o), nx=p.chords[d], gap=nx ? Math.max(40, (+nx.startMs||0)-(+p.chords[d-1].startMs||0)) : 900; if(G) lit[o.pc]={t:performance.now(), from:lit[o.pc] ? lit[o.pc].v : 0, v:0, G, hold:Math.max(150, Math.min(700, gap*.6)), amt:G.amt*calm*Math.max(.38, Math.min(1, gap/330)), tau:Math.max(260, Math.min(700, gap*.45))}; } }   // a fast run glows softly: it shimmers, it does not flash
+        else if(now-built>160){ for(let i=d;i<Math.min(p.chords.length, d+40);i++){ const o=tone(p.chords[i]); if(o && !(o.pc in L)){ layer(o); break; } } }   // the coming tones' light is made ahead, one at a time
+        let e=0; const A=[]; for(const k in lit){ const q=lit[k], u=now-q.t, up=q.from+(q.amt-q.from)*Math.min(1, u/80); q.v=u<q.hold ? up : q.amt*Math.exp(-(u-q.hold)/q.tau); if(u>q.hold && q.v<.012){ delete lit[k]; continue; } A.push(q); e=Math.max(e, q.v); }
+        dim+=(e-dim)*(1-Math.exp(-dt/(e>dim ? 120 : 420))); if(!A.length && dim<.01){ if(!clean){ x.clearRect(0,0,cv.width,cv.height); clean=true; } return; }
+        clean=false; const W=cv.width, H=cv.height; x.globalAlpha=1; x.clearRect(0,0,W,H); x.fillStyle='rgba(7,6,12,'+(.30*dim).toFixed(3)+')'; x.fillRect(0,0,W,H); x.imageSmoothingEnabled=true; for(const q of A){ x.globalAlpha=q.v; x.drawImage(q.G.halo,0,0,W,H); } for(const q of A){ x.globalAlpha=q.v; x.drawImage(q.G.core,0,0,W,H); } x.globalAlpha=1;
+      }catch(_){} };
+    raf=requestAnimationFrame(frame); return ()=>cancelAnimationFrame(raf);
+  },[]);
+  return (<canvas ref={cvRef} className="pf-sh-glow" aria-hidden="true"/>);
+}
 function PfBrushPoster({was, src, go}){
   const cvRef=useRef(null); const [st, setSt]=useState(0);   // 0: the brush is on its way · 1: the ✦ stands · 2: its picture cannot be had
   useEffect(()=>{ const cv=cvRef.current; if(!cv) return; let alive=true, raf=0;
@@ -4736,6 +4778,7 @@ const STUDIO_HOME_CSS = `
 @media (prefers-reduced-motion: reduce){.pf-sh-tease img,.pf-sh-peek{animation:none!important}}
 .pf-sh-art img{display:block;width:100%;height:100%;object-fit:cover}
 .pf-sh-live{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pf-sh-glow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .pf-sh-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .pf-sh-poster.go{animation:pfPosterOut 6s ease .15s forwards}
 .pf-sh-poster.go.late{animation-delay:.55s}
@@ -11277,6 +11320,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   const [feedSidePeek, setFeedSidePeek] = useState(0); const feedSideNRef = useRef(0);
   const fdQuietRef = useRef(false), fdNudgeRef = useRef(null), fdNudgeGoRef = useRef(null), fdMetaNowRef = useRef(null);   // the side nudge shows the real next variant (see _fdNudgeX)
   const _sideDone = ()=>{ feedSideNRef.current=9; setFeedSidePeek(0); if(!feedSideDone){ setFeedSideDone(true); try{ localStorage.setItem('paintiano_swiped_side','1'); }catch(_){} } };
+  const [feedGlow, setFeedGlow] = useState(null);   // the card whose opening has become the painting: its tones light it up from now on
   const [feedPosterGo, setFeedPosterGo] = useState(null); const [feedPosterCut, setFeedPosterCut] = useState(null);   // Cut: the picture goes at once (the look changed under it)
   const [feedPeek, setFeedPeek] = useState(0);   // the surprise lifts a little and the next one shows under it (until the first swipe up)
   const [feedPeekSay, setFeedPeekSay] = useState(0);   // the lift's words in the line under the title: they come with the lift (1.9 s) and stay 3.2 s — time to read them. A state of their own: the card's own class goes when the lift is over, as before
@@ -20003,7 +20047,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     if(viewMode==='image' && originalImgUrl){ const F=feedImgElRef.current; if(F.u!==imgShowUrl){ const im=new Image(); im.src=imgShowUrl; F.u=imgShowUrl; F.el=im; } const im=F.el; if(im && im.complete && im.naturalWidth){ if(!F.cv || F.cw!==W || F.ch!==Hh || F.cu!==F.u){ const o=document.createElement('canvas'); o.width=W; o.height=Hh; const ri=Math.max(W/im.naturalWidth, Hh/im.naturalHeight), iw=im.naturalWidth*ri, ih=im.naturalHeight*ri; o.getContext('2d').drawImage(im,(W-iw)/2,(Hh-ih)/2,iw,ih); F.cv=o; F.cw=W; F.ch=Hh; F.cu=F.u; } x.drawImage(F.cv,0,0);
         if(playing || anim || holdPaused){ const r=Math.max(W/s.width, Hh/s.height), dw=s.width*r, dh=s.height*r; x.globalCompositeOperation='screen'; x.globalAlpha=.7; x.drawImage(s,(W-dw)/2,(Hh-dh)/2,dw,dh); x.globalCompositeOperation='source-over'; x.globalAlpha=1; } return; } }
     _pfCover(x,s,W,Hh);
-    if((playing || anim || holdPaused) && (disp|0)<chords.length){ const G=feedGhostRef.current, now=performance.now(); if((disp|0)<=1 || !G.t0) G.t0=now; const op=feedCards[feedAt] && (feedCards[feedAt].op || feedCards[feedAt].full), a=(op ? .5 : _FEED_GHOST_A)*Math.max(0, 1-(now-G.t0)/(op ? 60000 : _FEED_GHOST_MS));   /* after the opening the painting stays under the strokes: the tones light it up again */ if(a>0.004){ const g=_feedGhost(); if(g && g.width && g.height){ x.globalAlpha=a; if(g.width>g.height*1.2 && W/Hh<1.35){ const gh=W*g.height/g.width; x.drawImage(g,0,Math.round((Hh-gh)*0.47),W,gh); } else { const rg=Math.max(W/g.width, Hh/g.height), gw=g.width*rg, gh=g.height*rg; x.drawImage(g,(W-gw)/2,(Hh-gh)/2,gw,gh); } x.globalAlpha=1; } } } }catch(_){} };   // the underpainting over the live strokes: the same picture, so painted places stay as they are
+    if((playing || anim || holdPaused) && (disp|0)<chords.length){ const G=feedGhostRef.current, now=performance.now(); if((disp|0)<=1 || !G.t0) G.t0=now; const op=feedCards[feedAt] && (feedCards[feedAt].op || feedCards[feedAt].full), a=op ? 1 : _FEED_GHOST_A*Math.max(0, 1-(now-G.t0)/_FEED_GHOST_MS);   /* after the opening the painting stands in full to the end of the piece: the tones light it up (PfGlow) */ if(a>0.004){ const g=_feedGhost(); if(g && g.width && g.height){ if(G.rk!==G.k){ G.rk=G.k; G.r=now; } x.globalAlpha=op ? Math.min(1, (now-G.r+60)/600) : a; if(g.width>g.height*1.2 && W/Hh<1.35){ const gh=W*g.height/g.width; x.drawImage(g,0,Math.round((Hh-gh)*0.47),W,gh); } else { const rg=Math.max(W/g.width, Hh/g.height), gw=g.width*rg, gh=g.height*rg; x.drawImage(g,(W-gw)/2,(Hh-gh)/2,gw,gh); } x.globalAlpha=1; } } } }catch(_){} };   // the underpainting over the live strokes: the same picture, so painted places stay as they are
   // the look on screen, to keep with a card
   feedDrawRef.current = _feedDraw;
   const _feedSelNow = ()=> viewMode==='image' ? ({ img:true, comp:imgComposer, cstage:composerStage.slice(), isig:!!imgSigActive }) : ({ style, phase:phaseIndex|0, mode, ...(xmPalRef.current ? {xm:true} : {}), notes:notesMode, stage:painterStage.slice(), sig:!!sigActive, look:_stLookNow() });   // look: the whole look (a drawn painter, its variant, a fusion's members and variants) — back and forth it comes back the same
@@ -22341,9 +22385,10 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
                   {feedUpCue && (<span className="pf-sh-up" aria-hidden="true">{[0,1].map(i=>(<svg key={i} width="26" height="14" viewBox="0 0 26 14"><path d="M3 12L13 3l10 9" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"/></svg>))}</span>)}
                   {_fL && FC.u && (<img src={FC.u} alt="" aria-hidden="true" style={{position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'cover'}}/>)}
                   {_fL ? (<canvas ref={feedCvRef} className="pf-sh-live" aria-label={_fTitle}/>) : (FC.u ? (<img src={FC.u} alt={_fTitle}/>) : null)}
-                  {FC.pu && FC.op && _fL && feedPosterCut!==FC.id && (<PfOpening was={FC.pu0 || FC.pu} src={FC.pu} chords={chords} disp={disp} gc={gc} go={feedPosterGo===FC.id} full={_feedGhost} onPic={()=>{ feedGhostRef.current.t0=0; setFeedIntro({k:sigActive ? 's' : 'p', t:Date.now()}); }} onDone={()=>setFeedPosterCut(FC.id)}/>)}   {/* the tapped painting's opening: Mosaic, its other form, then the painting */}
+                  {FC.pu && FC.op && _fL && feedPosterCut!==FC.id && (<PfOpening was={FC.pu0 || FC.pu} src={FC.pu} chords={chords} disp={disp} gc={gc} go={feedPosterGo===FC.id} full={_feedGhost} onPic={()=>{ feedGhostRef.current.t0=0; setFeedIntro({k:sigActive ? 's' : 'p', t:Date.now()}); const id=FC.id; setTimeout(()=>setFeedGlow(id), 2200); }} onDone={()=>{ setFeedPosterCut(FC.id); setFeedGlow(FC.id); }}/>)}   {/* the tapped painting's opening: Mosaic, its other form, then the painting */}
                   {FC.pu && FC.pu0 && !FC.op && feedPosterCut!==FC.id && (<PfBrushPoster was={FC.pu0} src={FC.pu} go={feedPosterGo===FC.id}/>)}   {/* a carol tapped past its ✦: the ✦'s picture comes with the brush over the painting that was showing */}
                   {FC.pu && !FC.pu0 && !(FC.op && _fL) && feedPosterCut!==FC.id && (<img className={'pf-sh-poster'+((feedPosterGo===FC.id) ? ' go' : '')} src={FC.pu} alt="" aria-hidden="true"/>)}   {/* the first screen's picture stays until the piece starts, then melts into it */}
+                  {_fL && (FC.op || FC.full) && FC.kind!=='img' && (<PfGlow chords={chords} disp={disp} gc={gc} full={_feedGhost} on={!FC.op || feedGlow===FC.id || feedPosterCut===FC.id}/>)}   {/* the painting stands in full, the tone's colour glows in it */}
                   <div className="pf-sh-cap"><div className="pf-sh-cap-t">{_fTitle}</div><div className="pf-sh-cap-l">{_fLine}</div></div>
                   {_fL && feedIntro && _fPlay && (()=>{
                     // a caption: the label, two short lines sized to the card as the opening's words are (the longer line fills the width at most), what follows them
@@ -22378,7 +22423,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
             {/* the home is the Studio's screen (the mockup): the painting is the screen; under it the song and ♥ · ✦ Change · share */}
             {(()=>{
               const _fz = fdMeta && fdMeta.feed ? fdMeta : null, _mt = _fz ? _fz.t : (FC ? _fTitle : ttl), _ml = _fz ? _fz.l : (FC ? _fLine : line);
-              const _fyHint = (FC && !_fz && !feedFly) ? ((fyQuietHint>0 && !feedClean) ? 'q' : feedPeekSay>0 ? 'up' : (feedStudioLit===2 ? 'st' : '')) : ''; if(_fyHint) fyHintWasRef.current=true;   // For You's hints, spoken in the line under the title: ↑ while the painting lifts (it comes first), Studio while its tab is gold
+              const _fyHint = (FC && !_fz && !feedFly) ? ((fyQuietHint>0 && !feedClean) ? 'q' : (feedPeekSay>0 || (FC.op && feedGlow===FC.id && feedIntro && !feedUpDone && _fPlay)) ? 'up' : (feedStudioLit===2 ? 'st' : '')) : ''; if(_fyHint) fyHintWasRef.current=true;   // For You's hints, spoken in the line under the title: ↑ while the painting lifts (it comes first), Studio while its tab is gold
               const _isDay = loadedSource==='midi' && !_fz && builtinPieceRef.current===pieceOfDay && style===artistOfDay && (phaseIndex|0)===dayVariant && !painterStage.length && !(FC && FC.kind);   // the painting of the day itself: its word above the title
 
               const _sTap = _smp && !liveHomeOn && !FC && !feedFly && !feedBurst;   // the first screen: what it is, and that a tap starts it (the rings in the middle) — words under the painting, not a button on it

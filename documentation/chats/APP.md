@@ -166,6 +166,13 @@ Superseded rules are left out. When he decides something new, change the line he
   WebGL, no libraries; no WebGL = straight to the painting; a slow phone gets two veils of smoke instead of four). A cover over the
   card (`op`); it follows the music, so a pause stops it; ↑ or a changed look ends it. The first minute's card waits for its end.
   Rejected on the way: brush, ink, big single tiles, a 3D wall of tones, hard strips, the Fifth.
+- **After the opening the painting stands in full and the tone's colour glows in it** (29 Dec 2026, his pick "1 Celá farba", his word
+  "ale musí to žiariť"). Before, it faded to a half after 3 s and was painted again under a hard-edged circle: it looked like a fault.
+  `_feedDraw` now keeps the finished painting at full strength to the end of the piece (cards `op` and `full`), and `PfGlow` lies over it:
+  the melody's (highest) tone lights every place of its colour, core + halo, the rest dims by up to 30 %. A place belongs to one tone
+  (the yellow is D's, not half G's), the brush strokes stay to be seen in the light, a fast run and a painting nearly all in one colour
+  glow softer (no flashing), reduced motion too. A painting without colour just stands. "Swipe up" stands under the title from the
+  reveal on, for whoever has not swiped yet. Pictures (images) are not touched.
 - **↑ after the opening: a new painting full of colour at once, then ✦, then the shuffle** (his pick, 26 Dec 2026). Before: the Mosaic
   again, Kandinsky, ✦. Step `color` in `_feedNextLook`, from the piece's own list.
 - **The first screen shows paintings full of colour, never two or three colours** (26 Dec 2026, his word). How many colours come out
