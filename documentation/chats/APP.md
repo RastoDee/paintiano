@@ -178,6 +178,8 @@ Superseded rules are left out. When he decides something new, change the line he
   more of their own paint and a smaller halo (they looked like a neon filter). For You has no first-minute card 1 over the painting:
   the line under the title says "Swipe up", its arrow moves a little (cards 2 and 3, and the Studio's, stay). Slovak declines the
   name: "inšpirované Robertom Delaunayom" (`pfInsp`, `PF_SK_BY`; a new painter or composer needs a line there).
+- **After the critic's second round (8.5)** (29 Dec 2026, his yes): the words "Every tone has its own colour" leave (`pfShCapOut`, 3.75 s)
+  before a tile lands under them, their shade is darker there; purple (hue 300) keeps more of the painting's own pigment.
 - **↑ after the opening: a new painting full of colour at once, then ✦, then the shuffle** (his pick, 26 Dec 2026). Before: the Mosaic
   again, Kandinsky, ✦. Step `color` in `_feedNextLook`, from the piece's own list.
 - **The first screen shows paintings full of colour, never two or three colours** (26 Dec 2026, his word). How many colours come out
