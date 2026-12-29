@@ -1,5 +1,7 @@
-Nouveautés de la 1.6.4
-• Micro : il écoute et peint aussitôt, le son n’est pas enregistré.
-• Micro et Composer : un seul tableau qui grandit dans les couleurs de tes notes. Balaie pour changer de peintre, pince pour voir la Mosaïque.
-• Les Collages de peintres ont une nouvelle composition.
-• La Mosaïque a quatre nouvelles formes.
+Nouveautés de la 1.6.5
+• Nouvelle ouverture : chaque note reçoit sa couleur, et les notes deviennent un tableau.
+• Gratuit : 9 peintres peignent sans fin. Balaie vers la gauche pour le tableau suivant.
+• La palette recolore chaque tableau, Synthèse et Genèse aussi.
+• Format : tableaux en portrait ou en paysage, à choisir dans les Réglages.
+• Les compositeurs écrivent de nouveaux morceaux à partir de ta photo.
+• Micro et Composer : un seul tableau qui grandit dans les couleurs de tes notes.
