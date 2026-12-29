@@ -28093,7 +28093,7 @@ function _fuSample(k, chords, gc, seed, mode, ph){
   // changed on any other note — the fusion kept the old colours), read at one fixed energy (in Real the colours move with
   // the chord's energy, so the same sample was painted again and again), and the tier's variant cap (the same number is
   // another painting on Free)
-  let _pk=''; const _e0=_curE; try{ _setCurE(0.5); for(let q=60;q<72;q++) _pk+=String(gc(q,100))+';'; }catch(_){} _setCurE(_e0);
+  let _pk=gc.old ? 'old;' : ''; const _e0=_curE; try{ _setCurE(0.5); for(let q=60;q<72;q++) _pk+=String(gc(q,100))+';'; }catch(_){} _setCurE(_e0);
   const key=k+'|'+(ph|0)+'|'+(seed|0)+'|'+(chords.length)+'|'+(mode||'')+'|'+(_variantCap==null?'':_variantCap)+'|'+_pk+'|'+(chords[0]&&chords[0].n&&chords[0].n[0]?chords[0].n[0].m:0)+(chords._sig ? '|'+chords._sig : '');
   const hit=_fuSampleCache.get(key); if(hit) return hit;
   let out={ground:null, pal:[]};
@@ -30765,7 +30765,7 @@ function _fu4Layout(chords, CW, CH, S, ss, K){
 }
 function _fuCollage4(ctx,CW,CH,chords,lim,gc,ss,mode,F,noGround){
   const tr=(ctx.getTransform ? ctx.getTransform() : null), sx=Math.min(3,Math.max(1,tr ? Math.hypot(tr.a,tr.b) : 1)), sy=Math.min(3,Math.max(1,tr ? Math.hypot(tr.c,tr.d) : 1));
-  let pk=''; { const e0=_curE; try{ _setCurE(0.5); for(let q=60;q<72;q++) pk+=String(gc(q,100))+';'; }catch(_){} _setCurE(e0); }   // the palette's twelve colours: another palette or tone is another painting
+  let pk=gc.old ? 'old;' : ''; { const e0=_curE; try{ _setCurE(0.5); for(let q=60;q<72;q++) pk+=String(gc(q,100))+';'; }catch(_){} _setCurE(e0); }   // the palette's twelve colours: another palette or tone is another painting
   const key=['C4',F.keys.join(','),ss|0,CW,CH,mode,chords.length,sx.toFixed(3),sy.toFixed(3),noGround?1:0,pk,'t'+_softAmt.toFixed(3)+'/'+_mixOn.toFixed(3)].join('|');
   let K=_FU4_KEEP.find(q=>q.key===key && q.chords===chords);
   if(!K){ const keys=F.keys, D=Math.min(CW,CH), bw=mode==='bw', A=_kd2Analyze(chords,gc,mode); if(!A.cn) return;
@@ -33164,7 +33164,7 @@ function _fs9Guest(ctx, CW, CH, chords, lim, gc, ss, mode, F, noGround){
   const k=F.keys[0], gm=_S9_GSTM[F.keys[1]], a=F.phs[0]|0, n=chords.length;
   _fu6Own(ctx, k, CW, CH, chords, lim, gc, ss, mode, a, !!noGround);
   if(typeof document==='undefined') return;
-  let pk=''; const tone=[]; { const e0=_curE; try{ _setCurE(0.5); for(let q=60;q<72;q+=3) pk+=String(gc(q,100))+';'; }catch(_){} _setCurE(e0); }
+  let pk=gc.old ? 'old;' : ''; const tone=[]; { const e0=_curE; try{ _setCurE(0.5); for(let q=60;q<72;q+=3) pk+=String(gc(q,100))+';'; }catch(_){} _setCurE(e0); }
   const key=[k,gm,a,lim|0,ss,CW,CH,mode,n,pk,chords._sig||''].join('|');
   if(!_S9_GST_C || _S9_GST_C.key!==key){
     const q=Math.min(1, 760/Math.max(CW,CH)), tw=Math.max(8,Math.round(CW*q)), th=Math.max(8,Math.round(CH*q));
@@ -33613,7 +33613,7 @@ function _fs9Own(ctx, CW, CH, chords, lim, gc, ss, mode, F, noGround){
   _fu6Own(ctx, k, CW, CH, chords, lim, gc, ss, mode, a, !!noGround);
   if(a===b || typeof document==='undefined') return;
   const tr=(ctx.getTransform ? ctx.getTransform() : null), sx=Math.min(3,Math.max(1,tr ? Math.hypot(tr.a,tr.b) : 1)), sy=Math.min(3,Math.max(1,tr ? Math.hypot(tr.c,tr.d) : 1));
-  let pk=''; { const e0=_curE; try{ _setCurE(0.5); for(let q=60;q<72;q+=3) pk+=String(gc(q,100))+';'; }catch(_){} _setCurE(e0); }
+  let pk=gc.old ? 'old;' : ''; { const e0=_curE; try{ _setCurE(0.5); for(let q=60;q<72;q+=3) pk+=String(gc(q,100))+';'; }catch(_){} _setCurE(e0); }
   const key=[k,a,b,lim|0,ss,CW,CH,sx,mode,n,pk,chords._sig||''].join('|');
   if(!_S9_OWN_C || _S9_OWN_C.key!==key){
     const cv=(_S9_OWN_C && _S9_OWN_C.cv) || document.createElement('canvas'); cv.width=Math.ceil(CW*sx); cv.height=Math.ceil(CH*sy); const g=cv.getContext('2d'); g.setTransform(sx,0,0,sy,0,0);
@@ -33833,7 +33833,7 @@ function _fuSynth5(ctx, CW, CH, chords, lim, gc, ss, mode, F0, noGround){
   if((F0.rv|0)>=9 && F0.keys.length===2 && (globalThis.__S9ALT==='nite' || globalThis.__S9ALT==='gst') && (_S9_GST.has(F0.keys[0]) || (globalThis.__S9ALT==='gst' && F0.keys[0]!=='pollock')) && _S9_GSTM[F0.keys[1]] && F0.keys[0]!==F0.keys[1] && (F0.phs[0]|0)>0 && !(F0.keys[0]==='hokusai' && F0.keys[1]==='lichtenstein')){ _fs9Guest(ctx,CW,CH,chords,lim,gc,ss,mode,F0,noGround); return; }
   const F = _fu0Fuse(F0.keys, F0.phs, F0.rv); if(!F) return;
   const tr=(ctx.getTransform ? ctx.getTransform() : null), sx=Math.min(3,Math.max(1,tr ? Math.hypot(tr.a,tr.b) : 1)), sy=Math.min(3,Math.max(1,tr ? Math.hypot(tr.c,tr.d) : 1));
-  let pk=''; { const e0=_curE; try{ _setCurE(0.5); for(let q=60;q<72;q++) pk+=String(gc(q,100))+';'; }catch(_){} _setCurE(e0); }   // the palette's twelve colours: another palette or tone is another painting
+  let pk=gc.old ? 'old;' : ''; { const e0=_curE; try{ _setCurE(0.5); for(let q=60;q<72;q++) pk+=String(gc(q,100))+';'; }catch(_){} _setCurE(e0); }   // the palette's twelve colours: another palette or tone is another painting
   const key=['S5',F.keys.join(','),F.phs.join(',')+((F.rv|0)>=9 ? '/r9/'+(_variantCap==null?'':_variantCap) : ''),ss|0,CW,CH,mode,chords.length,sx.toFixed(3),sy.toFixed(3),pk,JSON.stringify([F.density,F.size,F.edge,F.alpha,F.outline,F.wobble,F.lines,F.layers,F.tilt,F.layout]),'t'+_softAmt.toFixed(3)+'/'+_mixOn.toFixed(3)].join('|');
   let K=_FU5_KEEP.find(q=>q.key===key && q.chords===chords);
   if(!K){
@@ -34570,7 +34570,7 @@ function _fuCollage6(ctx,CW,CH,chords,lim,gc,ss,mode,F,noGround,seed){
   if(_self){ const W=(_ONE[keys[0]]&&_ONE[keys[0]].ways)||{}, mix=(v)=>Object.values(W).some(w=>w.v===v && w.mix); if(mix(phs[0])){ const j=phs.findIndex(v=>!mix(v)); if(j>0){ phs=phs.slice(); const t=phs[0]; phs[0]=phs[j]; phs[j]=t; } } }
   if(!_self && (F.rv|0)>=9 && (keys.includes('mosaic') || _kol9All())) phs=_kol9Phs(keys,phs); else if(_self && _kol9Self(keys[0])) phs=_kol9SelfPhs(keys,phs);
   const tr=(ctx.getTransform ? ctx.getTransform() : null), sc=ctx.__vector ? 6 : Math.max(1, tr ? Math.max(Math.hypot(tr.a,tr.b), Math.hypot(tr.c,tr.d)) : 1);   // the vector export: the ground in vectors, the cut-outs laid in as sharp sheets
-  let pk=''; if(!chords._sig){ /*a take: its colours are in _sig, its plan stays*/ const e0=_curE; try{ _setCurE(0.5); for(let q=60;q<72;q++) pk+=String(gc(q,100))+';'; }catch(_){} _setCurE(e0); }   // the palette's twelve colours: another palette or tone is another painting
+  let pk=gc.old ? 'old;' : ''; if(!chords._sig){ /*a take: its colours are in _sig, its plan stays*/ const e0=_curE; try{ _setCurE(0.5); for(let q=60;q<72;q++) pk+=String(gc(q,100))+';'; }catch(_){} _setCurE(e0); }   // the palette's twelve colours: another palette or tone is another painting
   let cs=0; for(let i=0;i<n;i+=Math.max(1,(n/24)|0)){ const c=chords[i], ns=(c && (c.n||c.notes))||[]; cs=(cs*31+(ns.length ? (ns[0].m|0) : 7)+ns.length*131)>>>0; }   // the piece itself (the export paints from its own copy of the chords)
   const key0=['C6',keys.join(','),phs.join(','),seed|0,ss|0,CW,CH,mode,n,cs,(_variantCap==null ? '' : _variantCap),pk].join('|');
   let plan=_FU6_PLANS.get(key0);
@@ -35897,6 +35897,16 @@ const _S8=(()=>{
     arcs:['d44a38 e6ae31 2f83b0 3f8f62 1a1a20 f0e8d6','7b4490 ee8a2e 1f9a94 d23a5c 1a1a20 f0e8d6'], pop:['e2322f f5cb1f 1f6fcf 2f9f53 131216 fbf4e2','ef6aa0 1fa39a f2c21f e2432f 131216 fbf4e2'], mitchell:['d9742c 2f5aa8 3f8455 e3b43c 24222c f5eede','7b4a8a e09a3a 2f7f8f c23f3a 24222c f5eede'],
     monet:['6f8fb4 9a7fa8 6f9a78 e0a28c 2c3a50 efe6cc','3f6f86 c9a15a 7fa08a d97a50 2c3a50 efe6cc'], hokusai:['1c3f70 5f93ad d8cba8 c8553a 152036 f0e8d2','2a5a6a a9b89a d9a24c 8f3b30 152036 f0e8d2'], lichtenstein:['d22328 1f4f9f f3c82a 8fa3b8 131217 f5f1e6','1f4f9f f3c82a d22328 8fa3b8 131217 f5f1e6'],
     klee:['b8623e d7a651 5f8478 4d4f82 2a2024 ecdcb8','3f6f7a c98a4a 8f4552 a9b07a 2a2024 ecdcb8'], delaunay:['d9483a eda53a 3f8a58 3359a8 1d1b28 f3ead6','6f3f88 ee7a2e 2f8f9a e3c33f 1d1b28 f3ead6'], thomas:['d23f33 eba236 1f6aa8 3f8f5a 22203a f5efdf','5a3f8a e0672e 2f8f8a f0c33f 22203a f5efdf'] };
+  // THE PALETTE IN THE CHORD (29 Dec 2026, his report): the pigments are the painters', so another palette left the picture as it was. Harmony keeps
+  // them; in any other palette a pigment stands for the tone it is the colour of in Harmony, and takes the hue that tone has in the palette chosen.
+  const hsl9=(c)=>{ const r=c[0]/255, g=c[1]/255, b=c[2]/255, M=Math.max(r,g,b), m=Math.min(r,g,b), d=M-m, l=(M+m)/2; return [d<1e-4 ? 0 : ((M===r ? (g-b)/d : M===g ? 2+(b-r)/d : 4+(r-g)/d)*60+360)%360, d<1e-4 ? 0 : d/(1-Math.abs(2*l-1)), l]; };
+  const rgb9=(h,q,l)=>{ const a=q*Math.min(l,1-l), k=(n)=>(n+h/30)%12, f=(n)=>255*(l-a*Math.max(-1,Math.min(k(n)-3,9-k(n),1))); return [f(0),f(8),f(4)]; };
+  // Custom: the tone gives its hue, how strong it is and some of its lightness; a grey tone makes its pigment grey.
+  const palMap=(gc)=>{ if(typeof gc!=='function') return null; if(gc.base) gc=gc.base; /*a Mic take: its tones are re-dealt, its palette is not*/ if(gc.old || gc.mode==='harmony' || gc.mode==='bw') return null; /*old: a hung Signature, a ♥ or a link from before 29 Dec 2026, in the palette it was made in*/ const H=[]; for(let q=0;q<12;q++) H.push(hsl9(rgb(gc(60+q,100)))); const da=(x,y)=>Math.abs(((x-y)%360+540)%360-180);
+    const B9={spectral:SPEC_HUE,phi:PHI_HUE,kontra:KONTRA_HUE}[gc.mode]; let ks=B9 ? 0 : null; /*the painting is read in C, so its colours may be turned by the key: the turn is found and taken out*/ if(!gc.mode && H.every(h=>h[1]>=0.04)) find: for(const B of [COF,SPEC_HUE,PHI_HUE,KONTRA_HUE]) for(let k=0;k<12;k++) if(H.every((h,q)=>da(h[0],B[(q+k)%12])<8)){ if(B===COF) return null; ks=k; break find; }
+    const own=ks===null; if(own){ ks=(((gc.ks!=null ? gc.ks : globalThis.__PAINT_KEY_D)|0)%12+12)%12; if(H.every(h=>h[1]<0.04)) return null; } const T=B9 ? B9.map(h=>[h]) : H.map((_,q)=>H[(q-ks+12)%12]);
+    return (c)=>{ const z=hsl9(c), wt=Math.min(1,(Math.max(...c)-Math.min(...c)-(z[2]>0.6 ? 36 : 14))/24); if(wt<=0) return c; /*paper, ink and greys stay*/ let b=0, e=1e9; for(let q=0;q<12;q++){ const d=da(COF[q],z[0]); if(d<e){ e=d; b=q; } } const t=T[b], off=((z[0]-COF[b])%360+540)%360-180, h=(t[0]+off*(own ? 0.25 : 0.5)+360)%360;
+      let o=own ? rgb9(h,z[1]*Math.min(1,t[1]/0.55),z[2]+(t[2]-z[2])*0.35) : rgb9(h,z[1],z[2]); if(own) return wt<1 ? mix(c,o,wt) : o; const k=lum(c)-lum(o); o=k>0 ? mix(o,PAP,Math.min(0.4,k/255*0.55)) : mix(o,INK,Math.min(0.4,-k/255*0.55)); return wt<1 ? mix(c,o,wt) : o; }; };
   const chord=(k0,v,gs,vr,s,G)=>{ const of=(k,n)=>CHD[k][n%2].split(' ').map(h=>{ const z=parseInt(h,16); return [z>>16,(z>>8)&255,z&255]; }), L=of(k0,v+s.ord[0]), dk=L[4], li=L[5], g1=gs[0], g2=gs[1]||g1, g3=gs[2], M=[L[0],L[1]], dst=(a,b)=>Math.hypot((a[0]-b[0])*1.2,(a[1]-b[1])*1.7,a[2]-b[2]);
     // a guest's pigment: of his four the one that stands farthest from what is already on the palette
     const add=(k,n)=>{ const P=of(k,n).slice(0,4); let b=P[0], d=-1; for(const c of P){ const e=Math.min(...M.concat([G]).map(m=>dst(c,m))); if(e>d){ d=e; b=c; } } M.push(b); };
@@ -37402,8 +37412,12 @@ const _S8=(()=>{
     const M={fillRect:box('fillRect'),rect:box('rect'),clearRect:box('clearRect'),moveTo:(x,y)=>g.moveTo(mx(x),y),lineTo:(x,y)=>g.lineTo(mx(x),y),save:()=>{ st.push(T); g.save(); },restore:()=>{ if(st.length) T=st.pop(); g.restore(); },
       translate:(x,y)=>{ mul(1,0,0,1,x,y); g.translate(x,y); },scale:(x,y)=>{ mul(x,0,0,y,0,0); g.scale(x,y); },rotate:(a)=>{ const c=Math.cos(a), s=Math.sin(a); mul(c,s,-s,c,0,0); g.rotate(a); },transform:(...a)=>{ mul(...a); g.transform(...a); }};
     return new Proxy(g,{get:(o,k)=>{ if(M[k]) return M[k]; const v=o[k]; return typeof v==='function' ? v.bind(o) : v; },set:(o,k,v)=>{ o[k]=v; return true; }}); };
+  // every colour on its way to the sheet goes through the palette (palMap): the Synthesis, the Genesis and the solo variants made of them alike
+  const recol=(g,pm)=>{ const M=new Map(), f=(v)=>{ if(typeof v!=='string') return v; let o=M.get(v); if(o===undefined){ const m=/^rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(,[^)]*)?\)$/.exec(v), h=!m && /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(v), c=m ? [+m[1],+m[2],+m[3]] : h ? (h[1].length===3 ? [...h[1]].map(x=>parseInt(x+x,16)) : [0,2,4].map(i=>parseInt(h[1].substr(i,2),16))) : null; if(!c) o=v; else { const q=pm(c).map(Math.round); o=m&&m[4] ? `rgba(${q}${m[4]})` : `rgb(${q})`; } M.set(v,o); } return o; };
+    const gr=(n)=>(...a)=>{ const q=g[n](...a); if(q && q.addColorStop){ const w=q.addColorStop.bind(q); q.addColorStop=(t,c)=>w(t,f(c)); } return q; }, G2={createLinearGradient:gr('createLinearGradient'),createRadialGradient:gr('createRadialGradient')};
+    return new Proxy(g,{get:(o,n)=>{ if(G2[n]) return G2[n]; const v=o[n]; return typeof v==='function' ? v.bind(o) : v; },set:(o,n,v)=>{ o[n]=(n==='fillStyle'||n==='strokeStyle'||n==='shadowColor') ? f(v) : v; return true; }}); };
   const paintSheet=(ctx, CW, CH, chords, lim, gc, F, noGround, tick)=>{
-    { const k=soft(); if(F.bw8 || k>0) ctx=tint(ctx,F.bw8,k); }
+    { const k=soft(), pm=F.bw8 ? null : palMap(gc); if(F.bw8 || k>0) ctx=tint(ctx,F.bw8,k); if(pm) ctx=recol(ctx,pm); }
     const ctx0=ctx;
     const gen=F.gen||null, keys=F.keys, k0=gen ? gen.lead : keys[0], v=k0==='mosaic' ? mozVar(F,chords.length) : ((F.phs[gen ? gen.li : 0]|0)%10+10)%10, n=chords.length; _gnOn=!!(gen && globalThis.__GN20!==0 && (k0==='pollock' ? globalThis.__GN20po!==0 : (v!==0 || k0==='mosaic'))); const al=[]; for(const c of chords) for(const q of ((c&&(c.n||c.notes))||[])) al.push(q.m!==undefined ? q.m : (typeof q==='number' ? q : 60)); al.sort((a,b)=>a-b); const lo=al.length ? al[Math.floor(al.length*0.05)] : 40, hi=Math.max(lo+8,al.length ? al[Math.floor(al.length*0.95)] : 80);
     globalThis.__GN20gen=gen ? 1 : 0; const s0=_s9Song({chords, gc, pLo:lo, pSpan:Math.max(1,hi-lo)}); if(keys.includes('mosaic')){ s0.mf=mozForm(F); s0.mL=k0==='mosaic'; MZ_F=s0.mf; mozPig(s0); } const SC=(gen && !gen.syn) ? ['__gen',{}] : N8[k0] ? [k0,{v,k:KD8[k0][v],gx:gen ? 1 : 0,rd:[v%6,(v+2+v%3)%6]}] : (cell(k0,v,s0)||((!gen && N5[k0] && N5[k0][v]) || k0==='mosaic' ? [k0,{}] : null)); if(!SC) return false; const O=SC[1]||{}, lead=k0==='mosaic' ? {ground:/[12579]/.test(v) ? '#e4d8bf' : '#191824'} : _dnaOf(k0,v,0)||{}, G0=(gen && !gen.syn) ? gen.PAL.ground.slice(0,3) : rgb(lead.ground||F.ground), G=(!gen && CHD[k0]) ? ((c)=>{ const h=CHD[k0][(v+s0.ord[0])%2].split(' '), z=parseInt(h[lum(c)<110 ? 4 : 5],16), w=lum(c)<110 ? 0.45 : 0.55; return mix(c,[z>>16,(z>>8)&255,z&255],w); })(G0) : G0, S5=!gen && scn5(k0,v), NB=!!(gen && (!gen.syn || (_gnOn && GB[k0] && (GB[k0].sy===1 || (keys.every(q=>q===k0) && F.sv!==1) /*a painter with himself: his place build, or the build of his variant when _gn8 chose it*/ || (k0==='thomas' && keys.length===2 && keys.includes('pollock')) || (Array.isArray(GB[k0].sy) && GB[k0].sy.includes(v))))) /*workshop: a leader without a build of the first phase may get a build of pieces too*/ && globalThis.__GN12!==0 && GB[k0] && (v!==0 || k0==='pollock' || k0==='mosaic') /*variant 0 stays as the app paints it (the owner's rule)*/ && !(_gnOn && ((k0==='spiral' && v===8 && globalThis.__GN20ak===0) || (k0==='picasso' && v===3 && globalThis.__GN20pk===0))) /*blind set of 24 Dec: here the app's own picture was marked higher*/ && GB[k0].v && (GB[k0].v.includes(v) || (_gnOn && GB[k0].v.length && !/^(monet|rothko|gold|matisse|thomas|kandinsky)$/.test(k0))) && !(k0==='pop' && keys.find(q=>q!==k0)==='rothko')), SCENE=(gen && (!gen.syn || NB)) ? (NB ? (R0,W,H)=>{ const G0=gen.PAL ? gen.PAL.ground.slice(0,3) : G, gk=gs[0]||k0; const hq0=((({bulge:[7,4],pop:[4],klee:[5],raffel:[6],gold:[8],rothko:[1,4],bloom:[6,8],miro:[6],spiral:[5,6],delaunay:[3,8],thomas:[6],wave:[9],monet:[5],picasso:[2],mondrian:[1]})[k0]||[]).includes(v) ? 0 : (v+1)*7); let hq=(vr[gk]|0)+hq0; for(let i=0;i<gk.length;i++) hq=(hq*31+gk.charCodeAt(i))%9973; const gq=(hq%97)/96, gr=((hq>>3)%89)/88, k=(_gnOn && (k0==='kandinsky' || (k0==='mondrian' && globalThis.__GN20n!==0) || (k0==='bulge' && globalThis.__GN20v2!==0 && globalThis.__GN20v!==0) || (k0==='wave' && globalThis.__GN20wk!==0 && globalThis.__GN20w!==0) || (k0==='arcs' && globalThis.__GN20t!==0) || (k0==='delaunay' && globalThis.__GN20e!==0 && (s0.em<0.66 || globalThis.__GN20e===2)) || (k0==='matisse' && globalThis.__GN20b!==0 && (v===1 || v===8)))) ? 1+0.12*gq : (_gnOn && (k0==='rothko' || (k0==='lichtenstein' && globalThis.__GN20li!==0) || (k0==='gold' && globalThis.__GN20kl!==0) || (k0==='picasso' && globalThis.__GN20pk!==0) || (k0==='mitchell' && globalThis.__GN20mi!==0) || (k0==='monet' && globalThis.__GN20mo!==0) || (k0==='thomas' && globalThis.__GN20th!==0) || (k0==='bloom' && globalThis.__GN20fr!==0) || (k0==='raffel' && globalThis.__GN20ra!==0) || (k0==='spiral' && globalThis.__GN20ak!==0) || (k0==='hokusai' && globalThis.__GN20ho!==0) || (k0==='bulge' && globalThis.__GN20va!==0) || (k0==='matisse' && globalThis.__GN20ma!==0) || (k0==='bauhaus' && globalThis.__GN20bh!==0) || (k0==='arcs' && globalThis.__GN20st!==0) || (k0==='wave' && globalThis.__GN20ry!==0) || (k0==='miro' && globalThis.__GN20mr!==0) || (k0==='pollock' && _gnOn))) ? 1 /*his fields hang inside the sheet, never to its edge*/ : (_gnOn && k0==='pop') ? 1.02+0.1*gq /*a figure is cut by the edge, never through its head (the critic, set 7)*/ : (1.1+0.34*gq)*((_gnOn && gen.km9) || 1), s1=Object.assign({},s0,{gq,gr,rm:D.rm9, mute:(L)=>{ D.mt=L; } /*two full tones stay, every other goes to the tone of gold*/, pure:()=>{ if(D.role) D.role(-1); } /*gold stays gold whoever paints the colour*/, plain:()=>{ if(D.role) D.role(0); } /*the main form is over: what follows is not mixed with the accent any more*/,h1:D.g1,h2:D.h2,gp:(D.pal||{})[D.g1]||null,g1:gk,np:keys.length,vv:v,alt:(globalThis.__GN15===0 || hq0===0) ? 0 : ((({pop:{1:2,2:1,9:2,7:_gnOn ? 1 : 0},miro:{3:1},picasso:{1:2,4:2,6:1,7:2,9:1},klee:{6:2,9:2},gold:{3:1,6:1,7:2}})[k0]||{})[v]|0)}); if(_gnOn && k0==='klee' && !s1.alt && s0.em<0.55) s1.alt=2; if(_gnOn && hq0!==0 && !s1.alt){ const AL=({pop:[0,1,2],miro:[0,1],picasso:[0,1,2]})[k0]; if(AL) s1.alt=AL[(s0.ord[0]+s0.ord[2]*2+Math.round(s0.em*3)+Math.round(s0.tc*5))%AL.length]; } if(_gnOn && globalThis.__GN20i!==0 && k0==='miro' && v===2) s1.alt=4; /*workshop: the build after Kandinsky's pattern, only on the variant that was seen weak*/   /*GN20: a variant outside the tested cells takes the build the piece points to*/   /*GN20: which of a painter's builds is taken is read from the piece — a quiet piece takes Klee's road, a loud one his stacked town*/   /*which of a painter's builds a variant takes: set cell by cell from the critic's table of 23 Dec, never by a rule*/ GB.set(W,H,s0); globalThis.__GN20k0=k0; globalThis.__GN20mk=/^(wave|arcs|bulge|mondrian|bauhaus|pop|lichtenstein|kusama|hokusai)$/.test(k0) ? 0 /*whose hand paints a field decides: the clean fields of a poster painter are his and stay flat also beside painters of the hand, whose own fields carry their hand*/ : /^(matisse|miro)$/.test(k0) ? 0.6 : 1; /*the owner, 24 Dec: a painter of print or poster stays flat among his like, but when he goes together with painters of the hand it is taken into account — then his clean fields get half the matter*/ if(_gnOn && globalThis.__GN20m9!==0 && globalThis.__GN20mg===1 /*off after the blind pairs: unseen on a light ground, scattered sticks on a full one*/ && globalThis.__GN20mk>0){ /*the ground has matter too (the critic: the greatest field of the picture was the only smooth one): a few broad thin strokes of its own tone, fainter than the forms*/ const rn9=_s9rng((s0.ord[0]*131+s0.ord[1]*17+7)&0xffff), lg9=lum(G0)>128, m9=R0.mode, a9=R0.globalAlpha, tl=(rn9()-0.5)*0.5; R0.mode='raw'; for(let i=0;i<70;i++){ const y=H*(-0.05+1.1*rn9()), x=W*(-0.2+1.2*rn9()), l=W*(0.16+0.4*rn9()), hw=W*(0.01+0.045*rn9()*rn9()), f=rn9(), an=tl+(rn9()-0.5)*0.3, dx=Math.cos(an)*l, dy=Math.sin(an)*l, nx=-Math.sin(an)*hw, ny=Math.cos(an)*hw; R0.globalAlpha=0.32; R0.fillStyle=css(mix(G0,(f>0.5)===lg9 ? INK : PAP,((lg9 ? 0.04 : 0.055)+0.04*Math.abs(f-0.5))*Math.min(1,globalThis.__GN20mk+0.2)).map(Math.round)); R0.beginPath(); R0.moveTo(x+nx,y+ny); R0.lineTo(x+dx+nx*0.5,y+dy+ny*0.5); R0.lineTo(x+dx-nx*0.4,y+dy-ny*0.4); R0.lineTo(x-nx,y-ny); R0.closePath(); R0.fill(); } R0.mode=m9; R0.globalAlpha=a9; } /*GN20 the edge the mass comes from is the piece's choice (the critic on sameness: place before measure)*/ const E9=(_gnOn && /^(kusama|lichtenstein|arcs|delaunay|wave)$/.test(k0) && !(k0==='wave' && globalThis.__GN20wk!==0 && globalThis.__GN20w!==0)) ? (s0.ord[0]+s0.ord[1]*2+hq)%4 : -1; if(_gnOn && globalThis.__GN20z!==0 && k0==='miro' && !s1.alt && lum(G0)>150 && /^(arcs|wave|delaunay|spiral)$/.test(gs[0]||'')){ /*after the second blind pair: only behind Miro's crescent; his sheet of signs and a horizon keeps its emptiness*/ /*narrowed by the blind marks: only on a light ground and only with a guest whose hand is a band or an arc; a dark or a full ground stays empty, a painter of dots never paints it*/ /*GN20 the guest's ground as a field (the critic after set 7): it follows the main form — a few great rings around its centre —, it is of a greater measure than the pattern inside the form and quieter than the form, tone in tone*/ let mx9=W*(0.3+0.4*gr), my9=H*(0.35+0.3*gq); const pr9=(typeof D!=='undefined' && D && D._pr) ? D._pr.slice().sort((x,y)=>y.a-x.a)[0] : null; if(pr9){ mx9=0; my9=0; for(const t of pr9[0][0]){ mx9+=t[0]; my9+=t[1]; } mx9/=pr9[0][0].length; my9/=pr9[0][0].length; } const S9=Math.min(W,H), lg9=lum(G0)>128, m0=R0.mode, al9=R0.globalAlpha; R0.mode='hush'; R0.globalAlpha=0.3; for(let i=0;i<3+Math.round(2*s0.em);i++){ const r0=S9*(0.3+0.3*i), r1=r0+S9*(0.13+0.05*((s0.ord[i%12]||0)%3)), T=[], U=[]; for(let z=0;z<=48;z++){ const a=z/48*6.2832; T.push([mx9+Math.cos(a)*r1,my9+Math.sin(a)*r1*1.08]); U.push([mx9+Math.cos(a)*r0,my9+Math.sin(a)*r0*1.08]); } R0.fillStyle=css(mix(G0,lg9 ? INK : PAP,0.07+0.03*(i%2)).map(Math.round)); R0.beginPath(); T.forEach((t,z)=>z ? R0.lineTo(t[0],t[1]) : R0.moveTo(t[0],t[1])); R0.closePath(); U.reverse().forEach((t,z)=>z ? R0.lineTo(t[0],t[1]) : R0.moveTo(t[0],t[1])); R0.closePath(); R0.fill('evenodd'); } R0.mode=m0; R0.globalAlpha=al9; } if(E9>=0) s1.gr=(E9&1) ? 0.8 : 0.2; if(_gnOn && k0==='hokusai') s1.gr=((s0.ord[0]+s0.ord[1]+hq)&1) ? 0.8 : 0.2;   /*his slope keeps its ground, it only changes the side*/ R0.save(); if(!(_gnOn && ((k0==='kusama' && globalThis.__GN20a!==0) || (k0==='klee' && globalThis.__GN20y!==0) || (k0==='rothko' && globalThis.__GN20r!==0 && globalThis.__GN20r5!==0) || (k0==='lichtenstein' && globalThis.__GN20li!==0) || (k0==='gold' && globalThis.__GN20kl!==0) || (k0==='picasso' && globalThis.__GN20pk!==0) || (k0==='mitchell' && globalThis.__GN20mi!==0) || (k0==='monet' && globalThis.__GN20mo!==0) || (k0==='thomas' && globalThis.__GN20th!==0) || (k0==='bloom' && globalThis.__GN20fr!==0) || (k0==='raffel' && globalThis.__GN20ra!==0) || (k0==='spiral' && globalThis.__GN20ak!==0) || (k0==='hokusai' && globalThis.__GN20ho!==0) || (k0==='bulge' && globalThis.__GN20va!==0) || (k0==='matisse' && globalThis.__GN20ma!==0) || (k0==='bauhaus' && globalThis.__GN20bh!==0) || (k0==='arcs' && globalThis.__GN20st!==0) || (k0==='wave' && globalThis.__GN20ry!==0) || (k0==='miro' && globalThis.__GN20mr!==0) || (k0==='pollock' && _gnOn) || (k0==='pop' && s1.alt!==1 && globalThis.__GN20h!==0 && globalThis.__GN20h3!==0))) /*this build finds its own place on the sheet, and a disc held in a hand stays a disc: no measure bends it*/ || (((k0==='lichtenstein' || k0==='gold' || k0==='picasso' || k0==='mitchell' || k0==='monet' || k0==='thomas' || k0==='bloom' || k0==='raffel' || k0==='spiral' || (k0==='hokusai' && globalThis.__GN20ho!==0) || (k0==='bulge' && globalThis.__GN20va!==0) || (k0==='matisse' && globalThis.__GN20ma!==0) || (k0==='bauhaus' && globalThis.__GN20bh!==0) || (k0==='arcs' && globalThis.__GN20st!==0) || (k0==='wave' && globalThis.__GN20ry!==0) || (k0==='miro' && globalThis.__GN20mr!==0) || (k0==='pollock' && _gnOn)) && globalThis.__GN20li!==0 && (D.ek=null)), (D.wx=D.wy=null))){ R0.translate(W/2,H/2); R0.scale(k,(E9&2)===2 && E9>=0 ? -k : k); R0.translate(-W/2+(gr-0.5)*W*0.2*(k-0.9),-H/2+(gq-0.5)*H*0.16); } (()=>{ /*the lot of the swipe moves the layout too, so one piece does not bring the same picture twice*/ const q9=F.sv>=2 && GB.self[k0] ? F.sv-2 : -1; if(q9<0) return GB[k0].f(R0,W,H,s1,PAL[k0]||PAL.klee,G0); const j9=_s9rng((q9>>4)*131+17), mv=(x)=>Math.max(0,Math.min(1,x*0.45+0.55*j9())), o9=1+Math.floor(j9()*7), od=s1.ord.slice(o9).concat(s1.ord.slice(0,o9)), s9=Object.assign({},s1,{tc:mv(s1.tc),pc:mv(s1.pc),tq:mv(s1.tq),pq:mv(s1.pq),em:s1.em*0.75+0.25*j9(),ord:od}); (GB.self[k0][q9&15]||GB[k0].f)(R0,W,H,s9,PAL[k0]||PAL.klee,G0); })(); R0.restore(); }   /*round 5: the first guest sets the scale of the build and where its main form cuts the edge of the sheet*/ : genScene(gen)) : S5||SCN(SC[0]), p=n ? Math.min(1,lim/n) : 1;
@@ -71869,6 +71883,7 @@ function _micPaint(chords, lim, gc){
   let sg=2166136261>>>0; const mx=(x)=>{ sg=Math.imul(sg^(x|0),16777619)>>>0; }; mx(n); for(const c of chords) for(const q of ((c&&c.n)||[])){ mx(q.m); mx(q.v===undefined ? 80 : q.v); } { const e0=_curE; try{ _setCurE(0.5); for(let q=60;q<72;q++) for(const x of gc(q,100)) mx(x); } finally { _setCurE(e0); } }
   out._sig=sg.toString(36); out._raw=gc;
   let hd=null; out._held=()=>hd||(hd=n===chords.length ? {chords:out, gc:g} : _micPaint(chords, chords.length, gc));
+  g.base=gc; if(gc.old) g.old=true;
   return {chords:out, lim:L, gc:g}; }
 // Song key of a Favorite: a hash over everything in the notes that reaches the paint.
 function _favHash(arr){
@@ -71886,7 +71901,7 @@ function _favHash(arr){
 // The painting's identity: same key = the same painting, so ♥ shows it is saved.
 function _favAddrKey(o){
   return [o.pk, o.style||'', (o.keys||[]).map(k=>k||'mosaic').join('+'), o.phase|0, o.seed>>>0, o.mode, o.tone,
-          o.mode==='custom' ? JSON.stringify(o.pal||null) : '', o.fa ? o.fa.phs.join(',') : '', o.cap||0].concat(o.ks ? ['k'+(o.ks|0)] : []).concat(o.wd ? ['w'] : []).concat(o.fa && (o.fa.fs==='E' || o.fa.fs==='G') ? [o.fa.fs] : []).concat(o.fa && (o.fa.rv|0)>=2 ? ['r'+(o.fa.rv|0)] : []).concat(o.fa && o.fa.sd!=null ? ['s'+(o.fa.sd>>>0)] : []).join('|');   // … and a painting under the new shape rules is another painting too   // an E fusion is another painting (an A one keeps the old key)
+          o.mode==='custom' ? JSON.stringify(o.pal||null) : '', o.fa ? o.fa.phs.join(',') : '', o.cap||0].concat(o.ks ? ['k'+(o.ks|0)] : []).concat(o.wd ? ['w'] : []).concat(o.cn ? ['c'] : []).concat(o.fa && (o.fa.fs==='E' || o.fa.fs==='G') ? [o.fa.fs] : []).concat(o.fa && (o.fa.rv|0)>=2 ? ['r'+(o.fa.rv|0)] : []).concat(o.fa && o.fa.sd!=null ? ['s'+(o.fa.sd>>>0)] : []).join('|');   // … and a painting under the new shape rules is another painting too   // an E fusion is another painting (an A one keeps the old key)
 }
 const _FAV_OVERLAY = ['raffel','lichtenstein','klee','delaunay','pollock','kandinsky','picasso','kusama','miro','rothko','matisse','mondrian','bauhaus','bulge','arcs','bloom','spiral','gold','pop','wave','mitchell','monet','hokusai','thomas'];
 const _FAV_FULL = ['raffel','lichtenstein','klee','delaunay','mondrian','bauhaus','rothko','matisse','kusama','bulge','arcs','bloom','spiral','gold','pop','wave','mitchell','monet','hokusai','thomas'];
@@ -71914,7 +71929,7 @@ function _favPaint(cv, fav, piece, S, liveTone, lay){
     G.__PAINT_SIG_PHS = null;
     G.__PAINT_MUSIC_DNA = fav.dna || null;
     _setSongEnergy(fav.se); _setMixOn(_toneXY(fav.tone).y); _setSoftAmt(_toneXY(fav.tone).x); _setArtistSeed(fav.seed>>>0); _setVariantCap(fav.cap); _setNoBg(false);
-    const gc = _gcMake(fav.mode, fav.tone, fav.pal, (fav.ks|0)+_kd);
+    const gc = _gcMake(fav.mode, fav.tone, fav.pal, (fav.ks|0)+_kd, !fav.cn);   // cn: made since the fusions follow the palette (29 Dec 2026); an older one keeps its colours
     const style = fav.style || null, seed = fav.seed>>>0, mode = _paintModeOf(fav.mode, fav.pal), ph = fav.phase|0, lim = (fav.lim>0) ? Math.min(chords.length, fav.lim|0) : chords.length;   // fav.lim: a partly painted picture (the first screen painting itself)
     const cp0 = chords;   // See music paints what plays, as on screen: every tone in its own colour
     const mic = ((fav.mf|0)>=2 && _isScoreTake(chords) && (fav.keys || (style && _FAV_OVERLAY.includes(style)))) ? _micPaint(chords, lim, gc) : null;   // mf 2: a Mic take painted on its score (an older Mic favorite keeps its old way)
@@ -71993,10 +72008,10 @@ function _toneKey(x, y){
   return 'x'+x.toFixed(2)+'y'+y.toFixed(2);
 }
 function _isToneKey(t){ return !!PF_TONE_PTS[t] || (typeof t==='string' && /^x\d(?:\.\d+)?y\d(?:\.\d+)?$/.test(t)); }
-function _gcMake(mode, tone, activePalette, ks){
+function _gcMake(mode, tone, activePalette, ks, old){
   const _ks = ks|0;
   const _T = _toneXY(tone), _tx = _T.x, _ty = _T.y;   // a ✦ Variation: the colours of the key it sounds in (the notes, so the shapes, stay)
-  return (m0,v)=>{
+  const _gc = (m0,v)=>{
     const m = _ks ? m0+_ks : m0;
     if(mode==='bw') return bwCol(m,v);
     // Tone routing:
@@ -72074,6 +72089,7 @@ function _gcMake(mode, tone, activePalette, ks){
     }
     return _c;
   };
+  _gc.ks = _ks; _gc.mode = mode; if(old) _gc.old = true; return _gc;   // read by palMap (02-draw): the turn by the key, the palette, and whether the painting keeps its colours from before 29 Dec 2026 (see _palOld)
 }
 
 // §6  MEMOIZED SUB-COMPONENTS (keyboard keys)
@@ -78303,7 +78319,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         _artQ=_fa.keys[0];
         _withQ='&with='+_fa.keys.slice(1).map((k,i)=>k+'.'+_fa.phs[i+1]).join(',')+((_fa.fs==='E' || _fa.fs==='G') ? '&fs='+_fa.fs : '')+((_fa.rv|0)>=2 ? '&r='+(_fa.rv|0) : '')+(_fa.sd!=null ? '&sd='+(_fa.sd>>>0) : '');
       }
-      return 'https://paintiano.app/play?piece='+pieceKey+'&artist='+_artQ+'&v='+vNow+_withQ+(mode!=='custom' ? '&p='+mode : (xmPalRef.current ? '&p=xmas' : ''))+'&t='+tone+(pfWide() ? '&wide=1' : '');   // (the Christmas palette has an address — the user's own Custom has none)
+      return 'https://paintiano.app/play?piece='+pieceKey+'&artist='+_artQ+'&v='+vNow+_withQ+(mode!=='custom' ? '&p='+mode : (xmPalRef.current ? '&p=xmas' : ''))+'&t='+tone+(pfWide() ? '&wide=1' : '')+(_cnNow().cn ? '&pn=1' : '');   // (the Christmas palette has an address — the user's own Custom has none)
     }catch(_){ return null; }
   };
   const _paintAddrRef = useRef(null); _paintAddrRef.current = _paintAddr;
@@ -78330,7 +78346,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         _artQ=_fa.keys[0];
         _withQ='&with='+_fa.keys.slice(1).map((k,i)=>k+'.'+_fa.phs[i+1]).join(',')+((_fa.fs==='E' || _fa.fs==='G') ? '&fs='+_fa.fs : '')+((_fa.rv|0)>=2 ? '&r='+(_fa.rv|0) : '')+(_fa.sd!=null ? '&sd='+(_fa.sd>>>0) : '');
       }
-      const url='https://paintiano.app/play?piece='+pieceKey+'&artist='+_artQ+'&v='+vNow+_withQ+'&p='+mode+'&t='+tone+(pfWide() ? '&wide=1' : '');
+      const url='https://paintiano.app/play?piece='+pieceKey+'&artist='+_artQ+'&v='+vNow+_withQ+'&p='+mode+'&t='+tone+(pfWide() ? '&wide=1' : '')+(_cnNow().cn ? '&pn=1' : '');
       // fonts first (Cormorant is already imported by the app shell)
       try{ await document.fonts.load('italic 600 84px "Cormorant Garamond"'); await document.fonts.load('600 120px "Cormorant Garamond"'); }catch(_){}
       // QR (H error correction) fetched, then recoloured gold-on-transparent
@@ -78643,6 +78659,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     ? { keys:[qrArtistRef.current].concat(qrStageRef.current.keys), phs:[qrVariantRef.current|0].concat(qrStageRef.current.vs), fs:qrStageRef.current.fs||'A', rv:qrStageRef.current.rv||1, ...(qrStageRef.current.sd!=null ? {sd:qrStageRef.current.sd>>>0} : {}) } : null;
   const litePieceRef = useRef(0);
   const qrModeRef = useRef(null);
+  const palKeepRef = useRef(null);   // a ♥ or a link from before the fusions followed the palette: {k, ph, phs, fs, md, pal} (see _palOld)
   const _qrMode = ()=>{ const m=qrModeRef.current; if(m==='xmas'){ setMode('custom'); _xmPalSet(true); } else if(m) setMode(m); };   // the link's palette — xmas: PF_XMAS_PAL, held as on a carol in For You
   const qrToneRef = useRef(null);
   const qrStudioRef = useRef(false);   // this scan opens in the Studio (until the poster is on the canvas)
@@ -78686,6 +78703,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       // defaults and NOT match the print. Custom palette is not addressable.
       const _qm=_u.get('p');
       if(['harmony','spectral','phi','kontra','bw','xmas'].indexOf(_qm)>=0){ qrModeRef.current=_qm; }   // xmas: the Christmas palette of a carol's picked painting (see _qrMode)
+      if(_qa && qrArtistRef.current && /^(spectral|phi|kontra|xmas)$/.test(_qm||'') && _u.get('pn')!=='1'){ const q=qrStageRef.current, v=qrVariantRef.current|0;
+        palKeepRef.current={ k:[qrArtistRef.current].concat(q ? q.keys : []).join('+'), ph:v, phs:q ? [v].concat(q.vs) : null, fs:q ? q.fs : null, md:_qm==='xmas' ? 'custom' : _qm, pal:_qm==='xmas' ? JSON.stringify(PF_XMAS_PAL) : null }; }
       const _qt=_u.get('t');
       if(_qp && _qa) PF_FMT.pend=_u.get('wide')==='1';   // the link's format; without a word it is upright
       if(_isToneKey(_qt)){ qrToneRef.current=_qt; }   // a named tone or a point of the Tone pad
@@ -79641,8 +79660,15 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   const keyShift = _ksPk ? (ksMap[_ksPk]|0) : 0;
   const keyShiftRef = useRef(0);
   keyShiftRef.current = (composeMode || micActive) ? 0 : keyShift;
-  const gc = useMemo(()=>_gcMake(mode, tone, activePalette, keyShift),[mode,activePalette,tone,keyShift]);
-  const paintGc = useMemo(()=> paintKeyD ? _gcMake(mode, tone, activePalette, keyShift+paintKeyD) : gc, [gc, paintKeyD, mode, tone, activePalette, keyShift]);   // for the piece in C
+  // PALETTES IN THE FUSIONS (29 Dec 2026, his word: "systemically", "the other palettes too"): every Synthesis, Genesis and solo made of them follows the palette. What was
+  // already hung keeps its colours in its own palette: a Signature, a ♥ and a link from before (a new ♥ carries cn, a new link &pn=1). Another palette on it follows as everything does.
+  const _palOld = (()=>{ if(mode==='harmony' || mode==='bw') return false;
+    const k=[style||''].concat(painterStage||[]).join('+'), ph=phaseIndex|0, fr=fuRoll;
+    const hit=(q)=>!!q && q.md===mode && q.k===k && (q.ph|0)===ph && (!fr || !q.phs || (fr.phs||[]).join()===q.phs.join()) && (!fr || !q.fs || _fsNorm(fr.fs)===q.fs) && (mode!=='custom' || q.pal===JSON.stringify(activePalette||null));
+    const s=songSig; return hit(s && s.keys && s.keys.length ? {k:s.keys.join('+'), ph:s.ph, phs:s.phs||null, fs:s.fs ? _fsNorm(s.fs) : null, md:s.mode} : null) || hit(palKeepRef.current); })();
+  const _cnNow = ()=> (mode==='harmony' || mode==='bw' || _palOld) ? {} : {cn:1};
+  const gc = useMemo(()=>_gcMake(mode, tone, activePalette, keyShift, _palOld),[mode,activePalette,tone,keyShift,_palOld]);
+  const paintGc = useMemo(()=> paintKeyD ? _gcMake(mode, tone, activePalette, keyShift+paintKeyD, _palOld) : gc, [gc, paintKeyD, mode, tone, activePalette, keyShift]);   // for the piece in C
   const varyBwOff = _paintModeOf(mode, activePalette)==='bw';   // black and white: a Variation would change only the sound — there is none
 
   // Colour for a pitch class (0..11) in a given mode — used by the read-only
@@ -80217,7 +80243,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     return { pk:_favPk, style:effectiveStyle||null, keys: keys ? keys.slice() : null, fa: keys ? _fusionAddr(keys, paintPhase) : null,
              phase:paintPhase|0, seed:pollockSessionSeed>>>0,
              cap:(proStatus==='free' && !sigActiveRef.current && !(fuRollRef.current && fuRollRef.current.sig) && !feedFirstRef.current && (style||shuffleStyle)!==artistOfDay && !_freeOne(style||shuffleStyle) && !(tastePreviewKeyRef.current && style===tastePreviewKeyRef.current)) ? FREE_VARIANTS : null,
-             mode, tone, pal: mode==='custom' ? JSON.parse(JSON.stringify(activePalette||null)) : null, ...(keyShift ? {ks:keyShift} : {}), ...(pfWide() ? {wd:1} : {}) };
+             mode, tone, pal: mode==='custom' ? JSON.parse(JSON.stringify(activePalette||null)) : null, ...(keyShift ? {ks:keyShift} : {}), ...(pfWide() ? {wd:1} : {}), ..._cnNow() };
   };
   const _favCurAddr = favReady ? _favAddrNow() : null;
   const _favCurKey = _favCurAddr ? _favAddrKey(_favCurAddr) : null;
@@ -80434,7 +80460,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     return {
       pcRealW: _pcWeights(pc.chords), gcReal: _gcMake(fv.mode, fv.tone, fv.pal, fv.ks),   // the colours strip: the real notes
       chords: _keyNorm(pc.chords, _kd), grid: lay.g, effectiveStyle: lead, shuffleStyle: null, pollockSessionSeed: fv.seed>>>0,
-      mode: _paintModeOf(fv.mode, fv.pal), gc: _gcMake(fv.mode, fv.tone, fv.pal, (fv.ks|0)+_kd), paintPhase: fv.phase|0, viewMode: 'paint', pixelRef: {current:null},
+      mode: _paintModeOf(fv.mode, fv.pal), gc: _gcMake(fv.mode, fv.tone, fv.pal, (fv.ks|0)+_kd, !fv.cn), paintPhase: fv.phase|0, viewMode: 'paint', pixelRef: {current:null},
       info: {title:_favTitle(fv)}, compositionName: '', painterStageRef: {current: fv.keys ? fv.keys.slice(1) : []},
       sigActiveRef: {current:!!fv.sig}, draftOwnerRef: {current: fv.compose ? 'compose' : null},
       originalImgUrl: null, imgMoodThumb: null, currentMood: fv.mood || '',
@@ -88474,6 +88500,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     if(keys){ setNotesMode(false); setStyle(keys[0]); setPainterStage(keys.slice(1)); if(ensembleActive) setJamOn(true); }
     else if(f.style==='notes'){ setStyle(null); setPainterStage([]); setNotesMode(true); setJamOn(false); }
     else { setNotesMode(false); setStyle(f.style && f.style!=='mosaic' ? f.style : null); setPainterStage([]); setJamOn(false); }
+    palKeepRef.current = f.cn ? null : { k:(keys || [f.style && f.style!=='mosaic' && f.style!=='notes' ? f.style : '']).join('+'), ph:f.phase|0, phs:(keys && f.fa && f.fa.phs) || null, fs:(keys && f.fa) ? _fsNorm(f.fa.fs) : null, md:f.mode, pal:f.mode==='custom' ? JSON.stringify(f.pal||null) : null };
     setPhaseIndex(f.phase|0); _mzPut(!keys && f.style && f.style!=='mosaic' ? f.style : null, keys ? 0 : f.phase);
     if(keys && f.fa && Array.isArray(f.fa.keys) && Array.isArray(f.fa.phs)) _setFuRoll({ keys:f.fa.keys.slice(), phs:f.fa.phs.slice(), fs:_fsNorm(f.fa.fs), rv:(f.fa.rv|0)||1, ...(f.fa.sd!=null ? {sd:f.fa.sd>>>0} : {}) });   // the fusion exactly as kept: each painter's variant, its style and rules
     if(f.mode) setMode(f.mode);
@@ -88821,7 +88848,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         const seLive = !!(_takeInfo(cs) && !skip);
         let se = 0.5;
         if(!seLive){ const sc=_songEnergyCacheRef.current; if(sc && sc.src===cs) se=sc.e; else { try{ const c=computeSongCharacter(cs); se=c ? c.energy : 0.5; }catch(_){} } }
-        const fv = { style:st, keys:null, fa:null, phase:0, seed:pollockSessionSeed>>>0,
+        const fv = { cn:1, style:st, keys:null, fa:null, phase:0, seed:pollockSessionSeed>>>0,
           cap:(proStatus==='free' && st!==artistOfDay && !_freeOne(st, true)) ? FREE_VARIANTS : null, mode, tone, pal: mode==='custom' ? activePalette : null, ks:keyShift,
           se, dna: globalThis.__PAINT_MUSIC_DNA || null, skip, liveE:seLive, compose: own==='compose', own, mf: _isScoreTake(cs) ? 2 : 0 };
         const lay = _favLayout(fv, cs);
@@ -88857,7 +88884,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     const cs=S0.cs, st=o.st||null, skip=!!(st && _TAKE_ORIG.includes(st) && !_isScoreTake(cs)), seLive=!!(_takeInfo(cs) && !skip);
     let se=0.5; if(!seLive){ try{ const c=computeSongCharacter(cs); se=c ? c.energy : 0.5; }catch(_){} }
     const md=o.pal || mode, pal=md==='custom' ? activePalette : null;
-    const fv={ style:st, keys:(o.fa && o.fa.keys) || null, fa:o.fa || null, phase:o.ph|0, seed:pollockSessionSeed>>>0, cap:null, mode:md, tone, pal, ks:keyShift,
+    const fv={ cn:1, style:st, keys:(o.fa && o.fa.keys) || null, fa:o.fa || null, phase:o.ph|0, seed:pollockSessionSeed>>>0, cap:null, mode:md, tone, pal, ks:keyShift,
       se, dna: globalThis.__PAINT_MUSIC_DNA || null, skip, liveE:seLive, compose: S0.own==='compose', own:S0.own, mf: _isScoreTake(cs) ? 2 : 0 };
     const lay=_favLayout(fv, cs), cv=document.createElement('canvas'), W=o.w|0, H=o.h|0;
     if(!(lay && _favPaint(cv, fv, {chords:cs}, (W>420 || H>560) ? 2 : 1, tone, lay))) return null;
@@ -88877,7 +88904,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     ['A','E','G'].forEach((v,n)=>{ tms.push(setTimeout(()=>{ if(dead) return; try{
       const fa0=_fusionAddr(keys, paintPhase|0); if(!fa0) return;
       const fa={ keys:fa0.keys.slice(), phs:fa0.phs.slice(), fs:v, rv:fa0.rv };
-      const fv={ style:keys[0], keys:fa.keys, fa, phase:fa.phs[0]|0, seed:pollockSessionSeed>>>0, cap:null, mode, tone, pal: mode==='custom' ? activePalette : null, ks:keyShift,
+      const fv={ cn:1, style:keys[0], keys:fa.keys, fa, phase:fa.phs[0]|0, seed:pollockSessionSeed>>>0, cap:null, mode, tone, pal: mode==='custom' ? activePalette : null, ks:keyShift,
         se:0.5, dna:globalThis.__PAINT_MUSIC_DNA || null, skip:false, liveE:false, compose:false, own:null, mf: _isScoreTake(cs) ? 2 : 0 };
       const lay=_favLayout(fv, cs), cv=document.createElement('canvas');
       if(lay && _favPaint(cv, fv, {chords:cs}, 1, tone, lay)){ cvs[v]=cv;
@@ -89177,7 +89204,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     const fv={ style:st||null, keys, fa: keys ? _fusionAddr(keys, paintPhase) : null, phase:paintPhase|0, seed:pollockSessionSeed>>>0, ks:keyShift,
       cap:(proStatus==='free' && !sigActiveRef.current && !(fuRollRef.current && fuRollRef.current.sig) && !feedFirstRef.current && (style||shuffleStyle)!==artistOfDay && !_freeOne(style||shuffleStyle) && !(tastePreviewKeyRef.current && style===tastePreviewKeyRef.current)) ? FREE_VARIANTS : null,
       mode, tone, pal: mode==='custom' ? JSON.parse(JSON.stringify(activePalette||null)) : null, se, own: own||null, mf: _isScoreTake(chords) ? 2 : _isMicOwn(own) ? 1 : 0,
-      dna: globalThis.__PAINT_MUSIC_DNA ? JSON.parse(JSON.stringify(globalThis.__PAINT_MUSIC_DNA)) : null, skip:_takeSkip(st), liveE:seLive, compose: own==='compose', sig: !!sigActive, wd: pfWide() ? 1 : 0 };
+      dna: globalThis.__PAINT_MUSIC_DNA ? JSON.parse(JSON.stringify(globalThis.__PAINT_MUSIC_DNA)) : null, skip:_takeSkip(st), liveE:seLive, compose: own==='compose', sig: !!sigActive, wd: pfWide() ? 1 : 0, ..._cnNow() };
     return fv; };
   const _fullPaintCanvas = (S, lim, anyMode)=>{ try{   // anyMode: also in Compose and at the Mic — the take as it stands (Battle)
     if(!chords.length || ((composeMode || micActive) && !anyMode) || viewMode==='image') return null;
@@ -89462,7 +89489,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   // (what it is PAINTED from, nothing about where the Studio's controls stand — those move while the same painting stays)
   const _btlKey = ()=>{ try{ let h=0x811c9dc5; const add=(x)=>{ const t=String(x); for(let i=0;i<t.length;i++){ h^=t.charCodeAt(i); h=Math.imul(h,0x01000193)>>>0; } };
     const n=chords.length; add(n); for(let i=0;i<n;i+=Math.max(1, Math.floor(n/64))){ const c=chords[i]; add((c.startMs|0)+':'+((c.n||[]).map(x=>x.m|0).join('.'))); }
-    const fv=_fvNow(); add(JSON.stringify([fv.style, fv.keys, fv.fa, fv.phase, fv.seed, fv.ks, fv.cap, fv.mode, fv.tone, fv.pal, Math.round((fv.se||0)*1000), fv.own, fv.mf, fv.dna, fv.skip, fv.liveE, fv.compose, fv.sig].concat(fv.wd ? ['w'] : [])));
+    const fv=_fvNow(); add(JSON.stringify([fv.style, fv.keys, fv.fa, fv.phase, fv.seed, fv.ks, fv.cap, fv.mode, fv.tone, fv.pal, Math.round((fv.se||0)*1000), fv.own, fv.mf, fv.dna, fv.skip, fv.liveE, fv.compose, fv.sig].concat(fv.wd ? ['w'] : []).concat(fv.cn ? ['c'] : [])));
     return h.toString(36); }catch(_){ return ''; } };
   const _btlHas = (k)=>{ const m=btlMine; return m.sent.some(x=>x.k===k) ? 'in' : (m.wait.some(x=>x.k===k) ? 'wait' : null); };
   // the BATTLE place: Battle's page under the tab — with the tickets that wait for the sign-in, if any
@@ -91442,7 +91469,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   const _liveName = (idx)=>{ if(typeof idx==='string'){ const r=liveMineRef.current.find(x=>'m'+x.id===idx); return pfSongTitle(String((r && r.name)||'')); } return String(BUILTIN_NAMES[idx]||''); };
   // a painting of the first screen made ready: what the painting is, in the frame the player paints it in
   const _lhPrep = (it, cs)=>{ const st=it.style; const skip=!!(st && _TAKE_ORIG.includes(st)); let se=0.5; try{ const c=computeSongCharacter(cs); se=c ? c.energy : 0.5; }catch(_){}
-    const fv={ style:st, keys:null, fa:null, phase:it.phase|0, seed:(it.sd!=null ? it.sd : _noteSeed(cs, _keyD(cs), cs.length))>>>0, cap:null, mode:it.mode||'harmony', tone, pal:it.pal||null, ks:0, se, dna:null, skip, liveE:false, compose:false, own:null, lim:1 };   // a carol's painters: its palette (see PF_XMAS_LOOKS)
+    const fv={ cn:1, style:st, keys:null, fa:null, phase:it.phase|0, seed:(it.sd!=null ? it.sd : _noteSeed(cs, _keyD(cs), cs.length))>>>0, cap:null, mode:it.mode||'harmony', tone, pal:it.pal||null, ks:0, se, dna:null, skip, liveE:false, compose:false, own:null, lim:1 };   // a carol's painters: its palette (see PF_XMAS_LOOKS)
     const lay=_favLayout(fv, cs); if(!lay) return null;
     return {fv, lay}; };
   // the place j in the list: its painting (drawn from the hat once, then kept)
