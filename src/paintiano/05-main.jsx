@@ -7460,16 +7460,17 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     if(viewMode==='image') return false;
     if(style!==null && painterStage.length){ return !!_fuRollAll(_jamStage()); }   // a Fusion: every member a new variant of its own
     // the Mosaic (25 Dec 2026): ← goes Mosaic → its other forms (Závoj, Dym, Letokruhy, Krajina; all four in Free too, 30 Dec 2026, his Y) →
-    // Notes → Mosaic. A form is a variant number of the plain Mosaic (_mzFormOf, 02-draw). While composing or at the Mic: Mosaic ⇆ Notes
-    const _mzNext = ()=>{ if(composeMode || micActive) return false; const f=_mzFormOf(shufVariant), n=_MZ_N; if(f>=n) return false; _artQuiet(''); setShufVariant(_MZ_BASE+f+1); return true; };
-    if(style===null && !randomMode){ if(!notesMode && _mzNext()) return true; setShufVariant(0); setNotesMode(n=>!n); return true; }
+    // Notes → and on without end: the Mosaic with itself, each number a new painting (30 Dec 2026, his "do it as with the others"; selfOf, 02-draw).
+    // While composing or at the Mic: Mosaic ⇆ Notes. A form is a variant number of the plain Mosaic (_mzFormOf)
+    const _mzN=notesMode || (style===null && shuffleStyle==='notes'), _mzNext = ()=>{ if(composeMode || micActive) return false; const f=_mzFormOf(shufVariant); if(!_mzN && f===_MZ_N) return false; _artQuiet(''); setNotesMode(false); setShufVariant(_MZ_BASE+(_mzN ? _MZ_N : f)+1); return true; };
+    if(style===null && !randomMode){ if(_mzNext()) return true; setShufVariant(0); setNotesMode(n=>!n); return true; }
     // the Mosaic drawn or chosen (🔀): Mosaic ⇆ Notes — a drawn Notes is the Mosaic's other side, so ← brings the Mosaic; the painting
     // must not count as a new painter (the new-song roll drew someone else on ←, and a chosen Mosaic tapped could land on Notes)
     const k = style || shuffleStyle;
     if(!k || k==='mosaic' || (k==='notes' && style===null)){
       if(k==='notes'){ const ix = mosaicShuffleLock ? (shuffleArtistIndex|0)+1 : _shuffleIndexFor('mosaic'); if(ix<0) return false;
-        _artQuiet(''); setShuffleArtistIndex(ix); setShufVariant(0); setNotesMode(false); return true; }
-      if(!notesMode && _mzNext()) return true;
+        _artQuiet(''); setShuffleArtistIndex(ix); setShufVariant(composeMode || micActive ? 0 : _MZ_BASE+_MZ_N+1); setNotesMode(false); return true; }
+      if(_mzNext()) return true;
       setShufVariant(0); const nt=!notesMode; _artQuiet(nt ? 'notes' : ''); setNotesMode(nt); return true; }
     const N = (proStatus==='free' && k!==artistOfDay && !_freeOne(k) && !(tastePreviewKeyRef.current && k===tastePreviewKeyRef.current)) ? FREE_VARIANTS : ((typeof ARTIST_VARIANT_N!=='undefined' && ARTIST_VARIANT_N[k]>1) ? ARTIST_VARIANT_N[k] : 6);
     if(N<2) return false;
