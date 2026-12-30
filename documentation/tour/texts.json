@@ -1,0 +1,668 @@
+{
+"SK": {
+"a": [
+"Ťukni a *počúvaj*",
+"Skladba sa namaľuje sama."
+],
+"up": [
+"Potiahni *hore*",
+"Tá istá skladba, iný maliar."
+],
+"left": [
+"Potiahni *doľava*",
+"Ten istý maliar, ďalší obraz. Bez konca."
+],
+"heart": [
+"Dvakrát *ťukni*",
+"Páči sa? Ostane ti medzi ♥ Moje."
+],
+"song": [
+"Daj tam *svoju skladbu*",
+"Ťukni na názov ✦, potom Hudba → Tvoja skladba."
+],
+"pai": [
+"Vyber, *kto maľuje*",
+"Názov ✦ → Vibe. Zadarmo 9 maliarov, v Pro 24."
+],
+"pal": [
+"Zmeň *farby*",
+"Iná paleta, iná nálada."
+],
+"ins": [
+"Zmeň *zvuk*",
+"Klavír, Rhodes, Analog. V Pro aj organy a vibrafón."
+],
+"fu": [
+"Spoj *maliarov*",
+"Fúzia: dvaja až štyria v jednom obraze (Pro)."
+],
+"full": [
+"Maľba na *celý displej*",
+"Roztiahni dva prsty. Ovládanie: ťuk na názov ✦."
+],
+"pic": [
+"Aj obrázok *hrá*",
+"Obraz → Tvoj obrázok. Skladatelia z neho urobia hudbu."
+],
+"play": [
+"Zahraj *po svojom*",
+"Hudba → Komponovať. Alebo Mikro: spievaj, hraj."
+],
+"share": [
+"Pošli ju *ďalej*",
+"Video, Story, klip alebo odkaz."
+],
+"home": [
+"Všetko je v *Domove*",
+"Dnešné skladby, Moje, Spolu aj Príručka."
+],
+"end": [
+"Teraz *ty* ✦",
+"Každá skladba má svoj obraz."
+],
+"mood": [
+"Povedz, *ako sa cítiš*",
+"Hudba → Ako sa cítiš? Vo Free raz na skúšku."
+],
+"sig": [
+"Alebo nech *vyberie skladba*",
+"✦ Signatúra: maliarov si vyberie hudba. Aj vo Free."
+],
+"tog": [
+"Maľuj s *kamošom*",
+"Zdieľať → Spolu. Kamoš pridá svojho maliara."
+]
+},
+"EN": {
+"a": [
+"Tap and *listen*",
+"The piece paints itself."
+],
+"up": [
+"Swipe *up*",
+"Same piece, another painter."
+],
+"left": [
+"Swipe *left*",
+"Same painter, another painting. No end."
+],
+"heart": [
+"Double *tap*",
+"Like it? It stays in ♥ Mine."
+],
+"song": [
+"Add *your song*",
+"Tap the title ✦, then Music → Your song."
+],
+"pai": [
+"Choose *who paints*",
+"Title ✦ → Vibe. 9 painters free, 24 in Pro."
+],
+"pal": [
+"Change the *colours*",
+"Another palette, another mood."
+],
+"ins": [
+"Change the *sound*",
+"Piano, Rhodes, Analog. Pro adds organs and vibraphone."
+],
+"sig": [
+"Or let *the song choose*",
+"✦ Signature: the music picks its painters. Free too."
+],
+"fu": [
+"Mix *painters*",
+"Fusion: two to four in one painting (Pro)."
+],
+"full": [
+"Painting *full screen*",
+"Spread two fingers. Controls: tap the title ✦."
+],
+"mood": [
+"Say *how you feel*",
+"Music → How do you feel? One free try."
+],
+"pic": [
+"Pictures *play* too",
+"Image → Your picture. Composers turn it into music."
+],
+"play": [
+"Play *your own*",
+"Music → Compose. Or Mic: sing, play."
+],
+"share": [
+"Send it *on*",
+"Video, Story, clip or link."
+],
+"tog": [
+"Paint with *a friend*",
+"Share → Together. Your friend adds a painter."
+],
+"home": [
+"It’s all in *Home*",
+"Today’s pieces, Mine, Together and the Guide."
+],
+"end": [
+"Now *you* ✦",
+"Every song has its own painting."
+]
+},
+"DE": {
+"a": [
+"Tippen und *hören*",
+"Das Stück malt sich selbst."
+],
+"up": [
+"Wisch nach *oben*",
+"Dasselbe Stück, anderer Maler."
+],
+"left": [
+"Wisch nach *links*",
+"Derselbe Maler, neues Bild. Ohne Ende."
+],
+"heart": [
+"Doppelt *tippen*",
+"Gefällt’s dir? Es bleibt bei ♥ Meins."
+],
+"song": [
+"Nimm *deinen Song*",
+"Tippe auf den Titel ✦, dann Musik → Dein Song."
+],
+"pai": [
+"Wähl, *wer malt*",
+"Titel ✦ → Vibe. 9 Maler gratis, 24 in Pro."
+],
+"pal": [
+"Ändere die *Farben*",
+"Andere Palette, andere Stimmung."
+],
+"ins": [
+"Ändere den *Klang*",
+"Klavier, Rhodes, Analog. In Pro auch Orgeln und Vibrafon."
+],
+"sig": [
+"Oder *der Song wählt*",
+"✦ Signatur: Die Musik wählt ihre Maler. Auch gratis."
+],
+"fu": [
+"Misch *Maler*",
+"Fusion: zwei bis vier in einem Bild (Pro)."
+],
+"full": [
+"Bild auf *vollem Display*",
+"Zwei Finger spreizen. Steuerung: Tipp auf den Titel ✦."
+],
+"mood": [
+"Sag, *wie du dich fühlst*",
+"Musik → Wie fühlst du dich? Ein Versuch gratis."
+],
+"pic": [
+"Auch Bilder *spielen*",
+"Bild → Dein Bild. Komponisten machen daraus Musik."
+],
+"play": [
+"Spiel *selbst*",
+"Musik → Komponieren. Oder Mikro: sing, spiel."
+],
+"share": [
+"Schick es *weiter*",
+"Video, Story, Clip oder Link."
+],
+"tog": [
+"Mal mit *Freunden*",
+"Teilen → Zusammen. Dein Freund fügt einen Maler hinzu."
+],
+"home": [
+"Alles ist in *Start*",
+"Stücke von heute, Meins, Zusammen und die Anleitung."
+],
+"end": [
+"Jetzt *du* ✦",
+"Jeder Song hat sein eigenes Bild."
+]
+},
+"FR": {
+"a": [
+"Touche et *écoute*",
+"Le morceau se peint tout seul."
+],
+"up": [
+"Glisse vers le *haut*",
+"Même morceau, autre peintre."
+],
+"left": [
+"Glisse vers la *gauche*",
+"Même peintre, autre tableau. Sans fin."
+],
+"heart": [
+"Touche *deux fois*",
+"Ça te plaît ? Il reste dans ♥ À moi."
+],
+"song": [
+"Ajoute *ton morceau*",
+"Touche le titre ✦, puis Musique → Ton morceau."
+],
+"pai": [
+"Choisis *qui peint*",
+"Titre ✦ → Vibe. 9 peintres gratuits, 24 en Pro."
+],
+"pal": [
+"Change les *couleurs*",
+"Autre palette, autre ambiance."
+],
+"ins": [
+"Change le *son*",
+"Piano, Rhodes, Analogique. En Pro, orgues et vibraphone."
+],
+"sig": [
+"Ou laisse *le morceau choisir*",
+"✦ Signature : la musique choisit ses peintres. Gratuit aussi."
+],
+"fu": [
+"Mélange les *peintres*",
+"Fusion : deux à quatre dans un tableau (Pro)."
+],
+"full": [
+"Le tableau en *plein écran*",
+"Écarte deux doigts. Réglages : touche le titre ✦."
+],
+"mood": [
+"Dis *comment tu te sens*",
+"Musique → Comment tu te sens ? Un essai gratuit."
+],
+"pic": [
+"Une image *joue* aussi",
+"Image → Ton image. Des compositeurs en font de la musique."
+],
+"play": [
+"Joue *à ta façon*",
+"Musique → Composer. Ou Micro : chante, joue."
+],
+"share": [
+"Envoie-le *plus loin*",
+"Vidéo, Story, clip ou lien."
+],
+"tog": [
+"Peins avec *un ami*",
+"Partager → Ensemble. Ton ami ajoute un peintre."
+],
+"home": [
+"Tout est dans *Accueil*",
+"Morceaux du jour, À moi, Ensemble et le Guide."
+],
+"end": [
+"À *toi* ✦",
+"Chaque morceau a son propre tableau."
+]
+},
+"ES": {
+"a": [
+"Toca y *escucha*",
+"La pieza se pinta sola."
+],
+"up": [
+"Desliza hacia *arriba*",
+"La misma pieza, otro pintor."
+],
+"left": [
+"Desliza a la *izquierda*",
+"El mismo pintor, otro cuadro. Sin fin."
+],
+"heart": [
+"Toca *dos veces*",
+"¿Te gusta? Se queda en ♥ Lo mío."
+],
+"song": [
+"Pon *tu canción*",
+"Toca el título ✦, luego Música → Tu canción."
+],
+"pai": [
+"Elige *quién pinta*",
+"Título ✦ → Vibe. 9 pintores gratis, 24 en Pro."
+],
+"pal": [
+"Cambia los *colores*",
+"Otra paleta, otro ánimo."
+],
+"ins": [
+"Cambia el *sonido*",
+"Piano, Rhodes, Analógico. En Pro, órganos y vibráfono."
+],
+"sig": [
+"O que *elija la canción*",
+"✦ Firma: la música elige a sus pintores. También gratis."
+],
+"fu": [
+"Mezcla *pintores*",
+"Fusión: de dos a cuatro en un cuadro (Pro)."
+],
+"full": [
+"El cuadro a *pantalla completa*",
+"Separa dos dedos. Controles: toca el título ✦."
+],
+"mood": [
+"Di *cómo te sientes*",
+"Música → ¿Cómo te sientes? Una prueba gratis."
+],
+"pic": [
+"Una imagen también *suena*",
+"Imagen → Tu imagen. Los compositores la hacen música."
+],
+"play": [
+"Toca *a tu manera*",
+"Música → Componer. O Micro: canta, toca."
+],
+"share": [
+"Envíalo *a quien quieras*",
+"Vídeo, Story, clip o enlace."
+],
+"tog": [
+"Pinta con *un amigo*",
+"Compartir → Juntos. Tu amigo añade un pintor."
+],
+"home": [
+"Todo está en *Inicio*",
+"Piezas de hoy, Lo mío, Juntos y la Guía."
+],
+"end": [
+"Ahora *tú* ✦",
+"Cada canción tiene su propia pintura."
+]
+},
+"PT": {
+"a": [
+"Toca e *ouve*",
+"A peça pinta-se sozinha."
+],
+"up": [
+"Desliza para *cima*",
+"A mesma peça, outro pintor."
+],
+"left": [
+"Desliza para a *esquerda*",
+"O mesmo pintor, outro quadro. Sem fim."
+],
+"heart": [
+"Toca *duas vezes*",
+"Gostas? Fica em ♥ O meu."
+],
+"song": [
+"Põe *a tua música*",
+"Toca no título ✦, depois Música → A tua música."
+],
+"pai": [
+"Escolhe *quem pinta*",
+"Título ✦ → Vibe. 9 pintores grátis, 24 no Pro."
+],
+"pal": [
+"Muda as *cores*",
+"Outra paleta, outro ambiente."
+],
+"ins": [
+"Muda o *som*",
+"Piano, Rhodes, Analógico. No Pro, órgãos e vibrafone."
+],
+"sig": [
+"Ou deixa *a música escolher*",
+"✦ Assinatura: a música escolhe os pintores. Também grátis."
+],
+"fu": [
+"Mistura *pintores*",
+"Fusão: dois a quatro num só quadro (Pro)."
+],
+"full": [
+"O quadro em *ecrã inteiro*",
+"Afasta dois dedos. Controlos: toca no título ✦."
+],
+"mood": [
+"Diz *como te sentes*",
+"Música → Como te sentes? Uma tentativa grátis."
+],
+"pic": [
+"Uma imagem também *toca*",
+"Imagem → A tua imagem. Os compositores fazem dela música."
+],
+"play": [
+"Toca *à tua maneira*",
+"Música → Compor. Ou Micro: canta, toca."
+],
+"share": [
+"Envia-o *a alguém*",
+"Vídeo, Story, clip ou link."
+],
+"tog": [
+"Pinta com *um amigo*",
+"Partilhar → Juntos. O teu amigo junta um pintor."
+],
+"home": [
+"Está tudo no *Início*",
+"Peças de hoje, O meu, Juntos e o Guia."
+],
+"end": [
+"Agora *tu* ✦",
+"Cada música tem a sua pintura."
+]
+},
+"zh": {
+"a": [
+"轻点，*聆听*",
+"乐曲自己作画。"
+],
+"up": [
+"向*上*滑",
+"同一首乐曲，换一位画家。"
+],
+"left": [
+"向*左*滑",
+"同一位画家，另一幅画。没有尽头。"
+],
+"heart": [
+"*双击*",
+"喜欢吗？它会留在 ♥ 我的。"
+],
+"song": [
+"放入*你的曲子*",
+"点标题 ✦，再点 音乐 → 你的曲子。"
+],
+"pai": [
+"选*谁来画*",
+"标题 ✦ → Vibe。免费 9 位画家，Pro 24 位。"
+],
+"pal": [
+"换*颜色*",
+"换个调色板，换种心情。"
+],
+"ins": [
+"换*声音*",
+"钢琴、Rhodes、模拟合成器。Pro 还有风琴和颤音琴。"
+],
+"sig": [
+"或者让*乐曲来选*",
+"✦ 签名：画家由音乐来选。免费版也有。"
+],
+"fu": [
+"融合*画家*",
+"融合：一幅画里二到四位画家（Pro）。"
+],
+"full": [
+"画作*全屏*",
+"双指张开。控制：点标题 ✦。"
+],
+"mood": [
+"说说*你的感觉*",
+"音乐 → 你现在感觉如何? 免费试用一次。"
+],
+"pic": [
+"图片也能*演奏*",
+"图像 → 你的图片。作曲家把它变成音乐。"
+],
+"play": [
+"弹*你自己的*",
+"音乐 → 作曲。或麦克风：唱、弹。"
+],
+"share": [
+"*分享*出去",
+"视频、快拍、短片或链接。"
+],
+"tog": [
+"和*朋友*一起画",
+"分享 → 一起。朋友再加一位画家。"
+],
+"home": [
+"都在*首页*",
+"今天的乐曲、我的、一起和指南。"
+],
+"end": [
+"轮到*你*了 ✦",
+"每首歌都有属于自己的画。"
+]
+},
+"zhTW": {
+"a": [
+"輕點，*聆聽*",
+"樂曲自己作畫。"
+],
+"up": [
+"向*上*滑",
+"同一首樂曲，換一位畫家。"
+],
+"left": [
+"向*左*滑",
+"同一位畫家，另一幅畫。沒有盡頭。"
+],
+"heart": [
+"*雙擊*",
+"喜歡嗎？它會留在 ♥ 我的。"
+],
+"song": [
+"放入*你的曲子*",
+"點標題 ✦，再點 音樂 → 你的曲子。"
+],
+"pai": [
+"選*誰來畫*",
+"標題 ✦ → Vibe。免費 9 位畫家，Pro 24 位。"
+],
+"pal": [
+"換*顏色*",
+"換個調色盤，換種心情。"
+],
+"ins": [
+"換*聲音*",
+"鋼琴、Rhodes、類比合成器。Pro 還有風琴和顫音琴。"
+],
+"sig": [
+"或者讓*樂曲來選*",
+"✦ 簽名：畫家由音樂來選。免費版也有。"
+],
+"fu": [
+"融合*畫家*",
+"融合：一幅畫裡二到四位畫家（Pro）。"
+],
+"full": [
+"畫作*全螢幕*",
+"雙指張開。控制：點標題 ✦。"
+],
+"mood": [
+"說說*你的感覺*",
+"音樂 → 你現在感覺如何? 免費試用一次。"
+],
+"pic": [
+"圖片也能*演奏*",
+"圖像 → 你的圖片。作曲家把它變成音樂。"
+],
+"play": [
+"彈*你自己的*",
+"音樂 → 作曲。或麥克風：唱、彈。"
+],
+"share": [
+"*分享*出去",
+"影片、限時動態、短片或連結。"
+],
+"tog": [
+"和*朋友*一起畫",
+"分享 → 一起。朋友再加一位畫家。"
+],
+"home": [
+"都在*首頁*",
+"今天的樂曲、我的、一起和指南。"
+],
+"end": [
+"輪到*你*了 ✦",
+"每首歌都有屬於自己的畫。"
+]
+},
+"ja": {
+"a": [
+"タップして*聴く*",
+"曲が自分で絵を描く。"
+],
+"up": [
+"*上*にスワイプ",
+"同じ曲、別の画家。"
+],
+"left": [
+"*左*にスワイプ",
+"同じ画家、別の絵。終わりなし。"
+],
+"heart": [
+"*ダブルタップ*",
+"気に入った？ ♥ マイ に残るよ。"
+],
+"song": [
+"*あなたの曲*を入れる",
+"タイトル ✦ をタップ、音楽 → あなたの曲。"
+],
+"pai": [
+"*誰が描くか*を選ぶ",
+"タイトル ✦ → Vibe。無料で画家9人、Proで24人。"
+],
+"pal": [
+"*色*を変える",
+"パレットを変えると、ムードも変わる。"
+],
+"ins": [
+"*音*を変える",
+"ピアノ、ローズ、アナログ。Proならオルガンとビブラフォンも。"
+],
+"sig": [
+"*曲に選ばせる*のもあり",
+"✦ 署名：画家は音楽が選ぶ。無料でも使える。"
+],
+"fu": [
+"*画家*を混ぜる",
+"フュージョン：1枚の絵に2〜4人（Pro）。"
+],
+"full": [
+"絵を*全画面*で",
+"2本の指を広げる。操作はタイトル ✦ をタップ。"
+],
+"mood": [
+"*今の気分*を教えて",
+"音楽 → 今、どう感じる? 無料で1回お試し。"
+],
+"pic": [
+"画像も*演奏*できる",
+"画像 → あなたの画像。作曲家が音楽にする。"
+],
+"play": [
+"*自分で*弾く",
+"音楽 → 作曲。マイクなら歌っても弾いてもOK。"
+],
+"share": [
+"みんなに*送る*",
+"動画、ストーリー、クリップ、リンク。"
+],
+"tog": [
+"*友だち*と描く",
+"シェア → いっしょに。友だちが画家を加える。"
+],
+"home": [
+"全部*ホーム*にある",
+"今日の曲、マイ、いっしょに、ガイド。"
+],
+"end": [
+"次は*あなた* ✦",
+"どの曲にも、その曲だけの絵がある。"
+]
+}
+}
