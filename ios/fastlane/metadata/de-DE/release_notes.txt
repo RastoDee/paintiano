@@ -1,4 +1,6 @@
 Neu in 1.6.5
+• Hinweise direkt auf dem Bild: Wenn du etwas zum ersten Mal öffnest, zeigt dir die App, was zu tun ist.
+• Anleitung: ein neues Video, die ganze App in 2 Minuten.
 • Neuer Einstieg: Jeder Ton bekommt seine Farbe, und aus den Tönen wird ein Bild.
 • Kostenlos: 9 Maler malen ohne Ende. Wische nach links für das nächste Bild.
 • Die Palette färbt jedes Bild um, auch Synthese und Genese.
