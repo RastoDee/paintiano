@@ -91,7 +91,7 @@ from the app at its address and saved as WebP (the eleven: 264 × 352) — never
   only; the Mosaic among them threw and took the whole app down. `on(keys)` now asks that every member is in `CHD`; a Fusion with the Mosaic
   (or Notes) keeps its earlier build. A new engine must ask the same before it takes a stage.
 - **The Mosaic has four more forms (25 Dec 2026, his pick and "Dev main tflight")**: Závoj, Dym, Letokruhy, Krajina (`_MZF`,
-  `drawMosaicForm` in `02-draw.jsx`). ← on the Mosaic: Mosaic → the forms → Notes; Free has Závoj and Dym. Today's Mosaic is untouched,
+  `drawMosaicForm` in `02-draw.jsx`). ← on the Mosaic: Mosaic → the forms → Notes, all four in Free too (30 Dec 2026, his Y; before: Závoj and Dym). In fusions Free keeps its three. Today's Mosaic is untouched,
   opens first, and is the one in fusions, the pinch, Compose and the Mic. A form is a variant number of the plain Mosaic
   (`_MZ_BASE`+1…4), kept in `shufVariant`. His rules: the order of the tones is kept, each tone keeps its colour and is visible, a form
   paints itself tone by tone, and it must not look like one of the painters (thin lines on black are RafFel's: Dym is a surface).
