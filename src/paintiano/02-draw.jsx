@@ -376,7 +376,7 @@ function drawBlockMosaic(ctx,bx,by,notes,gc,BW,BH){
 // A form is a variant number of the plain Mosaic: _MZ_BASE+1 … _MZ_BASE+4, so that no number an older look carries can open one.
 // Drawn on a virtual sheet _MZW wide (the same painting at every size), kept between frames: a new chord only adds what is its own.
 const _MZ_BASE = 9000, _MZ_N = 4;
-function _mzFormOf(ph){ const f=(ph|0)-_MZ_BASE; return f>=1 && f<=_MZ_N ? f : 0; }
+function _mzFormOf(ph){ const f=(ph|0)-_MZ_BASE; return f>=1 && f<=_MZ_N+9999 ? f : 0; }   // past _MZ_N: the Mosaic with itself, a new painting each number
 const _MZF = (()=>{
   const TAU=Math.PI*2, cl=(x,a,b)=>x<a?a:x>b?b:x, W0=720;
   const mx3=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];
@@ -594,12 +594,95 @@ const _MZF = (()=>{
     return { bg:raw, boxes, part:(g,b,box)=>{ base0(b); g.imageSmoothingEnabled=true; g.imageSmoothingQuality='high'; g.drawImage(under,0,0,W,H);
       for(const z of Z){ if(z[0]>=b) continue; if(box){ const R=z[3]/2+1; if(z[1]+R<box[0]||z[1]-R>box[2]||z[2]+R<box[1]||z[2]-R>box[3]) continue; } dab(g,z); } } }; }
 
+  // ── the Mosaic with itself (30 Dec 2026, his "do it as with the others"): past its forms every ← is a new painting, two of the forms in one.
+  // One flow of time over the whole sheet: a field F gives each point its row, G its place in the row, and the sheet is shared out by area in
+  // the order of the music — so the order holds and a tone's room is its length. The fields come from the forms (rings, hills, folds, smoke),
+  // the skin too (tiles, threads, dust); a Collage gives each sheet of paper its own stretch of the piece, first to last.
+  const STEP=4;
+  const mulb=s=>()=>{ s=(s+0x6D2B79F5)|0; let t=Math.imul(s^s>>>15,1|s); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; };
+  const rot=(x,y,a,cx,cy)=>{ const c=Math.cos(a),s=Math.sin(a); return [cx+(x-cx)*c-(y-cy)*s,cy+(x-cx)*s+(y-cy)*c]; };
+  function selfOf(E,W,H,n,RES){
+    const sd=(E.length*2654435761^Math.round(E[0].top*977)^Math.round(E[E.length-1].q*131))>>>0, r=mulb(sd^Math.imul(n,0x9E3779B1)), A=H/W, w=Math.round(W*RES), h=Math.round(H*RES), N=w*h;
+    // the kinds go round in a shuffled order of the piece's own; a round never opens with what closed the last one
+    const KN=['hills','rings','folds','smoke','paper'], ordOf=k=>{ const q=mulb(sd+k*7919),a=KN.slice(); for(let i=a.length-1;i>0;i--){ const j=q()*(i+1)|0; [a[i],a[j]]=[a[j],a[i]]; } return a; }, rd=(n-1)/KN.length|0; let od=ordOf(rd); if(rd){ const p=ordOf(rd-1); if(p[p.length-1]===od[0]) od=od.slice(1).concat(od[0]); } const kind=od[(n-1)%KN.length];
+    const P=phrases(E),wf=e=>Math.pow(e.q,.6),brd=uni(contour(E,wf,.115,300)),mel=uni(contour(E,wf,.05,300)),ld=contour(E.map(e=>({q:e.q,h:e.l})),wf,.03,300),nt=minorKey(E),ph=[...Array(12)].map(()=>r()*TAU),side=r()<.5?-1:1,R=(a,b)=>a+(b-a)*r(),top=(P.top.u0+P.top.u1)/2;
+    // the skin that goes with the kind: 0 tiles, 1 threads (Závoj), 2 dust (Dym)
+    const skin=r()<.62||kind==='smoke'?0:1, open=kind==='folds'||kind==='rings', light=open||kind==='paper'||(!nt&&r()<.7);
+    tune(E,{ch:R(126,148),un:R(.10,.18),l0:light?48:42,l1:122,ga:84,gl:light?116:98});
+    const air=nt?[46,52,100]:[240,227,208],dark=mx3(E[0].A,[22,20,36],.8),bg=kind==='hills' ? mx3(E[0].A,air,.78) : open ? (r()<(nt?.6:.3) ? dark : mx3(E[0].A,[242,234,220],.94)) : light ? mx3(E[0].A,air,.8) : dark;
+    // fields on a coarse net: F row, G place in the row, D > 0 inside, L light −1…1, S mist 0…1
+    const gw=Math.ceil(w/STEP)+2,gh=Math.ceil(h/STEP)+2,net=()=>new Float32Array(gw*gh),fill=(a,fn)=>{ let i=0; for(let y=0;y<gh;y++) for(let x=0;x<gw;x++,i++) a[i]=fn(x*STEP/w,y*STEP/w); return a; };
+    const K=[]; let reg=null, rows=cl(Math.sqrt(E.length)*R(.8,1.2),9,32), still=.5, joint=skin===0?R(.12,.24):0, hill=null, D=null, L=null, S=null;
+    const ringF=(cx,cy,el)=>{ const a=R(.09,.15),b=R(.03,.06),p=ph[0],q=ph[1]; return [(x,y)=>{ const dx=Math.abs(x-cx),dy=(y-cy)*el,an=Math.atan2(dy,dx); return Math.hypot(dx,dy)*(1+a*Math.sin(an*2.3+p+x*1.4)+b*Math.sin(an*5.2+q-y*4)); },(x,y)=>Math.atan2(y-cy,Math.abs(x-cx))]; };
+    const bandF=(an,hx,hy,amp,p)=>[(x,y)=>{ const [X,Y]=rot(x,y,an,.5,A/2),dx=(x-hx)/.55,dy=(y-hy)/.40; return Y+.10*Math.sin(X*3.3+ph[p]+Y*1.3)+.035*Math.sin(X*7.3-ph[p+1]-Y*3)-amp*Math.exp(-dx*dx-dy*dy); },(x,y)=>rot(x,y,an,.5,A/2)[0]+.07*Math.sin(y*6+ph[p+2])];
+    const relief=(F,k)=>{ const a=net(); let m=0; for(let y=1;y<gh-1;y++) for(let x=1;x<gw-1;x++){ const i=y*gw+x,q=(F[i+gw]-F[i-gw])*.75+(F[i+1]-F[i-1])*.65; a[i]=q; m+=Math.abs(q); } m=m/(gw*gh)||1; for(let i=0;i<a.length;i++) a[i]=cl(a[i]/m-.9,-1.4,1.4)*k; for(let x=0;x<gw;x++){ a[x]=a[x+gw]; a[(gh-1)*gw+x]=a[(gh-2)*gw+x]; } for(let y=0;y<gh;y++){ a[y*gw]=a[y*gw+1]; a[y*gw+gw-1]=a[y*gw+gw-2]; } return a; };
+    const piece=(f,o)=>{ const F=fill(net(),f[0]),G=fill(net(),f[1]); K.push(Object.assign({F,G,L:relief(F,.30)},o||{})); };
+    if(kind==='rings'){ // a trunk cut open, its heart beyond the edge; the last ring is its bark, past it the ground is quiet
+      const q9=r(),cx=side>0?R(1.03,1.22):R(-.22,-.03),cy=q9<.45?A*R(.98,1.14):q9<.75?A*R(-.14,.02):A*R(.3,.7),el=R(.62,.9),f=ringF(cx,cy,el),amp=R(.10,.22),far=Math.max(...[[0,0],[1,0],[0,A],[1,A]].map(p=>f[0](...p))),a0=[[0,0],[1,0],[0,A],[1,A]].map(p=>Math.atan2(p[1]-cy,Math.abs(p[0]-cx))),lo=Math.min(...a0),hi=Math.max(...a0),R1=far*R(.66,.76);
+      piece(f,{flip:r()<.35}); D=fill(net(),(x,y)=>{ const u=cl((f[1](x,y)-lo)/(hi-lo),0,1); return R1*(1+amp*(.85*brd(u)+.15*mel(u)-.45)*2)-f[0](x,y); }); still=.5; rows*=.9; }
+    else if(kind==='smoke'){ const f=bandF(R(-.45,.45),side>0?R(.62,.8):R(.2,.38),A*R(.36,.6),R(.20,.40),2); piece(f); const dn=r()<.3; S=fill(net(),(x,y)=>{ const t=y/A; return .70*ss(.62,.20,(dn?1-t:t)+.06*Math.sin(x*3.4+ph[6])+.03*Math.sin(x*8+ph[7])); }); rows*=.85; still=.55; }
+    else if(kind==='folds'){ const hang=r()<.35,cx=side>0?R(-.22,-.06):R(1.06,1.22),cy=A*R(1.02,1.18),fo=R(3.5,6.5),amp=R(.45,.75),fy=y=>hang?A-y:y,U=(x,y)=>{ const dx=Math.abs(x-cx),dy=cy-fy(y),q=Math.hypot(dx,dy); return [cl((Math.atan2(dy,dx)/(Math.PI/2)+.05*Math.sin(q*3.4+ph[2])-.08)/.9,-.05,1.05),q]; };
+      const f=[(x,y)=>U(x,y)[0],(x,y)=>U(x,y)[1]]; piece(f); const lf=fill(net(),(x,y)=>{ const s=Math.sin(U(x,y)[0]*fo*TAU*.8+ph[3]); return s>0 ? s*s*.9 : -s*s*1.15; }); K[0].L=lf; D=fill(net(),(x,y)=>{ const [u,q]=U(x,y),t=cl(u,0,1); return .98+amp*(.86*brd(t)+.14*mel(t))+.03*at1(ld,t)-q; }); }
+    else if(kind==='hills'){ const G0=P.slice(); hill={}; const cu=[0]; const F=P.length<4&&E.length>60 ? P.flatMap(f=>{ const m=(f.a+f.b)>>1,u=(f.u0+f.u1)/2; return f.b-f.a>40 ? [{...f,b:m,u1:u},{...f,a:m,u0:u,ln:f.ln*.6+.15}] : [f]; }) : G0; const nn=F.length,hz=A*R(.07,.24),lif=R(.6,1.05); F.forEach(f=>cu.push(cu[cu.length-1]+.4+1.1*(f.u1-f.u0)*nn+.3*f.ln));
+      const cv=(f,s)=>uni(contour(E.slice(f.a,Math.max(f.b,f.a+2)),wf,s,160)),bs=k=>hz+(A-hz)*Math.pow(cu[k]/cu[nn],R9),R9=R(1,1.25); hill.Y=F.map((f,k)=>{ const c=cv(f,.09),d=cv(f,.03),st=bs(k+1)-bs(k),mir=side<0; return Float32Array.from({length:w},(_,X)=>{ const x=(X+.5)/w,u=mir?1-x:x; return bs(k)+st*.10-(k?st*.7*lif+.05:.12)*((c(u)-.5)*(.7+.6*f.ln)+(d(u)-.5)*.22)-.03*Math.sin(x*5+ph[k%10]); }); });
+      for(let k=0;k<nn;k++) for(let x=0;x<w;x++) hill.Y[k][x]=k ? Math.max(hill.Y[k][x],hill.Y[k-1][x]+.045) : Math.max(.05,hill.Y[k][x]); hill.g=fill(net(),(x,y)=>x+.10*Math.sin(y*5+ph[4]+x*3)); rows*=1.1; still=.45; }
+    else { // paper: sheets cut one after another, each a stretch of the piece; one of them large, one quiet
+      const m=E.length<120 ? 2+(r()<.5?1:0) : 3+(r()<.4?1:0), C=[], cut=(list,d)=>{ if(list.length<2) return list[0]; const a=(d%2 ? 1 : 0)*Math.PI/2+side*R(.30,.62)*(d%2?-1:1),b=R(-.22,.22),c=R(.25,.75),nx=Math.sin(a),ny=Math.cos(a),k=list.length===2 ? 1 : (r()<.5?1:list.length-1),q={F:fill(net(),(x,y)=>x*nx+y*ny+b*Math.pow((x*ny-y*nx)-c,2)+.012*Math.sin((x*ny-y*nx)*7+ph[d])),l:null,r:null,sh:0}; q.sh=k/list.length; C.push(q); q.l=cut(list.slice(0,k),d+1); q.r=cut(list.slice(k),d+1); return q; };
+      const ids=[...Array(m).keys()]; reg={tree:cut(ids,r()*2|0),m}; const big=r()*m|0,sg0=r()*2|0; for(let k=0;k<m;k++){ const z=r(); piece(z<.45 ? ringF(r()<.5?R(1.05,1.4):R(-.4,-.05),A*R(.1,.9),R(.6,1)) : bandF(R(-1.4,1.4),R(.2,.8),A*R(.2,.8),R(.05,.35),(k*2)%7),{flip:r()<.3,rows:k===big?.62:[1.25,.9,1.1][(k+(ph[5]|0))%3],still:k===big?.12:.60,tint:k===big?R(-.05,.05):(k+sg0)%2?R(.26,.44):-R(.20,.36)}); } joint*=.8; }
+    // ── each point: which stretch it belongs to
+    const Rg=new Uint8Array(N).fill(255), Fp=new Float32Array(N), Gp=new Float32Array(N), Lp=new Float32Array(N), Sp=S||hill ? new Float32Array(N) : null;
+    const lerp=(a,out,sel,k)=>{ const q=1/STEP; for(let y=0,i=0;y<h;y++){ const gy=y>>2,fy=(y&3)*q,o=gy*gw; for(let x=0;x<w;x++,i++){ if(sel && sel[i]!==k) continue; const j=o+(x>>2),fx=(x&3)*q,u=a[j]+(a[j+1]-a[j])*fx,v=a[j+gw]+(a[j+gw+1]-a[j+gw])*fx; out[i]=u+(v-u)*fy; } } };
+    let nR=1, edge=null;
+    if(hill){ nR=hill.Y.length; lerp(hill.g,Gp); const Y=hill.Y; for(let X=0;X<w;X++){ let k=-1; for(let y=0;y<h;y++){ const v=(y+.5)/w,i=y*w+X; while(k<nR-1 && v>=Y[k+1][X]) k++; if(k<0) continue; const y0=Y[k][X],d=v-y0,ft=cl(d/((k<nR-1?Y[k+1][X]:A+.08)-y0),0,1); Rg[i]=k; Fp[i]=d; Lp[i]=ft<.22 ? 1.5*(1-ft/.22)*(1-ft/.22) : 0; Sp[i]=.55*ss(.35,1,ft)*(1-.45*v/A)+.20*(1-v/A); } } }
+    else if(reg){ const tmp=new Float32Array(N),own=new Uint8Array(N),t2=reg.tree; let nx=1; edge=new Float32Array(N);
+      const go=(q,mine)=>{ if(typeof q==='number'){ for(let i=0;i<N;i++) if(own[i]===mine) Rg[i]=q; return; } lerp(q.F,tmp,own,mine); let lo=1e9,hi=-1e9,c=0; for(let i=0;i<N;i++) if(own[i]===mine){ const v=tmp[i]; c++; if(v<lo) lo=v; if(v>hi) hi=v; } const H9=new Float64Array(1025),z=1023.99/((hi-lo)||1); for(let i=0;i<N;i++) if(own[i]===mine) H9[((tmp[i]-lo)*z|0)+1]++; let a=0,b=0; while(b<1024 && a<c*q.sh) a+=H9[++b]; const th=lo+b/z,id2=nx++; for(let i=0;i<N;i++) if(own[i]===mine){ const d=tmp[i]-th; if(d>=0){ own[i]=id2; if(d<.055) edge[i]=Math.min(edge[i]||9,d+1e-4); } else if(d>-.004) edge[i]=-1; } go(q.l,mine); go(q.r,id2); }; go(t2,0);
+      nR=reg.m; K.forEach((p,k)=>{ lerp(p.F,Fp,Rg,k); lerp(p.G,Gp,Rg,k); lerp(p.L,Lp,Rg,k); }); }
+    else { Rg.fill(0); if(D){ const t=new Float32Array(N); lerp(D,t); for(let i=0;i<N;i++) if(t[i]<=0) Rg[i]=255; } lerp(K[0].F,Fp); lerp(K[0].G,Gp); lerp(K[0].L,Lp); if(S) lerp(S,Sp); }
+    // ── the sharing out: every stretch gets the time its area holds; rows of unequal height (a loud phrase high, a quick one thin)
+    const cnt=new Float64Array(nR),lo=new Float64Array(nR).fill(1e9),hi=new Float64Array(nR).fill(-1e9); K.forEach((p,k)=>{ if(p.flip) for(let i=0;i<N;i++) if(Rg[i]===k) Fp[i]=-Fp[i]; });
+    for(let i=0;i<N;i++){ const k=Rg[i]; if(k===255) continue; cnt[k]++; const f=Fp[i]; if(f<lo[k]) lo[k]=f; if(f>hi[k]) hi[k]=f; }
+    const all=cnt.reduce((a,b)=>a+b,0),B=2048,cd=[],kf=[],cuts=[0],r0=[],rA=[]; let u9=0; const hs=[...Array(nR)].map(()=>new Float64Array(B+1)); for(let k=0;k<nR;k++) kf.push((B-.01)/((hi[k]-lo[k])||1));
+    for(let i=0;i<N;i++){ const k=Rg[i]; if(k!==255) hs[k][((Fp[i]-lo[k])*kf[k]|0)+1]++; }
+    for(let k=0;k<nR;k++){ const c=hs[k],u1=k===nR-1 ? 1 : u9+cnt[k]/all; for(let i=1;i<=B;i++) c[i]+=c[i-1]; for(let i=0;i<=B;i++) c[i]=u9+(u1-u9)*c[i]/(cnt[k]||1); r0.push(cuts.length-1); const hgt=1/(rows*((K[k]&&K[k].rows)||1)); let u=u9;
+      while(u<u1-1e-9){ const f=P.at(Math.min(.999,u)); let v=u+hgt*(.55+.9*f.ln)*(1.25-.5*(1-f.qn))*(.75+.5*h2(cuts.length+n*31,7)); if(u1-v<hgt*.4) v=u1; cuts.push(v); u=v; } u9=u1; }
+    const Q=cuts.length-1,rAt=new Uint16Array(4097); for(let i=0,k=0;i<=4096;i++){ while(k<Q-1 && cuts[k+1]<=i/4096) k++; rAt[i]=k; }
+    const row=new Uint16Array(N),V=new Float32Array(N),g0=new Float64Array(Q).fill(1e9),g1=new Float64Array(Q).fill(-1e9);
+    for(let i=0;i<N;i++){ const k=Rg[i]; if(k===255) continue; const q=(Fp[i]-lo[k])*kf[k],b=q|0,c=hs[k]; let u=c[b]+(c[b+1]-c[b])*(q-b); if(u>.9999999) u=.9999999; let a=rAt[u*4096|0]; while(a<Q-1 && u>=cuts[a+1]) a++; if(a<r0[k]) a=r0[k]; row[i]=a; V[i]=cl((u-cuts[a])/(cuts[a+1]-cuts[a]),0,.99999); const g=Gp[i]; if(g<g0[a]) g0[a]=g; if(g>g1[a]) g1[a]=g; }
+    const SS=2048,cc=new Float64Array(Q*(SS+1)),gk=new Float64Array(Q); for(let a=0;a<Q;a++) gk[a]=(SS-.01)/((g1[a]-g0[a])||1);
+    for(let i=0;i<N;i++) if(Rg[i]!==255){ const a=row[i]; cc[a*(SS+1)+((Gp[i]-g0[a])*gk[a]|0)+1]++; } for(let a=0;a<Q;a++){ const o=a*(SS+1); for(let i=1;i<=SS;i++) cc[o+i]+=cc[o+i-1]; const t=cc[o+SS]||1; for(let i=0;i<=SS;i++) cc[o+i]=cuts[a]+(cuts[a+1]-cuts[a])*cc[o+i]/t; }
+    const T=timeOf(E,wf),M=T.length,LUT=new Uint32Array(8193),t1=Float64Array.from(T,o=>o.u1),nT=Uint8Array.from(E,e=>e.C.length),id=new Int32Array(N).fill(-1); for(let i=0,j=0;i<=8192;i++){ while(j<M-1 && t1[j]<=i/8192) j++; LUT[i]=j; }
+    const off=new Uint32Array(M+1); for(let j=0;j<M;j++) off[j+1]=off[j]+nT[j]; const tot=off[M],c9=new Uint32Array(tot);   // id = the tone: off[chord]+its place from the top
+    for(let i=0;i<N;i++) if(Rg[i]!==255){ const a=row[i],q=(Gp[i]-g0[a])*gk[a],b=q|0,o=a*(SS+1)+b; let u=cc[o]+(cc[o+1]-cc[o])*(q-b); if(u>.9999999) u=.9999999; let j=LUT[u*8192|0]; while(j<M-1 && t1[j]<=u) j++; const z=off[j]+(V[i]*nT[j]|0); id[i]=z; c9[z]++; }
+    // no tone may be lost: one that got no room takes a small stone from the tone beside it that has plenty
+    { const need=RES>1?20:9,bw=RES>1?3:1,bh=RES>1?2:1,own=new Uint32Array(tot),poor=[]; for(let z=0;z<tot;z++) if(c9[z]<need) poor.push(z); if(poor.length){ const at=new Map(),want=new Set(),W9=[]; const chordOf=z=>{ let a=0,b=M; while(b-a>1){ const m=(a+b)>>1; if(off[m]<=z) a=m; else b=m; } return a; };
+        for(const z of poor){ const j=chordOf(z); let best=-1,bs=0; for(let d=0;d<=6;d++){ for(const q of d?[j-d,j+d]:[j]){ if(q<0||q>=M) continue; for(let y=off[q];y<off[q+1];y++){ const v=(c9[y]-(own[y]||0))/(1+d*.8); if(c9[y]-own[y]>need*4 && v>bs){ bs=v; best=y; } } } if(best>=0 && d>=1) break; } if(best<0) continue; own[best]+=need+8; W9.push([z,best]); want.add(best); }
+        const L9=new Map(); want.forEach(y=>L9.set(y,[])); for(let i=0;i<N;i++) if(id[i]>=0 && want.has(id[i])) L9.get(id[i]).push(i);
+        for(const [z,y] of W9){ const l=L9.get(y); let bi=-1,bc=0; for(let t=0;t<14;t++){ const i=l[Math.min(l.length-1,h2(z,t)*l.length|0)],x=i%w,yy=i/w|0; if(x<4||yy<4||x>w-5||yy>h-5) continue; let c=0; for(let a=-bw;a<=bw;a++) for(let b=-bh;b<=bh;b++) if(id[i+a+b*w]===y) c++; if(c>bc){ bc=c; bi=i; } } if(bi<0) continue; for(let a=-bw;a<=bw;a++) for(let b=-bh;b<=bh;b++){ const q=bi+a+b*w; if(id[q]===y){ id[q]=z; c9[y]--; c9[z]++; } } } } }
+    // ── the skin
+    const zc=(()=>{ const m=Math.max(3,Math.round(M/30)),z=E.map((_,i)=>{ let a=0,b=0; for(let j=Math.max(0,i-m);j<=Math.min(M-1,i+m);j++){ const k=1-Math.abs(j-i)/(m+1); a+=k*(E[j].l*.75+E[j].h*.25); b+=k; } return a/b; }),s=[...z].sort((a,b)=>a-b),l=s[M*.1|0],g=s[M*.9|0]; return z.map(v=>ss(.15,.85,cl((v-l)/((g-l)||1),0,1))); })();
+    const col=new Float32Array(tot*3),mist=new Float32Array(M*3),chd=new Int32Array(tot),chN=new Int32Array(tot); E.forEach((e,j)=>{ const a=mx3(e.A,air,.6); mist.set(a,j*3); e.C.forEach((c,k)=>{ const z=off[j]+k,s=h2(e.i*7+k,3+n)-.5; let q=mx3(c,e.A,reg ? 0 : cl(still*(1-zc[j]),0,.8)); q=mx3(q,s>0?[255,244,222]:[20,16,44],Math.abs(s)*.22); col.set(q,z*3); chd[z]=e.i; chN[z]=j; }); });
+    const px=new Uint8ClampedArray(N*4),p32=new Uint32Array(px.buffer),hiC=nt?[214,222,255]:[255,241,214],loC=[17,15,46],J=[16,14,28],own=new Int32Array(N),bg32=new Uint32Array(N);
+    const bq=new Uint8ClampedArray(bg32.buffer); 
+    for(let i=0,y=0;y<h;y++) for(let x=0;x<w;x++,i++){ let nn=Math.imul(x,374761393)+Math.imul(y,668265263)|0; nn=Math.imul(nn^nn>>>13,1274126177); nn=(nn^nn>>>16)>>>0; const gr=((nn&255)/255-.5)*(skin===2?11:6),p=i*4; bq[p]=bg[0]+gr; bq[p+1]=bg[1]+gr; bq[p+2]=bg[2]+gr; bq[p+3]=_noBg?0:255;
+      let s=i; if(skin===2 && x>5 && y>5 && x<w-6 && y<h-6){ s=i+((nn>>>8&7)-3)+(((nn>>>11&7)-3)*w); if(Rg[s]!==Rg[i]) s=i; } const z=id[s]; if(z<0 || Rg[i]===255){ own[i]=-1; continue; } const j=chN[z]; own[i]=chd[z]; let a=col[z*3],b=col[z*3+1],c=col[z*3+2]; const k=Rg[i];
+      if(reg){ const q=K[k],m=cl(q.still*(1-zc[j]*.6),0,.8),A9=E[j].A; a+=(A9[0]-a)*m; b+=(A9[1]-b)*m; c+=(A9[2]-c)*m; const t=q.tint,H2=t>0?hiC:loC,u=Math.abs(t); a+=(H2[0]-a)*u; b+=(H2[1]-b)*u; c+=(H2[2]-c)*u; }
+      let l=Lp[i]; if(skin===1){ const v=V[i]*nT[j]*4; l+=((v-(v|0))-.5)*.75; } if(l>0){ l=Math.min(.42,l*.26); a+=(hiC[0]-a)*l; b+=(hiC[1]-b)*l; c+=(hiC[2]-c)*l; } else { l=Math.min(.5,-l*.36); a+=(loC[0]-a)*l; b+=(loC[1]-b)*l; c+=(loC[2]-c)*l; }
+      if(Sp){ const m=Sp[i]; a+=(mist[j*3]-a)*m; b+=(mist[j*3+1]-b)*m; c+=(mist[j*3+2]-c)*m; }
+      if(joint && x<w-1 && y<h-1 && Rg[i+1]!==255 && Rg[i+w]!==255 && (id[i]!==id[i+1]||id[i]!==id[i+w])){ a+=(J[0]-a)*joint; b+=(J[1]-b)*joint; c+=(J[2]-c)*joint; }
+      if(edge && edge[i]){ const d=edge[i]; if(d<0){ a+=(255-a)*.45; b+=(246-b)*.45; c+=(230-c)*.45; } else { const m=.55*(1-d/.055)*(1-d/.055); a+=(J[0]-a)*m; b+=(J[1]-b)*m; c+=(J[2]-c)*m; } }
+      px[p]=a+gr; px[p+1]=b+gr; px[p+2]=c+gr; px[p+3]=255; }
+    // the points in the order their chords come: a new chord lays only its own
+    const nc=E[M-1].i+2,st=new Uint32Array(nc+1); let ct=0; for(let i=0;i<N;i++) if(own[i]>=0){ st[own[i]+1]++; ct++; } for(let i=1;i<=nc;i++) st[i]+=st[i-1]; const seq=new Uint32Array(ct),f9=st.slice(); for(let i=0;i<N;i++) if(own[i]>=0) seq[f9[own[i]]++]=i;
+    const cv=sheet(w,h),cx=cv.getContext('2d'),I=cx.createImageData(w,h),d32=new Uint32Array(I.data.buffer); let last=-1;
+    return { bg, big:1, ...(globalThis.__MZID?{kind,skin,id,tot}:{}), picture:lim=>{ lim=Math.min(nc-1,lim); if(lim===last) return cv; let x0=0,y0=0,x1=w-1,y1=h-1,a=last; if(last<0 || lim<last){ d32.set(bg32); a=0; } else { x0=w; y0=h; x1=-1; y1=-1; for(let q=st[a];q<st[lim];q++){ const i=seq[q],x=i%w,y=(i-x)/w; if(x<x0) x0=x; if(x>x1) x1=x; if(y<y0) y0=y; if(y>y1) y1=y; } }
+      for(let q=st[a];q<st[lim];q++){ const i=seq[q]; d32[i]=p32[i]; } last=lim; if(x1>=x0) cx.putImageData(I,0,0,x0,y0,x1-x0+1,y1-y0+1); return cv; } }; }
+
   const FORMS=[null,zavoj,dym,letokruhy,krajina], KEEP=[];
-  const planOf=(chords,gc,f,CW,CH)=>{ const key=[f,CW,CH,chords.length,_mixOn.toFixed(3),_softAmt.toFixed(3),_noBg?1:0].join('|');
+  const planOf=(chords,gc,f,CW,CH,small)=>{ const key=[f,small?1:0,CW,CH,chords.length,_mixOn.toFixed(3),_softAmt.toFixed(3),_noBg?1:0].join('|');
     let R=KEEP.find(q=>q.key===key && q.chords===chords && q.gc===gc); if(R){ KEEP.splice(KEEP.indexOf(R),1); KEEP.unshift(R); return R; }
-    const E=prep(chords,gc), H0=Math.round(W0*CH/CW); R={key,chords,gc,H0,p:E.length ? FORMS[f](E,W0,H0) : null,cv:null,top:null,done:-1}; KEEP.unshift(R); if(KEEP.length>3) KEEP.pop(); return R; };
+    const E=prep(chords,gc), H0=Math.round(W0*CH/CW); R={key,chords,gc,H0,p:E.length ? (f<FORMS.length ? FORMS[f](E,W0,H0) : selfOf(E,W0,H0,f-FORMS.length+1,small?.8:1.6)) : null,cv:null,top:null,done:-1}; if(R.p && R.p.big){ const k=KEEP.findIndex((q,i)=>i>0 && q.p && q.p.big); if(k>0) KEEP.splice(k,1); } KEEP.unshift(R); if(KEEP.length>3) KEEP.pop(); return R; };
   // the form on the canvas as far as chord `lim`; on the screen it goes through its own sheet (R.cv) and only the new chords are laid
-  function draw(ctx,CW,CH,chords,lim,gc,f){ const R=planOf(chords,gc,f,CW,CH), p=R.p, H=R.H0; if(!p) return; lim=Math.min(chords.length,Math.max(0,lim|0));
+  function draw(ctx,CW,CH,chords,lim,gc,f){ const small=f>=FORMS.length && !!ctx.getTransform && CW*(Math.abs(ctx.getTransform().a)||1)<=560, R=planOf(chords,gc,f,CW,CH,small), p=R.p, H=R.H0; if(!p) return; lim=Math.min(chords.length,Math.max(0,lim|0));
     if(p.picture){ const s=ctx.imageSmoothingQuality; ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality='high'; ctx.drawImage(p.picture(lim),0,0,CW,CH); if(s) ctx.imageSmoothingQuality=s; return; }
     const live=typeof HTMLCanvasElement!=='undefined' && ctx.canvas instanceof HTMLCanvasElement && ctx.getTransform, sc=live ? Math.abs(ctx.getTransform().a)||1 : 0, pw=Math.round(CW*sc), ph=Math.round(CH*sc);
     const all=(g)=>{ if(p.part){ p.part(g,lim,null); return; } if(!_noBg) p.ground(g); p.add(g,0,lim); if(p.top) p.top(g,0,lim); };
@@ -617,7 +700,7 @@ const _MZF = (()=>{
     ctx.drawImage(R.cv,0,0,CW,CH); if(R.top) ctx.drawImage(R.top,0,0,CW,CH); }
   return { draw };
 })();
-// The Mosaic in a form (1 … 4), the whole canvas up to chord `lim`.
+// The Mosaic in a form (1 … 4) or with itself (5 …), the whole canvas up to chord `lim`.
 function drawMosaicForm(ctx, CW, CH, chords, lim, gc, ph){ const f=_mzFormOf(ph); if(!f || !chords || !chords.length || !(CW>0) || !(CH>0)) return false; _resetCtxState(ctx); _MZF.draw(ctx, CW, CH, chords, lim, gc, f); return true; }
 
 // Notes mode: instead of colour blocks, write each note's NAME (with octave,
