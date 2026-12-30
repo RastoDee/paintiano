@@ -1,0 +1,7 @@
+Neu in 1.6.5
+• Neuer Einstieg: Jeder Ton bekommt seine Farbe, und aus den Tönen wird ein Bild.
+• Kostenlos: 9 Maler malen ohne Ende. Wische nach links für das nächste Bild.
+• Die Palette färbt jedes Bild um, auch Synthese und Genese.
+• Format: Bilder im Hoch- oder Querformat, wählbar in den Einstellungen.
+• Komponisten schreiben neue Stücke aus deinem Foto.
+• Mikrofon und Komponieren: ein Bild, das in den Farben deiner Töne wächst.

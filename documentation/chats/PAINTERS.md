@@ -294,15 +294,6 @@ each agreed with him; from the painters' originals, our own Paintiano versions, 
 ## 6. Open
 See "State today".
 
-## The palette reaches every fusion (29 Dec 2026, his word: "systemically", "the other palettes too")
-Since 23 Dec the Synthesis painted from fixed pigments (`CHD`) and did not read the palette; Genesis read it a little, and so
-did the solo variants made of the two. Of 528 looks, 93 of 96 Syntheses did not change with the palette at all.
-- One place for all: `_S8` → `paintSheet` → `recol` + `palMap`. A pigment gets the hue its nearest tone has in the chosen
-  palette; paper, ink and greys stay. Harmony and black and white are untouched, pixel for pixel. Custom takes the user's colours.
-- What was already hung keeps its colours **in its own palette**: a ✦ Signature, a ♥ and a link from before. A new ♥ carries
-  `cn:1`, a new link `&pn=1` (also let through in `api/og.js`). `_palOld` in `05-main.jsx` decides it, `gc.old` carries it to the painter.
-- A few tones have the same colour in two palettes, so a painting built on one such tone looks alike in both. That is not a bug.
-
 ## Colour rules from the owner's critical review (18 Dec 2026)
 
 - Colours come from the piece's tones, but never neon: muted pigments, and with restraint ("not over-coloured"). Once he says OK to a picture, it is not changed again.

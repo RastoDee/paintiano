@@ -185,10 +185,3 @@ On "Odošli": [asc-submit153] [build:926], then [asc-auto153] if he wants it out
 one picture in the colours of the notes). App Store build 1364 WAITING_FOR_REVIEW, AFTER_APPROVAL. Google Play 804 in production,
 in Google's review. The ↻ for 1.6.4: his "Y" 27 Dec, `NUDGE` = 1.6.4 / 804; each phone sees it only once
 its own store has the version.
-
-**1.6.5 (29 Dec 2026, his "Odosli" after he was shown the What's New):** web = main c6d2941f (new opening, nine Free painters
-without end, every palette recolours every fusion, Format, new pieces of the composers). 1.6.4 was still WAITING_FOR_REVIEW at Apple
-since 26 Dec, so it was taken out and renamed to 1.6.5 ([asc-cancel-waiting], [asc-rename165]): the App Store goes from 1.6.3 to 1.6.5,
-and its text has one line more (Mic and Compose). App Store build 1412 WAITING_FOR_REVIEW, AFTER_APPROVAL. Google Play 832 in
-production, in Google's review (replaces 804). The ↻ for 1.6.5: his yes 30 Dec, `NUDGE` = 1.6.5 / 832. If the previous version is already out, use
-[asc-notes165]-style steps instead of the rename.

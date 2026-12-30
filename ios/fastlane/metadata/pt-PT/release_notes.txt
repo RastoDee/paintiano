@@ -1,0 +1,7 @@
+Novidades da 1.6.5
+• Nova abertura: cada nota recebe a sua cor e as notas tornam-se um quadro.
+• Grátis: 9 pintores pintam sem fim. Desliza para a esquerda para o quadro seguinte.
+• A paleta muda as cores de cada quadro, também na Síntese e na Gênese.
+• Formato: quadros na vertical ou na horizontal, escolhe nas Definições.
+• Os compositores escrevem peças novas a partir da tua foto.
+• Microfone e Compor: um só quadro que cresce nas cores das tuas notas.
