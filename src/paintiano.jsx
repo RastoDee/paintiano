@@ -91394,6 +91394,15 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     const iv=setInterval(()=>{ if(Date.now()-t0<1500 && lit(m)<L) return; clearInterval(iv); k.style.opacity='0'; setTimeout(()=>k.remove(), 320); }, 60);
     return undefined;
   });
+  // THE PAINTING COMES WHOLE (30 Dec 2026, his "1"): what stood in full in For You stands in full in the Studio too, its tones light it up — until the
+  // look is changed, the piece is over or starts again; from then on it is painted with the music, as always
+  const [stWhole, setStWhole] = useState(null), stWholeOn = stWhole && studioFs && !studioLive && !composeMode && !micActive;
+  const _stWholeK = stWhole ? _feedGhostKey() : null, stWholeD = useRef(0);
+  useEffect(()=>{ if(!stWhole){ stWholeD.current=0; return; } if(!studioFs){ if(Date.now()-stWhole.t>1500) setStWhole(null); return; }
+    const d=disp|0, back=d<stWholeD.current-1, end=d>=chords.length; stWholeD.current=d; if(end || back || !chords.length){ setStWhole(null); return; }
+    if(_stWholeK!==stWhole.k){ const tm=setTimeout(()=>setStWhole(null), Date.now()-stWhole.t<1200 ? 700 : 60); return ()=>clearTimeout(tm); }   // on arrival the look settles over a few renders
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  },[stWhole, studioFs, disp, chords, _stWholeK]);
   const _feedTake = ()=>{
     if(feedAt<0 || feedFly) return;
     const c=feedCards[feedAt]; if(!c || !_feedIsLoaded(c)){ setFeedBump('d'); setTimeout(()=>setFeedBump(null), 260); return; }
@@ -91401,6 +91410,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     // swiped in For You to other painters or to a fusion, it comes like any taken painting — as it is on screen, gold
     const _own = c.piece==='own', _ownSame = _own && ownCastRef.current===(c.kind==='img' ? 'c:'+[imgComposerRef.current||''].concat(composerStage).join('+') : [style||''].concat(painterStage).join('+'));   // a picture: by its composers (↑ in For You brings new ones)
     if(c.kind!=='img') try{ const q=canvasRef.current; if(q && q.width){ const k=document.createElement('canvas'); k.width=q.width; k.height=q.height; k.getContext('2d').drawImage(q,0,0); takeCoverRef.current={cv:k, t:Date.now()}; } }catch(_){}
+    try{ const G=feedGhostRef.current, k=_feedGhostKey(); setStWhole(c.kind!=='img' && (c.op || c.full) && k && G.k===k && G.cv && G.cv.width && (disp|0)<chords.length ? {k, cv:G.cv, t:Date.now()} : null); }catch(_){}
     setFeedIntro(null); _stBuzz(12); _feedOpen();
     if(_ownSame) return;
     stLookHistRef.current = {key:_stHistKey(), st:[], fw:[]};   // what was before it in the Studio is not its past: ↓ and ↑ start anew here
@@ -95299,7 +95309,8 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         const _imgNoTtl = _img && !_ttl && !!originalImgUrl && chords.length>0;
         const _stMeta = (!_live && (_ttl || _stEmpty || _mfiBusy || _imgNoTtl)) || (_live && !composeMode && !micActive && chords.length>0 && !(micSong && micSong.phase==='reading'));
         const _stTt = _live ? (_stT('micTake')+(micTakeAt ? ' '+(d=>String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'))(new Date(micTakeAt)) : '')) : (_ttl ? _ttl.charAt(0).toUpperCase()+_ttl.slice(1) : '');
-        const _stOpenP = ()=>{ _stShow(null); if(_bubOk && _stHasArt && _stepAt(2)){ setStBub('root'); return; } setStChg(!_stHasArt ? 'music' : 'paint'); };   // the middle size: the bubbles on the painting
+        const _stOpenP = ()=>{ _stShow(null); if(_bubOk && _stHasArt && _stepAt(2) && (obDoneRef.current.studio || obDoneRef.current.full)){ setStBub('root'); return; }   /* someone new meets the panel first, on every screen (his y, 30 Dec) */
+          setStChg(!_stHasArt ? 'music' : 'paint'); };   // the middle size: the bubbles on the painting
         return (<>
           {/* the Studio, one screen: ⌄ home (top left), the song and its painter, ♥ · ✦ Change · share — always there, never a rail */}
           {stFill && (<><span className="pf-st-corner l" aria-hidden="true"/><span className="pf-st-corner r" aria-hidden="true"/></>)}   {/* full screen: the top corners rounded, as at home */}
@@ -96228,6 +96239,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
         {stPeek && (<img className="pf-st-peek" src={imgShowUrl || imgMoodThumb} alt="" aria-hidden="true" style={{position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'cover',display:'block',zIndex:6,pointerEvents:'none'}}/>)}
         <audio ref={audioElRef} style={{display:'none'}} preload="auto"/>
         <canvas ref={canvasRef} width={CW*_ssF} height={CH*_ssF} role="img" aria-label={chords.length?`music painting, ${chords.length} ${chords.length===1?'chord':'chords'}`:'music painting'} style={{display:'block',position:'relative',zIndex:1,opacity:(viewMode==='image'&&originalImgUrl)?((playing||anim||holdPaused)?0.70:0):1,mixBlendMode:viewMode==='image'&&originalImgUrl?'screen':'normal',transition:'opacity 0.25s ease',...((composeMode||micPainting||(atLiveMax && micActive))?{width:'auto',height:'auto',aspectRatio:CW+' / '+CH,maxWidth:atLiveMax ? `min(calc(100vw - 32px), ${CW}px)` : `min(100%, ${CW}px)`,maxHeight:atLiveMax ? (atLiveMax-2)+'px' : 'calc(100dvh - 210px)'}:(viewMode==='image'&&originalImgUrl)?{width:'100%',height:'auto',maxWidth:`min(100%, 560px)`,aspectRatio:(moodFromImg&&mfiImgAspect)?mfiImgAspect:undefined}:(basicMode&&!isDesktop)?{width:'auto',height:'auto',aspectRatio:CW+' / '+CH,maxWidth:`min(100%, ${CW}px)`,maxHeight:'calc(100dvh - 250px)',marginLeft:'auto',marginRight:'auto'}:{width:'100%',height:'auto',maxWidth:`min(100%, ${CW}px)`}),...(immersive?{width:'100%',height:'auto',maxWidth:'none',maxHeight:'none',aspectRatio:undefined,borderRadius:0,outline:'none',boxShadow:'none'}:{}),...(_stEmpty?{opacity:0}:{})}}/>
+        {stWholeOn && (<div aria-hidden="true" style={{position:'absolute',inset:0,zIndex:1,pointerEvents:'none',borderRadius:'inherit',overflow:'hidden'}}><canvas ref={el=>{ if(el && el._w!==stWhole.cv){ el._w=stWhole.cv; el.width=stWhole.cv.width; el.height=stWhole.cv.height; el.getContext('2d').drawImage(stWhole.cv,0,0); } }} style={{position:'absolute',inset:0,width:'100%',height:'100%'}}/><PfGlow chords={chords} disp={disp} gc={gc} full={()=>stWhole.cv} on={true}/></div>)}
         <canvas ref={visualizerRef} width={CW} height={CH} aria-hidden="true" style={{position:'absolute',top:0,left:0,width:'100%',height:'100%',pointerEvents:'none',zIndex:2,mixBlendMode:'screen'}}/>
         <canvas ref={highlightCanvasRef} width={CW} height={CH} aria-hidden="true" style={{position:'absolute',top:0,left:0,width:'100%',height:'100%',pointerEvents:'none',zIndex:3,mixBlendMode:'screen'}}/>
         {_stPosterOn && stPoster ? <img alt="" aria-hidden="true" data-k="stPoster" src={stPoster.img} draggable={false} style={{position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'cover',zIndex:4,pointerEvents:'none',borderRadius:'inherit'}}/> : null}   {/* a link's finished painting before play: it lies in the canvas's own box, so the Studio's tabs, buttons and ▶ stay over it and nothing jumps */}
