@@ -164,7 +164,7 @@ Superseded rules are left out. When he decides something new, change the line he
   strokes. Nothing new was to be invented: only what the app already has, made perfect. To the second build he said no for main, then
   "smer ok, krajšie, viac profi, atraktívnejšie": the third is silk and light (`pfOpenCloth`, `pfOpenGL`, `PfOpening` in 05-main.jsx;
   WebGL, no libraries; no WebGL = straight to the painting; a slow phone gets two veils of smoke instead of four). A cover over the
-  card (`op`); it follows the music, so a pause stops it; ↑ or a changed look ends it. The first minute's card waits for its end.
+  card (`op`); it follows the music, so a pause stops it; ↑ or a changed look ends it. The first minute's line waits for its end.
   Rejected on the way: brush, ink, big single tiles, a 3D wall of tones, hard strips, the Fifth.
 - **After the opening the painting stands in full and the tone's colour glows in it** (29 Dec 2026, his pick "1 Celá farba", his word
   "ale musí to žiariť"). Before, it faded to a half after 3 s and was painted again under a hard-edged circle: it looked like a fault.
@@ -252,8 +252,8 @@ Superseded rules are left out. When he decides something new, change the line he
 - In the Look panel painters are canvas cards, composers round discs with their first notes as arcs; ✦ AI is a card after Scan.
 
 **Steps and the Guide**
-- The steps are Začni, Hraj sa, Tvor, Experimentuj: one Studio that shows more as he goes, forward only, by readiness, with a
-  one-move "level up" card. No step buttons. The settings are called "Nastavenia".
+- The steps are Začni, Hraj sa, Tvor, Experimentuj: one Studio that shows more as he goes, forward only, by readiness, quietly
+  (since 30 Dec 2026 no card asks or announces it). No step buttons. The settings are called "Nastavenia".
 - Guide cards are walkthroughs on real app screens, one control lit at a time. Nothing is explained twice. The only video is
   "Paintiano za 30 sekúnd" (calm, never choppy).
 
@@ -431,3 +431,4 @@ overtones of its loud bass (F2 + C4 F4 A4) may be heard as the bass alone. MP3s 
   Same evening (his "1", as the picture in project files `appka-free-swipe/`): for these nine painters the dots and "N more in Pro" are gone on Free too; the Pro sheet counts painters (Free 9, Pro 24, "endless swipes", in Compare Free and Pro the row Paint types is ∞ for all); the Guide's Left says so, 9 languages.
 - 30 Dec 2026 (his "Video ok, oprav"): the Guide's video is new (`/tour/guide_<LANG>.mp4`, 2:08, 17 chapters, title "Paintiano in 2 minutes"), also behind the For You ring. Captions are in the picture (`burned`), the player's last card comes at `end` over the last chord. Recipe: `documentation/tour/`. The old `reel_*.mp4` stay on the web for older versions; the ios and android branches carry only the new ones.
 - 30 Dec 2026 (same message): Compose, a key held on a painter's or a fusion's canvas no longer draws a black square with the note over the painting (the "next cell" preview is only for the Mosaic and Notes, `_freeCell`).
+- 30 Dec 2026 (his "Áno, naprogramuj"): THE LIVE ONBOARDING. One short bold line, under it what the gesture brings, the light of a finger; done = the words burst into the painting's colours. The first minute in For You: up, to the left, ♥ once they stay ~6 s, "It's yours"; the painting leans and the REAL next one looks in at the edge (`_obPeek`). The opening screen gets nothing added. Then every part once, on FIRST ENTRY: Vibe (painter, palette, sound), Music, Image (3 steps), Compose, controls on the painting, Fusion / Jam (Pro only), Together (share sheet), Battle (back in the Studio after Battle was opened). Only the row in question is lit; whoever does something else, the lesson goes at once. Code: `PF_LESSON_T` (9 languages), `PfLesson`, `obWant` / `_obDef` in 05-main; kept in `paintiano_ob` (whoever used the app before has all but Battle marked as done), `zcK` = the first minute. NOVÉ (the video) comes right after the swipe to the left. Gone with his yes: the three first-minute cards, the whispered tips (`paintiano_tip_*`), the "Next step" / "The step is yours" cards, the separate Battle hint. A newcomer has the whole Studio (step Tvor) from the end of the first minute. Rejected: a "How do you feel?" question, lessons by days. PostHog: `lesson` {k, i}.
