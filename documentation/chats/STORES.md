@@ -192,3 +192,9 @@ since 26 Dec, so it was taken out and renamed to 1.6.5 ([asc-cancel-waiting], [a
 and its text has one line more (Mic and Compose). App Store build 1412 WAITING_FOR_REVIEW, AFTER_APPROVAL. Google Play 832 in
 production, in Google's review (replaces 804). The ↻ for 1.6.5: his yes 30 Dec, `NUDGE` = 1.6.5 / 832. If the previous version is already out, use
 [asc-notes165]-style steps instead of the rename.
+
+**1.6.5, second build (30 Dec 2026, his card "App Store aj Google Play"):** web = main 170bc2ef (live onboarding, the two-minute guide,
+Compose without the black square). What's New = the 1.6.5 text with two lines on top. App Store build 1429 (replaces 1412, which was
+still waiting: [asc-cancel-waiting], [asc-notes165] [build:1429], [asc-auto165], [asc-submit165] [build:1429]), out by itself after
+approval; Google Play 839 in production, in review (replaces 832). Upload the new build first and only then take the old one out of the
+queue. When a run gets no Mac within 15 minutes it is cancelled: start it again.
