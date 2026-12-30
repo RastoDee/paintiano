@@ -190,5 +190,5 @@ its own store has the version.
 without end, every palette recolours every fusion, Format, new pieces of the composers). 1.6.4 was still WAITING_FOR_REVIEW at Apple
 since 26 Dec, so it was taken out and renamed to 1.6.5 ([asc-cancel-waiting], [asc-rename165]): the App Store goes from 1.6.3 to 1.6.5,
 and its text has one line more (Mic and Compose). App Store build 1412 WAITING_FOR_REVIEW, AFTER_APPROVAL. Google Play 832 in
-production, in Google's review (replaces 804). The ↻ for 1.6.5 waits for his yes. If the previous version is already out, use
+production, in Google's review (replaces 804). The ↻ for 1.6.5: his yes 30 Dec, `NUDGE` = 1.6.5 / 832. If the previous version is already out, use
 [asc-notes165]-style steps instead of the rename.
