@@ -1,7 +1,7 @@
 Nouveautés de la 1.6.5
 • Des conseils sur le tableau : à la première ouverture, l’app te montre quoi faire.
 • Guide : une nouvelle vidéo, toute l’app en 2 minutes.
+• Mosaïque : balaie vers la gauche pour une autre forme, sans fin.
 • Nouvelle ouverture : chaque note reçoit sa couleur, et les notes deviennent un tableau.
 • Gratuit : 9 peintres peignent sans fin. Balaie vers la gauche pour le tableau suivant.
 • La palette recolore chaque tableau, Synthèse et Genèse aussi.
-• Les compositeurs écrivent de nouveaux morceaux à partir de ta photo.
