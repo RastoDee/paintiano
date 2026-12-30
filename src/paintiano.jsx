@@ -74492,39 +74492,39 @@ function PfGlow({chords, disp, gc, full, on}){
 // under it, and the light of a finger; done — the words break into the painting's colours. The first minute in For You (↑ · ← · ♥), and every part of
 // the Studio the first time it is opened, once each. Nothing to close: whoever goes their own way, the lesson goes at once. No touch ever lands on it.
 const PF_LESSON_T = {
-  EN:{fy1:['Swipe up','Another painter comes'],fy1J:['Swipe up','Another composer comes'],fy2:['Now to the left','Same painter, another painting'],fy2J:['Now to the left','Same composer, played another way'],fy3:['Like it?','Double tap'],fy4:['It’s yours','Find it in ♥ Mine'],
+  EN:{fy1:['Swipe up','Another painter comes'],fy1J:['Swipe up','Another composer comes'],fy2:['Now to the left','Same painter, another painting'],fy2J:['Now to the left','Same composer, played another way'],fy3:['Like it?','Double tap'],fy4:['It’s yours','Find it in ♥ Mine'],fy5:['Now open the Studio','Change the painter, colours and sound'],fy5J:['Now open the Studio','Change the composer and the sound'],in0:['Tap the title','Painter, colours and sound open up'],in0J:['Tap the title','Composer and sound open up'],
     studio0:['Pick a painter','Same song, another painting'],studio0J:['Pick a composer','Same picture, other music'],studio1:['Change the colours','Every palette has its own mood'],studio2:['Change the sound','Same tones, another instrument'],
     music0:['Add your song','Or pick one of today’s'],image0:['Pictures have music too','Tap Your picture'],image1:['Pick a picture','Or add your own photo'],image2:['This is your picture playing','Tap the title to change the composer'],
     comp0:['Play the keys','Every tone paints its own colour'],full0:['Everything is on the painting','Tap a circle and change it'],fu0:['Mix painters','Tap two or more'],fu0J:['Mix composers','Tap two or more'],spolu0:['Paint with a friend','Send a link, they add their painter'],spolu0J:['Play with a friend','Send a link, they add their composer'],btl0:['Hold the painting','And drag it onto Battle']},
-  SK:{fy1:['Potiahni hore','Príde iný maliar'],fy1J:['Potiahni hore','Príde iný skladateľ'],fy2:['A teraz doľava','Ten istý maliar, ďalší obraz'],fy2J:['A teraz doľava','Ten istý skladateľ, iná hudba'],fy3:['Páči sa?','Dvakrát ťukni'],fy4:['Je tvoja','Nájdeš ju medzi ♥ Moje'],
+  SK:{fy1:['Potiahni hore','Príde iný maliar'],fy1J:['Potiahni hore','Príde iný skladateľ'],fy2:['A teraz doľava','Ten istý maliar, ďalší obraz'],fy2J:['A teraz doľava','Ten istý skladateľ, iná hudba'],fy3:['Páči sa?','Dvakrát ťukni'],fy4:['Je tvoja','Nájdeš ju medzi ♥ Moje'],fy5:['Teraz otvor Štúdio','Zmeň maliara, farby aj zvuk'],fy5J:['Teraz otvor Štúdio','Zmeň skladateľa aj zvuk'],in0:['Ťukni na názov','Otvorí sa maliar, farby aj zvuk'],in0J:['Ťukni na názov','Otvorí sa skladateľ aj zvuk'],
     studio0:['Vyber maliara','Tá istá skladba, iná maľba'],studio0J:['Vyber skladateľa','Ten istý obraz, iná hudba'],studio1:['Zmeň farby','Každá paleta má inú náladu'],studio2:['Zmeň zvuk','Tie isté tóny, iný nástroj'],
     music0:['Pridaj svoju skladbu','Alebo vyber dnešnú'],image0:['Aj obraz má hudbu','Ťukni na Tvoj obrázok'],image1:['Vyber obraz','Alebo pridaj svoju fotku'],image2:['Toto hrá tvoj obraz','Ťukni na názov a zmeň skladateľa'],
     comp0:['Zahraj na klávesoch','Každý tón maľuje svoju farbu'],full0:['Všetko je na maľbe','Ťukni na krúžok a zmeň to'],fu0:['Zmiešaj maliarov','Ťukni na dvoch alebo viacerých'],fu0J:['Zmiešaj skladateľov','Ťukni na dvoch alebo viacerých'],spolu0:['Maľuj s kamošom','Pošli odkaz, pridá svojho maliara'],spolu0J:['Hraj s kamošom','Pošli odkaz, pridá svojho skladateľa'],btl0:['Podrž maľbu','A potiahni ju na Battle']},
-  DE:{fy1:['Wisch nach oben','Ein anderer Maler kommt'],fy1J:['Wisch nach oben','Ein anderer Komponist kommt'],fy2:['Jetzt nach links','Gleicher Maler, neues Bild'],fy2J:['Jetzt nach links','Gleicher Komponist, andere Musik'],fy3:['Gefällt’s dir?','Tipp zweimal'],fy4:['Gehört dir','Du findest es bei ♥ Meins'],
+  DE:{fy1:['Wisch nach oben','Ein anderer Maler kommt'],fy1J:['Wisch nach oben','Ein anderer Komponist kommt'],fy2:['Jetzt nach links','Gleicher Maler, neues Bild'],fy2J:['Jetzt nach links','Gleicher Komponist, andere Musik'],fy3:['Gefällt’s dir?','Tipp zweimal'],fy4:['Gehört dir','Du findest es bei ♥ Meins'],fy5:['Jetzt ins Studio','Ändere Maler, Farben und Klang'],fy5J:['Jetzt ins Studio','Ändere Komponist und Klang'],in0:['Tipp auf den Titel','Maler, Farben und Klang öffnen sich'],in0J:['Tipp auf den Titel','Komponist und Klang öffnen sich'],
     studio0:['Wähl einen Maler','Gleiches Stück, anderes Bild'],studio0J:['Wähl einen Komponisten','Gleiches Bild, andere Musik'],studio1:['Ändere die Farben','Jede Palette hat ihre Stimmung'],studio2:['Ändere den Klang','Gleiche Töne, anderes Instrument'],
     music0:['Füg deinen Song hinzu','Oder nimm einen von heute'],image0:['Auch Bilder haben Musik','Tipp auf Dein Bild'],image1:['Wähl ein Bild','Oder nimm dein eigenes Foto'],image2:['So klingt dein Bild','Tipp auf den Titel und ändere den Komponisten'],
     comp0:['Spiel auf den Tasten','Jeder Ton malt seine Farbe'],full0:['Alles liegt auf dem Bild','Tipp auf einen Kreis und ändere es'],fu0:['Misch Maler','Tipp zwei oder mehr an'],fu0J:['Misch Komponisten','Tipp zwei oder mehr an'],spolu0:['Mal mit einem Freund','Schick den Link, er fügt seinen Maler hinzu'],spolu0J:['Spiel mit einem Freund','Schick den Link, er fügt seinen Komponisten hinzu'],btl0:['Halte das Bild','Und zieh es auf Battle']},
-  FR:{fy1:['Glisse vers le haut','Un autre peintre arrive'],fy1J:['Glisse vers le haut','Un autre compositeur arrive'],fy2:['Et vers la gauche','Même peintre, autre tableau'],fy2J:['Et vers la gauche','Même compositeur, autre musique'],fy3:['Ça te plaît ?','Touche deux fois'],fy4:['C’est à toi','Retrouve-le dans ♥ À moi'],
+  FR:{fy1:['Glisse vers le haut','Un autre peintre arrive'],fy1J:['Glisse vers le haut','Un autre compositeur arrive'],fy2:['Et vers la gauche','Même peintre, autre tableau'],fy2J:['Et vers la gauche','Même compositeur, autre musique'],fy3:['Ça te plaît ?','Touche deux fois'],fy4:['C’est à toi','Retrouve-le dans ♥ À moi'],fy5:['Ouvre le Studio','Change le peintre, les couleurs et le son'],fy5J:['Ouvre le Studio','Change le compositeur et le son'],in0:['Touche le titre','Le peintre, les couleurs et le son s’ouvrent'],in0J:['Touche le titre','Le compositeur et le son s’ouvrent'],
     studio0:['Choisis un peintre','Même morceau, autre tableau'],studio0J:['Choisis un compositeur','Même image, autre musique'],studio1:['Change les couleurs','Chaque palette a son ambiance'],studio2:['Change le son','Mêmes notes, autre instrument'],
     music0:['Ajoute ta musique','Ou choisis celle du jour'],image0:['Une image aussi a sa musique','Touche Ton image'],image1:['Choisis une image','Ou ajoute ta photo'],image2:['C’est ton image qui joue','Touche le titre pour changer de compositeur'],
     comp0:['Joue sur le clavier','Chaque note peint sa couleur'],full0:['Tout est sur le tableau','Touche un cercle et change'],fu0:['Mélange les peintres','Touches-en deux ou plus'],fu0J:['Mélange les compositeurs','Touches-en deux ou plus'],spolu0:['Peins avec un ami','Envoie le lien, il ajoute son peintre'],spolu0J:['Joue avec un ami','Envoie le lien, il ajoute son compositeur'],btl0:['Garde le doigt dessus','Et glisse le tableau sur Battle']},
-  ES:{fy1:['Desliza arriba','Llega otro pintor'],fy1J:['Desliza arriba','Llega otro compositor'],fy2:['Ahora a la izquierda','Mismo pintor, otra pintura'],fy2J:['Ahora a la izquierda','Mismo compositor, otra música'],fy3:['¿Te gusta?','Toca dos veces'],fy4:['Es tuya','La tienes en ♥ Lo mío'],
+  ES:{fy1:['Desliza arriba','Llega otro pintor'],fy1J:['Desliza arriba','Llega otro compositor'],fy2:['Ahora a la izquierda','Mismo pintor, otra pintura'],fy2J:['Ahora a la izquierda','Mismo compositor, otra música'],fy3:['¿Te gusta?','Toca dos veces'],fy4:['Es tuya','La tienes en ♥ Lo mío'],fy5:['Ahora abre el Estudio','Cambia el pintor, los colores y el sonido'],fy5J:['Ahora abre el Estudio','Cambia el compositor y el sonido'],in0:['Toca el título','Se abren el pintor, los colores y el sonido'],in0J:['Toca el título','Se abren el compositor y el sonido'],
     studio0:['Elige un pintor','La misma canción, otra pintura'],studio0J:['Elige un compositor','La misma imagen, otra música'],studio1:['Cambia los colores','Cada paleta tiene su ambiente'],studio2:['Cambia el sonido','Las mismas notas, otro instrumento'],
     music0:['Añade tu canción','O elige una de hoy'],image0:['Una imagen también suena','Toca Tu imagen'],image1:['Elige una imagen','O añade tu foto'],image2:['Así suena tu imagen','Toca el título y cambia el compositor'],
     comp0:['Toca las teclas','Cada nota pinta su color'],full0:['Todo está en la pintura','Toca un círculo y cámbialo'],fu0:['Mezcla pintores','Toca dos o más'],fu0J:['Mezcla compositores','Toca dos o más'],spolu0:['Pinta con un amigo','Envía el enlace y añadirá su pintor'],spolu0J:['Toca con un amigo','Envía el enlace y añadirá su compositor'],btl0:['Mantén la pintura','Y llévala a Battle']},
-  PT:{fy1:['Desliza para cima','Vem outro pintor'],fy1J:['Desliza para cima','Vem outro compositor'],fy2:['Agora para a esquerda','O mesmo pintor, outra pintura'],fy2J:['Agora para a esquerda','O mesmo compositor, outra música'],fy3:['Gostas?','Toca duas vezes'],fy4:['É tua','Está em ♥ O meu'],
+  PT:{fy1:['Desliza para cima','Vem outro pintor'],fy1J:['Desliza para cima','Vem outro compositor'],fy2:['Agora para a esquerda','O mesmo pintor, outra pintura'],fy2J:['Agora para a esquerda','O mesmo compositor, outra música'],fy3:['Gostas?','Toca duas vezes'],fy4:['É tua','Está em ♥ O meu'],fy5:['Agora abre o Estúdio','Muda o pintor, as cores e o som'],fy5J:['Agora abre o Estúdio','Muda o compositor e o som'],in0:['Toca no título','Abrem-se o pintor, as cores e o som'],in0J:['Toca no título','Abrem-se o compositor e o som'],
     studio0:['Escolhe um pintor','A mesma música, outra pintura'],studio0J:['Escolhe um compositor','A mesma imagem, outra música'],studio1:['Muda as cores','Cada paleta tem o seu ambiente'],studio2:['Muda o som','As mesmas notas, outro instrumento'],
     music0:['Junta a tua música','Ou escolhe uma de hoje'],image0:['Uma imagem também tem música','Toca em A tua imagem'],image1:['Escolhe uma imagem','Ou junta a tua foto'],image2:['É a tua imagem a tocar','Toca no título e muda o compositor'],
     comp0:['Toca nas teclas','Cada nota pinta a sua cor'],full0:['Está tudo na pintura','Toca num círculo e muda'],fu0:['Mistura pintores','Toca em dois ou mais'],fu0J:['Mistura compositores','Toca em dois ou mais'],spolu0:['Pinta com um amigo','Envia o link e ele junta o seu pintor'],spolu0J:['Toca com um amigo','Envia o link e ele junta o seu compositor'],btl0:['Segura a pintura','E leva-a para Battle']},
-  zh:{fy1:['向上滑','换一位画家'],fy1J:['向上滑','换一位作曲家'],fy2:['再向左滑','同一位画家，另一幅画'],fy2J:['再向左滑','同一位作曲家，另一种音乐'],fy3:['喜欢吗？','点两下'],fy4:['归你了','在 ♥ 我的 里找到它'],
+  zh:{fy1:['向上滑','换一位画家'],fy1J:['向上滑','换一位作曲家'],fy2:['再向左滑','同一位画家，另一幅画'],fy2J:['再向左滑','同一位作曲家，另一种音乐'],fy3:['喜欢吗？','点两下'],fy4:['归你了','在 ♥ 我的 里找到它'],fy5:['现在打开工作室','换画家、颜色和声音'],fy5J:['现在打开工作室','换作曲家和声音'],in0:['点一下标题','打开画家、颜色和声音'],in0J:['点一下标题','打开作曲家和声音'],
     studio0:['选一位画家','同一首曲子，不同的画'],studio0J:['选一位作曲家','同一张图，不同的音乐'],studio1:['换颜色','每个调色板都有自己的情绪'],studio2:['换声音','同样的音，不同的乐器'],
     music0:['加入你的歌','或选今天的一首'],image0:['图片也有音乐','点“你的图片”'],image1:['选一张图','或加入你的照片'],image2:['你的图片在演奏','点标题，换作曲家'],
     comp0:['弹琴键','每个音画出自己的颜色'],full0:['一切都在画上','点一个圆圈来更换'],fu0:['混合画家','点两位或更多'],fu0J:['混合作曲家','点两位或更多'],spolu0:['和朋友一起画','发个链接，对方加入一位画家'],spolu0J:['和朋友一起奏','发个链接，对方加入一位作曲家'],btl0:['按住这幅画','拖到 Battle 上']},
-  zhTW:{fy1:['向上滑','換一位畫家'],fy1J:['向上滑','換一位作曲家'],fy2:['再向左滑','同一位畫家，另一幅畫'],fy2J:['再向左滑','同一位作曲家，另一種音樂'],fy3:['喜歡嗎？','點兩下'],fy4:['歸你了','在 ♥ 我的 裡找到它'],
+  zhTW:{fy1:['向上滑','換一位畫家'],fy1J:['向上滑','換一位作曲家'],fy2:['再向左滑','同一位畫家，另一幅畫'],fy2J:['再向左滑','同一位作曲家，另一種音樂'],fy3:['喜歡嗎？','點兩下'],fy4:['歸你了','在 ♥ 我的 裡找到它'],fy5:['現在打開工作室','換畫家、顏色和聲音'],fy5J:['現在打開工作室','換作曲家和聲音'],in0:['點一下標題','打開畫家、顏色和聲音'],in0J:['點一下標題','打開作曲家和聲音'],
     studio0:['選一位畫家','同一首曲子，不同的畫'],studio0J:['選一位作曲家','同一張圖，不同的音樂'],studio1:['換顏色','每個調色盤都有自己的情緒'],studio2:['換聲音','同樣的音，不同的樂器'],
     music0:['加入你的歌','或選今天的一首'],image0:['圖片也有音樂','點「你的圖片」'],image1:['選一張圖','或加入你的照片'],image2:['你的圖片在演奏','點標題，換作曲家'],
     comp0:['彈琴鍵','每個音畫出自己的顏色'],full0:['一切都在畫上','點一個圓圈來更換'],fu0:['混合畫家','點兩位或更多'],fu0J:['混合作曲家','點兩位或更多'],spolu0:['和朋友一起畫','發個連結，對方加入一位畫家'],spolu0J:['和朋友一起奏','發個連結，對方加入一位作曲家'],btl0:['按住這幅畫','拖到 Battle 上']},
-  ja:{fy1:['上にスワイプ','別の画家が来る'],fy1J:['上にスワイプ','別の作曲家が来る'],fy2:['次は左へ','同じ画家の別の絵'],fy2J:['次は左へ','同じ作曲家の別の音楽'],fy3:['気に入った？','2回タップ'],fy4:['あなたのもの','♥ マイ で見つかる'],
+  ja:{fy1:['上にスワイプ','別の画家が来る'],fy1J:['上にスワイプ','別の作曲家が来る'],fy2:['次は左へ','同じ画家の別の絵'],fy2J:['次は左へ','同じ作曲家の別の音楽'],fy3:['気に入った？','2回タップ'],fy4:['あなたのもの','♥ マイ で見つかる'],fy5:['次はスタジオへ','画家も色も音も変えられる'],fy5J:['次はスタジオへ','作曲家も音も変えられる'],in0:['タイトルをタップ','画家・色・音が開く'],in0J:['タイトルをタップ','作曲家と音が開く'],
     studio0:['画家を選ぶ','同じ曲、ちがう絵'],studio0J:['作曲家を選ぶ','同じ画像、ちがう音楽'],studio1:['色を変える','パレットごとに気分が変わる'],studio2:['音を変える','同じ音、ちがう楽器'],
     music0:['自分の曲を入れる','または今日の曲を選ぶ'],image0:['画像にも音楽がある','「あなたの画像」をタップ'],image1:['画像を選ぶ','または自分の写真を入れる'],image2:['あなたの画像が鳴っている','タイトルをタップして作曲家を変える'],
     comp0:['鍵盤を弾く','音ごとに色が描かれる'],full0:['ぜんぶ絵の上にある','丸をタップして変える'],fu0:['画家をミックス','ふたり以上をタップ'],fu0J:['作曲家をミックス','ふたり以上をタップ'],spolu0:['友だちと描く','リンクを送ると友だちが画家を足す'],spolu0J:['友だちと奏でる','リンクを送ると友だちが作曲家を足す'],btl0:['絵を長押し','そのまま Battle へ運ぶ']},
@@ -76259,14 +76259,15 @@ function PaintianoApp() {
   // THE FIRST MINUTE in For You (30 Dec 2026): 1 swipe up · 2 to the left · 3 ♥, once they stay with a painting · 4 it is theirs · 0 over. Then every part of the
   // Studio has its own lesson the first time it is opened (obDone: which were shown). Whoever used Paintiano before has none; the Guide starts the minute again.
   const [obDone, setObDone] = useState(()=>{ try{ const v=JSON.parse(localStorage.getItem('paintiano_ob')||'null'); if(v && typeof v==='object') return v;
-    const o = pfStep>0 ? {fy:1,studio:1,music:1,image:1,comp:1,full:1,fu:1,spolu:1} : {}; if(localStorage.getItem('paintiano_btl_hint')==='1') o.btl=1; localStorage.setItem('paintiano_ob', JSON.stringify(o)); return o; }catch(_){ return {fy:1,studio:1,music:1,image:1,comp:1,full:1,fu:1,spolu:1,btl:1}; } });
+    const o = pfStep>0 ? {fy:1,in:1,studio:1,music:1,image:1,comp:1,full:1,fu:1,spolu:1} : {}; if(localStorage.getItem('paintiano_btl_hint')==='1') o.btl=1; localStorage.setItem('paintiano_ob', JSON.stringify(o)); return o; }catch(_){ return {fy:1,in:1,studio:1,music:1,image:1,comp:1,full:1,fu:1,spolu:1,btl:1}; } });
   const obDoneRef = useRef(obDone); obDoneRef.current = obDone;
   const _obMark = (k)=>{ const o={...obDoneRef.current, [k]:1}; obDoneRef.current=o; setObDone(o); try{ localStorage.setItem('paintiano_ob', JSON.stringify(o)); }catch(_){} };
   const [zcK, setZcK] = useState(()=>{ if(obDone.fy) return 0; try{ return localStorage.getItem('paintiano_swiped_side')==='1' ? 3 : localStorage.getItem('paintiano_swiped_up')==='1' ? 2 : 1; }catch(_){ return 1; } });
   const zcKRef = useRef(zcK); zcKRef.current = zcK;
   const [zcN, setZcN] = useState(0);   // every painting they move to: the ♥ waits until they stay with one
   const obLeaveRef = useRef(null);     // how the words go: 'burst' when it was done, else at once
-  const _zcGo = (k)=>{ zcKRef.current=k; setZcK(k); try{ window.posthog && window.posthog.capture('lesson',{k:'fy', i:k}); }catch(_){} };
+  const zcSwRef = useRef(0);
+  const _zcGo = (k)=>{ if(k<=3) zcSwRef.current=0; else if(k===5) zcSwRef.current=3; zcKRef.current=k; setZcK(k); try{ window.posthog && window.posthog.capture('lesson',{k:'fy', i:k}); }catch(_){} };
   const _zcEnd = ()=>{ if(!zcKRef.current) return; zcKRef.current=0; setZcK(0); _obMark('fy'); if(pfStepRef.current<2) _stepSet(2); };   // the whole Studio is open from now on: its lessons show the way
   const _stepSet = (n, fl)=>{ n=Math.max(0,Math.min(3,n|0)); pfStepRef.current=Math.max(fl==null ? _stepFloor : fl, n); setPfStep(n); try{ localStorage.setItem('paintiano_step', String(n)); }catch(_){} try{ window.posthog && window.posthog.capture('step_set',{step:n}); }catch(_){} if(n===0) _obAgain(); };   // Začni: its first minute again
   const _obAgain = ()=>{ obDoneRef.current={}; setObDone({}); try{ localStorage.setItem('paintiano_ob','{}'); }catch(_){} _zcGo(1); };   // everything as for someone new
@@ -76290,7 +76291,7 @@ function PaintianoApp() {
   const _stepPick = (n)=>{ setStepPick(true); try{ localStorage.setItem('paintiano_step_pick','1'); }catch(_){} lvRef.current={}; _lvSave(); lvPendRef.current=0; if(n>0 && zcKRef.current){ zcKRef.current=0; setZcK(0); _obMark('fy'); } _stepSet(n, 0); };
   const _stepNote = (kind)=>{ try{ const st=pfStepRef.current;
       const k=zcKRef.current;   // the first minute: what they did is what its line asked for (or they were ahead of it)
-      if(k){ if(kind==='up' || kind==='var') setZcN(n=>n+1);
+      if(k){ if(kind==='up' || kind==='var'){ setZcN(n=>n+1); if(k>=3){ const n=++zcSwRef.current; if(k===3 ? n>=3 : (k===5 && n>=5)){ if(k===3) _zcGo(5); else _zcEnd(); } } }   // swiping on and on: the way to the Studio comes too, and does not insist
         if(kind==='up' && k===1){ obLeaveRef.current='burst'; _zcGo(2); if(st<1) _stepSet(1); return; }
         if(kind==='var' && k<=2){ obLeaveRef.current='burst'; _zcGo(3); if(st<2) _stepSet(2); return; }
         if(kind==='fav' && k===3){ obLeaveRef.current='burst'; _zcGo(4); }
@@ -91317,10 +91318,11 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   const _obFc = studioHome && feedAt>=0 ? feedCards[feedAt] : null;
   const _obFy = !!(zcK && _obFc && feedLoaded!==null && !feedFly && !holdPaused && !_obOver && !stChg && !stShare && !pickMode && !feedClean && !(spQ && !spOff) && (!_obFc.op || feedGlow===_obFc.id || feedPosterCut===_obFc.id));   // the painting stands
   useEffect(()=>{ if(!_obFy){ if(obRef.current && obRef.current.k==='fy') setOb(null); setObLean(null); return; }
-    const k=zcK, tm=setTimeout(()=>{ setOb({k:'fy', i:k}); }, k===1 ? 350 : k===2 ? 2600 : k===3 ? 6000 : 700); let tp=0, t2=0, n=0;
+    const k=zcK, tm=setTimeout(()=>{ setOb({k:'fy', i:k}); }, k===1 ? 350 : k===2 ? 2600 : k===3 ? 6000 : k===5 ? 1700 : 700); let tp=0, t2=0, n=0;
     if(k===1 || k===2){ const go=()=>{ if(obPeekRef.current && obPeekRef.current(k===1 ? 'y' : 'x', (o)=>setObLean(o))) return; if(++n<5) tp=setTimeout(go, 700); else setObLean({ax:k===1 ? 'up' : 'left', none:true}); }; tp=setTimeout(()=>{ let w=0; try{ if(k===1) document.querySelectorAll('.pf-sh-intro').forEach(e=>{ e.animate([{opacity:getComputedStyle(e).opacity},{opacity:0}], {duration:420, easing:'ease', fill:'forwards'}); w=430; }); }catch(_){} tp=setTimeout(go, w); }, k===1 ? 1500 : 2700); }   // the opening's own words fade first, softly
-    if(k===3) t2=setTimeout(()=>{ _zcEnd(); }, 20000);   // not now: it never asks again
-    if(k===4) t2=setTimeout(()=>{ obLeaveRef.current='burst'; _zcEnd(); }, 3300);
+    if(k===3) t2=setTimeout(()=>{ _zcGo(5); }, 20000);   // not now: it never asks again
+    if(k===4) t2=setTimeout(()=>{ obLeaveRef.current='burst'; _zcGo(5); }, 3300);
+    if(k===5) t2=setTimeout(()=>{ _zcEnd(); }, 12000);   // the last one: the way to the Studio
     return ()=>{ clearTimeout(tm); clearTimeout(tp); clearTimeout(t2); setObLean(null); if(obRef.current && obRef.current.k==='fy') setOb(null); };
   // eslint-disable-next-line react-hooks/exhaustive-deps
   },[_obFy, zcK, zcN]);
@@ -91334,18 +91336,19 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     : (stChg==='paint' && stripOpen && trayEl) ? ((obSeqRef.current.k!=='studio' && obDone.studio && isPro && (viewMode==='image' ? crOn : jamOn)) ? 'fu0' : 'studio0')
     : (composeMode && studioFs) ? 'comp0'
     : (_obPanelFree && viewMode==='image' && !moodFromImg && chords.length>0 && obSeqRef.current.k==='image') ? 'image2'
-    : (_obPanelFree && btlWasRef.current && chords.length>0 && !studioLive && !stLand && _btlOn()) ? 'btl0' : null;
+    : (_obPanelFree && btlWasRef.current && chords.length>0 && !studioLive && !stLand && _btlOn()) ? 'btl0'
+    : (_obPanelFree && chords.length>0 && !studioLive && !stLand && !composeMode && !obDone.studio && !obDone.full) ? 'in0' : null;   // just arrived in the Studio: where its things open
   const _obStop = (how)=>{ obLeaveRef.current=how||null; obSeqRef.current={k:null, i:0, t:0}; setOb(null); };
   useEffect(()=>{ const S=obSeqRef.current, k=obWant ? obWant.slice(0,-1) : null, i=obWant ? +obWant.slice(-1) : 0;
     if(!k || (S.k && S.k!==k)){ if(obRef.current && obRef.current.k!=='fy') setOb(null); if(S.k && !(S.k==='image' && !k && Date.now()-S.t<30000)) obSeqRef.current={k:null, i:0, t:0}; if(!k) return; }
     const A=obSeqRef.current; if(A.k===k ? (k!=='image' || i<=A.i) : obDoneRef.current[k]) return;
     if(A.k===k && obRef.current) setOb(null);
-    const tm=setTimeout(()=>{ obSeqRef.current={k, i, t:Date.now()}; _obMark(k); setOb({k, i}); try{ window.posthog && window.posthog.capture('lesson',{k, i}); }catch(_){} }, k==='image' && i===2 ? 1800 : k==='btl' ? 1200 : 520); return ()=>clearTimeout(tm);
+    const tm=setTimeout(()=>{ obSeqRef.current={k, i, t:Date.now()}; _obMark(k); setOb({k, i}); try{ window.posthog && window.posthog.capture('lesson',{k, i}); }catch(_){} }, k==='image' && i===2 ? 1800 : k==='btl' ? 1200 : k==='in' ? 2400 : 520); return ()=>clearTimeout(tm);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   },[obWant]);
   // what is on the screen for each: what is lit, where the finger's light stands, whose touch means "done"
   const _obDef = (o)=>{ const J=viewMode==='image' && !moodFromImg, T=(PF_LESSON_T[lang]||PF_LESSON_T.EN), x=(k)=>(J && T[k+'J']) || T[k] || PF_LESSON_T.EN[k];
-    if(o.k==='fy'){ const w=x('fy'+o.i); return {id:'fy'+o.i+'.'+zcN, h:w[0], s:w[1], ...(o.i===1 ? {y:.548, trail:(obLean || J) && 'up'} : o.i===2 ? {y:.687, trail:(obLean || J) && 'left'} : o.i===3 ? {y:.687, also:'.pf-st-bar .pf-st-fav', tap:[.5,.278], n:2} : {y:.687})}; }
+    if(o.k==='fy'){ const w=x('fy'+o.i); return {id:'fy'+o.i+'.'+zcN, h:w[0], s:w[1], ...(o.i===1 ? {y:.548, trail:(obLean || J) && 'up'} : o.i===2 ? {y:.687, trail:(obLean || J) && 'left'} : o.i===3 ? {y:.687, also:'.pf-st-bar .pf-st-fav', tap:[.5,.278], n:2} : o.i===5 ? {y:.235, tap:'.pf-st-tabs2.fy .pf-st-tabs2-w button'} : {y:.687})}; }
     const w=x(o.k+o.i), key=o.k+o.i, P='.pf-tray', D={
       studio0:{sel:'.pf-tray .pf-art-grid .pf-artist', panel:P, tap:J ? '.pf-tray .pf-art-grid .pf-artist:not(.pf-artist-on)' : '.pf-tray .pf-art-grid .pf-artist[data-lk="0"]:not(.pf-artist-on)'},
       studio1:{sel:'.pf-tray .pf-tab', panel:P, tap:'.pf-tray .pf-tab', nth:1},
@@ -91358,6 +91361,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       full0:{sel:'.pf-bub-b', box:true, pad:12},
       fu0:{sel:'.pf-tray .pf-art-grid .pf-artist', panel:P, tap:'.pf-tray .pf-art-grid .pf-artist:not(.pf-artist-on)'},
       spolu0:{sel:'.pf-shr-sp:not(.off)', one:true, pad:5, tap:'.pf-shr-sp'},
+      in0:{y:.687, tap:'.pf-st-tt', hit:'.pf-st-tt'},
       btl0:{y:.687, tap:[.5,.42]}}[key];
     return {id:key, h:w[0], s:w[1], hit:D.sel, ...D}; };
   const _obSay = ob ? _obDef(ob) : null;
