@@ -8118,7 +8118,7 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
       // defaults and NOT match the print. Custom palette is not addressable.
       const _qm=_u.get('p');
       if(['harmony','spectral','phi','kontra','bw','xmas'].indexOf(_qm)>=0){ qrModeRef.current=_qm; }   // xmas: the Christmas palette of a carol's picked painting (see _qrMode)
-      if(_qa && qrArtistRef.current && /^(spectral|phi|kontra|xmas)$/.test(_qm||'') && _u.get('pn')!=='1'){ const q=qrStageRef.current, v=qrVariantRef.current|0;
+      if(_qa && qrArtistRef.current && /^(harmony|spectral|phi|kontra|xmas)$/.test(_qm||'harmony') && _u.get('pn')!=='1'){ const q=qrStageRef.current, v=qrVariantRef.current|0;
         palKeepRef.current={ k:[qrArtistRef.current].concat(q ? q.keys : []).join('+'), ph:v, phs:q ? [v].concat(q.vs) : null, fs:q ? q.fs : null, md:_qm==='xmas' ? 'custom' : _qm, pal:_qm==='xmas' ? JSON.stringify(PF_XMAS_PAL) : null }; }
       const _qt=_u.get('t');
       if(_qp && _qa) PF_FMT.pend=_u.get('wide')==='1';   // the link's format; without a word it is upright
@@ -9077,11 +9077,11 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
   keyShiftRef.current = (composeMode || micActive) ? 0 : keyShift;
   // PALETTES IN THE FUSIONS (29 Dec 2026, his word: "systemically", "the other palettes too"): every Synthesis, Genesis and solo made of them follows the palette. What was
   // already hung keeps its colours in its own palette: a Signature, a ♥ and a link from before (a new ♥ carries cn, a new link &pn=1). Another palette on it follows as everything does.
-  const _palOld = (()=>{ if(mode==='harmony' || mode==='bw') return false;
+  const _palOld = (()=>{ if(mode==='bw') return false;   // (Harmony too since 31 Dec 2026: its pigments follow the piece's tones, see toneMap in 02-draw)
     const k=[style||''].concat(painterStage||[]).join('+'), ph=phaseIndex|0, fr=fuRoll;
-    const hit=(q)=>!!q && q.md===mode && q.k===k && (q.ph|0)===ph && (!fr || !q.phs || (fr.phs||[]).join()===q.phs.join()) && (!fr || !q.fs || _fsNorm(fr.fs)===q.fs) && (mode!=='custom' || q.pal===JSON.stringify(activePalette||null));
+    const hit=(q)=>!!q && (q.md||'harmony')===mode && q.k===k && (q.ph|0)===ph && (!fr || !q.phs || (fr.phs||[]).join()===q.phs.join()) && (!fr || !q.fs || _fsNorm(fr.fs)===q.fs) && (mode!=='custom' || q.pal===JSON.stringify(activePalette||null));
     const s=songSig; return hit(s && s.keys && s.keys.length ? {k:s.keys.join('+'), ph:s.ph, phs:s.phs||null, fs:s.fs ? _fsNorm(s.fs) : null, md:s.mode} : null) || hit(palKeepRef.current); })();
-  const _cnNow = ()=> (mode==='harmony' || mode==='bw' || _palOld) ? {} : {cn:1};
+  const _cnNow = ()=> (mode==='bw' || _palOld) ? {} : {cn:1};
   const gc = useMemo(()=>_gcMake(mode, tone, activePalette, keyShift, _palOld),[mode,activePalette,tone,keyShift,_palOld]);
   const paintGc = useMemo(()=> paintKeyD ? _gcMake(mode, tone, activePalette, keyShift+paintKeyD, _palOld) : gc, [gc, paintKeyD, mode, tone, activePalette, keyShift]);   // for the piece in C
   const varyBwOff = _paintModeOf(mode, activePalette)==='bw';   // black and white: a Variation would change only the sound — there is none
