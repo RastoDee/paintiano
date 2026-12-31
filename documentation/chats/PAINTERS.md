@@ -304,10 +304,16 @@ See "State today".
 Since 23 Dec the Synthesis painted from fixed pigments (`CHD`) and did not read the palette; Genesis read it a little, and so
 did the solo variants made of the two. Of 528 looks, 93 of 96 Syntheses did not change with the palette at all.
 - One place for all: `_S8` → `paintSheet` → `recol` + `palMap`. A pigment gets the hue its nearest tone has in the chosen
-  palette; paper, ink and greys stay. Harmony and black and white are untouched, pixel for pixel. Custom takes the user's colours.
+  palette; paper, ink and greys stay. Black and white is untouched. Harmony has its own rule since 31 Dec (below). Custom takes the user's colours.
 - What was already hung keeps its colours **in its own palette**: a ✦ Signature, a ♥ and a link from before. A new ♥ carries
   `cn:1`, a new link `&pn=1` (also let through in `api/og.js`). `_palOld` in `05-main.jsx` decides it, `gc.old` carries it to the painter.
 - A few tones have the same colour in two palettes, so a painting built on one such tone looks alike in both. That is not a bug.
+- HARMONY too (31 Dec 2026; he saw an orange Pollock beside the violet-blue Mosaic of the same piece: "fix all of it", then "they are all
+  there" = every tone in the Mosaic may be used, and "optimise it"): `toneMap` in `_S8`. Each pigment stands for one tone the piece plays:
+  the hue moves little, two pigments take two tones, and the piece's main colours must be in the picture (`LAM`). Lime and green are taken
+  down, lemon goes to the warm side, Klimt's gold stays gold. The first try (only the most frequent tones) made Gymnopédie all green: turned down.
+  Those who keep their own colours (`OWN9`: Mondrian, Lichtenstein, Bauhaus, Klimt, Hokusai, Picasso) keep them when alone, and so does a picture led by the Mosaic.
+  Signatures, old ♥ and old links keep their colours by the same `cn` / `pn` marks. Paintings in the approved set (links without `pn`) do not change.
 
 ## Colour rules from the owner's critical review (18 Dec 2026)
 
