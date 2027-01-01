@@ -206,5 +206,5 @@ their colours from the piece), What's New unchanged. The ↻ for Android 847: hi
 
 **1.6.5, fifth build (1 Jan 2027, his "Main tflights odosli"):** web = main 3eee2a93 (every start opens on another piece and painter). App Store
 build 1455 (1447 was still waiting and was taken back) WAITING_FOR_REVIEW, AFTER_APPROVAL; Google Play 849 in production, in review
-(replaces 847). What's New unchanged. The ↻ for Android 849 waits for his yes. Every swap puts the App Store version at the end of Apple's
+(replaces 847). What's New unchanged. The ↻ for Android 849: his yes 1 Jan, `NUDGE` = 1.6.5 / 849. Every swap puts the App Store version at the end of Apple's
 queue again; the App Store has been on 1.6.3 since 25 Dec.
