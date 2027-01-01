@@ -74382,6 +74382,11 @@ function _atmoTitleL(t, lang){ return (t && typeof t==='object') ? (t[lang] || t
 // The Promenade opens (26 Dec 2026; before: Beethoven's Fifth, Klimt first): it begins with single tones, one after another, so every tone is
 // heard and seen to have its colour. PF_FIRST is the first painting: Vasarely's cubes. The picture is this very painting, made in the app.
 const PF_FIRST = { piece:9, style:'bulge', phase:3, u:'/studio/first-promenade.webp' };
+// EVERY START OPENS ON ANOTHER PIECE AND ANOTHER PAINTER (1 Jan 2027, his word: the opening must not be the same every time; his pick of the
+// shown ten). The Promenade is the very first start on a device; then these take turns, round and round — never the Fifth (his word). The
+// painter and the variant are the piece's own in PF_REEL_OF; the rest of its list follows in a new order. play.html reads the count
+// (window.__pfOp, kept in pf_op_n); it moves on only when the first screen has really been made. Christmas has its carols instead.
+const PF_OPENERS = [[PF_FIRST.piece,PF_FIRST.style],[3,'delaunay'],[0,'matisse'],[2,'spiral'],[7,'miro'],[6,'wave'],[5,'pollock'],[4,'kandinsky'],[1,'thomas'],[8,'mitchell']];
 // THE FIRST SCREEN SHOWS PAINTINGS FULL OF COLOUR (26 Dec 2026, his word: never two or three colours). How many colours a painting has is
 // the music's doing as much as the painter's, so every built-in piece has its own list: the painter and the variant, picked from all
 // painters by the hues counted in the painting (five families at least). Seven of a piece's list are shown each time, in a new order.
@@ -91838,6 +91843,10 @@ const FREE_COMPOSER_KEYS = ['chopin','satie','gershwin'];
     while(L.length<=j){
       if(!L.length){ const X=_xmOpen();   // Christmas: this launch's carol
         if(X){ carol(X); continue; }
+        const on=(typeof window!=='undefined' && window.__pfOp>0) ? (window.__pfOp|0) : 0; try{ localStorage.setItem('pf_op_n', String(on+1)); }catch(_){}   // this start's piece; the next start takes the next one
+        if(on>0){ const O=PF_OPENERS[on%PF_OPENERS.length], all=PF_REEL_OF[O[0]], B=all.filter(x=>x[0]!==O[1]); for(let i=B.length-1;i>0;i--){ const q=Math.floor(Math.random()*(i+1)); [B[i],B[q]]=[B[q],B[i]]; }
+          const f=O[0]===PF_FIRST.piece ? {style:PF_FIRST.style, phase:PF_FIRST.phase, first:true} : {style:O[1], phase:(all.find(x=>x[0]===O[1])||[0,0])[1]};
+          L.push({piece:O[0], mos:true}, {piece:O[0], ...f}); B.slice(0,7).forEach(x=>L.push({piece:O[0], style:x[0], phase:x[1]})); continue; }
         L.push({piece:PF_FIRST.piece, mos:true}, {piece:PF_FIRST.piece, style:PF_FIRST.style, phase:PF_FIRST.phase, first:true}); PF_REEL_OF[PF_FIRST.piece].slice(0,7).forEach(x=>L.push({piece:PF_FIRST.piece, style:x[0], phase:x[1]}));
         try{ const N=_xmAfter(PF_FIRST.piece), u=N && ('/studio/x'+N.piece+'.webp'), M=lhImgsRef.current; if(u && M && !M[u]){ const im=new Image(); im.onerror=()=>{ im.bad=true; }; im.src=u; M[u]=im; } }catch(_){}   // (the carol that follows the Fifth: its picture is sent for)
         continue; }
