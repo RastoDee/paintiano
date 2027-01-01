@@ -202,4 +202,4 @@ queue. When a run gets no Mac within 15 minutes it is cancelled: start it again.
 **1.6.5, third and fourth build:** 30 Dec 2026: App Store 1440, Google Play 844 (web = main c1440804, the Mosaic without end, What's New with
 the Mosaic line). 1 Jan 2027, his "Odosli" and "Aj android": App Store build 1447 (1440 was still waiting and was taken back)
 WAITING_FOR_REVIEW, AFTER_APPROVAL; Google Play 847 in production, in review (replaces 844). Both = main e46d0d2c (Harmony: fusions take
-their colours from the piece), What's New unchanged. `NUDGE` is still 1.6.5 / 839: the ↻ for Android 847 waits for his yes.
+their colours from the piece), What's New unchanged. The ↻ for Android 847: his yes 1 Jan, `NUDGE` = 1.6.5 / 847.
