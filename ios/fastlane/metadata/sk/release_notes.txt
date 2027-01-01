@@ -1,0 +1,10 @@
+Novinky vo verzii 1.6.5
+• Pokyny priamo na maľbe: keď niečo otvoríš prvýkrát, appka ti ukáže, čo spraviť.
+• Príručka: nové video, celá appka za 2 minúty.
+• Mozaika: potiahni doľava a príde ďalšia podoba, bez konca.
+• Nový úvod: každý tón dostane svoju farbu a z tónov vznikne obraz.
+• Zadarmo: 9 maliarov maľuje bez konca. Potiahni doľava a príde ďalší obraz.
+• Paleta prefarbí každý obraz, aj Syntézu a Genézu.
+• Formát: obrazy na výšku alebo na šírku, zapneš ho v Nastaveniach.
+• Skladatelia zložia z tvojej fotky nové skladby.
+• Mikrofón a Komponovať: jeden obraz, ktorý rastie vo farbách tvojich tónov.

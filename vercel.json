@@ -10,7 +10,6 @@
   ],
   "rewrites": [
     { "source": "/play", "has": [{ "type": "query", "key": "piece" }, { "type": "header", "key": "user-agent", "value": ".*(facebookexternalhit|Facebot|WhatsApp|Twitterbot|LinkedInBot|Slackbot|TelegramBot|Discordbot|Pinterest|Applebot|SkypeUriPreview|Googlebot|bingbot).*" }], "destination": "/api/og" },
-    { "source": "/play", "has": [{ "type": "query", "key": "img" }, { "type": "header", "key": "user-agent", "value": ".*(facebookexternalhit|Facebot|WhatsApp|Twitterbot|LinkedInBot|Slackbot|TelegramBot|Discordbot|Pinterest|Applebot|SkypeUriPreview|Googlebot|bingbot).*" }], "destination": "/api/og" },
     { "source": "/", "has": [{ "type": "query", "key": "paid" }], "destination": "/play.html" },
     { "source": "/play", "destination": "/play.html" },
     { "source": "/play/:path*", "destination": "/play.html" },
@@ -27,12 +26,6 @@
       "headers": [
         { "key": "X-Content-Type-Options", "value": "nosniff" },
         { "key": "Referrer-Policy", "value": "no-referrer" }
-      ]
-    },
-    {
-      "source": "/(organ|vibes|rhodes)/(.*)",
-      "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
       ]
     },
     {

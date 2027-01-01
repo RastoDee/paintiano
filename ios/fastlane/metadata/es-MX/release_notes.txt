@@ -1,0 +1,10 @@
+Novedades de la 1.6.5
+• Consejos sobre la propia pintura: cuando abres algo por primera vez, la app te muestra qué hacer.
+• Guía: un vídeo nuevo, toda la app en 2 minutos.
+• Mosaico: desliza a la izquierda para ver otra forma, sin fin.
+• Nuevo inicio: cada nota recibe su color y las notas se convierten en un cuadro.
+• Gratis: 9 pintores pintan sin fin. Desliza a la izquierda para ver el siguiente cuadro.
+• La paleta cambia los colores de cada cuadro, también en Síntesis y Génesis.
+• Formato: cuadros en vertical u horizontal, se elige en Ajustes.
+• Los compositores escriben piezas nuevas a partir de tu foto.
+• Micrófono y Componer: un solo cuadro que crece con los colores de tus notas.

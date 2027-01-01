@@ -1,0 +1,10 @@
+New in 1.6.5
+• Tips right on the painting: when you open something for the first time, the app shows you what to do.
+• Guide: a new video, the whole app in 2 minutes.
+• Mosaic: swipe left for another form, without end.
+• New opening: every note gets its color, and the notes become a painting.
+• Free: 9 painters paint without end. Swipe left for the next painting.
+• The palette recolors every painting, Synthesis and Genesis too.
+• Format: paintings upright or wide, choose it in Settings.
+• Composers write new pieces from your photo.
+• Mic and Compose: one painting that grows in the colors of your notes.

@@ -91,17 +91,11 @@ from the app at its address and saved as WebP (the eleven: 264 × 352) — never
   only; the Mosaic among them threw and took the whole app down. `on(keys)` now asks that every member is in `CHD`; a Fusion with the Mosaic
   (or Notes) keeps its earlier build. A new engine must ask the same before it takes a stage.
 - **The Mosaic has four more forms (25 Dec 2026, his pick and "Dev main tflight")**: Závoj, Dym, Letokruhy, Krajina (`_MZF`,
-  `drawMosaicForm` in `02-draw.jsx`). ← on the Mosaic: Mosaic → the forms → Notes, all four in Free too (30 Dec 2026, his Y; before: Závoj and Dym). In fusions Free keeps its three.
-  **After Notes the Mosaic goes on without end (30 Dec 2026, his "do it as with the others"), Free too**: `_MZ_BASE`+5 … is the Mosaic with itself
-  (`selfOf` in `_MZF`), each number a new painting, the same for the same piece. Five kinds in a shuffled round: hills, rings, folds, smoke, paper
-  (a Collage whose sheets are stretches of the piece in order); two skins (tiles, threads). The internal critic marked down tiles from edge to
-  edge without a quiet ground (7.9 against 8.4) and a blurred skin: both are gone. The sheet is shared out by area in the
-  order of the music, so the order holds; a tone with no room gets a small stone. Never a heart inside the sheet (it reads as an eye) or a star. Today's Mosaic is untouched,
+  `drawMosaicForm` in `02-draw.jsx`). ← on the Mosaic: Mosaic → the forms → Notes; Free has Závoj and Dym. Today's Mosaic is untouched,
   opens first, and is the one in fusions, the pinch, Compose and the Mic. A form is a variant number of the plain Mosaic
   (`_MZ_BASE`+1…4), kept in `shufVariant`. His rules: the order of the tones is kept, each tone keeps its colour and is visible, a form
   paints itself tone by tone, and it must not look like one of the painters (thin lines on black are RafFel's: Dym is a surface).
   Never redraw a form whole on every note: a new chord lays only its own marks.
-  Second version (30 Dec 2026, after the external review 8.18, Smoke 7.89): `selfOf` gives every kind a deck of builds (`build`: hills 5, rings 6, folds 4, smoke 5, paper 6), so a kind comes back in another composition; Smoke has no fog any more but open ground (plume, bay, breaker, two currents, drift) and is lit along its edge; loud phrases lie in large pieces, quiet ones in fine (`big9`); mist pales a tone in its own colour, never toward the average (that was the mud). Blind: new 8.36, before 8.22. External: 8.40. The Collage then got six ways to lay its sheets (one great sheet, a light band, a cascade, an open corner, sheets under an open sky, crescents) instead of three slanted ones; each sheet has its own fineness (`den`: how much of the piece its area holds). Blind: 8.32, before 8.18. An egg-shaped hollow and a target with its centre in sight were dropped.
 - The Mosaic is the Mosaic and stays exactly as it is. A painting takes its colours from the Mosaic (its largest colour
   families, at a middle strength — not neon). Only Mondrian, Lichtenstein, Bauhaus, Klimt, Hokusai and Picasso keep their own.
 - Mondrian is strict: only his colours, the piece decides which go where. Lichtenstein shows the piece's colours only as the
@@ -299,21 +293,6 @@ each agreed with him; from the painters' originals, our own Paintiano versions, 
 
 ## 6. Open
 See "State today".
-
-## The palette reaches every fusion (29 Dec 2026, his word: "systemically", "the other palettes too")
-Since 23 Dec the Synthesis painted from fixed pigments (`CHD`) and did not read the palette; Genesis read it a little, and so
-did the solo variants made of the two. Of 528 looks, 93 of 96 Syntheses did not change with the palette at all.
-- One place for all: `_S8` → `paintSheet` → `recol` + `palMap`. A pigment gets the hue its nearest tone has in the chosen
-  palette; paper, ink and greys stay. Black and white is untouched. Harmony has its own rule since 31 Dec (below). Custom takes the user's colours.
-- What was already hung keeps its colours **in its own palette**: a ✦ Signature, a ♥ and a link from before. A new ♥ carries
-  `cn:1`, a new link `&pn=1` (also let through in `api/og.js`). `_palOld` in `05-main.jsx` decides it, `gc.old` carries it to the painter.
-- A few tones have the same colour in two palettes, so a painting built on one such tone looks alike in both. That is not a bug.
-- HARMONY too (31 Dec 2026; he saw an orange Pollock beside the violet-blue Mosaic of the same piece: "fix all of it", then "they are all
-  there" = every tone in the Mosaic may be used, and "optimise it"): `toneMap` in `_S8`. Each pigment stands for one tone the piece plays:
-  the hue moves little, two pigments take two tones, and the piece's main colours must be in the picture (`LAM`). Lime and green are taken
-  down, lemon goes to the warm side, Klimt's gold stays gold. The first try (only the most frequent tones) made Gymnopédie all green: turned down.
-  Those who keep their own colours (`OWN9`: Mondrian, Lichtenstein, Bauhaus, Klimt, Hokusai, Picasso) keep them when alone, and so does a picture led by the Mosaic.
-  Signatures, old ♥ and old links keep their colours by the same `cn` / `pn` marks. Paintings in the approved set (links without `pn`) do not change.
 
 ## Colour rules from the owner's critical review (18 Dec 2026)
 
