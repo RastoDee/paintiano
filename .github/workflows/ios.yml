@@ -92,7 +92,7 @@ jobs:
     if: ${{ !contains(github.event.head_commit.message, '[metadata]') && !contains(github.event.head_commit.message, '[screens]') && !contains(github.event.head_commit.message, '[asc]') }}
     # Xcode 27 / the iOS 27 SDK: App Store Connect requires it for uploads from April 2027 (ITMS-90725); macos-latest still has Xcode 26
     # the simulator diagnostics ([simshot] / [simtest]) run on macos-latest: the xcode-27 image has no iOS simulator runtime
-    runs-on: ${{ (github.event_name == 'push' && (contains(github.event.head_commit.message, '[simshot]') || contains(github.event.head_commit.message, '[simtest]'))) && 'macos-latest' || 'xcode-27' }}
+    runs-on: ${{ (github.event_name == 'push' && (contains(github.event.head_commit.message, '[simshot]') || contains(github.event.head_commit.message, '[simtest]'))) && 'macos-latest' || 'macos-latest' }}
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
